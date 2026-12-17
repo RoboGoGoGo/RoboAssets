@@ -6,6 +6,7 @@ from importlib.resources import files
 
 from .finishes import BRASS, INK, IVORY, OAK, RED, STEEL, TEAL
 from .model import Asset, Joint, Marking, Part, Radial, Site
+from .powered import POWERED, reference_spec
 from .variants import create, customize
 
 _SPECS = json.loads(
@@ -15,6 +16,7 @@ SHOWCASE = tuple(_SPECS)
 _SPECS.update(
     json.loads(files("roboassets").joinpath("data", "task_sites.json").read_text(encoding="utf-8"))
 )
+_SPECS.update({n: reference_spec(n) for n in POWERED})
 REFERENCES = tuple(_SPECS)
 
 

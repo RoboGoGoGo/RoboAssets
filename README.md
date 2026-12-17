@@ -2,17 +2,46 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,061 base definitions and 2,640 modular assemblies in 158 families** · 5,461 preset IDs · 4,088 movable objects · 193 fixed fixtures · 1,180 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,077 base definitions and 2,640 modular assemblies in 160 families** · 5,477 preset IDs · 4,088 movable objects · 193 fixed fixtures · 1,196 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-`ra.designs()` returns **3,701** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **3,717** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 621 | 621 |
+| Standalone | Stock objects, fixtures and task models | 637 | 637 |
 | Product lines | Five catalog sizes per line | 440 | 2,200 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
+
+### Operate appliances and electronics
+
+[![Eight appliances and eight electronic devices with their controls engaged](docs/powered.jpg)](examples/powered.py)
+
+Each model has its own [dimensioned assembly and load parameters](src/roboassets/data/powered.json). Move the physical switch with `Device.switch()` or supply a force to `control`. Use `device.snapshot()` for the updated display and `view.update(device.world)` for joint positions.
+
+```python
+import roboassets as ra
+
+machine = ra.Device("espresso_machine")
+machine.switch()
+state = machine.step(steps=100)
+print(machine.screen, state["brew.flow"], state["load.current"])
+machine.switch(False)
+
+iron = ra.Device("waffle_iron")
+iron.switch()
+assert iron.step({"lid": 3}, steps=75)["load.current"] == 0
+```
+
+| Models | What the simulation tracks |
+| --- | --- |
+| Kettle, toaster, waffle iron, induction hob, rice cooker, solder station | Resistive heating, heat loss, temperature and thermostat cycling |
+| Blender, fan, turntable, motorized slider | Motor speed or displacement under load. The blender lid interlocks with power |
+| Espresso machine | Motor-driven pump, tank volumes and flow into a virtual cup |
+| Radio, lantern, beacon, battery tester, Morse key | Tuner angle and frequency, lens color, loaded voltage or a spring-return contact. Hold the key with `device.step({"control": 5}, steps=25)` |
+
+The circuits use estimated loads and finite battery supplies. Rotary drives have finite travel. Heat is lumped into one thermal mass per heater. Food processing, broadcast reception, sound, air movement and emitted scene lighting are outside these models. The espresso machine uses two tanks. Use the faucet below for water in flight.
 
 ### Run water into a cup
 
@@ -115,7 +144,7 @@ Each assembled tool is a single rigid body. L0 uses one enclosing collider. L1 b
 
 [![Twenty reference objects including a microwave, a keyboard, open cookware, tools and an entry door](docs/references.jpg)](src/roboassets/data/references.json)
 
-[Browse all 209 annotated reference models](docs/references.md) including 141 objects with detailed contact geometry and 34 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
+[Browse all 225 annotated reference models](docs/references.md) including 141 objects with detailed contact geometry and 50 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
 
 [![Switches, workholding, kitchen tools, plugs and handling equipment](docs/task-objects.jpg)](docs/references.md)
 
@@ -219,7 +248,7 @@ with TemporaryDirectory() as directory:
 
 All non-JSON exports write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD keep detailed box assemblies and approximate hollow vessels with a cylindrical floor and tilted wall segments. The seams can overlap and tapered sections have approximate thickness. Use the native model or MJCF when the exact convex components matter. L0 keeps its simple proxies.
 
-From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 209 references and five external formats.
+From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 225 references and five external formats.
 
 For third-party meshes, `ra.import_mesh("object.glb", name="product", mass=0.45)` returns an imported visual skin with an enclosing box. The optional RoboGraphics mesh loader supports trusted local GLB, glTF, OBJ and STL files. Set `scale` in metres per source unit and choose `up="Z"` or `up="Y"` as needed. Omit mass for stationary geometry. The mesh importer has no way to infer real articulation or material properties.
 
@@ -243,7 +272,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **621 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **637 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra

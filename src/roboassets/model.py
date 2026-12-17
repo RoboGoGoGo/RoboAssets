@@ -355,6 +355,11 @@ class Asset:
                     raise ValueError("Expected an open vessel based at the origin")
             elif len(proxy.size) != 3:
                 raise ValueError("Expected a box for deformable geometry")
+        elif self.behavior == "powered":
+            from .powered import POWERED
+
+            if self.name not in POWERED or {r[0] for r in POWERED[self.name]["drives"]} != links:
+                raise ValueError("Invalid powered device or missing joint")
         elif self.behavior == "paired":
             if len(self.joints) != 2:
                 raise ValueError("Paired motion requires exactly two joints")

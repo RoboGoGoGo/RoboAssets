@@ -13,14 +13,16 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 GALLERY = DOCS / "catalog"
 
 
-def render(renderer, floor, model, *, opened=False):
-    sample = ra.Place("sample", model)
+def render(renderer, floor, model, *, opened=False, device=None):
+    sample = device.snapshot() if device else ra.Place("sample", model)
     bounds = sample.swept_bounds if opened else sample.bounds
     center = bounds.mean(axis=0)
     span = np.ptp(bounds, axis=0)
     scale = max(span)
     light = rg.Light((-0.42, -0.6, 1), tuple(center), scale * 1.4, 3.6)
     view = ra.Visuals([sample], light=light)
+    if device:
+        view.update(device.world)
     if opened:
         for j in model.joints:
             view.set_joint("sample", j.name, j.travel)

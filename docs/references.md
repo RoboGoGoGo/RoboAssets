@@ -239,7 +239,7 @@ An action describes the purpose of a part. Task success depends on the environme
 | `checkout_lane` | L0 | — | `divider` (separate, slide) |
 | `bagging_station` | L2 | paired | `left` (hang, spread), `right` (hang, spread) |
 
-![indexing_table through shutter_release](task-7.jpg)
+![indexing_table through morse_key](task-7.jpg)
 
 | Name | Level | Behavior | Interaction points |
 | --- | --- | --- | --- |
@@ -252,3 +252,19 @@ An action describes the purpose of a part. Task success depends on the environme
 | `door_knocker` | L0 | — | `knocker` (lift, strike) |
 | `talkback_key` | L2 | signal | `control` (press, signal) |
 | `shutter_release` | L2 | signal | `control` (press, signal) |
+| `electric_kettle` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close) |
+| `slot_toaster` | L2 | powered | `control` (press, switch), `display` (read), `carriage` (slide) |
+| `waffle_iron` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close) |
+| `induction_hob` | L2 | powered | `control` (press, switch), `display` (read) |
+| `espresso_machine` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
+| `bench_blender` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `lid` (grasp, open, close) |
+| `cooling_fan` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
+| `rice_cooker` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close) |
+| `desk_lantern` | L2 | powered | `control` (press, switch), `display` (read) |
+| `signal_beacon` | L2 | powered | `control` (press, switch), `display` (read) |
+| `pocket_radio` | L2 | powered | `control` (press, switch), `display` (read), `tuner` (turn, tune) |
+| `solder_station` | L2 | powered | `control` (press, switch), `display` (read) |
+| `battery_tester` | L2 | powered | `control` (press, switch), `display` (read) |
+| `motorized_slider` | L2 | powered | `control` (press, switch), `display` (read), `carriage` (slide) |
+| `turntable_player` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
+| `morse_key` | L2 | powered | `control` (press, switch), `display` (read) |

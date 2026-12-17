@@ -3,6 +3,7 @@
 from dataclasses import replace
 from math import ceil
 
+from .powered import POWERED
 from .reference import reference, references
 from .scene import Place, make_world
 
@@ -97,7 +98,33 @@ class Device:
                 self.screen = f"{minutes:02}:{seconds:02}"
             if self.name == "refrigerator":
                 self.screen = f"{read('inside', 'temperature') - 273.15:.1f} °C"
-        return self.place.state(self.world)
+        status = self.place.state(self.world)
+        if self.name in POWERED:
+            self.running = bool(status["switch.closed"] and abs(status["load.current"]) > 1e-8)
+            self.screen = "OFF"
+            if self.running:
+                kind = POWERED[self.name]["kind"]
+                self.screen = "ON"
+                if kind == "heat":
+                    self.screen = f"{status['plate.temperature'] - 273.15:.1f} °C"
+                elif kind == "pump":
+                    self.screen = f"{status['drink.volume'] * 1e6:.1f} mL"
+                elif kind == "motor":
+                    self.screen = f"{status['shaft.v'] * 30 / 3.14159265:.0f} rpm"
+                elif kind == "linear":
+                    self.screen = f"{status['carriage.q'] * 1000:.1f} mm"
+                elif kind == "sound":
+                    self.screen = f"{87.5 + 20.5 * status['tuner.q'] / 4.71:.1f} MHz"
+                elif kind == "meter":
+                    self.screen = f"{status['load.voltage']:.2f} V"
+        return status
+
+    def switch(self, on=True):
+        """Move a maintained switch through its travel, then remove the force."""
+        if self.name not in POWERED or POWERED[self.name]["kind"] == "pulse":
+            raise ValueError("Expected a maintained switch")
+        self.step({"control": 4 if on else -4}, steps=max(1, ceil(0.04 / self.world.dt)))
+        return self.step({"control": 0})
 
     def press(self, key, *, force=2.0):
         """Apply and release a key using force in N. Requires an unambiguous legend or ID."""
@@ -116,4 +143,11 @@ class Device:
         marks = tuple(
             replace(m, text=self.screen) if m.name == "display" else m for m in a.markings
         )
-        return replace(self.place, asset=replace(a, markings=marks))
+        parts = a.parts
+        lamp = POWERED.get(self.name, {}).get("lamp")
+        if lamp and self.running:
+            parts = tuple(
+                replace(p, finish=replace(p.finish, rgb=(255, 230, 115))) if p.name == lamp else p
+                for p in parts
+            )
+        return replace(self.place, asset=replace(a, markings=marks, parts=parts))

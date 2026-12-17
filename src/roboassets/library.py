@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from functools import lru_cache, partial
 
-from . import appliances, catalog, workspace
+from . import appliances, catalog, powered, workspace
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -83,6 +83,8 @@ def _entries():
         if not spec.grams:
             yield _task(name, spec)
 
+    for name, spec in powered.POWERED.items():
+        yield powered.entry(name, spec)
     for name, spec in KITS.items():
         yield Entry(
             name,
@@ -162,6 +164,8 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
+        if name in powered.POWERED:
+            return replace(load(name), behavior="powered")
         if name in DESIGNS:
             if not DESIGNS[name].behavior:
                 raise ValueError("No functional behavior for this asset")
@@ -179,6 +183,8 @@ def load(name, *, fidelity="L0"):
         return DESIGNS[name].build(name)
     if name in KITS:
         return KITS[name].build(name)
+    if name in powered.POWERED:
+        return powered.build(name)
     if name in MODULES:
         return build_module(name)
     if name in FIXTURES:

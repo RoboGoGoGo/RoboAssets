@@ -172,7 +172,12 @@ def test_controls(entry):
     def read(s, alias, key="q"):
         return s[w.key("u." + alias, key)]
 
-    if entry.behavior == "latched":
+    if entry.behavior == "powered":
+        assert read(step(), "load", "current") == pytest.approx(0, abs=1e-9)
+        active = step(control=5)
+        assert read(active, "load", "current") > 0
+        assert read(step(control=-5), "load", "current") == pytest.approx(0, abs=1e-9)
+    elif entry.behavior == "latched":
         assert read(step(door=4), "door") == 0
         assert read(step(door=4, release=20), "door") > 0.05
         assert read(step(release=0, door=-20), "door") == 0

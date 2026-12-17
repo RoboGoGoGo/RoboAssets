@@ -25,6 +25,10 @@ def components(place, aliases):
         return obj
 
     kind = place.asset.behavior
+    if kind == "powered":
+        from .powered import circuit
+
+        return circuit(place, aliases, bind)
     buttons = []
     if kind in ("keyboard", "microwave"):
         for j in place.asset.joints:
