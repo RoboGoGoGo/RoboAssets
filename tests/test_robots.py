@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.robots import CLEANING, SERVICE, drive, wheel_angles
+from roboassets.robots import CLEANING, DOCKS, SERVICE, dock_robot, drive, wheel_angles
 
 MOBILE = {**SERVICE, **CLEANING}
 
@@ -119,3 +119,51 @@ def test_cleaning_tool_clearance(name):
     for part in machine.asset.parts:
         if part.visible and part.center[1] + part.half[1] > y + 0.0021:
             assert abs(part.center[2] - z) > part.half[2] + 0.01
+
+
+def test_charge_alignment(robot):
+    dock, incompatible = "service_robot_dock", "vacuum_dock"
+    if robot.name == "vacuum_robot":
+        dock, incompatible = incompatible, dock
+    site = ra.Place("charger", DOCKS[dock].build(dock), (4, 6, 0.1), yaw=1.18)
+    initial = ra.Place("amr", robot, (1, -7, 0), yaw=3.7)
+    ready = dock_robot(initial, site)
+    assert ready.center[2] == pytest.approx(0.1)
+    assert ready.yaw == site.yaw
+    assert ready.asset is initial.asset
+    for pole in ("positive", "negative"):
+        pad = next(p for p in robot.parts if p.name == pole + "_pad")
+        point = ready.root @ np.r_[pad.center + pad.half * (0, 1, 0), 1]
+        np.testing.assert_allclose(point[:2], site.interaction_points()[pole][:2])
+    approach = dock_robot(initial, site, gap=0.45)
+    backward = drive(approach, *wheel_angles(robot, -0.45))
+    np.testing.assert_allclose(backward.root, ready.root)
+    with pytest.raises(ValueError, match="Incompatible"):
+        dock_robot(initial, ra.Place("wrong", DOCKS[incompatible].build(incompatible)))
+    with pytest.raises(ValueError, match="gap"):
+        dock_robot(initial, site, gap=-0.01)
+    with pytest.raises(ValueError, match="Missing"):
+        dock_robot(initial, ra.Place("shelf", ra.table()))
+
+
+@pytest.mark.parametrize("key", DOCKS)
+def test_dock_is_grounded(key):
+    model = DOCKS[key].build(key)
+    assert model.bounds[0, 2] == pytest.approx(0)
+    assert ra.ggg.loads(ra.ggg.dumps(model, inline=True)) == model
+    assert model.affordances() == DOCKS[key].actions
+    ra.Place("base", model).on("top", "ball", ra.load("table_tennis_ball"))
+
+
+def test_robot_at_station(robot):
+    pytest.importorskip("robophysics")
+    from roboassets.solids import detailed
+
+    key = "vacuum_dock" if robot.name == "vacuum_robot" else "service_robot_dock"
+    base = ra.Place("base", DOCKS[key].build(key), (0.8, -1.3, 0), yaw=pi / 2)
+    unit = dock_robot(ra.Place("unit", detailed(robot)), base)
+    world = ra.make_world([base, unit], dt=0.002)
+    world.step(steps=120)
+    np.testing.assert_allclose(
+        unit.interaction_points(world)["charge"], unit.interaction_points()["charge"], atol=5e-4
+    )

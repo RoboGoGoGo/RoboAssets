@@ -69,6 +69,13 @@ def drive_wheels(track, diameter, tire, y=0):
     return tuple(parts)
 
 
+def pads(y, height, w=32, h=22):
+    return (
+        B(c.brass, w, 2, h, sign * 50, y - 1, height - h / 2, name + "_pad")
+        for sign, name in ((1, "positive"), (-1, "negative"))
+    )
+
+
 def chassis(stock, w, d, wheel=144):
     """Twin drive wheels, front and rear idlers, recessed optics and charging pads.
 
@@ -90,7 +97,7 @@ def chassis(stock, w, d, wheel=144):
         *row(2, w - 132, B(cyan, 45, 4, 8, y=-d / 2 + 2, z=wheel + 41)),
         *row(2, 92, rod(c.glass, "y", 4, 20, y=-d / 2 + 2, z=wheel + 35)),
         B(c.iron, 180, 8, 32, y=d / 2 - 6, z=wheel + 30, name="socket"),
-        *row(2, 100, B(c.brass, 32, 2, 22, y=d / 2 - 1, z=wheel + 35)),
+        *pads(d / 2, wheel + 46),
     )
 
 
