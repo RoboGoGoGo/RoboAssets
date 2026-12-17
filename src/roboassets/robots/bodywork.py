@@ -1,4 +1,4 @@
-"""Visual skins for angled struts. Native room contacts use their enclosing boxes."""
+"""Oriented casings. Native room contacts use their enclosing boxes."""
 
 from dataclasses import dataclass
 from math import cos, radians, sin
@@ -13,6 +13,21 @@ class Panel(Block):
     dimensions: tuple = ()
     angles: tuple = ()
     edge: float = 0
+    kind: str = "box"
+
+
+@dataclass(frozen=True)
+class Skin:
+    size: tuple
+    angles: tuple
+    edge: float
+    kind: str
+
+    def primitive(self):
+        """URDF has no ellipsoid. Enclose that surface in its local box."""
+        if self.kind == "cylinder":
+            return "cylinder", (self.size[0] / 2, self.size[2]), "z"
+        return "box", self.size, "z"
 
 
 def rotation(angles):
@@ -30,13 +45,36 @@ def rotation(angles):
 
 def panel(stock, w, d, h, x, y, z, edge, name="", *, roll=0, pitch=0, yaw=0):
     """Rounded housing, specified by center in mm and intrinsic XYZ roll/pitch/yaw in degrees."""
-    if not 0 < edge < min(w, d, h) / 2:
+    return casing(
+        stock, "box", (w, d, h), (x, y, z), tuple(map(radians, (roll, pitch, yaw))), edge, name
+    )
+
+
+def casing(stock, kind, size, center, angles, edge, name):
+    """Place a solid in mm, with a local Z cylinder axis and roll/pitch/yaw in radians."""
+    if kind not in {"box", "cylinder", "ellipsoid"} or min(size) <= 0:
+        raise ValueError(f"Invalid casing {name}")
+    if kind == "cylinder" and size[0] != size[1]:
+        raise ValueError(f"Expected circular section for {name}")
+    valid_radius = edge == 0 if kind == "ellipsoid" else 0 < edge < min(size) / 2
+    if not valid_radius:
         raise ValueError(f"Panel radius does not fit {name}")
-    angles = tuple(map(radians, (roll, pitch, yaw)))
-    size = (w, d, h)
+    x, y, z = center
     a, b, c = np.abs(rotation(angles)) @ size
     return Panel(
-        stock, float(a), float(b), float(c), x, y, z - float(c) / 2, name, None, size, angles, edge
+        stock,
+        float(a),
+        float(b),
+        float(c),
+        x,
+        y,
+        z - float(c) / 2,
+        name,
+        None,
+        size,
+        angles,
+        edge,
+        kind,
     )
 
 
@@ -46,5 +84,10 @@ def skin(part, panel):
         factors = np.divide(part.size, panel.size)
         if np.allclose(factors, factors[0], rtol=1e-8, atol=1e-10):
             scale = float(factors[0]) / 1000
-            return tuple(d * scale for d in panel.dimensions), panel.angles, panel.edge * scale
+            return Skin(
+                tuple(d * scale for d in panel.dimensions),
+                panel.angles,
+                panel.edge * scale,
+                panel.kind,
+            )
     return None

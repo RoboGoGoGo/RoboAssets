@@ -168,8 +168,8 @@ class Robot:
                 profile = skin(p, panels.get(p.name))
                 angles = None
                 if profile:
-                    size, angles, _ = profile
-                    shape = ("box", size, "z")
+                    angles = profile.angles
+                    shape = profile.primitive()
                 for tag in ("visual", "collision"):
                     name = p.name if tag == "visual" else "contact_" + p.name
                     _shape(

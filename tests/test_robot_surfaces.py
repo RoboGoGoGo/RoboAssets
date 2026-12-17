@@ -26,6 +26,16 @@ def test_housing(axis):
     assert (np.einsum("ni,ni->n", mesh.vertex_normals, mesh.vertices) > 0).all()
 
 
+def test_ellipsoid():
+    size = (0.52, 0.3, 0.38)
+    mesh = housing("ellipsoid", size, None, 0)
+    assert mesh.is_volume and mesh.is_watertight
+    np.testing.assert_allclose(mesh.extents, size, atol=1e-12)
+    normals = mesh.vertices / np.square(size)
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    np.testing.assert_allclose(mesh.vertex_normals, normals, atol=1e-12)
+
+
 @pytest.mark.parametrize("name", ROBOT_MODELS)
 def test_robot_glb(name):
     model = ROBOT_MODELS[name].build(name)
@@ -40,9 +50,8 @@ def test_robot_glb(name):
         if profile:
             # Fillets inset the extreme corners of a rotated box. Check exact
             # dimensions in the member's axes and containment in the room proxy.
-            size, angles, _ = profile
-            local = mesh.vertices @ rotation(angles)
-            np.testing.assert_allclose(np.ptp(local, axis=0), size, atol=1e-6)
+            local = mesh.vertices @ rotation(profile.angles)
+            np.testing.assert_allclose(np.ptp(local, axis=0), profile.size, atol=1e-6)
             assert (mesh.extents <= np.add(p.size, 1e-6)).all()
         else:
             np.testing.assert_allclose(mesh.extents, p.size, atol=1e-6)

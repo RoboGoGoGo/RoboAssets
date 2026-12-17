@@ -66,10 +66,47 @@ def _barrel(size, axis, edge):
     return np.vstack(points) @ rotation.T, np.vstack(triangles), np.vstack(normals) @ rotation.T
 
 
+@lru_cache(maxsize=32)
+def ellipsoid(size, sides=48):
+    """Latitude rings with shared poles and analytic surface normals."""
+    angle = np.arange(sides) * (2 * np.pi / sides)
+    lat = np.linspace(-np.pi / 2, np.pi / 2, sides // 2 + 1)[1:-1, None]
+    xyz = np.stack(
+        [
+            np.cos(lat) * np.cos(angle),
+            np.cos(lat) * np.sin(angle),
+            np.broadcast_to(np.sin(lat), (len(lat), sides)),
+        ],
+        axis=-1,
+    ).reshape(-1, 3)
+    poles = len(xyz)
+    xyz = np.vstack([xyz, [0, 0, -1], [0, 0, 1]])
+    normals = xyz / size
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    a = np.arange(poles - sides)
+    b = a + 1 - ((a + 1) % sides == 0) * sides
+    first = a[:sides]
+    last = first + poles - sides
+    faces = np.vstack(
+        [
+            np.column_stack([a, b, a + sides]),
+            np.column_stack([a + sides, b, b + sides]),
+            np.column_stack([first, np.full(sides, poles), np.roll(first, -1)]),
+            np.column_stack([last, np.roll(last, -1), np.full(sides, poles + 1)]),
+        ]
+    )
+    return xyz * size / 2, faces, normals
+
+
 def housing(kind, size, axis, edge):
     import trimesh as tm
 
-    points, triangles, normals = _box(size, edge) if kind == "box" else _barrel(size, axis, edge)
+    if kind == "ellipsoid":
+        points, triangles, normals = ellipsoid(size)
+    elif kind == "box":
+        points, triangles, normals = _box(size, edge)
+    else:
+        points, triangles, normals = _barrel(size, axis, edge)
     return tm.Trimesh(
         vertices=points.copy(), faces=triangles.copy(), vertex_normals=normals.copy(), process=False
     )

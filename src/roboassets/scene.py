@@ -180,8 +180,14 @@ def _profile_mesh(profile, sides):
 
 
 @lru_cache(maxsize=512)
-def _geometry(size, bevel, profile=(), coarse=False):
+def _geometry(size, bevel, profile=(), coarse=False, oval=False):
     import robographics as rg
+
+    if oval:
+        from .robots.surfaces import ellipsoid
+
+        low = rg.Mesh(*ellipsoid(size, 12))
+        return low if coarse else rg.Mesh(*ellipsoid(size)).with_lod(low)
 
     if coarse:
         if profile:
@@ -268,14 +274,21 @@ class Visuals:
                 bevel = part.bevel
                 profile = skin(part, panels.get(part.name))
                 if profile:
-                    size, angles, bevel = profile
-                    local[:3, :3] = rotation(angles)
+                    _, size, _ = profile.primitive()
+                    bevel = profile.edge
+                    local[:3, :3] = rotation(profile.angles)
                 elif part.round_axis:
                     i = "xyz".index(part.round_axis)
                     size = (part.size[(i + 1) % 3] / 2, part.size[i])
                     local[:3, :3] = np.roll(np.eye(3), i + 1, axis=0)
                 live = self.scene.add(
-                    _geometry(size, bevel, part.profile, p.name in background),
+                    _geometry(
+                        size,
+                        bevel,
+                        part.profile,
+                        p.name in background,
+                        profile is not None and profile.kind == "ellipsoid",
+                    ),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
                     instance=id,

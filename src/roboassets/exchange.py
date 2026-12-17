@@ -262,10 +262,10 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         if profile:
-            dims, angles, radius = profile
-            mesh = housing("box", dims, axis, radius)
+            _, dims, axis = profile.primitive()
+            mesh = housing(profile.kind, dims, axis, profile.edge)
             orient = np.eye(4)
-            orient[:3, :3] = rotation(angles)
+            orient[:3, :3] = rotation(profile.angles)
             mesh.apply_transform(orient)
         elif design and p.bevel and kind in ("box", "cylinder"):
             mesh = housing(kind, size, axis, p.bevel)
