@@ -146,6 +146,21 @@ class Robot:
         self.transforms(positions)
         return {j.name: j.reference + (positions or {}).get(j.name, 0) for j in self.joints}
 
+    def from_source(self, positions):
+        """Convert named source coordinates into displacements, defaulting to rest."""
+        by_name = {j.name: j for j in self.joints}
+        unknown = positions.keys() - by_name.keys()
+        if unknown:
+            raise ValueError(f"Unknown robot joints {sorted(unknown)}")
+        result = {}
+        for j in self.joints:
+            value = positions.get(j.name, j.reference) - j.reference
+            # Adding then subtracting a reference at a hard stop can lose one ulp.
+            if not j.lower - 1e-14 <= value <= j.upper + 1e-14:
+                raise ValueError(f"Joint {j.name} outside its limits")
+            result[j.name] = min(j.upper, max(j.lower, value))
+        return result
+
     def interaction_points(self, positions=None):
         """Transform the asset's action sites through all upstream joints."""
         poses = self.part_poses(positions)

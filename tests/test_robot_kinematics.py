@@ -242,3 +242,18 @@ def test_survey_hexapod_joint_clearance():
             mj.mj_forward(model, data)
             assert not (data.contact.dist < -1e-6).any(), (joint.name, position)
         data.joint(joint.name).qpos[0] = 0
+
+
+def test_round_trip_source_positions(robot):
+    for stop in ("lower", "upper"):
+        q = {j.name: getattr(j, stop) for j in robot.joints}
+        restored = robot.from_source(robot.source_positions(q))
+        assert restored == pytest.approx(q)
+        robot.transforms(restored)
+    assert not any(robot.from_source({}).values())
+    with pytest.raises(ValueError, match="Unknown"):
+        robot.from_source({"not_a_joint": 0})
+    j = robot.joints[0]
+    for value in (j.reference + j.lower - 0.01, j.reference + j.upper + 0.01, np.nan):
+        with pytest.raises(ValueError, match="limits"):
+            robot.from_source({j.name: value})
