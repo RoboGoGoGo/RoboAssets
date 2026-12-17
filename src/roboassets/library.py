@@ -5,6 +5,7 @@ from functools import lru_cache, partial
 
 from . import appliances, catalog, workspace
 from .furniture import FIXTURES, build_fixture
+from .inventory import DESIGNS
 from .modules import MODULES, build_module
 from .series import OPEN, RECIPES
 
@@ -14,6 +15,25 @@ class Entry:
     name: str
     family: str
     motion: str
+    environment: str | None = None
+    interactions: tuple[str, ...] = ()
+    materials: tuple[str, ...] = ()
+    mechanisms: tuple[str, ...] = ()
+    behavior: str | None = None
+
+
+def _task(name, spec):
+    mechanisms = tuple(sorted({"slide" if j.pivot is None else "hinge" for j in spec.drives}))
+    return Entry(
+        name,
+        spec.family,
+        spec.motion,
+        spec.environment,
+        spec.actions,
+        spec.materials,
+        mechanisms,
+        spec.behavior,
+    )
 
 
 _BASE = {
@@ -39,6 +59,9 @@ _BASE = {
 
 def _entries():
     for name in catalog.ITEM_KINDS:
+        if name in DESIGNS:
+            yield _task(name, DESIGNS[name])
+            continue
         family = RECIPES[name].family if name in RECIPES else "household"
         yield Entry(name, family, "free")
     for name in _BASE:
@@ -49,14 +72,31 @@ def _entries():
     for name, spec in MODULES.items():
         yield Entry(name, spec.family, spec.motion)
 
+    for name, spec in DESIGNS.items():
+        if not spec.grams:
+            yield _task(name, spec)
+
 
 ENTRIES = tuple(_entries())
 _INDEX = {entry.name: entry for entry in ENTRIES}
 if len(ENTRIES) != len(_INDEX):
-    raise ValueError("Duplicate catalog names")
+    raise ValueError(
+        f"Duplicate catalog names {[e.name for e in ENTRIES if _INDEX[e.name] is not e]}"
+    )
 
 
-def search(query="", *, family=None, motion=None, width_mm=None):
+def search(
+    query="",
+    *,
+    family=None,
+    motion=None,
+    width_mm=None,
+    environment=None,
+    interaction=None,
+    material=None,
+    mechanism=None,
+    behavior=None,
+):
     """Return matching entries sorted in catalog order. Filters combine with AND."""
     if motion is not None and motion not in ("free", "fixed", "articulated"):
         raise ValueError("Choose free, fixed or articulated motion")
@@ -69,6 +109,11 @@ def search(query="", *, family=None, motion=None, width_mm=None):
         for e in ENTRIES
         if (family is None or e.family == family)
         and (motion is None or e.motion == motion)
+        and (environment is None or e.environment == environment)
+        and (interaction is None or interaction in e.interactions)
+        and (mechanism is None or mechanism in e.mechanisms)
+        and (material is None or material in e.materials)
+        and (behavior is None or behavior == e.behavior)
         and e.name.endswith(suffix)
         and all(term in e.name or term in e.family for term in terms)
     )
@@ -96,6 +141,10 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
+        if name in DESIGNS:
+            if not DESIGNS[name].behavior:
+                raise ValueError("No functional behavior for this asset")
+            return replace(load(name), behavior=DESIGNS[name].behavior)
         return replace(load(name), behavior=name)
     if fidelity == "L1":
         from .solids import detailed
@@ -105,6 +154,8 @@ def load(name, *, fidelity="L0"):
         raise ValueError("Unknown fidelity")
     if name not in _INDEX:
         raise KeyError(f"Unknown asset {name!r}")
+    if name in DESIGNS:
+        return DESIGNS[name].build(name)
     if name in MODULES:
         return build_module(name)
     if name in FIXTURES:

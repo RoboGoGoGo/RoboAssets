@@ -54,6 +54,11 @@ def assemble(name, components):
                     p,
                     name=f"{prefix}_{p.name}",
                     size=size,
+                    round_axis=(
+                        "xyz"[abs(rotation[:, "xyz".index(p.round_axis)]).argmax()]
+                        if p.round_axis
+                        else None
+                    ),
                     center=rotation @ p.center + component.center,
                     link=links.get(p.link, "fixed"),
                 )

@@ -21,8 +21,10 @@ def detailed(asset):
     if not asset.movable:
         raise ValueError("L1 requires a free body")
     proxy = next(p for p in asset.parts if p.collision)
+    if len(proxy.size) == 3:
+        return replace(asset, compound=True)
     if len(proxy.size) != 2:
-        raise ValueError("L1 requires a cylindrical envelope")
+        raise ValueError("Expected a cylindrical envelope or a box assembly")
     r, h = proxy.size
     spec = _VESSELS.get(asset.name, Radial(r, ((h, r, 0),)))
     if asset.name in RECIPES and RECIPES[asset.name].family in OPEN:
@@ -84,9 +86,66 @@ def body_frame(asset):
     from .model import frame
 
     proxy = next(p for p in asset.parts if p.collision)
-    if asset.radial is None:
+    if asset.compound:
+        solid = _box_union(tuple((p.center, p.size) for p in asset.parts if p.visible))
+    elif asset.radial is not None:
+        solid = _solid(asset.radial, proxy.center, proxy.size[1])
+    else:
         return frame(proxy.center), None
-    solid = _solid(asset.radial, proxy.center, proxy.size[1])
     pose = frame(solid.center)
     pose[:3, :3] = solid.axes
     return pose, solid
+
+
+def _difference(lo, hi, a, b):
+    """Partition one box minus another into at most six disjoint slabs."""
+    left, right = np.maximum(lo, a), np.minimum(hi, b)
+    if np.any(right <= left):
+        yield lo, hi
+        return
+    for i in range(3):
+        if lo[i] < left[i]:
+            end = hi.copy()
+            end[i] = left[i]
+            yield lo, end
+            lo = lo.copy()
+            lo[i] = left[i]
+        if hi[i] > right[i]:
+            start = lo.copy()
+            start[i] = right[i]
+            yield start, hi
+            hi = hi.copy()
+            hi[i] = right[i]
+
+
+@lru_cache(maxsize=128)
+def _box_union(parts):
+    """Integrate only actual material, even where members overlap."""
+    from robophysics.mesh import TriangleMesh
+    from robophysics.solid import Solid
+
+    pieces = []
+    for center, size in sorted(parts, key=lambda p: np.prod(p[1]), reverse=True):
+        half = np.array(size) / 2
+        # Align touching faces before cutting. Tiny roundoff slivers have no volume.
+        todo = [(np.round(center - half, 12), np.round(center + half, 12))]
+        for a, b in pieces:
+            todo = [part for lo, hi in todo for part in _difference(lo, hi, a, b)]
+            if not todo:
+                break
+        pieces.extend(todo)
+    corners = np.array([(x, y, z) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1)) for z in (0, 1)])
+    faces = []
+    for quad in (
+        (0, 2, 4, 6),
+        (1, 3, 5, 7),
+        (0, 1, 3, 2),
+        (2, 3, 5, 4),
+        (4, 5, 7, 6),
+        (6, 7, 1, 0),
+    ):
+        i, j, k, last = quad
+        faces.extend(((i, j, k), (i, k, last)))
+    vertices = np.vstack([lo + corners * (hi - lo) for lo, hi in pieces])
+    indices = np.vstack([np.add(faces, 8 * i) for i in range(len(pieces))])
+    return Solid(TriangleMesh(vertices, indices))

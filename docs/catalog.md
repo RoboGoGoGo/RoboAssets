@@ -1,12 +1,12 @@
 # Asset catalog
 
-2,521 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+2,821 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls)
 
 ## household
 
@@ -2555,6 +2555,395 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `machine_keypad_126mm` | 126 × 198 × 48 | 615 | free | — |
 | `machine_keypad_144mm` | 144 × 212 × 52 | 815 | free | — |
 
+## cutlery
+
+![cutlery](catalog/cutlery.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dinner_fork` | 26 × 205 × 7 | 58 | free | — | kitchen | lift | — |
+| `slotted_spatula` | 82 × 330 × 19 | 124 | free | — | kitchen | turn, lift | — |
+| `pasta_server` | 56 × 307 × 34 | 98 | free | — | kitchen | scoop, drain | — |
+| `toast_tongs` | 55 × 204 × 14 | 67 | free | — | kitchen | grasp | — |
+| `cheese_plane` | 76 × 267 × 23 | 116 | free | — | kitchen | slide | — |
+| `pie_server` | 66 × 268 × 11 | 83 | free | — | kitchen | lift | — |
+| `butter_spreader` | 24 × 202 × 14 | 63 | free | — | kitchen | slide | — |
+| `salad_paddle` | 74 × 282 × 20 | 94 | free | — | kitchen | scoop | — |
+
+## food_prep
+
+![food_prep](catalog/food_prep.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `box_grater` | 112 × 84 × 218 | 302 | free | — | kitchen | grasp | — |
+| `rolling_pin` | 413 × 54 × 54 | 563 | free | — | kitchen | push | — |
+| `kitchen_sieve` | 152 × 280 × 29 | 194 | free | — | kitchen | strain | — |
+| `garlic_masher` | 81 × 70 × 175 | 178 | free | — | kitchen | press | — |
+| `lemon_zester` | 32 × 194 × 16 | 78 | free | — | kitchen | slide | — |
+| `pizza_peel` | 288 × 600 × 25 | 649 | free | — | kitchen | transfer | — |
+| `pastry_blender` | 135 × 51 × 110 | 224 | free | — | kitchen | press | — |
+| `herb_stripper` | 179 × 56 × 10 | 55 | free | — | kitchen | strip | — |
+
+## serving
+
+![serving](catalog/serving.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gravy_boat` | 206 × 81 × 61 | 410 | free | — | kitchen | tilt | — |
+| `tea_strainer` | 163 × 74 × 32 | 61 | free | — | kitchen | carry | — |
+| `saucepan` | 350 × 164 × 94 | 832 | free | — | kitchen | carry, fill | — |
+| `casserole` | 303 × 170 × 77 | 1240 | free | — | kitchen | carry, fill | — |
+| `serving_cloche` | 236 × 180 × 135 | 496 | free | — | kitchen | cover | — |
+| `condiment_caddy` | 190 × 103 × 169 | 342 | free | — | kitchen | carry, sort | — |
+| `toast_rack` | 186 × 92 × 61 | 204 | free | — | kitchen | sort | — |
+| `sushi_mold` | 173 × 66 × 48 | 217 | free | — | kitchen | mold | — |
+| `ice_cube_tray` | 244 × 107 × 37 | 178 | free | — | kitchen | fill, sort | — |
+
+## grooming
+
+![grooming](catalog/grooming.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `toothbrush` | 17 × 180 × 21 | 27 | free | — | bathroom | sweep | — |
+| `wide_tooth_comb` | 148 × 54 × 6 | 32 | free | — | bathroom | sweep | — |
+| `hairbrush` | 72 × 228 × 48 | 114 | free | — | bathroom | sweep | — |
+| `safety_razor` | 49 × 119 × 17 | 63 | free | — | bathroom | slide | — |
+| `nail_file` | 21 × 174 × 8 | 19 | free | — | bathroom | file | — |
+| `hand_mirror` | 101 × 228 × 12 | 231 | free | — | bathroom | grasp | — |
+| `soap_dish` | 111 × 83 × 28 | 172 | free | — | bathroom | carry | — |
+| `toothbrush_holder` | 81 × 69 × 88 | 252 | free | — | bathroom | sort | — |
+
+## garment_care
+
+![garment_care](catalog/garment_care.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `clothes_hanger` | 392 × 18 × 105 | 107 | free | — | laundry | hang | — |
+| `lint_brush` | 74 × 263 × 31 | 108 | free | — | laundry | sweep | — |
+| `clothes_iron` | 118 × 217 × 144 | 1057 | free | — | laundry | press | — |
+| `sweater_folding_board` | 243 × 355 × 7 | 504 | free | — | laundry | align | — |
+| `laundry_scoop` | 101 × 222 × 76 | 139 | free | — | laundry | scoop | — |
+| `shoe_last` | 83 × 241 × 104 | 297 | free | — | laundry | support | — |
+| `clothes_peg` | 30 × 77 × 14 | 14 | free | — | laundry | grasp | — |
+
+## hand_tools
+
+![hand_tools](catalog/hand_tools.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `allen_key` | 48 × 112 × 8 | 38 | free | — | workshop | insert, turn | — |
+| `open_end_wrench` | 47 × 216 × 12 | 162 | free | — | workshop | turn | — |
+| `socket_driver` | 34 × 234 × 30 | 207 | free | — | workshop | turn | — |
+| `cross_driver` | 34 × 228 × 31 | 96 | free | — | workshop | insert, turn | — |
+| `cat_paw_bar` | 36 × 378 × 34 | 410 | free | — | workshop | pry | — |
+| `claw_hammer` | 182 × 324 × 44 | 633 | free | — | workshop | strike, pry | — |
+| `t_bar_handle` | 154 × 174 × 29 | 163 | free | — | workshop | turn | — |
+| `hex_bit_holder` | 141 × 33 × 41 | 116 | free | — | workshop | sort | — |
+| `coping_saw` | 316 × 187 × 23 | 312 | free | — | workshop | grip | — |
+
+## layout_tools
+
+![layout_tools](catalog/layout_tools.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `try_square` | 284 × 216 × 23 | 186 | free | — | workshop | align | — |
+| `carpenter_square` | 310 × 224 × 6 | 243 | free | — | workshop | align | — |
+| `marking_gauge` | 126 × 221 × 64 | 223 | free | — | workshop | align | — |
+| `caliper` | 221 × 97 × 17 | 161 | free | — | workshop | align | — |
+| `depth_gauge` | 114 × 197 × 31 | 127 | free | — | workshop | align | — |
+| `tape_measure` | 77 × 170 × 38 | 212 | free | — | workshop | hook | — |
+| `mitre_box` | 312 × 112 × 93 | 776 | free | — | workshop | guide | — |
+| `spirit_square` | 162 × 172 × 29 | 278 | free | — | workshop | align | — |
+
+## groundskeeping
+
+![groundskeeping](catalog/groundskeeping.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `garden_rake` | 261 × 802 × 73 | 553 | free | — | garden | drag | — |
+| `hand_cultivator` | 98 × 336 × 57 | 224 | free | — | garden | drag | — |
+| `garden_fork` | 194 × 966 × 31 | 1011 | free | — | garden | lift | — |
+| `transplant_spade` | 103 × 381 × 32 | 343 | free | — | garden | scoop | — |
+| `pruning_saw` | 59 × 389 × 26 | 301 | free | — | garden | grip | — |
+| `hoe` | 173 × 857 × 114 | 930 | free | — | garden | drag | — |
+| `seed_dibber` | 122 × 252 × 46 | 227 | free | — | garden | insert | — |
+
+## cleaning
+
+![cleaning](catalog/cleaning.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `hand_broom` | 104 × 362 × 29 | 186 | free | — | janitorial | sweep | — |
+| `dustpan` | 263 × 348 × 57 | 252 | free | — | janitorial | scoop | — |
+| `floor_mop` | 303 × 1205 × 27 | 871 | free | — | janitorial | wipe | — |
+| `scrub_brush` | 134 × 64 × 100 | 148 | free | — | janitorial | sweep | — |
+| `toilet_brush` | 69 × 330 × 54 | 182 | free | — | janitorial | grip | — |
+| `window_washer` | 237 × 252 × 41 | 336 | free | — | janitorial | wipe | — |
+| `carpet_beater` | 156 × 484 × 21 | 341 | free | — | janitorial | strike | — |
+| `dust_mitt` | 172 × 207 × 27 | 96 | free | — | janitorial | wipe | — |
+
+## desk_supplies
+
+![desk_supplies](catalog/desk_supplies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `clipboard` | 230 × 313 × 27 | 273 | free | — | office | carry | — |
+| `binder_clip` | 51 × 111 × 24 | 29 | free | — | office | grip | — |
+| `letter_opener` | 45 × 224 × 13 | 78 | free | — | office | insert | — |
+| `tape_dispenser` | 68 × 145 × 83 | 398 | free | — | office | carry | — |
+| `index_card_box` | 136 × 89 × 100 | 283 | free | — | office | sort | — |
+| `staple_remover` | 33 × 68 × 31 | 41 | free | — | office | pry | — |
+| `pencil_tray` | 273 × 113 × 28 | 159 | free | — | office | sort | — |
+| `pen_stand` | 114 × 89 × 94 | 312 | free | — | office | support | — |
+
+## connections
+
+![connections](catalog/connections.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `two_pin_plug` | 39 × 78 × 23 | 64 | free | — | electronics | insert, remove | — |
+| `grounded_plug` | 50 × 91 × 34 | 93 | free | — | electronics | insert, remove | — |
+| `data_connector` | 21 × 68 × 12 | 23 | free | — | electronics | insert | — |
+| `ribbon_header` | 57 × 18 × 28 | 32 | free | — | electronics | insert | — |
+| `network_plug` | 18 × 50 × 17 | 16 | free | — | electronics | insert | — |
+| `blade_fuse` | 23 × 33 × 11 | 9 | free | — | electronics | insert, remove | — |
+| `memory_module` | 134 × 34 × 6 | 52 | free | — | electronics | insert | — |
+| `power_adapter` | 71 × 103 × 40 | 215 | free | — | electronics | insert | — |
+| `battery_pack` | 78 × 106 × 66 | 311 | free | — | electronics | insert | — |
+
+## components
+
+![components](catalog/components.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `circuit_board` | 117 × 82 × 19 | 114 | free | — | electronics | align | — |
+| `heat_sink` | 91 × 68 × 43 | 217 | free | — | electronics | grasp | — |
+| `transformer_block` | 61 × 57 × 62 | 413 | free | — | electronics | carry | — |
+| `relay_cube` | 36 × 31 × 51 | 46 | free | — | electronics | insert | — |
+| `development_board` | 96 × 61 × 18 | 83 | free | — | electronics | carry | — |
+| `terminal_strip` | 102 × 23 × 29 | 79 | free | — | electronics | insert | — |
+| `server_drive` | 102 × 154 × 32 | 517 | free | — | electronics | insert | — |
+| `power_bank` | 73 × 140 × 21 | 264 | free | — | electronics | carry | — |
+
+## alignment
+
+![alignment](catalog/alignment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `square_dowel` | 24 × 24 × 114 | 65 | free | — | assembly | insert | — |
+| `stepped_punch` | 36 × 36 × 96 | 103 | free | — | assembly | insert | — |
+| `tee_key` | 85 × 25 × 86 | 91 | free | — | assembly | insert, turn | — |
+| `cross_key` | 58 × 58 × 75 | 147 | free | — | assembly | insert | — |
+| `offset_key` | 53 × 53 × 81 | 114 | free | — | assembly | insert | — |
+| `fork_pin` | 61 × 22 × 88 | 89 | free | — | assembly | insert | — |
+| `bridge_key` | 106 × 32 × 60 | 132 | free | — | assembly | insert | — |
+| `guide_bushing` | 62 × 62 × 24 | 151 | free | — | assembly | thread | — |
+| `slotted_shim` | 74 × 70 × 8 | 74 | free | — | assembly | slide | — |
+| `dowel_block` | 104 × 79 × 56 | 207 | free | — | assembly | insert | — |
+
+## mounting
+
+![mounting](catalog/mounting.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `angle_bracket` | 64 × 66 × 81 | 163 | free | — | assembly | mount | — |
+| `channel_section` | 116 × 62 × 44 | 210 | free | — | assembly | slide | — |
+| `tee_rail` | 136 × 58 × 45 | 285 | free | — | assembly | slide | — |
+| `box_section` | 61 × 48 × 124 | 286 | free | — | assembly | thread | — |
+| `corner_gusset` | 89 × 86 × 23 | 97 | free | — | assembly | align | — |
+| `pipe_saddle` | 118 × 49 × 51 | 172 | free | — | assembly | clamp | — |
+| `wall_cleat` | 184 × 39 × 56 | 216 | free | — | assembly | hang | — |
+| `mounting_plate` | 124 × 89 × 20 | 310 | free | — | assembly | align | — |
+| `latch_striker` | 56 × 75 × 17 | 63 | free | — | assembly | insert | — |
+
+## load_handling
+
+![load_handling](catalog/load_handling.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `hand_truck` | 347 × 296 × 801 | 4800 | free | — | warehouse | tilt | — |
+| `wire_tote` | 298 × 206 × 170 | 861 | free | — | warehouse | carry | — |
+| `pallet_fork` | 287 × 376 × 205 | 3700 | free | — | warehouse | lift | — |
+| `corner_guard` | 117 × 116 × 193 | 317 | free | — | warehouse | protect | — |
+| `strap_buckle` | 81 × 49 × 12 | 117 | free | — | warehouse | thread | — |
+| `packing_dispenser` | 57 × 192 × 124 | 461 | free | — | warehouse | grip | — |
+| `slip_sheet_grip` | 214 × 109 × 26 | 638 | free | — | warehouse | grip | — |
+| `stacking_corner` | 106 × 96 × 114 | 310 | free | — | warehouse | stack | — |
+
+## patient_care
+
+![patient_care](catalog/patient_care.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bedpan` | 287 × 265 × 72 | 512 | free | — | healthcare | carry | — |
+| `medicine_organizer` | 183 × 59 × 30 | 108 | free | — | healthcare | sort | — |
+| `tongue_depressor` | 19 × 157 × 3 | 8 | free | — | healthcare | press | — |
+| `instrument_tray` | 236 × 168 × 40 | 397 | free | — | healthcare | carry | — |
+| `walking_frame` | 515 × 368 × 812 | 2280 | free | — | healthcare | support | — |
+| `crutch` | 212 × 54 × 1233 | 621 | free | — | healthcare | support | — |
+| `forearm_splint` | 107 × 286 × 44 | 212 | free | — | healthcare | support | — |
+
+## lab_supplies
+
+![lab_supplies](catalog/lab_supplies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `slide_holder` | 93 × 135 × 42 | 97 | free | — | laboratory | sort | — |
+| `microplate` | 128 × 86 × 13 | 51 | free | — | laboratory | align | — |
+| `lab_tube_rack` | 173 × 83 × 71 | 223 | free | — | laboratory | insert | — |
+| `weigh_boat` | 89 × 75 × 21 | 19 | free | — | laboratory | carry | — |
+| `centrifuge_carrier` | 140 × 73 × 89 | 416 | free | — | laboratory | insert | — |
+| `glass_slide` | 76 × 26 × 3 | 6 | free | — | laboratory | align | — |
+| `sample_cuvette` | 21 × 21 × 52 | 13 | free | — | laboratory | fill | — |
+| `weighing_spatula` | 24 × 199 × 9 | 23 | free | — | laboratory | scoop | — |
+
+## checkout
+
+![checkout](catalog/checkout.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `price_gun` | 62 × 138 × 181 | 272 | free | — | retail | grip | — |
+| `card_reader` | 87 × 167 × 43 | 306 | free | — | retail | insert | — |
+| `label_roll_holder` | 109 × 153 × 109 | 368 | free | — | retail | grasp | — |
+| `cash_tray` | 297 × 228 × 52 | 453 | free | — | retail | sort | — |
+| `receipt_printer` | 131 × 164 × 129 | 1064 | free | — | retail | grasp | — |
+| `shopping_divider` | 334 × 41 × 38 | 139 | free | — | retail | separate | — |
+| `display_hook` | 51 × 198 × 57 | 117 | free | — | retail | hang | — |
+| `locking_till` | 416 × 446 × 138 | — | articulated | release, door | retail | press, release, pull, sort | latched |
+| `checkout_lane` | 832 × 443 × 119 | — | articulated | divider | retail | separate, slide | — |
+| `bagging_station` | 543 × 412 × 476 | — | articulated | left, right | retail | hang, spread | paired |
+
+## instruments
+
+![instruments](catalog/instruments.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `xylophone` | 322 × 161 × 36 | 963 | free | — | music | strike | — |
+| `tuning_fork` | 47 × 202 × 11 | 89 | free | — | music | strike | — |
+| `hand_bell` | 77 × 71 × 137 | 192 | free | — | music | shake | — |
+| `wood_block` | 152 × 63 × 47 | 226 | free | — | music | strike | — |
+| `tambourine` | 180 × 205 × 33 | 243 | free | — | music | shake | — |
+| `harmonica` | 107 × 28 × 22 | 126 | free | — | music | grip | — |
+| `thumb_piano` | 129 × 174 × 49 | 322 | free | — | music | press | — |
+
+## toys
+
+![toys](catalog/toys.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `toy_train` | 155 × 90 × 106 | 349 | free | — | playroom | push | — |
+| `toy_airplane` | 211 × 187 × 81 | 177 | free | — | playroom | carry | — |
+| `toy_robot` | 110 × 52 × 141 | 267 | free | — | playroom | stack | — |
+| `toy_sailboat` | 93 × 194 × 196 | 168 | free | — | playroom | carry | — |
+| `building_arch` | 118 × 51 × 118 | 142 | free | — | playroom | bridge | — |
+| `toy_house` | 137 × 115 × 147 | 357 | free | — | playroom | insert | — |
+| `doll_bed` | 181 × 322 × 166 | 479 | free | — | playroom | support | — |
+| `rocking_horse` | 136 × 224 × 264 | 811 | free | — | playroom | grip | — |
+
+## camping
+
+![camping](catalog/camping.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tent_stake` | 62 × 15 × 244 | 92 | free | — | outdoors | insert | — |
+| `camp_lantern` | 128 × 128 × 240 | 590 | free | — | outdoors | carry | — |
+| `camp_stool` | 296 × 261 × 368 | 1540 | free | — | outdoors | support | — |
+| `fire_grate` | 322 × 208 × 84 | 1620 | free | — | outdoors | support | — |
+| `camp_shovel` | 157 × 521 × 37 | 731 | free | — | outdoors | scoop | — |
+| `folding_map` | 113 × 198 × 13 | 128 | free | — | outdoors | carry | — |
+| `trail_sign` | 327 × 84 × 23 | 711 | free | — | outdoors | align | — |
+
+## automotive
+
+![automotive](catalog/automotive.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `brake_rotor` | 267 × 267 × 57 | 5620 | free | — | garage | lift, align | — |
+| `spark_plug` | 18 × 18 × 75 | 49 | free | — | garage | insert, turn | — |
+| `jumper_clamp` | 53 × 173 × 29 | 170 | free | — | garage | grip | — |
+| `lug_wrench` | 427 × 424 × 33 | 1520 | free | — | garage | turn | — |
+| `tire_gauge` | 62 × 175 × 29 | 141 | free | — | garage | press | — |
+| `ignition_coil` | 57 × 98 × 188 | 263 | free | — | garage | insert | — |
+| `starter_battery` | 245 × 176 × 277 | 13800 | free | — | garage | lift, connect | — |
+| `car_key` | 37 × 130 × 21 | 44 | free | — | garage | insert, turn | — |
+
+## optics
+
+![optics](catalog/optics.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `binoculars` | 124 × 158 × 57 | 614 | free | — | studio | grip, align | — |
+| `spotting_scope` | 72 × 318 × 84 | 812 | free | — | studio | align | — |
+| `flash_unit` | 82 × 90 × 214 | 358 | free | — | studio | mount | — |
+| `camera_cage` | 165 × 119 × 202 | 313 | free | — | studio | mount, grasp | — |
+| `light_meter` | 64 × 123 × 56 | 123 | free | — | studio | align | — |
+| `film_cartridge` | 36 × 29 × 57 | 32 | free | — | studio | insert | — |
+| `tripod_plate` | 82 × 53 × 29 | 97 | free | — | studio | mount, slide | — |
+
+## audio
+
+![audio](catalog/audio.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `vocal_microphone` | 53 × 203 × 53 | 297 | free | — | studio | grip | — |
+| `studio_monitor` | 221 × 289 × 338 | 4900 | free | — | studio | support | — |
+| `mixing_console` | 311 × 247 × 61 | 1420 | free | — | studio | press, slide | — |
+| `cassette_tape` | 101 × 64 × 18 | 59 | free | — | studio | insert | — |
+| `headphones` | 168 × 214 × 81 | 317 | free | — | studio | hang, grip | — |
+| `audio_jack` | 13 × 85 × 13 | 32 | free | — | studio | insert | — |
+| `drum_pedal_beater` | 36 × 198 × 39 | 87 | free | — | studio | strike | — |
+
+## equipment
+
+![equipment](catalog/equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dumbbell` | 276 × 127 × 127 | 4500 | free | — | gym | lift | — |
+| `kettlebell` | 176 × 177 × 254 | 8000 | free | — | gym | lift, carry | — |
+| `push_up_bar` | 199 × 161 × 128 | 714 | free | — | gym | support, grip | — |
+| `foam_roller` | 344 × 147 × 147 | 531 | free | — | gym | push | — |
+| `ab_wheel` | 298 × 176 × 176 | 590 | free | — | gym | push | — |
+| `yoga_block` | 231 × 155 × 95 | 251 | free | — | gym | support | — |
+| `balance_board` | 453 × 271 × 128 | 1491 | free | — | gym | tilt | — |
+
+## table_games
+
+![table_games](catalog/table_games.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `chess_rook` | 42 × 42 × 71 | 52 | free | — | playroom | stack | — |
+| `chess_king` | 49 × 49 × 114 | 83 | free | — | playroom | stack | — |
+| `domino_tile` | 26 × 51 × 9 | 19 | free | — | playroom | stack, align | — |
+| `air_hockey_striker` | 94 × 94 × 74 | 178 | free | — | playroom | push | — |
+| `table_tennis_paddle` | 151 × 252 × 18 | 172 | free | — | playroom | strike | — |
+| `dice_cup` | 81 × 81 × 103 | 201 | free | — | playroom | cover, shake | — |
+| `cribbage_board` | 306 × 91 × 23 | 302 | free | — | playroom | align | — |
+
 ## fixtures
 
 ![fixtures](catalog/fixtures.jpg)
@@ -3004,3 +3393,229 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `pantry_slide_520mm` | 520 × 499 × 226 | — | articulated | pull |
 | `pantry_slide_600mm` | 600 × 499 × 226 | — | articulated | pull |
 | `pantry_slide_680mm` | 680 × 499 × 226 | — | articulated | pull |
+
+## lounge
+
+![lounge](catalog/lounge.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sectional_sofa` | 2020 × 1449 × 818 | — | fixed | — | living_room | support | — |
+| `reading_armchair` | 804 × 752 × 993 | — | fixed | — | living_room | support | — |
+| `ottoman` | 552 × 528 × 454 | — | fixed | — | living_room | support | — |
+| `daybed` | 1921 × 776 × 776 | — | fixed | — | living_room | support | — |
+| `tv_stand` | 1340 × 448 × 1130 | — | fixed | — | living_room | support | — |
+| `reading_nook` | 1280 × 635 × 1754 | — | fixed | — | living_room | support | — |
+
+## sleeping
+
+![sleeping](catalog/sleeping.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `double_bed` | 1580 × 2109 × 1010 | — | fixed | — | bedroom | support | — |
+| `bunk_bed` | 1030 × 2077 × 1730 | — | fixed | — | bedroom | support | — |
+| `crib` | 747 × 1296 × 1052 | — | fixed | — | bedroom | support | — |
+| `vanity_table` | 1110 × 487 × 1598 | — | fixed | — | bedroom | support | — |
+| `wardrobe_rail` | 1084 × 522 × 1633 | — | fixed | — | bedroom | hang | — |
+| `valet_stand` | 452 × 331 × 1230 | — | fixed | — | bedroom | hang | — |
+
+## sanitary
+
+![sanitary](catalog/sanitary.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `wash_basin` | 631 × 492 × 988 | — | fixed | — | bathroom | contain | — |
+| `shower_pan` | 896 × 915 × 125 | — | fixed | — | bathroom | contain | — |
+| `bath_tub` | 1640 × 763 × 598 | — | fixed | — | bathroom | contain | — |
+| `toilet` | 411 × 620 × 886 | — | fixed | — | bathroom | support | — |
+| `towel_tree` | 543 × 335 × 1191 | — | fixed | — | bathroom | hang | — |
+| `shower_bench` | 551 × 366 × 457 | — | fixed | — | bathroom | support | — |
+
+## workplace
+
+![workplace](catalog/workplace.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `printer_station` | 761 × 619 × 1045 | — | fixed | — | office | support | — |
+| `mail_sorter` | 795 × 364 × 765 | — | fixed | — | office | sort | — |
+| `standing_lectern` | 632 × 477 × 1159 | — | fixed | — | office | support | — |
+| `filing_trolley` | 644 × 476 × 869 | — | fixed | — | office | sort | — |
+| `conference_table` | 2251 × 987 × 774 | — | fixed | — | office | support | — |
+| `whiteboard_stand` | 1224 × 546 × 1840 | — | fixed | — | office | support | — |
+
+## streetscape
+
+![streetscape](catalog/streetscape.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bus_shelter` | 2670 × 1522 × 2372 | — | fixed | — | street | shelter | — |
+| `bollard` | 217 × 217 × 950 | — | fixed | — | street | block | — |
+| `parcel_drop` | 509 × 460 × 1181 | — | fixed | — | street | insert | — |
+| `bike_stand` | 700 × 491 × 873 | — | fixed | — | street | insert | — |
+| `street_kiosk` | 604 × 589 × 1824 | — | fixed | — | street | support | — |
+| `traffic_barrier` | 1653 × 489 × 991 | — | fixed | — | street | block | — |
+| `park_bench` | 1570 × 493 × 902 | — | fixed | — | street | support | — |
+
+## insertion
+
+![insertion](catalog/insertion.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `mortise_block` | 228 × 130 × 79 | — | fixed | — | assembly | align, insert, remove | — |
+| `punch_die` | 228 × 130 × 47 | — | fixed | — | assembly | align, insert, remove | — |
+| `tee_socket` | 228 × 130 × 68 | — | fixed | — | assembly | align, insert, remove | — |
+| `cruciform_die` | 228 × 130 × 52 | — | fixed | — | assembly | align, insert, remove | — |
+| `offset_socket` | 228 × 130 × 63 | — | fixed | — | assembly | align, insert, remove | — |
+| `fork_receiver` | 228 × 130 × 64 | — | fixed | — | assembly | align, insert, remove | — |
+| `bridge_jig` | 228 × 130 × 42 | — | fixed | — | assembly | align, insert, remove | — |
+| `cuvette_stand` | 228 × 130 × 37 | — | fixed | — | assembly | align, insert, remove | — |
+
+## workholding
+
+![workholding](catalog/workholding.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `parallel_gripper` | 163 × 66 × 112 | — | articulated | left, right | assembly | grip, release | paired |
+| `pcb_holder` | 232 × 147 × 65 | — | articulated | left, right | assembly | align, clamp | paired |
+| `centering_jig` | 184 × 232 × 52 | — | articulated | front, back | assembly | center, clamp | paired |
+| `expanding_mandrel` | 118 × 111 × 94 | — | articulated | left, right | assembly | expand, grip | paired |
+
+## presses
+
+![presses](catalog/presses.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bench_vise` | 292 × 160 × 154 | — | articulated | jaw | workshop | clamp, release | — |
+| `arbor_press` | 167 × 243 × 463 | — | articulated | ram | workshop | press, release | — |
+| `book_press` | 462 × 352 × 584 | — | articulated | platen | workshop | press, flatten | — |
+| `edge_clamp` | 234 × 162 × 108 | — | articulated | shoe | workshop | clamp, release | — |
+| `corner_clamp` | 185 × 182 × 65 | — | articulated | shoe | workshop | align, clamp | — |
+| `hold_down` | 155 × 221 × 183 | — | articulated | arm | workshop | clamp, release | — |
+
+## switches
+
+![switches](catalog/switches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `doorbell_button` | 82 × 58 × 125 | — | articulated | control | electronics | press, signal | signal |
+| `emergency_stop` | 131 × 124 × 117 | — | articulated | control | electronics | press, signal | signal |
+| `footswitch` | 123 × 219 × 84 | — | articulated | control | electronics | press, signal | signal |
+| `limit_switch` | 54 × 94 × 63 | — | articulated | control | electronics | press, signal | signal |
+| `paddle_switch` | 88 × 52 × 133 | — | articulated | control | electronics | tilt, signal | signal |
+| `toggle_lever` | 82 × 73 × 129 | — | articulated | control | electronics | tilt, signal | signal |
+| `pressure_mat` | 411 × 318 × 33 | — | articulated | control | electronics | press, signal | signal |
+| `pull_station` | 134 × 102 × 166 | — | articulated | control | electronics | pull, signal | signal |
+
+## accessibility
+
+![accessibility](catalog/accessibility.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `nurse_call` | 131 × 175 × 52 | — | articulated | control | healthcare | press, signal | signal |
+| `elbow_pad` | 122 × 66 × 261 | — | articulated | control | healthcare | press, signal | signal |
+
+## flow_controls
+
+![flow_controls](catalog/flow_controls.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lever_faucet` | 94 × 241 × 301 | — | articulated | valve | plumbing | turn, meter | water |
+| `garden_spigot` | 125 × 148 × 232 | — | articulated | valve | plumbing | turn, meter | water |
+| `ball_valve` | 282 × 89 × 176 | — | articulated | valve | plumbing | turn, meter | water |
+| `gate_valve` | 258 × 114 × 247 | — | articulated | valve | plumbing | lift, meter | water |
+| `drinking_fountain` | 512 × 478 × 918 | — | articulated | valve | plumbing | press, meter | spring_water |
+| `soap_pump` | 111 × 153 × 236 | — | articulated | valve | plumbing | press, meter | spring_water |
+
+## access
+
+![access](catalog/access.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `safety_gate` | 904 × 111 × 868 | — | articulated | release, door | entryway | release, swing | latched |
+| `pet_flap` | 364 × 81 × 489 | — | articulated | flap | entryway | swing | — |
+| `swing_barrier` | 1424 × 532 × 894 | — | articulated | boom | entryway | lift | — |
+| `pocket_door` | 1208 × 227 × 2003 | — | articulated | panel | entryway | slide | — |
+| `saloon_doors` | 1030 × 119 × 1476 | — | articulated | left, right | entryway | swing | — |
+
+## windows
+
+![windows](catalog/windows.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sash_window` | 871 × 178 × 1287 | — | articulated | sash | building | lift | — |
+| `awning_window` | 987 × 165 × 726 | — | articulated | sash | building | tilt | — |
+| `casement_window` | 730 × 140 × 912 | — | articulated | sash | building | swing | — |
+| `sliding_screen` | 1232 × 138 × 982 | — | articulated | screen | building | slide | — |
+
+## lifting
+
+![lifting](catalog/lifting.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `forklift_mast` | 812 × 926 × 1605 | — | articulated | carriage | warehouse | lift, support | — |
+| `lift_table` | 595 × 439 × 324 | — | articulated | deck | warehouse | lift, support | — |
+| `loading_ramp` | 784 × 1078 × 226 | — | articulated | deck | warehouse | tilt, support | — |
+| `sorting_pusher` | 674 × 379 × 217 | — | articulated | pusher | warehouse | push, sort | — |
+| `pallet_stop` | 324 × 146 × 217 | — | articulated | stop | warehouse | lift, block | — |
+
+## latching
+
+![latching](catalog/latching.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `key_safe` | 319 × 242 × 378 | — | articulated | release, door | storage | press, release, swing, store | latched |
+| `medicine_lockbox` | 454 × 310 × 552 | — | articulated | release, door | storage | press, release, swing, store | latched |
+| `parcel_safe` | 563 × 574 × 719 | — | articulated | release, door | storage | press, release, swing, store | latched |
+| `network_cabinet` | 572 × 508 × 642 | — | articulated | release, door | storage | press, release, swing, store | latched |
+| `tool_locker` | 661 × 542 × 1239 | — | articulated | release, door | storage | press, release, swing, store | latched |
+
+## rotary_stages
+
+![rotary_stages](catalog/rotary_stages.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `indexing_table` | 318 × 287 × 128 | — | articulated | stage | workshop | turn, support | — |
+| `pottery_wheel` | 432 × 381 × 224 | — | articulated | wheel | workshop | turn, support | — |
+
+## routing
+
+![routing](catalog/routing.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `diverter_gate` | 682 × 572 × 180 | — | articulated | guide | warehouse | swing, sort | — |
+| `carousel_shelf` | 461 × 497 × 380 | — | articulated | rack | warehouse | turn, sort | — |
+
+## locks
+
+![locks](catalog/locks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `slide_bolt` | 230 × 146 × 86 | — | articulated | bolt | entryway | slide, lock | — |
+| `turn_latch` | 229 × 116 × 181 | — | articulated | catch | entryway | turn, lock | — |
+| `door_knocker` | 201 × 102 × 341 | — | articulated | knocker | entryway | lift, strike | — |
+
+## controls
+
+![controls](catalog/controls.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `talkback_key` | 128 × 113 × 56 | — | articulated | control | studio | press, signal | signal |
+| `shutter_release` | 64 × 104 × 63 | — | articulated | control | studio | press, signal | signal |

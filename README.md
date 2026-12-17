@@ -2,11 +2,33 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**2,521 named models in 68 families** · 2,204 movable objects · 154 fixed fixtures · 163 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**2,821 named models in 113 families** · 2,408 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+
+![A fork pin seats when aligned and stops when rotated. A pair of jaws closes on a dowel.](docs/contact.webp)
+
+The same fork pin drops **52 mm** into its receiver when aligned and stops at the rim when turned 45°. The gripper closes around a **24 mm** dowel under force applied to one jaw. [Render these three simulations](examples/contact_video.py) or [run their contact tests](tests/test_interactions.py).
+
+### Explore 300 new task objects
+
+[![A selection of tools, mechanisms, furniture, vehicles and equipment](docs/interactions.jpg)](docs/catalog.md#alignment)
+
+The task collection adds **204 portable objects, 39 fixed fixtures and 57 articulated models** across 26 settings. Each has its own assembly. The collection includes 30 models with optional functional behavior. Browse [workholding](docs/catalog.md#workholding), [access controls](docs/catalog.md#access), [flow controls](docs/catalog.md#flow_controls), [switches](docs/catalog.md#switches), [optics](docs/catalog.md#optics), [laboratory supplies](docs/catalog.md#lab_supplies), [mobility aids](docs/catalog.md#patient_care) and [street furniture](docs/catalog.md#streetscape).
+
+```python
+import roboassets as ra
+
+print(ra.search(environment="assembly", interaction="grip", mechanism="slide"))
+print(ra.search(behavior="latched"))
+print(ra.search(material="brass", interaction="insert"))
+```
+
+These filters cover the task collection. Its 54 interaction tags describe intended tasks. For example, `strike` identifies a striking tool. Sound, material damage and cutting require separate simulation. `mechanism` filters for slides and hinges. `behavior` selects an optional L2 system. The [catalog](docs/catalog.md) lists these tags alongside each new model.
+
+### Choose the right size
 
 [![Fifteen dimensioned products including tools, cameras, kitchenware and mechanisms](docs/collection.jpg)](docs/catalog.md)
 
-The catalog includes 321 original entries and 440 additional product designs in five sizes each. Each of the 2,200 size variants has a separate ID and distinct geometry. Models in a family share a construction method. Finishes alone never count as new entries. [Preview all 68 families](docs/catalog.jpg) or [see every model with dimensions, mass and joint names](docs/catalog.md).
+Alongside the 300 task objects, the catalog has 321 earlier entries and 440 product designs in five sizes each. Each of the 2,200 size variants has a separate ID and distinct geometry. Models in a family share a construction method. Finishes alone never count as new entries. [Preview all 113 families](docs/catalog.jpg) or [see every model with dimensions, mass and joint names](docs/catalog.md).
 
 | Task | Example IDs | Browse related families |
 | --- | --- | --- |
@@ -50,6 +72,7 @@ print(oil.bounds)
 
 ```sh
 python -m roboassets list --family mixing_bowls --width-mm 220
+python -m roboassets list --interaction release --mechanism hinge --behavior latched
 python -m roboassets show salad_bowl_220mm --fidelity L1 > bowl.json
 python -m roboassets list --motion articulated
 python -m roboassets show olive_oil > olive_oil.json
@@ -183,13 +206,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [2,204 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [2,408 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 2,204 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 2,408 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
@@ -310,7 +333,7 @@ A placement name prefixes joint and body aliases. Controls persist until changed
 
 ### Functional appliances
 
-Use `L2` to attach simulation components to a placement. The preset name is serialized in `roboassets/3`. Each placement owns independent state. Use RoboPhysics commit `c10d4e3` or later.
+Use `L2` to attach simulation components to a placement. The behavior travels with the JSON model. Each placement owns independent state. Use RoboPhysics commit `c10d4e3` or later.
 
 ```python
 import roboassets as ra
@@ -330,6 +353,22 @@ print(state[temperature], state[world.key("cold.cooler", "watts")])
 | `microwave` | `switch.closed`, `door.effort`, `load.current` | Series interlock cuts heating when the door opens |
 | `lamp` | `switch.closed`, `load.current` | Switched resistive load, without automatic scene illumination |
 | `sink` | `tap.opening`, `drain.opening`, `basin.volume`, `basin.spilled` | Finite supply and drain, valve openings from 0 to 1, volumes in m³ |
+| `parallel_gripper`, `pcb_holder` and three other paired fixtures | Drive either joint with `effort` | An ideal transmission matches the fraction of travel on both joints |
+| `key_safe`, `safety_gate` and five other latched fixtures | `release.effort`, `door.effort`, `latch.engaged` | Press the spring-loaded release to unlock the closed joint. It catches again on closing after release. |
+| `footswitch`, `nurse_call` and ten other signal controls | `control.effort`, `sensor.active`, `load.current` | Spring return and a 12 V test circuit. The trigger switches on at 65% of travel and off at 25%. |
+| `lever_faucet`, `soap_pump` and four more flow controls | `valve.effort`, `flow.flow`, `basin.volume` | Joint travel sets the valve opening. Pump and fountain controls have return springs. All six use the same water model. |
+
+```python
+import roboassets as ra
+
+gate = ra.Place("gate", ra.load("safety_gate", fidelity="L2"))
+world = ra.make_world([gate], dt=0.002)
+push = world.key("gate.door", "effort")
+release = world.key("gate.release", "effort")
+angle = world.key("gate.door", "q")
+assert world.step({push: 4}, steps=160)[angle] == 0
+assert world.step({push: 4, release: 20}, steps=160)[angle] > 0.05
+```
 
 Use `world.key("cold.door", "effort")` to get an action key. The three appliance doors include a spring and damper. These are lumped models with an equivalent finite DC supply, one temperature per compartment and fixed coefficients. They do not resolve airflow or spatial heating. Keep functional placements separate from flattened assemblies.
 
@@ -339,7 +378,29 @@ Run `python examples/benchmark_fidelity.py` to compare a resting ball on a proxy
 
 ### Choose collision detail per object
 
-`L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl, tumbler and all 200 sizes in `mixing_bowls`, `ramekins`, `beakers` and `planters` have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. Boxes and spheres already have analytic geometry and reject `L1`. Only upgrade objects whose curved surfaces or openings affect the task.
+`L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl, tumbler and all 200 sizes in `mixing_bowls`, `ramekins`, `beakers` and `planters` have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. For **1,282 box assemblies**, including all 204 new portable models, `L1` builds a solid from the union of visible part envelopes. The solver integrates each occupied region once, preserving slots and cavities between parts. Cylindrical details such as wheels and handles use conservative boxes in these assemblies. Bevels remain visual. Check `model.supports_detail` before requesting L1. Build detailed solids selectively because each additional contact shape adds work.
+
+**Try an insertion task.** Load the portable part at L1 and the fixed receiver at L0. Center both at the same X and Y. In the example below, only the pin is free. Change its yaw to `0.785398` to see the blocked orientation.
+
+```python
+import roboassets as ra
+
+plate = ra.Place("plate", ra.load("fork_receiver"))
+pin = ra.Place("pin", ra.load("fork_pin", fidelity="L1"), (0, 0, 0.103), yaw=0)
+world = ra.make_world([plate, pin], dt=0.002)
+print(world.step(steps=150)[world.key("pin.body", "position")])
+```
+
+| Part | Receiver | Insertion depth |
+| --- | --- | --- |
+| `square_dowel` | `mortise_block` | 67 mm |
+| `stepped_punch` | `punch_die` | 35 mm |
+| `tee_key` | `tee_socket` | 56 mm |
+| `cross_key` | `cruciform_die` | 40 mm |
+| `offset_key` | `offset_socket` | 51 mm |
+| `fork_pin` | `fork_receiver` | 52 mm |
+| `bridge_key` | `bridge_jig` | 30 mm |
+| `sample_cuvette` | `cuvette_stand` | 25 mm |
 
 ```python
 import roboassets as ra
@@ -406,7 +467,7 @@ python examples/calibrate.py cup trials.csv fitted.json --fidelity L1 --support-
 
 The [calibration script](examples/calibrate.py) writes a new asset and prints held-out root mean square errors in kg and degrees. The slip check evaluates the geometric-mean friction equation. It does not validate full trajectories or fit dynamic friction. Keep the raw data, support coefficient and report alongside the JSON. Reject fits with errors too large for the intended task.
 
-Radial shapes and physical records use `roboassets/3`. Assets without these fields keep the previous formats.
+Radial shapes, functional behaviors and physical records start at `roboassets/3`. Compound contact and rounded box visuals use `roboassets/4`. The writer preserves earlier versions for models that use only earlier features.
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
 

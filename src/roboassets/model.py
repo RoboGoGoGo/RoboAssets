@@ -65,6 +65,7 @@ class Part:
     profile: tuple = ()
     material: Material | None = None
     mass_source: Reading | None = None
+    round_axis: str | None = None  # Draw a cylinder inside this box envelope.
 
     @classmethod
     def revolved(cls, name, profile, finish, link="fixed", *, xy=(0, 0)):
@@ -133,6 +134,12 @@ class Part:
                 or any(a == b for a, b in pairs)
             ):
                 raise ValueError("Invalid revolved profile or envelope")
+        if self.round_axis is not None:
+            if n != 3 or self.round_axis not in ("x", "y", "z") or not self.visible:
+                raise ValueError("Expected a visible box with a cylinder axis")
+            i = "xyz".index(self.round_axis)
+            if self.size[(i + 1) % 3] != self.size[(i + 2) % 3]:
+                raise ValueError("Cylinder envelope requires equal cross dimensions")
         if (self.mass > 0) != (self.link != "fixed" and self.collision):
             raise ValueError("Only moving collision parts require positive mass")
 
@@ -166,7 +173,9 @@ class Joint:
         length = np.linalg.norm(axis)
         if not 0 < length < math.inf:
             raise ValueError("Invalid axis")
-        object.__setattr__(self, "axis", tuple((axis / length).tolist()))
+        if abs(length - 1) > 1e-15:
+            axis /= length
+        object.__setattr__(self, "axis", tuple(axis.tolist()))
         object.__setattr__(self, "handle", _vec(self.handle))
         if self.pivot is not None:
             object.__setattr__(self, "pivot", _vec(self.pivot))
@@ -226,6 +235,7 @@ class Asset:
     joints: tuple = ()
     radial: Radial | None = None
     behavior: str | None = None
+    compound: bool = False
 
     def __post_init__(self):
         _name(self.name)
@@ -257,6 +267,12 @@ class Asset:
                     raise ValueError("Expected an open vessel based at the origin")
             elif len(proxy.size) != 3:
                 raise ValueError("Expected a box for deformable geometry")
+        elif self.behavior == "paired":
+            if len(self.joints) != 2:
+                raise ValueError("Paired motion requires exactly two joints")
+        elif self.behavior == "latched":
+            if not {"door", "release"} <= links:
+                raise ValueError("Latch requires a release and door")
         elif self.behavior is not None:
             required = {
                 "refrigerator": "door",
@@ -264,9 +280,21 @@ class Asset:
                 "oven": "door",
                 "lamp": "arm",
                 "sink": "spout",
+                "signal": "control",
+                "water": "valve",
+                "spring_water": "valve",
             }
             if self.behavior not in required or required[self.behavior] not in links:
                 raise ValueError("Unknown behavior or missing joint")
+        if type(self.compound) is not bool:
+            raise ValueError("Expected a boolean compound flag")
+        if self.compound:
+            if (
+                not self.supports_detail
+                or self.radial is not None
+                or any(len(p.size) != 3 for p in self.parts if p.collision)
+            ):
+                raise ValueError("Compound collision requires a free assembly of boxes")
         if self.radial is not None:
             proxy = next((p for p in self.parts if p.collision), None)
             if not (
@@ -303,7 +331,18 @@ class Asset:
             return "L3"
         if self.behavior is not None:
             return "L2"
-        return "L1" if self.radial is not None else "L0"
+        return "L1" if self.radial is not None or self.compound else "L0"
+
+    @property
+    def supports_detail(self):
+        """Whether the default proxy can be upgraded to detailed L1 contact."""
+        if not self.movable or self.behavior:
+            return False
+        proxy = next(p for p in self.parts if p.collision)
+        if len(proxy.size) == 2:
+            return True
+        visible = [p for p in self.parts if p.visible]
+        return len(proxy.size) == 3 and len(visible) >= 2 and all(len(p.size) == 3 for p in visible)
 
     @property
     def movable(self):
@@ -327,15 +366,33 @@ class Asset:
                 del spec[field]
             else:
                 version = "roboassets/3"
+        for row in spec["parts"]:
+            if row["round_axis"] is None:
+                del row["round_axis"]
+            else:
+                version = "roboassets/4"
+        if self.compound:
+            version = "roboassets/4"
+        else:
+            del spec["compound"]
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
     def loads(cls, text):
         doc = json.loads(text)
-        if doc.get("schema") not in ("roboassets/1", "roboassets/2", "roboassets/3"):
+        if doc.get("schema") not in (
+            "roboassets/1",
+            "roboassets/2",
+            "roboassets/3",
+            "roboassets/4",
+        ):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
-        if "behavior" in spec and doc["schema"] != "roboassets/3":
+        if ("compound" in spec or any("round_axis" in row for row in spec["parts"])) != (
+            doc["schema"] == "roboassets/4"
+        ) or spec.get("compound", True) is not True:
+            raise ValueError("Compound or rounded geometry requires roboassets/4")
+        if "behavior" in spec and doc["schema"] not in ("roboassets/3", "roboassets/4"):
             raise ValueError("Behavior requires roboassets/3")
         if "radial" in spec:
             if doc["schema"] != "roboassets/3":
@@ -346,7 +403,7 @@ class Asset:
             if "profile" in row and doc["schema"] == "roboassets/1":
                 raise ValueError("Profiles require roboassets/2")
             if "material" in row or "mass_source" in row:
-                if doc["schema"] != "roboassets/3":
+                if doc["schema"] not in ("roboassets/3", "roboassets/4"):
                     raise ValueError("Physical records require roboassets/3")
                 if "mass_source" in row:
                     row["mass_source"] = Reading(**row["mass_source"])

@@ -4,6 +4,7 @@ from . import elements
 from .assembly import assemble
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
+from .inventory import DESIGNS
 from .model import Asset, Finish, Part
 from .objects import build_item
 from .scene import Place
@@ -30,7 +31,18 @@ __all__ = [
     "ITEM_KINDS",
 ]
 
-ITEM_KINDS = ("can", "carton", "bottle", "cup", "fruit", "jar", "plate", *GOODS, *RECIPES)
+ITEM_KINDS = (
+    "can",
+    "carton",
+    "bottle",
+    "cup",
+    "fruit",
+    "jar",
+    "plate",
+    *GOODS,
+    *RECIPES,
+    *(k for k, d in DESIGNS.items() if d.grams),
+)
 
 
 def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appliance=False):
@@ -106,6 +118,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in DESIGNS and DESIGNS[kind].grams:
+        return DESIGNS[kind].build(kind, finish)
     if kind in RECIPES:
         return build_item(kind, finish)
     if finish is None:

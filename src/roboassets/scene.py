@@ -186,8 +186,13 @@ class Visuals:
                 id = self.labels.setdefault(key, len(self.labels) + 1)
                 f = part.finish
                 local = frame(part.center)
+                size = part.size
+                if part.round_axis:
+                    i = "xyz".index(part.round_axis)
+                    size = (part.size[(i + 1) % 3] / 2, part.size[i])
+                    local[:3, :3] = np.roll(np.eye(3), i + 1, axis=0)
                 live = self.scene.add(
-                    _geometry(part.size, part.bevel, part.profile),
+                    _geometry(size, part.bevel, part.profile),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
                     instance=id,
@@ -223,6 +228,7 @@ def make_world(places, *, dt=0.005, **options):
 
     fixed, fixtures, bodies, aliases = [], [], [], {}
     systems = []
+    gears = []
     for p in _unique(places):
         if p.asset.fidelity == "L3":
             raise ValueError("Use LiquidScene or deformable for L3")
@@ -272,7 +278,12 @@ def make_world(places, *, dt=0.005, **options):
             )
             fixtures.append(joint)
             aliases[key] = joint
-        if p.asset.behavior is not None:
+        if p.asset.behavior == "paired":
+            from robophysics.fixture import Gear
+
+            a, b = p.asset.joints
+            gears.append(Gear(len(fixtures) - 2, len(fixtures) - 1, b.travel / a.travel))
+        elif p.asset.behavior is not None:
             from .systems import components
 
             systems.extend(components(p, aliases))
@@ -282,5 +293,9 @@ def make_world(places, *, dt=0.005, **options):
         options["scene"] = StaticScene(fixed)
     options.setdefault("floor", 0.0)
     return World(
-        Machine(*systems, fixtures=fixtures), dt=dt, bodies=bodies, aliases=aliases, **options
+        Machine(*systems, fixtures=fixtures, gears=gears),
+        dt=dt,
+        bodies=bodies,
+        aliases=aliases,
+        **options,
     )

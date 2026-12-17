@@ -63,6 +63,34 @@ def main():
         "",
         " · ".join(f"[{f}](#{f})" for f in families),
     ]
+    highlights = (
+        "claw_hammer",
+        "lab_tube_rack",
+        "parallel_gripper",
+        "toy_train",
+        "bridge_jig",
+        "sectional_sofa",
+        "bus_shelter",
+        "bunk_bed",
+        "reading_armchair",
+        "wash_basin",
+        "arbor_press",
+        "ball_valve",
+        "forklift_mast",
+        "safety_gate",
+        "footswitch",
+        "xylophone",
+        "walking_frame",
+        "wire_tote",
+        "hand_truck",
+        "garden_rake",
+        "studio_monitor",
+        "binoculars",
+        "chess_king",
+        "spark_plug",
+        "ab_wheel",
+    )
+    tasks = {}
     selected = []
     for family in families:
         rows = []
@@ -70,12 +98,22 @@ def main():
         for e in ra.search(family=family):
             model = ra.load(e.name)
             tiles.append((e.name, render(renderer, floor, model)))
+            if e.name in highlights:
+                tasks[e.name] = tiles[-1]
             size = " × ".join(f"{x:.0f}" for x in np.ptp(model.bounds, axis=0) * 1000)
             mass = str(round(sum(p.mass for p in model.parts) * 1000)) if model.movable else "—"
             joints = ", ".join(j.name for j in model.joints) or "—"
-            rows.append(f"| `{e.name}` | {size} | {mass} | {e.motion} | {joints} |")
+            row = f"| `{e.name}` | {size} | {mass} | {e.motion} | {joints} |"
+            if e.environment:
+                row += f" {e.environment} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
+            rows.append(row)
         sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
-        selected.append(tiles[2] if len(tiles) == 50 else tiles[1])
+        selected.append(tiles[2] if len(tiles) == 50 else tiles[min(1, len(tiles) - 1)])
+        header = "| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |"
+        rule = "| --- | --- | --- | --- | --- |"
+        if ra.search(family=family)[0].environment:
+            header += " Environment | Task tags | L2 behavior |"
+            rule += " --- | --- | --- |"
         lines.extend(
             [
                 "",
@@ -83,12 +121,13 @@ def main():
                 "",
                 f"![{family}](catalog/{family}.jpg)",
                 "",
-                "| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |",
-                "| --- | --- | --- | --- | --- |",
+                header,
+                rule,
                 *rows,
             ]
         )
         print(family, len(tiles), flush=True)
+    sheet([tasks[name] for name in highlights]).save(DOCS / "interactions.jpg", quality=94)
     sheet(selected).save(DOCS / "catalog.jpg", quality=94)
     preview = dict(zip(families, selected, strict=True))
     featured = (
