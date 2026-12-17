@@ -3,6 +3,7 @@
 import argparse
 
 from .library import search
+from .reference import REFERENCES, reference
 from .variants import create, designs
 
 
@@ -19,6 +20,8 @@ def main():
     browse = commands.add_parser("designs", help="List designs and supported width ranges")
     browse.add_argument("query", nargs="?", default="")
     browse.add_argument("--family")
+    ref = commands.add_parser("reference", help="Show an annotated reference model")
+    ref.add_argument("name", choices=REFERENCES)
     show = commands.add_parser("show", help="Print the asset as JSON")
     show.add_argument("name")
     show.add_argument("--width-mm", type=int)
@@ -28,7 +31,9 @@ def main():
     show.add_argument("--part")
     show.add_argument("--fidelity", choices=("L0", "L1", "L2", "L3"), default="L0")
     args = parser.parse_args()
-    if args.command == "designs":
+    if args.command == "reference":
+        print(reference(args.name).dumps())
+    elif args.command == "designs":
         for t in designs(args.query, family=args.family):
             widths = t.widths_mm
             print(

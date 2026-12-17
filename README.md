@@ -4,6 +4,72 @@
 
 **1,061 design definitions in 113 families** · 2,821 preset IDs · 2,408 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
+### Read, touch and operate the reference objects
+
+[![Twenty reference objects including a microwave, a keyboard, open cookware, tools and an entry door](docs/references.jpg)](src/roboassets/data/references.json)
+
+`ra.REFERENCES` lists 20 annotated models built from the catalog and specialized generators. These are selectable configurations. They do not inflate the preset count.
+
+| Try | Physical or interactive features | Scope |
+| --- | --- | --- |
+| `refrigerator`, `microwave`, `faucet` | Cooling, door sensor, 12 spring keys, timed heating and metered flow | Lumped thermal and hydraulic models |
+| `mug`, `frying_pan`, `storage_box` | Hollow interiors, physical handles, mass distribution and a hinged lid | Use L3 for particle transfer in the mug or pan |
+| `milk_carton`, `water_bottle` | Printable packaging, barcode, QR code and grasp points | Rigid sealed packages |
+| `hammer`, `screwdriver`, `wrench`, `scissors` | Tool contact geometry, named working ends, pivoting upper blade | Scissors are bench-mounted. Material cutting and thread engagement require other models. |
+| `keyboard`, `laptop`, `smartphone`, `power_plug` | 49 separately moving keyboard keys, hinged laptop lid, touch coordinates and plug pins | The phone menu is scripted. Laptop keys are visual. The plug has no electrical connection. |
+| `door`, `drawer`, `towel`, `sponge` | Release and latch, sliding drawer, sheet and foam solvers | L3 materials use `ra.deformable` separately from the rigid world |
+
+```python
+import roboassets as ra
+
+oven = ra.Device("microwave")
+oven.press("2")
+oven.press("0")
+print(oven.press("GO")["load.current"])
+print(oven.step({"door": 4}, steps=100)["load.current"])  # 0 A after opening
+print(oven.place.interaction_points(oven.world)["handle"])
+print(oven.place.asset.affordances())
+```
+
+`Device.press` applies and releases a force. An insufficient force leaves the key inactive. The microwave accepts seconds, `C` clears the timer and `GO` starts it. Opening the door cuts power and pauses the timer. Advance through `Device.step` to process each switch edge. `Device.snapshot()` returns a placement with the latest display text. Use `Visuals.update(device.world)` on its new scene to follow moving links. `Device("keyboard").text` records key events and `Device("smartphone").touch(x, y)` accepts normalized coordinates with the origin at the top left.
+
+### Generate legible packaging and text masks
+
+![Two renders of one carton with English and French printed labels](docs/packaging.jpg)
+
+```python
+import roboassets as ra
+
+carton = ra.reference("milk_carton", language="fr", texts={
+    "label": "LAIT ENTIER\n1 L   /   3,5 %\nLOT 718",
+    "ingredients": "Ingrédients\nLait entier\nLot 718",
+    "lot": "718", "code": "lait-718",
+})
+print(carton.markings[0].text)
+print(ra.Place("item", carton).interaction_points())
+```
+
+Install `pip install '.[labels]'` from a checkout for optional printing support. Font coverage depends on the TrueType font. Set `font=` on `ra.Visuals` for additional scripts. Supply the translated strings along with the language tag.
+
+```python
+import roboassets as ra
+import robographics as rg
+
+p = ra.Place("item", ra.reference("milk_carton"))
+view = ra.Visuals([p], label_resolution=1024, wear=0.15, seed=4)
+frame = rg.Renderer(800, 800).render(view.scene, rg.Camera((0.2, -0.45, 0.2), (0, 0, 0.11)))
+labels = view.annotations(frame)
+mask = frame.instance == labels["item.print.label"]["instance"]
+```
+
+Each printed region has its own instance ID. `annotations` returns only visible regions with their full source text, parent link, visible pixel count and exclusive right/bottom bounds. The mask covers the printed panel. It does not indicate whether every character is legible. [Camera frame](docs/carton.png) · [Visible regions](docs/carton.json) · [Rear QR view](docs/qr.png) · [Rebuild the previews](examples/references.py)
+
+Set `label_resolution` from 64 to 4096 pixels on the longest edge, or zero to omit printing. Wear applies seeded surface marks to the printed regions. Use `background=("far_item",)` to simplify meshes and skip text on selected placements without changing collision or inertia. Pick the physics fidelity when building a scene. Use `ra.reference("towel", fidelity="L0")` for a rigid proxy.
+
+`roboassets/5` stores named action sites, print regions and extra collision boxes outside radial shells. Apply annotations after assembling components. Existing unannotated models retain their earlier schemas.
+
+### See insertion and grasping
+
 ![A fork pin seats when aligned and stops when rotated. A pair of jaws closes on a dowel.](docs/contact.webp)
 
 The same fork pin drops **52 mm** into its receiver when aligned and stops at the rim when turned 45°. The gripper closes around a **24 mm** dowel under force applied to one jaw. [Render these three simulations](examples/contact_video.py) or [run their contact tests](tests/test_interactions.py).

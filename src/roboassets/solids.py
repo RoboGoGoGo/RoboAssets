@@ -42,7 +42,7 @@ def detailed(asset):
 
 
 @lru_cache(maxsize=128)
-def _solid(spec, center, height):
+def _solid(spec, center, height, attachments=()):
     from robophysics.mesh import TriangleMesh
     from robophysics.solid import Solid
 
@@ -78,7 +78,12 @@ def _solid(spec, center, height):
                 loft(lo, hi)
         last = current
     offset = np.subtract(center, (0, 0, height / 2))
-    return Solid(TriangleMesh(vertices + offset, faces))
+    vertices = vertices + offset
+    if attachments:
+        extra, indices = _boxes(attachments)
+        faces = np.vstack((faces, indices + len(vertices)))
+        vertices = np.vstack((vertices, extra))
+    return Solid(TriangleMesh(vertices, faces))
 
 
 def body_frame(asset):
@@ -89,7 +94,12 @@ def body_frame(asset):
     if asset.compound:
         solid = _box_union(tuple((p.center, p.size) for p in asset.parts if p.visible))
     elif asset.radial is not None:
-        solid = _solid(asset.radial, proxy.center, proxy.size[1])
+        solid = _solid(
+            asset.radial,
+            proxy.center,
+            proxy.size[1],
+            tuple((p.center, p.size) for p in asset.parts if p.name in asset.attachments),
+        )
     else:
         return frame(proxy.center), None
     pose = frame(solid.center)
@@ -124,6 +134,10 @@ def _box_union(parts):
     from robophysics.mesh import TriangleMesh
     from robophysics.solid import Solid
 
+    return Solid(TriangleMesh(*_boxes(parts)))
+
+
+def _boxes(parts):
     pieces = []
     for center, size in sorted(parts, key=lambda p: np.prod(p[1]), reverse=True):
         half = np.array(size) / 2
@@ -148,4 +162,4 @@ def _box_union(parts):
         faces.extend(((i, j, k), (i, k, last)))
     vertices = np.vstack([lo + corners * (hi - lo) for lo, hi in pieces])
     indices = np.vstack([np.add(faces, 8 * i) for i in range(len(pieces))])
-    return Solid(TriangleMesh(vertices, indices))
+    return vertices, indices

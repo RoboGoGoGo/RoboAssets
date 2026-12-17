@@ -5,9 +5,11 @@ from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .coupled import LiquidScene, deformable
+from .devices import Device
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
-from .model import Asset, Finish, Joint, Part, Radial
+from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
+from .reference import REFERENCES, reference
 from .scene import Place, Visuals, make_world
 from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
@@ -19,10 +21,15 @@ __all__ = [
     "customize",
     "designs",
     "sample",
+    "REFERENCES",
+    "reference",
     "Asset",
+    "Device",
     "Entry",
     "Finish",
     "Joint",
+    "Marking",
+    "Site",
     "LiquidScene",
     "deformable",
     "Material",

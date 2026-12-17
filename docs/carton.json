@@ -1,0 +1,44 @@
+{
+  "example.print.label": {
+    "text": "WHOLE MILK\n1 L   /   3.5%\nUSE BY 2027-01-15",
+    "language": "en",
+    "style": "carton",
+    "link": "example.body",
+    "instance": 2,
+    "pixels": 62392,
+    "box": [
+      282,
+      248,
+      431,
+      688
+    ]
+  },
+  "example.print.ingredients": {
+    "text": "MILK\nIngredients\nWhole milk\nKeep chilled\nLot 314",
+    "language": "en",
+    "style": "paper",
+    "link": "example.body",
+    "instance": 3,
+    "pixels": 17784,
+    "box": [
+      453,
+      243,
+      524,
+      537
+    ]
+  },
+  "example.print.lot": {
+    "text": "31415926",
+    "language": "en",
+    "style": "barcode",
+    "link": "example.body",
+    "instance": 4,
+    "pixels": 5526,
+    "box": [
+      451,
+      547,
+      526,
+      666
+    ]
+  }
+}

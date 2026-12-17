@@ -25,6 +25,16 @@ def components(place, aliases):
         return obj
 
     kind = place.asset.behavior
+    buttons = []
+    if kind in ("keyboard", "microwave"):
+        for j in place.asset.joints:
+            if j.name.startswith("press_"):
+                joint = aliases[f"{place.name}.{j.name}"]
+                buttons.append(
+                    bind("return_" + j.name, Spring(joint, 520, rest=-0.00015, damping=1.6))
+                )
+        if kind == "keyboard":
+            return buttons
     if kind in ("signal", "latched", "water", "spring_water"):
         drive = {"signal": "control", "latched": "release"}.get(kind, "valve")
         joint = aliases[f"{place.name}.{drive}"]
@@ -96,4 +106,4 @@ def components(place, aliases):
         sensor = bind("open", Trigger(door, 0.02, 0.005))
     cutoff = bind("cutoff", Switch("enable", "in", 0.01, trigger=sensor, inverted=True))
     load = bind("load", Resistor("in", "-", 120**2 / watts, thermal=node))
-    return [spring, vent, Circuit(supply, switch, cutoff, load)]
+    return [*buttons, spring, vent, Circuit(supply, switch, cutoff, load)]

@@ -1,0 +1,22 @@
+{
+  "refrigerator": {"source":"refrigerator","fidelity":"L2","sites":[["handle","door_pull","grasp pull close"],["floor","base","place",[0,0,1]]],"print":[["display","door_display","4 °C","front","display"]]},
+  "microwave": {"source":"microwave","fidelity":"L2","sites":[["handle","pull","grasp pull close"],["tray","floor","place",[0,0,1]]],"print":[["display","display","00:00","front","display"]]},
+  "faucet": {"source":"lever_faucet","fidelity":"L2","sites":[["lever","valve_4","grasp turn meter",[0,-0.75,0]],["outlet","fixed_3","collect",[0,0,-1]]]},
+  "frying_pan": {"fidelity":"L1","sites":[["grip","grip","grasp tilt"],["well","floor","place",[0,0,1]]]},
+  "milk_carton": {"source":"whole_milk","fidelity":"L1","sites":[["body","base","grasp tilt"],["fold","seal","pinch"]],"print":[["label","label","WHOLE MILK\n1 L   /   3.5%\nUSE BY 2027-01-15","front","carton"],["ingredients","base","MILK\nIngredients\nWhole milk\nKeep chilled\nLot 314","right","paper",[0.83,0.51],[0,0.13]],["lot","base","31415926","right","barcode",[0.87,0.15],[0,-0.31]],["code","base","milk-31415926","back","qr",[0.84,0.34]]]},
+  "water_bottle": {"source":"mineral_water","fidelity":"L1","sites":[["body","body","grasp tilt"],["lid","cap","grasp"]],"print":[["label","label","SPRING\nWATER\n750 mL","front","badge"]]},
+  "mug": {"fidelity":"L1","sites":[["handle","grip","grasp tilt"],["rim","shell","pour",[0,-1,1]]],"print":[["label","shell","MORNING","front","badge",[0.78,0.25]]]},
+  "storage_box": {"source":"lift_lids/tool_chest","fidelity":"L0","sites":[["handle","grip","grasp lift close"],["inside","base","place",[0,0,1]]],"print":[["label","panel_0","TOOLS   04","front","paper",[0.44,0.19]]]},
+  "hammer": {"source":"claw_hammer","fidelity":"L1","sites":[["grip","body_0","grasp"],["face","body_6","strike",[-1,0,0]],["claw","body_3","pry"]]},
+  "screwdriver": {"source":"cross_driver","fidelity":"L1","sites":[["grip","body_0","grasp turn"],["tip","body_6","align insert"]]},
+  "scissors": {"fidelity":"L0","sites":[["thumb","thumb","grasp open close"],["finger","finger","support"],["blade","upper","align"]]},
+  "wrench": {"source":"open_end_wrench","fidelity":"L1","sites":[["grip","body_0","grasp turn"],["jaw","body_1","align"]],"print":[["size","body_1","21","top","key",[0.52,0.8]]]},
+  "smartphone": {"source":"phone","fidelity":"L0","sites":[["case","case","grasp"],["touch","screen","touch",[0,0,1]]],"print":[["display","screen","09:41\nThursday\n\nCalendar\nMessages\nCamera\n\nUnlock","top","display",[0.95,0.9]]]},
+  "laptop": {"source":"laptop","fidelity":"L0","sites":[["handle","panel","lift close",[0,-0.95,0]],["touchpad","base","touch",[0,-0.6,1]]],"print":[["display","screen","WORKSTATION\nSign in\nGuest","bottom","display"]]},
+  "power_plug": {"source":"two_pin_plug","fidelity":"L1","sites":[["grip","body_0","grasp"],["pin_a","body_1","insert",[0,1,0]],["pin_b","body_2","insert",[0,1,0]]],"print":[["mark","body_0","AC","top","paper",[0.52,0.33]]]},
+  "keyboard": {"source":"keyboard","fidelity":"L2","sites":[["space","space","press",[0,0,1]]]},
+  "door": {"fidelity":"L2","sites":[["handle","lever","press"],["panel","panel","push pull close",[0.73,-1,0]]],"print":[["sign","panel","STUDIO  12","front","badge",[0.36,0.053],[0,0.26]]]},
+  "drawer": {"source":"drawers","fidelity":"L0","sites":[["handle","drawer_0_pull","grasp pull close"],["inside","drawer_0_bottom","place",[0,0,1]]]},
+  "towel": {"source":"hand_towel","fidelity":"L3","sites":[["edge","layer_3","pinch lift",[0.83,-0.85,1]]]},
+  "sponge": {"source":"sponge","fidelity":"L3","sites":[["pad","foam","grasp compress"],["scour","scour","wipe",[0,0,1]]]}
+}

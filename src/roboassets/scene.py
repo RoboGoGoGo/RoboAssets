@@ -111,6 +111,37 @@ class Place:
         position = self.root @ np.r_[local, 1]
         return Place(name, asset, position[:3], self.yaw + yaw)
 
+    def state(self, world):
+        """Current observations under this placement, using stable component names."""
+        state = world.observe()
+        result = {}
+        for alias, key in world.aliases.items():
+            if alias.startswith(self.name + "."):
+                for field, val in state.items():
+                    if field.startswith(key + "."):
+                        result[alias[len(self.name) + 1 :] + field[len(key) :]] = val
+        return result
+
+    def interaction_points(self, world=None):
+        """World positions at rest or after a physical step."""
+        root = self.root
+        transforms = {"fixed": root, "body": root}
+        state = {} if world is None else self.state(world)
+        if world is not None and self.asset.movable:
+            pose = frame(state["body.position"])
+            pose[:3, :3] = state["body.rotation"]
+            transforms["body"] = pose @ np.linalg.inv(body_frame(self.asset)[0])
+        for joint in self.asset.joints:
+            transforms[joint.name] = root @ joint.transform(
+                state[joint.name + ".q"] if world is not None else 0
+            )
+        parts = {p.name: p for p in self.asset.parts}
+        points = {}
+        for site in self.asset.sites:
+            p = parts[site.part]
+            points[site.name] = (transforms[p.link] @ np.r_[p.center + p.half * site.offset, 1])[:3]
+        return points
+
     def handle(self, joint, q=0):
         j = next(j for j in self.asset.joints if j.name == joint)
         return (self.root @ j.transform(q) @ np.r_[j.handle, 1])[:3]
@@ -145,9 +176,17 @@ def _revolve(profile, sides):
 
 
 @lru_cache(maxsize=512)
-def _geometry(size, bevel, profile=()):
+def _geometry(size, bevel, profile=(), coarse=False):
     import robographics as rg
 
+    if coarse:
+        if profile:
+            return _revolve(profile, 12)
+        if len(size) == 1:
+            return rg.sphere(*size, 10)
+        if len(size) == 2:
+            return rg.cylinder(*size, sides=10)
+        return rg.box(size)
     if profile:
         return _revolve(profile, 48).with_lod(_revolve(profile, 12))
     if len(size) == 1:
@@ -168,13 +207,27 @@ def _unique(places):
 class Visuals:
     """Render labels identify moving links. Fixed trim shares the case label."""
 
-    def __init__(self, places, *, light=None):
+    def __init__(
+        self,
+        places,
+        *,
+        light=None,
+        label_resolution=512,
+        font=None,
+        wear=0.0,
+        seed=0,
+        background=(),
+    ):
         import robographics as rg
 
         self.scene = rg.Scene(light or rg.Light())
         self.labels = {}
+        self.markings = {}
         self._groups = {}
         self._places = _unique(places)
+        background = set(background)
+        if background - {p.name for p in self._places}:
+            raise ValueError("Unknown background placement")
         self._local = {
             p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
         }
@@ -192,12 +245,50 @@ class Visuals:
                     size = (part.size[(i + 1) % 3] / 2, part.size[i])
                     local[:3, :3] = np.roll(np.eye(3), i + 1, axis=0)
                 live = self.scene.add(
-                    _geometry(size, part.bevel, part.profile),
+                    _geometry(size, part.bevel, part.profile, p.name in background),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
                     instance=id,
                 )
                 self._groups.setdefault(key, []).append((live, local))
+
+            if label_resolution and p.asset.markings and p.name not in background:
+                from .printing import mesh
+
+                parts = {part.name: part for part in p.asset.parts}
+                for mark in p.asset.markings:
+                    part = parts[mark.part]
+                    key = f"{p.name}.{part.link}"
+                    local = frame(part.center)
+                    name = f"{p.name}.print.{mark.name}"
+                    ident = len(self.labels) + 1
+                    self.labels[name] = ident
+                    self.markings[name] = (mark, key)
+                    live = self.scene.add(
+                        mesh(part, mark, label_resolution, font, wear, seed),
+                        rg.Material((255, 255, 255), 0.5),
+                        p.root @ local,
+                        instance=ident,
+                    )
+                    self._groups[key].append((live, local))
+
+    def annotations(self, frame):
+        """Visible label rectangles [left, top, right, bottom), clipped by actual occlusion."""
+        result = {}
+        for name, (mark, key) in self.markings.items():
+            ident = self.labels[name]
+            y, x = np.nonzero(frame.instance == ident)
+            if len(x):
+                result[name] = {
+                    "text": mark.text,
+                    "language": mark.language,
+                    "style": mark.style,
+                    "link": key,
+                    "instance": ident,
+                    "pixels": int(len(x)),
+                    "box": [int(x.min()), int(y.min()), int(x.max() + 1), int(y.max() + 1)],
+                }
+        return result
 
     def _move(self, key, matrix):
         for live, local in self._groups[key]:

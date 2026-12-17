@@ -229,6 +229,82 @@ class Radial:
 
 
 @dataclass(frozen=True)
+class Marking:
+    """A printed region relative to a part face. Size is a fraction of the face."""
+
+    name: str
+    part: str
+    text: str
+    face: str = "front"
+    size: tuple = (0.9, 0.9)
+    offset: tuple = (0, 0)
+    style: str = "paper"
+    language: str = "und"
+
+    def __post_init__(self):
+        _name(self.name)
+        _name(self.part)
+        object.__setattr__(self, "size", _vec(self.size, 2))
+        object.__setattr__(self, "offset", _vec(self.offset, 2))
+        if (
+            not isinstance(self.text, str)
+            or not self.text.strip()
+            or len(self.text) > 1024
+            or "\0" in self.text
+        ):
+            raise ValueError("Expected printable label text")
+        if self.face not in (
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "bottom",
+        ) or self.style not in (
+            "paper",
+            "display",
+            "key",
+            "carton",
+            "warning",
+            "qr",
+            "barcode",
+            "badge",
+        ):
+            raise ValueError("Unknown face or marking style")
+        if (
+            not isinstance(self.language, str)
+            or not self.language.strip()
+            or any(
+                length <= 0 or length + 2 * abs(offset) > 1 + 1e-9
+                for length, offset in zip(self.size, self.offset, strict=True)
+            )
+        ):
+            raise ValueError("Marking must fit its face and declare a language")
+
+
+@dataclass(frozen=True)
+class Site:
+    """Named action point in normalized part coordinates, center 0 and faces ±1."""
+
+    name: str
+    part: str
+    actions: tuple
+    offset: tuple = (0, 0, 0)
+
+    def __post_init__(self):
+        _name(self.name)
+        _name(self.part)
+        if not self.actions or isinstance(self.actions, str):
+            raise ValueError("Expected actions")
+        for action in self.actions:
+            _name(action)
+        object.__setattr__(self, "actions", tuple(self.actions))
+        object.__setattr__(self, "offset", _vec(self.offset))
+        if max(map(abs, self.offset)) > 1:
+            raise ValueError("Interaction point outside part")
+
+
+@dataclass(frozen=True)
 class Asset:
     name: str
     parts: tuple
@@ -236,6 +312,9 @@ class Asset:
     radial: Radial | None = None
     behavior: str | None = None
     compound: bool = False
+    markings: tuple = ()
+    sites: tuple = ()
+    attachments: tuple = ()
 
     def __post_init__(self):
         _name(self.name)
@@ -248,6 +327,15 @@ class Asset:
             or len({p.name for p in self.parts}) != len(self.parts)
         ):
             raise ValueError("Missing parts or duplicate names")
+        for field, kind in (("markings", Marking), ("sites", Site)):
+            items = tuple(getattr(self, field))
+            if items:
+                names = {p.name for p in self.parts if p.visible or kind is Site}
+                if any(not isinstance(m, kind) or m.part not in names for m in items) or len(
+                    {m.name for m in items}
+                ) != len(items):
+                    raise ValueError(f"Invalid {field} or duplicate names")
+            object.__setattr__(self, field, items)
         used = {p.link for p in self.parts}
         if "body" in used:
             if used != {"body"} or links or sum(p.collision for p in self.parts) != 1:
@@ -277,6 +365,7 @@ class Asset:
             required = {
                 "refrigerator": "door",
                 "microwave": "door",
+                "keyboard": "press_space",
                 "oven": "door",
                 "lamp": "arm",
                 "sink": "spout",
@@ -306,6 +395,21 @@ class Asset:
                 <= proxy.size[0]
             ):
                 raise ValueError("Radial collision must fit the free cylinder")
+        object.__setattr__(self, "attachments", tuple(self.attachments))
+        if self.attachments:
+            if self.radial is None or len(set(self.attachments)) != len(self.attachments):
+                raise ValueError("Attachments need a radial body")
+            for key in self.attachments:
+                box = next((p for p in self.parts if p.name == key), None)
+                if (
+                    box is None
+                    or not box.visible
+                    or len(box.size) != 3
+                    or np.all(
+                        abs(np.subtract(box.center, proxy.center)) < box.half + proxy.half - 1e-10
+                    )
+                ):
+                    raise ValueError("Attachment must be a box outside the radial envelope")
         for link in used:
             group = [p for p in self.parts if p.link == link]
             if not any(p.visible for p in group) or not any(p.collision for p in group):
@@ -348,6 +452,9 @@ class Asset:
     def movable(self):
         return self.parts[0].link == "body"
 
+    def affordances(self):
+        return tuple(dict.fromkeys(action for site in self.sites for action in site.actions))
+
     def dumps(self):
         spec = asdict(self)
         version = "roboassets/1"
@@ -375,6 +482,11 @@ class Asset:
             version = "roboassets/4"
         else:
             del spec["compound"]
+        for key in ("markings", "sites", "attachments"):
+            if spec[key]:
+                version = "roboassets/5"
+            else:
+                del spec[key]
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
@@ -385,17 +497,27 @@ class Asset:
             "roboassets/2",
             "roboassets/3",
             "roboassets/4",
+            "roboassets/5",
         ):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
-        if ("compound" in spec or any("round_axis" in row for row in spec["parts"])) != (
-            doc["schema"] == "roboassets/4"
-        ) or spec.get("compound", True) is not True:
+        version = int(doc["schema"][-1])
+        if ("markings" in spec or "sites" in spec or "attachments" in spec) != (version == 5):
+            raise ValueError("Annotations require roboassets/5")
+        if version == 5:
+            spec["markings"] = tuple(Marking(**m) for m in spec.get("markings", ()))
+            spec["sites"] = tuple(Site(**m) for m in spec.get("sites", ()))
+        rounded = "compound" in spec or any("round_axis" in row for row in spec["parts"])
+        if (
+            (rounded and version < 4)
+            or (not rounded and version == 4)
+            or spec.get("compound", True) is not True
+        ):
             raise ValueError("Compound or rounded geometry requires roboassets/4")
-        if "behavior" in spec and doc["schema"] not in ("roboassets/3", "roboassets/4"):
+        if "behavior" in spec and version < 3:
             raise ValueError("Behavior requires roboassets/3")
         if "radial" in spec:
-            if doc["schema"] != "roboassets/3":
+            if version not in (3, 5):
                 raise ValueError("Radial shapes require roboassets/3")
             spec["radial"] = Radial(**spec["radial"])
         parts = []
@@ -403,7 +525,7 @@ class Asset:
             if "profile" in row and doc["schema"] == "roboassets/1":
                 raise ValueError("Profiles require roboassets/2")
             if "material" in row or "mass_source" in row:
-                if doc["schema"] not in ("roboassets/3", "roboassets/4"):
+                if version < 3:
                     raise ValueError("Physical records require roboassets/3")
                 if "mass_source" in row:
                     row["mass_source"] = Reading(**row["mass_source"])
