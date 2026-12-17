@@ -6,6 +6,7 @@ from ..construction import rim, rod, row
 from .collaborative import collaborative
 from .hardware import amber, cyan, cylinder, pin, shell, slate, turquoise, visor
 from .kinematics import robot
+from .palletizer import palletizer
 
 
 def _parallel_jaws(x, y, z, parent):
@@ -380,6 +381,7 @@ def _gantry():
 
 
 ARMS = {
+    "palletizing_robot": palletizer(),
     "seven_axis_cobot": collaborative(),
     "scara_pick_robot": _scara(),
     "six_axis_robot": _six_axis(),

@@ -20,3 +20,30 @@ def test_cobot_radial_grip():
             assert center[2] > 0.35
         else:
             assert center[2] == pytest.approx(0.0436, abs=0.0001)
+
+
+def test_palletizer_reaches_real_carton_without_landing_on_label():
+    import roboassets as ra
+
+    arm = load_robot("palletizing_robot")
+    parts = {p.name: p for p in ra.load("large_parcel").parts if p.visible}
+    carton = parts["carton"]
+    rollers = ra.load("roller_transfer_robot")
+    deck = max(
+        p.center[2] + p.half[2] for p in rollers.parts if p.round_axis == "y" and p.center[2] > 0.75
+    )
+    pallet = ra.load("two_deck_half_pallet")
+    for pose, x, y, h in [
+        ("pickup", 0.720, 0, deck),
+        ("stack", -0.600, -1.480, pallet.bounds[1, 2]),
+    ]:
+        cups = arm.interaction_points(arm.poses[pose])
+        assert len(cups) == 4
+        for site, xyz in cups.items():
+            p = next(p for p in arm.asset.parts if p.name == site.removesuffix("_cup"))
+            center = xyz[:2] - [x, y]
+            assert xyz[2] == pytest.approx(h + carton.center[2] + carton.half[2])
+            assert np.all(np.abs(center) + p.half[:2] < carton.half[:2] - carton.bevel)
+            for other in parts.values():
+                if other != carton:
+                    assert np.any(np.abs(center - other.center[:2]) > other.half[:2] + p.half[:2])
