@@ -32,6 +32,7 @@ def build(output):
     content = {
         "LICENSE-CONTENT": (ROOT / "LICENSE-CONTENT").read_bytes(),
         "preview.jpg": (ROOT / "docs/everyday.jpg").read_bytes(),
+        "displays.jpg": (ROOT / "docs/displays.jpg").read_bytes(),
     }
     index = {
         "attribution": "RoboGoGoGo RoboAssets contributors",

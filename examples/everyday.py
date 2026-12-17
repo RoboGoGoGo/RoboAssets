@@ -17,7 +17,7 @@ def render(renderer, places):
     light = rg.Light((-0.52, -0.59, 1), tuple(center), scale * 1.4, 3.6)
     view = ra.Visuals(places, light=light)
     view.scene.add(
-        rg.box((5, 5, 0.01)),
+        rg.box((max(5, 6 * scale), max(5, 6 * scale), 0.01)),
         rg.Material((225, 220, 207), 0.8),
         rg.pose((0, 0, -0.005)),
         instance=1000,
@@ -32,8 +32,8 @@ def render(renderer, places):
         mask = (frame.instance > 0) & (frame.instance != 1000)
         if (
             not mask.any()
-            or mask[:35].any()
-            or mask[-35:].any()
+            or mask[:75].any()
+            or mask[-75:].any()
             or mask[:, :35].any()
             or mask[:, -35:].any()
         ):

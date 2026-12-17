@@ -5,6 +5,8 @@ import numpy as np
 from .everyday import COLLECTIONS
 from .library import load
 from .model import frame
+from .mounts import GROUPS as MOUNTS
+from .ranges import GROUPS
 from .scene import Place
 
 _LAYOUTS = {
@@ -23,9 +25,10 @@ _LAYOUTS = {
         "steamer_basket": (0, 0, 80),
         "steamer_lid": (0, 0, 140),
     },
-    **{g.family: g.layout for g in COLLECTIONS},
+    **{g.family: g.layout for g in (*COLLECTIONS, *GROUPS, *MOUNTS)},
 }
 SETS = tuple(_LAYOUTS)
+DISPLAYS = tuple(g.family for g in (*GROUPS, *MOUNTS))
 
 
 def place_set(name, center=(0, 0, 0), *, yaw=0.0, prefix=""):

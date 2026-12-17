@@ -176,7 +176,11 @@ def main():
                 row += f" {e.environment} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
             rows.append(row)
         if draw:
-            if family in ra.SETS or family == "food_storage":
+            if family in ra.DISPLAYS:
+                sheet(tiles, columns=5 if len(tiles) == 10 else 4).save(
+                    GALLERY / f"{family}.jpg", quality=94
+                )
+            elif family in ra.SETS or family == "food_storage":
                 sheet(tiles, columns=3).save(GALLERY / f"{family}.jpg", quality=94)
             else:
                 sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)

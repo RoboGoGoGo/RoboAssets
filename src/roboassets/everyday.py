@@ -19,7 +19,7 @@ def _tray(stock, w, d, h, t):
     return (Block(stock, w, d, t, name="floor"), *rim(stock, w, d, h - t, t, z=t))
 
 
-class _Collection:
+class Collection:
     def __init__(self, family, environment):
         self.family = family
         self.environment = environment
@@ -42,7 +42,7 @@ class _Collection:
 
 
 def _entryway():
-    group = _Collection("entryway", "hallway")
+    group = Collection("entryway", "hallway")
     add = group.add
     add(
         "valet_tray",
@@ -107,7 +107,7 @@ def _entryway():
 
 
 def _media():
-    group = _Collection("home_media", "living_room")
+    group = Collection("home_media", "living_room")
     add = group.add
     # Three channels with 56 mm internal width and open ends above the low front lip.
     add(
@@ -181,7 +181,7 @@ def _media():
 
 
 def _bath():
-    group = _Collection("oral_care", "bathroom")
+    group = Collection("oral_care", "bathroom")
     add = group.add
     add(
         "toothbrush_dock",
@@ -244,7 +244,7 @@ def _bath():
 
 
 def _writing():
-    group = _Collection("writing_supplies", "office")
+    group = Collection("writing_supplies", "office")
     add = group.add
     add(
         "stationery_tray",
@@ -306,7 +306,7 @@ def _writing():
 
 
 def _workbench():
-    group = _Collection("cordless_tools", "workshop")
+    group = Collection("cordless_tools", "workshop")
     add = group.add
     add(
         "battery_charger",
@@ -382,7 +382,7 @@ def _workbench():
 
 
 def _laundry():
-    group = _Collection("laundry_day", "laundry")
+    group = Collection("laundry_day", "laundry")
     add = group.add
     add(
         "laundry_basket",
@@ -452,7 +452,7 @@ def _laundry():
 
 
 def _playroom():
-    group = _Collection("wooden_railway", "playroom")
+    group = Collection("wooden_railway", "playroom")
     add = group.add
     add(
         "rail_tunnel",
@@ -525,7 +525,7 @@ def _playroom():
 
 
 def _pets():
-    group = _Collection("pet_supplies", "utility_room")
+    group = Collection("pet_supplies", "utility_room")
     add = group.add
     add(
         "feeding_mat",

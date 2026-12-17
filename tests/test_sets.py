@@ -68,3 +68,22 @@ def test_download_matches_layouts():
                 assert (row["name"], tuple(row["center"]), row["yaw"]) == (p.name, p.center, p.yaw)
                 assert archive.read(f"objects/{p.name}.glb").startswith(b"glTF")
                 assert ra.ggg.loads(archive.read(f"objects/{p.name}.ggg")) == p.asset
+
+
+def test_display_catalog_and_geometry():
+    """Changing size, finish or naming alone must not count as another product."""
+    seen = {}
+    for family in ra.DISPLAYS:
+        members = ra.place_set(family)
+        assert {p.name for p in members} == {e.name for e in ra.search(family=family)}
+        for p in members:
+            lo, hi = p.asset.bounds
+            parts = [b for b in p.asset.parts if b.visible]
+            centers = np.array([b.center for b in parts])
+            radii = np.array([b.half for b in parts])
+            depth = radii[:, None] + radii - np.abs(centers[:, None] - centers)
+            assert not np.triu((depth > 1e-9).all(2), k=1).any(), p.name
+            normalized = np.column_stack(((centers - lo) / (hi - lo), radii / (hi - lo)))
+            key = tuple(sorted(map(tuple, np.round(normalized, 6))))
+            assert key not in seen, (p.name, seen.get(key))
+            seen[key] = p.name
