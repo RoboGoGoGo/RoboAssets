@@ -102,8 +102,11 @@ class LiquidScene:
 
         if dt is None:
             dt = min(0.0002, 0.02 * self.water.dx)
+        # A prescribed grip can reproject the body onto its path between
+        # steps. Allow a small skin when classifying prior contact only.
+        skin = min(1e-5, self.water.dx * 0.001)
         before = [
-            _inside(p.asset.radial, _local(b, self.water.x + self.origin))
+            _inside(p.asset.radial, _local(b, self.water.x + self.origin), -skin)
             for p, b in zip(self.places, self.bodies, strict=True)
         ]
         contacts = step_bodies(

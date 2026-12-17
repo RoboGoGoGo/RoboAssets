@@ -6,6 +6,23 @@
 
 [![Selected assets from the catalog, with one labelled preview per family](docs/catalog.jpg)](docs/catalog.md)
 
+### See the physics in action
+
+![Slow-motion simulation of a cup pouring into a bowl with a live volume readout](docs/pour.webp)
+
+A prescribed grip tips the cup over a freely moving bowl. Each blue marker follows one simulated water particle. The readouts count particle volume in each vessel and outside both, including the stream in flight. The animation slows down 0.7 seconds of simulated motion. [Run the simulation](examples/pour.py) or [render the animation](examples/pour_video.py) with RoboGraphics, Pillow and DejaVu Sans.
+
+| Choose per object | Example | Use for |
+|---|---|---|
+| L0 | `ra.load("cup")` | Fast placement and routine rigid manipulation |
+| [L1](#choose-collision-detail-per-object) | `ra.load("cup", fidelity="L1")` | Open containers and integrated inertia |
+| [L2](#functional-appliances) | `ra.load("refrigerator", fidelity="L2")` | Electrical loads, heating, cooling and water flow |
+| [L3](#pour-liquid-and-deform-objects) | `ra.load("cup", fidelity="L3")` | Dedicated liquid, sheet and foam solvers |
+
+These options depend on the object. Choose the model that captures the interaction your task needs. [Fit mass and friction from measurements](#physical-materials-and-measurement-records) when the catalog estimates are insufficient.
+
+### Find a model
+
 Search or load an object by ID. The catalog combines 41 original models with 180 movable presets and 100 fixture presets. Models in a family share construction code. Each preset has its own geometry. Changing only the finish does not create another catalog entry.
 
 ```python

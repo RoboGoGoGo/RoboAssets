@@ -74,3 +74,12 @@ def test_reject_invalid():
         ra.LiquidScene([coupled("napkin")], fill_height=0.02)
     with pytest.raises(ValueError):
         ra.load("lamp", fidelity="L3")
+
+
+def test_grip_pose_roundoff_keeps_inner_floor_sealed():
+    scene = ra.LiquidScene([coupled("cup")], fill_height=0.021)
+    scene.water.x[0] = [0, 0, 0.006] - scene.origin
+    scene.bodies[0].position[2] += 0.000002
+    scene.step()
+    assert scene.corrections > 0
+    assert scene.volumes()[1] == 0

@@ -8,7 +8,7 @@ import numpy as np
 import roboassets as ra
 
 
-def pour():
+def pour(record=None):
     source = ra.Place("source", ra.load("cup", fidelity="L3"), (-0.10, 0, 0.09))
     target = ra.Place("target", ra.load("bowl", fidelity="L3"), (0.05, 0, 0))
     scene = ra.LiquidScene(
@@ -19,6 +19,8 @@ def pour():
     # An ideal external grip prescribes poses and velocities at each sample.
     # Rotate around the initial center of mass and lower the lip over the bowl.
     center = cup.position.copy()
+    if record is not None:
+        record(scene, 0.0)
     for i in range(3500):
         t = i * dt
         u = min(1.0, t / 0.42)
@@ -33,6 +35,8 @@ def pour():
             cup.mass * cup.solid.inertia * (cup.rotation.T @ angular)
         )
         scene.step(dt)
+        if record is not None and (i + 1) % 50 == 0:
+            record(scene, (i + 1) * dt)
         if (i + 1) % 500 == 0:
             held, outside = scene.volumes()
             print(
