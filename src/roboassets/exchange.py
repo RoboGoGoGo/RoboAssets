@@ -1,0 +1,253 @@
+"""Portable asset packages. The sidecar preserves semantics unavailable in a target."""
+
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from .model import Asset
+from .solids import body_frame
+
+_FORMATS = {
+    ".glb": "glb",
+    ".xml": "mjcf",
+    ".mjcf": "mjcf",
+    ".urdf": "urdf",
+    ".sdf": "sdf",
+    ".usd": "usd",
+    ".usda": "usd",
+    ".usdc": "usd",
+    ".json": "json",
+}
+
+
+@dataclass(frozen=True)
+class Report:
+    format: str
+    losses: tuple[str, ...]
+    path: Path
+    sidecar: Path | None
+
+
+def _losses(a, kind):
+    if kind == "json":
+        return
+    if kind == "glb":
+        yield "Visual geometry only. Dynamics and constraints require a simulator."
+        if any(p.bevel or p.finish.pattern != "plain" for p in a.parts):
+            yield "Bevels and procedural material patterns are simplified."
+    else:
+        if a.markings:
+            yield "Printed regions require the visual GLB or native renderer."
+        if any(p.profile or p.bevel or p.finish.pattern != "plain" for p in a.parts):
+            yield "Surface details such as bevels and procedural finishes are simplified."
+        if kind != "mjcf" and any(p.profile for p in a.parts):
+            yield "Revolved profiles are represented by cylinders."
+        if kind != "mjcf" and (a.compound or a.radial):
+            yield "Detailed free contact uses the enclosing proxy and any handle boxes."
+        if kind == "urdf":
+            yield "Contact properties require simulator configuration. Joint effort and speed limits are illustrative."
+        if kind == "usd" and a.joints:
+            yield "Passive joint damping and resistance need engine-specific tuning."
+        if kind == "sdf":
+            yield "Surface contact settings depend on the Gazebo physics backend."
+    if a.sites and kind != "mjcf":
+        yield "Action sites are in the sidecar."
+    if a.behavior and not (kind == "mjcf" and a.behavior == "paired"):
+        yield f"Behavior {a.behavior!r} requires the native runtime or an equivalent controller."
+
+
+def export(model, path, *, strict=False):
+    """Write a model and a checksum-bound sidecar. Reject known losses in strict mode."""
+    path = Path(path)
+    if not isinstance(model, Asset) or path.suffix.lower() not in _FORMATS:
+        raise ValueError("Expected an Asset and .json, .glb, .xml, .urdf, .sdf or USD path")
+    kind = _FORMATS[path.suffix.lower()]
+    losses = tuple(_losses(model, kind))
+    if strict and losses:
+        raise ValueError(" ".join(losses))
+    if kind == "json":
+        path.write_text(model.dumps(), encoding="utf-8")
+        return Report(kind, losses, path, None)
+    if kind == "glb":
+        data = _glb(model)
+    elif kind == "usd":
+        from .usd import serialize
+
+        data = serialize(model, path.suffix.lower())
+    else:
+        from .robot_xml import serialize
+
+        data = serialize(model, kind)
+    aux = path.with_name(path.name + ".robo.json")
+    meta = {
+        "schema": "roboassets/exchange/1",
+        "format": kind,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "losses": losses,
+        "model": json.loads(model.dumps()),
+    }
+    path.write_bytes(data)
+    aux.write_text(json.dumps(meta, sort_keys=True, allow_nan=False), encoding="utf-8")
+    return Report(kind, losses, path, aux)
+
+
+def import_asset(path):
+    """Restore native JSON or a paired export. Reject modified foreign geometry."""
+    path = Path(path)
+    if path.suffix.lower() == ".json":
+        return Asset.loads(path.read_text(encoding="utf-8"))
+    aux = path.with_name(path.name + ".robo.json")
+    if not aux.exists():
+        raise ValueError("Missing RoboAssets sidecar. For external visual files use import_mesh.")
+    meta = json.loads(aux.read_text(encoding="utf-8"))
+    if (
+        meta.get("schema") != "roboassets/exchange/1"
+        or meta.get("format") != _FORMATS.get(path.suffix.lower())
+        or meta.get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest()
+    ):
+        raise ValueError("Sidecar and export do not match")
+    return Asset.loads(json.dumps(meta["model"]))
+
+
+def links(model):
+    if model.movable:
+        yield "body", None, model.parts
+    else:
+        for name, joint in [("fixed", None), *((j.name, j) for j in model.joints)]:
+            yield name, joint, tuple(p for p in model.parts if p.link == name)
+
+
+def mass_properties(model, parts):
+    """Mass, center and inertia about that center in asset axes."""
+    moving = [p for p in parts if p.mass]
+    mass = sum(p.mass for p in moving)
+    if model.movable and (model.compound or model.radial):
+        _, solid = body_frame(model)
+        return mass, solid.center, solid.axes @ np.diag(solid.inertia * mass) @ solid.axes.T
+    com = sum(np.array(p.center) * p.mass for p in moving) / mass
+    inertia = np.zeros((3, 3))
+    for p in moving:
+        d = p.center - com
+        squared = (2 * p.half) ** 2
+        unit = (
+            np.full(3, 0.4 * p.size[0] ** 2) if len(p.size) == 1 else (squared.sum() - squared) / 12
+        )
+        inertia += p.mass * (np.diag(unit) + np.eye(3) * (d @ d) - np.outer(d, d))
+    return mass, com, inertia
+
+
+def primitive(p, collision):
+    """Return shape, full dimensions (or radius and length), and cylinder axis."""
+    if len(p.size) == 1:
+        return "sphere", p.size, "z"
+    if collision:
+        return "box", tuple(p.half * 2), "z"
+    if p.round_axis:
+        i = "xyz".index(p.round_axis)
+        return "cylinder", (p.size[(i + 1) % 3] / 2, p.size[i]), p.round_axis
+    if len(p.size) == 2:
+        return "cylinder", p.size, "z"
+    return "box", p.size, "z"
+
+
+def _glb(model):
+    import trimesh as tm
+
+    from .printing import surface, texture
+
+    scene = tm.Scene()
+    parts = {p.name: p for p in model.parts}
+
+    def add(mesh, p, name, material, uv=None):
+        mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
+        # Z-up metres to glTF Y-up. Preserve node-local origins.
+        pose = np.eye(4)
+        pose[:3, :3] = ((1, 0, 0), (0, 0, 1), (0, -1, 0))
+        pose[:3, 3] = pose[:3, :3] @ p.center
+        scene.add_geometry(mesh, node_name=name, geom_name=name, transform=pose)
+
+    for p in model.parts:
+        if not p.visible:
+            continue
+        kind, size, axis = primitive(p, False)
+        if p.profile:
+            mesh = tm.creation.revolve(np.array(p.profile), sections=48)
+        elif kind == "box":
+            mesh = tm.creation.box(size)
+        elif kind == "sphere":
+            mesh = tm.creation.icosphere(radius=size[0])
+        else:
+            mesh = tm.creation.cylinder(*size, sections=48)
+            mesh.vertices = mesh.vertices @ np.roll(np.eye(3), "xyz".index(axis) + 1, axis=0).T
+        f = p.finish
+        color = np.rint((np.array(f.rgb) / 255) ** 2.2 * 255).astype(np.uint8)
+        add(
+            mesh,
+            p,
+            p.name,
+            tm.visual.material.PBRMaterial(
+                baseColorFactor=color, metallicFactor=f.metal, roughnessFactor=f.roughness
+            ),
+        )
+    for mark in model.markings:
+        from PIL import Image
+
+        p = parts[mark.part]
+        v, faces, uv, aspect = surface(p, mark)
+        uv[:, 1] = 1 - uv[:, 1]
+        im = Image.fromarray(texture(mark, aspect))
+        add(
+            tm.Trimesh(v, faces, process=False),
+            p,
+            "print." + mark.name,
+            tm.visual.material.PBRMaterial(
+                baseColorTexture=im, metallicFactor=0.0, roughnessFactor=0.5
+            ),
+            uv,
+        )
+    return scene.export(file_type="glb")
+
+
+@dataclass(frozen=True)
+class ImportedMesh:
+    """Exact visual skin and explicit simulation proxy, centered with the bottom at zero."""
+
+    asset: Asset
+    skin: object
+
+
+def import_mesh(path, *, name, mass=None, friction=0.55, scale=1.0, up=None):
+    """Load a trusted local GLB, glTF, OBJ or STL as one rigid or stationary object."""
+    from dataclasses import replace
+
+    import robographics as rg
+
+    from .model import Finish, Part
+
+    skin = rg.load_asset(path, scale=scale, up=up)
+    lo, hi = skin.bounds
+    offset = (lo + hi) / 2
+    offset[2] = lo[2]
+    shifted = []
+    for piece in skin.parts:
+        pose = piece.local.copy()
+        pose[:3, 3] -= offset
+        shifted.append(replace(piece, local=pose))
+    if mass is not None and (not np.isfinite(mass) or mass <= 0):
+        raise ValueError("Supply a positive mass in kg or omit it for a fixed body")
+    size = hi - lo
+    proxy = Part(
+        "proxy",
+        (0, 0, size[2] / 2),
+        tuple(size),
+        Finish((163, 169, 173)),
+        "fixed" if mass is None else "body",
+        mass or 0.0,
+        friction,
+    )
+    return ImportedMesh(
+        Asset(name, [proxy]), replace(skin, parts=tuple(shifted), bounds=skin.bounds - offset)
+    )

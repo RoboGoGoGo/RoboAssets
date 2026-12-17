@@ -151,6 +151,10 @@ def _revolve(profile, sides):
     """Smooth shallow bends while retaining hard edges at rims and bases."""
     import robographics as rg
 
+    return rg.Mesh(*_profile_mesh(profile, sides))
+
+
+def _profile_mesh(profile, sides):
     angles = np.arange(sides) * (2 * np.pi / sides)
     radial = np.column_stack((np.cos(angles), np.sin(angles), np.zeros(sides)))
     i = np.arange(sides)
@@ -172,7 +176,7 @@ def _revolve(profile, sides):
             faces.append(np.column_stack((a, b, a + sides)))
         if s:
             faces.append(np.column_stack((a + sides, b, b + sides)))
-    return rg.Mesh(np.vstack(vertices), np.vstack(faces), np.vstack(normals))
+    return np.vstack(vertices), np.vstack(faces), np.vstack(normals)
 
 
 @lru_cache(maxsize=512)
@@ -217,6 +221,7 @@ class Visuals:
         wear=0.0,
         seed=0,
         background=(),
+        skins=None,
     ):
         import robographics as rg
 
@@ -225,6 +230,9 @@ class Visuals:
         self.markings = {}
         self._groups = {}
         self._places = _unique(places)
+        skins = {} if skins is None else skins
+        if set(skins) - {p.name for p in self._places}:
+            raise ValueError("Unknown skin placement")
         background = set(background)
         if background - {p.name for p in self._places}:
             raise ValueError("Unknown background placement")
@@ -232,6 +240,18 @@ class Visuals:
             p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
         }
         for p in self._places:
+            if p.name in skins and p.name not in background:
+                imported = skins[p.name]
+                if imported.asset != p.asset:
+                    raise ValueError("Imported skin and proxy do not match")
+                key = f"{p.name}.{p.asset.parts[0].link}"
+                ident = self.labels.setdefault(key, len(self.labels) + 1)
+                for piece in imported.skin.parts:
+                    live = self.scene.add(
+                        piece.mesh, piece.material, p.root @ piece.local, instance=ident
+                    )
+                    self._groups.setdefault(key, []).append((live, piece.local))
+                continue
             for part in p.asset.parts:
                 if not part.visible:
                     continue

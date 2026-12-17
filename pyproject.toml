@@ -13,6 +13,8 @@ dependencies=["numpy>=1.24"]
 
 [project.optional-dependencies]
 test=["pytest>=8"]
+exchange=["trimesh>=4.4", "Pillow>=10.1","qrcode>=7.4","python-barcode>=0.15"]
+usd=["usd-core>=24.11"]
 labels=["Pillow>=10.1","qrcode>=7.4","python-barcode>=0.15"]
 
 [tool.setuptools.packages.find]

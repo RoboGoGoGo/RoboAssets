@@ -68,6 +68,50 @@ Set `label_resolution` from 64 to 4096 pixels on the longest edge, or zero to om
 
 `roboassets/5` stores named action sites, print regions and extra collision boxes outside radial shells. Apply annotations after assembling components. Existing unannotated models retain their earlier schemas.
 
+### Exchange models with other simulators
+
+One asset can produce a textured GLB for a viewer, a physics model for a simulator and a native description with all its sites and markings. Use the report to check what a consumer can recover directly.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import roboassets as ra
+
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "microwave.xml"
+    appliance = ra.reference("microwave")
+    report = ra.export(appliance, path)
+    print(report.losses)
+    assert ra.import_asset(path) == appliance
+```
+
+| Suffix | Direct contents | Verification and limitations |
+| --- | --- | --- |
+| `.json` | Native geometry, mass, materials, joints, action sites and print data | Exact model round trip. Live simulation state is separate. |
+| `.glb` | Static visual meshes in Y-up metres, PBR color, roughness, metalness and printed textures | Loaded through RoboGraphics. Procedural patterns and bevels are simplified. |
+| `.xml`, `.mjcf` | MuJoCo bodies, joint limits, passive resistance, motor controls, named sites and convex collision components | Tested in MuJoCo, including coupled jaws and a ball settling inside the open mug. |
+| `.urdf` | Links, primitive visuals and collision, inertia, joint axes and limits | Loaded in PyBullet. Use a fixed base for fixtures. Configure contact settings and real actuator limits separately. |
+| `.sdf` | SDFormat model, world attachment, joints, friction and inertia | XML and mass checks only. Gazebo integration remains unverified. |
+| `.usd`, `.usda`, `.usdc` | OpenUSD stage in Z-up metres with rigid bodies, collision, mass, materials and joint limits | Reopened with OpenUSD. Physics stepping in Isaac Sim remains unverified. |
+
+All non-JSON exports write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD currently use enclosing proxies for detailed free bodies, so a mug can be solid in the target simulator.
+
+From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 20 references and five external formats.
+
+For third-party meshes, `ra.import_mesh("object.glb", name="product", mass=0.45)` returns an imported visual skin with an enclosing box. The optional RoboGraphics mesh loader supports trusted local GLB, glTF, OBJ and STL files. Set `scale` in metres per source unit and choose `up="Z"` or `up="Y"` as needed. Omit mass for stationary geometry. The mesh importer has no way to infer real articulation or material properties.
+
+```python
+import roboassets as ra
+import robographics as rg
+
+# With an existing local file and the mesh extras installed
+item = ra.import_mesh("object.glb", name="product", mass=0.45)
+placement = ra.Place("sample", item.asset)
+view = ra.Visuals([placement], skins={"sample": item})
+world = ra.make_world([placement])
+view.update(world, world.step(steps=2))
+```
+
 ### See insertion and grasping
 
 ![A fork pin seats when aligned and stops when rotated. A pair of jaws closes on a dowel.](docs/contact.webp)

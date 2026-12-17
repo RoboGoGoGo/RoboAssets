@@ -6,6 +6,7 @@ from .assembly import assemble
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .coupled import LiquidScene, deformable
 from .devices import Device
+from .exchange import Report, export, import_asset, import_mesh
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
@@ -15,6 +16,10 @@ from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
+    "Report",
+    "export",
+    "import_asset",
+    "import_mesh",
     "ITEM_KINDS",
     "Template",
     "create",

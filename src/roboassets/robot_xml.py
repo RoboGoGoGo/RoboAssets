@@ -1,0 +1,254 @@
+"""Rigid-body interchange. All internal poses and offsets are in asset coordinates."""
+
+from math import pi
+from xml.etree import ElementTree as ET
+
+import numpy as np
+
+from .exchange import links, mass_properties, primitive
+from .scene import _profile_mesh
+from .solids import body_frame
+
+node = ET.SubElement
+_ROT = {"x": (0, pi / 2, 0), "y": (-pi / 2, 0, 0), "z": (0, 0, 0)}
+_INERTIA = ("ixx", "iyy", "izz", "ixy", "ixz", "iyz")
+
+
+def vec(values):
+    return " ".join(f"{x:.12g}" for x in values)
+
+
+def tensor(matrix):
+    return [matrix[i, j] for i, j in ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))]
+
+
+def _rgba(p):
+    return vec([*(np.array(p.finish.rgb) / 255), 1])
+
+
+def _mjcf(a):
+    root = ET.Element("mujoco", model=a.name)
+    node(root, "compiler", angle="radian", inertiafromgeom="false")
+    meshes = node(root, "asset")
+    world = node(root, "worldbody")
+    for link, j, parts in links(a):
+        body = node(world, "body", name=link)
+        if link != "fixed":
+            mass, center, inertia = mass_properties(a, parts)
+            node(
+                body, "inertial", mass=str(mass), pos=vec(center), fullinertia=vec(tensor(inertia))
+            )
+        if j:
+            node(
+                body,
+                "joint",
+                name=j.name,
+                type="hinge" if j.pivot else "slide",
+                axis=vec(j.axis),
+                pos=vec(j.pivot or (0, 0, 0)),
+                limited="true",
+                range=vec((0, j.travel)),
+                damping=str(j.damping),
+                frictionloss=str(j.resistance),
+            )
+        elif a.movable:
+            node(body, "freejoint", name="free")
+        precise = a.movable and (a.compound or a.radial)
+        for p in parts:
+            for collision in (False, True):
+                if (collision and (precise or not p.collision)) or (
+                    not collision and not p.visible
+                ):
+                    continue
+                kind, size, axis = primitive(p, collision)
+                attrs = (
+                    {"rgba": "0 0 0 0", "friction": vec((p.friction, 0.005, 0.0001)), "group": "3"}
+                    if collision
+                    else {"rgba": _rgba(p), "contype": "0", "conaffinity": "0", "group": "2"}
+                )
+                if p.profile and not collision:
+                    vertices, faces, normals = _profile_mesh(p.profile, 48)
+                    name = "surface_" + p.name
+                    node(
+                        meshes,
+                        "mesh",
+                        name=name,
+                        vertex=vec(vertices.ravel()),
+                        face=vec(faces.ravel()),
+                        normal=vec(normals.ravel()),
+                    )
+                    node(body, "geom", type="mesh", mesh=name, pos=vec(p.center), **attrs)
+                    continue
+                dims = (
+                    p.half
+                    if kind == "box"
+                    else (size[0], size[1] / 2)
+                    if kind == "cylinder"
+                    else size
+                )
+                node(
+                    body,
+                    "geom",
+                    type=kind,
+                    pos=vec(p.center),
+                    size=vec(dims),
+                    euler=vec(_ROT[axis]),
+                    **attrs,
+                )
+        if precise:
+            _, solid = body_frame(a)
+            friction = next(p.friction for p in parts if p.collision)
+            for i, (v, *_) in enumerate(solid.parts):
+                name = f"convex_{i}"
+                node(
+                    meshes, "mesh", name=name, vertex=vec((v @ solid.axes.T + solid.center).ravel())
+                )
+                node(
+                    body,
+                    "geom",
+                    type="mesh",
+                    mesh=name,
+                    group="3",
+                    rgba="0 0 0 0",
+                    friction=vec((friction, 0.005, 0.0001)),
+                )
+        for site in a.sites:
+            p = next((p for p in parts if p.name == site.part), None)
+            if p:
+                node(
+                    body,
+                    "site",
+                    name=site.name,
+                    pos=vec(p.center + p.half * site.offset),
+                    size=".002",
+                    rgba="0 0 0 0",
+                )
+    if a.joints:
+        # Native drives already constrain their own guide surfaces. Prevent
+        # artificial friction against the welded backing while retaining loads.
+        contacts = node(root, "contact")
+        for j in a.joints:
+            node(contacts, "exclude", body1="fixed", body2=j.name)
+    if a.behavior == "paired":
+        driver, follower = a.joints
+        node(
+            node(root, "equality"),
+            "joint",
+            joint1=follower.name,
+            joint2=driver.name,
+            polycoef=vec((0, follower.travel / driver.travel, 0, 0, 0)),
+        )
+    if a.joints:
+        actuators = node(root, "actuator")
+        for j in a.joints:
+            node(actuators, "motor", name="drive_" + j.name, joint=j.name)
+    return root
+
+
+def _text(parent, tag, value):
+    node(parent, tag).text = str(value)
+
+
+def _pose(parent, pos, sdf, axis="z"):
+    if sdf:
+        _text(parent, "pose", vec((*pos, *_ROT[axis])))
+    else:
+        node(parent, "origin", xyz=vec(pos), rpy=vec(_ROT[axis]))
+
+
+def _shape(parent, part, collision, offset, sdf):
+    kind, size, axis = primitive(part, collision)
+    _pose(parent, part.center - offset, sdf, axis)
+    container = node(parent, "geometry")
+    if kind == "box":
+        args = {"size": vec(size)}
+    else:
+        args = {"radius": str(size[0])}
+        if kind == "cylinder":
+            args["length"] = str(size[1])
+    if sdf:
+        shape = node(container, kind)
+        for k, v in args.items():
+            _text(shape, k, v)
+        if collision:
+            ode = node(node(node(parent, "surface"), "friction"), "ode")
+            for field in ("mu", "mu2"):
+                _text(ode, field, part.friction)
+        else:
+            _text(node(parent, "material"), "diffuse", _rgba(part))
+    else:
+        node(container, kind, **args)
+        if not collision:
+            node(node(parent, "material", name="finish_" + part.name), "color", rgba=_rgba(part))
+
+
+def _robot(a, sdf):
+    if sdf:
+        root = ET.Element("sdf", version="1.9")
+        model = node(root, "model", name=a.name)
+        if not a.movable:
+            if a.joints:
+                mount = node(model, "joint", name="mount_to_world", type="fixed")
+                _text(mount, "parent", "world")
+                _text(mount, "child", "fixed")
+            else:
+                _text(model, "static", "true")
+    else:
+        model = root = ET.Element("robot", name=a.name)
+    for key, j, parts in links(a):
+        offset = np.array(j.pivot if j and j.pivot else (0.0, 0.0, 0.0))
+        link = node(model, "link", name=key)
+        if sdf:
+            _pose(link, offset, True)
+        if key != "fixed":
+            mass, center, inertia = mass_properties(a, parts)
+            inertial = node(link, "inertial")
+            _pose(inertial, center - offset, sdf)
+            fields = {k: str(v) for k, v in zip(_INERTIA, tensor(inertia), strict=True)}
+            if sdf:
+                _text(inertial, "mass", mass)
+                data = node(inertial, "inertia")
+                for k, v in fields.items():
+                    _text(data, k, v)
+            else:
+                node(inertial, "mass", value=str(mass))
+                node(inertial, "inertia", **fields)
+        for part in parts:
+            if part.visible:
+                _shape(node(link, "visual", name=part.name), part, False, offset, sdf)
+            if part.collision or part.name in a.attachments:
+                _shape(
+                    node(link, "collision", name="collision_" + part.name), part, True, offset, sdf
+                )
+        if j:
+            joint = node(
+                model,
+                "joint",
+                name="joint_" + key if sdf else key,
+                type="revolute" if j.pivot else "prismatic",
+            )
+            if sdf:
+                _text(joint, "parent", "fixed")
+                _text(joint, "child", key)
+                axis = node(joint, "axis")
+                _text(axis, "xyz", vec(j.axis))
+                limit = node(axis, "limit")
+                _text(limit, "lower", 0)
+                _text(limit, "upper", j.travel)
+                dynamics = node(axis, "dynamics")
+                _text(dynamics, "damping", j.damping)
+                _text(dynamics, "friction", j.resistance)
+            else:
+                node(joint, "parent", link="fixed")
+                node(joint, "child", link=key)
+                _pose(joint, offset, False)
+                node(joint, "axis", xyz=vec(j.axis))
+                node(joint, "limit", lower="0", upper=str(j.travel), effort="100", velocity="5")
+                node(joint, "dynamics", damping=str(j.damping), friction=str(j.resistance))
+    return root
+
+
+def serialize(model, kind):
+    tree = _mjcf(model) if kind == "mjcf" else _robot(model, kind == "sdf")
+    ET.indent(tree)
+    return ET.tostring(tree, encoding="utf-8", xml_declaration=True)
