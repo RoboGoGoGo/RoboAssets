@@ -181,8 +181,13 @@ def _profile_mesh(profile, sides):
 
 
 @lru_cache(maxsize=512)
-def _geometry(size, bevel, profile=(), coarse=False, oval=False, segment=None):
+def _geometry(size, bevel, profile=(), coarse=False, oval=False, segment=None, leaf_angles=None):
     import robographics as rg
+
+    if leaf_angles is not None:
+        from .surfaces import leaf
+
+        return rg.Mesh(*leaf(size, leaf_angles))
 
     if segment:
         from .surfaces import loop_segment
@@ -294,6 +299,7 @@ class Visuals:
                         p.name in background,
                         profile is not None and profile.kind == "ellipsoid",
                         loop(p.asset.name, part.name),
+                        profile.angles if profile and profile.kind == "leaf" else None,
                     ),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,

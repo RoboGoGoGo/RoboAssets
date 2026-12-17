@@ -52,15 +52,20 @@ def panel(stock, w, d, h, x, y, z, edge, name="", *, roll=0, pitch=0, yaw=0):
 
 def casing(stock, kind, size, center, angles, edge, name):
     """Place a solid in mm, with a local Z cylinder axis and roll/pitch/yaw in radians."""
-    if kind not in {"box", "cylinder", "ellipsoid"} or min(size) <= 0:
+    if kind not in {"box", "cylinder", "ellipsoid", "leaf"} or min(size) <= 0:
         raise ValueError(f"Invalid casing {name}")
     if kind == "cylinder" and size[0] != size[1]:
         raise ValueError(f"Expected circular section for {name}")
-    valid_radius = edge == 0 if kind == "ellipsoid" else 0 < edge < min(size) / 2
+    valid_radius = edge == 0 if kind in ("ellipsoid", "leaf") else 0 < edge < min(size) / 2
     if not valid_radius:
         raise ValueError(f"Panel radius does not fit {name}")
     x, y, z = center
-    if kind == "ellipsoid":
+    if kind == "leaf":
+        from ..surfaces import leaf_bounds
+
+        offset, (a, b, c) = leaf_bounds(size, angles)
+        x, y, z = (center + offset).tolist()
+    elif kind == "ellipsoid":
         a, b, c = np.linalg.norm(rotation(angles) * size, axis=1)
     else:
         a, b, c = np.abs(rotation(angles)) @ size

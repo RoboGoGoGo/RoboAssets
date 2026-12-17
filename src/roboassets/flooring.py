@@ -359,3 +359,23 @@ FLOORS.update(
         ),
     }
 )
+
+
+def _glasshouse():
+    # Pavers fall visually between two slotted drainage runs. The support
+    # collider stays flat and continuous across the aisles.
+    stone = (_stock((187, 181, 162), "stone", "stone"), _stock((194, 187, 170), "stone", "stone"))
+    for left, right in ((-3400, -1560), (-1440, 1440), (1560, 3400)):
+        n = round((right - left) / 510)
+        dx = (right - left) / n
+        for i in range(n):
+            for j in range(10):
+                yield B(
+                    stone[(i + j) % 2], dx - 5, 554, 18, left + (i + 0.5) * dx, j * 560 - 2520, 54
+                )
+    for x in (-1500, 1500):
+        yield B(c.iron, 120, 5600, 12, x, 0, 54)
+        yield from c.row(80, 70, B(c.steel, 113, 44, 6, x, 0, 66), "y")
+
+
+FLOORS["glasshouse_floor"] = _floor(6800, 5600, _grout, _glasshouse(), "horticulture")

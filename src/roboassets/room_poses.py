@@ -59,6 +59,18 @@ _PRESETS = {
 # The held piece follows a tool frame measured at first contact. In
 # particular, the suction frames also turn during transfer.
 _HANDLING = {
+    "tomato_greenhouse": (
+        "vine_tomato",
+        "pick",
+        "tool",
+        (
+            ("Grip tomato", "pick"),
+            ("Lift", "lift"),
+            ("Over crate", "fold"),
+            ("Set down", "place"),
+            ("Release", "release"),
+        ),
+    ),
     "espresso_bar": (
         "cortado_mug",
         "grasp",

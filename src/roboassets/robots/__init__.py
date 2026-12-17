@@ -7,6 +7,7 @@ from .cleaning import CLEANING
 from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
+from .harvester import tomato_harvester
 from .hexapod import survey_hexapod
 from .humanoids import HUMANOIDS
 from .kinematics import Robot
@@ -49,7 +50,11 @@ def load_robot(name):
     return RIGS[name].build(name)
 
 
-MOBILE_MANIPULATORS = {**DUO, "shelf_picker_robot": shelf_picker()}
+MOBILE_MANIPULATORS = {
+    **DUO,
+    "tomato_harvester": tomato_harvester(),
+    "shelf_picker_robot": shelf_picker(),
+}
 TRACKED = {"inspection_crawler": tracked_crawler()}
 MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}

@@ -401,7 +401,65 @@ def _espresso_bar():
     )
 
 
+def _tomato_greenhouse():
+    from .robots import load_robot
+    from .robots.harvester import CRATE_XY, DECK_Z, PICK_XY
+
+    # Locate the vehicle by the center of its deck. Its folded arm extends
+    # beyond the wheels, so the center of the full assembly is off the axle.
+    x, y = 200, -948
+    robot = load_robot("tomato_harvester")
+    deck = next(p.center for p in robot.asset.parts if p.name == "deck")
+    tx, ty = x + PICK_XY[1], y - PICK_XY[0]
+    return (
+        ("glasshouse_floor", 0, 0, -THICKNESS, 0),
+        *(
+            (bay, -2244 + 1596 * i, 2688, 0, 0)
+            for i, bay in enumerate(
+                ("glasshouse_bay", "extractor_bay", "glasshouse_bay", "glasshouse_bay")
+            )
+        ),
+        *(
+            (bay, -3290, 1310 - 1596 * i, 0, 1)
+            for i, bay in enumerate(("glasshouse_bay", "glasshouse_bay", "extractor_bay"))
+        ),
+        ("irrigation_cistern", 1746, 1802, 0, 0),
+        ("nutrient_injector", 2754, 1903, 0, 0),
+        ("tomato_harvester", x - 1000 * deck[1], y + 1000 * deck[0], 0, -1),
+        ("vented_produce_lug", x + CRATE_XY[1], y - CRATE_XY[0], DECK_Z, -1),
+        ("tomato_trellis", tx - 310, ty, 0, 1),
+        ("vine_tomato", tx, ty, 1012, 1),
+        ("tomato_trellis", tx - 310, ty + 1632, 0, 1),
+        ("vine_tomato", tx, ty + 1632, 1012, 1),
+        ("grow_light_bench", -2096, 1748, 0, 0),
+        ("propagation_tray", -2497, 1662, 900, 0),
+        ("propagation_tray", -1917, 1662, 900, 0),
+        ("potted_basil", -1497, 1750, 900, 0),
+        ("vented_produce_lug", -2440, 1687, 206, 0),
+        ("vented_produce_lug", -2106, 1687, 206, 0),
+        ("vented_produce_lug", -1772, 1687, 206, 0),
+        ("grow_light_bench", -2515, -730, 0, 1),
+        *(("butterhead_lettuce", -2377, -730 + di, 900, 0) for di in (-489, 0, 489)),
+        *(("potted_basil", -2690, -730 + di, 900, 0) for di in (-509, -184, 132, 467)),
+        ("soil_mixing_tub", -2515, -802, 206, 1),
+        ("folding_field_table", 409, 1715, 0, 0),
+        ("pruning_caddy", 134, 1715, 849, 0),
+        ("transplant_spade", 415, 1727, 849, 0),
+        ("pruning_saw", 572, 1711, 849, 0),
+        ("marigold_planter", 771, 1765, 849, 0),
+        ("workshop_trolley", 1873, -938, 0, 1),
+        ("vented_produce_lug", 1873, -1084, 858, 1),
+        ("vented_produce_lug", 1873, -787, 858, 1),
+        *(("vine_tomato", 1873 + dx, -1084 + dy, 874, 0) for dx in (-61, 61) for dy in (-52, 52)),
+        ("propagation_tray", 1873, -938, 483, 1),
+        ("pruning_caddy", 1873, -938, 108, 1),
+        ("marigold_planter", -2633, -2135, 0, 0),
+        ("marigold_planter", -2258, -2135, 0, 0),
+    )
+
+
 STATIONS = {
+    "tomato_greenhouse": _tomato_greenhouse(),
     "espresso_bar": _espresso_bar(),
     "terrain_lab": _terrain_lab(),
     "rov_launch_bay": _rov_launch_bay(),

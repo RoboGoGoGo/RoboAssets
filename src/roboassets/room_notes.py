@@ -1,6 +1,7 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
+    "tomato_greenhouse": "A mobile harvester picks a tomato from a trellis and folds its arm over the crate. The greenhouse includes seedling trays, a potting station, nutrient dosing and irrigation.",
     "espresso_bar": "A Panda arm transfers a cortado mug between two coasters beside the espresso machine and pastry stand. The back bar holds spare cups and brewing tools.",
     "terrain_lab": "A six-legged survey robot steps onto a 64 mm foothold past a timing gate, with a slatted crossing, uneven blocks and motion capture cameras.",
     "rov_launch_bay": "An inspection ROV faces a test weight on a service cradle beside a launch davit, tether reel and pilot console.",

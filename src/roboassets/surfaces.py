@@ -119,6 +119,8 @@ def housing(kind, size, axis, edge, *, compact=False, angles=()):
 
     if kind == "ellipsoid":
         points, triangles, normals = ellipsoid(size, angles=angles)
+    elif kind == "leaf":
+        points, triangles, normals = leaf(size, angles)
     elif kind == "box":
         points, triangles, normals = _box(size, edge, 2 if compact else 3)
     else:
@@ -178,3 +180,58 @@ def loop_segment(size, segment, sides=32):
         normals[:, 2] *= -1
         triangles = triangles[:, ::-1].copy()
     return points, triangles, normals
+
+
+@lru_cache(maxsize=32)
+def _leaf_blank(size):
+    """Closed blade running from -Y to +Y. Both tips sit on local Z = 0."""
+    width, length, height = size
+    count, sides = 14, 16
+    t = np.arange(1, count)[:, None] / count
+    angle = np.arange(sides) * (-2 * np.pi / sides)
+    cross = np.cos(angle)
+    arch = np.sin(t * np.pi)
+    x = cross * arch**0.84 * (1.19 - 0.38 * t)
+    x *= width / (2 * x.max())
+    y = np.broadcast_to((t - 0.5) * length, x.shape)
+    # Roll the margin down and curl the tip back. The top and underside
+    # meet at a continuous edge, with a shallow fold along the midrib.
+    z = arch * (1 - 0.41 * abs(cross) + 0.054 * np.sin(angle) + 0.1 * cross * np.sin(4 * np.pi * t))
+    z *= height / z.max()
+    points = np.column_stack([p.ravel() for p in (x, y, z)])
+    num = len(points)
+    points = np.vstack((points, [0, -length / 2, 0], [0, length / 2, 0]))
+    i = np.arange(num - sides)
+    j = i + 1 - ((i + 1) % sides == 0) * sides
+    start = np.arange(sides)
+    end = num - sides + start
+    triangles = np.vstack(
+        (
+            np.column_stack([i, j, i + sides]),
+            np.column_stack([j, j + sides, i + sides]),
+            np.column_stack([start, np.full(sides, num), np.roll(start, -1)]),
+            np.column_stack([end, np.roll(end, -1), np.full(sides, num + 1)]),
+        )
+    )
+    a, b, c = points[triangles].transpose(1, 0, 2)
+    face = np.cross(b - a, c - a)
+    normals = np.zeros_like(points)
+    for indices in triangles.T:
+        np.add.at(normals, indices, face)
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    return points, triangles, normals
+
+
+def leaf_bounds(size, angles):
+    from .robots.bodywork import rotation
+
+    xyz = _leaf_blank(size)[0] @ rotation(angles).T
+    return (xyz.max(0) + xyz.min(0)) / 2, np.ptp(xyz, axis=0)
+
+
+def leaf(size, angles):
+    from .robots.bodywork import rotation
+
+    xyz, triangles, normals = _leaf_blank(size)
+    center, _ = leaf_bounds(size, angles)
+    return xyz - center @ rotation(angles), triangles, normals
