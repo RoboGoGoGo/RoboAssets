@@ -11,7 +11,7 @@ from .exchange import Report, export, import_asset, import_mesh
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
-from .reference import REFERENCES, reference
+from .reference import REFERENCES, reference, references
 from .scene import Place, Visuals, make_world
 from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
@@ -32,6 +32,7 @@ __all__ = [
     "sample",
     "REFERENCES",
     "reference",
+    "references",
     "Asset",
     "Device",
     "Entry",

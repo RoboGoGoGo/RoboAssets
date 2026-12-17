@@ -3,7 +3,7 @@
 from dataclasses import replace
 from math import ceil
 
-from .reference import reference
+from .reference import reference, references
 from .scene import Place, make_world
 
 
@@ -11,14 +11,11 @@ class Device:
     """An isolated instrumented device. Advance with step so no switch edges are skipped."""
 
     def __init__(self, name, *, dt=0.002, **options):
-        if name not in ("microwave", "refrigerator", "keyboard", "smartphone", "laptop", "faucet"):
+        if name not in ("smartphone", "laptop") and name not in references(fidelity="L2"):
             raise ValueError("No reference controller")
         self.name = name
         self.place = Place("device", reference(name, **options))
-        if (
-            name in ("microwave", "refrigerator", "keyboard", "faucet")
-            and self.place.asset.fidelity != "L2"
-        ):
+        if name in references(fidelity="L2") and self.place.asset.fidelity != "L2":
             raise ValueError("A working controller requires L2")
         self.world = make_world([self.place], dt=dt)
         self.keys = {

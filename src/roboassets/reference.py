@@ -11,7 +11,26 @@ from .variants import create, customize
 _SPECS = json.loads(
     files("roboassets").joinpath("data", "references.json").read_text(encoding="utf-8")
 )
+SHOWCASE = tuple(_SPECS)
+_SPECS.update(
+    json.loads(files("roboassets").joinpath("data", "task_sites.json").read_text(encoding="utf-8"))
+)
 REFERENCES = tuple(_SPECS)
+
+
+def references(*, action=None, fidelity=None, printed=None):
+    """Filter default reference configurations by declared interaction or label."""
+    return tuple(
+        name
+        for name, spec in _SPECS.items()
+        if (fidelity is None or spec["fidelity"] == fidelity)
+        and (printed is None or printed == bool(spec.get("print") or name == "keyboard"))
+        and (
+            action is None
+            or any(action in site[2].split() for site in spec["sites"])
+            or (name == "microwave" and action == "press")
+        )
+    )
 
 
 def _vessel(name, fidelity):

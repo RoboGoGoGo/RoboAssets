@@ -8,7 +8,23 @@
 
 [![Twenty reference objects including a microwave, a keyboard, open cookware, tools and an entry door](docs/references.jpg)](src/roboassets/data/references.json)
 
-`ra.REFERENCES` lists 20 annotated models built from the catalog and specialized generators. These are selectable configurations. They do not inflate the preset count.
+[Browse all 209 annotated reference models](docs/references.md) including 141 objects with detailed contact geometry and 34 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
+
+[![Switches, workholding, kitchen tools, plugs and handling equipment](docs/task-objects.jpg)](docs/references.md)
+
+```python
+import roboassets as ra
+
+print(ra.references(action="press", fidelity="L2", printed=True))
+button = ra.Device("doorbell_button", texts={"label": "RING"})
+assert button.step({"control": 24}, steps=60)["load.current"] > 0
+assert button.step({"control": 0}, steps=120)["load.current"] == 0
+
+fork = ra.Place("tool", ra.reference("dinner_fork"))
+print(fork.interaction_points()["tines"])
+```
+
+Use `Device.step` for named efforts on any L2 reference. An action site describes where to interact. A blade site helps align a tool, but it cannot cut material by itself. Use the [reference table](docs/references.md) to check which behaviors run in the simulator.
 
 | Try | Physical or interactive features | Scope |
 | --- | --- | --- |
@@ -96,7 +112,7 @@ with TemporaryDirectory() as directory:
 
 All non-JSON exports write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD keep detailed box assemblies and approximate hollow vessels with a cylindrical floor and tilted wall segments. The seams can overlap and tapered sections have approximate thickness. Use the native model or MJCF when the exact convex components matter. L0 keeps its simple proxies.
 
-From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 20 references and five external formats.
+From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 209 references and five external formats.
 
 For third-party meshes, `ra.import_mesh("object.glb", name="product", mass=0.45)` returns an imported visual skin with an enclosing box. The optional RoboGraphics mesh loader supports trusted local GLB, glTF, OBJ and STL files. Set `scale` in metres per source unit and choose `up="Z"` or `up="Y"` as needed. Omit mass for stationary geometry. The mesh importer has no way to infer real articulation or material properties.
 

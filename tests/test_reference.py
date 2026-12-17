@@ -135,3 +135,26 @@ def test_handles_affect_mass_and_keep_interior_open(name):
     assert s[w.key("ball.body", "position")][2] == pytest.approx(
         a.radial.sections[0][0] + 0.02, abs=0.001
     )
+
+
+def test_reference_index():
+    assert len(set(ra.REFERENCES)) == len(ra.REFERENCES) >= 200
+    assert ra.references() == ra.REFERENCES
+    for name in ra.REFERENCES:
+        model = ra.reference(name)
+        assert name in ra.references(fidelity=model.fidelity, printed=bool(model.markings))
+        assert all(name in ra.references(action=action) for action in model.affordances())
+
+
+def test_task_controls_and_sites():
+    pytest.importorskip("robophysics")
+    button = ra.Device("doorbell_button", texts={"label": "RING"})
+    assert button.step({"control": 24}, steps=60)["load.current"] > 0
+    assert button.step({"control": 0}, steps=120)["load.current"] == 0
+    safe = ra.Device("key_safe")
+    assert safe.step({"door": 3}, steps=20)["door.q"] == 0
+    before = safe.place.interaction_points(safe.world)
+    assert safe.step({"release": 24}, steps=80)["door.q"] > 0.02
+    assert np.linalg.norm(safe.place.interaction_points(safe.world)["door"] - before["door"]) > 0.01
+    safe.reset()
+    assert safe.place.state(safe.world)["door.q"] == 0

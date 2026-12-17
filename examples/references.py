@@ -8,6 +8,7 @@ import robographics as rg
 from PIL import Image, ImageDraw, ImageFont
 
 import roboassets as ra
+from roboassets.reference import SHOWCASE
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
@@ -58,7 +59,7 @@ def main():
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.truetype("DejaVuSans-Bold.ttf", 18)
     details = Image.new("RGB", (1600, 800))
-    for i, name in enumerate(ra.REFERENCES):
+    for i, name in enumerate(SHOWCASE):
         eye = (0.49, -1, 0.35)
         if name in (
             "hammer",
