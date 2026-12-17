@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from roboassets.robots import HANDS, ROBOT_IDS, load_robot
+from roboassets.robots import HANDS, ROBOT_IDS, gripper_positions, load_robot
 
 _DEXTEROUS = ("dexterous_right_hand", "dexterous_left_hand")
 
@@ -88,3 +88,59 @@ def test_opposed_pinch(name, side):
     assert _contacts(hand, q, center, "SPHERE", [0.01205, 0, 0]) == pytest.approx(
         {"contact_index_pad": -0.00005, "contact_thumb_pad": -0.00005}, abs=1e-9
     )
+
+
+@pytest.mark.parametrize(("width", "dx"), [(0.004, 0), (0.032, 0.012), (0.067, -0.018), (0.112, 0)])
+def test_parallel_caliper(width, dx):
+    hand = load_robot("servo_parallel_gripper")
+    q = gripper_positions(hand.asset.name, width, offset=dx)
+    sites = hand.interaction_points(q)
+    center = sites["mount"] + [dx, 0, 0.149]
+    for side, sign in (("left", -1), ("right", 1)):
+        np.testing.assert_allclose(
+            sites[side + "_contact"], center + [sign * width / 2, 0, 0], atol=1e-12
+        )
+    contacts = _contacts(hand, q, center, "BOX", [width / 2 + 0.00005, 0.010, 0.014])
+    assert contacts.keys() == {"contact_left_pad", "contact_right_pad"}
+
+
+@pytest.mark.parametrize("diameter", [0.038, 0.044, 0.064, 0.100, 0.120])
+def test_radial_caliper(diameter):
+    hand = load_robot("three_finger_gripper")
+    q = gripper_positions(hand.asset.name, diameter)
+    sites = hand.interaction_points(q)
+    pts = np.array([sites[k + "_contact"] for k in ("front", "left", "right")])
+    center = pts.mean(0)
+    np.testing.assert_allclose(center[:2], sites["mount"][:2], atol=1e-12)
+    np.testing.assert_allclose(pts[:, 2], center[2])
+    np.testing.assert_allclose(np.linalg.norm(pts - center, axis=1), diameter / 2)
+    contacts = _contacts(hand, q, center, "CYLINDER", [diameter / 2 + 0.00005, 0.014, 0])
+    assert contacts.keys() == {"contact_front_pad", "contact_right_pad", "contact_left_pad"}
+
+
+def test_three_finger_cradle():
+    hand = load_robot("three_finger_gripper")
+    q = hand.poses["cradle"]
+    sites = hand.interaction_points(q)
+    ball = sites["mount"].copy()
+    ball[2] = sites["front_contact"][2] - 0.030 * np.sin(np.radians(32))
+    contacts = _contacts(hand, q, ball, "SPHERE", [0.03005, 0, 0])
+    assert contacts == pytest.approx(
+        {f"contact_{k}_pad": -0.00005 for k in ("front", "left", "right")}, abs=1e-9
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "opening", "offset"),
+    [
+        ("servo_parallel_gripper", 0.113, 0),
+        ("servo_parallel_gripper", 0.032, 0.020),
+        ("servo_parallel_gripper", np.nan, 0),
+        ("three_finger_gripper", 0.02, 0),
+        ("three_finger_gripper", 0.07, 0.01),
+        ("dexterous_right_hand", 0.024, 0),
+    ],
+)
+def test_unreachable_openings(name, opening, offset):
+    with pytest.raises(ValueError):
+        gripper_positions(name, opening, offset=offset)

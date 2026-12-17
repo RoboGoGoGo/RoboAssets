@@ -395,6 +395,9 @@ const modelAliases: Record<string, string> = {
     "anthropomorphic left handed five finger gripper opposable thumb",
   dexterous_right_hand:
     "anthropomorphic right handed five finger gripper opposable thumb",
+  servo_parallel_gripper:
+    "two finger gripper independent jaws flat offset block",
+  three_finger_gripper: "radial jaw three finger round tripod cylinder",
   panda_arm: "franka emika 7 axis 7dof collaborative cobot parallel gripper",
   tomato_harvester: "agricultural robot greenhouse fruit picking",
   seven_axis_cobot: "collaborative 7 axis 7dof three finger gripper",
