@@ -62,3 +62,25 @@ def test_teaching_arm_pinch_fits_square_dowel():
     assert 0.016 < left[2] < dowel.bounds[1, 2] - 0.016
     raised = arm.interaction_points(arm.poses["show"])
     assert min(raised[k][2] for k in ("left_pad_center", "right_pad_center")) > dowel.bounds[1, 2]
+
+
+def test_twin_arm_targets():
+    import roboassets as ra
+
+    arms = load_robot("bimanual_assembly_robot")
+    unit = ra.Place("unit", arms.asset)
+    board = unit.on("top", "board", ra.load("circuit_board"), offset=(-0.139, -0.148))
+    sample = unit.on("top", "sample", ra.load("inspection_coupon"), offset=(0.161, -0.154))
+    paired = arms.interaction_points(arms.poses["paired"])
+
+    def face(place, id):
+        part = next(p for p in place.asset.parts if p.name == id)
+        return np.add(place.center, part.center) + np.array([0, 0, part.half[2]])
+
+    np.testing.assert_allclose(paired["board_probe"], face(board, "body_1"))
+    for i in range(4):
+        np.testing.assert_allclose(paired[f"land_{i}"], face(sample, f"body_{i + 1}"))
+    for side, other in (("probe", "land_0"), ("pick", "board_probe")):
+        np.testing.assert_allclose(
+            arms.interaction_points(arms.poses[side])[other], arms.interaction_points()[other]
+        )
