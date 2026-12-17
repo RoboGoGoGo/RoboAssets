@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --outfile=../build/viewer.js"
+  },
+  "dependencies": {
+    "three": "0.181.2",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

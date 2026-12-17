@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RoboAssets · Model library</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        --ink: #1a292a;
+        --muted: #596a69;
+        --line: #dde2df;
+        --accent: #006e61;
+        --wash: #e1f1eb;
+      }
+      body {
+        margin: 0;
+        background: white;
+        color: var(--ink);
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        display: grid;
+        grid-template-columns: clamp(330px, 28vw, 425px) 1fr;
+        grid-template-rows: 62px 1fr;
+        height: 100vh;
+        height: 100dvh;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+        min-width: 0;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        font-weight: 550;
+      }
+      button:hover,
+      select:hover {
+        border-color: #8eaaa4;
+        background: #f4f8f7;
+      }
+      :focus-visible {
+        outline: 3px solid #eaa641;
+        outline-offset: -2px;
+      }
+      header,
+      nav,
+      .row,
+      .actions,
+      .controls,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        grid-column: 1/-1;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      header strong {
+        font-size: 21px;
+        letter-spacing: -0.9px;
+      }
+      .spacer {
+        flex: 1;
+      }
+      small,
+      #summary,
+      .hint,
+      footer,
+      output {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      header small,
+      #eyebrow,
+      .stat b {
+        font:
+          600 11px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      header small {
+        margin-left: 8px;
+      }
+      #about,
+      .link {
+        border: 0;
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      dialog {
+        width: min(580px, 92vw);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        color: inherit;
+        padding: 24px;
+      }
+      dialog::backdrop {
+        background: #14262a66;
+      }
+      pre {
+        white-space: pre-wrap;
+        font-size: 12px;
+      }
+      aside {
+        border-right: 1px solid var(--line);
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .filters {
+        padding: 20px 18px 9px;
+        display: grid;
+        gap: 11px;
+      }
+      #search {
+        width: 100%;
+        font-size: 15px;
+        background: #f5f6f4;
+        padding: 12px;
+      }
+      nav {
+        gap: 4px;
+        background: #eff2ef;
+        border-radius: 9px;
+        padding: 4px;
+      }
+      nav button {
+        background: transparent;
+        border: 0;
+        font-size: 13px;
+        flex: 1;
+        padding: 6px;
+        color: var(--muted);
+      }
+      nav button[aria-pressed="true"] {
+        background: white;
+        box-shadow: 0 1px 4px #192c2d1a;
+        color: var(--ink);
+      }
+      #back {
+        padding: 5px;
+        font-size: 12px;
+        color: var(--accent);
+      }
+      .filters select {
+        flex: 1;
+        font-size: 13px;
+        padding: 8px 6px;
+        width: 0;
+      }
+      #summary {
+        padding: 0 4px;
+      }
+      #clear {
+        padding: 4px;
+        border: 0;
+        font-size: 12px;
+        color: var(--accent);
+      }
+      #list {
+        min-height: 0;
+        overflow: auto;
+        flex: 1;
+        padding: 0 12px 15px;
+        scrollbar-width: thin;
+      }
+      .item {
+        width: 100%;
+        border: 1px solid transparent;
+        padding: 8px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .item img {
+        width: 76px;
+        height: 58px;
+        border-radius: 6px;
+        background: #f4f4ef;
+        object-fit: cover;
+      }
+      .item span {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      .item small {
+        display: block;
+        margin-top: 4px;
+        font-weight: 400;
+      }
+      .item[aria-current="true"] {
+        border-color: #9ecbc1;
+        background: var(--wash);
+        color: #074e46;
+      }
+      main {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+      }
+      #stage {
+        position: relative;
+        background: radial-gradient(ellipse at 50% 36%, #fff, #eff2ef 84%);
+        flex: 1;
+        min-height: 360px;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      #stage canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: grab;
+      }
+      #stage canvas:active {
+        cursor: grabbing;
+      }
+      #stage .title {
+        position: absolute;
+        top: 24px;
+        left: 30px;
+        right: 160px;
+        pointer-events: none;
+      }
+      #eyebrow {
+        color: var(--accent);
+      }
+      h1 {
+        font-size: clamp(22px, 2.5vw, 38px);
+        letter-spacing: -1.2px;
+        line-height: 1.1;
+        margin: 6px 0;
+      }
+      .controls {
+        position: absolute;
+        right: 22px;
+        top: 24px;
+        gap: 6px;
+      }
+      .controls button {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+      .controls button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+      }
+      .hint {
+        position: absolute;
+        bottom: 15px;
+        width: 100%;
+        text-align: center;
+        pointer-events: none;
+      }
+      #error {
+        position: absolute;
+        top: 46%;
+        left: 8%;
+        width: 84%;
+        text-align: center;
+      }
+      #details {
+        padding: 20px 28px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .actions {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        margin-right: 23px;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat b {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      #glb {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+      #glb:hover {
+        background: #005349;
+      }
+      #options {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        max-height: 126px;
+        overflow: auto;
+      }
+      #options:empty {
+        display: none;
+      }
+      #options select {
+        font-size: 13px;
+        max-width: 100%;
+      }
+      #options button {
+        font-size: 12px;
+        padding: 5px 9px;
+        border-radius: 6px;
+      }
+      #options label {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+      }
+      #options input {
+        width: 128px;
+        accent-color: var(--accent);
+        padding: 0;
+      }
+      #tags {
+        color: var(--muted);
+        margin: 12px 0 0;
+        font-size: 13px;
+      }
+      footer {
+        padding: 8px 28px 14px;
+        font-size: 11px;
+      }
+      @media (max-width: 900px) {
+        body {
+          grid-template-columns: 300px 1fr;
+        }
+        .stat {
+          margin-right: 6px;
+        }
+        .item img {
+          width: 60px;
+          height: 50px;
+        }
+        #details {
+          padding: 14px;
+        }
+        .actions button {
+          font-size: 13px;
+          padding: 9px;
+        }
+        footer {
+          padding: 5px 14px 10px;
+        }
+      }
+      @media (max-width: 720px) {
+        body {
+          display: flex;
+          flex-direction: column;
+          height: auto;
+          min-height: 100dvh;
+        }
+        header {
+          height: 48px;
+          padding: 0 14px;
+        }
+        header small,
+        header .count {
+          display: none;
+        }
+        header strong {
+          font-size: 18px;
+        }
+        main {
+          order: 1;
+          flex: none;
+          overflow: visible;
+        }
+        aside {
+          order: 2;
+          min-height: 400px;
+          border-top: 1px solid var(--line);
+          border-right: 0;
+        }
+        #stage {
+          height: 40dvh;
+          min-height: 290px;
+          flex: none;
+        }
+        #stage .title {
+          top: 14px;
+          left: 14px;
+          right: 128px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        .controls {
+          top: 14px;
+          right: 10px;
+        }
+        .controls button {
+          padding: 6px;
+        }
+        .hint {
+          bottom: 7px;
+          font-size: 11px;
+        }
+        .stat {
+          font-size: 13px;
+        }
+        .stat b {
+          font-size: 9px;
+        }
+        #options {
+          max-height: 92px;
+          margin-top: 10px;
+        }
+        #options:has(button) {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+        #options button {
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .actions .spacer {
+          display: none;
+        }
+        .actions {
+          display: grid;
+          grid-template-columns: 1fr auto;
+        }
+        #native {
+          justify-self: start;
+        }
+        #glb {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .actions .stat:nth-child(2) {
+          text-align: right;
+        }
+        footer {
+          display: none;
+        }
+        #tags {
+          font-size: 12px;
+          margin-top: 6px;
+        }
+        .filters {
+          padding: 10px 14px 4px;
+          gap: 7px;
+        }
+        .item {
+          padding: 6px;
+        }
+        #list {
+          overflow: visible;
+        }
+        #search {
+          font-size: 16px;
+          padding: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg width="29" height="32" viewBox="0 0 30 32" aria-hidden="true">
+        <path fill="#007564" d="M1 9 14 16.4V31L1 23.5Z" />
+        <path fill="#162e30" d="M29 9 16 16.4V31L29 23.5Z" />
+        <path fill="#e07b43" d="M2 7.5 15 0 28 7.5 15 15Z" />
+      </svg>
+      <strong>RoboAssets</strong><small>Library / {{version}}</small>
+      <span class="spacer"></span><span class="count" id="total"></span
+      ><button id="about">About &amp; license</button>
+    </header>
+    <aside>
+      <div class="filters">
+        <input
+          id="search"
+          type="search"
+          aria-label="Search assets"
+          placeholder="Search names, materials, actions…"
+        />
+        <nav aria-label="Asset types"></nav>
+        <div class="row">
+          <select id="family" aria-label="Family"></select
+          ><select id="motion" aria-label="Motion">
+            <option value="">All motion</option>
+            <option value="articulated">Articulated</option>
+            <option value="fixed">Fixed</option>
+            <option value="free">Movable</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="back" hidden>← Back</button
+          ><span id="summary" aria-live="polite"></span>
+          <div class="spacer"></div>
+          <button id="clear">Clear filters</button>
+        </div>
+      </div>
+      <div id="list" aria-label="Results"></div>
+    </aside>
+    <main>
+      <div id="stage">
+        <div class="title">
+          <div id="eyebrow"></div>
+          <h1>Opening library…</h1>
+        </div>
+        <div class="controls">
+          <button aria-pressed="false" id="grid">Grid</button
+          ><button id="reset">Fit view</button>
+        </div>
+        <div id="error" role="alert"></div>
+        <div class="hint">Drag to orbit · Scroll or pinch to zoom</div>
+      </div>
+      <div id="details">
+        <div class="actions">
+          <div class="stat">
+            <b>Width × depth × height</b><span id="size"></span>
+          </div>
+          <div class="stat"><b id="label"></b><span id="spec"></span></div>
+          <div class="spacer"></div>
+          <button id="native">GGG</button
+          ><button id="glb">↓ Download GLB</button>
+        </div>
+        <div id="options"></div>
+        <div id="tags"></div>
+      </div>
+      <footer>
+        RoboGoGoGo RoboAssets contributors · CC BY 4.0
+        <span class="spacer"></span>GLBs show the rest pose
+      </footer>
+    </main>
+    <dialog>
+      <button style="float: right" id="close">Close</button>
+      <h2>RoboAssets {{version}}</h2>
+      <p>
+        This library works offline. Search across names, families, environments,
+        actions, materials, mechanisms and components. Choose a scene member to
+        inspect its individual model.
+      </p>
+      <p>
+        GLB files use metres and Y up. Joint previews show travel from the rest
+        pose. Downloads preserve the original model. GGG files store native
+        models for RoboAssets. Layout JSON uses metres, radians and Z up.
+        Component selectors switch between compatible presets.
+      </p>
+      <p>
+        Software under Apache 2.0. Model content by RoboGoGoGo RoboAssets
+        contributors ·
+        <a href="https://github.com/RoboGoGoGo/RoboAssets">Source</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Credit the contributors, link the license and identify changes when
+        sharing.
+      </p>
+      <details>
+        <summary>Third-party software</summary>
+        <pre>{{licenses}}</pre>
+      </details>
+    </dialog>
+    <script type="application/json" id="data">
+      {{library}}
+    </script>
+    <script>
+      /* viewer-bundle */
+    </script>
+  </body>
+</html>

@@ -1,0 +1,474 @@
+import * as T from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { unzlibSync } from "fflate";
+
+const $ = (id) => document.getElementById(id);
+const bytes = (src) => Uint8Array.from(atob(src), (ch) => ch.charCodeAt(0));
+const label = (s) =>
+  s
+    .replaceAll("_", " ")
+    .replace(/^./, (ch) => ch.toUpperCase())
+    .replace(/^Cnc /, "CNC ");
+const items = JSON.parse($("data").textContent);
+$("data").remove();
+const byName = new Map(items.map((r) => [r.name, r]));
+const models = items.filter((r) => r.kind === "Models");
+for (const r of items) {
+  r.terms = [
+    r.name,
+    r.family,
+    r.environment,
+    r.motion,
+    r.behavior,
+    ...(r.parts || []),
+    ...(r.components || []),
+    ...(r.interactions || []),
+    ...(r.materials || []),
+    ...(r.mechanisms || []),
+    r.motion === "free" ? "movable" : "",
+  ]
+    .join(" ")
+    .replaceAll("_", " ")
+    .toLowerCase();
+}
+const families = Array.from(new Set(models.map((r) => r.family))).sort();
+$("total").textContent =
+  models.length.toLocaleString("en-US") +
+  " models · " +
+  families.length +
+  " families";
+$("family").add(new Option("All families", ""));
+for (const family of families)
+  $("family").add(new Option(label(family), family));
+$("about").onclick = () => document.querySelector("dialog").showModal();
+$("close").onclick = () => document.querySelector("dialog").close();
+
+let previous,
+  current,
+  kind = "All",
+  matches = [],
+  shown = 0;
+const stage = $("stage");
+const floor = new T.Mesh(
+  new T.PlaneGeometry(20, 20),
+  new T.ShadowMaterial({ opacity: 0.16 }),
+);
+const scene = new T.Scene(),
+  camera = new T.PerspectiveCamera(34, 1, 0.001, 100);
+const loader = new GLTFLoader();
+let renderer,
+  controls,
+  grid,
+  object,
+  radius,
+  revision = 0;
+const draw = () => {
+  if (renderer) renderer.render(scene, camera);
+};
+function fit() {
+  if (!object || !stage.clientWidth || !stage.clientHeight) return;
+  const elevation = current.parts?.length ? 0.78 : 0.53;
+  const margin = stage.clientHeight < 380 ? 1.1 : 1.04;
+  const halfAngle = (camera.fov * Math.PI) / 360;
+  const angle = Math.min(
+    halfAngle,
+    Math.atan(Math.tan(halfAngle) * camera.aspect),
+  );
+  const distance = (margin * radius) / Math.sin(angle);
+  camera.position.set(0.48, elevation, 1).normalize().multiplyScalar(distance);
+  camera.near = radius / 200;
+  camera.far = distance + radius * 80;
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  controls.minDistance = radius * 0.1;
+  controls.maxDistance = distance * 6;
+  controls.update();
+  draw();
+}
+try {
+  renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  stage.append(renderer.domElement);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.addEventListener("change", draw);
+  const room = new RoomEnvironment();
+  const pmrem = new T.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  room.dispose();
+  pmrem.dispose();
+  scene.environmentIntensity = 0.5;
+  const light = new T.DirectionalLight(0xfff5e5, 1.75);
+  light.position.set(-3, 6, 3);
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  Object.assign(light.shadow.camera, {
+    near: 0.01,
+    far: 18,
+    left: -2,
+    right: 2,
+    top: 2,
+    bottom: -2,
+  });
+  light.shadow.normalBias = 0.003;
+  light.shadow.camera.updateProjectionMatrix();
+  scene.add(light, new T.HemisphereLight(0xf5fbff, 0xefe9dc, 0.5));
+  grid = new T.GridHelper(5, 30, 0x879993, 0xaabcb6);
+  grid.visible = false;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.55;
+  scene.add(grid);
+
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  new ResizeObserver(() => {
+    if (!stage.clientHeight) return;
+    camera.aspect = stage.clientWidth / stage.clientHeight;
+    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    fit();
+  }).observe(stage);
+  $("reset").onclick = fit;
+  $("grid").onclick = () => {
+    grid.visible = !grid.visible;
+    $("grid").setAttribute("aria-pressed", grid.visible);
+    draw();
+  };
+} catch {
+  renderer = null;
+  $("error").textContent =
+    "WebGL 2 is unavailable. You can still search and download models.";
+  document.querySelector(".controls").hidden = true;
+  document.querySelector(".hint").hidden = true;
+}
+function dispose(root) {
+  root.removeFromParent();
+  root.traverse((n) => {
+    if (n.isMesh) {
+      n.geometry.dispose();
+      n.material.map?.dispose();
+      n.material.dispose();
+    }
+  });
+}
+function vector([x, y, z]) {
+  return new T.Vector3(x, z, -y);
+}
+function joints(r, root) {
+  for (const joint of r.joints || []) {
+    const nodes = joint.members
+      .map((name) => root.getObjectByName(name))
+      .filter(Boolean);
+    if (!nodes.length) continue;
+    const original = nodes.map((n) => {
+      n.updateMatrix();
+      return n.matrix.clone();
+    });
+    const wrapper = document.createElement("label");
+    const slider = document.createElement("input");
+    const value = document.createElement("output");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = 100;
+    slider.value = 0;
+    slider.oninput = () => {
+      const q = (joint.travel * Number(slider.value)) / 100;
+      const axis = vector(joint.axis),
+        move = new T.Matrix4();
+      if (joint.pivot) {
+        const p = vector(joint.pivot);
+        move
+          .makeTranslation(p)
+          .multiply(new T.Matrix4().makeRotationAxis(axis, q))
+          .multiply(new T.Matrix4().makeTranslation(p.negate()));
+        value.textContent = Math.round((q * 180) / Math.PI) + "°";
+      } else {
+        move.makeTranslation(axis.multiplyScalar(q));
+        value.textContent = (q * 1000).toFixed(1) + " mm";
+      }
+      nodes.forEach((node, i) => {
+        node.matrixAutoUpdate = false;
+        node.matrix.multiplyMatrices(move, original[i]);
+        node.matrixWorldNeedsUpdate = true;
+      });
+      draw();
+    };
+    wrapper.append(label(joint.name), slider, value);
+    $("options").append(wrapper);
+    value.textContent = joint.pivot ? "0°" : "0 mm";
+  }
+}
+async function view(r) {
+  if (!renderer) return;
+  const id = ++revision;
+  if (object) {
+    dispose(object);
+    object = null;
+    draw();
+  }
+  $("error").textContent = "";
+  try {
+    const { scene: root } = await loader.parseAsync(
+      unzlibSync(bytes(r.file)).slice().buffer,
+      "",
+    );
+    if (id !== revision) {
+      dispose(root);
+      return;
+    }
+    const box = new T.Box3().setFromObject(root);
+    const center = box.getCenter(new T.Vector3());
+    const scale = 2 / box.getSize(new T.Vector3()).length();
+    root.traverse((n) => {
+      if (n.isMesh) {
+        n.castShadow = true;
+        n.receiveShadow = true;
+      }
+    });
+    object = new T.Group();
+    object.add(root);
+    object.scale.setScalar(scale);
+    object.position.copy(center).multiplyScalar(-scale);
+    scene.add(object);
+    radius = 1;
+    floor.position.y = (box.min.y - center.y) * scale - 0.003;
+    grid.position.y = floor.position.y + 0.001;
+    joints(r, root);
+    fit();
+  } catch (err) {
+    if (id === revision)
+      $("error").textContent =
+        "Preview failed. The original download remains available.";
+    console.error(err);
+  }
+}
+
+function download(native) {
+  const suffix = native ? (current.parts ? "json" : "ggg") : "glb";
+  const data = native ? bytes(current.native) : unzlibSync(bytes(current.file));
+  const url = URL.createObjectURL(
+    new Blob([data], {
+      type: suffix === "glb" ? "model/gltf-binary" : "application/octet-stream",
+    }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = current.name + "." + suffix;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+$("glb").onclick = () => download(false);
+$("native").onclick = () => download(true);
+function choices(r) {
+  const options = $("options");
+  options.replaceChildren();
+  if (r.parts) {
+    const counts = new Map();
+    for (const id of r.parts) counts.set(id, (counts.get(id) || 0) + 1);
+    for (const [name, n] of counts) {
+      const button = document.createElement("button");
+      button.textContent = label(name) + (n > 1 ? " × " + n : "");
+      button.onclick = () => {
+        previous = { selection: r, kind, query: $("search").value };
+        $("back").hidden = false;
+        jump(byName.get(name));
+      };
+      options.append(button);
+    }
+  } else {
+    const component = r.components;
+    component.forEach((value, i) => {
+      const compatible = models.filter(
+        (a) =>
+          a.components.length === component.length &&
+          a.components.every((part, k) => i === k || part === component[k]),
+      );
+      selector(
+        "Component " + (i + 1),
+        compatible,
+        (a) => label(a.components[i]),
+        r,
+      );
+    });
+    const size = r.name.match(/^(.*)_\d+mm$/);
+    if (size)
+      selector(
+        "Width",
+        models.filter(
+          (a) =>
+            a.family === r.family &&
+            a.name.match(/^(.*)_\d+mm$/)?.[1] === size[1],
+        ),
+        (a) => a.name.split("_").pop().replace("mm", " mm"),
+        r,
+      );
+  }
+}
+function selector(title, values, format, r) {
+  if (values.length < 2) return;
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", title);
+  for (const v of values)
+    select.add(new Option(format(v), v.name, false, v === r));
+  select.onchange = () => jump(byName.get(select.value));
+  $("options").append(select);
+}
+function jump(r) {
+  kind = "Models";
+  $("motion").value = "";
+  $("family").value = r.family;
+  $("search").value = "";
+  filter(r);
+}
+function select(r) {
+  current = r;
+  document
+    .querySelectorAll(".item")
+    .forEach((b) => b.setAttribute("aria-current", b.dataset.id === r.name));
+  document.querySelector("h1").textContent = label(r.name);
+  $("eyebrow").textContent = r.parts
+    ? r.kind === "Rooms"
+      ? "Environment"
+      : "Product set"
+    : label(r.family);
+  $("size").textContent = r.size.join(" × ") + " mm";
+  $("label").textContent = r.parts ? "Objects" : "Motion";
+  $("spec").textContent = r.parts
+    ? r.parts.length
+    : r.motion === "free"
+      ? "Movable"
+      : label(r.motion);
+  $("native").textContent = r.parts ? "Layout JSON" : "GGG";
+  $("tags").textContent = r.parts
+    ? "Select an object above to explore it separately."
+    : Array.from(
+        new Set([
+          r.environment,
+          ...r.materials,
+          ...r.interactions,
+          ...r.mechanisms,
+        ]),
+      )
+        .filter(Boolean)
+        .map(label)
+        .join(" · ");
+  choices(r);
+  view(r);
+}
+function more(limit = shown + 48) {
+  $("more")?.remove();
+  for (const item of matches.slice(shown, limit)) {
+    const button = document.createElement("button");
+    button.className = "item";
+    button.dataset.id = item.name;
+    button.setAttribute("aria-current", current === item);
+    const image = new Image();
+    image.alt = "";
+    image.loading = "lazy";
+    image.src = "data:image/webp;base64," + item.image;
+    const title = document.createElement("span"),
+      desc = document.createElement("small");
+    desc.textContent = item.parts
+      ? (item.kind === "Rooms" ? "Environment" : "Set") +
+        " · " +
+        item.parts.length +
+        " objects"
+      : label(item.family) +
+        " · " +
+        (item.motion === "free" ? "Movable" : label(item.motion));
+    title.append(label(item.name), desc);
+    button.append(image, title);
+    button.onclick = () => {
+      select(item);
+      if (matchMedia("(max-width:720px)").matches) window.scrollTo(0, 0);
+    };
+    $("list").append(button);
+  }
+  shown = Math.min(limit, matches.length);
+  if (shown < matches.length) {
+    const button = document.createElement("button");
+    button.id = "more";
+    button.textContent = "Show more";
+    button.onclick = () => more();
+    $("list").append(button);
+  }
+}
+function filter(target) {
+  const terms = $("search")
+    .value.toLowerCase()
+    .trim()
+    .split(/[\s_-]+/);
+  const motion = $("motion").value,
+    family = $("family").value;
+  matches = items.filter(
+    (r) =>
+      (kind === "All" || r.kind === kind) &&
+      (!motion || motion === r.motion) &&
+      (!family || family === r.family) &&
+      terms.every((t) => r.terms.includes(t)),
+  );
+  if (terms[0]) {
+    const direct = (r) => terms.every((t) => r.name.includes(t));
+    const exact = terms.join("_");
+    const score = (r) =>
+      r.name === exact ? 0 : direct(r) ? 1 : r.parts ? 3 : 2;
+    matches.sort((a, b) => score(a) - score(b));
+  }
+  document
+    .querySelectorAll("nav button")
+    .forEach((b) => b.setAttribute("aria-pressed", kind === b.textContent));
+  $("summary").textContent =
+    matches.length.toLocaleString("en-US") +
+    (matches.length === 1 ? " result" : " results");
+  $("list").replaceChildren();
+  $("list").scrollTop = 0;
+  shown = 0;
+  document.querySelector("main").hidden = matches.length === 0;
+  if (!matches.length) {
+    $("list").textContent = "No matches. Try fewer terms or clear the filters.";
+    return;
+  }
+  more(Math.max(48, matches.indexOf(target) + 1));
+  select(target || matches[0]);
+  if (target && matchMedia("(max-width:720px)").matches) window.scrollTo(0, 0);
+  if (target && !matchMedia("(max-width:720px)").matches)
+    $("list")
+      .querySelector("[aria-current=true]")
+      ?.scrollIntoView({ block: "nearest" });
+}
+$("back").onclick = () => {
+  kind = previous.kind;
+  $("search").value = previous.query;
+  $("motion").value = "";
+  $("family").value = "";
+  $("back").hidden = true;
+  filter(previous.selection);
+  if (matchMedia("(max-width:720px)").matches) window.scrollTo(0, 0);
+};
+function reset(tab) {
+  $("back").hidden = true;
+  kind = tab;
+  $("family").value = "";
+  $("motion").value = "";
+  filter();
+}
+for (const name of ["All", "Models", "Rooms", "Sets"]) {
+  const btn = document.createElement("button");
+  btn.textContent = name;
+  btn.onclick = () => reset(name);
+  document.querySelector("nav").append(btn);
+}
+$("search").oninput = () => filter();
+for (const name of ["family", "motion"])
+  $(name).onchange = () => {
+    kind = "Models";
+    filter();
+  };
+$("clear").onclick = () => {
+  $("search").value = "";
+  reset("All");
+};
+filter();

@@ -4,7 +4,7 @@
 
 **1,651 base definitions and 2,910 modular assemblies in 236 families** · 6,321 preset IDs · 4,871 movable objects · 222 fixed fixtures · 1,228 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-**New in 0.18** · [Eight furnished layouts](#place-a-furnished-layout), 135 standalone designs and 78 modular rail parts. The 213 new models include 20 fixtures with working slides. [Install](#install)
+**New in 0.18** · [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip), [Eight furnished layouts](#place-a-furnished-layout), 135 standalone designs and 78 modular rail parts. The 213 new models include 20 fixtures with working slides. [Install](#install)
 
 [![Guest suite, lounge, breakfast buffet, restaurant kitchen, inspection line, machine shop, slide and drive assemblies](docs/environments.jpg)](#place-a-furnished-layout)
 
@@ -12,12 +12,21 @@
 
 | Package | Contents |
 | --- | --- |
+| [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
 | [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 8 GLB scenes with 90 placed instances of 82 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 71 assembled GLB scenes, 759 individual GLBs, the same 759 objects as self-contained GGG files and a JSON layout index |
 | [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.18.0.zip) | 6,321 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
 | [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.18.0.zip) | 6,321 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.18.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
+
+## Browse offline
+
+[![RoboAssets offline viewer showing the furnished guest suite](docs/browser.jpg)](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip)
+
+[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip) and open the extracted HTML. Search across names, components, environments, actions and materials. Select an object in a layout to inspect it separately. Change the size or swap compatible components using the selectors on supported models. Sliders preview individual hinges and slides. Downloads keep the original rest pose. Use GLB for visual models, GGG for native models and JSON for layout coordinates.
+
+The viewer works without a network connection or Python installation. [Build and test the browser](browser/README.md).
 
 ## Place a furnished layout
 
