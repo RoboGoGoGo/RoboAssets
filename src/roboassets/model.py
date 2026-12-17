@@ -6,6 +6,8 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
+from .materials import Material, Reading
+
 
 def _vec(value, n=3):
     array = np.asarray(value, dtype=float)
@@ -61,6 +63,8 @@ class Part:
     collision: bool = True
     visible: bool = True
     profile: tuple = ()
+    material: Material | None = None
+    mass_source: Reading | None = None
 
     @classmethod
     def revolved(cls, name, profile, finish, link="fixed", *, xy=(0, 0)):
@@ -83,6 +87,18 @@ class Part:
     def __post_init__(self):
         _name(self.name)
         _name(self.link)
+        if self.material is not None and not (
+            self.collision
+            and isinstance(self.material, Material)
+            and self.material.friction.value == self.friction
+        ):
+            raise ValueError("Material must match collider friction")
+        if self.mass_source is not None and not (
+            self.mass > 0
+            and isinstance(self.mass_source, Reading)
+            and self.mass_source.value == self.mass
+        ):
+            raise ValueError("Mass source must match moving mass")
         n = len(self.size)
         object.__setattr__(self, "center", _vec(self.center))
         object.__setattr__(self, "size", _vec(self.size, n))
@@ -169,10 +185,46 @@ class Joint:
 
 
 @dataclass(frozen=True)
+class Radial:
+    """Polygonal base followed by annular walls. All dimensions in metres."""
+
+    foot: float
+    sections: tuple
+    sides: int = 12
+
+    def __post_init__(self):
+        rows = tuple(_vec(row) for row in self.sections)
+        object.__setattr__(self, "sections", rows)
+        if not (
+            type(self.sides) is int
+            and 8 <= self.sides <= 48
+            and self.sides % 4 == 0
+            and 0 < self.foot < math.inf
+            and 1 <= len(rows) <= 16
+        ):
+            raise ValueError("Invalid radial resolution or base")
+        last = 0
+        for z, outer, inner in rows:
+            if z <= last or not 0 <= inner < outer or (inner == 0) != (len(rows) == 1):
+                raise ValueError("Expected increasing height and valid wall radii")
+            last = z
+
+    @property
+    def capacity(self):
+        """Interior volume below the rim in cubic metres."""
+        area = self.sides * math.sin(2 * math.pi / self.sides) / 2
+        return area * sum(
+            (h - z) * (a * a + a * b + b * b) / 3
+            for (z, _, a), (h, _, b) in zip(self.sections, self.sections[1:], strict=False)
+        )
+
+
+@dataclass(frozen=True)
 class Asset:
     name: str
     parts: tuple
     joints: tuple = ()
+    radial: Radial | None = None
 
     def __post_init__(self):
         _name(self.name)
@@ -191,6 +243,17 @@ class Asset:
                 raise ValueError("A free asset needs one collision proxy and no fixtures")
         elif used - {"fixed"} != links:
             raise ValueError("Joint and link names do not match")
+        if self.radial is not None:
+            proxy = next((p for p in self.parts if p.collision), None)
+            if not (
+                isinstance(self.radial, Radial)
+                and self.movable
+                and len(proxy.size) == 2
+                and self.radial.sections[-1][0] == proxy.size[1]
+                and max(self.radial.foot, *(row[1] for row in self.radial.sections))
+                <= proxy.size[0]
+            ):
+                raise ValueError("Radial collision must fit the free cylinder")
         for link in used:
             group = [p for p in self.parts if p.link == link]
             if not any(p.visible for p in group) or not any(p.collision for p in group):
@@ -219,21 +282,45 @@ class Asset:
         version = "roboassets/1"
         for row in spec["parts"]:
             if row["profile"]:
-                version = "roboassets/2"
+                version = max(version, "roboassets/2")
             else:
                 del row["profile"]
+            for field in ("material", "mass_source"):
+                if row[field] is None:
+                    del row[field]
+                else:
+                    version = "roboassets/3"
+        if self.radial is None:
+            del spec["radial"]
+        else:
+            version = "roboassets/3"
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
     def loads(cls, text):
         doc = json.loads(text)
-        if doc.get("schema") not in ("roboassets/1", "roboassets/2"):
+        if doc.get("schema") not in ("roboassets/1", "roboassets/2", "roboassets/3"):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
+        if "radial" in spec:
+            if doc["schema"] != "roboassets/3":
+                raise ValueError("Radial shapes require roboassets/3")
+            spec["radial"] = Radial(**spec["radial"])
         parts = []
         for row in spec.pop("parts"):
             if "profile" in row and doc["schema"] == "roboassets/1":
                 raise ValueError("Profiles require roboassets/2")
+            if "material" in row or "mass_source" in row:
+                if doc["schema"] != "roboassets/3":
+                    raise ValueError("Physical records require roboassets/3")
+                if "mass_source" in row:
+                    row["mass_source"] = Reading(**row["mass_source"])
+                if "material" in row:
+                    m = row["material"]
+                    m["friction"] = Reading(**m["friction"])
+                    if m.get("density") is not None:
+                        m["density"] = Reading(**m["density"])
+                    row["material"] = Material(**m)
             parts.append(Part(finish=Finish(**row.pop("finish")), **row))
         joints = [Joint(**j) for j in spec.pop("joints")]
         return cls(parts=parts, joints=joints, **spec)

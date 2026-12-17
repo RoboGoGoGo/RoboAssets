@@ -7,6 +7,7 @@ from itertools import product
 import numpy as np
 
 from .model import Asset, _vec, frame
+from .solids import body_frame
 
 
 @dataclass(frozen=True)
@@ -174,6 +175,9 @@ class Visuals:
         self.labels = {}
         self._groups = {}
         self._places = _unique(places)
+        self._local = {
+            p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
+        }
         for p in self._places:
             for part in p.asset.parts:
                 if not part.visible:
@@ -195,7 +199,7 @@ class Visuals:
             np.matmul(matrix, local, out=live)
 
     def update(self, world, state=None):
-        """Use the public observation and alias API. Free body poses refer to the proxy center."""
+        """Use the public observation and alias API. Body poses use principal axes at the center of mass."""
         if state is None:
             state = world.observe()
         for p in self._places:
@@ -204,14 +208,13 @@ class Visuals:
                 self._move(key, p.root @ j.transform(state[world.key(key, "q")]))
             if p.asset.movable:
                 key = f"{p.name}.body"
-                body = next(part for part in p.asset.parts if part.collision)
                 transform = frame(state[world.key(key, "position")])
                 transform[:3, :3] = state[world.key(key, "rotation")]
-                self._move(key, transform @ frame(-np.array(body.center)))
+                self._move(key, transform @ self._local[p.name])
 
 
 def make_world(places, *, dt=0.005, **options):
-    """Create a RoboPhysics world. Cylinders use enclosing boxes, spheres stay round."""
+    """Create a RoboPhysics world. Radial solids use integrated mass properties."""
     from robophysics.fixture import Fixture
     from robophysics.functional import Machine
     from robophysics.rigid import Body
@@ -230,8 +233,12 @@ def make_world(places, *, dt=0.005, **options):
             shape = {"radius": part.size[0]} if len(part.size) == 1 else {"half_extents": part.half}
             point = (root @ np.r_[part.center, 1])[:3]
             if part.link == "body":
-                body = Body(part.mass, point, friction=part.friction, **shape)
-                body.rotation[:] = rotation
+                local, solid = body_frame(p.asset)
+                initial = root @ local
+                if solid is not None:
+                    shape = {"solid": solid}
+                body = Body(part.mass, initial[:3, 3], friction=part.friction, **shape)
+                body.rotation[:] = initial[:3, :3]
                 bodies.append(body)
                 aliases[key] = body
                 continue

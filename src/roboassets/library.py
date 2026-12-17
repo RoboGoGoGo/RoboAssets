@@ -68,8 +68,14 @@ def search(query="", *, family=None, motion=None):
 
 
 @lru_cache(maxsize=128)
-def load(name):
+def load(name, *, fidelity="L0"):
     """Construct a named default asset on demand, sharing recent immutable results."""
+    if fidelity == "L1":
+        from .solids import detailed
+
+        return detailed(load(name))
+    if fidelity != "L0":
+        raise ValueError("Unknown fidelity")
     if name not in _INDEX:
         raise KeyError(f"Unknown asset {name!r}")
     if name in FIXTURES:

@@ -172,7 +172,7 @@ vase = desk.on("top", "vase", ra.item("vase"), offset=(0.2, 0))
 assert ra.Asset.loads(vase.asset.dumps()) == vase.asset
 ```
 
-Curved objects use a surface of revolution with a cached 48-sided mesh and a 12-sided alternative for distant views. `Part.revolved` takes an ordered list of `(radius, height)` points in metres. Start at the bottom on the axis, follow the outer wall up, then return along the inner surface to the axis. Only assets with profiles use the `roboassets/2` JSON schema. The reader also accepts `roboassets/1` and the writer keeps it for primitive-only assets.
+Curved objects use a surface of revolution with a cached 48-sided mesh and a 12-sided alternative for distant views. `Part.revolved` takes an ordered list of `(radius, height)` points in metres. Start at the bottom on the axis, follow the outer wall up, then return along the inner surface to the axis. Profiles require at least the `roboassets/2` JSON schema. The reader also accepts `roboassets/1` and the writer keeps it for primitive-only assets.
 
 Each free item uses one solid collision proxy. A curved rim, hollow interior, pump, lid or button is visual detail. Use an organizer for containment tasks. [Rebuild the contact sheet](examples/goods.py) with RoboGraphics and Pillow 10.1 or newer.
 
@@ -272,9 +272,42 @@ A placement name prefixes joint and body aliases. Controls persist until changed
 
 ## Data and limits
 
-The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. Free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
+### Choose collision detail per object
 
-The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid, and the ball models use simple spheres with optional stripes. The cup is a solid proxy and cannot contain liquid. The refrigerator has no cooling system. Joint travel limits do not by themselves prevent collisions between two fixtures. Check layout clearances before driving them. Scene generation, control policies and rendering are separate responsibilities.
+`L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl and tumbler have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. Boxes and spheres already have analytic geometry and reject `L1`. Only upgrade objects whose curved surfaces or openings affect the task.
+
+```python
+import roboassets as ra
+
+cup = ra.load("cup", fidelity="L1")
+print(round(cup.radial.capacity * 1e6), "mL")  # 442 mL to the rim
+world = ra.make_world([
+    ra.Place("target", cup),
+    ra.Place("ball", ra.load("table_tennis_ball"), (0, 0, 0.17)),
+], dt=0.0025)
+state = world.step(steps=110)
+print(state[world.key("ball.body", "position")])  # center 26 mm above ground
+```
+
+`Radial` stores a bottom radius and ordered (height, outer radius, inner radius) sections in metres. A single section with inner radius zero closes a solid. The adapter uses a 12-sided base and disjoint convex wall segments. RoboPhysics integrates the uniform-density volume, center of mass and principal inertia, scaled to the specified mass. Body observations use this principal frame. `Visuals.update` converts it back to the asset frame.
+
+### Physical materials and measurement records
+
+```python
+import roboassets as ra
+
+ceramic = ra.Material("ceramic", friction=ra.Reading(0.45), density=ra.Reading(2300))
+cup = ra.apply_material(ra.load("cup", fidelity="L1"), ceramic, mass=ra.Reading(0.19))
+assert ra.Asset.loads(cup.dumps()) == cup
+```
+
+Friction is dimensionless, density is in kg/m³ and mass is in kg. Density is descriptive. Explicit mass drives dynamics. Pass `part=` to select a fixture collider. A `Reading` defaults to `estimated`. For `manufacturer`, `measured` or `calibrated` records, provide a reference and optionally absolute uncertainty in the same units. `fit_slip(angles, support_friction=..., reference=...)` uses repeated onset angles in radians on a known support, accounting for the solver's geometric mean friction. Its uncertainty is the standard error of the fitted coefficients. Use sliding samples only, exclude tipping or rolling and reserve separate trials for validation. No real measurements ship with the presets.
+
+Radial shapes and physical records use `roboassets/3`. Assets without these fields keep the previous formats.
+
+The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
+
+The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid, and the ball models use simple spheres with optional stripes. The default cup has a solid proxy. The refrigerator has no cooling system. Joint travel limits do not by themselves prevent collisions between two fixtures. Check layout clearances before driving them. Scene generation, control policies and rendering are separate responsibilities.
 
 ## Local validation
 

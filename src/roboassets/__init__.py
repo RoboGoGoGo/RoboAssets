@@ -5,7 +5,8 @@ from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .library import Entry, load, search
-from .model import Asset, Finish, Joint, Part
+from .materials import Material, Reading, apply_material, fit_slip
+from .model import Asset, Finish, Joint, Part, Radial
 from .scene import Place, Visuals, make_world
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
@@ -15,8 +16,13 @@ __all__ = [
     "Entry",
     "Finish",
     "Joint",
+    "Material",
+    "Reading",
+    "apply_material",
+    "fit_slip",
     "Part",
     "Place",
+    "Radial",
     "Visuals",
     "assemble",
     "chair",
