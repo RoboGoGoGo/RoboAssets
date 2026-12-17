@@ -2,6 +2,10 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
+[![Simulated oven, sink, dishwasher and microwave operated by joint effort](docs/appliances.webp)](docs/appliances.jpg)
+
+[Open the appliance still](docs/appliances.jpg) · [Run the four-fixture demo](examples/appliances.py) · [Browse the models](src/roboassets/appliances.py)
+
 [![Fruit drops into a divided organizer and three jars ride in a drawer](docs/stocked.webp)](docs/stocked.jpg)
 
 [View the stocked rack](docs/stocked.jpg) · [Run the simulation](examples/stocked.py) · [Place objects on supports](#place-objects-on-supports)
@@ -57,6 +61,28 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
 | `item(kind)` | `jar`, `cup`, `carton`, `can`, `bottle`, `plate` or `fruit` | One free rigid body |
+
+## Appliances and plumbing
+
+| Generator | Joint | Supports for `Place.on` |
+| --- | --- | --- |
+| `oven()` | `door` folds down 90 degrees | `tray_0`, `tray_1`, `cooktop` |
+| `dishwasher()` | `door` folds down 90 degrees | `basket_0`, `basket_1`, `top` |
+| `microwave()` | `door` swings left | `floor`, `top` |
+| `sink()` | `spout` swivels over the basin | `basin` |
+
+```python
+import roboassets as ra
+
+washer = ra.Place("washer", ra.dishwasher())
+micro = washer.on("top", "micro", ra.microwave())
+cup = micro.on("floor", "cup", ra.item("cup"), offset=(-0.05, 0))
+world = ra.make_world([washer, micro, cup])
+state = world.step({world.key("micro.door", "effort"): 1.5}, steps=200)
+print(state[world.key("micro.door", "q")])
+```
+
+Run `python examples/appliances.py` to reproduce the animation. The doors and faucet respond to applied torque, damping, dry friction and gravity. Trays and baskets stay in place. The wire baskets use solid wall collision proxies. Windows are opaque. Dials and keypads are decorative. There is no simulation of electricity, heat, water or wash cycles.
 
 ## Place objects on supports
 
