@@ -155,3 +155,62 @@ def test_visual_import_and_glb(tmp_path):
         visuals = ra.Visuals([p], skins={"item": imported})
         assert visuals.scene.part_count == sum(p.visible for p in model.parts) + len(model.markings)
         assert set(visuals.labels) == {"item.body"}
+
+
+def test_bullet_hollow_mug(tmp_path):
+    pytest.importorskip("robophysics")
+    pb = pytest.importorskip("pybullet")
+    client = pb.connect(pb.DIRECT)
+    try:
+        path = tmp_path / "mug.urdf"
+        ra.export(ra.reference("mug"), path)
+        pb.loadURDF(str(path), useFixedBase=True, physicsClientId=client)
+        pb.setGravity(0, 0, -9.81, physicsClientId=client)
+        sphere = pb.createCollisionShape(pb.GEOM_SPHERE, radius=0.02, physicsClientId=client)
+        ball = pb.createMultiBody(0.003, sphere, basePosition=[0, 0, 0.14], physicsClientId=client)
+        for _ in range(240):
+            pb.stepSimulation(physicsClientId=client)
+        position, _ = pb.getBasePositionAndOrientation(ball, physicsClientId=client)
+        assert position[2] == pytest.approx(0.024, abs=0.003)
+        pb.resetBaseVelocity(ball, [0, 1, 0], physicsClientId=client)
+        for _ in range(80):
+            pb.stepSimulation(physicsClientId=client)
+        position, _ = pb.getBasePositionAndOrientation(ball, physicsClientId=client)
+        assert np.linalg.norm(position[:2]) < 0.025
+        assert position[2] == pytest.approx(0.024, abs=0.003)
+    finally:
+        pb.disconnect(client)
+
+
+def test_segmented_contacts(tmp_path):
+    pytest.importorskip("robophysics")
+    model = ra.load("bowl", fidelity="L1")
+    for ext in ("urdf", "sdf"):
+        path = tmp_path / ("bowl." + ext)
+        ra.export(model, path)
+        data = ET.parse(path)
+        walls = data.findall(".//collision/geometry/box")
+        assert len(walls) == model.radial.sides * (len(model.radial.sections) - 1)
+        assert len(data.findall(".//collision/geometry/cylinder")) == 1
+        assert len(data.findall(".//visual/geometry/box")) == len(walls)
+        model2 = ra.reference("wrench")
+        ra.export(model2, path)
+        assert len(ET.parse(path).findall(".//collision/geometry/box")) == sum(
+            p.visible for p in model2.parts
+        )
+
+
+def test_usd_tapered_bowl(tmp_path):
+    pytest.importorskip("robophysics")
+    pytest.importorskip("pxr.Usd")
+    from pxr import Usd, UsdGeom, UsdPhysics
+
+    model = ra.load("bowl", fidelity="L1")
+    path = tmp_path / "bowl.usda"
+    ra.export(model, path)
+    stage = Usd.Stage.Open(str(path))
+    contacts = [p for p in stage.Traverse() if p.HasAPI(UsdPhysics.CollisionAPI)]
+    assert len(contacts) == 1 + model.radial.sides * (len(model.radial.sections) - 1)
+    wall = next(p for p in contacts if p.GetName() == "contact_radial_wall_0_0")
+    transform = np.array(UsdGeom.Xformable(wall).GetLocalTransformation())
+    assert transform[2, 0] > 0 and transform[2, 2] > 0

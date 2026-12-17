@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 
-from .exchange import links, mass_properties, primitive
+from .exchange import links, mass_properties, portable_shapes, primitive
 from .scene import _profile_mesh
 from .solids import body_frame
 
@@ -149,16 +149,17 @@ def _text(parent, tag, value):
     node(parent, tag).text = str(value)
 
 
-def _pose(parent, pos, sdf, axis="z"):
+def _pose(parent, pos, sdf, axis="z", angles=None):
+    rotation = angles or _ROT[axis]
     if sdf:
-        _text(parent, "pose", vec((*pos, *_ROT[axis])))
+        _text(parent, "pose", vec((*pos, *rotation)))
     else:
-        node(parent, "origin", xyz=vec(pos), rpy=vec(_ROT[axis]))
+        node(parent, "origin", xyz=vec(pos), rpy=vec(rotation))
 
 
-def _shape(parent, part, collision, offset, sdf):
-    kind, size, axis = primitive(part, collision)
-    _pose(parent, part.center - offset, sdf, axis)
+def _shape(parent, part, collision, offset, sdf, geometry, angles):
+    kind, size, axis = geometry
+    _pose(parent, part.center - offset, sdf, axis, angles)
     container = node(parent, "geometry")
     if kind == "box":
         args = {"size": vec(size)}
@@ -213,13 +214,10 @@ def _robot(a, sdf):
             else:
                 node(inertial, "mass", value=str(mass))
                 node(inertial, "inertia", **fields)
-        for part in parts:
-            if part.visible:
-                _shape(node(link, "visual", name=part.name), part, False, offset, sdf)
-            if part.collision or part.name in a.attachments:
-                _shape(
-                    node(link, "collision", name="collision_" + part.name), part, True, offset, sdf
-                )
+        for part, collision, geometry, angles in portable_shapes(a, parts):
+            tag = "collision" if collision else "visual"
+            name = ("collision_" if collision else "") + part.name
+            _shape(node(link, tag, name=name), part, collision, offset, sdf, geometry, angles)
         if j:
             joint = node(
                 model,

@@ -2,12 +2,13 @@
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from math import atan2, cos, hypot, pi, sin, tan
 from pathlib import Path
 
 import numpy as np
 
-from .model import Asset
+from .model import Asset, Part
 from .solids import body_frame
 
 _FORMATS = {
@@ -44,9 +45,11 @@ def _losses(a, kind):
         if any(p.profile or p.bevel or p.finish.pattern != "plain" for p in a.parts):
             yield "Surface details such as bevels and procedural finishes are simplified."
         if kind != "mjcf" and any(p.profile for p in a.parts):
-            yield "Revolved profiles are represented by cylinders."
-        if kind != "mjcf" and (a.compound or a.radial):
-            yield "Detailed free contact uses the enclosing proxy and any handle boxes."
+            yield "Revolved surfaces use cylinders or segmented vessel walls."
+        if kind != "mjcf" and a.radial:
+            yield "Radial contact uses a cylindrical base and tangent boxes for hollow walls."
+        if kind != "mjcf" and a.compound:
+            yield "Compound contact boxes can overlap at seams."
         if kind == "urdf":
             yield "Contact properties require simulator configuration. Joint effort and speed limits are illustrative."
         if kind == "usd" and a.joints:
@@ -151,6 +154,75 @@ def primitive(p, collision):
     if len(p.size) == 2:
         return "cylinder", p.size, "z"
     return "box", p.size, "z"
+
+
+def _shell(model, proxy, finish):
+    """Approximate annular sections with tilted tangent boxes in a standalone file."""
+    spec = model.radial
+    x, y, z = proxy.center
+    z -= proxy.size[1] / 2
+    base, outer, _ = spec.sections[0]
+    yield (
+        Part(
+            "radial_base",
+            (x, y, z + base / 2),
+            (max(spec.foot, outer), base),
+            finish,
+            friction=proxy.friction,
+        ),
+        None,
+    )
+    half_angle = pi / spec.sides
+    for band, (lower, upper) in enumerate(zip(spec.sections[:-1], spec.sections[1:], strict=True)):
+        a, ra, ia = lower
+        b, rb, ib = upper
+        r0, r1 = (ra + ia) / 2, (rb + ib) / 2
+        r = (r0 + r1) / 2
+        pitch = atan2(r1 - r0, b - a)
+        thickness = ((ra - ia) + (rb - ib)) / 2 * cos(pitch)
+        size = (thickness, 2 * max(ra, rb) * tan(half_angle), hypot(r1 - r0, b - a))
+        for k in range(spec.sides):
+            yaw = (2 * k + 1) * half_angle
+            center = (x + r * cos(yaw), y + r * sin(yaw), z + (a + b) / 2)
+            yield (
+                Part(f"radial_wall_{band}_{k}", center, size, finish, friction=proxy.friction),
+                (0, pitch, yaw),
+            )
+
+
+def portable_shapes(model, parts):
+    """Yield part, physical flag, primitive and optional XYZ angles for URDF, SDF and USD."""
+    detailed = model.radial is not None or model.compound
+    if detailed:
+        proxy = next(p for p in parts if p.collision)
+    shell = None
+    if model.radial and model.radial.capacity:
+        shell = max((p for p in parts if p.profile), key=lambda p: p.size[1], default=None)
+    for p in parts:
+        # Some vessels have a separately finished inner floor that would be
+        # coplanar with the top of the generated disk.
+        covered = (
+            shell is not None
+            and len(p.size) == 2
+            and not p.profile
+            and p.center[:2] == proxy.center[:2]
+            and p.size[0] <= model.radial.sections[0][1]
+            and abs(p.size[1] - model.radial.sections[0][0]) < 1e-10
+            and abs(p.center[2] - p.size[1] / 2 - proxy.center[2] + proxy.size[1] / 2) < 1e-10
+        )
+        if p.visible and p is not shell and not covered:
+            yield p, False, primitive(p, False), None
+        if not detailed and p.collision:
+            yield p, True, primitive(p, True), None
+        elif (model.compound and p.visible) or p.name in model.attachments:
+            yield replace(p, friction=proxy.friction), True, primitive(p, True), None
+    if model.radial:
+        finish = shell.finish if shell else proxy.finish
+        for piece, angles in _shell(model, proxy, finish):
+            geometry = primitive(piece, False)
+            if shell:
+                yield piece, False, geometry, angles
+            yield piece, True, geometry, angles
 
 
 def _glb(model):

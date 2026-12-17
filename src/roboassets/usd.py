@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .exchange import links, mass_properties, primitive
+from .exchange import links, mass_properties, portable_shapes
 
 
 def serialize(model, ext):
@@ -34,43 +34,40 @@ def serialize(model, ext):
             api.CreateDiagonalInertiaAttr(Gf.Vec3f(*moments.tolist()))
             rot = Gf.Matrix3d(*axes.T.ravel().tolist()).ExtractRotation().GetQuat()
             api.CreatePrincipalAxesAttr(Gf.Quatf(rot))
-        for p in parts:
-            for physical in (False, True):
-                if physical and not (p.collision or p.name in model.attachments):
-                    continue
-                if not physical and not p.visible:
-                    continue
-                item = path + ("/contact_" if physical else "/visual_") + p.name
-                kind, size, axis = primitive(p, physical)
-                if kind == "box":
-                    shape = UsdGeom.Cube.Define(stage, item)
-                    shape.CreateSizeAttr(1.0)
-                elif kind == "sphere":
-                    shape = UsdGeom.Sphere.Define(stage, item)
-                    shape.CreateRadiusAttr(size[0])
-                else:
-                    shape = UsdGeom.Cylinder.Define(stage, item)
-                    shape.CreateAxisAttr(axis.upper())
-                    shape.CreateRadiusAttr(size[0])
-                    shape.CreateHeightAttr(size[1])
-                shape.AddTranslateOp().Set(Gf.Vec3d(*p.center))
-                if kind == "box":
-                    shape.AddScaleOp().Set(Gf.Vec3f(*map(float, size)))
-                if physical:
-                    shape.CreateVisibilityAttr(UsdGeom.Tokens.invisible)
-                    UsdPhysics.CollisionAPI.Apply(shape.GetPrim())
-                    if p.friction not in materials:
-                        mat = UsdShade.Material.Define(stage, root + f"/friction_{len(materials)}")
-                        friction = UsdPhysics.MaterialAPI.Apply(mat.GetPrim())
-                        friction.CreateStaticFrictionAttr(p.friction)
-                        friction.CreateDynamicFrictionAttr(p.friction)
-                        materials[p.friction] = mat
-                    UsdShade.MaterialBindingAPI.Apply(shape.GetPrim()).Bind(
-                        materials[p.friction], materialPurpose="physics"
-                    )
-                else:
-                    color = (np.asarray(p.finish.rgb) / 255) ** 2.2
-                    shape.CreateDisplayColorAttr([Gf.Vec3f(*color.tolist())])
+        for p, physical, geometry, angles in portable_shapes(model, parts):
+            item = path + ("/contact_" if physical else "/visual_") + p.name
+            kind, size, axis = geometry
+            if kind == "box":
+                shape = UsdGeom.Cube.Define(stage, item)
+                shape.CreateSizeAttr(1.0)
+            elif kind == "sphere":
+                shape = UsdGeom.Sphere.Define(stage, item)
+                shape.CreateRadiusAttr(size[0])
+            else:
+                shape = UsdGeom.Cylinder.Define(stage, item)
+                shape.CreateAxisAttr(axis.upper())
+                shape.CreateRadiusAttr(size[0])
+                shape.CreateHeightAttr(size[1])
+            shape.AddTranslateOp().Set(Gf.Vec3d(*p.center))
+            if angles is not None:
+                shape.AddRotateXYZOp().Set(Gf.Vec3f(*map(degrees, angles)))
+            if kind == "box":
+                shape.AddScaleOp().Set(Gf.Vec3f(*map(float, size)))
+            if physical:
+                shape.CreateVisibilityAttr(UsdGeom.Tokens.invisible)
+                UsdPhysics.CollisionAPI.Apply(shape.GetPrim())
+                if p.friction not in materials:
+                    mat = UsdShade.Material.Define(stage, root + f"/friction_{len(materials)}")
+                    friction = UsdPhysics.MaterialAPI.Apply(mat.GetPrim())
+                    friction.CreateStaticFrictionAttr(p.friction)
+                    friction.CreateDynamicFrictionAttr(p.friction)
+                    materials[p.friction] = mat
+                UsdShade.MaterialBindingAPI.Apply(shape.GetPrim()).Bind(
+                    materials[p.friction], materialPurpose="physics"
+                )
+            else:
+                color = (np.asarray(p.finish.rgb) / 255) ** 2.2
+                shape.CreateDisplayColorAttr([Gf.Vec3f(*color.tolist())])
         if j:
             schema = UsdPhysics.RevoluteJoint if j.pivot else UsdPhysics.PrismaticJoint
             joint = schema.Define(stage, root + "/joint_" + key)
