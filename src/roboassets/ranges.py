@@ -1,6 +1,17 @@
 """Catalog groups with ready-to-use product displays."""
 
-from . import containers, industry, instruments, interiors, market, transport
+from . import (
+    catering,
+    containers,
+    drivetrain,
+    industry,
+    instruments,
+    interiors,
+    market,
+    production,
+    suites,
+    transport,
+)
 
 GROUPS = (
     *containers.GROUPS,
@@ -9,4 +20,8 @@ GROUPS = (
     *interiors.GROUPS,
     *market.GROUPS,
     *industry.GROUPS,
+    *drivetrain.GROUPS,
+    *production.GROUPS,
+    *catering.GROUPS,
+    *suites.GROUPS,
 )

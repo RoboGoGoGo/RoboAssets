@@ -28,10 +28,14 @@ def _verify(data, places):
     np.testing.assert_allclose(scene.bounds, expected, atol=1e-6)
 
 
-def build(output):
+def build(output, *, environments=False):
+    layouts = ra.ENVIRONMENTS if environments else ra.SETS
+    place = ra.place_environment if environments else ra.place_set
     content = {
         "LICENSE-CONTENT": (ROOT / "LICENSE-CONTENT").read_bytes(),
-        "preview.jpg": (ROOT / "docs/everyday.jpg").read_bytes(),
+        "preview.jpg": (
+            ROOT / "docs" / ("environments.jpg" if environments else "everyday.jpg")
+        ).read_bytes(),
         "displays.jpg": (ROOT / "docs/displays.jpg").read_bytes(),
     }
     index = {
@@ -44,8 +48,8 @@ def build(output):
         "sets": {},
     }
     with TemporaryDirectory() as temp:
-        for key in ra.SETS:
-            places = ra.place_set(key)
+        for key in layouts:
+            places = place(key)
             scene = trimesh.Scene()
             records = []
             for p in places:
@@ -54,11 +58,12 @@ def build(output):
                     raise ValueError(f"Cannot restore {p.name}")
                 path = Path(temp) / f"{p.name}.glb"
                 ra.export(p.asset, path)
-                content[f"objects/{p.name}.ggg"] = native
-                content[f"objects/{p.name}.glb"] = path.read_bytes()
+                content[f"objects/{p.asset.name}.ggg"] = native
+                content[f"objects/{p.asset.name}.glb"] = path.read_bytes()
                 records.append(
                     {
                         "name": p.name,
+                        **({"asset": p.asset.name} if environments else {}),
                         "center": p.center,
                         "yaw": p.yaw,
                         "actions": p.asset.affordances(),
@@ -89,4 +94,6 @@ def build(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    build(parser.parse_args().output)
+    parser.add_argument("--environments", action="store_true")
+    args = parser.parse_args()
+    build(args.output, environments=args.environments)

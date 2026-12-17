@@ -2,25 +2,61 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,516 base definitions and 2,832 modular assemblies in 217 families** · 6,108 preset IDs · 4,707 movable objects · 193 fixed fixtures · 1,208 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,651 base definitions and 2,910 modular assemblies in 236 families** · 6,321 preset IDs · 4,871 movable objects · 222 fixed fixtures · 1,228 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-[![A selection of the new product displays, from bakery goods to workcell hardware](docs/displays.jpg)](#browse-the-product-displays)
+**New in 0.18** · [Eight furnished layouts](#place-a-furnished-layout), 135 standalone designs and 78 modular rail parts. The 213 new models include 20 fixtures with working slides. [Install](#install)
 
-**New in 0.17** · 346 standalone products, 12 workcell sockets and 180 compatible attachments. Each new family has a ready-to-place display. [Browse the new families](#browse-the-product-displays) · [Try the fittings](#match-a-fitting-to-a-socket) · [Install](#install)
+[![Guest suite, lounge, breakfast buffet, restaurant kitchen, inspection line, machine shop, slide and drive assemblies](docs/environments.jpg)](#place-a-furnished-layout)
 
 ## Downloads
 
 | Package | Contents |
 | --- | --- |
-| [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 57 assembled GLB scenes, 595 individual GLBs, the same 595 objects as self-contained GGG files and a JSON layout index |
-| [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.17.0.zip) | 6,108 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.17.0.zip) | 6,108 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.17.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 8 GLB scenes with 90 placed instances of 82 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 71 assembled GLB scenes, 759 individual GLBs, the same 759 objects as self-contained GGG files and a JSON layout index |
+| [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.18.0.zip) | 6,321 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.18.0.zip) | 6,321 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.18.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
+## Place a furnished layout
+
+Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own name and pose. Use the same prefix for a complete installation, or place another copy with a different prefix. The download stores locations in metres and yaw in radians, with Z up.
+
+```python
+import roboassets as ra
+
+room = ra.place_environment("guest_suite", (0, 0, 0), prefix="west_")
+lamp = next(p for p in room if p.name == "west_bedside_lamp_2")
+print(lamp.asset.name, lamp.center)
+world = ra.make_world(room, dt=0.002)  # requires RoboPhysics
+world.step(steps=120)
+```
+
+| Layout IDs | Included families and capabilities |
+| --- | --- |
+| `guest_suite`, `studio_lounge` | [Bed frames](docs/catalog.md#bed_frames), [separate mattresses, quilts and pillows](docs/catalog.md#bedding), [sliding drawers](docs/catalog.md#bedroom_storage), [sectional seats](docs/catalog.md#sofa_sections) |
+| `breakfast_buffet`, `restaurant_kitchen` | [Kitchen line](docs/catalog.md#kitchen_line), [removable pans and lids](docs/catalog.md#buffet_pans), [buffet accessories](docs/catalog.md#buffet_service), [countertop machines](docs/catalog.md#countertop_machines) |
+| `inspection_line`, `machine_shop` | [Transfer decks](docs/catalog.md#transfer_line), [machine tools](docs/catalog.md#machine_tools), [work trays and pallets](docs/catalog.md#line_handling). The pusher, shuttle and tool feeds have independent linear joints |
+| `slide_assembly`, `drive_assembly` | [Linear guides](docs/catalog.md#twin_way_slides), [shafts and arbors](docs/catalog.md#drive_shafts), [open square hubs](docs/catalog.md#square_drive_hubs) |
+
+These are open layouts without walls or utilities. Dimensions, friction and masses are estimates. Fabrics and cookware are rigid. Belts and cutters are stationary. The moving axes accept joint commands in the native models. The [layout tests](tests/test_environments.py) check placement, support and short-term stability at rest. Rebuild the scene pack with `python examples/export_sets.py environments.zip --environments`.
+
+### Fit a linear guide
+
+Each of six rails carries twelve removable tools. Align the local X axes, set the carriage origin 12 mm above the rail origin and slide it along X. At this height the lands bear on the saddle with 1 mm of side clearance. These are contact fits with no captive joint. The [fit checks](tests/test_environments.py) cover centered, upright placements at −160, 0 and 160 mm. The six square arbors use 24 mm drives for the ten hubs with 26 mm openings.
+
+```python
+print(ra.search(component="twin_way", interaction="slide"))
+rail = ra.Place("rail", ra.load("twin_way_rail", fidelity="L1"))
+tool = ra.Place("tool", ra.load("twin_way_idler", fidelity="L1"), (0.08, 0, 0.012))
+```
+
 ## Browse the product displays
 
-Each display preserves relative size within the family. Shorter items sit in front, with a clear gap between products. Use `ra.DISPLAYS` for these 46 groups and `ra.SETS` for all 57 arrangements.
+[![A selection of product displays, from bakery goods to workcell hardware](docs/displays.jpg)](docs/catalog.md)
+
+Each display preserves relative size within the family. Shorter items sit in front, with a clear gap between products. Use `ra.DISPLAYS` for these 60 groups and `ra.SETS` for all 71 arrangements.
 
 | Area | Families | Objects |
 | --- | --- | ---: |
@@ -30,6 +66,8 @@ Each display preserves relative size within the family. Shorter items sit in fro
 | Home and hotel | [Seating](docs/catalog.md#seating), [shelving](docs/catalog.md#open_shelving), [lamps](docs/catalog.md#portable_lighting), [tabletop displays](docs/catalog.md#tabletop_displays), [cleaning heads](docs/catalog.md#cleaning_heads), [weights](docs/catalog.md#free_weights), [luggage](docs/catalog.md#travel_luggage) | 70 |
 | Food and retail | [Bakery](docs/catalog.md#bakery_counter), [deli](docs/catalog.md#deli_counter), [cosmetics](docs/catalog.md#cosmetics), [packages](docs/catalog.md#counter_packages), [art tools](docs/catalog.md#artists_tools), [stationery](docs/catalog.md#stationery_shop) | 62 |
 | Industrial and site equipment | [Motors](docs/catalog.md#electric_motors), [controller boards](docs/catalog.md#controller_boards), [terminal blocks](docs/catalog.md#terminal_blocks), [masonry](docs/catalog.md#masonry_units), [carts](docs/catalog.md#service_carts), [barriers](docs/catalog.md#site_barriers) | 60 |
+| Home and hospitality | Bedding, sectional seating, buffet pans and accessories, countertop machines | 54 |
+| Factory and assembly | Line handling, shafts, hubs, six linear guide systems | 110 |
 | Workcell hardware | [12 socket profiles](docs/catalog.md#oblong_mounts), each with 15 attachments | 192 |
 
 ```python
@@ -41,7 +79,7 @@ chair = ra.load("spindle_chair", fidelity="L1")
 print(ra.Place("chair", chair).interaction_points()["seat"])
 ```
 
-The new pieces are rigid bodies with estimated dimensions and masses. Use L1 for open spaces such as pallet channels, shelf bays and the cells in masonry blocks. Rounded parts use box contact envelopes. The vehicle families represent roughly 1:32 display models. Wheels, handles and controls remain fixed. Motors and instruments are unpowered, and foods are rigid.
+The products in these displays are rigid bodies with estimated dimensions and masses. Use L1 for open spaces such as pallet channels, shelf bays and the cells in masonry blocks. Rounded parts use box contact envelopes. The vehicle families represent roughly 1:32 display models. Wheels, handles and controls remain fixed. Motors and instruments are unpowered, and foods are rigid.
 
 ### Match a fitting to a socket
 
@@ -92,15 +130,16 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **4,348** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **4,561** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 1,076 | 1,076 |
+| Standalone | Stock objects, fixtures and task models | 1,211 | 1,211 |
 | Product lines | Five catalog sizes per line | 440 | 2,200 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
+| Linear guides | 6 profiles × (1 rail + 12 carriages) | 78 | 78 |
 | Workcell hardware | 12 profiles × (1 socket + 15 attachments) | 192 | 192 |
 
 ### Fit removable lids and inserts
@@ -514,7 +553,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **1,076 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **1,211 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -734,13 +773,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [4,707 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [4,871 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,707 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,871 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |

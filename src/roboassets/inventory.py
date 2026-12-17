@@ -3,7 +3,7 @@
 import json
 from importlib.resources import files
 
-from . import construction, everyday, food_storage, mechanisms, ranges
+from . import catering, construction, everyday, food_storage, mechanisms, production, ranges, suites
 from .construction import Block, Motion, Stock, register, rod, row
 
 _STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
@@ -81,6 +81,9 @@ def _collection(key):
 
 COLLECTIONS = {key: _collection(key) for key in ("implements", "settings", "mechanisms")}
 COLLECTIONS["food_storage"] = food_storage.designs()
+COLLECTIONS["production"] = production.FIXTURES
+COLLECTIONS["catering"] = catering.FIXTURES
+COLLECTIONS["suites"] = suites.FIXTURES
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):
     if group.family in COLLECTIONS:
         raise ValueError(f"Duplicate collection {group.family}")

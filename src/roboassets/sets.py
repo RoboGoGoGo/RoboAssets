@@ -3,6 +3,7 @@
 import numpy as np
 
 from .everyday import COLLECTIONS
+from .guides import GROUPS as GUIDES
 from .library import load
 from .model import frame
 from .mounts import GROUPS as MOUNTS
@@ -25,10 +26,10 @@ _LAYOUTS = {
         "steamer_basket": (0, 0, 80),
         "steamer_lid": (0, 0, 140),
     },
-    **{g.family: g.layout for g in (*COLLECTIONS, *GROUPS, *MOUNTS)},
+    **{g.family: g.layout for g in (*COLLECTIONS, *GROUPS, *MOUNTS, *GUIDES)},
 }
 SETS = tuple(_LAYOUTS)
-DISPLAYS = tuple(g.family for g in (*GROUPS, *MOUNTS))
+DISPLAYS = tuple(g.family for g in (*GROUPS, *MOUNTS, *GUIDES))
 
 
 def place_set(name, center=(0, 0, 0), *, yaw=0.0, prefix=""):

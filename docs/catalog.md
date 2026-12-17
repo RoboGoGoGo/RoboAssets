@@ -1,12 +1,12 @@
 # Asset catalog
 
-6,108 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+6,321 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
 
 ## household
 
@@ -3648,6 +3648,148 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `display_fence` | 953 × 233 × 595 | 4800 | free | — | construction | grasp, lift, view | — |
 | `market_partition` | 1458 × 544 × 1190 | 16800 | free | — | construction | grasp, lift, view | — |
 
+## drive_shafts
+
+![drive_shafts](catalog/drive_shafts.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `flange_arbor` | 96 × 96 × 107 | 1239 | free | — | machine_shop | grasp, lift, drive | — |
+| `pedestal_arbor` | 110 × 110 × 181 | 1827 | free | — | machine_shop | grasp, lift, drive | — |
+| `bench_arbor` | 130 × 130 × 145 | 2105 | free | — | machine_shop | grasp, lift, drive | — |
+| `stub_arbor` | 76 × 76 × 70 | 763 | free | — | machine_shop | grasp, lift, drive | — |
+| `clutch_arbor` | 115 × 115 × 131 | 1709 | free | — | machine_shop | grasp, lift, drive | — |
+| `test_arbor` | 145 × 145 × 226 | 2837 | free | — | machine_shop | grasp, lift, drive | — |
+| `spindle_blank` | 68 × 68 × 189 | 2009 | free | — | machine_shop | grasp, lift | — |
+| `stepped_axle` | 75 × 75 × 201 | 2177 | free | — | machine_shop | grasp, lift | — |
+| `camshaft_blank` | 64 × 64 × 187 | 2022 | free | — | machine_shop | grasp, lift | — |
+| `shoulder_pin` | 50 × 50 × 128 | 576 | free | — | machine_shop | grasp, lift | — |
+| `drawbar` | 54 × 54 × 242 | 929 | free | — | machine_shop | grasp, lift | — |
+| `clamp_stud` | 44 × 44 × 113 | 364 | free | — | machine_shop | grasp, lift | — |
+
+## square_drive_hubs
+
+![square_drive_hubs](catalog/square_drive_hubs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `drive_spacer` | 44 × 44 × 12 | 106 | free | — | machine_shop | grasp, lift | — |
+| `thrust_plate` | 57 × 57 × 15 | 182 | free | — | machine_shop | grasp, lift | — |
+| `jaw_clutch` | 60 × 60 × 47 | 478 | free | — | machine_shop | grasp, lift | — |
+| `chain_driver` | 80 × 80 × 31 | 379 | free | — | machine_shop | grasp, lift | — |
+| `timing_drum` | 62 × 62 × 37 | 529 | free | — | machine_shop | grasp, lift | — |
+| `belt_sheave` | 59 × 59 × 41 | 517 | free | — | machine_shop | grasp, lift | — |
+| `drive_collar` | 59 × 43 × 34 | 295 | free | — | machine_shop | grasp, lift | — |
+| `pump_rotor` | 62 × 62 × 49 | 542 | free | — | machine_shop | grasp, lift | — |
+| `output_flange` | 62 × 62 × 29 | 416 | free | — | machine_shop | grasp, lift | — |
+| `drive_dog` | 62 × 42 × 31 | 295 | free | — | machine_shop | grasp, lift | — |
+
+## line_handling
+
+![line_handling](catalog/line_handling.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `line_tote` | 488 × 357 × 236 | 1269 | free | — | factory | grasp, lift, store | — |
+| `return_bin` | 397 × 277 × 176 | 816 | free | — | factory | grasp, lift, store | — |
+| `bearing_tray` | 362 × 292 × 59 | 784 | free | — | factory | grasp, lift, store | — |
+| `shaft_tray` | 402 × 337 × 94 | 1014 | free | — | factory | grasp, lift, store | — |
+| `relay_tray` | 327 × 276 × 76 | 665 | free | — | factory | grasp, lift, store | — |
+| `motor_tray` | 437 × 392 × 131 | 1292 | free | — | factory | grasp, lift, store | — |
+| `transfer_pallet` | 455 × 395 × 97 | 4200 | free | — | factory | grasp, lift | — |
+| `inspection_coupon` | 165 × 110 × 38 | 510 | free | — | factory | grasp, lift | — |
+| `sensor_reflector` | 118 × 68 × 134 | 250 | free | — | factory | grasp, lift | — |
+| `line_stop_block` | 185 × 132 × 103 | 640 | free | — | factory | grasp, lift | — |
+
+## buffet_pans
+
+![buffet_pans](catalog/buffet_pans.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `full_hotel_pan` | 530 × 325 × 99 | 937 | free | — | kitchen | grasp, lift, fill | — |
+| `full_pan_cover` | 530 × 325 × 38 | 581 | free | — | kitchen | grasp, lift | — |
+| `half_hotel_pan` | 265 × 325 × 99 | 555 | free | — | kitchen | grasp, lift, fill | — |
+| `half_pan_cover` | 265 × 325 × 38 | 323 | free | — | kitchen | grasp, lift | — |
+| `third_hotel_pan` | 176 × 325 × 99 | 426 | free | — | kitchen | grasp, lift, fill | — |
+| `third_pan_cover` | 176 × 325 × 38 | 236 | free | — | kitchen | grasp, lift | — |
+| `quarter_hotel_pan` | 265 × 162 × 66 | 268 | free | — | kitchen | grasp, lift, fill | — |
+| `quarter_pan_cover` | 265 × 162 × 38 | 193 | free | — | kitchen | grasp, lift | — |
+| `sixth_hotel_pan` | 176 × 162 × 66 | 197 | free | — | kitchen | grasp, lift, fill | — |
+| `sixth_pan_cover` | 176 × 162 × 38 | 150 | free | — | kitchen | grasp, lift | — |
+| `ninth_hotel_pan` | 176 × 108 × 66 | 151 | free | — | kitchen | grasp, lift, fill | — |
+| `ninth_pan_cover` | 176 × 108 × 38 | 122 | free | — | kitchen | grasp, lift | — |
+
+## buffet_service
+
+![buffet_service](catalog/buffet_service.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `carving_platter` | 455 × 275 × 28 | 1800 | free | — | kitchen | grasp, lift, serve | — |
+| `pan_drain_rack` | 500 × 295 × 37 | 680 | free | — | kitchen | grasp, lift | — |
+| `steam_table_bridge` | 18 × 325 × 16 | 220 | free | — | kitchen | grasp, lift | — |
+| `buffet_pan_stand` | 536 × 331 × 172 | 3800 | free | — | kitchen | grasp, lift | — |
+| `chafing_fuel_tin` | 91 × 91 × 64 | 235 | free | — | kitchen | grasp, lift | — |
+| `buffet_label` | 105 × 65 × 60 | 120 | free | — | kitchen | grasp, lift | — |
+| `menu_rail` | 480 × 106 × 143 | 820 | free | — | kitchen | grasp, lift | — |
+| `plate_stacker` | 322 × 322 × 403 | 3200 | free | — | kitchen | grasp, lift | — |
+| `bread_board` | 420 × 260 × 34 | 1380 | free | — | kitchen | grasp, lift | — |
+| `flatware_bin` | 480 × 320 × 91 | 1770 | free | — | kitchen | grasp, lift | — |
+| `napkin_dispenser` | 202 × 146 × 128 | 810 | free | — | kitchen | grasp, lift | — |
+| `condiment_pump` | 108 × 168 × 318 | 750 | free | — | kitchen | grasp, lift, press | — |
+
+## countertop_machines
+
+![countertop_machines](catalog/countertop_machines.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `batch_brewer` | 295 × 419 × 507 | 13142 | free | — | kitchen | grasp, lift, drain | — |
+| `twin_brewer` | 570 × 454 × 582 | 27588 | free | — | kitchen | grasp, lift, drain | — |
+| `juice_fountain` | 360 × 364 × 655 | 13860 | free | — | kitchen | grasp, lift, drain | — |
+| `soda_fountain` | 620 × 469 × 650 | 31031 | free | — | kitchen | grasp, lift, drain | — |
+| `hot_water_tower` | 230 × 334 × 550 | 8096 | free | — | kitchen | grasp, lift, drain | — |
+| `panini_grill` | 380 × 399 × 210 | 9177 | free | — | kitchen | grasp, lift | — |
+| `double_contact_grill` | 700 × 449 × 250 | 19355 | free | — | kitchen | grasp, lift | — |
+| `waffle_station` | 565 × 428 × 205 | 14435 | free | — | kitchen | grasp, lift | — |
+| `crepe_plate` | 420 × 478 × 147 | 13524 | free | — | kitchen | grasp, lift | — |
+| `hot_dog_roller` | 580 × 443 × 196 | 17255 | free | — | kitchen | grasp, lift | — |
+
+## bedding
+
+![bedding](catalog/bedding.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `single_mattress` | 894 × 1998 × 162 | 12006 | free | — | bedroom | grasp, lift, rest | — |
+| `single_quilt` | 890 × 1400 × 68 | 1780 | free | — | bedroom | grasp, lift | — |
+| `queen_mattress` | 1594 × 1998 × 200 | 27189 | free | — | bedroom | grasp, lift, rest | — |
+| `queen_quilt` | 1590 × 1400 × 68 | 3180 | free | — | bedroom | grasp, lift | — |
+| `king_mattress` | 1794 × 1998 × 225 | 34860 | free | — | bedroom | grasp, lift, rest | — |
+| `king_quilt` | 1790 × 1400 × 68 | 3580 | free | — | bedroom | grasp, lift | — |
+| `sleep_pillow` | 660 × 425 × 124 | 910 | free | — | bedroom | grasp, lift | — |
+| `neck_roll` | 560 × 155 × 155 | 620 | free | — | bedroom | grasp, lift | — |
+| `bed_scarf` | 1560 × 325 × 16 | 830 | free | — | bedroom | grasp, lift | — |
+| `folded_throw` | 425 × 420 × 92 | 1050 | free | — | bedroom | grasp, lift | — |
+
+## sofa_sections
+
+![sofa_sections](catalog/sofa_sections.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `armless_seat` | 720 × 880 × 835 | 17740 | free | — | living_room | grasp, lift, sit | — |
+| `left_chaise` | 900 × 1510 × 835 | 38052 | free | — | living_room | grasp, lift, sit | — |
+| `right_chaise` | 900 × 1510 × 835 | 38052 | free | — | living_room | grasp, lift, sit | — |
+| `corner_seat` | 880 × 880 × 835 | 21683 | free | — | living_room | grasp, lift, sit | — |
+| `foot_section` | 720 × 610 × 435 | 12297 | free | — | living_room | grasp, lift, sit | — |
+| `loveseat` | 1520 × 900 × 835 | 38304 | free | — | living_room | grasp, lift, sit | — |
+| `club_settee` | 1980 × 940 × 835 | 52113 | free | — | living_room | grasp, lift, sit | — |
+| `backless_settee` | 1690 × 620 × 625 | 29338 | free | — | living_room | grasp, lift, sit | — |
+| `window_seat` | 1350 × 560 × 435 | 21168 | free | — | living_room | grasp, lift, sit | — |
+| `cinema_sofa` | 2120 × 980 × 1003 | 58172 | free | — | living_room | grasp, lift, sit | — |
+
 ## fixtures
 
 ![fixtures](catalog/fixtures.jpg)
@@ -4323,6 +4465,90 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `talkback_key` | 128 × 113 × 56 | — | articulated | control | studio | press, signal | signal |
 | `shutter_release` | 64 × 104 × 63 | — | articulated | control | studio | press, signal | signal |
+
+## transfer_line
+
+![transfer_line](catalog/transfer_line.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `roller_infeed` | 1200 × 708 × 815 | — | fixed | — | factory | transfer, inspect | — |
+| `belt_conveyor` | 1500 × 640 × 800 | — | fixed | — | factory | transfer, inspect | — |
+| `rail_conveyor` | 1100 × 640 × 844 | — | fixed | — | factory | transfer, inspect | — |
+| `weigh_conveyor` | 850 × 643 × 1326 | — | fixed | — | factory | transfer, inspect | — |
+| `vision_conveyor` | 1000 × 640 × 1522 | — | fixed | — | factory | transfer, inspect | — |
+| `reject_conveyor` | 940 × 958 × 1046 | — | articulated | pusher | factory | transfer, inspect | — |
+| `pallet_shuttle` | 1400 × 640 × 819 | — | articulated | shuttle | factory | transfer, inspect | — |
+| `tunnel_conveyor` | 1600 × 651 × 1522 | — | fixed | — | factory | transfer, inspect | — |
+| `index_conveyor` | 1250 × 710 × 826 | — | fixed | — | factory | transfer, inspect | — |
+| `carton_sealer` | 1050 × 640 × 1522 | — | fixed | — | factory | transfer, inspect | — |
+| `ball_transfer` | 900 × 640 × 800 | — | fixed | — | factory | transfer, inspect | — |
+| `pack_out` | 1200 × 640 × 1185 | — | fixed | — | factory | transfer, inspect | — |
+
+## machine_tools
+
+![machine_tools](catalog/machine_tools.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cnc_mill` | 1550 × 1137 × 1755 | — | articulated | feed | machine_shop | position, slide | — |
+| `edm_station` | 1220 × 1017 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
+| `surface_grinder` | 1320 × 907 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
+| `pillar_drill` | 670 × 827 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
+| `cnc_router` | 1980 × 1347 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
+| `gantry_inspector` | 1250 × 967 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
+| `fiber_marker` | 840 × 707 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
+| `broach_station` | 895 × 917 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
+| `pcb_router` | 960 × 797 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
+| `gantry_dispenser` | 1470 × 1047 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
+
+## kitchen_line
+
+![kitchen_line](catalog/kitchen_line.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `prep_station` | 1200 × 714 × 900 | — | fixed | — | kitchen | prepare, store | — |
+| `pass_station` | 1500 × 714 × 1436 | — | fixed | — | kitchen | prepare, store | — |
+| `dish_return_station` | 920 × 714 × 956 | — | fixed | — | kitchen | prepare, store | — |
+| `hot_well_station` | 1200 × 744 × 1051 | — | fixed | — | kitchen | prepare, store | — |
+| `pastry_station` | 1300 × 714 × 986 | — | fixed | — | kitchen | prepare, store | — |
+| `griddle_station` | 920 × 744 × 1051 | — | fixed | — | kitchen | prepare, store | — |
+| `fryer_station` | 700 × 744 × 1115 | — | fixed | — | kitchen | prepare, store | — |
+| `range_station` | 900 × 744 × 1051 | — | fixed | — | kitchen | prepare, store | — |
+| `wash_station` | 1300 × 714 × 1432 | — | fixed | — | kitchen | prepare, store | — |
+| `coffee_station` | 860 × 714 × 1296 | — | fixed | — | kitchen | prepare, store | — |
+
+## bed_frames
+
+![bed_frames](catalog/bed_frames.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `spindle_single` | 960 × 2060 × 950 | — | fixed | — | bedroom | support, rest | — |
+| `cabin_single` | 960 × 2100 × 760 | — | fixed | — | bedroom | support, rest | — |
+| `iron_single` | 960 × 2102 × 982 | — | fixed | — | bedroom | support, rest | — |
+| `wingback_queen` | 1680 × 2064 × 930 | — | fixed | — | bedroom | support, rest | — |
+| `panel_queen` | 1660 × 2064 × 930 | — | fixed | — | bedroom | support, rest | — |
+| `tufted_queen` | 1660 × 2064 × 930 | — | fixed | — | bedroom | support, rest | — |
+| `canopy_king` | 1860 × 2120 × 2110 | — | fixed | — | bedroom | support, rest | — |
+| `floating_king` | 2220 × 2065 × 920 | — | fixed | — | bedroom | support, rest | — |
+| `hotel_king` | 2440 × 2064 × 954 | — | fixed | — | bedroom | support, rest | — |
+
+## bedroom_storage
+
+![bedroom_storage](catalog/bedroom_storage.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bedside_drawer` | 480 × 425 × 556 | — | articulated | drawer_0_0 | bedroom | pull, store | — |
+| `campaign_chest` | 850 × 515 × 716 | — | articulated | drawer_0_0, drawer_0_1, drawer_0_2 | bedroom | pull, store | — |
+| `lingerie_chest` | 440 × 490 × 1286 | — | articulated | drawer_0_0, drawer_0_1, drawer_0_2, drawer_0_3, drawer_0_4, drawer_0_5 | bedroom | pull, store | — |
+| `double_dresser` | 1380 × 535 × 716 | — | articulated | drawer_0_0, drawer_0_1, drawer_0_2, drawer_1_0, drawer_1_1, drawer_1_2 | bedroom | pull, store | — |
+| `low_credenza` | 1700 × 485 × 526 | — | articulated | drawer_0_0, drawer_0_1, drawer_1_0, drawer_1_1, drawer_2_0, drawer_2_1 | bedroom | pull, store | — |
+| `apothecary_chest` | 1180 × 435 × 906 | — | articulated | drawer_0_0, drawer_0_1, drawer_0_2, drawer_0_3, drawer_1_0, drawer_1_1, drawer_1_2, drawer_1_3, drawer_2_0, drawer_2_1, drawer_2_2, drawer_2_3, drawer_3_0, drawer_3_1, drawer_3_2, drawer_3_3 | bedroom | pull, store | — |
+| `night_drawers` | 435 × 440 × 526 | — | articulated | drawer_0_0, drawer_0_1 | bedroom | pull, store | — |
+| `wide_tallboy` | 1080 × 545 × 1096 | — | articulated | drawer_0_0, drawer_0_1, drawer_0_2, drawer_0_3, drawer_0_4, drawer_1_0, drawer_1_1, drawer_1_2, drawer_1_3, drawer_1_4 | bedroom | pull, store | — |
 
 ## appliances
 
@@ -6033,6 +6259,126 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `zigzag_card_clip` | 84 × 64 × 85 | 190 | free | — | workcell | grasp, lift, insert, slot | — |
 | `zigzag_bit_tray` | 122 × 83 × 76 | 251 | free | — | workcell | grasp, lift, insert, sort | — |
 | `zigzag_buffer` | 84 × 64 × 105 | 235 | free | — | workcell | grasp, lift, insert, cushion | — |
+
+## flat_way_slides
+
+![flat_way_slides](catalog/flat_way_slides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `flat_way_rail` | 420 × 100 × 24 | 3360 | free | — | machine_shop | grasp, lift, guide | — |
+| `flat_way_anvil` | 96 × 96 × 60 | 1583 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `flat_way_cradle` | 96 × 96 × 64 | 1381 | free | — | machine_shop | grasp, lift, slide, locate | — |
+| `flat_way_fence` | 96 × 96 × 96 | 1915 | free | — | machine_shop | grasp, lift, slide, stop | — |
+| `flat_way_spindle` | 96 × 96 × 141 | 2128 | free | — | machine_shop | grasp, lift, slide, rotate | — |
+| `flat_way_idler` | 96 × 96 × 90 | 1469 | free | — | machine_shop | grasp, lift, slide, guide | — |
+| `flat_way_wire_guide` | 96 × 96 × 76 | 1061 | free | — | machine_shop | grasp, lift, slide, route | — |
+| `flat_way_sensor` | 96 × 96 × 122 | 2541 | free | — | machine_shop | grasp, lift, slide, detect | — |
+| `flat_way_nozzle` | 96 × 96 × 126 | 1319 | free | — | machine_shop | grasp, lift, slide, dispense | — |
+| `flat_way_turntable` | 124 × 124 × 59 | 2436 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `flat_way_fork` | 96 × 152 × 87 | 892 | free | — | machine_shop | grasp, lift, slide | — |
+| `flat_way_vacuum_pad` | 96 × 96 × 92 | 1044 | free | — | machine_shop | grasp, lift, slide, pick | — |
+| `flat_way_carrier` | 112 × 105 × 76 | 877 | free | — | machine_shop | grasp, lift, slide, store | — |
+
+## twin_way_slides
+
+![twin_way_slides](catalog/twin_way_slides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `twin_way_rail` | 420 × 100 × 24 | 3360 | free | — | machine_shop | grasp, lift, guide | — |
+| `twin_way_anvil` | 96 × 96 × 60 | 1566 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `twin_way_cradle` | 96 × 96 × 64 | 1365 | free | — | machine_shop | grasp, lift, slide, locate | — |
+| `twin_way_fence` | 96 × 96 × 96 | 1898 | free | — | machine_shop | grasp, lift, slide, stop | — |
+| `twin_way_spindle` | 96 × 96 × 141 | 2111 | free | — | machine_shop | grasp, lift, slide, rotate | — |
+| `twin_way_idler` | 96 × 96 × 90 | 1452 | free | — | machine_shop | grasp, lift, slide, guide | — |
+| `twin_way_wire_guide` | 96 × 96 × 76 | 1044 | free | — | machine_shop | grasp, lift, slide, route | — |
+| `twin_way_sensor` | 96 × 96 × 122 | 2524 | free | — | machine_shop | grasp, lift, slide, detect | — |
+| `twin_way_nozzle` | 96 × 96 × 126 | 1302 | free | — | machine_shop | grasp, lift, slide, dispense | — |
+| `twin_way_turntable` | 124 × 124 × 59 | 2420 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `twin_way_fork` | 96 × 152 × 87 | 875 | free | — | machine_shop | grasp, lift, slide | — |
+| `twin_way_vacuum_pad` | 96 × 96 × 92 | 1027 | free | — | machine_shop | grasp, lift, slide, pick | — |
+| `twin_way_carrier` | 112 × 105 × 76 | 860 | free | — | machine_shop | grasp, lift, slide, store | — |
+
+## triple_way_slides
+
+![triple_way_slides](catalog/triple_way_slides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `triple_way_rail` | 420 × 100 × 24 | 3360 | free | — | machine_shop | grasp, lift, guide | — |
+| `triple_way_anvil` | 96 × 96 × 60 | 1549 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `triple_way_cradle` | 96 × 96 × 64 | 1348 | free | — | machine_shop | grasp, lift, slide, locate | — |
+| `triple_way_fence` | 96 × 96 × 96 | 1881 | free | — | machine_shop | grasp, lift, slide, stop | — |
+| `triple_way_spindle` | 96 × 96 × 141 | 2094 | free | — | machine_shop | grasp, lift, slide, rotate | — |
+| `triple_way_idler` | 96 × 96 × 90 | 1435 | free | — | machine_shop | grasp, lift, slide, guide | — |
+| `triple_way_wire_guide` | 96 × 96 × 76 | 1027 | free | — | machine_shop | grasp, lift, slide, route | — |
+| `triple_way_sensor` | 96 × 96 × 122 | 2507 | free | — | machine_shop | grasp, lift, slide, detect | — |
+| `triple_way_nozzle` | 96 × 96 × 126 | 1286 | free | — | machine_shop | grasp, lift, slide, dispense | — |
+| `triple_way_turntable` | 124 × 124 × 59 | 2403 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `triple_way_fork` | 96 × 152 × 87 | 858 | free | — | machine_shop | grasp, lift, slide | — |
+| `triple_way_vacuum_pad` | 96 × 96 × 92 | 1010 | free | — | machine_shop | grasp, lift, slide, pick | — |
+| `triple_way_carrier` | 112 × 105 × 76 | 843 | free | — | machine_shop | grasp, lift, slide, store | — |
+
+## quad_way_slides
+
+![quad_way_slides](catalog/quad_way_slides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `quad_way_rail` | 420 × 100 × 24 | 3360 | free | — | machine_shop | grasp, lift, guide | — |
+| `quad_way_anvil` | 96 × 96 × 60 | 1532 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `quad_way_cradle` | 96 × 96 × 64 | 1331 | free | — | machine_shop | grasp, lift, slide, locate | — |
+| `quad_way_fence` | 96 × 96 × 96 | 1864 | free | — | machine_shop | grasp, lift, slide, stop | — |
+| `quad_way_spindle` | 96 × 96 × 141 | 2077 | free | — | machine_shop | grasp, lift, slide, rotate | — |
+| `quad_way_idler` | 96 × 96 × 90 | 1418 | free | — | machine_shop | grasp, lift, slide, guide | — |
+| `quad_way_wire_guide` | 96 × 96 × 76 | 1010 | free | — | machine_shop | grasp, lift, slide, route | — |
+| `quad_way_sensor` | 96 × 96 × 122 | 2490 | free | — | machine_shop | grasp, lift, slide, detect | — |
+| `quad_way_nozzle` | 96 × 96 × 126 | 1269 | free | — | machine_shop | grasp, lift, slide, dispense | — |
+| `quad_way_turntable` | 124 × 124 × 59 | 2386 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `quad_way_fork` | 96 × 152 × 87 | 841 | free | — | machine_shop | grasp, lift, slide | — |
+| `quad_way_vacuum_pad` | 96 × 96 × 92 | 993 | free | — | machine_shop | grasp, lift, slide, pick | — |
+| `quad_way_carrier` | 112 × 105 × 76 | 826 | free | — | machine_shop | grasp, lift, slide, store | — |
+
+## center_way_slides
+
+![center_way_slides](catalog/center_way_slides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `center_way_rail` | 420 × 100 × 24 | 3360 | free | — | machine_shop | grasp, lift, guide | — |
+| `center_way_anvil` | 96 × 96 × 60 | 1549 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `center_way_cradle` | 96 × 96 × 64 | 1348 | free | — | machine_shop | grasp, lift, slide, locate | — |
+| `center_way_fence` | 96 × 96 × 96 | 1881 | free | — | machine_shop | grasp, lift, slide, stop | — |
+| `center_way_spindle` | 96 × 96 × 141 | 2094 | free | — | machine_shop | grasp, lift, slide, rotate | — |
+| `center_way_idler` | 96 × 96 × 90 | 1435 | free | — | machine_shop | grasp, lift, slide, guide | — |
+| `center_way_wire_guide` | 96 × 96 × 76 | 1027 | free | — | machine_shop | grasp, lift, slide, route | — |
+| `center_way_sensor` | 96 × 96 × 122 | 2507 | free | — | machine_shop | grasp, lift, slide, detect | — |
+| `center_way_nozzle` | 96 × 96 × 126 | 1286 | free | — | machine_shop | grasp, lift, slide, dispense | — |
+| `center_way_turntable` | 124 × 124 × 59 | 2403 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `center_way_fork` | 96 × 152 × 87 | 858 | free | — | machine_shop | grasp, lift, slide | — |
+| `center_way_vacuum_pad` | 96 × 96 × 92 | 1010 | free | — | machine_shop | grasp, lift, slide, pick | — |
+| `center_way_carrier` | 112 × 105 × 76 | 843 | free | — | machine_shop | grasp, lift, slide, store | — |
+
+## edge_way_slides
+
+![edge_way_slides](catalog/edge_way_slides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `edge_way_rail` | 420 × 100 × 24 | 3360 | free | — | machine_shop | grasp, lift, guide | — |
+| `edge_way_anvil` | 96 × 96 × 60 | 1549 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `edge_way_cradle` | 96 × 96 × 64 | 1348 | free | — | machine_shop | grasp, lift, slide, locate | — |
+| `edge_way_fence` | 96 × 96 × 96 | 1881 | free | — | machine_shop | grasp, lift, slide, stop | — |
+| `edge_way_spindle` | 96 × 96 × 141 | 2094 | free | — | machine_shop | grasp, lift, slide, rotate | — |
+| `edge_way_idler` | 96 × 96 × 90 | 1435 | free | — | machine_shop | grasp, lift, slide, guide | — |
+| `edge_way_wire_guide` | 96 × 96 × 76 | 1027 | free | — | machine_shop | grasp, lift, slide, route | — |
+| `edge_way_sensor` | 96 × 96 × 122 | 2507 | free | — | machine_shop | grasp, lift, slide, detect | — |
+| `edge_way_nozzle` | 96 × 96 × 126 | 1286 | free | — | machine_shop | grasp, lift, slide, dispense | — |
+| `edge_way_turntable` | 124 × 124 × 59 | 2403 | free | — | machine_shop | grasp, lift, slide, support | — |
+| `edge_way_fork` | 96 × 152 × 87 | 858 | free | — | machine_shop | grasp, lift, slide | — |
+| `edge_way_vacuum_pad` | 96 × 96 × 92 | 1010 | free | — | machine_shop | grasp, lift, slide, pick | — |
+| `edge_way_carrier` | 112 × 105 × 76 | 843 | free | — | machine_shop | grasp, lift, slide, store | — |
 
 ## kitchen_cases
 

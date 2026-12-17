@@ -24,14 +24,18 @@ GROUPS = (
 )
 
 
-def main():
+def gallery(groups, place, columns, filename):
     renderer = rg.Renderer(960, 720, shadow_size=1024)
-    sheet = Image.new("RGB", (2960, 4 * 720 + 20), (248, 247, 243))
+    sheet = Image.new(
+        "RGB",
+        (20 + 980 * columns, ((len(groups) + columns - 1) // columns) * 720 + 20),
+        (248, 247, 243),
+    )
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.load_default(size=44)
-    for i, key in enumerate(GROUPS):
-        image = render(renderer, ra.place_set(key))
-        x, y = 20 + 980 * (i % 3), 20 + 720 * (i // 3)
+    for i, key in enumerate(groups):
+        image = render(renderer, place(key))
+        x, y = 20 + 980 * (i % columns), 20 + 720 * (i // columns)
         sheet.paste(image.crop((0, 50, 960, 670)), (x, y))
         draw.text(
             (x + 480, y + 661),
@@ -41,8 +45,9 @@ def main():
             fill=(30, 51, 56),
         )
     sheet.thumbnail((1776, 1750), Image.Resampling.LANCZOS)
-    sheet.save(Path(__file__).resolve().parents[1] / "docs" / "displays.jpg", quality=94)
+    sheet.save(Path(__file__).resolve().parents[1] / "docs" / filename, quality=94)
 
 
 if __name__ == "__main__":
-    main()
+    gallery(GROUPS, ra.place_set, 3, "displays.jpg")
+    gallery(ra.ENVIRONMENTS, ra.place_environment, 2, "environments.jpg")

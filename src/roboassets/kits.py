@@ -7,7 +7,7 @@ from importlib.resources import files
 from math import prod
 
 from . import construction as c
-from . import mounts
+from . import guides, mounts
 from .model import Site
 
 _STOCK = {k: v for k, v in vars(c).items() if isinstance(v, c.Stock)}
@@ -174,6 +174,7 @@ def _more():
     from .cases import _support, case
 
     yield from mounts.kits(Kit)
+    yield from guides.kits(Kit)
 
     for insert, record in data("inserts").items():
         for base in ("feet", "sled", "pallet", "trestle", "pedestal", "skirt", "rack", "arch"):
