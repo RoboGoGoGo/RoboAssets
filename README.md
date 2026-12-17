@@ -2,11 +2,11 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**221 named models** · 204 movable objects · 17 fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**321 named models** · 204 movable objects · 54 fixed fixtures · 63 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
 [![Selected assets from the catalog, with one labelled preview per family](docs/catalog.jpg)](docs/catalog.md)
 
-Search or load an object by ID. The catalog includes 180 new dimensioned presets in 18 families. Models in a family share construction code. Each preset has its own geometry. Changing only the finish does not create another catalog entry.
+Search or load an object by ID. The catalog combines 41 original models with 180 movable presets and 100 fixture presets. Models in a family share construction code. Each preset has its own geometry. Changing only the finish does not create another catalog entry.
 
 ```python
 import roboassets as ra
@@ -66,6 +66,32 @@ python -m pip install 'robographics[demo] @ git+https://github.com/RoboGoGoGo/Ro
 python examples/stocked.py
 python examples/showcase.py
 ```
+
+## Choose furniture for a task
+
+```python
+import roboassets as ra
+
+bench = ra.Place("station", ra.load("repair_bench"))
+parts = bench.on("sorter_cell_0", "spool", ra.load("cotton_thread"))
+parcel = bench.on("top", "parcel", ra.load("small_parcel"), offset=(0, -0.16))
+world = ra.make_world([bench, parts, parcel])
+state = world.step({world.key("station.slide", "effort"): 6.0}, steps=170)
+print(state[world.key("station.slide", "q")])
+```
+
+| Family | Selection | Supports or joints |
+| --- | --- | --- |
+| [Workbenches](docs/catalog.md#workbenches) | Sorting, repairs, packing, assembly | `top`, `sorter_cell_0`, `slide` |
+| [Lockers](docs/catalog.md#lockers) | One to six doors | `base`, `door_0` and up |
+| [Cupboards](docs/catalog.md#cupboards) | Left and right hinges | `door`, `shelf_0` and up |
+| [Drawer banks](docs/catalog.md#drawer_banks) | Filing, garment and parts storage | `drawer_0`, `drawer_0_bottom` and up |
+| [Desks](docs/catalog.md#desks) | Worktops with drawer pedestals | `top`, `pedestal_drawer_0` and up |
+| [Sorting](docs/catalog.md#sorting) | Open bins and dividers | `cell_0` and up |
+| [Racks](docs/catalog.md#racks) and [cubbies](docs/catalog.md#cubbies) | Shelves and compartment grids | `shelf_0` and up |
+| [Tables](docs/catalog.md#tables) and [pallets](docs/catalog.md#pallets) | Stationary load surfaces | `top` |
+
+Use the individual part names on each object to select a support. Cubbies need an offset when the center falls on a divider. Pallets use a continuous collision deck across the visible boards. Test separation between moving fixtures with `Place.swept_bounds` before applying efforts.
 
 ## Build an object from elements
 

@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache, partial
 
 from . import appliances, catalog, workspace
+from .furniture import FIXTURES, build_fixture
 from .presets import RECIPES
 
 
@@ -42,6 +43,8 @@ def _entries():
     for name in _BASE:
         fixed = name in ("table", "organizer", "rack", "chair")
         yield Entry(name, "fixtures", "fixed" if fixed else "articulated")
+    for name, spec in FIXTURES.items():
+        yield Entry(name, spec.family, spec.motion)
 
 
 ENTRIES = tuple(_entries())
@@ -69,6 +72,8 @@ def load(name):
     """Construct a named default asset on demand, sharing recent immutable results."""
     if name not in _INDEX:
         raise KeyError(f"Unknown asset {name!r}")
+    if name in FIXTURES:
+        return replace(build_fixture(name), name=name)
     if name in _BASE:
         model = _BASE[name]()
         return model if model.name == name else replace(model, name=name)

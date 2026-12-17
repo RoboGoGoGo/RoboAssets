@@ -63,3 +63,48 @@ def test_all_free_objects_settle():
         np.testing.assert_allclose(state[key], start - [0, 0, 0.01], atol=5e-4, err_msg=e.name)
         world.reset()
         np.testing.assert_array_equal(world.observe()[key], start)
+
+
+def test_fixture_contacts():
+    pytest.importorskip("robophysics")
+    surfaces = {
+        "chair": "seat",
+        "rack": "shelf_0",
+        "organizer": "cell_0",
+        "racks": "shelf_0",
+        "sorting": "cell_0",
+    }
+    for e in ra.search(motion="fixed"):
+        base = ra.Place("fixture", ra.load(e.name), yaw=0.3)
+        support = surfaces.get(e.name, surfaces.get(e.family, "top"))
+        if e.family == "cubbies":
+            support = max(
+                (p for p in base.asset.parts if p.name.startswith("shelf_")),
+                key=lambda p: p.center[2],
+            ).name
+        obj = base.on(support, "ball", ra.load("table_tennis_ball"), gap=0.015)
+        world = ra.make_world([base, obj])
+        key = world.key("ball.body", "position")
+        initial = world.observe()[key].copy()
+        np.testing.assert_allclose(
+            world.step(steps=60)[key], initial - [0, 0, 0.015], atol=1e-4, err_msg=e.name
+        )
+
+
+def test_articulated_presets_and_reset():
+    pytest.importorskip("robophysics")
+    for e in ra.search(motion="articulated"):
+        unit = ra.Place("fixture", ra.load(e.name), yaw=0.2)
+        world = ra.make_world([unit])
+        lo, hi = unit.swept_bounds
+        commands = {world.key(f"fixture.{j.name}", "effort"): 30 for j in unit.asset.joints}
+        state = world.step(commands, steps=160)
+        for j in unit.asset.joints:
+            q = state[world.key(f"fixture.{j.name}", "q")]
+            assert q == pytest.approx(j.travel), (e.name, j.name)
+            handle = unit.handle(j.name, q)
+            assert (handle >= lo - 1e-8).all() and (handle <= hi + 1e-8).all()
+        world.reset()
+        initial = world.observe()
+        for j in unit.asset.joints:
+            assert initial[world.key(f"fixture.{j.name}", "q")] == 0

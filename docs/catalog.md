@@ -1,10 +1,10 @@
 # Asset catalog
 
-221 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+321 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [fixtures](#fixtures)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks)
 
 ## household
 
@@ -366,3 +366,173 @@ Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate
 | `monitor` | 544 × 205 × 457 | — | articulated | swivel |
 | `laptop` | 334 × 228 × 26 | — | articulated | lid |
 | `chest` | 390 × 273 × 166 | — | articulated | lid |
+
+## sorting
+
+![sorting](catalog/sorting.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `coin_tray` | 252 × 143 × 48 | — | fixed | — |
+| `mail_bin` | 334 × 278 × 151 | — | fixed | — |
+| `produce_bin` | 560 × 402 × 207 | — | fixed | — |
+| `cutlery_tray` | 432 × 366 × 62 | — | fixed | — |
+| `packing_bin` | 646 × 418 × 298 | — | fixed | — |
+| `brush_divider` | 368 × 170 × 138 | — | fixed | — |
+| `parts_sorter` | 823 × 300 × 92 | — | fixed | — |
+| `spice_divider` | 514 × 166 × 73 | — | fixed | — |
+| `bottle_carrier` | 563 × 236 × 158 | — | fixed | — |
+| `desk_bin` | 271 × 222 × 102 | — | fixed | — |
+
+## pallets
+
+![pallets](catalog/pallets.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `display_pallet` | 600 × 400 × 116 | — | fixed | — |
+| `half_pallet` | 800 × 600 × 128 | — | fixed | — |
+| `export_pallet` | 1140 × 1140 × 146 | — | fixed | — |
+| `warehouse_pallet` | 1200 × 800 × 144 | — | fixed | — |
+| `shipping_pallet` | 1219 × 1016 × 151 | — | fixed | — |
+| `bulk_pallet` | 1400 × 1200 × 166 | — | fixed | — |
+| `drum_pallet` | 1220 × 1220 × 173 | — | fixed | — |
+| `machine_skid` | 1650 × 970 × 189 | — | fixed | — |
+| `carton_pallet` | 1040 × 760 × 138 | — | fixed | — |
+| `platform_pallet` | 1000 × 1000 × 156 | — | fixed | — |
+
+## racks
+
+![racks](catalog/racks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `shoe_rack` | 750 × 330 × 544 | — | fixed | — |
+| `spice_rack` | 475 × 247 × 489 | — | fixed | — |
+| `supply_rack` | 920 × 404 × 1260 | — | fixed | — |
+| `utility_rack` | 1170 × 535 × 1715 | — | fixed | — |
+| `towel_rack` | 572 × 359 × 1020 | — | fixed | — |
+| `retail_rack` | 1330 × 533 × 1620 | — | fixed | — |
+| `pantry_rack` | 815 × 426 × 1920 | — | fixed | — |
+| `server_shelf` | 650 × 750 × 1230 | — | fixed | — |
+| `stock_rack` | 1780 × 703 × 2360 | — | fixed | — |
+| `plant_stand` | 915 × 369 × 660 | — | fixed | — |
+
+## cubbies
+
+![cubbies](catalog/cubbies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `entry_cubby` | 816 × 385 × 472 | — | fixed | — |
+| `shoe_cubby` | 987 × 382 × 738 | — | fixed | — |
+| `reading_shelf` | 865 × 354 × 1152 | — | fixed | — |
+| `record_shelf` | 750 × 397 × 831 | — | fixed | — |
+| `mail_slots` | 941 × 364 × 1090 | — | fixed | — |
+| `linen_shelf` | 1065 × 469 × 1590 | — | fixed | — |
+| `box_shelf` | 1420 × 430 × 1490 | — | fixed | — |
+| `toy_cubby` | 1200 × 363 × 823 | — | fixed | — |
+| `library_shelf` | 1530 × 355 × 2034 | — | fixed | — |
+| `display_grid` | 1900 × 380 × 1820 | — | fixed | — |
+
+## tables
+
+![tables](catalog/tables.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `coffee_table` | 1090 × 542 × 428 | — | fixed | — |
+| `bedside_table` | 497 × 399 × 563 | — | fixed | — |
+| `dining_table` | 1680 × 893 × 766 | — | fixed | — |
+| `breakfast_table` | 906 × 755 × 737 | — | fixed | — |
+| `island_table` | 1560 × 847 × 902 | — | fixed | — |
+| `entry_table` | 1170 × 396 × 814 | — | fixed | — |
+| `work_table` | 1890 × 828 × 923 | — | fixed | — |
+| `end_table` | 568 × 556 × 582 | — | fixed | — |
+| `project_table` | 1420 × 705 × 694 | — | fixed | — |
+| `prep_table` | 1240 × 677 × 911 | — | fixed | — |
+
+## drawer_banks
+
+![drawer_banks](catalog/drawer_banks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `bedside_drawers` | 435 × 438 × 521 | — | articulated | drawer_0, drawer_1 |
+| `dresser` | 1032 × 533 × 907 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3 |
+| `filing_unit` | 482 × 679 × 720 | — | articulated | drawer_0, drawer_1, drawer_2 |
+| `tool_drawers` | 781 × 554 × 976 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5 |
+| `parts_drawers` | 575 × 516 × 1194 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5, drawer_6, drawer_7 |
+| `map_drawers` | 1192 × 905 × 890 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4 |
+| `cash_drawer` | 415 × 473 × 407 | — | articulated | drawer_0 |
+| `desk_pedestal` | 390 × 602 × 623 | — | articulated | drawer_0, drawer_1, drawer_2 |
+| `linen_drawers` | 878 × 570 × 1262 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4 |
+| `pantry_drawers` | 531 × 591 × 1443 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5, drawer_6 |
+
+## cupboards
+
+![cupboards](catalog/cupboards.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `tea_cabinet` | 414 × 401 × 724 | — | articulated | door |
+| `spice_cabinet` | 461 × 376 × 665 | — | articulated | door |
+| `bath_cabinet` | 566 × 431 × 904 | — | articulated | door |
+| `shoe_cabinet` | 654 × 454 × 1160 | — | articulated | door |
+| `hall_cabinet` | 552 × 587 × 1850 | — | articulated | door |
+| `supply_cabinet` | 619 × 552 × 1575 | — | articulated | door |
+| `glassware_cabinet` | 681 × 473 × 1705 | — | articulated | door |
+| `linen_cabinet` | 596 × 596 × 2074 | — | articulated | door |
+| `tall_pantry` | 484 × 639 × 2217 | — | articulated | door |
+| `plate_cabinet` | 691 × 510 × 963 | — | articulated | door |
+
+## lockers
+
+![lockers](catalog/lockers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `single_locker` | 405 × 554 × 1820 | — | articulated | door_0 |
+| `split_locker` | 426 × 534 × 1780 | — | articulated | door_0, door_1 |
+| `parcel_locker` | 482 × 629 × 2090 | — | articulated | door_0, door_1, door_2, door_3 |
+| `shoe_locker` | 391 × 514 × 1510 | — | articulated | door_0, door_1, door_2, door_3, door_4 |
+| `mail_locker` | 356 × 464 × 1400 | — | articulated | door_0, door_1, door_2, door_3, door_4, door_5 |
+| `staff_locker` | 475 × 565 × 1930 | — | articulated | door_0, door_1 |
+| `gym_locker` | 379 × 519 × 1620 | — | articulated | door_0, door_1, door_2 |
+| `service_locker` | 534 × 626 × 2210 | — | articulated | door_0, door_1, door_2, door_3, door_4 |
+| `equipment_locker` | 664 × 726 × 1880 | — | articulated | door_0, door_1, door_2 |
+| `return_locker` | 576 × 654 × 2030 | — | articulated | door_0, door_1, door_2, door_3 |
+
+## workbenches
+
+![workbenches](catalog/workbenches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `electronics_bench` | 1420 × 795 × 1489 | — | articulated | slide |
+| `repair_bench` | 1670 × 815 × 1504 | — | articulated | slide |
+| `sorting_bench` | 1820 × 847 × 1438 | — | articulated | slide |
+| `inspection_bench` | 1270 × 752 × 1555 | — | articulated | slide |
+| `craft_bench` | 1170 × 738 × 1348 | — | articulated | slide |
+| `packing_bench` | 2010 × 917 × 1521 | — | articulated | slide |
+| `studio_bench` | 1510 × 796 × 1352 | — | articulated | slide |
+| `print_bench` | 1310 × 834 × 1406 | — | articulated | slide |
+| `assembly_bench` | 1970 × 876 × 1570 | — | articulated | slide |
+| `dispatch_bench` | 1544 × 801 × 1532 | — | articulated | slide |
+
+## desks
+
+![desks](catalog/desks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
+| --- | --- | --- | --- | --- |
+| `writing_desk` | 1515 × 711 × 750 | — | articulated | pedestal_drawer_0, pedestal_drawer_1 |
+| `standing_desk` | 1630 × 805 × 1101 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2, pedestal_drawer_3 |
+| `study_desk` | 1420 × 677 × 707 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2 |
+| `office_desk` | 1685 × 750 × 763 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2 |
+| `reception_desk` | 1920 × 799 × 921 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2, pedestal_drawer_3, pedestal_drawer_4 |
+| `drafting_desk` | 1835 × 913 × 1080 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2, pedestal_drawer_3, pedestal_drawer_4, pedestal_drawer_5 |
+| `computer_desk` | 1562 × 858 × 733 | — | articulated | pedestal_drawer_0, pedestal_drawer_1 |
+| `library_desk` | 1720 × 737 × 751 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2 |
+| `sewing_desk` | 1570 × 705 × 812 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2, pedestal_drawer_3 |
+| `design_desk` | 2100 × 974 × 871 | — | articulated | pedestal_drawer_0, pedestal_drawer_1, pedestal_drawer_2, pedestal_drawer_3 |
