@@ -20,6 +20,7 @@ from .automation import AUTOMATION_PARTS
 from .cell_equipment import CELL_EQUIPMENT
 from .construction import Block, Motion, Stock, register, rod, row
 from .flooring import FLOORS
+from .handling import HANDLING
 from .robots import ROBOT_MODELS
 from .room_details import ROOM_DETAILS
 from .site_equipment import SITE_EQUIPMENT
@@ -111,6 +112,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["stock_handling"] = HANDLING
 COLLECTIONS["ward_equipment"] = WARD
 COLLECTIONS["cell_equipment"] = CELL_EQUIPMENT
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):

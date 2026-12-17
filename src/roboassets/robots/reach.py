@@ -104,7 +104,7 @@ def _jaw(hand, sign):
         28,
         0.065,
         (
-            panel(slate, 31, 24, 49, x, -247, 620, 6),
+            panel(slate, 19, 24, 49, x, -247, 620, 6),
             B(c.steel, 14, 89, 31, x, -293, 604.5),
             panel(_jade, 13, 80, 39, x + sign * 6, -302, 620, 6),
             B(c.rubber, 7, 61, 42, sign * 64.5, -307, 599, hand + "_pad"),
