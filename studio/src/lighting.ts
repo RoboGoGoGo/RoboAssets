@@ -32,6 +32,9 @@ export function studioLight(
   generator.dispose();
   scene.environment = environment.texture;
   scene.environmentIntensity = 0.48;
+  // Keep pale casings below display white under the key and rim lights.
+  renderer.toneMapping = T.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.9;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   const key = new T.DirectionalLight(0xfff6ec, 1.85);

@@ -1,19 +1,19 @@
 // Optional maintainer step. All rendering is local. No listener or URL fetches.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { inflateSync, gunzipSync } from "node:zlib";
+import { inflateSync } from "node:zlib";
 import { zipSync } from "fflate";
 import ts from "typescript";
 import { launchBrowser } from "./chromium.mjs";
 
-const { version, items } = JSON.parse(
-  gunzipSync(readFileSync("public/catalog/index.gz")),
-);
-const archive = readFileSync(`../docs/browser-${version}.zip`);
-const hash = createHash("sha256").update(archive).digest("hex");
+import { release, types, checkPreview } from "./release.mjs";
+const { version, entries, digest: hash } = release();
 const args = process.argv.slice(2);
-const inputs = createHash("sha256").update(hash);
+// Version render logic separately from each model. Adding a room should not
+// invalidate previews for thousands of unchanged meshes.
+const inputs = createHash("sha256");
 for (const path of [
+  "scripts/render-previews.mjs",
   "src/lighting.ts",
   "src/ground.ts",
   "src/geometry.ts",
@@ -67,13 +67,16 @@ try {
   });
   const previews = {};
   let count = 0;
-  for (const { name, kind, family } of items) {
+  for (const { name, kind: rawKind, family, file, joints } of entries) {
     if (args.length && !args.includes(name)) continue;
-    const target = `${output}/${name}.webp`;
+    const kind = types[rawKind];
+    const digest = createHash("sha256")
+      .update(file)
+      .update(JSON.stringify([kind, family, joints]))
+      .digest("hex")
+      .slice(0, 20);
+    const target = `${output}/${name}-${digest}.webp`;
     if (args.length || !existsSync(target)) {
-      const { file, joints } = JSON.parse(
-        readFileSync(`public/catalog/${version}/${name}.json`),
-      );
       const data = await page.evaluate(
         (params) => window.preview(...params),
         [
@@ -87,11 +90,16 @@ try {
       writeFileSync(target, Buffer.from(data, "base64"));
     }
     previews[`${name}.webp`] = readFileSync(target);
+    checkPreview(previews[`${name}.webp`], kind, name);
     if (++count % 200 === 0 || args.length) console.log(count, name, target);
   }
   if (!args.length) {
     previews["source.sha256"] = Buffer.from(hash + "\n");
     previews["LICENSE-CONTENT"] = readFileSync("../LICENSE-CONTENT");
+    previews["LICENSE"] = readFileSync("../LICENSE");
+    previews["mobile_dual_arm.NOTICE.txt"] = readFileSync(
+      "../src/roboassets/data/mobile_dual_arm.NOTICE.txt",
+    );
     previews["README.txt"] = Buffer.from(
       `RoboAssets ${version} studio renders by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\n`,
     );

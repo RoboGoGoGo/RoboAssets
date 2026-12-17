@@ -18,10 +18,13 @@ export interface Model extends Base {
 export interface Layout extends Base {
   kind: "environment" | "set";
   parts: string[];
+  robots?: string[];
+  description?: string;
 }
 export type Item = Model | Layout;
 export type Pack = {
-  id: "browser" | "visuals" | "catalog" | "environments" | "everyday";
+  id:
+    "browser" | "robots" | "visuals" | "catalog" | "environments" | "everyday";
   file: string;
   bytes: number;
   sha256: string;
@@ -40,11 +43,14 @@ export function dimensions(r: Item) {
   return r.size.map((v) => format(v)).join(" × ") + " mm";
 }
 export function label(id: string) {
+  if (id === "rg_mobile_duo") return "RG Mobile Duo";
+  if (/^tripod_[ab]$/.test(id)) return "Tripod " + id.at(-1)!.toUpperCase();
   return id
     .replaceAll("_", " ")
     .replace(/^./, (c) => c.toUpperCase())
-    .replace(/\b(cnc|pcb|rf|dj|edm|tv|led|usb|dc|ac|id)\b/gi, (term) =>
-      term.toUpperCase(),
+    .replace(
+      /\b(rov|scara|cnc|pcb|rf|dj|edm|tv|led|usb|dc|ac|id)\b/gi,
+      (term) => term.toUpperCase(),
     )
     .replace(/(\d+)mm\b/g, "$1 mm");
 }
@@ -67,6 +73,7 @@ export const kindLabels = {
 // Group families by their everyday use. Keep the source family IDs in the
 // search index and the inspector, including for multi-purpose legacy families.
 export const categories = {
+  robots: "Robots",
   vehicles: "Vehicles",
   furniture: "Furniture",
   electronics: "Electronics",
@@ -84,12 +91,14 @@ export const categories = {
 export type Category = keyof typeof categories;
 
 const groups: Record<Category, string> = {
+  robots:
+    "marine_robots tracked_robots mobile_manipulators aerial_robots legged_robots humanoid_robots robot_arms service_robots cleaning_robots warehouse_robots delivery_robots",
   vehicles:
     "passenger_vehicles truck_chassis truck_bodies depot_vehicles public_transport automotive",
   furniture:
     "seating open_shelving sofa_sections bedding racks cubbies tables drawer_banks cupboards lockers workbenches desks pedestals benches tiered_stands sliding_panels lift_lids pull_trays lounge sleeping bed_frames bedroom_storage fixtures",
   electronics:
-    "electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics",
+    "flight_equipment electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics",
   kitchen:
     "dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads",
   groceries:
@@ -97,24 +106,25 @@ const groups: Record<Category, string> = {
   tools:
     "mallets brushes scrapers chisels rules levels bar_clamps floats pliers squeegees hand_tools layout_tools groundskeeping cleaning cordless_tools cleaning_heads artists_tools garden_heads wash_heads care_heads decorating_heads masonry_heads service_heads board_heads fabric_heads craft_heads workshop_heads field_heads packing_heads appliance_heads",
   machinery:
-    "electric_motors platforms press_buttons workholding presses switches flow_controls lifting rotary_stages routing controls positioning_stages transfer_line machine_tools",
+    "terrain_equipment marine_equipment plant_equipment cell_equipment electric_motors platforms press_buttons workholding presses switches flow_controls lifting rotary_stages routing controls positioning_stages transfer_line machine_tools",
   hardware:
-    "filters castors alignment mounting fixture_plates fixture_studs fixture_hardware drive_shafts square_drive_hubs insertion latching locks",
+    "robot_docks robot_accessories automation_parts filters castors alignment mounting fixture_plates fixture_studs fixture_hardware drive_shafts square_drive_hubs insertion latching locks",
   storage:
-    "cases shipping drums crates toolboxes baskets load_handling order_picking field_cases freight_platforms roll_stock travel_luggage service_carts line_handling sorting pallets",
+    "stock_handling dock_equipment cases shipping drums crates toolboxes baskets load_handling order_picking field_cases freight_platforms roll_stock travel_luggage service_carts line_handling sorting pallets",
   architecture:
-    "masonry_units site_barriers sanitary streetscape access windows wall_sections window_bays swing_doors sliding_doors",
+    "rooftop_equipment transit_stops room_floors masonry_units site_barriers sanitary streetscape access windows wall_sections window_bays swing_doors sliding_doors",
   household:
-    "household dispensers ceramics linens stationery spools candles planters grooming garment_care desk_supplies entryway oral_care writing_supplies laundry_day pet_supplies plant_propagation tabletop_displays cosmetics stationery_shop workplace clothing",
+    "room_decor household dispensers ceramics linens stationery spools candles planters grooming garment_care desk_supplies entryway oral_care writing_supplies laundry_day pet_supplies plant_propagation tabletop_displays cosmetics stationery_shop workplace clothing",
   leisure:
     "balls instruments toys camping equipment table_games wooden_railway model_trucks model_road model_trailers free_weights",
-  care: "beakers patient_care lab_supplies patient_monitors accessibility",
+  care: "ward_equipment beakers patient_care lab_supplies patient_monitors accessibility",
 };
 const familyCategory = new Map<string, Category>();
 for (const key of Object.keys(groups) as Category[]) {
   for (const family of groups[key].split(" ")) familyCategory.set(family, key);
 }
 const overrides: Record<string, Category> = {
+  folding_field_table: "furniture",
   oven: "kitchen",
   microwave: "kitchen",
   refrigerator: "kitchen",
@@ -135,6 +145,22 @@ export function category(model: Model): Category {
 }
 
 export const featured = [
+  "rg_mobile_duo",
+  "humanoid_robot",
+  "six_axis_robot",
+  "seven_axis_cobot",
+  "robot_dog",
+  "scara_pick_robot",
+  "inspection_drone",
+  "cartesian_gantry_robot",
+  "palletizing_robot",
+  "desktop_teaching_arm",
+  "bimanual_assembly_robot",
+  "delta_picker_robot",
+  "shelf_picker_robot",
+  "inspection_crawler",
+  "inspection_rov",
+  "survey_hexapod",
   "warehouse_forklift",
   "espresso_machine",
   "spindle_chair",
@@ -167,14 +193,27 @@ export const featured = [
   "city_hatchback",
   "pocket_radio",
   "dining_armchair",
-  "neighborhood_market",
   "studio_apartment",
+  "drive_assembly",
+  "robot_cafe",
+  "rooftop_inspection",
+  "parts_stockroom",
+  "clinic_ward",
+  "rov_launch_bay",
+  "pump_room",
+  "neighborhood_market",
+  "delivery_warehouse",
+  "studio_lounge",
+  "market_checkout",
+  "hotel_robot_lobby",
+  "inspection_line",
+  "vacuum_apartment",
+  "hybrid_meeting_room",
   "freight_terminal",
   "machine_shop",
   "guest_suite",
   "bus_interchange",
   "restaurant_kitchen",
-  "market_checkout",
   "fixture_station",
   "passenger_vehicles",
   "cordless_tools",
@@ -327,6 +366,35 @@ function matches(item: Model, r: Route) {
       return true;
   }
 }
+// Index the same aliases for standalone robots and their furnished rooms.
+const wheeled = "wheeled mobile robot on wheels differential drive";
+const familyAliases: Record<string, string> = {
+  robot_arms: "roboarms robotarms robotic arms manipulators",
+  mobile_manipulators:
+    "roboarms robotarms robotic arms wheeled mobile robot on wheels",
+  service_robots: wheeled,
+  warehouse_robots: wheeled,
+  delivery_robots: wheeled,
+  cleaning_robots: wheeled,
+  marine_robots:
+    "submersible underwater robot drone remotely operated vehicle sampling claw thrusters",
+  tracked_robots: "tracked inspection robot tank tread rover flippers",
+  humanoid_robots: "biped humanoid bot anthropomorphic",
+  aerial_robots: "quadcopter quadrotor uav",
+};
+const modelAliases: Record<string, string> = {
+  seven_axis_cobot: "collaborative 7 axis 7dof three finger gripper",
+  six_axis_robot: "industrial 6 axis 6dof parallel gripper",
+  palletizing_robot: "palletiser palletizer cylindrical vacuum cups lifting",
+  desktop_teaching_arm: "tabletop micro educational servo gripper 5 axis",
+  bimanual_assembly_robot:
+    "dual twin two arms bimanual inspection bench electronics",
+  delta_picker_robot: "parallel robot delta picker pick and place",
+  rg_mobile_duo: "dual arms bimanual folding torso swerve drive",
+  shelf_picker_robot: "telescoping arm manipulation pick and place reach mast",
+  robot_dog: "quadruped robodog robot dog",
+  survey_hexapod: "six legged robot walker tripod gait terrain spider",
+};
 function terms(item: Item) {
   const tags =
     item.kind === "model"
@@ -342,12 +410,14 @@ function terms(item: Item) {
           ...item.materials,
           ...item.interactions,
           ...item.mechanisms,
+          familyAliases[item.family],
+          modelAliases[item.name],
           item.family.endsWith("_fleet") ? "truck" : "",
           item.codes.length ? "barcode" : "",
           item.components.length ? "modular" : "",
           supportsPreset(item) ? "configurable" : "",
         ]
-      : item.parts;
+      : [...item.parts, item.description];
   return normalize([item.name, ...tags].join(" "));
 }
 function options(models: Model[], get: (m: Model) => string | string[]) {
@@ -367,7 +437,16 @@ export function createCatalog(manifest: Manifest) {
       const family = item.kind === "model" ? item.family : item.kind;
       const n = counts.get(family) ?? 0;
       counts.set(family, n + 1);
-      return { item, text: terms(item), rank: priority.get(item.name) ?? n };
+      const robots = item.kind === "environment" ? (item.robots ?? []) : [];
+      const robotTerms = robots.map((id) => {
+        const robot = byName.get(id);
+        return robot?.kind === "model" ? terms(robot) : "";
+      });
+      return {
+        item,
+        text: [terms(item), ...robotTerms].join(" "),
+        rank: priority.get(item.name) ?? n,
+      };
     })
     .sort((a, b) => a.rank - b.rank);
   // Interleave unfeatured sizes and families so a single assembly grid
@@ -385,6 +464,11 @@ export function createCatalog(manifest: Manifest) {
     const result: Item[] = [];
     const counts: Partial<Record<Category, number>> = {};
     let total = 0;
+    let armCount = 0;
+    const armShortcut =
+      route.family === "robot_arms" &&
+      (!route.category || route.category === "robots");
+    const sharedFilters = armShortcut ? { ...route, family: undefined } : route;
     for (const { item, text } of ranked) {
       if (
         section === "saved"
@@ -394,10 +478,12 @@ export function createCatalog(manifest: Manifest) {
         continue;
       if (words.length && !words.every((term) => text.includes(term))) continue;
       if (item.kind === "model" && section === "models") {
-        if (!matches(item, route)) continue;
+        if (!matches(item, sharedFilters)) continue;
+        if (item.family === "robot_arms") armCount++;
         const key = category(item);
         counts[key] = (counts[key] ?? 0) + 1;
         total++;
+        if (armShortcut && item.family !== "robot_arms") continue;
         if (route.category && route.category !== key) continue;
       }
       result.push(item);
@@ -416,6 +502,13 @@ export function createCatalog(manifest: Manifest) {
           (item.kind === "model" && item.codes.includes(query.toUpperCase()))
         )
           return 0;
+        if (
+          item.kind === "model" &&
+          /^(?:(?:robo|robot|robotic) ?)?arms?$/.test(query)
+        ) {
+          if (item.family === "robot_arms") return 1;
+          if (item.name === "rg_mobile_duo") return 2;
+        }
         if (id.endsWith(" " + query)) return 1;
         if (id.includes(query)) return 2;
         if (words.every((w) => id.includes(w))) return 3;
@@ -424,7 +517,7 @@ export function createCatalog(manifest: Manifest) {
       const scores = new Map(result.map((item) => [item, score(item)]));
       result.sort((a, b) => scores.get(a)! - scores.get(b)!);
     }
-    return { result, counts, total };
+    return { result, counts, total, armCount };
   }
   return {
     ...manifest,

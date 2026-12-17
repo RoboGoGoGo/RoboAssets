@@ -16,6 +16,7 @@ import {
 } from "../src/catalog.ts";
 import { decodeAsset, interactionPoints } from "../src/assets.ts";
 import { collect } from "../src/pack.ts";
+import { checkPreview } from "../scripts/release.mjs";
 
 const catalog = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
@@ -30,9 +31,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length);
-  assert.equal(models.length, 6553);
-  assert.equal(catalog.filters.family.length, 259);
-  assert.equal(search({ section: "environments" }).length, 21);
+  assert.equal(models.length, 6660);
+  assert.equal(catalog.filters.family.length, 285);
+  assert.equal(search({ section: "environments" }).length, 36);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
   for (const name of featured) assert(byName.has(name), name);
@@ -42,7 +43,7 @@ test("every model, layout and downloadable file resolves in the static export in
     models.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 5);
+  assert.equal(catalog.downloads.length, 6);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -175,8 +176,7 @@ test("decode every packet and reconcile native parts, markings, hinges and place
     const json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)));
     const nodes = new Set(json.nodes.map((n) => n.name));
     const preview = read(name + ".webp");
-    assert.equal(preview.toString("ascii", 8, 12), "WEBP", name);
-    assert.equal(preview.readUInt32LE(4) + 8, preview.length, name);
+    checkPreview(preview, item.kind, name);
     if (data.model) {
       const { model } = data;
       for (const part of model.parts)
@@ -224,20 +224,33 @@ test("custom packages contain original models once, complete layouts and attribu
     ),
   );
   const index = JSON.parse(new TextDecoder().decode(files["index.json"]));
-  assert.equal(index.objects.length, 44);
+  assert.equal(index.objects.length, 48);
   assert.equal(
     files["LICENSE-CONTENT.txt"].length,
     readFileSync("../LICENSE-CONTENT").length,
   );
-  assert.equal(Object.keys(files).length, 92);
+  assert.equal(Object.keys(files).length, 100);
   const layout = JSON.parse(
     new TextDecoder().decode(files["layouts/neighborhood_market.json"]),
   );
-  assert.equal(layout.instances.length, 160);
-  assert.deepEqual(progress.at(-1), [45, 45]);
+  assert.equal(layout.instances.length, 168);
+  assert.deepEqual(progress.at(-1), [49, 49]);
+  assert.deepEqual(index.sets.neighborhood_market, layout.instances);
+  assert.deepEqual(index.environments.neighborhood_market.robots, [
+    "inventory_scan_robot",
+  ]);
+  assert.equal(index.units, "metres, radians");
+  assert(index.coordinates.startsWith("Z up"));
   const original = decodeAsset(packet("corn_flakes"), selected[1]);
   assert.deepEqual(files["objects/corn_flakes.glb"], original.glb);
-  assert.deepEqual(files["objects/corn_flakes.ggg"], original.native);
+  assert.deepEqual(files["objects/corn_flakes.ggg"], original.placed);
+  const source = unzipSync(read("environments.zip"), {
+    filter: ({ name }) => name.endsWith(".ggg"),
+  });
+  for (const key of index.objects) {
+    const path = "objects/" + key + ".ggg";
+    assert.deepEqual(files[path], source[path], key);
+  }
   controller.abort();
   await assert.rejects(
     collect(catalog, selected, controller.signal, () => {}),
@@ -271,4 +284,130 @@ test("comparison uses equal millimetres and the right axes at every viewport wid
       assert(tick * pixelsPerMM > 15);
     }
   }
+});
+
+test("robot discovery includes families, arm aliases and the deployed units in each room", () => {
+  const rooms = search({ section: "environments" });
+  const robots = search({ category: "robots" });
+  assert.equal(robots.length, 29);
+  assert.deepEqual(ids({ q: "robodog" }), ["robot_dog"]);
+  assert.deepEqual(ids({ q: "six legged" }), ["survey_hexapod"]);
+  assert.deepEqual(ids({ q: "submersible" }), ["inspection_rov"]);
+  const onWheels = ids({ q: "robot on wheels" });
+  assert.equal(onWheels.length, 15);
+  assert.deepEqual(onWheels.slice(0, 2), [
+    "rg_mobile_duo",
+    "shelf_picker_robot",
+  ]);
+  assert(onWheels.includes("clinic_courier_robot"));
+  assert.deepEqual(
+    new Set(robots.map((r) => r.name)),
+    new Set(rooms.flatMap((r) => r.robots)),
+  );
+  assert(
+    !robots.some((r) =>
+      ["robot_accessories", "robot_docks"].includes(r.family),
+    ),
+  );
+  const arms = search({ family: "robot_arms" }).map((i) => i.name);
+  assert(arms.length >= 8);
+  for (const q of ["roboarm", "roboarms", "robot arm", "arm"]) {
+    assert.deepEqual(new Set(ids({ q }).slice(0, arms.length)), new Set(arms));
+  }
+  for (const id of [
+    "robot_dog",
+    "rg_mobile_duo",
+    "shelf_picker_robot",
+    "inspection_drone",
+    "survey_hexapod",
+    "inspection_crawler",
+    "inspection_rov",
+    "humanoid_robot",
+    ...arms,
+  ])
+    assert(
+      robots.some((m) => m.name === id),
+      id,
+    );
+  assert(
+    ids({ section: "environments", q: "robodog" }).includes("studio_lounge"),
+  );
+  for (const room of rooms) {
+    assert(room.description?.length);
+    assert.equal(
+      room.robots.length,
+      room.name === "delivery_warehouse" ? 2 : 1,
+    );
+    assert.deepEqual(
+      room.robots,
+      room.parts.filter((id) => {
+        const item = byName.get(id);
+        return (
+          category(item) === "robots" &&
+          !["robot_accessories", "robot_docks"].includes(item.family)
+        );
+      }),
+    );
+  }
+});
+
+test("robot packs keep the source URDF, calibrated poses and moving member names", async (t) => {
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (path) => new Response(readFileSync("public" + path)),
+  );
+  const files = unzipSync(
+    await collect(
+      catalog,
+      [byName.get("studio_apartment"), byName.get("delta_picker_robot")],
+      new AbortController().signal,
+      () => {},
+    ),
+  );
+  const source = unzipSync(read("robots-" + catalog.version + ".zip"));
+  for (const id of ["rg_mobile_duo", "delta_picker_robot"]) {
+    const model = byName.get(id);
+    const asset = decodeAsset(packet(id), model);
+    assert.equal(model.motion, "articulated");
+    assert.equal(asset.rig.name, id);
+    assert(asset.rig.joints.length > 0);
+    assert(Object.keys(asset.rig.poses).length);
+    const urdf = "robots/" + id + ".urdf",
+      rig = "robots/" + id + ".rig.json";
+    assert.deepEqual(files[urdf], source[urdf]);
+    assert.deepEqual(
+      JSON.parse(Buffer.from(files[rig])),
+      JSON.parse(Buffer.from(source[rig])),
+    );
+  }
+  assert.deepEqual(
+    files["robots/source/mobile_dual_arm.urdf"],
+    source["source/mobile_dual_arm.urdf"],
+  );
+  assert.deepEqual(
+    files["robots/source/NOTICE.txt"],
+    source["source/mobile_dual_arm.NOTICE.txt"],
+  );
+  assert(files["LICENSE.txt"].length > 0);
+});
+
+test("Studio refuses thumbnail-size or damaged previews", () => {
+  const model = read("rg_mobile_duo.webp");
+  const room = read("studio_apartment.webp");
+  assert.throws(() => checkPreview(undefined, "model", "missing"), /Missing/);
+  assert.throws(
+    () => checkPreview(room.subarray(0, -1), "environment", "truncated"),
+    /corrupt/,
+  );
+  assert.throws(
+    () => checkPreview(model, "environment", "wrong layout"),
+    /resolution/,
+  );
+  // Simulate the tiny WebP used by the offline HTML catalog.
+  const thumb = Buffer.from(model);
+  thumb.write("VP8X", 12, "ascii");
+  thumb.writeUIntLE(144 - 1, 24, 3);
+  thumb.writeUIntLE(112 - 1, 27, 3);
+  assert.throws(() => checkPreview(thumb, "model", "thumbnail"), /resolution/);
 });

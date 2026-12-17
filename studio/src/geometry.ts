@@ -9,7 +9,8 @@ export function vector([x, y, z]: Vec3) {
 }
 
 export function motionMatrix(joint: Joint, fraction: number) {
-  const distance = joint.travel * Math.min(1, Math.max(0, fraction));
+  const distance =
+    (joint.lower ?? 0) + joint.travel * Math.min(1, Math.max(0, fraction));
   const axis = vector(joint.axis);
   if (!joint.pivot)
     return new T.Matrix4().makeTranslation(axis.multiplyScalar(distance));

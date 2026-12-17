@@ -10,11 +10,14 @@ import {
 } from "lucide-react";
 import {
   download,
+  fractionAt,
   interactionPoints,
   pythonCode,
+  scenarioCode,
   type Asset,
-  type Joint,
+  type Control,
 } from "./assets";
+import { controls } from "./delta";
 import { format, label, variants, type Item, type Model } from "./catalog";
 import { Copy, ExportPack, Link, useStudio } from "./ui";
 import type { Settings } from "./viewer";
@@ -60,8 +63,8 @@ type Panel = {
   settings: Settings;
   update: (patch: Partial<Settings>) => void;
 };
-function amount(joint: Joint, fraction: number) {
-  const travel = joint.travel * fraction;
+function amount(joint: Control, fraction: number) {
+  const travel = (joint.lower ?? 0) + joint.travel * fraction;
   return joint.pivot
     ? format(Math.round((travel * 1800) / Math.PI) / 10) + "°"
     : format(travel * 1000) + " mm";
@@ -74,34 +77,81 @@ export function JointPanel({
 }: { model: Model } & Panel) {
   if (!asset.joints.length) return null;
   const paired = model.behavior === "paired";
+  const controller = asset.rig?.controller;
+  const fields = controls(asset);
   return (
     <section className="inspector-section joints">
       <div className="section-head">
-        <h2>Motion preview</h2>
+        <h2>
+          {controller
+            ? "Tool position"
+            : asset.rig
+              ? "Robot joints"
+              : "Motion preview"}
+        </h2>
         <button className="reset" onClick={() => update({ fractions: {} })}>
           <RotateCcw size={13} />
           Reset
         </button>
       </div>
+      {asset.rig && (
+        <div className="robot-poses" role="group" aria-label="Example poses">
+          {Object.entries(asset.rig.poses).map(([name, q]) => {
+            const fractions = Object.fromEntries(
+              fields.map((j, i) => [
+                j.name,
+                fractionAt(
+                  j,
+                  controller ? controller.targets[name][i] : q[j.name],
+                ),
+              ]),
+            );
+            const active = fields.every(
+              (j) =>
+                Math.abs(
+                  (settings.fractions[j.name] ?? fractionAt(j)) -
+                    fractions[j.name],
+                ) < 1e-8,
+            );
+            return (
+              <button
+                type="button"
+                className="btn"
+                key={name}
+                aria-pressed={active}
+                onClick={() => update({ fractions })}
+              >
+                {label(name)}
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="sliders">
-        {(paired ? asset.joints.slice(0, 1) : asset.joints).map((j) => {
-          const fraction = settings.fractions[j.name] ?? 0;
+        {(paired ? fields.slice(0, 1) : fields).map((j) => {
+          const fraction = settings.fractions[j.name] ?? fractionAt(j);
           const name = paired ? "Paired jaws" : label(j.name);
           return (
             <label key={j.name} className="joint">
               <span>
-                {name} <small>{j.pivot ? "Hinge" : "Slide"}</small>
+                {name}{" "}
+                <small>
+                  {controller ? "Offset" : j.pivot ? "Hinge" : "Slide"}
+                </small>
               </span>
               <output>
                 {amount(j, fraction)}
-                <span> / {amount(j, 1)}</span>
+                <span>
+                  {asset.rig ? " · " + amount(j, 0) + " to " : " / "}
+                  {amount(j, 1)}
+                </span>
               </output>
               <input
                 type="range"
                 min={0}
                 max={100}
-                step={1}
-                value={Math.round(fraction * 100)}
+                step={asset.rig ? 0.1 : 1}
+                value={asset.rig ? fraction * 100 : Math.round(fraction * 100)}
                 aria-label={name}
                 aria-valuetext={amount(j, fraction)}
                 onChange={(event) => {
@@ -251,7 +301,35 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
           {item.kind === "model" ? "GGG" : "Layout JSON"}
         </button>
       </div>
-      {item.kind === "model" ? (
+      {asset.rig && asset.urdf ? (
+        <>
+          <div>
+            <button
+              className="btn"
+              onClick={() => download(asset.urdf!, item.name + ".urdf")}
+            >
+              <Download size={16} />
+              Robot URDF
+            </button>
+            <button
+              className="btn"
+              onClick={() =>
+                download(
+                  new TextEncoder().encode(JSON.stringify(asset.rig, null, 2)),
+                  item.name + ".rig.json",
+                )
+              }
+            >
+              <Download size={16} />
+              Joint tree
+            </button>
+          </div>
+          <p>
+            URDF includes the articulated links. GLB and GGG contain the neutral
+            assembly.
+          </p>
+        </>
+      ) : item.kind === "model" ? (
         <p>GLB for visuals · GGG for physics and joints</p>
       ) : (
         <ExportPack name={item.name} items={[item]}>
@@ -275,7 +353,9 @@ export function ModelInfo({
   ready,
 }: { model: Model; ready: boolean } & Panel) {
   const native = asset.model!;
-  const mass = native.parts.reduce((total, part) => total + part.mass, 0);
+  const mass = asset.rig
+    ? asset.rig.joints.reduce((total, j) => total + j.mass, asset.rig.base_mass)
+    : native.parts.reduce((total, part) => total + part.mass, 0);
   const selected = native.parts.find((p) => p.name === settings.selected);
   const points = interactionPoints(native);
   const pointMode =
@@ -404,16 +484,35 @@ export function ModelInfo({
 export function Usage({ item }: { item: Item }) {
   const code = pythonCode(item);
   return (
-    <details className="inspector-section properties usage">
-      <summary>
-        Use in Python <ChevronDown size={17} />
-      </summary>
-      <div>
-        <pre>
-          <code>{code}</code>
-        </pre>
-        <Copy title="Copy Python code" value={code} />
-      </div>
-    </details>
+    <>
+      <details className="inspector-section properties usage">
+        <summary>
+          Use in Python <ChevronDown size={17} />
+        </summary>
+        <div>
+          <pre>
+            <code>{code}</code>
+          </pre>
+          <Copy title="Copy Python code" value={code} />
+        </div>
+      </details>
+      {item.kind === "environment" && (
+        <details className="inspector-section properties usage">
+          <summary>
+            Use in RoboScenario <ChevronDown size={17} />
+          </summary>
+          <p>
+            Download the ZIP with all objects. Run this from its folder to list
+            tasks for the room with a 0.5 kg payload limit.
+          </p>
+          <div>
+            <pre>
+              <code>{scenarioCode(item)}</code>
+            </pre>
+            <Copy title="Copy RoboScenario code" value={scenarioCode(item)} />
+          </div>
+        </details>
+      )}
+    </>
   );
 }

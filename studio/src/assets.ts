@@ -3,11 +3,45 @@ import type { Catalog, Item, Manifest, Vec3 } from "./catalog";
 
 export type Joint = {
   name: string;
+  parent?: string;
+  lower?: number;
   axis: Vec3;
   pivot: Vec3 | null;
   travel: number;
   members: string[];
 };
+export type Rig = {
+  name: string;
+  base_mass: number;
+  controller?: {
+    kind: "delta";
+    limits: [number, number][];
+    targets: Record<string, Vec3>;
+    azimuths: number[];
+    upper: number;
+    lower: number;
+    drop: number;
+    offset: number;
+    theta: number;
+    phi: number;
+  };
+  joints: {
+    name: string;
+    parent: string;
+    kind: "revolute" | "prismatic";
+    origin: Vec3;
+    axis: Vec3;
+    lower: number;
+    upper: number;
+    mass: number;
+    members: string[];
+  }[];
+  poses: Record<string, Record<string, number>>;
+};
+export type Control = Pick<Joint, "name" | "pivot" | "lower" | "travel">;
+export function fractionAt(joint: Control, value = 0) {
+  return (value - (joint.lower ?? 0)) / joint.travel;
+}
 export type Part = {
   name: string;
   center: Vec3;
@@ -39,8 +73,16 @@ type NativeModel = {
   joints: { name: string; handle: Vec3 }[];
   markings?: { part: string; name: string }[];
 };
+export type RoomView = {
+  title: string;
+  moves: { nodes: string[]; matrix: number[] }[];
+};
 export interface Asset {
+  roomViews?: RoomView[];
   name: string;
+  placed?: Uint8Array;
+  rig?: Rig;
+  urdf?: Uint8Array;
   glb: Uint8Array;
   native: Uint8Array;
   joints: Joint[];
@@ -48,7 +90,11 @@ export interface Asset {
   instances: Instance[];
 }
 export interface Packet {
+  roomViews?: RoomView[];
   name: string;
+  placed?: string;
+  rig?: Rig;
+  urdf?: string;
   file: string;
   native: string;
   joints?: Joint[];
@@ -71,11 +117,33 @@ export function decodeAsset(packet: Packet, item: Item): Asset {
     !Array.isArray(instances)
   )
     throw Error("Invalid native asset");
+  let joints = packet.joints ?? [];
+  if (packet.rig && model) {
+    const owners = new Map<string, string>();
+    joints = packet.rig.joints.map((j) => {
+      for (const name of j.members) owners.set(name, j.name);
+      return {
+        name: j.name,
+        parent: j.parent,
+        axis: j.axis,
+        lower: j.lower,
+        travel: j.upper - j.lower,
+        members: j.members,
+        pivot: j.kind === "revolute" ? j.origin : null,
+      };
+    });
+    for (const part of model.parts)
+      part.link = owners.get(part.name) ?? part.link;
+  }
   return {
     name: item.name,
+    roomViews: packet.roomViews,
     glb,
     native,
-    joints: packet.joints ?? [],
+    joints,
+    placed: packet.placed ? decode(packet.placed) : undefined,
+    rig: packet.rig,
+    urdf: packet.urdf ? decode(packet.urdf) : undefined,
     model,
     instances,
   };
@@ -117,6 +185,17 @@ export function download(data: Uint8Array, filename: string) {
   setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
 }
 export function pythonCode(item: Item) {
+  if (
+    item.kind === "model" &&
+    [
+      "mobile_manipulators",
+      "robot_arms",
+      "legged_robots",
+      "humanoid_robots",
+      "aerial_robots",
+    ].includes(item.family)
+  )
+    return `from roboassets.robots import load_robot\n\nrobot = load_robot("${item.name}")\nprint(robot.poses)\nposes = robot.part_poses()`;
   const call =
     item.kind === "model"
       ? "model = ra.load"
@@ -124,6 +203,9 @@ export function pythonCode(item: Item) {
         ? "objects = ra.place_set"
         : "objects = ra.place_environment";
   return `import roboassets as ra\n\n${call}("${item.name}")`;
+}
+export function scenarioCode(item: Item) {
+  return `from roboscenario.asset_room import from_environment\n\nroom = from_environment(\n    "${item.name}",\n    archive="${item.name}.zip",\n    payload_kg=0.5,\n)\nfor task in room.tasks:\n    print(task.component, task.description)`;
 }
 export function sitePosition(part: Part, offset: Vec3): Vec3 {
   const [a, b, c] = part.size;

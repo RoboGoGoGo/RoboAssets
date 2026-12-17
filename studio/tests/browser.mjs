@@ -120,7 +120,27 @@ try {
         .map((i) => i.decode()),
     ),
   );
+  assert(
+    await page
+      .locator(".card img")
+      .evaluateAll((images) =>
+        images
+          .slice(0, 12)
+          .every((i) => i.naturalWidth === 480 && i.naturalHeight === 360),
+      ),
+    "The live gallery must use the full model renders",
+  );
   await shoot("library");
+  assert(
+    await page
+      .locator('.card-link[data-kind="model"] h3')
+      .evaluateAll(
+        (titles) =>
+          titles.length === 24 &&
+          titles.every((h) => h.scrollWidth <= h.clientWidth + 1),
+      ),
+    "Featured models should fit their card titles",
+  );
   await audit("library");
   await link("Next page").click();
   await link("Page 2").waitFor();
@@ -301,11 +321,19 @@ try {
   );
   await link("Environments").click();
   await link("Open Neighborhood market").waitFor();
+  const cover = page.locator(".card img").first();
+  assert.deepEqual(
+    await cover.evaluate(async (i) => {
+      await i.decode();
+      return [i.naturalWidth, i.naturalHeight];
+    }),
+    [864, 576],
+  );
   await shoot("environments");
   await link("Open Neighborhood market").click();
   await ready("neighborhood_market");
   const list = page.locator(".instance-list");
-  assert.equal(await list.locator("button").count(), 160);
+  assert.equal(await list.locator("button").count(), 168);
   await page.getByLabel("Find an object").fill("corn flakes");
   await list
     .getByRole("button", { name: "Corn flakes 2", exact: true })
@@ -329,11 +357,11 @@ try {
   const layout = JSON.parse(
     await download("Download layout JSON", "neighborhood_market.json"),
   );
-  assert.equal(layout.instances.length, 160);
+  assert.equal(layout.instances.length, 168);
   const pack = unzipSync(
     await download("ZIP with all objects", "neighborhood_market.zip"),
   );
-  assert.equal(Object.keys(pack).length, 92);
+  assert.equal(Object.keys(pack).length, 100);
   await button("Clear selection").click();
   await page.getByLabel("Find an object").fill("");
   const rect = await canvas.boundingBox();
@@ -350,6 +378,51 @@ try {
   await ready("rail_tunnel");
   console.log(
     "Ray picking, room links, selection, isolation, navigation, layout ZIP and sets passed",
+  );
+  await view("parts_stockroom");
+  const initialStockroom = await frame();
+  const roomLayout = await download(
+    "Download layout JSON",
+    "parts_stockroom.json",
+  );
+  await button("Retract").click();
+  assert.notEqual(await frame(), initialStockroom);
+  assert.deepEqual(
+    await download("Download layout JSON", "parts_stockroom.json"),
+    roomLayout,
+  );
+  await button("Start").click();
+  assert.equal(await frame(), initialStockroom);
+  await button("Focus Shelf picker robot in room").click();
+  await button("Show whole environment").waitFor();
+  assert.equal(
+    new URL(page.url()).searchParams.get("instance"),
+    "shelf_picker_robot",
+  );
+  await shoot("room-focus");
+  await button("Show whole environment").click();
+  await link("Open model Shelf picker robot").click();
+  await ready("shelf_picker_robot");
+  const rest = await frame();
+  await button("Carry").click();
+  assert.notEqual(await frame(), rest);
+  const rig = JSON.parse(
+    await download("Joint tree", "shelf_picker_robot.rig.json"),
+  );
+  assert.equal(rig.joints.length, 10);
+  assert(rig.poses.carry);
+  const urdf = await download("Robot URDF", "shelf_picker_robot.urdf");
+  const robotFiles = unzipSync(
+    readFileSync("out/catalog/" + version + "/robots-" + version + ".zip"),
+  );
+  assert.equal(
+    sha256(urdf),
+    sha256(robotFiles["robots/shelf_picker_robot.urdf"]),
+  );
+  await audit("robot");
+  await shoot("robot");
+  console.log(
+    "Room previews, robot focus, articulation and robot downloads passed",
   );
   await link("Downloads").click();
   await page.locator(".archives").waitFor();
@@ -368,7 +441,7 @@ try {
   await link("Open Warehouse forklift").waitFor();
   await noOverflow();
   console.log(
-    "All five archive downloads and the unknown-ID recovery link passed",
+    "All six archive downloads and the unknown-ID recovery link passed",
   );
   const phone = await newPage({
     viewport: { width: 390, height: 844 },

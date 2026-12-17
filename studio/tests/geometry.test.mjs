@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createAssembly } from "../src/assembly.ts";
-import { decodeAsset, interactionPoints } from "../src/assets.ts";
+import { decodeAsset, fractionAt, interactionPoints } from "../src/assets.ts";
+import { controls, deltaPositions, jointFractions } from "../src/delta.ts";
 import { motionMatrix, vector } from "../src/geometry.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
@@ -115,7 +116,7 @@ test("independent slides, wireframe, selection and exploded offsets are reversib
 });
 
 test("a repeated placement is selectable independently of identical neighbors", async () => {
-  const { asset, assembly } = await instantiate("guest_suite");
+  const { asset, assembly } = await instantiate("studio_lounge");
   const id = asset.instances.find((i) => i.name.endsWith("_2")).name;
   const original = assembly.bounds.clone();
   assembly.apply({ ...rest, selected: id, isolate: true });
@@ -127,5 +128,82 @@ test("a repeated placement is selectable independently of identical neighbors", 
   });
   assembly.apply(rest);
   assert(assembly.bounds.equals(original));
+  assembly.dispose();
+});
+
+test("signed multi-link controls track the picker contacts through lift, extension and wrist roll", async () => {
+  const { asset, assembly } = await instantiate("shelf_picker_robot");
+  const names = interactionPoints(asset.model).map((p) => p.name);
+  const contact = (side) =>
+    assembly.markers[names.indexOf(side + "_contact")].clone();
+  const open = contact("left");
+  const pose = asset.rig.poses.pick;
+  const fractions = Object.fromEntries(
+    asset.joints.map((j) => [j.name, fractionAt(j, pose[j.name])]),
+  );
+  assert(fractionAt(asset.joints.find((j) => j.name === "lift")) > 0);
+  assembly.apply({ ...rest, fractions });
+  const change = contact("left").sub(open).divideScalar(assembly.scale);
+  near(change.x, -0.017);
+  near(change.y, 0.428);
+  near(change.z, 0.4);
+  near(contact("right").distanceTo(contact("left")) / assembly.scale, 0.088);
+  const wrist = asset.joints.find((j) => j.name === "wrist_roll");
+  assembly.apply({
+    ...rest,
+    fractions: { ...fractions, wrist_roll: fractionAt(wrist, Math.PI / 2) },
+  });
+  near(
+    Math.abs(contact("left").y - contact("right").y) / assembly.scale,
+    0.088,
+  );
+  assembly.apply(rest);
+  near(contact("left").distanceTo(open), 0);
+  assembly.dispose();
+});
+
+test("the three delta controls recover all 17 calibrated joint values", () => {
+  const asset = load("delta_picker_robot");
+  const { controller, poses } = asset.rig;
+  const fields = controls(asset);
+  assert.equal(fields.length, 3);
+  for (const [title, xyz] of Object.entries(controller.targets)) {
+    const fractions = jointFractions(
+      asset,
+      Object.fromEntries(fields.map((a, i) => [a.name, fractionAt(a, xyz[i])])),
+    );
+    assert.equal(Object.keys(fractions).length, 17);
+    for (const j of asset.joints)
+      near(
+        fractions[j.name] * j.travel + j.lower,
+        poses[title][j.name] ?? 0,
+        1e-9,
+      );
+  }
+  assert.throws(() => deltaPositions(controller, [0, 0, 1]), /workspace/);
+});
+
+test("room previews move both the dog body and its local members and reset exactly", async () => {
+  const { asset, assembly } = await instantiate("studio_lounge");
+  const names = new Map();
+  assembly.group.traverse((n) => names.set(n.userData.name ?? n.name, n));
+  const body = names.get("robot_dog");
+  const foot = names.get("robot_dog.front_left_foot");
+  const root = body.matrix.clone(),
+    local = foot.matrix.clone();
+  const initial = assembly.bounds.clone();
+  assert(asset.roomViews.some(({ title }) => title === "Crouch"));
+  const crouch = { ...rest, roomView: "Crouch", selected: "robot_dog" };
+  assembly.apply(crouch);
+  assert(!body.matrix.equals(root));
+  assert(!foot.matrix.equals(local));
+  assert(assembly.selectedBounds.min.y > assembly.bounds.min.y);
+  const moved = foot.matrixWorld.clone();
+  assembly.apply({ ...crouch, roomView: "Inspect" });
+  assembly.apply(crouch);
+  assert(foot.matrixWorld.equals(moved));
+  assembly.apply(rest);
+  assert(body.matrix.equals(root) && foot.matrix.equals(local));
+  assert(assembly.bounds.equals(initial));
   assembly.dispose();
 });

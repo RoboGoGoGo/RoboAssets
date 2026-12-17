@@ -378,6 +378,41 @@
 .grid .tag {
   margin-right: 13px;
 }
+.grid .card-title h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1080px) {
+  .grid .card-link[data-kind="model"] {
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+  }
+}
+/* Keep the full card width for model names. The family and motion share
+   the second line, including on narrow desktop cards. */
+@media (min-width: 1081px) {
+  .grid .card-link[data-kind="model"] {
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    --inset: 14px;
+    & .card-title {
+      display: contents;
+    }
+    & h3 {
+      grid-column: 1 / -1;
+      margin: 13px var(--inset) 0;
+    }
+    & .card-title > span {
+      margin: 2px 6px 14px var(--inset);
+    }
+    & .tag {
+      margin: 2px var(--inset) 14px 0;
+    }
+  }
+}
 .rows {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -886,4 +921,38 @@
   .pagination > span:has(> svg) {
     min-width: 28px;
   }
+}
+
+.card-title > .card-robot {
+  display: block;
+  color: #405b77;
+  text-overflow: ellipsis;
+}
+.card-robot svg {
+  margin: -2px 5px 0 0;
+  vertical-align: middle;
+}
+.grid .card-title:has(.card-robot) {
+  grid-column: 1/-1;
+  align-self: start;
+  padding: 13px 14px 14px;
+}
+.grid .card-robot {
+  white-space: normal;
+}
+.grid .card-title:has(.card-robot) h3 {
+  margin-right: 87px;
+}
+.grid .card-title:has(.card-robot) ~ .tag {
+  position: absolute;
+  right: 12px;
+  align-self: start;
+  grid-column: 1/-1;
+  grid-row: 2;
+  top: 14px;
+  margin: 0;
+  font-size: 12px;
+}
+.grid .card-title:has(.card-robot) ~ .tag .dot {
+  display: none;
 }

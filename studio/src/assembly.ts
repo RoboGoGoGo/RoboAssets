@@ -1,9 +1,11 @@
 import * as T from "three";
-import { interactionPoints, type Asset } from "./assets.ts";
+import { fractionAt, interactionPoints, type Asset } from "./assets.ts";
 import { collider, motionMatrix, vector } from "./geometry.ts";
 import { releaseObject, stageObject } from "./lighting.ts";
+import { jointFractions } from "./delta.ts";
 
 export type Pose = {
+  roomView?: string;
   fractions: Record<string, number>;
   explode: number;
   mode: "solid" | "wire" | "collision";
@@ -21,6 +23,9 @@ type Piece = {
 export function createAssembly(asset: Asset, root: T.Object3D) {
   const { group, base, scale, center, extent } = stageObject(root);
   const native = asset.model;
+  const floatingBase =
+    asset.rig && native?.parts.some((p) => p.link === "body");
+  const restingHeight = group.position.y;
   const nodes = new Map<string, T.Object3D>();
   const names = new Map<T.Object3D, string>();
   const pieces: Piece[] = [];
@@ -113,16 +118,42 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
     }
   }
 
+  // Room GLBs nest member meshes under their own instance. The instance
+  // root is already bound above. Keep an immutable local rest matrix for
+  // each additional articulated member, even when several views share it.
+  const neutral = new Map<T.Object3D, T.Matrix4>();
+  const views = new Map(
+    (asset.roomViews ?? []).map((view) => {
+      const moves = view.moves.flatMap(({ matrix, nodes: ids }) => {
+        const transform = new T.Matrix4().fromArray(matrix);
+        return ids.map((id) => {
+          const node = nodes.get(id);
+          if (!node) throw new Error("Missing pose member " + id);
+          if (node.matrixAutoUpdate) {
+            node.updateMatrix();
+            node.matrixAutoUpdate = false;
+            neutral.set(node, node.matrix.clone());
+          }
+          return { node, transform };
+        });
+      });
+      return [view.title, moves] as const;
+    }),
+  );
   const identity = new T.Matrix4();
   const bounds = new T.Box3(),
     selectedBounds = new T.Box3();
   function apply(pose: Pose) {
-    const transforms = new Map(
-      asset.joints.map((j) => [
-        j.name,
-        motionMatrix(j, pose.fractions[j.name] ?? 0),
-      ]),
-    );
+    group.position.y = restingHeight;
+    // Joint axes share the model's neutral frame, in parent-first order.
+    const transforms = new Map<string, T.Matrix4>();
+    const fractions = jointFractions(asset, pose.fractions);
+    for (const j of asset.joints) {
+      const local = motionMatrix(j, fractions[j.name] ?? fractionAt(j));
+      const parent = j.parent && transforms.get(j.parent);
+      if (parent) local.premultiply(parent);
+      transforms.set(j.name, local);
+    }
     const physical = pose.mode === "collision";
     for (const material of wireframes)
       material.wireframe = pose.mode === "wire";
@@ -140,6 +171,14 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
       node.matrix.premultiply(transforms.get(link) ?? identity);
       node.matrixWorldNeedsUpdate = true;
     }
+    for (const [node, rest] of neutral) {
+      node.matrix.copy(rest);
+      node.matrixWorldNeedsUpdate = true;
+    }
+    for (const { node, transform } of views.get(pose.roomView ?? "") ?? []) {
+      node.matrix.premultiply(transform);
+      node.matrixWorldNeedsUpdate = true;
+    }
     group.updateMatrixWorld(true);
     bounds.makeEmpty();
     selectedBounds.makeEmpty();
@@ -149,6 +188,15 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
       if (names.get(node) === pose.selected)
         selectedBounds.expandByObject(node, true);
     });
+    // Floating-base robot poses are authored relative to the torso. Keep
+    // their lowest visible support on the ground while bending the legs.
+    if (floatingBase && !pose.explode && !pose.isolate && !bounds.isEmpty()) {
+      const lift = new T.Vector3(0, base - bounds.min.y, 0);
+      group.position.add(lift);
+      group.updateMatrixWorld(true);
+      bounds.translate(lift);
+      selectedBounds.translate(lift);
+    }
     points.forEach((site, i) => {
       const point = markers[i].copy(vector(site.position));
       const offset = offsets.get(site.part);

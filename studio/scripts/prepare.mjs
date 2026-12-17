@@ -11,6 +11,7 @@ import {
 } from "node:fs";
 import { gzipSync, inflateSync } from "node:zlib";
 import { unzipSync } from "fflate";
+import { release, types, checkPreview } from "./release.mjs";
 
 // A second dev server or a local check must not invalidate all 13,000
 // cached files while another browser is using the same checkout.
@@ -20,56 +21,49 @@ function writeChanged(path, bytes) {
   writeFileSync(path, content);
 }
 const read = (path) => readFileSync(path, "utf8");
-const version = /^version\s*=\s*"(\d+\.\d+\.\d+)"/m.exec(
-  read("../pyproject.toml"),
-)?.[1];
-assert(version, "Missing RoboAssets release version");
+const { version, entries, digest } = release();
 const root = "public/catalog";
 const folder = `${root}/${version}`;
-mkdirSync(folder, { recursive: true });
-const archive = readFileSync(`../docs/browser-${version}.zip`);
-const files = unzipSync(archive);
-const html = Buffer.from(files["RoboAssets.html"]).toString("utf8");
-const marker = '<script type="application/json" id="data">';
-const start = html.indexOf(marker);
-assert(start !== -1, "Missing embedded catalog");
-const entries = JSON.parse(
-  html.slice(start + marker.length, html.indexOf("</script>", start)),
+const thumbnails = `../docs/studio-previews-${version}.zip`;
+assert(
+  existsSync(thumbnails),
+  "Missing studio previews. Generate them with npm run previews.",
 );
+const previews = unzipSync(readFileSync(thumbnails));
+assert.equal(
+  Buffer.from(previews["source.sha256"]).toString().trim(),
+  digest,
+  "Rebuild previews for this browser release with npm run previews",
+);
+// Check the complete preview pack before replacing any files served by Next.
+for (const { name, kind } of entries) {
+  checkPreview(previews[`${name}.webp`], types[kind], name);
+}
+mkdirSync(folder, { recursive: true });
 const models = new Set(
   entries.filter((r) => r.kind === "Models").map((r) => r.name),
 );
 const names = new Set();
-const types = { Models: "model", Rooms: "environment", Sets: "set" };
 const index = [];
-const thumbnails = `../docs/studio-previews-${version}.zip`;
-const previews = existsSync(thumbnails)
-  ? unzipSync(readFileSync(thumbnails))
-  : null;
-if (previews) {
-  assert.equal(
-    Buffer.from(previews["source.sha256"]).toString().trim(),
-    hash(archive),
-    "Rebuild previews for this browser release",
-  );
+const layouts = unzipSync(readFileSync("../docs/environments.zip"), {
+  filter: ({ name }) => name === "index.json" || name.endsWith(".ggg"),
+});
+const rooms = JSON.parse(Buffer.from(layouts["index.json"])).environments;
+const robots = unzipSync(readFileSync(`../docs/robots-${version}.zip`));
+const robotIndex = JSON.parse(Buffer.from(robots["index.json"]));
+assert.equal(robotIndex.version, version);
+for (const name of ["mobile_dual_arm.NOTICE.txt", "mobile_dual_arm.urdf"]) {
+  writeChanged(`${folder}/${name}`, robots[`source/${name}`]);
 }
-
 for (const row of entries) {
-  const { kind, name, image, file, native, joints, ...fields } = row;
+  const { kind, name, image, file, native, joints, roomViews, ...fields } = row;
   assert(
     /^[a-z0-9_]+$/.test(name) && !names.has(name) && types[kind],
     `Invalid or duplicate entry ${name}`,
   );
   names.add(name);
   const path = `${folder}/${name}`;
-  const preview = previews
-    ? previews[`${name}.webp`]
-    : Buffer.from(image, "base64");
-  assert(
-    preview?.length &&
-      Buffer.from(preview.subarray(8, 12)).toString() === "WEBP",
-    `Missing preview for ${name}`,
-  );
+  const preview = previews[`${name}.webp`];
   const source = Buffer.from(native, "base64");
   const binary = inflateSync(Buffer.from(file, "base64"));
   assert.equal(binary.toString("ascii", 0, 4), "glTF", name);
@@ -78,12 +72,44 @@ for (const row of entries) {
     binary.toString("utf8", 20, 20 + binary.readUInt32LE(12)),
   );
   const nodes = new Set(gltf.nodes.map((node) => node.name));
+  const packet = { name, file, native, joints };
   if (kind === "Models") {
     assert.equal(source.subarray(0, 6).toString("hex"), "474747014901", name);
     // Earlier presets sometimes have live joints but no mechanism tags.
     fields.mechanisms = [
       ...new Set(joints.map((j) => (j.pivot ? "hinge" : "slide"))),
     ];
+    const placed = layouts[`objects/${name}.ggg`];
+    if (placed && !Buffer.from(placed).equals(source))
+      packet.placed = Buffer.from(placed).toString("base64");
+    const robot = robotIndex.models[name];
+    if (robot) {
+      assert.equal(robot.family, fields.family, name);
+      assert(Buffer.from(robots[robot.ggg]).equals(source), name);
+    }
+    if (robot?.joints) {
+      const rig = JSON.parse(Buffer.from(robots[robot.rig]));
+      assert.equal(rig.schema, "roboassets/robot/1");
+      assert.equal(rig.name, name);
+      assert.equal(rig.joints.length, robot.joints);
+      const parents = new Set(["base"]);
+      for (const joint of rig.joints) {
+        assert(!parents.has(joint.name) && parents.has(joint.parent), name);
+        assert(
+          joint.members.every((k) => nodes.has(k)),
+          joint.name,
+        );
+        parents.add(joint.name);
+      }
+      packet.rig = rig;
+      packet.urdf = Buffer.from(robots[robot.urdf]).toString("base64");
+      fields.motion = "articulated";
+      fields.mechanisms = [
+        ...new Set(
+          rig.joints.map((j) => (j.kind === "revolute" ? "hinge" : "slide")),
+        ),
+      ].sort();
+    }
     for (const joint of joints) {
       assert(
         joint.members.length && joint.members.every((n) => nodes.has(n)),
@@ -92,6 +118,39 @@ for (const row of entries) {
     }
   } else {
     const { instances } = JSON.parse(source);
+    if (kind === "Rooms") {
+      assert(roomViews?.length, name);
+      for (const view of roomViews) {
+        assert(view.title && view.moves.length, name);
+        const seen = new Set();
+        for (const move of view.moves) {
+          assert(
+            move.matrix.length === 16 && move.matrix.every(Number.isFinite),
+            name,
+          );
+          for (const node of move.nodes) {
+            assert(nodes.has(node) && !seen.has(node), name + " " + node);
+            seen.add(node);
+          }
+        }
+      }
+      packet.roomViews = roomViews;
+      const units = fields.parts.filter(
+        (id) => robotIndex.models[id]?.role === "robot",
+      );
+      assert.deepEqual(rooms[name].robots, units, name);
+      assert.deepEqual(fields.robots, units, name);
+      assert.equal(fields.description, rooms[name].description);
+      assert(
+        units.length > 0 &&
+          (units.length === 1 || name === "delivery_warehouse"),
+        name,
+      );
+      assert(
+        fields.parts.every((id) => layouts[`objects/${id}.ggg`]),
+        name,
+      );
+    }
     assert.deepEqual(
       instances.map((i) => i.asset ?? i.name),
       fields.parts,
@@ -105,7 +164,7 @@ for (const row of entries) {
     );
   }
   // Keep the exact bytes of both download formats, separate from the search data.
-  writeChanged(`${path}.json`, JSON.stringify({ name, file, native, joints }));
+  writeChanged(`${path}.json`, JSON.stringify(packet));
   writeChanged(`${path}.webp`, preview);
   index.push({ kind: types[kind], name, ...fields });
 }
@@ -114,6 +173,7 @@ function hash(bytes) {
 }
 const downloads = [
   "browser",
+  "robots",
   "visuals",
   "environments",
   "everyday",
@@ -136,7 +196,7 @@ const manifest = gzipSync(
 );
 writeChanged(`${root}/index.gz`, manifest);
 console.log(
-  `RoboAssets ${version} · ${index.length} entries · ${Math.ceil(manifest.length / 1024)} KiB index · ${previews ? "studio" : "offline"} previews`,
+  `RoboAssets ${version} · ${index.length} entries · ${Math.ceil(manifest.length / 1024)} KiB index · full-size previews`,
 );
 
 function notices() {

@@ -1,0 +1,104 @@
+"""Publish the standalone robot models and their optional kinematic companions."""
+
+import argparse
+import json
+from importlib.metadata import version
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+import roboassets as ra
+from roboassets.exchange import _glb
+from roboassets.robots import RIGS, ROBOT_IDS, ROBOT_MODELS, load_robot
+
+ROOT = Path(__file__).resolve().parents[1]
+README = """RoboAssets robots
+RoboGoGoGo RoboAssets contributors
+https://github.com/RoboGoGoGo/RoboAssets
+
+Read index.json for the models, compatible files and joint counts. A dock
+or payload accessory has a separate entry. All dimensions are metric.
+
+objects/*.glb       Rest visuals, glTF Y up. Nodes have stable member names.
+objects/*.ggg       Inline rest models, Z up. Load using roboassets.ggg.loads.
+robots/*.urdf       Joint trees, Z up. Shapes for collision and display use
+                    primitive approximations. There are no external meshes.
+robots/*.rig.json   Joint limits and motion presets for the detailed GLB.
+                    Pivots and axes use the neutral Z-up asset frame.
+                    Compose parent transforms first. Unspecified joints
+                    have zero displacement from the rest pose.
+
+Robot motion in a placed environment is separate from its rest model.
+In Python, use roboassets.robots.load_robot(name) for an articulated model.
+Use wheel_angles and drive for supported differential drive vehicles.
+Mass, friction and joint data are estimates except where a reference is
+credited. These are illustrative simulations with no hardware certification.
+
+The delta picker has a parallel mechanism. Its URDF opens the linkage.
+Use the coordinated poses or roboassets.robots.delta_positions(xyz) for all
+17 coordinates together. Independent joint control breaks the linkage.
+
+The RG Mobile Duo adapts the RoboGoGoGo reference in source/. See the
+original URDF, notice and Apache License in this archive. See LICENSE-CONTENT
+for attribution and terms for original RoboAssets content.
+"""
+
+
+def _json(value):
+    return (json.dumps(value, indent=2, allow_nan=False) + "\n").encode()
+
+
+def build(output):
+    index = {
+        "schema": "roboassets/robots/1",
+        "version": version("roboassets"),
+        "source": "https://github.com/RoboGoGoGo/RoboAssets",
+        "units": "metres, radians, kilograms, seconds",
+        "models": {},
+    }
+    with ZipFile(output, "x") as archive:
+
+        def add(name, data):
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+            return name
+
+        for file in ("LICENSE", "LICENSE-CONTENT"):
+            add(file, (ROOT / file).read_bytes())
+        for file in ("mobile_dual_arm.urdf", "mobile_dual_arm.NOTICE.txt"):
+            add("source/" + file, (ROOT / "src/roboassets/data" / file).read_bytes())
+        add("README.txt", README.encode())
+        for key, design in sorted(ROBOT_MODELS.items()):
+            asset = ra.load(key)
+            native = ra.ggg.dumps(asset, inline=True)
+            if ra.ggg.loads(native) != asset:
+                raise ValueError(f"Cannot restore {key}")
+            row = {
+                "family": design.family,
+                "role": "robot"
+                if key in ROBOT_IDS
+                else ("dock" if key in ra.robots.DOCKS else "accessory"),
+                "glb": add(f"objects/{key}.glb", _glb(asset)),
+                "ggg": add(f"objects/{key}.ggg", native),
+                "joints": 0,
+            }
+            if key in RIGS:
+                robot = load_robot(key)
+                urdf = robot.urdf()
+                joints = ET.fromstring(urdf).findall("joint")
+                if robot.asset != asset or [j.get("name") for j in joints] != [
+                    j.name for j in robot.joints
+                ]:
+                    raise ValueError(f"Different neutral model or joint order for {key}")
+                row.update(
+                    joints=len(joints),
+                    urdf=add(f"robots/{key}.urdf", urdf),
+                    rig=add(f"robots/{key}.rig.json", _json(robot.description())),
+                )
+            index["models"][key] = row
+        add("index.json", _json(index))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    build(parser.parse_args().output)

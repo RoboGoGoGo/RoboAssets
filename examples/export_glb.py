@@ -55,6 +55,10 @@ def build(output, family=None, workers=1):
         archive.writestr(ZipInfo("index.csv"), index.getvalue(), compress_type=ZIP_DEFLATED)
         root = Path(__file__).resolve().parents[1]
         archive.writestr(ZipInfo("LICENSE-CONTENT"), (root / "LICENSE-CONTENT").read_bytes())
+        if any(e.name == "rg_mobile_duo" for e in entries):
+            notice = "mobile_dual_arm.NOTICE.txt"
+            archive.writestr(ZipInfo(notice), (root / "src/roboassets/data" / notice).read_bytes())
+            archive.writestr(ZipInfo("LICENSE"), (root / "LICENSE").read_bytes())
         archive.writestr(
             ZipInfo("README.txt"),
             (

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownWideNarrow,
   Bookmark,
+  Bot,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -39,7 +40,7 @@ const titles = {
 };
 const hints = {
   models: "Search models, materials, actions or codes",
-  environments: "Search environments or objects",
+  environments: "Search rooms, robots or objects",
   sets: "Search sets or objects",
   saved: "Search saved assets",
   downloads: "",
@@ -125,9 +126,10 @@ export function Card({
 }) {
   const { catalog, route } = useStudio();
   const model = item.kind === "model";
+  const robots = item.kind === "environment" ? item.robots : undefined;
   return (
     <article className="card">
-      <div className="card-link">
+      <div className="card-link" data-kind={item.kind}>
         <div className="poster">
           <img
             loading={eager ? "eager" : "lazy"}
@@ -146,12 +148,23 @@ export function Card({
               {label(item.name)}
             </Link>
           </h3>
-          <span>{subtitle(item)}</span>
+          {robots?.length ? (
+            <span className="card-robot" title={robots.map(label).join(" · ")}>
+              <Bot size={15} aria-hidden />
+              {robots.map(label).join(" · ")}
+            </span>
+          ) : (
+            <span>{subtitle(item)}</span>
+          )}
         </div>
         <span className="card-size">{dimensions(item)}</span>
         <span className={"tag " + (model ? item.motion : item.kind)}>
           <span className={"dot " + (model ? item.motion : item.kind)} />
-          {model ? motionLabels[item.motion] : kindLabels[item.kind]}
+          {model
+            ? motionLabels[item.motion]
+            : robots?.length
+              ? subtitle(item)
+              : kindLabels[item.kind]}
         </span>
       </div>
       <Save item={item} compact />
@@ -312,7 +325,7 @@ export function Library() {
   const [filtering, setFiltering] = useState(false);
   const section = route.section ?? "models";
   const models = section === "models";
-  const { result, counts, total } = useMemo(
+  const { result, counts, total, armCount } = useMemo(
     () => catalog.search(route, saved),
     [catalog, route, saved],
   );
@@ -348,7 +361,9 @@ export function Library() {
         )}
       </div>
       <div className="browse">
-        {models && <Categories counts={counts} total={total} />}
+        {models && (
+          <Categories counts={counts} total={total} armCount={armCount} />
+        )}
         <div className="results">
           <h2 className="sr-only">Results</h2>
           <div className="result-head">

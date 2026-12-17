@@ -13,6 +13,14 @@ remain under the software license. Attribute the relevant RoboGoGoGo project
 and contributors, retain the source link and license notice, and identify
 modifications.
 
+## RG Mobile Duo
+
+The [reference URDF](src/roboassets/data/mobile_dual_arm.urdf) comes from
+RoboGoGoGo under the Apache License 2.0. The
+[source notice](src/roboassets/data/mobile_dual_arm.NOTICE.txt) identifies the
+original revision, credits and adaptations. Keep that notice and the license
+with copies of the reference and its adaptations.
+
 ## Third-party material
 
 This policy applies only to original work whose rights the project holds.

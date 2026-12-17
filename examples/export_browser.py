@@ -41,6 +41,51 @@ def joint(model, j):
     }
 
 
+def _views(changes):
+    """Group links sharing a displacement, in glTF column-major coordinates."""
+    if __package__:
+        from .export_sets import Y_UP
+    else:
+        from export_sets import Y_UP
+
+    poses = []
+    for title, nodes in changes.items():
+        groups = {}
+        for node, matrix in nodes.items():
+            transform = tuple((Y_UP @ matrix @ Y_UP.T).T.ravel().tolist())
+            groups.setdefault(transform, []).append(node)
+        poses.append(
+            {"title": title, "moves": [{"matrix": m, "nodes": ids} for m, ids in groups.items()]}
+        )
+    return poses
+
+
+def room_views(name):
+    return _views(ra.room_poses(name))
+
+
+def _robot_data():
+    """Keep pose data outside the search index and the reusable model cache."""
+    result = {}
+    for key in ra.robots.RIGS:
+        robot = ra.robots.load_robot(key)
+        poses = {}
+        for title, q in robot.poses.items():
+            links = robot.transforms(q)
+            poses[title] = {
+                member: links[j.name]
+                for j in robot.joints
+                if not np.allclose(links[j.name], np.eye(4), atol=1e-10)
+                for member in j.members
+            }
+        result[key] = {
+            "views": _views(poses),
+            "urdf": encode(robot.urdf()),
+            "mobile": robot.asset.movable,
+        }
+    return json.dumps(result, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+
+
 def package():
     from everyday import render, rg
 
@@ -62,6 +107,8 @@ def package():
                         "name": name,
                         "kind": kind,
                         "parts": [p.asset.name for p in places],
+                        **(ra.environment_info(name) if kind == "Rooms" else {}),
+                        **({"roomViews": room_views(name)} if kind == "Rooms" else {}),
                         "size": dimensions(bounds[:, 1].max(0) - bounds[:, 0].min(0)),
                         "image": preview(render(renderer, places)),
                         "file": encode(zlib.compress(archive.read(f"sets/{name}.glb"))),
@@ -119,10 +166,13 @@ def bundle():
     html = html.replace(
         "/* viewer-bundle */", (BUILD / "viewer.js").read_text().replace("</script", "<\\/script")
     )
+    html = html.replace("{{robots}}", _robot_data())
     html = html.replace("{{library}}", (BUILD / "library.json").read_text())
     with ZipFile(DOCS / f"browser-{version('roboassets')}.zip", "w") as archive:
         for name in ("LICENSE", "LICENSE-CONTENT"):
             archive.writestr(ZipInfo(name), (ROOT / name).read_bytes(), compress_type=ZIP_DEFLATED)
+        notice = "mobile_dual_arm.NOTICE.txt"
+        archive.writestr(ZipInfo(notice), (ROOT / "src/roboassets/data" / notice).read_bytes())
         archive.writestr(ZipInfo("RoboAssets.html"), html.encode(), compress_type=ZIP_DEFLATED)
 
 

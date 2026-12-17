@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronRight, RefreshCw, Ruler } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronRight,
+  LocateFixed,
+  RefreshCw,
+  Ruler,
+} from "lucide-react";
 import { loadAsset, type Asset } from "./assets";
 import {
   format,
@@ -203,6 +210,92 @@ export function Detail({ item }: { item: Item }) {
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
             </div>
+            {item.kind === "environment" && item.description && (
+              <div className="room-summary">
+                <p>{item.description}</p>
+                {item.robots?.map((id) => {
+                  const instance =
+                    asset?.instances.find((p) => (p.asset ?? p.name) === id)
+                      ?.name ?? id;
+                  const selected = settings.selected === instance;
+                  return (
+                    <div key={id} className="room-unit">
+                      <Link
+                        to={{ ...route, id, instance, from: item.name }}
+                        aria-label={"Open model " + label(id)}
+                      >
+                        <img
+                          src={catalog.base + id + ".webp"}
+                          alt=""
+                          width={54}
+                          height={41}
+                        />
+                        <span>{label(id)}</span>
+                        <ArrowUpRight size={15} />
+                      </Link>
+                      {ready && (
+                        <button
+                          className="icon"
+                          type="button"
+                          title={
+                            selected
+                              ? "Show whole environment"
+                              : "Focus robot in room"
+                          }
+                          aria-label={
+                            selected
+                              ? "Show whole environment"
+                              : "Focus " + label(id) + " in room"
+                          }
+                          aria-pressed={selected}
+                          onClick={() => {
+                            if (selected) {
+                              select("");
+                              viewer.frame();
+                            } else {
+                              select(instance);
+                              viewer.apply({
+                                ...settings,
+                                selected: instance,
+                                isolate: false,
+                              });
+                              viewer.focus();
+                            }
+                          }}
+                        >
+                          <LocateFixed size={17} />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+                {ready && asset?.roomViews?.length ? (
+                  <div
+                    className="robot-poses"
+                    role="group"
+                    aria-label="Room preview"
+                  >
+                    <button
+                      className="btn"
+                      aria-pressed={!settings.roomView}
+                      onClick={() => update({ roomView: undefined })}
+                    >
+                      Start
+                    </button>
+                    {asset.roomViews.map(({ title }) => (
+                      <button
+                        key={title}
+                        className="btn"
+                        aria-pressed={settings.roomView === title}
+                        onClick={() => update({ roomView: title })}
+                      >
+                        {title}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            )}
             <dl className="sizes">
               {["Width", "Depth", "Height"].map((n, i) => (
                 <div key={n}>

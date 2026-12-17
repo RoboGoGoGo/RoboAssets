@@ -12,6 +12,11 @@ export function Downloads() {
       "neighborhood_market",
       "Extract and open RoboAssets.html to inspect models and layouts without an internet connection. Requires WebGL 2 for 3D.",
     ],
+    robots: [
+      "Robots & joint models",
+      "rg_mobile_duo",
+      "GLB and native models for robots, docks and accessories. Articulated robots include URDF files, joint limits and pose presets. Includes the original RG Mobile Duo reference.",
+    ],
     visuals: [
       "All visual models",
       "cabover_drop_side",

@@ -1,6 +1,6 @@
 # Offline viewer
 
-[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.19.0.zip), extract the archive, and open `RoboAssets.html` with a WebGL 2 browser. The HTML includes Three.js, fflate, previews, metadata and model data. It works from a local file without a server. Use About & license for attribution.
+[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.20.0.zip), extract the archive, and open `RoboAssets.html` with a WebGL 2 browser. The HTML includes Three.js, fflate, previews, metadata and model data. It works from a local file without a server. Use About & license for attribution.
 
 To build from the repository root, install the package with the exchange extra and make RoboGraphics available for rendering scene thumbnails. The build uses the matching version of the visual archive, the two scene archives and the rendered catalog sheets in `docs/`. Regenerate these first when changing the library. Use the same catalog order for the sheets and model entries.
 
@@ -15,6 +15,8 @@ The exporter writes a local cache at `build/library.json`. For viewer-only chang
 
 ## Interaction checks
 
+- Open the terrain lab, try **Tripod A** and **Step up**, and choose **Start** to return to the six-foot stance. The robot appears first in the object list with a green outline.
+- Select the survey hexapod, preview a pose and save **Robot URDF**. The articulated robot files use primitive geometry. GLB and GGG keep the neutral assembly.
 - Open the extracted HTML in an offline browser. Orbit the guest suite, toggle the grid and reset the view.
 - Search for `RA101` and check the corn flakes label. Open the neighborhood market, inspect the checkout belt and return to the market.
 - Search for `cabover drop side` and switch the chassis and cargo body.

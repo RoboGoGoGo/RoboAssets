@@ -4,6 +4,14 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 [![Model gallery with categories, search and bookmarks](../docs/studio-library.png)](../docs/studio-library.png)
 
+## Explore a robot in its room
+
+[![Shelf picker framed in the parts stockroom, with pickup and transfer controls](../docs/studio-stockroom.png)](../docs/studio-stockroom.png)
+
+Open [Robots](http://127.0.0.1:3019/?category=robots) to browse the 29 robots. [Robot arms](http://127.0.0.1:3019/?family=robot_arms) groups the eight fixed manipulators. [Mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) includes the wheeled dual arm and the telescoping shelf picker. Searches in [Environments](http://127.0.0.1:3019/?section=environments) match the robot as well as the room and its objects.
+
+Try **Pick**, **Lift** and **Retract** in the [parts stockroom](http://127.0.0.1:3019/?id=parts_stockroom). The cartridge moves with the gripper. The crosshair next to the robot name frames it in the room. Click the name to open its model, see the joint tree or use the presets. **Start** restores a room's initial placement. These previews leave the files you download unchanged.
+
 ## Run locally
 
 Use Node.js 22.13 or later and npm. Run `make run` in RoboAssets or `make roboassets/run` from the micro-repo root. Make installs the locked dependencies on the first run. You can change ports with `PORT=3020`. Stop the foreground server with Ctrl+C. Use `make help` or `make roboassets/help` for the full command list.
@@ -32,7 +40,9 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 ## Interpret the files
 
-GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. All downloads preserve the source bytes. **Downloads** includes the five release archives, sizes and SHA-256 checksums. **Use in Python** provides the call for the current ID.
+GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the six release archives, sizes and SHA-256 checksums. **Use in Python** provides the call for the current ID.
+
+For any of the 16 articulated robot models, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 
 The viewer previews rigid joint motion and couples paired mechanisms. It does not run collision detection, dynamics, actuators or latch logic. Exploded views separate geometry for inspection. Gallery images are framed individually, and configurable cases are pictured open to show the interior. Preview positions, camera settings and exploded offsets do not change exported models.
 
@@ -59,6 +69,8 @@ To deploy, serve the contents of `out/` at the root of a static HTTP origin. The
 
 `npm run prepare:catalog` reads the release version in `../pyproject.toml` and extracts the embedded records from the matching [offline browser export](../examples/export_browser.py). It validates GLB nodes and placement references, derives mechanism filters from real joints, and writes a compressed search index, per-entry data and previews, archive downloads and license notices under the ignored `public/catalog/` directory. Both development and production builds run this step. Keep release archives in `../docs/` synchronized with the Python sources.
 
-The checked-in `studio-previews-<version>.zip` contains WebP renders of the released GLBs and a digest of the browser archive. To generate previews for a new release, prepare the catalog, run `npm run previews`, then run `npm run prepare:catalog` again. The first pass can use the offline thumbnails if there is no studio preview archive for that version. If replacing an existing release archive, move its old preview ZIP aside before regeneration to avoid a mismatched digest. The renderer uses Playwright and the same Three.js lighting as the viewer. It caches finished renders under `generated/` and can resume interrupted runs.
+The checked-in `studio-previews-<version>.zip` contains 480 × 360 WebP model renders, 864 × 576 room and set renders, and a digest of the browser archive. The small thumbnails embedded in the standalone HTML stay in that viewer. Studio checks that the entire preview archive matches the release and the expected image sizes before replacing the public catalog.
+
+To build a new release, first generate the [robot archive](../examples/export_robots.py), visual and layout archives, and the [offline browser](../browser/README.md). Then run `npm run previews` from this directory, followed by `npm run prepare:catalog`. The renderer reads the browser archive directly, uses local Chromium with the same Three.js lighting as the viewer, and caches each result in `generated/`. It can resume a partial render and reuse unchanged models across releases. Run `npm run previews -- survey_hexapod` to inspect a single render without replacing the ZIP.
 
 The release data, previews and screenshots use the repository’s [content license](../LICENSE-CONTENT). Original application code uses the [software license](../LICENSE). Third-party notices are included in the static build.

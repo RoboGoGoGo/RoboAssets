@@ -265,7 +265,8 @@
         font-size: 12px;
         padding: 8px 10px;
       }
-      .controls button[aria-pressed="true"] {
+      .controls button[aria-pressed="true"],
+      #poses button[aria-pressed="true"] {
         background: var(--ink);
         color: white;
       }
@@ -310,15 +311,17 @@
       #glb:hover {
         background: #005349;
       }
+      #poses,
       #options {
         display: flex;
         align-items: center;
         gap: 8px;
         flex-wrap: wrap;
         margin-top: 16px;
-        max-height: 126px;
+        max-height: 136px;
         overflow: auto;
       }
+      #poses:empty,
       #options:empty {
         display: none;
       }
@@ -326,10 +329,15 @@
         font-size: 13px;
         max-width: 100%;
       }
+      #poses button,
       #options button {
         font-size: 12px;
         padding: 5px 9px;
         border-radius: 6px;
+      }
+      #options .robot {
+        border-color: var(--accent);
+        color: var(--accent);
       }
       #options label {
         display: flex;
@@ -545,9 +553,11 @@
           </div>
           <div class="stat"><b id="label"></b><span id="spec"></span></div>
           <div class="spacer"></div>
+          <button id="urdf" hidden>Robot URDF</button>
           <button id="native">GGG</button
           ><button id="glb">↓ Download GLB</button>
         </div>
+        <div id="poses" role="group" aria-label="Preview positions"></div>
         <div id="options"></div>
         <div id="tags"></div>
       </div>
@@ -571,6 +581,12 @@
         Component selectors switch between compatible presets.
       </p>
       <p>
+        In a room, the robot appears first in the object list. Preview named
+        positions or select Start to restore the original layout. Articulated
+        robots include a separate URDF download with primitive geometry. The
+        Mobile Duo reference notice is included in the ZIP.
+      </p>
+      <p>
         Software under Apache 2.0. Model content by RoboGoGoGo RoboAssets
         contributors ·
         <a href="https://github.com/RoboGoGoGo/RoboAssets">Source</a> ·
@@ -583,6 +599,9 @@
         <pre>{{licenses}}</pre>
       </details>
     </dialog>
+    <script type="application/json" id="robots">
+      {{robots}}
+    </script>
     <script type="application/json" id="data">
       {{library}}
     </script>

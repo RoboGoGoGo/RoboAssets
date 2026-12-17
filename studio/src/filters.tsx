@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   Armchair,
   Blocks,
+  Bot,
   Boxes,
   CarFront,
   Cog,
@@ -13,6 +14,7 @@ import {
   MonitorSpeaker,
   PackageOpen,
   ShoppingBasket,
+  Spline,
   Utensils,
   Warehouse,
   X,
@@ -32,6 +34,7 @@ import {
 import { Dialog, Link, useStudio } from "./ui";
 
 const icons = {
+  robots: Bot,
   vehicles: CarFront,
   furniture: Armchair,
   electronics: MonitorSpeaker,
@@ -69,15 +72,27 @@ function optionName(filter: Filter, id: string) {
 }
 export function Categories({
   counts,
+  armCount,
   total,
 }: {
   counts: Partial<Record<Category, number>>;
+  armCount: number;
   total: number;
 }) {
   const { route, go } = useStudio();
+  const arms =
+    route.family === "robot_arms" &&
+    (!route.category || route.category === "robots");
+  const active = arms ? "robot_arms" : route.category;
   const select = (category?: string): Route => ({
     ...route,
-    category,
+    category: category === "robot_arms" ? "robots" : category,
+    family:
+      category === "robot_arms"
+        ? "robot_arms"
+        : arms
+          ? undefined
+          : route.family,
     page: undefined,
   });
   return (
@@ -85,12 +100,16 @@ export function Categories({
       <aside className="sidebar" aria-label="Browse models">
         <h2>Categories</h2>
         <nav aria-label="Categories">
-          <Link
-            to={select()}
-            aria-current={!route.category ? "true" : undefined}
-          >
+          <Link to={select()} aria-current={!active ? "true" : undefined}>
             <Boxes size={18} />
             All models<span>{format(total)}</span>
+          </Link>
+          <Link
+            to={select("robot_arms")}
+            aria-current={arms ? "true" : undefined}
+          >
+            <Spline size={18} />
+            Robot arms<span>{format(armCount)}</span>
           </Link>
           {categoryKeys.map((key) => {
             const Icon = icons[key];
@@ -98,7 +117,7 @@ export function Categories({
               <Link
                 to={select(key)}
                 key={key}
-                aria-current={route.category === key ? "true" : undefined}
+                aria-current={active === key ? "true" : undefined}
               >
                 <Icon size={18} />
                 {categories[key]}
@@ -133,13 +152,18 @@ export function Categories({
       </aside>
       <label className="mobile-category btn">
         <Layers3 size={16} />
-        <span>{categories[route.category as Category] ?? "All models"}</span>
+        <span>
+          {arms
+            ? "Robot arms"
+            : (categories[route.category as Category] ?? "All models")}
+        </span>
         <select
           aria-label="Category"
-          value={route.category ?? ""}
+          value={active ?? ""}
           onChange={(event) => go(select(event.target.value))}
         >
           <option value="">All models ({format(total)})</option>
+          <option value="robot_arms">Robot arms ({format(armCount)})</option>
           {categoryKeys.map((key) => (
             <option value={key} key={key}>
               {categories[key]} ({counts[key] ?? 0})

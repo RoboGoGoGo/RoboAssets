@@ -10,12 +10,20 @@ const label = (s) =>
   s
     .replaceAll("_", " ")
     .replace(/^./, (ch) => ch.toUpperCase())
-    .replace(/^Cnc /, "CNC ");
+    .replace(/^Rg mobile duo$/, "RG Mobile Duo")
+    .replace(/\b(rov|scara|cnc|pcb|usb|led)\b/gi, (term) => term.toUpperCase())
+    .replace(
+      /^Tripod [ab]$/,
+      (term) => term.slice(0, -1) + term.at(-1).toUpperCase(),
+    );
+const robots = JSON.parse($("robots").textContent);
+$("robots").remove();
 const items = JSON.parse($("data").textContent);
 $("data").remove();
 const byName = new Map(items.map((r) => [r.name, r]));
 const models = items.filter((r) => r.kind === "Models");
 for (const r of items) {
+  if (robots[r.name]) r.motion = "articulated";
   r.terms = [
     r.name,
     r.family,
@@ -24,6 +32,20 @@ for (const r of items) {
     r.behavior,
     ...(r.codes || []),
     r.family?.endsWith("_fleet") ? "truck" : "",
+    r.family === "robot_arms" ? "roboarms robotarms robotic arms" : "",
+    r.name === "robot_dog" ? "robodog quadruped" : "",
+    r.name === "rg_mobile_duo" ? "wheeled dual arms" : "",
+    [
+      "mobile_manipulators",
+      "delivery_robots",
+      "warehouse_robots",
+      "cleaning_robots",
+      "service_robots",
+    ].includes(r.family)
+      ? "wheeled mobile robot on wheels"
+      : "",
+    r.description,
+    ...(r.robots || []).map((id) => byName.get(id).family),
     ...(r.parts || []),
     ...(r.components || []),
     ...(r.interactions || []),
@@ -159,6 +181,52 @@ function dispose(root) {
 function vector([x, y, z]) {
   return new T.Vector3(x, z, -y);
 }
+function positions(r, root) {
+  const rig = robots[r.name];
+  const views = r.roomViews ?? rig?.views;
+  if (!views) return;
+  const nodes = new Map();
+  root.traverse((node) => nodes.set(node.userData.name ?? node.name, node));
+  const rest = new Map();
+  const base = object.position.y;
+  const ground = new T.Box3().setFromObject(object, true).min.y;
+  for (const { title, moves } of [{ title: "Start", moves: [] }, ...views]) {
+    const changes = moves.flatMap(({ matrix, nodes: ids }) => {
+      const transform = new T.Matrix4().fromArray(matrix);
+      return ids.map((id) => {
+        const node = nodes.get(id);
+        if (!node) throw new Error("Missing preview member " + id);
+        if (!rest.has(node)) {
+          node.updateMatrix();
+          node.matrixAutoUpdate = false;
+          rest.set(node, node.matrix.clone());
+        }
+        return { node, transform };
+      });
+    });
+    const button = document.createElement("button");
+    button.textContent = label(title);
+    button.setAttribute("aria-pressed", !moves.length);
+    button.onclick = () => {
+      for (const [node, matrix] of rest) {
+        node.matrix.copy(matrix);
+        node.matrixWorldNeedsUpdate = true;
+      }
+      for (const { node, transform } of changes)
+        node.matrix.premultiply(transform);
+      if (rig?.mobile) {
+        object.position.y = base;
+        object.updateMatrixWorld(true);
+        object.position.y +=
+          ground - new T.Box3().setFromObject(object, true).min.y;
+      }
+      for (const b of $("poses").children)
+        b.setAttribute("aria-pressed", b === button);
+      draw();
+    };
+    $("poses").append(button);
+  }
+}
 function joints(r, root) {
   for (const joint of r.joints || []) {
     const nodes = joint.members
@@ -239,6 +307,7 @@ async function view(r) {
     floor.position.y = (box.min.y - center.y) * scale - 0.003;
     grid.position.y = floor.position.y + 0.001;
     joints(r, root);
+    positions(r, root);
     fit();
   } catch (err) {
     if (id === revision)
@@ -248,9 +317,7 @@ async function view(r) {
   }
 }
 
-function download(native) {
-  const suffix = native ? (current.parts ? "json" : "ggg") : "glb";
-  const data = native ? bytes(current.native) : unzlibSync(bytes(current.file));
+function download(suffix, data) {
   const url = URL.createObjectURL(
     new Blob([data], {
       type: suffix === "glb" ? "model/gltf-binary" : "application/octet-stream",
@@ -262,16 +329,19 @@ function download(native) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-$("glb").onclick = () => download(false);
-$("native").onclick = () => download(true);
+$("glb").onclick = () => download("glb", unzlibSync(bytes(current.file)));
+$("native").onclick = () =>
+  download(current.parts ? "json" : "ggg", bytes(current.native));
+$("urdf").onclick = () => download("urdf", bytes(robots[current.name].urdf));
 function choices(r) {
   const options = $("options");
   options.replaceChildren();
   if (r.parts) {
-    const counts = new Map();
+    const counts = new Map((r.robots ?? []).map((id) => [id, 0]));
     for (const id of r.parts) counts.set(id, (counts.get(id) || 0) + 1);
     for (const [name, n] of counts) {
       const button = document.createElement("button");
+      if (r.robots?.includes(name)) button.className = "robot";
       button.textContent = label(name) + (n > 1 ? " × " + n : "");
       button.onclick = () => {
         previous = { selection: r, kind, query: $("search").value };
@@ -327,6 +397,8 @@ function jump(r) {
 }
 function select(r) {
   current = r;
+  $("poses").replaceChildren();
+  $("urdf").hidden = !robots[r.name];
   document
     .querySelectorAll(".item")
     .forEach((b) => b.setAttribute("aria-current", b.dataset.id === r.name));
@@ -345,7 +417,7 @@ function select(r) {
       : label(r.motion);
   $("native").textContent = r.parts ? "Layout JSON" : "GGG";
   $("tags").textContent = r.parts
-    ? "Select an object above to explore it separately."
+    ? (r.description ?? "Select an object above to explore it separately.")
     : Array.from(
         new Set([
           r.environment,
