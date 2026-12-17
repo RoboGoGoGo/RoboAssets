@@ -83,3 +83,22 @@ def test_legacy_members_keep_bevels_and_nominal_dimensions(name):
             assert np.max(np.linalg.norm(mesh.vertices, axis=1)) < np.linalg.norm(p.half)
             assert np.any(np.count_nonzero(np.abs(mesh.vertex_normals) > 0.01, axis=1) == 3)
     assert boxes
+
+
+@pytest.mark.parametrize(
+    "name, link, count", [("launch_davit", "slew", 4), ("valve_manifold", "handwheel", 27)]
+)
+def test_moving_housings_keep_local_profile(name, link, count):
+    import roboassets as ra
+    from roboassets.robots.bodywork import casings
+
+    assembly = ra.load(name)
+    panels = casings(name)
+    mesh = tm.load_scene(BytesIO(_glb(assembly)), file_type="glb", process=False)
+    members = [p for p in assembly.parts if p.link == link and p.name in panels]
+    assert len(members) == count
+    for part in members:
+        profile = skin(part, panels[part.name])
+        _, geometry = mesh.graph[part.name]
+        local = mesh.geometry[geometry].vertices @ rotation(profile.angles)
+        np.testing.assert_allclose(np.ptp(local, axis=0), profile.size, atol=1e-6)

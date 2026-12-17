@@ -15,8 +15,10 @@ from .motion import drive, wheel_angles
 from .quadrupeds import LEGGED
 from .reach import shelf_picker
 from .service import SERVICE
+from .subsea import submersible
 
 __all__ = [
+    "MARINE",
     "TRACKED",
     "delta_positions",
     "MOBILE_MANIPULATORS",
@@ -48,7 +50,8 @@ def load_robot(name):
 
 MOBILE_MANIPULATORS = {**DUO, "shelf_picker_robot": shelf_picker()}
 TRACKED = {"inspection_crawler": tracked_crawler()}
-RIGS = {**TRACKED, **ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
+MARINE = {"inspection_rov": submersible()}
+RIGS = {**MARINE, **TRACKED, **ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
 ROBOT_MODELS = {
     **{name: b.design for name, b in RIGS.items()},
     **WAREHOUSE,

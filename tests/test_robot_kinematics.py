@@ -181,3 +181,25 @@ def test_crawler_clears_track_hubs_and_camera_cradle():
     raised = rig.interaction_points(rig.poses["threshold"])
     assert min(raised[side + "_tip"][2] for side in ("left", "right")) > 0.23
     assert rig.interaction_points(rig.poses["pipe_scan"])["optical"][2] > 0.8
+
+
+def test_subsea_duct_and_sampler_clearance():
+    mj = pytest.importorskip("mujoco")
+    rig = load_robot("inspection_rov")
+    model = mj.MjModel.from_xml_string(rig.urdf().decode())
+    model.opt.disableflags |= mj.mjtDisableBit.mjDSBL_FILTERPARENT
+    data = mj.MjData(model)
+    rotors = [j for j in rig.joints if j.name.startswith(("fore_", "aft_", "heave_"))]
+    assert len(rotors) == 6
+    # The canted horizontal ducts provide surge, sway and yaw. The vertical
+    # pair adds heave and differential roll. No hydrodynamic model is assumed.
+    axes = np.array([j.axis for j in rotors])
+    anchors = np.array([j.origin for j in rotors])
+    assert np.linalg.matrix_rank(np.column_stack((axes, np.cross(anchors, axes)))) == 5
+    for f in np.linspace(0, 1, 181):
+        for j in rig.joints:
+            data.joint(j.name).qpos[0] = j.lower + (j.upper - j.lower) * f
+        mj.mj_forward(model, data)
+        assert not (data.contact.dist < -1e-6).any(), f
+    sites = rig.interaction_points(rig.poses["sample"])
+    np.testing.assert_allclose(sites["left_contact"] - sites["right_contact"], [0.032, 0, 0])

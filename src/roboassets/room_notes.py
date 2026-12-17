@@ -1,6 +1,7 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
+    "rov_launch_bay": "An inspection ROV faces a test weight on a service cradle beside a launch davit, tether reel and pilot console.",
     "pump_room": "A tracked crawler faces a pressure gauge in the service aisle between the pump skid and the valve manifold.",
     "rooftop_inspection": "An inspection drone sits on its landing deck between the condenser units, weather mast and flight kit.",
     "tug_dispatch": "A tug hauls a two-tote wagon between the loaded freight pallets and the restocking benches.",

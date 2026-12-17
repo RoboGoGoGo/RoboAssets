@@ -267,7 +267,34 @@ def _pump_room():
     )
 
 
+def _rov_launch_bay():
+    return (
+        *shell(
+            "marine_service_deck",
+            "transom_bay utility_wall picture_bay",
+            "utility_wall service_door transom_bay",
+        ),
+        ("launch_davit", -1457, -423, 0, 0),
+        ("rov_service_cradle", 53, -541, 0, 0),
+        ("inspection_rov", 53, -541, 610, 0),
+        ("sampler_test_weight", 53, -1092, 610, 0),
+        ("tether_reel", 1657, -651, 0, 0),
+        ("pilot_console", -1491, 1357, 0, 0),
+        ("counter_stool", -1533, 758, 0, 2),
+        ("folding_field_table", 317, 1198, 0, 0),
+        ("survey_case", 61, 1206, 849, 0),
+        ("handheld_multimeter", 460, 1127, 849, 0),
+        ("power_bank", 694, 1113, 849, 0),
+        ("first_aid_case", 640, 1366, 849, 0),
+        ("portable_oscilloscope_case", 1571, 729, 0, 0),
+        ("field_recorder_case", 2137, 717, 0, 0),
+        ("roof_guardrail", 2529, 926, 0, -1),
+        ("roof_guardrail", 2529, -441, 0, -1),
+    )
+
+
 STATIONS = {
+    "rov_launch_bay": _rov_launch_bay(),
     "pump_room": _pump_room(),
     "rooftop_inspection": _rooftop_inspection(),
     "clinic_ward": _ward(),

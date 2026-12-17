@@ -84,6 +84,7 @@ def test_clear_docking_lane(key):
         ("machine_shop", "cartesian_gantry_robot", "pickup", "sealed_drive_case", "grip"),
         ("inspection_line", "delta_picker_robot", "pickup", "inspection_coupon", "body_3"),
         ("parts_stockroom", "shelf_picker_robot", "pick", "stock_cartridge", "grip"),
+        ("rov_launch_bay", "inspection_rov", "sample", "sampler_test_weight", "grip"),
     ],
 )
 def test_tool_meets_placed_workpiece(room, model, pose, target, part):

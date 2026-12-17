@@ -104,6 +104,13 @@ def casings(name):
     if not design:
         return {}
     prefix = "body" if design.grams else "fixed"
-    return {
-        b.name or f"{prefix}_{i}": b for i, b in enumerate(design.members) if isinstance(b, Panel)
-    }
+    # Design.build numbers members across the whole asset, including moving
+    # groups. Preserve the oriented surface of a cable or wheel on a hinge.
+    panels = {}
+    start = 0
+    for link, blocks in [(prefix, design.members), *((j.name, j.members) for j in design.drives)]:
+        for i, b in enumerate(blocks, start):
+            if isinstance(b, Panel):
+                panels[b.name or f"{link}_{i}"] = b
+        start += len(blocks)
+    return panels

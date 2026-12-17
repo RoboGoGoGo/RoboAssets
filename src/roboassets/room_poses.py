@@ -37,6 +37,7 @@ _TRAVEL = {
 
 # Presets use the same joint coordinates as the downloadable rigs.
 _PRESETS = {
+    "rov_launch_bay": (("Look up", "look_up"), ("Extend", "extend"), ("Grip weight", "sample")),
     "studio_lounge": (("Inspect", "inspect"), ("Crouch", "crouch")),
     "chilled_aisle": (("Inspect", "inspect"), ("Reach", "reach")),
     "studio_apartment": (("Reach", "reach"), ("Lower torso", "low")),
