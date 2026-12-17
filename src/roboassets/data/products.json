@@ -1,0 +1,647 @@
+[
+  {
+    "family": "mixing_bowls",
+    "widths_mm": [160, 190, 220, 250, 280],
+    "detail": "Foot radius as a percentage of rim radius. Open profiles have a matching radial model.",
+    "rows": [
+      ["salad_bowl", 92, 480, "leaf", 47],
+      ["batter_bowl", 115, 710, "ivory", 52],
+      ["bread_bowl", 104, 440, "oak", 54],
+      ["pudding_bowl", 89, 720, "blue", 58],
+      ["kneading_bowl", 132, 380, "steel", 45],
+      ["fruit_bowl", 81, 510, "citrus", 42],
+      ["noodle_bowl", 101, 630, "teal", 38],
+      ["grain_bowl", 78, 450, "clay", 56],
+      ["whisking_bowl", 121, 310, "steel", 40],
+      ["serving_bowl", 73, 510, "plum", 60]
+    ]
+  },
+  {
+    "family": "ramekins",
+    "widths_mm": [65, 75, 85, 95, 105],
+    "rows": [
+      ["souffle_dish", 54, 138, "ivory", 87],
+      ["custard_cup", 48, 113, "gold", 72],
+      ["butter_crock", 62, 154, "red", 92],
+      ["olive_dish", 36, 95, "leaf", 76],
+      ["dipping_cup", 33, 81, "mint", 69],
+      ["salt_cellar", 56, 118, "oak", 84],
+      ["tapas_dish", 31, 87, "clay", 89],
+      ["brulee_dish", 26, 92, "pink", 91],
+      ["dessert_pot", 58, 165, "blue", 81],
+      ["snack_cup", 64, 98, "teal", 75]
+    ]
+  },
+  {
+    "family": "planters",
+    "widths_mm": [95, 120, 145, 170, 195],
+    "rows": [
+      ["herb_pot", 126, 560, "clay", 68],
+      ["cactus_pot", 89, 389, "mint", 76],
+      ["orchid_pot", 151, 245, "ivory", 62],
+      ["nursery_pot", 137, 112, "ink", 73],
+      ["cachepot", 154, 715, "teal", 92],
+      ["fern_pot", 119, 384, "leaf", 84],
+      ["bulb_bowl", 78, 418, "kraft", 57],
+      ["bonsai_pot", 61, 560, "plum", 77],
+      ["seedling_pot", 104, 127, "gold", 71],
+      ["succulent_pot", 87, 430, "pink", 85]
+    ]
+  },
+  {
+    "family": "beakers",
+    "widths_mm": [48, 58, 68, 78, 88],
+    "rows": [
+      ["measuring_beaker", 102, 81, "mint", 94],
+      ["sample_cup", 81, 38, "ivory", 84],
+      ["weighing_cup", 52, 58, "steel", 86],
+      ["mixing_beaker", 118, 92, "blue", 89],
+      ["tall_beaker", 147, 132, "teal", 95],
+      ["dosing_cup", 66, 44, "citrus", 74],
+      ["transfer_cup", 94, 62, "red", 79],
+      ["paint_cup", 89, 83, "steel", 72],
+      ["reagent_cup", 121, 88, "ivory", 92],
+      ["graduated_cup", 134, 117, "plum", 83]
+    ]
+  },
+  {
+    "family": "drums",
+    "widths_mm": [200, 250, 300, 350, 400],
+    "detail": "Number of reinforcing ribs, fins, grip rings, flutes or graduations.",
+    "rows": [
+      ["oil_drum", 450, 4800, "steel", 2],
+      ["utility_drum", 410, 1860, "blue", 3],
+      ["grain_drum", 485, 2990, "kraft", 4],
+      ["storage_barrel", 510, 3500, "teal", 5],
+      ["water_barrel", 566, 2630, "mint", 6],
+      ["chemical_drum", 472, 3200, "gold", 2],
+      ["rain_barrel", 603, 2900, "leaf", 4],
+      ["wash_barrel", 347, 2440, "ivory", 3],
+      ["shipping_drum", 523, 4160, "red", 5],
+      ["supply_barrel", 383, 2420, "ink", 6]
+    ]
+  },
+  {
+    "family": "filters",
+    "widths_mm": [60, 75, 90, 105, 120],
+    "rows": [
+      ["air_filter", 132, 143, "gold", 8],
+      ["oil_filter", 99, 288, "red", 5],
+      ["carbon_filter", 157, 477, "ink", 10],
+      ["dust_filter", 114, 126, "mint", 12],
+      ["water_filter", 185, 378, "blue", 4],
+      ["intake_filter", 79, 135, "citrus", 6],
+      ["fuel_filter", 107, 259, "steel", 7],
+      ["exhaust_filter", 144, 354, "teal", 9],
+      ["pump_strainer", 89, 177, "plum", 3],
+      ["cartridge_filter", 217, 353, "ivory", 11]
+    ]
+  },
+  {
+    "family": "lenses",
+    "widths_mm": [52, 58, 64, 70, 76],
+    "rows": [
+      ["portrait_lens", 78, 316, "ink", 4],
+      ["macro_lens", 109, 381, "steel", 7],
+      ["telephoto_lens", 163, 560, "ivory", 10],
+      ["wide_angle_lens", 64, 263, "teal", 3],
+      ["prime_lens", 57, 246, "ink", 6],
+      ["zoom_lens", 116, 410, "ink", 9],
+      ["pancake_lens", 32, 118, "steel", 2],
+      ["projector_lens", 127, 453, "ink", 5],
+      ["inspection_lens", 96, 341, "blue", 8],
+      ["fisheye_lens", 73, 287, "red", 3]
+    ]
+  },
+  {
+    "family": "knobs",
+    "widths_mm": [24, 30, 36, 42, 48],
+    "rows": [
+      ["volume_knob", 21, 18, "ink", 3],
+      ["tuning_knob", 24, 21, "steel", 6],
+      ["range_knob", 19, 15, "blue", 8],
+      ["timer_knob", 26, 25, "ivory", 10],
+      ["selector_knob", 25, 24, "teal", 5],
+      ["mixer_knob", 31, 23, "red", 4],
+      ["heater_knob", 23, 22, "ink", 7],
+      ["dimmer_knob", 17, 14, "mint", 9],
+      ["instrument_knob", 28, 27, "brass", 11],
+      ["speed_knob", 22, 19, "citrus", 12]
+    ]
+  },
+  {
+    "family": "castors",
+    "widths_mm": [45, 60, 75, 90, 105],
+    "rows": [
+      ["cart_wheel", 27, 142, "ink", 3],
+      ["skate_wheel", 33, 109, "citrus", 4],
+      ["drive_wheel", 41, 180, "teal", 6],
+      ["idler_wheel", 23, 101, "blue", 5],
+      ["guide_wheel", 18, 78, "red", 2],
+      ["trolley_wheel", 30, 121, "leaf", 4],
+      ["luggage_wheel", 25, 90, "plum", 3],
+      ["roller_wheel", 46, 197, "gold", 7],
+      ["dolly_wheel", 39, 148, "ink", 5],
+      ["conveyor_wheel", 36, 162, "mint", 6]
+    ]
+  },
+  {
+    "family": "flasks",
+    "widths_mm": [56, 66, 76, 86, 96],
+    "rows": [
+      ["tea_flask", 223, 295, "teal", 2],
+      ["camp_flask", 246, 345, "leaf", 3],
+      ["thermal_carafe", 235, 390, "steel", 4],
+      ["sports_flask", 257, 184, "blue", 6],
+      ["hiking_flask", 215, 248, "citrus", 5],
+      ["food_flask", 164, 338, "red", 3],
+      ["soup_flask", 178, 371, "gold", 2],
+      ["commuter_flask", 192, 262, "plum", 4],
+      ["coffee_flask", 203, 326, "ink", 5],
+      ["vacuum_flask", 272, 436, "ivory", 7]
+    ]
+  },
+  {
+    "family": "mallets",
+    "widths_mm": [200, 240, 280, 320, 360],
+    "detail": "Tools lie flat. Width is end-to-end length. Detail sets grip or head dimensions in percent.",
+    "rows": [
+      ["rubber_mallet", 98, 55, 449, "ink", 19],
+      ["carving_mallet", 104, 63, 396, "oak", 24],
+      ["dead_blow_mallet", 114, 49, 646, "gold", 18],
+      ["soft_face_hammer", 88, 38, 331, "blue", 15],
+      ["joiners_mallet", 117, 71, 510, "oak", 27],
+      ["brass_hammer", 82, 31, 482, "brass", 13],
+      ["panel_hammer", 96, 32, 345, "red", 12],
+      ["hide_mallet", 108, 59, 484, "kraft", 22],
+      ["bench_mallet", 93, 42, 392, "teal", 17],
+      ["paving_mallet", 123, 72, 880, "ink", 25]
+    ]
+  },
+  {
+    "family": "brushes",
+    "widths_mm": [150, 175, 200, 225, 250],
+    "rows": [
+      ["paint_brush", 47, 19, 86, "oak", 36],
+      ["pastry_brush", 35, 15, 48, "red", 25],
+      ["dust_brush", 66, 27, 104, "blue", 40],
+      ["glue_brush", 26, 12, 51, "teal", 24],
+      ["sash_brush", 39, 17, 78, "leaf", 32],
+      ["varnish_brush", 57, 21, 105, "kraft", 37],
+      ["basting_brush", 42, 16, 68, "citrus", 29],
+      ["wall_brush", 84, 24, 132, "ivory", 38],
+      ["craft_brush", 20, 11, 34, "pink", 26],
+      ["wash_brush", 72, 23, 121, "plum", 34]
+    ]
+  },
+  {
+    "family": "scrapers",
+    "widths_mm": [135, 160, 185, 210, 235],
+    "rows": [
+      ["putty_knife", 51, 17, 102, "teal", 51],
+      ["joint_knife", 104, 21, 162, "blue", 44],
+      ["paint_scraper", 66, 19, 133, "red", 47],
+      ["bench_scraper", 121, 25, 194, "oak", 56],
+      ["griddle_scraper", 92, 22, 188, "ink", 43],
+      ["filler_knife", 37, 16, 89, "citrus", 55],
+      ["wax_scraper", 73, 14, 68, "ivory", 39],
+      ["label_scraper", 45, 23, 123, "plum", 36],
+      ["dough_scraper", 115, 24, 140, "mint", 48],
+      ["gasket_scraper", 31, 19, 115, "gold", 59]
+    ]
+  },
+  {
+    "family": "chisels",
+    "widths_mm": [165, 190, 215, 240, 265],
+    "rows": [
+      ["paring_chisel", 26, 23, 154, "oak", 32],
+      ["mortise_chisel", 33, 30, 260, "red", 45],
+      ["bench_chisel", 28, 25, 197, "blue", 57],
+      ["butt_chisel", 35, 29, 248, "leaf", 76],
+      ["timber_chisel", 43, 36, 355, "oak", 87],
+      ["detail_chisel", 20, 18, 84, "teal", 22],
+      ["floor_chisel", 46, 32, 339, "citrus", 93],
+      ["firmer_chisel", 30, 26, 216, "plum", 64],
+      ["carving_chisel", 25, 20, 132, "mint", 38],
+      ["cold_chisel", 29, 27, 275, "ink", 51]
+    ]
+  },
+  {
+    "family": "rules",
+    "widths_mm": [150, 200, 250, 300, 350],
+    "rows": [
+      ["drafting_rule", 28, 4, 31, "mint", 10],
+      ["machinist_rule", 24, 3, 83, "steel", 20],
+      ["sewing_rule", 42, 5, 56, "pink", 15],
+      ["school_rule", 31, 5, 39, "gold", 12],
+      ["layout_rule", 36, 6, 61, "oak", 18],
+      ["measuring_stick", 33, 8, 76, "kraft", 16],
+      ["metal_rule", 29, 4, 94, "steel", 24],
+      ["craft_rule", 45, 5, 63, "blue", 14],
+      ["pattern_rule", 51, 7, 84, "ivory", 25],
+      ["cutting_rule", 39, 9, 136, "ink", 22]
+    ]
+  },
+  {
+    "family": "levels",
+    "widths_mm": [180, 250, 320, 390, 460],
+    "rows": [
+      ["torpedo_level", 46, 22, 218, "citrus", 2],
+      ["beam_level", 54, 27, 303, "red", 3],
+      ["box_level", 64, 32, 363, "blue", 4],
+      ["post_level", 71, 29, 356, "leaf", 3],
+      ["pocket_level", 38, 18, 139, "teal", 1],
+      ["mason_level", 67, 33, 432, "gold", 4],
+      ["pipe_level", 49, 23, 236, "ink", 2],
+      ["frame_level", 56, 26, 301, "steel", 3],
+      ["shelf_level", 43, 20, 179, "mint", 2],
+      ["utility_level", 52, 25, 295, "oak", 3]
+    ]
+  },
+  {
+    "family": "bar_clamps",
+    "widths_mm": [160, 220, 280, 340, 400],
+    "rows": [
+      ["joinery_clamp", 95, 29, 428, "red", 32],
+      ["edge_clamp", 61, 21, 266, "teal", 49],
+      ["panel_clamp", 108, 33, 548, "blue", 56],
+      ["quick_clamp", 83, 31, 390, "gold", 62],
+      ["assembly_clamp", 99, 26, 475, "ink", 37],
+      ["corner_clamp", 75, 30, 366, "leaf", 47],
+      ["hobby_clamp", 52, 18, 175, "mint", 54],
+      ["bench_clamp", 118, 34, 646, "citrus", 39],
+      ["light_bar_clamp", 64, 20, 277, "ivory", 58],
+      ["cabinet_clamp", 104, 37, 573, "plum", 51]
+    ]
+  },
+  {
+    "family": "floats",
+    "widths_mm": [185, 220, 255, 290, 325],
+    "rows": [
+      ["plaster_float", 111, 86, 471, "oak", 46],
+      ["grout_float", 99, 77, 389, "blue", 54],
+      ["sanding_float", 82, 63, 264, "red", 61],
+      ["rubber_float", 107, 75, 387, "ink", 53],
+      ["tile_float", 120, 84, 487, "gold", 51],
+      ["sponge_float", 139, 88, 317, "leaf", 58],
+      ["concrete_float", 125, 92, 621, "steel", 49],
+      ["finishing_float", 98, 81, 397, "teal", 57],
+      ["masonry_float", 115, 93, 539, "citrus", 43],
+      ["polishing_float", 89, 66, 285, "mint", 63]
+    ]
+  },
+  {
+    "family": "pliers",
+    "widths_mm": [120, 145, 170, 195, 220],
+    "rows": [
+      ["long_nose_pliers", 48, 16, 141, "red", 31],
+      ["combination_pliers", 56, 22, 215, "gold", 20],
+      ["gripping_pliers", 61, 21, 241, "blue", 25],
+      ["crimping_pliers", 63, 24, 268, "ink", 17],
+      ["flat_nose_pliers", 51, 18, 174, "teal", 23],
+      ["chain_nose_pliers", 45, 15, 128, "plum", 28],
+      ["jewelers_pliers", 39, 12, 96, "mint", 33],
+      ["groove_pliers", 67, 23, 251, "citrus", 24],
+      ["linesman_pliers", 58, 25, 291, "leaf", 19],
+      ["precision_pliers", 43, 14, 118, "pink", 35]
+    ]
+  },
+  {
+    "family": "squeegees",
+    "widths_mm": [155, 195, 235, 275, 315],
+    "rows": [
+      ["window_squeegee", 189, 26, 184, "blue", 18],
+      ["shower_squeegee", 168, 23, 132, "mint", 14],
+      ["counter_squeegee", 132, 20, 102, "teal", 23],
+      ["glass_wiper", 185, 24, 158, "steel", 16],
+      ["screen_squeegee", 113, 31, 171, "gold", 29],
+      ["tile_wiper", 163, 27, 137, "ivory", 19],
+      ["car_squeegee", 201, 28, 206, "ink", 17],
+      ["print_squeegee", 102, 30, 194, "red", 31],
+      ["bench_wiper", 137, 24, 126, "citrus", 25],
+      ["sink_wiper", 121, 21, 103, "leaf", 22]
+    ]
+  },
+  {
+    "family": "boards",
+    "widths_mm": [190, 240, 290, 340, 390],
+    "detail": "Surface features, latch locations, slots, keys and panel controls.",
+    "rows": [
+      ["cutting_board", 194, 22, 733, "oak", 4],
+      ["cheese_board", 172, 19, 556, "kraft", 5],
+      ["bread_board", 189, 25, 806, "oak", 8],
+      ["slicing_board", 209, 13, 586, "mint", 3],
+      ["serving_board", 161, 18, 466, "oak", 6],
+      ["pastry_board", 222, 15, 552, "ivory", 4],
+      ["carving_board", 205, 31, 990, "kraft", 7],
+      ["prep_board", 188, 16, 489, "leaf", 3],
+      ["sushi_board", 142, 24, 511, "oak", 5],
+      ["bar_board", 168, 14, 413, "teal", 6]
+    ]
+  },
+  {
+    "family": "baking_trays",
+    "widths_mm": [210, 260, 310, 360, 410],
+    "rows": [
+      ["roasting_tray", 219, 59, 652, "ink", 3],
+      ["sheet_pan", 226, 25, 407, "steel", 2],
+      ["drip_tray", 190, 33, 398, "teal", 7],
+      ["grill_pan", 201, 42, 862, "ink", 9],
+      ["cookie_tray", 235, 19, 363, "blue", 1],
+      ["lasagna_pan", 211, 67, 1104, "ivory", 2],
+      ["bread_pan", 121, 83, 427, "steel", 4],
+      ["brownie_pan", 244, 46, 730, "red", 3],
+      ["oven_tray", 223, 38, 546, "plum", 5],
+      ["cake_pan", 188, 63, 486, "gold", 2]
+    ]
+  },
+  {
+    "family": "crates",
+    "widths_mm": [240, 310, 380, 450, 520],
+    "rows": [
+      ["apple_crate", 274, 181, 1290, "oak", 3],
+      ["wine_crate", 238, 214, 1685, "kraft", 5],
+      ["farm_crate", 288, 165, 1275, "leaf", 4],
+      ["harvest_crate", 312, 208, 1499, "oak", 5],
+      ["produce_crate", 279, 146, 988, "blue", 3],
+      ["milk_crate", 332, 299, 1849, "red", 6],
+      ["soda_crate", 253, 248, 1695, "citrus", 4],
+      ["orchard_crate", 282, 191, 1341, "kraft", 4],
+      ["market_crate", 236, 134, 863, "mint", 2],
+      ["fish_crate", 294, 152, 1132, "teal", 3]
+    ]
+  },
+  {
+    "family": "toolboxes",
+    "widths_mm": [240, 300, 360, 420, 480],
+    "rows": [
+      ["mechanic_box", 185, 189, 1684, "red", 2],
+      ["tackle_box", 211, 176, 913, "blue", 3],
+      ["art_supply_box", 196, 164, 852, "plum", 2],
+      ["sewing_box", 182, 198, 1201, "mint", 1],
+      ["repair_kit", 162, 139, 1049, "gold", 2],
+      ["field_case", 236, 227, 2320, "ink", 3],
+      ["instrument_case", 225, 152, 1542, "steel", 2],
+      ["first_aid_box", 153, 218, 1375, "ivory", 1],
+      ["electrical_box", 191, 199, 1632, "citrus", 3],
+      ["site_toolbox", 208, 213, 2188, "teal", 2]
+    ]
+  },
+  {
+    "family": "baskets",
+    "widths_mm": [180, 230, 280, 330, 380],
+    "rows": [
+      ["picnic_basket", 196, 174, 451, "kraft", 6],
+      ["laundry_basket", 209, 220, 383, "mint", 9],
+      ["shopping_basket", 193, 178, 435, "red", 10],
+      ["bread_basket", 182, 107, 247, "oak", 7],
+      ["fruit_basket", 201, 122, 292, "leaf", 8],
+      ["desk_basket", 178, 90, 186, "teal", 5],
+      ["toy_basket", 219, 183, 469, "gold", 6],
+      ["bath_basket", 172, 136, 296, "blue", 9],
+      ["sewing_basket", 188, 151, 333, "pink", 7],
+      ["market_basket", 215, 206, 454, "plum", 8]
+    ]
+  },
+  {
+    "family": "cameras",
+    "widths_mm": [80, 95, 110, 125, 140],
+    "rows": [
+      ["compact_camera", 58, 41, 204, "steel", 42],
+      ["film_camera", 72, 65, 482, "ink", 50],
+      ["action_camera", 54, 36, 168, "gold", 53],
+      ["inspection_camera", 69, 58, 330, "citrus", 38],
+      ["field_camera", 82, 78, 559, "leaf", 54],
+      ["rangefinder", 66, 53, 395, "kraft", 44],
+      ["instant_camera", 91, 79, 423, "mint", 49],
+      ["studio_camera", 79, 88, 697, "ink", 59],
+      ["travel_camera", 64, 49, 262, "blue", 47],
+      ["survey_camera", 76, 74, 594, "teal", 55]
+    ]
+  },
+  {
+    "family": "speakers",
+    "widths_mm": [80, 100, 120, 140, 160],
+    "rows": [
+      ["bookshelf_speaker", 136, 204, 1592, "oak", 2],
+      ["desk_speaker", 91, 143, 558, "ink", 1],
+      ["monitor_speaker", 162, 227, 2230, "steel", 2],
+      ["portable_speaker", 84, 114, 394, "teal", 1],
+      ["outdoor_speaker", 103, 178, 832, "leaf", 2],
+      ["tower_speaker", 152, 406, 3092, "ink", 3],
+      ["satellite_speaker", 97, 138, 716, "ivory", 1],
+      ["stage_speaker", 175, 274, 2696, "blue", 2],
+      ["column_speaker", 108, 355, 2193, "kraft", 3],
+      ["mini_subwoofer", 187, 191, 2005, "red", 1]
+    ]
+  },
+  {
+    "family": "radios",
+    "widths_mm": [120, 150, 180, 210, 240],
+    "rows": [
+      ["bedside_radio", 75, 86, 361, "ivory", 2],
+      ["worksite_radio", 102, 134, 966, "citrus", 4],
+      ["weather_radio", 71, 126, 486, "gold", 3],
+      ["travel_radio", 52, 83, 274, "teal", 2],
+      ["kitchen_radio", 86, 102, 558, "mint", 3],
+      ["clock_radio", 92, 67, 388, "ink", 2],
+      ["shortwave_radio", 59, 117, 462, "blue", 4],
+      ["table_radio", 111, 122, 917, "oak", 3],
+      ["camp_radio", 89, 143, 821, "leaf", 4],
+      ["portable_radio", 66, 98, 415, "red", 2]
+    ]
+  },
+  {
+    "family": "scales",
+    "widths_mm": [105, 135, 165, 195, 225],
+    "rows": [
+      ["coffee_scale", 174, 32, 413, "ink", 2],
+      ["postal_scale", 193, 58, 811, "blue", 3],
+      ["baking_scale", 186, 44, 691, "steel", 2],
+      ["food_scale", 159, 39, 448, "mint", 2],
+      ["counting_scale", 209, 72, 1110, "teal", 5],
+      ["portion_scale", 187, 54, 844, "ivory", 3],
+      ["lab_scale", 221, 69, 1011, "steel", 4],
+      ["jewelry_scale", 142, 29, 329, "plum", 3],
+      ["shipping_scale", 198, 65, 914, "gold", 4],
+      ["brew_scale", 168, 37, 502, "red", 2]
+    ]
+  },
+  {
+    "family": "keypads",
+    "widths_mm": [72, 90, 108, 126, 144],
+    "rows": [
+      ["cash_keypad", 147, 31, 237, "ink", 4],
+      ["door_keypad", 136, 24, 197, "steel", 3],
+      ["numeric_pad", 133, 21, 142, "ivory", 4],
+      ["macro_pad", 104, 28, 177, "teal", 5],
+      ["access_pad", 127, 29, 201, "blue", 3],
+      ["control_pad", 155, 39, 318, "gold", 5],
+      ["alarm_keypad", 166, 28, 221, "red", 3],
+      ["pin_pad", 172, 34, 237, "ink", 4],
+      ["editing_pad", 121, 33, 213, "plum", 5],
+      ["machine_keypad", 184, 45, 459, "citrus", 4]
+    ]
+  },
+  {
+    "family": "bottles",
+    "widths_mm": [50, 60, 70, 80, 90],
+    "detail": "Extra products for the original stock builders. Details use the same units as presets.py.",
+    "rows": [
+      ["sesame_oil", 222, 632, "brass", 22],
+      ["chili_oil", 191, 498, "red", 27],
+      ["grape_juice", 236, 721, "plum", 31],
+      ["sparkling_water", 262, 811, "blue", 25],
+      ["salad_dressing", 186, 423, "leaf", 32],
+      ["teriyaki_sauce", 201, 569, "ink", 26],
+      ["dish_soap", 218, 604, "mint", 30],
+      ["shampoo_bottle", 184, 413, "teal", 34],
+      ["conditioner_bottle", 179, 402, "ivory", 36],
+      ["vanilla_extract", 154, 358, "kraft", 21]
+    ]
+  },
+  {
+    "family": "jars",
+    "widths_mm": [62, 76, 90, 104, 118],
+    "rows": [
+      ["relish_jar", 116, 569, "leaf", 81],
+      ["marmalade_jar", 101, 499, "citrus", 89],
+      ["pesto_jar", 94, 408, "teal", 87],
+      ["salsa_jar", 134, 669, "red", 79],
+      ["mustard_jar", 98, 478, "gold", 83],
+      ["coffee_jar", 168, 418, "kraft", 85],
+      ["lentil_jar", 181, 883, "clay", 91],
+      ["cookie_jar", 156, 551, "blue", 93],
+      ["bath_salt_jar", 127, 693, "plum", 95],
+      ["cream_jar", 67, 262, "ivory", 96]
+    ]
+  },
+  {
+    "family": "tins",
+    "widths_mm": [64, 76, 88, 100, 112],
+    "rows": [
+      ["peach_tin", 119, 583, "gold", 4],
+      ["chickpea_tin", 124, 601, "kraft", 3],
+      ["sardine_tin", 44, 163, "steel", 1],
+      ["salmon_tin", 69, 298, "pink", 2],
+      ["chili_tin", 132, 656, "red", 5],
+      ["coconut_tin", 127, 628, "ivory", 2],
+      ["mint_tin", 32, 91, "mint", 0],
+      ["fruit_tin", 153, 763, "citrus", 4],
+      ["matcha_tin", 96, 169, "leaf", 1],
+      ["paint_tin", 107, 581, "blue", 3]
+    ]
+  },
+  {
+    "family": "dispensers",
+    "widths_mm": [60, 70, 80, 90, 100],
+    "rows": [
+      ["hand_wash", 179, 434, "mint", 31],
+      ["body_lotion", 204, 577, "pink", 34],
+      ["soap_pump", 165, 382, "teal", 28],
+      ["gel_pump", 188, 478, "blue", 33],
+      ["foam_cleanser", 194, 413, "ivory", 36],
+      ["syrup_pump", 242, 816, "kraft", 37],
+      ["sanitizer_pump", 219, 628, "leaf", 35],
+      ["dish_liquid_pump", 198, 559, "citrus", 27],
+      ["face_wash", 159, 367, "plum", 29],
+      ["oil_pump_bottle", 231, 695, "gold", 38]
+    ]
+  },
+  {
+    "family": "pantry_boxes",
+    "widths_mm": [85, 105, 125, 145, 165],
+    "rows": [
+      ["granola_box", 63, 218, 384, "kraft", 76],
+      ["rice_cereal", 71, 259, 429, "gold", 82],
+      ["noodle_box", 56, 191, 333, "red", 69],
+      ["soup_mix", 48, 157, 194, "teal", 79],
+      ["wafer_box", 57, 208, 260, "pink", 88],
+      ["bread_mix", 76, 199, 571, "clay", 65],
+      ["cake_mix", 62, 187, 456, "ivory", 71],
+      ["herbal_tea", 79, 126, 153, "leaf", 83],
+      ["corn_flakes", 65, 271, 403, "citrus", 91],
+      ["coffee_pods", 94, 148, 249, "plum", 77]
+    ]
+  },
+  {
+    "family": "cartons",
+    "widths_mm": [52, 60, 68, 76, 84],
+    "rows": [
+      ["almond_milk", 69, 214, 912, "kraft", 35],
+      ["soy_milk", 68, 208, 888, "ivory", 36],
+      ["rice_milk", 67, 188, 756, "blue", 38],
+      ["coconut_milk", 69, 181, 759, "mint", 32],
+      ["chocolate_milk", 66, 175, 701, "clay", 34],
+      ["buttermilk", 68, 192, 820, "teal", 33],
+      ["peach_nectar", 71, 221, 968, "gold", 39],
+      ["lemonade_carton", 70, 197, 856, "citrus", 31],
+      ["cranberry_carton", 67, 224, 903, "red", 37],
+      ["vegetable_stock", 69, 233, 992, "leaf", 40]
+    ]
+  },
+  {
+    "family": "stationery",
+    "widths_mm": [100, 125, 150, 175, 200],
+    "rows": [
+      ["field_journal", 219, 29, 471, "leaf", 3],
+      ["sketchbook", 208, 23, 348, "kraft", 1],
+      ["lab_notebook", 224, 24, 416, "blue", 4],
+      ["travel_diary", 201, 31, 478, "teal", 2],
+      ["address_book", 195, 26, 387, "plum", 3],
+      ["planner", 211, 33, 534, "pink", 5],
+      ["recipe_book", 231, 39, 647, "red", 2],
+      ["ledger", 243, 37, 711, "ink", 4],
+      ["music_notebook", 216, 21, 379, "ivory", 6],
+      ["sample_book", 184, 42, 591, "gold", 1]
+    ]
+  },
+  {
+    "family": "cases",
+    "widths_mm": [140, 180, 220, 260, 300],
+    "rows": [
+      ["camera_case", 164, 96, 399, "ink", 28],
+      ["lens_case", 143, 132, 416, "blue", 27],
+      ["watch_case", 116, 77, 283, "plum", 21],
+      ["parts_case", 171, 52, 277, "teal", 31],
+      ["drill_bit_case", 124, 48, 357, "red", 29],
+      ["microphone_case", 153, 89, 439, "steel", 35],
+      ["brush_case", 108, 51, 188, "mint", 18],
+      ["cable_case", 174, 83, 339, "leaf", 33],
+      ["meter_case", 148, 69, 295, "gold", 25],
+      ["sample_case", 186, 103, 453, "citrus", 36]
+    ]
+  },
+  {
+    "family": "spools",
+    "widths_mm": [45, 60, 75, 90, 105],
+    "rows": [
+      ["copper_wire", 93, 684, "brass", 11],
+      ["braided_cord", 102, 221, "leaf", 7],
+      ["nylon_line", 72, 168, "ivory", 12],
+      ["solder_wire", 64, 522, "steel", 9],
+      ["garden_twine", 124, 264, "kraft", 8],
+      ["embroidery_thread", 83, 138, "plum", 13],
+      ["silk_thread", 77, 118, "pink", 10],
+      ["silicone_tube", 114, 241, "mint", 6],
+      ["elastic_cord", 98, 207, "blue", 5],
+      ["paracord", 136, 298, "citrus", 9]
+    ]
+  },
+  {
+    "family": "shipping",
+    "widths_mm": [160, 210, 260, 310, 360],
+    "rows": [
+      ["book_mailer", 192, 53, 818, "kraft", 43],
+      ["padded_parcel", 182, 94, 468, "ivory", 48],
+      ["parts_carton", 191, 148, 1294, "blue", 52],
+      ["return_box", 203, 133, 759, "kraft", 37],
+      ["shoe_carton", 162, 114, 812, "teal", 49],
+      ["sample_parcel", 155, 89, 557, "mint", 38],
+      ["supply_carton", 214, 186, 1788, "kraft", 57],
+      ["gift_carton", 188, 129, 583, "red", 45],
+      ["equipment_parcel", 211, 157, 1943, "ink", 54],
+      ["courier_box", 143, 108, 600, "citrus", 41]
+    ]
+  }
+]

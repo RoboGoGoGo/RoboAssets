@@ -1,0 +1,2481 @@
+[
+  {
+    "environment": "kitchen",
+    "family": "cutlery",
+    "models": [
+      {
+        "id": "dinner_fork",
+        "grams": 58,
+        "actions": ["lift"],
+        "parts": [
+          ["box", "steel", 17, 124, 5, 0, -26],
+          ["box", "steel", 10, 63, 4, 0, 43],
+          ["box", "steel", 26, 13, 4, 0, 73],
+          ["row", "x", 4, 7.0, ["box", "steel", 4, 38, 4, 0.0, 98]],
+          ["box", "iron", 10, 107, 2, 0, -27, 5]
+        ]
+      },
+      {
+        "id": "slotted_spatula",
+        "grams": 124,
+        "actions": ["turn", "lift"],
+        "parts": [
+          ["box", "rubber", 28, 132, 18, 0, -84],
+          ["box", "steel", 18, 99, 5, 0, 23, 5],
+          ["box", "steel", 82, 17, 4, 0, 75, 5],
+          ["row", "x", 6, 14.0, ["box", "steel", 12, 91, 4, 0.0, 127, 5]],
+          ["box", "steel", 82, 10, 4, 0, 175, 5],
+          ["box", "orange", 30, 12, 19, 0, -23]
+        ]
+      },
+      {
+        "id": "pasta_server",
+        "grams": 98,
+        "actions": ["scoop", "drain"],
+        "parts": [
+          ["box", "red", 25, 164, 16, 0, -57],
+          ["box", "steel", 16, 81, 4, 0, 63, 6],
+          ["box", "steel", 56, 76, 6, 0, 130, 6],
+          ["row", "x", 2, 50.0, ["box", "steel", 6, 66, 13, 0.0, 133, 12]],
+          ["row", "x", 5, 12.0, ["box", "steel", 6, 6, 22, 0.0, 165, 12]]
+        ]
+      },
+      {
+        "id": "toast_tongs",
+        "grams": 67,
+        "actions": ["grasp"],
+        "parts": [
+          ["box", "wood", 55, 19, 14, 0, -94],
+          ["row", "x", 2, 42.0, ["box", "wood", 13, 200, 14]],
+          ["row", "x", 2, 34.0, ["box", "rubber", 9, 46, 12, 0.0, 77, 1]]
+        ]
+      },
+      {
+        "id": "cheese_plane",
+        "grams": 116,
+        "actions": ["slide"],
+        "parts": [
+          ["box", "wood", 27, 123, 23, 0, -57],
+          ["box", "steel", 18, 68, 5, 0, 33, 9],
+          ["box", "steel", 76, 16, 4, 0, 70, 9],
+          ["row", "x", 2, 68.0, ["box", "steel", 8, 24, 4, 0.0, 89, 9]],
+          ["box", "steel", 76, 49, 4, 0, 124, 9],
+          ["box", "steel", 61, 6, 4, 0, 104, 13]
+        ]
+      },
+      {
+        "id": "pie_server",
+        "grams": 83,
+        "actions": ["lift"],
+        "parts": [
+          ["box", "steel", 22, 143, 9, 0, -46],
+          ["box", "leather", 24, 105, 11, 0, -66],
+          ["box", "steel", 66, 39, 3, 0, 44, 3],
+          ["box", "steel", 49, 36, 3, 0, 81, 3],
+          ["box", "steel", 28, 34, 3, 0, 116, 3],
+          ["box", "steel", 12, 17, 3, 0, 141, 3]
+        ]
+      },
+      {
+        "id": "butter_spreader",
+        "grams": 63,
+        "actions": ["slide"],
+        "parts": [
+          ["box", "steel", 24, 106, 4, 0, 47, 4],
+          ["box", "wood", 20, 102, 12, 0, -51],
+          ["row", "y", 2, 61.0, ["box", "brass", 6, 6, 2, 0, -51.0, 12]]
+        ]
+      },
+      {
+        "id": "salad_paddle",
+        "grams": 94,
+        "actions": ["scoop"],
+        "parts": [
+          ["box", "wood", 25, 191, 14, 0, -63],
+          ["box", "wood", 74, 94, 9, 0, 76, 3],
+          ["row", "x", 2, 65.0, ["box", "wood", 9, 75, 8, 0.0, 82, 12]],
+          ["box", "wood", 56, 9, 8, 0, 115, 12]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "kitchen",
+    "family": "food_prep",
+    "models": [
+      {
+        "id": "box_grater",
+        "grams": 302,
+        "actions": ["grasp"],
+        "parts": [
+          ["row", "x", 2, 99.0, ["box", "steel", 5, 76, 175]],
+          ["row", "y", 2, 71.0, ["box", "steel", 94, 5, 175]],
+          ["row", "x", 2, 104.0, ["box", "rubber", 8, 84, 9]],
+          ["row", "y", 2, 76.0, ["box", "rubber", 96, 8, 9]],
+          ["row", "x", 2, 94.0, ["box", "steel", 12, 23, 26, 0.0, 0, 175]],
+          ["box", "rubber", 106, 24, 17, 0, 0, 201],
+          ["row", "z", 9, 16.0, ["box", "iron", 76, 3, 5, 0, -39, 86.0]]
+        ]
+      },
+      {
+        "id": "rolling_pin",
+        "grams": 563,
+        "actions": ["push"],
+        "parts": [
+          ["rod", "wood", "x", 254, 54],
+          ["row", "x", 2, 331.0, ["rod", "wood", "x", 82, 29, 0.0, 0, 12.5]],
+          ["row", "x", 2, 258.0, ["rod", "steel", "x", 11, 38, 0.0, 0, 8]]
+        ]
+      },
+      {
+        "id": "kitchen_sieve",
+        "grams": 194,
+        "actions": ["strain"],
+        "parts": [
+          ["row", "x", 2, 146.0, ["box", "steel", 6, 141, 29]],
+          ["row", "y", 2, 135.0, ["box", "steel", 140, 6, 29]],
+          ["row", "x", 13, 11.0, ["box", "steel", 2, 134, 2, 0.0, 0, 2]],
+          ["row", "y", 12, 10.0, ["box", "steel", 146, 2, 2, 0, 0.0, 4]],
+          ["box", "iron", 25, 142, 15, 0, -139, 7]
+        ]
+      },
+      {
+        "id": "garlic_masher",
+        "grams": 178,
+        "actions": ["press"],
+        "parts": [
+          ["row", "x", 7, 12.0, ["box", "steel", 6, 69, 6]],
+          ["row", "y", 2, 64.0, ["box", "steel", 81, 6, 6]],
+          ["row", "x", 2, 74.0, ["box", "steel", 7, 10, 67]],
+          ["box", "steel", 80, 11, 8, 0, 0, 64],
+          ["box", "rubber", 26, 24, 105, 0, 0, 70]
+        ]
+      },
+      {
+        "id": "lemon_zester",
+        "grams": 78,
+        "actions": ["slide"],
+        "parts": [
+          ["row", "x", 5, 7.0, ["box", "steel", 4, 26, 6, 0.0, 98]],
+          ["box", "steel", 32, 43, 5, 0, 66],
+          ["box", "red", 22, 130, 16, 0, -18]
+        ]
+      },
+      {
+        "id": "pizza_peel",
+        "grams": 649,
+        "actions": ["transfer"],
+        "parts": [
+          ["box", "wood", 288, 286, 10],
+          ["box", "wood", 103, 46, 11, 0, -162],
+          ["box", "wood", 38, 278, 25, 0, -318],
+          ["row", "y", 2, 26.0, ["box", "brass", 6, 6, 2, 0, -159.0, 11]]
+        ]
+      },
+      {
+        "id": "pastry_blender",
+        "grams": 224,
+        "actions": ["press"],
+        "parts": [
+          ["row", "x", 5, 11.0, ["box", "steel", 91, 3, 8]],
+          ["row", "x", 2, 88.0, ["box", "steel", 5, 51, 94]],
+          ["box", "wood", 112, 28, 26, 0, 0, 84]
+        ]
+      },
+      {
+        "id": "herb_stripper",
+        "grams": 55,
+        "actions": ["strip"],
+        "parts": [
+          ["box", "steel", 134, 17, 4],
+          ["row", "x", 6, 23.0, ["box", "steel", 9, 26, 4, 0.0, 19]],
+          ["box", "steel", 134, 9, 4, 0, 34],
+          ["box", "green", 52, 56, 10, -86, 11]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "kitchen",
+    "family": "serving",
+    "models": [
+      {
+        "id": "gravy_boat",
+        "grams": 410,
+        "actions": ["tilt"],
+        "parts": [
+          ["row", "x", 2, 127.0, ["box", "porcelain", 6, 81, 61]],
+          ["row", "y", 2, 75.0, ["box", "porcelain", 121, 6, 61]],
+          ["box", "porcelain", 133, 81, 6],
+          ["row", "y", 2, 37.0, ["box", "porcelain", 42, 11, 10, 84, 0.0, 51]],
+          ["box", "porcelain", 36, 43, 5, 84, 0, 51],
+          ["row", "z", 2, 41.0, ["box", "porcelain", 35, 13, 9, -82, 0, 29.0]],
+          ["box", "porcelain", 9, 12, 50, -96, 0, 9]
+        ]
+      },
+      {
+        "id": "tea_strainer",
+        "grams": 61,
+        "actions": ["carry"],
+        "parts": [
+          ["row", "x", 2, 70.0, ["box", "steel", 4, 74, 32]],
+          ["row", "y", 2, 70.0, ["box", "steel", 66, 4, 32]],
+          ["row", "x", 9, 8.0, ["box", "steel", 3, 70, 3]],
+          ["row", "x", 2, 117.0, ["box", "steel", 46, 12, 5, 0.0, 0, 26]]
+        ]
+      },
+      {
+        "id": "saucepan",
+        "grams": 832,
+        "actions": ["carry", "fill"],
+        "parts": [
+          ["row", "x", 2, 172.0, ["box", "steel", 6, 164, 94]],
+          ["row", "y", 2, 158.0, ["box", "steel", 166, 6, 94]],
+          ["box", "steel", 178, 164, 8],
+          ["box", "steel", 66, 25, 14, 117, 0, 62],
+          ["box", "rubber", 114, 32, 24, 204, 0, 57]
+        ]
+      },
+      {
+        "id": "casserole",
+        "grams": 1240,
+        "actions": ["carry", "fill"],
+        "parts": [
+          ["row", "x", 2, 235.0, ["box", "red", 9, 170, 77]],
+          ["row", "y", 2, 161.0, ["box", "red", 226, 9, 77]],
+          ["box", "porcelain", 244, 170, 10],
+          ["row", "x", 2, 270.0, ["box", "red", 33, 68, 12, 0.0, 0, 65]]
+        ]
+      },
+      {
+        "id": "serving_cloche",
+        "grams": 496,
+        "actions": ["cover"],
+        "parts": [
+          ["box", "steel", 236, 180, 7, 0, 0, 92],
+          ["row", "x", 2, 232.0, ["box", "steel", 4, 180, 92]],
+          ["row", "y", 2, 176.0, ["box", "steel", 228, 4, 92]],
+          ["box", "brass", 28, 25, 22, 0, 0, 99],
+          ["box", "wood", 65, 29, 14, 0, 0, 121]
+        ]
+      },
+      {
+        "id": "condiment_caddy",
+        "grams": 342,
+        "actions": ["carry", "sort"],
+        "parts": [
+          ["box", "wood", 190, 103, 9],
+          ["row", "x", 2, 183.0, ["box", "wood", 7, 103, 44, 0.0, 0, 9]],
+          ["row", "y", 2, 96.0, ["box", "wood", 176, 7, 44, 0, 0.0, 9]],
+          ["box", "wood", 6, 91, 54, 0, 0, 9],
+          ["row", "x", 2, 181.0, ["box", "wood", 9, 23, 98, 0.0, 0, 53]],
+          ["box", "wood", 190, 24, 18, 0, 0, 151]
+        ]
+      },
+      {
+        "id": "toast_rack",
+        "grams": 204,
+        "actions": ["sort"],
+        "parts": [
+          ["row", "y", 2, 82.0, ["box", "steel", 182, 9, 9]],
+          ["row", "x", 7, 29.0, ["box", "steel", 5, 91, 52, 0.0, 0, 9]],
+          ["row", "x", 2, 179.0, ["box", "brass", 7, 92, 9]]
+        ]
+      },
+      {
+        "id": "sushi_mold",
+        "grams": 217,
+        "actions": ["mold"],
+        "parts": [
+          ["row", "x", 2, 165.0, ["box", "wood", 8, 66, 48]],
+          ["row", "y", 2, 58.0, ["box", "wood", 157, 8, 48]],
+          ["row", "x", 3, 39.0, ["box", "wood", 4, 52, 48]]
+        ]
+      },
+      {
+        "id": "ice_cube_tray",
+        "grams": 178,
+        "actions": ["fill", "sort"],
+        "parts": [
+          ["box", "mint", 244, 107, 5],
+          ["row", "x", 2, 240.0, ["box", "mint", 4, 107, 32, 0.0, 0, 5]],
+          ["row", "y", 2, 103.0, ["box", "mint", 236, 4, 32, 0, 0.0, 5]],
+          ["row", "x", 5, 39.0, ["box", "mint", 4, 99, 32, 0.0, 0, 5]],
+          ["box", "mint", 236, 4, 32, 0, 0, 5]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "bathroom",
+    "family": "grooming",
+    "models": [
+      {
+        "id": "toothbrush",
+        "grams": 27,
+        "actions": ["sweep"],
+        "parts": [
+          ["box", "white", 15, 145, 12, 0, -10],
+          ["box", "blue", 17, 86, 6, 0, -26, 12],
+          ["box", "white", 11, 40, 8, 0, 78, 2],
+          ["row", "y", 8, 4.0, ["box", "mint", 10, 3, 11, 0, 81.0, 10]]
+        ]
+      },
+      {
+        "id": "wide_tooth_comb",
+        "grams": 32,
+        "actions": ["sweep"],
+        "parts": [
+          ["box", "purple", 148, 13, 6],
+          ["row", "x", 14, 10.0, ["box", "purple", 5, 41, 5, 0.0, -27]],
+          ["row", "x", 2, 141.0, ["box", "purple", 7, 48, 6, 0.0, -24]]
+        ]
+      },
+      {
+        "id": "hairbrush",
+        "grams": 114,
+        "actions": ["sweep"],
+        "parts": [
+          ["box", "wood", 34, 119, 21, 0, -71],
+          ["box", "wood", 72, 112, 19, 0, 42],
+          ["box", "rubber", 62, 104, 11, 0, 42, 19],
+          ["row", "x", 7, 8.0, ["box", "iron", 3, 91, 18, 0.0, 42, 30]]
+        ]
+      },
+      {
+        "id": "safety_razor",
+        "grams": 63,
+        "actions": ["slide"],
+        "parts": [
+          ["box", "steel", 14, 106, 14],
+          ["box", "rubber", 18, 71, 17, 0, -13],
+          ["box", "steel", 49, 18, 13, 0, 57],
+          ["box", "white", 45, 4, 3, 0, 60, 13]
+        ]
+      },
+      {
+        "id": "nail_file",
+        "grams": 19,
+        "actions": ["file"],
+        "parts": [
+          ["box", "iron", 17, 133, 4],
+          ["box", "purple", 21, 52, 8, 0, -81]
+        ]
+      },
+      {
+        "id": "hand_mirror",
+        "grams": 231,
+        "actions": ["grasp"],
+        "parts": [
+          ["row", "x", 2, 94.0, ["box", "white", 7, 132, 10, 0.0, 29]],
+          ["row", "y", 2, 125.0, ["box", "white", 87, 7, 10, 0, 29.0]],
+          ["box", "glass", 88, 119, 7, 0, 29],
+          ["box", "white", 23, 97, 12, 0, -85]
+        ]
+      },
+      {
+        "id": "soap_dish",
+        "grams": 172,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "porcelain", 111, 83, 9],
+          ["row", "x", 2, 104.0, ["box", "porcelain", 7, 83, 19, 0.0, 0, 9]],
+          ["row", "y", 2, 76.0, ["box", "porcelain", 97, 7, 19, 0, 0.0, 9]],
+          ["row", "x", 5, 16.0, ["box", "porcelain", 6, 67, 6, 0.0, 0, 9]]
+        ]
+      },
+      {
+        "id": "toothbrush_holder",
+        "grams": 252,
+        "actions": ["sort"],
+        "parts": [
+          ["row", "x", 2, 74.0, ["box", "porcelain", 7, 69, 88]],
+          ["row", "y", 2, 62.0, ["box", "porcelain", 67, 7, 88]],
+          ["box", "porcelain", 81, 69, 9],
+          ["box", "porcelain", 7, 56, 86],
+          ["box", "porcelain", 68, 7, 86]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "laundry",
+    "family": "garment_care",
+    "models": [
+      {
+        "id": "clothes_hanger",
+        "grams": 107,
+        "actions": ["hang"],
+        "parts": [
+          ["box", "wood", 392, 18, 19],
+          ["box", "wood", 143, 18, 16, 0, 0, 19],
+          ["box", "steel", 8, 10, 62, 0, 0, 35],
+          ["box", "steel", 48, 10, 8, 20, 0, 97],
+          ["box", "steel", 8, 10, 26, 40, 0, 71]
+        ]
+      },
+      {
+        "id": "lint_brush",
+        "grams": 108,
+        "actions": ["sweep"],
+        "parts": [
+          ["box", "red", 74, 145, 23, 0, 40],
+          ["box", "fabric", 64, 132, 8, 0, 40, 23],
+          ["box", "white", 29, 124, 21, 0, -89]
+        ]
+      },
+      {
+        "id": "clothes_iron",
+        "grams": 1057,
+        "actions": ["press"],
+        "parts": [
+          ["box", "steel", 118, 217, 12],
+          ["box", "white", 108, 178, 64, 0, -17, 12],
+          ["row", "y", 2, 128.0, ["box", "teal", 36, 28, 45, 0, -17.0, 76]],
+          ["box", "teal", 36, 153, 23, 0, -17, 121]
+        ]
+      },
+      {
+        "id": "sweater_folding_board",
+        "grams": 504,
+        "actions": ["align"],
+        "parts": [
+          ["box", "blue", 243, 348, 7],
+          ["row", "x", 2, 82.0, ["box", "blue", 161, 8, 7, 0.0, 177]]
+        ]
+      },
+      {
+        "id": "laundry_scoop",
+        "grams": 139,
+        "actions": ["scoop"],
+        "parts": [
+          ["box", "mint", 101, 118, 5],
+          ["row", "x", 2, 97.0, ["box", "mint", 4, 118, 71, 0.0, 0, 5]],
+          ["row", "y", 2, 114.0, ["box", "mint", 93, 4, 71, 0, 0.0, 5]],
+          ["box", "mint", 28, 105, 11, 0, -110, 61]
+        ]
+      },
+      {
+        "id": "shoe_last",
+        "grams": 297,
+        "actions": ["support"],
+        "parts": [
+          ["box", "wood", 83, 241, 42],
+          ["box", "wood", 76, 140, 38, 0, -46],
+          ["box", "wood", 72, 111, 31, 0, -63, 42],
+          ["box", "brass", 37, 24, 31, 0, -87, 73]
+        ]
+      },
+      {
+        "id": "clothes_peg",
+        "grams": 14,
+        "actions": ["grasp"],
+        "parts": [
+          ["row", "x", 2, 16.0, ["box", "wood", 13, 77, 9]],
+          ["box", "steel", 30, 17, 5, 0, -8, 9],
+          ["box", "wood", 10, 14, 8, 0, -7]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "workshop",
+    "family": "hand_tools",
+    "models": [
+      {
+        "id": "allen_key",
+        "grams": 38,
+        "actions": ["insert", "turn"],
+        "parts": [
+          ["box", "steel", 8, 112, 8],
+          ["box", "steel", 40, 8, 8, 24, -52]
+        ]
+      },
+      {
+        "id": "open_end_wrench",
+        "grams": 162,
+        "actions": ["turn"],
+        "parts": [
+          ["box", "steel", 22, 146, 9],
+          ["box", "steel", 47, 21, 12, 0, 76],
+          ["row", "x", 2, 34.0, ["box", "steel", 13, 26, 12, 0.0, 99]],
+          ["box", "steel", 37, 16, 10, 0, -76],
+          ["row", "x", 2, 26.0, ["box", "steel", 10, 21, 10, 0.0, -94]]
+        ]
+      },
+      {
+        "id": "socket_driver",
+        "grams": 207,
+        "actions": ["turn"],
+        "parts": [
+          ["box", "iron", 34, 95, 30, 0, -68],
+          ["box", "steel", 12, 98, 12, 0, 22, 9],
+          ["box", "steel", 28, 34, 24, 0, 81, 3],
+          ["row", "x", 2, 22.0, ["box", "steel", 6, 21, 24, 0.0, 108, 3]],
+          ["row", "z", 2, 18.0, ["box", "steel", 17, 21, 6, 0, 108, 12.0]]
+        ]
+      },
+      {
+        "id": "cross_driver",
+        "grams": 96,
+        "actions": ["insert", "turn"],
+        "parts": [
+          ["box", "rubber", 32, 101, 29, 0, -78],
+          ["row", "y", 4, 18.0, ["box", "red", 34, 6, 31, 0, -79.0]],
+          ["box", "steel", 7, 117, 7, 0, 30, 11],
+          ["box", "steel", 10, 12, 3, 0, 93, 13],
+          ["box", "steel", 3, 12, 10, 0, 93, 10]
+        ]
+      },
+      {
+        "id": "cat_paw_bar",
+        "grams": 410,
+        "actions": ["pry"],
+        "parts": [
+          ["box", "iron", 21, 287, 15],
+          ["box", "red", 28, 82, 21, 0, -99],
+          ["row", "x", 2, 18.0, ["box", "iron", 13, 47, 9, 0.0, 163]],
+          ["box", "iron", 36, 17, 34, 0, -150],
+          ["box", "iron", 36, 34, 8, 0, -175, 26]
+        ]
+      },
+      {
+        "id": "claw_hammer",
+        "grams": 633,
+        "actions": ["strike", "pry"],
+        "parts": [
+          ["box", "wood", 34, 284, 28],
+          ["box", "steel", 38, 92, 38, 0, 136],
+          ["box", "steel", 122, 34, 37, 0, 141],
+          ["row", "y", 2, 23.0, ["box", "steel", 43, 14, 19, 77, 141.0, 9]],
+          ["rod", "iron", "x", 21, 42, -68, 141],
+          ["rod", "steel", "x", 5, 44, -81, 141],
+          ["rod", "brass", "z", 4, 15, 0, 141, 38]
+        ]
+      },
+      {
+        "id": "t_bar_handle",
+        "grams": 163,
+        "actions": ["turn"],
+        "parts": [
+          ["box", "rubber", 154, 25, 27],
+          ["box", "steel", 12, 133, 12, 0, 73, 7],
+          ["box", "steel", 7, 22, 7, 0, 149, 10],
+          ["row", "x", 2, 121.0, ["box", "orange", 12, 27, 29]]
+        ]
+      },
+      {
+        "id": "hex_bit_holder",
+        "grams": 116,
+        "actions": ["sort"],
+        "parts": [
+          ["box", "iron", 141, 33, 10],
+          ["row", "x", 9, 15.0, ["box", "steel", 11, 12, 19, 0.0, 0, 10]],
+          ["row", "x", 9, 15.0, ["box", "brass", 5, 6, 12, 0.0, 0, 29]]
+        ]
+      },
+      {
+        "id": "coping_saw",
+        "grams": 312,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "steel", 16, 168, 14, -98],
+          ["box", "steel", 208, 13, 14, 0, 84],
+          ["box", "steel", 16, 168, 14, 98],
+          ["box", "steel", 203, 4, 3, 0, -82, 5],
+          ["box", "wood", 112, 29, 23, -154, -82]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "workshop",
+    "family": "layout_tools",
+    "models": [
+      {
+        "id": "try_square",
+        "grams": 186,
+        "actions": ["align"],
+        "parts": [
+          ["box", "wood", 41, 216, 21],
+          ["box", "steel", 245, 28, 6, 141, 91, 8],
+          ["row", "x", 14, 14.0, ["box", "iron", 1, 11, 1, 152.0, 97, 14]],
+          ["row", "y", 3, 47.0, ["box", "brass", 9, 9, 2, 0, 0.0, 21]]
+        ]
+      },
+      {
+        "id": "carpenter_square",
+        "grams": 243,
+        "actions": ["align"],
+        "parts": [
+          ["box", "steel", 310, 31, 5],
+          ["box", "steel", 36, 193, 5, -137, -112],
+          ["row", "x", 17, 16.0, ["box", "iron", 2, 11, 1, 5.0, 10, 5]],
+          ["row", "y", 9, 19.0, ["box", "iron", 12, 2, 1, -127, -109.0, 5]]
+        ]
+      },
+      {
+        "id": "marking_gauge",
+        "grams": 223,
+        "actions": ["align"],
+        "parts": [
+          ["box", "wood", 20, 221, 21],
+          ["box", "wood", 126, 37, 51, 0, 19],
+          ["box", "brass", 23, 28, 13, 0, 19, 51],
+          ["box", "steel", 7, 13, 28, 0, 101]
+        ]
+      },
+      {
+        "id": "caliper",
+        "grams": 161,
+        "actions": ["align"],
+        "parts": [
+          ["box", "steel", 221, 19, 6],
+          ["box", "iron", 16, 97, 9, -99, -23],
+          ["box", "steel", 39, 32, 13, -19],
+          ["box", "steel", 16, 87, 9, -30, -27],
+          ["box", "glass", 27, 22, 4, -19, 0, 13],
+          ["row", "x", 13, 9.0, ["box", "iron", 1, 7, 1, 48.0, 2, 6]]
+        ]
+      },
+      {
+        "id": "depth_gauge",
+        "grams": 127,
+        "actions": ["align"],
+        "parts": [
+          ["box", "steel", 114, 22, 11],
+          ["box", "steel", 12, 197, 7, 0, 15, 11],
+          ["box", "brass", 25, 27, 13, 0, 0, 18],
+          ["row", "y", 8, 11.0, ["box", "iron", 6, 1, 1, 1, 65.0, 18]]
+        ]
+      },
+      {
+        "id": "tape_measure",
+        "grams": 212,
+        "actions": ["hook"],
+        "parts": [
+          ["box", "yellow", 73, 64, 31],
+          ["box", "rubber", 77, 17, 34, 0, -28],
+          ["box", "steel", 21, 102, 2, 0, -84, 4],
+          ["box", "steel", 26, 5, 16, 0, -135, 1],
+          ["box", "iron", 28, 23, 7, 0, 4, 31]
+        ]
+      },
+      {
+        "id": "mitre_box",
+        "grams": 776,
+        "actions": ["guide"],
+        "parts": [
+          ["box", "wood", 312, 112, 20],
+          ["row", "y", 2, 93.0, ["box", "wood", 92, 19, 73, -110, 0.0, 20]],
+          ["row", "y", 2, 93.0, ["box", "wood", 92, 19, 73, 110, 0.0, 20]],
+          ["row", "y", 2, 93.0, ["box", "wood", 112, 19, 73, 0, 0.0, 20]]
+        ]
+      },
+      {
+        "id": "spirit_square",
+        "grams": 278,
+        "actions": ["align"],
+        "parts": [
+          ["box", "yellow", 162, 37, 20],
+          ["box", "yellow", 37, 138, 20, -62, -84],
+          ["row", "x", 2, 82.0, ["box", "iron", 53, 22, 4, 0.0, 0, 20]],
+          ["row", "x", 2, 82.0, ["box", "green", 44, 13, 5, 0.0, 0, 24]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "garden",
+    "family": "groundskeeping",
+    "models": [
+      {
+        "id": "garden_rake",
+        "grams": 553,
+        "actions": ["drag"],
+        "parts": [
+          ["box", "wood", 29, 790, 29],
+          ["box", "steel", 261, 27, 19, 0, 394],
+          ["row", "x", 10, 27.0, ["box", "steel", 9, 14, 54, 0.0, 394, 19]]
+        ]
+      },
+      {
+        "id": "hand_cultivator",
+        "grams": 224,
+        "actions": ["drag"],
+        "parts": [
+          ["box", "wood", 32, 147, 31, 0, -77],
+          ["box", "iron", 13, 135, 12, 0, 57, 9],
+          ["box", "iron", 98, 14, 12, 0, 121, 9],
+          ["row", "x", 3, 42.0, ["box", "iron", 12, 61, 13, 0.0, 154, 9]],
+          ["row", "x", 3, 42.0, ["box", "iron", 12, 12, 48, 0.0, 179, 9]]
+        ]
+      },
+      {
+        "id": "garden_fork",
+        "grams": 1011,
+        "actions": ["lift"],
+        "parts": [
+          ["box", "wood", 31, 622, 31],
+          ["box", "steel", 194, 26, 19, 0, 315],
+          ["row", "x", 4, 56.0, ["box", "steel", 17, 231, 19, 0.0, 438]],
+          ["row", "x", 2, 115.0, ["box", "iron", 15, 99, 18, 0.0, -349]],
+          ["box", "iron", 127, 18, 18, 0, -309],
+          ["box", "rubber", 137, 27, 24, 0, -399]
+        ]
+      },
+      {
+        "id": "transplant_spade",
+        "grams": 343,
+        "actions": ["scoop"],
+        "parts": [
+          ["box", "green", 37, 149, 32, 0, -108],
+          ["box", "steel", 24, 87, 12, 0, -8, 7],
+          ["box", "steel", 103, 113, 8, 0, 85],
+          ["row", "x", 2, 96.0, ["box", "steel", 7, 112, 22, 0.0, 85, 7]],
+          ["box", "steel", 71, 35, 7, 0, 158],
+          ["box", "steel", 31, 23, 7, 0, 187]
+        ]
+      },
+      {
+        "id": "pruning_saw",
+        "grams": 301,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "iron", 49, 244, 6, 0, 89],
+          ["box", "wood", 41, 148, 26, 0, -104],
+          ["row", "y", 17, 13.0, ["box", "iron", 11, 7, 6, 29, 94.0]]
+        ]
+      },
+      {
+        "id": "hoe",
+        "grams": 930,
+        "actions": ["drag"],
+        "parts": [
+          ["rod", "wood", "y", 849, 33],
+          ["box", "iron", 152, 19, 96, 0, 423],
+          ["box", "iron", 173, 19, 19, 0, 423, 95]
+        ]
+      },
+      {
+        "id": "seed_dibber",
+        "grams": 227,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "wood", 42, 149, 42],
+          ["box", "wood", 32, 51, 32, 0, 99, 5],
+          ["box", "wood", 19, 33, 19, 0, 141, 11],
+          ["box", "rubber", 122, 36, 44, 0, -77],
+          ["row", "y", 5, 20.0, ["box", "iron", 44, 3, 46, 0, 16.0]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "janitorial",
+    "family": "cleaning",
+    "models": [
+      {
+        "id": "hand_broom",
+        "grams": 186,
+        "actions": ["sweep"],
+        "parts": [
+          ["box", "wood", 32, 188, 26, 0, -101],
+          ["box", "wood", 104, 108, 23, 0, 43],
+          ["row", "x", 11, 9.0, ["box", "iron", 7, 76, 29, 0.0, 129]]
+        ]
+      },
+      {
+        "id": "dustpan",
+        "grams": 252,
+        "actions": ["scoop"],
+        "parts": [
+          ["box", "blue", 263, 205, 6],
+          ["row", "x", 2, 254.0, ["box", "blue", 9, 177, 46, 0.0, -14, 6]],
+          ["box", "blue", 254, 10, 51, 0, -97, 6],
+          ["box", "iron", 39, 144, 25, 0, -169, 23],
+          ["box", "rubber", 41, 66, 27, 0, -212, 22]
+        ]
+      },
+      {
+        "id": "floor_mop",
+        "grams": 871,
+        "actions": ["wipe"],
+        "parts": [
+          ["rod", "steel", "y", 1014, 27],
+          ["box", "teal", 303, 93, 23, 0, 520],
+          ["row", "x", 22, 13.0, ["box", "linen", 12, 146, 25, 0.0, 625]]
+        ]
+      },
+      {
+        "id": "scrub_brush",
+        "grams": 148,
+        "actions": ["sweep"],
+        "parts": [
+          ["row", "x", 9, 13.0, ["box", "white", 11, 52, 24]],
+          ["box", "wood", 134, 64, 17, 0, 0, 24],
+          ["row", "x", 2, 88.0, ["box", "wood", 14, 22, 35, 0.0, 0, 41]],
+          ["box", "rubber", 111, 26, 24, 0, 0, 76]
+        ]
+      },
+      {
+        "id": "toilet_brush",
+        "grams": 182,
+        "actions": ["grip"],
+        "parts": [
+          ["rod", "white", "y", 274, 27],
+          ["row", "y", 6, 13.0, ["box", "mint", 69, 10, 54, 0, 133.0]],
+          ["box", "white", 17, 69, 24, 0, 158]
+        ]
+      },
+      {
+        "id": "window_washer",
+        "grams": 336,
+        "actions": ["wipe"],
+        "parts": [
+          ["box", "rubber", 31, 168, 29],
+          ["box", "steel", 191, 26, 24, 0, 87],
+          ["row", "x", 2, 107.0, ["box", "steel", 15, 34, 24, 0.0, 112]],
+          ["box", "fabric", 237, 46, 41, 0, 145]
+        ]
+      },
+      {
+        "id": "carpet_beater",
+        "grams": 341,
+        "actions": ["strike"],
+        "parts": [
+          ["box", "wood", 24, 302, 21],
+          ["row", "x", 2, 139.0, ["box", "wood", 17, 188, 18, 0.0, 239]],
+          ["row", "y", 2, 171.0, ["box", "wood", 122, 17, 18, 0, 239.0]],
+          ["box", "wood", 18, 167, 18, 0, 239],
+          ["box", "wood", 138, 15, 18, 0, 239]
+        ]
+      },
+      {
+        "id": "dust_mitt",
+        "grams": 96,
+        "actions": ["wipe"],
+        "parts": [
+          ["box", "fabric", 124, 171, 26],
+          ["box", "mint", 65, 47, 22, 78, 22],
+          ["box", "linen", 123, 38, 27, 0, -102]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "office",
+    "family": "desk_supplies",
+    "models": [
+      {
+        "id": "clipboard",
+        "grams": 273,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "wood", 230, 313, 6],
+          ["box", "steel", 114, 31, 11, 0, 131, 6],
+          ["box", "iron", 98, 26, 8, 0, 126, 17],
+          ["row", "x", 2, 81.0, ["box", "brass", 8, 8, 2, 0.0, 132, 25]]
+        ]
+      },
+      {
+        "id": "binder_clip",
+        "grams": 29,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "iron", 51, 26, 24],
+          ["row", "x", 2, 31.0, ["box", "steel", 4, 47, 4, 0.0, 32, 20]],
+          ["row", "y", 2, 43.0, ["box", "steel", 27, 4, 4, 0, 32.0, 20]],
+          ["row", "x", 2, 31.0, ["box", "steel", 4, 47, 4, 0.0, -32]],
+          ["row", "y", 2, 43.0, ["box", "steel", 27, 4, 4, 0, -32.0]]
+        ]
+      },
+      {
+        "id": "letter_opener",
+        "grams": 78,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "brass", 17, 116, 5, 0, 48],
+          ["box", "brass", 11, 25, 4, 0, 118],
+          ["box", "brass", 45, 12, 10, 0, -14],
+          ["box", "wood", 22, 76, 13, 0, -55]
+        ]
+      },
+      {
+        "id": "tape_dispenser",
+        "grams": 398,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "iron", 68, 145, 21],
+          ["row", "x", 2, 56.0, ["box", "blue", 11, 71, 57, 0.0, 29, 21]],
+          ["box", "white", 44, 68, 62, 0, 29, 21],
+          ["box", "blue", 66, 19, 52, 0, -62, 21],
+          ["box", "steel", 53, 7, 9, 0, -66, 73]
+        ]
+      },
+      {
+        "id": "index_card_box",
+        "grams": 283,
+        "actions": ["sort"],
+        "parts": [
+          ["box", "wood", 136, 89, 8],
+          ["row", "x", 2, 130.0, ["box", "wood", 6, 89, 64, 0.0, 0, 8]],
+          ["row", "y", 2, 83.0, ["box", "wood", 124, 6, 64, 0, 0.0, 8]],
+          ["row", "y", 5, 15.0, ["box", "white", 120, 3, 81, 0, 0.0, 8]],
+          ["row", "y", 5, 15.0, ["box", "blue", 27, 4, 11, 39, 0.0, 89]]
+        ]
+      },
+      {
+        "id": "staple_remover",
+        "grams": 41,
+        "actions": ["pry"],
+        "parts": [
+          ["row", "x", 2, 23.0, ["box", "iron", 9, 63, 15]],
+          ["box", "steel", 33, 18, 12, 0, -24, 6],
+          ["row", "x", 2, 23.0, ["box", "steel", 8, 11, 22, 0.0, 29, 9]]
+        ]
+      },
+      {
+        "id": "pencil_tray",
+        "grams": 159,
+        "actions": ["sort"],
+        "parts": [
+          ["row", "x", 2, 237.0, ["box", "wood", 6, 113, 28]],
+          ["row", "y", 2, 107.0, ["box", "wood", 231, 6, 28]],
+          ["box", "wood", 243, 113, 5],
+          ["row", "x", 3, 24.0, ["box", "wood", 225, 5, 23, 0.0, 0, 5]]
+        ]
+      },
+      {
+        "id": "pen_stand",
+        "grams": 312,
+        "actions": ["support"],
+        "parts": [
+          ["box", "rubber", 114, 89, 12],
+          ["box", "brass", 97, 74, 8, 0, 0, 12],
+          ["row", "x", 2, 30.0, ["box", "brass", 6, 32, 74, -21.0, 0, 20]],
+          ["row", "y", 2, 26.0, ["box", "brass", 24, 6, 74, -21, 0.0, 20]],
+          ["row", "x", 2, 26.0, ["box", "iron", 5, 29, 42, 23.0, 0, 20]],
+          ["row", "y", 2, 24.0, ["box", "iron", 21, 5, 42, 23, 0.0, 20]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "electronics",
+    "family": "connections",
+    "models": [
+      {
+        "id": "two_pin_plug",
+        "grams": 64,
+        "actions": ["insert", "remove"],
+        "parts": [
+          ["box", "white", 39, 39, 23],
+          ["row", "x", 2, 19.0, ["box", "brass", 6, 19, 6, 0.0, 29, 8]],
+          ["box", "rubber", 17, 22, 16, 0, -29, 3],
+          ["row", "y", 3, 5.0, ["box", "iron", 21, 2, 18, 0, -31.0, 2]]
+        ]
+      },
+      {
+        "id": "grounded_plug",
+        "grams": 93,
+        "actions": ["insert", "remove"],
+        "parts": [
+          ["box", "iron", 50, 44, 34],
+          ["row", "x", 2, 22.0, ["box", "brass", 7, 18, 5, 0.0, 31, 8]],
+          ["box", "steel", 7, 24, 6, 0, 34, 22],
+          ["box", "rubber", 22, 26, 21, 0, -32, 6]
+        ]
+      },
+      {
+        "id": "data_connector",
+        "grams": 23,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "white", 21, 38, 12],
+          ["box", "steel", 15, 14, 7, 0, 25, 2],
+          ["row", "x", 4, 3.0, ["box", "brass", 1, 9, 1, 0.0, 27, 9]],
+          ["box", "rubber", 12, 19, 11, 0, -27]
+        ]
+      },
+      {
+        "id": "ribbon_header",
+        "grams": 32,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "iron", 57, 15, 11],
+          ["row", "x", 10, 5.0, ["box", "brass", 2, 2, 17, 0.0, 3, 11]],
+          ["row", "x", 10, 5.0, ["box", "brass", 2, 2, 17, 0.0, -3, 11]],
+          ["box", "red", 5, 4, 8, -25, -9]
+        ]
+      },
+      {
+        "id": "network_plug",
+        "grams": 16,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "blue", 18, 29, 16],
+          ["box", "glass", 15, 22, 12, 0, 24],
+          ["row", "x", 8, 1.7, ["box", "brass", 1, 12, 1, 0, 29, 12]],
+          ["box", "white", 6, 19, 5, 0, 17, 12]
+        ]
+      },
+      {
+        "id": "blade_fuse",
+        "grams": 9,
+        "actions": ["insert", "remove"],
+        "parts": [
+          ["row", "x", 2, 13.0, ["box", "steel", 5, 13, 4, 0.0, 16, 2]],
+          ["box", "red", 23, 21, 9],
+          ["row", "x", 2, 13.0, ["box", "steel", 5, 5, 2, 0.0, -6, 9]]
+        ]
+      },
+      {
+        "id": "memory_module",
+        "grams": 52,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "green", 134, 34, 3],
+          ["row", "x", 8, 15.0, ["box", "iron", 12, 18, 3, 0.0, 3, 3]],
+          ["row", "x", 25, 5.0, ["box", "brass", 3, 7, 1, 0.0, -14, 3]]
+        ]
+      },
+      {
+        "id": "power_adapter",
+        "grams": 215,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "iron", 71, 65, 39],
+          ["row", "x", 2, 18.0, ["box", "steel", 6, 18, 5, 0.0, 41, 11]],
+          ["box", "rubber", 21, 24, 19, 0, -41, 9],
+          ["box", "white", 44, 30, 1, 0, 0, 39]
+        ]
+      },
+      {
+        "id": "battery_pack",
+        "grams": 311,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "rubber", 78, 106, 34],
+          ["box", "yellow", 74, 101, 24, 0, 0, 34],
+          ["row", "x", 2, 59.0, ["box", "iron", 8, 94, 8, 0.0, 0, 58]],
+          ["row", "x", 4, 9.0, ["box", "brass", 5, 25, 2, 0.0, 27, 58]],
+          ["box", "red", 41, 14, 9, 0, -46, 53]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "electronics",
+    "family": "components",
+    "models": [
+      {
+        "id": "circuit_board",
+        "grams": 114,
+        "actions": ["align"],
+        "parts": [
+          ["box", "green", 117, 82, 3],
+          ["box", "iron", 36, 36, 6, -22, -6, 3],
+          ["row", "x", 4, 9.0, ["box", "iron", 6, 22, 7, 22.0, 6, 3]],
+          ["row", "x", 11, 5.0, ["box", "brass", 2, 4, 16, 0.0, 34, 3]],
+          ["box", "steel", 18, 14, 12, 43, -32, 3],
+          ["row", "x", 3, 16.0, ["box", "blue", 12, 7, 8, 0.0, -33, 3]]
+        ]
+      },
+      {
+        "id": "heat_sink",
+        "grams": 217,
+        "actions": ["grasp"],
+        "parts": [
+          ["box", "steel", 91, 68, 7],
+          ["row", "x", 12, 7.0, ["box", "steel", 3, 68, 34, 0.0, 0, 7]],
+          ["row", "x", 2, 79.0, ["box", "brass", 8, 64, 2, 0.0, 0, 41]]
+        ]
+      },
+      {
+        "id": "transformer_block",
+        "grams": 413,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "iron", 61, 48, 8],
+          ["row", "x", 2, 41.0, ["box", "iron", 12, 43, 45, 0.0, 0, 8]],
+          ["row", "z", 8, 5.0, ["box", "brass", 32, 38, 4, 0, 0, 30.0]],
+          ["box", "iron", 56, 47, 9, 0, 0, 53],
+          ["row", "x", 4, 10.0, ["box", "steel", 5, 12, 7, 0.0, -27, 4]]
+        ]
+      },
+      {
+        "id": "relay_cube",
+        "grams": 46,
+        "actions": ["insert"],
+        "parts": [
+          ["row", "y", 2, 23.0, ["box", "steel", 4, 4, 13, -13.0]],
+          ["row", "y", 2, 23.0, ["box", "steel", 4, 4, 13, 13.0]],
+          ["box", "iron", 36, 31, 6, 0, 0, 13],
+          ["box", "blue", 34, 30, 31, 0, 0, 19],
+          ["box", "white", 22, 14, 1, 0, 0, 50]
+        ]
+      },
+      {
+        "id": "development_board",
+        "grams": 83,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "blue", 93, 61, 4],
+          ["row", "y", 2, 51.0, ["box", "iron", 76, 6, 9, 0, 0.0, 4]],
+          ["box", "steel", 21, 16, 14, -39, -7, 4],
+          ["box", "iron", 22, 22, 5, 0, 0, 4],
+          ["row", "y", 4, 6.0, ["box", "green", 4, 5, 3, 31, 0.0, 4]]
+        ]
+      },
+      {
+        "id": "terminal_strip",
+        "grams": 79,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "white", 102, 23, 13],
+          ["row", "x", 6, 16.0, ["box", "brass", 12, 18, 4, 0.0, 0, 13]],
+          ["row", "x", 7, 16.0, ["box", "white", 3, 23, 16, 0.0, 0, 13]],
+          ["row", "x", 6, 16.0, ["box", "iron", 8, 8, 4, 0.0, 0, 17]]
+        ]
+      },
+      {
+        "id": "server_drive",
+        "grams": 517,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "iron", 102, 147, 24],
+          ["box", "steel", 98, 143, 4, 0, 0, 24],
+          ["box", "white", 82, 91, 1, 0, -17, 28],
+          ["row", "x", 2, 88.0, ["box", "steel", 9, 13, 4, 0.0, 59, 28]],
+          ["box", "brass", 46, 9, 8, 19, 76, 7]
+        ]
+      },
+      {
+        "id": "power_bank",
+        "grams": 264,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "iron", 72, 139, 18],
+          ["box", "steel", 73, 111, 19],
+          ["box", "white", 17, 2, 8, 12, 70, 5],
+          ["row", "x", 4, 7.0, ["box", "mint", 3, 3, 2, 0.0, 46, 19]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "assembly",
+    "family": "alignment",
+    "models": [
+      {
+        "id": "square_dowel",
+        "grams": 65,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "wood", 24, 24, 103],
+          ["box", "brass", 24, 24, 11, 0, 0, 103]
+        ]
+      },
+      {
+        "id": "stepped_punch",
+        "grams": 103,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "steel", 15, 15, 43],
+          ["box", "steel", 26, 26, 41, 0, 0, 43],
+          ["box", "brass", 36, 36, 12, 0, 0, 84]
+        ]
+      },
+      {
+        "id": "tee_key",
+        "grams": 91,
+        "actions": ["insert", "turn"],
+        "parts": [
+          ["box", "steel", 22, 18, 67],
+          ["box", "rubber", 85, 24, 18, 0, 0, 67],
+          ["row", "x", 2, 63.0, ["box", "orange", 9, 25, 19, 0.0, 0, 67]]
+        ]
+      },
+      {
+        "id": "cross_key",
+        "grams": 147,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "iron", 49, 15, 48],
+          ["box", "iron", 15, 49, 48],
+          ["box", "steel", 58, 58, 8, 0, 0, 48],
+          ["row", "x", 2, 32.0, ["box", "red", 7, 39, 19, 0.0, 0, 56]],
+          ["row", "y", 2, 32.0, ["box", "red", 25, 7, 19, 0, 0.0, 56]]
+        ]
+      },
+      {
+        "id": "offset_key",
+        "grams": 114,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "steel", 33, 16, 68],
+          ["box", "steel", 12, 15, 68, 10, 15],
+          ["box", "brass", 53, 53, 13, 0, 5, 68]
+        ]
+      },
+      {
+        "id": "fork_pin",
+        "grams": 89,
+        "actions": ["insert"],
+        "parts": [
+          ["row", "x", 2, 42.0, ["box", "steel", 12, 15, 58]],
+          ["box", "iron", 61, 22, 12, 0, 0, 58],
+          ["box", "blue", 31, 17, 18, 0, 0, 70]
+        ]
+      },
+      {
+        "id": "bridge_key",
+        "grams": 132,
+        "actions": ["insert"],
+        "parts": [
+          ["row", "x", 2, 71.0, ["box", "wood", 21, 23, 36]],
+          ["box", "wood", 106, 32, 17, 0, 0, 36],
+          ["box", "brass", 33, 23, 7, 0, 0, 53]
+        ]
+      },
+      {
+        "id": "guide_bushing",
+        "grams": 151,
+        "actions": ["thread"],
+        "parts": [
+          ["row", "x", 2, 39.0, ["box", "brass", 10, 49, 24]],
+          ["row", "y", 2, 39.0, ["box", "brass", 29, 10, 24]],
+          ["row", "x", 2, 47.0, ["box", "steel", 15, 62, 7]],
+          ["row", "y", 2, 47.0, ["box", "steel", 32, 15, 7]]
+        ]
+      },
+      {
+        "id": "slotted_shim",
+        "grams": 74,
+        "actions": ["slide"],
+        "parts": [
+          ["box", "steel", 74, 23, 8, 0, 27],
+          ["row", "x", 2, 54.0, ["box", "steel", 20, 48, 8, 0.0, -8]]
+        ]
+      },
+      {
+        "id": "dowel_block",
+        "grams": 207,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "wood", 104, 79, 20],
+          ["row", "y", 2, 42.0, ["box", "wood", 17, 17, 36, -29.5, 0.0, 20]],
+          ["row", "y", 2, 42.0, ["box", "wood", 17, 17, 36, 29.5, 0.0, 20]],
+          ["box", "wood", 27, 26, 24, 0, 0, 20]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "assembly",
+    "family": "mounting",
+    "models": [
+      {
+        "id": "angle_bracket",
+        "grams": 163,
+        "actions": ["mount"],
+        "parts": [
+          ["box", "steel", 64, 66, 8],
+          ["box", "steel", 64, 9, 73, 0, 28, 8],
+          ["row", "x", 2, 46.0, ["box", "steel", 7, 38, 25, 0.0, 8, 8]]
+        ]
+      },
+      {
+        "id": "channel_section",
+        "grams": 210,
+        "actions": ["slide"],
+        "parts": [
+          ["box", "iron", 116, 62, 7],
+          ["row", "y", 2, 54.0, ["box", "iron", 116, 8, 37, 0, 0.0, 7]]
+        ]
+      },
+      {
+        "id": "tee_rail",
+        "grams": 285,
+        "actions": ["slide"],
+        "parts": [
+          ["box", "steel", 136, 58, 9],
+          ["box", "steel", 136, 9, 36, 0, 0, 9]
+        ]
+      },
+      {
+        "id": "box_section",
+        "grams": 286,
+        "actions": ["thread"],
+        "parts": [
+          ["row", "x", 2, 55.0, ["box", "steel", 6, 48, 124]],
+          ["row", "y", 2, 42.0, ["box", "steel", 49, 6, 124]]
+        ]
+      },
+      {
+        "id": "corner_gusset",
+        "grams": 97,
+        "actions": ["align"],
+        "parts": [
+          ["box", "steel", 89, 11, 19],
+          ["box", "steel", 11, 76, 19, -39, 43],
+          ["box", "steel", 34, 34, 17, -24, 16],
+          ["row", "x", 3, 19.0, ["box", "brass", 7, 7, 4, 18.0, 0, 19]]
+        ]
+      },
+      {
+        "id": "pipe_saddle",
+        "grams": 172,
+        "actions": ["clamp"],
+        "parts": [
+          ["row", "x", 2, 79.0, ["box", "steel", 39, 49, 8]],
+          ["row", "x", 2, 52.0, ["box", "steel", 9, 49, 41]],
+          ["box", "steel", 61, 49, 10, 0, 0, 41]
+        ]
+      },
+      {
+        "id": "wall_cleat",
+        "grams": 216,
+        "actions": ["hang"],
+        "parts": [
+          ["box", "wood", 184, 23, 47],
+          ["box", "wood", 167, 17, 20, 0, -19, 36],
+          ["row", "x", 2, 136.0, ["box", "steel", 9, 9, 3, 0.0, 4, 47]]
+        ]
+      },
+      {
+        "id": "mounting_plate",
+        "grams": 310,
+        "actions": ["align"],
+        "parts": [
+          ["box", "steel", 124, 89, 8],
+          ["row", "y", 2, 62.0, ["box", "brass", 11, 11, 12, -48.0, 0.0, 8]],
+          ["row", "y", 2, 62.0, ["box", "brass", 11, 11, 12, 48.0, 0.0, 8]],
+          ["row", "x", 2, 51.0, ["box", "iron", 6, 44, 9, 0.0, 0, 8]],
+          ["row", "y", 2, 38.0, ["box", "iron", 45, 6, 9, 0, 0.0, 8]]
+        ]
+      },
+      {
+        "id": "latch_striker",
+        "grams": 63,
+        "actions": ["insert"],
+        "parts": [
+          ["row", "x", 2, 33.0, ["box", "steel", 10, 72, 9]],
+          ["row", "y", 2, 62.0, ["box", "steel", 23, 10, 9]],
+          ["box", "steel", 56, 14, 17, 0, -32],
+          ["row", "x", 2, 28.0, ["box", "brass", 7, 7, 3, 0.0, 28, 9]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "warehouse",
+    "family": "load_handling",
+    "models": [
+      {
+        "id": "hand_truck",
+        "grams": 4800,
+        "actions": ["tilt"],
+        "parts": [
+          ["box", "iron", 318, 204, 19],
+          ["row", "x", 2, 327.0, ["rod", "steel", "x", 14, 67, 0.0, 109, 20.5]],
+          ["row", "x", 2, 341.0, ["rod", "blue", "x", 6, 29, 0.0, 109, 39.5]],
+          ["row", "x", 2, 239.0, ["box", "blue", 23, 31, 772, 0.0, 85, 19]],
+          ["row", "z", 4, 157.0, ["rod", "blue", "x", 237, 27, 0, 86, 411.0]],
+          ["row", "x", 2, 277.0, ["rod", "rubber", "x", 54, 108, 0.0, 109]],
+          ["row", "x", 2, 239.0, ["rod", "rubber", "y", 127, 31, 0.0, 131, 770]]
+        ]
+      },
+      {
+        "id": "wire_tote",
+        "grams": 861,
+        "actions": ["carry"],
+        "parts": [
+          ["row", "x", 2, 289.0, ["box", "steel", 9, 206, 9]],
+          ["row", "y", 2, 197.0, ["box", "steel", 280, 9, 9]],
+          ["row", "x", 13, 23.0, ["box", "steel", 6, 201, 6]],
+          ["row", "y", 2, 196.0, ["box", "steel", 10, 10, 160, -144.0]],
+          ["row", "y", 2, 196.0, ["box", "steel", 10, 10, 160, 144.0]],
+          ["row", "x", 2, 285.0, ["box", "steel", 13, 206, 14, 0.0, 0, 156]],
+          ["row", "y", 2, 193.0, ["box", "steel", 272, 13, 14, 0, 0.0, 156]],
+          ["row", "x", 2, 290.0, ["box", "steel", 8, 206, 8, 0.0, 0, 81]],
+          ["row", "y", 2, 198.0, ["box", "steel", 282, 8, 8, 0, 0.0, 81]]
+        ]
+      },
+      {
+        "id": "pallet_fork",
+        "grams": 3700,
+        "actions": ["lift"],
+        "parts": [
+          ["box", "iron", 287, 42, 48, 0, 129],
+          ["row", "x", 2, 162.0, ["box", "steel", 58, 359, 14, 0.0, -47]],
+          ["row", "x", 2, 162.0, ["box", "iron", 58, 34, 205, 0.0, 131]],
+          ["box", "iron", 245, 28, 28, 0, 131, 172]
+        ]
+      },
+      {
+        "id": "corner_guard",
+        "grams": 317,
+        "actions": ["protect"],
+        "parts": [
+          ["box", "yellow", 116, 12, 193],
+          ["box", "yellow", 12, 116, 193, -52, 52],
+          ["row", "z", 3, 64.0, ["box", "iron", 117, 13, 18, 0, 0, 88.0]]
+        ]
+      },
+      {
+        "id": "strap_buckle",
+        "grams": 117,
+        "actions": ["thread"],
+        "parts": [
+          ["row", "x", 2, 73.0, ["box", "steel", 8, 49, 9]],
+          ["row", "y", 2, 41.0, ["box", "steel", 65, 8, 9]],
+          ["box", "brass", 8, 38, 12],
+          ["box", "iron", 8, 38, 12, 19]
+        ]
+      },
+      {
+        "id": "packing_dispenser",
+        "grams": 461,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "red", 54, 174, 47],
+          ["row", "x", 2, 46.0, ["box", "iron", 11, 91, 86, 0.0, 44]],
+          ["box", "white", 51, 83, 81, 0, 53, 9],
+          ["box", "rubber", 47, 46, 91, 0, -53, 33],
+          ["box", "steel", 54, 23, 37, 0, 93]
+        ]
+      },
+      {
+        "id": "slip_sheet_grip",
+        "grams": 638,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "iron", 214, 26, 21],
+          ["row", "x", 2, 145.0, ["box", "steel", 23, 91, 17, 0.0, 42]],
+          ["box", "rubber", 173, 23, 26, 0, 84]
+        ]
+      },
+      {
+        "id": "stacking_corner",
+        "grams": 310,
+        "actions": ["stack"],
+        "parts": [
+          ["box", "wood", 106, 96, 9],
+          ["box", "wood", 106, 9, 105, 0, 43, 9],
+          ["box", "wood", 9, 88, 105, -48, -4, 9],
+          ["row", "x", 2, 49.0, ["box", "iron", 7, 52, 13, 13.0, -6, 9]],
+          ["row", "y", 2, 45.0, ["box", "iron", 42, 7, 13, 13, -6.0, 9]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "healthcare",
+    "family": "patient_care",
+    "models": [
+      {
+        "id": "bedpan",
+        "grams": 512,
+        "actions": ["carry"],
+        "parts": [
+          ["row", "x", 2, 262.0, ["box", "white", 11, 188, 61]],
+          ["row", "y", 2, 177.0, ["box", "white", 251, 11, 61]],
+          ["box", "white", 273, 188, 7],
+          ["row", "x", 2, 265.0, ["box", "white", 22, 201, 17, 0.0, 0, 55]],
+          ["row", "y", 2, 179.0, ["box", "white", 243, 22, 17, 0, 0.0, 55]],
+          ["box", "mint", 87, 75, 21, 0, -127, 24]
+        ]
+      },
+      {
+        "id": "medicine_organizer",
+        "grams": 108,
+        "actions": ["sort"],
+        "parts": [
+          ["box", "white", 183, 57, 4],
+          ["row", "x", 2, 179.0, ["box", "blue", 4, 57, 23, 0.0, 0, 4]],
+          ["row", "y", 2, 53.0, ["box", "blue", 175, 4, 23, 0, 0.0, 4]],
+          ["row", "x", 6, 25.0, ["box", "blue", 3, 51, 23, 0.0, 0, 4]],
+          ["row", "x", 7, 25.0, ["box", "mint", 17, 7, 3, 0.0, 27, 27]]
+        ]
+      },
+      {
+        "id": "tongue_depressor",
+        "grams": 8,
+        "actions": ["press"],
+        "parts": [
+          ["box", "wood", 18, 152, 3],
+          ["box", "wood", 19, 26, 3, 0, -68]
+        ]
+      },
+      {
+        "id": "instrument_tray",
+        "grams": 397,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "steel", 236, 166, 6],
+          ["row", "x", 2, 231.0, ["box", "steel", 5, 166, 27, 0.0, 0, 6]],
+          ["row", "y", 2, 161.0, ["box", "steel", 226, 5, 27, 0, 0.0, 6]],
+          ["row", "x", 5, 34.0, ["box", "mint", 24, 109, 5, 0.0, 0, 6]],
+          ["row", "x", 2, 178.0, ["box", "steel", 45, 9, 7, 0.0, -81, 33]]
+        ]
+      },
+      {
+        "id": "walking_frame",
+        "grams": 2280,
+        "actions": ["support"],
+        "parts": [
+          ["row", "y", 2, 338.0, ["box", "steel", 23, 23, 751, -240.5]],
+          ["row", "y", 2, 338.0, ["box", "steel", 23, 23, 751, 240.5]],
+          ["row", "y", 2, 331.0, ["box", "rubber", 37, 37, 49, -236.5]],
+          ["row", "y", 2, 331.0, ["box", "rubber", 37, 37, 49, 236.5]],
+          ["row", "x", 2, 481.0, ["box", "steel", 23, 361, 31, 0.0, 0, 744]],
+          ["row", "y", 2, 338.0, ["box", "steel", 458, 23, 31, 0, 0.0, 744]],
+          ["row", "x", 2, 478.0, ["rod", "rubber", "y", 211, 37, 0.0, -15, 775]],
+          ["box", "steel", 495, 26, 23, 0, 168, 329]
+        ]
+      },
+      {
+        "id": "crutch",
+        "grams": 621,
+        "actions": ["support"],
+        "parts": [
+          ["rod", "steel", "z", 548, 29],
+          ["rod", "rubber", "z", 47, 45],
+          ["row", "x", 2, 138.0, ["rod", "steel", "z", 672, 26, 0.0, 0, 508]],
+          ["box", "steel", 158, 29, 48, 0, 0, 506],
+          ["box", "rubber", 156, 37, 34, 0, 0, 788],
+          ["box", "rubber", 212, 54, 61, 0, 0, 1172]
+        ]
+      },
+      {
+        "id": "forearm_splint",
+        "grams": 212,
+        "actions": ["support"],
+        "parts": [
+          ["box", "blue", 95, 286, 12],
+          ["box", "linen", 83, 266, 11, 0, 0, 12],
+          ["row", "x", 2, 94.0, ["box", "blue", 12, 263, 38]],
+          ["row", "y", 2, 158.0, ["box", "fabric", 107, 38, 6, 0, 0.0, 38]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "laboratory",
+    "family": "lab_supplies",
+    "models": [
+      {
+        "id": "slide_holder",
+        "grams": 97,
+        "actions": ["sort"],
+        "parts": [
+          ["box", "white", 93, 135, 7],
+          ["row", "x", 2, 88.0, ["box", "blue", 5, 135, 35, 0.0, 0, 7]],
+          ["row", "y", 2, 130.0, ["box", "blue", 83, 5, 35, 0, 0.0, 7]],
+          ["row", "y", 10, 12.0, ["box", "blue", 81, 3, 22, 0, 0.0, 7]]
+        ]
+      },
+      {
+        "id": "microplate",
+        "grams": 51,
+        "actions": ["align"],
+        "parts": [
+          ["box", "white", 128, 86, 5],
+          ["row", "x", 2, 124.0, ["box", "white", 4, 86, 8, 0.0, 0, 5]],
+          ["row", "y", 2, 82.0, ["box", "white", 120, 4, 8, 0, 0.0, 5]],
+          ["row", "x", 11, 10.0, ["box", "white", 2, 78, 7, 0.0, 0, 5]],
+          ["row", "y", 7, 10.0, ["box", "white", 119, 2, 7, 0, 0.0, 5]]
+        ]
+      },
+      {
+        "id": "lab_tube_rack",
+        "grams": 223,
+        "actions": ["insert"],
+        "parts": [
+          ["row", "y", 2, 75.0, ["box", "blue", 8, 8, 66, -82.5]],
+          ["row", "y", 2, 75.0, ["box", "blue", 8, 8, 66, 82.5]],
+          ["box", "blue", 173, 83, 7],
+          ["row", "x", 2, 166.0, ["box", "white", 7, 83, 9, 0.0, 0, 62]],
+          ["row", "y", 2, 76.0, ["box", "white", 159, 7, 9, 0, 0.0, 62]],
+          ["row", "x", 5, 27.0, ["box", "white", 5, 72, 9, 0.0, 0, 62]],
+          ["box", "white", 161, 7, 9, 0, 0, 62]
+        ]
+      },
+      {
+        "id": "weigh_boat",
+        "grams": 19,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "white", 89, 62, 3],
+          ["row", "x", 2, 86.0, ["box", "white", 3, 62, 18, 0.0, 0, 3]],
+          ["row", "y", 2, 59.0, ["box", "white", 83, 3, 18, 0, 0.0, 3]],
+          ["box", "white", 20, 16, 3, 0, -36]
+        ]
+      },
+      {
+        "id": "centrifuge_carrier",
+        "grams": 416,
+        "actions": ["insert"],
+        "parts": [
+          ["row", "x", 2, 111.0, ["box", "steel", 8, 73, 89]],
+          ["row", "y", 2, 65.0, ["box", "steel", 103, 8, 89]],
+          ["box", "steel", 119, 73, 7],
+          ["row", "x", 2, 35.0, ["box", "steel", 7, 60, 89]],
+          ["row", "x", 2, 123.0, ["box", "iron", 17, 31, 19, 0.0, 0, 63]]
+        ]
+      },
+      {
+        "id": "glass_slide",
+        "grams": 6,
+        "actions": ["align"],
+        "parts": [
+          ["box", "glass", 76, 26, 2],
+          ["box", "white", 21, 26, 1, -27, 0, 2]
+        ]
+      },
+      {
+        "id": "sample_cuvette",
+        "grams": 13,
+        "actions": ["fill"],
+        "parts": [
+          ["row", "x", 2, 15.0, ["box", "glass", 3, 18, 52]],
+          ["row", "y", 2, 15.0, ["box", "glass", 12, 3, 52]],
+          ["box", "glass", 18, 18, 4],
+          ["row", "x", 2, 17.0, ["box", "white", 4, 21, 7, 0.0, 0, 45]],
+          ["row", "y", 2, 17.0, ["box", "white", 13, 4, 7, 0, 0.0, 45]]
+        ]
+      },
+      {
+        "id": "weighing_spatula",
+        "grams": 23,
+        "actions": ["scoop"],
+        "parts": [
+          ["box", "steel", 12, 155, 4],
+          ["box", "steel", 24, 49, 4, 0, 95],
+          ["row", "x", 2, 21.0, ["box", "steel", 3, 43, 9, 0.0, 98]],
+          ["box", "blue", 15, 65, 8, 0, -47]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "retail",
+    "family": "checkout",
+    "models": [
+      {
+        "id": "price_gun",
+        "grams": 272,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "iron", 62, 127, 68],
+          ["box", "red", 46, 44, 103, 0, -21, 62],
+          ["box", "rubber", 48, 47, 22, 0, -21, 159],
+          ["box", "yellow", 22, 39, 39, 0, 11, 65],
+          ["box", "white", 51, 25, 22, 0, 62]
+        ]
+      },
+      {
+        "id": "card_reader",
+        "grams": 306,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "iron", 87, 161, 23],
+          ["box", "glass", 67, 53, 6, 0, 43, 23],
+          ["row", "x", 4, 19.0, ["box", "white", 15, 66, 7, 0.0, -25, 23]],
+          ["row", "x", 2, 61.0, ["box", "iron", 17, 17, 19, 0.0, -78, 19]],
+          ["box", "iron", 79, 21, 7, 0, -76, 36]
+        ]
+      },
+      {
+        "id": "label_roll_holder",
+        "grams": 368,
+        "actions": ["grasp"],
+        "parts": [
+          ["box", "iron", 109, 153, 11],
+          ["row", "x", 2, 91.0, ["box", "blue", 14, 47, 98, 0.0, 19, 11]],
+          ["box", "steel", 109, 21, 19, 0, 19, 84],
+          ["box", "white", 78, 89, 82, 0, 19, 24]
+        ]
+      },
+      {
+        "id": "cash_tray",
+        "grams": 453,
+        "actions": ["sort"],
+        "parts": [
+          ["box", "iron", 297, 228, 9],
+          ["row", "x", 2, 291.0, ["box", "iron", 6, 228, 43, 0.0, 0, 9]],
+          ["row", "y", 2, 222.0, ["box", "iron", 285, 6, 43, 0, 0.0, 9]],
+          ["row", "x", 4, 56.0, ["box", "iron", 5, 212, 41, 0.0, 0, 9]],
+          ["box", "iron", 289, 6, 43, 0, -28, 9],
+          ["row", "x", 5, 57.0, ["box", "steel", 18, 79, 7, 0.0, 53, 9]]
+        ]
+      },
+      {
+        "id": "receipt_printer",
+        "grams": 1064,
+        "actions": ["grasp"],
+        "parts": [
+          ["box", "white", 131, 164, 73],
+          ["box", "iron", 127, 93, 45, 0, 32, 73],
+          ["box", "white", 114, 51, 32, 0, -49, 73],
+          ["box", "white", 83, 4, 56, 0, -18, 73],
+          ["row", "x", 3, 24.0, ["box", "teal", 13, 12, 7, 0.0, -49, 105]]
+        ]
+      },
+      {
+        "id": "shopping_divider",
+        "grams": 139,
+        "actions": ["separate"],
+        "parts": [
+          ["box", "rubber", 334, 41, 8],
+          ["box", "yellow", 332, 29, 24],
+          ["box", "yellow", 321, 16, 14, 0, 0, 24],
+          ["box", "iron", 247, 3, 13, 0, -15, 10]
+        ]
+      },
+      {
+        "id": "display_hook",
+        "grams": 117,
+        "actions": ["hang"],
+        "parts": [
+          ["box", "steel", 12, 177, 11],
+          ["box", "steel", 12, 13, 38, 0, 83],
+          ["box", "steel", 51, 14, 57, 0, -84],
+          ["row", "x", 2, 37.0, ["box", "steel", 9, 26, 11, 0.0, -95, 43]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "music",
+    "family": "instruments",
+    "models": [
+      {
+        "id": "xylophone",
+        "grams": 963,
+        "actions": ["strike"],
+        "parts": [
+          ["row", "y", 2, 118.0, ["box", "wood", 322, 22, 20]],
+          ["row", "x", 8, 39.0, ["box", "blue", 34, 161, 12, 0.0, 0, 20]],
+          ["row", "x", 8, 39.0, ["box", "brass", 8, 8, 4, 0.0, 61, 32]],
+          ["row", "x", 8, 39.0, ["box", "steel", 8, 8, 4, 0.0, -61, 32]]
+        ]
+      },
+      {
+        "id": "tuning_fork",
+        "grams": 89,
+        "actions": ["strike"],
+        "parts": [
+          ["box", "steel", 13, 79, 11, 0, -44],
+          ["box", "steel", 47, 18, 11],
+          ["row", "x", 2, 38.0, ["box", "steel", 9, 112, 11, 0.0, 63]]
+        ]
+      },
+      {
+        "id": "hand_bell",
+        "grams": 192,
+        "actions": ["shake"],
+        "parts": [
+          ["box", "brass", 77, 71, 12],
+          ["row", "x", 2, 70.0, ["box", "brass", 7, 71, 44]],
+          ["row", "y", 2, 64.0, ["box", "brass", 63, 7, 44]],
+          ["box", "brass", 71, 64, 21, 0, 0, 44],
+          ["rod", "wood", "z", 72, 24, 0, 0, 65]
+        ]
+      },
+      {
+        "id": "wood_block",
+        "grams": 226,
+        "actions": ["strike"],
+        "parts": [
+          ["row", "x", 2, 138.0, ["box", "wood", 14, 63, 38]],
+          ["row", "y", 2, 49.0, ["box", "wood", 124, 14, 38]],
+          ["box", "wood", 152, 63, 9, 0, 0, 38],
+          ["box", "wood", 152, 63, 8]
+        ]
+      },
+      {
+        "id": "tambourine",
+        "grams": 243,
+        "actions": ["shake"],
+        "parts": [
+          ["row", "x", 2, 165.0, ["box", "wood", 15, 166, 33]],
+          ["row", "y", 2, 151.0, ["box", "wood", 150, 15, 33]],
+          ["row", "x", 3, 54.0, ["box", "brass", 27, 43, 6, 0.0, 81, 17]],
+          ["row", "x", 3, 54.0, ["box", "brass", 27, 43, 6, 0.0, -81, 17]]
+        ]
+      },
+      {
+        "id": "harmonica",
+        "grams": 126,
+        "actions": ["grip"],
+        "parts": [
+          ["box", "steel", 107, 28, 6],
+          ["row", "x", 11, 10.0, ["box", "iron", 4, 26, 7, 0.0, 0, 6]],
+          ["box", "steel", 107, 28, 6, 0, 0, 13],
+          ["row", "x", 2, 90.0, ["box", "brass", 7, 7, 3, 0.0, 0, 19]]
+        ]
+      },
+      {
+        "id": "thumb_piano",
+        "grams": 322,
+        "actions": ["press"],
+        "parts": [
+          ["box", "wood", 129, 174, 29],
+          ["box", "steel", 111, 9, 12, 0, 22, 29],
+          ["row", "x", 11, 10.0, ["box", "steel", 6, 89, 3, 0.0, 14, 41]],
+          ["box", "brass", 114, 8, 5, 0, 33, 44]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "playroom",
+    "family": "toys",
+    "models": [
+      {
+        "id": "toy_train",
+        "grams": 349,
+        "actions": ["push"],
+        "parts": [
+          ["box", "wood", 152, 61, 19, 0, 0, 15],
+          ["row", "y", 2, 70, ["rod", "iron", "y", 14, 34, -51]],
+          ["row", "y", 2, 70, ["rod", "iron", "y", 14, 34, 51]],
+          ["row", "y", 2, 86, ["rod", "brass", "y", 4, 19, -51, 0.0, 7.5]],
+          ["row", "y", 2, 86, ["rod", "brass", "y", 4, 19, 51, 0.0, 7.5]],
+          ["row", "y", 2, 57.0, ["box", "glass", 29, 3, 22, -47, 0.0, 58]],
+          ["box", "blue", 53, 57, 57, -47, 0, 34],
+          ["rod", "red", "x", 95, 44, 26, 0, 34],
+          ["rod", "iron", "z", 25, 21, 43, 0, 75],
+          ["rod", "iron", "z", 6, 28, 43, 0, 100],
+          ["rod", "brass", "x", 6, 32, 74, 0, 40],
+          ["box", "yellow", 62, 63, 9, -47, 0, 91]
+        ]
+      },
+      {
+        "id": "toy_airplane",
+        "grams": 177,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "red", 39, 187, 39],
+          ["box", "wood", 211, 48, 12, 0, 22, 31],
+          ["box", "wood", 79, 21, 9, 0, -72, 34],
+          ["box", "red", 9, 44, 39, 0, -71, 42],
+          ["row", "x", 2, 83.0, ["box", "white", 24, 46, 3, 0.0, 22, 43]]
+        ]
+      },
+      {
+        "id": "toy_robot",
+        "grams": 267,
+        "actions": ["stack"],
+        "parts": [
+          ["row", "x", 2, 47.0, ["box", "iron", 31, 51, 24]],
+          ["box", "blue", 73, 44, 75, 0, 0, 24],
+          ["box", "white", 58, 48, 42, 0, 0, 99],
+          ["row", "x", 2, 91.0, ["box", "red", 19, 34, 62, 0.0, 0, 33]],
+          ["row", "x", 2, 26.0, ["box", "iron", 13, 6, 9, 0.0, -24, 121]]
+        ]
+      },
+      {
+        "id": "toy_sailboat",
+        "grams": 168,
+        "actions": ["carry"],
+        "parts": [
+          ["box", "wood", 93, 194, 27],
+          ["box", "blue", 69, 119, 21, 0, -11, 27],
+          ["box", "wood", 8, 8, 148, 0, 0, 48],
+          ["box", "white", 9, 59, 76, 0, 30, 64],
+          ["box", "white", 9, 34, 44, 0, 17, 140]
+        ]
+      },
+      {
+        "id": "building_arch",
+        "grams": 142,
+        "actions": ["bridge"],
+        "parts": [
+          ["row", "x", 2, 91.0, ["box", "wood", 27, 51, 71]],
+          ["box", "red", 118, 51, 31, 0, 0, 71],
+          ["box", "yellow", 71, 51, 16, 0, 0, 102]
+        ]
+      },
+      {
+        "id": "toy_house",
+        "grams": 357,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "wood", 121, 99, 11],
+          ["row", "x", 2, 106.0, ["box", "blue", 15, 96, 81, 0.0, 0, 11]],
+          ["box", "blue", 102, 16, 81, 0, 41, 11],
+          ["box", "red", 137, 115, 17, 0, 0, 92],
+          ["box", "red", 91, 104, 21, 0, 0, 109],
+          ["box", "red", 49, 101, 17, 0, 0, 130]
+        ]
+      },
+      {
+        "id": "doll_bed",
+        "grams": 479,
+        "actions": ["support"],
+        "parts": [
+          ["box", "wood", 181, 322, 17, 0, 0, 34],
+          ["row", "y", 2, 304.0, ["box", "wood", 18, 18, 61, -81.5]],
+          ["row", "y", 2, 304.0, ["box", "wood", 18, 18, 61, 81.5]],
+          ["box", "linen", 151, 285, 22, 0, 0, 51],
+          ["box", "wood", 178, 17, 116, 0, 148, 50],
+          ["box", "fabric", 129, 71, 29, 0, 93, 73]
+        ]
+      },
+      {
+        "id": "rocking_horse",
+        "grams": 811,
+        "actions": ["grip"],
+        "parts": [
+          ["row", "x", 2, 105.0, ["box", "wood", 16, 224, 22]],
+          ["row", "y", 2, 132.0, ["box", "wood", 19, 19, 85, -51.0, 0.0, 22]],
+          ["row", "y", 2, 132.0, ["box", "wood", 19, 19, 85, 51.0, 0.0, 22]],
+          ["box", "wood", 136, 187, 23, 0, 0, 107],
+          ["box", "wood", 54, 47, 96, 0, 67, 130],
+          ["box", "wood", 61, 91, 38, 0, 44, 226],
+          ["box", "leather", 89, 104, 14, 0, -19, 130]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "outdoors",
+    "family": "camping",
+    "models": [
+      {
+        "id": "tent_stake",
+        "grams": 92,
+        "actions": ["insert"],
+        "parts": [
+          ["rod", "steel", "z", 241, 15],
+          ["box", "steel", 61, 15, 18, 20, 0, 226],
+          ["box", "steel", 12, 15, 31, 45, 0, 208]
+        ]
+      },
+      {
+        "id": "camp_lantern",
+        "grams": 590,
+        "actions": ["carry"],
+        "parts": [
+          ["rod", "iron", "z", 33, 127],
+          ["rod", "glass", "z", 119, 89, 0, 0, 33],
+          ["row", "y", 2, 84.0, ["box", "steel", 9, 9, 119, -51.0, 0.0, 33]],
+          ["row", "y", 2, 84.0, ["box", "steel", 9, 9, 119, 51.0, 0.0, 33]],
+          ["rod", "iron", "z", 24, 128, 0, 0, 152],
+          ["row", "x", 2, 86.0, ["box", "steel", 8, 12, 53, 0.0, 0, 175]],
+          ["box", "leather", 99, 16, 14, 0, 0, 226]
+        ]
+      },
+      {
+        "id": "camp_stool",
+        "grams": 1540,
+        "actions": ["support"],
+        "parts": [
+          ["row", "y", 2, 227.0, ["box", "iron", 22, 22, 329, -128.0]],
+          ["row", "y", 2, 227.0, ["box", "iron", 22, 22, 329, 128.0]],
+          ["row", "x", 2, 272.0, ["box", "iron", 24, 261, 27, 0.0, 0, 312]],
+          ["row", "y", 2, 237.0, ["box", "iron", 248, 24, 27, 0, 0.0, 312]],
+          ["box", "fabric", 296, 261, 29, 0, 0, 339],
+          ["row", "y", 2, 228.0, ["box", "steel", 263, 21, 19, 0, 0.0, 112]]
+        ]
+      },
+      {
+        "id": "fire_grate",
+        "grams": 1620,
+        "actions": ["support"],
+        "parts": [
+          ["row", "y", 2, 188.0, ["box", "iron", 20, 20, 67, -151.0]],
+          ["row", "y", 2, 188.0, ["box", "iron", 20, 20, 67, 151.0]],
+          ["row", "x", 2, 305.0, ["box", "iron", 17, 208, 17, 0.0, 0, 67]],
+          ["row", "y", 2, 191.0, ["box", "iron", 288, 17, 17, 0, 0.0, 67]],
+          ["row", "x", 11, 27.0, ["box", "iron", 9, 186, 14, 0.0, 0, 67]]
+        ]
+      },
+      {
+        "id": "camp_shovel",
+        "grams": 731,
+        "actions": ["scoop"],
+        "parts": [
+          ["box", "iron", 157, 192, 14, 0, 128],
+          ["row", "x", 2, 143.0, ["box", "iron", 14, 174, 24, 0.0, 128, 13]],
+          ["rod", "wood", "y", 291, 31, 0, -83],
+          ["row", "x", 2, 76.0, ["box", "steel", 17, 81, 19, 0.0, -242]],
+          ["box", "steel", 93, 16, 19, 0, -205],
+          ["box", "rubber", 104, 22, 27, 0, -286]
+        ]
+      },
+      {
+        "id": "folding_map",
+        "grams": 128,
+        "actions": ["carry"],
+        "parts": [
+          ["row", "z", 5, 2.0, ["box", "linen", 111, 198, 2, 0, 0, 4.0]],
+          ["box", "green", 113, 198, 2, 0, 0, 10],
+          ["box", "white", 54, 134, 1, 0, 0, 12]
+        ]
+      },
+      {
+        "id": "trail_sign",
+        "grams": 711,
+        "actions": ["align"],
+        "parts": [
+          ["box", "wood", 327, 84, 17],
+          ["box", "white", 211, 23, 5, 0, 0, 17],
+          ["box", "white", 18, 62, 5, 95, 0, 17],
+          ["row", "x", 2, 287.0, ["box", "iron", 11, 11, 6, 0.0, 0, 17]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "garage",
+    "family": "automotive",
+    "models": [
+      {
+        "id": "brake_rotor",
+        "grams": 5620,
+        "actions": ["lift", "align"],
+        "parts": [
+          ["rod", "steel", "z", 21, 267],
+          ["rod", "iron", "z", 28, 129, 0, 0, 21],
+          ["rod", "steel", "z", 7, 71, 0, 0, 49],
+          ["row", "y", 2, 70.0, ["box", "iron", 14, 14, 8, -35.0, 0.0, 49]],
+          ["row", "y", 2, 70.0, ["box", "iron", 14, 14, 8, 35.0, 0.0, 49]]
+        ]
+      },
+      {
+        "id": "spark_plug",
+        "grams": 49,
+        "actions": ["insert", "turn"],
+        "parts": [
+          ["rod", "steel", "z", 21, 13],
+          ["row", "z", 7, 2.0, ["rod", "iron", "z", 1, 15, 0, 0, 10.0]],
+          ["box", "steel", 18, 18, 12, 0, 0, 21],
+          ["rod", "porcelain", "z", 33, 14, 0, 0, 33],
+          ["row", "z", 5, 4.0, ["rod", "porcelain", "z", 2, 17, 0, 0, 51.0]],
+          ["rod", "steel", "z", 9, 8, 0, 0, 66]
+        ]
+      },
+      {
+        "id": "jumper_clamp",
+        "grams": 170,
+        "actions": ["grip"],
+        "parts": [
+          ["row", "x", 2, 31.0, ["box", "red", 22, 103, 29, 0.0, -45]],
+          ["box", "steel", 47, 37, 19, 0, 11, 4],
+          ["row", "x", 2, 28.0, ["box", "brass", 12, 63, 23, 0.0, 45, 3]],
+          ["rod", "steel", "z", 26, 18, 0, 11]
+        ]
+      },
+      {
+        "id": "lug_wrench",
+        "grams": 1520,
+        "actions": ["turn"],
+        "parts": [
+          ["rod", "steel", "x", 372, 19, 0, 0, 7],
+          ["rod", "steel", "y", 372, 19, 0, 0, 7],
+          ["row", "x", 2, 375.0, ["rod", "steel", "x", 52, 33]],
+          ["row", "y", 2, 380.0, ["rod", "steel", "y", 44, 31, 0, 0.0, 1]]
+        ]
+      },
+      {
+        "id": "tire_gauge",
+        "grams": 141,
+        "actions": ["press"],
+        "parts": [
+          ["rod", "iron", "z", 24, 62],
+          ["rod", "white", "z", 3, 53, 0, 0, 24],
+          ["box", "red", 3, 23, 2, 0, 9, 27],
+          ["rod", "brass", "y", 98, 13, 0, -75, 5],
+          ["rod", "steel", "y", 26, 22, 0, -131, 2]
+        ]
+      },
+      {
+        "id": "ignition_coil",
+        "grams": 263,
+        "actions": ["insert"],
+        "parts": [
+          ["rod", "rubber", "z", 114, 27],
+          ["rod", "iron", "z", 28, 44, 0, 0, 114],
+          ["box", "iron", 57, 52, 46, 0, 0, 142],
+          ["box", "blue", 36, 34, 27, 0, -38, 151],
+          ["row", "x", 3, 8.0, ["box", "brass", 3, 18, 5, 0.0, -63, 162]]
+        ]
+      },
+      {
+        "id": "starter_battery",
+        "grams": 13800,
+        "actions": ["lift", "connect"],
+        "parts": [
+          ["box", "iron", 240, 174, 173],
+          ["box", "blue", 245, 176, 28, 0, 0, 173],
+          ["row", "x", 2, 186.0, ["rod", "steel", "z", 24, 21, 0.0, -58, 201]],
+          ["box", "red", 38, 39, 8, 93, -58, 201],
+          ["row", "x", 2, 156.0, ["box", "iron", 13, 24, 57, 0.0, 0, 201]],
+          ["box", "rubber", 169, 25, 19, 0, 0, 258]
+        ]
+      },
+      {
+        "id": "car_key",
+        "grams": 44,
+        "actions": ["insert", "turn"],
+        "parts": [
+          ["box", "iron", 37, 62, 18, 0, -21],
+          ["box", "steel", 12, 54, 5, 0, 31, 7],
+          ["row", "y", 4, 9.0, ["box", "steel", 6, 5, 5, 8, 37.0, 7]],
+          ["row", "y", 2, 18.0, ["box", "rubber", 23, 14, 3, 0, -20.0, 18]],
+          ["row", "x", 2, 24.0, ["box", "steel", 4, 23, 5, 0.0, -60, 6]],
+          ["row", "y", 2, 19.0, ["box", "steel", 20, 4, 5, 0, -60.0, 6]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "studio",
+    "family": "optics",
+    "models": [
+      {
+        "id": "binoculars",
+        "grams": 614,
+        "actions": ["grip", "align"],
+        "parts": [
+          ["row", "x", 2, 67.0, ["rod", "iron", "y", 127, 57]],
+          ["row", "x", 2, 67.0, ["rod", "glass", "y", 6, 49, 0.0, 65, 4]],
+          ["row", "x", 2, 67.0, ["rod", "rubber", "y", 32, 36, 0.0, -74, 11]],
+          ["box", "steel", 89, 48, 14, 0, 0, 21],
+          ["rod", "iron", "y", 41, 27, 0, -35, 14]
+        ]
+      },
+      {
+        "id": "spotting_scope",
+        "grams": 812,
+        "actions": ["align"],
+        "parts": [
+          ["rod", "green", "y", 234, 59, 0, 0, 19],
+          ["rod", "iron", "y", 52, 72, 0, 111, 12],
+          ["rod", "glass", "y", 7, 65, 0, 138, 15],
+          ["rod", "rubber", "y", 68, 38, 0, -143, 29],
+          ["box", "steel", 54, 61, 26]
+        ]
+      },
+      {
+        "id": "flash_unit",
+        "grams": 358,
+        "actions": ["mount"],
+        "parts": [
+          ["box", "iron", 43, 34, 11],
+          ["box", "iron", 68, 55, 141, 0, 0, 11],
+          ["box", "iron", 82, 82, 62, 0, -9, 152],
+          ["box", "white", 72, 7, 47, 0, -52, 160],
+          ["row", "z", 6, 7.0, ["box", "linen", 70, 3, 3, 0, -57, 182.0]],
+          ["box", "glass", 41, 6, 28, 0, 27, 78]
+        ]
+      },
+      {
+        "id": "camera_cage",
+        "grams": 313,
+        "actions": ["mount", "grasp"],
+        "parts": [
+          ["row", "x", 2, 152.0, ["box", "iron", 13, 119, 19]],
+          ["row", "y", 2, 106.0, ["box", "iron", 139, 13, 19]],
+          ["row", "x", 2, 151.0, ["box", "iron", 14, 52, 109, 0.0, 0, 19]],
+          ["box", "iron", 165, 52, 14, 0, 0, 128],
+          ["row", "x", 5, 27.0, ["rod", "steel", "z", 4, 12, 0.0, 0, 142]],
+          ["row", "x", 2, 99.0, ["box", "iron", 14, 29, 36, 0.0, 0, 142]],
+          ["box", "leather", 129, 31, 24, 0, 0, 178]
+        ]
+      },
+      {
+        "id": "light_meter",
+        "grams": 123,
+        "actions": ["align"],
+        "parts": [
+          ["box", "iron", 64, 123, 29],
+          ["box", "glass", 48, 42, 6, 0, -26, 29],
+          ["rod", "steel", "z", 9, 48, 0, 31, 29],
+          ["rod", "white", "z", 18, 36, 0, 31, 38],
+          ["row", "x", 3, 17.0, ["rod", "blue", "z", 5, 11, 0.0, -55, 29]]
+        ]
+      },
+      {
+        "id": "film_cartridge",
+        "grams": 32,
+        "actions": ["insert"],
+        "parts": [
+          ["rod", "iron", "z", 49, 26],
+          ["row", "z", 2, 45, ["rod", "steel", "z", 4, 29, 0, 0, 22.5]],
+          ["rod", "iron", "z", 8, 11, 0, 0, 49],
+          ["box", "yellow", 15, 5, 45, 14, 0, 2]
+        ]
+      },
+      {
+        "id": "tripod_plate",
+        "grams": 97,
+        "actions": ["mount", "slide"],
+        "parts": [
+          ["box", "iron", 82, 53, 9],
+          ["box", "steel", 71, 42, 9, 0, 0, 9],
+          ["row", "x", 2, 43.0, ["box", "rubber", 25, 34, 4, 0.0, 0, 18]],
+          ["rod", "steel", "z", 11, 7, 0, 0, 18]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "studio",
+    "family": "audio",
+    "models": [
+      {
+        "id": "vocal_microphone",
+        "grams": 297,
+        "actions": ["grip"],
+        "parts": [
+          ["rod", "iron", "y", 149, 26, 0, -32, 13],
+          ["rod", "steel", "y", 17, 34, 0, 42, 9],
+          ["rod", "iron", "y", 47, 51, 0, 73, 1],
+          ["rod", "steel", "y", 5, 53, 0, 74],
+          ["box", "rubber", 13, 31, 4, 0, 1, 37]
+        ]
+      },
+      {
+        "id": "studio_monitor",
+        "grams": 4900,
+        "actions": ["support"],
+        "parts": [
+          ["box", "wood", 221, 243, 338],
+          ["box", "iron", 216, 12, 331, 0, -126, 3],
+          ["rod", "rubber", "y", 15, 169, 0, -138, 29],
+          ["rod", "iron", "y", 12, 125, 0, -149, 51],
+          ["rod", "steel", "y", 13, 42, 0, -161, 92],
+          ["rod", "iron", "y", 13, 79, 0, -137, 217],
+          ["rod", "brass", "y", 9, 39, 0, -146, 237]
+        ]
+      },
+      {
+        "id": "mixing_console",
+        "grams": 1420,
+        "actions": ["press", "slide"],
+        "parts": [
+          ["box", "iron", 311, 247, 42],
+          ["row", "x", 7, 39.0, ["box", "steel", 6, 101, 3, 0.0, -49, 42]],
+          ["row", "x", 7, 39.0, ["box", "white", 24, 18, 13, 0.0, -57, 45]],
+          ["row", "x", 7, 39.0, ["rod", "blue", "z", 19, 24, 0.0, 31, 42]],
+          ["row", "x", 7, 39.0, ["rod", "rubber", "z", 19, 24, 0.0, 67, 42]],
+          ["row", "x", 7, 39.0, ["box", "red", 19, 15, 7, 0.0, 101, 42]]
+        ]
+      },
+      {
+        "id": "cassette_tape",
+        "grams": 59,
+        "actions": ["insert"],
+        "parts": [
+          ["box", "iron", 101, 64, 12],
+          ["box", "glass", 69, 22, 2, 0, 4, 12],
+          ["row", "x", 2, 42.0, ["rod", "white", "z", 4, 18, 0.0, 4, 12]],
+          ["row", "x", 2, 42.0, ["rod", "iron", "z", 2, 8, 0.0, 4, 16]],
+          ["box", "linen", 81, 11, 1, 0, -18, 12]
+        ]
+      },
+      {
+        "id": "headphones",
+        "grams": 317,
+        "actions": ["hang", "grip"],
+        "parts": [
+          ["box", "leather", 163, 38, 19, 0, 83],
+          ["row", "x", 2, 146.0, ["box", "steel", 15, 131, 14, 0.0, 7, 3]],
+          ["row", "x", 2, 139.0, ["rod", "iron", "x", 29, 81, 0.0, -71]],
+          ["row", "x", 2, 98.0, ["rod", "leather", "x", 22, 79, 0.0, -71, 1]]
+        ]
+      },
+      {
+        "id": "audio_jack",
+        "grams": 32,
+        "actions": ["insert"],
+        "parts": [
+          ["rod", "rubber", "y", 41, 13, 0, -13],
+          ["rod", "brass", "y", 32, 6, 0, 22, 3.5],
+          ["row", "y", 2, 9.0, ["rod", "iron", "y", 2, 7, 0, 27.0, 3]],
+          ["rod", "iron", "y", 17, 8, 0, -39, 2.5]
+        ]
+      },
+      {
+        "id": "drum_pedal_beater",
+        "grams": 87,
+        "actions": ["strike"],
+        "parts": [
+          ["rod", "steel", "y", 167, 7, 0, -31, 16],
+          ["rod", "iron", "x", 32, 19, 0, 51, 10],
+          ["rod", "linen", "x", 36, 39, 0, 64]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "gym",
+    "family": "equipment",
+    "models": [
+      {
+        "id": "dumbbell",
+        "grams": 4500,
+        "actions": ["lift"],
+        "parts": [
+          ["rod", "steel", "x", 276, 29, 0, 0, 49],
+          ["row", "x", 2, 189.0, ["rod", "iron", "x", 54, 127]],
+          ["row", "x", 2, 251.0, ["rod", "steel", "x", 18, 55, 0.0, 0, 36]]
+        ]
+      },
+      {
+        "id": "kettlebell",
+        "grams": 8000,
+        "actions": ["lift", "carry"],
+        "parts": [
+          ["rod", "iron", "z", 148, 175],
+          ["row", "x", 2, 141.0, ["rod", "iron", "z", 97, 35, 0.0, 0, 137]],
+          ["rod", "iron", "x", 176, 35, 0, 0, 219],
+          ["rod", "yellow", "y", 9, 65, 0, -85, 43]
+        ]
+      },
+      {
+        "id": "push_up_bar",
+        "grams": 714,
+        "actions": ["support", "grip"],
+        "parts": [
+          ["row", "x", 2, 171.0, ["rod", "rubber", "y", 161, 28]],
+          ["row", "x", 2, 171.0, ["rod", "steel", "z", 97, 27, 0.0, 0, 14]],
+          ["rod", "steel", "x", 197, 26, 0, 0, 97],
+          ["rod", "rubber", "x", 152, 37, 0, 0, 91]
+        ]
+      },
+      {
+        "id": "foam_roller",
+        "grams": 531,
+        "actions": ["push"],
+        "parts": [
+          ["rod", "blue", "x", 344, 141, 0, 0, 3],
+          ["row", "x", 13, 26.0, ["rod", "teal", "x", 12, 147]]
+        ]
+      },
+      {
+        "id": "ab_wheel",
+        "grams": 590,
+        "actions": ["push"],
+        "parts": [
+          ["rod", "steel", "x", 285, 25, 0, 0, 75],
+          ["rod", "rubber", "x", 67, 176],
+          ["row", "x", 2, 74.0, ["rod", "orange", "x", 11, 135, 0.0, 0, 20]],
+          ["row", "x", 2, 191.0, ["rod", "rubber", "x", 107, 37, 0.0, 0, 69]]
+        ]
+      },
+      {
+        "id": "yoga_block",
+        "grams": 251,
+        "actions": ["support"],
+        "parts": [
+          ["box", "purple", 229, 153, 95],
+          ["row", "z", 2, 72.0, ["box", "mint", 231, 155, 6, 0, 0, 45.0]]
+        ]
+      },
+      {
+        "id": "balance_board",
+        "grams": 1491,
+        "actions": ["tilt"],
+        "parts": [
+          ["box", "wood", 453, 271, 29, 0, 0, 92],
+          ["rod", "wood", "y", 236, 109],
+          ["row", "x", 2, 285.0, ["box", "rubber", 114, 225, 7, 0.0, 0, 121]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "playroom",
+    "family": "table_games",
+    "models": [
+      {
+        "id": "chess_rook",
+        "grams": 52,
+        "actions": ["stack"],
+        "parts": [
+          ["rod", "iron", "z", 9, 42],
+          ["rod", "iron", "z", 11, 34, 0, 0, 9],
+          ["rod", "iron", "z", 31, 26, 0, 0, 20],
+          ["rod", "iron", "z", 11, 38, 0, 0, 51],
+          ["row", "y", 2, 20.0, ["box", "iron", 8, 8, 9, -10.0, 0.0, 62]],
+          ["row", "y", 2, 20.0, ["box", "iron", 8, 8, 9, 10.0, 0.0, 62]]
+        ]
+      },
+      {
+        "id": "chess_king",
+        "grams": 83,
+        "actions": ["stack"],
+        "parts": [
+          ["rod", "wood", "z", 13, 49],
+          ["rod", "wood", "z", 21, 38, 0, 0, 13],
+          ["rod", "wood", "z", 39, 27, 0, 0, 34],
+          ["rod", "wood", "z", 13, 41, 0, 0, 73],
+          ["box", "brass", 7, 7, 28, 0, 0, 86],
+          ["box", "brass", 24, 7, 7, 0, 0, 99]
+        ]
+      },
+      {
+        "id": "domino_tile",
+        "grams": 19,
+        "actions": ["stack", "align"],
+        "parts": [
+          ["box", "white", 26, 51, 8],
+          ["box", "iron", 25, 2, 1, 0, 0, 8],
+          ["row", "x", 2, 13.0, ["rod", "iron", "z", 1, 4, 0.0, 13, 8]],
+          ["rod", "iron", "z", 1, 4, 0, -13, 8]
+        ]
+      },
+      {
+        "id": "air_hockey_striker",
+        "grams": 178,
+        "actions": ["push"],
+        "parts": [
+          ["rod", "red", "z", 17, 94],
+          ["rod", "red", "z", 46, 33, 0, 0, 17],
+          ["rod", "rubber", "z", 11, 44, 0, 0, 63]
+        ]
+      },
+      {
+        "id": "table_tennis_paddle",
+        "grams": 172,
+        "actions": ["strike"],
+        "parts": [
+          ["rod", "wood", "z", 9, 151, 0, 42, 3],
+          ["rod", "red", "z", 3, 151, 0, 42, 12],
+          ["rod", "iron", "z", 3, 151, 0, 42],
+          ["box", "wood", 31, 114, 18, 0, -78]
+        ]
+      },
+      {
+        "id": "dice_cup",
+        "grams": 201,
+        "actions": ["cover", "shake"],
+        "parts": [
+          ["row", "x", 2, 73.0, ["box", "leather", 6, 79, 103]],
+          ["row", "y", 2, 73.0, ["box", "leather", 67, 6, 103]],
+          ["box", "wood", 79, 79, 9],
+          ["row", "x", 2, 74.0, ["box", "brass", 7, 81, 5, 0.0, 0, 93]],
+          ["row", "y", 2, 74.0, ["box", "brass", 67, 7, 5, 0, 0.0, 93]]
+        ]
+      },
+      {
+        "id": "cribbage_board",
+        "grams": 302,
+        "actions": ["align"],
+        "parts": [
+          ["box", "wood", 306, 91, 21],
+          ["row", "x", 14, 18.0, ["rod", "iron", "z", 2, 7, 0.0, 21, 21]],
+          ["row", "x", 14, 18.0, ["rod", "iron", "z", 2, 7, 0.0, -21, 21]],
+          ["box", "brass", 273, 3, 2, 0, 0, 21]
+        ]
+      }
+    ]
+  }
+]

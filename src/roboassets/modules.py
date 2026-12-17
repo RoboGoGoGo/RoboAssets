@@ -1,118 +1,14 @@
 """Freestanding supports and single-joint assemblies in configurable widths."""
 
-from dataclasses import dataclass
-
-from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RED, STEEL, TEAL
-from .model import Asset, Finish, Joint, Part
-from .presets import BLUE, GOLD, LEAF, MINT, PLUM
-
-
-@dataclass(frozen=True)
-class Module:
-    family: str
-    motion: str
-    size: tuple
-    finish: Finish
-    count: int
+from .finishes import BRASS, INK, IVORY, OAK, STEEL
+from .model import Asset, Joint, Part
+from .series import MODULES
+from .series import Module as Module
 
 
-MODULES: dict[str, Module] = {}
-
-
-def _line(family, motion, widths, *rows):
-    for product, d, h, finish, count in rows:
-        for w in widths:
-            name = f"{product}_{w}mm"
-            if name in MODULES:
-                raise ValueError(f"Duplicate module ID: {name}")
-            MODULES[name] = Module(family, motion, (w, d, h), finish, count)
-
-
-# Depth and height in mm. The last value is a count of structural details.
-_line(
-    "pedestals",
-    "fixed",
-    (300, 360, 420, 480, 540),
-    ("gallery_plinth", 390, 920, IVORY, 3),
-    ("plant_pedestal", 350, 660, OAK, 2),
-    ("speaker_stand", 320, 720, INK, 4),
-    ("sample_plinth", 410, 510, TEAL, 1),
-    ("display_pier", 460, 1080, BLUE, 5),
-)
-_line(
-    "platforms",
-    "fixed",
-    (480, 640, 800, 960, 1120),
-    ("inspection_platform", 470, 146, STEEL, 3),
-    ("scale_base", 520, 91, INK, 2),
-    ("loading_platform", 670, 183, CITRUS, 4),
-    ("staging_deck", 560, 224, OAK, 3),
-    ("display_riser", 384, 128, IVORY, 2),
-)
-_line(
-    "benches",
-    "fixed",
-    (740, 920, 1100, 1280, 1460),
-    ("entry_bench", 380, 441, OAK, 1),
-    ("changing_bench", 430, 475, BLUE, 2),
-    ("piano_bench", 344, 503, INK, 1),
-    ("hall_bench", 403, 460, TEAL, 2),
-    ("window_bench", 530, 425, PLUM, 1),
-)
-_line(
-    "tiered_stands",
-    "fixed",
-    (450, 570, 690, 810, 930),
-    ("counter_stand", 380, 282, OAK, 2),
-    ("sample_stand", 346, 419, STEEL, 3),
-    ("product_stand", 475, 608, TEAL, 4),
-    ("pastry_stand", 401, 348, IVORY, 3),
-    ("market_stand", 565, 822, LEAF, 5),
-)
-_line(
-    "sliding_panels",
-    "articulated",
-    (540, 660, 780, 900, 1020),
-    ("media_console", 382, 475, INK, 1),
-    ("display_console", 338, 643, IVORY, 2),
-    ("shoe_console", 402, 699, TEAL, 3),
-    ("record_console", 440, 793, OAK, 1),
-    ("parts_console", 352, 556, BLUE, 3),
-)
-_line(
-    "lift_lids",
-    "articulated",
-    (330, 420, 510, 600, 690),
-    ("toy_chest", 342, 296, RED, 1),
-    ("tool_chest", 296, 245, TEAL, 2),
-    ("blanket_box", 449, 427, OAK, 3),
-    ("linen_chest", 415, 386, MINT, 2),
-    ("equipment_trunk", 376, 322, INK, 4),
-)
-_line(
-    "press_buttons",
-    "articulated",
-    (55, 70, 85, 100, 115),
-    ("start_button", 58, 77, LEAF, 1),
-    ("stop_button", 65, 82, RED, 2),
-    ("call_button", 52, 68, BLUE, 3),
-    ("reset_button", 74, 91, GOLD, 4),
-    ("confirm_button", 60, 87, TEAL, 2),
-)
-_line(
-    "pull_trays",
-    "articulated",
-    (360, 440, 520, 600, 680),
-    ("keyboard_slide", 280, 118, INK, 1),
-    ("parts_slide", 372, 176, BLUE, 3),
-    ("printer_slide", 418, 162, IVORY, 2),
-    ("sample_slide", 349, 142, TEAL, 4),
-    ("pantry_slide", 461, 226, OAK, 3),
-)
-
-
-def build_module(name):
-    spec = MODULES[name]
+def build_module(name, *, spec=None):
+    if spec is None:
+        spec = MODULES[name]
     w, d, h = (mm / 1000 for mm in spec.size)
     color, n = spec.finish, spec.count
     parts = []

@@ -1,0 +1,824 @@
+[
+  {
+    "environment": "assembly",
+    "family": "insertion",
+    "models": [
+      {
+        "id": "mortise_block",
+        "socket": ["wood", 67, [0, 0, 28, 28]]
+      },
+      {
+        "id": "punch_die",
+        "socket": ["steel", 35, [0, 0, 18, 18]]
+      },
+      {
+        "id": "tee_socket",
+        "socket": ["blue", 56, [0, 0, 25, 21]]
+      },
+      {
+        "id": "cruciform_die",
+        "socket": ["brass", 40, [0, 0, 53, 19], [0, 0, 19, 53]]
+      },
+      {
+        "id": "offset_socket",
+        "socket": ["green", 51, [0, -5, 37, 20], [10, 10, 16, 19]]
+      },
+      {
+        "id": "fork_receiver",
+        "socket": ["teal", 52, [-21, 0, 16, 19], [21, 0, 16, 19]]
+      },
+      {
+        "id": "bridge_jig",
+        "socket": ["wood", 30, [-35.5, 0, 25, 27], [35.5, 0, 25, 27]]
+      },
+      {
+        "id": "cuvette_stand",
+        "socket": ["white", 25, [-30, -32, 22, 22], [-30, 0, 22, 22], [-30, 32, 22, 22], [0, -32, 22, 22], [0, 0, 22, 22], [0, 32, 22, 22], [30, -32, 22, 22], [30, 0, 22, 22], [30, 32, 22, 22]]
+      }
+    ]
+  },
+  {
+    "environment": "assembly",
+    "family": "workholding",
+    "models": [
+      {
+        "id": "parallel_gripper",
+        "actions": ["grip", "release"],
+        "behavior": "paired",
+        "parts": [
+          ["box", "iron", 163, 66, 32],
+          ["box", "steel", 159, 42, 6, 0, 0, 32]
+        ],
+        "joints": [
+          {"name": "left", "axis": [1, 0, 0], "stroke_mm": 44, "grams": 132, "parts": [["box", "rubber", 6, 39, 47, -48, 0, 62], ["box", "steel", 13, 43, 74, -57.5, 0, 38], ["box", "blue", 30, 49, 21, -60, 0, 38], ["row", "x", 2, 22.0, ["box", "iron", 8, 3, 8, -61.0, -25, 44]]]},
+          {"name": "right", "axis": [-1, 0, 0], "stroke_mm": 44, "grams": 132, "parts": [["box", "rubber", 6, 39, 47, 48, 0, 62], ["box", "steel", 13, 43, 74, 57.5, 0, 38], ["box", "blue", 30, 49, 21, 60, 0, 38], ["row", "x", 2, 22.0, ["box", "iron", 8, 3, 8, 61.0, -25, 44]]]}
+        ]
+      },
+      {
+        "id": "pcb_holder",
+        "actions": ["align", "clamp"],
+        "behavior": "paired",
+        "parts": [
+          ["box", "iron", 232, 147, 12],
+          ["row", "y", 2, 107.0, ["box", "steel", 225, 16, 9, 0, 0.0, 12]]
+        ],
+        "joints": [
+          {"name": "left", "axis": [1, 0, 0], "stroke_mm": 72, "grams": 174, "parts": [["box", "teal", 20, 132, 35, -93, 0, 21], ["box", "iron", 13, 115, 6, -76.5, 0, 39], ["row", "y", 2, 111.0, ["box", "brass", 12, 12, 9, -93, 0.0, 56]]]},
+          {"name": "right", "axis": [-1, 0, 0], "stroke_mm": 72, "grams": 174, "parts": [["box", "teal", 20, 132, 35, 93, 0, 21], ["box", "iron", 13, 115, 6, 76.5, 0, 39], ["row", "y", 2, 111.0, ["box", "brass", 12, 12, 9, 93, 0.0, 56]]]}
+        ]
+      },
+      {
+        "id": "centering_jig",
+        "actions": ["center", "clamp"],
+        "behavior": "paired",
+        "parts": [
+          ["box", "blue", 184, 232, 13],
+          ["box", "steel", 128, 227, 7, 0, 0, 13]
+        ],
+        "joints": [
+          {"name": "front", "axis": [0, 1, 0], "stroke_mm": 62, "grams": 213, "parts": [["box", "orange", 138, 22, 32, 0, -91, 20], ["row", "x", 2, 98.0, ["box", "rubber", 17, 16, 32, 0.0, -72, 20]], ["box", "iron", 51, 12, 21, 0, -108, 20]]},
+          {"name": "back", "axis": [0, -1, 0], "stroke_mm": 62, "grams": 213, "parts": [["box", "orange", 138, 22, 32, 0, 91, 20], ["row", "x", 2, 98.0, ["box", "rubber", 17, 16, 32, 0.0, 72, 20]], ["box", "iron", 51, 12, 21, 0, 108, 20]]}
+        ]
+      },
+      {
+        "id": "expanding_mandrel",
+        "actions": ["expand", "grip"],
+        "behavior": "paired",
+        "parts": [
+          ["box", "steel", 118, 111, 24],
+          ["box", "iron", 102, 65, 12, 0, 0, 24]
+        ],
+        "joints": [
+          {"name": "left", "axis": [-1, 0, 0], "stroke_mm": 26, "grams": 86, "parts": [["box", "brass", 11, 20, 58, -6, 0, 36], ["box", "rubber", 3, 20, 47, -13, 0, 42], ["box", "steel", 21, 37, 11, -11, 0, 36]]},
+          {"name": "right", "axis": [1, 0, 0], "stroke_mm": 26, "grams": 86, "parts": [["box", "brass", 11, 20, 58, 6, 0, 36], ["box", "rubber", 3, 20, 47, 13, 0, 42], ["box", "steel", 21, 37, 11, 11, 0, 36]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "workshop",
+    "family": "presses",
+    "models": [
+      {
+        "id": "bench_vise",
+        "actions": ["clamp", "release"],
+        "parts": [
+          ["box", "iron", 254, 153, 29],
+          ["box", "blue", 217, 78, 48, 0, 0, 29],
+          ["box", "blue", 45, 116, 77, -86, 0, 77],
+          ["box", "steel", 9, 128, 37, -59, 0, 117]
+        ],
+        "joints": [
+          {"name": "jaw", "axis": [-1, 0, 0], "stroke_mm": 114, "grams": 1270, "parts": [["box", "blue", 45, 116, 77, 91, 0, 77], ["box", "steel", 9, 128, 37, 64, 0, 117], ["rod", "steel", "x", 48, 22, 137.5, 0, 93], ["rod", "iron", "y", 143, 12, 155, 0, 98], ["row", "y", 2, 141.0, ["box", "rubber", 20, 19, 21, 155, 0.0, 94]]]}
+        ]
+      },
+      {
+        "id": "arbor_press",
+        "actions": ["press", "release"],
+        "parts": [
+          ["box", "iron", 167, 243, 32],
+          ["box", "steel", 137, 134, 13, 0, -41, 32],
+          ["box", "green", 81, 61, 329, 0, 83, 32],
+          ["box", "green", 84, 101, 63, 0, 48.5, 298],
+          ["row", "x", 2, 63.0, ["box", "green", 21, 84, 63, 0.0, -44, 298]],
+          ["row", "y", 2, 63.0, ["box", "green", 42, 21, 63, 0, -44.0, 298]]
+        ],
+        "joints": [
+          {"name": "ram", "axis": [0, 0, -1], "stroke_mm": 127, "grams": 990, "resistance": 10.5, "parts": [["box", "orange", 108, 77, 27, 0, -44, 173], ["rod", "steel", "z", 251, 37, 0, -44, 200], ["rod", "iron", "z", 12, 39, 0, -44, 451]]}
+        ]
+      },
+      {
+        "id": "book_press",
+        "actions": ["press", "flatten"],
+        "parts": [
+          ["box", "wood", 457, 352, 62],
+          ["row", "x", 2, 409.0, ["box", "iron", 26, 303, 276, 0.0, 0, 62]],
+          ["row", "x", 2, 261.0, ["box", "iron", 201, 86, 43, 0.0, 0, 338]],
+          ["row", "y", 2, 73.0, ["box", "iron", 60, 13, 43, 0, 0.0, 338]]
+        ],
+        "joints": [
+          {"name": "platen", "axis": [0, 0, -1], "stroke_mm": 161, "grams": 1750, "resistance": 18.5, "parts": [["box", "wood", 373, 320, 47, 0, 0, 224], ["rod", "steel", "z", 285, 53, 0, 0, 271], ["rod", "wood", "x", 341, 31, 0, 0, 553]]}
+        ]
+      },
+      {
+        "id": "edge_clamp",
+        "actions": ["clamp", "release"],
+        "parts": [
+          ["box", "steel", 234, 162, 24],
+          ["box", "iron", 32, 151, 84, -101, 0, 24],
+          ["box", "iron", 39, 151, 84, 97, 0, 24],
+          ["box", "rubber", 9, 140, 46, -80.5, 0, 62]
+        ],
+        "joints": [
+          {"name": "shoe", "axis": [-1, 0, 0], "stroke_mm": 125, "grams": 281, "parts": [["box", "orange", 19, 87, 78, 65, 0, 24], ["box", "rubber", 6, 87, 53, 52.5, 0, 48]]}
+        ]
+      },
+      {
+        "id": "corner_clamp",
+        "actions": ["align", "clamp"],
+        "parts": [
+          ["box", "iron", 185, 182, 19],
+          ["box", "blue", 17, 182, 44, -84, 0, 19],
+          ["box", "blue", 168, 17, 44, 8.5, 82.5, 19]
+        ],
+        "joints": [
+          {"name": "shoe", "axis": [-1, 1, 0], "stroke_mm": 149, "grams": 324, "parts": [["box", "orange", 44, 44, 46, 60, -60, 19], ["box", "rubber", 5, 44, 34, 35.5, -60, 25], ["box", "rubber", 44, 5, 34, 60, -35.5, 25]]}
+        ]
+      },
+      {
+        "id": "hold_down",
+        "actions": ["clamp", "release"],
+        "parts": [
+          ["box", "iron", 155, 221, 18],
+          ["box", "steel", 49, 41, 165, 0, 82, 18]
+        ],
+        "joints": [
+          {"name": "arm", "axis": [0, 0, -1], "stroke_mm": 84, "grams": 370, "resistance": 4, "parts": [["box", "red", 54, 169, 32, 0, -23, 123], ["box", "steel", 29, 29, 13, 0, -76, 110], ["box", "rubber", 42, 42, 8, 0, -76, 102]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "electronics",
+    "family": "switches",
+    "models": [
+      {
+        "id": "doorbell_button",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "white", 82, 36, 125],
+          ["box", "iron", 59, 4, 68, 0, -20, 24],
+          ["box", "glass", 38, 4, 9, 0, -20, 103]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 1, 0], "stroke_mm": 7, "grams": 32, "parts": [["box", "teal", 39, 11, 42, 0, -34.5, 37]]}
+        ]
+      },
+      {
+        "id": "emergency_stop",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "iron", 131, 124, 61],
+          ["box", "yellow", 107, 103, 13, 0, 0, 61]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 0, -1], "stroke_mm": 13, "grams": 99, "parts": [["rod", "red", "z", 26, 73, 0, 0, 91], ["rod", "iron", "z", 4, 44, 0, 0, 87]]}
+        ]
+      },
+      {
+        "id": "footswitch",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "rubber", 123, 219, 14],
+          ["box", "steel", 118, 204, 12, 0, 0, 14],
+          ["row", "x", 2, 108.0, ["box", "iron", 10, 58, 58, 0.0, 71, 26]]
+        ],
+        "joints": [
+          {"name": "control", "axis": [1, 0, 0], "pivot": [0, 78, 67], "radians": 0.18, "grams": 224, "parts": [["box", "blue", 95, 195, 14, 0, -6, 60], ["row", "y", 7, 17.0, ["box", "rubber", 87, 8, 5, 0, -30.0, 74]]]}
+        ]
+      },
+      {
+        "id": "limit_switch",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "orange", 54, 79, 36],
+          ["row", "x", 2, 36.0, ["box", "steel", 8, 8, 4, 0.0, -29, 36]],
+          ["box", "steel", 37, 14, 14, 0, 29, 36]
+        ],
+        "joints": [
+          {"name": "control", "axis": [1, 0, 0], "pivot": [0, 29, 54], "radians": 0.14, "grams": 13, "parts": [["box", "iron", 26, 13, 12, 0, -48, 51], ["box", "steel", 17, 85, 4, 0, -10, 52]]}
+        ]
+      },
+      {
+        "id": "paddle_switch",
+        "actions": ["tilt", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "white", 88, 25, 133],
+          ["box", "iron", 62, 8, 94, 0, -16, 21]
+        ],
+        "joints": [
+          {"name": "control", "axis": [-1, 0, 0], "pivot": [0, -32, 67], "radians": 0.14, "grams": 45, "parts": [["box", "green", 27, 2, 6, 0, -38, 90], ["box", "white", 54, 10, 84, 0, -32, 25]]}
+        ]
+      },
+      {
+        "id": "toggle_lever",
+        "actions": ["tilt", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "iron", 82, 73, 39],
+          ["box", "steel", 51, 42, 9, 0, 0, 39],
+          ["row", "x", 2, 29.0, ["box", "iron", 7, 23, 22, 0.0, 0, 48]]
+        ],
+        "joints": [
+          {"name": "control", "axis": [1, 0, 0], "pivot": [0, 0, 62], "radians": 0.79, "grams": 37, "parts": [["box", "red", 19, 19, 32, 0, 0, 97], ["box", "steel", 11, 11, 40, 0, 0, 57]]}
+        ]
+      },
+      {
+        "id": "pressure_mat",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "rubber", 411, 318, 12],
+          ["row", "x", 2, 402.0, ["box", "yellow", 9, 318, 10, 0.0, 0, 12]],
+          ["row", "y", 2, 309.0, ["box", "yellow", 393, 9, 10, 0, 0.0, 12]]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 0, -1], "stroke_mm": 6, "grams": 460, "parts": [["box", "iron", 386, 294, 12, 0, 0, 18], ["row", "y", 12, 23.0, ["box", "rubber", 361, 9, 3, 0, 0.0, 30]]]}
+        ]
+      },
+      {
+        "id": "pull_station",
+        "actions": ["pull", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "red", 134, 53, 166],
+          ["box", "iron", 115, 8, 92, 0, -30, 34],
+          ["box", "white", 95, 5, 18, 0, -29, 139]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 0, -1], "stroke_mm": 44, "grams": 101, "parts": [["box", "white", 91, 19, 22, 0, -66.5, 92], ["row", "x", 2, 71.0, ["box", "white", 18, 23, 22, 0.0, -45.5, 92]]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "healthcare",
+    "family": "accessibility",
+    "models": [
+      {
+        "id": "nurse_call",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "white", 131, 175, 32],
+          ["box", "blue", 111, 65, 8, 0, 40, 32],
+          ["row", "x", 5, 16.0, ["box", "iron", 8, 43, 3, 0.0, 41, 40]]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 0, -1], "stroke_mm": 6, "grams": 47, "parts": [["box", "red", 65, 65, 11, 0, -36, 38], ["box", "white", 41, 12, 3, 0, -36, 49], ["box", "white", 12, 41, 3, 0, -36, 49]]}
+        ]
+      },
+      {
+        "id": "elbow_pad",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "steel", 122, 26, 261],
+          ["box", "blue", 115, 9, 241, 0, -17, 10]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 1, 0], "stroke_mm": 9, "grams": 150, "parts": [["box", "white", 92, 19, 210, 0, -40, 25], ["row", "z", 3, 21.0, ["box", "teal", 65, 4, 8, 0, -51, 130.0]]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "plumbing",
+    "family": "flow_controls",
+    "models": [
+      {
+        "id": "lever_faucet",
+        "actions": ["turn", "meter"],
+        "behavior": "water",
+        "parts": [
+          ["box", "steel", 94, 93, 16],
+          ["rod", "steel", "z", 253, 52, 0, 0, 16],
+          ["rod", "steel", "y", 181, 42, 0, -104, 202],
+          ["box", "iron", 36, 36, 17, 0, -176, 185]
+        ],
+        "joints": [
+          {"name": "valve", "axis": [0, 0, 1], "pivot": [0, 0, 269], "radians": 1.57, "grams": 141, "parts": [["box", "steel", 29, 128, 14, 0, -40, 284], ["box", "steel", 52, 53, 15, 0, 0, 269], ["box", "blue", 18, 9, 3, 0, -93, 298]]}
+        ]
+      },
+      {
+        "id": "garden_spigot",
+        "actions": ["turn", "meter"],
+        "behavior": "water",
+        "parts": [
+          ["box", "brass", 125, 42, 197],
+          ["box", "brass", 46, 116, 45, 0, -64, 133],
+          ["box", "brass", 45, 44, 61, 0, -102, 72],
+          ["row", "z", 3, 11.0, ["box", "steel", 50, 50, 6, 0, -102, 89.0]],
+          ["box", "brass", 23, 23, 31, 0, -71, 178]
+        ],
+        "joints": [
+          {"name": "valve", "axis": [0, 0, 1], "pivot": [0, -71, 209], "radians": 3.14, "grams": 110, "parts": [["box", "red", 17, 21, 16, 50, -71, 209], ["box", "red", 117, 19, 14, 0, -71, 209], ["box", "red", 19, 88, 14, 0, -71, 209], ["box", "steel", 22, 22, 9, 0, -71, 223]]}
+        ]
+      },
+      {
+        "id": "ball_valve",
+        "actions": ["turn", "meter"],
+        "behavior": "water",
+        "parts": [
+          ["row", "x", 2, 157.0, ["box", "iron", 37, 89, 73]],
+          ["rod", "brass", "x", 274, 48, 0, 0, 55],
+          ["row", "x", 2, 222.0, ["rod", "steel", "x", 15, 66, 0.0, 0, 46]],
+          ["rod", "brass", "z", 76, 81, 0, 0, 44],
+          ["rod", "steel", "z", 31, 24, 0, 0, 120]
+        ],
+        "joints": [
+          {"name": "valve", "axis": [0, 0, 1], "pivot": [0, 0, 151], "radians": 1.571, "grams": 157, "parts": [["box", "blue", 102, 31, 19, 94, 0, 151], ["box", "steel", 65, 21, 13, 12, 0, 154], ["box", "brass", 23, 23, 9, 0, 0, 167]]}
+        ]
+      },
+      {
+        "id": "gate_valve",
+        "actions": ["lift", "meter"],
+        "behavior": "water",
+        "parts": [
+          ["box", "iron", 258, 114, 22],
+          ["row", "x", 2, 167.0, ["box", "steel", 31, 74, 39, 0.0, 0, 22]],
+          ["rod", "steel", "x", 247, 67, 0, 0, 61],
+          ["box", "green", 103, 98, 118, 0, 0, 38]
+        ],
+        "joints": [
+          {"name": "valve", "axis": [0, 0, 1], "stroke_mm": 58, "grams": 394, "parts": [["box", "red", 153, 32, 23, 0, 0, 224], ["box", "steel", 28, 28, 68, 0, 0, 156]]}
+        ]
+      },
+      {
+        "id": "drinking_fountain",
+        "actions": ["press", "meter"],
+        "behavior": "spring_water",
+        "parts": [
+          ["box", "steel", 431, 394, 738],
+          ["box", "steel", 512, 463, 46, 0, 0, 738],
+          ["row", "x", 2, 483.0, ["box", "steel", 29, 463, 52, 0.0, 0, 784]],
+          ["row", "y", 2, 434.0, ["box", "steel", 454, 29, 52, 0, 0.0, 784]],
+          ["box", "steel", 47, 68, 117, 163, 59, 784],
+          ["box", "steel", 95, 53, 38, 126, 54, 880]
+        ],
+        "joints": [
+          {"name": "valve", "axis": [0, 1, 0], "stroke_mm": 14, "grams": 188, "parts": [["box", "iron", 297, 35, 46, 0, -229, 608]]}
+        ]
+      },
+      {
+        "id": "soap_pump",
+        "actions": ["press", "meter"],
+        "behavior": "spring_water",
+        "parts": [
+          ["box", "teal", 111, 96, 153],
+          ["box", "steel", 58, 54, 21, 0, 0, 153]
+        ],
+        "joints": [
+          {"name": "valve", "axis": [0, 0, -1], "stroke_mm": 19, "grams": 66, "parts": [["box", "white", 42, 55, 24, 0, 0, 212], ["box", "white", 24, 106, 14, 0, -52, 219], ["rod", "steel", "z", 19, 21, 0, 0, 193]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "entryway",
+    "family": "access",
+    "models": [
+      {
+        "id": "safety_gate",
+        "actions": ["release", "swing"],
+        "behavior": "latched",
+        "parts": [
+          ["row", "x", 2, 836.0, ["box", "iron", 68, 111, 826]],
+          ["box", "iron", 818, 50, 13],
+          ["row", "z", 2, 622.0, ["rod", "steel", "z", 63, 21, -391, 0, 394.0]],
+          ["row", "z", 2, 630.0, ["box", "steel", 22, 73, 51, 391, 0, 399.0]]
+        ],
+        "joints": [
+          {"name": "release", "axis": [0, 0, -1], "stroke_mm": 16, "grams": 85, "parts": [["box", "red", 52, 56, 26, 417, 0, 842]]},
+          {"name": "door", "axis": [0, 0, -1], "pivot": [-382, -17, 0], "radians": 1.46, "grams": 1820, "parts": [["box", "orange", 45, 68, 108, 349, 0, 617], ["row", "z", 2, 672.0, ["box", "white", 755, 34, 54, 0, 0, 409.0]], ["row", "x", 9, 88.0, ["box", "white", 25, 28, 618, 0.0, 0, 127]]]}
+        ]
+      },
+      {
+        "id": "pet_flap",
+        "actions": ["swing"],
+        "parts": [
+          ["row", "x", 2, 320.0, ["box", "white", 44, 81, 427]],
+          ["box", "white", 364, 81, 62, 0, 0, 427],
+          ["box", "white", 364, 81, 33]
+        ],
+        "joints": [
+          {"name": "flap", "axis": [-1, 0, 0], "pivot": [0, 0, 419], "radians": 1.45, "grams": 397, "parts": [["box", "rubber", 272, 28, 27, 0, 0, 41], ["box", "glass", 272, 13, 353, 0, 0, 68]]}
+        ]
+      },
+      {
+        "id": "swing_barrier",
+        "actions": ["lift"],
+        "parts": [
+          ["box", "iron", 329, 354, 894],
+          ["box", "orange", 336, 361, 122, 0, 0, 717],
+          ["box", "steel", 64, 103, 89, 0, -228, 771]
+        ],
+        "joints": [
+          {"name": "boom", "axis": [0, -1, 0], "pivot": [0, -315, 811], "radians": 1.5, "grams": 1040, "parts": [["box", "red", 131, 73, 81, 1161, -315, 771], ["box", "white", 1294, 62, 73, 449, -315, 775], ["row", "x", 4, 231.0, ["box", "red", 92, 64, 75, 541.0, -315, 774]]]}
+        ]
+      },
+      {
+        "id": "pocket_door",
+        "actions": ["slide"],
+        "parts": [
+          ["box", "wood", 1208, 196, 41],
+          ["box", "wood", 586, 151, 1901, 304, 18, 41],
+          ["box", "wood", 1208, 196, 61, 0, 0, 1942]
+        ],
+        "joints": [
+          {"name": "panel", "axis": [1, 0, 0], "stroke_mm": 550, "grams": 2700, "parts": [["box", "brass", 31, 26, 167, -531, -116, 901], ["box", "wood", 579, 37, 1884, -299, -85, 49], ["box", "glass", 421, 7, 1221, -299, -106, 561]]}
+        ]
+      },
+      {
+        "id": "saloon_doors",
+        "actions": ["swing"],
+        "parts": [
+          ["row", "x", 2, 947.0, ["box", "wood", 83, 119, 1476]],
+          ["box", "wood", 924, 99, 15],
+          ["row", "z", 2, 481, ["rod", "brass", "z", 93, 24, -442, 0, 817.5]],
+          ["row", "z", 2, 481, ["rod", "brass", "z", 93, 24, 442, 0, 817.5]]
+        ],
+        "joints": [
+          {"name": "left", "axis": [0, 0, -1], "pivot": [-423, -18, 0], "radians": 1.36, "grams": 1310, "parts": [["box", "brass", 47, 14, 98, -57, -25, 838], ["box", "wood", 412, 35, 732, -217, 0, 501], ["row", "x", 5, 62.0, ["box", "iron", 41, 6, 403, -217.0, -18, 675]]]},
+          {"name": "right", "axis": [0, 0, 1], "pivot": [423, -18, 0], "radians": 1.36, "grams": 1310, "parts": [["box", "brass", 47, 14, 98, 57, -25, 838], ["box", "wood", 412, 35, 732, 217, 0, 501], ["row", "x", 5, 62.0, ["box", "iron", 41, 6, 403, 217.0, -18, 675]]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "building",
+    "family": "windows",
+    "models": [
+      {
+        "id": "sash_window",
+        "actions": ["lift"],
+        "parts": [
+          ["row", "x", 2, 806.0, ["box", "wood", 65, 163, 1287]],
+          ["row", "z", 2, 1242.0, ["box", "wood", 745, 163, 45, 0, 0, 621.0]],
+          ["box", "glass", 744, 37, 613, 0, 32, 629]
+        ],
+        "joints": [
+          {"name": "sash", "axis": [0, 0, 1], "stroke_mm": 461, "grams": 1750, "parts": [["box", "brass", 151, 32, 24, 0, -80, 75], ["box", "white", 738, 45, 54, 0, -42, 45], ["box", "glass", 738, 34, 479, 0, -42, 99], ["box", "white", 738, 45, 54, 0, -42, 578]]}
+        ]
+      },
+      {
+        "id": "awning_window",
+        "actions": ["tilt"],
+        "parts": [
+          ["row", "x", 2, 913.0, ["box", "white", 74, 143, 726]],
+          ["row", "z", 2, 673.0, ["box", "white", 840, 143, 53, 0, 0, 336.5]]
+        ],
+        "joints": [
+          {"name": "sash", "axis": [-1, 0, 0], "pivot": [0, -68, 653], "radians": 0.78, "grams": 2100, "resistance": 0.6, "parts": [["box", "steel", 163, 26, 31, 0, -81, 79], ["box", "white", 825, 49, 51, 0, -44, 65], ["box", "glass", 825, 33, 482, 0, -44, 116], ["box", "white", 825, 49, 51, 0, -44, 598]]}
+        ]
+      },
+      {
+        "id": "casement_window",
+        "actions": ["swing"],
+        "parts": [
+          ["row", "x", 2, 668.0, ["box", "wood", 62, 112, 912]],
+          ["row", "z", 2, 858.0, ["box", "wood", 610, 112, 54, 0, 0, 429.0]]
+        ],
+        "joints": [
+          {"name": "sash", "axis": [0, 0, -1], "pivot": [-292, -46, 0], "radians": 1.32, "grams": 1650, "parts": [["box", "brass", 26, 39, 141, 259, -64, 376], ["row", "x", 2, 529.0, ["box", "wood", 55, 42, 781, 0.0, -25, 64]], ["box", "glass", 474, 19, 781, 0, -25, 64], ["row", "z", 2, 258.0, ["box", "wood", 474, 28, 29, 0, -25, 444.0]]]}
+        ]
+      },
+      {
+        "id": "sliding_screen",
+        "actions": ["slide"],
+        "parts": [
+          ["row", "x", 2, 1190.0, ["box", "iron", 42, 115, 982]],
+          ["row", "z", 2, 931.0, ["box", "iron", 1149, 115, 51, 0, 0, 465.5]],
+          ["box", "glass", 559, 31, 880, -287, 29, 51]
+        ],
+        "joints": [
+          {"name": "screen", "axis": [-1, 0, 0], "stroke_mm": 545, "grams": 910, "parts": [["box", "white", 35, 34, 136, 519, -64, 413], ["row", "x", 2, 505.0, ["box", "steel", 43, 37, 870, 286.0, -29, 55]], ["box", "glass", 462, 23, 870, 286, -29, 55]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "warehouse",
+    "family": "lifting",
+    "models": [
+      {
+        "id": "forklift_mast",
+        "actions": ["lift", "support"],
+        "parts": [
+          ["box", "iron", 812, 442, 63],
+          ["row", "x", 2, 526.0, ["box", "iron", 61, 80, 1498, 0.0, 113, 63]],
+          ["box", "steel", 591, 85, 44, 0, 113, 1561]
+        ],
+        "joints": [
+          {"name": "carriage", "axis": [0, 0, 1], "stroke_mm": 429, "grams": 1880, "parts": [["box", "yellow", 665, 42, 208, 0, 50, 65], ["row", "x", 2, 419.0, ["box", "iron", 86, 734, 31, 0.0, -338, 65]], ["row", "x", 2, 419.0, ["box", "iron", 86, 42, 315, 0.0, 8, 96]]]}
+        ]
+      },
+      {
+        "id": "lift_table",
+        "actions": ["lift", "support"],
+        "parts": [
+          ["box", "iron", 573, 411, 69],
+          ["row", "x", 2, 384.0, ["box", "blue", 82, 171, 195, 0.0, 0, 69]]
+        ],
+        "joints": [
+          {"name": "deck", "axis": [0, 0, 1], "stroke_mm": 196, "grams": 1860, "parts": [["box", "steel", 595, 439, 41, 0, 0, 264], ["row", "x", 2, 581.0, ["box", "yellow", 14, 439, 19, 0.0, 0, 305]], ["row", "y", 2, 425.0, ["box", "yellow", 567, 14, 19, 0, 0.0, 305]]]}
+        ]
+      },
+      {
+        "id": "loading_ramp",
+        "actions": ["tilt", "support"],
+        "parts": [
+          ["box", "iron", 784, 348, 208],
+          ["row", "x", 2, 724.0, ["box", "steel", 46, 82, 78, 0.0, -192, 148]]
+        ],
+        "joints": [
+          {"name": "deck", "axis": [1, 0, 0], "pivot": [0, -195, 192], "radians": 0.24, "grams": 2030, "resistance": 8, "parts": [["box", "yellow", 667, 72, 28, 0, -868, 178], ["box", "steel", 667, 645, 28, 0, -510, 178], ["row", "y", 7, 81.0, ["box", "iron", 638, 13, 5, 0, -504.0, 206]]]}
+        ]
+      },
+      {
+        "id": "sorting_pusher",
+        "actions": ["push", "sort"],
+        "parts": [
+          ["box", "steel", 674, 379, 43],
+          ["row", "y", 2, 352.0, ["box", "iron", 661, 24, 56, 0, 0.0, 43]],
+          ["box", "blue", 88, 304, 174, -286, 0, 43]
+        ],
+        "joints": [
+          {"name": "pusher", "axis": [1, 0, 0], "stroke_mm": 388, "grams": 733, "parts": [["box", "orange", 29, 259, 112, -215, 0, 48], ["box", "rubber", 8, 242, 96, -196.5, 0, 56]]}
+        ]
+      },
+      {
+        "id": "pallet_stop",
+        "actions": ["lift", "block"],
+        "parts": [
+          ["box", "iron", 324, 146, 39],
+          ["row", "x", 2, 265.0, ["box", "steel", 49, 92, 178, 0.0, 0, 39]]
+        ],
+        "joints": [
+          {"name": "stop", "axis": [0, 0, 1], "stroke_mm": 76, "grams": 588, "parts": [["box", "yellow", 213, 64, 92, 0, 0, 39], ["row", "x", 3, 67.0, ["box", "iron", 27, 66, 89, 0.0, 0, 40]]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "storage",
+    "family": "latching",
+    "models": [
+      {
+        "id": "key_safe",
+        "enclosure": [319, 165, 378, "iron", "steel", 830],
+        "inside": [
+          ["row", "z", 2, 145.0, ["box", "iron", 225, 26, 25, -21, 52, 175.0]],
+          ["row", "z", 2, 145, ["box", "brass", 9, 37, 27, -110, 27, 179.5]],
+          ["row", "z", 2, 145, ["box", "brass", 9, 37, 27, -67, 27, 179.5]],
+          ["row", "z", 2, 145, ["box", "brass", 9, 37, 27, -24, 27, 179.5]],
+          ["row", "z", 2, 145, ["box", "brass", 9, 37, 27, 19, 27, 179.5]],
+          ["row", "z", 2, 145, ["box", "brass", 9, 37, 27, 62, 27, 179.5]]
+        ]
+      },
+      {
+        "id": "medicine_lockbox",
+        "enclosure": [454, 233, 552, "white", "glass", 1280],
+        "inside": [
+          ["row", "z", 2, 153.0, ["box", "steel", 377, 192, 15, -20.5, 0, 253.0]],
+          ["row", "z", 2, 153.0, ["box", "white", 377, 11, 26, -20.5, -91, 268.0]]
+        ]
+      },
+      {
+        "id": "parcel_safe",
+        "enclosure": [563, 496, 719, "blue", "blue", 1910],
+        "inside": [
+          ["row", "x", 5, 64.0, ["box", "rubber", 27, 413, 12, -20.0, 0, 18]]
+        ]
+      },
+      {
+        "id": "network_cabinet",
+        "enclosure": [572, 431, 642, "iron", "glass", 1530],
+        "inside": [
+          ["row", "x", 2, 438.0, ["box", "steel", 32, 36, 606, -20.5, -136, 18]],
+          ["row", "z", 3, 96.0, ["box", "iron", 495, 276, 36, -20, 31, 236.0]],
+          ["row", "z", 3, 96, ["box", "green", 16, 8, 9, -165, -110, 249.0]],
+          ["row", "z", 3, 96, ["box", "green", 16, 8, 9, -131, -110, 249.0]],
+          ["row", "z", 3, 96, ["box", "green", 16, 8, 9, -97, -110, 249.0]]
+        ]
+      },
+      {
+        "id": "tool_locker",
+        "enclosure": [661, 464, 1239, "teal", "iron", 2750],
+        "inside": [
+          ["row", "z", 3, 266.0, ["box", "steel", 584, 403, 27, -20.5, 0, 563.0]],
+          ["row", "x", 4, 135.0, ["box", "steel", 23, 296, 244, -20.5, 52, 18]]
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "retail",
+    "family": "checkout",
+    "models": [
+      {
+        "id": "locking_till",
+        "actions": ["press", "release", "pull", "sort"],
+        "behavior": "latched",
+        "parts": [
+          ["box", "iron", 416, 427, 14],
+          ["row", "x", 2, 400.0, ["box", "iron", 16, 427, 92, 0.0, 0, 14]],
+          ["box", "iron", 384, 22, 92, 0, 202.5, 14],
+          ["box", "steel", 416, 427, 32, 0, 0, 106]
+        ],
+        "joints": [
+          {"name": "release", "axis": [0, 1, 0], "stroke_mm": 6, "grams": 36, "parts": [["box", "green", 45, 13, 16, 137, -226, 114]]},
+          {"name": "door", "axis": [0, -1, 0], "stroke_mm": 288, "grams": 1180, "parts": [["box", "iron", 147, 24, 23, 0, -220, 47], ["box", "steel", 376, 398, 11, 0, -9, 15], ["row", "x", 2, 364.0, ["box", "iron", 12, 398, 67, 0.0, -9, 26]], ["row", "y", 2, 386.0, ["box", "iron", 352, 12, 67, 0, -9.0, 26]], ["row", "x", 4, 71.0, ["box", "iron", 6, 371, 47, 0.0, -9, 26]], ["box", "iron", 351, 7, 47, 0, -73, 26]]}
+        ]
+      },
+      {
+        "id": "checkout_lane",
+        "actions": ["separate", "slide"],
+        "parts": [
+          ["box", "iron", 832, 443, 58],
+          ["box", "rubber", 804, 398, 9, 0, 0, 58],
+          ["row", "y", 2, 432.0, ["box", "steel", 832, 11, 43, 0, 0.0, 58]]
+        ],
+        "joints": [
+          {"name": "divider", "axis": [1, 0, 0], "stroke_mm": 632, "grams": 335, "parts": [["box", "yellow", 29, 401, 52, -353, 0, 67], ["box", "iron", 30, 314, 24, -353, 0, 87]]}
+        ]
+      },
+      {
+        "id": "bagging_station",
+        "actions": ["hang", "spread"],
+        "behavior": "paired",
+        "parts": [
+          ["box", "steel", 543, 412, 31],
+          ["box", "iron", 413, 50, 439, 0, 162, 31]
+        ],
+        "joints": [
+          {"name": "left", "axis": [-1, 0, 0], "stroke_mm": 117, "grams": 269, "parts": [["box", "teal", 26, 308, 27, -66, -17, 385], ["box", "steel", 26, 22, 64, -66, -160, 412]]},
+          {"name": "right", "axis": [1, 0, 0], "stroke_mm": 117, "grams": 269, "parts": [["box", "teal", 26, 308, 27, 66, -17, 385], ["box", "steel", 26, 22, 64, 66, -160, 412]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "workshop",
+    "family": "rotary_stages",
+    "models": [
+      {
+        "id": "indexing_table",
+        "actions": ["turn", "support"],
+        "parts": [
+          ["box", "iron", 318, 287, 39],
+          ["rod", "steel", "z", 24, 143, 0, 0, 39]
+        ],
+        "joints": [
+          {"name": "stage", "axis": [0, 0, 1], "pivot": [0, 0, 63], "radians": 6.283185307179586, "grams": 1690, "parts": [["rod", "orange", "z", 41, 24, 112, 0, 87], ["rod", "steel", "z", 24, 274, 0, 0, 63], ["row", "y", 3, 48.0, ["box", "iron", 151, 7, 2, 0, 0.0, 87]]]}
+        ]
+      },
+      {
+        "id": "pottery_wheel",
+        "actions": ["turn", "support"],
+        "parts": [
+          ["box", "green", 432, 381, 151],
+          ["rod", "iron", "z", 44, 183, 0, 0, 151]
+        ],
+        "joints": [
+          {"name": "wheel", "axis": [0, 0, 1], "pivot": [0, 0, 195], "radians": 6.283185307179586, "grams": 1850, "parts": [["rod", "steel", "z", 7, 12, 125, 0, 217], ["rod", "steel", "z", 22, 336, 0, 0, 195], ["rod", "steel", "z", 7, 12, -125, 0, 217]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "warehouse",
+    "family": "routing",
+    "models": [
+      {
+        "id": "diverter_gate",
+        "actions": ["swing", "sort"],
+        "parts": [
+          ["box", "rubber", 682, 572, 24],
+          ["row", "x", 2, 664.0, ["box", "steel", 18, 572, 53, 0.0, 0, 24]],
+          ["rod", "steel", "z", 135, 38, 0, 124, 24]
+        ],
+        "joints": [
+          {"name": "guide", "axis": [0, 0, 1], "pivot": [0, 124, 159], "radians": 0.83, "grams": 924, "parts": [["box", "orange", 26, 44, 101, 0, -165, 35], ["box", "yellow", 23, 228, 101, 0, -29, 35], ["rod", "iron", "z", 21, 71, 0, 124, 159], ["box", "iron", 20, 307, 21, 0, -17, 159], ["box", "iron", 19, 31, 23, 0, -164, 136]]}
+        ]
+      },
+      {
+        "id": "carousel_shelf",
+        "actions": ["turn", "sort"],
+        "parts": [
+          ["rod", "iron", "z", 58, 418],
+          ["rod", "steel", "z", 31, 151, 0, 0, 58]
+        ],
+        "joints": [
+          {"name": "rack", "axis": [0, 0, 1], "pivot": [0, 0, 89], "radians": 6.283185307179586, "grams": 2190, "parts": [["rod", "red", "z", 74, 23, 195, 0, 116], ["row", "z", 2, 264.0, ["rod", "wood", "z", 27, 461, 0, 0, 221.0]], ["rod", "steel", "z", 237, 53, 0, 0, 116], ["row", "y", 2, 252.0, ["box", "iron", 16, 245, 237, 0, 0.0, 116]]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "entryway",
+    "family": "locks",
+    "models": [
+      {
+        "id": "slide_bolt",
+        "actions": ["slide", "lock"],
+        "parts": [
+          ["box", "steel", 224, 36, 86],
+          ["row", "x", 2, 137.0, ["box", "iron", 27, 39, 77, 0.0, -34, 4]]
+        ],
+        "joints": [
+          {"name": "bolt", "axis": [1, 0, 0], "stroke_mm": 48, "grams": 199, "parts": [["rod", "brass", "y", 59, 21, -27, -98, 32], ["rod", "steel", "x", 154, 26, -41, -67, 29.5]]}
+        ]
+      },
+      {
+        "id": "turn_latch",
+        "actions": ["turn", "lock"],
+        "parts": [
+          ["box", "wood", 229, 51, 181],
+          ["rod", "iron", "y", 19, 51, 0, -35, 93]
+        ],
+        "joints": [
+          {"name": "catch", "axis": [0, -1, 0], "pivot": [0, -51, 93], "radians": 1.57, "grams": 268, "parts": [["rod", "brass", "y", 31, 23, 78, -75, 82], ["box", "brass", 111, 15, 27, 39, -52, 79.5], ["rod", "steel", "y", 9, 13, 0, -64, 87]]}
+        ]
+      },
+      {
+        "id": "door_knocker",
+        "actions": ["lift", "strike"],
+        "parts": [
+          ["box", "wood", 201, 46, 341],
+          ["rod", "brass", "y", 17, 67, 0, -31.5, 267],
+          ["rod", "brass", "y", 22, 55, 0, -34, 73]
+        ],
+        "joints": [
+          {"name": "knocker", "axis": [-1, 0, 0], "pivot": [0, -63, 267], "radians": 1.16, "grams": 409, "parts": [["rod", "brass", "x", 124, 32, 0, -63, 57], ["row", "x", 2, 93.0, ["rod", "brass", "z", 188, 19, 0.0, -63, 79]], ["rod", "brass", "x", 123, 31, 0, -63, 252]]}
+        ]
+      }
+    ]
+  },
+  {
+    "environment": "studio",
+    "family": "controls",
+    "models": [
+      {
+        "id": "talkback_key",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "iron", 128, 113, 27],
+          ["row", "x", 5, 18.0, ["box", "steel", 7, 27, 3, 0.0, 31, 27]]
+        ],
+        "joints": [
+          {"name": "control", "axis": [1, 0, 0], "pivot": [0, 3, 49], "radians": 0.25, "grams": 87, "parts": [["box", "green", 78, 21, 14, 0, -43, 42], ["box", "iron", 24, 43, 9, 0, -14, 45]]}
+        ]
+      },
+      {
+        "id": "shutter_release",
+        "actions": ["press", "signal"],
+        "behavior": "signal",
+        "parts": [
+          ["box", "iron", 64, 104, 36],
+          ["box", "rubber", 61, 51, 7, 0, -24, 36],
+          ["rod", "steel", "z", 8, 39, 0, 23, 36]
+        ],
+        "joints": [
+          {"name": "control", "axis": [0, 0, -1], "stroke_mm": 5, "grams": 19, "parts": [["rod", "iron", "z", 12, 31, 0, 23, 49], ["rod", "red", "z", 2, 13, 0, 23, 61]]}
+        ]
+      }
+    ]
+  }
+]

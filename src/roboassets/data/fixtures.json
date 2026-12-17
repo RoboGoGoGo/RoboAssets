@@ -1,0 +1,170 @@
+[
+  {
+    "family": "sorting",
+    "motion": "fixed",
+    "detail": "Separate compartments with open tops.",
+    "rows": [
+      ["coin_tray", 252, 138, 48, "ink", 3],
+      ["mail_bin", 334, 274, 151, "blue", 1],
+      ["produce_bin", 560, 398, 207, "leaf", 2],
+      ["cutlery_tray", 432, 361, 62, "ivory", 5],
+      ["packing_bin", 646, 413, 298, "gold", 1],
+      ["brush_divider", 368, 165, 138, "mint", 4],
+      ["parts_sorter", 823, 295, 92, "clay", 8],
+      ["spice_divider", 514, 162, 73, "oak", 6],
+      ["bottle_carrier", 563, 231, 158, "teal", 5],
+      ["desk_bin", 271, 217, 102, "plum", 2]
+    ]
+  },
+  {
+    "family": "pallets",
+    "motion": "fixed",
+    "detail": "Deck boards. These are stationary cargo supports.",
+    "rows": [
+      ["display_pallet", 600, 400, 116, "oak", 4],
+      ["half_pallet", 800, 600, 128, "rail", 5],
+      ["export_pallet", 1140, 1140, 146, "rail", 8],
+      ["warehouse_pallet", 1200, 800, 144, "oak", 5],
+      ["shipping_pallet", 1219, 1016, 151, "rail", 7],
+      ["bulk_pallet", 1400, 1200, 166, "oak", 9],
+      ["drum_pallet", 1220, 1220, 173, "blue", 8],
+      ["machine_skid", 1650, 970, 189, "ink", 6],
+      ["carton_pallet", 1040, 760, 138, "oak", 6],
+      ["platform_pallet", 1000, 1000, 156, "teal", 7]
+    ]
+  },
+  {
+    "family": "racks",
+    "motion": "fixed",
+    "rows": [
+      ["shoe_rack", 750, 325, 544, "oak", 3],
+      ["spice_rack", 475, 242, 489, "teal", 3],
+      ["supply_rack", 920, 399, 1260, "steel", 5],
+      ["utility_rack", 1170, 530, 1715, "ink", 5],
+      ["towel_rack", 572, 354, 1020, "ivory", 4],
+      ["retail_rack", 1330, 528, 1620, "blue", 6],
+      ["pantry_rack", 815, 421, 1920, "leaf", 7],
+      ["server_shelf", 650, 745, 1230, "ink", 6],
+      ["stock_rack", 1780, 698, 2360, "steel", 8],
+      ["plant_stand", 915, 364, 660, "mint", 2]
+    ]
+  },
+  {
+    "family": "cubbies",
+    "motion": "fixed",
+    "detail": "Columns of open cubbies. Rows follow available height.",
+    "rows": [
+      ["entry_cubby", 816, 385, 472, "oak", 3],
+      ["shoe_cubby", 987, 382, 738, "ink", 4],
+      ["reading_shelf", 865, 354, 1152, "ivory", 3],
+      ["record_shelf", 750, 397, 831, "rail", 2],
+      ["mail_slots", 941, 364, 1090, "teal", 4],
+      ["linen_shelf", 1065, 469, 1590, "mint", 2],
+      ["box_shelf", 1420, 430, 1490, "rail", 4],
+      ["toy_cubby", 1200, 363, 823, "blue", 3],
+      ["library_shelf", 1530, 355, 2034, "oak", 5],
+      ["display_grid", 1900, 380, 1820, "ink", 6]
+    ]
+  },
+  {
+    "family": "tables",
+    "motion": "fixed",
+    "detail": "Number of lower decks.",
+    "rows": [
+      ["coffee_table", 1090, 542, 428, "oak", 1],
+      ["bedside_table", 497, 399, 563, "ivory", 1],
+      ["dining_table", 1680, 893, 766, "rail", 0],
+      ["breakfast_table", 906, 755, 737, "oak", 0],
+      ["island_table", 1560, 847, 902, "steel", 2],
+      ["entry_table", 1170, 396, 814, "teal", 1],
+      ["work_table", 1890, 828, 923, "rail", 1],
+      ["end_table", 568, 556, 582, "ink", 0],
+      ["project_table", 1420, 705, 694, "blue", 0],
+      ["prep_table", 1240, 677, 911, "ivory", 2]
+    ]
+  },
+  {
+    "family": "drawer_banks",
+    "motion": "articulated",
+    "rows": [
+      ["bedside_drawers", 435, 387, 521, "oak", 2],
+      ["dresser", 1032, 482, 907, "ivory", 4],
+      ["filing_unit", 482, 628, 720, "steel", 3],
+      ["tool_drawers", 781, 503, 976, "blue", 6],
+      ["parts_drawers", 575, 465, 1194, "ink", 8],
+      ["map_drawers", 1192, 854, 890, "rail", 5],
+      ["cash_drawer", 415, 422, 407, "ink", 1],
+      ["desk_pedestal", 390, 551, 623, "teal", 3],
+      ["linen_drawers", 878, 519, 1262, "mint", 5],
+      ["pantry_drawers", 531, 540, 1443, "leaf", 7]
+    ]
+  },
+  {
+    "family": "cupboards",
+    "motion": "articulated",
+    "detail": "Positive shelf counts have a left hinge, negative counts have a right hinge.",
+    "rows": [
+      ["tea_cabinet", 414, 347, 724, "oak", 2],
+      ["spice_cabinet", 461, 322, 665, "teal", -3],
+      ["bath_cabinet", 566, 377, 904, "ivory", -2],
+      ["shoe_cabinet", 654, 400, 1160, "ink", 4],
+      ["hall_cabinet", 552, 533, 1850, "rail", 1],
+      ["supply_cabinet", 619, 498, 1575, "steel", -4],
+      ["glassware_cabinet", 681, 419, 1705, "teal", 5],
+      ["linen_cabinet", 596, 542, 2074, "mint", -6],
+      ["tall_pantry", 484, 585, 2217, "leaf", 7],
+      ["plate_cabinet", 691, 456, 963, "clay", -3]
+    ]
+  },
+  {
+    "family": "lockers",
+    "motion": "articulated",
+    "detail": "Number of independently hinged doors per column.",
+    "rows": [
+      ["single_locker", 405, 500, 1820, "blue", 1],
+      ["split_locker", 426, 480, 1780, "steel", 2],
+      ["parcel_locker", 482, 575, 2090, "teal", 4],
+      ["shoe_locker", 391, 460, 1510, "ink", 5],
+      ["mail_locker", 356, 410, 1400, "ivory", 6],
+      ["staff_locker", 475, 511, 1930, "leaf", 2],
+      ["gym_locker", 379, 465, 1620, "clay", 3],
+      ["service_locker", 534, 572, 2210, "ink", 5],
+      ["equipment_locker", 664, 672, 1880, "blue", 3],
+      ["return_locker", 576, 600, 2030, "gold", 4]
+    ]
+  },
+  {
+    "family": "workbenches",
+    "motion": "articulated",
+    "detail": "Number of divided bins on a raised rear shelf.",
+    "rows": [
+      ["electronics_bench", 1420, 785, 904, "ink", 4],
+      ["repair_bench", 1670, 805, 919, "rail", 6],
+      ["sorting_bench", 1820, 837, 853, "blue", 8],
+      ["inspection_bench", 1270, 742, 970, "ivory", 3],
+      ["craft_bench", 1170, 728, 763, "oak", 5],
+      ["packing_bench", 2010, 907, 936, "rail", 2],
+      ["studio_bench", 1510, 786, 767, "teal", 4],
+      ["print_bench", 1310, 824, 821, "steel", 3],
+      ["assembly_bench", 1970, 866, 985, "ink", 7],
+      ["dispatch_bench", 1544, 791, 947, "gold", 5]
+    ]
+  },
+  {
+    "family": "desks",
+    "motion": "articulated",
+    "detail": "Number of drawers in the pedestal.",
+    "rows": [
+      ["writing_desk", 1515, 711, 750, "oak", 2],
+      ["standing_desk", 1630, 805, 1101, "teal", 4],
+      ["study_desk", 1420, 677, 707, "ivory", 3],
+      ["office_desk", 1685, 750, 763, "rail", 3],
+      ["reception_desk", 1920, 799, 921, "ink", 5],
+      ["drafting_desk", 1835, 913, 1080, "oak", 6],
+      ["computer_desk", 1562, 858, 733, "steel", 2],
+      ["library_desk", 1720, 737, 751, "leaf", 3],
+      ["sewing_desk", 1570, 705, 812, "mint", 4],
+      ["design_desk", 2100, 974, 871, "rail", 4]
+    ]
+  }
+]

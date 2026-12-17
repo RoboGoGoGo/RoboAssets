@@ -45,7 +45,9 @@ ITEM_KINDS = (
 )
 
 
-def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appliance=False):
+def storage(
+    *, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appliance=False, shelves=None
+):
     """A framed hinged cabinet, drawer bank or refrigerator shell."""
     w, d, h = width, depth, height
     if not (
@@ -57,6 +59,8 @@ def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appl
         and (h - 0.14) / max(drawers, 1) >= 0.118
     ):
         raise ValueError("Invalid case dimensions or drawer count")
+    if drawers and shelves not in (None, 0):
+        raise ValueError("Drawer banks need clear shelf space")
     if appliance and drawers:
         raise ValueError("Refrigerator uses a hinged door")
     frame = elements.cabinet_frame(
@@ -65,7 +69,7 @@ def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appl
         height=h,
         finish=finish,
         appliance=appliance,
-        shelves=0 if drawers else 4 if appliance else 1,
+        shelves=shelves if shelves is not None else (0 if drawers else 4 if appliance else 1),
     )
     components = [frame]
     pitch = (h - 0.134) / max(drawers, 1)

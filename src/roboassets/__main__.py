@@ -2,7 +2,8 @@
 
 import argparse
 
-from .library import load, search
+from .library import search
+from .variants import create, designs
 
 
 def main():
@@ -15,11 +16,28 @@ def main():
         find.add_argument("--" + field)
     find.add_argument("--motion", choices=("free", "fixed", "articulated"))
     find.add_argument("--width-mm", type=int, help="Exact size suffix of a dimensioned series")
+    browse = commands.add_parser("designs", help="List designs and supported width ranges")
+    browse.add_argument("query", nargs="?", default="")
+    browse.add_argument("--family")
     show = commands.add_parser("show", help="Print the asset as JSON")
     show.add_argument("name")
+    show.add_argument("--width-mm", type=int)
+    show.add_argument("--scale", type=float, default=1)
+    show.add_argument("--finish")
+    show.add_argument("--color")
+    show.add_argument("--part")
     show.add_argument("--fidelity", choices=("L0", "L1", "L2", "L3"), default="L0")
     args = parser.parse_args()
-    if args.command == "list":
+    if args.command == "designs":
+        for t in designs(args.query, family=args.family):
+            widths = t.widths_mm
+            print(
+                t.key,
+                t.motion,
+                f"{widths[0]}..{widths[-1]} mm" if widths else t.default_id,
+                sep="\t",
+            )
+    elif args.command == "list":
         if args.width_mm is not None and args.width_mm < 1:
             parser.error("Choose a positive width")
         for entry in search(
@@ -36,7 +54,17 @@ def main():
             print(entry.name, entry.family, entry.motion, sep="\t")
     else:
         try:
-            print(load(args.name, fidelity=args.fidelity).dumps())
+            print(
+                create(
+                    args.name,
+                    fidelity=args.fidelity,
+                    width_mm=args.width_mm,
+                    scale=args.scale,
+                    finish=args.finish,
+                    color=args.color,
+                    part=args.part,
+                ).dumps()
+            )
         except ValueError as exc:
             parser.error(str(exc))
         except KeyError:

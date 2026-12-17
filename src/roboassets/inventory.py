@@ -1,10 +1,88 @@
-"""Combine the task collections without building geometry during search."""
+"""Read declarative parts and joints. Only built-in generators are allowed."""
 
-from . import implements, mechanisms, settings
+import json
+from importlib.resources import files
 
+from . import construction, mechanisms
+from .construction import Block, Motion, Stock, register, rod, row
+
+_STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
+
+
+def _block(record):
+    shape, material, *args = record
+    if shape == "box":
+        return Block(_STOCK[material], *args)
+    if shape == "rod":
+        return rod(_STOCK[material], *args)
+    raise ValueError(f"Unknown shape {shape!r}")
+
+
+def _members(records):
+    for part in records:
+        if part[0] == "row":
+            _, axis, n, pitch, member = part
+            if axis not in ("x", "y", "z") or type(n) is not int or n < 1:
+                raise ValueError("Expected a positive row count and coordinate axis")
+            yield from row(n, pitch, _block(member), axis)
+        else:
+            yield _block(part)
+
+
+def _motion(spec):
+    hinge = "pivot" in spec
+    if ("radians" in spec) != hinge or ("stroke_mm" in spec) == hinge:
+        raise ValueError("Use stroke_mm for slides or pivot and radians for hinges")
+    return Motion(
+        spec["name"],
+        tuple(spec["axis"]),
+        spec["radians" if hinge else "stroke_mm"],
+        spec["grams"],
+        tuple(_members(spec["parts"])),
+        spec.get("resistance", 0.04),
+        tuple(spec["pivot"]) if hinge else None,
+    )
+
+
+def _collection(key):
+    path = files("roboassets").joinpath("data", key + ".json")
+    result = {}
+    for group in json.loads(path.read_text(encoding="utf-8")):
+        add = register(result, group["environment"], group["family"])
+        for model in group["models"]:
+            name = model["id"]
+            if "socket" in model:
+                stock, depth, *slots = model["socket"]
+                mechanisms.socket(add, name, _STOCK[stock], depth, *slots)
+            elif "enclosure" in model:
+                w, d, h, stock, door, mass = model["enclosure"]
+                mechanisms.enclosure(
+                    add,
+                    name,
+                    w,
+                    d,
+                    h,
+                    _STOCK[stock],
+                    _STOCK[door],
+                    mass,
+                    *_members(model["inside"]),
+                )
+            else:
+                add(
+                    name,
+                    model.get("grams", 0),
+                    " ".join(model["actions"]),
+                    *_members(model["parts"]),
+                    *map(_motion, model.get("joints", ())),
+                    behavior=model.get("behavior"),
+                )
+    return result
+
+
+COLLECTIONS = {key: _collection(key) for key in ("implements", "settings", "mechanisms")}
 DESIGNS = {}
-for collection in (implements, settings, mechanisms):
-    overlap = DESIGNS.keys() & collection.DESIGNS.keys()
+for entries in COLLECTIONS.values():
+    overlap = DESIGNS.keys() & entries.keys()
     if overlap:
         raise ValueError(f"Duplicate task assets {overlap}")
-    DESIGNS.update(collection.DESIGNS)
+    DESIGNS.update(entries)

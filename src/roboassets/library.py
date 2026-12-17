@@ -62,14 +62,17 @@ def _entries():
         if name in DESIGNS:
             yield _task(name, DESIGNS[name])
             continue
-        family = RECIPES[name].family if name in RECIPES else "household"
+        if name in RECIPES.aliases:
+            family = RECIPES.aliases[name][0].family
+        else:
+            family = RECIPES[name].family if name in RECIPES else "household"
         yield Entry(name, family, "free")
     for name in _BASE:
         fixed = name in ("table", "organizer", "rack", "chair")
         yield Entry(name, "fixtures", "fixed" if fixed else "articulated")
     for name, spec in FIXTURES.items():
         yield Entry(name, spec.family, spec.motion)
-    for name, spec in MODULES.items():
+    for name, (spec, _) in MODULES.aliases.items():
         yield Entry(name, spec.family, spec.motion)
 
     for name, spec in DESIGNS.items():

@@ -8,8 +8,9 @@ from .products import rectangular, round_goods
 from .series import RECIPES
 
 
-def build_item(name, finish=None):
-    spec = RECIPES[name]
+def build_item(name, finish=None, *, spec=None):
+    if spec is None:
+        spec = RECIPES[name]
     color = spec.material if finish is None else finish
     accent = IVORY if color != IVORY else TEAL
     size = tuple(mm / 1000 for mm in spec.size)

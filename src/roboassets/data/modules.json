@@ -1,0 +1,99 @@
+[
+  {
+    "family": "pedestals",
+    "motion": "fixed",
+    "widths_mm": [300, 360, 420, 480, 540],
+    "detail": "Depth and height in mm. The last value is a count of structural details.",
+    "rows": [
+      ["gallery_plinth", 390, 920, "ivory", 3],
+      ["plant_pedestal", 350, 660, "oak", 2],
+      ["speaker_stand", 320, 720, "ink", 4],
+      ["sample_plinth", 410, 510, "teal", 1],
+      ["display_pier", 460, 1080, "blue", 5]
+    ]
+  },
+  {
+    "family": "platforms",
+    "motion": "fixed",
+    "widths_mm": [480, 640, 800, 960, 1120],
+    "rows": [
+      ["inspection_platform", 470, 146, "steel", 3],
+      ["scale_base", 520, 91, "ink", 2],
+      ["loading_platform", 670, 183, "citrus", 4],
+      ["staging_deck", 560, 224, "oak", 3],
+      ["display_riser", 384, 128, "ivory", 2]
+    ]
+  },
+  {
+    "family": "benches",
+    "motion": "fixed",
+    "widths_mm": [740, 920, 1100, 1280, 1460],
+    "rows": [
+      ["entry_bench", 380, 441, "oak", 1],
+      ["changing_bench", 430, 475, "blue", 2],
+      ["piano_bench", 344, 503, "ink", 1],
+      ["hall_bench", 403, 460, "teal", 2],
+      ["window_bench", 530, 425, "plum", 1]
+    ]
+  },
+  {
+    "family": "tiered_stands",
+    "motion": "fixed",
+    "widths_mm": [450, 570, 690, 810, 930],
+    "rows": [
+      ["counter_stand", 380, 282, "oak", 2],
+      ["sample_stand", 346, 419, "steel", 3],
+      ["product_stand", 475, 608, "teal", 4],
+      ["pastry_stand", 401, 348, "ivory", 3],
+      ["market_stand", 565, 822, "leaf", 5]
+    ]
+  },
+  {
+    "family": "sliding_panels",
+    "motion": "articulated",
+    "widths_mm": [540, 660, 780, 900, 1020],
+    "rows": [
+      ["media_console", 382, 475, "ink", 1],
+      ["display_console", 338, 643, "ivory", 2],
+      ["shoe_console", 402, 699, "teal", 3],
+      ["record_console", 440, 793, "oak", 1],
+      ["parts_console", 352, 556, "blue", 3]
+    ]
+  },
+  {
+    "family": "lift_lids",
+    "motion": "articulated",
+    "widths_mm": [330, 420, 510, 600, 690],
+    "rows": [
+      ["toy_chest", 342, 296, "red", 1],
+      ["tool_chest", 296, 245, "teal", 2],
+      ["blanket_box", 449, 427, "oak", 3],
+      ["linen_chest", 415, 386, "mint", 2],
+      ["equipment_trunk", 376, 322, "ink", 4]
+    ]
+  },
+  {
+    "family": "press_buttons",
+    "motion": "articulated",
+    "widths_mm": [55, 70, 85, 100, 115],
+    "rows": [
+      ["start_button", 58, 77, "leaf", 1],
+      ["stop_button", 65, 82, "red", 2],
+      ["call_button", 52, 68, "blue", 3],
+      ["reset_button", 74, 91, "gold", 4],
+      ["confirm_button", 60, 87, "teal", 2]
+    ]
+  },
+  {
+    "family": "pull_trays",
+    "motion": "articulated",
+    "widths_mm": [360, 440, 520, 600, 680],
+    "rows": [
+      ["keyboard_slide", 280, 118, "ink", 1],
+      ["parts_slide", 372, 176, "blue", 3],
+      ["printer_slide", 418, 162, "ivory", 2],
+      ["sample_slide", 349, 142, "teal", 4],
+      ["pantry_slide", 461, 226, "oak", 3]
+    ]
+  }
+]

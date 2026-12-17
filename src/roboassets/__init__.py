@@ -9,10 +9,16 @@ from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Part, Radial
 from .scene import Place, Visuals, make_world
+from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
     "ITEM_KINDS",
+    "Template",
+    "create",
+    "customize",
+    "designs",
+    "sample",
     "Asset",
     "Entry",
     "Finish",

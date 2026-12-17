@@ -1,0 +1,289 @@
+[
+  {
+    "family": "produce",
+    "detail": "Width of the shoulder as a percentage of diameter.",
+    "rows": [
+      ["apple", 82, 84, 192, "red", 98],
+      ["pear", 78, 119, 183, "leaf", 53],
+      ["lemon", 65, 91, 114, "gold", 80],
+      ["lime", 54, 67, 77, "leaf", 87],
+      ["plum", 59, 66, 82, "plum", 89],
+      ["peach", 76, 77, 155, "pink", 94],
+      ["tomato", 79, 70, 164, "red", 92],
+      ["eggplant", 81, 184, 303, "plum", 61],
+      ["persimmon", 84, 68, 175, "citrus", 97],
+      ["avocado", 76, 109, 193, "teal", 68]
+    ]
+  },
+  {
+    "family": "bottles",
+    "detail": "Neck diameter.",
+    "rows": [
+      ["olive_oil", 78, 301, 920, "leaf", 28],
+      ["vinegar", 66, 247, 630, "clay", 23],
+      ["soy_sauce", 58, 186, 328, "plum", 25],
+      ["mineral_water", 83, 284, 1050, "blue", 29],
+      ["juice_bottle", 92, 235, 962, "citrus", 46],
+      ["ketchup", 71, 221, 530, "red", 42],
+      ["maple_syrup", 89, 190, 675, "clay", 35],
+      ["milk_bottle", 86, 256, 1100, "ivory", 48],
+      ["hot_sauce", 44, 174, 190, "red", 19],
+      ["travel_flask", 73, 212, 320, "steel", 49]
+    ]
+  },
+  {
+    "family": "tins",
+    "detail": "Number of ribs around the can.",
+    "rows": [
+      ["soup_tin", 76, 111, 452, "red", 3],
+      ["corn_tin", 74, 88, 357, "gold", 4],
+      ["tuna_tin", 86, 41, 197, "blue", 1],
+      ["beans_tin", 72, 114, 454, "clay", 2],
+      ["tomato_paste", 53, 80, 183, "red", 1],
+      ["tea_tin", 94, 145, 290, "teal", 0],
+      ["coffee_tin", 128, 155, 613, "plum", 2],
+      ["biscuit_tin", 191, 68, 660, "blue", 0],
+      ["cocoa_tin", 92, 117, 321, "clay", 1],
+      ["pet_food_tin", 69, 61, 205, "leaf", 3]
+    ]
+  },
+  {
+    "family": "jars",
+    "detail": "Width of screw lid as percentage of body.",
+    "rows": [
+      ["honey_jar", 84, 114, 563, "gold", 79],
+      ["jam_jar", 77, 98, 422, "red", 91],
+      ["pickle_jar", 94, 168, 811, "leaf", 84],
+      ["pasta_sauce", 82, 157, 672, "clay", 77],
+      ["nut_butter", 91, 129, 563, "kraft", 97],
+      ["salt_jar", 65, 112, 251, "ivory", 76],
+      ["spice_jar", 46, 103, 126, "citrus", 88],
+      ["flour_jar", 132, 204, 1210, "ivory", 93],
+      ["rice_jar", 143, 249, 1880, "kraft", 83],
+      ["sugar_jar", 112, 163, 844, "mint", 95]
+    ]
+  },
+  {
+    "family": "pantry_boxes",
+    "detail": "Front label width in percent.",
+    "rows": [
+      ["cereal", 185, 65, 283, 499, "gold", 81],
+      ["oats", 148, 78, 220, 565, "kraft", 68],
+      ["crackers", 109, 55, 187, 252, "red", 89],
+      ["tea_box", 142, 71, 86, 164, "leaf", 59],
+      ["pasta_box", 86, 45, 272, 534, "blue", 74],
+      ["biscuits", 177, 53, 118, 309, "clay", 63],
+      ["rice_box", 111, 74, 195, 793, "teal", 83],
+      ["baking_mix", 138, 52, 179, 474, "pink", 71],
+      ["cocoa_box", 104, 58, 138, 311, "plum", 93],
+      ["cornstarch", 96, 62, 151, 425, "ivory", 67]
+    ]
+  },
+  {
+    "family": "cartons",
+    "detail": "Gable height.",
+    "rows": [
+      ["whole_milk", 72, 72, 222, 1060, "blue", 32],
+      ["oat_milk", 76, 71, 238, 1090, "kraft", 31],
+      ["cream_carton", 68, 68, 130, 295, "ivory", 24],
+      ["orange_juice", 88, 88, 257, 1520, "citrus", 35],
+      ["apple_juice", 69, 67, 179, 552, "leaf", 27],
+      ["soy_milk", 73, 69, 204, 812, "teal", 29],
+      ["tomato_juice", 65, 65, 155, 407, "red", 25],
+      ["lemonade", 92, 91, 270, 1820, "gold", 36],
+      ["chocolate_milk", 58, 56, 141, 284, "clay", 21],
+      ["berry_juice", 62, 60, 144, 316, "plum", 23]
+    ]
+  },
+  {
+    "family": "dispensers",
+    "detail": "Length of pump head.",
+    "rows": [
+      ["hand_wash", 78, 184, 483, "teal", 42],
+      ["dish_soap", 86, 239, 792, "leaf", 55],
+      ["shampoo", 72, 224, 574, "blue", 43],
+      ["conditioner", 74, 219, 559, "ivory", 45],
+      ["body_lotion", 83, 217, 669, "mint", 52],
+      ["face_cleanser", 57, 168, 251, "pink", 34],
+      ["body_wash", 92, 248, 903, "citrus", 56],
+      ["foam_soap", 81, 177, 401, "ivory", 48],
+      ["hand_cream", 63, 152, 265, "plum", 37],
+      ["syrup_pump", 97, 304, 1210, "clay", 60]
+    ]
+  },
+  {
+    "family": "dishes",
+    "detail": "Diameter at the foot in percent.",
+    "rows": [
+      ["rice_bowl", 122, 65, 244, "ivory", 44],
+      ["soup_bowl", 177, 77, 410, "teal", 54],
+      ["salad_bowl", 242, 106, 705, "oak", 56],
+      ["ramekin", 94, 52, 167, "red", 81],
+      ["sauce_dish", 86, 25, 85, "blue", 57],
+      ["serving_bowl", 278, 118, 931, "ivory", 43],
+      ["side_plate", 163, 21, 192, "mint", 72],
+      ["dinner_plate", 264, 28, 552, "teal", 71],
+      ["pasta_plate", 233, 47, 539, "ivory", 59],
+      ["saucer", 138, 19, 161, "plum", 47]
+    ]
+  },
+  {
+    "family": "drinkware",
+    "rows": [
+      ["espresso_cup", 61, 58, 99, "ivory", 70],
+      ["tea_cup", 88, 72, 146, "teal", 62],
+      ["juice_cup", 73, 107, 129, "citrus", 80],
+      ["coffee_beaker", 89, 121, 246, "ink", 79],
+      ["latte_cup", 99, 108, 292, "red", 52],
+      ["water_goblet", 82, 149, 221, "blue", 64],
+      ["camp_cup", 90, 85, 94, "steel", 91],
+      ["soda_cup", 98, 165, 121, "mint", 65],
+      ["smoothie_cup", 104, 178, 153, "pink", 59],
+      ["sample_cup", 52, 61, 31, "ivory", 71]
+    ]
+  },
+  {
+    "family": "ceramics",
+    "detail": "Mouth diameter in percent.",
+    "rows": [
+      ["bud_vase", 64, 148, 231, "mint", 28],
+      ["urn_vase", 128, 215, 851, "blue", 48],
+      ["floor_vase", 208, 432, 3100, "clay", 39],
+      ["reed_vase", 76, 271, 531, "ivory", 42],
+      ["bulb_vase", 127, 133, 508, "pink", 29],
+      ["ginger_vase", 155, 201, 989, "teal", 55],
+      ["brush_pot", 92, 153, 420, "ink", 84],
+      ["pencil_pot", 82, 108, 271, "gold", 89],
+      ["herb_pot", 132, 118, 515, "clay", 97],
+      ["orchid_pot", 157, 164, 735, "ivory", 92]
+    ]
+  },
+  {
+    "family": "linens",
+    "detail": "Number of folded layers.",
+    "rows": [
+      ["washcloth", 142, 132, 29, 87, "mint", 3],
+      ["hand_towel", 236, 158, 48, 208, "ivory", 4],
+      ["bath_towel", 334, 266, 92, 610, "blue", 5],
+      ["kitchen_towel", 192, 136, 28, 119, "red", 4],
+      ["napkin", 164, 160, 18, 67, "teal", 3],
+      ["pillowcase", 251, 178, 34, 203, "pink", 4],
+      ["blanket", 389, 296, 140, 1560, "plum", 5],
+      ["tea_cloth", 177, 112, 19, 77, "kraft", 3],
+      ["dishcloth", 151, 94, 23, 65, "gold", 3],
+      ["bath_mat", 301, 224, 69, 562, "leaf", 2]
+    ]
+  },
+  {
+    "family": "stationery",
+    "detail": "Number of cover rules.",
+    "rows": [
+      ["pocket_diary", 92, 143, 18, 162, "red", 2],
+      ["field_journal", 119, 178, 21, 253, "leaf", 3],
+      ["sketchbook", 208, 286, 23, 653, "kraft", 1],
+      ["school_notebook", 151, 210, 12, 184, "blue", 5],
+      ["address_book", 131, 166, 26, 290, "ink", 4],
+      ["desk_planner", 234, 175, 27, 478, "teal", 7],
+      ["recipe_book", 202, 245, 38, 842, "clay", 3],
+      ["atlas", 265, 330, 42, 1740, "blue", 2],
+      ["photo_album", 244, 244, 46, 1040, "plum", 1],
+      ["memo_pad", 83, 118, 16, 95, "gold", 6]
+    ]
+  },
+  {
+    "family": "electronics",
+    "detail": "Number of button columns below the display.",
+    "rows": [
+      ["calculator", 83, 147, 18, 109, "ink", 5],
+      ["label_maker", 112, 202, 41, 318, "blue", 6],
+      ["desk_phone", 152, 204, 46, 553, "ivory", 3],
+      ["card_terminal", 82, 174, 56, 371, "teal", 4],
+      ["audio_player", 54, 98, 15, 84, "steel", 2],
+      ["kitchen_timer", 78, 81, 26, 113, "red", 3],
+      ["parcel_scanner", 71, 154, 34, 252, "ink", 3],
+      ["digital_meter", 94, 181, 37, 361, "gold", 4],
+      ["radio_handset", 63, 132, 38, 224, "clay", 2],
+      ["pocket_game", 89, 139, 22, 189, "mint", 2]
+    ]
+  },
+  {
+    "family": "cases",
+    "detail": "Width of lid clamps.",
+    "rows": [
+      ["pencil_case", 203, 79, 42, 157, "plum", 24],
+      ["camera_case", 189, 152, 112, 456, "ink", 50],
+      ["glasses_case", 161, 69, 49, 108, "clay", 29],
+      ["travel_case", 269, 175, 94, 549, "leaf", 66],
+      ["hardware_case", 281, 193, 69, 731, "red", 57],
+      ["craft_box", 250, 195, 139, 621, "pink", 69],
+      ["snack_box", 129, 94, 63, 155, "teal", 41],
+      ["cable_case", 144, 122, 56, 229, "blue", 35],
+      ["tea_chest", 226, 149, 99, 688, "oak", 55],
+      ["storage_tote", 393, 284, 206, 1160, "mint", 91]
+    ]
+  },
+  {
+    "family": "spools",
+    "detail": "Number of visible coils.",
+    "rows": [
+      ["cotton_thread", 38, 56, 34, "red", 7],
+      ["sewing_thread", 33, 48, 29, "blue", 9],
+      ["twine_reel", 93, 124, 298, "kraft", 14],
+      ["ribbon_reel", 104, 38, 82, "pink", 3],
+      ["copper_wire", 81, 89, 546, "clay", 13],
+      ["cable_reel", 162, 131, 1320, "ink", 12],
+      ["filament_reel", 201, 68, 1220, "teal", 9],
+      ["cord_reel", 134, 117, 690, "ivory", 10],
+      ["yarn_spool", 71, 105, 123, "plum", 11],
+      ["elastic_reel", 84, 58, 155, "leaf", 5]
+    ]
+  },
+  {
+    "family": "candles",
+    "detail": "Height of the candle's holder as a percentage of the wax height.",
+    "rows": [
+      ["tea_light", 38, 19, 19, "ivory", 92],
+      ["votive", 49, 60, 82, "mint", 35],
+      ["pillar_candle", 78, 143, 606, "ivory", 12],
+      ["jar_candle", 87, 103, 445, "plum", 97],
+      ["table_candle", 57, 132, 266, "red", 18],
+      ["travel_candle", 66, 48, 125, "clay", 89],
+      ["garden_candle", 123, 107, 880, "gold", 86],
+      ["taper_candle", 27, 203, 103, "ivory", 17],
+      ["wide_candle", 110, 62, 440, "teal", 22],
+      ["spa_candle", 72, 88, 254, "pink", 75]
+    ]
+  },
+  {
+    "family": "shipping",
+    "detail": "Width of binding tape.",
+    "rows": [
+      ["shoe_box", 318, 195, 117, 920, "kraft", 49],
+      ["mailer", 312, 231, 27, 388, "ivory", 35],
+      ["sample_box", 122, 98, 76, 312, "teal", 25],
+      ["small_parcel", 156, 119, 92, 592, "kraft", 44],
+      ["medium_parcel", 283, 206, 163, 1420, "kraft", 58],
+      ["large_parcel", 416, 312, 261, 3500, "kraft", 73],
+      ["parts_box", 198, 142, 89, 880, "blue", 47],
+      ["gift_box", 184, 184, 142, 455, "red", 32],
+      ["return_box", 224, 147, 62, 539, "ivory", 46],
+      ["book_mailer", 261, 184, 49, 712, "kraft", 42]
+    ]
+  },
+  {
+    "family": "balls",
+    "detail": "Ball diameter and a decorative equatorial stripe width. Zero leaves a plain ball.",
+    "rows": [
+      ["table_tennis_ball", 40, 3, "ivory", 0],
+      ["tennis_ball", 67, 58, "leaf", 3],
+      ["squash_ball", 41, 24, "ink", 0],
+      ["racquetball", 57, 40, "blue", 2],
+      ["golf_ball", 43, 46, "ivory", 0],
+      ["billiard_ball", 58, 168, "red", 18],
+      ["foam_ball", 94, 78, "citrus", 6],
+      ["rubber_ball", 81, 146, "teal", 8],
+      ["practice_ball", 115, 230, "gold", 10],
+      ["play_ball", 182, 327, "plum", 16]
+    ]
+  }
+]

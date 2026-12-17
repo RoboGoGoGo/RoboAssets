@@ -2,11 +2,35 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**2,821 named models in 113 families** · 2,408 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,061 design definitions in 113 families** · 2,821 preset IDs · 2,408 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
 ![A fork pin seats when aligned and stops when rotated. A pair of jaws closes on a dowel.](docs/contact.webp)
 
 The same fork pin drops **52 mm** into its receiver when aligned and stops at the rim when turned 45°. The gripper closes around a **24 mm** dowel under force applied to one jaw. [Render these three simulations](examples/contact_video.py) or [run their contact tests](tests/test_interactions.py).
+
+### Create variations without copying models
+
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **621 standalone definitions**. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+
+```python
+import roboassets as ra
+
+print(ra.designs("salad bowl"))
+bowl = ra.create("mixing_bowls/salad_bowl", width_mm=207, color="#395B8A", fidelity="L1")
+print(round(bowl.radial.capacity * 1e6), "mL")
+cold = ra.create("refrigerator", width=0.85, depth=0.72, height=1.90, shelves=4,
+                 finish="steel", fidelity="L2")
+batch = list(ra.sample("lift_lids/toy_chest", count=8, seed=42,
+                       width_mm=(400, 490), colors=["#2B6451", "#995331"]))
+```
+
+`width_mm` accepts integer widths between the first and last presets. Product lines recalculate proportions and mass. Furniture lines preserve hardware dimensions. Cabinet and refrigerator dimensions use metres. Use `scale=1.1` to enlarge an entire model uniformly, including its colliders, joint locations, slide travel and radial sections. Moving mass scales with volume. Hinge angles and control parameters stay fixed. Recheck holding forces after resizing. A resized mass loses its measurement attribution.
+
+`color` changes the dominant visible finish. Supply `part="base"` to change just one named part. `finish` accepts an `ra.Finish` or palette name and changes appearance independently of friction and density. Use `ra.apply_material` for physical overrides. An instance keeps its source ID, or a width suffix for interpolated products. Save `model.dumps()` to retain customizations.
+
+Run `python -m roboassets designs --family mixing_bowls` or `python -m roboassets show mixing_bowls/salad_bowl --width-mm 207 --color '#395B8A' --fidelity L1`. Family paths distinguish `flow_controls/soap_pump` from `dispensers/soap_pump`. When a standalone entry and a product line share both family and name, the standalone path ends in `@stock`.
+
+[Browse editable model data](src/roboassets/data) · [Read the authoring format](docs/authoring.md)
 
 ### Explore 300 new task objects
 
