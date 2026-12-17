@@ -116,3 +116,29 @@ def test_drone_rotor_sweep():
                 data.joint(j.name).qpos[0] = angle
         mj.mj_forward(model, data)
         assert not (data.contact.dist < -1e-6).any(), angle
+
+
+@pytest.mark.parametrize("key", [k for k, b in RIGS.items() if b.design.grams])
+def test_passive_room_stance(key):
+    pytest.importorskip("robophysics")
+    from roboassets.solids import detailed
+
+    robot = load_robot(key)
+    unit = ra.Place("robot", detailed(robot.asset), yaw=0.35)
+    world = ra.make_world([unit], dt=0.002)
+    start = unit.interaction_points(world)
+    world.step(steps=120)
+    for name, point in unit.interaction_points(world).items():
+        np.testing.assert_allclose(point, start[name], atol=5e-4, err_msg=name)
+
+
+def test_biped_counter_rotation():
+    robot = load_robot("humanoid_robot")
+    assert len(robot.joints) == 28
+    pose = robot.part_poses(robot.poses["squat"])
+    for side in ("left", "right"):
+        foot = pose[side + "_pad"]
+        # Equal and opposite hip and ankle angles keep soles level as knees flex.
+        np.testing.assert_allclose(foot[:3, :3], np.eye(3), atol=1e-10)
+    a, b = robot.interaction_points(), robot.interaction_points(robot.poses["wave"])
+    assert b["right_hand"][2] > a["right_hand"][2] + 0.65
