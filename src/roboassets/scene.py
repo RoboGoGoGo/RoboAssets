@@ -5,7 +5,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .model import Asset, frame
+from .model import Asset, _vec, frame
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,44 @@ class Place:
         mid = self.root @ np.r_[(lo + hi) / 2, 1]
         radius = abs(self.root[:3, :3]) @ ((hi - lo) / 2)
         return np.stack([mid[:3] - radius, mid[:3] + radius])
+
+    def on(self, support, name, asset, *, offset=(0, 0), yaw=0.0, gap=0.0):
+        """Place an asset on a named box at rest, relative to the support's center.
+
+        Offsets and yaw use the parent's axes. Gap raises the initial pose above
+        the surface. The result is independent, with no attachment or constraint.
+        """
+        part = next((p for p in self.asset.parts if p.name == support), None)
+        if part is None or not part.collision or len(part.size) != 3 or self.asset.movable:
+            raise ValueError("Expected a box support on fixed or articulated furniture")
+        if name == self.name or not 0 <= gap < np.inf:
+            raise ValueError("Expected a new name and a finite non-negative gap")
+        if not isinstance(asset, Asset) or not np.isfinite(yaw):
+            raise ValueError("Expected an asset and a finite yaw")
+        if not asset.movable and (part.link != "fixed" or gap):
+            raise ValueError("Fixed assets need a stationary support and zero gap")
+        x, y = _vec(offset, 2)
+        bottom = min(p.center[2] - p.half[2] for p in asset.parts if p.collision)
+        local = np.array(part.center) + (x, y, part.half[2] + gap - bottom)
+        child = Place(name, asset, local, yaw)
+        lo, hi = child.bounds
+        lo[2] -= gap  # Include the entire vertical drop.
+        extent = part.half[:2] - part.bevel
+        center = np.array(part.center[:2])
+        if (lo[:2] < center - extent - 1e-9).any() or (hi[:2] > center + extent + 1e-9).any():
+            raise ValueError(f"Object overhangs {support}")
+        # Test in furniture coordinates so turning the whole assembly does not
+        # change the result. Include overhead shelves, trim and closed doors.
+        for other in self.asset.parts:
+            if other is part:
+                continue
+            overlap = np.minimum(hi, other.center + other.half) - np.maximum(
+                lo, other.center - other.half
+            )
+            if (overlap > 1e-9).all():
+                raise ValueError(f"Object intersects {other.name}")
+        position = self.root @ np.r_[local, 1]
+        return Place(name, asset, position[:3], self.yaw + yaw)
 
     def handle(self, joint, q=0):
         j = next(j for j in self.asset.joints if j.name == joint)

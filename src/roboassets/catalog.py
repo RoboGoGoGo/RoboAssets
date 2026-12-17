@@ -205,6 +205,7 @@ def item(kind="can", *, finish=TEAL):
             ],
         )
     sizes = {
+        "jar": (0.047, 0.136, 0.38),
         "cup": (0.042, 0.108, 0.19),
         "can": (0.034, 0.122, 0.34),
         "bottle": (0.037, 0.241, 0.55),
@@ -228,22 +229,177 @@ def item(kind="can", *, finish=TEAL):
             )
         )
 
-    if kind == "bottle":
+    if kind == "jar":
+        band("ceramic", 0.059, r, 0.114, finish)
+        band("foot", 0.002, 0.041, 0.004, IVORY)
+        band("shoulder", 0.116, 0.044, 0.008, finish)
+        band("seal", 0.121, 0.041, 0.004, INK)
+        band("lid", 0.129, 0.046, 0.014, RAIL)
+        for i, z in enumerate((0.016, 0.092, 0.098)):
+            band(f"stripe_{i}", z, r + 0.0003, 0.003, IVORY)
+    elif kind == "bottle":
         band("base", h * 0.4, r, h * 0.8, finish)
         band("neck", h * 0.88, r * 0.52, h * 0.16, finish)
         band("cap", h * 0.96, r * 0.57, h * 0.08, STEEL)
         band("wrap", h * 0.4, r + 0.0003, h * 0.34, IVORY)
     elif kind == "plate":
         band("foot", 0.003, 0.071, 0.006, IVORY)
-        band("dish", 0.011, r, 0.014, IVORY)
+        band("dish", 0.01, r, 0.012, IVORY)
         band("well", 0.017, 0.088, 0.002, finish)
     else:
         band("shell", h / 2, r - 0.001, h - 0.004, finish)
-        for name, z in (("base", 0.002), ("rim", h - 0.002)):
+        for name, z in (("base", 0.002), ("rim", h - 0.003)):
             band(name, z, r, 0.004, STEEL if kind == "can" else IVORY)
         if kind == "cup":
-            band("interior", h - 0.0005, r - 0.004, 0.001, INK)
+            band("interior", h - 0.001, r - 0.004, 0.002, INK)
         else:
             band("label", h * 0.53, r - 0.0006, h * 0.28, IVORY)
-            band("seal", h - 0.0005, r * 0.29, 0.001, INK)
+            band("seal", h - 0.001, r * 0.29, 0.002, INK)
     return Asset(kind, parts)
+
+
+def rack(*, width=0.96, depth=0.42, height=1.44, levels=4, finish=INK):
+    """Freestanding shelving with recessed decks, uprights and rear retaining rails."""
+    w, d, h = width, depth, height
+    if not (
+        0.4 <= w <= 2
+        and 0.24 <= d <= 0.9
+        and 0.45 <= h <= 2.6
+        and type(levels) is int
+        and 2 <= levels <= 8
+        and (h - 0.15) / (levels - 1) >= 0.16
+    ):
+        raise ValueError("Invalid rack dimensions or level count")
+    parts = []
+    for i in range(4):
+        x = (w / 2 - 0.022) * (1 if i % 2 else -1)
+        y = (d / 2 - 0.022) * (1 if i > 1 else -1)
+        parts.extend(
+            [
+                Part(f"post_{i}", (x, y, h / 2), (0.034, 0.034, h), finish, bevel=0.003),
+                Part(
+                    f"foot_{i}",
+                    (x, y, 0.015),
+                    (0.044, 0.044, 0.03),
+                    INK,
+                    bevel=0.004,
+                    collision=False,
+                ),
+                Part(
+                    f"cap_{i}",
+                    (x, y, h - 0.005),
+                    (0.037, 0.037, 0.010),
+                    STEEL,
+                    bevel=0.002,
+                    collision=False,
+                ),
+            ]
+        )
+    for i in range(levels):
+        z = 0.085 + i * (h - 0.15) / (levels - 1)
+        parts.extend(
+            [
+                Part(
+                    f"shelf_{i}", (0, 0, z - 0.013), (w - 0.08, d - 0.016, 0.026), RAIL, bevel=0.002
+                ),
+                Part(
+                    f"guard_{i}",
+                    (0, d / 2 - 0.016, z + 0.021),
+                    (w - 0.08, 0.016, 0.042),
+                    finish,
+                    bevel=0.002,
+                ),
+                Part(
+                    f"beam_{i}",
+                    (0, -d / 2 + 0.022, z - 0.042),
+                    (w - 0.078, 0.034, 0.032),
+                    finish,
+                    bevel=0.002,
+                ),
+            ]
+        )
+        for side, s in (("l", -1), ("r", 1)):
+            x = s * (w / 2 - 0.022)
+            parts.extend(
+                [
+                    Part(
+                        f"brace_{i}_{side}",
+                        (x, 0, z - 0.042),
+                        (0.032, d - 0.078, 0.032),
+                        finish,
+                        bevel=0.002,
+                        collision=False,
+                    ),
+                    Part(
+                        f"clip_{i}_{side}",
+                        (x, -d / 2 + 0.005, z - 0.029),
+                        (0.036, 0.008, 0.058),
+                        finish,
+                        bevel=0.002,
+                        collision=False,
+                    ),
+                    Part(
+                        f"pin_{i}_{side}",
+                        (x, -d / 2 + 0.001, z - 0.029),
+                        (0.006,),
+                        BRASS,
+                        collision=False,
+                    ),
+                ]
+            )
+    return Asset("rack", parts)
+
+
+def organizer(*, width=0.48, depth=0.30, height=0.095, cells=3, finish=TEAL):
+    """Fixed open tray with physical walls and equally spaced dividers along X."""
+    w, d, h = width, depth, height
+    t = 0.009
+    if not (
+        0.16 <= w <= 1.2
+        and 0.12 <= d <= 0.7
+        and 0.045 <= h <= 0.32
+        and type(cells) is int
+        and 1 <= cells <= 8
+        and (w - t) / cells - t >= 0.07
+    ):
+        raise ValueError("Invalid organizer dimensions or cell count")
+    parts = []
+    for i in range(cells + 1):
+        x = (i - cells / 2) * (w - t) / cells
+        parts.append(Part(f"wall_{i}", (x, 0, h / 2), (t, d - 2 * t, h), finish, bevel=0.002))
+    for side, s in (("front", -1), ("back", 1)):
+        y = s * (d - t) / 2
+        parts.append(Part(side, (0, y, h / 2), (w, t, h), finish, bevel=0.002))
+        parts.append(
+            Part(
+                f"{side}_rim",
+                (0, y, h - 0.004),
+                (w, 0.012, 0.008),
+                finish,
+                bevel=0.003,
+                collision=False,
+            )
+        )
+    for i in range(cells):
+        x = (i - (cells - 1) / 2) * (w - t) / cells
+        parts.extend(
+            [
+                Part(f"cell_{i}", (x, 0, t / 2), ((w - t) / cells - t, d - 2 * t, t), finish),
+                Part(
+                    f"frame_{i}",
+                    (x, -d / 2, 0.49 * h),
+                    (0.064, 0.005, 0.025),
+                    BRASS,
+                    bevel=0.002,
+                    collision=False,
+                ),
+                Part(
+                    f"label_{i}",
+                    (x, -d / 2 - 0.0025, 0.49 * h),
+                    (0.055, 0.001, 0.016),
+                    IVORY,
+                    collision=False,
+                ),
+            ]
+        )
+    return Asset("organizer", parts)

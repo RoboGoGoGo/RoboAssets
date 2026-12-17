@@ -2,6 +2,12 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
+[![Fruit drops into a divided organizer and three jars ride in a drawer](docs/stocked.webp)](docs/stocked.jpg)
+
+[View the stocked rack](docs/stocked.jpg) · [Run the simulation](examples/stocked.py) · [Place objects on supports](#place-objects-on-supports)
+
+The rack, trays and drawers share the same placement API. Fruit falls into individual cells. The jars are free bodies carried by friction as the drawer slides. The animation slows playback and pauses at the open and closed positions.
+
 [![A hinged storage cabinet and a sliding drawer move under joint effort while an orange lands on the counter](docs/storage.webp)](docs/open.jpg)
 
 [Open the still](docs/open.jpg) · [Reproduce the animation](examples/showcase.py) · [Inspect the generators](src/roboassets/catalog.py)
@@ -23,6 +29,7 @@ For simulation or visualization install the matching adapters' dependencies sepa
 ```sh
 python -m pip install 'git+https://github.com/RoboGoGoGo/RoboPhysics.git'
 python -m pip install 'robographics[demo] @ git+https://github.com/RoboGoGoGo/RoboGraphics.git'
+python examples/stocked.py
 python examples/showcase.py
 ```
 
@@ -47,7 +54,30 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `storage(drawers=3)` | Separately named boxes with fronts, bottoms, sides, guides and pulls | One independent slide per drawer |
 | `storage(appliance=True, height=2)` | Refrigerator shell with shelves | Hinged door only |
 | `table()` | Top, four legs and trim | Fixed support |
-| `item(kind)` | `cup`, `carton`, `can`, `bottle`, `plate` or `fruit` | One free rigid body |
+| `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
+| `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
+| `item(kind)` | `jar`, `cup`, `carton`, `can`, `bottle`, `plate` or `fruit` | One free rigid body |
+
+## Place objects on supports
+
+Use `Place.on` to compute the starting pose from a named surface. This example runs with NumPy alone.
+
+```python
+import roboassets as ra
+
+rack = ra.Place("pantry", ra.rack(), center=(1, 2, 0), yaw=0.4)
+tray = rack.on("shelf_1", "tray", ra.organizer(cells=3), offset=(0.1, 0))
+tea = tray.on("cell_0", "tea", ra.item("jar"))
+orange = tray.on("cell_2", "orange", ra.item("fruit"), gap=0.08)
+places = [rack, tray, tea, orange]
+print(tea.center, orange.center)
+```
+
+Shelf indices start at the bottom. Cell indices start at the left when facing the front. Other useful surfaces include `"top"` on a table, `"cap"` on storage units, `"shelf_0"` in a cabinet and `"drawer_1_bottom"` inside a drawer bank. These are part names. Inspect `[p.name for p in rack.asset.parts]` for custom layouts.
+
+Offsets are measured from the center of the support in its local X and Y directions. Yaw is relative to the parent. A positive `gap` releases a free body above the surface. Add each placement to the world separately. A jar on a drawer can slide or tip because it has no attachment.
+
+The helper checks the child's bounding box against the flat support footprint and the parent's other parts, including the vertical drop path. It assumes closed joints. The check is conservative for rotated and rounded objects. Check other placements, ancestor shelves and joint travel separately. Fixed assets require a stationary support and zero gap.
 
 ## Apply force and render aligned observations
 
@@ -86,4 +116,4 @@ python -m pip install '.[test]'
 python -m pytest -q
 ```
 
-Adapter tests run when the respective engine is installed. They cover JSON round trips, invalid handles, travel stops, rotated placements, shared geometry, visual alignment and a free body settling on a support.
+Adapter tests run when the respective engine is installed. They cover JSON round trips, invalid handles, travel stops, rotated placements, shared geometry, visual alignment, blocked placements, nested trays, a falling object settling on a support and a free jar moving with a drawer.
