@@ -81,6 +81,13 @@ def _lanes(w, d, centers, stock):
 
 
 FLOORS = {
+    "utility_floor": _floor(
+        5400,
+        4200,
+        _concrete,
+        _lanes(5400, 4200, (-713, 713), _stock((140, 163, 156), "stone")),
+        "infrastructure",
+    ),
     "flat_roof": _floor(
         5600,
         4400,

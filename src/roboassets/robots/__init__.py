@@ -4,6 +4,7 @@ from .aerial import AERIAL
 from .arms import ARMS
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
+from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
 from .humanoids import HUMANOIDS
@@ -16,6 +17,7 @@ from .reach import shelf_picker
 from .service import SERVICE
 
 __all__ = [
+    "TRACKED",
     "delta_positions",
     "MOBILE_MANIPULATORS",
     "HUMANOIDS",
@@ -45,7 +47,8 @@ def load_robot(name):
 
 
 MOBILE_MANIPULATORS = {**DUO, "shelf_picker_robot": shelf_picker()}
-RIGS = {**ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
+TRACKED = {"inspection_crawler": tracked_crawler()}
+RIGS = {**TRACKED, **ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
 ROBOT_MODELS = {
     **{name: b.design for name, b in RIGS.items()},
     **WAREHOUSE,

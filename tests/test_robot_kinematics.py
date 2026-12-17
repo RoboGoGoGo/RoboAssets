@@ -162,3 +162,22 @@ def test_gantry_bed_height_and_stroke():
     bed = next(p for p in gantry.asset.parts if p.name == "top")
     low = gantry.interaction_points({"spindle": 0.279})["suction"]
     assert low[2] == pytest.approx(bed.center[2] + bed.half[2])
+
+
+def test_crawler_clears_track_hubs_and_camera_cradle():
+    mj = pytest.importorskip("mujoco")
+    rig = load_robot("inspection_crawler")
+    model = mj.MjModel.from_xml_string(rig.urdf().decode())
+    # Include neighbouring links. The flippers meet their drive axles and
+    # the mast slides inside a hollow housing throughout its extension.
+    model.opt.disableflags |= mj.mjtDisableBit.mjDSBL_FILTERPARENT
+    data = mj.MjData(model)
+    for f in np.linspace(0, 1, 101):
+        for j in rig.joints:
+            fraction = 1 - f if j.name == "right_flipper" else f
+            data.joint(j.name).qpos[0] = j.lower + fraction * (j.upper - j.lower)
+        mj.mj_forward(model, data)
+        assert not (data.contact.dist < -1e-6).any(), f
+    raised = rig.interaction_points(rig.poses["threshold"])
+    assert min(raised[side + "_tip"][2] for side in ("left", "right")) > 0.23
+    assert rig.interaction_points(rig.poses["pipe_scan"])["optical"][2] > 0.8

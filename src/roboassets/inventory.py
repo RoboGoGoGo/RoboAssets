@@ -22,6 +22,7 @@ from .construction import Block, Motion, Stock, register, rod, row
 from .flight_kit import FLIGHT_KIT
 from .flooring import FLOORS
 from .handling import HANDLING
+from .plant import PLANT
 from .robots import ROBOT_MODELS
 from .rooftop import ROOFTOP
 from .room_details import ROOM_DETAILS
@@ -114,6 +115,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["plant_equipment"] = PLANT
 COLLECTIONS["flight_equipment"] = FLIGHT_KIT
 COLLECTIONS["rooftop_equipment"] = ROOFTOP
 COLLECTIONS["stock_handling"] = HANDLING

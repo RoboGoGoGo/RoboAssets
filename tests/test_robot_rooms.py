@@ -231,3 +231,26 @@ def test_rooftop_flight_clearance():
         )
         for other in others:
             assert not (_overlap(leaf, other) > 1e-8).all(2).any()
+
+
+def test_pressure_dial_is_in_crawler_view():
+    room = {p.name: p for p in ra.place_environment("pump_room")}
+    machine = room["inspection_crawler"]
+    rig = ra.robots.load_robot(machine.asset.name)
+    q = rig.poses["read_gauge"]
+    origin = (machine.root @ np.r_[rig.interaction_points(q)["optical"], 1])[:3]
+    direction = (machine.root @ rig.transforms(q)["tilt"])[:3, :3] @ [0, -1, 0]
+    manifold = room["valve_manifold"]
+    tip = next(p for p in manifold.asset.parts if p.name == "indicator")
+    target = (manifold.root @ np.r_[np.subtract(tip.center, [0, tip.half[1], 0]), 1])[:3]
+    distance = np.linalg.norm(target - origin)
+    np.testing.assert_allclose(origin + distance * direction, target, atol=1e-7)
+    # Ray-box test on the entire open segment, including the tool trolley.
+    for item in room.values():
+        if item is machine:
+            continue
+        c, h = _boxes(item)
+        a, b = (c - h - origin) / direction, (c + h - origin) / direction
+        entry = np.maximum(np.minimum(a, b).max(1), 0)
+        exit_at = np.minimum(np.maximum(a, b).min(1), distance)
+        assert not (exit_at - entry > 1e-7).any(), item.name

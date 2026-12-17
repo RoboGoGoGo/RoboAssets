@@ -238,7 +238,37 @@ def _rooftop_inspection():
     )
 
 
+def _pump_room():
+    return (
+        *shell(
+            "utility_floor",
+            "plain_wall service_door utility_wall pass_through_bay",
+            "plain_wall transom_bay plain_wall",
+        ),
+        ("valve_manifold", -2183, -320, 0, 1),
+        ("level_tank", -1896, 1213, 0, 0),
+        ("pump_control_cabinet", 434, 1490, 0, 0),
+        ("centrifugal_pump", 1708, 306, 0, 0),
+        ("centrifugal_pump", 1708, 1285, 0, 0),
+        ("discharge_header", 2114, 795.5, 859, 0),
+        # A 12 degree upward sight line intersects the dial center at z=1180.
+        ("inspection_crawler", -100.32944, -470.98656, 0, 0),
+        ("folding_field_table", 1825, -1121, 0, 0),
+        ("bench_multimeter", 1511, -1101, 849, 0),
+        ("optical_tachometer", 1821, -1194, 849, 0),
+        ("precision_gauge_case", 2128, -1122, 849, 0),
+        ("service_caddy", 1887, -1726, 0, 0),
+        ("workshop_trolley", -1610, -1641, 0, 0),
+        ("wire_tote", -1610, -1641, 483, 0),
+        ("open_end_wrench", -1418, -1641, 858, 0),
+        ("inspection_thermometer", -1624, -1641, 858, 0),
+        ("handheld_multimeter", -1812, -1641, 858, 0),
+        ("first_aid_case", -1610, -1641, 108, 0),
+    )
+
+
 STATIONS = {
+    "pump_room": _pump_room(),
     "rooftop_inspection": _rooftop_inspection(),
     "clinic_ward": _ward(),
     "parts_stockroom": tuple(_stockroom()),

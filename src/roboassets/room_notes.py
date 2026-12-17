@@ -1,6 +1,7 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
+    "pump_room": "A tracked crawler faces a pressure gauge in the service aisle between the pump skid and the valve manifold.",
     "rooftop_inspection": "An inspection drone sits on its landing deck between the condenser units, weather mast and flight kit.",
     "tug_dispatch": "A tug hauls a two-tote wagon between the loaded freight pallets and the restocking benches.",
     "tote_transfer": "A loaded roller robot backs into the transfer gap between the infeed and scanner belt.",
