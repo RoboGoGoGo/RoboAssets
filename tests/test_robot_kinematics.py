@@ -142,3 +142,14 @@ def test_biped_counter_rotation():
         np.testing.assert_allclose(foot[:3, :3], np.eye(3), atol=1e-10)
     a, b = robot.interaction_points(), robot.interaction_points(robot.poses["wave"])
     assert b["right_hand"][2] > a["right_hand"][2] + 0.65
+
+
+def test_gantry_bed_height_and_stroke():
+    gantry = load_robot("cartesian_gantry_robot")
+    pickup = gantry.interaction_points(gantry.poses["pickup"])["suction"]
+    release = gantry.interaction_points(gantry.poses["release"])["suction"]
+    np.testing.assert_allclose(pickup, [-0.264, -0.164, 0.128])
+    np.testing.assert_allclose(release, [0.264, 0.104, 0.128])
+    bed = next(p for p in gantry.asset.parts if p.name == "top")
+    low = gantry.interaction_points({"spindle": 0.279})["suction"]
+    assert low[2] == pytest.approx(bed.center[2] + bed.half[2])

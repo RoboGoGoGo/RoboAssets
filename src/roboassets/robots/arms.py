@@ -87,6 +87,7 @@ def _scara():
                     rod(shell, "z", 91, 138, x, 150, 432),
                     B(shell, 120, 256, 91, x, 22, 432),
                     *rim(turquoise, 120, 120, 91, 32, x=x, y=y, z=432),
+                    *rim(c.iron, 56, 56, 79, 3, x=x, y=y, z=438),
                     *rim(slate, 110, 110, 13, 27, x=x, y=y, z=523),
                     rod(slate, "z", 19, 124, x, 150, 523),
                     rod(turquoise, "z", 29, 109, x, 150, 542),
@@ -292,4 +293,93 @@ def _six_axis():
     )
 
 
-ARMS = {"scara_pick_robot": _scara(), "six_axis_robot": _six_axis()}
+def _gantry():
+    # Clear bed and orthogonal rail stages, with a vertical vacuum pickup spindle.
+    base = [
+        B(slate, 1160, 824, 57),
+        B(c.steel, 925, 692, 13, z=57, name="top"),
+        *row(2, 1020, B(c.iron, 66, 822, 42, z=57)),
+        *row(2, 1020, B(turquoise, 78, 822, 16, z=99)),
+        *row(2, 1020, B(c.steel, 31, 806, 16, z=115)),
+        *row(2, 845, B(slate, 8, 660, 2, z=70)),
+        *row(2, 266, B(slate, 8, 660, 2, z=70)),
+        B(visor, 307, 12, 36, y=-418, z=10),
+        *row(5, 45, B(cyan, 22, 5, 6, y=-426.5, z=25)),
+        *row(2, 1092, B(amber, 46, 44, 26, y=-352, z=57)),
+    ]
+    bridge = [
+        B(turquoise, 1090, 92, 80, z=636),
+        B(slate, 1086, 18, 49, y=-55, z=651),
+        *row(2, 36, B(c.steel, 1068, 10, 9, y=-69, z=675), "z"),
+    ]
+    for s in (-1, 1):
+        bridge.extend(
+            (
+                B(slate, 99, 160, 41, x=s * 510, z=131),
+                B(shell, 78, 102, 464, x=s * 510, z=172),
+                B(c.steel, 10, 58, 430, x=s * 554, z=187),
+                rod(slate, "x", 40, 84, x=s * 565, z=634),
+                rod(amber, "x", 7, 43, x=s * 588.5, z=654.5),
+            )
+        )
+    return robot(
+        "robot_arms",
+        "assembly",
+        49,
+        base,
+        (
+            ("bridge", "base", "slide_y", (0, 0, 131), (-300, 300), 13, 312, 1.4, tuple(bridge)),
+            (
+                "carriage",
+                "bridge",
+                "slide_x",
+                (0, -74, 676),
+                (-366, 366),
+                2.34,
+                143,
+                1.6,
+                (
+                    B(slate, 143, 29, 137, y=-88.5, z=607),
+                    *rim(turquoise, 132, 122, 124, 30, y=-164, z=612),
+                    *rim(slate, 129, 120, 14, 29, y=-164, z=736),
+                    B(visor, 96, 9, 44, y=-229.5, z=659),
+                    B(cyan, 56, 4, 7, y=-236, z=678),
+                    *rim(c.iron, 72, 62, 111, 4, y=-164, z=619),
+                    *row(2, 57, B(c.steel, 6, 54, 98, y=-164, z=626)),
+                    *row(2, 48, B(c.steel, 51, 6, 98, y=-164, z=626), "y"),
+                ),
+            ),
+            (
+                "spindle",
+                "carriage",
+                "slide_-z",
+                (0, -164, 648),
+                (0, 279),
+                1.04,
+                140,
+                0.8,
+                (
+                    B(c.steel, 51, 42, 574, y=-164, z=436),
+                    B(slate, 88, 70, 21, y=-164, z=415),
+                    rod(turquoise, "z", 31, 69, y=-164, z=384),
+                    rod(slate, "z", 15, 44, y=-164, z=369),
+                    cylinder("cup", c.rubber, "z", 20, 79, 0, -164, 349),
+                    B(amber, 59, 54, 23, y=-164, z=1010),
+                ),
+            ),
+        ),
+        (pin("suction", "cup", "pick transfer release", (0, 0, -1)),),
+        {
+            "pickup": {"carriage": -264, "spindle": 221},
+            "lift": {"carriage": -264},
+            "transfer": {"bridge": 268, "carriage": 264},
+            "release": {"bridge": 268, "carriage": 264, "spindle": 221},
+        },
+    )
+
+
+ARMS = {
+    "scara_pick_robot": _scara(),
+    "six_axis_robot": _six_axis(),
+    "cartesian_gantry_robot": _gantry(),
+}
