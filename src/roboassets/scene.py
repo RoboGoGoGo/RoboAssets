@@ -222,6 +222,7 @@ def make_world(places, *, dt=0.005, **options):
     from robophysics.world import World
 
     fixed, fixtures, bodies, aliases = [], [], [], {}
+    systems = []
     for p in _unique(places):
         root = p.root
         rotation = root[:3, :3]
@@ -269,9 +270,15 @@ def make_world(places, *, dt=0.005, **options):
             )
             fixtures.append(joint)
             aliases[key] = joint
+        if p.asset.behavior is not None:
+            from .systems import components
+
+            systems.extend(components(p, aliases))
     if not (bodies or fixtures):
         raise ValueError("Add at least one movable body or articulated asset")
     if fixed:
         options["scene"] = StaticScene(fixed)
     options.setdefault("floor", 0.0)
-    return World(Machine(fixtures=fixtures), dt=dt, bodies=bodies, aliases=aliases, **options)
+    return World(
+        Machine(*systems, fixtures=fixtures), dt=dt, bodies=bodies, aliases=aliases, **options
+    )

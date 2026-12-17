@@ -70,6 +70,8 @@ def search(query="", *, family=None, motion=None):
 @lru_cache(maxsize=128)
 def load(name, *, fidelity="L0"):
     """Construct a named default asset on demand, sharing recent immutable results."""
+    if fidelity == "L2":
+        return replace(load(name), behavior=name)
     if fidelity == "L1":
         from .solids import detailed
 

@@ -272,6 +272,35 @@ A placement name prefixes joint and body aliases. Controls persist until changed
 
 ## Data and limits
 
+### Functional appliances
+
+Use `L2` to attach simulation components to a placement. The preset name is serialized in `roboassets/3`. Each placement owns independent state. Use RoboPhysics commit `c10d4e3` or later.
+
+```python
+import roboassets as ra
+
+unit = ra.Place("cold", ra.load("refrigerator", fidelity="L2"))
+world = ra.make_world([unit])
+temperature = world.key("cold.inside", "temperature")
+print(world.observe()[temperature])  # kelvin
+state = world.step(steps=100)
+print(state[temperature], state[world.key("cold.cooler", "watts")])
+```
+
+| Model | Controls and observations relative to the placement | Behavior |
+|---|---|---|
+| `refrigerator` | `door.effort`, `inside.temperature`, `cooler.watts` | Thermostat switches cooling on at 279.15 K and off at 276.15 K. Opening the door increases heat exchange. |
+| `oven` | `switch.closed`, `inside.temperature` | Electric heater with 463.15–473.15 K thermostat |
+| `microwave` | `switch.closed`, `door.effort`, `load.current` | Series interlock cuts heating when the door opens |
+| `lamp` | `switch.closed`, `load.current` | Switched resistive load, without automatic scene illumination |
+| `sink` | `tap.opening`, `drain.opening`, `basin.volume`, `basin.spilled` | Finite supply and drain, valve openings from 0 to 1, volumes in m³ |
+
+Use `world.key("cold.door", "effort")` to get an action key. The three appliance doors include a spring and damper. These are lumped models with an equivalent finite DC supply, one temperature per compartment and fixed coefficients. They do not resolve airflow or spatial heating. Keep functional placements separate from flattened assemblies.
+
+Use `ra.make_world(places, fixture_contacts=True)` to solve contact between moving hinges and slides. This option adds work only when requested and requires scalar RoboPhysics. The refrigerator supports `WorldBatch` on CPU or CUDA. The oven and microwave use two switches in series and require the scalar solver.
+
+Run `python examples/benchmark_fidelity.py` to compare a resting ball on a proxy with one inside a hollow cup and to measure independent refrigerators. Append `--cuda --size 8192` with the RoboPhysics CUDA dependencies for synchronized throughput and a CPU state comparison. Batch throughput counts every environment separately.
+
 ### Choose collision detail per object
 
 `L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl and tumbler have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. Boxes and spheres already have analytic geometry and reject `L1`. Only upgrade objects whose curved surfaces or openings affect the task.
@@ -307,7 +336,7 @@ Radial shapes and physical records use `roboassets/3`. Assets without these fiel
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
 
-The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid, and the ball models use simple spheres with optional stripes. The default cup has a solid proxy. The refrigerator has no cooling system. Joint travel limits do not by themselves prevent collisions between two fixtures. Check layout clearances before driving them. Scene generation, control policies and rendering are separate responsibilities.
+The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid, and the ball models use simple spheres with optional stripes. The default cup has a solid proxy. Cooling requires L2. Check layout clearances against fixed geometry even when moving fixture contacts are enabled. Scene generation, control policies and rendering are separate responsibilities.
 
 ## Local validation
 

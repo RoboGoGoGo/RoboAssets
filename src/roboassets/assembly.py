@@ -18,6 +18,9 @@ def assemble(name, components):
     """
     parts, joints = [], []
     for component in components:
+        model = component.asset if isinstance(component, Place) else component
+        if isinstance(model, Asset) and model.behavior is not None:
+            raise ValueError("Keep functional assets as standalone placements")
         if isinstance(component, Asset):
             if component.movable:
                 raise ValueError("Keep free objects separate from assemblies")

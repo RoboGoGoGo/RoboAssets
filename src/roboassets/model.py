@@ -225,6 +225,7 @@ class Asset:
     parts: tuple
     joints: tuple = ()
     radial: Radial | None = None
+    behavior: str | None = None
 
     def __post_init__(self):
         _name(self.name)
@@ -243,6 +244,16 @@ class Asset:
                 raise ValueError("A free asset needs one collision proxy and no fixtures")
         elif used - {"fixed"} != links:
             raise ValueError("Joint and link names do not match")
+        if self.behavior is not None:
+            required = {
+                "refrigerator": "door",
+                "microwave": "door",
+                "oven": "door",
+                "lamp": "arm",
+                "sink": "spout",
+            }
+            if self.behavior not in required or required[self.behavior] not in links:
+                raise ValueError("Unknown behavior or missing joint")
         if self.radial is not None:
             proxy = next((p for p in self.parts if p.collision), None)
             if not (
@@ -290,10 +301,11 @@ class Asset:
                     del row[field]
                 else:
                     version = "roboassets/3"
-        if self.radial is None:
-            del spec["radial"]
-        else:
-            version = "roboassets/3"
+        for field in ("radial", "behavior"):
+            if spec[field] is None:
+                del spec[field]
+            else:
+                version = "roboassets/3"
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
@@ -302,6 +314,8 @@ class Asset:
         if doc.get("schema") not in ("roboassets/1", "roboassets/2", "roboassets/3"):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
+        if "behavior" in spec and doc["schema"] != "roboassets/3":
+            raise ValueError("Behavior requires roboassets/3")
         if "radial" in spec:
             if doc["schema"] != "roboassets/3":
                 raise ValueError("Radial shapes require roboassets/3")
