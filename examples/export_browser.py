@@ -45,7 +45,7 @@ def package():
     from everyday import render, rg
 
     result = []
-    renderer = rg.Renderer(480, 400, shadow_size=512)
+    renderer = rg.Renderer(960, 720, shadow_size=512)
     for kind, items, place, filename in (
         ("Rooms", ra.ENVIRONMENTS, ra.place_environment, "environments.zip"),
         ("Sets", ra.SETS, ra.place_set, "everyday.zip"),
@@ -53,6 +53,7 @@ def package():
         with ZipFile(DOCS / filename) as archive:
             records = json.loads(archive.read("index.json"))["sets"]
             for name in items:
+                print(f"Rendering {name}", flush=True)
                 places = place(name)
                 bounds = np.stack([p.bounds for p in places])
                 rows = records[name]
@@ -87,6 +88,7 @@ def package():
                         dict(
                             **asdict(entry),
                             kind="Models",
+                            codes=[m.text for m in model.markings if m.style == "barcode"],
                             size=dimensions(np.ptp(model.bounds, axis=0)),
                             joints=[joint(model, j) for j in model.joints],
                             image=preview(sheet.crop((x, y, x + 240, y + 200))),

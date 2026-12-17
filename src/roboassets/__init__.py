@@ -8,7 +8,7 @@ from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, tabl
 from .closures import CLOSURES, ScrewCap
 from .coupled import LiquidScene, deformable
 from .devices import Device
-from .environments import ENVIRONMENTS, place_environment
+from .environments import ENVIRONMENTS, place_environment, place_truck
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .kits import dock
@@ -25,6 +25,7 @@ __all__ = [
     "SETS",
     "ENVIRONMENTS",
     "place_environment",
+    "place_truck",
     "DISPLAYS",
     "place_set",
     "CLOSURES",

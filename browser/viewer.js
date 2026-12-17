@@ -22,6 +22,8 @@ for (const r of items) {
     r.environment,
     r.motion,
     r.behavior,
+    ...(r.codes || []),
+    r.family?.endsWith("_fleet") ? "truck" : "",
     ...(r.parts || []),
     ...(r.components || []),
     ...(r.interactions || []),
@@ -347,6 +349,7 @@ function select(r) {
     : Array.from(
         new Set([
           r.environment,
+          ...r.codes,
           ...r.materials,
           ...r.interactions,
           ...r.mechanisms,

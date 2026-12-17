@@ -50,4 +50,4 @@ def gallery(groups, place, columns, filename):
 
 if __name__ == "__main__":
     gallery(GROUPS, ra.place_set, 3, "displays.jpg")
-    gallery(ra.ENVIRONMENTS, ra.place_environment, 2, "environments.jpg")
+    gallery(ra.ENVIRONMENTS, ra.place_environment, 3, "environments.jpg")

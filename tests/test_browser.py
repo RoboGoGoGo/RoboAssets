@@ -12,7 +12,7 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
 def _library():
-    with ZipFile(DOCS / "browser-0.18.0.zip") as archive:
+    with ZipFile(DOCS / "browser-0.19.0.zip") as archive:
         assert archive.testzip() is None
         html = archive.read("RoboAssets.html")
     assert b"/* viewer-bundle */" not in html and b"<script src=" not in html
@@ -26,7 +26,7 @@ def test_offline_downloads():
     assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS)
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
-    with ZipFile(DOCS / "visuals-0.18.0.zip") as visuals:
+    with ZipFile(DOCS / "visuals-0.19.0.zip") as visuals:
         for entry in entries:
             row = index[entry.name]
             assert row["kind"] == "Models"
@@ -35,6 +35,7 @@ def test_offline_downloads():
             assert glb == visuals.read(f"{entry.family}/{entry.name}.glb")
             assert b64decode(row["image"])[8:12] == b"WEBP"
             asset = ra.load(entry.name)
+            assert row["codes"] == [m.text for m in asset.markings if m.style == "barcode"]
             assert ra.ggg.loads(b64decode(row["native"])) == asset
             if asset.joints:
                 end = 20 + int.from_bytes(glb[12:16], "little")

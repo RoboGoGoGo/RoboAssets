@@ -18,7 +18,7 @@ def _convert(entry):
     model = ra.load(entry.name)
     data = _glb(model)
     scene = trimesh.load_scene(io.BytesIO(data), file_type="glb")
-    if len(scene.graph.nodes_geometry) != sum(p.visible for p in model.parts):
+    if len(scene.graph.nodes_geometry) != sum(p.visible for p in model.parts) + len(model.markings):
         raise ValueError(f"Lost geometry in {entry.name}")
     if not np.isfinite(scene.bounds).all() or np.any(scene.extents <= 0):
         raise ValueError(f"Invalid bounds for {entry.name}")

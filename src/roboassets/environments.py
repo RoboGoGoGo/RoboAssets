@@ -4,9 +4,17 @@ from math import pi
 
 import numpy as np
 
-from .library import load
+from .library import load, search
 from .model import frame
 from .scene import Place
+
+
+def _stock(x, y, pitch, shelves):
+    """Facing rows on the front edge of a bay, from the lowest shelf up."""
+    for i, (key, count, spacing) in enumerate(shelves):
+        for j in range(count):
+            yield key, x + (j - (count - 1) / 2) * spacing, y, 160 + i * pitch, 0
+
 
 _LAYOUTS = {
     "guest_suite": (
@@ -115,7 +123,215 @@ _LAYOUTS = {
         ("chain_driver", 98, -134, 0, 0),
         ("thrust_plate", -98, -134, 0, 0),
     ),
+    "fixture_station": (
+        ("grid_plate", -115, 0, 6, 0),
+        *(("tower_stud", x, y, 0, 0) for x in (-155, -75) for y in (-40, 40)),
+        *(("square_washer", x, y, 14, 0) for x in (-155, -75) for y in (-40, 40)),
+        *(("square_nut", x, y, 17, 0) for x in (-155, -75) for y in (-40, 40)),
+        ("frame_plate", 55, 0, 6, 0),
+        *(("locating_stud", x, y, 0, 0) for x in (15, 95) for y in (-40, 40)),
+        ("bridge_plate", 0, -138, 0, 0),
+        ("tee_plate", -128, -138, 0, 0),
+        ("bearing_block", 128, -160, 0, 0),
+        ("wing_nut", 128, -112, 0, 0),
+    ),
+    "positioning_bench": (
+        ("prep_station", 0, 0, 0, 0),
+        ("cross_feed_table", -364, -140, 900, 0),
+        ("linear_actuator", 237, -152, 900, 0),
+        ("optical_stage", -410, 101, 900, 0),
+        ("roller_saddle", -93, 138, 900, 0),
+        ("rack_feed", 311, 119, 900, 0),
+        ("grid_plate", -69, -123, 900, 0),
+    ),
+    "apartment_entry": (
+        ("panel_door", -1120, 1260, 0, 0),
+        ("peg_wall", 20, 1260, 0, 0),
+        ("mirror_wall", 1220, 1260, 0, 0),
+        ("wainscot_wall", -1740, 570, 0, 1),
+        ("french_bay", -1740, -780, 0, 1),
+        ("shoe_bench", 0, 973, 0, 0),
+        ("entry_console", 1210, 930, 0, 0),
+        ("mushroom_lamp", 1500, 930, 760, 0),
+        ("valet_tray", 985, 930, 760, 0),
+        ("standing_lantern", -1320, -1000, 0, 0),
+    ),
+    "reading_room": (
+        ("batten_wall", -1500, 1300, 0, 0),
+        ("curtained_bay", 150, 1300, 0, 0),
+        ("acoustic_wall", 1800, 1300, 0, 0),
+        ("shoji_slider", -2180, -75, 0, 1),
+        ("library_bookcase", -1430, 988, 0, 0),
+        ("reading_chair", 1575, 610, 0, 0),
+        ("floor_reading_lamp", 2135, 660, 0, 0),
+        ("loveseat", 0, 456, 0, 0),
+        ("coffee_table", 0, -786, 0, 0),
+        ("folded_throw", -234, -786, 428, 0),
+        ("paper_lantern", 314, -786, 428, 0),
+    ),
+    "supermarket_aisle": (
+        ("gondola_bay", -610, 310, 0, 0),
+        ("gondola_bay", 610, 310, 0, 0),
+        *_stock(
+            -610,
+            152,
+            354,
+            (
+                ("basmati_rice", 6, 188),
+                ("cake_flour", 7, 161),
+                ("corn_flakes", 5, 222),
+                ("bran_clusters", 6, 193),
+                ("breakfast_tea", 7, 162),
+            ),
+        ),
+        *_stock(
+            610,
+            152,
+            354,
+            (
+                ("penne", 8, 143),
+                ("spaghetti", 3, 351),
+                ("brown_sugar", 9, 126),
+                ("espresso_beans", 7, 159),
+                ("table_salt", 10, 111),
+            ),
+        ),
+        ("store_trolley", -732, -822, 0, 1),
+        ("paper_grocery_bag", 428, -436, 0, 0),
+    ),
+    "chilled_aisle": (
+        ("dairy_chiller", -666, 350, 0, 0),
+        ("drink_chiller", 750, 350, 0, 0),
+        *_stock(
+            -666,
+            182,
+            360,
+            (
+                ("egg_dozen", 4, 340),
+                ("yogurt_four_pack", 9, 150),
+                ("tofu_pack", 8, 170),
+                ("almond_drink", 12, 110),
+                ("heavy_cream", 10, 134),
+            ),
+        ),
+        *_stock(
+            750,
+            215,
+            475,
+            (
+                ("spring_water_pack", 3, 378),
+                ("lemon_soda", 4, 291),
+                ("sparkling_water", 5, 232),
+                ("iced_coffee", 6, 184),
+            ),
+        ),
+        ("hand_basket", 680, -633, 0, 0),
+    ),
+    "market_checkout": (
+        ("checkout_belt", -1160, 0, 0, 0),
+        ("scanner_island", 115, 0, 0, 0),
+        ("register_stand", 1010, 0, 0, 0),
+        ("bag_rack", 1910, 0, 0, 0),
+        ("card_reader", 1215, -166, 905, 0),
+        ("receipt_printer", 750, 90, 905, 0),
+        ("cash_tray", 811, -148, 905, 0),
+        ("shopping_divider", -987, 0, 884, 1),
+        ("corn_flakes", -1840, 32, 884, 0),
+        ("pineapple_juice", -1470, 97, 884, 0),
+        ("brown_sugar", -1470, -88, 884, 0),
+        ("egg_dozen", -687, 0, 884, 0),
+        ("cheddar_block", 115, 0, 892, 0),
+        ("store_trolley", -1280, -1030, 0, 1),
+        ("counter_stool", 1080, 839, 0, 2),
+    ),
+    "loading_dock": (
+        ("cabover_chassis", 0, 2020, 0, 0),
+        ("flat_deck_module", 1075, 2020, 1200, 0),
+        ("stringer_export_pallet", 200, 2020, 1505, 0),
+        ("stringer_export_pallet", 2065, 2020, 1505, 0),
+        ("warehouse_forklift", 1190, -1400, 0, 0),
+        ("stringer_export_pallet", -1450, -1400, 0, 0),
+        ("pallet_stacker", -2830, -1390, 0, 1),
+    ),
+    "bus_interchange": (
+        ("city_bus", -250, 0, 0, 0),
+        ("bus_shelter", -1940, 3310, 0, 0),
+        ("park_bench", 1230, 3120, 0, 0),
+        ("park_bench", 3370, 3120, 0, 0),
+        *(("bollard", x, 2030, 0, 0) for x in range(-4800, 4801, 1200)),
+        ("airport_taxi", 2610, -3500, 0, 0),
+        ("city_hatchback", -3140, -3500, 0, 0),
+    ),
+    "delivery_yard": (
+        ("bonnet_chilled_box", -1060, 4110, 0, 0),
+        ("crew_cab_utility_body", -1060, 905, 0, 0),
+        ("parcel_van", -845, -2240, 0, 0),
+        ("yard_forklift", 4770, 2800, 0, 1),
+        ("baggage_dolly", 4680, -1980, 0, 1),
+    ),
 }
+
+
+def _section(layout, dx, dy):
+    """Translate an existing group before assigning globally unique instance IDs."""
+    return ((key, x + dx, y + dy, z, turns) for key, x, y, z, turns in _LAYOUTS[layout])
+
+
+_LAYOUTS["neighborhood_market"] = (
+    *_section("supermarket_aisle", -1550, 1780),
+    *_section("chilled_aisle", 1250, 1780),
+    *_section("market_checkout", -625, -1270),
+    ("storefront_bay", -3160, 1140, 0, 1),
+    ("glass_slider", -3160, -1340, 0, 1),
+    ("plain_wall", -2470, 2730, 0, 0),
+    ("notice_wall", -1270, 2730, 0, 0),
+    ("clerestory_bay", 230, 2730, 0, 0),
+    ("studio_bay", 2330, 2730, 0, 0),
+    ("express_kiosk", 2400, -1260, 0, 1),
+    ("produce_scale", 2400, -505, 0, 1),
+    ("hand_basket", 2400, -505, 910, 1),
+)
+_LAYOUTS["studio_apartment"] = (
+    ("wainscot_wall", -3000, 2620, 0, 0),
+    ("picture_bay", -1500, 2620, 0, 0),
+    ("batten_wall", 0, 2620, 0, 0),
+    ("french_bay", 1350, 2620, 0, 0),
+    ("french_bay", 2850, 2620, 0, 0),
+    ("panel_door", -3675, 1890, 0, 1),
+    ("mirror_wall", -3675, 750, 0, 1),
+    ("tile_wall", -3675, -450, 0, 1),
+    ("tile_wall", -3675, -1650, 0, 1),
+    ("spindle_single", -1650, 1290, 0, 0),
+    ("single_mattress", -1650, 1290, 300, 0),
+    ("single_quilt", -1650, 1000, 462, 0),
+    ("sleep_pillow", -1650, 1980, 462, 0),
+    ("night_drawers", -852, 2145, 0, 0),
+    ("bedside_lamp", -852, 2145, 526, 0),
+    ("library_bookcase", -213, 1550, 0, 1),
+    ("library_bookcase", -213, 620, 0, 1),
+    ("loveseat", 1720, 1660, 0, 0),
+    ("reading_chair", 3030, 1110, 0, -1),
+    ("floor_reading_lamp", 3020, 1940, 0, 0),
+    ("coffee_table", 1720, 135, 0, 0),
+    ("television_remote", 1720, 115, 428, 0),
+    ("folded_throw", 1390, 135, 428, 0),
+    ("wash_station", -3050, -850, 0, 1),
+    ("prep_station", -3050, -2110, 0, 1),
+    ("panini_grill", -3050, -2440, 900, 1),
+    ("batch_brewer", -3050, -1820, 900, 1),
+    ("pastry_station", -870, -1900, 0, 1),
+    ("counter_stool", 0, -2150, 0, -1),
+    ("counter_stool", 0, -1570, 0, -1),
+)
+_LAYOUTS["freight_terminal"] = (
+    *_section("loading_dock", -4770, 2110),
+    *_section("delivery_yard", 4260, -460),
+    *_section("inspection_line", -4110, -3210),
+    ("aisle_endcap", -8310, -2630, 0, 1),
+    ("stocking_trolley", -7100, -3450, 0, 0),
+    ("stringer_export_pallet", -6960, -1970, 0, 0),
+    *(("bollard", x, -1050, 0, 0) for x in (-7650, -6090, -4530, -2970)),
+)
 ENVIRONMENTS = tuple(_LAYOUTS)
 
 
@@ -139,3 +355,22 @@ def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix=""):
             )
         )
     return tuple(result)
+
+
+def place_truck(chassis, body, center=(0, 0, 0), *, yaw=0.0, prefix=""):
+    """Seat a removable body on a chassis. Center and yaw refer to the chassis.
+
+    Return two independent L1 placements. The deck stops constrain horizontal
+    travel by contact. There is no lock or joint between the two bodies.
+    """
+
+    if chassis not in {e.name for e in search(family="truck_chassis")}:
+        raise ValueError("Choose a truck chassis")
+    if body not in {e.name for e in search(family="truck_bodies")}:
+        raise ValueError("Choose a truck body")
+    base = Place(prefix + chassis, load(chassis, fidelity="L1"), center, yaw)
+    module = load(body, fidelity="L1")
+    deck = next(p for p in module.parts if p.name == "deck")
+    offset = np.array([deck.center[0], deck.center[1], module.bounds[0, 2]])
+    location = base.interaction_points()["mount"] - base.root[:3, :3] @ offset
+    return base, Place(prefix + body, module, location, yaw)

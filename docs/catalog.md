@@ -1,12 +1,12 @@
 # Asset catalog
 
-6,321 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+6,553 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [passenger_vehicles](#passenger_vehicles) · [truck_chassis](#truck_chassis) · [truck_bodies](#truck_bodies) · [depot_vehicles](#depot_vehicles) · [public_transport](#public_transport) · [shopping_equipment](#shopping_equipment) · [dry_groceries](#dry_groceries) · [chilled_groceries](#chilled_groceries) · [beverage_packs](#beverage_packs) · [fixture_plates](#fixture_plates) · [fixture_studs](#fixture_studs) · [fixture_hardware](#fixture_hardware) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [store_bays](#store_bays) · [retail_counters](#retail_counters) · [wall_sections](#wall_sections) · [window_bays](#window_bays) · [swing_doors](#swing_doors) · [sliding_doors](#sliding_doors) · [positioning_stages](#positioning_stages) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [cabover_fleet](#cabover_fleet) · [bonnet_fleet](#bonnet_fleet) · [tandem_fleet](#tandem_fleet) · [crew_cab_fleet](#crew_cab_fleet) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
 
 ## household
 
@@ -3064,6 +3064,208 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `kibble_scoop` | 82 × 230 × 42 | 76 | free | — | utility_room | grasp, lift, scoop | — |
 | `chew_bone` | 213 × 64 × 36 | 156 | free | — | utility_room | grasp, lift | — |
 
+## passenger_vehicles
+
+![passenger_vehicles](catalog/passenger_vehicles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `city_hatchback` | 3854 × 1750 × 1457 | 1085000 | free | — | street | grasp, lift | — |
+| `family_sedan` | 4934 × 1900 × 1518 | 1470000 | free | — | street | grasp, lift | — |
+| `station_wagon` | 5074 × 1920 × 1657 | 1690000 | free | — | street | grasp, lift | — |
+| `sport_coupe` | 4524 × 1870 × 1421 | 1370000 | free | — | street | grasp, lift | — |
+| `compact_crossover` | 4654 × 1910 × 1722 | 1580000 | free | — | street | grasp, lift | — |
+| `trail_suv` | 5330 × 2065 × 1859 | 2290000 | free | — | street | grasp, lift | — |
+| `passenger_minivan` | 5304 × 2010 × 1846 | 2050000 | free | — | street | grasp, lift | — |
+| `airport_taxi` | 4984 × 1925 × 1741 | 1640000 | free | — | street | grasp, lift | — |
+| `crew_pickup` | 5774 × 2100 × 1837 | 2410000 | free | — | street | grasp, lift, load | — |
+| `work_pickup` | 5624 × 2040 × 1777 | 2180000 | free | — | street | grasp, lift, load | — |
+
+## truck_chassis
+
+![truck_chassis](catalog/truck_chassis.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cabover_chassis` | 6854 × 2530 × 2695 | 4020000 | free | — | depot | grasp, lift, mount | — |
+| `bonnet_chassis` | 7994 × 2530 × 2695 | 4850000 | free | — | depot | grasp, lift, mount | — |
+| `tandem_chassis` | 7114 × 2530 × 2880 | 6550000 | free | — | depot | grasp, lift, mount | — |
+| `crew_cab_chassis` | 8184 × 2530 × 2780 | 5380000 | free | — | depot | grasp, lift, mount | — |
+
+## truck_bodies
+
+![truck_bodies](catalog/truck_bodies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `flat_deck_module` | 4500 × 2400 × 305 | 890000 | free | — | depot | grasp, lift, align | — |
+| `drop_side_module` | 4500 × 2400 × 885 | 1280000 | free | — | depot | grasp, lift, align | — |
+| `stake_bed_module` | 4500 × 2400 × 1570 | 1420000 | free | — | depot | grasp, lift, align | — |
+| `freight_box_module` | 4583 × 2400 × 2330 | 1810000 | free | — | depot | grasp, lift, align | — |
+| `chilled_box_module` | 4544 × 2400 × 2575 | 2290000 | free | — | depot | grasp, lift, align | — |
+| `parcel_body_module` | 4535 × 2400 × 2180 | 1560000 | free | — | depot | grasp, lift, align | — |
+| `skip_body_module` | 4500 × 2560 × 1400 | 1980000 | free | — | depot | grasp, lift, align | — |
+| `water_body_module` | 4500 × 2400 × 2437 | 2060000 | free | — | depot | grasp, lift, align | — |
+| `plant_carrier_module` | 4500 × 2400 × 2265 | 1680000 | free | — | depot | grasp, lift, align | — |
+| `utility_body_module` | 4500 × 2480 × 1250 | 1640000 | free | — | depot | grasp, lift, align | — |
+| `bottle_rack_module` | 4500 × 2400 × 2130 | 1370000 | free | — | depot | grasp, lift, align | — |
+| `curtain_body_module` | 4500 × 2400 × 2510 | 1750000 | free | — | depot | grasp, lift, align | — |
+
+## depot_vehicles
+
+![depot_vehicles](catalog/depot_vehicles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `warehouse_forklift` | 3425 × 1186 × 2222 | 3340000 | free | — | depot | grasp, lift | — |
+| `yard_forklift` | 4565 × 1666 × 3114 | 5900000 | free | — | depot | grasp, lift | — |
+| `reach_truck` | 3075 × 1306 × 2484 | 2820000 | free | — | depot | grasp, lift | — |
+| `pallet_stacker` | 2535 × 996 × 2004 | 1180000 | free | — | depot | grasp, lift | — |
+| `airport_tug` | 2300 × 1386 × 1444 | 2210000 | free | — | depot | grasp, lift | — |
+| `utility_cart` | 3195 × 1606 × 2133 | 830000 | free | — | depot | grasp, lift | — |
+| `baggage_dolly` | 3490 × 1516 × 1218 | 610000 | free | — | depot | grasp, lift | — |
+| `platform_cart` | 3300 × 1676 × 1296 | 912000 | free | — | depot | grasp, lift | — |
+
+## public_transport
+
+![public_transport](catalog/public_transport.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `city_bus` | 11904 × 2560 × 3294 | 12600000 | free | — | street | grasp, lift | — |
+| `airport_shuttle` | 6774 × 2230 × 2874 | 4040000 | free | — | street | grasp, lift | — |
+| `intercity_coach` | 13104 × 2590 × 3754 | 14400000 | free | — | street | grasp, lift | — |
+| `school_bus` | 10164 × 2520 × 3394 | 10100000 | free | — | street | grasp, lift | — |
+| `cargo_van` | 6114 × 2120 × 2680 | 2350000 | free | — | street | grasp, lift | — |
+| `parcel_van` | 7294 × 2330 × 3010 | 3270000 | free | — | street | grasp, lift | — |
+| `ambulance_van` | 6694 × 2330 × 3045 | 3700000 | free | — | street | grasp, lift | — |
+| `community_minibus` | 7684 × 2340 × 3174 | 5350000 | free | — | street | grasp, lift | — |
+
+## shopping_equipment
+
+![shopping_equipment](catalog/shopping_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `store_trolley` | 573 × 865 × 917 | 16209 | free | — | supermarket | grasp, lift, load | — |
+| `child_trolley` | 373 × 563 × 617 | 6723 | free | — | supermarket | grasp, lift, load | — |
+| `double_basket_cart` | 495 × 681 × 955 | 10947 | free | — | supermarket | grasp, lift, load | — |
+| `stocking_trolley` | 643 × 956 × 905 | 20188 | free | — | supermarket | grasp, lift, load | — |
+| `hand_basket` | 429 × 320 × 227 | 504 | free | — | supermarket | grasp, lift, fill | — |
+| `produce_lug` | 600 × 412 × 200 | 927 | free | — | supermarket | grasp, lift, fill | — |
+| `shopping_tote` | 365 × 185 × 497 | 270 | free | — | supermarket | grasp, lift, fill | — |
+| `paper_grocery_bag` | 335 × 193 × 523 | 259 | free | — | supermarket | grasp, lift, fill | — |
+
+## dry_groceries
+
+![dry_groceries](catalog/dry_groceries.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `corn_flakes` | 198 × 69 × 299 | 450 | free | — | supermarket | grasp, lift, scan | — |
+| `bran_clusters` | 183 × 76 × 270 | 515 | free | — | supermarket | grasp, lift, scan | — |
+| `basmati_rice` | 153 × 94 × 220 | 1030 | free | — | supermarket | grasp, lift, scan | — |
+| `brown_sugar` | 100 × 74 × 180 | 520 | free | — | supermarket | grasp, lift, scan | — |
+| `cake_flour` | 136 × 84 × 211 | 1020 | free | — | supermarket | grasp, lift, scan | — |
+| `penne` | 128 × 67 × 211 | 465 | free | — | supermarket | grasp, lift, scan | — |
+| `spaghetti` | 310 × 54 × 74 | 520 | free | — | supermarket | grasp, lift, scan | — |
+| `baking_soda` | 74 × 51 × 138 | 246 | free | — | supermarket | grasp, lift, scan | — |
+| `table_salt` | 91 × 67 × 205 | 650 | free | — | supermarket | grasp, lift, scan | — |
+| `instant_yeast` | 73 × 30 × 126 | 74 | free | — | supermarket | grasp, lift, scan | — |
+| `espresso_beans` | 128 × 81 × 196 | 351 | free | — | supermarket | grasp, lift, scan | — |
+| `breakfast_tea` | 150 × 85 × 118 | 140 | free | — | supermarket | grasp, lift, scan | — |
+
+## chilled_groceries
+
+![chilled_groceries](catalog/chilled_groceries.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `almond_drink` | 75 × 74 × 245 | 1030 | free | — | supermarket | grasp, lift, scan | — |
+| `pineapple_juice` | 86 × 80 × 224 | 1020 | free | — | supermarket | grasp, lift, scan | — |
+| `kefir` | 73 × 72 × 195 | 530 | free | — | supermarket | grasp, lift, scan | — |
+| `heavy_cream` | 69 × 66 × 138 | 255 | free | — | supermarket | grasp, lift, scan | — |
+| `cheddar_block` | 173 × 89 × 65 | 482 | free | — | supermarket | grasp, lift, scan | — |
+| `tofu_pack` | 149 × 117 × 75 | 413 | free | — | supermarket | grasp, lift, scan | — |
+| `fresh_ravioli` | 205 × 159 × 61 | 299 | free | — | supermarket | grasp, lift, scan | — |
+| `egg_dozen` | 293 × 104 × 73 | 761 | free | — | supermarket | grasp, lift, scan | — |
+| `yogurt_four_pack` | 133 × 134 × 81 | 511 | free | — | supermarket | grasp, lift, scan | — |
+| `frozen_pizza` | 287 × 288 × 52 | 478 | free | — | supermarket | grasp, lift, scan | — |
+| `ice_cream_tub` | 214 × 137 × 134 | 720 | free | — | supermarket | grasp, lift, scan | — |
+| `sorbet_bars` | 194 × 95 × 150 | 452 | free | — | supermarket | grasp, lift, scan | — |
+
+## beverage_packs
+
+![beverage_packs](catalog/beverage_packs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sparkling_water` | 211 × 142 × 134 | 2104 | free | — | supermarket | grasp, lift, scan | — |
+| `lemon_soda` | 277 × 209 × 130 | 3949 | free | — | supermarket | grasp, lift, scan | — |
+| `tonic_water` | 262 × 63 × 183 | 1184 | free | — | supermarket | grasp, lift, scan | — |
+| `iced_coffee` | 133 × 134 × 119 | 1086 | free | — | supermarket | grasp, lift, scan | — |
+| `ginger_ale` | 213 × 132 × 282 | 2755 | free | — | supermarket | grasp, lift, scan | — |
+| `root_beer` | 164 × 148 × 307 | 2665 | free | — | supermarket | grasp, lift, scan | — |
+| `spring_water_pack` | 346 × 166 × 342 | 7935 | free | — | supermarket | grasp, lift, scan | — |
+| `apple_cider` | 285 × 91 × 366 | 3877 | free | — | supermarket | grasp, lift, scan | — |
+| `fruit_seltzer` | 139 × 71 × 165 | 853 | free | — | supermarket | grasp, lift, scan | — |
+| `energy_drink` | 221 × 112 × 174 | 2225 | free | — | supermarket | grasp, lift, scan | — |
+
+## fixture_plates
+
+![fixture_plates](catalog/fixture_plates.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `link_plate` | 80 × 40 × 8 | 176 | free | — | assembly | grasp, lift, align | — |
+| `splice_plate` | 160 × 40 × 8 | 352 | free | — | assembly | grasp, lift, align | — |
+| `angle_plate` | 80 × 80 × 8 | 264 | free | — | assembly | grasp, lift, align | — |
+| `inside_corner` | 120 × 120 × 8 | 440 | free | — | assembly | grasp, lift, align | — |
+| `tee_plate` | 120 × 80 × 8 | 352 | free | — | assembly | grasp, lift, align | — |
+| `cross_plate` | 120 × 120 × 8 | 440 | free | — | assembly | grasp, lift, align | — |
+| `return_plate` | 120 × 80 × 8 | 440 | free | — | assembly | grasp, lift, align | — |
+| `offset_plate` | 120 × 80 × 8 | 352 | free | — | assembly | grasp, lift, align | — |
+| `four_hole_plate` | 80 × 80 × 8 | 352 | free | — | assembly | grasp, lift, align | — |
+| `bridge_plate` | 120 × 80 × 8 | 528 | free | — | assembly | grasp, lift, align | — |
+| `grid_plate` | 120 × 120 × 8 | 792 | free | — | assembly | grasp, lift, align | — |
+| `frame_plate` | 120 × 120 × 8 | 704 | free | — | assembly | grasp, lift, align | — |
+
+## fixture_studs
+
+![fixture_studs](catalog/fixture_studs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `locating_stud` | 32 × 32 × 22 | 59 | free | — | assembly | grasp, lift, insert | — |
+| `tower_stud` | 35 × 35 × 54 | 100 | free | — | assembly | grasp, lift, insert | — |
+| `flush_stud` | 32 × 32 × 14 | 51 | free | — | assembly | grasp, lift, insert | — |
+| `pivot_stud` | 32 × 32 × 52 | 83 | free | — | assembly | grasp, lift, insert | — |
+| `index_stud` | 32 × 32 × 50 | 82 | free | — | assembly | grasp, lift, insert | — |
+| `guide_stud` | 32 × 32 × 71 | 99 | free | — | assembly | grasp, lift, insert | — |
+| `strap_stud` | 32 × 32 × 48 | 76 | free | — | assembly | grasp, lift, insert | — |
+| `stop_stud` | 32 × 32 × 48 | 85 | free | — | assembly | grasp, lift, insert | — |
+| `clamp_stud_base` | 32 × 32 × 76 | 100 | free | — | assembly | grasp, lift, insert | — |
+| `leveling_stud` | 32 × 32 × 26 | 88 | free | — | assembly | grasp, lift, insert | — |
+| `sensor_stud` | 32 × 32 × 47 | 83 | free | — | assembly | grasp, lift, insert | — |
+| `coupling_stud` | 32 × 32 × 52 | 84 | free | — | assembly | grasp, lift, insert | — |
+
+## fixture_hardware
+
+![fixture_hardware](catalog/fixture_hardware.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `square_washer` | 26 × 26 × 3 | 10 | free | — | assembly | grasp, lift | — |
+| `square_nut` | 25 × 25 × 12 | 36 | free | — | assembly | grasp, lift | — |
+| `flange_nut` | 34 × 34 × 18 | 64 | free | — | assembly | grasp, lift | — |
+| `split_collar` | 28 × 28 × 16 | 63 | free | — | assembly | grasp, lift | — |
+| `eye_nut` | 28 × 28 × 43 | 76 | free | — | assembly | grasp, lift | — |
+| `wing_nut` | 51 × 23 × 24 | 56 | free | — | assembly | grasp, lift | — |
+| `bearing_block` | 35 × 35 × 28 | 181 | free | — | assembly | grasp, lift | — |
+| `spacer_sleeve` | 21 × 21 × 24 | 41 | free | — | assembly | grasp, lift | — |
+| `thrust_washer` | 33 × 33 × 7 | 39 | free | — | assembly | grasp, lift | — |
+| `clamp_knob` | 42 × 42 × 20 | 137 | free | — | assembly | grasp, lift | — |
+
 ## order_picking
 
 ![order_picking](catalog/order_picking.jpg)
@@ -4465,6 +4667,121 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `talkback_key` | 128 × 113 × 56 | — | articulated | control | studio | press, signal | signal |
 | `shutter_release` | 64 × 104 × 63 | — | articulated | control | studio | press, signal | signal |
+
+## store_bays
+
+![store_bays](catalog/store_bays.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gondola_bay` | 1200 × 530 × 2024 | — | fixed | — | supermarket | display, stock | — |
+| `aisle_endcap` | 900 × 460 × 1584 | — | fixed | — | supermarket | display, stock | — |
+| `bread_bay` | 1200 × 570 × 1724 | — | fixed | — | supermarket | display, stock | — |
+| `drink_chiller` | 1260 × 692 × 2336 | — | fixed | — | supermarket | display, stock | — |
+| `dairy_chiller` | 1500 × 742 × 2236 | — | fixed | — | supermarket | display, stock | — |
+| `freezer_bay` | 1540 × 937 × 2446 | — | articulated | left, right | supermarket | display, stock | — |
+| `produce_bay` | 1250 × 740 × 1534 | — | fixed | — | supermarket | display, stock | — |
+| `confectionery_bay` | 840 × 395 × 1364 | — | fixed | — | supermarket | display, stock | — |
+| `bulk_bay` | 1470 × 820 × 1924 | — | fixed | — | supermarket | display, stock | — |
+| `island_gondola` | 1180 × 920 × 1494 | — | fixed | — | supermarket | display, stock | — |
+| `promotion_bay` | 1000 × 520 × 1559 | — | fixed | — | supermarket | display, stock | — |
+| `wine_bay` | 960 × 480 × 2004 | — | fixed | — | supermarket | display, stock | — |
+
+## retail_counters
+
+![retail_counters](catalog/retail_counters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `scanner_island` | 760 × 655 × 892 | — | fixed | — | supermarket | checkout, place | — |
+| `register_stand` | 985 × 695 × 1533 | — | fixed | — | supermarket | checkout, place | — |
+| `produce_scale` | 720 × 650 × 1480 | — | fixed | — | supermarket | checkout, place | — |
+| `bag_rack` | 750 × 605 × 1243 | — | fixed | — | supermarket | checkout, place | — |
+| `checkout_belt` | 1740 × 705 × 934 | — | fixed | — | supermarket | checkout, place | — |
+| `pickup_counter` | 1560 × 810 × 1558 | — | fixed | — | supermarket | checkout, place | — |
+| `cooler_island` | 1950 × 915 × 1010 | — | fixed | — | supermarket | checkout, place | — |
+| `sample_counter` | 1110 × 640 × 1563 | — | fixed | — | supermarket | checkout, place | — |
+| `returns_desk` | 1400 × 760 × 1548 | — | fixed | — | supermarket | checkout, place | — |
+| `express_kiosk` | 640 × 580 × 1625 | — | fixed | — | supermarket | checkout, place | — |
+
+## wall_sections
+
+![wall_sections](catalog/wall_sections.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `plain_wall` | 1200 × 142 × 2700 | — | fixed | — | building | partition | — |
+| `wainscot_wall` | 1200 × 179 × 2700 | — | fixed | — | building | partition | — |
+| `acoustic_wall` | 1200 × 199 × 2700 | — | fixed | — | building | partition | — |
+| `batten_wall` | 1200 × 175 × 2700 | — | fixed | — | building | partition | — |
+| `tile_wall` | 1200 × 145 × 2700 | — | fixed | — | building | partition | — |
+| `feature_wall` | 1200 × 171 × 2700 | — | fixed | — | building | partition | — |
+| `utility_wall` | 1200 × 333 × 2700 | — | fixed | — | building | partition | — |
+| `radiator_wall` | 1200 × 309 × 2700 | — | fixed | — | building | partition | — |
+| `gallery_wall` | 1200 × 321 × 2700 | — | fixed | — | building | partition | — |
+| `peg_wall` | 1200 × 291 × 2700 | — | fixed | — | building | partition | — |
+| `mirror_wall` | 1200 × 177 × 2700 | — | fixed | — | building | partition | — |
+| `notice_wall` | 1200 × 199 × 2700 | — | fixed | — | building | partition | — |
+
+## window_bays
+
+![window_bays](catalog/window_bays.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `picture_bay` | 1800 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `mullion_bay` | 1800 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `clerestory_bay` | 1800 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `studio_bay` | 2400 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `storefront_bay` | 2400 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `transom_bay` | 1200 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `french_bay` | 1500 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `pass_through_bay` | 1500 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `louver_bay` | 1200 × 232 × 2700 | — | fixed | — | building | partition | — |
+| `curtained_bay` | 2100 × 321 × 2700 | — | fixed | — | building | partition | — |
+
+## swing_doors
+
+![swing_doors](catalog/swing_doors.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `panel_door` | 1080 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+| `flush_door` | 1020 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+| `office_door` | 1140 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+| `louver_door` | 970 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+| `half_glass_door` | 1070 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+| `panic_exit` | 1220 × 180 × 2700 | — | articulated | leaf | building | open, close | — |
+| `service_door` | 1120 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+| `screen_door` | 1000 × 168 × 2700 | — | articulated | leaf | building | open, close | — |
+
+## sliding_doors
+
+![sliding_doors](catalog/sliding_doors.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `barn_slider` | 2280 × 262 × 2700 | — | articulated | panel | building | open, close | — |
+| `glass_slider` | 2560 × 262 × 2700 | — | articulated | panel | building | open, close | — |
+| `shoji_slider` | 1970 × 262 × 2700 | — | articulated | panel | building | open, close | — |
+| `wardrobe_slider` | 1820 × 262 × 2700 | — | articulated | panel | building | open, close | — |
+| `cleanroom_slider` | 2220 × 262 × 2700 | — | articulated | panel | building | open, close | — |
+| `shutter_slider` | 2420 × 262 × 2700 | — | articulated | panel | building | open, close | — |
+
+## positioning_stages
+
+![positioning_stages](catalog/positioning_stages.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cross_feed_table` | 360 × 207 × 64 | — | articulated | slide | machine_shop | slide, position | — |
+| `vise_slide` | 255 × 177 × 109 | — | articulated | slide | machine_shop | slide, position | — |
+| `linear_actuator` | 435 × 127 × 144 | — | articulated | slide | machine_shop | slide, position | — |
+| `optical_stage` | 196 × 136 × 77 | — | articulated | slide | machine_shop | slide, position | — |
+| `pneumatic_slide` | 310 × 137 × 87 | — | articulated | slide | machine_shop | slide, position | — |
+| `travel_stop` | 238 × 127 × 104 | — | articulated | slide | machine_shop | slide, position | — |
+| `rack_feed` | 315 × 149 × 70 | — | articulated | slide | machine_shop | slide, position | — |
+| `roller_saddle` | 272 × 177 × 128 | — | articulated | slide | machine_shop | slide, position | — |
 
 ## transfer_line
 
@@ -6379,6 +6696,82 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `edge_way_fork` | 96 × 152 × 87 | 858 | free | — | machine_shop | grasp, lift, slide | — |
 | `edge_way_vacuum_pad` | 96 × 96 × 92 | 1010 | free | — | machine_shop | grasp, lift, slide, pick | — |
 | `edge_way_carrier` | 112 × 105 × 76 | 843 | free | — | machine_shop | grasp, lift, slide, store | — |
+
+## cabover_fleet
+
+![cabover_fleet](catalog/cabover_fleet.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cabover_flat_deck` | 6854 × 2530 × 2695 | 4910000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_drop_side` | 6854 × 2530 × 2695 | 5300000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_stake_bed` | 6854 × 2530 × 2770 | 5440000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_freight_box` | 6854 × 2530 × 3530 | 5830000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_chilled_box` | 6854 × 2530 × 3775 | 6310000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_parcel_body` | 6854 × 2530 × 3380 | 5580000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_skip_body` | 6854 × 2560 × 2695 | 6000000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_water_body` | 6854 × 2530 × 3637 | 6080000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_plant_carrier` | 6854 × 2530 × 3465 | 5700000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_utility_body` | 6854 × 2530 × 2695 | 5660000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_bottle_rack` | 6854 × 2530 × 3330 | 5390000 | free | — | depot | grasp, lift, transport | — |
+| `cabover_curtain_body` | 6854 × 2530 × 3710 | 5770000 | free | — | depot | grasp, lift, transport | — |
+
+## bonnet_fleet
+
+![bonnet_fleet](catalog/bonnet_fleet.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bonnet_flat_deck` | 7994 × 2530 × 2695 | 5740000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_drop_side` | 7994 × 2530 × 2695 | 6130000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_stake_bed` | 7994 × 2530 × 2770 | 6270000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_freight_box` | 7994 × 2530 × 3530 | 6660000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_chilled_box` | 7994 × 2530 × 3775 | 7140000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_parcel_body` | 7994 × 2530 × 3380 | 6410000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_skip_body` | 7994 × 2560 × 2695 | 6830000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_water_body` | 7994 × 2530 × 3637 | 6910000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_plant_carrier` | 7994 × 2530 × 3465 | 6530000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_utility_body` | 7994 × 2530 × 2695 | 6490000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_bottle_rack` | 7994 × 2530 × 3330 | 6220000 | free | — | depot | grasp, lift, transport | — |
+| `bonnet_curtain_body` | 7994 × 2530 × 3710 | 6600000 | free | — | depot | grasp, lift, transport | — |
+
+## tandem_fleet
+
+![tandem_fleet](catalog/tandem_fleet.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tandem_flat_deck` | 7114 × 2530 × 2880 | 7440000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_drop_side` | 7114 × 2530 × 2880 | 7830000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_stake_bed` | 7114 × 2530 × 2880 | 7970000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_freight_box` | 7114 × 2530 × 3530 | 8360000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_chilled_box` | 7114 × 2530 × 3775 | 8840000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_parcel_body` | 7114 × 2530 × 3380 | 8110000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_skip_body` | 7114 × 2560 × 2880 | 8530000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_water_body` | 7114 × 2530 × 3637 | 8610000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_plant_carrier` | 7114 × 2530 × 3465 | 8230000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_utility_body` | 7114 × 2530 × 2880 | 8190000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_bottle_rack` | 7114 × 2530 × 3330 | 7920000 | free | — | depot | grasp, lift, transport | — |
+| `tandem_curtain_body` | 7114 × 2530 × 3710 | 8300000 | free | — | depot | grasp, lift, transport | — |
+
+## crew_cab_fleet
+
+![crew_cab_fleet](catalog/crew_cab_fleet.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `crew_cab_flat_deck` | 8184 × 2530 × 2780 | 6270000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_drop_side` | 8184 × 2530 × 2780 | 6660000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_stake_bed` | 8184 × 2530 × 2780 | 6800000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_freight_box` | 8184 × 2530 × 3530 | 7190000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_chilled_box` | 8184 × 2530 × 3775 | 7670000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_parcel_body` | 8184 × 2530 × 3380 | 6940000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_skip_body` | 8184 × 2560 × 2780 | 7360000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_water_body` | 8184 × 2530 × 3637 | 7440000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_plant_carrier` | 8184 × 2530 × 3465 | 7060000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_utility_body` | 8184 × 2530 × 2780 | 7020000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_bottle_rack` | 8184 × 2530 × 3330 | 6750000 | free | — | depot | grasp, lift, transport | — |
+| `crew_cab_curtain_body` | 8184 × 2530 × 3710 | 7130000 | free | — | depot | grasp, lift, transport | — |
 
 ## kitchen_cases
 

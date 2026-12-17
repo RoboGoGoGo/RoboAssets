@@ -48,7 +48,7 @@ def test_render_bindings():
     for e in ra.search():
         a = ra.load(e.name)
         v = ra.Visuals([ra.Place("unit", a)])
-        assert v.scene.part_count == sum(p.visible for p in a.parts)
+        assert v.scene.part_count == sum(p.visible for p in a.parts) + len(a.markings)
 
 
 def test_all_free_objects_settle():

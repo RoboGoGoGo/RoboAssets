@@ -94,3 +94,92 @@ def test_environment_at_rest(key):
     final = world.step(steps=120)
     for name, pos in initial.items():
         np.testing.assert_allclose(final[name], pos, atol=0.0005, err_msg=name)
+
+
+def _members(places):
+    """Compare shape, finish and absolute pose independent of automatic part IDs."""
+    return sorted(
+        (
+            tuple(np.round(p.root[:3, :3] @ b.center + p.center, 7)),
+            b.size,
+            b.round_axis,
+            b.finish.rgb,
+        )
+        for p in places
+        for b in p.asset.parts
+        if b.visible
+    )
+
+
+def test_truck_interchange():
+    chassis = ra.search(family="truck_chassis")
+    bodies = ra.search(family="truck_bodies")
+    assert (len(chassis), len(bodies)) == (4, 12)
+    for cab in chassis:
+        assemblies = {e.components[1]: e.name for e in ra.search(component=cab.name)}
+        assert len(assemblies) == len(bodies)
+        for body in bodies:
+            truck, module = ra.place_truck(
+                cab.name, body.name, (3, 1, 0), yaw=np.pi / 2, prefix="test_"
+            )
+            assert truck.name == "test_" + cab.name and module.name == "test_" + body.name
+            assert truck.asset.fidelity == module.asset.fidelity == "L1"
+            a, b = _boxes(truck), _boxes(module)
+            assert not _intersects(a, b)
+            # Off the deck by 25 mm laterally or 50 mm longitudinally hits the stops.
+            for delta in (
+                (0.025, 0, 0),
+                (-0.025, 0, 0),
+                (0, 0.05, 0),
+                (0, -0.05, 0),
+                (0, 0, -0.001),
+            ):
+                assert _intersects(a, b, delta)
+            bounds = np.stack([truck.bounds, module.bounds])
+            center = (bounds[:, 0].min(0) + bounds[:, 1].max(0)) / 2
+            center[2] = 0
+            assembled = ra.Place("combined", ra.load(assemblies[body.name]), center, np.pi / 2)
+            assert _members((truck, module)) == _members((assembled,))
+    with pytest.raises(ValueError):
+        ra.place_truck("family_sedan", bodies[0].name)
+    with pytest.raises(ValueError):
+        ra.place_truck(chassis[0].name, "can")
+
+
+def test_fixture_hole_clearance():
+    from roboassets.fixture_grid import PATTERNS
+
+    for key, pattern in PATTERNS.items():
+        plate = ra.Place("plate", ra.load(key, fidelity="L1"))
+        openings = plate.interaction_points()
+        centers = np.array(pattern) * 0.04
+        centers = centers - (centers.min(0) + centers.max(0)) / 2
+        for i, (x, y) in enumerate(centers):
+            np.testing.assert_allclose(openings[f"hole_{i}"], [x - 0.007, y, 0.008], atol=1e-10)
+            for entry in ra.search(family="fixture_studs"):
+                stud = ra.load(entry.name, fidelity="L1")
+                post = next(p for p in stud.parts if p.name == "post")
+                base = post.center[2] - post.half[2]
+                fixture = _boxes(ra.Place("stud", stud, (x, y, -base)))
+                assert not _intersects(_boxes(plate), fixture)
+                assert _intersects(_boxes(plate), fixture, (0.002, 0, 0))
+
+
+def test_stock_labels():
+    codes = set()
+    for entry in ra.search(environment="supermarket", interaction="scan"):
+        model = ra.load(entry.name, fidelity="L1")
+        title, barcode = model.markings
+        assert title.text == entry.name.replace("_", " ").upper()
+        assert barcode.style == "barcode" and barcode.face == "back"
+        assert barcode.text not in codes
+        codes.add(barcode.text)
+    assert len(codes) == 34
+    assert all(
+        not ({"textile", "wood", "leather"} & set(e.materials))
+        for e in ra.search(environment="supermarket", interaction="scan")
+    )
+    assert all(
+        set(entry.materials) <= {"paper", "polymer"} for entry in ra.search(family="dry_groceries")
+    )
+    assert ra.search("paper_grocery_bag")[0].materials == ("paper",)

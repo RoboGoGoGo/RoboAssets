@@ -3,7 +3,19 @@
 import json
 from importlib.resources import files
 
-from . import catering, construction, everyday, food_storage, mechanisms, production, ranges, suites
+from . import (
+    architecture,
+    catering,
+    construction,
+    everyday,
+    fixture_grid,
+    food_storage,
+    mechanisms,
+    production,
+    ranges,
+    suites,
+    supermarket,
+)
 from .construction import Block, Motion, Stock, register, rod, row
 
 _STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
@@ -81,6 +93,9 @@ def _collection(key):
 
 COLLECTIONS = {key: _collection(key) for key in ("implements", "settings", "mechanisms")}
 COLLECTIONS["food_storage"] = food_storage.designs()
+COLLECTIONS["supermarket"] = supermarket.FIXTURES
+COLLECTIONS["architecture"] = architecture.FIXTURES
+COLLECTIONS["fixture_grid"] = fixture_grid.FIXTURES
 COLLECTIONS["production"] = production.FIXTURES
 COLLECTIONS["catering"] = catering.FIXTURES
 COLLECTIONS["suites"] = suites.FIXTURES

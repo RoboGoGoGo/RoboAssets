@@ -2,29 +2,29 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,651 base definitions and 2,910 modular assemblies in 236 families** · 6,321 preset IDs · 4,871 movable objects · 222 fixed fixtures · 1,228 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,835 base definitions and 2,958 modular assemblies in 259 families** · 6,553 preset IDs · 5,037 movable objects · 265 fixed fixtures · 1,251 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-**New in 0.18** · [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip), [Eight furnished layouts](#place-a-furnished-layout), 135 standalone designs and 78 modular rail parts. The 213 new models include 20 fixtures with working slides. [Install](#install)
+**New in 0.19** · 232 new models in 23 families. Explore the stocked neighborhood market, studio apartment and freight terminal in the [offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.19.0.zip). [Place a furnished layout](#place-a-furnished-layout) · [Mount a truck body](#mount-a-truck-body) · [Install](#install)
 
-[![Guest suite, lounge, breakfast buffet, restaurant kitchen, inspection line, machine shop, slide and drive assemblies](docs/environments.jpg)](#place-a-furnished-layout)
+[![Furnished interiors, mechanical assemblies, supermarket aisles, vehicles and freight facilities](docs/environments.jpg)](#place-a-furnished-layout)
 
 ## Downloads
 
 | Package | Contents |
 | --- | --- |
-| [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 8 GLB scenes with 90 placed instances of 82 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
-| [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 71 assembled GLB scenes, 759 individual GLBs, the same 759 objects as self-contained GGG files and a JSON layout index |
-| [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.18.0.zip) | 6,321 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.18.0.zip) | 6,321 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.18.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.19.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 21 GLB scenes with 536 placed instances of 178 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
+| [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.19.0.zip) | 6,553 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.19.0.zip) | 6,553 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.19.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
 ## Browse offline
 
-[![RoboAssets offline viewer showing the furnished guest suite](docs/browser.jpg)](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip)
+[![RoboAssets offline viewer showing the stocked neighborhood market](docs/browser.jpg)](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.19.0.zip)
 
-[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.18.0.zip) and open the extracted HTML. Search across names, components, environments, actions and materials. Select an object in a layout to inspect it separately. Change the size or swap compatible components using the selectors on supported models. Sliders preview individual hinges and slides. Downloads keep the original rest pose. Use GLB for visual models, GGG for native models and JSON for layout coordinates.
+[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.19.0.zip) and open the extracted HTML. Search across names, components, environments, actions, materials and product codes. Try `RA101` to find the corn flakes or `cabover` to compare truck configurations. Select an object in a layout to inspect it separately. Change the size or swap compatible components using the selectors on supported models. Sliders preview individual hinges and slides. Downloads keep the original rest pose. Use GLB for visual models, GGG for native models and JSON for layout coordinates.
 
 The viewer works without a network connection or Python installation. [Build and test the browser](browser/README.md).
 
@@ -48,8 +48,39 @@ world.step(steps=120)
 | `breakfast_buffet`, `restaurant_kitchen` | [Kitchen line](docs/catalog.md#kitchen_line), [removable pans and lids](docs/catalog.md#buffet_pans), [buffet accessories](docs/catalog.md#buffet_service), [countertop machines](docs/catalog.md#countertop_machines) |
 | `inspection_line`, `machine_shop` | [Transfer decks](docs/catalog.md#transfer_line), [machine tools](docs/catalog.md#machine_tools), [work trays and pallets](docs/catalog.md#line_handling). The pusher, shuttle and tool feeds have independent linear joints |
 | `slide_assembly`, `drive_assembly` | [Linear guides](docs/catalog.md#twin_way_slides), [shafts and arbors](docs/catalog.md#drive_shafts), [open square hubs](docs/catalog.md#square_drive_hubs) |
+| `fixture_station`, `positioning_bench` | [Perforated plates](docs/catalog.md#fixture_plates), [studs](docs/catalog.md#fixture_studs), [hardware](docs/catalog.md#fixture_hardware) and [sliding stages](docs/catalog.md#positioning_stages) |
+| `apartment_entry`, `reading_room`, `studio_apartment` | [Wall sections](docs/catalog.md#wall_sections), [window bays](docs/catalog.md#window_bays), [swing doors](docs/catalog.md#swing_doors) and [sliding doors](docs/catalog.md#sliding_doors) |
+| `supermarket_aisle`, `chilled_aisle`, `market_checkout`, `neighborhood_market` | [Shelves and chillers](docs/catalog.md#store_bays), [shopping equipment](docs/catalog.md#shopping_equipment) and [counters](docs/catalog.md#retail_counters) |
+| `loading_dock`, `bus_interchange`, `delivery_yard`, `freight_terminal` | [Passenger vehicles](docs/catalog.md#passenger_vehicles), [public transport and vans](docs/catalog.md#public_transport), [depot vehicles](docs/catalog.md#depot_vehicles) and interchangeable trucks |
 
-These are open layouts without walls or utilities. Dimensions, friction and masses are estimates. Fabrics and cookware are rigid. Belts and cutters are stationary. The moving axes accept joint commands in the native models. The [layout tests](tests/test_environments.py) check placement, support and short-term stability at rest. Rebuild the scene pack with `python examples/export_sets.py environments.zip --environments`.
+The apartment and market use open-sided cutaways for access. Wall sections are 2.7 m high. Doors in the new families swing or slide and the freezer has two independent sliding panels. Dimensions, friction and masses are estimates. Fabrics and cookware are rigid. Belts and cutters are stationary. The moving axes accept joint commands in the native models. The [layout tests](tests/test_environments.py) check placement, support and short-term stability at rest. Rebuild the scene pack with `python examples/export_sets.py environments.zip --environments`.
+
+### Pick and scan groceries
+
+The 160 objects in `neighborhood_market` include individually removable stock. The [dry groceries](docs/catalog.md#dry_groceries), [chilled goods](docs/catalog.md#chilled_groceries) and [beverage packs](docs/catalog.md#beverage_packs) have 34 distinct synthetic Code 128 labels. The scan site is on the back. Printed GLBs are ready to use. For native rendering, install `.[labels]` or pass `label_resolution=0` to omit printing.
+
+```python
+market = ra.place_environment("neighborhood_market")
+box = next(p for p in market if p.name == "corn_flakes_2")
+print(box.interaction_points()["pack"])
+print([m.text for m in box.asset.markings if m.style == "barcode"])
+```
+
+### Mount a truck body
+
+Choose one of four [chassis](docs/catalog.md#truck_chassis) and one of twelve [bodies](docs/catalog.md#truck_bodies). The deck stops keep the two longitudinal runners aligned. The parts can be lifted apart vertically. Use a combined preset when the body needs to stay attached.
+
+```python
+base, cargo = ra.place_truck("cabover_chassis", "flat_deck_module", yaw=0.5)
+assembled = ra.load("cabover_flat_deck", fidelity="L1")
+print(ra.search(component="flat_deck_module"))
+```
+
+All 48 combinations are checked against their assembled presets. These vehicles represent parked equipment. Steering, driving, wheel rotation and powered lifting are outside the models.
+
+### Assemble a fixture
+
+The 12 plates have 14 mm square openings on a 40 mm grid. A 12 mm stud leaves 1 mm clearance on each side. Use L1 for the actual openings. In `fixture_station` the grid plate rests on four posts and accepts individual washers and nuts. Sites named `hole_0`, `hole_1` and so on mark the left inner edge at the upper face. Threads and tightening torque are omitted.
 
 ### Fit a linear guide
 
@@ -65,7 +96,7 @@ tool = ra.Place("tool", ra.load("twin_way_idler", fidelity="L1"), (0.08, 0, 0.01
 
 [![A selection of product displays, from bakery goods to workcell hardware](docs/displays.jpg)](docs/catalog.md)
 
-Each display preserves relative size within the family. Shorter items sit in front, with a clear gap between products. Use `ra.DISPLAYS` for these 60 groups and `ra.SETS` for all 71 arrangements.
+Each display preserves relative size within the family. Shorter items sit in front, with a clear gap between products. Use `ra.DISPLAYS` for these 76 groups and `ra.SETS` for all 87 arrangements.
 
 | Area | Families | Objects |
 | --- | --- | ---: |
@@ -77,6 +108,9 @@ Each display preserves relative size within the family. Shorter items sit in fro
 | Industrial and site equipment | [Motors](docs/catalog.md#electric_motors), [controller boards](docs/catalog.md#controller_boards), [terminal blocks](docs/catalog.md#terminal_blocks), [masonry](docs/catalog.md#masonry_units), [carts](docs/catalog.md#service_carts), [barriers](docs/catalog.md#site_barriers) | 60 |
 | Home and hospitality | Bedding, sectional seating, buffet pans and accessories, countertop machines | 54 |
 | Factory and assembly | Line handling, shafts, hubs, six linear guide systems | 110 |
+| Mechanical fixtures | Plates, studs, collars, washers and knobs | 34 |
+| Supermarket | Grocery packages, baskets and carts | 42 |
+| Full-scale transport | Passenger vehicles, buses, vans, depot equipment, chassis, cargo bodies and assembled trucks | 90 |
 | Workcell hardware | [12 socket profiles](docs/catalog.md#oblong_mounts), each with 15 attachments | 192 |
 
 ```python
@@ -88,7 +122,7 @@ chair = ra.load("spindle_chair", fidelity="L1")
 print(ra.Place("chair", chair).interaction_points()["seat"])
 ```
 
-The products in these displays are rigid bodies with estimated dimensions and masses. Use L1 for open spaces such as pallet channels, shelf bays and the cells in masonry blocks. Rounded parts use box contact envelopes. The vehicle families represent roughly 1:32 display models. Wheels, handles and controls remain fixed. Motors and instruments are unpowered, and foods are rigid.
+The products in these displays are rigid bodies with estimated dimensions and masses. Use L1 for open spaces such as pallet channels, shelf bays and the cells in masonry blocks. Rounded parts use box contact envelopes. The three miniature transport families are roughly 1:32. The new fleet uses full-scale dimensions. Wheels, handles and controls remain fixed. Motors and instruments are unpowered, and foods are rigid.
 
 ### Match a fitting to a socket
 
@@ -139,15 +173,16 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **4,561** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **4,793** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 1,211 | 1,211 |
+| Standalone | Stock objects, fixtures and task models | 1,395 | 1,395 |
 | Product lines | Five catalog sizes per line | 440 | 2,200 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
+| Truck assemblies | 4 chassis × 12 bodies | 48 | 48 |
 | Linear guides | 6 profiles × (1 rail + 12 carriages) | 78 | 78 |
 | Workcell hardware | 12 profiles × (1 socket + 15 attachments) | 192 | 192 |
 
@@ -562,7 +597,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **1,211 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **1,395 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -782,13 +817,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [4,871 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [5,037 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,871 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 5,037 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
