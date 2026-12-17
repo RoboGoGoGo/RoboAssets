@@ -59,6 +59,19 @@ _PRESETS = {
 # The held piece follows a tool frame measured at first contact. In
 # particular, the suction frames also turn during transfer.
 _HANDLING = {
+    "espresso_bar": (
+        "cortado_mug",
+        "grasp",
+        "wrist",
+        (
+            ("Grasp", "grasp"),
+            ("Lift", "lift"),
+            ("Carry", "carry"),
+            ("Over coaster", "lower"),
+            ("Serve", "serve"),
+            ("Release", "release"),
+        ),
+    ),
     "slide_assembly": (
         "limit_switch_module",
         "pick",

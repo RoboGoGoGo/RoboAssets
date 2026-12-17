@@ -77,6 +77,7 @@ def test_clear_docking_lane(key):
 @pytest.mark.parametrize(
     "room,model,pose,target,part",
     [
+        ("espresso_bar", "panda_arm", "grasp", "cortado_mug", "body_wall"),
         ("slide_assembly", "scara_pick_robot", "pick", "limit_switch_module", "grip"),
         ("drive_assembly", "six_axis_robot", "grasp", "flanged_drive_spindle", "grip"),
         ("fixture_station", "seven_axis_cobot", "center", "brass_valve_insert", "grip"),

@@ -38,6 +38,10 @@ The delta picker has a parallel mechanism. Its URDF opens the linkage.
 Use the coordinated poses or roboassets.robots.delta_positions(xyz) for all
 17 coordinates together. Independent joint control breaks the linkage.
 
+The Panda joint and inertial data use the RoboPhysics HOME frame, rotated
+90 degrees clockwise seen from above. Add each reference value to the URDF
+displacement to recover its simulator coordinate. See source/panda.NOTICE.txt.
+
 The RG Mobile Duo adapts the RoboGoGoGo reference in source/. See the
 original URDF, notice and Apache License in this archive. See LICENSE-CONTENT
 for attribution and terms for original RoboAssets content.
@@ -64,7 +68,12 @@ def build(output):
 
         for file in ("LICENSE", "LICENSE-CONTENT"):
             add(file, (ROOT / file).read_bytes())
-        for file in ("mobile_dual_arm.urdf", "mobile_dual_arm.NOTICE.txt"):
+        for file in (
+            "mobile_dual_arm.urdf",
+            "mobile_dual_arm.NOTICE.txt",
+            "panda.json",
+            "panda.NOTICE.txt",
+        ):
             add("source/" + file, (ROOT / "src/roboassets/data" / file).read_bytes())
         add("README.txt", README.encode())
         for key, design in sorted(ROBOT_MODELS.items()):

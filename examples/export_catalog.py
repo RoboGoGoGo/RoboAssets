@@ -34,8 +34,10 @@ def build(output):
                     compress_type=ZIP_DEFLATED,
                 )
             bundle.writestr(ZipInfo("LICENSE-CONTENT"), (root / "LICENSE-CONTENT").read_bytes())
-            notice = "mobile_dual_arm.NOTICE.txt"
-            bundle.writestr(ZipInfo(notice), (root / "src/roboassets/data" / notice).read_bytes())
+            for notice in ("mobile_dual_arm.NOTICE.txt", "panda.NOTICE.txt"):
+                bundle.writestr(
+                    ZipInfo(notice), (root / "src/roboassets/data" / notice).read_bytes()
+                )
             bundle.writestr(ZipInfo("LICENSE"), (root / "LICENSE").read_bytes())
             bundle.writestr(
                 ZipInfo("README.txt"),

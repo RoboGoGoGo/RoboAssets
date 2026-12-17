@@ -171,8 +171,8 @@ def bundle():
     with ZipFile(DOCS / f"browser-{version('roboassets')}.zip", "w") as archive:
         for name in ("LICENSE", "LICENSE-CONTENT"):
             archive.writestr(ZipInfo(name), (ROOT / name).read_bytes(), compress_type=ZIP_DEFLATED)
-        notice = "mobile_dual_arm.NOTICE.txt"
-        archive.writestr(ZipInfo(notice), (ROOT / "src/roboassets/data" / notice).read_bytes())
+        for notice in ("mobile_dual_arm.NOTICE.txt", "panda.NOTICE.txt"):
+            archive.writestr(ZipInfo(notice), (ROOT / "src/roboassets/data" / notice).read_bytes())
         archive.writestr(ZipInfo("RoboAssets.html"), html.encode(), compress_type=ZIP_DEFLATED)
 
 

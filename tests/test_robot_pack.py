@@ -17,7 +17,12 @@ def test_robot_pack():
         assert len(set(archive.namelist())) == len(archive.namelist())
         for file in ("LICENSE", "LICENSE-CONTENT"):
             assert archive.read(file) == (root / file).read_bytes()
-        for file in ("mobile_dual_arm.urdf", "mobile_dual_arm.NOTICE.txt"):
+        for file in (
+            "mobile_dual_arm.urdf",
+            "mobile_dual_arm.NOTICE.txt",
+            "panda.json",
+            "panda.NOTICE.txt",
+        ):
             assert (
                 archive.read("source/" + file) == (root / "src/roboassets/data" / file).read_bytes()
             )

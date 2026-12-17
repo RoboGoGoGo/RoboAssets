@@ -10,6 +10,7 @@ from .desktop import desktop
 from .hardware import amber, cyan, cylinder, pin, shell, slate, turquoise, visor
 from .kinematics import robot
 from .palletizer import palletizer
+from .panda import panda
 
 
 def _parallel_jaws(x, y, z, parent):
@@ -384,6 +385,7 @@ def _gantry():
 
 
 ARMS = {
+    "panda_arm": panda(),
     "delta_picker_robot": delta(),
     "bimanual_assembly_robot": bimanual(),
     "desktop_teaching_arm": desktop(),

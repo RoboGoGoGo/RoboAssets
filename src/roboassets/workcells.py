@@ -323,7 +323,86 @@ def _terrain_lab():
     )
 
 
+def _espresso_bar():
+    x, y, h = -630, -586, 912
+    machine = x - 836
+    stand = x + 829
+    return (
+        *shell(
+            "quarry_kitchen_floor",
+            "batten_wall tile_wall picture_bay half_glass_door",
+            "picture_bay mullion_bay",
+        ),
+        ("backbar_dresser", -1530, 1440, 0, 0),
+        ("wash_station", 163, 1430, 0, 0),
+        ("wire_tote", -130, 1350, 215, 0),
+        ("dish_soap", -200, 1346, 221, 0),
+        ("dish_soap", -68, 1346, 221, 0),
+        ("return_crate", 386, 1440, 215, 0),
+        ("kitchen_towel", -904, 1190, 884, 0),
+        ("barista_knock_box", -2244, 1370, 884, 0),
+        ("burr_coffee_grinder", -1882, 1275, 884, 0),
+        ("espresso_scale", -1452, 1290, 884, 0),
+        ("cold_brew_glass", -1452, 1309, 924, 0),
+        ("bottomless_portafilter", -1234, 1260, 884, 1),
+        ("espresso_tamper", -1234, 1417, 884, 0),
+        ("espresso_beans", -929, 1424, 884, 0),
+        ("espresso_beans", -753, 1424, 884, 0),
+        *(("stoneware_diner_mug", -2185 + 185 * i, 1564, 1306, 1) for i in range(4)),
+        *(("latte_bowl", -1312 + 192 * i, 1564, 1306, 0) for i in range(3)),
+        *(("cold_brew_glass", -2119 + 146 * i, 1570, 1676, 0) for i in range(4)),
+        *(("espresso_beans", -1344 + 175 * i, 1585, 1676, 0) for i in range(4)),
+        ("matcha_chawan", -1890, 1562, 2056, 0),
+        ("instant_coffee", -1500, 1575, 2056, 0),
+        ("espresso_island", x, y, 0, 0),
+        ("twin_group_espresso_machine", machine, y + 97, h, 0),
+        *(("porcelain_demitasse", machine + dx, y - 9, h + 125, 0) for dx in (-135, 135)),
+        *(
+            ("porcelain_demitasse", machine + dx, y + 112, h + 486, 1)
+            for dx in (-188, -62, 62, 188)
+        ),
+        ("espresso_tamper", machine - 248, y - 315, h, 0),
+        ("bottomless_portafilter", machine, y - 360, h, -1),
+        ("panda_arm", x, y + 180, h, 0),
+        ("cork_coaster", x - 160, y - 280, h, 0),
+        ("cortado_mug", x - 160, y - 280, h + 12, 0),
+        ("cork_coaster", x + 160, y - 280, h, 0),
+        ("menu_holder", x + 467, y + 146, h, 0),
+        ("patisserie_stand", stand, y - 106, h, 0),
+        *(
+            ("berry_tart", stand + u, y - 106 + v, h + 114, 0)
+            for u, v in ((140, 0), (-140, 0), (0, 140), (0, -140))
+        ),
+        *(
+            ("iced_cupcake", stand + u, y - 106 + v, h + 364, 0)
+            for u, v in ((94, 0), (-94, 0), (0, 94), (0, -94))
+        ),
+        ("counter_notice", x + 1080, y + 245, h, 0),
+        ("potted_rubber_tree", -2326, -1598, 0, 0),
+        ("counter_stool", x - 869, y - 948, 0, 2),
+        ("counter_stool", x + 780, y - 948, 0, 2),
+        ("pavement_menu", 1290, -1615, 0, 0),
+        ("bistro_table", 1994, -714, 0, 0),
+        ("spindle_chair", 1310, -714, 0, 1),
+        ("spindle_chair", 2678, -714, 0, -1),
+        ("menu_holder", 1994, -492, 765, 0),
+        ("stoneware_diner_mug", 1828, -676, 765, -1),
+        ("napkin", 1881, -855, 765, 0),
+        ("chocolate_eclair", 1881, -855, 783, 0),
+        ("latte_bowl", 2180, -752, 765, 0),
+        ("bistro_table", 2118, 449, 0, 0),
+        ("spindle_chair", 1425, 449, 0, 1),
+        ("spindle_chair", 2748, 449, 0, -1),
+        ("cold_brew_glass", 1976, 538, 765, 0),
+        ("napkin", 2020, 373, 765, 0),
+        ("raspberry_mousse", 2020, 373, 783, 0),
+        ("matcha_chawan", 2233, 340, 765, 0),
+        ("potted_rubber_tree", 2558, 1450, 0, 1),
+    )
+
+
 STATIONS = {
+    "espresso_bar": _espresso_bar(),
     "terrain_lab": _terrain_lab(),
     "rov_launch_bay": _rov_launch_bay(),
     "pump_room": _pump_room(),

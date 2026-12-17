@@ -55,9 +55,11 @@ def build(output, family=None, workers=1):
         archive.writestr(ZipInfo("index.csv"), index.getvalue(), compress_type=ZIP_DEFLATED)
         root = Path(__file__).resolve().parents[1]
         archive.writestr(ZipInfo("LICENSE-CONTENT"), (root / "LICENSE-CONTENT").read_bytes())
-        if any(e.name == "rg_mobile_duo" for e in entries):
-            notice = "mobile_dual_arm.NOTICE.txt"
+        notices = {"rg_mobile_duo": "mobile_dual_arm.NOTICE.txt", "panda_arm": "panda.NOTICE.txt"}
+        included = {notices[e.name] for e in entries if e.name in notices}
+        for notice in sorted(included):
             archive.writestr(ZipInfo(notice), (root / "src/roboassets/data" / notice).read_bytes())
+        if included:
             archive.writestr(ZipInfo("LICENSE"), (root / "LICENSE").read_bytes())
         archive.writestr(
             ZipInfo("README.txt"),

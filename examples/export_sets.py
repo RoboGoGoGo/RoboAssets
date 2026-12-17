@@ -50,8 +50,8 @@ def build(output, *, environments=False):
     if environments:
         index["environments"] = {key: ra.environment_info(key) for key in layouts}
         content["LICENSE"] = (ROOT / "LICENSE").read_bytes()
-        notice = "mobile_dual_arm.NOTICE.txt"
-        content[notice] = (ROOT / "src/roboassets/data" / notice).read_bytes()
+        for notice in ("mobile_dual_arm.NOTICE.txt", "panda.NOTICE.txt"):
+            content[notice] = (ROOT / "src/roboassets/data" / notice).read_bytes()
     with TemporaryDirectory() as temp:
         for key in layouts:
             places = place(key)
