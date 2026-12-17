@@ -69,10 +69,24 @@ def _barrel(size, axis, edge, steps, n):
 
 
 @lru_cache(maxsize=32)
-def ellipsoid(size, sides=48):
+def ellipsoid(size, sides=48, angles=()):
     """Latitude rings with shared poles and analytic surface normals."""
     angle = np.arange(sides) * (2 * np.pi / sides)
     lat = np.linspace(-np.pi / 2, np.pi / 2, sides // 2 + 1)[1:-1, None]
+    if angles and any(angles):
+        from .robots.bodywork import rotation
+
+        # Include all support points on the three catalog axes. A regular
+        # latitude grid otherwise shrinks the bounds of a tilted ellipsoid.
+        u = rotation(angles) * size
+        x, y, z = np.vstack([u, -u]).T
+        a = np.arctan2(y, x) % (2 * np.pi)
+        t = np.arctan2(z, np.hypot(x, y))
+        angle = np.unique(np.round(np.r_[angle, a], 10))
+        angle = angle[angle < 2 * np.pi - 1e-8]
+        lat = np.unique(np.round(np.r_[lat[:, 0], t], 10))
+        lat = lat[np.abs(lat) < np.pi / 2 - 1e-8, None]
+        sides = len(angle)
     xyz = np.stack(
         [
             np.cos(lat) * np.cos(angle),
@@ -100,11 +114,11 @@ def ellipsoid(size, sides=48):
     return xyz * size / 2, faces, normals
 
 
-def housing(kind, size, axis, edge, *, compact=False):
+def housing(kind, size, axis, edge, *, compact=False, angles=()):
     import trimesh as tm
 
     if kind == "ellipsoid":
-        points, triangles, normals = ellipsoid(size)
+        points, triangles, normals = ellipsoid(size, angles=angles)
     elif kind == "box":
         points, triangles, normals = _box(size, edge, 2 if compact else 3)
     else:

@@ -258,11 +258,9 @@ class Visuals:
                     )
                     self._groups.setdefault(key, []).append((live, piece.local))
                 continue
-            from .robots import ROBOT_MODELS
-            from .robots.bodywork import rotation, skin
+            from .robots.bodywork import casings, rotation, skin
 
-            design = ROBOT_MODELS.get(p.asset.name)
-            panels = {b.name: b for b in design.members} if design else {}
+            panels = casings(p.asset.name)
             for part in p.asset.parts:
                 if not part.visible:
                     continue

@@ -240,13 +240,13 @@ def _glb(model):
 
     from .printing import surface, texture
     from .robots import ROBOT_MODELS
-    from .robots.bodywork import rotation, skin
+    from .robots.bodywork import casings, rotation, skin
     from .surfaces import housing
 
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
     design = ROBOT_MODELS.get(model.name)
-    panels = {b.name: b for b in design.members} if design else {}
+    panels = casings(model.name)
 
     def add(mesh, p, name, material, uv=None):
         mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
@@ -263,7 +263,7 @@ def _glb(model):
         profile = skin(p, panels.get(p.name))
         if profile:
             _, dims, axis = profile.primitive()
-            mesh = housing(profile.kind, dims, axis, profile.edge)
+            mesh = housing(profile.kind, dims, axis, profile.edge, angles=profile.angles)
             orient = np.eye(4)
             orient[:3, :3] = rotation(profile.angles)
             mesh.apply_transform(orient)

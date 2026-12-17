@@ -60,7 +60,10 @@ def casing(stock, kind, size, center, angles, edge, name):
     if not valid_radius:
         raise ValueError(f"Panel radius does not fit {name}")
     x, y, z = center
-    a, b, c = np.abs(rotation(angles)) @ size
+    if kind == "ellipsoid":
+        a, b, c = np.linalg.norm(rotation(angles) * size, axis=1)
+    else:
+        a, b, c = np.abs(rotation(angles)) @ size
     return Panel(
         stock,
         float(a),
@@ -91,3 +94,16 @@ def skin(part, panel):
                 panel.kind,
             )
     return None
+
+
+def casings(name):
+    """Resolve authored profiles without changing names in the inline collision model."""
+    from ..inventory import DESIGNS
+
+    design = DESIGNS.get(name)
+    if not design:
+        return {}
+    prefix = "body" if design.grams else "fixed"
+    return {
+        b.name or f"{prefix}_{i}": b for i, b in enumerate(design.members) if isinstance(b, Panel)
+    }

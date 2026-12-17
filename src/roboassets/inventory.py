@@ -17,6 +17,9 @@ from . import (
     supermarket,
 )
 from .construction import Block, Motion, Stock, register, rod, row
+from .flooring import FLOORS
+from .robots import ROBOT_MODELS
+from .room_details import ROOM_DETAILS
 
 _STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
 
@@ -99,6 +102,9 @@ COLLECTIONS["fixture_grid"] = fixture_grid.FIXTURES
 COLLECTIONS["production"] = production.FIXTURES
 COLLECTIONS["catering"] = catering.FIXTURES
 COLLECTIONS["suites"] = suites.FIXTURES
+COLLECTIONS["room_floors"] = FLOORS
+COLLECTIONS["room_decor"] = ROOM_DETAILS
+COLLECTIONS["robots"] = ROBOT_MODELS
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):
     if group.family in COLLECTIONS:
         raise ValueError(f"Duplicate collection {group.family}")
