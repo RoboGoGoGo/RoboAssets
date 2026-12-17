@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.robots import CLEANING, DOCKS, SERVICE, dock_robot, drive, wheel_angles
+from roboassets.robots import CLEANING, DOCKS, SERVICE, WAREHOUSE, dock_robot, drive, wheel_angles
 
-MOBILE = {**SERVICE, **CLEANING}
+MOBILE = {**WAREHOUSE, **SERVICE, **CLEANING}
 
 
 @pytest.fixture(params=MOBILE)
@@ -167,3 +167,50 @@ def test_robot_at_station(robot):
     np.testing.assert_allclose(
         unit.interaction_points(world)["charge"], unit.interaction_points()["charge"], atol=5e-4
     )
+
+
+@pytest.mark.parametrize("key", ("stringer_export_pallet", "two_deck_half_pallet"))
+def test_fork_clearance(key):
+    lift = WAREHOUSE["robot_forklift"].build("robot_forklift")
+    points = ra.Place("lift", lift).interaction_points()
+    center = (points["left_tine"] + points["right_tine"]) / 2
+    center[2] = 0
+    freight = ra.load(key)
+
+    def bounds(a):
+        visible = [p for p in a.parts if p.visible]
+        return np.array([p.center for p in visible]), np.array([p.half for p in visible])
+
+    x, h = bounds(lift)
+    y, j = bounds(freight)
+
+    def overlaps(offset):
+        return (abs(x[:, None] - (y + center + offset)) < h[:, None] + j - 1e-9).all(2).any()
+
+    # A full straight approach fits both openings. The pallet's stringer
+    # blocks a lateral misalignment and the lower deck blocks a low insertion.
+    for distance in np.linspace(1.3, 0, 41):
+        assert not overlaps((0, -distance, 0))
+    assert overlaps((0.20, 0, 0))
+    assert overlaps((0, 0, 0.03))
+
+
+@pytest.mark.parametrize(
+    "key,site,payload,height",
+    [
+        ("pallet_carrier_robot", "pallet", "stringer_export_pallet", 0.319),
+        ("roller_transfer_robot", "handoff", "line_tote", 0.800),
+    ],
+)
+def test_warehouse_handoff(key, site, payload, height):
+    pytest.importorskip("robophysics")
+    from roboassets.solids import detailed
+
+    carrier = ra.Place("carrier", detailed(WAREHOUSE[key].build(key)))
+    center = carrier.interaction_points()[site]
+    assert center[2] == pytest.approx(height)
+    load = ra.Place("load", detailed(ra.load(payload)), center)
+    world = ra.make_world([carrier, load], dt=0.002)
+    before = load.state(world)["body.position"].copy()
+    world.step(steps=120)
+    np.testing.assert_allclose(load.state(world)["body.position"], before, atol=0.0005)
