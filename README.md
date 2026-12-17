@@ -14,7 +14,7 @@
 
 [Open the studio guide](studio/README.md) to explore models, sets and environments in a Next.js and Three.js app. Inspect joints, collision shapes and interaction points, switch compatible parts, share a selected object in a room, or download a saved collection. The app uses the release archives in this checkout and runs independently of Python.
 
-With Node.js 22.13 or newer, run `cd studio && npm ci && npm run dev` and open [127.0.0.1:3019](http://127.0.0.1:3019). For a static site, use `npm run build` in `studio/` and serve `studio/out/` at the host root.
+With Node.js 22.13 or newer and npm, run `make run` here or `make roboassets/run` from the micro-repo root. Open [127.0.0.1:3019](http://127.0.0.1:3019). Use `make run PORT=3020` for another port, or `make build` to export the static site to `studio/out/`.
 
 ## Downloads
 

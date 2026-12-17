@@ -3,7 +3,6 @@
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -13,6 +12,13 @@ import {
 import { gzipSync, inflateSync } from "node:zlib";
 import { unzipSync } from "fflate";
 
+// A second dev server or a local check must not invalidate all 13,000
+// cached files while another browser is using the same checkout.
+function writeChanged(path, bytes) {
+  const content = Buffer.from(bytes);
+  if (existsSync(path) && readFileSync(path).equals(content)) return;
+  writeFileSync(path, content);
+}
 const read = (path) => readFileSync(path, "utf8");
 const version = /^version\s*=\s*"(\d+\.\d+\.\d+)"/m.exec(
   read("../pyproject.toml"),
@@ -99,8 +105,8 @@ for (const row of entries) {
     );
   }
   // Keep the exact bytes of both download formats, separate from the search data.
-  writeFileSync(`${path}.json`, JSON.stringify({ name, file, native, joints }));
-  writeFileSync(`${path}.webp`, preview);
+  writeChanged(`${path}.json`, JSON.stringify({ name, file, native, joints }));
+  writeChanged(`${path}.webp`, preview);
   index.push({ kind: types[kind], name, ...fields });
 }
 function hash(bytes) {
@@ -117,18 +123,18 @@ const downloads = [
     ? `${id}.zip`
     : `${id}-${version}.zip`;
   const path = `../docs/${file}`;
-  copyFileSync(path, `${folder}/${file}`);
   const data = readFileSync(path);
+  writeChanged(`${folder}/${file}`, data);
   return { id, file, bytes: data.length, sha256: hash(data) };
 });
 for (const name of ["LICENSE", "LICENSE-CONTENT"])
-  copyFileSync(`../${name}`, `${root}/${name}.txt`);
-writeFileSync(`${root}/notices.txt`, notices());
+  writeChanged(`${root}/${name}.txt`, readFileSync(`../${name}`));
+writeChanged(`${root}/notices.txt`, notices());
 const manifest = gzipSync(
   JSON.stringify({ version, items: index, downloads }),
   { level: 9 },
 );
-writeFileSync(`${root}/index.gz`, manifest);
+writeChanged(`${root}/index.gz`, manifest);
 console.log(
   `RoboAssets ${version} · ${index.length} entries · ${Math.ceil(manifest.length / 1024)} KiB index · ${previews ? "studio" : "offline"} previews`,
 );

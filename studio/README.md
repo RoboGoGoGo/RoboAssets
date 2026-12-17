@@ -6,7 +6,9 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 ## Run locally
 
-Use Node.js 22.13 or later and npm. From the RoboAssets checkout run
+Use Node.js 22.13 or later and npm. Run `make run` in RoboAssets or `make roboassets/run` from the micro-repo root. Make installs the locked dependencies on the first run. You can change ports with `PORT=3020`. Stop the foreground server with Ctrl+C. Use `make help` or `make roboassets/help` for the full command list.
+
+To run without Make, start in the RoboAssets checkout and use
 
 ```sh
 cd studio
@@ -34,6 +36,10 @@ GLB files contain Y-up visual geometry at rest in metres. Individual GGG files c
 The viewer previews rigid joint motion and couples paired mechanisms. It does not run collision detection, dynamics, actuators or latch logic. Exploded views separate geometry for inspection. Gallery images are framed individually, and configurable cases are pictured open to show the interior. Preview positions, camera settings and exploded offsets do not change exported models.
 
 ## Build and validate
+
+In RoboAssets, `make check` runs formatting, type, catalog and geometry checks. Use `make build` for the static export, `make preview` to build and serve it, or `make browser-test` to build and run integration tests. From the micro-repo root, prefix any target with `roboassets/`.
+
+The equivalent npm commands run in `studio/` are
 
 ```sh
 npm run format:check

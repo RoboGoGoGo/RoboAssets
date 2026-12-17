@@ -8,7 +8,7 @@
     "start": "node scripts/serve.mjs",
     "previews": "node scripts/render-previews.mjs",
     "prepare:catalog": "node scripts/prepare.mjs",
-    "dev": "npm run prepare:catalog && next dev --webpack -H 127.0.0.1 -p 3019",
+    "dev": "npm run prepare:catalog && next dev --webpack -H 127.0.0.1 -p \"${PORT:-3019}\"",
     "build": "npm run prepare:catalog && next build --webpack",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "npm run prepare:catalog && node --experimental-strip-types --test tests/*.test.mjs",
