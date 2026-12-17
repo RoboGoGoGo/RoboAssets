@@ -52,3 +52,24 @@ def test_gantry_seal():
         assert contact[2] == pytest.approx(
             bed.center[2] + bed.half[2] + lid.center[2] + lid.half[2]
         )
+
+
+@pytest.mark.parametrize(
+    "robot", ["cartesian_gantry_robot", "delta_picker_robot", "bimanual_assembly_robot"]
+)
+def test_stand_supports_machine_base(robot):
+    from roboassets.cell_equipment import DECK_HEIGHT
+
+    stand = ra.Place("stand", ra.load("robot_cell_plinth"))
+    top = next(p for p in stand.asset.parts if p.name == "top")
+    tool = stand.on("top", "arm", ra.load(robot))
+    assert tool.bounds[0, 2] == pytest.approx(DECK_HEIGHT / 1000)
+    assert stand.interaction_points()["mount"][2] == pytest.approx(tool.bounds[0, 2])
+    assert np.all(abs(tool.bounds[:, :2]) < top.half[:2] - top.bevel)
+
+
+def test_operator_targets():
+    control = ra.Place("console", ra.load("operator_pedestal"))
+    sites = control.interaction_points()
+    assert sites["display"][1] < 0
+    assert sites["display"][2] > sites["stop"][2] > 1

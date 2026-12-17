@@ -17,6 +17,7 @@ from . import (
     supermarket,
 )
 from .automation import AUTOMATION_PARTS
+from .cell_equipment import CELL_EQUIPMENT
 from .construction import Block, Motion, Stock, register, rod, row
 from .flooring import FLOORS
 from .robots import ROBOT_MODELS
@@ -107,6 +108,7 @@ COLLECTIONS["room_floors"] = FLOORS
 COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
+COLLECTIONS["cell_equipment"] = CELL_EQUIPMENT
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):
     if group.family in COLLECTIONS:
         raise ValueError(f"Duplicate collection {group.family}")
