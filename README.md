@@ -2,13 +2,54 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,122 base definitions and 2,640 modular assemblies in 163 families** · 5,522 preset IDs · 4,121 movable objects · 193 fixed fixtures · 1,208 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,170 base definitions and 2,640 modular assemblies in 171 families** · 5,570 preset IDs · 4,169 movable objects · 193 fixed fixtures · 1,208 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-`ra.designs()` returns **3,762** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+[![Nine everyday collections arranged with RoboAssets](docs/everyday.jpg)](docs/catalog.md#food_storage)
+
+## Downloads
+
+| Package | Contents |
+| --- | --- |
+| [Everyday sets](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 11 assembled GLB scenes, 57 individual GLBs, the same 57 objects as self-contained GGG files and a JSON layout index |
+| [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.16.0.zip) | 5,570 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.16.0.zip) | 5,570 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.16.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+
+The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
+
+## Place a complete set
+
+```python
+import roboassets as ra
+
+print(ra.SETS)
+places = ra.place_set("entryway", center=(0.1, 0, 0), yaw=0.4)
+wallet = next(p for p in places if p.name == "bifold_wallet")
+print(wallet.interaction_points()["grip"])
+```
+
+Each set returns a tuple of independent L1 placements. The center sets the origin on the support surface and yaw rotates the whole arrangement in radians. Use `prefix="second_"` when placing another copy. Pass the placements to `ra.Visuals` or `ra.make_world` with the corresponding adapter installed.
+
+| Set names | Objects to try |
+| --- | --- |
+| [`butter_service`, `bento`, `steamer`](docs/catalog.md#food_storage) | Lift off the covers, extract the lunch cup or stack a basket |
+| [`entryway`](docs/catalog.md#entryway) | Return a wallet, badge, key fob and earbud case to a divided tray |
+| [`home_media`](docs/catalog.md#home_media) | Sort three remotes or remove the tablet from its stand |
+| [`oral_care`](docs/catalog.md#oral_care) | Place an electric toothbrush in its dock and a small brush in a tumbler |
+| [`writing_supplies`](docs/catalog.md#writing_supplies) | Separate a marker, pencil, pen, eraser and sticky notes |
+| [`cordless_tools`](docs/catalog.md#cordless_tools) | Seat the battery in the charger or grasp the drill by its handle |
+| [`laundry_day`](docs/catalog.md#laundry_day) | Unpack folded clothes and sort detergent containers |
+| [`wooden_railway`](docs/catalog.md#wooden_railway) | Place a load in a wagon and check clearance through a tunnel |
+| [`pet_supplies`](docs/catalog.md#pet_supplies) | Arrange bowls on a mat and place the scoop in a bin |
+
+The [layout tests](tests/test_sets.py) check that separate objects start without overlapping and stay in place under gravity. The objects are rigid. Clothing stays folded, train wheels stay fixed to their cars, and electrical products in these sets are unpowered. Grasp points are geometric targets. The tests do not establish robot grasp success.
+
+## Catalog structure
+
+`ra.designs()` returns **3,810** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 682 | 682 |
+| Standalone | Stock objects, fixtures and task models | 730 | 730 |
 | Product lines | Five catalog sizes per line | 440 | 2,200 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
@@ -425,7 +466,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **682 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **730 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -645,13 +686,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [4,121 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [4,169 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,121 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,169 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |

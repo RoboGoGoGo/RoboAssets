@@ -3,7 +3,7 @@
 import json
 from importlib.resources import files
 
-from . import construction, food_storage, mechanisms
+from . import construction, everyday, food_storage, mechanisms
 from .construction import Block, Motion, Stock, register, rod, row
 
 _STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
@@ -81,6 +81,8 @@ def _collection(key):
 
 COLLECTIONS = {key: _collection(key) for key in ("implements", "settings", "mechanisms")}
 COLLECTIONS["food_storage"] = food_storage.designs()
+for group in everyday.COLLECTIONS:
+    COLLECTIONS[group.family] = group.items
 DESIGNS = {}
 for entries in COLLECTIONS.values():
     overlap = DESIGNS.keys() & entries.keys()

@@ -1,12 +1,12 @@
 # Asset catalog
 
-5,522 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+5,570 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
 
 ## household
 
@@ -2959,6 +2959,110 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `steamer_pan` | 300 × 170 × 90 | 920 | free | — | kitchen | grasp, lift, fill | — |
 | `steamer_basket` | 220 × 170 × 70 | 420 | free | — | kitchen | grasp, lift, place, stack | — |
 | `steamer_lid` | 224 × 174 × 52 | 310 | free | — | kitchen | grasp, lift, cover | — |
+
+## entryway
+
+![entryway](catalog/entryway.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `valet_tray` | 308 × 208 × 32 | 385 | free | — | hallway | grasp, lift, store | — |
+| `bifold_wallet` | 112 × 88 × 18 | 96 | free | — | hallway | grasp, lift | — |
+| `access_badge` | 92 × 71 × 5 | 15 | free | — | hallway | grasp, lift | — |
+| `car_key_fob` | 38 × 82 × 21 | 42 | free | — | hallway | grasp, lift | — |
+| `earbud_case` | 57 × 44 × 24 | 52 | free | — | hallway | grasp, lift | — |
+| `mail_envelope` | 220 × 110 × 4 | 24 | free | — | hallway | grasp, lift | — |
+
+## home_media
+
+![home_media](catalog/home_media.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `remote_caddy` | 188 × 224 × 24 | 330 | free | — | living_room | grasp, lift, store | — |
+| `television_remote` | 48 × 194 × 20 | 146 | free | — | living_room | grasp, lift | — |
+| `climate_remote` | 50 × 150 × 22 | 105 | free | — | living_room | grasp, lift | — |
+| `streaming_remote` | 39 × 124 × 20 | 76 | free | — | living_room | grasp, lift | — |
+| `tablet_stand` | 186 × 104 × 94 | 315 | free | — | living_room | grasp, lift, dock | — |
+| `reading_tablet` | 164 × 10 × 238 | 420 | free | — | living_room | grasp, lift | — |
+
+## oral_care
+
+![oral_care](catalog/oral_care.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `toothbrush_dock` | 68 × 68 × 24 | 145 | free | — | bathroom | grasp, lift, dock | — |
+| `electric_toothbrush` | 30 × 32 × 224 | 125 | free | — | bathroom | grasp, lift | — |
+| `toothpaste_tube` | 60 × 38 × 171 | 154 | free | — | bathroom | grasp, lift | — |
+| `floss_dispenser` | 47 × 29 × 52 | 29 | free | — | bathroom | grasp, lift | — |
+| `rinse_tumbler` | 74 × 74 × 98 | 105 | free | — | bathroom | grasp, lift, fill | — |
+| `interdental_brush` | 13 × 13 × 112 | 9 | free | — | bathroom | grasp, lift | — |
+
+## writing_supplies
+
+![writing_supplies](catalog/writing_supplies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `stationery_tray` | 248 × 205 × 20 | 190 | free | — | office | grasp, lift, sort | — |
+| `graphite_pencil` | 9 × 180 × 9 | 8 | free | — | office | grasp, lift | — |
+| `click_pen` | 11 × 146 × 12 | 16 | free | — | office | grasp, lift | — |
+| `chisel_marker` | 23 × 144 × 17 | 28 | free | — | office | grasp, lift | — |
+| `sleeved_eraser` | 61 × 24 × 13 | 24 | free | — | office | grasp, lift | — |
+| `sticky_notes` | 76 × 76 × 15 | 68 | free | — | office | grasp, lift | — |
+
+## cordless_tools
+
+![cordless_tools](catalog/cordless_tools.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `battery_charger` | 118 × 148 × 40 | 420 | free | — | workshop | grasp, lift, dock | — |
+| `tool_battery` | 74 × 98 × 59 | 510 | free | — | workshop | grasp, lift | — |
+| `cordless_drill` | 76 × 178 × 215 | 1280 | free | — | workshop | grasp, lift, align | — |
+| `work_light` | 98 × 82 × 152 | 625 | free | — | workshop | grasp, lift | — |
+| `driver_bit_rack` | 88 × 82 × 65 | 115 | free | — | workshop | grasp, lift | — |
+| `flathead_driver` | 204 × 29 × 29 | 99 | free | — | workshop | grasp, lift, align | — |
+
+## laundry_day
+
+![laundry_day](catalog/laundry_day.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `laundry_basket` | 446 × 300 × 194 | 790 | free | — | laundry | grasp, lift, fill | — |
+| `folded_jeans` | 286 × 215 × 66 | 580 | free | — | laundry | grasp, lift | — |
+| `folded_tee` | 240 × 154 × 34 | 182 | free | — | laundry | grasp, lift | — |
+| `detergent_carton` | 140 × 93 × 250 | 1100 | free | — | laundry | grasp, lift | — |
+| `stain_remover` | 74 × 103 × 225 | 430 | free | — | laundry | grasp, lift | — |
+| `laundry_pod_tub` | 164 × 122 × 121 | 480 | free | — | laundry | grasp, lift | — |
+
+## wooden_railway
+
+![wooden_railway](catalog/wooden_railway.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `rail_tunnel` | 144 × 120 × 145 | 440 | free | — | playroom | grasp, lift, align | — |
+| `steam_engine` | 78 × 119 × 92 | 185 | free | — | playroom | grasp, lift | — |
+| `cargo_wagon` | 78 × 116 × 63 | 118 | free | — | playroom | grasp, lift, store | — |
+| `toy_cargo` | 48 × 90 × 48 | 59 | free | — | playroom | grasp, lift | — |
+| `passenger_car` | 78 × 120 × 92 | 170 | free | — | playroom | grasp, lift | — |
+| `station_platform` | 94 × 264 × 122 | 320 | free | — | playroom | grasp, lift | — |
+
+## pet_supplies
+
+![pet_supplies](catalog/pet_supplies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `feeding_mat` | 430 × 212 × 9 | 255 | free | — | utility_room | grasp, lift, place | — |
+| `slow_feeder` | 162 × 162 × 43 | 199 | free | — | utility_room | grasp, lift, fill | — |
+| `water_dish` | 148 × 148 × 67 | 425 | free | — | utility_room | grasp, lift, fill | — |
+| `kibble_bin` | 190 × 227 × 274 | 640 | free | — | utility_room | grasp, lift, fill | — |
+| `kibble_scoop` | 82 × 230 × 42 | 76 | free | — | utility_room | grasp, lift, scoop | — |
+| `chew_bone` | 213 × 64 × 36 | 156 | free | — | utility_room | grasp, lift | — |
 
 ## fixtures
 

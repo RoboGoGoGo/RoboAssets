@@ -1,0 +1,91 @@
+"""Build the downloadable everyday collection with the exchange extra installed."""
+
+import argparse
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+import numpy as np
+import trimesh
+
+import roboassets as ra
+
+ROOT = Path(__file__).resolve().parents[1]
+# RoboAssets is Z-up and glTF is Y-up. Individual GLBs already use glTF axes.
+Y_UP = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]])
+
+
+def _verify(data, places):
+    scene = trimesh.load_scene(io.BytesIO(data), file_type="glb")
+    for p in places:
+        if p.name not in scene.graph.nodes:
+            raise ValueError(f"Missing object {p.name}")
+    bounds = np.stack([p.bounds for p in places])
+    low, high = bounds[:, 0].min(0), bounds[:, 1].max(0)
+    expected = [[low[0], low[2], -high[1]], [high[0], high[2], -low[1]]]
+    np.testing.assert_allclose(scene.bounds, expected, atol=1e-6)
+
+
+def build(output):
+    content = {
+        "LICENSE-CONTENT": (ROOT / "LICENSE-CONTENT").read_bytes(),
+        "preview.jpg": (ROOT / "docs/everyday.jpg").read_bytes(),
+    }
+    index = {
+        "attribution": "RoboGoGoGo RoboAssets contributors",
+        "source": "https://github.com/RoboGoGoGo/RoboAssets",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "units": "metres, radians",
+        "coordinates": "Z up for placements and GGG. GLB files use glTF Y up.",
+        "notes": "GLBs contain visuals only. Use the inline GGG models for L1 physics and interaction points. Mass and friction are estimates.",
+        "sets": {},
+    }
+    with TemporaryDirectory() as temp:
+        for key in ra.SETS:
+            places = ra.place_set(key)
+            scene = trimesh.Scene()
+            records = []
+            for p in places:
+                native = ra.ggg.dumps(p.asset, inline=True)
+                if ra.ggg.loads(native) != p.asset:
+                    raise ValueError(f"Cannot restore {p.name}")
+                path = Path(temp) / f"{p.name}.glb"
+                ra.export(p.asset, path)
+                content[f"objects/{p.name}.ggg"] = native
+                content[f"objects/{p.name}.glb"] = path.read_bytes()
+                records.append(
+                    {
+                        "name": p.name,
+                        "center": p.center,
+                        "yaw": p.yaw,
+                        "actions": p.asset.affordances(),
+                    }
+                )
+                item = trimesh.load_scene(path)
+                scene.graph.update(frame_to=p.name, matrix=Y_UP @ p.root @ Y_UP.T)
+                for node in item.graph.nodes_geometry:
+                    transform, mesh = item.graph[node]
+                    label = f"{p.name}.{node}"
+                    scene.add_geometry(
+                        item.geometry[mesh],
+                        geom_name=label,
+                        node_name=label,
+                        parent_node_name=p.name,
+                        transform=transform,
+                    )
+            data = scene.export(file_type="glb")
+            _verify(data, places)
+            content[f"sets/{key}.glb"] = data
+            index["sets"][key] = records
+    content["index.json"] = json.dumps(index, indent=2).encode()
+    with ZipFile(output, "x") as archive:
+        for name, data in sorted(content.items()):
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    build(parser.parse_args().output)

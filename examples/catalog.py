@@ -176,7 +176,10 @@ def main():
                 row += f" {e.environment} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
             rows.append(row)
         if draw:
-            sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
+            if family in ra.SETS or family == "food_storage":
+                sheet(tiles, columns=3).save(GALLERY / f"{family}.jpg", quality=94)
+            else:
+                sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
         if not reuse:
             selected.append(tiles[2] if len(tiles) == 50 else tiles[min(1, len(tiles) - 1)])
         header = "| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |"

@@ -16,10 +16,13 @@ from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
 from .reference import REFERENCES, reference, references
 from .scene import Place, Visuals, make_world
+from .sets import SETS, place_set
 from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
+    "SETS",
+    "place_set",
     "CLOSURES",
     "ScrewCap",
     "calibrate",
