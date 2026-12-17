@@ -362,6 +362,14 @@ assert ra.Asset.loads(cup.dumps()) == cup
 
 Friction is dimensionless, density is in kg/m³ and mass is in kg. Density is descriptive. Explicit mass drives dynamics. Pass `part=` to select a fixture collider. A `Reading` defaults to `estimated`. For `manufacturer`, `measured` or `calibrated` records, provide a reference and optionally absolute uncertainty in the same units. `fit_slip(angles, support_friction=..., reference=...)` uses repeated onset angles in radians on a known support, accounting for the solver's geometric mean friction. Its uncertainty is the standard error of the fitted coefficients. Use sliding samples only, exclude tipping or rolling and reserve separate trials for validation. No real measurements ship with the presets.
 
+To fit your own free object, record repeated masses and slip angles on a support with a known coefficient. Use a CSV header of `trial,split,mass_kg,slip_deg`. Assign unique trial IDs. Mark at least two rows `fit` and reserve at least one `check` row before fitting. Use the same support and contact orientation throughout. For example, for a support with friction coefficient 0.5 run
+
+```sh
+python examples/calibrate.py cup trials.csv fitted.json --fidelity L1 --support-friction 0.5 --reference bench-run-01
+```
+
+The [calibration script](examples/calibrate.py) writes a new asset and prints held-out root mean square errors in kg and degrees. The slip check evaluates the geometric-mean friction equation. It does not validate full trajectories or fit dynamic friction. Keep the raw data, support coefficient and report alongside the JSON. Reject fits with errors too large for the intended task.
+
 Radial shapes and physical records use `roboassets/3`. Assets without these fields keep the previous formats.
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
