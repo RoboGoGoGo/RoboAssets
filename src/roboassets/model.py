@@ -244,7 +244,20 @@ class Asset:
                 raise ValueError("A free asset needs one collision proxy and no fixtures")
         elif used - {"fixed"} != links:
             raise ValueError("Joint and link names do not match")
-        if self.behavior is not None:
+        if self.behavior in ("liquid", "sheet", "foam"):
+            proxy = next((p for p in self.parts if p.collision), None)
+            if not self.movable or proxy is None:
+                raise ValueError("A coupled model needs a free body")
+            if self.behavior == "liquid":
+                if (
+                    not isinstance(self.radial, Radial)
+                    or not self.radial.capacity
+                    or not np.allclose(proxy.center, (0, 0, proxy.size[-1] / 2), rtol=0, atol=1e-10)
+                ):
+                    raise ValueError("Expected an open vessel based at the origin")
+            elif len(proxy.size) != 3:
+                raise ValueError("Expected a box for deformable geometry")
+        elif self.behavior is not None:
             required = {
                 "refrigerator": "door",
                 "microwave": "door",
@@ -283,6 +296,14 @@ class Asset:
         lo = np.min([p.center - p.half for p in self.parts], axis=0)
         hi = np.max([p.center + p.half for p in self.parts], axis=0)
         return np.stack([lo, hi])
+
+    @property
+    def fidelity(self):
+        if self.behavior in ("liquid", "sheet", "foam"):
+            return "L3"
+        if self.behavior is not None:
+            return "L2"
+        return "L1" if self.radial is not None else "L0"
 
     @property
     def movable(self):

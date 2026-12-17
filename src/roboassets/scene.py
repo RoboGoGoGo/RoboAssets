@@ -224,6 +224,8 @@ def make_world(places, *, dt=0.005, **options):
     fixed, fixtures, bodies, aliases = [], [], [], {}
     systems = []
     for p in _unique(places):
+        if p.asset.fidelity == "L3":
+            raise ValueError("Use LiquidScene or deformable for L3")
         root = p.root
         rotation = root[:3, :3]
         groups = {j.name: [] for j in p.asset.joints}

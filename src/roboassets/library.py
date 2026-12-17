@@ -70,6 +70,24 @@ def search(query="", *, family=None, motion=None):
 @lru_cache(maxsize=128)
 def load(name, *, fidelity="L0"):
     """Construct a named default asset on demand, sharing recent immutable results."""
+    if fidelity == "L3":
+        if name in ("cup", "bowl", "tumbler"):
+            return replace(load(name, fidelity="L1"), behavior="liquid")
+        if name in (
+            "washcloth",
+            "hand_towel",
+            "bath_towel",
+            "kitchen_towel",
+            "napkin",
+            "pillowcase",
+            "tea_cloth",
+            "dishcloth",
+            "bath_mat",
+        ):
+            return replace(load(name), behavior="sheet")
+        if name == "sponge":
+            return replace(load(name), behavior="foam")
+        raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
         return replace(load(name), behavior=name)
     if fidelity == "L1":

@@ -4,6 +4,7 @@ from . import elements
 from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
+from .coupled import LiquidScene, deformable
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Part, Radial
@@ -16,6 +17,8 @@ __all__ = [
     "Entry",
     "Finish",
     "Joint",
+    "LiquidScene",
+    "deformable",
     "Material",
     "Reading",
     "apply_material",

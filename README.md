@@ -320,6 +320,36 @@ print(state[world.key("ball.body", "position")])  # center 26 mm above ground
 
 `Radial` stores a bottom radius and ordered (height, outer radius, inner radius) sections in metres. A single section with inner radius zero closes a solid. The adapter uses a 12-sided base and disjoint convex wall segments. RoboPhysics integrates the uniform-density volume, center of mass and principal inertia, scaled to the specified mass. Body observations use this principal frame. `Visuals.update` converts it back to the asset frame.
 
+### Pour liquid and deform objects
+
+Use `L3` for dedicated material solvers. These run separately from `make_world`. Install the RoboPhysics `fast` extra to compile the particle kernels. The [pour example](examples/pour.py) drives a cup over a freely moving bowl using a prescribed grip.
+
+```python
+import roboassets as ra
+
+cup = ra.Place("cup", ra.load("cup", fidelity="L3"))
+scene = ra.LiquidScene([cup], fill_height=0.07)
+scene.step()
+held, outside = scene.volumes()
+print(held["cup"] * 1e6, "mL in the cup")
+```
+
+The first vessel starts filled. Add empty cups, tumblers or bowls as receiving vessels. `fill_height` is a target height above the local base in metres. Discrete sampling leaves clearance around the walls, so read the actual starting volume from `volumes()`. It reports particle reference volume in m³ by vessel and outside all vessels, including water in flight. A 0.7 s run of `python examples/pour.py` transferred about 142 mL of the initial 155 mL to the bowl, with 13 mL outside. This is a simulation example, without experimental validation.
+
+The finite grid uses a 10 mm cell by default. Set `origin`, `cells` and `dx` to cover the full motion. Liquid sees the grid boundaries, while the rigid bodies see the floor and one another. The grid solver exchanges impulses with moving solids. A one-cell contact band, 100 Pa numerical cohesion limit and position corrections below the rim reduce leakage on coarse grids. `scene.corrections` counts corrected particle positions. Check sensitivity to resolution and timestep before using results quantitatively.
+
+```python
+import roboassets as ra
+
+cloth = ra.deformable(ra.Place("cloth", ra.load("napkin", fidelity="L3"), (0, 0, 0.2)))
+cloth.pinned[0] = True
+cloth.step(0.001, floor=0)
+foam = ra.deformable(ra.Place("foam", ra.load("sponge", fidelity="L3")))
+foam.step(foam.max_dt / 2, floor=0)
+```
+
+`deformable` returns a RoboPhysics `Sheet` for towels, dishcloths, washcloths, tea cloths, napkins, pillowcases and bath mats. It represents the folded footprint as a single layer. The sponge uses a tetrahedral Blatz–Ko foam block. Both preserve catalog mass. Use `resolution=` to change subdivisions. Read simulated vertices from `.x`. The ordinary rigid visual adapter does not animate these vertices.
+
 ### Physical materials and measurement records
 
 ```python
@@ -336,7 +366,7 @@ Radial shapes and physical records use `roboassets/3`. Assets without these fiel
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
 
-The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid, and the ball models use simple spheres with optional stripes. The default cup has a solid proxy. Cooling requires L2. Check layout clearances against fixed geometry even when moving fixture contacts are enabled. Scene generation, control policies and rendering are separate responsibilities.
+The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid in L0. Ball models use simple spheres with optional stripes. The default cup has a solid proxy. Cooling requires L2. Check layout clearances against fixed geometry even when moving fixture contacts are enabled. Scene generation, control policies and rendering are separate responsibilities.
 
 ## Local validation
 

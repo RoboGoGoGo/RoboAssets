@@ -1,0 +1,175 @@
+"""Explicit adapters to the particle, sheet and finite-element solvers."""
+
+import numpy as np
+
+from .solids import body_frame
+
+
+def _clearance(spec, points):
+    """Test the actual polygon at each point's height, in asset coordinates."""
+    z, _, radius = np.asarray(spec.sections).T
+    angles = (np.arange(spec.sides) + 0.5) * 2 * np.pi / spec.sides
+    normals = np.array([np.cos(angles), np.sin(angles)])
+    h = points[:, 2]
+    apothem = np.interp(h, z, radius) * np.cos(np.pi / spec.sides)
+    return apothem, (points[:, :2] @ normals).max(axis=1)
+
+
+def _inside(spec, points, margin=0.0):
+    z = points[:, 2]
+    limit, radius = _clearance(spec, points)
+    return (
+        (z >= spec.sections[0][0] + margin)
+        & (z <= spec.sections[-1][0] - margin)
+        & (radius <= limit - margin)
+    )
+
+
+def _local(body, points):
+    solid = body.solid
+    return (points - body.position) @ body.rotation @ solid.axes.T + solid.center
+
+
+class LiquidScene:
+    """Couple one filled vessel and optional receiving vessels to a finite water grid.
+
+    Volumes are reference volumes of particles currently inside each vessel.
+    The outside volume includes liquid in flight. Positions of bodies are in world
+    coordinates. Particle positions are relative to the lower grid corner.
+    """
+
+    def __init__(
+        self, places, *, fill_height, origin=(-0.18, -0.18, 0), cells=(36, 36, 32), dx=0.01
+    ):
+        from robophysics.liquid import Liquid
+        from robophysics.rigid import Body
+
+        from .scene import _unique
+
+        self.places = _unique(places)
+        self.bodies = []
+        self.origin = np.array(origin, float)
+        if (
+            self.origin.shape != (3,)
+            or not np.isfinite(self.origin).all()
+            or not 0.002 <= dx <= 0.02
+        ):
+            raise ValueError("Invalid grid origin or spacing")
+        for place in self.places:
+            if place.asset.behavior != "liquid":
+                raise ValueError("Expected L3 vessels")
+            proxy = next(p for p in place.asset.parts if p.collision)
+            frame, solid = body_frame(place.asset)
+            transform = place.root @ frame
+            body = Body(proxy.mass, transform[:3, 3], solid=solid, friction=proxy.friction)
+            body.rotation[:] = transform[:3, :3]
+            self.bodies.append(body)
+        first = self.places[0]
+        spec = first.asset.radial
+        bottom = spec.sections[0][0]
+        if not bottom < fill_height <= spec.sections[-1][0]:
+            raise ValueError("Fill height must be between the inner floor and rim")
+        pitch = dx / 2
+        radius = max(row[2] for row in spec.sections)
+        grid = np.arange(-int(radius / pitch), int(radius / pitch) + 1) * pitch
+        levels = np.arange(bottom + dx, fill_height, pitch)
+        candidates = np.stack(np.meshgrid(grid, grid, levels), axis=-1).reshape(-1, 3)
+        local = candidates[_inside(spec, candidates, dx * 0.75)]
+        if not len(local):
+            raise ValueError("Fill too shallow for this grid")
+        positions = local @ first.root[:3, :3].T + first.center - self.origin
+        self.water = Liquid(positions, pitch**3, cells, dx, mesh_margin=dx, tensile_limit=100.0)
+        self.corrections = 0
+        for p in self.places:
+            lo, hi = p.bounds - self.origin
+            if np.any(lo < -1e-10) or np.any(hi > self.water.extent + 1e-10):
+                raise ValueError("Vessel outside grid")
+
+    def volumes(self):
+        """Return (volume by placement name, outside volume) in cubic metres."""
+        points = self.water.x + self.origin
+        remaining = np.ones(len(points), bool)
+        held = {}
+        for p, body in zip(self.places, self.bodies, strict=True):
+            local = _local(body, points)
+            mask = remaining & _inside(p.asset.radial, local)
+            held[p.name] = np.count_nonzero(mask) * self.water.volume
+            remaining[mask] = False
+        return held, np.count_nonzero(remaining) * self.water.volume
+
+    def step(self, dt=None, *, forces=None, torques=None):
+        from robophysics.rigid import step_bodies
+
+        if dt is None:
+            dt = min(0.0002, 0.02 * self.water.dx)
+        before = [
+            _inside(p.asset.radial, _local(b, self.water.x + self.origin))
+            for p, b in zip(self.places, self.bodies, strict=True)
+        ]
+        contacts = step_bodies(
+            self.bodies,
+            dt,
+            liquid=self.water,
+            tank_origin=self.origin,
+            forces=forces,
+            torques=torques,
+            floor=self.origin[2],
+        )
+        # The grid contact step supplies the impulses. Stabilize only positions
+        # which crossed the interior floor or a wall thinner than a grid cell.
+        # A particle above the rim is always free to leave or enter.
+        for p, b, was_inside in zip(self.places, self.bodies, before, strict=True):
+            spec = p.asset.radial
+            local = _local(b, self.water.x + self.origin)
+            z = local[:, 2]
+            limit, radius = _clearance(spec, local)
+            crossed = (
+                was_inside
+                & (z <= spec.sections[-1][0])
+                & ((z < spec.sections[0][0]) | (radius > limit))
+            )
+            if not crossed.any():
+                continue
+            corrected = local[crossed]
+            corrected[:, 2] = np.maximum(corrected[:, 2], spec.sections[0][0] + 1e-10)
+            corrected[:, :2] *= np.minimum(
+                1.0, (limit[crossed] - 1e-10) / np.maximum(radius[crossed], 1e-12)
+            )[:, None]
+            world = (corrected - b.solid.center) @ b.solid.axes @ b.rotation.T + b.position
+            self.water.x[crossed] = np.clip(world - self.origin, 0.0, self.water.extent)
+            self.corrections += len(corrected)
+        return contacts
+
+
+def deformable(place, *, resolution=5):
+    """Instantiate a triangulated sheet or a tetrahedral foam block in world space."""
+    from robophysics.elastic import Elastic, SoftBody
+    from robophysics.sheet import Material, Sheet
+
+    if type(resolution) is not int or not 2 <= resolution <= 32:
+        raise ValueError("Expected resolution between 2 and 32")
+    part = next(p for p in place.asset.parts if p.collision)
+    kind = place.asset.behavior
+    if kind not in ("sheet", "foam"):
+        raise ValueError("Choose an L3 sheet or foam asset")
+    w, d, h = part.size
+    lo = np.subtract(part.center, part.half)
+
+    def transform(points):
+        return points @ place.root[:3, :3].T + place.center
+
+    n = resolution
+    if kind == "foam":
+        material = Elastic.blatz_ko(part.mass / (w * d * h), 7500)
+        block = SoftBody.block(part.size, (n, n, max(2, n // 2)), material, origin=lo)
+        return SoftBody(transform(block.rest), block.cells, material)
+    vertices = (
+        np.array([(w * i / n, d * j / n, 0.0) for i in range(n + 1) for j in range(n + 1)]) + lo
+    )
+    faces = []
+    for i in range(n):
+        for j in range(n):
+            a = i * (n + 1) + j
+            b = a + n + 1
+            faces.extend(((a, b, b + 1), (a, b + 1, a + 1)))
+    return Sheet(transform(vertices), faces, Material(part.mass / (w * d), 0.002, 1500, 0.0002))
