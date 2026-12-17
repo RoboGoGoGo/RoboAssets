@@ -26,6 +26,8 @@ def render(renderer, floor, model, *, opened=False, device=None):
     if opened:
         for j in model.joints:
             view.set_joint("sample", j.name, j.travel)
+    if scale > 10:
+        floor = rg.box((scale * 6, scale * 6, 0.01))
     view.scene.add(
         floor, rg.Material((222, 224, 219), 0.64), rg.pose((0, 0, -0.005)), instance=1000
     )
