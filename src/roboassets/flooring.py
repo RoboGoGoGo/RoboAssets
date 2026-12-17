@@ -71,6 +71,29 @@ def _tiles(nx, ny, palette, index):
             yield B(palette[index(i, j)], 596, 596, 18, x, y, 54)
 
 
+def _ward_vinyl():
+    """Sheet vinyl with a perimeter band and a 1.04 m route to the instrument counter."""
+    sheet = _stock((220, 229, 223), "polymer")
+    path = _stock((170, 204, 198), "polymer")
+    edge = _stock((80, 143, 149), "polymer")
+    center = 488
+    yield from c.rim(path, 6000, 4800, 18, 176, z=54)
+    for side in (-1, 1):
+        limit = center + side * 566
+        wall = side * 2824
+        yield B(sheet, abs(wall - limit), 4448, 18, (limit + wall) / 2, 0, 54)
+        yield B(edge, 46, 4448, 18, center + side * 543, 0, 54)
+    # Flush transverse strips mark the two ends of the cart route.
+    for low, high, stock in (
+        (-2224, -1340, sheet),
+        (-1340, -1294, edge),
+        (-1294, 1256, path),
+        (1256, 1302, edge),
+        (1302, 2224, sheet),
+    ):
+        yield B(stock, 1040, high - low, 18, center, (low + high) / 2, 54)
+
+
 def _lanes(w, d, centers, stock):
     start = -w / 2
     for x in centers:
@@ -111,16 +134,7 @@ FLOORS = {
         6000,
         4800,
         _stock((193, 212, 210), "polymer"),
-        _tiles(
-            10,
-            8,
-            (
-                _stock((220, 229, 223), "polymer"),
-                _stock((170, 204, 198), "polymer"),
-                _stock((110, 168, 173), "polymer"),
-            ),
-            lambda i, j: 2 if i in (0, 9) else int(i in (5, 6) or j in (0, 7)),
-        ),
+        _ward_vinyl(),
         "clinic",
     ),
     "oak_apartment_floor": _floor(6000, 4800, c.wood, _boards(), "home"),

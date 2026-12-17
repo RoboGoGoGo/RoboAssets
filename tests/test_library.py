@@ -99,6 +99,17 @@ def test_articulated_presets_and_reset():
         lo, hi = unit.swept_bounds
         commands = {world.key(f"fixture.{j.name}", "effort"): 30 for j in unit.asset.joints}
         state = world.step(commands, steps=160)
+        if e.name in {"launch_davit", "roof_access"}:
+            # The boom and the full-size steel door take more than 0.8 s
+            # to turn through their arcs under a constant 30 N m.
+            (hinge,) = unit.asset.joints
+            assert 0 < state[world.key(f"fixture.{hinge.name}", "q")] < hinge.travel
+            state = world.step(commands, steps=160)
+        elif e.name == "adjustable_care_bed":
+            # A 14.6 kg backrest with its center of mass about 0.5 m
+            # from the hinge needs over 70 N m just to balance gravity.
+            assert state[world.key("fixture.backrest", "q")] == 0
+            state = world.step({world.key("fixture.backrest", "effort"): 100}, steps=160)
         for j in unit.asset.joints:
             q = state[world.key(f"fixture.{j.name}", "q")]
             assert q == pytest.approx(j.travel), (e.name, j.name)
