@@ -16,6 +16,26 @@ from ..model import Asset, Joint, frame
 
 
 @dataclass(frozen=True)
+class Inertial:
+    """Center in the neutral asset frame and inertia about that center in kg m²."""
+
+    center: tuple
+    tensor: tuple
+
+    def __post_init__(self):
+        matrix = np.asarray(self.tensor)
+        if (
+            len(self.center) != 3
+            or not np.isfinite(self.center).all()
+            or matrix.shape != (3, 3)
+            or not np.isfinite(matrix).all()
+            or not np.allclose(matrix, matrix.T)
+            or np.min(np.linalg.eigvalsh(matrix)) <= 0
+        ):
+            raise ValueError("Expected a positive definite link inertia")
+
+
+@dataclass(frozen=True)
 class Axis:
     name: str
     parent: str
@@ -28,6 +48,8 @@ class Axis:
     effort: float
     speed: float
     members: tuple
+    reference: float = 0.0
+    inertial: Inertial | None = None
 
     def __post_init__(self):
         if (
@@ -38,12 +60,20 @@ class Axis:
             or not np.isclose(np.linalg.norm(self.axis), 1.0, atol=1e-10, rtol=0)
             or not all(
                 isfinite(v)
-                for v in (*self.origin, self.lower, self.upper, self.mass, self.effort, self.speed)
+                for v in (
+                    *self.origin,
+                    self.lower,
+                    self.upper,
+                    self.mass,
+                    self.effort,
+                    self.speed,
+                    self.reference,
+                )
             )
             or not self.lower <= 0 <= self.upper
             or self.lower >= self.upper
             or min(self.mass, self.effort, self.speed) <= 0
-            or not self.members
+            or (not self.members and self.inertial is None)
         ):
             raise ValueError(f"Invalid robot axis {self.name}")
 
@@ -70,20 +100,22 @@ class Robot:
     poses: dict
 
     def __post_init__(self):
-        if not isfinite(self.base_mass) or self.base_mass <= 0 or not self.joints:
-            raise ValueError("Expected positive base mass and at least one moving joint")
+        if not isfinite(self.base_mass) or self.base_mass < 0 or not self.joints:
+            raise ValueError("Expected nonnegative base mass and at least one moving joint")
         links = {"base"}
         remaining = {p.name for p in self.asset.parts if p.visible}
         for j in self.joints:
             if j.name in links or j.parent not in links:
                 raise ValueError(f"Expected unique joints in parent-first order at {j.name}")
+            if not j.members and not any(child.parent == j.name for child in self.joints):
+                raise ValueError("Only intermediate coordinate frames can have empty members")
             links.add(j.name)
             for name in j.members:
                 if name not in remaining:
                     raise ValueError(f"Missing or multiply assigned member {name}")
                 remaining.remove(name)
-        if not remaining:
-            raise ValueError("Missing robot base")
+        if bool(remaining) != bool(self.base_mass):
+            raise ValueError("Only a massless world root may omit base geometry")
         for values in self.poses.values():
             self.transforms(values)
 
@@ -107,6 +139,11 @@ class Robot:
             for p in self.asset.parts
             if p.visible
         }
+
+    def source_positions(self, positions=None):
+        """Convert displacements about the displayed rest pose to source joint coordinates."""
+        self.transforms(positions)
+        return {j.name: j.reference + (positions or {}).get(j.name, 0) for j in self.joints}
 
     def interaction_points(self, positions=None):
         """Transform the asset's action sites through all upstream joints."""
@@ -146,15 +183,22 @@ class Robot:
             origin = np.array(j.origin) if j else origins["base"]
             origins[key] = origin
             link = node(root, "link", name=key)
+            if not j and self.base_mass == 0:
+                continue
             parts = [p for p in self.asset.parts if p.visible and owners.get(p.name, "base") == key]
-            # Distribute the estimated link mass by member box volume.
-            volume = sum(np.prod(p.size) for p in parts)
-            kg = j.mass if j else self.base_mass
-            weighted = [
-                replace(p, link=key, collision=True, mass=kg * np.prod(p.size) / volume)
-                for p in parts
-            ]
-            mass, center, inertia = mass_properties(self.asset, weighted)
+            if j and j.inertial:
+                mass = j.mass
+                center = np.asarray(j.inertial.center)
+                inertia = np.asarray(j.inertial.tensor)
+            else:
+                # Distribute the estimated link mass by member box volume.
+                volume = sum(np.prod(p.size) for p in parts)
+                kg = j.mass if j else self.base_mass
+                weighted = [
+                    replace(p, link=key, collision=True, mass=kg * np.prod(p.size) / volume)
+                    for p in parts
+                ]
+                mass, center, inertia = mass_properties(self.asset, weighted)
             inertial = node(link, "inertial")
             _pose(inertial, center - origin, False)
             node(inertial, "mass", value=str(mass))

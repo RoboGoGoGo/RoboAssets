@@ -1,0 +1,23 @@
+robogogogo
+Copyright 2026 robogogogo contributors
+
+The project's original source code, documentation, screenshots, and robot design
+assets are licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party software, fonts, and other third-party materials retain their own
+licenses and notices. See THIRD_PARTY_NOTICES.md for the frontend distribution.
+Vendor names and product references identify sources and do not imply endorsement
+or grant rights to third-party trademarks, patents, or downloadable vendor CAD.
+
+The robot design is an illustrative research concept, not commissioned hardware.
+The project does not certify physical safety, payload capacity, or build readiness.
+
+The unchanged mobile_dual_arm.urdf and the Standing, Low and Reach joint
+coordinates come from RoboGoGoGo at commit
+5a5dca336cb24af9f3d6c317f37e7f6faa220224.
+https://github.com/RoboGoGoGo/RoboGoGoGo/blob/5a5dca336cb24af9f3d6c317f37e7f6faa220224/examples/robots/mobile_dual_arm.urdf
+
+RoboAssets contributors adapted the design with new exterior geometry,
+a standing reference pose, consolidated fixed links and normalized asset
+coordinates. The four continuous wheels have bounded preview controls.
+The reference URDF is distributed separately from the adapted robot.

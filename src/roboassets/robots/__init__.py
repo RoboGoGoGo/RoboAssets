@@ -8,11 +8,13 @@ from .delivery import ACCESSORIES, DELIVERY
 from .humanoids import HUMANOIDS
 from .kinematics import Robot
 from .logistics import WAREHOUSE
+from .mobile_duo import MOBILE_MANIPULATORS
 from .motion import drive, wheel_angles
 from .quadrupeds import LEGGED
 from .service import SERVICE
 
 __all__ = [
+    "MOBILE_MANIPULATORS",
     "HUMANOIDS",
     "LEGGED",
     "AERIAL",
@@ -38,7 +40,7 @@ def load_robot(name):
     return RIGS[name].build(name)
 
 
-RIGS = {**ARMS, **AERIAL, **LEGGED, **HUMANOIDS}
+RIGS = {**ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
 ROBOT_MODELS = {
     **{name: b.design for name, b in RIGS.items()},
     **WAREHOUSE,

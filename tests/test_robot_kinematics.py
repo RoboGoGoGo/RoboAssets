@@ -37,8 +37,14 @@ def test_robot_members_and_limits(robot):
     first = robot.joints[0]
     with pytest.raises(ValueError, match="parent-first"):
         replace(robot, joints=(replace(first, parent=first.name),))
+    link = next(j for j in robot.joints if j.members)
     with pytest.raises(ValueError, match="assigned"):
-        replace(robot, joints=(replace(first, members=first.members * 2),))
+        replace(
+            robot,
+            joints=tuple(
+                replace(j, members=j.members * 2) if j == link else j for j in robot.joints
+            ),
+        )
     if not model.movable:
         ra.Place("mount", model).on("top", "test", ra.load("table_tennis_ball"))
 
@@ -54,7 +60,10 @@ def test_robot_urdf(robot):
     assert {e.get("name") for e in root.findall("link/collision")} == {
         "contact_" + p for p in parts
     }
-    masses = [float(link.find("inertial/mass").get("value")) for link in root.findall("link")]
+    masses = [
+        float(link.find("inertial/mass").get("value")) if link.find("inertial") is not None else 0.0
+        for link in root.findall("link")
+    ]
     np.testing.assert_allclose(masses, [robot.base_mass, *(j.mass for j in robot.joints)])
 
 
