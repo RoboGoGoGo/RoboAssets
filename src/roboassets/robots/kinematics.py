@@ -1,0 +1,266 @@
+"""Joint trees for complete robots, separate from single-axis room fixtures.
+
+The neutral model is an ordinary RoboAssets assembly. Each joint moves a set
+of named members and its descendants. Axes and pivots are given in the common
+neutral frame, with all distances in metres and angles in radians.
+"""
+
+from dataclasses import asdict, dataclass, replace
+from math import isfinite, radians
+from xml.etree import ElementTree as ET
+
+import numpy as np
+
+from ..construction import Design
+from ..model import Asset, Joint, frame
+
+
+@dataclass(frozen=True)
+class Axis:
+    name: str
+    parent: str
+    kind: str
+    axis: tuple
+    origin: tuple
+    lower: float
+    upper: float
+    mass: float
+    effort: float
+    speed: float
+    members: tuple
+
+    def __post_init__(self):
+        if (
+            not self.name.isidentifier()
+            or self.kind not in ("revolute", "prismatic")
+            or len(self.origin) != 3
+            or len(self.axis) != 3
+            or not np.isclose(np.linalg.norm(self.axis), 1.0, atol=1e-10, rtol=0)
+            or not all(
+                isfinite(v)
+                for v in (*self.origin, self.lower, self.upper, self.mass, self.effort, self.speed)
+            )
+            or not self.lower <= 0 <= self.upper
+            or self.lower >= self.upper
+            or min(self.mass, self.effort, self.speed) <= 0
+            or not self.members
+        ):
+            raise ValueError(f"Invalid robot axis {self.name}")
+
+    def transform(self, value):
+        if not self.lower <= value <= self.upper:
+            raise ValueError(f"Joint {self.name} outside its limits")
+        if self.kind == "prismatic":
+            return frame(np.array(self.axis) * value)
+        # The room fixture primitive uses a nonnegative stroke. Reverse the
+        # rotation axis for a signed angle while keeping the same pivot.
+        axis = self.axis if value >= 0 else tuple(-v for v in self.axis)
+        return Joint(
+            self.name, axis, max(abs(self.lower), self.upper), self.origin, self.origin
+        ).transform(abs(value))
+
+
+@dataclass(frozen=True)
+class Robot:
+    """A robot's rest assembly, joint tree, example configurations and link masses."""
+
+    asset: Asset
+    base_mass: float
+    joints: tuple[Axis, ...]
+    poses: dict
+
+    def __post_init__(self):
+        if not isfinite(self.base_mass) or self.base_mass <= 0 or not self.joints:
+            raise ValueError("Expected positive base mass and at least one moving joint")
+        links = {"base"}
+        remaining = {p.name for p in self.asset.parts if p.visible}
+        for j in self.joints:
+            if j.name in links or j.parent not in links:
+                raise ValueError(f"Expected unique joints in parent-first order at {j.name}")
+            links.add(j.name)
+            for name in j.members:
+                if name not in remaining:
+                    raise ValueError(f"Missing or multiply assigned member {name}")
+                remaining.remove(name)
+        if not remaining:
+            raise ValueError("Missing robot base")
+        for values in self.poses.values():
+            self.transforms(values)
+
+    def transforms(self, positions=None):
+        """Return a 4x4 displacement for each link. Unspecified joints are at zero."""
+        q = {} if positions is None else positions
+        unknown = q.keys() - {j.name for j in self.joints}
+        if unknown:
+            raise ValueError(f"Unknown robot joints {sorted(unknown)}")
+        result = {"base": np.eye(4)}
+        for j in self.joints:
+            result[j.name] = result[j.parent] @ j.transform(q.get(j.name, 0))
+        return result
+
+    def part_poses(self, positions=None):
+        """Absolute poses of the named member frames in robot coordinates."""
+        transforms = self.transforms(positions)
+        owners = {p: j.name for j in self.joints for p in j.members}
+        return {
+            p.name: transforms[owners.get(p.name, "base")] @ frame(p.center)
+            for p in self.asset.parts
+            if p.visible
+        }
+
+    def interaction_points(self, positions=None):
+        """Transform the asset's action sites through all upstream joints."""
+        poses = self.part_poses(positions)
+        parts = {p.name: p for p in self.asset.parts}
+        return {
+            s.name: (poses[s.part] @ np.r_[parts[s.part].half * s.offset, 1])[:3]
+            for s in self.asset.sites
+        }
+
+    def description(self):
+        """Serializable companion to the neutral GLB, keyed by visible node names."""
+        return {
+            "schema": "roboassets/robot/1",
+            "name": self.asset.name,
+            "frame": "Z up, neutral asset coordinates",
+            "units": "metres, radians, kilograms, seconds, newtons",
+            "base_mass": self.base_mass,
+            "joints": [asdict(j) for j in self.joints],
+            "poses": {key: dict(q) for key, q in self.poses.items()},
+        }
+
+    def urdf(self):
+        """Standalone articulated URDF with primitive geometry and estimated dynamics."""
+        from ..exchange import mass_properties, primitive
+        from ..robot_xml import _INERTIA, _pose, _shape, node, tensor, vec
+
+        root = ET.Element("robot", name=self.asset.name)
+        owners = {name: j.name for j in self.joints for name in j.members}
+        origins = {"base": np.zeros(3)}
+        for j in (None, *self.joints):
+            key = j.name if j else "base"
+            origin = np.array(j.origin) if j else origins["base"]
+            origins[key] = origin
+            link = node(root, "link", name=key)
+            parts = [p for p in self.asset.parts if p.visible and owners.get(p.name, "base") == key]
+            # Distribute the estimated link mass by member box volume.
+            volume = sum(np.prod(p.size) for p in parts)
+            kg = j.mass if j else self.base_mass
+            weighted = [
+                replace(p, link=key, collision=True, mass=kg * np.prod(p.size) / volume)
+                for p in parts
+            ]
+            mass, center, inertia = mass_properties(self.asset, weighted)
+            inertial = node(link, "inertial")
+            _pose(inertial, center - origin, False)
+            node(inertial, "mass", value=str(mass))
+            node(
+                inertial,
+                "inertia",
+                **{k: str(v) for k, v in zip(_INERTIA, tensor(inertia), strict=True)},
+            )
+            for p in parts:
+                shape = primitive(p, False)
+                for tag in ("visual", "collision"):
+                    name = p.name if tag == "visual" else "contact_" + p.name
+                    _shape(
+                        node(link, tag, name=name),
+                        p,
+                        tag == "collision",
+                        origin,
+                        False,
+                        shape,
+                        None,
+                    )
+            if j:
+                joint = node(root, "joint", name=j.name, type=j.kind)
+                node(joint, "parent", link=j.parent)
+                node(joint, "child", link=key)
+                _pose(joint, origin - origins[j.parent], False)
+                node(joint, "axis", xyz=vec(j.axis))
+                node(
+                    joint,
+                    "limit",
+                    lower=str(j.lower),
+                    upper=str(j.upper),
+                    effort=str(j.effort),
+                    velocity=str(j.speed),
+                )
+                node(
+                    joint,
+                    "dynamics",
+                    damping="0.08" if j.kind == "revolute" else "2",
+                    friction="0.01",
+                )
+        ET.indent(root)
+        return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+@dataclass(frozen=True)
+class Blueprint:
+    design: Design
+    base_mass: float
+    axes: tuple
+    poses: tuple
+
+    def build(self, name):
+        return Robot(
+            self.design.build(name), self.base_mass, self.axes, {k: dict(v) for k, v in self.poses}
+        )
+
+
+def robot(family, environment, base_mass, base, links, sites, poses, *, mobile=False):
+    """Author a tree with neutral mm coordinates. Use degrees and mm in example poses."""
+
+    def name_parts(key, parts):
+        return tuple(replace(p, name=p.name or f"{key}_{i}") for i, p in enumerate(parts))
+
+    members = list(name_parts("base", base))
+    joints = []
+    units = {}
+    for name, parent, axis, origin, limits, mass, effort, speed, parts in links:
+        blocks = name_parts(name, parts)
+        members.extend(blocks)
+        linear = axis.startswith("slide_")
+        axis = axis.removeprefix("slide_")
+        sign = -1 if axis.startswith("-") else 1
+        direction = tuple(sign if v == axis.lstrip("-") else 0 for v in "xyz")
+        units[name] = 0.001 if linear else radians(1)
+        joints.append(
+            Axis(
+                name,
+                parent,
+                "prismatic" if linear else "revolute",
+                direction,
+                tuple(v / 1000 for v in origin),
+                limits[0] * units[name],
+                limits[1] * units[name],
+                mass,
+                effort,
+                speed,
+                tuple(b.name for b in blocks),
+            )
+        )
+    # Free Design assemblies are recentered around their bounding footprint.
+    if mobile:
+        centers = np.array([b.center for b in members])
+        half = np.array([b.size for b in members]) / 2
+        lo, hi = (centers - half).min(0), (centers + half).max(0)
+        shift = (lo + hi) / 2
+        shift[2] = lo[2]
+        joints = [replace(j, origin=tuple((j.origin - shift).tolist())) for j in joints]
+    mass = base_mass + sum(j.mass for j in joints)
+    design = Design(
+        family,
+        environment,
+        tuple(dict.fromkeys(a for s in sites for a in s.actions)),
+        mass * 1000 if mobile else 0,
+        tuple(members),
+        (),
+        None,
+        tuple(sites),
+    )
+    examples = tuple(
+        (label, tuple((k, v * units[k]) for k, v in q.items())) for label, q in poses.items()
+    )
+    return Blueprint(design, base_mass, tuple(joints), examples)

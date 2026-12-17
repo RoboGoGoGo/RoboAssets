@@ -1,13 +1,18 @@
 """Robot models and kinematic placement helpers."""
 
+from .arms import ARMS
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
 from .delivery import ACCESSORIES, DELIVERY
+from .kinematics import Robot
 from .logistics import WAREHOUSE
 from .motion import drive, wheel_angles
 from .service import SERVICE
 
 __all__ = [
+    "Robot",
+    "ARMS",
+    "load_robot",
     "ACCESSORIES",
     "DELIVERY",
     "WAREHOUSE",
@@ -18,3 +23,8 @@ __all__ = [
     "drive",
     "wheel_angles",
 ]
+
+
+def load_robot(name):
+    """Load the joint tree and the corresponding neutral assembly by robot ID."""
+    return ARMS[name].build(name)

@@ -1,0 +1,105 @@
+"""Independent verification of joint frames and articulated robot interchange."""
+
+import json
+from dataclasses import replace
+from xml.etree import ElementTree as ET
+
+import numpy as np
+import pytest
+
+import roboassets as ra
+from roboassets.robots import ARMS, load_robot
+
+
+@pytest.fixture(params=ARMS)
+def robot(request):
+    return load_robot(request.param)
+
+
+def test_robot_members_and_limits(robot):
+    model = robot.asset
+    assert model == ra.ggg.loads(ra.ggg.dumps(model, inline=True))
+    assert model.bounds[0, 2] == pytest.approx(0)
+    data = json.loads(json.dumps(robot.description(), allow_nan=False))
+    assert data["name"] == model.name and data["poses"]
+    for name, point in ra.Place("arm", model).interaction_points().items():
+        np.testing.assert_allclose(robot.interaction_points()[name], point)
+    for j in robot.joints:
+        for q in (j.lower, 0, j.upper):
+            rotation = robot.transforms({j.name: q})[j.name][:3, :3]
+            np.testing.assert_allclose(rotation.T @ rotation, np.eye(3), atol=1e-10)
+            assert np.linalg.det(rotation) == pytest.approx(1)
+        for q in (j.lower - 0.001, j.upper + 0.001, np.nan):
+            with pytest.raises(ValueError, match="limits"):
+                robot.transforms({j.name: q})
+    with pytest.raises(ValueError, match="Unknown"):
+        robot.transforms({"not_a_joint": 0})
+    first = robot.joints[0]
+    with pytest.raises(ValueError, match="parent-first"):
+        replace(robot, joints=(replace(first, parent=first.name),))
+    with pytest.raises(ValueError, match="assigned"):
+        replace(robot, joints=(replace(first, members=first.members * 2),))
+    if not model.movable:
+        ra.Place("mount", model).on("top", "test", ra.load("table_tennis_ball"))
+
+
+def test_robot_urdf(robot):
+    root = ET.fromstring(robot.urdf())
+    assert root.get("name") == robot.asset.name
+    assert len(root.findall("link")) == len(robot.joints) + 1
+    assert len(root.findall("joint")) == len(robot.joints)
+    assert not root.findall(".//mesh")
+    parts = {p.name for p in robot.asset.parts if p.visible}
+    assert {e.get("name") for e in root.findall("link/visual")} == parts
+    assert {e.get("name") for e in root.findall("link/collision")} == {
+        "contact_" + p for p in parts
+    }
+    masses = [float(link.find("inertial/mass").get("value")) for link in root.findall("link")]
+    np.testing.assert_allclose(masses, [robot.base_mass, *(j.mass for j in robot.joints)])
+
+
+def test_load_in_robophysics(robot):
+    loader = pytest.importorskip("robophysics.urdf")
+    m = loader.load_urdf(ET.fromstring(robot.urdf()), approximate=True)
+    assert set(m.joint_names) == {j.name for j in robot.joints}
+    assert m.spheres
+    for i, key in enumerate(m.joint_names):
+        j = next(j for j in robot.joints if j.name == key)
+        np.testing.assert_allclose(m.limits[i], [j.lower, j.upper])
+        assert m.effort[i] == pytest.approx(j.effort)
+        assert m.speed[i] == pytest.approx(j.speed)
+
+
+def test_compare_mujoco_poses(robot):
+    mj = pytest.importorskip("mujoco")
+    model = mj.MjModel.from_xml_string(robot.urdf().decode())
+    assert model.nq == len(robot.joints)
+    data = mj.MjData(model)
+    for q in ({}, *robot.poses.values()):
+        for j in robot.joints:
+            data.joint(j.name).qpos[0] = q.get(j.name, 0)
+        mj.mj_forward(model, data)
+        for name, world in robot.part_poses(q).items():
+            np.testing.assert_allclose(
+                data.geom("contact_" + name).xpos, world[:3, 3], atol=1e-9, err_msg=name
+            )
+        # Hard stops are independent. The supplied presets must also be free
+        # of inter-link penetrations in the imported URDF.
+        assert not [
+            (model.geom(a).name, model.geom(b).name)
+            for (a, b), depth in zip(data.contact.geom, data.contact.dist, strict=True)
+            if depth < -1e-6
+        ]
+
+
+def test_scara_pick_and_release():
+    robot = load_robot("scara_pick_robot")
+    q = robot.poses["pick"]
+    pick = robot.interaction_points(q)
+    np.testing.assert_allclose(pick["left_contact"], [0.085, -0.166, 0.029])
+    np.testing.assert_allclose(pick["right_contact"], [0.135, -0.166, 0.029])
+    transfer = robot.interaction_points(robot.poses["transfer"])
+    contacts = np.stack([transfer[k + "_contact"] for k in ("left", "right")])
+    assert np.linalg.norm(contacts[1] - contacts[0]) == pytest.approx(0.05)
+    np.testing.assert_allclose(contacts.mean(0)[:2], transfer["flange"][:2])
+    assert abs(transfer["flange"][1] - pick["flange"][1]) > 0.15
