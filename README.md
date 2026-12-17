@@ -8,6 +8,14 @@
 
 [![Furnished interiors, mechanical assemblies, supermarket aisles, vehicles and freight facilities](docs/environments.jpg)](#place-a-furnished-layout)
 
+## Browse in RoboAssets Studio
+
+[![RoboAssets Studio gallery with models, categories and motion filters](docs/studio-library.png)](studio/README.md)
+
+[Open the studio guide](studio/README.md) to explore models, sets and environments in a Next.js and Three.js app. Inspect joints, collision shapes and interaction points, switch compatible parts, share a selected object in a room, or download a saved collection. The app uses the release archives in this checkout and runs independently of Python.
+
+With Node.js 22.13 or newer, run `cd studio && npm ci && npm run dev` and open [127.0.0.1:3019](http://127.0.0.1:3019). For a static site, use `npm run build` in `studio/` and serve `studio/out/` at the host root.
+
 ## Downloads
 
 | Package | Contents |

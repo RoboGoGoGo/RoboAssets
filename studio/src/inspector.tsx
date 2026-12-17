@@ -1,0 +1,419 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  LocateFixed,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
+import {
+  download,
+  interactionPoints,
+  pythonCode,
+  type Asset,
+  type Joint,
+} from "./assets";
+import { format, label, variants, type Item, type Model } from "./catalog";
+import { Copy, ExportPack, Link, useStudio } from "./ui";
+import type { Settings } from "./viewer";
+
+export function Configure({ model }: { model: Model }) {
+  const { route, go, catalog } = useStudio();
+  const groups = useMemo(
+    () => variants(model, catalog.models),
+    [model, catalog],
+  );
+  if (!groups.length) return null;
+  return (
+    <section className="inspector-section config">
+      <h2>
+        <SlidersHorizontal size={16} />
+        Configure
+      </h2>
+      <div className="fields">
+        {groups.map(({ name, choices }) => (
+          <label className="field" key={name}>
+            {name}
+            <select
+              aria-label={name}
+              value={model.name}
+              onChange={(event) =>
+                go({ ...route, id: event.target.value }, "replace")
+              }
+            >
+              {choices.map(({ title, name }) => (
+                <option key={name} value={name}>
+                  {title}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+    </section>
+  );
+}
+type Panel = {
+  asset: Asset;
+  settings: Settings;
+  update: (patch: Partial<Settings>) => void;
+};
+function amount(joint: Joint, fraction: number) {
+  const travel = joint.travel * fraction;
+  return joint.pivot
+    ? format(Math.round((travel * 1800) / Math.PI) / 10) + "°"
+    : format(travel * 1000) + " mm";
+}
+export function JointPanel({
+  model,
+  asset,
+  settings,
+  update,
+}: { model: Model } & Panel) {
+  if (!asset.joints.length) return null;
+  const paired = model.behavior === "paired";
+  return (
+    <section className="inspector-section joints">
+      <div className="section-head">
+        <h2>Motion preview</h2>
+        <button className="reset" onClick={() => update({ fractions: {} })}>
+          <RotateCcw size={13} />
+          Reset
+        </button>
+      </div>
+      <div className="sliders">
+        {(paired ? asset.joints.slice(0, 1) : asset.joints).map((j) => {
+          const fraction = settings.fractions[j.name] ?? 0;
+          const name = paired ? "Paired jaws" : label(j.name);
+          return (
+            <label key={j.name} className="joint">
+              <span>
+                {name} <small>{j.pivot ? "Hinge" : "Slide"}</small>
+              </span>
+              <output>
+                {amount(j, fraction)}
+                <span> / {amount(j, 1)}</span>
+              </output>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={Math.round(fraction * 100)}
+                aria-label={name}
+                aria-valuetext={amount(j, fraction)}
+                onChange={(event) => {
+                  const q = Number(event.target.value) / 100;
+                  const fractions = { ...settings.fractions, [j.name]: q };
+                  if (paired) fractions[asset.joints[1].name] = q;
+                  update({ fractions });
+                }}
+              />
+            </label>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function Contents({
+  asset,
+  settings,
+  select,
+}: {
+  asset: Asset;
+  settings: Settings;
+  select: (id: string) => void;
+}) {
+  const { route, catalog } = useStudio();
+  const [query, setQuery] = useState("");
+  const { instances } = asset;
+  const list = useRef<HTMLDivElement>(null);
+  const selected = instances.find((i) => i.name === settings.selected);
+  useEffect(() => {
+    if (!selected) return;
+    const container = list.current;
+    if (!container) return;
+    const active = container.querySelector<HTMLElement>(
+      "button[aria-pressed=true]",
+    );
+    if (!active) return;
+    container.scrollTop =
+      active.offsetTop - container.clientHeight / 2 + active.clientHeight / 2;
+  }, [selected]);
+  const shown = instances.filter((i) =>
+    label([i.name, i.asset ?? "", ...i.actions].join(" "))
+      .toLowerCase()
+      .includes(query.toLowerCase().trim().replaceAll("_", " ")),
+  );
+  return (
+    <section className="inspector-section contents">
+      <div className="section-head">
+        <h2>Objects</h2>
+        <span>{instances.length} placed</span>
+      </div>
+      {selected && (
+        <div className="instance-info">
+          <div>
+            <h3>{label(selected.name)}</h3>
+            <Link
+              to={{
+                ...route,
+                id: selected.asset ?? selected.name,
+                instance: selected.name,
+                from: asset.name,
+              }}
+            >
+              Open model <ArrowUpRight size={15} />
+            </Link>
+          </div>
+          <p>
+            XYZ{" "}
+            <code>
+              {selected.center.map((p) => Number(p.toFixed(4))).join(", ")} m
+            </code>
+          </p>
+          <p>
+            Yaw <code>{format((selected.yaw * 180) / Math.PI)}°</code>
+            {selected.actions.length > 0 && " · " + selected.actions.join(", ")}
+          </p>
+        </div>
+      )}
+      {instances.length > 6 && (
+        <label className="search small">
+          <Search size={16} />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Find an object"
+            placeholder="Find an object or action…"
+          />
+        </label>
+      )}
+      <div
+        role="group"
+        aria-label="Placed objects"
+        className="instance-list"
+        ref={list}
+      >
+        {shown.map((i) => (
+          <button
+            key={i.name}
+            type="button"
+            aria-pressed={selected === i}
+            onClick={() => select(selected === i ? "" : i.name)}
+          >
+            <img
+              src={catalog.base + (i.asset ?? i.name) + ".webp"}
+              alt=""
+              width="45"
+              height="34"
+              loading="lazy"
+            />
+            <span>{label(i.name)}</span>
+            <LocateFixed size={16} />
+          </button>
+        ))}
+        {!shown.length && <p>No matching objects.</p>}
+      </div>
+    </section>
+  );
+}
+
+export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
+  return (
+    <section className="inspector-section file-buttons">
+      <div>
+        <button
+          className="btn primary"
+          onClick={() => download(asset.glb, item.name + ".glb")}
+        >
+          <Download size={17} />
+          Download GLB
+        </button>
+        <button
+          className="btn"
+          aria-label={
+            item.kind === "model" ? "Download GGG" : "Download layout JSON"
+          }
+          onClick={() =>
+            download(
+              asset.native,
+              item.name + (item.kind === "model" ? ".ggg" : ".json"),
+            )
+          }
+        >
+          <Download size={16} />
+          {item.kind === "model" ? "GGG" : "Layout JSON"}
+        </button>
+      </div>
+      {item.kind === "model" ? (
+        <p>GLB for visuals · GGG for physics and joints</p>
+      ) : (
+        <ExportPack name={item.name} items={[item]}>
+          ZIP with all objects
+        </ExportPack>
+      )}
+      <p>
+        {item.kind === "model"
+          ? "Files use the original rest pose."
+          : "Layout coordinates use metres and radians with Z up."}
+      </p>
+    </section>
+  );
+}
+
+export function ModelInfo({
+  model,
+  asset,
+  settings,
+  update,
+  ready,
+}: { model: Model; ready: boolean } & Panel) {
+  const native = asset.model!;
+  const mass = native.parts.reduce((total, part) => total + part.mass, 0);
+  const selected = native.parts.find((p) => p.name === settings.selected);
+  const points = interactionPoints(native);
+  const pointMode =
+    settings.points && !settings.isolate && settings.mode !== "collision";
+  return (
+    <>
+      {selected && (
+        <section className="inspector-section">
+          <div className="instance-info selected-part">
+            <h3>{label(selected.name)}</h3>
+            <p>
+              {selected.collision ? "Contact shape" : "Visual only"} ·{" "}
+              {selected.size.length === 3
+                ? "Box"
+                : selected.size.length === 2
+                  ? "Cylinder"
+                  : "Sphere"}
+            </p>
+            {selected.collision && (
+              <p>
+                {selected.material ? label(selected.material.name) + " · " : ""}
+                Friction {format(selected.friction)}
+                {selected.mass > 0 &&
+                  " · " + format(selected.mass * 1000) + " g"}
+              </p>
+            )}
+            <p>
+              Link <code>{selected.link}</code>
+            </p>
+          </div>
+        </section>
+      )}
+      <details className="inspector-section properties">
+        <summary>
+          Model details <ChevronDown size={17} />
+        </summary>
+        <dl>
+          <dt>Family</dt>
+          <dd>
+            <Link className="link-text" to={{ family: model.family }}>
+              {label(model.family)}
+            </Link>
+          </dd>
+          {mass > 0 && (
+            <>
+              <dt>Moving mass (est.)</dt>
+              <dd>
+                {mass >= 1 ? format(mass) + " kg" : format(mass * 1000) + " g"}
+              </dd>
+            </>
+          )}
+          <dt>Visible parts</dt>
+          <dd>{native.parts.filter((p) => p.visible).length}</dd>
+          <dt>Contact shapes</dt>
+          <dd>{native.parts.filter((p) => p.collision).length}</dd>
+          {model.environment && (
+            <>
+              <dt>Setting</dt>
+              <dd>{label(model.environment)}</dd>
+            </>
+          )}
+          {model.behavior && (
+            <>
+              <dt>Behavior</dt>
+              <dd>{label(model.behavior)}</dd>
+            </>
+          )}
+          {!!model.materials.length && (
+            <>
+              <dt>Materials</dt>
+              <dd>{model.materials.map(label).join(", ")}</dd>
+            </>
+          )}
+          {!!model.interactions.length && (
+            <>
+              <dt>Actions</dt>
+              <dd>{model.interactions.map(label).join(", ")}</dd>
+            </>
+          )}
+          {!!model.codes.length && (
+            <>
+              <dt>Code 128</dt>
+              <dd>{model.codes.join(", ")}</dd>
+            </>
+          )}
+        </dl>
+      </details>
+      {!!points.length && (
+        <details className="inspector-section properties">
+          <summary>
+            Interaction points ({points.length}) <ChevronDown size={17} />
+          </summary>
+          {ready && (
+            <button
+              type="button"
+              className="link-text"
+              onClick={() =>
+                update({
+                  points: !pointMode,
+                  isolate: false,
+                  mode: "solid",
+                  explode: 0,
+                })
+              }
+            >
+              {pointMode ? "Hide markers" : "Show markers"}
+            </button>
+          )}
+          <p>XYZ at rest in millimetres, Z up</p>
+          {points.map((point, i) => (
+            <div key={i} className="point-row">
+              <span>
+                {i + 1}. {label(point.name)} · {point.actions.join(", ")}
+              </span>
+              <code>
+                {point.position.map((n) => format(n * 1000)).join(" / ")}
+              </code>
+            </div>
+          ))}
+        </details>
+      )}
+    </>
+  );
+}
+
+export function Usage({ item }: { item: Item }) {
+  const code = pythonCode(item);
+  return (
+    <details className="inspector-section properties usage">
+      <summary>
+        Use in Python <ChevronDown size={17} />
+      </summary>
+      <div>
+        <pre>
+          <code>{code}</code>
+        </pre>
+        <Copy title="Copy Python code" value={code} />
+      </div>
+    </details>
+  );
+}

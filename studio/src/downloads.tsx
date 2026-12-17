@@ -1,0 +1,115 @@
+import { Download, ExternalLink } from "lucide-react";
+import { format, type Pack } from "./catalog";
+import { Copy, Link, repository, useStudio } from "./ui";
+
+export function Downloads() {
+  const { catalog } = useStudio();
+  const count = (kind: "set" | "environment") =>
+    catalog.items.filter((item) => item.kind === kind).length;
+  const packs: Record<Pack["id"], [string, string, string]> = {
+    browser: [
+      "Offline 3D browser",
+      "neighborhood_market",
+      "Extract and open RoboAssets.html to inspect models and layouts without an internet connection. Requires WebGL 2 for 3D.",
+    ],
+    visuals: [
+      "All visual models",
+      "cabover_drop_side",
+      `${format(catalog.models.length)} standalone GLB files organized by family, with a CSV inventory. Use in glTF viewers or 3D tools.`,
+    ],
+    environments: [
+      "Furnished environments",
+      "studio_apartment",
+      `${count("environment")} complete scenes with individual GLB and GGG models and a JSON index of placements.`,
+    ],
+    everyday: [
+      "Object sets",
+      "wooden_railway",
+      `${count("set")} assembled collections with individual visual and native models, plus a JSON layout index.`,
+    ],
+    catalog: [
+      "Native catalog",
+      "parallel_gripper",
+      `Searchable preset and reference recipes for ra.ggg.Catalog. Install RoboAssets ${catalog.version} to resolve these recipes.`,
+    ],
+  };
+  return (
+    <section className="downloads">
+      <div className="library-head">
+        <h1>Downloads</h1>
+        <span className="version">RoboAssets {catalog.version}</span>
+      </div>
+      <div className="download-grid">
+        <div className="archives">
+          {catalog.downloads.map((pack) => {
+            const [title, image, description] = packs[pack.id];
+            return (
+              <article key={pack.id} className="archive">
+                <img
+                  src={catalog.base + image + ".webp"}
+                  alt=""
+                  width="180"
+                  height="130"
+                />
+                <div>
+                  <h2>{title}</h2>
+                  <p>{description}</p>
+                  <div className="checksum">
+                    <span>SHA-256</span>
+                    <code title={pack.sha256}>{pack.sha256}</code>
+                    <Copy
+                      value={pack.sha256}
+                      title={"Copy checksum for " + title}
+                    />
+                  </div>
+                </div>
+                <a
+                  className="btn"
+                  aria-label={`Download ${title} ZIP · ${format(pack.bytes / 1000000)} MB`}
+                  href={catalog.base + pack.file}
+                  download={pack.file}
+                >
+                  <Download size={17} />
+                  ZIP · {format(pack.bytes / 1000000)} MB
+                </a>
+              </article>
+            );
+          })}
+        </div>
+        <aside className="guide">
+          <h2>File formats</h2>
+          <h3>GLB</h3>
+          <p>Visual meshes at rest. The glTF files use metres with Y up.</p>
+          <h3>GGG</h3>
+          <p>
+            Native RoboAssets definitions include collision shapes, joint limits
+            and interaction points. Individual downloads are self-contained.
+          </p>
+          <h3>JSON</h3>
+          <p>
+            Object names and poses in metres and radians. Layouts and GGG files
+            use Z up.
+          </p>
+          <hr />
+          <h3>Your own collection</h3>
+          <p>
+            Save models and layouts, then download them together from{" "}
+            <Link to={{ section: "saved" }}>Saved</Link>.
+          </p>
+          <h3>Attribution</h3>
+          <p>
+            Credit RoboGoGoGo and contributors, link to the source and CC BY
+            4.0, and indicate any changes.
+          </p>
+          <a
+            href={repository + "/blob/main/LICENSING.md"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            License details <ExternalLink size={13} />
+          </a>
+        </aside>
+      </div>
+    </section>
+  );
+}

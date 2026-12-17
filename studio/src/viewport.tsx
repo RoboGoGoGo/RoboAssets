@@ -1,0 +1,412 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  Box,
+  Boxes,
+  ChevronDown,
+  Focus,
+  Grid2X2,
+  LoaderCircle,
+  LocateFixed,
+  Maximize,
+  Minimize,
+  Minus,
+  MousePointer2,
+  Orbit,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+  Scan,
+  ScanLine,
+  SquareDashed,
+  X,
+} from "lucide-react";
+import { interactionPoints, type Asset } from "./assets";
+import { label, type Item } from "./catalog";
+import { useStudio } from "./ui";
+import type { CameraView, Settings, Viewer } from "./viewer";
+
+const views: Record<CameraView, string> = {
+  overview: "Perspective",
+  front: "Front",
+  back: "Back",
+  left: "Left",
+  right: "Right",
+  top: "Top",
+  bottom: "Bottom",
+};
+type ViewProps = {
+  item: Item;
+  asset?: Asset;
+  settings: Settings;
+  update: (patch: Partial<Settings>) => void;
+  select: (name: string) => void;
+  viewer?: Viewer;
+  onReady: (value: Viewer) => void;
+  failed: boolean;
+  onFailure: () => void;
+};
+export function Viewport({
+  item,
+  asset,
+  settings,
+  update,
+  select,
+  viewer,
+  onReady,
+  failed,
+  onFailure,
+}: ViewProps) {
+  const { catalog } = useStudio();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const markers = useRef<HTMLDivElement>(null);
+  const ruler = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [point, setPoint] = useState<number>();
+  const [angle, setAngle] = useState<CameraView>("overview");
+  const handlers = useRef({ select, onReady, onFailure });
+  useEffect(() => {
+    handlers.current = { select, onReady, onFailure };
+  }, [select, onReady, onFailure]);
+
+  useEffect(() => {
+    if (!asset || failed) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const target = canvas.current!;
+    const lost = () => {
+      if (!signal.aborted) handlers.current.onFailure();
+    };
+    target.addEventListener("webglcontextlost", lost, { signal });
+    import("./viewer")
+      .then(({ createViewer }) => {
+        if (signal.aborted) return;
+        return createViewer(
+          target,
+          markers.current!,
+          ruler.current!,
+          item,
+          asset,
+          (name) => handlers.current.select(name),
+          signal,
+        );
+      })
+      .then((engine) => {
+        if (!signal.aborted && engine) handlers.current.onReady(engine);
+      })
+      .catch(lost);
+    return () => controller.abort();
+  }, [asset, item, failed]);
+  useEffect(() => {
+    if (!failed) viewer?.apply(settings);
+  }, [viewer, settings, failed]);
+  useEffect(() => {
+    if (!expanded) return;
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") setExpanded(false);
+    }
+    window.addEventListener("keydown", escape);
+    canvas.current?.focus({ preventScroll: true });
+    return () => window.removeEventListener("keydown", escape);
+  }, [expanded]);
+  const points = asset?.model ? interactionPoints(asset.model) : [];
+  const canExplode = asset?.model
+    ? asset.model.parts.filter((p) => p.visible).length > 1
+    : !!asset?.instances.length;
+  const ready = !!viewer && !failed;
+  const showPoints =
+    ready &&
+    settings.points &&
+    settings.mode !== "collision" &&
+    !settings.isolate;
+  function view(name: CameraView) {
+    setAngle(name);
+    viewer?.view(name);
+  }
+
+  return (
+    <div
+      className={"viewport" + (expanded && ready ? " expanded" : "")}
+      data-status={failed ? "fallback" : ready ? "ready" : "loading"}
+    >
+      <div className="stage">
+        <canvas
+          ref={canvas}
+          aria-label={"Interactive 3D view of " + label(item.name)}
+          tabIndex={ready ? 0 : -1}
+          aria-describedby="view-help"
+        />
+        {!ready && (
+          <div className="preview">
+            <img
+              src={catalog.base + item.name + ".webp"}
+              alt={label(item.name)}
+            />
+            <span role="status">
+              {failed ? (
+                "3D unavailable · Static preview"
+              ) : (
+                <>
+                  <LoaderCircle size={16} className="spin" />
+                  Loading 3D…
+                </>
+              )}
+            </span>
+          </div>
+        )}
+        <div className="markers" ref={markers} hidden={!showPoints}>
+          {points.map((site, i) => (
+            <button
+              key={i}
+              onClick={() => setPoint(i === point ? undefined : i)}
+              aria-label={`${i + 1} ${label(site.name)} · ${site.actions.map(label).join(", ")}`}
+              aria-pressed={i === point}
+            >
+              <span>{i + 1}</span>
+              <span>
+                {label(site.name)} · {site.actions.map(label).join(", ")}
+              </span>
+            </button>
+          ))}
+        </div>
+        {ready && (
+          <>
+            <div className="stage-actions">
+              <label className="view-picker glass">
+                <Box size={17} />
+                <span>{views[angle]}</span>
+                <ChevronDown size={14} />
+                <select
+                  aria-label="Camera view"
+                  value={angle}
+                  onChange={(e) => view(e.target.value as CameraView)}
+                >
+                  {Object.entries(views).map(([key, name]) => (
+                    <option key={key} value={key}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="glass">
+                <button
+                  type="button"
+                  className="icon"
+                  title="Show ground grid"
+                  aria-label="Ground grid"
+                  aria-pressed={settings.grid}
+                  onClick={() => update({ grid: !settings.grid })}
+                >
+                  <Grid2X2 size={17} />
+                </button>
+                <button
+                  type="button"
+                  className="icon"
+                  title="Show wireframe"
+                  aria-label="Wireframe"
+                  aria-pressed={settings.mode === "wire"}
+                  onClick={() =>
+                    update({
+                      mode: settings.mode === "wire" ? "solid" : "wire",
+                      selected: "",
+                      isolate: false,
+                    })
+                  }
+                >
+                  <Boxes size={19} />
+                </button>
+                {asset?.model && (
+                  <button
+                    type="button"
+                    className="icon"
+                    title="Show collision shapes"
+                    aria-label="Collision shapes"
+                    aria-pressed={settings.mode === "collision"}
+                    onClick={() =>
+                      update({
+                        mode:
+                          settings.mode === "collision" ? "solid" : "collision",
+                        selected: "",
+                        isolate: false,
+                        explode: 0,
+                      })
+                    }
+                  >
+                    <SquareDashed size={18} />
+                  </button>
+                )}
+                {!!points.length && (
+                  <button
+                    className="icon"
+                    type="button"
+                    title="Show interaction points"
+                    aria-label="Interaction points"
+                    aria-pressed={showPoints}
+                    onClick={() =>
+                      update({
+                        points: !showPoints,
+                        mode: "solid",
+                        isolate: false,
+                        explode: 0,
+                      })
+                    }
+                  >
+                    <LocateFixed size={18} />
+                  </button>
+                )}
+                <span className="divider" />
+                <button
+                  type="button"
+                  className="icon"
+                  title={expanded ? "Exit expanded view" : "Expand viewer"}
+                  aria-label={expanded ? "Exit expanded view" : "Expand viewer"}
+                  onClick={() => setExpanded(!expanded)}
+                >
+                  {expanded ? <Minimize size={17} /> : <Maximize size={17} />}
+                </button>
+              </div>
+            </div>
+            <div className="orbit-controls glass">
+              <button
+                type="button"
+                className="icon"
+                aria-label="Zoom out"
+                title="Zoom out"
+                onClick={() => viewer.zoom(1.25)}
+              >
+                <Minus size={18} />
+              </button>
+              <button
+                type="button"
+                className="icon"
+                aria-label="Zoom in"
+                title="Zoom in"
+                onClick={() => viewer.zoom(0.8)}
+              >
+                <Plus size={18} />
+              </button>
+              <button
+                type="button"
+                className="icon"
+                aria-label="Fit view"
+                title="Fit view"
+                onClick={() => viewer.frame()}
+              >
+                <Scan size={18} />
+              </button>
+              <span className="divider" />
+              <button
+                type="button"
+                className="icon"
+                aria-label="Reset camera"
+                title="Reset camera (R)"
+                onClick={() => {
+                  view("overview");
+                  update({ rotate: false });
+                }}
+              >
+                <RotateCcw size={17} />
+              </button>
+              <button
+                type="button"
+                className="icon"
+                aria-label="Auto rotate"
+                title={settings.rotate ? "Pause rotation" : "Rotate model"}
+                aria-pressed={settings.rotate}
+                onClick={() => update({ rotate: !settings.rotate })}
+              >
+                {settings.rotate ? <Pause size={17} /> : <Play size={17} />}
+              </button>
+            </div>
+            {settings.selected && (
+              <div className="selection glass">
+                <span>{label(settings.selected)}</span>
+                <button
+                  type="button"
+                  aria-label="Focus selection"
+                  title="Focus selection"
+                  className="icon"
+                  onClick={() => viewer.focus()}
+                >
+                  <Focus size={16} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Isolate selection"
+                  title="Isolate selection"
+                  aria-pressed={settings.isolate}
+                  className="icon"
+                  onClick={() => update({ isolate: !settings.isolate })}
+                >
+                  <ScanLine size={16} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Clear selection"
+                  title="Clear selection"
+                  className="icon"
+                  onClick={() => select("")}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            )}
+          </>
+        )}
+        <div
+          className="ruler"
+          ref={ruler}
+          hidden={!ready}
+          title="Approximate scale at orbit centre"
+        />
+      </div>
+      <div className="stage-foot" id="view-help">
+        {ready ? (
+          <>
+            <span className="hints">
+              {item.kind === "model" ? (
+                <Orbit size={16} />
+              ) : (
+                <MousePointer2 size={16} />
+              )}
+              {settings.mode === "collision"
+                ? "Contact shapes · Select to inspect"
+                : item.kind === "model"
+                  ? "Drag to orbit · Scroll to zoom"
+                  : "Select an object · Drag to orbit"}
+            </span>
+            <span className="sr-only">
+              Use arrow keys to orbit, plus and minus to zoom, and R to reset
+              the camera.
+            </span>
+            {canExplode && settings.mode !== "collision" && (
+              <label className="explode">
+                Explode
+                <input
+                  aria-label="Explode"
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(settings.explode * 50)}
+                  onChange={(e) =>
+                    update({
+                      explode: Number(e.target.value) / 50,
+                      points: false,
+                    })
+                  }
+                />
+                <output>{Math.round(settings.explode * 50)}%</output>
+              </label>
+            )}
+          </>
+        ) : (
+          <span>
+            {failed
+              ? "Interactive preview requires WebGL 2. Downloads are separate."
+              : "Preparing the scene"}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,255 @@
+import { useEffect, useState } from "react";
+import { ArrowLeft, ChevronRight, RefreshCw } from "lucide-react";
+import { loadAsset, type Asset } from "./assets";
+import {
+  format,
+  href,
+  kindLabels,
+  label,
+  motionLabels,
+  sectionFor,
+  type Item,
+  type Route,
+} from "./catalog";
+import {
+  Configure,
+  Contents,
+  FileButtons,
+  JointPanel,
+  ModelInfo,
+  Usage,
+} from "./inspector";
+import { Card } from "./library";
+import { Copy, Link, Save, useStudio } from "./ui";
+import { Viewport } from "./viewport";
+import type { Settings, Viewer } from "./viewer";
+
+function More({ item }: { item: Item }) {
+  const { catalog } = useStudio();
+  if (item.kind !== "model") return null;
+  const layouts = catalog.items.filter(
+    (i) => i.kind !== "model" && i.parts.includes(item.name),
+  );
+  const other = catalog.models.filter(
+    (m) => m.family === item.family && m.name !== item.name,
+  );
+  if (!layouts.length && !other.length) return null;
+  return (
+    <section className="more">
+      {layouts.length > 0 && (
+        <>
+          <h2>Used in</h2>
+          <div className="cards grid">
+            {layouts.map((i) => (
+              <Card
+                item={i}
+                key={i.name}
+                to={{ section: sectionFor(i), id: i.name }}
+              />
+            ))}
+          </div>
+        </>
+      )}
+      {other.length > 0 && (
+        <>
+          <div className="section-head">
+            <h2>More in {label(item.family)}</h2>
+            <Link className="link-text" to={{ family: item.family }}>
+              View family <ChevronRight size={15} />
+            </Link>
+          </div>
+          <div className="cards grid">
+            {other.slice(0, 4).map((i) => (
+              <Card
+                item={i}
+                key={i.name}
+                to={{ id: i.name, family: i.family }}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+export function Detail({ item }: { item: Item }) {
+  const { route, go, catalog } = useStudio();
+  const [attempt, setAttempt] = useState(0);
+  const [asset, setAsset] = useState<Asset>();
+  const [failed, setFailed] = useState(false);
+  const [viewer, setViewer] = useState<Viewer>();
+  const [staticOnly, setStaticOnly] = useState(false);
+  const [settings, setSettings] = useState<Settings>({
+    fractions: {},
+    explode: 0,
+    mode: "solid",
+    selected: "",
+    isolate: false,
+    grid: false,
+    points: false,
+    rotate: false,
+  });
+  useEffect(() => {
+    const controller = new AbortController();
+    loadAsset(catalog, item, controller.signal)
+      .then((result) => {
+        if (!controller.signal.aborted) setAsset(result);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [catalog, item, attempt]);
+  useEffect(() => {
+    if (asset?.instances.some((i) => i.name === route.instance)) {
+      setSettings((s) =>
+        s.selected === route.instance
+          ? s
+          : { ...s, selected: route.instance!, isolate: false },
+      );
+    }
+  }, [asset, route.instance]);
+
+  const layout = item.kind !== "model";
+  const origin = route.from ? catalog.byName.get(route.from) : null;
+  const parent = origin && origin.kind !== "model" ? origin : null;
+  const back: Route = {
+    ...route,
+    section: route.section ?? sectionFor(parent ?? item),
+    id: parent?.name,
+    instance: parent ? route.instance : undefined,
+    from: undefined,
+  };
+  const share = href({
+    id: item.name,
+    instance: layout && settings.selected ? settings.selected : undefined,
+  });
+  const subtitle = parent
+    ? label(parent.name)
+    : back.section === "saved"
+      ? "Saved"
+      : layout
+        ? item.kind === "set"
+          ? "Sets"
+          : "Environments"
+        : "Asset library";
+  function update(patch: Partial<Settings>) {
+    setSettings((s) => ({ ...s, ...patch }));
+    if (
+      layout &&
+      patch.selected !== undefined &&
+      patch.selected !== route.instance
+    )
+      go({ ...route, instance: patch.selected }, "replace");
+  }
+  function select(name: string) {
+    update({ selected: name, isolate: false });
+  }
+  const ready = !!viewer && !staticOnly;
+  return (
+    <article className="detail">
+      <div className="detail-bar">
+        <Link className="back" to={back} mode="return">
+          <ArrowLeft size={17} />
+          {subtitle}
+        </Link>
+        <div>
+          <Save item={item} />
+          <Copy share title="Copy share link" value={share}>
+            Share
+          </Copy>
+        </div>
+      </div>
+      <div className="workspace">
+        <Viewport
+          item={item}
+          asset={asset}
+          settings={settings}
+          update={update}
+          select={select}
+          viewer={viewer}
+          onReady={setViewer}
+          failed={staticOnly || failed}
+          onFailure={() => setStaticOnly(true)}
+        />
+        <div className="inspector">
+          <div className="descriptor">
+            <div className="meta">
+              <span className="tag">
+                <span className={"dot " + (layout ? item.kind : item.motion)} />
+                {layout ? kindLabels[item.kind] : motionLabels[item.motion]}
+              </span>
+              {layout ? (
+                <span>{new Set(item.parts).size} distinct models</span>
+              ) : (
+                <Link to={{ family: item.family }}>{label(item.family)}</Link>
+              )}
+              {!layout && item.codes.map((c) => <code key={c}>{c}</code>)}
+            </div>
+            <h1>{label(item.name)}</h1>
+            <div className="asset-id">
+              <code>{item.name}</code>
+              <Copy title="Copy asset ID" value={item.name} />
+            </div>
+            <dl className="sizes">
+              {["Width", "Depth", "Height"].map((n, i) => (
+                <div key={n}>
+                  <dt>{n}</dt>
+                  <dd>
+                    {format(item.size[i])}
+                    <span> mm</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {!layout && <Configure model={item} />}
+          {failed ? (
+            <div className="error-box" role="alert">
+              <p>Couldn’t load the asset files.</p>
+              <button
+                className="btn"
+                onClick={() => {
+                  setFailed(false);
+                  setAttempt(attempt + 1);
+                }}
+              >
+                <RefreshCw size={15} />
+                Retry
+              </button>
+            </div>
+          ) : (
+            asset && (
+              <>
+                {!layout && ready && (
+                  <JointPanel
+                    model={item}
+                    asset={asset}
+                    settings={settings}
+                    update={update}
+                  />
+                )}
+                {layout && (
+                  <Contents asset={asset} settings={settings} select={select} />
+                )}
+                <FileButtons item={item} asset={asset} />
+                {!layout && (
+                  <ModelInfo
+                    model={item}
+                    asset={asset}
+                    settings={settings}
+                    update={update}
+                    ready={ready}
+                  />
+                )}
+                <Usage item={item} />
+              </>
+            )
+          )}
+        </div>
+      </div>
+      <More item={item} />
+    </article>
+  );
+}

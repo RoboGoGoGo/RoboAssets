@@ -1,0 +1,369 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowDownWideNarrow,
+  Bookmark,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  List,
+  Search,
+  SearchX,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import {
+  dimensions,
+  format,
+  kindLabels,
+  label,
+  modelFilters,
+  motionLabels,
+  pageSize,
+  sorts,
+  subtitle,
+  type Item,
+  type Route,
+  type Sort,
+} from "./catalog";
+import { AppliedFilters, Categories, FilterDialog } from "./filters";
+import { ExportPack, Link, Save, useStudio } from "./ui";
+
+const titles = {
+  models: "Asset library",
+  environments: "Environments",
+  sets: "Object sets",
+  saved: "Saved assets",
+  downloads: "Downloads",
+};
+const hints = {
+  models: "Search models, materials, actions or codes",
+  environments: "Search environments or objects",
+  sets: "Search sets or objects",
+  saved: "Search saved assets",
+  downloads: "",
+};
+function SearchBox() {
+  const { go, route } = useStudio();
+  const input = useRef<HTMLInputElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const width = matchMedia("(max-width: 700px)");
+    const resize = () => setNarrow(width.matches);
+    resize();
+    width.addEventListener("change", resize);
+    return () => width.removeEventListener("change", resize);
+  }, []);
+  useEffect(() => {
+    const focus = (e: KeyboardEvent) => {
+      if (
+        document.querySelector("dialog[open]") ||
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLSelectElement
+      )
+        return;
+      if (
+        (e.key === "/" && !e.ctrlKey && !e.metaKey) ||
+        ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
+      ) {
+        e.preventDefault();
+        input.current?.focus();
+        input.current?.select();
+      }
+    };
+    window.addEventListener("keydown", focus);
+    return () => window.removeEventListener("keydown", focus);
+  }, []);
+  const change = (q: string) => go({ ...route, q, page: undefined }, "replace");
+  const hint = hints[route.section ?? "models"];
+  return (
+    <div className="search" role="search">
+      <Search size={20} />
+      <input
+        aria-label={hint}
+        type="search"
+        ref={input}
+        autoComplete="off"
+        placeholder={narrow ? "Search…" : hint + "…"}
+        value={route.q ?? ""}
+        onChange={(e) => change(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            if (route.q) change("");
+            else e.currentTarget.blur();
+          }
+        }}
+      />
+      {route.q ? (
+        <button
+          className="icon"
+          type="button"
+          aria-label="Clear search"
+          onClick={() => {
+            change("");
+            input.current?.focus();
+          }}
+        >
+          <X size={17} />
+        </button>
+      ) : (
+        <kbd>/</kbd>
+      )}
+    </div>
+  );
+}
+export function Card({
+  item,
+  eager = false,
+  to,
+}: {
+  item: Item;
+  eager?: boolean;
+  to?: Route;
+}) {
+  const { catalog, route } = useStudio();
+  const model = item.kind === "model";
+  return (
+    <article className="card">
+      <div className="card-link">
+        <div className="poster">
+          <img
+            loading={eager ? "eager" : "lazy"}
+            width={model ? 480 : 864}
+            height={model ? 360 : 576}
+            src={catalog.base + item.name + ".webp"}
+            alt=""
+          />
+        </div>
+        <div className="card-title">
+          <h3>
+            <Link
+              to={to ?? { ...route, id: item.name }}
+              aria-label={`Open ${label(item.name)}`}
+            >
+              {label(item.name)}
+            </Link>
+          </h3>
+          <span>{subtitle(item)}</span>
+        </div>
+        <span className="card-size">{dimensions(item)}</span>
+        <span className={"tag " + (model ? item.motion : item.kind)}>
+          <span className={"dot " + (model ? item.motion : item.kind)} />
+          {model ? motionLabels[item.motion] : kindLabels[item.kind]}
+        </span>
+      </div>
+      <Save item={item} compact />
+    </article>
+  );
+}
+function Tools() {
+  const { route, go } = useStudio();
+  return (
+    <div className="tools">
+      <label className="sort">
+        <ArrowDownWideNarrow size={17} />
+        <span>{sorts[route.sort ?? "featured"]}</span>
+        <ChevronDown size={14} />
+        <select
+          aria-label="Sort by"
+          value={route.sort ?? "featured"}
+          onChange={(event) =>
+            go(
+              { ...route, page: undefined, sort: event.target.value as Sort },
+              "replace",
+            )
+          }
+        >
+          {Object.entries(sorts).map(([id, title]) => (
+            <option key={id} value={id}>
+              {title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="view-switch">
+        <button
+          type="button"
+          className="icon"
+          aria-label="Grid view"
+          title="Grid view"
+          aria-pressed={!route.view}
+          onClick={() => go({ ...route, view: undefined }, "replace")}
+        >
+          <LayoutGrid size={17} />
+        </button>
+        <button
+          type="button"
+          className="icon"
+          aria-label="List view"
+          title="List view"
+          aria-pressed={route.view === "list"}
+          onClick={() => go({ ...route, view: "list" }, "replace")}
+        >
+          <List size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+function Pagination({ page, pages }: { page: number; pages: number }) {
+  const { route } = useStudio();
+  if (pages <= 1) return null;
+  const to = (page: number) => ({ ...route, page });
+  const first = Math.max(1, Math.min(page - 1, pages - 2));
+  const numbers = Array.from(
+    new Set([1, first, first + 1, first + 2, pages]),
+  ).filter((n) => n <= pages);
+  return (
+    <nav aria-label="Pages" className="pagination">
+      {page > 1 ? (
+        <Link to={to(page - 1)} aria-label="Previous page">
+          <ChevronLeft size={18} />
+        </Link>
+      ) : (
+        <span>
+          <ChevronLeft size={18} />
+        </span>
+      )}
+      {numbers.map((n, i) => (
+        <span key={n}>
+          {n > numbers[i - 1] + 1 && <em>…</em>}
+          <Link
+            aria-label={`Page ${n}`}
+            aria-current={page === n ? "page" : undefined}
+            to={to(n)}
+          >
+            {n}
+          </Link>
+        </span>
+      ))}
+      {page < pages ? (
+        <Link to={to(page + 1)} aria-label="Next page">
+          <ChevronRight size={18} />
+        </Link>
+      ) : (
+        <span>
+          <ChevronRight size={18} />
+        </span>
+      )}
+    </nav>
+  );
+}
+
+function Empty() {
+  const { saved, route } = useStudio();
+  const favorites = route.section === "saved" && !saved.size;
+  return (
+    <section className="empty">
+      {favorites ? <Bookmark /> : <SearchX />}
+      <h2>{favorites ? "Save your first asset" : "No matches"}</h2>
+      <p>
+        {favorites
+          ? "Use the bookmark on any model, set or environment to keep it here on this device."
+          : "Try a shorter search or clear the current filters."}
+      </p>
+      <Link
+        className="btn"
+        to={favorites ? {} : { section: route.section, view: route.view }}
+      >
+        {favorites ? "Browse models" : "Clear search and filters"}
+      </Link>
+      {!favorites && route.q && (
+        <div className="cross-links">
+          {(["models", "sets", "environments"] as const)
+            .filter((s) => s !== (route.section ?? "models"))
+            .map((section) => (
+              <Link
+                className="link-text"
+                key={section}
+                to={{ section, q: route.q }}
+              >
+                Search {section}
+              </Link>
+            ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function Library() {
+  const { catalog, route, saved } = useStudio();
+  const [filtering, setFiltering] = useState(false);
+  const section = route.section ?? "models";
+  const models = section === "models";
+  const { result, counts, total } = useMemo(
+    () => catalog.search(route, saved),
+    [catalog, route, saved],
+  );
+  const pages = Math.ceil(result.length / pageSize);
+  const page = Math.max(1, Math.min(route.page ?? 1, pages));
+  const shown = result.slice((page - 1) * pageSize, page * pageSize);
+  const filters = modelFilters.filter((key) => route[key]).length;
+  const noun = section === "saved" ? "assets" : section;
+  return (
+    <div
+      className={"library " + (section === "saved" ? "library-saved" : section)}
+    >
+      <div className="library-head">
+        <h1>{titles[section]}</h1>
+        <SearchBox />
+        {models && (
+          <button
+            type="button"
+            className="btn filter-btn"
+            onClick={() => setFiltering(true)}
+          >
+            <SlidersHorizontal size={17} />
+            Filters{filters > 0 && <b>{filters}</b>}
+          </button>
+        )}
+        {section === "saved" && saved.size > 0 && (
+          <ExportPack
+            name="roboassets-saved"
+            items={catalog.items.filter((i) => saved.has(i.name))}
+          >
+            Download all ({saved.size})
+          </ExportPack>
+        )}
+      </div>
+      <div className="browse">
+        {models && <Categories counts={counts} total={total} />}
+        <div className="results">
+          <h2 className="sr-only">Results</h2>
+          <div className="result-head">
+            <p role="status">
+              <strong>{format(result.length)}</strong>{" "}
+              {result.length === 1 ? noun.slice(0, -1) : noun}
+              {models && !filters && !route.q && !route.category && (
+                <span className="families">
+                  {" "}
+                  in {catalog.filters.family.length} families
+                </span>
+              )}
+              {section === "saved" && (
+                <span className="families"> on this device</span>
+              )}
+            </p>
+            <Tools />
+          </div>
+          {models && <AppliedFilters />}
+          {result.length ? (
+            <div
+              className={route.view === "list" ? "cards rows" : "cards grid"}
+            >
+              {shown.map((item, index) => (
+                <Card key={item.name} item={item} eager={index < 8} />
+              ))}
+            </div>
+          ) : (
+            <Empty />
+          )}
+          <Pagination page={page} pages={pages} />
+        </div>
+      </div>
+      {filtering && <FilterDialog close={() => setFiltering(false)} />}
+    </div>
+  );
+}

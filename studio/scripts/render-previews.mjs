@@ -1,0 +1,106 @@
+// Optional maintainer step. All rendering is local. No listener or URL fetches.
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { inflateSync, gunzipSync } from "node:zlib";
+import { zipSync } from "fflate";
+import ts from "typescript";
+import { launchBrowser } from "./chromium.mjs";
+
+const { version, items } = JSON.parse(
+  gunzipSync(readFileSync("public/catalog/index.gz")),
+);
+const archive = readFileSync(`../docs/browser-${version}.zip`);
+const hash = createHash("sha256").update(archive).digest("hex");
+const args = process.argv.slice(2);
+const inputs = createHash("sha256").update(hash);
+for (const path of [
+  "src/lighting.ts",
+  "src/ground.ts",
+  "src/geometry.ts",
+  "scripts/preview-scene.mjs",
+  "package-lock.json",
+])
+  inputs.update(readFileSync(path));
+const output = `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
+mkdirSync(output, { recursive: true });
+const compile = (name) =>
+  ts.transpileModule(readFileSync("src/" + name + ".ts", "utf8"), {
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2022,
+    },
+  }).outputText;
+const browser = await launchBrowser();
+const files = {
+  "/lighting.js": compile("lighting"),
+  "/ground.js": compile("ground"),
+  "/geometry.js": compile("geometry"),
+  "/preview-scene.mjs": readFileSync("scripts/preview-scene.mjs"),
+  "/three.module.js": readFileSync("node_modules/three/build/three.module.js"),
+  "/three.core.js": readFileSync("node_modules/three/build/three.core.js"),
+};
+try {
+  const page = await browser.newPage();
+  page.on("pageerror", (e) => console.error(e));
+  await page.route("**/*", (route) => {
+    const { pathname: path } = new URL(route.request().url());
+    if (path === "/")
+      return route.fulfill({
+        contentType: "text/html",
+        body: `<script type="importmap">{"imports":{"three":"/three.module.js","three/addons/":"/addons/"}}</script><script type="module" src="/preview-scene.mjs"></script>`,
+      });
+    if (path in files)
+      return route.fulfill({
+        contentType: "text/javascript",
+        body: files[path],
+      });
+    if (/^\/addons\/[A-Za-z0-9_/]+\.js$/.test(path))
+      return route.fulfill({
+        contentType: "text/javascript",
+        path: "node_modules/three/examples/jsm/" + path.slice(8),
+      });
+    return route.abort();
+  });
+  await page.goto("http://studio.test/");
+  await page.waitForFunction(() => window.preview !== undefined, null, {
+    timeout: 10000,
+  });
+  const previews = {};
+  let count = 0;
+  for (const { name, kind, family } of items) {
+    if (args.length && !args.includes(name)) continue;
+    const target = `${output}/${name}.webp`;
+    if (args.length || !existsSync(target)) {
+      const { file, joints } = JSON.parse(
+        readFileSync(`public/catalog/${version}/${name}.json`),
+      );
+      const data = await page.evaluate(
+        (params) => window.preview(...params),
+        [
+          inflateSync(Buffer.from(file, "base64")).toString("base64"),
+          kind !== "model",
+          /fleet|vehicles|transport|truck/.test(family),
+          family?.endsWith("_cases") ? joints : [],
+          family?.endsWith("_adapters"),
+        ],
+      );
+      writeFileSync(target, Buffer.from(data, "base64"));
+    }
+    previews[`${name}.webp`] = readFileSync(target);
+    if (++count % 200 === 0 || args.length) console.log(count, name, target);
+  }
+  if (!args.length) {
+    previews["source.sha256"] = Buffer.from(hash + "\n");
+    previews["LICENSE-CONTENT"] = readFileSync("../LICENSE-CONTENT");
+    previews["README.txt"] = Buffer.from(
+      `RoboAssets ${version} studio renders by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\n`,
+    );
+    writeFileSync(
+      `../docs/studio-previews-${version}.zip`,
+      zipSync(previews, { level: 3, mtime: new Date(2020, 0, 1) }),
+    );
+    console.log("Packed", count, "previews");
+  }
+} finally {
+  await browser.close();
+}

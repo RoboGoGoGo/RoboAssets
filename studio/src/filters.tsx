@@ -1,0 +1,275 @@
+import { useState } from "react";
+import {
+  Armchair,
+  Blocks,
+  Boxes,
+  CarFront,
+  Cog,
+  Dumbbell,
+  Hammer,
+  House,
+  Layers3,
+  Microscope,
+  MonitorSpeaker,
+  PackageOpen,
+  ShoppingBasket,
+  Utensils,
+  Warehouse,
+  X,
+} from "lucide-react";
+import {
+  categories,
+  features,
+  format,
+  label,
+  modelFilters,
+  motionLabels,
+  type Category,
+  type Filters,
+  type Route,
+  type Filter,
+} from "./catalog";
+import { Dialog, Link, useStudio } from "./ui";
+
+const icons = {
+  vehicles: CarFront,
+  furniture: Armchair,
+  electronics: MonitorSpeaker,
+  kitchen: Utensils,
+  groceries: ShoppingBasket,
+  tools: Hammer,
+  machinery: Cog,
+  hardware: Blocks,
+  storage: Warehouse,
+  architecture: House,
+  household: PackageOpen,
+  leisure: Dumbbell,
+  care: Microscope,
+};
+const categoryKeys = Object.keys(categories) as Category[];
+const names: Record<Filter, string> = {
+  family: "Family",
+  motion: "Motion",
+  mechanism: "Mechanism",
+  material: "Material",
+  action: "Interaction",
+  environment: "Setting",
+  min: "Min. width (mm)",
+  max: "Max. width (mm)",
+  feature: "Feature",
+};
+function optionName(filter: Filter, id: string) {
+  if (filter === "feature" && Object.hasOwn(features, id))
+    return features[id as keyof typeof features];
+  if (filter === "motion" && Object.hasOwn(motionLabels, id))
+    return motionLabels[id as keyof typeof motionLabels];
+  if (filter === "min" || filter === "max")
+    return (filter === "min" ? "≥ " : "≤ ") + id + " mm";
+  return label(id);
+}
+export function Categories({
+  counts,
+  total,
+}: {
+  counts: Partial<Record<Category, number>>;
+  total: number;
+}) {
+  const { route, go } = useStudio();
+  const select = (category?: string): Route => ({
+    ...route,
+    category,
+    page: undefined,
+  });
+  return (
+    <>
+      <aside className="sidebar" aria-label="Browse models">
+        <h2>Categories</h2>
+        <nav aria-label="Categories">
+          <Link
+            to={select()}
+            aria-current={!route.category ? "true" : undefined}
+          >
+            <Boxes size={18} />
+            All models<span>{format(total)}</span>
+          </Link>
+          {categoryKeys.map((key) => {
+            const Icon = icons[key];
+            return (
+              <Link
+                to={select(key)}
+                key={key}
+                aria-current={route.category === key ? "true" : undefined}
+              >
+                <Icon size={18} />
+                {categories[key]}
+                <span>{format(counts[key] ?? 0)}</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="motion-side">
+          <h2>Motion</h2>
+          {Object.entries(motionLabels).map(([key, title]) => (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={route.motion === key}
+              onClick={() =>
+                go(
+                  {
+                    ...route,
+                    page: undefined,
+                    motion: route.motion === key ? undefined : key,
+                  },
+                  "replace",
+                )
+              }
+            >
+              <span className={`dot ${key}`} />
+              {title}
+            </button>
+          ))}
+        </div>
+      </aside>
+      <label className="mobile-category btn">
+        <Layers3 size={16} />
+        <span>{categories[route.category as Category] ?? "All models"}</span>
+        <select
+          aria-label="Category"
+          value={route.category ?? ""}
+          onChange={(event) => go(select(event.target.value))}
+        >
+          <option value="">All models ({format(total)})</option>
+          {categoryKeys.map((key) => (
+            <option value={key} key={key}>
+              {categories[key]} ({counts[key] ?? 0})
+            </option>
+          ))}
+        </select>
+      </label>
+    </>
+  );
+}
+
+export function clearFilters(route: Route): Route {
+  return {
+    section: route.section,
+    view: route.view,
+    sort: route.sort,
+    q: route.q,
+    category: route.category,
+  };
+}
+
+export function AppliedFilters() {
+  const { route, go } = useStudio();
+  const active = modelFilters.filter((key) => route[key]);
+  if (!active.length) return null;
+  return (
+    <div className="applied">
+      {active.map((key) => (
+        <button
+          type="button"
+          key={key}
+          onClick={() =>
+            go({ ...route, page: undefined, [key]: undefined }, "replace")
+          }
+          aria-label={"Remove " + names[key]}
+        >
+          {optionName(key, route[key]!)}
+          <X size={13} />
+        </button>
+      ))}
+      <button
+        type="button"
+        className="link-text"
+        onClick={() => go(clearFilters(route), "replace")}
+      >
+        Clear filters
+      </button>
+    </div>
+  );
+}
+
+export function FilterDialog({ close }: { close: () => void }) {
+  const { catalog, go, route, saved } = useStudio();
+  const [values, setValues] = useState<Filters>(() =>
+    Object.fromEntries(modelFilters.map((k) => [k, route[k]])),
+  );
+  const options = {
+    ...catalog.filters,
+    motion: Object.keys(motionLabels),
+    feature: Object.keys(features),
+    mechanism: ["slide", "hinge"],
+  };
+  const next = { ...clearFilters(route), ...values };
+  const count = catalog.search({ ...next, sort: "featured" }, saved).result
+    .length;
+  const invalid = !!(
+    values.min &&
+    values.max &&
+    Number(values.max) < Number(values.min)
+  );
+  return (
+    <Dialog label="Filter models" close={close}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!invalid) {
+            go(next, "replace");
+            close();
+          }
+        }}
+      >
+        <div className="fields">
+          {modelFilters.map((key) => {
+            const props = {
+              value: values[key] ?? "",
+              onChange: (
+                e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+              ) => setValues({ ...values, [key]: e.target.value }),
+            };
+            return (
+              <label className="field" key={key}>
+                {names[key]}
+                {key === "min" || key === "max" ? (
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="Any"
+                    {...props}
+                  />
+                ) : (
+                  <select {...props}>
+                    <option value="">All</option>
+                    {options[key].map((id) => (
+                      <option value={id} key={id}>
+                        {optionName(key, id)}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </label>
+            );
+          })}
+        </div>
+        {invalid && (
+          <p role="alert">Minimum width cannot exceed maximum width.</p>
+        )}
+        <div className="dialog-actions">
+          <button
+            type="button"
+            className="link-text"
+            onClick={() => setValues({})}
+          >
+            Reset filters
+          </button>
+          <button type="submit" className="btn primary" disabled={invalid}>
+            Show {format(count)} {count === 1 ? "model" : "models"}
+          </button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}

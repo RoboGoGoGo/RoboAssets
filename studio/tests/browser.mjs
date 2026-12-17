@@ -1,0 +1,395 @@
+import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { unzipSync } from "fflate";
+import { launchBrowser } from "../scripts/chromium.mjs";
+import { serve } from "../scripts/serve.mjs";
+
+const { downloads, version } = JSON.parse(
+  gunzipSync(readFileSync("out/catalog/index.gz")),
+);
+const { server, origin } = await serve();
+const browser = await launchBrowser();
+mkdirSync("test-results", { recursive: true });
+const errors = [];
+const paths = [];
+const sha256 = (b) => createHash("sha256").update(b).digest("hex");
+async function newPage(options) {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 960 },
+    ...options,
+  });
+  page.setDefaultTimeout(15000);
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (msg) => {
+    if (
+      msg.type() === "error" &&
+      !msg.text().includes("Failed to load resource")
+    )
+      errors.push(msg.text());
+  });
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (/^https?:$/.test(url.protocol)) {
+      if (url.origin !== origin) errors.push("Remote request " + url);
+      paths.push(url.pathname);
+    }
+  });
+  return page;
+}
+const page = await newPage({
+  permissions: ["clipboard-read", "clipboard-write"],
+});
+const role = (role, name, p = page) => p.getByRole(role, { name, exact: true });
+const button = (name, p) => role("button", name, p);
+const link = (name, p) => role("link", name, p);
+const field = (name, p) => role("combobox", name, p);
+const range = (name, p) => role("slider", name, p);
+async function view(id, p = page) {
+  await p.goto(origin + "/?id=" + id);
+  await ready(id, p);
+}
+async function ready(id, p = page) {
+  await p.waitForFunction(
+    (id) =>
+      document.querySelector(".asset-id code")?.textContent === id &&
+      document.querySelector('.viewport[data-status="ready"] .ruler')
+        ?.textContent,
+    id,
+  );
+  await p.evaluate(() => document.fonts.ready);
+}
+async function shoot(name, p = page) {
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({
+    path: "test-results/" + name + ".png",
+    animations: "disabled",
+  });
+}
+async function audit(name, p = page) {
+  if (!(await p.evaluate(() => !!window.axe)))
+    await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  const issues = await p.evaluate(async () => {
+    const result = await window.axe.run(document, {
+      runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"],
+    });
+    return result.violations.map((v) => ({
+      id: v.id,
+      element: v.nodes[0].target,
+      reason: v.nodes[0].failureSummary,
+    }));
+  });
+  if (issues.length) errors.push({ name, issues });
+}
+async function frame() {
+  await page.evaluate(
+    () =>
+      new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      ),
+  );
+  return sha256(await page.locator(".stage canvas").screenshot());
+}
+async function download(name, filename, p = page) {
+  const [result] = await Promise.all([
+    p.waitForEvent("download"),
+    button(name, p).click(),
+  ]);
+  assert.equal(result.suggestedFilename(), filename);
+  return readFileSync(await result.path());
+}
+async function noOverflow(p = page) {
+  assert(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  );
+}
+try {
+  await page.goto(origin);
+  const cards = page.locator(".card");
+  await cards.first().waitFor();
+  assert.equal(await cards.count(), 24);
+  assert(
+    !paths.some((path) => path.endsWith(".json") || path.endsWith(".zip")),
+    "Gallery requested a model or archive",
+  );
+  await page.evaluate(() =>
+    Promise.all(
+      [...document.querySelectorAll(".card img")]
+        .slice(0, 12)
+        .map((i) => i.decode()),
+    ),
+  );
+  await shoot("library");
+  await audit("library");
+  await link("Next page").click();
+  await link("Page 2").waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("page"), "2");
+  await page.goBack();
+  await link("Open Warehouse forklift").waitFor();
+  await button("List view").click();
+  await page.locator(".rows .card-size").first().waitFor();
+  await field("Sort by").selectOption("name");
+  assert.equal(
+    await page.locator(".card h3").first().textContent(),
+    "Ab wheel",
+  );
+  await field("Sort by").selectOption("featured");
+  await button("Grid view").click();
+  await button("Filters").click();
+  await field("Mechanism").selectOption("hinge");
+  await field("Motion").selectOption("articulated");
+  await shoot("filters");
+  await audit("filters");
+  await page.getByRole("button", { name: /Show \d.*model/ }).click();
+  await page.keyboard.press("/");
+  const search = page.getByRole("searchbox");
+  assert(await search.evaluate((i) => i === document.activeElement));
+  await search.fill("refrigerator");
+  await link("Open Refrigerator").waitFor();
+  await search.fill("RA101");
+  await page.getByText("No matches", { exact: true }).waitFor();
+  await button("Clear filters").click();
+  await link("Open Corn flakes").waitFor();
+  assert.equal(await cards.count(), 1);
+  await button("Save Corn flakes").click();
+  await page.reload();
+  await button("Unsave Corn flakes").waitFor();
+  await link("Open Corn flakes").click();
+  await ready("corn_flakes");
+  console.log(
+    "Search, filters, ordering, pagination, bookmarks, lazy loading and navigation passed",
+  );
+  const initial = await frame();
+  await field("Camera view").selectOption("back");
+  assert.notEqual(await frame(), initial);
+  await button("Interaction points").click();
+  await page.locator(".markers button").nth(1).waitFor();
+  await page.waitForFunction(
+    () => document.querySelector(".markers button:nth-child(2)")?.style.left,
+  );
+  const positions = await page
+    .locator(".markers button")
+    .evaluateAll((all) => all.map((b) => b.getBoundingClientRect().x));
+  assert(
+    Math.abs(positions[0] - positions[1]) >= 25,
+    "Back-view markers overlap",
+  );
+  await shoot("barcode");
+  await audit("barcode");
+  await button("Collision shapes").click();
+  await shoot("collision");
+  assert.equal(await page.locator(".markers button:visible").count(), 0);
+  await button("Collision shapes").click();
+  await button("Interaction points").click();
+  await button("Reset camera").click();
+  await range("Explode").press("End");
+  assert.notEqual(await frame(), initial);
+  await range("Explode").press("Home");
+  await button("Copy share link").click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    origin + "/?id=corn_flakes",
+  );
+  const corn = JSON.parse(
+    readFileSync("out/catalog/" + version + "/corn_flakes.json"),
+  );
+  assert.deepEqual(
+    await download("Download GGG", "corn_flakes.ggg"),
+    Buffer.from(corn.native, "base64"),
+  );
+  await link("Asset library").click();
+  assert.equal(await search.inputValue(), "RA101");
+  await page.keyboard.press("/");
+  await search.fill("cabover_drop_side");
+  await link("Open Cabover drop side").click();
+  await ready("cabover_drop_side");
+  await field("Chassis").selectOption("tandem_drop_side");
+  await ready("tandem_drop_side");
+  await field("Truck body").selectOption("tandem_water_body");
+  await ready("tandem_water_body");
+  assert.equal(await field("Chassis").inputValue(), "tandem_water_body");
+  await shoot("truck");
+  await audit("truck");
+  await button("Save Tandem water body").click();
+  await link("Saved 2").click();
+  await link("Open Tandem water body").waitFor();
+  await audit("saved");
+  const selected = unzipSync(
+    await download("Download all (2)", "roboassets-saved.zip"),
+  );
+  assert(
+    selected["objects/tandem_water_body.glb"] &&
+      selected["objects/corn_flakes.ggg"],
+  );
+  await view("entry_bench_740mm");
+  await field("Nominal width").selectOption("entry_bench_1280mm");
+  await ready("entry_bench_1280mm");
+  await view("twin_way_idler");
+  await field("Guide").selectOption("quad_way_idler");
+  await ready("quad_way_idler");
+  await field("Carriage").selectOption("quad_way_cradle");
+  await ready("quad_way_cradle");
+  console.log(
+    "Camera, labels, collision display, geometry downloads, variants and saved ZIP passed",
+  );
+  await view("refrigerator");
+  const closed = await frame();
+  const original = await download("Download GLB", "refrigerator.glb");
+  await range("Door").press("End");
+  assert.match(await range("Door").getAttribute("aria-valuetext"), /^84\.8°/);
+  assert.notEqual(await frame(), closed);
+  await shoot("hinge");
+  assert.deepEqual(
+    await download("Download GLB", "refrigerator.glb"),
+    original,
+  );
+  await button("Reset").click();
+  assert.equal(await range("Door").inputValue(), "0");
+  await view("freezer_bay");
+  await range("Left").press("End");
+  assert.equal(await range("Right").inputValue(), "0");
+  await view("cnc_mill");
+  await range("Feed").press("End");
+  assert.equal(await range("Feed").getAttribute("aria-valuetext"), "45 mm");
+  await button("Wireframe").click();
+  await button("Ground grid").click();
+  await button("Expand viewer").click();
+  await button("Exit expanded view").waitFor();
+  await shoot("wire");
+  await page.keyboard.press("Escape");
+  await button("Expand viewer").waitFor();
+  const canvas = page.locator("canvas");
+  await canvas.press("ArrowLeft");
+  await button("Zoom in").click();
+  await button("Zoom out").click();
+  await button("Fit view").click();
+  await view("parallel_gripper");
+  await range("Paired jaws").press("End");
+  await shoot("gripper");
+  console.log(
+    "Joint travel, read-only rest poses, keyboard, wireframe and expanded viewer passed",
+  );
+  await link("Environments").click();
+  await link("Open Neighborhood market").waitFor();
+  await shoot("environments");
+  await link("Open Neighborhood market").click();
+  await ready("neighborhood_market");
+  const list = page.locator(".instance-list");
+  assert.equal(await list.locator("button").count(), 160);
+  await page.getByLabel("Find an object").fill("corn flakes");
+  await list
+    .getByRole("button", { name: "Corn flakes 2", exact: true })
+    .click();
+  await button("Copy share link").click();
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(url, origin + "/?id=neighborhood_market&instance=corn_flakes_2");
+  await page.goto(url);
+  await ready("neighborhood_market");
+  await shoot("environment");
+  await audit("environment");
+  await button("Isolate selection").click();
+  await button("Focus selection").click();
+  await shoot("isolate");
+  await link("Open model").click();
+  await ready("corn_flakes");
+  await link("Neighborhood market").click();
+  await ready("neighborhood_market");
+  await page.getByLabel("Find an object").fill("rice");
+  assert.equal(await page.getByLabel("Find an object").inputValue(), "rice");
+  const layout = JSON.parse(
+    await download("Download layout JSON", "neighborhood_market.json"),
+  );
+  assert.equal(layout.instances.length, 160);
+  const pack = unzipSync(
+    await download("ZIP with all objects", "neighborhood_market.zip"),
+  );
+  assert.equal(Object.keys(pack).length, 92);
+  await button("Clear selection").click();
+  await page.getByLabel("Find an object").fill("");
+  const rect = await canvas.boundingBox();
+  await canvas.click({
+    position: { x: rect.width * 0.32, y: rect.height * 0.58 },
+  });
+  await page.locator(".selection").waitFor();
+  assert(new URL(page.url()).searchParams.has("instance"));
+  await link("Sets").click();
+  await link("Open Wooden railway").click();
+  await ready("wooden_railway");
+  await list.locator("button").first().click();
+  await link("Open model").click();
+  await ready("rail_tunnel");
+  console.log(
+    "Ray picking, room links, selection, isolation, navigation, layout ZIP and sets passed",
+  );
+  await link("Downloads").click();
+  await page.locator(".archives").waitFor();
+  await shoot("downloads");
+  await audit("downloads");
+  for (const pack of downloads) {
+    const [result] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator(`.archive a[download="${pack.file}"]`).click(),
+    ]);
+    assert.equal(sha256(readFileSync(await result.path())), pack.sha256);
+  }
+  await page.goto(origin + "/?id=nonexistent");
+  await page.getByText("Asset not found").waitFor();
+  await link("Browse models").click();
+  await link("Open Warehouse forklift").waitFor();
+  await noOverflow();
+  console.log(
+    "All five archive downloads and the unknown-ID recovery link passed",
+  );
+  const phone = await newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  await phone.goto(origin);
+  await link("Open Warehouse forklift", phone).waitFor();
+  await shoot("phone", phone);
+  await audit("phone", phone);
+  await noOverflow(phone);
+  await field("Category", phone).selectOption("vehicles");
+  await link("Open Warehouse forklift", phone).tap();
+  await ready("warehouse_forklift", phone);
+  await button("Ground grid", phone).tap();
+  await shoot("phone-viewer", phone);
+  await audit("phone-viewer", phone);
+  await noOverflow(phone);
+  await link("Environments", phone).tap();
+  await link("Open Studio apartment", phone).tap();
+  await ready("studio_apartment", phone);
+  await phone.locator(".instance-list button").first().tap();
+  await link("Open model", phone).waitFor();
+  await noOverflow(phone);
+  await phone.setViewportSize({ width: 320, height: 680 });
+  await link("Downloads", phone).tap();
+  await phone.locator(".archive").first().waitFor();
+  await noOverflow(phone);
+  const fallback = await newPage();
+  await fallback.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === "webgl2" ? null : get.call(this, type, ...args);
+    };
+  });
+  await fallback.goto(origin + "/?id=corn_flakes");
+  await fallback.locator('[data-status="fallback"]').waitFor();
+  assert.deepEqual(
+    await download("Download GGG", "corn_flakes.ggg", fallback),
+    Buffer.from(corn.native, "base64"),
+  );
+  assert.deepEqual(errors, []);
+  console.log(
+    "Mobile touch navigation, WebGL fallback and offline-only network audit passed",
+  );
+} catch (error) {
+  console.error("Last desktop URL", page.url(), errors);
+  await shoot("failure").catch(() => {});
+  throw error;
+} finally {
+  await browser.close();
+  server.close();
+}

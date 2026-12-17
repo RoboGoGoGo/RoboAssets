@@ -1,0 +1,390 @@
+import * as T from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { createAssembly, type Pose } from "./assembly";
+import { type Asset } from "./assets";
+import { type Item } from "./catalog";
+import { contactShadow } from "./ground";
+import { overview, releaseObject, studioLight } from "./lighting";
+
+export type Settings = Pose & {
+  grid: boolean;
+  points: boolean;
+  rotate: boolean;
+};
+export type CameraView =
+  "overview" | "front" | "back" | "top" | "bottom" | "left" | "right";
+export type Viewer = Awaited<ReturnType<typeof createViewer>>;
+
+function niceUnit(value: number) {
+  const power = 10 ** Math.floor(Math.log10(value));
+  return power * (value / power >= 5 ? 5 : value / power >= 2 ? 2 : 1);
+}
+function metric(m: number) {
+  return m >= 1 ? m + " m" : Number((m * 1000).toPrecision(5)) + " mm";
+}
+export async function createViewer(
+  canvas: HTMLCanvasElement,
+  markers: HTMLDivElement,
+  ruler: HTMLDivElement,
+  item: Item,
+  asset: Asset,
+  select: (name: string) => void,
+  signal: AbortSignal,
+) {
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+  if (!context) throw new Error("WebGL 2 unavailable");
+  const { scene: root } = await new GLTFLoader().parseAsync(
+    new Uint8Array(asset.glb).buffer,
+    "",
+  );
+  if (signal.aborted) {
+    releaseObject(root);
+    signal.throwIfAborted();
+  }
+  const assembly = createAssembly(asset, root);
+  const { group, extent, bounds, selectedBounds, scale, names } = assembly;
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    context,
+    antialias: true,
+    alpha: true,
+  });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+  const scene = new T.Scene();
+  const studio = studioLight(scene, renderer, 1024);
+  const shadow = contactShadow(renderer, scene);
+  renderer.shadowMap.autoUpdate = false;
+  const gridStep = niceUnit(0.23 / scale);
+  const grid = new T.GridHelper(gridStep * scale * 64, 64, 0x8d989e, 0xb5bec6);
+  grid.material.transparent = true;
+  grid.material.opacity = 0.55;
+  grid.material.depthWrite = false;
+  grid.position.y = assembly.base - 0.002;
+  const outline = new T.Box3Helper(new T.Box3(), new T.Color(0xf05a20));
+  Object.assign(outline.material, { depthTest: false, transparent: true });
+  outline.renderOrder = 10;
+  scene.add(group, grid, outline);
+  const camera = new T.PerspectiveCamera(32, 1, 0.0001, 60);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = false;
+  controls.minDistance = 0.003;
+  controls.maxDistance = 32;
+  controls.autoRotateSpeed = 1.6;
+  controls.zoomToCursor = true;
+
+  const hero = overview(
+    extent,
+    item.kind !== "model",
+    item.kind === "model" && /fleet|vehicles|transport|truck/.test(item.family),
+  );
+  const views: Record<CameraView, T.Vector3> = {
+    overview: hero,
+    front: new T.Vector3(0, 0, 1),
+    back: new T.Vector3(0, 0, -1),
+    top: new T.Vector3(0, 1, 0.00001),
+    bottom: new T.Vector3(0, -1, 0.00001),
+    left: new T.Vector3(-1, 0, 0),
+    right: new T.Vector3(1, 0, 0),
+  };
+  let current: Settings | undefined,
+    frame = 0,
+    disposed = false,
+    autoFit = true,
+    focused = false;
+  let last = 0;
+  const unit = new T.Vector3();
+  function draw(time: number) {
+    frame = 0;
+    if (disposed || !current) return;
+    if (controls.autoRotate) {
+      controls.update(Math.min(0.1, (time - last) / 1000));
+      invalidate();
+    }
+    last = time;
+    const above = camera.position.y > assembly.base;
+    shadow.plane.visible =
+      above && current.mode === "solid" && !current.isolate && !current.explode;
+    grid.visible = current.grid && above;
+    renderer.render(scene, camera);
+    if (current.points && !current.isolate && current.mode !== "collision") {
+      // Offset coincident labels in screen space. A leader line still
+      // points to the exact projection, even when two sites align.
+      const occupied: { x: number; y: number }[] = [];
+      const width = canvas.clientWidth,
+        height = canvas.clientHeight;
+      assembly.markers.forEach((world, i) => {
+        const marker = markers.children.item(i) as HTMLElement | null;
+        if (!marker) return;
+        const p = unit.copy(world).project(camera);
+        marker.hidden =
+          Math.abs(p.z) > 1 || Math.abs(p.x) > 1 || Math.abs(p.y) > 1;
+        if (marker.hidden) return;
+        const x = ((p.x + 1) * width) / 2,
+          y = ((1 - p.y) * height) / 2;
+        let dx = 0,
+          dy = 0;
+        for (let n = 0; n <= 48; n++) {
+          const candidateX = Math.max(15, Math.min(width - 15, x + dx));
+          const candidateY = Math.max(15, Math.min(height - 15, y + dy));
+          dx = candidateX - x;
+          dy = candidateY - y;
+          if (
+            !occupied.some(
+              (a) => Math.hypot(a.x - candidateX, a.y - candidateY) < 29,
+            )
+          )
+            break;
+          const distance = 34 * (1 + Math.floor(n / 8));
+          dx = Math.cos((n * Math.PI) / 4) * distance;
+          dy = Math.sin((n * Math.PI) / 4) * distance;
+        }
+        occupied.push({ x: x + dx, y: y + dy });
+        marker.style.left = x + dx + "px";
+        marker.style.top = y + dy + "px";
+        marker.style.setProperty(
+          "--leader",
+          Math.max(
+            0,
+            Math.hypot(dx, dy) -
+              (occupied
+                .slice(0, -1)
+                .some((p) => Math.hypot(p.x - x, p.y - y) < 10)
+                ? 22
+                : 11),
+          ) + "px",
+        );
+        marker.style.setProperty("--direction", Math.atan2(-dy, -dx) + "rad");
+        marker.style.setProperty(
+          "--label-shift",
+          x + dx < 90 ? "-10%" : x + dx > width - 90 ? "-90%" : "-50%",
+        );
+      });
+    }
+    const metresPerPixel =
+      (2 *
+        controls.getDistance() *
+        Math.tan(T.MathUtils.degToRad(camera.fov / 2))) /
+      scale /
+      canvas.clientHeight;
+    if (metresPerPixel > 0 && Number.isFinite(metresPerPixel)) {
+      const step = niceUnit(metresPerPixel * 100);
+      const label = metric(step);
+      if (ruler.textContent !== label) ruler.textContent = label;
+      ruler.style.width = step / metresPerPixel + "px";
+    }
+  }
+  function invalidate() {
+    if (!disposed && !frame) frame = requestAnimationFrame(draw);
+  }
+
+  // Fit in camera space with padding on both axes. A sphere alone leaves
+  // narrow pieces very small and crops wide rooms in a portrait viewport.
+  function fit(direction: T.Vector3, selection = false) {
+    const box =
+      selection && !selectedBounds.isEmpty() ? selectedBounds : bounds;
+    if (box.isEmpty()) return;
+    focused = box === selectedBounds;
+    const target = box.getCenter(controls.target);
+    const forward = direction.clone().normalize();
+    const right = new T.Vector3().crossVectors(camera.up, forward).normalize();
+    const up = new T.Vector3().crossVectors(forward, right);
+    const tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+    const fillY =
+      canvas.clientHeight < 420
+        ? selection
+          ? 0.54
+          : 0.62
+        : selection
+          ? 0.65
+          : 0.73;
+    let distance = 0.01;
+    const point = new T.Vector3();
+    group.traverseVisible((node) => {
+      if (
+        !(node instanceof T.Mesh) ||
+        (focused && names.get(node) !== current?.selected)
+      )
+        return;
+      const vertices = node.geometry.getAttribute("position");
+      for (let i = 0; i < vertices.count; i++) {
+        point
+          .fromBufferAttribute(vertices, i)
+          .applyMatrix4(node.matrixWorld)
+          .sub(target);
+        const needed = Math.max(
+          Math.abs(point.dot(right)) / (camera.aspect * 0.81),
+          Math.abs(point.dot(up)) / fillY,
+        );
+        distance = Math.max(distance, point.dot(forward) + needed / tan);
+      }
+    });
+    camera.position.copy(target).addScaledVector(forward, distance);
+    camera.near = Math.max(0.00001, Math.min(distance / 500, 0.002));
+    camera.updateProjectionMatrix();
+    controls.update();
+    autoFit = true;
+    invalidate();
+  }
+  const direction = () => camera.position.clone().sub(controls.target);
+  function resize() {
+    const { clientWidth: w, clientHeight: h } = canvas;
+    if (w < 1 || h < 1) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (autoFit && current) fit(direction(), focused);
+    invalidate();
+  }
+  function apply(next: Settings) {
+    const prev = current;
+    current = next;
+    const poseChanged =
+      !prev ||
+      next.explode !== prev.explode ||
+      next.fractions !== prev.fractions ||
+      next.mode !== prev.mode ||
+      next.isolate !== prev.isolate ||
+      next.selected !== prev.selected;
+    if (poseChanged) {
+      outline.visible = grid.visible = false;
+      assembly.apply(next);
+      if (
+        next.mode === "solid" &&
+        !next.isolate &&
+        !next.explode &&
+        (!prev ||
+          prev.mode !== "solid" ||
+          prev.isolate ||
+          prev.explode ||
+          prev.fractions !== next.fractions)
+      )
+        shadow.update(assembly.base);
+      renderer.shadowMap.needsUpdate = true;
+      if (!selectedBounds.isEmpty() && !next.isolate) {
+        const pad = selectedBounds.getSize(unit).length() * 0.02;
+        outline.box.copy(selectedBounds).expandByScalar(pad);
+        outline.visible = true;
+      }
+    }
+    controls.autoRotate = next.rotate;
+    if (!prev) fit(hero);
+    else if (
+      next.isolate !== prev.isolate ||
+      ((next.isolate || focused) && next.selected !== prev.selected)
+    )
+      fit(direction(), !!next.selected);
+    else if (
+      next.explode !== prev.explode ||
+      next.mode !== prev.mode ||
+      (autoFit && next.fractions !== prev.fractions)
+    )
+      fit(direction(), focused);
+    invalidate();
+  }
+
+  const ray = new T.Raycaster();
+  let start: { x: number; y: number; id: number } | undefined;
+  function down(event: PointerEvent) {
+    start =
+      event.isPrimary && event.button === 0
+        ? { x: event.clientX, y: event.clientY, id: event.pointerId }
+        : undefined;
+  }
+  function up(event: PointerEvent) {
+    const from = start;
+    start = undefined;
+    if (
+      !from ||
+      event.pointerId !== from.id ||
+      Math.hypot(event.clientX - from.x, event.clientY - from.y) > 5
+    )
+      return;
+    const rect = canvas.getBoundingClientRect();
+    const pointer = new T.Vector2(
+      (2 * (event.clientX - rect.left)) / rect.width - 1,
+      1 - (2 * (event.clientY - rect.top)) / rect.height,
+    );
+    ray.setFromCamera(pointer, camera);
+    const objects: T.Object3D[] = [];
+    group.traverseVisible((node) => {
+      if (names.has(node)) objects.push(node);
+    });
+    const hit = ray.intersectObjects(objects, false)[0];
+    select(hit ? (names.get(hit.object) ?? "") : "");
+  }
+  function zoom(factor: number) {
+    autoFit = false;
+    camera.position
+      .sub(controls.target)
+      .multiplyScalar(factor)
+      .add(controls.target);
+    controls.update();
+    invalidate();
+  }
+  function keyDown(event: KeyboardEvent) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const step = Math.PI / 12;
+    switch (event.key) {
+      case "ArrowLeft":
+        controls.rotateLeft(step);
+        break;
+      case "ArrowRight":
+        controls.rotateLeft(-step);
+        break;
+      case "ArrowUp":
+        controls.rotateUp(step);
+        break;
+      case "ArrowDown":
+        controls.rotateUp(-step);
+        break;
+      case "+":
+      case "=":
+        zoom(0.8);
+        break;
+      case "-":
+        zoom(1.25);
+        break;
+      case "r":
+      case "R":
+        fit(hero);
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    controls.update();
+    invalidate();
+  }
+  controls.addEventListener("change", invalidate);
+  controls.addEventListener("start", () => {
+    autoFit = false;
+  });
+  canvas.addEventListener("pointerdown", down, { signal });
+  canvas.addEventListener("pointerup", up, { signal });
+  canvas.addEventListener("keydown", keyDown, { signal });
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  resize();
+  function dispose() {
+    disposed = true;
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    controls.dispose();
+    assembly.dispose();
+    outline.dispose();
+    grid.dispose();
+    shadow.dispose();
+    studio.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+  signal.addEventListener("abort", dispose, { once: true });
+  return {
+    apply,
+    zoom,
+    view: (name: CameraView) => fit(views[name]),
+    focus: () => fit(direction(), true),
+    frame: () => fit(direction()),
+  };
+}
