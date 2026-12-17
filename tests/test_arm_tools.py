@@ -84,3 +84,52 @@ def test_twin_arm_targets():
         np.testing.assert_allclose(
             arms.interaction_points(arms.poses[side])[other], arms.interaction_points()[other]
         )
+
+
+def test_parallel_linkage():
+    from itertools import product
+
+    from roboassets.robots import delta_positions
+
+    picker = load_robot("delta_picker_robot")
+    assert len(picker.joints) == 17
+    for bad in ((-0.121, 0, 0), (0, 0, 0.07), (0, np.nan, 0)):
+        with pytest.raises(ValueError, match="workspace"):
+            delta_positions(bad)
+    for xyz in product(*(np.linspace(lo, hi, 4) for lo, hi in picker.controller["limits"])):
+        q = delta_positions(xyz)
+        pose = picker.part_poses(q)
+        np.testing.assert_allclose(pose["cup"][:3, :3], np.eye(3), atol=1e-12)
+        np.testing.assert_allclose(
+            picker.interaction_points(q)["suction"], np.add(xyz, [0, 0, 0.178]), atol=1e-10
+        )
+        for suffix in ("1a", "1b", "2a", "2b", "3a", "3b"):
+            elbow = pose["bearing_" + suffix][:3, 3]
+            socket = pose["socket_" + suffix][:3, 3]
+            assert np.linalg.norm(socket - elbow) == pytest.approx(0.480)
+            # Both bearings must stay on the rod axis throughout the workspace.
+            axis = pose["rod_" + suffix][:3, :3] @ [
+                -0.6 * np.cos(picker.controller["azimuths"][int(suffix[0]) - 1]),
+                -0.6 * np.sin(picker.controller["azimuths"][int(suffix[0]) - 1]),
+                -0.8,
+            ]
+            np.testing.assert_allclose(elbow + axis * 0.480, socket, atol=1e-10)
+
+
+def test_delta_workspace_clearances():
+    from itertools import product
+
+    from roboassets.robots import delta_positions
+
+    mj = pytest.importorskip("mujoco")
+    picker = load_robot("delta_picker_robot")
+    model = mj.MjModel.from_xml_string(picker.urdf().decode())
+    data = mj.MjData(model)
+    for xyz in product(*(np.linspace(lo, hi, 5) for lo, hi in picker.controller["limits"])):
+        for key, value in delta_positions(xyz).items():
+            data.joint(key).qpos[0] = value
+        mj.mj_forward(model, data)
+        assert not (data.contact.dist < -1e-6).any(), xyz
+        np.testing.assert_allclose(
+            data.geom("contact_cup").xpos, np.add(xyz, [0, 0, 0.1835]), atol=1e-9
+        )

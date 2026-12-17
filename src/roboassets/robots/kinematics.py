@@ -98,6 +98,7 @@ class Robot:
     base_mass: float
     joints: tuple[Axis, ...]
     poses: dict
+    controller: dict | None = None
 
     def __post_init__(self):
         if not isfinite(self.base_mass) or self.base_mass < 0 or not self.joints:
@@ -164,6 +165,7 @@ class Robot:
             "base_mass": self.base_mass,
             "joints": [asdict(j) for j in self.joints],
             "poses": {key: dict(q) for key, q in self.poses.items()},
+            **({"controller": self.controller} if self.controller else {}),
         }
 
     def urdf(self):
@@ -176,6 +178,13 @@ class Robot:
         panels = {b.name: b for b in ROBOT_MODELS[self.asset.name].members}
 
         root = ET.Element("robot", name=self.asset.name)
+        if self.controller and self.controller["kind"] == "delta":
+            root.append(
+                ET.Comment(
+                    " Parallel linkage opened at five ball joints. Supply the coordinated joint "
+                    "positions from the accompanying rig or roboassets.robots.delta_positions. "
+                )
+            )
         owners = {name: j.name for j in self.joints for name in j.members}
         origins = {"base": np.zeros(3)}
         for j in (None, *self.joints):
@@ -214,6 +223,8 @@ class Robot:
                 if profile:
                     angles = profile.angles
                     shape = profile.primitive()
+                    if profile.kind == "ellipsoid" and len(set(profile.size)) == 1:
+                        shape = ("sphere", (profile.size[0] / 2,), "z")
                 for tag in ("visual", "collision"):
                     name = p.name if tag == "visual" else "contact_" + p.name
                     _shape(
@@ -255,10 +266,15 @@ class Blueprint:
     base_mass: float
     axes: tuple
     poses: tuple
+    controller: dict | None = None
 
     def build(self, name):
         return Robot(
-            self.design.build(name), self.base_mass, self.axes, {k: dict(v) for k, v in self.poses}
+            self.design.build(name),
+            self.base_mass,
+            self.axes,
+            {k: dict(v) for k, v in self.poses},
+            self.controller,
         )
 
 

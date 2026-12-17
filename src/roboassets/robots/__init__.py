@@ -5,6 +5,7 @@ from .arms import ARMS
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
 from .delivery import ACCESSORIES, DELIVERY
+from .delta import delta_positions
 from .humanoids import HUMANOIDS
 from .kinematics import Robot
 from .logistics import WAREHOUSE
@@ -14,6 +15,7 @@ from .quadrupeds import LEGGED
 from .service import SERVICE
 
 __all__ = [
+    "delta_positions",
     "MOBILE_MANIPULATORS",
     "HUMANOIDS",
     "LEGGED",

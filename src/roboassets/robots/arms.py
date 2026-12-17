@@ -5,6 +5,7 @@ from ..construction import Block as B
 from ..construction import rim, rod, row
 from .bimanual import bimanual
 from .collaborative import collaborative
+from .delta import delta
 from .desktop import desktop
 from .hardware import amber, cyan, cylinder, pin, shell, slate, turquoise, visor
 from .kinematics import robot
@@ -383,6 +384,7 @@ def _gantry():
 
 
 ARMS = {
+    "delta_picker_robot": delta(),
     "bimanual_assembly_robot": bimanual(),
     "desktop_teaching_arm": desktop(),
     "palletizing_robot": palletizer(),
