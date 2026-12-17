@@ -237,6 +237,42 @@ assert ggg.loads(embedded) == fan
 
 [**RoboVision**](https://github.com/RoboGoGoGo/RoboVision) writes both kinds of standalone file. Its `fit` command saves a `reference` recipe. Its `revolve` command saves an `inline` model built from a silhouette. Both load through the same RoboAssets API without installing RoboVision. Inline geometry still needs the corresponding runtime to simulate powered or deformable behavior. Live simulation state stays in the world.
 
+### Use objects recovered from photos and videos
+
+[**RoboVision**](https://github.com/RoboGoGoGo/RoboVision) can export a whole observation library. Keep the `library.json` file, `catalog/` and `skins/` together. A recording can contain two instances of the same model or different appearances of one collision shape. `ObservationLibrary` retains a row per source track while the GGG catalog stores each definition once.
+
+```bash
+# Run on the capture machine with RoboVision installed
+robovision graph take -o events
+robovision asset take --graph events -o observed
+```
+
+On another machine, copy just `observed/`. NumPy and RoboAssets are enough for search, native definitions, control sites, collision geometry and curation.
+
+```python
+import roboassets as ra
+
+with ra.ObservationLibrary("observed") as library:
+    for item in library:
+        print(item.label, item.track, item.asset.fidelity)
+    # Use a recording of a drawer opening for this selection.
+    drawer = next(library.search(event="open", mechanism="slide"))
+    print(drawer.data["events"])
+    placement = drawer.place("drawer", center=(0.4, 0.5, 0))
+    ra.build_collection("bench", [
+        ("observed/drawer", drawer),
+        ("devices/fan", ra.reference("cooling_fan")),
+    ])
+
+with ra.ObservationLibrary("bench") as bench:
+    print(list(bench.catalog.keys()))
+    model = bench.catalog["observed/drawer"]
+```
+
+`library.search(label="bottle")` filters the observed label. Free text and other filters such as `interaction="press"` use native GGG capabilities. `library.get(recording_id, track_name)` selects one occurrence. `item.record()` returns checksum-checked standalone GGG bytes. `item.visual()` returns the optional GLB bytes. With RoboGraphics installed, `item.skin()` loads a trusted GLB and verifies it fits the model. Pass `skins={placement.name: skin}` to `ra.Visuals([placement], ...)` when a skin exists. Native visuals need no override.
+
+`build_collection` creates a fresh directory from selected observations, native models or GGG bytes. Access the mixed catalog through `bench.catalog` or `ra.ggg.Catalog("bench/catalog")`. Only entries with source observations appear in `bench.search`. Curation preserves selected track metadata and skins, leaving the installed presets and the source recording unchanged. Review estimated dimensions, contacts, texture rights and interaction evidence before reuse or redistribution. An observed movement alone does not establish calibrated forces or hidden structure.
+
 ### Find objects by what they can do
 
 A catalog gives objects stable IDs and groups related objects into packs. Search the index for the task, the available controls or an observable state. Only the selected records need their asset packs. This example uses the NumPy-only install.

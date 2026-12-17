@@ -15,6 +15,7 @@ from .kits import dock
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
+from .observations import Observation, ObservationLibrary, build_collection
 from .reference import REFERENCES, reference, references
 from .scene import Place, Visuals, make_world
 from .sets import DISPLAYS, SETS, place_set
@@ -36,6 +37,9 @@ __all__ = [
     "Report",
     "export",
     "ggg",
+    "Observation",
+    "ObservationLibrary",
+    "build_collection",
     "import_asset",
     "import_mesh",
     "ITEM_KINDS",
