@@ -1,1 +1,89 @@
 # RoboAssets
+
+**Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
+
+[![A hinged storage cabinet and a sliding drawer move under joint effort while an orange lands on the counter](docs/storage.webp)](docs/open.jpg)
+
+[Open the still](docs/open.jpg) · [Reproduce the animation](examples/showcase.py) · [Inspect the generators](src/roboassets/catalog.py)
+
+All models above are original procedural geometry. The animation applies torque to the hinge and force to the middle drawer, reverses those efforts and lets gravity settle the fruit. Playback is half speed with holds at the ends. No robot or grasp controller is used.
+
+## Install
+
+Use Python 3.10 or newer. Installation from the public repository needs only NumPy at runtime.
+
+```sh
+git clone https://github.com/RoboGoGoGo/RoboAssets.git
+cd RoboAssets
+python -m pip install .
+```
+
+For simulation or visualization install the matching adapters' dependencies separately. The graphics package builds a native extension with Rust and needs a graphics driver.
+
+```sh
+python -m pip install 'git+https://github.com/RoboGoGoGo/RoboPhysics.git'
+python -m pip install 'robographics[demo] @ git+https://github.com/RoboGoGoGo/RoboGraphics.git'
+python examples/showcase.py
+```
+
+## Author and inspect an asset
+
+```python
+import roboassets as ra
+from roboassets.catalog import OAK
+
+bank = ra.storage(width=0.66, drawers=3, finish=OAK)
+assert ra.Asset.loads(bank.dumps()) == bank
+unit = ra.Place("unit", bank, center=(1, 0, 0), yaw=0)
+print(unit.bounds)
+print(unit.handle("drawer_1", q=0.20))
+```
+
+The frame is right handed with Z up, a support-level origin and fronts toward negative Y. `Place` accepts a translation in metres and a yaw in radians. `handle` gives the world-space interaction point at the requested slide distance or hinge angle. Drawers are numbered from the bottom.
+
+| Generator | Model | Simulated motion |
+| --- | --- | --- |
+| `storage()` | Cabinet, shelf, framed panel, pull and hinges | One limited hinge |
+| `storage(drawers=3)` | Separately named boxes with fronts, bottoms, sides, guides and pulls | One independent slide per drawer |
+| `storage(appliance=True, height=2)` | Refrigerator shell with shelves | Hinged door only |
+| `table()` | Top, four legs and trim | Fixed support |
+| `item(kind)` | `cup`, `carton`, `can`, `bottle`, `plate` or `fruit` | One free rigid body |
+
+## Apply force and render aligned observations
+
+```python
+import roboassets as ra
+import robographics as rg
+
+places = [
+    ra.Place("unit", ra.storage(drawers=3)),
+    ra.Place("fruit", ra.item("fruit"), (0, 0, 1.06)),
+]
+world = ra.make_world(places, dt=0.005)
+visuals = ra.Visuals(places)
+action = world.key("unit.drawer_1", "effort")
+state = world.step({action: 9.0}, steps=90)
+visuals.update(world, state)
+print(state[world.key("unit.drawer_1", "q")])
+
+camera = rg.Camera((1, -2, 1.3), (0, 0, 0.5), fovy=37)
+frame = rg.Renderer(640, 400).render(visuals.scene, camera)
+drawer_pixels = frame.instance == visuals.labels["unit.drawer_1"]
+```
+
+A placement name prefixes joint and body aliases. Controls persist until changed. `world.reset()` restores the initial state and `visuals.update(world)` brings the scene back into sync. The adapters load independently. Asset authoring and serialization require neither engine.
+
+## Data and limits
+
+The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. Free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
+
+This initial catalog uses estimated physical parameters. The cup is a solid proxy and cannot contain liquid. The refrigerator has no cooling system. Joint travel limits do not by themselves prevent collisions between two fixtures. Check layout clearances before driving them. Scene generation, control policies and rendering are separate responsibilities.
+
+## Local validation
+
+```sh
+python -m pip install '.[test]'
+python -m pytest -q
+```
+
+Adapter tests run when the respective engine is installed. They cover JSON round trips, invalid handles, travel stops, rotated placements, shared geometry, visual alignment and a free body settling on a support.

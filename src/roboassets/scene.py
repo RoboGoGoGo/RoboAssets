@@ -1,0 +1,165 @@
+"""Independent visual and physical adapters. No simulator import at module load."""
+
+from dataclasses import dataclass
+from functools import lru_cache
+
+import numpy as np
+
+from .model import Asset, frame
+
+
+@dataclass(frozen=True)
+class Place:
+    name: str
+    asset: Asset
+    center: tuple = (0, 0, 0)
+    yaw: float = 0.0
+
+    def __post_init__(self):
+        if (
+            not self.name.isidentifier()
+            or not isinstance(self.asset, Asset)
+            or not np.isfinite(self.yaw)
+        ):
+            raise ValueError("Invalid placement")
+        object.__setattr__(self, "center", tuple(self.root[:3, 3].tolist()))
+
+    @property
+    def root(self):
+        return frame(self.center, self.yaw)
+
+    @property
+    def bounds(self):
+        lo, hi = self.asset.bounds
+        mid = self.root @ np.r_[(lo + hi) / 2, 1]
+        radius = abs(self.root[:3, :3]) @ ((hi - lo) / 2)
+        return np.stack([mid[:3] - radius, mid[:3] + radius])
+
+    def handle(self, joint, q=0):
+        j = next(j for j in self.asset.joints if j.name == joint)
+        return (self.root @ j.transform(q) @ np.r_[j.handle, 1])[:3]
+
+
+@lru_cache(maxsize=512)
+def _geometry(size, bevel):
+    import robographics as rg
+
+    if len(size) == 1:
+        return rg.sphere(*size, 32).with_lod(rg.sphere(*size, 10))
+    if len(size) == 2:
+        return rg.cylinder(*size, bevel, 36).with_lod(rg.cylinder(*size, sides=10))
+    block = rg.box(size, bevel)
+    return block.with_lod(rg.box(size)) if bevel else block
+
+
+def _unique(places):
+    places = tuple(places)
+    if not places or len({p.name for p in places}) != len(places):
+        raise ValueError("Expected distinct named placements")
+    return places
+
+
+class Visuals:
+    """Render labels identify moving links. Fixed trim shares the case label."""
+
+    def __init__(self, places, *, light=None):
+        import robographics as rg
+
+        self.scene = rg.Scene(light or rg.Light())
+        self.labels = {}
+        self._groups = {}
+        self._places = _unique(places)
+        for p in self._places:
+            for part in p.asset.parts:
+                if not part.visible:
+                    continue
+                key = f"{p.name}.{part.link}"
+                id = self.labels.setdefault(key, len(self.labels) + 1)
+                f = part.finish
+                local = frame(part.center)
+                live = self.scene.add(
+                    _geometry(part.size, part.bevel),
+                    rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
+                    p.root @ local,
+                    instance=id,
+                )
+                self._groups.setdefault(key, []).append((live, local))
+
+    def _move(self, key, matrix):
+        for live, local in self._groups[key]:
+            np.matmul(matrix, local, out=live)
+
+    def update(self, world, state=None):
+        """Use the public observation and alias API. Free body poses refer to the proxy center."""
+        if state is None:
+            state = world.observe()
+        for p in self._places:
+            for j in p.asset.joints:
+                key = f"{p.name}.{j.name}"
+                self._move(key, p.root @ j.transform(state[world.key(key, "q")]))
+            if p.asset.movable:
+                key = f"{p.name}.body"
+                body = next(part for part in p.asset.parts if part.collision)
+                transform = frame(state[world.key(key, "position")])
+                transform[:3, :3] = state[world.key(key, "rotation")]
+                self._move(key, transform @ frame(-np.array(body.center)))
+
+
+def make_world(places, *, dt=0.005, **options):
+    """Create a RoboPhysics world. Cylinders use enclosing boxes, spheres stay round."""
+    from robophysics.fixture import Fixture
+    from robophysics.functional import Machine
+    from robophysics.rigid import Body
+    from robophysics.scene import Fixed, StaticScene
+    from robophysics.world import World
+
+    fixed, fixtures, bodies, aliases = [], [], [], {}
+    for p in _unique(places):
+        root = p.root
+        rotation = root[:3, :3]
+        groups = {j.name: [] for j in p.asset.joints}
+        for part in p.asset.parts:
+            if not part.collision:
+                continue
+            key = f"{p.name}.{part.link}"
+            shape = {"radius": part.size[0]} if len(part.size) == 1 else {"half_extents": part.half}
+            point = (root @ np.r_[part.center, 1])[:3]
+            if part.link == "body":
+                body = Body(part.mass, point, friction=part.friction, **shape)
+                body.rotation[:] = rotation
+                bodies.append(body)
+                aliases[key] = body
+                continue
+            box = Fixed(
+                point,
+                name=f"{p.name}.{part.name}",
+                rotation=rotation,
+                friction=part.friction,
+                **shape,
+            )
+            if part.link == "fixed":
+                fixed.append(box)
+            else:
+                groups[part.link].append((box, part.mass))
+        for j in p.asset.joints:
+            key = f"{p.name}.{j.name}"
+            shapes, masses = zip(*groups[j.name], strict=True)
+            pivot = None if j.pivot is None else (root @ np.r_[j.pivot, 1])[:3]
+            joint = Fixture(
+                shapes,
+                masses,
+                rotation @ j.axis,
+                (0, j.travel),
+                pivot=pivot,
+                damping=j.damping,
+                frictionloss=j.resistance,
+                name=key,
+            )
+            fixtures.append(joint)
+            aliases[key] = joint
+    if not (bodies or fixtures):
+        raise ValueError("Add at least one movable body or articulated asset")
+    if fixed:
+        options["scene"] = StaticScene(fixed)
+    options.setdefault("floor", 0.0)
+    return World(Machine(fixtures=fixtures), dt=dt, bodies=bodies, aliases=aliases, **options)
