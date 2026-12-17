@@ -17,6 +17,7 @@ from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
 from .observations import Observation, ObservationLibrary, build_collection
 from .reference import REFERENCES, reference, references
+from .room_poses import room_poses
 from .scene import Place, Visuals, make_world
 from .sets import DISPLAYS, SETS, place_set
 from .variants import Template, create, customize, designs, sample
@@ -28,6 +29,7 @@ __all__ = [
     "ENVIRONMENTS",
     "place_environment",
     "environment_info",
+    "room_poses",
     "place_truck",
     "DISPLAYS",
     "place_set",
