@@ -1,6 +1,13 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
+    "rooftop_inspection": "An inspection drone sits on its landing deck between the condenser units, weather mast and flight kit.",
+    "tug_dispatch": "A tug hauls a two-tote wagon between the loaded freight pallets and the restocking benches.",
+    "tote_transfer": "A loaded roller robot backs into the transfer gap between the infeed and scanner belt.",
+    "palletizing_cell": "A rotating vacuum arm lifts cartons from the scanner conveyor onto the empty half pallet.",
+    "electronics_lab": "A dual-arm station probes a circuit board and a test coupon beside the electronics benches.",
+    "parts_stockroom": "A mobile picker faces a cartridge on the third shelf opposite a packing bench and order trolley.",
+    "clinic_ward": "A clinic courier carries a monitor tray and return basket beside the adjustable bed.",
     "guest_suite": "A tray robot brings breakfast past the luggage bench to the bedside.",
     "studio_lounge": "A robot dog stands in the gap between the sectional sofa and coffee table.",
     "breakfast_buffet": "A serving robot carries pastries from the hot counter to the café tables.",

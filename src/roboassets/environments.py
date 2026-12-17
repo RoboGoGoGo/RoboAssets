@@ -12,6 +12,7 @@ from .robot_rooms import ROOMS
 from .robots import ROBOT_IDS
 from .room_notes import DESCRIPTIONS
 from .scene import Place
+from .workcells import STATIONS
 
 
 def _stock(x, y, pitch, shelves):
@@ -344,6 +345,7 @@ furnished.markets(_LAYOUTS)
 furnished.production(_LAYOUTS)
 furnished.transport(_LAYOUTS)
 _LAYOUTS.update(ROOMS)
+_LAYOUTS.update(STATIONS)
 ENVIRONMENTS = tuple(_LAYOUTS)
 
 

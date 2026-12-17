@@ -1,0 +1,249 @@
+"""Robot stations with compatible equipment and independently usable loads."""
+
+from .flooring import THICKNESS
+from .furnished import _electronics, _stores
+from .handling import LEVELS
+from .robot_rooms import shell
+
+
+def _ward():
+    return (
+        *shell(
+            "ward_vinyl_floor",
+            "utility_wall curtained_bay tile_wall service_door",
+            "plain_wall picture_bay tile_wall",
+        ),
+        ("adjustable_care_bed", -1334, 701, 0, 0),
+        ("overbed_table", -975, 205, 0, 0),
+        ("nurse_call", -1169, 144, 1095, 0),
+        ("cup", -736, 277, 1095, 0),
+        ("bedside_table", -2256, 1526, 0, 0),
+        ("hand_sanitizer", -2121, 1464, 563, 0),
+        ("patient_pager", -2365, 1549, 563, 0),
+        ("monitor_trolley", -2182, 678, 0, 0),
+        ("walking_frame", -2315, -414, 0, 1),
+        ("privacy_screen", -266, 1179, 0, 1),
+        ("manual_wheelchair", 2065, -1023, 0, -1),
+        ("entry_console", 747, 1651, 0, 0),
+        ("instrument_tray", 525, 1651, 760, 0),
+        ("portable_ecg", 955, 1651, 760, 1),
+        ("wire_tote", 491, 1651, 389.5, 0),
+        ("clinic_courier_robot", 488, -714, 0, 0),
+        ("instrument_tray", 488, -723, 560, 0),
+        ("pulse_monitor", 488, -722, 571, 1),
+        ("wire_tote", 488, -723, 323, 0),
+    )
+
+
+def _stockroom():
+    x, y = -1534, 137
+    yield from shell(
+        "technical_floor",
+        "plain_wall pass_through_bay service_door",
+        "utility_wall transom_bay",
+    )
+    yield "indexed_stock_rack", x, y, 0, 1
+    for level, loads in enumerate(
+        (
+            ("line_tote", "return_crate"),
+            ("relay_tray", "bearing_tray", "wire_tote"),
+            ("parcel", "stock_cartridge", "small_parcel"),
+            ("service_caddy", "small_parts_hopper", "replenishment_bin"),
+            ("inspection_tote", "shaft_tray"),
+        )
+    ):
+        for i, unit in enumerate(loads):
+            offset = 1150 * ((i + 0.5) / len(loads) - 0.5)
+            forward = 120 if unit == "stock_cartridge" else 13
+            yield unit, x + forward, y + offset, LEVELS[level], 1
+    yield "shelf_picker_robot", x + 827, y, 0, -1
+    yield from (
+        ("packing_bench", -246, 1058, 0, 0),
+        ("parcel", -1003, 1006, 936, 0),
+        ("packing_dispenser", -768, 953, 936, 0),
+        ("picking_carton", -330, 1016, 936, 0),
+        ("label_stock_roll", 47, 936, 936, 0),
+        ("label_stock_roll", 180, 936, 936, 0),
+        ("return_bin", 486, 1006, 936, 0),
+        ("small_parcel", -486, 1380.5, 1427, 0),
+        ("stocking_trolley", 1299, -722, 0, 0),
+        ("order_tote", 1299, -722, 288, 1),
+        ("two_deck_half_pallet", -1380, -1196, 0, 0),
+        ("return_crate", -1380, -1196, 129, 0),
+    )
+
+
+def _electronics_lab():
+    x, y, z = 149, -528, 680
+    return (
+        *shell(
+            "technical_floor", "utility_wall pass_through_bay service_door", "peg_wall mullion_bay"
+        ),
+        *_electronics(-1086, 1072),
+        ("counter_stool", -1075, 326, 0, 2),
+        ("inspection_bench", 550, 1092, 0, 0),
+        ("bench_multimeter", 304, 1037, 970, 0),
+        ("pcb_holder", 615, 938, 970, 0),
+        ("solder_braid_reel", 914, 991, 970, 0),
+        ("work_light", 944, 1171, 970, 0),
+        ("robot_cell_plinth", x, y, 0, 0),
+        ("bimanual_assembly_robot", x, y, z, 0),
+        ("circuit_board", x - 139, y - 148, z + 64, 0),
+        ("inspection_coupon", x + 161, y - 154, z + 64, 0),
+        ("operator_pedestal", 1276, -355, 0, 0),
+        ("stocking_trolley", -1174, -708, 0, 0),
+        ("relay_tray", -1174, -931, 288, 1),
+        ("wire_tote", -1174, -506, 288, 0),
+    )
+
+
+def _palletizing_cell():
+    return (
+        *shell(
+            "workshop_floor",
+            "peg_wall clerestory_bay transom_bay plain_wall panic_exit",
+            "utility_wall plain_wall picture_bay plain_wall",
+        ),
+        ("palletizing_robot", -610, 248, 0, 0),
+        ("belt_conveyor", 580, 248, 0, 0),
+        ("large_parcel", 110, 248, 800, 0),
+        ("conveyor_scan_gate", 846, 248, 0, 1),
+        ("large_parcel", 846, 248, 800, 0),
+        ("carton_sealer", 1857, 248, 0, 0),
+        ("roller_infeed", 2984, 248, 0, 0),
+        ("large_parcel", 2972, 248, 800, 0),
+        ("two_deck_half_pallet", -1210, -1232, 0, 0),
+        ("cell_screen", -2097, -699, 0, 1),
+        ("cell_screen", -2097, 904, 0, 1),
+        ("cell_screen", -1066, 1716, 0, 0),
+        ("operator_pedestal", 409, -1427, 0, 0),
+        ("packing_bench", 1843, 2294, 0, 0),
+        ("kraft_paper_roll", 1082, 2311, 936, 0),
+        ("stretch_wrap_roll", 1260, 2311, 936, 0),
+        ("large_parcel", 1830, 2201, 936, 0),
+        ("packing_dispenser", 2202, 2182, 936, 0),
+        ("wire_tote", 2531, 2255, 936, 0),
+        ("stringer_export_pallet", 2232, -1659, 0, 0),
+        ("banded_freight_crate", 2232, -1659, 129, 0),
+        ("two_deck_half_pallet", -2760, -2143, 0, 0),
+        ("large_parcel", -2760, -2143, 129, 0),
+        ("hand_truck", -2934, 343, 0, 1),
+        ("stocking_trolley", -948, 2366, 0, 1),
+        ("return_crate", -937, 2366, 288, 0),
+    )
+
+
+def _tote_transfer():
+    return (
+        *shell(
+            "technical_floor", "peg_wall utility_wall office_door", "clerestory_bay transom_bay"
+        ),
+        ("roller_transfer_robot", -58, -1180, 0, 0),
+        ("line_tote", -58, -1180, 800, 0),
+        ("roller_infeed", -1074, -308, 0, 0),
+        ("line_tote", -1272, -308, 800, 0),
+        ("belt_conveyor", 1108, -308, 0, 0),
+        ("conveyor_scan_gate", 1111, -308, 0, 1),
+        ("belt_conveyor", -743, 1132, 0, 0),
+        ("return_bin", -979, 1132, 800, 0),
+        ("line_tote", -241, 1132, 800, 0),
+        *_stores(
+            833,
+            1150,
+            (
+                "line_tote line_tote",
+                "bearing_tray relay_tray",
+                "shaft_tray motor_tray",
+                "replenishment_bin wire_tote",
+            ),
+        ),
+        ("operator_pedestal", -1625, 334, 0, 1),
+    )
+
+
+def _tug_dispatch():
+    return (
+        *shell(
+            "workshop_floor",
+            "utility_wall transom_bay panic_exit utility_wall clerestory_bay",
+            "plain_wall clerestory_bay peg_wall utility_wall",
+        ),
+        ("tow_robot", 46, -1030, 0, 0),
+        ("tow_wagon", 46, 210.75, 0, 0),
+        ("order_tote", 46, 158, 448, 0),
+        ("order_tote", 46, 711, 448, 0),
+        *_stores(
+            -2436,
+            2394,
+            (
+                "return_crate",
+                "line_tote wire_tote",
+                "service_caddy relay_tray",
+                "return_bin shaft_tray",
+            ),
+        ),
+        *_stores(
+            -1199,
+            2394,
+            (
+                "order_tote",
+                "motor_tray motor_tray",
+                "replenishment_bin replenishment_bin",
+                "bearing_tray wire_tote",
+            ),
+        ),
+        ("stocking_trolley", 2249, 2129, 0, 1),
+        ("order_tote", 2249, 2129, 288, 0),
+        ("work_table", 2543, 490, 0, 0),
+        ("wire_tote", 1887, 490, 923, 0),
+        ("safety_tape_roll", 2161, 274, 923, 0),
+        ("service_caddy", 2501, 545, 923, 0),
+        ("relay_tray", 3110, 544, 923, 0),
+        ("line_tote", 2149, 490, 210.445, 0),
+        ("line_tote", 2899, 490, 210.445, 0),
+        ("lane_divider", -1119, -350, 0, 1),
+        ("lane_divider", 1120, 331, 0, 1),
+        ("hand_truck", 3056, 2246, 0, -1),
+        ("stringer_export_pallet", 2230, -1788, 0, 0),
+        *(
+            entry
+            for y in (-1961, -457, 1047)
+            for entry in (
+                ("stringer_export_pallet", -2404, y, 0, 0),
+                ("banded_freight_crate", -2404, y, 129, 0),
+            )
+        ),
+    )
+
+
+def _rooftop_inspection():
+    return (
+        ("flat_roof", 0, 0, -THICKNESS, 0),
+        *(("roof_guardrail", x, 2106, 0, 0) for x in (-2052, -684, 684, 2052)),
+        *(("roof_guardrail", -2694, y, 0, 1) for y in (-1404, -32, 1340)),
+        ("roof_access", -1496, 1202, 0, 0),
+        ("condenser_unit", 429, 1462, 0, 0),
+        ("condenser_unit", -2115, -1218, 0, 1),
+        ("weather_mast", 2145, 1371, 0, 0),
+        ("drone_landing_deck", 177, -875, 0, 0),
+        ("inspection_drone", 177, -875, 144, 0),
+        ("folding_field_table", 2023, -702, 0, -1),
+        ("three_bay_charger", 2135, -431, 849, -1),
+        ("flight_battery", 2135.5, -325, 894, -1),
+        ("flight_battery", 2135.5, -431, 894, -1),
+        ("power_bank", 1866, -309, 849, 1),
+        ("drone_controller", 1927, -844, 849, -1),
+        ("survey_case", 1984, -1521, 0, 0),
+        ("field_recorder_case", 2444, -1521, 0, 0),
+    )
+
+
+STATIONS = {
+    "rooftop_inspection": _rooftop_inspection(),
+    "clinic_ward": _ward(),
+    "parts_stockroom": tuple(_stockroom()),
+    "electronics_lab": _electronics_lab(),
+    "palletizing_cell": _palletizing_cell(),
+    "tug_dispatch": _tug_dispatch(),
+    "tote_transfer": _tote_transfer(),
+}
