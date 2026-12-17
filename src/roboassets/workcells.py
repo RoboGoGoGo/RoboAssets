@@ -293,7 +293,38 @@ def _rov_launch_bay():
     )
 
 
+def _terrain_lab():
+    return (
+        *shell(
+            "utility_floor",
+            "transom_bay service_door picture_bay",
+            "peg_wall pass_through_bay acoustic_wall",
+        ),
+        ("gait_timing_gate", 0, 989, 0, 0),
+        ("survey_hexapod", 0, -246, 0, 0),
+        ("foothold_step", 231, -629, 0, 0),
+        ("foothold_step", -318, -847, 0, 0),
+        ("foothold_step", 306, -1016, 0, 0),
+        ("slatted_crossing", 0, -1611, 0, 0),
+        ("uneven_block_course", -1594, -1340, 0, 0),
+        ("motion_capture_tripod", -1741, -246, 0, 1),
+        ("motion_capture_tripod", 1741, -246, 0, -1),
+        ("folding_field_table", -1708, 1335, 0, 0),
+        ("digital_oscilloscope", -1994, 1367, 849, 0),
+        ("laptop", -1618, 1286, 849, 0),
+        ("bench_multimeter", -1310, 1335, 849, 0),
+        ("counter_stool", -1627, 650, 0, 2),
+        ("field_recorder_case", -2265, 552, 0, 1),
+        ("workshop_trolley", 1783, 1328, 0, 0),
+        ("survey_case", 1783, 1328, 483, 0),
+        ("service_caddy", 1821, 1328, 858, 0),
+        ("first_aid_case", 1783, 1328, 108, 0),
+        ("lane_divider", 1724, -1369, 0, 1),
+    )
+
+
 STATIONS = {
+    "terrain_lab": _terrain_lab(),
     "rov_launch_bay": _rov_launch_bay(),
     "pump_room": _pump_room(),
     "rooftop_inspection": _rooftop_inspection(),

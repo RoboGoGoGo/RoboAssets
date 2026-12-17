@@ -203,3 +203,42 @@ def test_subsea_duct_and_sampler_clearance():
         assert not (data.contact.dist < -1e-6).any(), f
     sites = rig.interaction_points(rig.poses["sample"])
     np.testing.assert_allclose(sites["left_contact"] - sites["right_contact"], [0.032, 0, 0])
+
+
+def test_survey_hexapod_tripod_support():
+    robot = load_robot("survey_hexapod")
+    assert len(robot.joints) == 18
+    neutral = robot.interaction_points()
+    feet = {site.name for site in robot.asset.sites if "step" in site.actions}
+    assert len(feet) == 6
+    for name in feet:
+        assert neutral[name][2] == pytest.approx(0, abs=1e-10)
+    planted = set()
+    for pose in ("tripod_a", "tripod_b"):
+        contacts = robot.interaction_points(robot.poses[pose])
+        stance = {k for k in feet if abs(contacts[k][2]) < 1e-9}
+        assert len(stance) == 3 and not planted & stance
+        for name in stance:
+            np.testing.assert_allclose(contacts[name], neutral[name])
+        assert all(contacts[k][2] > 0.065 for k in feet - stance)
+        # Barycentric coordinates of the chassis center in the support triangle.
+        triangle = np.array([contacts[k][:2] for k in sorted(stance)])
+        weights = np.linalg.solve(np.vstack((triangle.T, np.ones(3))), [0, 0, 1])
+        assert min(weights) > 0.2
+        planted.update(stance)
+    assert planted == feet
+
+
+def test_survey_hexapod_joint_clearance():
+    mj = pytest.importorskip("mujoco")
+    robot = load_robot("survey_hexapod")
+    model = mj.MjModel.from_xml_string(robot.urdf().decode())
+    model.opt.disableflags |= mj.mjtDisableBit.mjDSBL_FILTERPARENT
+    data = mj.MjData(model)
+    # Check the forks and drum housings even on directly adjoining links.
+    for joint in robot.joints:
+        for position in np.linspace(joint.lower, joint.upper, 13):
+            data.joint(joint.name).qpos[0] = position
+            mj.mj_forward(model, data)
+            assert not (data.contact.dist < -1e-6).any(), (joint.name, position)
+        data.joint(joint.name).qpos[0] = 0

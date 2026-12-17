@@ -28,6 +28,7 @@ from .robots import ROBOT_MODELS
 from .rooftop import ROOFTOP
 from .room_details import ROOM_DETAILS
 from .site_equipment import SITE_EQUIPMENT
+from .terrain import TERRAIN
 from .ward import WARD
 
 _STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
@@ -116,6 +117,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["terrain_equipment"] = TERRAIN
 COLLECTIONS["marine_equipment"] = MARINE_EQUIPMENT
 COLLECTIONS["plant_equipment"] = PLANT
 COLLECTIONS["flight_equipment"] = FLIGHT_KIT

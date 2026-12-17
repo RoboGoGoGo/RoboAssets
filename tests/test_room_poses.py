@@ -101,3 +101,26 @@ def test_rounded_feet_stay_on_floor_in_mesh():
             posed = trimesh.transform_points(native, root @ offset)
             # The triangulated fillet lies just inside the analytic surface.
             assert -1e-7 <= posed[:, 2].min() <= 0.00025
+
+
+def test_walker_foothold():
+    room = {p.name: p for p in ra.place_environment("terrain_lab")}
+    walker, step = room["survey_hexapod"], room["foothold_step"]
+    foot = next(p for p in walker.asset.parts if p.name == "front_right_foot")
+    point = np.r_[np.subtract(foot.center, (0, 0, foot.half[2])), 1]
+    for title, pose in ra.room_poses("terrain_lab").items():
+        root = walker.root @ pose.get("survey_hexapod.front_right_foot", frame())
+        sole = (root @ point)[:3]
+        if title in ("Clear step", "Step up"):
+            np.testing.assert_allclose(root[2, :3], [0, 0, 1], atol=1e-10)
+            pad = next(p for p in step.asset.parts if p.name == "top")
+            half = abs(root[:2, :3]) @ foot.half
+            assert np.all(abs(sole[:2] - step.center[:2]) + half < pad.half[:2])
+            assert sole[2] == pytest.approx(
+                step.bounds[1, 2] + (0.018 if title == "Clear step" else 0)
+            )
+        # Every other pad stays on or above the floor in the same world frame.
+        for part in walker.asset.parts:
+            if part.name.endswith("_foot"):
+                t = walker.root @ pose.get(walker.name + "." + part.name, frame())
+                assert (t @ np.r_[part.center, 1])[2] >= abs(t[2, :3]) @ part.half - 1e-8

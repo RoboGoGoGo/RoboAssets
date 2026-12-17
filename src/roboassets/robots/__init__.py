@@ -7,12 +7,13 @@ from .cleaning import CLEANING
 from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
+from .hexapod import survey_hexapod
 from .humanoids import HUMANOIDS
 from .kinematics import Robot
 from .logistics import WAREHOUSE
 from .mobile_duo import MOBILE_MANIPULATORS as DUO
 from .motion import drive, wheel_angles
-from .quadrupeds import LEGGED
+from .quadrupeds import LEGGED as QUADRUPEDS
 from .reach import shelf_picker
 from .service import SERVICE
 from .subsea import submersible
@@ -51,7 +52,16 @@ def load_robot(name):
 MOBILE_MANIPULATORS = {**DUO, "shelf_picker_robot": shelf_picker()}
 TRACKED = {"inspection_crawler": tracked_crawler()}
 MARINE = {"inspection_rov": submersible()}
-RIGS = {**MARINE, **TRACKED, **ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
+LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
+RIGS = {
+    **MARINE,
+    **TRACKED,
+    **ARMS,
+    **AERIAL,
+    **LEGGED,
+    **HUMANOIDS,
+    **MOBILE_MANIPULATORS,
+}
 ROBOT_MODELS = {
     **{name: b.design for name, b in RIGS.items()},
     **WAREHOUSE,
