@@ -1,12 +1,12 @@
 # Asset catalog
 
-4,101 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+5,461 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters)
 
 ## household
 
@@ -5011,3 +5011,1566 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `drawer_lifter_reach` | 48 × 454 × 30 | 746 | free | — | appliances | grasp, lift | — |
 | `drawer_lifter_offset` | 48 × 244 × 72 | 334 | free | — | appliances | grasp, lift | — |
 | `drawer_lifter_guard` | 84 × 232 × 29 | 932 | free | — | appliances | grasp, lift | — |
+
+## kitchen_cases
+
+![kitchen_cases](catalog/kitchen_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cutlery_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `cutlery_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | kitchen | grasp, open, close, store, sort | — |
+| `spice_jars_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | kitchen | grasp, open, close, store, sort | — |
+
+## food_cases
+
+![food_cases](catalog/food_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tea_caddy_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `tea_caddy_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `tea_caddy_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `tea_caddy_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `tea_caddy_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `snacks_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `snacks_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `snacks_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `snacks_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `bento_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `bento_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `bento_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `bento_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+| `fruit_cells_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | food | grasp, open, close, store, sort | — |
+| `fruit_cells_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | food | grasp, open, close, store, sort | — |
+| `fruit_cells_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | food | grasp, open, close, store, sort | — |
+| `fruit_cells_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | food | grasp, open, close, store, sort | — |
+
+## textiles_cases
+
+![textiles_cases](catalog/textiles_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sewing_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sewing_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sewing_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sewing_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sewing_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `spools_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `spools_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `spools_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `spools_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | textiles | grasp, open, close, store, sort | — |
+| `sock_sorter_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | textiles | grasp, open, close, store, sort | — |
+
+## bathroom_cases
+
+![bathroom_cases](catalog/bathroom_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cosmetics_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `cosmetics_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `soap_bar_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+| `razors_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | bathroom | grasp, open, close, store, sort | — |
+| `razors_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | bathroom | grasp, open, close, store, sort | — |
+| `razors_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | bathroom | grasp, open, close, store, sort | — |
+| `razors_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | bathroom | grasp, open, close, store, sort | — |
+
+## tools_cases
+
+![tools_cases](catalog/tools_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bit_index_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `bit_index_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `bit_index_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `bit_index_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `bit_index_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+| `socket_rail_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | tools | grasp, open, close, store, sort | — |
+| `socket_rail_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | tools | grasp, open, close, store, sort | — |
+| `socket_rail_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | tools | grasp, open, close, store, sort | — |
+| `socket_rail_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | tools | grasp, open, close, store, sort | — |
+
+## industrial_cases
+
+![industrial_cases](catalog/industrial_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `fasteners_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `fasteners_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `fasteners_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `fasteners_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `fasteners_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | industrial | grasp, open, close, store, sort | — |
+| `gasket_rack_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | industrial | grasp, open, close, store, sort | — |
+
+## electronics_cases
+
+![electronics_cases](catalog/electronics_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `relay_bank_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `relay_bank_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `cable_rack_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | electronics | grasp, open, close, store, sort | — |
+| `pcb_slots_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | electronics | grasp, open, close, store, sort | — |
+
+## office_cases
+
+![office_cases](catalog/office_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `card_files_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `card_files_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `card_files_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `card_files_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `card_files_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `pen_tray_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `pen_tray_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `pen_tray_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `pen_tray_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+| `stamp_index_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | office | grasp, open, close, store, sort | — |
+| `stamp_index_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | office | grasp, open, close, store, sort | — |
+| `stamp_index_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | office | grasp, open, close, store, sort | — |
+| `stamp_index_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | office | grasp, open, close, store, sort | — |
+
+## warehouse_cases
+
+![warehouse_cases](catalog/warehouse_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `pick_bins_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `pick_bins_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_feet_hatch` | 380 × 270 × 169 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_feet_wings` | 380 × 270 × 169 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_feet_fold` | 380 × 270 × 169 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_feet_bypass` | 380 × 270 × 157 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_feet_pullout` | 380 × 294 × 149 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_sled_hatch` | 380 × 274 × 179 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_sled_wings` | 380 × 274 × 179 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_sled_fold` | 380 × 274 × 179 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_sled_bypass` | 380 × 274 × 167 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_sled_pullout` | 380 × 296 × 159 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pallet_hatch` | 385 × 270 × 217 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pallet_wings` | 385 × 270 × 217 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pallet_fold` | 385 × 270 × 217 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pallet_bypass` | 385 × 270 × 205 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pallet_pullout` | 385 × 294 × 197 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_trestle_hatch` | 380 × 270 × 390 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_trestle_wings` | 380 × 270 × 390 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_trestle_fold` | 380 × 270 × 390 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_trestle_bypass` | 380 × 270 × 378 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_trestle_pullout` | 380 × 294 × 370 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pedestal_hatch` | 380 × 270 × 367 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pedestal_wings` | 380 × 270 × 367 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pedestal_fold` | 380 × 270 × 367 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pedestal_bypass` | 380 × 270 × 355 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_pedestal_pullout` | 380 × 294 × 347 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_skirt_hatch` | 380 × 270 × 227 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_skirt_wings` | 380 × 270 × 227 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_skirt_fold` | 380 × 270 × 227 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_skirt_bypass` | 380 × 270 × 215 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_skirt_pullout` | 380 × 294 × 207 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_rack_hatch` | 380 × 270 × 338 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_rack_wings` | 380 × 270 × 338 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_rack_fold` | 380 × 270 × 338 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_rack_bypass` | 380 × 270 × 326 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_rack_pullout` | 380 × 294 × 318 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_arch_hatch` | 380 × 270 × 299 | — | articulated | lid | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_arch_wings` | 380 × 270 × 299 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_arch_fold` | 380 × 270 × 299 | — | articulated | front, back | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_arch_bypass` | 380 × 270 × 287 | — | articulated | left, right | warehouse | grasp, open, close, store, sort | — |
+| `parts_return_arch_pullout` | 380 × 294 × 279 | — | articulated | drawer | warehouse | grasp, open, close, store, sort | — |
+
+## anvil_adapters
+
+![anvil_adapters](catalog/anvil_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `anvil_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `anvil_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## bridge_adapters
+
+![bridge_adapters](catalog/bridge_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bridge_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `bridge_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## cross_adapters
+
+![cross_adapters](catalog/cross_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cross_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `cross_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## dart_adapters
+
+![dart_adapters](catalog/dart_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dart_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `dart_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## elbow_adapters
+
+![elbow_adapters](catalog/elbow_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `elbow_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `elbow_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## fan_adapters
+
+![fan_adapters](catalog/fan_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `fan_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `fan_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## gate_adapters
+
+![gate_adapters](catalog/gate_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gate_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `gate_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## hook_adapters
+
+![hook_adapters](catalog/hook_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `hook_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `hook_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## iris_adapters
+
+![iris_adapters](catalog/iris_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `iris_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `iris_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## jack_adapters
+
+![jack_adapters](catalog/jack_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `jack_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `jack_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## kite_adapters
+
+![kite_adapters](catalog/kite_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `kite_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `kite_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## lance_adapters
+
+![lance_adapters](catalog/lance_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lance_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `lance_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## mesa_adapters
+
+![mesa_adapters](catalog/mesa_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `mesa_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `mesa_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## north_adapters
+
+![north_adapters](catalog/north_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `north_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `north_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## orbit_adapters
+
+![orbit_adapters](catalog/orbit_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `orbit_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `orbit_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## peak_adapters
+
+![peak_adapters](catalog/peak_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `peak_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `peak_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## quay_adapters
+
+![quay_adapters](catalog/quay_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `quay_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `quay_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## ridge_adapters
+
+![ridge_adapters](catalog/ridge_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ridge_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `ridge_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## star_adapters
+
+![star_adapters](catalog/star_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `star_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `star_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+
+## tower_adapters
+
+![tower_adapters](catalog/tower_adapters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tower_to_anvil` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_bridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_cross` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_dart` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_elbow` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_fan` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_gate` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_hook` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_iris` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_jack` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_kite` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_lance` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_mesa` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_north` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_orbit` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_peak` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_quay` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_ridge` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_star` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |
+| `tower_to_tower` | 84 × 64 × 42 | 183 | free | — | assembly | grasp, lift, align, insert, receive | — |

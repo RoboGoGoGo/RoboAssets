@@ -53,3 +53,11 @@ A head record contains the interaction verb, member index, normalized site offse
 ```
 
 Choose a unique identifier for each component. Run `python -m pytest tests/test_kits.py` to check connectivity, distinct geometry after normalizing each axis and integrated inertia. Regenerate previews with `python examples/catalog.py`. Use `--reuse` only for new families when all earlier family sheets are current.
+
+## Storage cases
+
+`inserts.json` holds the environment, partition axis, divider height, strips and an optional array of post grids for each insert. Measurements are in millimetres. The usable interior extends from −170 to 170 along X and −115 to 115 along Y. A strip begins at the previous boundary and specifies its end followed by crosscuts. End the last strip at the positive wall. Post grids use `[nx, ny, dx, dy, x, y, diameter, height]`. The support and the moving components are defined in `cases.py`. Preview poses use joint limits. Simulation starts closed.
+
+## Mechanical interfaces
+
+`keys.json` lists sorted, distinct sets of five cell indices in the range 0–11. Indices are in row-major order on a 4×3 grid with 20 mm pitch. Include cell 0 for the alignment reference. The bottom pin length is 16 mm. Nominal square pin width is 12 mm and socket width is 16 mm. The index includes each ordered plug and socket pair exactly once. A matching fixed receiver is available from `ra.dock(key)`.

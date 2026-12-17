@@ -2,7 +2,51 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,061 base definitions and 1,280 modular assemblies in 129 families** · 4,101 preset IDs · 3,688 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,061 base definitions and 2,640 modular assemblies in 158 families** · 5,461 preset IDs · 4,088 movable objects · 193 fixed fixtures · 1,180 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+
+`ra.designs()` returns **3,701** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+
+| Group | Construction | Designs | Preset IDs |
+| --- | --- | ---: | ---: |
+| Standalone | Stock objects, fixtures and task models | 621 | 621 |
+| Product lines | Five catalog sizes per line | 440 | 2,200 |
+| Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
+| Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
+| Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
+
+### Open a case and track its compartments
+
+[![Ten open cases, with divided trays, spool pins, hinged lids and sliding covers](docs/storage-kits.jpg)](docs/catalog.md#kitchen_cases)
+
+Try a rear hinge (`hatch`), twin side hinges (`wings`), twin front and rear hinges (`fold`), split sliding panels (`bypass`) or a moving tray (`pullout`). The floor target follows the moving tray. Its position is selected for clearance from the insert on a 5 mm grid. Check your payload and approach path separately.
+
+```python
+import roboassets as ra
+
+case = ra.Place("storage", ra.load("pen_tray_arch_pullout"))
+world = ra.make_world([case])
+world.step({world.key("storage.drawer", "effort"): 18}, steps=160)
+print(case.interaction_points(world)["floor"])
+print(ra.search(component="spools", mechanism="hinge"))
+```
+
+For a preview without stepping physics, use `view.set_joint("storage", "drawer", 0.15)` on `ra.Visuals([case])`. The next world update restores simulation poses.
+
+### Test whether two parts fit
+
+[![Adapters sharing a bottom key and offering different upper sockets](docs/catalog/anvil_adapters.jpg)](docs/catalog.md#anvil_adapters)
+
+Use `L1` for insertion. The lower pins and upper sockets on `anvil_to_tower` have different patterns. In the aligned drop below, the pins enter 16 mm. Changing the dock to `hook` blocks the same adapter. The [tests](tests/test_kits.py) compare all 400 aligned key pairings geometrically and simulate both of these drops. These are mechanical fixtures, with no electrical behavior.
+
+```python
+import roboassets as ra
+
+dock = ra.Place("dock", ra.dock("anvil"))
+item = ra.Place("adapter", ra.load("anvil_to_tower", fidelity="L1"), (0, 0, 0.031))
+world = ra.make_world([dock, item])
+world.step(steps=80)
+print(item.interaction_points(world)["plug"])
+```
 
 ### Swap a grip while keeping the same working end
 
@@ -197,7 +241,7 @@ These filters cover the task collection. Its 54 interaction tags describe intend
 
 [![Fifteen dimensioned products including tools, cameras, kitchenware and mechanisms](docs/collection.jpg)](docs/catalog.md)
 
-Alongside the 300 task objects, the catalog has 321 earlier entries and 440 product designs in five sizes each. Each of the 2,200 size variants has a separate ID and distinct geometry. Models in a family share a construction method. Finishes alone never count as new entries. [Preview all 113 families](docs/catalog.jpg) or [see every model with dimensions, mass and joint names](docs/catalog.md).
+In addition to the modular assemblies and 300 task objects, the catalog has 321 earlier entries and 440 product designs in five sizes each. Each of the 2,200 size variants has a separate ID and distinct geometry. Models in a family share a construction method. Finishes alone never count as new entries. [Preview all 113 families](docs/catalog.jpg) or [see every model with dimensions, mass and joint names](docs/catalog.md).
 
 | Task | Example IDs | Browse related families |
 | --- | --- | --- |
@@ -375,13 +419,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [3,688 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [4,088 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 3,688 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,088 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |

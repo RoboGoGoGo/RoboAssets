@@ -314,6 +314,18 @@ class Visuals:
         for live, local in self._groups[key]:
             np.matmul(matrix, local, out=live)
 
+    def set_joint(self, placement, joint, q):
+        """Preview one joint without a world. The next simulation update restores its state."""
+        place = next((p for p in self._places if p.name == placement), None)
+        drive = (
+            None
+            if place is None
+            else next((j for j in place.asset.joints if j.name == joint), None)
+        )
+        if drive is None:
+            raise ValueError("Unknown placement or joint")
+        self._move(f"{placement}.{joint}", place.root @ drive.transform(q))
+
     def update(self, world, state=None):
         """Use the public observation and alias API. Body poses use principal axes at the center of mass."""
         if state is None:

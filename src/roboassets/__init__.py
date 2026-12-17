@@ -8,6 +8,7 @@ from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, tabl
 from .coupled import LiquidScene, deformable
 from .devices import Device
 from .exchange import Report, export, import_asset, import_mesh
+from .kits import dock
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
@@ -29,6 +30,7 @@ __all__ = [
     "create",
     "customize",
     "designs",
+    "dock",
     "sample",
     "REFERENCES",
     "reference",

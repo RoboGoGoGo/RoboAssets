@@ -13,16 +13,23 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 GALLERY = DOCS / "catalog"
 
 
-def render(renderer, floor, model):
-    center = model.bounds.mean(axis=0)
-    span = np.ptp(model.bounds, axis=0)
+def render(renderer, floor, model, *, opened=False):
+    sample = ra.Place("sample", model)
+    bounds = sample.swept_bounds if opened else sample.bounds
+    center = bounds.mean(axis=0)
+    span = np.ptp(bounds, axis=0)
     scale = max(span)
     light = rg.Light((-0.42, -0.6, 1), tuple(center), scale * 1.4, 3.6)
-    view = ra.Visuals([ra.Place("sample", model)], light=light)
+    view = ra.Visuals([sample], light=light)
+    if opened:
+        for j in model.joints:
+            view.set_joint("sample", j.name, j.travel)
     view.scene.add(
         floor, rg.Material((222, 224, 219), 0.64), rg.pose((0, 0, -0.005)), instance=1000
     )
     z = 1.85 if span[2] < scale * 0.56 else 0.81
+    if opened:
+        z = 3.7
     eye = center + np.array([0.96, -2.32, z]) * scale * 2
     cam = rg.Camera(
         tuple(eye), tuple(center), near=scale, far=scale * 12, ortho_height=scale * 1.52
@@ -53,7 +60,11 @@ def main():
     parser.add_argument(
         "--reuse", action="store_true", help="Reuse existing family images when adding new families"
     )
-    reuse = parser.parse_args().reuse
+    parser.add_argument(
+        "--refresh", nargs="+", default=[], help="Redraw named families even with --reuse"
+    )
+    args = parser.parse_args()
+    reuse = args.reuse
     GALLERY.mkdir(exist_ok=True, parents=True)
     renderer = rg.Renderer(480, 400, shadow_size=1024)
     floor = rg.box((50, 50, 0.01))
@@ -121,15 +132,37 @@ def main():
         "dough_scraper_eye",
         "y_peeler_palm",
     )
+    case_names = (
+        "cutlery_feet_hatch",
+        "spools_trestle_wings",
+        "sock_sorter_pedestal_fold",
+        "pick_bins_sled_bypass",
+        "pen_tray_arch_pullout",
+        "spice_jars_rack_pullout",
+        "tea_caddy_skirt_hatch",
+        "socket_rail_pallet_fold",
+        "cable_rack_arch_wings",
+        "fasteners_feet_bypass",
+    )
     for family in families:
-        draw = not reuse or not (GALLERY / f"{family}.jpg").exists()
+        draw = family in args.refresh or not reuse or not (GALLERY / f"{family}.jpg").exists()
         rows = []
         tiles = []
         for e in ra.search(family=family):
             model = ra.load(e.name)
-            if draw or e.name in sample_names or e.name in highlights:
-                tiles.append((e.name, render(renderer, floor, model)))
-            if e.name in sample_names:
+            if draw or e.name in sample_names or e.name in highlights or e.name in case_names:
+                tiles.append(
+                    (
+                        e.name,
+                        render(
+                            renderer,
+                            floor,
+                            model,
+                            opened=e.family.endswith("_cases") and bool(e.components),
+                        ),
+                    )
+                )
+            if e.name in sample_names or e.name in case_names:
                 components[e.name] = tiles[-1]
             if e.name in highlights:
                 tasks[e.name] = tiles[-1]
@@ -161,9 +194,10 @@ def main():
                 *rows,
             ]
         )
-        print(family, len(tiles), flush=True)
+        print(family, len(rows), flush=True)
     (DOCS / "catalog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sheet([components[n] for n in sample_names]).save(DOCS / "modular-tools.jpg", quality=93)
+    sheet([components[n] for n in case_names]).save(DOCS / "storage-kits.jpg", quality=94)
     if reuse:
         return
     sheet([tasks[name] for name in highlights]).save(DOCS / "interactions.jpg", quality=94)
