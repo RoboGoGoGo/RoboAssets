@@ -52,6 +52,7 @@ def entry(name, record):
     from .library import Entry
 
     mechanisms = tuple(sorted({"hinge" if row[-1] else "slide" for row in record["drives"]}))
+    has_dial = any(row[0] in ("dial", "valve", "tuner") for row in record["drives"])
     blocks = [*record["parts"], *(b for drive in record["drives"] for b in drive[4])]
     materials = tuple(sorted({_stock(row[1]).material for row in blocks}))
     return Entry(
@@ -63,7 +64,7 @@ def entry(name, record):
             "press",
             "switch",
             _VERBS[record["kind"]],
-            *(("turn",) if "hinge" in mechanisms else ()),
+            *(("turn",) if has_dial else ()),
             *(("cool",) if "fan" in record else ()),
         ),
         materials,

@@ -21,6 +21,7 @@ _FORMATS = {
     ".usda": "usd",
     ".usdc": "usd",
     ".json": "json",
+    ".ggg": "ggg",
 }
 
 
@@ -66,8 +67,13 @@ def export(model, path, *, strict=False):
     """Write a model and a checksum-bound sidecar. Reject known losses in strict mode."""
     path = Path(path)
     if not isinstance(model, Asset) or path.suffix.lower() not in _FORMATS:
-        raise ValueError("Expected an Asset and .json, .glb, .xml, .urdf, .sdf or USD path")
+        raise ValueError("Expected an Asset and .ggg, .json, .glb, .xml, .urdf, .sdf or USD path")
     kind = _FORMATS[path.suffix.lower()]
+    if kind == "ggg":
+        from .ggg import dumps
+
+        path.write_bytes(dumps(model))
+        return Report(kind, (), path, None)
     losses = tuple(_losses(model, kind))
     if strict and losses:
         raise ValueError(" ".join(losses))
@@ -100,6 +106,10 @@ def export(model, path, *, strict=False):
 def import_asset(path):
     """Restore native JSON or a paired export. Reject modified foreign geometry."""
     path = Path(path)
+    if path.suffix.lower() == ".ggg":
+        from .ggg import loads
+
+        return loads(path.read_bytes())
     if path.suffix.lower() == ".json":
         return Asset.loads(path.read_text(encoding="utf-8"))
     aux = path.with_name(path.name + ".robo.json")

@@ -14,7 +14,7 @@ def main():
     parser.add_argument(
         "--formats",
         nargs="+",
-        choices=("glb", "urdf", "xml", "sdf", "usda", "json"),
+        choices=("ggg", "glb", "urdf", "xml", "sdf", "usda", "json"),
         default=("glb", "urdf", "xml", "sdf", "usda"),
     )
     args = parser.parse_args()

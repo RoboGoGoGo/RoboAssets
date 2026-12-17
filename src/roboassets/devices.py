@@ -3,9 +3,9 @@
 from dataclasses import replace
 from math import ceil, cos, pi, sin
 
-from .model import Finish, Part
+from .model import Asset, Finish, Part
 from .powered import POWERED
-from .reference import reference, references
+from .reference import reference, reference_id, references
 from .scene import Place, make_world
 
 
@@ -13,10 +13,17 @@ class Device:
     """An isolated instrumented device. Advance with step so no switch edges are skipped."""
 
     def __init__(self, name, *, dt=0.002, **options):
+        model = name if isinstance(name, Asset) else None
+        if model is not None:
+            if options:
+                raise ValueError("Customize the loaded model before constructing a Device")
+            name = reference_id(model.name)
+            if not model.sites:
+                raise ValueError("A device requires an annotated reference model")
         if name not in ("smartphone", "laptop") and name not in references(fidelity="L2"):
             raise ValueError("No reference controller")
         self.name = name
-        self.place = Place("device", reference(name, **options))
+        self.place = Place("device", model if model is not None else reference(name, **options))
         if name in references(fidelity="L2") and self.place.asset.fidelity != "L2":
             raise ValueError("A working controller requires L2")
         self.world = make_world([self.place], dt=dt)

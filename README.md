@@ -14,6 +14,52 @@
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
 
+### Find objects by what they can do
+
+**GGG is the native binary object and catalog format.** A pinned `cooling_fan.ggg` is 55 bytes. It identifies the installed design and checks its expanded definition. The same fan takes 13,643 bytes as expanded JSON. A custom object can embed the full native model in one compressed record. Neither form needs a sidecar.
+
+A catalog gives objects stable IDs and groups related objects into packs. Search the index for the task, the available controls or an observable state. Only the selected records need their asset packs. This example uses the NumPy-only install.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from roboassets import ggg
+
+with TemporaryDirectory() as temp:
+    path = Path(temp) / "workspace"
+    ggg.build_catalog(path, [
+        ("home/kitchen/hob", ggg.recipe(reference="gas_hob")),
+        ("home/kitchen/oven", ggg.recipe(reference="microwave")),
+        ("home/study/fan", ggg.recipe(reference="cooling_fan", tags=["desk"])),
+        ("home/study/prop", ggg.recipe(design="cooling_fan")),
+    ])
+    with ggg.Catalog(path) as objects:
+        print(objects.children("home"))                  # kitchen 2, study 2
+        print(objects.clusters("heat food"))             # one cooking cluster
+        key = next(objects.search("cool air", interaction="turn", tag="desk"))
+        print(objects.describe(key)["state"]["air.flow"])  # m3/s
+        fan = objects[key]                              # resolve a single model
+```
+
+`ggg.build_catalog(path)` builds the full installed collection in a new directory. Browse `core/design/<family>/<name>` and `core/reference/<name>`. A functional reference and a rigid preset can share a name and have different capabilities. For example, the prop in the example has no airflow. Search uses [curated vocabulary](src/roboassets/data/semantics.json), named actions, materials, behaviors and state variables. Query words and filters combine with AND. Clustering uses fidelity, motion and task role, effect or family. Changing a pack boundary leaves the IDs unchanged.
+
+To run two environments, load an object once and pass it to two controllers. They share the immutable definition. Each controller allocates a world with its own motor, temperature, charge and other live state.
+
+```python
+import roboassets as ra
+
+data = ra.ggg.recipe(reference="cooling_fan", color="#386A91")
+model = ra.ggg.loads(data)
+left, right = ra.Device(model), ra.Device(model)
+left.press("power")
+assert left.step(steps=75)["air.flow"] > 0
+assert right.step(steps=75)["air.flow"] == 0
+```
+
+**One million records.** In a local [scale test](examples/ggg_scale.py), one million unpinned size variations across the 5,513 presets and 261 references occupied about 13.4 MB including the semantic index. The build produced 206 packs. All 1,557 L2 matches for `heat food` occupied one pack. Consecutive groups of 10,000 placed them in four. A single flat pack took 9.6 MB and had faster random reads. These sizes exclude the installed catalog and runtime. They describe procedural variations, with no duplicated meshes, textures or simulation state.
+
+[GGG/1 format, index and performance details](docs/ggg.md) · [Build a catalog](examples/ggg_scale.py) · [Binary codec](src/roboassets/ggg.py)
+
 ### Operate appliances and electronics
 
 [![Live fan flow and target cooling, burner power and pan temperature, microwave timer and screw travel](docs/controls.webp)](examples/controls.py)
@@ -296,6 +342,7 @@ with TemporaryDirectory() as directory:
 
 | Suffix | Direct contents | Verification and limitations |
 | --- | --- | --- |
+| `.ggg` | Binary recipe or compressed inline object | `ra.export(model, "fan.ggg")` and `ra.import_asset("fan.ggg")`. Recipes require compatible installed designs. |
 | `.json` | Native geometry, mass, materials, joints, action sites and print data | Exact model round trip. Live simulation state is separate. |
 | `.glb` | Static visual meshes in Y-up metres, PBR color, roughness, metalness and printed textures | Loaded through RoboGraphics. Procedural patterns and bevels are simplified. |
 | `.xml`, `.mjcf` | MuJoCo bodies, joint limits, passive resistance, motor controls, named sites and convex collision components | Tested in MuJoCo, including coupled jaws and a ball settling inside the open mug. |
@@ -303,7 +350,7 @@ with TemporaryDirectory() as directory:
 | `.sdf` | SDFormat model, world attachment, joints, friction and inertia | XML and mass checks only. Gazebo integration remains unverified. |
 | `.usd`, `.usda`, `.usdc` | OpenUSD stage in Z-up metres with rigid bodies, collision, mass, materials and joint limits | Reopened with OpenUSD. Physics stepping in Isaac Sim remains unverified. |
 
-All non-JSON exports write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD keep detailed box assemblies and approximate hollow vessels with a cylindrical floor and tilted wall segments. The seams can overlap and tapered sections have approximate thickness. Use the native model or MJCF when the exact convex components matter. L0 keeps its simple proxies.
+Exports to GLB, XML, URDF, SDF and USD write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD keep detailed box assemblies and approximate hollow vessels with a cylindrical floor and tilted wall segments. The seams can overlap and tapered sections have approximate thickness. Use the native model or MJCF when the exact convex components matter. L0 keeps its simple proxies.
 
 From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 261 references and five external formats.
 

@@ -2,13 +2,14 @@
 
 import json
 from dataclasses import replace
+from functools import lru_cache
 from importlib.resources import files
 
 from . import softgoods
 from .finishes import BRASS, INK, IVORY, OAK, RED, STEEL, TEAL
 from .model import Asset, Joint, Marking, Part, Radial, Site
 from .powered import POWERED, reference_spec
-from .variants import create, customize
+from .variants import create, customize, designs
 
 _SPECS = json.loads(
     files("roboassets").joinpath("data", "references.json").read_text(encoding="utf-8")
@@ -20,6 +21,21 @@ _SPECS.update(
 _SPECS.update({n: reference_spec(n) for n in POWERED})
 _SPECS.update({n: softgoods.reference_spec(n) for n in softgoods.SOFT})
 REFERENCES = tuple(_SPECS)
+
+
+@lru_cache(maxsize=1)
+def _reference_ids():
+    defaults = {t.key: t.default_id for t in designs()}
+    ids = {}
+    for name, spec in _SPECS.items():
+        source = spec.get("source", name)
+        ids[defaults.get(source, source)] = name
+    return ids
+
+
+def reference_id(model_name):
+    """Find the public reference ID when its underlying model has a different name."""
+    return _reference_ids().get(model_name)
 
 
 def references(*, action=None, fidelity=None, printed=None):

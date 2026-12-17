@@ -1,6 +1,6 @@
 """Metric assets for simulation and rendering."""
 
-from . import elements
+from . import elements, ggg
 from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .calibration import calibrate, calibrate_joint, verify_calibration
@@ -27,6 +27,7 @@ __all__ = [
     "verify_calibration",
     "Report",
     "export",
+    "ggg",
     "import_asset",
     "import_mesh",
     "ITEM_KINDS",
