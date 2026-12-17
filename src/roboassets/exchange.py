@@ -238,10 +238,11 @@ def portable_shapes(model, parts):
 def _glb(model):
     import trimesh as tm
 
+    from .drinkware import loop
     from .printing import surface, texture
     from .robots import ROBOT_MODELS
     from .robots.bodywork import casings, rotation, skin
-    from .surfaces import housing
+    from .surfaces import housing, loop_segment
 
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
@@ -267,6 +268,11 @@ def _glb(model):
             orient = np.eye(4)
             orient[:3, :3] = rotation(profile.angles)
             mesh.apply_transform(orient)
+        elif segment := loop(model.name, p.name):
+            v, f, n = loop_segment(size, segment)
+            mesh = tm.Trimesh(
+                vertices=v.copy(), faces=f.copy(), vertex_normals=n.copy(), process=False
+            )
         elif p.bevel and kind in ("box", "cylinder"):
             mesh = housing(kind, size, axis, p.bevel, compact=not design)
         elif p.profile:

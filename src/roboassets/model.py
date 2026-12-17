@@ -388,7 +388,7 @@ class Asset:
             if (
                 not self.supports_detail
                 or self.radial is not None
-                or any(len(p.size) != 3 for p in self.parts if p.collision)
+                or any(len(p.size) != 3 for p in self.parts if p.collision or p.visible)
             ):
                 raise ValueError("Compound collision requires a free assembly of boxes")
         if self.radial is not None:
@@ -453,6 +453,10 @@ class Asset:
         if len(proxy.size) == 2:
             return True
         visible = [p for p in self.parts if p.visible]
+        if any(p.profile for p in visible):
+            from .drinkware import DRINKWARE
+
+            return self.name in DRINKWARE
         return len(proxy.size) == 3 and len(visible) >= 2 and all(len(p.size) == 3 for p in visible)
 
     @property

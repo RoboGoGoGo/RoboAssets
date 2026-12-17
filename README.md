@@ -1111,7 +1111,7 @@ state = world.step(steps=110)
 print(state[world.key("ball.body", "position")])  # center 26 mm above ground
 ```
 
-`Radial` stores a bottom radius and ordered (height, outer radius, inner radius) sections in metres. A single section with inner radius zero closes a solid. The adapter uses a 12-sided base and disjoint convex wall segments. RoboPhysics integrates the uniform-density volume, center of mass and principal inertia, scaled to the specified mass. Body observations use this principal frame. `Visuals.update` converts it back to the asset frame.
+`Radial` stores a bottom radius and ordered (height, outer radius, inner radius) sections in metres. A single section with inner radius zero closes a solid. The adapter uses a polygonal base and disjoint convex wall segments. The six café vessels use 32 sides. The detailed mugs have three separate handle contacts, leaving the loop open. Use `ra.search(family="drinkware")` to find the set. RoboPhysics integrates the uniform-density volume, center of mass and principal inertia, scaled to the specified mass. Body observations use this principal frame. `Visuals.update` converts it back to the asset frame.
 
 ### Pour liquid and deform objects
 
@@ -1127,7 +1127,7 @@ held, outside = scene.volumes()
 print(held["cup"] * 1e6, "mL in the cup")
 ```
 
-The first vessel starts filled. All 203 open vessels support `L3`. Add empty vessels as receivers. `fill_height` is a target height above the local base in metres. Discrete sampling leaves clearance around the walls, so read the actual starting volume from `volumes()`. It reports particle reference volume in m³ by vessel and outside all vessels, including water in flight. A 0.7 s run of `python examples/pour.py` transferred about 142 mL of the initial 155 mL to the bowl, with 13 mL outside. This is a simulation example, without experimental validation.
+The first vessel starts filled. All 209 open vessels support `L3`. Add empty vessels as receivers. `fill_height` is a target height above the local base in metres. Discrete sampling leaves clearance around the walls, so read the actual starting volume from `volumes()`. It reports particle reference volume in m³ by vessel and outside all vessels, including water in flight. A 0.7 s run of `python examples/pour.py` transferred about 142 mL of the initial 155 mL to the bowl, with 13 mL outside. This is a simulation example, without experimental validation.
 
 The finite grid uses a 10 mm cell by default. Set `origin`, `cells` and `dx` to cover the full motion. Liquid sees the grid boundaries, while the rigid bodies see the floor and one another. The grid solver exchanges impulses with moving solids. A one-cell contact band, 100 Pa numerical cohesion limit and position corrections below the rim reduce leakage on coarse grids. `scene.corrections` counts corrected particle positions. Check sensitivity to resolution and timestep before using results quantitatively.
 

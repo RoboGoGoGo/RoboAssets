@@ -128,3 +128,53 @@ def housing(kind, size, axis, edge, *, compact=False, angles=()):
     return tm.Trimesh(
         vertices=points.copy(), faces=triangles.copy(), vertex_normals=normals.copy(), process=False
     )
+
+
+@lru_cache(maxsize=32)
+def loop_segment(size, segment, sides=32):
+    """Sweep an oval handle along a straight grip or a quarter bend.
+
+    Each section closes at the shared tangent plane. The inner end sinks
+    slightly into the curved vessel wall, avoiding a seam at the join.
+    """
+    width, depth, height = size
+    if segment == "handle":
+        t = depth
+        angle = np.full(2, np.pi / 2)
+        y = np.zeros(2)
+        z = np.array([-height / 2, height / 2])
+    else:
+        t = height / 1.5
+        angle = np.r_[0, np.linspace(0, np.pi / 2, sides // 2 + 1)]
+        y = -depth / 2 + t * (1.5 - np.sin(angle))
+        z = height / 2 - t * np.cos(angle)
+        y[0] = depth / 2 + 0.18 * t
+    phi = np.arange(sides) * (2 * np.pi / sides)
+    a, b = np.cos(phi)[None, :], np.sin(phi)[None, :]
+    sy = np.sin(angle[:, None]) * b
+    sz = np.cos(angle[:, None]) * b
+    x = np.broadcast_to(a, sy.shape)
+    points = np.stack((width * x / 2, y[:, None] + t * sy / 2, z[:, None] + t * sz / 2), axis=-1)
+    normals = np.stack((x / width, sy / t, sz / t), axis=-1).reshape(-1, 3)
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    # A closed volume on each member also keeps the geometry independently usable.
+    start = np.arange(sides)
+    i = np.arange(sides * (len(y) - 1))
+    j = i + 1 - ((i + 1) % sides == 0) * sides
+    last = start + len(i)
+    count = len(y) * sides
+    triangles = np.vstack(
+        (
+            np.column_stack([i, j, i + sides]),
+            np.column_stack([j, j + sides, i + sides]),
+            np.column_stack([start, np.full(sides, count), np.roll(start, -1)]),
+            np.column_stack([last, np.roll(last, -1), np.full(sides, count + 1)]),
+        )
+    )
+    points = np.vstack((points.reshape(-1, 3), [0, y[0], z[0]], [0, y[-1], z[-1]]))
+    normals = np.vstack((normals, [0, np.cos(angle[0]), -np.sin(angle[0])], [0, 0, 1]))
+    if segment == "upper_bridge":
+        points[:, 2] *= -1
+        normals[:, 2] *= -1
+        triangles = triangles[:, ::-1].copy()
+    return points, triangles, normals

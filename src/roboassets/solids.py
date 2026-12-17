@@ -5,6 +5,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from .drinkware import DRINKWARE
 from .model import Part, Radial
 from .products import vessel
 from .series import OPEN, RECIPES
@@ -20,6 +21,8 @@ _VESSELS = {
 def detailed(asset):
     if not asset.movable:
         raise ValueError("L1 requires a free body")
+    if asset.name in DRINKWARE:
+        return DRINKWARE[asset.name].detailed(asset)
     proxy = next(p for p in asset.parts if p.collision)
     if len(proxy.size) == 3:
         return replace(asset, compound=True)

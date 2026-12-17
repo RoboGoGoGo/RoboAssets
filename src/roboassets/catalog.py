@@ -2,6 +2,7 @@
 
 from . import elements, softgoods
 from .assembly import assemble
+from .drinkware import DRINKWARE
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
 from .inventory import DESIGNS
@@ -41,6 +42,7 @@ ITEM_KINDS = (
     "jar",
     "plate",
     *GOODS,
+    *DRINKWARE,
     *RECIPES,
     *(k for k, d in DESIGNS.items() if d.grams),
     *(k for k, d in KITS.items() if d.motion == "free"),
@@ -125,6 +127,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in DRINKWARE:
+        return DRINKWARE[kind].build(kind, finish)
     if kind in softgoods.SOFT:
         return softgoods.build(kind, finish)
     if kind in KITS and KITS[kind].motion == "free":

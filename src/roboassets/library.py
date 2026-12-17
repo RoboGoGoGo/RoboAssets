@@ -63,6 +63,17 @@ def _entries():
     for name in catalog.ITEM_KINDS:
         if name in KITS or name in softgoods.SOFT:
             continue
+        if name in catalog.DRINKWARE:
+            spec = catalog.DRINKWARE[name]
+            yield Entry(
+                name,
+                "drinkware",
+                "free",
+                "cafe",
+                ("grasp", "fill", "pour") + (("hook",) if spec.handle else ()),
+                (spec.material,),
+            )
+            continue
         if name in DESIGNS:
             yield _task(name, DESIGNS[name])
             continue
@@ -149,7 +160,11 @@ def search(
 def load(name, *, fidelity="L0"):
     """Construct a named default asset on demand, sharing recent immutable results."""
     if fidelity == "L3":
-        if name in ("cup", "bowl", "tumbler") or (name in RECIPES and RECIPES[name].family in OPEN):
+        if (
+            name in catalog.DRINKWARE
+            or name in ("cup", "bowl", "tumbler")
+            or (name in RECIPES and RECIPES[name].family in OPEN)
+        ):
             return replace(load(name, fidelity="L1"), behavior="liquid")
         if name in (
             "washcloth",

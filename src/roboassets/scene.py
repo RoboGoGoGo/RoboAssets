@@ -6,6 +6,7 @@ from itertools import product
 
 import numpy as np
 
+from .drinkware import loop
 from .model import Asset, _vec, frame
 from .solids import body_frame
 
@@ -180,8 +181,14 @@ def _profile_mesh(profile, sides):
 
 
 @lru_cache(maxsize=512)
-def _geometry(size, bevel, profile=(), coarse=False, oval=False):
+def _geometry(size, bevel, profile=(), coarse=False, oval=False, segment=None):
     import robographics as rg
+
+    if segment:
+        from .surfaces import loop_segment
+
+        low = rg.Mesh(*loop_segment(size, segment, 12))
+        return low if coarse else rg.Mesh(*loop_segment(size, segment)).with_lod(low)
 
     if oval:
         from .surfaces import ellipsoid
@@ -286,6 +293,7 @@ class Visuals:
                         part.profile,
                         p.name in background,
                         profile is not None and profile.kind == "ellipsoid",
+                        loop(p.asset.name, part.name),
                     ),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
