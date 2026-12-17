@@ -19,7 +19,7 @@ def render(renderer, places):
     view.scene.add(
         rg.box((max(5, 6 * scale), max(5, 6 * scale), 0.01)),
         rg.Material((225, 220, 207), 0.8),
-        rg.pose((0, 0, -0.005)),
+        rg.pose((0, 0, min(0, low[2]) - 0.005)),
         instance=1000,
     )
     eye = center + np.array([1.1, -2.6, 3 if high[2] < 0.3 * scale else 1.9]) * scale * 2
