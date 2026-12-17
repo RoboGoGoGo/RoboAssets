@@ -1,7 +1,9 @@
 """Metric assets for simulation and rendering."""
 
+from . import elements
 from .appliances import dishwasher, microwave, oven, sink
-from .catalog import ITEM_KINDS, item, organizer, rack, storage, table
+from .assembly import assemble
+from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .model import Asset, Finish, Joint, Part
 from .scene import Place, Visuals, make_world
 from .workspace import chair, chest, desk, lamp, laptop, monitor
@@ -14,10 +16,12 @@ __all__ = [
     "Part",
     "Place",
     "Visuals",
+    "assemble",
     "chair",
     "chest",
     "desk",
     "dishwasher",
+    "elements",
     "item",
     "lamp",
     "laptop",
@@ -27,6 +31,7 @@ __all__ = [
     "organizer",
     "oven",
     "rack",
+    "sideboard",
     "sink",
     "storage",
     "table",

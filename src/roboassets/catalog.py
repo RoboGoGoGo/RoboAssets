@@ -1,8 +1,11 @@
 """Original parametric stock. Origins are at floor or support level, fronts face -Y."""
 
+from . import elements
+from .assembly import assemble
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
-from .model import Asset, Finish, Joint, Part
+from .model import Asset, Finish, Part
+from .scene import Place
 
 __all__ = [
     "BRASS",
@@ -17,6 +20,7 @@ __all__ = [
     "TEAL",
     "Finish",
     "item",
+    "sideboard",
     "storage",
     "table",
     "rack",
@@ -41,135 +45,32 @@ def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appl
         raise ValueError("Invalid case dimensions or drawer count")
     if appliance and drawers:
         raise ValueError("Refrigerator uses a hinged door")
-    y = -d / 2
-    parts = [
-        Part("plinth", (0, 0.016, 0.038), (w - 0.05, d - 0.065, 0.076), INK, bevel=0.003),
-        Part("base", (0, 0.018, 0.086), (w, d - 0.036, 0.02), OAK),
-        Part("back", (0, d / 2 - 0.009, h / 2 + 0.034), (w - 0.036, 0.018, h - 0.124), IVORY),
-        Part("cap", (0, 0, h - 0.016), (w, d, 0.032), finish if appliance else STONE, bevel=0.004),
-    ]
-    for side, s in (("left", -1), ("right", 1)):
-        parts.append(
-            Part(
-                side,
-                (s * (w / 2 - 0.009), 0.018, h / 2 + 0.032),
-                (0.018, d - 0.036, h - 0.128),
-                finish,
-                bevel=0.002,
-            )
-        )
-    joints = []
-    pitch = (h - 0.134) / max(drawers, 1)
-    for i in range(max(drawers, 1)):
-        link = f"drawer_{i}" if drawers else "door"
-        z = 0.098 + pitch * (i + 0.5)
-        height = pitch - 0.006
-
-        def add(name, center, size, mat, mass=0.0, bevel=0.002, *, _link=link):
-            parts.append(
-                Part(
-                    f"{_link}_{name}",
-                    center,
-                    size,
-                    mat,
-                    _link,
-                    mass,
-                    bevel=bevel,
-                    collision=mass > 0,
-                )
-            )
-
-        add(
-            "panel",
-            (0, y + 0.019, z),
-            (w - 0.008, 0.022, height),
-            finish,
-            max(0.45, w * height * 10),
-            0.003,
-        )
-        if not appliance:
-            for s, end in ((-1, "a"), (1, "b")):
-                add(
-                    "stile_" + end,
-                    (s * (w / 2 - 0.029), y + 0.006, z),
-                    (0.05, 0.008, height),
-                    finish,
-                )
-                add(
-                    "rail_" + end,
-                    (0, y + 0.006, z + s * (height / 2 - 0.019)),
-                    (w - 0.108, 0.008, 0.038),
-                    RAIL if finish == OAK else finish,
-                )
-        if drawers:
-            handle = (0, y - 0.042, z + 0.016)
-            joints.append(Joint(link, (0, -1, 0), d * 0.72, handle, damping=12.0, resistance=1.2))
-            add("pull", handle, (0.175, 0.018, 0.018), BRASS, 0.085, 0.006)
-            for s, end in ((-1, "a"), (1, "b")):
-                add("mount_" + end, (s * 0.068, y - 0.014, z + 0.016), (0.012, 0.042, 0.012), BRASS)
-                add(
-                    "side_" + end,
-                    (s * (w / 2 - 0.041), 0, z),
-                    (0.014, d - 0.076, height - 0.042),
-                    OAK,
-                    0.27,
-                )
-                add("guide_" + end, (s * (w / 2 - 0.027), 0, z), (0.01, d - 0.12, 0.027), STEEL)
-            add("bottom", (0, 0, z - height / 2 + 0.019), (w - 0.096, d - 0.076, 0.014), OAK, 0.42)
-            add("rear", (0, d / 2 - 0.046, z), (w - 0.096, 0.016, height - 0.042), OAK, 0.24)
-        else:
-            x = w / 2 - 0.064
-            handle = (x, y - 0.044, z)
-            joints.append(
-                Joint(
-                    link,
-                    (0, 0, -1),
-                    1.48,
-                    handle,
-                    (-w / 2 + 0.004, y + 0.019, z),
-                    damping=1.35,
-                    resistance=0.12,
-                )
-            )
-            length = min(height * 0.58, 0.48 if appliance else 0.21)
-            add("pull", handle, (0.02, 0.02, length), STEEL if appliance else BRASS, 0.13, 0.007)
-            for s, end in ((-1, "a"), (1, "b")):
-                add(
-                    "mount_" + end,
-                    (x, y - 0.014, z + s * (length / 2 - 0.02)),
-                    (0.015, 0.042, 0.015),
-                    STEEL if appliance else BRASS,
-                )
-                add(
-                    "hinge_" + end,
-                    (-w / 2 + 0.009, y, z + s * height * 0.34),
-                    (0.008, 0.055),
-                    STEEL,
-                )
-            shelves = 4 if appliance else 1
-            for j in range(shelves):
-                parts.append(
-                    Part(
-                        f"shelf_{j}",
-                        (0, 0.022, 0.096 + (j + 1) * (h - 0.13) / (shelves + 1)),
-                        (w - 0.04, d - 0.09, 0.018),
-                        IVORY if appliance else RAIL,
-                        bevel=0.002,
-                    )
-                )
-            if appliance:
-                add("display", (-w * 0.15, y + 0.005, z + 0.18), (0.15, 0.008, 0.08), INK)
-                for j in range(4):
-                    add(
-                        f"light_{j}",
-                        (-w * 0.15 - 0.045 + 0.03 * j, y, z + 0.18),
-                        (0.014, 0.003, 0.014),
-                        IVORY if j < 3 else TEAL,
-                        bevel=0.001,
-                    )
-    return Asset(
-        "refrigerator" if appliance else "drawers" if drawers else "cabinet", parts, joints
+    frame = elements.cabinet_frame(
+        width=w,
+        depth=d,
+        height=h,
+        finish=finish,
+        appliance=appliance,
+        shelves=0 if drawers else 4 if appliance else 1,
     )
+    components = [frame]
+    pitch = (h - 0.134) / max(drawers, 1)
+    if drawers:
+        drawer = elements.drawer(width=w, depth=d, height=pitch - 0.006, finish=finish)
+        for i in range(drawers):
+            components.append(Place(f"drawer_{i}", drawer, (0, 0, 0.101 + pitch * i)))
+    else:
+        door = elements.door(width=w, height=pitch - 0.006, finish=finish, appliance=appliance)
+        components.append(Place("door", door, (0, -d / 2, 0.101)))
+    return assemble(
+        "refrigerator" if appliance else "drawers" if drawers else "cabinet", components
+    )
+
+
+def sideboard(*, width=1.08, depth=0.58, height=0.90, finish=TEAL):
+    """Two independently hinged fronts over a full-width drawer."""
+    components = elements.sideboard_parts(width=width, depth=depth, height=height, finish=finish)
+    return assemble("sideboard", components)
 
 
 def table(*, width=1.35, depth=0.72, height=0.76):

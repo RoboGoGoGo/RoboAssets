@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import product
 
 import numpy as np
 
@@ -34,6 +35,42 @@ class Place:
         mid = self.root @ np.r_[(lo + hi) / 2, 1]
         radius = abs(self.root[:3, :3]) @ ((hi - lo) / 2)
         return np.stack([mid[:3] - radius, mid[:3] + radius])
+
+    @property
+    def swept_bounds(self):
+        """Conservative world bounds over full joint travel, including visual trim."""
+        lo, hi = self.bounds
+        root = self.root
+        rotation = root[:3, :3]
+        signs = np.array(list(product((-1, 1), repeat=3)))
+        for j in self.asset.joints:
+            corners = np.vstack(
+                [
+                    part.center + signs * part.half
+                    for part in self.asset.parts
+                    if part.link == j.name
+                ]
+            )
+            end = j.transform(j.travel)
+            points = (corners @ end[:3, :3].T + end[:3, 3]) @ rotation.T + self.center
+            lo = np.minimum(lo, points.min(axis=0))
+            hi = np.maximum(hi, points.max(axis=0))
+            if j.pivot is None:
+                continue
+            # Each coordinate follows c + a*cos(q) + b*sin(q). Include any
+            # interior extrema in the travel interval in addition to both stops.
+            offset = corners - j.pivot
+            axial = np.outer(offset @ j.axis, j.axis)
+            c = (j.pivot + axial) @ rotation.T + self.center
+            a = (offset - axial) @ rotation.T
+            b = np.cross(j.axis, offset) @ rotation.T
+            radius = np.hypot(a, b)
+            angle = np.arctan2(b, a)
+            peak = angle % (2 * np.pi) <= j.travel
+            trough = (angle + np.pi) % (2 * np.pi) <= j.travel
+            lo = np.minimum(lo, np.where(trough, c - radius, np.inf).min(axis=0))
+            hi = np.maximum(hi, np.where(peak, c + radius, -np.inf).max(axis=0))
+        return np.stack([lo, hi])
 
     def on(self, support, name, asset, *, offset=(0, 0), yaw=0.0, gap=0.0):
         """Place an asset on a named box at rest, relative to the support's center.

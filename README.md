@@ -2,6 +2,12 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
+[![A frame, shelf, sliding drawer and two hinged doors form one sideboard](docs/assembly.webp)](docs/assembly.jpg)
+
+[Build an object from elements](#build-an-object-from-elements) · [Appliances](#appliances-and-plumbing) · [Workspace](#workspace-furniture-and-equipment) · [Movable objects](#movable-objects)
+
+The exploded view shows the local parts coming together. The assembled sideboard then opens and closes under joint effort. [Run the example](examples/assembly.py).
+
 [![Simulated oven, sink, dishwasher and microwave operated by joint effort](docs/appliances.webp)](docs/appliances.jpg)
 
 [Open the appliance still](docs/appliances.jpg) · [Run the four-fixture demo](examples/appliances.py) · [Browse the models](src/roboassets/appliances.py)
@@ -36,6 +42,37 @@ python -m pip install 'robographics[demo] @ git+https://github.com/RoboGoGoGo/Ro
 python examples/stocked.py
 python examples/showcase.py
 ```
+
+## Build an object from elements
+
+RoboAssets provides [reusable elements](src/roboassets/elements.py) and complete objects. A scene generator can choose the objects, place them in a room and attach tasks to their named joints. Room coordinates and goals stay outside the asset files.
+
+```python
+import roboassets as ra
+
+frame = ra.elements.cabinet_frame(shelves=1)
+front = ra.elements.door(side="right")
+cabinet = ra.assemble("cabinet", [
+    frame,
+    ra.Place("door", front, (0, -0.29, 0.101)),
+])
+unit = ra.Place("pantry", cabinet, (1, 2, 0), yaw=0.6)
+print(unit.handle("door", q=0.5))
+print(unit.swept_bounds)
+```
+
+`elements.board()`, `cabinet_frame()`, `drawer()` and `door()` each return an ordinary `Asset`. Pass an asset directly to `assemble` to keep its local coordinates and names. Wrap it in `Place` to move it and prefix the part names. A single joint takes the placement name. Multiple joints get the same prefix as the parts. For example, `ra.sideboard()` exposes `left_door`, `right_door`, `drawer` and the support `shelf_top`.
+
+```python
+import roboassets as ra
+
+frame, drawer, shelf, left, right = ra.elements.sideboard_parts()
+open_unit = ra.assemble("open_unit", [frame, drawer, shelf])
+closed_unit = ra.assemble("sideboard", [frame, drawer, shelf, left, right])
+assert closed_unit == ra.sideboard()
+```
+
+Assembly flattens local geometry, joint axes, pivots and handles once. Local rotations are limited to multiples of 90 degrees to keep box colliders aligned. A completed object accepts any yaw. Keep free bodies as separate placements so they can move independently. `Place.swept_bounds` encloses the full travel of each joint, including intermediate positions. It gives a conservative clearance box for layout checks. It does not detect interference between parts of the same asset.
 
 ## Author and inspect an asset
 
