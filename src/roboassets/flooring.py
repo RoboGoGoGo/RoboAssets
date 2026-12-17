@@ -81,6 +81,25 @@ def _lanes(w, d, centers, stock):
 
 
 FLOORS = {
+    "flat_roof": _floor(
+        5600,
+        4400,
+        _grout,
+        (
+            B(
+                _stock((171, 173, 170), "stone"),
+                695,
+                1094,
+                18,
+                (i - 3.5) * 700,
+                (j - 1.5) * 1100,
+                54,
+            )
+            for i in range(8)
+            for j in range(4)
+        ),
+        "infrastructure",
+    ),
     "ward_vinyl_floor": _floor(
         6000,
         4800,
