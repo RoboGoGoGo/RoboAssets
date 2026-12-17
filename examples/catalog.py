@@ -1,0 +1,93 @@
+"""Build the public catalog index from the actual registered models on a GPU."""
+
+from pathlib import Path
+
+import numpy as np
+import robographics as rg
+from PIL import Image, ImageDraw, ImageFont
+
+import roboassets as ra
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+GALLERY = DOCS / "catalog"
+
+
+def render(renderer, floor, model):
+    center = model.bounds.mean(axis=0)
+    span = np.ptp(model.bounds, axis=0)
+    scale = max(span)
+    light = rg.Light((-0.42, -0.6, 1), tuple(center), scale * 1.4, 3.6)
+    view = ra.Visuals([ra.Place("sample", model)], light=light)
+    view.scene.add(
+        floor, rg.Material((222, 224, 219), 0.64), rg.pose((0, 0, -0.005)), instance=1000
+    )
+    z = 1.85 if span[2] < scale * 0.56 else 0.81
+    eye = center + np.array([0.96, -2.32, z]) * scale * 2
+    cam = rg.Camera(
+        tuple(eye), tuple(center), near=scale, far=scale * 12, ortho_height=scale * 1.52
+    )
+    frame = renderer.render(view.scene, cam)
+    mask = (frame.instance > 0) & (frame.instance != 1000)
+    if not mask.any() or mask[[0, -1]].any() or mask[:, [0, -1]].any():
+        raise ValueError(f"Missing or clipped object {model.name}")
+    return Image.fromarray(frame.rgb)
+
+
+def sheet(tiles, columns=5):
+    rows = (len(tiles) + columns - 1) // columns
+    result = Image.new("RGB", (columns * 480, rows * 466), (246, 246, 243))
+    draw = ImageDraw.Draw(result)
+    font = ImageFont.load_default(size=28)
+    for i, (name, image) in enumerate(tiles):
+        x, y = i % columns * 480, i // columns * 466
+        result.paste(image, (x, y))
+        draw.text((x + 240, y + 433), name, fill=(28, 44, 48), anchor="mm", font=font)
+    return result.resize((columns * 240, rows * 233), Image.Resampling.LANCZOS)
+
+
+def main():
+    GALLERY.mkdir(exist_ok=True, parents=True)
+    renderer = rg.Renderer(480, 400, shadow_size=1024)
+    floor = rg.box((50, 50, 0.01))
+    families = tuple(dict.fromkeys(e.family for e in ra.search()))
+    lines = [
+        "# Asset catalog",
+        "",
+        f"{len(ra.search())} named models. Each preview is scaled separately. Dimensions include trim and handles at rest.",
+        "",
+        "Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).",
+        "",
+        " · ".join(f"[{f}](#{f})" for f in families),
+    ]
+    selected = []
+    for family in families:
+        rows = []
+        tiles = []
+        for e in ra.search(family=family):
+            model = ra.load(e.name)
+            tiles.append((e.name, render(renderer, floor, model)))
+            size = " × ".join(f"{x:.0f}" for x in np.ptp(model.bounds, axis=0) * 1000)
+            mass = str(round(sum(p.mass for p in model.parts) * 1000)) if model.movable else "—"
+            joints = ", ".join(j.name for j in model.joints) or "—"
+            rows.append(f"| `{e.name}` | {size} | {mass} | {e.motion} | {joints} |")
+        sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
+        selected.append(tiles[1])
+        lines.extend(
+            [
+                "",
+                f"## {family}",
+                "",
+                f"![{family}](catalog/{family}.jpg)",
+                "",
+                "| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |",
+                "| --- | --- | --- | --- | --- |",
+                *rows,
+            ]
+        )
+        print(family, len(tiles), flush=True)
+    sheet(selected).save(DOCS / "catalog.jpg", quality=94)
+    (DOCS / "catalog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

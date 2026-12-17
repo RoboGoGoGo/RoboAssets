@@ -1,0 +1,75 @@
+"""Local, lazy asset lookup by stable ID. Searching never instantiates meshes."""
+
+from dataclasses import dataclass, replace
+from functools import lru_cache, partial
+
+from . import appliances, catalog, workspace
+from .presets import RECIPES
+
+
+@dataclass(frozen=True)
+class Entry:
+    name: str
+    family: str
+    motion: str
+
+
+_BASE = {
+    "cabinet": catalog.storage,
+    "drawers": partial(catalog.storage, drawers=3),
+    "refrigerator": partial(catalog.storage, appliance=True, height=1.96, finish=catalog.STEEL),
+    "table": catalog.table,
+    "organizer": catalog.organizer,
+    "rack": catalog.rack,
+    "sideboard": catalog.sideboard,
+    "oven": appliances.oven,
+    "microwave": appliances.microwave,
+    "dishwasher": appliances.dishwasher,
+    "sink": appliances.sink,
+    "desk": workspace.desk,
+    "lamp": workspace.lamp,
+    "chair": workspace.chair,
+    "monitor": workspace.monitor,
+    "laptop": workspace.laptop,
+    "chest": workspace.chest,
+}
+
+
+def _entries():
+    for name in catalog.ITEM_KINDS:
+        family = RECIPES[name].family if name in RECIPES else "household"
+        yield Entry(name, family, "free")
+    for name in _BASE:
+        fixed = name in ("table", "organizer", "rack", "chair")
+        yield Entry(name, "fixtures", "fixed" if fixed else "articulated")
+
+
+ENTRIES = tuple(_entries())
+_INDEX = {entry.name: entry for entry in ENTRIES}
+if len(ENTRIES) != len(_INDEX):
+    raise ValueError("Duplicate catalog names")
+
+
+def search(query="", *, family=None, motion=None):
+    """Return matching entries sorted in catalog order. Filters combine with AND."""
+    if motion is not None and motion not in ("free", "fixed", "articulated"):
+        raise ValueError("Choose free, fixed or articulated motion")
+    terms = query.casefold().replace("_", " ").split()
+    return tuple(
+        e
+        for e in ENTRIES
+        if (family is None or e.family == family)
+        and (motion is None or e.motion == motion)
+        and all(term in e.name or term in e.family for term in terms)
+    )
+
+
+@lru_cache(maxsize=128)
+def load(name):
+    """Construct a named default asset on demand, sharing recent immutable results."""
+    if name not in _INDEX:
+        raise KeyError(f"Unknown asset {name!r}")
+    if name in _BASE:
+        model = _BASE[name]()
+        return model if model.name == name else replace(model, name=name)
+    return catalog.item(name)

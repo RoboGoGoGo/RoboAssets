@@ -2,6 +2,30 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
+**221 named models** · 204 movable objects · 17 fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+
+[![Selected assets from the catalog, with one labelled preview per family](docs/catalog.jpg)](docs/catalog.md)
+
+Search or load an object by ID. The catalog includes 180 new dimensioned presets in 18 families. Models in a family share construction code. Each preset has its own geometry. Changing only the finish does not create another catalog entry.
+
+```python
+import roboassets as ra
+
+print([entry.name for entry in ra.search(family="produce")])
+print(ra.search("desk", motion="articulated"))
+bench = ra.Place("bench", ra.load("table"))
+oil = bench.on("top", "oil", ra.load("olive_oil"))
+print(oil.bounds)
+```
+
+```sh
+python -m roboassets list --family dishes
+python -m roboassets list --motion articulated
+python -m roboassets show olive_oil > olive_oil.json
+```
+
+`search` matches words in names and families. Use `motion="free"`, `"fixed"` or `"articulated"` to filter results. `load` builds objects on demand and caches the last 128 immutable models. Geometry is created locally. No asset server or downloads are required. [Rebuild the preview sheets](examples/catalog.py) with RoboGraphics and Pillow 10.1 or newer.
+
 [![A frame, shelf, sliding drawer and two hinged doors form one sideboard](docs/assembly.webp)](docs/assembly.jpg)
 
 [Build an object from elements](#build-an-object-from-elements) · [Appliances](#appliances-and-plumbing) · [Workspace](#workspace-furniture-and-equipment) · [Movable objects](#movable-objects)
@@ -97,13 +121,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [24 household objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [204 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups. The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 204 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
@@ -224,7 +248,7 @@ A placement name prefixes joint and body aliases. Controls persist until changed
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. Free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
 
-This initial catalog uses estimated physical parameters. The cup is a solid proxy and cannot contain liquid. The refrigerator has no cooling system. Joint travel limits do not by themselves prevent collisions between two fixtures. Check layout clearances before driving them. Scene generation, control policies and rendering are separate responsibilities.
+The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid, and the ball models use simple spheres with optional stripes. The cup is a solid proxy and cannot contain liquid. The refrigerator has no cooling system. Joint travel limits do not by themselves prevent collisions between two fixtures. Check layout clearances before driving them. Scene generation, control policies and rendering are separate responsibilities.
 
 ## Local validation
 

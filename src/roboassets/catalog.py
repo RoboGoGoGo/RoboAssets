@@ -5,6 +5,8 @@ from .assembly import assemble
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
 from .model import Asset, Finish, Part
+from .objects import build_item
+from .presets import RECIPES
 from .scene import Place
 
 __all__ = [
@@ -28,7 +30,7 @@ __all__ = [
     "ITEM_KINDS",
 ]
 
-ITEM_KINDS = ("can", "carton", "bottle", "cup", "fruit", "jar", "plate", *GOODS)
+ITEM_KINDS = ("can", "carton", "bottle", "cup", "fruit", "jar", "plate", *GOODS, *RECIPES)
 
 
 def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appliance=False):
@@ -102,8 +104,12 @@ def table(*, width=1.35, depth=0.72, height=0.76):
     return Asset("table", parts)
 
 
-def item(kind="can", *, finish=TEAL):
+def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in RECIPES:
+        return build_item(kind, finish)
+    if finish is None:
+        finish = TEAL
     if kind in GOODS:
         return household(kind, finish)
     if kind == "fruit":
