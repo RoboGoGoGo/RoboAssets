@@ -284,3 +284,10 @@ python -m pytest -q
 ```
 
 Adapter tests run when the respective engine is installed. They cover JSON round trips, invalid handles, travel stops, rotated placements, shared geometry, visual alignment, blocked placements, nested trays, a falling object settling on a support and a free jar moving with a drawer.
+
+## Licensing of original work
+
+Original software is available under [Apache-2.0](LICENSE); original
+documentation and media are available under [CC BY 4.0](LICENSE-CONTENT).
+See [LICENSING.md](LICENSING.md) for scope, existing licenses and third-party
+exceptions.
