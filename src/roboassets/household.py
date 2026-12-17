@@ -15,6 +15,8 @@ GOODS = {
     "soap": ((42, 191), 0.36),
     "tumbler": ((46, 144), 0.28),
     "lunchbox": ((186, 128, 78), 0.32),
+    "keyboard": ((365, 146, 22), 0.64),
+    "mouse": ((66, 110, 39), 0.092),
     "book": ((146, 208, 27), 0.44),
     "remote": ((46, 166, 21), 0.105),
     "phone": ((74, 152, 10), 0.18),
@@ -26,6 +28,37 @@ GOODS = {
 
 def _metres(values):
     return tuple(x / 1000 for x in values)
+
+
+def keycaps(z, y, scale, link):
+    """Low-profile keycaps shared by the anchored and movable keyboards, in metres."""
+    keys = []
+    for row in range(4):
+        for col in range(12):
+            center = ((col - 5.5) * 0.023 * scale, y + (0.042 - 0.021 * row) * scale, z)
+            keys.append(
+                Part(
+                    f"key_{row}_{col}",
+                    center,
+                    (0.020 * scale, 0.018 * scale, 0.003),
+                    INK,
+                    link,
+                    collision=False,
+                    bevel=0.001,
+                )
+            )
+    keys.append(
+        Part(
+            "space",
+            (0, y - 0.042 * scale, z),
+            (0.134 * scale, 0.018 * scale, 0.003),
+            INK,
+            link,
+            collision=False,
+            bevel=0.001,
+        )
+    )
+    return keys
 
 
 def household(kind, finish):
@@ -251,6 +284,17 @@ def household(kind, finish):
         detail("lid", (0, 0, 71), (179, 128, 14), IVORY, 5)
         for i, s in enumerate((-1, 1)):
             detail(f"latch_{i}", (89 * s, 0, 58), (8, 55, 31), finish, 3)
+    elif kind == "keyboard":
+        detail("housing", (0, 0, 9.5), (365, 146, 19), finish, 6)
+        parts.extend(keycaps(0.0205, 0, 1.25, "body"))
+        for i in range(3):
+            detail(f"light_{i}", (112 + i * 10, -53, 19), (6, 3, 1), IVORY if i == 0 else INK)
+    elif kind == "mouse":
+        detail("base", (0, 0, 10), (66, 110, 20), INK, 9)
+        detail("shell", (0, -11, 22), (65, 88, 34), finish, 16)
+        for i, s in enumerate((-1, 1)):
+            detail(f"button_{i}", (s * 16, 32, 23), (30, 44, 22), finish, 9)
+        detail("wheel", (0, 33, 31), (7, 18, 13), STEEL, 3)
     elif kind == "book":
         detail("pages", (2, 0, 13.4), (138, 201, 22), IVORY, 1)
         detail("spine", (-69, 0, 13.5), (8, 208, 27), finish, 3)

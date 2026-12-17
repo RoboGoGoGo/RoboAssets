@@ -60,7 +60,7 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [22 household objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [24 household objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
@@ -73,7 +73,7 @@ Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close
 | Food and drink | `fruit`, `can`, `carton`, `bottle`, `cup`, `jar`, `plate` |
 | Kitchen | `bowl`, `mill`, `thermos`, `carafe`, `tumbler`, `lunchbox`, `cutting_board` |
 | Home | `soap`, `sponge`, `planter`, `vase` |
-| Work and delivery | `book`, `remote`, `phone`, `parcel` |
+| Work and delivery | `book`, `remote`, `phone`, `parcel`, `keyboard`, `mouse` |
 
 ```python
 import roboassets as ra
@@ -88,6 +88,33 @@ assert ra.Asset.loads(vase.asset.dumps()) == vase.asset
 Curved objects use a surface of revolution with a cached 48-sided mesh and a 12-sided alternative for distant views. `Part.revolved` takes an ordered list of `(radius, height)` points in metres. Start at the bottom on the axis, follow the outer wall up, then return along the inner surface to the axis. Only assets with profiles use the `roboassets/2` JSON schema. The reader also accepts `roboassets/1` and the writer keeps it for primitive-only assets.
 
 Each free item uses one solid collision proxy. A curved rim, hollow interior, pump, lid or button is visual detail. Use an organizer for containment tasks. [Rebuild the contact sheet](examples/goods.py) with RoboGraphics and Pillow 10.1 or newer.
+
+## Workspace furniture and equipment
+
+[![A sliding keyboard tray, laptop, desk lamp, monitor and storage chest move under joint effort](docs/workspace.webp)](docs/workspace.jpg)
+
+[View the open workspace](docs/workspace.jpg) · [Reproduce the animation](examples/workspace.py) · [Inspect the individual assets](src/roboassets/workspace.py)
+
+Each model is available separately. The demo combines them for one view. The keyboard and mouse ride on the tray through contact and friction. The chair and equipment bases are fixed. The screens and lamp are passive geometry.
+
+| Generator | Joint | Support |
+| --- | --- | --- |
+| `desk(width=1.6, depth=0.76, height=0.75)` | `slide` moves the keyboard tray | `top` and `tray` |
+| `chair()` | Fixed seat and back | `seat` |
+| `laptop()` | `lid` tilts the display | — |
+| `monitor()` | `swivel` turns the display | — |
+| `lamp()` | `arm` swings the shade | — |
+| `chest()` | `lid` opens the case | `bottom` |
+
+```python
+import roboassets as ra
+
+desk = ra.Place("station", ra.desk())
+keys = desk.on("tray", "keys", ra.item("keyboard"))
+computer = desk.on("top", "computer", ra.laptop())
+world = ra.make_world([desk, keys, computer])
+world.step({world.key("station.slide", "effort"): 4.7}, steps=180)
+```
 
 ## Appliances and plumbing
 
