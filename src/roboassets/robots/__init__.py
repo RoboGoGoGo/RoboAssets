@@ -28,3 +28,14 @@ __all__ = [
 def load_robot(name):
     """Load the joint tree and the corresponding neutral assembly by robot ID."""
     return ARMS[name].build(name)
+
+
+ROBOT_MODELS = {
+    **{name: b.design for name, b in ARMS.items()},
+    **WAREHOUSE,
+    **CLEANING,
+    **SERVICE,
+    **DELIVERY,
+    **ACCESSORIES,
+    **DOCKS,
+}

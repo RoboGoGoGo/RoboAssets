@@ -239,6 +239,8 @@ def _glb(model):
     import trimesh as tm
 
     from .printing import surface, texture
+    from .robots import ROBOT_MODELS
+    from .robots.surfaces import housing
 
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
@@ -255,7 +257,9 @@ def _glb(model):
         if not p.visible:
             continue
         kind, size, axis = primitive(p, False)
-        if p.profile:
+        if model.name in ROBOT_MODELS and p.bevel and kind in ("box", "cylinder"):
+            mesh = housing(kind, size, axis, p.bevel)
+        elif p.profile:
             mesh = tm.creation.revolve(np.array(p.profile), sections=48)
         elif kind == "box":
             mesh = tm.creation.box(size)
