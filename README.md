@@ -601,6 +601,22 @@ python examples/calibrate.py cup trials.csv fitted.json --fidelity L1 --support-
 
 The [calibration script](examples/calibrate.py) writes a new asset and prints held-out root mean square errors in kg and degrees. The slip check evaluates the geometric-mean friction equation. It does not validate full trajectories or fit dynamic friction. Keep the raw data, support coefficient and report alongside the JSON. Reject fits with errors too large for the intended task.
 
+Use `ra.calibrate(asset, rows, support_friction=..., reference=...)` for the same fit in Python. Pass `mass_rmse_kg` and `slip_rmse_deg` to `ra.verify_calibration` to enforce both tolerances. The report records SHA-256 digests of the fitted model and ordered trial values. Verification repeats the fit and rejects mismatched data or a changed asset, including a resized variant. It checks reproducibility. The experimenter must establish provenance and independence.
+
+For a drawer or hinge, record steady signed speeds and the corresponding applied forces or torques. Compensate for gravity, springs and other loads. Exclude acceleration, end stops and sticking. Use m/s and N for slides, rad/s and N·m for hinges. The solver fits nonnegative damping and dry resistance at two or more distinct speed magnitudes. This example uses synthetic trials.
+
+```python
+import roboassets as ra
+
+rows = [
+    {"trial": "a", "split": "fit", "velocity": 0.05, "effort": 2},
+    {"trial": "b", "split": "fit", "velocity": -0.20, "effort": -5},
+    {"trial": "c", "split": "check", "velocity": 0.10, "effort": 3},
+]
+drawer, report = ra.calibrate_joint(ra.reference("drawer"), "drawer_0", rows, reference="synthetic")
+assert ra.verify_calibration(drawer, rows, report, effort_rmse=0.05)
+```
+
 Radial shapes, functional behaviors and physical records start at `roboassets/3`. Compound contact and rounded box visuals use `roboassets/4`. The writer preserves earlier versions for models that use only earlier features.
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.

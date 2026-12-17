@@ -3,6 +3,7 @@
 from . import elements
 from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
+from .calibration import calibrate, calibrate_joint, verify_calibration
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .coupled import LiquidScene, deformable
 from .devices import Device
@@ -16,6 +17,9 @@ from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
+    "calibrate",
+    "calibrate_joint",
+    "verify_calibration",
     "Report",
     "export",
     "import_asset",
