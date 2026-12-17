@@ -222,6 +222,35 @@ try {
     selected["objects/tandem_water_body.glb"] &&
       selected["objects/corn_flakes.ggg"],
   );
+  await link("Compare sizes").click();
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  assert.equal(await page.locator(".compare-titles h2").count(), 2);
+  await view("golf_ball");
+  await link("Compare sizes").click();
+  await page.getByLabel("Search comparison models").fill("table tennis ball");
+  await page.getByRole("button", { name: /^Choose Table tennis ball/ }).click();
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  const widths = await page
+    .locator(".dimension-line")
+    .evaluateAll((all) => all.map((a) => a.getBoundingClientRect().width));
+  assert(Math.abs(widths[0] / widths[1] - 43 / 40) < 0.001);
+  await button("Side").click();
+  await button("Copy share link").click();
+  const shareURL = await page.evaluate(() => navigator.clipboard.readText());
+  await page.goto(shareURL);
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  assert.equal(await button("Side").getAttribute("aria-pressed"), "true");
+  await audit("comparison");
+  await button("Replace Golf ball").click();
+  await page.getByLabel("Search comparison models").fill("billiard ball");
+  await page
+    .getByRole("button", { name: /^Choose Billiard ball/ })
+    .first()
+    .click();
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  await button("Remove Table tennis ball").click();
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  assert.equal(await page.locator(".compare-titles h2").count(), 1);
   await view("entry_bench_740mm");
   await field("Nominal width").selectOption("entry_bench_1280mm");
   await ready("entry_bench_1280mm");
@@ -353,6 +382,14 @@ try {
   await noOverflow(phone);
   await field("Category", phone).selectOption("vehicles");
   await link("Open Warehouse forklift", phone).tap();
+  await ready("warehouse_forklift", phone);
+  await link("Compare sizes", phone).tap();
+  await phone.getByLabel("Search comparison models").fill("yard_forklift");
+  await phone.getByRole("button", { name: /^Choose Yard forklift/ }).tap();
+  await phone.locator('.drawing[data-status="ready"]').waitFor();
+  await noOverflow(phone);
+  await shoot("comparison-phone", phone);
+  await phone.locator(".back").tap();
   await ready("warehouse_forklift", phone);
   await button("Ground grid", phone).tap();
   await shoot("phone-viewer", phone);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronRight, RefreshCw } from "lucide-react";
+import { ArrowLeft, ChevronRight, RefreshCw, Ruler } from "lucide-react";
 import { loadAsset, type Asset } from "./assets";
 import {
   format,
@@ -155,6 +155,17 @@ export function Detail({ item }: { item: Item }) {
           {subtitle}
         </Link>
         <div>
+          {!layout && (
+            <Link
+              className="btn to-compare"
+              aria-label="Compare sizes"
+              title="Compare sizes"
+              to={{ ...route, compare: item.name }}
+            >
+              <Ruler size={17} />
+              <span>Compare</span>
+            </Link>
+          )}
           <Save item={item} />
           <Copy share title="Copy share link" value={share}>
             Share

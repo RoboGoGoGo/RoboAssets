@@ -15,6 +15,7 @@ import {
 import { loadManifest } from "../src/assets";
 import { Library } from "../src/library";
 import { Detail } from "../src/detail";
+import { Compare } from "../src/compare";
 import { Downloads } from "../src/downloads";
 import {
   Link,
@@ -141,9 +142,12 @@ function Studio({ catalog }: { catalog: Catalog }) {
   }, [catalog]);
   useEffect(() => {
     document.title =
-      (item ? label(item.name) : sections[route.section ?? "models"]) +
-      " · RoboAssets";
-  }, [item, route.section]);
+      (route.compare
+        ? "Compare sizes"
+        : item
+          ? label(item.name)
+          : sections[route.section ?? "models"]) + " · RoboAssets";
+  }, [item, route.compare, route.section]);
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(() => notify(""), 2800);
@@ -154,7 +158,8 @@ function Studio({ catalog }: { catalog: Catalog }) {
     const url = href(next);
     const here = readRoute(window.location.search);
     const scroll = mode === "return" ? (history.state?.origin ?? 0) : 0;
-    const origin = here.id ? (history.state?.origin ?? 0) : window.scrollY;
+    const origin =
+      here.id || here.compare ? (history.state?.origin ?? 0) : window.scrollY;
     if (mode === "replace") {
       history.replaceState({ origin }, "", url);
     } else {
@@ -191,7 +196,9 @@ function Studio({ catalog }: { catalog: Catalog }) {
       </a>
       <Header />
       <main tabIndex={-1} id="content" className="wrap">
-        {route.id ? (
+        {route.compare ? (
+          <Compare />
+        ) : route.id ? (
           item ? (
             <Detail key={item.name} item={item} />
           ) : (

@@ -221,6 +221,8 @@ export type Route = Filters & {
   id?: string;
   instance?: string;
   from?: string;
+  compare?: string;
+  plane?: "side" | "top";
   q?: string;
   category?: string;
   sort?: Sort;
@@ -234,7 +236,10 @@ export function readRoute(query: string): Route {
   const sec = p.get("section") as Section;
   if (["environments", "sets", "saved", "downloads"].includes(sec))
     route.section = sec;
+  const plane = p.get("plane");
+  if (plane === "side" || plane === "top") route.plane = plane;
   for (const key of [
+    "compare",
     "q",
     "category",
     "id",

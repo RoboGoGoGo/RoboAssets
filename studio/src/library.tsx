@@ -10,6 +10,7 @@ import {
   Search,
   SearchX,
   SlidersHorizontal,
+  Ruler,
   X,
 } from "lucide-react";
 import {
@@ -157,10 +158,28 @@ export function Card({
     </article>
   );
 }
-function Tools() {
+function Tools({ selected }: { selected: Item[] }) {
   const { route, go } = useStudio();
   return (
     <div className="tools">
+      {(!route.section ||
+        route.section === "models" ||
+        (route.section === "saved" && selected.length > 0)) && (
+        <Link
+          className="compare-link"
+          aria-label="Compare sizes"
+          title="Compare sizes"
+          to={{
+            ...route,
+            compare: selected.length
+              ? selected.map((m) => m.name).join(",")
+              : "new",
+          }}
+        >
+          <Ruler size={17} />
+          <span>Compare</span>
+        </Link>
+      )}
       <label className="sort">
         <ArrowDownWideNarrow size={17} />
         <span>{sorts[route.sort ?? "featured"]}</span>
@@ -346,7 +365,13 @@ export function Library() {
                 <span className="families"> on this device</span>
               )}
             </p>
-            <Tools />
+            <Tools
+              selected={
+                section === "saved"
+                  ? result.filter((r) => r.kind === "model").slice(0, 4)
+                  : []
+              }
+            />
           </div>
           {models && <AppliedFilters />}
           {result.length ? (

@@ -1,3 +1,4 @@
+import { drawing, selectedModels } from "../src/scale.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -242,4 +243,32 @@ test("custom packages contain original models once, complete layouts and attribu
     collect(catalog, selected, controller.signal, () => {}),
     { name: "AbortError" },
   );
+});
+
+test("comparison uses equal millimetres and the right axes at every viewport width", () => {
+  const selected = selectedModels(
+    catalog,
+    "golf_ball,golf_ball,unknown,table_tennis_ball,neighborhood_market,entry_bench_740mm,corn_flakes,refrigerator",
+  );
+  assert.equal(selected.length, 4);
+  for (const width of [340, 960, 1440]) {
+    for (const view of ["front", "top", "side"]) {
+      const { outlines, pixelsPerMM, column, tick } = drawing(
+        selected,
+        view,
+        width,
+        300,
+      );
+      const bench = outlines[2];
+      assert.equal(bench.width, view === "side" ? 380 : 740);
+      assert.equal(bench.height, view === "top" ? 380 : 441);
+      assert(
+        outlines.every(
+          (o) =>
+            o.width * pixelsPerMM <= column && o.height * pixelsPerMM <= 256,
+        ),
+      );
+      assert(tick * pixelsPerMM > 15);
+    }
+  }
 });

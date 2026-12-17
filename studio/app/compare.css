@@ -1,0 +1,351 @@
+.compare-link,
+.compare-head,
+.planes,
+.compare-titles h2 a,
+.compare-titles > div > div,
+.replace,
+.scale-reading,
+.choose-list button,
+.only-saved {
+  display: flex;
+  align-items: center;
+}
+.compare-link,
+.replace {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3f4957;
+}
+.compare-link {
+  min-height: 34px;
+}
+.compare-link:hover,
+.replace:hover,
+.compare-titles h2 a:hover {
+  color: var(--accent);
+}
+.compare-head {
+  margin: 34px 0 24px;
+  gap: 14px;
+}
+.compare-head h1 {
+  margin-right: auto;
+}
+.planes {
+  border-radius: 10px;
+  background: var(--wash);
+  gap: 2px;
+  padding: 3px;
+}
+.planes button {
+  border-radius: 8px;
+  color: var(--muted);
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.planes button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 5px #151c291a;
+  color: var(--ink);
+}
+.compare-scroll {
+  overflow-x: auto;
+}
+.compare-board {
+  min-width: calc(var(--count) * 218px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.compare-titles,
+.measurements,
+.comparison-data {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.compare-titles > div {
+  display: flex;
+  padding: 14px 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.compare-titles > div + div,
+.measurements > div + div,
+.comparison-data dl + dl {
+  border-left: 1px solid var(--line);
+}
+.compare-titles h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.compare-titles h2 a {
+  gap: 6px;
+}
+.compare-titles h2 svg {
+  color: var(--dim);
+}
+.compare-titles > div > div {
+  gap: 3px;
+}
+.compare-titles .icon {
+  height: 29px;
+  width: 29px;
+}
+.replace {
+  padding: 6px;
+  font-size: 13px;
+  gap: 5px;
+}
+.drawing {
+  height: clamp(270px, 37vh, 480px);
+  position: relative;
+  isolation: isolate;
+  background-color: #f7f9fb;
+  background-image:
+    linear-gradient(to top, #d9e0e8 1px, transparent 1px),
+    linear-gradient(to right, #d9e0e8 1px, transparent 1px);
+  background-size: var(--tick) var(--tick);
+  background-position: center bottom var(--baseline);
+  box-shadow: 0 1px var(--line) inset;
+}
+.drawing canvas,
+.measurements {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.measurements::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--baseline);
+  background: white;
+  border-top: 1px solid #94a0b0;
+  z-index: -1;
+}
+.measurements > div {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  flex-direction: column;
+  position: relative;
+}
+.measurements > div + div {
+  border-color: #b6c1cf;
+}
+.dimension-line {
+  margin: 0 auto;
+  border-bottom: 1px solid var(--accent);
+  position: relative;
+}
+.dimension-line::before,
+.dimension-line::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 8px;
+  width: 1px;
+  background: var(--accent);
+}
+.dimension-line::after {
+  left: auto;
+  right: 0;
+}
+.envelope {
+  background: #f2602026;
+  border: 1px solid var(--accent);
+  position: absolute;
+  bottom: var(--baseline);
+}
+.width-label {
+  height: 30px;
+  padding-top: 5px;
+  font: 13px var(--mono);
+  color: var(--accent);
+}
+.scale-reading {
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.loading-elevations {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px;
+  background: white;
+  border-radius: 9px;
+}
+.comparison-data dl {
+  padding: 16px 22px;
+}
+.comparison-data dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.comparison-data dl > div + div {
+  border-top: 1px solid #eff1f4;
+}
+.comparison-data dt {
+  color: var(--muted);
+}
+.comparison-data dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.only-saved {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 14px 0;
+}
+.only-saved input {
+  accent-color: var(--accent);
+}
+.choose-list {
+  height: min(460px, 47svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.choose-list button {
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  outline-offset: -2px;
+}
+.choose-list button:hover {
+  background: var(--wash);
+}
+.choose-list img {
+  border-radius: 7px;
+  object-fit: contain;
+}
+.choose-list small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 3px;
+  color: var(--muted);
+}
+.choose-list svg {
+  margin-left: auto;
+  color: var(--dim);
+}
+@media (max-width: 1050px) {
+  .compare-board {
+    min-width: calc(var(--count) * 184px);
+  }
+  .compare-titles > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 12px;
+  }
+  .compare-titles h2 {
+    font-size: 15px;
+  }
+  .comparison-data dl {
+    padding: 10px 14px;
+  }
+  .comparison-data dl > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+@media (max-width: 800px) {
+  .models .compare-link,
+  .library-saved .compare-link span {
+    display: none;
+  }
+  .compare-head {
+    margin: 24px 0 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .compare-head h1 {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .planes {
+    margin-right: auto;
+  }
+  .planes button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .compare-head .btn {
+    font-size: 13px;
+  }
+  .to-compare span {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  .compare-board {
+    min-width: calc(var(--count) * 145px);
+  }
+  .compare-titles > div {
+    padding: 9px 7px;
+  }
+  .compare-titles h2 {
+    font-size: 13px;
+  }
+  .compare-titles h2 a {
+    gap: 4px;
+  }
+  .replace {
+    font-size: 12px;
+    padding: 5px 2px;
+  }
+  .compare-titles .icon {
+    width: 26px;
+  }
+  .drawing {
+    height: 236px;
+  }
+  .compare-page .detail-bar .btn {
+    font-size: 11px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .compare-page .detail-bar .back {
+    max-width: 45%;
+    white-space: normal;
+  }
+  .compare-page .detail-bar svg {
+    width: 14px;
+  }
+  .compare-head .btn {
+    padding-inline: 9px;
+  }
+  .planes button {
+    padding-inline: 8px;
+  }
+  .width-label,
+  .scale-reading {
+    font-size: 12px;
+  }
+  .comparison-data dl > div {
+    font-size: 13px;
+  }
+}
