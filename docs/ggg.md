@@ -90,6 +90,32 @@ Parameters follow `create` or `reference`. Names may occur only once. The extens
 
 Inline records must use flags 1. The payload is a compressed native `Asset.dumps()` document, capped at 16 MiB after inflation. Digest input is the UTF-8 native serialization, one LF and a compact, sorted-key JSON value. That value is the matching powered, garment or food parameter record when the behavior requires it, otherwise `null`. See the [reference codec](../src/roboassets/ggg.py) for the native Python number serialization. A different implementation must reproduce those bytes to verify pins.
 
+### Decoder test vector
+
+The following standalone record is 34 bytes. It uses the same fan, scale and color as the [homepage example](../README.md#save-inspect-and-reload-one-object) with `pin=False` so its bytes are independent of changes to the installed fan geometry. This example lets a reader verify the framing, endianness and CRC without installing RoboAssets.
+
+```python
+import struct
+import zlib
+
+record = bytes.fromhex(
+    "47 47 47 01 52 14 0b 00 "           # GGG/1, R, flags, ID length
+    "63 6f 6f 6c 69 6e 67 5f 66 61 6e "  # cooling_fan
+    "9a 99 99 99 99 99 f1 3f "           # scale
+    "38 6a 91 "                          # RGB
+    "20 f2 fb 5a"                        # CRC32
+)
+assert len(record) == 34
+assert zlib.crc32(record[:-4]) == int.from_bytes(record[-4:], "little")
+magic, kind, flags, length = struct.unpack_from("<4scBH", record)
+assert (magic, kind, flags, length) == (b"GGG\x01", b"R", 0x14, 11)
+end = 8 + length
+assert record[8:end].decode("utf-8") == "cooling_fan"
+assert struct.unpack_from("<d3B", record, end) == (1.1, 56, 106, 145)
+```
+
+Flags `0x14` select bits 2 and 4. Bit 0 is clear, so the CRC immediately follows the color. The equivalent call is `ggg.recipe(reference="cooling_fan", scale=1.1, color="#386A91", pin=False)`. With the default pin, the flags become `0x15`, the 32-byte digest follows the color, and the CRC must be recomputed over all 62 preceding bytes.
+
 ### Pack and catalog index
 
 Both use this header followed by compressed blocks and a trailing directory.
