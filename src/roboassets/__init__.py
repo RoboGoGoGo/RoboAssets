@@ -9,6 +9,7 @@ from .closures import CLOSURES, ScrewCap
 from .coupled import LiquidScene, deformable
 from .devices import Device
 from .exchange import Report, export, import_asset, import_mesh
+from .faucet import FaucetScene
 from .kits import dock
 from .library import Entry, load, search
 from .materials import Material, Reading, apply_material, fit_slip
@@ -46,6 +47,7 @@ __all__ = [
     "Marking",
     "Site",
     "LiquidScene",
+    "FaucetScene",
     "deformable",
     "Material",
     "Reading",

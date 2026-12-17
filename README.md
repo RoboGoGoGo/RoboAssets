@@ -14,6 +14,27 @@
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
 
+### Run water into a cup
+
+[![Water emitted by a simulated faucet, with live flow rate and water volumes](docs/faucet.webp)](examples/faucet.py)
+
+Turn the valve using torque in N·m. The faucet meters water from a finite supply. The jet falls under gravity and exchanges impulses with the receiving vessel. When the valve closes, particles already in flight continue falling. [Render the animation](examples/faucet.py) using RoboGraphics and Pillow. Install [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) with CPU particle emission support (commit `7352957` or later). The `fast` extra is recommended.
+
+```python
+import roboassets as ra
+
+tap = ra.FaucetScene()
+tap.step(4, steps=60)       # open
+tap.step(steps=280)         # remove torque
+tap.step(-4, steps=80)      # close
+balance = tap.step(steps=140)
+print(balance["vessels"]["cup"] * 1e6, "mL")
+```
+
+The default run collects about 47 mL. `outside` includes water in flight and any water that misses. `pending` is the fraction too small to emit one particle. Their sum plus all vessel volumes equals `delivered` in m³. The upstream basin reading is a meter for this same water. `tap.visuals()` builds an optional reusable camera view. Call `view.update()` before rendering `view.scene`. Use `view.labels["water"]` for the water mask.
+
+Supply a list of L3 vessel placements for other layouts. Keep the outlet and vessels inside the finite grid. `FaucetScene` runs the CPU liquid solver in substeps, with a prescribed nozzle speed, 5 kPa numerical tensile limit and 8% dilation cap for separated droplets. Inspect `tap.dilation_corrections` and `tap.liquid.corrections`. This is an approximate particle model. Only the vessels couple to the water. The tap geometry is separate. For fast metering alone use `ra.Device("faucet")`. For a custom inlet use `LiquidScene(places)` and `emit(points, velocity)` in world coordinates.
+
 ### Twist a cap off a bottle or jar
 
 [![A cap breaking free, turning and lifting off the neck](docs/screw-cap.jpg)](examples/screw_cap.py)

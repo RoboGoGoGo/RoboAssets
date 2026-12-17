@@ -39,9 +39,8 @@ class LiquidScene:
     """
 
     def __init__(
-        self, places, *, fill_height, origin=(-0.18, -0.18, 0), cells=(36, 36, 32), dx=0.01
+        self, places, *, fill_height=None, origin=(-0.18, -0.18, 0), cells=(36, 36, 32), dx=0.01
     ):
-        from robophysics.liquid import Liquid
         from robophysics.rigid import Body
 
         from .scene import _unique
@@ -64,6 +63,19 @@ class LiquidScene:
             body = Body(proxy.mass, transform[:3, 3], solid=solid, friction=proxy.friction)
             body.rotation[:] = transform[:3, :3]
             self.bodies.append(body)
+        self.dx = dx
+        self.cells = tuple(cells)
+        if len(self.cells) != 3 or any(type(n) is not int or n < 3 for n in self.cells):
+            raise ValueError("Expected three integer grid counts")
+        self.extent = np.asarray(self.cells) * dx
+        self.water = None
+        self.corrections = 0
+        for p in self.places:
+            lo, hi = p.bounds - self.origin
+            if np.any(lo < -1e-10) or np.any(hi > self.extent + 1e-10):
+                raise ValueError("Vessel outside grid")
+        if fill_height is None:
+            return
         first = self.places[0]
         spec = first.asset.radial
         bottom = spec.sections[0][0]
@@ -77,16 +89,34 @@ class LiquidScene:
         local = candidates[_inside(spec, candidates, dx * 0.75)]
         if not len(local):
             raise ValueError("Fill too shallow for this grid")
-        positions = local @ first.root[:3, :3].T + first.center - self.origin
-        self.water = Liquid(positions, pitch**3, cells, dx, mesh_margin=dx, tensile_limit=100.0)
-        self.corrections = 0
-        for p in self.places:
-            lo, hi = p.bounds - self.origin
-            if np.any(lo < -1e-10) or np.any(hi > self.water.extent + 1e-10):
-                raise ValueError("Vessel outside grid")
+        self.emit(local @ first.root[:3, :3].T + first.center)
+
+    def emit(self, points, velocity=(0, 0, 0)):
+        """Add particles at world coordinates in metres. Velocity is in m/s."""
+        from robophysics.liquid import Liquid
+
+        positions = np.asarray(points, float) - self.origin
+        if self.water is None:
+            water = Liquid(
+                positions,
+                (self.dx / 2) ** 3,
+                self.cells,
+                self.dx,
+                mesh_margin=self.dx,
+                tensile_limit=100.0,
+            )
+            velocity = np.asarray(velocity, float)
+            if velocity.shape not in ((3,), positions.shape) or not np.isfinite(velocity).all():
+                raise ValueError("Invalid velocity")
+            water.v[:] = velocity
+            self.water = water
+            return slice(0, len(positions))
+        return self.water.emit(positions, velocity)
 
     def volumes(self):
         """Return (volume by placement name, outside volume) in cubic metres."""
+        if self.water is None:
+            return {p.name: 0.0 for p in self.places}, 0.0
         points = self.water.x + self.origin
         remaining = np.ones(len(points), bool)
         held = {}
@@ -101,7 +131,11 @@ class LiquidScene:
         from robophysics.rigid import step_bodies
 
         if dt is None:
-            dt = min(0.0002, 0.02 * self.water.dx)
+            dt = min(0.0002, 0.02 * self.dx)
+        if self.water is None:
+            return step_bodies(
+                self.bodies, dt, forces=forces, torques=torques, floor=self.origin[2]
+            )
         # A prescribed grip can reproject the body onto its path between
         # steps. Allow a small skin when classifying prior contact only.
         skin = min(1e-5, self.water.dx * 0.001)
