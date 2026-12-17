@@ -481,8 +481,8 @@ export function ModelInfo({
   );
 }
 
-export function Usage({ item }: { item: Item }) {
-  const code = pythonCode(item);
+export function Usage({ item, asset }: { item: Item; asset: Asset }) {
+  const code = pythonCode(item, asset.rig);
   return (
     <>
       <details className="inspector-section properties usage">

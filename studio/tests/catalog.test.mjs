@@ -14,7 +14,7 @@ import {
   supportsPreset,
   variants,
 } from "../src/catalog.ts";
-import { decodeAsset, interactionPoints } from "../src/assets.ts";
+import { decodeAsset, interactionPoints, pythonCode } from "../src/assets.ts";
 import { collect } from "../src/pack.ts";
 import { checkPreview } from "../scripts/release.mjs";
 
@@ -31,9 +31,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length);
-  assert.equal(models.length, 6660);
-  assert.equal(catalog.filters.family.length, 285);
-  assert.equal(search({ section: "environments" }).length, 36);
+  assert.equal(models.length, 6695);
+  assert.equal(catalog.filters.family.length, 288);
+  assert.equal(search({ section: "environments" }).length, 38);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
   for (const name of featured) assert(byName.has(name), name);
@@ -286,15 +286,35 @@ test("comparison uses equal millimetres and the right axes at every viewport wid
   }
 });
 
+test("hands have their own shelf, pose data and wrist placement examples", () => {
+  const hands = ids({ category: "hands" });
+  assert.deepEqual(hands, ids({ family: "robot_hands" }));
+  assert(
+    hands.includes("dexterous_left_hand") &&
+      hands.includes("dexterous_right_hand"),
+  );
+  for (const query of ["robot hands", "robohand", "end effector"])
+    assert.deepEqual(new Set(ids({ q: query })), new Set(hands));
+  for (const name of hands) {
+    const item = byName.get(name);
+    const asset = decodeAsset(packet(name), item);
+    const rig = asset.rig;
+    assert.equal(item.motion, "articulated");
+    assert.equal(rig.sites.mount.link, "base");
+    assert(Object.values(rig.sites).some((site) => site.link !== "base"));
+    assert(pythonCode(item, rig).includes('hand.site_frames()["mount"]'));
+  }
+});
+
 test("robot discovery includes families, arm aliases and the deployed units in each room", () => {
   const rooms = search({ section: "environments" });
   const robots = search({ category: "robots" });
-  assert.equal(robots.length, 29);
+  assert.equal(robots.length, 31);
   assert.deepEqual(ids({ q: "robodog" }), ["robot_dog"]);
   assert.deepEqual(ids({ q: "six legged" }), ["survey_hexapod"]);
   assert.deepEqual(ids({ q: "submersible" }), ["inspection_rov"]);
   const onWheels = ids({ q: "robot on wheels" });
-  assert.equal(onWheels.length, 15);
+  assert.equal(onWheels.length, 16);
   assert.deepEqual(onWheels.slice(0, 2), [
     "rg_mobile_duo",
     "shelf_picker_robot",

@@ -8,6 +8,7 @@ import {
   Cog,
   Dumbbell,
   Hammer,
+  Hand,
   House,
   Layers3,
   Microscope,
@@ -35,6 +36,7 @@ import { Dialog, Link, useStudio } from "./ui";
 
 const icons = {
   robots: Bot,
+  hands: Hand,
   vehicles: CarFront,
   furniture: Armchair,
   electronics: MonitorSpeaker,

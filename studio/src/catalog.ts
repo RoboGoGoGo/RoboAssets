@@ -49,7 +49,7 @@ export function label(id: string) {
     .replaceAll("_", " ")
     .replace(/^./, (c) => c.toUpperCase())
     .replace(
-      /\b(rov|scara|cnc|pcb|rf|dj|edm|tv|led|usb|dc|ac|id)\b/gi,
+      /\b(mcp|cmc|dip|pip|ip|rov|scara|cnc|pcb|rf|dj|edm|tv|led|usb|dc|ac|id)\b/gi,
       (term) => term.toUpperCase(),
     )
     .replace(/(\d+)mm\b/g, "$1 mm");
@@ -74,6 +74,7 @@ export const kindLabels = {
 // search index and the inspector, including for multi-purpose legacy families.
 export const categories = {
   robots: "Robots",
+  hands: "Robot hands",
   vehicles: "Vehicles",
   furniture: "Furniture",
   electronics: "Electronics",
@@ -93,6 +94,7 @@ export type Category = keyof typeof categories;
 const groups: Record<Category, string> = {
   robots:
     "marine_robots tracked_robots mobile_manipulators aerial_robots legged_robots humanoid_robots robot_arms service_robots cleaning_robots warehouse_robots delivery_robots",
+  hands: "robot_hands",
   vehicles:
     "passenger_vehicles truck_chassis truck_bodies depot_vehicles public_transport automotive",
   furniture:
@@ -100,11 +102,11 @@ const groups: Record<Category, string> = {
   electronics:
     "flight_equipment electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics",
   kitchen:
-    "dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads",
+    "coffee_equipment dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads",
   groceries:
     "produce bottles tins jars pantry_boxes cartons checkout shopping_equipment dry_groceries chilled_groceries beverage_packs bakery_counter deli_counter counter_packages store_bays retail_counters soft_food",
   tools:
-    "mallets brushes scrapers chisels rules levels bar_clamps floats pliers squeegees hand_tools layout_tools groundskeeping cleaning cordless_tools cleaning_heads artists_tools garden_heads wash_heads care_heads decorating_heads masonry_heads service_heads board_heads fabric_heads craft_heads workshop_heads field_heads packing_heads appliance_heads",
+    "greenhouse_equipment mallets brushes scrapers chisels rules levels bar_clamps floats pliers squeegees hand_tools layout_tools groundskeeping cleaning cordless_tools cleaning_heads artists_tools garden_heads wash_heads care_heads decorating_heads masonry_heads service_heads board_heads fabric_heads craft_heads workshop_heads field_heads packing_heads appliance_heads",
   machinery:
     "terrain_equipment marine_equipment plant_equipment cell_equipment electric_motors platforms press_buttons workholding presses switches flow_controls lifting rotary_stages routing controls positioning_stages transfer_line machine_tools",
   hardware:
@@ -150,6 +152,7 @@ export const featured = [
   "six_axis_robot",
   "seven_axis_cobot",
   "robot_dog",
+  "dexterous_right_hand",
   "scara_pick_robot",
   "inspection_drone",
   "cartesian_gantry_robot",
@@ -161,6 +164,8 @@ export const featured = [
   "inspection_crawler",
   "inspection_rov",
   "survey_hexapod",
+  "panda_arm",
+  "tomato_harvester",
   "warehouse_forklift",
   "espresso_machine",
   "spindle_chair",
@@ -196,6 +201,8 @@ export const featured = [
   "studio_apartment",
   "drive_assembly",
   "robot_cafe",
+  "espresso_bar",
+  "tomato_greenhouse",
   "rooftop_inspection",
   "parts_stockroom",
   "clinic_ward",
@@ -369,6 +376,7 @@ function matches(item: Model, r: Route) {
 // Index the same aliases for standalone robots and their furnished rooms.
 const wheeled = "wheeled mobile robot on wheels differential drive";
 const familyAliases: Record<string, string> = {
+  robot_hands: "robohand robohands robotic hands wrist tools end effectors",
   robot_arms: "roboarms robotarms robotic arms manipulators",
   mobile_manipulators:
     "roboarms robotarms robotic arms wheeled mobile robot on wheels",
@@ -383,6 +391,12 @@ const familyAliases: Record<string, string> = {
   aerial_robots: "quadcopter quadrotor uav",
 };
 const modelAliases: Record<string, string> = {
+  dexterous_left_hand:
+    "anthropomorphic left handed five finger gripper opposable thumb",
+  dexterous_right_hand:
+    "anthropomorphic right handed five finger gripper opposable thumb",
+  panda_arm: "franka emika 7 axis 7dof collaborative cobot parallel gripper",
+  tomato_harvester: "agricultural robot greenhouse fruit picking",
   seven_axis_cobot: "collaborative 7 axis 7dof three finger gripper",
   six_axis_robot: "industrial 6 axis 6dof parallel gripper",
   palletizing_robot: "palletiser palletizer cylindrical vacuum cups lifting",
@@ -509,6 +523,12 @@ export function createCatalog(manifest: Manifest) {
           if (item.family === "robot_arms") return 1;
           if (item.name === "rg_mobile_duo") return 2;
         }
+        if (
+          item.kind === "model" &&
+          item.family === "robot_hands" &&
+          /^(?:(?:robo|robot|robotic) ?)?hands?$/.test(query)
+        )
+          return 1;
         if (id.endsWith(" " + query)) return 1;
         if (id.includes(query)) return 2;
         if (words.every((w) => id.includes(w))) return 3;

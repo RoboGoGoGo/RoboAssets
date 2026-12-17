@@ -184,17 +184,20 @@ export function download(data: Uint8Array, filename: string) {
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
 }
-export function pythonCode(item: Item) {
-  if (
-    item.kind === "model" &&
-    [
-      "mobile_manipulators",
-      "robot_arms",
-      "legged_robots",
-      "humanoid_robots",
-      "aerial_robots",
-    ].includes(item.family)
-  )
+export function pythonCode(item: Item, rig?: Rig) {
+  if (rig && item.kind === "model" && item.family === "robot_hands") {
+    const pose = "pinch" in rig.poses ? "pinch" : Object.keys(rig.poses)[0];
+    return `import numpy as np
+from roboassets.robots import load_robot
+
+hand = load_robot("${item.name}")
+wrist = np.eye(4)  # tool extends along +Z
+base = wrist @ np.linalg.inv(hand.site_frames()["mount"])
+q = hand.poses["${pose}"]
+for name, frame in hand.site_frames(q).items():
+    print(name, (base @ frame)[:3, 3])`;
+  }
+  if (rig)
     return `from roboassets.robots import load_robot\n\nrobot = load_robot("${item.name}")\nprint(robot.poses)\nposes = robot.part_poses()`;
   const call =
     item.kind === "model"

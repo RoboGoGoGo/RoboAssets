@@ -347,7 +347,7 @@ export function Detail({ item }: { item: Item }) {
                     ready={ready}
                   />
                 )}
-                <Usage item={item} />
+                <Usage item={item} asset={asset} />
               </>
             )
           )}

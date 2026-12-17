@@ -15,7 +15,7 @@ export function Downloads() {
     robots: [
       "Robots & joint models",
       "rg_mobile_duo",
-      "GLB and native models for robots, docks and accessories. Articulated robots include URDF files, joint limits and pose presets. Includes the original RG Mobile Duo reference.",
+      "GLB and native models for robots, hands, docks and accessories. Articulated models include URDF files, joint limits and pose presets. Includes the original RG Mobile Duo reference.",
     ],
     visuals: [
       "All visual models",
