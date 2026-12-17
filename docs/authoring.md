@@ -2,6 +2,8 @@
 
 The [data directory](../src/roboassets/data) ships inside the wheel. Edit one definition per design. Each file contains ordered groups. Keep IDs stable when changing the catalog. The JSON files are inputs to generators, while `Asset.dumps()` saves the resolved geometry, joints and behavior for a particular instance.
 
+To distribute an object, [save it as GGG/1](../README.md#save-inspect-and-reload-one-object). Use a recipe to keep a variant tied to a shared design, or inline storage to embed the resolved model. Keep the generator inputs in source control. For collections, [publish stable IDs and semantic metadata](ggg.md#publish-and-query) so repacking leaves object references intact.
+
 | File | Group properties | Row fields in order |
 | --- | --- | --- |
 | `items.json` | family | ID, dimensions, grams, finish, detail |

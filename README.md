@@ -14,9 +14,38 @@
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
 
-### Find objects by what they can do
+## GGG/1 — the native .ggg format
 
-**GGG is the native binary object and catalog format.** A pinned `cooling_fan.ggg` is 55 bytes. It identifies the installed design and checks its expanded definition. The same fan takes 13,643 bytes as expanded JSON. A custom object can embed the full native model in one compressed record. Neither form needs a sidecar.
+A `.ggg` file can hold one object, many objects in a pack, or the index that tells you where to find them. A pinned `cooling_fan.ggg` takes **55 bytes** because it names an installed reference and checks its expanded definition. The same fan takes 13,643 bytes as expanded JSON. [Read the binary specification](docs/ggg.md#binary-layout).
+
+| What you want to share | What to write | How to read it |
+| --- | --- | --- |
+| A catalog design with size, finish or other overrides | `ggg.recipe(design=...)` or `ggg.recipe(reference=...)` | `ra.import_asset(path)` with a compatible installed design |
+| Custom geometry, including parts, joints and annotations | `ggg.dumps(model, inline=True)` | `ra.import_asset(path)` with a compatible native decoder |
+| A collection addressed by stable IDs | `ggg.pack(path, rows)` | `ggg.Catalog(path)` |
+| A searchable collection split across packs | `ggg.build_catalog(directory, rows)` | `ggg.Catalog(directory)` opens `index.ggg` and reads packs on demand |
+
+### Save, inspect and reload one object
+
+```python
+from pathlib import Path
+import roboassets as ra
+from roboassets import ggg
+
+path = Path("fan.ggg")
+path.write_bytes(ggg.recipe(reference="cooling_fan", scale=1.1, color="#386A91"))
+print(ggg.to_text(path.read_bytes()))  # Inspect the recipe as JSON
+fan = ra.import_asset(path)
+assert fan.fidelity == "L2"
+
+# Embed the resolved model for a reader that lacks the original generator.
+embedded = ggg.dumps(fan, inline=True)
+assert ggg.loads(embedded) == fan
+```
+
+[**RoboVision**](https://github.com/RoboGoGoGo/RoboVision) writes both kinds of standalone file. Its `fit` command saves a `reference` recipe. Its `revolve` command saves an `inline` model built from a silhouette. Both load through the same RoboAssets API without installing RoboVision. Inline geometry still needs the corresponding runtime to simulate powered or deformable behavior. Live simulation state stays in the world.
+
+### Find objects by what they can do
 
 A catalog gives objects stable IDs and groups related objects into packs. Search the index for the task, the available controls or an observable state. Only the selected records need their asset packs. This example uses the NumPy-only install.
 
