@@ -53,20 +53,22 @@ def stop(x, y, z):
     )
 
 
+def drive_wheel(hand, sign, track, diameter, tire, y=0):
+    x = sign * track / 2
+    side = x + sign * tire / 2
+    return (
+        cylinder(hand + "_tire", c.rubber, "x", tire, diameter, x, y),
+        rod(slate, "x", 5, diameter * 0.74, side + sign * 2.5, y, diameter * 0.13),
+        rod(c.steel, "x", 4, diameter * 0.55, side + sign * 7, y, diameter * 0.225),
+        rod(c.iron, "x", 6, diameter * 0.27, side + sign * 12, y, diameter * 0.365),
+    )
+
+
 def drive_wheels(track, diameter, tire, y=0):
-    parts = []
-    for hand, sign in (("left", 1), ("right", -1)):
-        x = sign * track / 2
-        side = x + sign * tire / 2
-        parts.extend(
-            (
-                cylinder(hand + "_tire", c.rubber, "x", tire, diameter, x, y),
-                rod(slate, "x", 5, diameter * 0.74, side + sign * 2.5, y, diameter * 0.13),
-                rod(c.steel, "x", 4, diameter * 0.55, side + sign * 7, y, diameter * 0.225),
-                rod(c.iron, "x", 6, diameter * 0.27, side + sign * 12, y, diameter * 0.365),
-            )
-        )
-    return tuple(parts)
+    return (
+        *drive_wheel("left", 1, track, diameter, tire, y),
+        *drive_wheel("right", -1, track, diameter, tire, y),
+    )
 
 
 def pads(y, height, w=32, h=22):
@@ -76,7 +78,7 @@ def pads(y, height, w=32, h=22):
     )
 
 
-def chassis(stock, w, d, wheel=144):
+def chassis(stock, w, d, wheel=144, *, include_drive=True):
     """Twin drive wheels, front and rear idlers, recessed optics and charging pads.
 
     The deck ends at wheel + 72. The two power pads share one 100 mm pitch.
@@ -90,7 +92,7 @@ def chassis(stock, w, d, wheel=144):
             for j in (-1, 1)
         ),
         B(slate, w - 144, d - 110, wheel - 56, z=56, name="battery"),
-        *drive_wheels(w - 104, wheel, 40),
+        *(drive_wheels(w - 104, wheel, 40) if include_drive else ()),
         *row(2, d - 156, rod(c.rubber, "x", 38, 56), "y"),
         B(c.rubber, w, d, 22, z=wheel, name="bumper"),
         B(visor, w - 58, 6, 36, y=-d / 2 + 7, z=wheel + 27, name="rangefinder"),

@@ -9,9 +9,10 @@ from .delta import delta_positions
 from .humanoids import HUMANOIDS
 from .kinematics import Robot
 from .logistics import WAREHOUSE
-from .mobile_duo import MOBILE_MANIPULATORS
+from .mobile_duo import MOBILE_MANIPULATORS as DUO
 from .motion import drive, wheel_angles
 from .quadrupeds import LEGGED
+from .reach import shelf_picker
 from .service import SERVICE
 
 __all__ = [
@@ -43,6 +44,7 @@ def load_robot(name):
     return RIGS[name].build(name)
 
 
+MOBILE_MANIPULATORS = {**DUO, "shelf_picker_robot": shelf_picker()}
 RIGS = {**ARMS, **AERIAL, **LEGGED, **HUMANOIDS, **MOBILE_MANIPULATORS}
 ROBOT_MODELS = {
     **{name: b.design for name, b in RIGS.items()},
