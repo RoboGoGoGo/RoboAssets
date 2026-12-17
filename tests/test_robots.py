@@ -6,9 +6,19 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.robots import CLEANING, DOCKS, SERVICE, WAREHOUSE, dock_robot, drive, wheel_angles
+from roboassets.robots import (
+    ACCESSORIES,
+    CLEANING,
+    DELIVERY,
+    DOCKS,
+    SERVICE,
+    WAREHOUSE,
+    dock_robot,
+    drive,
+    wheel_angles,
+)
 
-MOBILE = {**WAREHOUSE, **SERVICE, **CLEANING}
+MOBILE = {**DELIVERY, **WAREHOUSE, **SERVICE, **CLEANING}
 
 
 @pytest.fixture(params=MOBILE)
@@ -214,3 +224,28 @@ def test_warehouse_handoff(key, site, payload, height):
     before = load.state(world)["body.position"].copy()
     world.step(steps=120)
     np.testing.assert_allclose(load.state(world)["body.position"], before, atol=0.0005)
+
+
+def test_parcel_and_removable_lid():
+    pytest.importorskip("robophysics")
+    from roboassets.solids import detailed
+
+    robot = ra.Place("unit", detailed(DELIVERY["parcel_delivery_robot"].build("unit")))
+    site = robot.interaction_points()["parcel"]
+    parcel = ra.Place("parcel", detailed(ra.load("large_parcel")), site)
+    cover = detailed(ACCESSORIES["parcel_robot_lid"].build("lid"))
+    lid = ra.Place("lid", cover, site + [0, 0, 0.302])
+    world = ra.make_world([robot, lid, parcel], dt=0.002)
+    before = {p.name: p.state(world)["body.position"].copy() for p in (robot, lid, parcel)}
+    world.step(steps=150)
+    for p in (robot, lid, parcel):
+        np.testing.assert_allclose(p.state(world)["body.position"], before[p.name], atol=0.0005)
+
+
+def test_stock_cameras():
+    machine = DELIVERY["inventory_scan_robot"].build("unit")
+    sensors = ra.Place("robot", machine).interaction_points()
+    for i in range(4):
+        left, right = sensors[f"left_lens_{i}"], sensors[f"right_lens_{i}"]
+        np.testing.assert_allclose(left, right * [-1, 1, 1])
+        assert left[2] == pytest.approx(0.744 + i * 0.38)
