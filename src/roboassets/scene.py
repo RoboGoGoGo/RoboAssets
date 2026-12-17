@@ -410,6 +410,16 @@ def make_world(places, *, dt=0.005, **options):
             from .systems import components
 
             systems.extend(components(p, aliases))
+            if p.asset.behavior == "powered":
+                from robophysics.functional import lead_screw
+
+                from .powered import POWERED
+
+                spec = POWERED[p.asset.name]
+                if spec["kind"] == "screw":
+                    driver = fixtures.index(aliases[f"{p.name}.shaft"])
+                    driven = fixtures.index(aliases[f"{p.name}.ram"])
+                    gears.append(lead_screw(driver, driven, spec["power"][3] * 0.001))
     if not (bodies or fixtures):
         raise ValueError("Add at least one movable body or articulated asset")
     if fixed:

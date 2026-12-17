@@ -1,8 +1,9 @@
 """Small reference controllers driven by physical switch travel and touch coordinates."""
 
 from dataclasses import replace
-from math import ceil
+from math import ceil, cos, pi, sin
 
+from .model import Finish, Part
 from .powered import POWERED
 from .reference import reference, references
 from .scene import Place, make_world
@@ -73,6 +74,10 @@ class Device:
         actions = {
             self.world.key("device." + key, "effort"): v for key, v in (efforts or {}).items()
         }
+        if self.name in POWERED:
+            # These controls live entirely in the physical circuit.
+            self.world.step(actions, steps=steps)
+            return self._powered_display()
         for _ in range(steps):
             if self.name == "microwave":
                 actions[self.world.key("device.switch", "closed")] = self.running
@@ -98,25 +103,33 @@ class Device:
                 self.screen = f"{minutes:02}:{seconds:02}"
             if self.name == "refrigerator":
                 self.screen = f"{read('inside', 'temperature') - 273.15:.1f} °C"
+        return self.place.state(self.world)
+
+    def _powered_display(self):
         status = self.place.state(self.world)
-        if self.name in POWERED:
-            self.running = bool(status["switch.closed"] and abs(status["load.current"]) > 1e-8)
-            self.screen = "OFF"
-            if self.running:
-                kind = POWERED[self.name]["kind"]
-                self.screen = "ON"
-                if kind == "heat":
-                    self.screen = f"{status['plate.temperature'] - 273.15:.1f} °C"
-                elif kind == "pump":
-                    self.screen = f"{status['drink.volume'] * 1e6:.1f} mL"
-                elif kind == "motor":
-                    self.screen = f"{status['shaft.v'] * 30 / 3.14159265:.0f} rpm"
-                elif kind == "linear":
-                    self.screen = f"{status['carriage.q'] * 1000:.1f} mm"
-                elif kind == "sound":
-                    self.screen = f"{87.5 + 20.5 * status['tuner.q'] / 4.71:.1f} MHz"
-                elif kind == "meter":
-                    self.screen = f"{status['load.voltage']:.2f} V"
+        self.running = bool(status["switch.closed"] and abs(status["load.current"]) > 1e-8)
+        self.screen = "OFF"
+        if self.running:
+            kind = POWERED[self.name]["kind"]
+            self.screen = "ON"
+            if kind == "burner":
+                self.screen = f"{status['burner.watts']:.0f} W"
+            elif kind == "screw":
+                self.screen = f"{status['ram.q'] * 1000:.1f} mm"
+            elif kind == "light" and "regulator.ohms" in status:
+                self.screen = f"{status['load.heat_w']:.1f} W"
+            elif kind == "heat":
+                self.screen = f"{status['plate.temperature'] - 273.15:.1f} °C"
+            elif kind == "pump":
+                self.screen = f"{status['drink.volume'] * 1e6:.1f} mL"
+            elif kind == "motor":
+                self.screen = f"{status['shaft.v'] * 30 / pi:.0f} rpm"
+            elif kind == "linear":
+                self.screen = f"{status['carriage.q'] * 1000:.1f} mm"
+            elif kind == "sound":
+                self.screen = f"{87.5 + 20.5 * status['tuner.q'] / 4.71:.1f} MHz"
+            elif kind == "meter":
+                self.screen = f"{status['load.voltage']:.2f} V"
         return status
 
     def switch(self, on=True):
@@ -126,8 +139,22 @@ class Device:
         self.step({"control": 4 if on else -4}, steps=max(1, ceil(0.04 / self.world.dt)))
         return self.step({"control": 0})
 
+    def turn(self, torque, *, steps=100, key=None):
+        """Apply a torque in N m to a dial or valve, then remove the torque."""
+        controls = [j.name for j in self.place.asset.joints if j.name in ("dial", "valve", "tuner")]
+        if key is None and len(controls) == 1:
+            key = controls[0]
+        if key not in controls:
+            raise ValueError("Choose a rotary control")
+        self.step({key: torque}, steps=steps)
+        return self.step({key: 0})
+
     def press(self, key, *, force=2.0):
         """Apply and release a key using force in N. Requires an unambiguous legend or ID."""
+        if self.name in POWERED and key in ("control", "power", "switch"):
+            n = max(1, ceil(0.04 / self.world.dt))
+            self.step({"control": force}, steps=n)
+            return self.step({"control": 0}, steps=n)
         if key not in self.keys:
             matches = [k for k in self.keys if self.labels.get(k) == key]
             if len(matches) != 1:
@@ -138,16 +165,41 @@ class Device:
         return self.step({"press_" + key: 0}, steps=n)
 
     def snapshot(self):
-        """Rebuild only the displayed text for the next Visuals scene."""
+        """Refresh the displayed text, illumination and burner geometry."""
         a = self.place.asset
         marks = tuple(
             replace(m, text=self.screen) if m.name == "display" else m for m in a.markings
         )
         parts = a.parts
-        lamp = POWERED.get(self.name, {}).get("lamp")
+        spec = POWERED.get(self.name, {})
+        lamp = spec.get("lamp")
         if lamp and self.running:
+            brightness = min(1, self.place.state(self.world)["load.heat_w"] / spec["power"][1])
+            rgb = tuple(60 + int(x * brightness) for x in (195, 170, 55))
             parts = tuple(
-                replace(p, finish=replace(p.finish, rgb=(255, 230, 115))) if p.name == lamp else p
+                replace(p, finish=replace(p.finish, rgb=rgb)) if p.name == lamp else p
                 for p in parts
             )
+        if "flame" in spec:
+            power = self.place.state(self.world)["burner.watts"]
+            if power > 0:
+                fraction = power / (spec["power"][2] * spec["power"][3])
+                x, y, z, r, count = spec["flame"]
+                jets = []
+                for k in range(count):
+                    theta = k * 2 * pi / count
+                    xy = ((x + r * cos(theta)) / 1000, (y + r * sin(theta)) / 1000)
+                    height = (0.008 + fraction * 0.024) * (
+                        1 + 0.13 * sin(53 * self.world.time + k * 1.7)
+                    )
+                    base = z / 1000
+                    jets.append(
+                        Part.revolved(
+                            f"flame_{k}",
+                            [(0, base), (0.006, base), (0.005, base + 0.005), (0, base + height)],
+                            Finish((66, 171, 249)),
+                            xy=xy,
+                        )
+                    )
+                parts = (*parts, *jets)
         return replace(self.place, asset=replace(a, markings=marks, parts=parts))

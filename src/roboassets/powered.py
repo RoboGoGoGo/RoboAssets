@@ -14,6 +14,8 @@ _VERBS = {
     "sound": "tune",
     "light": "illuminate",
     "pulse": "signal",
+    "burner": "ignite",
+    "screw": "tighten",
     "meter": "measure",
 }
 
@@ -30,6 +32,9 @@ def reference_spec(name):
             "shaft": "rotate",
             "carriage": "slide",
             "tuner": "turn tune",
+            "dial": "turn adjust",
+            "valve": "turn regulate",
+            "ram": "press compress",
         }[link]
         sites.append([link, parts[0][0], actions])
     return {
@@ -54,7 +59,13 @@ def entry(name, record):
         record["family"],
         "articulated",
         "kitchen" if record["family"] == "appliances" else "workplace",
-        ("switch", _VERBS[record["kind"]]),
+        (
+            "press",
+            "switch",
+            _VERBS[record["kind"]],
+            *(("turn",) if "hinge" in mechanisms else ()),
+            *(("cool",) if "fan" in record else ()),
+        ),
         materials,
         mechanisms,
         "powered",
@@ -88,11 +99,15 @@ def build(name):
 def circuit(place, aliases, bind):
     from robophysics.functional import (
         Battery,
+        Burner,
         Circuit,
         Conductor,
+        Fan,
         Motor,
         Pump,
         Resistor,
+        Rheostat,
+        Rotor,
         Spring,
         Switch,
         Tank,
@@ -122,7 +137,22 @@ def circuit(place, aliases, bind):
             bind("interlock", Switch(source, "safe", 0.01, trigger=guard, inverted=True))
         )
         source = "safe"
-    if kind == "heat":
+    if any(j.name == "dial" for j in place.asset.joints):
+        branches.append(
+            bind("regulator", Rheostat(source, "regulated", 0.01, joint("dial"), resistance * 1.5))
+        )
+        source = "regulated"
+    if kind == "burner":
+        rating, efficiency, capacity = extra
+        pan = bind("pan", ThermalMass(910, 293.15))
+        load = Resistor(source, "-", resistance)
+        systems.extend(
+            (
+                bind("burner", Burner(load, joint("valve"), pan, capacity, rating, efficiency)),
+                bind("loss", Conductor(pan, 293.15, 3.7)),
+            )
+        )
+    elif kind == "heat":
         capacity, limit = extra
         plate = bind("plate", ThermalMass(capacity, 293.15))
         control = bind("thermostat", Trigger(plate, limit, limit - 5))
@@ -131,9 +161,21 @@ def circuit(place, aliases, bind):
         )
         load = Resistor("heater", "-", resistance, thermal=plate)
         systems.append(bind("loss", Conductor(plate, 293.15, watts / (2 * (limit - 293.15)))))
-    elif kind in ("motor", "pump", "linear"):
+    elif kind in ("motor", "pump", "linear", "screw"):
         drive = joint("carriage" if kind == "linear" else "shaft")
         load = Motor(source, "-", resistance, drive, extra[0])
+        if kind in ("motor", "pump"):
+            systems.append(Rotor(drive))
+        if "fan" in spec:
+            target = bind("target", ThermalMass(110, 343.15))
+            systems.extend(
+                (
+                    bind("air", Fan(drive, target, 293.15, *spec["fan"])),
+                    bind("passive", Conductor(target, 293.15, 0.45)),
+                )
+            )
+        if kind == "screw":
+            systems.append(bind("return_spring", Spring(drive, 0.002, rest=-4)))
         if kind == "linear":
             systems.append(bind("return_spring", Spring(drive, 15, damping=3)))
         if kind == "pump":

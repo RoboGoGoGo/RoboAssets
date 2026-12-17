@@ -16,6 +16,8 @@ def main():
             device.step({"control": 5}, steps=25)
         else:
             device.switch()
+            if any(j.name in ("valve", "dial") for j in device.place.asset.joints):
+                device.turn(3.0, steps=175)
             device.step(steps=100)
         assert device.running
         tiles.append((entry.name, render(renderer, floor, device.place.asset, device=device)))

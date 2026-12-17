@@ -239,7 +239,7 @@ An action describes the purpose of a part. Task success depends on the environme
 | `checkout_lane` | L0 | — | `divider` (separate, slide) |
 | `bagging_station` | L2 | paired | `left` (hang, spread), `right` (hang, spread) |
 
-![indexing_table through strawberry](task-7.jpg)
+![indexing_table through electric_griddle](task-7.jpg)
 
 | Name | Level | Behavior | Interaction points |
 | --- | --- | --- | --- |
@@ -258,7 +258,7 @@ An action describes the purpose of a part. Task success depends on the environme
 | `induction_hob` | L2 | powered | `control` (press, switch), `display` (read) |
 | `espresso_machine` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
 | `bench_blender` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `lid` (grasp, open, close) |
-| `cooling_fan` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
+| `cooling_fan` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `dial` (turn, adjust) |
 | `rice_cooker` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close) |
 | `desk_lantern` | L2 | powered | `control` (press, switch), `display` (read) |
 | `signal_beacon` | L2 | powered | `control` (press, switch), `display` (read) |
@@ -268,16 +268,28 @@ An action describes the purpose of a part. Task success depends on the environme
 | `motorized_slider` | L2 | powered | `control` (press, switch), `display` (read), `carriage` (slide) |
 | `turntable_player` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
 | `morse_key` | L2 | powered | `control` (press, switch), `display` (read) |
+| `gas_hob` | L2 | powered | `control` (press, switch), `display` (read), `valve` (turn, regulate) |
+| `range_hood` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `dial` (turn, adjust) |
+| `coffee_grinder` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `lid` (grasp, open, close) |
+| `stand_mixer` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `dial` (turn, adjust) |
+| `electric_griddle` | L2 | powered | `control` (press, switch), `display` (read), `dial` (turn, adjust) |
+
+![milk_frother through crew_sock](task-8.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
+| `milk_frother` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
+| `sandwich_press` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close) |
+| `soup_warmer` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close), `dial` (turn, adjust) |
+| `air_purifier` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
+| `rotary_dimmer` | L2 | powered | `control` (press, switch), `display` (read), `dial` (turn, adjust) |
+| `bench_supply` | L2 | powered | `control` (press, switch), `display` (read), `dial` (turn, adjust) |
+| `bench_screw_press` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `ram` (press, compress) |
 | `glazed_doughnut` | L3 | foam | `top` (grasp, compress) |
 | `custard_flan` | L3 | foam | `top` (grasp, compress) |
 | `macaron` | L3 | foam | `top` (grasp, compress) |
 | `button_mushroom` | L3 | foam | `top` (grasp, compress) |
 | `strawberry` | L3 | foam | `top` (grasp, compress) |
-
-![steamed_bun through baby_bib](task-8.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `steamed_bun` | L3 | foam | `top` (grasp, compress) |
 | `cupcake` | L3 | foam | `top` (grasp, compress) |
 | `rice_ball` | L3 | foam | `top` (grasp, compress) |
@@ -296,4 +308,9 @@ An action describes the purpose of a part. Task success depends on the environme
 | `sun_dress` | L3 | sheet | `grip` (pinch, fold, drape) |
 | `oven_mitt` | L3 | sheet | `grip` (pinch, fold, drape) |
 | `crew_sock` | L3 | sheet | `grip` (pinch, fold, drape) |
+
+![baby_bib through baby_bib](task-9.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `baby_bib` | L3 | sheet | `grip` (pinch, fold, drape) |

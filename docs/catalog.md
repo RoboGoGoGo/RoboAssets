@@ -1,6 +1,6 @@
 # Asset catalog
 
-5,501 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+5,513 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
@@ -3626,14 +3626,22 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `electric_kettle` | 260 × 198 × 246 | — | articulated | control, lid | kitchen | switch, heat | powered |
-| `slot_toaster` | 312 × 190 × 174 | — | articulated | control, carriage | kitchen | switch, heat | powered |
-| `waffle_iron` | 225 × 240 × 140 | — | articulated | control, lid | kitchen | switch, heat | powered |
-| `induction_hob` | 324 × 358 × 50 | — | articulated | control | kitchen | switch, heat | powered |
-| `espresso_machine` | 292 × 367 × 366 | — | articulated | control, shaft | kitchen | switch, dispense | powered |
-| `bench_blender` | 221 × 196 × 382 | — | articulated | control, shaft, lid | kitchen | switch, rotate | powered |
-| `cooling_fan` | 231 × 174 × 339 | — | articulated | control, shaft | kitchen | switch, rotate | powered |
-| `rice_cooker` | 306 × 274 × 230 | — | articulated | control, lid | kitchen | switch, heat | powered |
+| `electric_kettle` | 260 × 198 × 246 | — | articulated | control, lid | kitchen | press, switch, heat, turn | powered |
+| `slot_toaster` | 312 × 190 × 174 | — | articulated | control, carriage | kitchen | press, switch, heat | powered |
+| `waffle_iron` | 225 × 240 × 140 | — | articulated | control, lid | kitchen | press, switch, heat, turn | powered |
+| `induction_hob` | 324 × 358 × 50 | — | articulated | control | kitchen | press, switch, heat | powered |
+| `espresso_machine` | 292 × 367 × 366 | — | articulated | control, shaft | kitchen | press, switch, dispense, turn | powered |
+| `bench_blender` | 221 × 196 × 382 | — | articulated | control, shaft, lid | kitchen | press, switch, rotate, turn | powered |
+| `cooling_fan` | 231 × 180 × 339 | — | articulated | control, shaft, dial | kitchen | press, switch, rotate, turn, cool | powered |
+| `rice_cooker` | 306 × 274 × 230 | — | articulated | control, lid | kitchen | press, switch, heat, turn | powered |
+| `gas_hob` | 378 × 347 × 127 | — | articulated | control, valve | kitchen | press, switch, ignite, turn | powered |
+| `range_hood` | 634 × 386 × 340 | — | articulated | control, shaft, dial | kitchen | press, switch, rotate, turn, cool | powered |
+| `coffee_grinder` | 136 × 150 × 218 | — | articulated | control, shaft, lid | kitchen | press, switch, rotate, turn | powered |
+| `stand_mixer` | 342 × 280 × 423 | — | articulated | control, shaft, dial | kitchen | press, switch, rotate, turn | powered |
+| `electric_griddle` | 576 × 330 × 83 | — | articulated | control, dial | kitchen | press, switch, heat, turn | powered |
+| `milk_frother` | 149 × 176 × 296 | — | articulated | control, shaft | kitchen | press, switch, rotate, turn | powered |
+| `sandwich_press` | 276 × 250 × 149 | — | articulated | control, lid | kitchen | press, switch, heat, turn | powered |
+| `soup_warmer` | 316 × 264 × 270 | — | articulated | control, lid, dial | kitchen | press, switch, heat, turn | powered |
 
 ## powered_electronics
 
@@ -3641,14 +3649,18 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `desk_lantern` | 134 × 158 × 219 | — | articulated | control | workplace | switch, illuminate | powered |
-| `signal_beacon` | 126 × 142 × 220 | — | articulated | control | workplace | switch, illuminate | powered |
-| `pocket_radio` | 165 × 67 × 249 | — | articulated | control, tuner | workplace | switch, tune | powered |
-| `solder_station` | 252 × 180 × 157 | — | articulated | control | workplace | switch, heat | powered |
-| `battery_tester` | 130 × 118 × 57 | — | articulated | control | workplace | switch, measure | powered |
-| `motorized_slider` | 326 × 142 × 77 | — | articulated | control, carriage | workplace | switch, slide | powered |
-| `turntable_player` | 443 × 364 × 95 | — | articulated | control, shaft | workplace | switch, rotate | powered |
-| `morse_key` | 122 × 124 × 88 | — | articulated | control | workplace | switch, signal | powered |
+| `desk_lantern` | 134 × 158 × 219 | — | articulated | control | workplace | press, switch, illuminate | powered |
+| `signal_beacon` | 126 × 142 × 220 | — | articulated | control | workplace | press, switch, illuminate | powered |
+| `pocket_radio` | 165 × 67 × 249 | — | articulated | control, tuner | workplace | press, switch, tune, turn | powered |
+| `solder_station` | 252 × 180 × 157 | — | articulated | control | workplace | press, switch, heat | powered |
+| `battery_tester` | 130 × 118 × 57 | — | articulated | control | workplace | press, switch, measure | powered |
+| `motorized_slider` | 326 × 142 × 77 | — | articulated | control, carriage | workplace | press, switch, slide | powered |
+| `turntable_player` | 443 × 364 × 95 | — | articulated | control, shaft | workplace | press, switch, rotate, turn | powered |
+| `morse_key` | 122 × 124 × 88 | — | articulated | control | workplace | press, switch, signal | powered |
+| `air_purifier` | 211 × 212 × 394 | — | articulated | control, shaft | workplace | press, switch, rotate, turn, cool | powered |
+| `rotary_dimmer` | 198 × 183 × 202 | — | articulated | control, dial | workplace | press, switch, illuminate, turn | powered |
+| `bench_supply` | 281 × 230 × 118 | — | articulated | control, dial | workplace | press, switch, measure, turn | powered |
+| `bench_screw_press` | 260 × 220 × 375 | — | articulated | control, shaft, ram | workplace | press, switch, tighten, turn | powered |
 
 ## cook_heads
 

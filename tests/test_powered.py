@@ -56,7 +56,7 @@ def test_live_controls(name):
         device.step({"tuner": 1.2}, steps=75)
         assert device.screen != before
     elif kind == "meter":
-        assert 0 < state["load.voltage"] < 1.5
+        assert 0 < state["load.voltage"] < spec["power"][0]
     elif kind == "light":
         assert device.snapshot().asset.parts != device.place.asset.parts
     if spec["guard"]:
@@ -66,3 +66,74 @@ def test_live_controls(name):
     device.reset()
     assert device.screen == "OFF"
     assert device.place.state(device.world)["supply.charge"] == 14400
+
+
+@pytest.mark.parametrize("name", ["cooling_fan", "range_hood", "air_purifier"])
+def test_forced_cooling_and_coast(name):
+    pytest.importorskip("robophysics")
+    fan = ra.Device(name)
+    passive = ra.Device(name)
+    fan.press("power")
+    initial = fan.step(steps=180)
+    if "dial.q" in initial:
+        fan.turn(3, steps=200)
+    active = fan.step(steps=180)
+    idle = passive.step(steps=round(fan.world.time / fan.world.dt))
+    assert active["air.flow"] > 0 == idle["air.flow"]
+    assert active["target.temperature"] < idle["target.temperature"]
+    assert 0 <= active["shaft.q"] < 2 * np.pi
+    assert active["shaft.v"] > initial["shaft.v"]
+    off = fan.switch(False)
+    assert 0 < off["air.flow"] < active["air.flow"]
+    assert fan.step(steps=100)["air.flow"] < off["air.flow"]
+    fan.reset()
+    assert fan.step()["air.flow"] == 0
+
+
+def test_burner_requires_power_and_open_valve():
+    pytest.importorskip("robophysics")
+    hob = ra.Device("gas_hob")
+    assert hob.turn(1)["burner.watts"] == 0
+    hob.reset()
+    assert hob.press("power")["burner.watts"] == 0
+    low = hob.turn(1)
+    high = hob.turn(3, steps=200)
+    assert 0 < low["burner.watts"] < high["burner.watts"]
+    assert high["burner.fuel"] < low["burner.fuel"]
+    assert high["pan.temperature"] > 293.15
+    assert sum(p.name.startswith("flame_") for p in hob.snapshot().asset.parts) == 20
+    closed = hob.turn(-4, steps=195)
+    assert closed["burner.watts"] == 0
+    assert len(hob.snapshot().asset.parts) == len(hob.place.asset.parts)
+    assert hob.step(steps=10)["burner.fuel"] == closed["burner.fuel"]
+    hob.turn(2)
+    assert hob.switch(False)["burner.watts"] == 0
+
+
+@pytest.mark.parametrize(
+    "name", ["bench_supply", "rotary_dimmer", "electric_griddle", "stand_mixer", "soup_warmer"]
+)
+def test_dial_modulates_actual_load(name):
+    pytest.importorskip("robophysics")
+    d = ra.Device(name)
+    assert not d.press("power", force=0.01)["switch.closed"]
+    low = d.press("power")
+    high = d.turn(3, steps=200)
+    assert high["regulator.ohms"] < low["regulator.ohms"]
+    assert high["load.current"] > low["load.current"]
+    assert d.turn(-3, steps=200)["dial.q"] == pytest.approx(0)
+
+
+def test_press_has_ten_mm_lead_and_returns():
+    pytest.importorskip("robophysics")
+    d = ra.Device("bench_screw_press")
+    assert d.step(steps=40)["ram.q"] == 0
+    d.switch()
+    s = d.step(steps=120)
+    assert 0 < s["ram.q"] < 0.08
+    assert s["ram.q"] == pytest.approx(0.01 * s["shaft.q"] / (2 * np.pi))
+    assert d.step(steps=600)["ram.q"] == pytest.approx(0.08)
+    d.switch(False)
+    assert d.step(steps=280)["ram.q"] < 0.08
+    with pytest.raises(ValueError):
+        d.turn(1, key="shaft")
