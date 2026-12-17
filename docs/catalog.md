@@ -1,12 +1,12 @@
 # Asset catalog
 
-2,821 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+4,101 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls)
+[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads)
 
 ## household
 
@@ -3619,3 +3619,1395 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `talkback_key` | 128 × 113 × 56 | — | articulated | control | studio | press, signal | signal |
 | `shutter_release` | 64 × 104 × 63 | — | articulated | control | studio | press, signal | signal |
+
+## cook_heads
+
+![cook_heads](catalog/cook_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `fish_lifter_palm` | 83 × 244 × 27 | 285 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_loop` | 101 × 256 × 26 | 292 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_tee` | 118 × 260 × 28 | 558 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_raised` | 83 × 256 × 85 | 636 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_eye` | 83 × 282 × 23 | 343 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_reach` | 83 × 484 × 26 | 727 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_offset` | 83 × 274 × 72 | 315 | free | — | kitchen | grasp, lift | — |
+| `fish_lifter_guard` | 84 × 262 × 27 | 913 | free | — | kitchen | grasp, lift | — |
+| `wok_shovel_palm` | 94 × 214 × 38 | 483 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_loop` | 101 × 226 × 39 | 490 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_tee` | 118 × 230 × 40 | 757 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_raised` | 94 × 226 × 85 | 834 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_eye` | 94 × 252 × 38 | 542 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_reach` | 94 × 454 × 39 | 925 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_offset` | 94 × 244 × 72 | 513 | free | — | kitchen | grasp, lift, scoop | — |
+| `wok_shovel_guard` | 94 × 232 × 38 | 1112 | free | — | kitchen | grasp, lift, scoop | — |
+| `basting_spoon_palm` | 51 × 210 × 28 | 321 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_loop` | 101 × 222 × 29 | 329 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_tee` | 118 × 226 × 30 | 595 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_raised` | 51 × 222 × 85 | 672 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_eye` | 51 × 248 × 28 | 380 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_reach` | 51 × 450 × 29 | 763 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_offset` | 51 × 240 × 72 | 351 | free | — | kitchen | grasp, lift, pour | — |
+| `basting_spoon_guard` | 84 × 228 × 28 | 950 | free | — | kitchen | grasp, lift, pour | — |
+| `noodle_rake_palm` | 72 × 178 × 40 | 312 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_loop` | 101 × 190 × 38 | 319 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_tee` | 118 × 194 × 39 | 585 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_raised` | 72 × 190 × 106 | 663 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_eye` | 72 × 216 × 37 | 370 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_reach` | 72 × 418 × 38 | 754 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_offset` | 72 × 208 × 92 | 342 | free | — | kitchen | grasp, lift, serve | — |
+| `noodle_rake_guard` | 84 × 196 × 40 | 940 | free | — | kitchen | grasp, lift, serve | — |
+| `pot_scrubber_palm` | 70 × 178 × 38 | 414 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_loop` | 101 × 190 × 36 | 421 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_tee` | 118 × 194 × 38 | 688 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_raised` | 70 × 190 × 104 | 765 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_eye` | 70 × 216 × 35 | 473 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_reach` | 70 × 418 × 36 | 856 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_offset` | 70 × 208 × 90 | 444 | free | — | kitchen | grasp, lift, scrub | — |
+| `pot_scrubber_guard` | 84 × 196 × 38 | 1043 | free | — | kitchen | grasp, lift, scrub | — |
+| `burger_press_palm` | 114 × 226 × 30 | 818 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_loop` | 114 × 238 × 32 | 825 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_tee` | 118 × 242 × 32 | 1091 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_raised` | 114 × 238 × 85 | 1169 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_eye` | 114 × 264 × 30 | 877 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_reach` | 114 × 466 × 32 | 1260 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_offset` | 114 × 256 × 72 | 848 | free | — | kitchen | grasp, lift, press | — |
+| `burger_press_guard` | 114 × 244 × 30 | 1447 | free | — | kitchen | grasp, lift, press | — |
+| `chop_fork_palm` | 38 × 252 × 27 | 189 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_loop` | 101 × 264 × 26 | 196 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_tee` | 118 × 268 × 28 | 462 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_raised` | 38 × 264 × 85 | 540 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_eye` | 38 × 290 × 23 | 247 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_reach` | 38 × 492 × 26 | 631 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_offset` | 38 × 282 × 72 | 219 | free | — | kitchen | grasp, lift, pierce | — |
+| `chop_fork_guard` | 84 × 270 × 27 | 817 | free | — | kitchen | grasp, lift, pierce | — |
+| `rice_scoop_palm` | 62 × 227 × 27 | 153 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_loop` | 101 × 239 × 26 | 160 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_tee` | 118 × 243 × 28 | 426 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_raised` | 62 × 239 × 85 | 503 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_eye` | 62 × 265 × 23 | 211 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_reach` | 62 × 467 × 26 | 594 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_offset` | 62 × 257 × 72 | 183 | free | — | kitchen | grasp, lift, serve | — |
+| `rice_scoop_guard` | 84 × 245 × 27 | 781 | free | — | kitchen | grasp, lift, serve | — |
+| `basket_skimmer_palm` | 101 × 230 × 27 | 346 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_loop` | 101 × 242 × 26 | 353 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_tee` | 118 × 246 × 28 | 620 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_raised` | 101 × 242 × 87 | 697 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_eye` | 101 × 268 × 23 | 405 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_reach` | 101 × 470 × 26 | 788 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_offset` | 101 × 260 × 73 | 376 | free | — | kitchen | grasp, lift, drain | — |
+| `basket_skimmer_guard` | 101 × 248 × 27 | 975 | free | — | kitchen | grasp, lift, drain | — |
+| `mash_grid_palm` | 92 × 198 × 27 | 333 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_loop` | 101 × 210 × 26 | 341 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_tee` | 118 × 214 × 28 | 607 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_raised` | 92 × 210 × 85 | 684 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_eye` | 92 × 236 × 23 | 392 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_reach` | 92 × 438 × 26 | 775 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_offset` | 92 × 228 × 72 | 363 | free | — | kitchen | grasp, lift, mash | — |
+| `mash_grid_guard` | 92 × 216 × 27 | 962 | free | — | kitchen | grasp, lift, mash | — |
+
+## baking_heads
+
+![baking_heads](catalog/baking_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `icing_blade_palm` | 35 × 299 × 27 | 216 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_loop` | 101 × 311 × 26 | 223 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_tee` | 118 × 315 × 28 | 489 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_raised` | 31 × 311 × 85 | 566 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_eye` | 29 × 337 × 23 | 274 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_reach` | 32 × 539 × 26 | 657 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_offset` | 31 × 329 × 72 | 245 | free | — | kitchen | grasp, lift, spread | — |
+| `icing_blade_guard` | 84 × 317 × 27 | 844 | free | — | kitchen | grasp, lift, spread | — |
+| `dough_scraper_palm` | 125 × 216 × 27 | 262 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_loop` | 125 × 228 × 26 | 269 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_tee` | 125 × 232 × 28 | 535 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_raised` | 125 × 228 × 88 | 612 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_eye` | 125 × 254 × 23 | 320 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_reach` | 125 × 456 × 26 | 703 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_offset` | 125 × 246 × 75 | 291 | free | — | kitchen | grasp, lift, scrape | — |
+| `dough_scraper_guard` | 125 × 234 × 27 | 890 | free | — | kitchen | grasp, lift, scrape | — |
+| `pastry_brush_palm` | 49 × 192 × 27 | 233 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_loop` | 101 × 204 × 26 | 240 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_tee` | 118 × 208 × 28 | 506 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_raised` | 49 × 204 × 86 | 584 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_eye` | 49 × 230 × 23 | 292 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_reach` | 49 × 432 × 26 | 675 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_offset` | 49 × 222 × 72 | 263 | free | — | kitchen | grasp, lift, brush | — |
+| `pastry_brush_guard` | 84 × 210 × 27 | 862 | free | — | kitchen | grasp, lift, brush | — |
+| `cake_slice_palm` | 85 × 214 × 27 | 245 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_loop` | 101 × 226 × 26 | 252 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_tee` | 118 × 230 × 28 | 518 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_raised` | 85 × 226 × 85 | 596 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_eye` | 85 × 252 × 23 | 303 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_reach` | 85 × 454 × 26 | 687 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_offset` | 85 × 244 × 72 | 275 | free | — | kitchen | grasp, lift, serve | — |
+| `cake_slice_guard` | 85 × 232 × 27 | 873 | free | — | kitchen | grasp, lift, serve | — |
+| `dough_docker_palm` | 84 × 185 × 35 | 198 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_loop` | 101 × 197 × 33 | 205 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_tee` | 118 × 201 × 34 | 471 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_raised` | 84 × 197 × 100 | 549 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_eye` | 84 × 223 × 32 | 256 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_reach` | 84 × 425 × 33 | 640 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_offset` | 84 × 215 × 87 | 228 | free | — | kitchen | grasp, lift, pierce | — |
+| `dough_docker_guard` | 84 × 203 × 34 | 826 | free | — | kitchen | grasp, lift, pierce | — |
+| `crimp_comb_palm` | 67 × 146 × 27 | 141 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_loop` | 101 × 158 × 26 | 148 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_tee` | 118 × 162 × 28 | 414 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_raised` | 67 × 158 × 85 | 491 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_eye` | 67 × 184 × 23 | 199 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_reach` | 67 × 386 × 26 | 582 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_offset` | 67 × 176 × 72 | 171 | free | — | kitchen | grasp, lift, crimp | — |
+| `crimp_comb_guard` | 84 × 164 × 27 | 769 | free | — | kitchen | grasp, lift, crimp | — |
+| `cookie_frame_palm` | 75 × 198 × 27 | 238 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_loop` | 101 × 210 × 26 | 245 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_tee` | 118 × 214 × 28 | 511 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_raised` | 75 × 210 × 91 | 589 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_eye` | 75 × 236 × 23 | 296 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_reach` | 75 × 438 × 26 | 680 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_offset` | 75 × 228 × 77 | 268 | free | — | kitchen | grasp, lift, stamp | — |
+| `cookie_frame_guard` | 84 × 216 × 27 | 866 | free | — | kitchen | grasp, lift, stamp | — |
+| `dusting_sieve_palm` | 94 × 208 × 30 | 376 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_loop` | 101 × 220 × 29 | 383 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_tee` | 118 × 224 × 29 | 649 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_raised` | 94 × 220 × 95 | 726 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_eye` | 94 × 246 × 29 | 434 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_reach` | 94 × 448 × 29 | 817 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_offset` | 94 × 238 × 81 | 405 | free | — | kitchen | grasp, lift, sift | — |
+| `dusting_sieve_guard` | 94 × 226 × 29 | 1004 | free | — | kitchen | grasp, lift, sift | — |
+| `fondant_roller_palm` | 92 × 170 × 32 | 296 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_loop` | 101 × 182 × 32 | 303 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_tee` | 118 × 186 × 32 | 569 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_raised` | 92 × 182 × 96 | 646 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_eye` | 92 × 208 × 32 | 354 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_reach` | 92 × 410 × 32 | 737 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_offset` | 92 × 200 × 82 | 325 | free | — | kitchen | grasp, lift, roll | — |
+| `fondant_roller_guard` | 92 × 188 × 32 | 924 | free | — | kitchen | grasp, lift, roll | — |
+| `bread_lame_palm` | 35 × 220 × 27 | 146 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_loop` | 101 × 232 × 26 | 153 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_tee` | 118 × 236 × 28 | 419 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_raised` | 31 × 232 × 86 | 497 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_eye` | 29 × 258 × 23 | 204 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_reach` | 32 × 460 × 26 | 588 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_offset` | 31 × 250 × 72 | 176 | free | — | kitchen | grasp, lift, score | — |
+| `bread_lame_guard` | 84 × 238 × 27 | 774 | free | — | kitchen | grasp, lift, score | — |
+
+## garnish_heads
+
+![garnish_heads](catalog/garnish_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `melon_spoon_palm` | 35 × 198 × 27 | 192 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_loop` | 101 × 210 × 26 | 199 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_tee` | 118 × 214 × 28 | 465 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_raised` | 32 × 210 × 85 | 543 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_eye` | 32 × 236 × 24 | 250 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_reach` | 32 × 438 × 26 | 634 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_offset` | 32 × 228 × 72 | 222 | free | — | kitchen | grasp, lift, scoop | — |
+| `melon_spoon_guard` | 84 × 216 × 27 | 820 | free | — | kitchen | grasp, lift, scoop | — |
+| `apple_divider_palm` | 82 × 202 × 27 | 304 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_loop` | 101 × 214 × 26 | 311 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_tee` | 118 × 218 × 28 | 577 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_raised` | 82 × 214 × 90 | 654 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_eye` | 82 × 240 × 23 | 362 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_reach` | 82 × 442 × 26 | 745 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_offset` | 82 × 232 × 76 | 333 | free | — | kitchen | grasp, lift, divide | — |
+| `apple_divider_guard` | 84 × 220 × 27 | 932 | free | — | kitchen | grasp, lift, divide | — |
+| `julienne_palm` | 46 × 149 × 27 | 159 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_loop` | 101 × 161 × 26 | 166 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_tee` | 118 × 165 × 28 | 432 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_raised` | 46 × 161 × 85 | 510 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_eye` | 46 × 187 × 23 | 217 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_reach` | 46 × 389 × 26 | 601 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_offset` | 46 × 179 × 72 | 189 | free | — | kitchen | grasp, lift, strip | — |
+| `julienne_guard` | 84 × 167 × 27 | 787 | free | — | kitchen | grasp, lift, strip | — |
+| `citrus_channel_palm` | 35 × 182 × 27 | 169 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_loop` | 101 × 194 × 26 | 176 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_tee` | 118 × 198 × 28 | 442 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_raised` | 31 × 194 × 85 | 520 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_eye` | 29 × 220 × 23 | 227 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_reach` | 32 × 422 × 26 | 611 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_offset` | 31 × 212 × 72 | 199 | free | — | kitchen | grasp, lift, carve | — |
+| `citrus_channel_guard` | 84 × 200 × 27 | 797 | free | — | kitchen | grasp, lift, carve | — |
+| `olive_picker_palm` | 35 × 214 × 27 | 171 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_loop` | 101 × 226 × 26 | 178 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_tee` | 118 × 230 × 28 | 444 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_raised` | 31 × 226 × 85 | 522 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_eye` | 29 × 252 × 23 | 229 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_reach` | 32 × 454 × 26 | 613 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_offset` | 31 × 244 × 72 | 201 | free | — | kitchen | grasp, lift, pierce | — |
+| `olive_picker_guard` | 84 × 232 × 27 | 799 | free | — | kitchen | grasp, lift, pierce | — |
+| `paring_blade_palm` | 35 × 207 × 27 | 157 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_loop` | 101 × 219 × 26 | 165 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_tee` | 118 × 223 × 28 | 431 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_raised` | 31 × 219 × 85 | 508 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_eye` | 29 × 245 × 23 | 216 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_reach` | 32 × 447 × 26 | 599 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_offset` | 31 × 237 × 72 | 187 | free | — | kitchen | grasp, lift, slice | — |
+| `paring_blade_guard` | 84 × 225 × 27 | 786 | free | — | kitchen | grasp, lift, slice | — |
+| `y_peeler_palm` | 71 × 168 × 27 | 197 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_loop` | 101 × 180 × 26 | 204 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_tee` | 118 × 184 × 28 | 470 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_raised` | 71 × 180 × 85 | 547 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_eye` | 71 × 206 × 23 | 255 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_reach` | 71 × 408 × 26 | 638 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_offset` | 71 × 198 × 72 | 226 | free | — | kitchen | grasp, lift, peel | — |
+| `y_peeler_guard` | 84 × 186 × 27 | 825 | free | — | kitchen | grasp, lift, peel | — |
+| `seed_scoop_palm` | 36 × 194 × 36 | 153 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_loop` | 101 × 206 × 37 | 160 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_tee` | 118 × 210 × 38 | 427 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_raised` | 36 × 206 × 85 | 504 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_eye` | 36 × 232 × 36 | 212 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_reach` | 36 × 434 × 37 | 595 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_offset` | 36 × 224 × 72 | 183 | free | — | kitchen | grasp, lift, scoop | — |
+| `seed_scoop_guard` | 84 × 212 × 36 | 782 | free | — | kitchen | grasp, lift, scoop | — |
+| `herb_comb_palm` | 59 × 171 × 27 | 141 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_loop` | 101 × 183 × 26 | 149 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_tee` | 118 × 187 × 28 | 415 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_raised` | 59 × 183 × 85 | 492 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_eye` | 59 × 209 × 23 | 200 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_reach` | 59 × 411 × 26 | 583 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_offset` | 59 × 201 × 72 | 171 | free | — | kitchen | grasp, lift, strip | — |
+| `herb_comb_guard` | 84 × 189 × 27 | 770 | free | — | kitchen | grasp, lift, strip | — |
+| `can_hook_palm` | 35 × 173 × 40 | 179 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_loop` | 101 × 185 × 38 | 186 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_tee` | 118 × 189 × 40 | 452 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_raised` | 31 × 185 × 106 | 530 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_eye` | 29 × 211 × 37 | 237 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_reach` | 32 × 413 × 38 | 621 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_offset` | 31 × 203 × 92 | 209 | free | — | kitchen | grasp, lift, pry | — |
+| `can_hook_guard` | 84 × 191 × 40 | 807 | free | — | kitchen | grasp, lift, pry | — |
+
+## garden_heads
+
+![garden_heads](catalog/garden_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cultivator_palm` | 102 × 207 × 70 | 313 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_loop` | 102 × 219 × 68 | 321 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_tee` | 118 × 223 × 69 | 587 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_raised` | 102 × 219 × 136 | 664 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_eye` | 102 × 245 × 66 | 372 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_reach` | 102 × 447 × 68 | 755 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_offset` | 102 × 237 × 122 | 343 | free | — | outdoor | grasp, lift, rake | — |
+| `cultivator_guard` | 102 × 225 × 69 | 942 | free | — | outdoor | grasp, lift, rake | — |
+| `leaf_rake_palm` | 185 × 230 × 43 | 209 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_loop` | 185 × 242 × 41 | 216 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_tee` | 185 × 246 × 42 | 482 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_raised` | 185 × 242 × 108 | 560 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_eye` | 185 × 268 × 40 | 267 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_reach` | 185 × 470 × 41 | 651 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_offset` | 185 × 260 × 94 | 239 | free | — | outdoor | grasp, lift, gather | — |
+| `leaf_rake_guard` | 185 × 248 × 42 | 837 | free | — | outdoor | grasp, lift, gather | — |
+| `bulb_spade_palm` | 68 × 289 × 32 | 481 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_loop` | 101 × 301 × 33 | 488 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_tee` | 118 × 305 × 34 | 754 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_raised` | 68 × 301 × 85 | 832 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_eye` | 68 × 327 × 32 | 539 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_reach` | 68 × 529 × 33 | 923 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_offset` | 68 × 319 × 72 | 511 | free | — | outdoor | grasp, lift, dig | — |
+| `bulb_spade_guard` | 84 × 307 × 32 | 1109 | free | — | outdoor | grasp, lift, dig | — |
+| `root_fork_palm` | 90 × 268 × 27 | 439 | free | — | outdoor | grasp, lift | — |
+| `root_fork_loop` | 101 × 280 × 26 | 447 | free | — | outdoor | grasp, lift | — |
+| `root_fork_tee` | 118 × 284 × 28 | 713 | free | — | outdoor | grasp, lift | — |
+| `root_fork_raised` | 90 × 280 × 85 | 790 | free | — | outdoor | grasp, lift | — |
+| `root_fork_eye` | 90 × 306 × 23 | 498 | free | — | outdoor | grasp, lift | — |
+| `root_fork_reach` | 90 × 508 × 26 | 881 | free | — | outdoor | grasp, lift | — |
+| `root_fork_offset` | 90 × 298 × 72 | 469 | free | — | outdoor | grasp, lift | — |
+| `root_fork_guard` | 90 × 286 × 27 | 1068 | free | — | outdoor | grasp, lift | — |
+| `edger_palm` | 146 × 251 × 27 | 594 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_loop` | 146 × 263 × 26 | 601 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_tee` | 146 × 267 × 28 | 867 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_raised` | 146 × 263 × 88 | 945 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_eye` | 146 × 289 × 23 | 652 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_reach` | 146 × 491 × 26 | 1036 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_offset` | 146 × 281 × 74 | 624 | free | — | outdoor | grasp, lift, edge | — |
+| `edger_guard` | 146 × 269 × 27 | 1222 | free | — | outdoor | grasp, lift, edge | — |
+| `grub_hoe_palm` | 105 × 212 × 117 | 1047 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_loop` | 105 × 224 × 115 | 1054 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_tee` | 118 × 228 × 116 | 1321 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_raised` | 105 × 224 × 182 | 1398 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_eye` | 105 × 250 × 114 | 1106 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_reach` | 105 × 452 × 115 | 1489 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_offset` | 105 × 242 × 168 | 1077 | free | — | outdoor | grasp, lift, chop | — |
+| `grub_hoe_guard` | 105 × 230 × 116 | 1676 | free | — | outdoor | grasp, lift, chop | — |
+| `furrower_palm` | 91 × 209 × 57 | 537 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_loop` | 101 × 221 × 55 | 544 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_tee` | 118 × 225 × 56 | 810 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_raised` | 91 × 221 × 122 | 888 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_eye` | 91 × 247 × 53 | 595 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_reach` | 91 × 449 × 55 | 979 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_offset` | 91 × 239 × 108 | 567 | free | — | outdoor | grasp, lift, plough | — |
+| `furrower_guard` | 91 × 227 × 56 | 1165 | free | — | outdoor | grasp, lift, plough | — |
+| `weed_puller_palm` | 35 × 276 × 27 | 302 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_loop` | 101 × 288 × 26 | 310 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_tee` | 118 × 292 × 28 | 576 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_raised` | 31 × 288 × 85 | 653 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_eye` | 29 × 314 × 23 | 361 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_reach` | 32 × 516 × 26 | 744 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_offset` | 31 × 306 × 72 | 332 | free | — | outdoor | grasp, lift, pry | — |
+| `weed_puller_guard` | 84 × 294 × 27 | 931 | free | — | outdoor | grasp, lift, pry | — |
+| `seed_tamper_palm` | 107 × 203 × 42 | 788 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_loop` | 107 × 215 × 41 | 795 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_tee` | 118 × 219 × 41 | 1062 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_raised` | 107 × 215 × 107 | 1139 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_eye` | 107 × 241 × 41 | 847 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_reach` | 107 × 443 × 41 | 1230 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_offset` | 107 × 233 × 93 | 818 | free | — | outdoor | grasp, lift, tamp | — |
+| `seed_tamper_guard` | 107 × 221 × 41 | 1417 | free | — | outdoor | grasp, lift, tamp | — |
+| `transplant_fork_palm` | 45 × 236 × 27 | 241 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_loop` | 101 × 248 × 26 | 248 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_tee` | 118 × 252 × 28 | 514 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_raised` | 45 × 248 × 85 | 592 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_eye` | 45 × 274 × 23 | 299 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_reach` | 45 × 476 × 26 | 683 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_offset` | 45 × 266 × 72 | 271 | free | — | outdoor | grasp, lift, dig | — |
+| `transplant_fork_guard` | 84 × 254 × 27 | 869 | free | — | outdoor | grasp, lift, dig | — |
+
+## wash_heads
+
+![wash_heads](catalog/wash_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `squeegee_palm` | 211 × 173 × 27 | 230 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_loop` | 211 × 185 × 26 | 237 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_tee` | 211 × 189 × 28 | 503 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_raised` | 211 × 185 × 89 | 581 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_eye` | 211 × 211 × 23 | 288 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_reach` | 211 × 413 × 26 | 672 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_offset` | 211 × 203 × 75 | 260 | free | — | cleaning | grasp, lift, wipe | — |
+| `squeegee_guard` | 211 × 191 × 27 | 858 | free | — | cleaning | grasp, lift, wipe | — |
+| `grout_brush_palm` | 35 × 210 × 44 | 170 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_loop` | 101 × 222 × 42 | 177 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_tee` | 118 × 226 × 42 | 444 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_raised` | 31 × 222 × 109 | 521 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_eye` | 29 × 248 × 40 | 229 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_reach` | 32 × 450 × 42 | 612 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_offset` | 31 × 240 × 95 | 200 | free | — | cleaning | grasp, lift, scrub | — |
+| `grout_brush_guard` | 84 × 228 × 43 | 799 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_palm` | 171 × 184 × 55 | 1600 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_loop` | 171 × 196 × 53 | 1607 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_tee` | 171 × 200 × 54 | 1873 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_raised` | 171 × 196 × 121 | 1950 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_eye` | 171 × 222 × 52 | 1658 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_reach` | 171 × 424 × 53 | 2041 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_offset` | 171 × 214 × 107 | 1629 | free | — | cleaning | grasp, lift, scrub | — |
+| `deck_brush_guard` | 171 × 202 × 55 | 2228 | free | — | cleaning | grasp, lift, scrub | — |
+| `glass_pad_palm` | 151 × 202 × 34 | 243 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_loop` | 151 × 214 × 32 | 250 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_tee` | 151 × 218 × 34 | 516 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_raised` | 151 × 214 × 100 | 593 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_eye` | 151 × 240 × 31 | 301 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_reach` | 151 × 442 × 32 | 684 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_offset` | 151 × 232 × 86 | 272 | free | — | cleaning | grasp, lift, wipe | — |
+| `glass_pad_guard` | 151 × 220 × 34 | 871 | free | — | cleaning | grasp, lift, wipe | — |
+| `scouring_pad_palm` | 95 × 233 × 44 | 416 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_loop` | 101 × 245 × 42 | 423 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_tee` | 118 × 249 × 44 | 689 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_raised` | 95 × 245 × 110 | 767 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_eye` | 95 × 271 × 41 | 474 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_reach` | 95 × 473 × 42 | 858 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_offset` | 95 × 263 × 96 | 446 | free | — | cleaning | grasp, lift, scrub | — |
+| `scouring_pad_guard` | 95 × 251 × 44 | 1044 | free | — | cleaning | grasp, lift, scrub | — |
+| `fender_brush_palm` | 76 × 264 × 60 | 1863 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_loop` | 101 × 276 × 58 | 1871 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_tee` | 118 × 280 × 60 | 2137 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_raised` | 76 × 276 × 126 | 2214 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_eye` | 76 × 302 × 57 | 1922 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_reach` | 76 × 504 × 58 | 2305 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_offset` | 76 × 294 × 112 | 1893 | free | — | cleaning | grasp, lift, sweep | — |
+| `fender_brush_guard` | 84 × 282 × 60 | 2492 | free | — | cleaning | grasp, lift, sweep | — |
+| `floor_blade_palm` | 166 × 165 × 27 | 437 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_loop` | 166 × 177 × 26 | 444 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_tee` | 166 × 181 × 28 | 710 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_raised` | 166 × 177 × 87 | 788 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_eye` | 166 × 203 × 23 | 495 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_reach` | 166 × 405 × 26 | 879 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_offset` | 166 × 195 × 73 | 467 | free | — | cleaning | grasp, lift, scrape | — |
+| `floor_blade_guard` | 166 × 183 × 27 | 1065 | free | — | cleaning | grasp, lift, scrape | — |
+| `microfiber_mop_palm` | 209 × 249 × 40 | 310 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_loop` | 209 × 261 × 38 | 317 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_tee` | 209 × 265 × 38 | 584 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_raised` | 209 × 261 × 105 | 661 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_eye` | 209 × 287 × 36 | 369 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_reach` | 209 × 489 × 38 | 752 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_offset` | 209 × 279 × 91 | 340 | free | — | cleaning | grasp, lift, wipe | — |
+| `microfiber_mop_guard` | 209 × 267 × 39 | 939 | free | — | cleaning | grasp, lift, wipe | — |
+| `lint_roller_palm` | 124 × 188 × 50 | 516 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_loop` | 124 × 200 × 50 | 523 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_tee` | 124 × 204 × 50 | 790 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_raised` | 124 × 200 × 106 | 867 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_eye` | 124 × 226 × 50 | 575 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_reach` | 124 × 428 × 50 | 958 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_offset` | 124 × 218 × 92 | 546 | free | — | cleaning | grasp, lift, roll | — |
+| `lint_roller_guard` | 124 × 206 × 50 | 1145 | free | — | cleaning | grasp, lift, roll | — |
+| `dust_scoop_palm` | 178 × 275 × 47 | 274 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_loop` | 178 × 287 × 48 | 281 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_tee` | 178 × 291 × 49 | 547 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_raised` | 178 × 287 × 85 | 624 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_eye` | 178 × 313 × 46 | 332 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_reach` | 178 × 515 × 48 | 715 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_offset` | 178 × 305 × 72 | 304 | free | — | cleaning | grasp, lift, sweep | — |
+| `dust_scoop_guard` | 178 × 293 × 47 | 902 | free | — | cleaning | grasp, lift, sweep | — |
+
+## care_heads
+
+![care_heads](catalog/care_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `detangler_palm` | 81 × 184 × 27 | 147 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_loop` | 101 × 196 × 26 | 154 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_tee` | 118 × 200 × 28 | 420 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_raised` | 81 × 196 × 85 | 498 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_eye` | 81 × 222 × 23 | 205 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_reach` | 81 × 424 × 26 | 589 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_offset` | 81 × 214 × 72 | 177 | free | — | bathroom | grasp, lift, comb | — |
+| `detangler_guard` | 84 × 202 × 27 | 775 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_palm` | 82 × 162 × 27 | 183 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_loop` | 101 × 174 × 26 | 190 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_tee` | 118 × 178 × 28 | 456 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_raised` | 82 × 174 × 85 | 533 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_eye` | 82 × 200 × 23 | 241 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_reach` | 82 × 402 × 26 | 624 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_offset` | 82 × 192 × 72 | 213 | free | — | bathroom | grasp, lift, comb | — |
+| `fine_comb_guard` | 84 × 180 × 27 | 811 | free | — | bathroom | grasp, lift, comb | — |
+| `paddle_brush_palm` | 66 × 215 × 40 | 245 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_loop` | 101 × 227 × 38 | 252 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_tee` | 118 × 231 × 40 | 518 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_raised` | 66 × 227 × 106 | 595 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_eye` | 66 × 253 × 37 | 303 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_reach` | 66 × 455 × 38 | 686 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_offset` | 66 × 245 × 92 | 274 | free | — | bathroom | grasp, lift, brush | — |
+| `paddle_brush_guard` | 84 × 233 × 40 | 873 | free | — | bathroom | grasp, lift, brush | — |
+| `nail_buffer_palm` | 35 × 198 × 27 | 150 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_loop` | 101 × 210 × 26 | 157 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_tee` | 118 × 214 × 28 | 423 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_raised` | 35 × 210 × 91 | 501 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_eye` | 35 × 236 × 23 | 208 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_reach` | 35 × 438 × 26 | 592 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_offset` | 35 × 228 × 77 | 180 | free | — | bathroom | grasp, lift, buff | — |
+| `nail_buffer_guard` | 84 × 216 × 27 | 778 | free | — | bathroom | grasp, lift, buff | — |
+| `heel_file_palm` | 47 × 212 × 27 | 252 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_loop` | 101 × 224 × 26 | 260 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_tee` | 118 × 228 × 28 | 526 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_raised` | 47 × 224 × 88 | 603 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_eye` | 47 × 250 × 23 | 311 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_reach` | 47 × 452 × 26 | 694 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_offset` | 47 × 242 × 74 | 282 | free | — | bathroom | grasp, lift, file | — |
+| `heel_file_guard` | 84 × 230 × 27 | 881 | free | — | bathroom | grasp, lift, file | — |
+| `shampoo_massager_palm` | 71 × 181 × 34 | 201 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_loop` | 101 × 193 × 32 | 208 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_tee` | 118 × 197 × 34 | 475 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_raised` | 71 × 193 × 100 | 552 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_eye` | 71 × 219 × 31 | 260 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_reach` | 71 × 421 × 32 | 643 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_offset` | 71 × 211 × 86 | 231 | free | — | bathroom | grasp, lift, massage | — |
+| `shampoo_massager_guard` | 84 × 199 × 34 | 830 | free | — | bathroom | grasp, lift, massage | — |
+| `face_roller_palm` | 64 × 158 × 27 | 211 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_loop` | 101 × 170 × 26 | 218 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_tee` | 118 × 174 × 28 | 484 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_raised` | 64 × 170 × 90 | 562 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_eye` | 64 × 196 × 23 | 269 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_reach` | 64 × 398 × 26 | 653 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_offset` | 64 × 188 × 76 | 241 | free | — | bathroom | grasp, lift, roll | — |
+| `face_roller_guard` | 84 × 176 × 27 | 839 | free | — | bathroom | grasp, lift, roll | — |
+| `mask_spreader_palm` | 45 × 188 × 27 | 172 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_loop` | 101 × 200 × 26 | 179 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_tee` | 118 × 204 × 28 | 446 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_raised` | 45 × 200 × 85 | 523 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_eye` | 45 × 226 × 23 | 231 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_reach` | 45 × 428 × 26 | 614 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_offset` | 45 × 218 × 72 | 202 | free | — | bathroom | grasp, lift, spread | — |
+| `mask_spreader_guard` | 84 × 206 × 27 | 801 | free | — | bathroom | grasp, lift, spread | — |
+| `shaving_brush_palm` | 41 × 192 × 34 | 300 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_loop` | 101 × 204 × 34 | 308 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_tee` | 118 × 208 × 34 | 574 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_raised` | 41 × 204 × 98 | 651 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_eye` | 41 × 230 × 34 | 359 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_reach` | 41 × 432 × 34 | 742 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_offset` | 41 × 222 × 84 | 330 | free | — | bathroom | grasp, lift, lather | — |
+| `shaving_brush_guard` | 84 × 210 × 34 | 929 | free | — | bathroom | grasp, lift, lather | — |
+| `mirror_paddle_palm` | 66 × 206 × 27 | 226 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_loop` | 101 × 218 × 26 | 234 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_tee` | 118 × 222 × 28 | 500 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_raised` | 66 × 218 × 85 | 577 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_eye` | 66 × 244 × 23 | 285 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_reach` | 66 × 446 × 26 | 668 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_offset` | 66 × 236 × 72 | 256 | free | — | bathroom | grasp, lift, inspect | — |
+| `mirror_paddle_guard` | 84 × 224 × 27 | 855 | free | — | bathroom | grasp, lift, inspect | — |
+
+## decorating_heads
+
+![decorating_heads](catalog/decorating_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `wall_roller_palm` | 198 × 182 × 44 | 656 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_loop` | 198 × 194 × 44 | 663 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_tee` | 198 × 198 × 44 | 930 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_raised` | 198 × 194 × 103 | 1007 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_eye` | 198 × 220 × 44 | 715 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_reach` | 198 × 422 × 44 | 1098 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_offset` | 198 × 212 × 88 | 686 | free | — | workshop | grasp, lift, roll | — |
+| `wall_roller_guard` | 198 × 200 × 44 | 1285 | free | — | workshop | grasp, lift, roll | — |
+| `seam_roller_palm` | 53 × 176 × 38 | 241 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_loop` | 101 × 188 × 38 | 248 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_tee` | 118 × 192 × 38 | 515 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_raised` | 53 × 188 × 100 | 592 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_eye` | 53 × 214 × 38 | 300 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_reach` | 53 × 416 × 38 | 683 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_offset` | 53 × 206 × 86 | 271 | free | — | workshop | grasp, lift, press | — |
+| `seam_roller_guard` | 84 × 194 × 38 | 870 | free | — | workshop | grasp, lift, press | — |
+| `fan_brush_palm` | 65 × 215 × 27 | 275 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_loop` | 101 × 227 × 26 | 282 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_tee` | 118 × 231 × 28 | 548 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_raised` | 65 × 227 × 87 | 625 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_eye` | 65 × 253 × 23 | 333 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_reach` | 65 × 455 × 26 | 716 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_offset` | 65 × 245 × 73 | 304 | free | — | workshop | grasp, lift, paint | — |
+| `fan_brush_guard` | 84 × 233 × 27 | 903 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_palm` | 35 × 217 × 27 | 179 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_loop` | 101 × 229 × 26 | 186 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_tee` | 118 × 233 × 28 | 453 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_raised` | 31 × 229 × 85 | 530 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_eye` | 29 × 255 × 23 | 238 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_reach` | 32 × 457 × 26 | 621 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_offset` | 31 × 247 × 72 | 209 | free | — | workshop | grasp, lift, paint | — |
+| `trim_brush_guard` | 84 × 235 × 27 | 808 | free | — | workshop | grasp, lift, paint | — |
+| `paste_spreader_palm` | 175 × 196 × 27 | 204 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_loop` | 175 × 208 × 26 | 212 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_tee` | 175 × 212 × 28 | 478 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_raised` | 175 × 208 × 85 | 555 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_eye` | 175 × 234 × 23 | 263 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_reach` | 175 × 436 × 26 | 646 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_offset` | 175 × 226 × 72 | 234 | free | — | workshop | grasp, lift, spread | — |
+| `paste_spreader_guard` | 175 × 214 × 27 | 833 | free | — | workshop | grasp, lift, spread | — |
+| `wall_scraper_palm` | 94 × 197 × 27 | 271 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_loop` | 101 × 209 × 26 | 278 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_tee` | 118 × 213 × 28 | 545 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_raised` | 94 × 209 × 85 | 622 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_eye` | 94 × 235 × 23 | 330 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_reach` | 94 × 437 × 26 | 713 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_offset` | 94 × 227 × 72 | 301 | free | — | workshop | grasp, lift, strip | — |
+| `wall_scraper_guard` | 94 × 215 × 27 | 900 | free | — | workshop | grasp, lift, strip | — |
+| `putty_knife_palm` | 39 × 220 × 27 | 187 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_loop` | 101 × 232 × 26 | 194 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_tee` | 118 × 236 × 28 | 460 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_raised` | 39 × 232 × 85 | 537 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_eye` | 39 × 258 × 23 | 245 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_reach` | 39 × 460 × 26 | 628 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_offset` | 39 × 250 × 72 | 216 | free | — | workshop | grasp, lift, fill | — |
+| `putty_knife_guard` | 84 × 238 × 27 | 815 | free | — | workshop | grasp, lift, fill | — |
+| `glazing_hook_palm` | 35 × 212 × 45 | 274 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_loop` | 101 × 224 × 42 | 281 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_tee` | 118 × 228 × 44 | 547 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_raised` | 31 × 224 × 110 | 625 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_eye` | 29 × 250 × 41 | 332 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_reach` | 32 × 452 × 42 | 716 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_offset` | 31 × 242 × 96 | 304 | free | — | workshop | grasp, lift | — |
+| `glazing_hook_guard` | 84 × 230 × 44 | 902 | free | — | workshop | grasp, lift | — |
+| `pattern_comb_palm` | 112 × 154 × 27 | 144 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_loop` | 112 × 166 × 26 | 151 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_tee` | 118 × 170 × 28 | 417 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_raised` | 112 × 166 × 85 | 495 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_eye` | 112 × 192 × 23 | 202 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_reach` | 112 × 394 × 26 | 586 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_offset` | 112 × 184 × 72 | 174 | free | — | workshop | grasp, lift, texture | — |
+| `pattern_comb_guard` | 112 × 172 × 27 | 772 | free | — | workshop | grasp, lift, texture | — |
+| `stipple_pad_palm` | 110 × 197 × 40 | 217 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_loop` | 110 × 209 × 38 | 224 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_tee` | 118 × 213 × 38 | 490 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_raised` | 110 × 209 × 105 | 567 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_eye` | 110 × 235 × 36 | 275 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_reach` | 110 × 437 × 38 | 658 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_offset` | 110 × 227 × 91 | 247 | free | — | workshop | grasp, lift, dab | — |
+| `stipple_pad_guard` | 110 × 215 × 39 | 845 | free | — | workshop | grasp, lift, dab | — |
+
+## masonry_heads
+
+![masonry_heads](catalog/masonry_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `notch_trowel_palm` | 167 × 228 × 27 | 527 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_loop` | 167 × 240 × 26 | 534 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_tee` | 167 × 244 × 28 | 801 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_raised` | 167 × 240 × 85 | 878 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_eye` | 167 × 266 × 23 | 586 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_reach` | 167 × 468 × 26 | 969 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_offset` | 167 × 258 × 72 | 557 | free | — | workshop | grasp, lift, spread | — |
+| `notch_trowel_guard` | 167 × 246 × 27 | 1156 | free | — | workshop | grasp, lift, spread | — |
+| `pointing_trowel_palm` | 78 × 235 × 27 | 264 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_loop` | 101 × 247 × 26 | 271 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_tee` | 118 × 251 × 28 | 537 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_raised` | 78 × 247 × 85 | 615 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_eye` | 78 × 273 × 23 | 322 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_reach` | 78 × 475 × 26 | 706 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_offset` | 78 × 265 × 72 | 294 | free | — | workshop | grasp, lift, point | — |
+| `pointing_trowel_guard` | 84 × 253 × 27 | 892 | free | — | workshop | grasp, lift, point | — |
+| `corner_trowel_palm` | 77 × 246 × 86 | 668 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_loop` | 101 × 258 × 88 | 675 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_tee` | 118 × 262 × 88 | 941 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_raised` | 77 × 258 × 85 | 1018 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_eye` | 77 × 284 × 86 | 726 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_reach` | 77 × 486 × 88 | 1109 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_offset` | 77 × 276 × 80 | 697 | free | — | workshop | grasp, lift, finish | — |
+| `corner_trowel_guard` | 84 × 264 × 86 | 1296 | free | — | workshop | grasp, lift, finish | — |
+| `float_pad_palm` | 154 × 334 × 32 | 712 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_loop` | 154 × 346 × 30 | 720 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_tee` | 154 × 350 × 32 | 986 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_raised` | 154 × 346 × 98 | 1063 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_eye` | 154 × 372 × 29 | 771 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_reach` | 154 × 574 × 30 | 1154 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_offset` | 154 × 364 × 84 | 742 | free | — | workshop | grasp, lift, float | — |
+| `float_pad_guard` | 154 × 352 × 32 | 1341 | free | — | workshop | grasp, lift, float | — |
+| `groove_trowel_palm` | 122 × 269 × 33 | 890 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_loop` | 122 × 281 × 31 | 897 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_tee` | 122 × 285 × 32 | 1163 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_raised` | 122 × 281 × 98 | 1240 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_eye` | 122 × 307 × 30 | 948 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_reach` | 122 × 509 × 31 | 1331 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_offset` | 122 × 299 × 84 | 920 | free | — | workshop | grasp, lift, groove | — |
+| `groove_trowel_guard` | 122 × 287 × 32 | 1518 | free | — | workshop | grasp, lift, groove | — |
+| `brick_raker_palm` | 60 × 197 × 55 | 234 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_loop` | 101 × 209 × 53 | 241 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_tee` | 118 × 213 × 54 | 507 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_raised` | 60 × 209 × 120 | 584 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_eye` | 60 × 235 × 51 | 292 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_reach` | 60 × 437 × 53 | 675 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_offset` | 60 × 227 × 106 | 263 | free | — | workshop | grasp, lift, rake | — |
+| `brick_raker_guard` | 84 × 215 × 54 | 862 | free | — | workshop | grasp, lift, rake | — |
+| `stone_chisel_palm` | 46 × 254 × 27 | 280 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_loop` | 101 × 266 × 26 | 287 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_tee` | 118 × 270 × 28 | 553 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_raised` | 46 × 266 × 85 | 631 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_eye` | 46 × 292 × 23 | 338 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_reach` | 46 × 494 × 26 | 722 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_offset` | 46 × 284 × 72 | 310 | free | — | workshop | grasp, lift, chisel | — |
+| `stone_chisel_guard` | 84 × 272 × 27 | 908 | free | — | workshop | grasp, lift, chisel | — |
+| `joint_iron_palm` | 35 × 264 × 28 | 413 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_loop` | 101 × 276 × 26 | 420 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_tee` | 118 × 280 × 28 | 687 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_raised` | 31 × 276 × 94 | 764 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_eye` | 29 × 302 × 24 | 472 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_reach` | 32 × 504 × 26 | 855 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_offset` | 31 × 294 × 80 | 443 | free | — | workshop | grasp, lift, smooth | — |
+| `joint_iron_guard` | 84 × 282 × 28 | 1042 | free | — | workshop | grasp, lift, smooth | — |
+| `render_comb_palm` | 144 × 182 × 27 | 266 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_loop` | 144 × 194 × 26 | 273 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_tee` | 144 × 198 × 28 | 540 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_raised` | 144 × 194 × 85 | 617 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_eye` | 144 × 220 × 23 | 325 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_reach` | 144 × 422 × 26 | 708 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_offset` | 144 × 212 × 72 | 296 | free | — | workshop | grasp, lift, scratch | — |
+| `render_comb_guard` | 144 × 200 × 27 | 895 | free | — | workshop | grasp, lift, scratch | — |
+| `tile_sponge_palm` | 145 × 260 × 50 | 754 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_loop` | 145 × 272 × 48 | 762 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_tee` | 145 × 276 × 48 | 1028 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_raised` | 145 × 272 × 115 | 1105 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_eye` | 145 × 298 × 46 | 813 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_reach` | 145 × 500 × 48 | 1196 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_offset` | 145 × 290 × 101 | 784 | free | — | workshop | grasp, lift, wipe | — |
+| `tile_sponge_guard` | 145 × 278 × 49 | 1383 | free | — | workshop | grasp, lift, wipe | — |
+
+## service_heads
+
+![service_heads](catalog/service_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `blade_driver_palm` | 35 × 207 × 27 | 172 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_loop` | 101 × 219 × 26 | 180 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_tee` | 118 × 223 × 28 | 446 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_raised` | 31 × 219 × 85 | 523 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_eye` | 29 × 245 × 23 | 231 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_reach` | 32 × 447 × 26 | 614 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_offset` | 31 × 237 × 72 | 202 | free | — | industrial | grasp, lift, turn | — |
+| `blade_driver_guard` | 84 × 225 × 27 | 801 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_palm` | 35 × 209 × 27 | 178 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_loop` | 101 × 221 × 26 | 185 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_tee` | 118 × 225 × 28 | 451 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_raised` | 31 × 221 × 86 | 529 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_eye` | 29 × 247 × 23 | 236 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_reach` | 32 × 449 × 26 | 620 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_offset` | 31 × 239 × 72 | 208 | free | — | industrial | grasp, lift, turn | — |
+| `cross_bit_guard` | 84 × 227 × 27 | 806 | free | — | industrial | grasp, lift, turn | — |
+| `square_bit_palm` | 35 × 213 × 27 | 178 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_loop` | 101 × 225 × 26 | 185 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_tee` | 118 × 229 × 28 | 451 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_raised` | 31 × 225 × 85 | 529 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_eye` | 29 × 251 × 23 | 236 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_reach` | 32 × 453 × 26 | 620 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_offset` | 31 × 243 × 72 | 208 | free | — | industrial | grasp, lift, drive | — |
+| `square_bit_guard` | 84 × 231 × 27 | 806 | free | — | industrial | grasp, lift, drive | — |
+| `wing_key_palm` | 35 × 212 × 27 | 289 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_loop` | 101 × 224 × 26 | 296 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_tee` | 118 × 228 × 28 | 562 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_raised` | 31 × 224 × 88 | 639 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_eye` | 29 × 250 × 23 | 347 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_reach` | 32 × 452 × 26 | 730 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_offset` | 31 × 242 × 74 | 318 | free | — | industrial | grasp, lift, turn | — |
+| `wing_key_guard` | 84 × 230 × 27 | 917 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_palm` | 36 × 188 × 27 | 278 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_loop` | 101 × 200 × 26 | 285 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_tee` | 118 × 204 × 28 | 551 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_raised` | 36 × 200 × 88 | 628 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_eye` | 36 × 226 × 23 | 336 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_reach` | 36 × 428 × 26 | 719 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_offset` | 36 × 218 × 74 | 308 | free | — | industrial | grasp, lift, turn | — |
+| `spanner_bit_guard` | 84 × 206 × 27 | 906 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_palm` | 35 × 214 × 28 | 321 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_loop` | 101 × 226 × 26 | 328 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_tee` | 118 × 230 × 28 | 594 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_raised` | 32 × 226 × 94 | 672 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_eye` | 32 × 252 × 26 | 379 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_reach` | 32 × 454 × 26 | 763 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_offset` | 32 × 244 × 80 | 351 | free | — | industrial | grasp, lift, turn | — |
+| `deep_socket_guard` | 84 × 232 × 28 | 949 | free | — | industrial | grasp, lift, turn | — |
+| `pin_punch_palm` | 35 × 228 × 27 | 254 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_loop` | 101 × 240 × 26 | 262 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_tee` | 118 × 244 × 28 | 528 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_raised` | 31 × 240 × 88 | 605 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_eye` | 29 × 266 × 23 | 313 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_reach` | 32 × 468 × 26 | 696 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_offset` | 31 × 258 × 75 | 284 | free | — | industrial | grasp, lift, align | — |
+| `pin_punch_guard` | 84 × 246 × 27 | 883 | free | — | industrial | grasp, lift, align | — |
+| `trim_fork_palm` | 35 × 225 × 27 | 201 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_loop` | 101 × 237 × 26 | 208 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_tee` | 118 × 241 × 28 | 474 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_raised` | 31 × 237 × 85 | 552 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_eye` | 29 × 263 × 23 | 259 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_reach` | 32 × 465 × 26 | 643 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_offset` | 31 × 255 × 72 | 231 | free | — | industrial | grasp, lift, pry | — |
+| `trim_fork_guard` | 84 × 243 × 27 | 829 | free | — | industrial | grasp, lift, pry | — |
+| `cotter_hook_palm` | 36 × 212 × 27 | 190 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_loop` | 101 × 224 × 26 | 197 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_tee` | 118 × 228 × 28 | 463 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_raised` | 34 × 224 × 85 | 541 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_eye` | 32 × 250 × 23 | 249 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_reach` | 34 × 452 × 26 | 632 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_offset` | 34 × 242 × 72 | 220 | free | — | industrial | grasp, lift, pull | — |
+| `cotter_hook_guard` | 84 × 230 × 27 | 819 | free | — | industrial | grasp, lift, pull | — |
+| `nut_fork_palm` | 35 × 209 × 27 | 262 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_loop` | 101 × 221 × 26 | 269 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_tee` | 118 × 225 × 28 | 535 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_raised` | 34 × 221 × 85 | 612 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_eye` | 34 × 247 × 23 | 320 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_reach` | 34 × 449 × 26 | 703 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_offset` | 34 × 239 × 72 | 292 | free | — | industrial | grasp, lift, turn | — |
+| `nut_fork_guard` | 84 × 227 × 27 | 890 | free | — | industrial | grasp, lift, turn | — |
+
+## board_heads
+
+![board_heads](catalog/board_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `contact_brush_palm` | 35 × 164 × 28 | 209 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_loop` | 101 × 176 × 26 | 216 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_tee` | 118 × 180 × 28 | 482 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_raised` | 31 × 176 × 93 | 559 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_eye` | 29 × 202 × 24 | 267 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_reach` | 32 × 404 × 26 | 650 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_offset` | 31 × 194 × 79 | 238 | free | — | electronics | grasp, lift, clean | — |
+| `contact_brush_guard` | 84 × 182 × 27 | 837 | free | — | electronics | grasp, lift, clean | — |
+| `header_comb_palm` | 47 × 160 × 27 | 136 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_loop` | 101 × 172 × 26 | 143 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_tee` | 118 × 176 × 28 | 409 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_raised` | 47 × 172 × 85 | 486 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_eye` | 47 × 198 × 23 | 194 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_reach` | 47 × 400 × 26 | 577 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_offset` | 47 × 190 × 72 | 166 | free | — | electronics | grasp, lift, align | — |
+| `header_comb_guard` | 84 × 178 × 27 | 764 | free | — | electronics | grasp, lift, align | — |
+| `chip_lifter_palm` | 35 × 211 × 27 | 143 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_loop` | 101 × 223 × 26 | 150 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_tee` | 118 × 227 × 28 | 416 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_raised` | 34 × 223 × 85 | 494 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_eye` | 34 × 249 × 23 | 201 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_reach` | 34 × 451 × 26 | 585 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_offset` | 34 × 241 × 72 | 173 | free | — | electronics | grasp, lift | — |
+| `chip_lifter_guard` | 84 × 229 × 27 | 771 | free | — | electronics | grasp, lift | — |
+| `pin_probe_palm` | 35 × 214 × 27 | 172 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_loop` | 101 × 226 × 26 | 179 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_tee` | 118 × 230 × 28 | 445 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_raised` | 31 × 226 × 85 | 522 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_eye` | 29 × 252 × 23 | 230 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_reach` | 32 × 454 × 26 | 613 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_offset` | 31 × 244 × 72 | 201 | free | — | electronics | grasp, lift, probe | — |
+| `pin_probe_guard` | 84 × 232 × 27 | 800 | free | — | electronics | grasp, lift, probe | — |
+| `spudger_palm` | 35 × 218 × 27 | 175 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_loop` | 101 × 230 × 26 | 182 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_tee` | 118 × 234 × 28 | 448 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_raised` | 31 × 230 × 85 | 526 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_eye` | 29 × 256 × 23 | 234 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_reach` | 32 × 458 × 26 | 617 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_offset` | 31 × 248 × 72 | 205 | free | — | electronics | grasp, lift, pry | — |
+| `spudger_guard` | 84 × 236 × 27 | 804 | free | — | electronics | grasp, lift, pry | — |
+| `latch_pick_palm` | 35 × 197 × 27 | 143 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_loop` | 101 × 209 × 26 | 151 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_tee` | 118 × 213 × 28 | 417 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_raised` | 31 × 209 × 91 | 494 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_eye` | 29 × 235 × 23 | 202 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_reach` | 32 × 437 × 26 | 585 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_offset` | 31 × 227 × 77 | 173 | free | — | electronics | grasp, lift, release | — |
+| `latch_pick_guard` | 84 × 215 × 27 | 772 | free | — | electronics | grasp, lift, release | — |
+| `edge_cleaner_palm` | 35 × 194 × 27 | 140 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_loop` | 101 × 206 × 26 | 147 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_tee` | 118 × 210 × 28 | 414 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_raised` | 31 × 206 × 85 | 491 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_eye` | 29 × 232 × 23 | 199 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_reach` | 32 × 434 × 26 | 582 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_offset` | 31 × 224 × 72 | 170 | free | — | electronics | grasp, lift, wipe | — |
+| `edge_cleaner_guard` | 84 × 212 × 27 | 769 | free | — | electronics | grasp, lift, wipe | — |
+| `wire_guide_palm` | 35 × 212 × 27 | 220 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_loop` | 101 × 224 × 26 | 227 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_tee` | 118 × 228 × 28 | 493 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_raised` | 31 × 224 × 87 | 571 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_eye` | 29 × 250 × 23 | 278 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_reach` | 32 × 452 × 26 | 662 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_offset` | 31 × 242 × 73 | 250 | free | — | electronics | grasp, lift, route | — |
+| `wire_guide_guard` | 84 × 230 × 27 | 848 | free | — | electronics | grasp, lift, route | — |
+| `ribbon_press_palm` | 52 × 161 × 27 | 151 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_loop` | 101 × 173 × 26 | 158 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_tee` | 118 × 177 × 28 | 424 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_raised` | 52 × 173 × 88 | 502 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_eye` | 52 × 199 × 23 | 209 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_reach` | 52 × 401 × 26 | 593 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_offset` | 52 × 191 × 74 | 181 | free | — | electronics | grasp, lift, press | — |
+| `ribbon_press_guard` | 84 × 179 × 27 | 779 | free | — | electronics | grasp, lift, press | — |
+| `shield_lifter_palm` | 35 × 205 × 27 | 189 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_loop` | 101 × 217 × 26 | 196 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_tee` | 118 × 221 × 28 | 462 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_raised` | 31 × 217 × 85 | 540 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_eye` | 30 × 243 × 23 | 247 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_reach` | 32 × 445 × 26 | 631 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_offset` | 31 × 235 × 72 | 219 | free | — | electronics | grasp, lift | — |
+| `shield_lifter_guard` | 84 × 223 × 27 | 817 | free | — | electronics | grasp, lift | — |
+
+## fabric_heads
+
+![fabric_heads](catalog/fabric_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `seam_opener_palm` | 35 × 207 × 27 | 144 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_loop` | 101 × 219 × 26 | 151 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_tee` | 118 × 223 × 28 | 417 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_raised` | 31 × 219 × 86 | 495 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_eye` | 29 × 245 × 23 | 202 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_reach` | 32 × 447 × 26 | 586 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_offset` | 31 × 237 × 72 | 174 | free | — | textiles | grasp, lift, separate | — |
+| `seam_opener_guard` | 84 × 225 × 27 | 772 | free | — | textiles | grasp, lift, separate | — |
+| `button_hook_palm` | 35 × 227 × 27 | 184 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_loop` | 101 × 239 × 26 | 191 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_tee` | 118 × 243 × 28 | 457 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_raised` | 31 × 239 × 85 | 534 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_eye` | 29 × 265 × 23 | 242 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_reach` | 32 × 467 × 26 | 625 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_offset` | 31 × 257 × 72 | 213 | free | — | textiles | grasp, lift, pull | — |
+| `button_hook_guard` | 84 × 245 × 27 | 812 | free | — | textiles | grasp, lift, pull | — |
+| `hem_roller_palm` | 49 × 164 × 28 | 204 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_loop` | 101 × 176 × 26 | 211 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_tee` | 118 × 180 × 28 | 477 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_raised` | 49 × 176 × 94 | 554 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_eye` | 49 × 202 × 26 | 262 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_reach` | 49 × 404 × 26 | 645 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_offset` | 49 × 194 × 80 | 234 | free | — | textiles | grasp, lift, press | — |
+| `hem_roller_guard` | 84 × 182 × 28 | 832 | free | — | textiles | grasp, lift, press | — |
+| `nap_brush_palm` | 57 × 212 × 34 | 170 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_loop` | 101 × 224 × 32 | 177 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_tee` | 118 × 228 × 32 | 443 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_raised` | 57 × 224 × 99 | 521 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_eye` | 57 × 250 × 30 | 228 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_reach` | 57 × 452 × 32 | 612 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_offset` | 57 × 242 × 85 | 200 | free | — | textiles | grasp, lift, raise | — |
+| `nap_brush_guard` | 84 × 230 × 33 | 798 | free | — | textiles | grasp, lift, raise | — |
+| `fabric_smoother_palm` | 75 × 246 × 27 | 197 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_loop` | 101 × 258 × 26 | 204 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_tee` | 118 × 262 × 28 | 470 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_raised` | 75 × 258 × 88 | 548 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_eye` | 75 × 284 × 23 | 255 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_reach` | 75 × 486 × 26 | 639 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_offset` | 75 × 276 × 74 | 227 | free | — | textiles | grasp, lift, smooth | — |
+| `fabric_smoother_guard` | 84 × 264 × 27 | 825 | free | — | textiles | grasp, lift, smooth | — |
+| `pleat_comb_palm` | 74 × 206 × 27 | 152 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_loop` | 101 × 218 × 26 | 159 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_tee` | 118 × 222 × 28 | 426 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_raised` | 74 × 218 × 85 | 503 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_eye` | 74 × 244 × 23 | 211 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_reach` | 74 × 446 × 26 | 594 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_offset` | 74 × 236 × 72 | 182 | free | — | textiles | grasp, lift, fold | — |
+| `pleat_comb_guard` | 84 × 224 × 27 | 781 | free | — | textiles | grasp, lift, fold | — |
+| `edge_creaser_palm` | 35 × 230 × 27 | 166 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_loop` | 101 × 242 × 26 | 173 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_tee` | 118 × 246 × 28 | 440 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_raised` | 32 × 242 × 88 | 517 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_eye` | 32 × 268 × 23 | 225 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_reach` | 32 × 470 × 26 | 608 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_offset` | 32 × 260 × 74 | 196 | free | — | textiles | grasp, lift, crease | — |
+| `edge_creaser_guard` | 84 × 248 × 27 | 795 | free | — | textiles | grasp, lift, crease | — |
+| `awl_point_palm` | 35 × 229 × 27 | 189 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_loop` | 101 × 241 × 26 | 196 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_tee` | 118 × 245 × 28 | 462 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_raised` | 31 × 241 × 86 | 540 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_eye` | 29 × 267 × 23 | 247 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_reach` | 32 × 469 × 26 | 631 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_offset` | 31 × 259 × 72 | 219 | free | — | textiles | grasp, lift, pierce | — |
+| `awl_point_guard` | 84 × 247 × 27 | 817 | free | — | textiles | grasp, lift, pierce | — |
+| `thread_pick_palm` | 35 × 209 × 27 | 139 | free | — | textiles | grasp, lift | — |
+| `thread_pick_loop` | 101 × 221 × 26 | 146 | free | — | textiles | grasp, lift | — |
+| `thread_pick_tee` | 118 × 225 × 28 | 412 | free | — | textiles | grasp, lift | — |
+| `thread_pick_raised` | 31 × 221 × 85 | 490 | free | — | textiles | grasp, lift | — |
+| `thread_pick_eye` | 29 × 247 × 23 | 198 | free | — | textiles | grasp, lift | — |
+| `thread_pick_reach` | 32 × 449 × 26 | 581 | free | — | textiles | grasp, lift | — |
+| `thread_pick_offset` | 31 × 239 × 72 | 169 | free | — | textiles | grasp, lift | — |
+| `thread_pick_guard` | 84 × 227 × 27 | 768 | free | — | textiles | grasp, lift | — |
+| `chalk_edge_palm` | 35 × 191 × 27 | 248 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_loop` | 101 × 203 × 26 | 256 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_tee` | 118 × 207 × 28 | 522 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_raised` | 35 × 203 × 87 | 599 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_eye` | 35 × 229 × 23 | 307 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_reach` | 35 × 431 × 26 | 690 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_offset` | 35 × 221 × 73 | 278 | free | — | textiles | grasp, lift, mark | — |
+| `chalk_edge_guard` | 84 × 209 × 27 | 877 | free | — | textiles | grasp, lift, mark | — |
+
+## craft_heads
+
+![craft_heads](catalog/craft_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `emboss_plate_palm` | 43 × 172 × 30 | 159 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_loop` | 101 × 184 × 28 | 166 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_tee` | 118 × 188 × 30 | 433 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_raised` | 43 × 184 × 96 | 510 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_eye` | 43 × 210 × 27 | 218 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_reach` | 43 × 412 × 28 | 601 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_offset` | 43 × 202 × 82 | 189 | free | — | office | grasp, lift, stamp | — |
+| `emboss_plate_guard` | 84 × 190 × 30 | 788 | free | — | office | grasp, lift, stamp | — |
+| `ink_brayer_palm` | 107 × 174 × 36 | 349 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_loop` | 107 × 186 × 36 | 356 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_tee` | 118 × 190 × 36 | 622 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_raised` | 107 × 186 × 98 | 699 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_eye` | 107 × 212 × 36 | 407 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_reach` | 107 × 414 × 36 | 790 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_offset` | 107 × 204 × 84 | 378 | free | — | office | grasp, lift, roll | — |
+| `ink_brayer_guard` | 107 × 192 × 36 | 977 | free | — | office | grasp, lift, roll | — |
+| `fold_bone_palm` | 35 × 232 × 27 | 149 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_loop` | 101 × 244 × 26 | 157 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_tee` | 118 × 248 × 28 | 423 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_raised` | 31 × 244 × 85 | 500 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_eye` | 29 × 270 × 23 | 208 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_reach` | 32 × 472 × 26 | 591 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_offset` | 31 × 262 × 72 | 179 | free | — | office | grasp, lift, fold | — |
+| `fold_bone_guard` | 84 × 250 × 27 | 778 | free | — | office | grasp, lift, fold | — |
+| `glue_spreader_palm` | 53 × 193 × 27 | 145 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_loop` | 101 × 205 × 26 | 152 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_tee` | 118 × 209 × 28 | 418 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_raised` | 53 × 205 × 85 | 495 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_eye` | 53 × 231 × 23 | 203 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_reach` | 53 × 433 × 26 | 586 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_offset` | 53 × 223 × 72 | 175 | free | — | office | grasp, lift, spread | — |
+| `glue_spreader_guard` | 84 × 211 × 27 | 773 | free | — | office | grasp, lift, spread | — |
+| `paper_perforator_palm` | 79 × 137 × 34 | 150 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_loop` | 101 × 149 × 32 | 157 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_tee` | 118 × 153 × 33 | 423 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_raised` | 79 × 149 × 100 | 500 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_eye` | 79 × 175 × 30 | 208 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_reach` | 79 × 377 × 32 | 591 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_offset` | 79 × 167 × 86 | 180 | free | — | office | grasp, lift, pierce | — |
+| `paper_perforator_guard` | 84 × 155 × 34 | 778 | free | — | office | grasp, lift, pierce | — |
+| `wax_seal_palm` | 37 × 158 × 36 | 266 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_loop` | 101 × 170 × 34 | 273 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_tee` | 118 × 174 × 34 | 540 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_raised` | 37 × 170 × 101 | 617 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_eye` | 37 × 196 × 32 | 325 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_reach` | 37 × 398 × 34 | 708 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_offset` | 37 × 188 × 87 | 296 | free | — | office | grasp, lift, stamp | — |
+| `wax_seal_guard` | 84 × 176 × 35 | 895 | free | — | office | grasp, lift, stamp | — |
+| `stencil_brush_palm` | 35 × 166 × 27 | 201 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_loop` | 101 × 178 × 26 | 208 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_tee` | 118 × 182 × 28 | 474 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_raised` | 31 × 178 × 90 | 551 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_eye` | 29 × 204 × 23 | 259 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_reach` | 32 × 406 × 26 | 642 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_offset` | 31 × 196 × 76 | 230 | free | — | office | grasp, lift, paint | — |
+| `stencil_brush_guard` | 84 × 184 × 27 | 829 | free | — | office | grasp, lift, paint | — |
+| `palette_knife_palm` | 35 × 236 × 27 | 167 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_loop` | 101 × 248 × 26 | 174 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_tee` | 118 × 252 × 28 | 440 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_raised` | 31 × 248 × 85 | 518 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_eye` | 31 × 274 × 23 | 225 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_reach` | 32 × 476 × 26 | 609 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_offset` | 31 × 266 × 72 | 197 | free | — | office | grasp, lift, mix | — |
+| `palette_knife_guard` | 84 × 254 × 27 | 795 | free | — | office | grasp, lift, mix | — |
+| `book_burnisher_palm` | 37 × 217 × 27 | 161 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_loop` | 101 × 229 × 26 | 169 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_tee` | 118 × 233 × 28 | 435 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_raised` | 37 × 229 × 90 | 512 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_eye` | 37 × 255 × 23 | 220 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_reach` | 37 × 457 × 26 | 603 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_offset` | 37 × 247 × 76 | 191 | free | — | office | grasp, lift, rub | — |
+| `book_burnisher_guard` | 84 × 235 × 27 | 790 | free | — | office | grasp, lift, rub | — |
+| `corner_rounder_palm` | 35 × 195 × 27 | 167 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_loop` | 101 × 207 × 26 | 174 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_tee` | 118 × 211 × 28 | 440 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_raised` | 34 × 207 × 88 | 517 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_eye` | 34 × 233 × 23 | 225 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_reach` | 34 × 435 × 26 | 608 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_offset` | 34 × 225 × 75 | 197 | free | — | office | grasp, lift, shape | — |
+| `corner_rounder_guard` | 84 × 213 × 27 | 795 | free | — | office | grasp, lift, shape | — |
+
+## workshop_heads
+
+![workshop_heads](catalog/workshop_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `rasp_palm` | 35 × 249 × 27 | 302 | free | — | tools | grasp, lift, file | — |
+| `rasp_loop` | 101 × 261 × 26 | 310 | free | — | tools | grasp, lift, file | — |
+| `rasp_tee` | 118 × 265 × 28 | 576 | free | — | tools | grasp, lift, file | — |
+| `rasp_raised` | 31 × 261 × 86 | 653 | free | — | tools | grasp, lift, file | — |
+| `rasp_eye` | 31 × 287 × 23 | 361 | free | — | tools | grasp, lift, file | — |
+| `rasp_reach` | 32 × 489 × 26 | 744 | free | — | tools | grasp, lift, file | — |
+| `rasp_offset` | 31 × 279 × 72 | 332 | free | — | tools | grasp, lift, file | — |
+| `rasp_guard` | 84 × 267 × 27 | 931 | free | — | tools | grasp, lift, file | — |
+| `flat_file_palm` | 35 × 273 × 27 | 286 | free | — | tools | grasp, lift, file | — |
+| `flat_file_loop` | 101 × 285 × 26 | 293 | free | — | tools | grasp, lift, file | — |
+| `flat_file_tee` | 118 × 289 × 28 | 560 | free | — | tools | grasp, lift, file | — |
+| `flat_file_raised` | 31 × 285 × 85 | 637 | free | — | tools | grasp, lift, file | — |
+| `flat_file_eye` | 29 × 311 × 23 | 345 | free | — | tools | grasp, lift, file | — |
+| `flat_file_reach` | 32 × 513 × 26 | 728 | free | — | tools | grasp, lift, file | — |
+| `flat_file_offset` | 31 × 303 × 72 | 316 | free | — | tools | grasp, lift, file | — |
+| `flat_file_guard` | 84 × 291 × 27 | 915 | free | — | tools | grasp, lift, file | — |
+| `wire_wheel_brush_palm` | 35 × 259 × 40 | 478 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_loop` | 101 × 271 × 38 | 485 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_tee` | 118 × 275 × 40 | 751 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_raised` | 33 × 271 × 106 | 828 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_eye` | 33 × 297 × 37 | 536 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_reach` | 33 × 499 × 38 | 919 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_offset` | 33 × 289 × 92 | 507 | free | — | tools | grasp, lift, brush | — |
+| `wire_wheel_brush_guard` | 84 × 277 × 40 | 1106 | free | — | tools | grasp, lift, brush | — |
+| `veneer_chisel_palm` | 35 × 249 × 27 | 228 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_loop` | 101 × 261 × 26 | 235 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_tee` | 118 × 265 × 28 | 502 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_raised` | 31 × 261 × 85 | 579 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_eye` | 29 × 287 × 23 | 287 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_reach` | 32 × 489 × 26 | 670 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_offset` | 31 × 279 × 72 | 258 | free | — | tools | grasp, lift, pare | — |
+| `veneer_chisel_guard` | 84 × 267 × 27 | 857 | free | — | tools | grasp, lift, pare | — |
+| `gouge_palm` | 35 × 219 × 27 | 235 | free | — | tools | grasp, lift, carve | — |
+| `gouge_loop` | 101 × 231 × 26 | 242 | free | — | tools | grasp, lift, carve | — |
+| `gouge_tee` | 118 × 235 × 28 | 508 | free | — | tools | grasp, lift, carve | — |
+| `gouge_raised` | 31 × 231 × 85 | 586 | free | — | tools | grasp, lift, carve | — |
+| `gouge_eye` | 29 × 257 × 23 | 293 | free | — | tools | grasp, lift, carve | — |
+| `gouge_reach` | 32 × 459 × 26 | 677 | free | — | tools | grasp, lift, carve | — |
+| `gouge_offset` | 31 × 249 × 72 | 265 | free | — | tools | grasp, lift, carve | — |
+| `gouge_guard` | 84 × 237 × 27 | 863 | free | — | tools | grasp, lift, carve | — |
+| `nail_fork_palm` | 35 × 260 × 27 | 294 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_loop` | 101 × 272 × 26 | 301 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_tee` | 118 × 276 × 28 | 567 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_raised` | 31 × 272 × 85 | 644 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_eye` | 29 × 298 × 23 | 352 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_reach` | 32 × 500 × 26 | 735 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_offset` | 31 × 290 × 72 | 324 | free | — | tools | grasp, lift, pry | — |
+| `nail_fork_guard` | 84 × 278 × 27 | 922 | free | — | tools | grasp, lift, pry | — |
+| `sanding_block_palm` | 82 × 264 × 27 | 214 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_loop` | 101 × 276 × 26 | 221 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_tee` | 118 × 280 × 28 | 487 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_raised` | 82 × 276 × 88 | 564 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_eye` | 82 × 302 × 23 | 272 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_reach` | 82 × 504 × 26 | 655 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_offset` | 82 × 294 × 74 | 243 | free | — | tools | grasp, lift, sand | — |
+| `sanding_block_guard` | 84 × 282 × 27 | 842 | free | — | tools | grasp, lift, sand | — |
+| `bench_sweep_palm` | 118 × 178 × 72 | 218 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_loop` | 118 × 190 × 70 | 226 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_tee` | 118 × 194 × 72 | 492 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_raised` | 118 × 190 × 138 | 569 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_eye` | 118 × 216 × 69 | 277 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_reach` | 118 × 418 × 70 | 660 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_offset` | 118 × 208 × 124 | 248 | free | — | tools | grasp, lift, sweep | — |
+| `bench_sweep_guard` | 118 × 196 × 72 | 847 | free | — | tools | grasp, lift, sweep | — |
+| `tenon_saw_palm` | 97 × 296 × 27 | 511 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_loop` | 102 × 308 × 26 | 518 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_tee` | 118 × 312 × 28 | 785 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_raised` | 97 × 308 × 85 | 862 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_eye` | 97 × 334 × 23 | 570 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_reach` | 97 × 536 × 26 | 953 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_offset` | 97 × 326 × 72 | 541 | free | — | tools | grasp, lift, saw | — |
+| `tenon_saw_guard` | 97 × 314 × 27 | 1140 | free | — | tools | grasp, lift, saw | — |
+| `paint_hook_palm` | 68 × 233 × 50 | 357 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_loop` | 101 × 245 × 48 | 364 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_tee` | 118 × 249 × 50 | 630 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_raised` | 68 × 245 × 116 | 707 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_eye` | 68 × 271 × 47 | 415 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_reach` | 68 × 473 × 48 | 798 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_offset` | 68 × 263 × 102 | 386 | free | — | tools | grasp, lift, strip | — |
+| `paint_hook_guard` | 84 × 251 × 50 | 985 | free | — | tools | grasp, lift, strip | — |
+
+## field_heads
+
+![field_heads](catalog/field_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `camp_spoon_palm` | 43 × 195 × 27 | 149 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_loop` | 101 × 207 × 26 | 156 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_tee` | 118 × 211 × 28 | 422 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_raised` | 43 × 207 × 85 | 500 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_eye` | 43 × 233 × 24 | 208 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_reach` | 43 × 435 × 26 | 591 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_offset` | 43 × 225 × 72 | 179 | free | — | outdoor | grasp, lift, scoop | — |
+| `camp_spoon_guard` | 84 × 213 × 27 | 778 | free | — | outdoor | grasp, lift, scoop | — |
+| `tent_puller_palm` | 53 × 218 × 27 | 243 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_loop` | 101 × 230 × 26 | 250 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_tee` | 118 × 234 × 28 | 516 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_raised` | 50 × 230 × 85 | 593 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_eye` | 50 × 256 × 23 | 301 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_reach` | 51 × 458 × 26 | 684 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_offset` | 50 × 248 × 72 | 272 | free | — | outdoor | grasp, lift, pull | — |
+| `tent_puller_guard` | 84 × 236 × 27 | 871 | free | — | outdoor | grasp, lift, pull | — |
+| `snow_scraper_palm` | 148 × 192 × 27 | 200 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_loop` | 148 × 204 × 26 | 207 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_tee` | 148 × 208 × 28 | 473 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_raised` | 148 × 204 × 86 | 551 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_eye` | 148 × 230 × 23 | 258 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_reach` | 148 × 432 × 26 | 642 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_offset` | 148 × 222 × 72 | 230 | free | — | outdoor | grasp, lift, scrape | — |
+| `snow_scraper_guard` | 148 × 210 × 27 | 828 | free | — | outdoor | grasp, lift, scrape | — |
+| `trail_spade_palm` | 95 × 296 × 27 | 627 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_loop` | 101 × 308 × 26 | 634 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_tee` | 118 × 312 × 28 | 901 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_raised` | 95 × 308 × 85 | 978 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_eye` | 95 × 334 × 23 | 686 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_reach` | 95 × 536 × 26 | 1069 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_offset` | 95 × 326 × 72 | 657 | free | — | outdoor | grasp, lift, dig | — |
+| `trail_spade_guard` | 95 × 314 × 27 | 1256 | free | — | outdoor | grasp, lift, dig | — |
+| `grill_fork_palm` | 41 × 300 × 27 | 237 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_loop` | 101 × 312 × 26 | 245 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_tee` | 118 × 316 × 28 | 511 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_raised` | 41 × 312 × 85 | 588 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_eye` | 41 × 338 × 23 | 296 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_reach` | 41 × 540 × 26 | 679 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_offset` | 41 × 330 × 72 | 267 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_fork_guard` | 84 × 318 × 27 | 866 | free | — | outdoor | grasp, lift, pierce | — |
+| `grill_scrubber_palm` | 92 × 186 × 42 | 1059 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_loop` | 101 × 198 × 40 | 1067 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_tee` | 118 × 202 × 40 | 1333 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_raised` | 92 × 198 × 107 | 1410 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_eye` | 92 × 224 × 38 | 1118 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_reach` | 92 × 426 × 40 | 1501 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_offset` | 92 × 216 × 93 | 1089 | free | — | outdoor | grasp, lift, scrub | — |
+| `grill_scrubber_guard` | 92 × 204 × 41 | 1688 | free | — | outdoor | grasp, lift, scrub | — |
+| `ash_scoop_palm` | 93 × 238 × 46 | 617 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_loop` | 101 × 250 × 47 | 624 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_tee` | 118 × 254 × 48 | 890 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_raised` | 93 × 250 × 85 | 968 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_eye` | 93 × 276 × 46 | 676 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_reach` | 93 × 478 × 47 | 1059 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_offset` | 93 × 268 × 72 | 647 | free | — | outdoor | grasp, lift, scoop | — |
+| `ash_scoop_guard` | 93 × 256 × 46 | 1246 | free | — | outdoor | grasp, lift, scoop | — |
+| `ice_pick_palm` | 35 × 292 × 27 | 290 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_loop` | 101 × 304 × 26 | 298 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_tee` | 118 × 308 × 28 | 564 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_raised` | 31 × 304 × 88 | 641 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_eye` | 29 × 330 × 23 | 349 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_reach` | 32 × 532 × 26 | 732 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_offset` | 31 × 322 × 74 | 320 | free | — | outdoor | grasp, lift, chip | — |
+| `ice_pick_guard` | 84 × 310 × 27 | 919 | free | — | outdoor | grasp, lift, chip | — |
+| `boot_cleaner_palm` | 147 × 181 × 27 | 448 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_loop` | 147 × 193 × 26 | 455 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_tee` | 147 × 197 × 28 | 721 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_raised` | 147 × 193 × 91 | 798 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_eye` | 147 × 219 × 23 | 506 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_reach` | 147 × 421 × 26 | 889 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_offset` | 147 × 211 × 77 | 478 | free | — | outdoor | grasp, lift, scrape | — |
+| `boot_cleaner_guard` | 147 × 199 × 27 | 1076 | free | — | outdoor | grasp, lift, scrape | — |
+| `fire_poker_palm` | 35 × 372 × 46 | 305 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_loop` | 101 × 384 × 48 | 312 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_tee` | 118 × 388 × 48 | 578 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_raised` | 31 × 384 × 87 | 656 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_eye` | 29 × 410 × 46 | 363 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_reach` | 32 × 612 × 48 | 747 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_offset` | 31 × 402 × 73 | 335 | free | — | outdoor | grasp, lift, push | — |
+| `fire_poker_guard` | 84 × 390 × 46 | 933 | free | — | outdoor | grasp, lift, push | — |
+
+## packing_heads
+
+![packing_heads](catalog/packing_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `carton_scorer_palm` | 35 × 215 × 27 | 159 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_loop` | 101 × 227 × 26 | 166 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_tee` | 118 × 231 × 28 | 432 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_raised` | 31 × 227 × 88 | 509 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_eye` | 29 × 253 × 23 | 217 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_reach` | 32 × 455 × 26 | 600 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_offset` | 31 × 245 × 75 | 189 | free | — | warehouse | grasp, lift, score | — |
+| `carton_scorer_guard` | 84 × 233 × 27 | 787 | free | — | warehouse | grasp, lift, score | — |
+| `label_roller_palm` | 80 × 164 × 28 | 250 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_loop` | 101 × 176 × 26 | 257 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_tee` | 118 × 180 × 28 | 523 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_raised` | 80 × 176 × 94 | 601 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_eye` | 80 × 202 × 26 | 308 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_reach` | 80 × 404 × 26 | 692 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_offset` | 80 × 194 × 80 | 280 | free | — | warehouse | grasp, lift, roll | — |
+| `label_roller_guard` | 84 × 182 × 28 | 878 | free | — | warehouse | grasp, lift, roll | — |
+| `strap_puller_palm` | 58 × 227 × 42 | 407 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_loop` | 101 × 239 × 40 | 414 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_tee` | 118 × 243 × 42 | 680 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_raised` | 58 × 239 × 108 | 758 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_eye` | 58 × 265 × 39 | 466 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_reach` | 58 × 467 × 40 | 849 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_offset` | 58 × 257 × 94 | 437 | free | — | warehouse | grasp, lift, pull | — |
+| `strap_puller_guard` | 84 × 245 × 42 | 1035 | free | — | warehouse | grasp, lift, pull | — |
+| `flap_hook_palm` | 36 × 213 × 56 | 203 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_loop` | 101 × 225 × 54 | 210 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_tee` | 118 × 229 × 56 | 476 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_raised` | 36 × 225 × 122 | 553 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_eye` | 36 × 251 × 53 | 261 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_reach` | 36 × 453 × 54 | 644 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_offset` | 36 × 243 × 108 | 232 | free | — | warehouse | grasp, lift | — |
+| `flap_hook_guard` | 84 × 231 × 56 | 831 | free | — | warehouse | grasp, lift | — |
+| `staple_fork_palm` | 35 × 226 × 27 | 183 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_loop` | 101 × 238 × 26 | 190 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_tee` | 118 × 242 × 28 | 456 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_raised` | 31 × 238 × 85 | 533 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_eye` | 29 × 264 × 23 | 241 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_reach` | 32 × 466 × 26 | 624 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_offset` | 31 × 256 × 72 | 212 | free | — | warehouse | grasp, lift, pry | — |
+| `staple_fork_guard` | 84 × 244 × 27 | 811 | free | — | warehouse | grasp, lift, pry | — |
+| `tape_press_palm` | 75 × 177 × 32 | 211 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_loop` | 101 × 189 × 30 | 218 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_tee` | 118 × 193 × 32 | 485 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_raised` | 75 × 189 × 98 | 562 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_eye` | 75 × 215 × 29 | 270 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_reach` | 75 × 417 × 30 | 653 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_offset` | 75 × 207 × 84 | 241 | free | — | warehouse | grasp, lift, press | — |
+| `tape_press_guard` | 84 × 195 × 32 | 840 | free | — | warehouse | grasp, lift, press | — |
+| `film_slitter_palm` | 36 × 207 × 27 | 156 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_loop` | 101 × 219 × 26 | 163 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_tee` | 118 × 223 × 28 | 429 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_raised` | 35 × 219 × 87 | 506 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_eye` | 35 × 245 × 23 | 214 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_reach` | 35 × 447 × 26 | 597 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_offset` | 35 × 237 × 73 | 186 | free | — | warehouse | grasp, lift, slice | — |
+| `film_slitter_guard` | 84 × 225 × 27 | 784 | free | — | warehouse | grasp, lift, slice | — |
+| `box_stamp_palm` | 113 × 181 × 28 | 216 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_loop` | 113 × 193 × 26 | 223 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_tee` | 118 × 197 × 28 | 489 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_raised` | 113 × 193 × 93 | 566 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_eye` | 113 × 219 × 24 | 274 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_reach` | 113 × 421 × 26 | 657 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_offset` | 113 × 211 × 79 | 246 | free | — | warehouse | grasp, lift, stamp | — |
+| `box_stamp_guard` | 113 × 199 × 27 | 844 | free | — | warehouse | grasp, lift, stamp | — |
+| `pallet_scraper_palm` | 94 × 212 × 41 | 429 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_loop` | 101 × 224 × 39 | 436 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_tee` | 118 × 228 × 40 | 702 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_raised` | 94 × 224 × 107 | 780 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_eye` | 94 × 250 × 38 | 487 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_reach` | 94 × 452 × 39 | 871 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_offset` | 94 × 242 × 92 | 459 | free | — | warehouse | grasp, lift, scrape | — |
+| `pallet_scraper_guard` | 94 × 230 × 40 | 1057 | free | — | warehouse | grasp, lift, scrape | — |
+| `wrap_guide_palm` | 91 × 158 × 27 | 150 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_loop` | 101 × 170 × 26 | 157 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_tee` | 118 × 174 × 28 | 423 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_raised` | 91 × 170 × 87 | 500 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_eye` | 91 × 196 × 23 | 208 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_reach` | 91 × 398 × 26 | 591 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_offset` | 91 × 188 × 73 | 180 | free | — | warehouse | grasp, lift, guide | — |
+| `wrap_guide_guard` | 91 × 176 × 27 | 778 | free | — | warehouse | grasp, lift, guide | — |
+
+## appliance_heads
+
+![appliance_heads](catalog/appliance_heads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `coil_brush_palm` | 35 × 306 × 55 | 414 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_loop` | 101 × 318 × 53 | 421 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_tee` | 118 × 322 × 54 | 687 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_raised` | 31 × 318 × 121 | 765 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_eye` | 29 × 344 × 52 | 472 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_reach` | 32 × 546 × 53 | 856 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_offset` | 31 × 336 × 107 | 444 | free | — | appliances | grasp, lift, brush | — |
+| `coil_brush_guard` | 84 × 324 × 55 | 1042 | free | — | appliances | grasp, lift, brush | — |
+| `filter_hook_palm` | 36 × 259 × 27 | 208 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_loop` | 101 × 271 × 26 | 216 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_tee` | 118 × 275 × 28 | 482 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_raised` | 36 × 271 × 85 | 559 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_eye` | 36 × 297 × 23 | 267 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_reach` | 36 × 499 × 26 | 650 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_offset` | 36 × 289 × 72 | 238 | free | — | appliances | grasp, lift, pull | — |
+| `filter_hook_guard` | 84 × 277 × 27 | 837 | free | — | appliances | grasp, lift, pull | — |
+| `vent_comb_palm` | 81 × 188 × 27 | 156 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_loop` | 101 × 200 × 26 | 163 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_tee` | 118 × 204 × 28 | 430 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_raised` | 81 × 200 × 85 | 507 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_eye` | 81 × 226 × 23 | 215 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_reach` | 81 × 428 × 26 | 598 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_offset` | 81 × 218 × 72 | 186 | free | — | appliances | grasp, lift, align | — |
+| `vent_comb_guard` | 84 × 206 × 27 | 785 | free | — | appliances | grasp, lift, align | — |
+| `screen_brush_palm` | 89 × 211 × 27 | 377 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_loop` | 101 × 223 × 26 | 384 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_tee` | 118 × 227 × 28 | 651 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_raised` | 89 × 223 × 88 | 728 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_eye` | 89 × 249 × 23 | 436 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_reach` | 89 × 451 × 26 | 819 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_offset` | 89 × 241 × 74 | 407 | free | — | appliances | grasp, lift, dust | — |
+| `screen_brush_guard` | 89 × 229 × 27 | 1006 | free | — | appliances | grasp, lift, dust | — |
+| `seal_cleaner_palm` | 35 × 267 × 29 | 153 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_loop` | 101 × 279 × 27 | 160 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_tee` | 118 × 283 × 28 | 426 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_raised` | 31 × 279 × 94 | 503 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_eye` | 29 × 305 × 25 | 211 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_reach` | 32 × 507 × 27 | 594 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_offset` | 31 × 297 × 80 | 183 | free | — | appliances | grasp, lift, wipe | — |
+| `seal_cleaner_guard` | 84 × 285 × 28 | 781 | free | — | appliances | grasp, lift, wipe | — |
+| `crumb_scraper_palm` | 58 × 238 × 27 | 152 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_loop` | 101 × 250 × 26 | 159 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_tee` | 118 × 254 × 28 | 425 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_raised` | 58 × 250 × 85 | 502 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_eye` | 58 × 276 × 23 | 210 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_reach` | 58 × 478 × 26 | 593 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_offset` | 58 × 268 × 72 | 182 | free | — | appliances | grasp, lift, scrape | — |
+| `crumb_scraper_guard` | 84 × 256 × 27 | 780 | free | — | appliances | grasp, lift, scrape | — |
+| `steam_tip_palm` | 35 × 228 × 27 | 275 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_loop` | 101 × 240 × 26 | 282 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_tee` | 118 × 244 × 28 | 548 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_raised` | 31 × 240 × 88 | 625 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_eye` | 29 × 266 × 23 | 333 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_reach` | 32 × 468 × 26 | 716 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_offset` | 31 × 258 × 74 | 305 | free | — | appliances | grasp, lift, probe | — |
+| `steam_tip_guard` | 84 × 246 × 27 | 903 | free | — | appliances | grasp, lift, probe | — |
+| `defrost_blade_palm` | 66 × 238 × 27 | 183 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_loop` | 101 × 250 × 26 | 190 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_tee` | 118 × 254 × 28 | 456 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_raised` | 66 × 250 × 85 | 533 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_eye` | 66 × 276 × 23 | 241 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_reach` | 66 × 478 × 26 | 624 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_offset` | 66 × 268 × 72 | 212 | free | — | appliances | grasp, lift, scrape | — |
+| `defrost_blade_guard` | 84 × 256 × 27 | 811 | free | — | appliances | grasp, lift, scrape | — |
+| `spout_cleaner_palm` | 35 × 262 × 31 | 199 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_loop` | 101 × 274 × 31 | 206 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_tee` | 118 × 278 × 31 | 472 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_raised` | 33 × 274 × 96 | 550 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_eye` | 33 × 300 × 31 | 257 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_reach` | 33 × 502 × 31 | 641 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_offset` | 33 × 292 × 82 | 229 | free | — | appliances | grasp, lift, scrub | — |
+| `spout_cleaner_guard` | 84 × 280 × 31 | 827 | free | — | appliances | grasp, lift, scrub | — |
+| `drawer_lifter_palm` | 48 × 214 × 29 | 304 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_loop` | 101 × 226 × 30 | 311 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_tee` | 118 × 230 × 31 | 577 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_raised` | 48 × 226 × 85 | 655 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_eye` | 48 × 252 × 28 | 362 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_reach` | 48 × 454 × 30 | 746 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_offset` | 48 × 244 × 72 | 334 | free | — | appliances | grasp, lift | — |
+| `drawer_lifter_guard` | 84 × 232 × 29 | 932 | free | — | appliances | grasp, lift | — |

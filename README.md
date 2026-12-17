@@ -2,7 +2,26 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,061 design definitions in 113 families** · 2,821 preset IDs · 2,408 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,061 base definitions and 1,280 modular assemblies in 129 families** · 4,101 preset IDs · 3,688 movable objects · 193 fixed fixtures · 220 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+
+### Swap a grip while keeping the same working end
+
+[![Twenty tools with different working ends and grips](docs/modular-tools.jpg)](docs/catalog.md#cook_heads)
+
+The [160 working ends](src/roboassets/data/heads.json) use [eight grip structures](src/roboassets/data/grips.json). The 1,280 assemblies share these components. A raised handle gives knuckle clearance, a loop accepts a hook and a T grip changes the moment arm. Use `component=` to select a head or grip across families.
+
+```python
+import roboassets as ra
+
+for design in ra.designs(component="dough_scraper"):
+    tool = ra.create(design.key, fidelity="L1")
+    points = ra.Place("tool", tool).interaction_points()
+    print(design.components, points["grip"], points["tip"])
+
+print(ra.search(component="reach", interaction="sweep"))
+```
+
+Each assembled tool is a single rigid body. L0 uses one enclosing collider. L1 builds contact geometry and inertia from the individual members. The roller, bristles, joints between members and blades stay rigid. Mass estimates use bulk material densities and nominal member volumes. [Author a new head or grip](docs/authoring.md#tool-components).
 
 ### Read, touch and operate the reference objects
 
@@ -136,7 +155,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **621 standalone definitions**. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **621 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -356,13 +375,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [2,408 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [3,688 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 2,408 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 3,688 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |

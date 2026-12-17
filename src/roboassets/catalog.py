@@ -5,6 +5,7 @@ from .assembly import assemble
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
 from .inventory import DESIGNS
+from .kits import KITS
 from .model import Asset, Finish, Part
 from .objects import build_item
 from .scene import Place
@@ -42,6 +43,7 @@ ITEM_KINDS = (
     *GOODS,
     *RECIPES,
     *(k for k, d in DESIGNS.items() if d.grams),
+    *(k for k, d in KITS.items() if d.motion == "free"),
 )
 
 
@@ -122,6 +124,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in KITS and KITS[kind].motion == "free":
+        return KITS[kind].build(kind, finish)
     if kind in DESIGNS and DESIGNS[kind].grams:
         return DESIGNS[kind].build(kind, finish)
     if kind in RECIPES:

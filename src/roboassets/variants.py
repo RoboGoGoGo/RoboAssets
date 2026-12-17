@@ -22,6 +22,7 @@ class Template:
     motion: str
     default_id: str
     widths_mm: tuple[int, ...] = ()
+    components: tuple[str, ...] = ()
 
 
 _LINES = {
@@ -45,7 +46,7 @@ def _templates():
             key = f"{entry.family}/{entry.name}"
             if key in _LINES:
                 key += "@stock"
-            yield Template(key, entry.family, entry.motion, entry.name)
+            yield Template(key, entry.family, entry.motion, entry.name, components=entry.components)
 
 
 _TEMPLATES = {t.key: t for t in _templates()}
@@ -53,7 +54,7 @@ _BY_NAME = {t.default_id: t for t in _TEMPLATES.values()}
 _SHORT = {line.name: key for key, line in _LINES.items()}
 
 
-def designs(query="", *, family=None, motion=None):
+def designs(query="", *, family=None, motion=None, component=None):
     """One result per parameterized definition, including standalone stock."""
     terms = query.casefold().replace("_", " ").split()
     return tuple(
@@ -61,6 +62,7 @@ def designs(query="", *, family=None, motion=None):
         for t in _TEMPLATES.values()
         if (family is None or t.family == family)
         and (motion is None or t.motion == motion)
+        and (component is None or component in t.components)
         and all(word in t.key for word in terms)
     )
 

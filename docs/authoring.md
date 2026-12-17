@@ -33,3 +33,23 @@ Box records give stock, width, depth, height and optional center X, center Y, bo
 Each joint specifies a name, axis, grams and parts. Use `stroke_mm` for a slide or `pivot` in mm and `radians` for a hinge. The first moving part defines its interaction point. Resistance uses newtons or newton metres. A model can select a supported behavior. The [socket and enclosure generators](../src/roboassets/mechanisms.py) accept shared dimensions and cutouts or interior components.
 
 Run `python -m pytest -q` after edits. Rebuild previews with `python examples/catalog.py` using the optional renderer and Pillow. Changes to an existing preset should also be checked against saved scenes.
+
+
+## Tool components
+
+Edit `src/roboassets/data/heads.json` or `grips.json`. The mount is at Y = 0 and both records describe geometry extending in positive Y. The builder reflects grip geometry about that plane. Use millimetres. Each member is an array with the following fields in order.
+
+| Field | Meaning |
+| --- | --- |
+| material | Stock in `construction.py`. Append `:x`, `:y` or `:z` for a rounded shaft with equal transverse dimensions |
+| width, depth, height | Full dimensions |
+| start, z, x | Near Y edge, Z center and X center. Defaults are zero |
+| count, pitch | Optional member row symmetric about X, defaults 1 and 0 |
+
+A head record contains the interaction verb, member index, normalized site offset and member arrays. A grip record contains the primary stock, member index and member arrays. Indices start at zero and can count from the end with negative values. A repeated member selects the one at `count // 2`. For example, the head below has a handle mount, a thin blade and a site at the far edge of the blade.
+
+```json
+["spread", 1, [0, 1, 0], ["steel", 14, 32, 7], ["steel", 26, 146, 3, 32]]
+```
+
+Choose a unique identifier for each component. Run `python -m pytest tests/test_kits.py` to check connectivity, distinct geometry after normalizing each axis and integrated inertia. Regenerate previews with `python examples/catalog.py`. Use `--reuse` only for new families when all earlier family sheets are current.

@@ -6,6 +6,7 @@ from functools import lru_cache, partial
 from . import appliances, catalog, workspace
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
+from .kits import KITS
 from .modules import MODULES, build_module
 from .series import OPEN, RECIPES
 
@@ -20,6 +21,7 @@ class Entry:
     materials: tuple[str, ...] = ()
     mechanisms: tuple[str, ...] = ()
     behavior: str | None = None
+    components: tuple[str, ...] = ()
 
 
 def _task(name, spec):
@@ -59,6 +61,8 @@ _BASE = {
 
 def _entries():
     for name in catalog.ITEM_KINDS:
+        if name in KITS:
+            continue
         if name in DESIGNS:
             yield _task(name, DESIGNS[name])
             continue
@@ -78,6 +82,18 @@ def _entries():
     for name, spec in DESIGNS.items():
         if not spec.grams:
             yield _task(name, spec)
+
+    for name, spec in KITS.items():
+        yield Entry(
+            name,
+            spec.family,
+            spec.motion,
+            spec.environment,
+            spec.actions,
+            spec.materials,
+            spec.mechanisms,
+            components=spec.components,
+        )
 
 
 ENTRIES = tuple(_entries())
@@ -99,6 +115,7 @@ def search(
     material=None,
     mechanism=None,
     behavior=None,
+    component=None,
 ):
     """Return matching entries sorted in catalog order. Filters combine with AND."""
     if motion is not None and motion not in ("free", "fixed", "articulated"):
@@ -115,6 +132,7 @@ def search(
         and (environment is None or e.environment == environment)
         and (interaction is None or interaction in e.interactions)
         and (mechanism is None or mechanism in e.mechanisms)
+        and (component is None or component in e.components)
         and (material is None or material in e.materials)
         and (behavior is None or behavior == e.behavior)
         and e.name.endswith(suffix)
@@ -159,6 +177,8 @@ def load(name, *, fidelity="L0"):
         raise KeyError(f"Unknown asset {name!r}")
     if name in DESIGNS:
         return DESIGNS[name].build(name)
+    if name in KITS:
+        return KITS[name].build(name)
     if name in MODULES:
         return build_module(name)
     if name in FIXTURES:

@@ -1,5 +1,6 @@
 """Build the public catalog index from the actual registered models on a GPU."""
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -48,6 +49,11 @@ def sheet(tiles, columns=5):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--reuse", action="store_true", help="Reuse existing family images when adding new families"
+    )
+    reuse = parser.parse_args().reuse
     GALLERY.mkdir(exist_ok=True, parents=True)
     renderer = rg.Renderer(480, 400, shadow_size=1024)
     floor = rg.box((50, 50, 0.01))
@@ -92,12 +98,39 @@ def main():
     )
     tasks = {}
     selected = []
+    components = {}
+    sample_names = (
+        "basket_skimmer_loop",
+        "dough_docker_raised",
+        "fondant_roller_eye",
+        "julienne_palm",
+        "cultivator_tee",
+        "leaf_rake_reach",
+        "squeegee_guard",
+        "heel_file_offset",
+        "trim_brush_eye",
+        "corner_trowel_raised",
+        "deep_socket_tee",
+        "header_comb_palm",
+        "hem_roller_offset",
+        "wax_seal_palm",
+        "rasp_guard",
+        "tent_puller_loop",
+        "staple_fork_raised",
+        "coil_brush_reach",
+        "dough_scraper_eye",
+        "y_peeler_palm",
+    )
     for family in families:
+        draw = not reuse or not (GALLERY / f"{family}.jpg").exists()
         rows = []
         tiles = []
         for e in ra.search(family=family):
             model = ra.load(e.name)
-            tiles.append((e.name, render(renderer, floor, model)))
+            if draw or e.name in sample_names or e.name in highlights:
+                tiles.append((e.name, render(renderer, floor, model)))
+            if e.name in sample_names:
+                components[e.name] = tiles[-1]
             if e.name in highlights:
                 tasks[e.name] = tiles[-1]
             size = " × ".join(f"{x:.0f}" for x in np.ptp(model.bounds, axis=0) * 1000)
@@ -107,8 +140,10 @@ def main():
             if e.environment:
                 row += f" {e.environment} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
             rows.append(row)
-        sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
-        selected.append(tiles[2] if len(tiles) == 50 else tiles[min(1, len(tiles) - 1)])
+        if draw:
+            sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
+        if not reuse:
+            selected.append(tiles[2] if len(tiles) == 50 else tiles[min(1, len(tiles) - 1)])
         header = "| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |"
         rule = "| --- | --- | --- | --- | --- |"
         if ra.search(family=family)[0].environment:
@@ -127,6 +162,10 @@ def main():
             ]
         )
         print(family, len(tiles), flush=True)
+    (DOCS / "catalog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    sheet([components[n] for n in sample_names]).save(DOCS / "modular-tools.jpg", quality=93)
+    if reuse:
+        return
     sheet([tasks[name] for name in highlights]).save(DOCS / "interactions.jpg", quality=94)
     sheet(selected).save(DOCS / "catalog.jpg", quality=94)
     preview = dict(zip(families, selected, strict=True))
@@ -148,7 +187,6 @@ def main():
         "sliding_panels",
     )
     sheet([preview[f] for f in featured]).save(DOCS / "collection.jpg", quality=94)
-    (DOCS / "catalog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -13,13 +13,14 @@ def main():
     find = commands.add_parser("list", help="Search names and families")
     find.add_argument("query", nargs="?", default="")
     find.add_argument("--family")
-    for field in ("environment", "interaction", "material", "mechanism", "behavior"):
+    for field in ("environment", "interaction", "material", "mechanism", "behavior", "component"):
         find.add_argument("--" + field)
     find.add_argument("--motion", choices=("free", "fixed", "articulated"))
     find.add_argument("--width-mm", type=int, help="Exact size suffix of a dimensioned series")
     browse = commands.add_parser("designs", help="List designs and supported width ranges")
     browse.add_argument("query", nargs="?", default="")
     browse.add_argument("--family")
+    browse.add_argument("--component")
     ref = commands.add_parser("reference", help="Show an annotated reference model")
     ref.add_argument("name", choices=REFERENCES)
     show = commands.add_parser("show", help="Print the asset as JSON")
@@ -34,7 +35,7 @@ def main():
     if args.command == "reference":
         print(reference(args.name).dumps())
     elif args.command == "designs":
-        for t in designs(args.query, family=args.family):
+        for t in designs(args.query, family=args.family, component=args.component):
             widths = t.widths_mm
             print(
                 t.key,
@@ -55,6 +56,7 @@ def main():
             mechanism=args.mechanism,
             material=args.material,
             behavior=args.behavior,
+            component=args.component,
         ):
             print(entry.name, entry.family, entry.motion, sep="\t")
     else:
