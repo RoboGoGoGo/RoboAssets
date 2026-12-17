@@ -6,9 +6,9 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.robots import SERVICE, drive, wheel_angles
+from roboassets.robots import CLEANING, SERVICE, drive, wheel_angles
 
-MOBILE = {**SERVICE}
+MOBILE = {**SERVICE, **CLEANING}
 
 
 @pytest.fixture(params=MOBILE)
@@ -76,7 +76,7 @@ def test_drive_rejects_bad_inputs():
             wheel_angles(model, 1, v)
 
 
-def test_service_floor_contacts(robot):
+def test_robot_floor_contacts(robot):
     pytest.importorskip("robophysics")
     from roboassets.solids import detailed
 
@@ -105,3 +105,17 @@ def test_trays_hold_separate_loads():
         np.testing.assert_allclose(
             p.state(world)["body.position"], before[p.name] - [0, 0, 0.01], atol=5e-4
         )
+
+
+@pytest.mark.parametrize("name", CLEANING)
+def test_cleaning_tool_clearance(name):
+    machine = ra.Place("machine", CLEANING[name].build(name))
+    points = machine.interaction_points()
+    tools = {"scrub", "sweep", "wipe", "collect", "vacuum"}
+    heights = [points[s.name][2] for s in machine.asset.sites if tools.intersection(s.actions)]
+    assert heights and all(0.002 <= z <= 0.005 for z in heights)
+    # Even with the trailing blade, the approach to the charge pads stays clear.
+    _, y, z = points["charge"]
+    for part in machine.asset.parts:
+        if part.visible and part.center[1] + part.half[1] > y + 0.0021:
+            assert abs(part.center[2] - z) > part.half[2] + 0.01

@@ -105,9 +105,9 @@ def mobile(family, room, kg, parts, *sites, markings=()):
     return c.Design(family, room, actions, kg * 1000, tuple(parts), (), None, points, markings)
 
 
-def service(room, kg, parts, *sites, markings=()):
+def service(room, kg, parts, *sites, markings=(), family="service_robots"):
     return mobile(
-        "service_robots",
+        family,
         room,
         kg,
         parts,
