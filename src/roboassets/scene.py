@@ -78,10 +78,40 @@ class Place:
         return (self.root @ j.transform(q) @ np.r_[j.handle, 1])[:3]
 
 
-@lru_cache(maxsize=512)
-def _geometry(size, bevel):
+def _revolve(profile, sides):
+    """Smooth shallow bends while retaining hard edges at rims and bases."""
     import robographics as rg
 
+    angles = np.arange(sides) * (2 * np.pi / sides)
+    radial = np.column_stack((np.cos(angles), np.sin(angles), np.zeros(sides)))
+    i = np.arange(sides)
+    j = (i + 1) % sides
+    vertices, normals, faces = [], [], []
+    dr, dz = np.diff(profile, axis=0).T
+    normal = np.column_stack((dz, -dr)) / np.hypot(dr, dz)[:, None]
+    ends = np.repeat(normal, 2, axis=0)
+    for k in range(1, len(normal)):
+        if normal[k - 1] @ normal[k] > np.cos(np.deg2rad(38)):
+            ends[2 * k - 1 : 2 * k + 1] = normal[k - 1] + normal[k]
+    for k, ((r, z), (s, h)) in enumerate(zip(profile, profile[1:], strict=False)):
+        a, b = i + 2 * k * sides, j + 2 * k * sides
+        for radius, height in ((r, z), (s, h)):
+            vertices.append(radial * radius + (0, 0, height))
+            nr, nz = ends[len(normals)]
+            normals.append(radial * nr + (0, 0, nz))
+        if r:
+            faces.append(np.column_stack((a, b, a + sides)))
+        if s:
+            faces.append(np.column_stack((a + sides, b, b + sides)))
+    return rg.Mesh(np.vstack(vertices), np.vstack(faces), np.vstack(normals))
+
+
+@lru_cache(maxsize=512)
+def _geometry(size, bevel, profile=()):
+    import robographics as rg
+
+    if profile:
+        return _revolve(profile, 48).with_lod(_revolve(profile, 12))
     if len(size) == 1:
         return rg.sphere(*size, 32).with_lod(rg.sphere(*size, 10))
     if len(size) == 2:
@@ -116,7 +146,7 @@ class Visuals:
                 f = part.finish
                 local = frame(part.center)
                 live = self.scene.add(
-                    _geometry(part.size, part.bevel),
+                    _geometry(part.size, part.bevel, part.profile),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
                     instance=id,

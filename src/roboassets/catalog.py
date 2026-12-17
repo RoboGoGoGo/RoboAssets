@@ -1,17 +1,30 @@
 """Original parametric stock. Origins are at floor or support level, fronts face -Y."""
 
+from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
+from .household import GOODS, household
 from .model import Asset, Finish, Joint, Part
 
-TEAL = Finish((24, 83, 87), 0.34, 0.16)
-OAK = Finish((180, 121, 71), 0.46, 0, "oak")
-RAIL = Finish((183, 126, 73), 0.46, 0, "oak_cross")
-STONE = Finish((217, 213, 201), 0.34, 0, "stone")
-STEEL = Finish((176, 183, 188), 0.28, 0.84, "brushed")
-BRASS = Finish((219, 161, 88), 0.3, 0.86, "brushed")
-INK = Finish((36, 42, 47), 0.62, 0.12)
-IVORY = Finish((233, 225, 209), 0.24, 0.06)
-CITRUS = Finish((242, 124, 22), 0.47)
-RED = Finish((192, 54, 37), 0.42, 0.07)
+__all__ = [
+    "BRASS",
+    "CITRUS",
+    "INK",
+    "IVORY",
+    "OAK",
+    "RAIL",
+    "RED",
+    "STEEL",
+    "STONE",
+    "TEAL",
+    "Finish",
+    "item",
+    "storage",
+    "table",
+    "rack",
+    "organizer",
+    "ITEM_KINDS",
+]
+
+ITEM_KINDS = ("can", "carton", "bottle", "cup", "fruit", "jar", "plate", *GOODS)
 
 
 def storage(*, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appliance=False):
@@ -190,6 +203,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=TEAL):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in GOODS:
+        return household(kind, finish)
     if kind == "fruit":
         return Asset(
             kind, [Part("orange", (0, 0, 0.041), (0.041,), CITRUS, "body", 0.16, friction=0.68)]

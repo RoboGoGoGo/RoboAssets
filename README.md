@@ -60,7 +60,34 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | `jar`, `cup`, `carton`, `can`, `bottle`, `plate` or `fruit` | One free rigid body |
+| `item(kind)` | [22 household objects](#movable-objects) | One free rigid body each |
+
+## Movable objects
+
+[![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
+
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups. The dimensions in the package are in metres.
+
+| Group | Names for `ra.item` |
+| --- | --- |
+| Food and drink | `fruit`, `can`, `carton`, `bottle`, `cup`, `jar`, `plate` |
+| Kitchen | `bowl`, `mill`, `thermos`, `carafe`, `tumbler`, `lunchbox`, `cutting_board` |
+| Home | `soap`, `sponge`, `planter`, `vase` |
+| Work and delivery | `book`, `remote`, `phone`, `parcel` |
+
+```python
+import roboassets as ra
+from roboassets.catalog import RED
+
+desk = ra.Place("desk", ra.table())
+book = desk.on("top", "book", ra.item("book", finish=RED), offset=(-0.2, 0))
+vase = desk.on("top", "vase", ra.item("vase"), offset=(0.2, 0))
+assert ra.Asset.loads(vase.asset.dumps()) == vase.asset
+```
+
+Curved objects use a surface of revolution with a cached 48-sided mesh and a 12-sided alternative for distant views. `Part.revolved` takes an ordered list of `(radius, height)` points in metres. Start at the bottom on the axis, follow the outer wall up, then return along the inner surface to the axis. Only assets with profiles use the `roboassets/2` JSON schema. The reader also accepts `roboassets/1` and the writer keeps it for primitive-only assets.
+
+Each free item uses one solid collision proxy. A curved rim, hollow interior, pump, lid or button is visual detail. Use an organizer for containment tasks. [Rebuild the contact sheet](examples/goods.py) with RoboGraphics and Pillow 10.1 or newer.
 
 ## Appliances and plumbing
 

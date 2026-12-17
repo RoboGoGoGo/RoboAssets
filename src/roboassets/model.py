@@ -60,6 +60,25 @@ class Part:
     bevel: float = 0.0
     collision: bool = True
     visible: bool = True
+    profile: tuple = ()
+
+    @classmethod
+    def revolved(cls, name, profile, finish, link="fixed", *, xy=(0, 0)):
+        """Visual surface around Z from (radius, height) points in metres, outside first."""
+        points = tuple(_vec(row, 2) for row in profile)
+        if len(points) < 3:
+            raise ValueError("A profile needs at least three points")
+        radii, z = zip(*points, strict=True)
+        mid = (min(z) + max(z)) / 2
+        return cls(
+            name,
+            (*_vec(xy, 2), mid),
+            (max(radii), max(z) - min(z)),
+            finish,
+            link,
+            collision=False,
+            profile=tuple((r, h - mid) for r, h in points),
+        )
 
     def __post_init__(self):
         _name(self.name)
@@ -81,6 +100,23 @@ class Part:
             or not 0 <= self.bevel < min(self.size) / 2
         ):
             raise ValueError("Invalid mass, friction or bevel")
+        profile = tuple(_vec(row, 2) for row in self.profile)
+        object.__setattr__(self, "profile", profile)
+        if profile:
+            if self.collision or n != 2 or self.bevel or not 3 <= len(profile) <= 256:
+                raise ValueError("Profiles require a visual-only cylinder envelope")
+            radius, height = self.size
+            pairs = tuple(zip(profile, profile[1:], strict=False))
+            area = sum(r * h - s * z for (r, z), (s, h) in pairs)
+            if (
+                area <= 0
+                or profile[0][0] != 0
+                or profile[-1][0] != 0
+                or any(r <= 0 for r, _ in profile[1:-1])
+                or any(r > radius or abs(z) > height / 2 + 1e-10 for r, z in profile)
+                or any(a == b for a, b in pairs)
+            ):
+                raise ValueError("Invalid revolved profile or envelope")
         if (self.mass > 0) != (self.link != "fixed" and self.collision):
             raise ValueError("Only moving collision parts require positive mass")
 
@@ -179,18 +215,25 @@ class Asset:
         return self.parts[0].link == "body"
 
     def dumps(self):
-        return json.dumps(
-            {"schema": "roboassets/1", "asset": asdict(self)}, sort_keys=True, allow_nan=False
-        )
+        spec = asdict(self)
+        version = "roboassets/1"
+        for row in spec["parts"]:
+            if row["profile"]:
+                version = "roboassets/2"
+            else:
+                del row["profile"]
+        return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
     def loads(cls, text):
         doc = json.loads(text)
-        if doc.get("schema") != "roboassets/1":
+        if doc.get("schema") not in ("roboassets/1", "roboassets/2"):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
         parts = []
         for row in spec.pop("parts"):
+            if "profile" in row and doc["schema"] == "roboassets/1":
+                raise ValueError("Profiles require roboassets/2")
             parts.append(Part(finish=Finish(**row.pop("finish")), **row))
         joints = [Joint(**j) for j in spec.pop("joints")]
         return cls(parts=parts, joints=joints, **spec)
