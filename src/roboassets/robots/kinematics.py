@@ -133,6 +133,10 @@ class Robot:
         """Standalone articulated URDF with primitive geometry and estimated dynamics."""
         from ..exchange import mass_properties, primitive
         from ..robot_xml import _INERTIA, _pose, _shape, node, tensor, vec
+        from . import ROBOT_MODELS
+        from .bodywork import skin
+
+        panels = {b.name: b for b in ROBOT_MODELS[self.asset.name].members}
 
         root = ET.Element("robot", name=self.asset.name)
         owners = {name: j.name for j in self.joints for name in j.members}
@@ -161,6 +165,11 @@ class Robot:
             )
             for p in parts:
                 shape = primitive(p, False)
+                profile = skin(p, panels.get(p.name))
+                angles = None
+                if profile:
+                    size, angles, _ = profile
+                    shape = ("box", size, "z")
                 for tag in ("visual", "collision"):
                     name = p.name if tag == "visual" else "contact_" + p.name
                     _shape(
@@ -170,7 +179,7 @@ class Robot:
                         origin,
                         False,
                         shape,
-                        None,
+                        angles,
                     )
             if j:
                 joint = node(root, "joint", name=j.name, type=j.kind)

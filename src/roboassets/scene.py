@@ -252,6 +252,11 @@ class Visuals:
                     )
                     self._groups.setdefault(key, []).append((live, piece.local))
                 continue
+            from .robots import ROBOT_MODELS
+            from .robots.bodywork import rotation, skin
+
+            design = ROBOT_MODELS.get(p.asset.name)
+            panels = {b.name: b for b in design.members} if design else {}
             for part in p.asset.parts:
                 if not part.visible:
                     continue
@@ -260,12 +265,17 @@ class Visuals:
                 f = part.finish
                 local = frame(part.center)
                 size = part.size
-                if part.round_axis:
+                bevel = part.bevel
+                profile = skin(part, panels.get(part.name))
+                if profile:
+                    size, angles, bevel = profile
+                    local[:3, :3] = rotation(angles)
+                elif part.round_axis:
                     i = "xyz".index(part.round_axis)
                     size = (part.size[(i + 1) % 3] / 2, part.size[i])
                     local[:3, :3] = np.roll(np.eye(3), i + 1, axis=0)
                 live = self.scene.add(
-                    _geometry(size, part.bevel, part.profile, p.name in background),
+                    _geometry(size, bevel, part.profile, p.name in background),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
                     instance=id,

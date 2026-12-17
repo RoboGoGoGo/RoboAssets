@@ -8,10 +8,10 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.robots import ARMS, load_robot
+from roboassets.robots import RIGS, load_robot
 
 
-@pytest.fixture(params=ARMS)
+@pytest.fixture(params=RIGS)
 def robot(request):
     return load_robot(request.param)
 
@@ -103,3 +103,16 @@ def test_scara_pick_and_release():
     assert np.linalg.norm(contacts[1] - contacts[0]) == pytest.approx(0.05)
     np.testing.assert_allclose(contacts.mean(0)[:2], transfer["flange"][:2])
     assert abs(transfer["flange"][1] - pick["flange"][1]) > 0.15
+
+
+def test_drone_rotor_sweep():
+    mj = pytest.importorskip("mujoco")
+    drone = load_robot("inspection_drone")
+    model = mj.MjModel.from_xml_string(drone.urdf().decode())
+    data = mj.MjData(model)
+    for angle in np.linspace(0, 2 * np.pi, 145):
+        for j in drone.joints:
+            if j.name.endswith("_rotor"):
+                data.joint(j.name).qpos[0] = angle
+        mj.mj_forward(model, data)
+        assert not (data.contact.dist < -1e-6).any(), angle

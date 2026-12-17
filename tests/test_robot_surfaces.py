@@ -7,6 +7,7 @@ import pytest
 
 from roboassets.exchange import _glb
 from roboassets.robots import ROBOT_MODELS
+from roboassets.robots.bodywork import rotation, skin
 from roboassets.robots.surfaces import housing
 
 tm = pytest.importorskip("trimesh")
@@ -28,13 +29,23 @@ def test_housing(axis):
 @pytest.mark.parametrize("name", ROBOT_MODELS)
 def test_robot_glb(name):
     model = ROBOT_MODELS[name].build(name)
+    panels = {p.name: p for p in ROBOT_MODELS[name].members}
     scene = tm.load_scene(BytesIO(_glb(model)), file_type="glb", process=False)
     for p in model.parts:
         if not p.visible:
             continue
         transform, key = scene.graph[p.name]
         mesh = scene.geometry[key]
-        np.testing.assert_allclose(mesh.extents, p.size, atol=1e-6)
+        profile = skin(p, panels.get(p.name))
+        if profile:
+            # Fillets inset the extreme corners of a rotated box. Check exact
+            # dimensions in the member's axes and containment in the room proxy.
+            size, angles, _ = profile
+            local = mesh.vertices @ rotation(angles)
+            np.testing.assert_allclose(np.ptp(local, axis=0), size, atol=1e-6)
+            assert (mesh.extents <= np.add(p.size, 1e-6)).all()
+        else:
+            np.testing.assert_allclose(mesh.extents, p.size, atol=1e-6)
         np.testing.assert_allclose(
             transform[:3, 3], np.array(p.center)[[0, 2, 1]] * [1, 1, -1], atol=1e-7
         )

@@ -1,5 +1,6 @@
 """Robot models and kinematic placement helpers."""
 
+from .aerial import AERIAL
 from .arms import ARMS
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
@@ -10,6 +11,9 @@ from .motion import drive, wheel_angles
 from .service import SERVICE
 
 __all__ = [
+    "AERIAL",
+    "RIGS",
+    "ROBOT_MODELS",
     "Robot",
     "ARMS",
     "load_robot",
@@ -27,11 +31,12 @@ __all__ = [
 
 def load_robot(name):
     """Load the joint tree and the corresponding neutral assembly by robot ID."""
-    return ARMS[name].build(name)
+    return RIGS[name].build(name)
 
 
+RIGS = {**ARMS, **AERIAL}
 ROBOT_MODELS = {
-    **{name: b.design for name, b in ARMS.items()},
+    **{name: b.design for name, b in RIGS.items()},
     **WAREHOUSE,
     **CLEANING,
     **SERVICE,
