@@ -82,7 +82,7 @@ def bodywork(link, pose):
         drum(slate, "z", 26, 87, 0, 0, 157)
         box(slate, 68, 100, 14, 0, -sign * 20, 151, 6)
         box(slate, 57, 15, 170, 0, -sign * 63, 69, 7)
-        drum(c.steel, "y", 29, 63, 0, -sign * 57, 0)
+        drum(c.steel, "y", 34, 63, 0, -sign * 57, 0)
     elif link.endswith("_wheel"):
         sign = 1 if "_left_" in link else -1
         drum(c.rubber, "y", 80, 280, 0, 0, 0, link + "_tire", edge=15)
