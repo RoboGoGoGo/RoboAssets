@@ -6,6 +6,8 @@ from functools import lru_cache
 import numpy as np
 
 from .model import Part, Radial
+from .products import vessel
+from .series import OPEN, RECIPES
 
 # Base radius at the underside and wall sections (height, outside, inside).
 _VESSELS = {
@@ -23,6 +25,8 @@ def detailed(asset):
         raise ValueError("L1 requires a cylindrical envelope")
     r, h = proxy.size
     spec = _VESSELS.get(asset.name, Radial(r, ((h, r, 0),)))
+    if asset.name in RECIPES and RECIPES[asset.name].family in OPEN:
+        spec = vessel(RECIPES[asset.name])
     if asset.name == "cup":
         finish = next(p.finish for p in asset.parts if p.name == "shell")
         shell = Part.revolved(

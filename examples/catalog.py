@@ -41,7 +41,9 @@ def sheet(tiles, columns=5):
     for i, (name, image) in enumerate(tiles):
         x, y = i % columns * 480, i // columns * 466
         result.paste(image, (x, y))
-        draw.text((x + 240, y + 433), name, fill=(28, 44, 48), anchor="mm", font=font)
+        width = draw.textlength(name, font=font)
+        label = font if width <= 454 else ImageFont.load_default(size=int(28 * 454 / width))
+        draw.text((x + 240, y + 433), name, fill=(28, 44, 48), anchor="mm", font=label)
     return result.resize((columns * 240, rows * 233), Image.Resampling.LANCZOS)
 
 
@@ -53,9 +55,11 @@ def main():
     lines = [
         "# Asset catalog",
         "",
-        f"{len(ra.search())} named models. Each preview is scaled separately. Dimensions include trim and handles at rest.",
+        f"{len(ra.search()):,} named models. Each preview is scaled separately. Dimensions include trim and handles at rest.",
         "",
         "Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).",
+        "",
+        "A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.",
         "",
         " · ".join(f"[{f}](#{f})" for f in families),
     ]
@@ -71,7 +75,7 @@ def main():
             joints = ", ".join(j.name for j in model.joints) or "—"
             rows.append(f"| `{e.name}` | {size} | {mass} | {e.motion} | {joints} |")
         sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
-        selected.append(tiles[1])
+        selected.append(tiles[2] if len(tiles) == 50 else tiles[1])
         lines.extend(
             [
                 "",
@@ -86,6 +90,25 @@ def main():
         )
         print(family, len(tiles), flush=True)
     sheet(selected).save(DOCS / "catalog.jpg", quality=94)
+    preview = dict(zip(families, selected, strict=True))
+    featured = (
+        "mixing_bowls",
+        "lenses",
+        "mallets",
+        "cameras",
+        "lift_lids",
+        "press_buttons",
+        "brushes",
+        "baskets",
+        "levels",
+        "radios",
+        "tiered_stands",
+        "toolboxes",
+        "flasks",
+        "bar_clamps",
+        "sliding_panels",
+    )
+    sheet([preview[f] for f in featured]).save(DOCS / "collection.jpg", quality=94)
     (DOCS / "catalog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

@@ -12,14 +12,23 @@ def main():
     find.add_argument("query", nargs="?", default="")
     find.add_argument("--family")
     find.add_argument("--motion", choices=("free", "fixed", "articulated"))
-    commands.add_parser("show", help="Print the asset as JSON").add_argument("name")
+    find.add_argument("--width-mm", type=int, help="Exact size suffix of a dimensioned series")
+    show = commands.add_parser("show", help="Print the asset as JSON")
+    show.add_argument("name")
+    show.add_argument("--fidelity", choices=("L0", "L1", "L2", "L3"), default="L0")
     args = parser.parse_args()
     if args.command == "list":
-        for entry in search(args.query, family=args.family, motion=args.motion):
+        if args.width_mm is not None and args.width_mm < 1:
+            parser.error("Choose a positive width")
+        for entry in search(
+            args.query, family=args.family, motion=args.motion, width_mm=args.width_mm
+        ):
             print(entry.name, entry.family, entry.motion, sep="\t")
     else:
         try:
-            print(load(args.name).dumps())
+            print(load(args.name, fidelity=args.fidelity).dumps())
+        except ValueError as exc:
+            parser.error(str(exc))
         except KeyError:
             parser.error(f"Unknown asset {args.name!r}")
 

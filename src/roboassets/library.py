@@ -5,7 +5,8 @@ from functools import lru_cache, partial
 
 from . import appliances, catalog, workspace
 from .furniture import FIXTURES, build_fixture
-from .presets import RECIPES
+from .modules import MODULES, build_module
+from .series import OPEN, RECIPES
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,8 @@ def _entries():
         yield Entry(name, "fixtures", "fixed" if fixed else "articulated")
     for name, spec in FIXTURES.items():
         yield Entry(name, spec.family, spec.motion)
+    for name, spec in MODULES.items():
+        yield Entry(name, spec.family, spec.motion)
 
 
 ENTRIES = tuple(_entries())
@@ -53,16 +56,20 @@ if len(ENTRIES) != len(_INDEX):
     raise ValueError("Duplicate catalog names")
 
 
-def search(query="", *, family=None, motion=None):
+def search(query="", *, family=None, motion=None, width_mm=None):
     """Return matching entries sorted in catalog order. Filters combine with AND."""
     if motion is not None and motion not in ("free", "fixed", "articulated"):
         raise ValueError("Choose free, fixed or articulated motion")
+    if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
+        raise ValueError("Select a positive integer series width in mm")
+    suffix = f"_{width_mm}mm" if width_mm is not None else ""
     terms = query.casefold().replace("_", " ").split()
     return tuple(
         e
         for e in ENTRIES
         if (family is None or e.family == family)
         and (motion is None or e.motion == motion)
+        and e.name.endswith(suffix)
         and all(term in e.name or term in e.family for term in terms)
     )
 
@@ -71,7 +78,7 @@ def search(query="", *, family=None, motion=None):
 def load(name, *, fidelity="L0"):
     """Construct a named default asset on demand, sharing recent immutable results."""
     if fidelity == "L3":
-        if name in ("cup", "bowl", "tumbler"):
+        if name in ("cup", "bowl", "tumbler") or (name in RECIPES and RECIPES[name].family in OPEN):
             return replace(load(name, fidelity="L1"), behavior="liquid")
         if name in (
             "washcloth",
@@ -98,6 +105,8 @@ def load(name, *, fidelity="L0"):
         raise ValueError("Unknown fidelity")
     if name not in _INDEX:
         raise KeyError(f"Unknown asset {name!r}")
+    if name in MODULES:
+        return build_module(name)
     if name in FIXTURES:
         return replace(build_fixture(name), name=name)
     if name in _BASE:

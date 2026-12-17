@@ -6,8 +6,8 @@ from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, T
 from .household import GOODS, household
 from .model import Asset, Finish, Part
 from .objects import build_item
-from .presets import RECIPES
 from .scene import Place
+from .series import RECIPES
 
 __all__ = [
     "BRASS",

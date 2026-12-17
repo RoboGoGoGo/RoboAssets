@@ -2,9 +2,21 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**321 named models** · 204 movable objects · 54 fixed fixtures · 63 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**2,521 named models in 68 families** · 2,204 movable objects · 154 fixed fixtures · 163 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-[![Selected assets from the catalog, with one labelled preview per family](docs/catalog.jpg)](docs/catalog.md)
+[![Fifteen dimensioned products including tools, cameras, kitchenware and mechanisms](docs/collection.jpg)](docs/catalog.md)
+
+The catalog includes 321 original entries and 440 additional product designs in five sizes each. Each of the 2,200 size variants has a separate ID and distinct geometry. Models in a family share a construction method. Finishes alone never count as new entries. [Preview all 68 families](docs/catalog.jpg) or [see every model with dimensions, mass and joint names](docs/catalog.md).
+
+| Task | Example IDs | Browse related families |
+| --- | --- | --- |
+| Pick and sort tools | `rubber_mallet_280mm`, `paint_brush_200mm`, `joinery_clamp_280mm` | [Mallets](docs/catalog.md#mallets), [brushes](docs/catalog.md#brushes), [clamps](docs/catalog.md#bar_clamps), [pliers](docs/catalog.md#pliers) |
+| Fill and transfer | `salad_bowl_220mm`, `measuring_beaker_68mm` | [Bowls](docs/catalog.md#mixing_bowls), [beakers](docs/catalog.md#beakers), [ramekins](docs/catalog.md#ramekins), [planters](docs/catalog.md#planters) |
+| Arrange a workbench | `compact_camera_110mm`, `portrait_lens_64mm`, `coffee_scale_165mm` | [Cameras](docs/catalog.md#cameras), [lenses](docs/catalog.md#lenses), [scales](docs/catalog.md#scales), [keypads](docs/catalog.md#keypads) |
+| Organize stock | `apple_crate_380mm`, `mechanic_box_360mm`, `picnic_basket_280mm` | [Crates](docs/catalog.md#crates), [toolboxes](docs/catalog.md#toolboxes), [baskets](docs/catalog.md#baskets) |
+| Operate a mechanism | `start_button_70mm`, `toy_chest_420mm`, `media_console_660mm` | [Press](docs/catalog.md#press_buttons), [lift](docs/catalog.md#lift_lids), [slide](docs/catalog.md#sliding_panels), [pull](docs/catalog.md#pull_trays) |
+
+Tools, handheld electronics and portable cases are individual rigid props. Tool jaws, switches on handheld props and portable case latches are visual details. Choose the articulated families for independent motion.
 
 ### See the physics in action
 
@@ -23,12 +35,13 @@ These options depend on the object. Choose the model that captures the interacti
 
 ### Find a model
 
-Search or load an object by ID. The catalog combines 41 original models with 180 movable presets and 100 fixture presets. Models in a family share construction code. Each preset has its own geometry. Changing only the finish does not create another catalog entry.
+Search by family, motion, name or exact size suffix. In the dimensioned series, `_220mm` means a width of 220 mm along local X, or a 220 mm diameter for a round object. `width_mm` matches only series IDs. A tool laid flat uses its end-to-end length. Other dimensions and free-body masses are estimates derived from the middle size of each product line.
 
 ```python
 import roboassets as ra
 
 print([entry.name for entry in ra.search(family="produce")])
+print(ra.search("salad bowl", width_mm=220))
 print(ra.search("desk", motion="articulated"))
 bench = ra.Place("bench", ra.load("table"))
 oil = bench.on("top", "oil", ra.load("olive_oil"))
@@ -36,7 +49,8 @@ print(oil.bounds)
 ```
 
 ```sh
-python -m roboassets list --family dishes
+python -m roboassets list --family mixing_bowls --width-mm 220
+python -m roboassets show salad_bowl_220mm --fidelity L1 > bowl.json
 python -m roboassets list --motion articulated
 python -m roboassets show olive_oil > olive_oil.json
 ```
@@ -99,6 +113,11 @@ print(state[world.key("station.slide", "q")])
 
 | Family | Selection | Supports or joints |
 | --- | --- | --- |
+| [Lidded chests](docs/catalog.md#lift_lids) | Rear hinges with a physical grip | `base`, `open` |
+| [Sliding consoles](docs/catalog.md#sliding_panels) | Moving left panel | `base`, `shelf_0`, `slide` |
+| [Pull trays](docs/catalog.md#pull_trays) | Sliding carriers | `tray`, `pull` |
+| [Push buttons](docs/catalog.md#press_buttons) | Horizontal plungers without automatic return or wiring | `press` |
+| [Pedestals](docs/catalog.md#pedestals), [benches](docs/catalog.md#benches), [platforms](docs/catalog.md#platforms) and [tiered stands](docs/catalog.md#tiered_stands) | Stationary supports | `top` |
 | [Workbenches](docs/catalog.md#workbenches) | Sorting, repairs, packing, assembly | `top`, `sorter_cell_0`, `slide` |
 | [Lockers](docs/catalog.md#lockers) | One to six doors | `base`, `door_0` and up |
 | [Cupboards](docs/catalog.md#cupboards) | Left and right hinges | `door`, `shelf_0` and up |
@@ -164,13 +183,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [204 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [2,204 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 204 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 2,204 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
@@ -191,7 +210,7 @@ assert ra.Asset.loads(vase.asset.dumps()) == vase.asset
 
 Curved objects use a surface of revolution with a cached 48-sided mesh and a 12-sided alternative for distant views. `Part.revolved` takes an ordered list of `(radius, height)` points in metres. Start at the bottom on the axis, follow the outer wall up, then return along the inner surface to the axis. Profiles require at least the `roboassets/2` JSON schema. The reader also accepts `roboassets/1` and the writer keeps it for primitive-only assets.
 
-Each free item uses one solid collision proxy. A curved rim, hollow interior, pump, lid or button is visual detail. Use an organizer for containment tasks. [Rebuild the contact sheet](examples/goods.py) with RoboGraphics and Pillow 10.1 or newer.
+By default each free item uses one solid collision proxy. For containment use an organizer or an [open L1 vessel](#choose-collision-detail-per-object). [Rebuild the contact sheet](examples/goods.py) with RoboGraphics and Pillow 10.1 or newer.
 
 ## Workspace furniture and equipment
 
@@ -240,7 +259,7 @@ state = world.step({world.key("micro.door", "effort"): 1.5}, steps=200)
 print(state[world.key("micro.door", "q")])
 ```
 
-Run `python examples/appliances.py` to reproduce the animation. The doors and faucet respond to applied torque, damping, dry friction and gravity. Trays and baskets stay in place. The wire baskets use solid wall collision proxies. Windows are opaque. Dials and keypads are decorative. There is no simulation of electricity, heat, water or wash cycles.
+Run `python examples/appliances.py` to reproduce the animation. The doors and faucet respond to applied torque, damping, dry friction and gravity. Trays and baskets stay in place. The wire baskets use solid wall collision proxies. Windows are opaque. Dials and keypads are decorative. This demo uses mechanical models. See [functional appliances](#functional-appliances) for electrical loads, heating and flow. Wash cycles are outside these models.
 
 ## Place objects on supports
 
@@ -320,7 +339,7 @@ Run `python examples/benchmark_fidelity.py` to compare a resting ball on a proxy
 
 ### Choose collision detail per object
 
-`L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl and tumbler have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. Boxes and spheres already have analytic geometry and reject `L1`. Only upgrade objects whose curved surfaces or openings affect the task.
+`L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl, tumbler and all 200 sizes in `mixing_bowls`, `ramekins`, `beakers` and `planters` have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. Boxes and spheres already have analytic geometry and reject `L1`. Only upgrade objects whose curved surfaces or openings affect the task.
 
 ```python
 import roboassets as ra
@@ -351,7 +370,7 @@ held, outside = scene.volumes()
 print(held["cup"] * 1e6, "mL in the cup")
 ```
 
-The first vessel starts filled. Add empty cups, tumblers or bowls as receiving vessels. `fill_height` is a target height above the local base in metres. Discrete sampling leaves clearance around the walls, so read the actual starting volume from `volumes()`. It reports particle reference volume in m³ by vessel and outside all vessels, including water in flight. A 0.7 s run of `python examples/pour.py` transferred about 142 mL of the initial 155 mL to the bowl, with 13 mL outside. This is a simulation example, without experimental validation.
+The first vessel starts filled. All 203 open vessels support `L3`. Add empty vessels as receivers. `fill_height` is a target height above the local base in metres. Discrete sampling leaves clearance around the walls, so read the actual starting volume from `volumes()`. It reports particle reference volume in m³ by vessel and outside all vessels, including water in flight. A 0.7 s run of `python examples/pour.py` transferred about 142 mL of the initial 155 mL to the bowl, with 13 mL outside. This is a simulation example, without experimental validation.
 
 The finite grid uses a 10 mm cell by default. Set `origin`, `cells` and `dx` to cover the full motion. Liquid sees the grid boundaries, while the rigid bodies see the floor and one another. The grid solver exchanges impulses with moving solids. A one-cell contact band, 100 Pa numerical cohesion limit and position corrections below the rim reduce leakage on coarse grids. `scene.corrections` counts corrected particle positions. Check sensitivity to resolution and timestep before using results quantitatively.
 

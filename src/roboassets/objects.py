@@ -4,7 +4,8 @@ from math import sqrt
 
 from .finishes import BRASS, INK, IVORY, OAK, STEEL, TEAL
 from .model import Asset, Part
-from .presets import RECIPES
+from .products import rectangular, round_goods
+from .series import RECIPES
 
 
 def build_item(name, finish=None):
@@ -320,6 +321,8 @@ def build_item(name, finish=None):
                 INK,
                 0,
             )
+    elif len(size) == 2:
+        round_goods(spec, parts, color, band, turn)
     else:
-        raise ValueError(f"Unsupported family: {family}")
+        rectangular(spec, parts, color, box)
     return Asset(name, parts)
