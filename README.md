@@ -2,17 +2,37 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,113 base definitions and 2,640 modular assemblies in 162 families** · 5,513 preset IDs · 4,112 movable objects · 193 fixed fixtures · 1,208 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,122 base definitions and 2,640 modular assemblies in 163 families** · 5,522 preset IDs · 4,121 movable objects · 193 fixed fixtures · 1,208 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-`ra.designs()` returns **3,753** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **3,762** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 673 | 673 |
+| Standalone | Stock objects, fixtures and task models | 682 | 682 |
 | Product lines | Five catalog sizes per line | 440 | 2,200 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
+
+### Fit removable lids and inserts
+
+[![Butter dish, bento and stacking steamer with their removable pieces](docs/catalog/food_storage.jpg)](docs/catalog.md#food_storage)
+
+Find all nine pieces with `ra.search(family="food_storage")`. Use L1 for the open interiors. Each piece moves independently. The butter hood fits around a raised fence, the bento cup drops beside a divider, and the slatted steamer basket and lid fit the same opening.
+
+```python
+import roboassets as ra
+
+box = ra.Place("box", ra.load("divided_bento", fidelity="L1"))
+x, y, z = box.interaction_points()["pocket"]
+cup = ra.Place("cup", ra.load("bento_cup", fidelity="L1"), (x, y, z + 0.010))
+lid = ra.Place("lid", ra.load("bento_lid", fidelity="L1"), (0, 0, 0.074))
+world = ra.make_world([box, cup, lid], dt=0.002)
+world.step(steps=200)
+print(lid.interaction_points(world)["seat"])  # panel underside at 0.062 m
+```
+
+Give the lid a quarter turn with `yaw=1.57079632679` before building the world. Its locating rim rests on top of the box, leaving the panel 7 mm higher. The [fit tests](tests/test_food_storage.py) exercise all three sets under gravity. These are rigid objects with estimated masses. Sealing, cooking and butter deformation are outside the model.
 
 ## GGG/1 — the native .ggg format
 
@@ -85,7 +105,7 @@ assert left.step(steps=75)["air.flow"] > 0
 assert right.step(steps=75)["air.flow"] == 0
 ```
 
-**One million records.** In a local [scale test](examples/ggg_scale.py), one million unpinned size variations across the 5,513 presets and 261 references occupied about 13.4 MB including the semantic index. The build produced 206 packs. All 1,557 L2 matches for `heat food` occupied one pack. Consecutive groups of 10,000 placed them in four. A single flat pack took 9.6 MB and had faster random reads. These sizes exclude the installed catalog and runtime. They describe procedural variations, with no duplicated meshes, textures or simulation state.
+**One million records.** In a local [scale test](examples/ggg_scale.py), one million unpinned size variations across the original 5,513 presets and 261 references occupied about 13.4 MB including the semantic index. The build produced 206 packs. All 1,557 L2 matches for `heat food` occupied one pack. Consecutive groups of 10,000 placed them in four. A single flat pack took 9.6 MB and had faster random reads. These sizes exclude the installed catalog and runtime. They describe procedural variations, with no duplicated meshes, textures or simulation state.
 
 [GGG/1 format, index and performance details](docs/ggg.md) · [Build a catalog](examples/ggg_scale.py) · [Binary codec](src/roboassets/ggg.py)
 
@@ -405,7 +425,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **673 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **682 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -625,13 +645,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [4,112 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [4,121 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,112 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,121 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
