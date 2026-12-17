@@ -1,4 +1,4 @@
-"""Closed robot casings and motor housings with smooth analytic edge normals."""
+"""Closed, filleted solids with smooth analytic edge normals for GLB export."""
 
 from functools import lru_cache
 
@@ -6,12 +6,11 @@ import numpy as np
 
 
 @lru_cache(maxsize=256)
-def _box(size, edge):
-    # Six patches of a cube, each with a planar center and three intervals
-    # across each half-fillet. Weld the boundaries before exporting normals.
+def _box(size, edge, steps):
+    # Six patches with planar centers. Weld boundaries before exporting normals.
     half = np.asarray(size) / 2
     core = half - edge
-    sample = np.linspace(0, edge, 4)
+    sample = np.linspace(0, edge, steps + 1)
     n = 2 * len(sample)
     coords = [np.r_[-v - sample[::-1], v + sample] for v in core]
     points, triangles = [], []
@@ -35,16 +34,19 @@ def _box(size, edge):
 
 
 @lru_cache(maxsize=256)
-def _barrel(size, axis, edge):
+def _barrel(size, axis, edge, steps, n):
     radius, length = size
-    n = 48
     angle = np.arange(n) * (2 * np.pi / n)
     radial = np.stack([np.cos(angle), np.sin(angle), np.zeros(n)], axis=1)
     k = np.array([0, 0, 1])
     points, normals, triangles = [], [], []
     ring = np.arange(n)
     for sign in (-1, 1):
-        for t in np.linspace(-np.pi / 2, 0, 5) if sign < 0 else np.linspace(0, np.pi / 2, 5):
+        for t in (
+            np.linspace(-np.pi / 2, 0, steps + 1)
+            if sign < 0
+            else np.linspace(0, np.pi / 2, steps + 1)
+        ):
             normal = radial * np.cos(t) + k * np.sin(t)
             points.append((radius - edge) * radial + (length / 2 - edge) * sign * k + edge * normal)
             normals.append(normal)
@@ -98,15 +100,17 @@ def ellipsoid(size, sides=48):
     return xyz * size / 2, faces, normals
 
 
-def housing(kind, size, axis, edge):
+def housing(kind, size, axis, edge, *, compact=False):
     import trimesh as tm
 
     if kind == "ellipsoid":
         points, triangles, normals = ellipsoid(size)
     elif kind == "box":
-        points, triangles, normals = _box(size, edge)
+        points, triangles, normals = _box(size, edge, 2 if compact else 3)
     else:
-        points, triangles, normals = _barrel(size, axis, edge)
+        points, triangles, normals = _barrel(
+            size, axis, edge, 2 if compact else 4, 32 if compact else 48
+        )
     return tm.Trimesh(
         vertices=points.copy(), faces=triangles.copy(), vertex_normals=normals.copy(), process=False
     )

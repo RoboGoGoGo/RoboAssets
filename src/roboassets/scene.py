@@ -184,7 +184,7 @@ def _geometry(size, bevel, profile=(), coarse=False, oval=False):
     import robographics as rg
 
     if oval:
-        from .robots.surfaces import ellipsoid
+        from .surfaces import ellipsoid
 
         low = rg.Mesh(*ellipsoid(size, 12))
         return low if coarse else rg.Mesh(*ellipsoid(size)).with_lod(low)

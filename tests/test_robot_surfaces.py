@@ -8,15 +8,16 @@ import pytest
 from roboassets.exchange import _glb
 from roboassets.robots import ROBOT_MODELS
 from roboassets.robots.bodywork import rotation, skin
-from roboassets.robots.surfaces import housing
+from roboassets.surfaces import housing
 
 tm = pytest.importorskip("trimesh")
 
 
 @pytest.mark.parametrize("axis", ["x", "y", "z", None])
-def test_housing(axis):
+@pytest.mark.parametrize("compact", [False, True])
+def test_housing(axis, compact):
     size = (0.042, 0.12) if axis else (0.17, 0.06, 0.19)
-    mesh = housing("cylinder" if axis else "box", size, axis, 0.005)
+    mesh = housing("cylinder" if axis else "box", size, axis, 0.005, compact=compact)
     assert mesh.is_volume and mesh.is_watertight
     extent = np.full(3, 2 * size[0]) if axis else size
     if axis:
@@ -60,3 +61,25 @@ def test_robot_glb(name):
         )
         assert np.isfinite(mesh.vertex_normals).all()
         assert mesh.is_volume, p.name
+
+
+@pytest.mark.parametrize(
+    "name", ["work_table", "cordless_drill", "digital_oscilloscope", "line_tote"]
+)
+def test_legacy_members_keep_bevels_and_nominal_dimensions(name):
+    import roboassets as ra
+
+    model = ra.load(name)
+    scene = tm.load_scene(BytesIO(_glb(model)), file_type="glb", process=False)
+    boxes = 0
+    for p in model.parts:
+        if p.visible and len(p.size) == 3 and p.bevel and not p.round_axis:
+            boxes += 1
+            _, key = scene.graph[p.name]
+            mesh = scene.geometry[key]
+            assert mesh.is_volume
+            np.testing.assert_allclose(mesh.extents, p.size, atol=1e-7)
+            # The generated mesh must have a true fillet at each corner.
+            assert np.max(np.linalg.norm(mesh.vertices, axis=1)) < np.linalg.norm(p.half)
+            assert np.any(np.count_nonzero(np.abs(mesh.vertex_normals) > 0.01, axis=1) == 3)
+    assert boxes

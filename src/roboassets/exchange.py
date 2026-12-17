@@ -241,7 +241,7 @@ def _glb(model):
     from .printing import surface, texture
     from .robots import ROBOT_MODELS
     from .robots.bodywork import rotation, skin
-    from .robots.surfaces import housing
+    from .surfaces import housing
 
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
@@ -267,8 +267,8 @@ def _glb(model):
             orient = np.eye(4)
             orient[:3, :3] = rotation(profile.angles)
             mesh.apply_transform(orient)
-        elif design and p.bevel and kind in ("box", "cylinder"):
-            mesh = housing(kind, size, axis, p.bevel)
+        elif p.bevel and kind in ("box", "cylinder"):
+            mesh = housing(kind, size, axis, p.bevel, compact=not design)
         elif p.profile:
             mesh = tm.creation.revolve(np.array(p.profile), sections=48)
         elif kind == "box":
