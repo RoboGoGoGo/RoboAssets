@@ -14,6 +14,29 @@
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
 
+### Twist a cap off a bottle or jar
+
+[![A cap breaking free, turning and lifting off the neck](docs/screw-cap.jpg)](examples/screw_cap.py)
+
+`ra.ScrewCap` works with the 120 bottle and jar presets in `ra.CLOSURES`. Use a preset ID, an annotated water bottle or a compatible customized model. Normal catalog loads keep the cap attached and have no thread simulation cost.
+
+```python
+import roboassets as ra
+
+closure = ra.ScrewCap("mineral_water", pitch=0.003)
+assert closure.step(0.1, steps=20) == 0
+closure.step(0.45, steps=500)
+assert closure.released
+container, cap = closure.placements(lift=0.03)
+world = closure.world(lift=0.03)
+world.step(steps=20)
+print(cap.interaction_points(world))
+```
+
+The container is held upright during turning. Positive torque opens it counterclockwise viewed from above. The model couples axial rise to rotation using the pitch in metres per turn. Apply torque in N·m and optional `axial_force` in N. Reverse torque before release to tighten it. Use `reset()` to start over. The seal, dry resistance, damping and cap mass are estimates. Tune `breakaway`, `resistance`, `damping` and `cap_mass` for your experiment.
+
+`placements()` gives the current visual poses. After release, `world()` starts both bodies at rest, with optional extra cap lift in metres. They use solid cylinder contacts. The modeled recesses and ridges are visual. Thread engagement is a separate one-axis model, so exporting individual bodies omits it. This example does not model a gripper, re-threading or fluid transfer.
+
 ### Open a case and track its compartments
 
 [![Ten open cases, with divided trays, spool pins, hinged lids and sliding covers](docs/storage-kits.jpg)](docs/catalog.md#kitchen_cases)

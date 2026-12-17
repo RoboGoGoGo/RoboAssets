@@ -5,6 +5,7 @@ from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .calibration import calibrate, calibrate_joint, verify_calibration
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
+from .closures import CLOSURES, ScrewCap
 from .coupled import LiquidScene, deformable
 from .devices import Device
 from .exchange import Report, export, import_asset, import_mesh
@@ -18,6 +19,8 @@ from .variants import Template, create, customize, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
+    "CLOSURES",
+    "ScrewCap",
     "calibrate",
     "calibrate_joint",
     "verify_calibration",
