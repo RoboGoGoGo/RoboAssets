@@ -8,7 +8,7 @@ import pytest
 import roboassets as ra
 from roboassets.flooring import FLOORS
 from roboassets.robot_rooms import APPROACHES
-from roboassets.robots import ACCESSORIES, DOCKS, ROBOT_MODELS, dock_robot, drive, wheel_angles
+from roboassets.robots import ROBOT_IDS, dock_robot, drive, wheel_angles
 
 
 def _boxes(place):
@@ -28,8 +28,7 @@ def _overlap(a, b):
 @pytest.mark.parametrize("key", ra.ENVIRONMENTS)
 def test_supported_room(key):
     places = ra.place_environment(key)
-    robots = ROBOT_MODELS.keys() - DOCKS.keys() - ACCESSORIES.keys()
-    units = [p.asset.name for p in places if p.asset.name in robots]
+    units = [p.asset.name for p in places if p.asset.name in ROBOT_IDS]
     info = ra.environment_info(key)
     assert info["robots"] == units
     assert info["description"]

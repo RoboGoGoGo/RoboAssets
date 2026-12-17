@@ -22,6 +22,13 @@ def test_robot_members_and_limits(robot):
     assert model.bounds[0, 2] == pytest.approx(0)
     data = json.loads(json.dumps(robot.description(), allow_nan=False))
     assert data["name"] == model.name and data["poses"]
+    for q in robot.poses.values():
+        links = robot.transforms(q)
+        sites = robot.site_frames(q)
+        assert data["sites"].keys() == sites.keys()
+        for name, site in data["sites"].items():
+            position = links[site["link"]] @ np.r_[site["point"], 1]
+            np.testing.assert_allclose(sites[name][:3, 3], position[:3], atol=1e-12)
     for name, point in ra.Place("arm", model).interaction_points().items():
         np.testing.assert_allclose(robot.interaction_points()[name], point)
     for j in robot.joints:

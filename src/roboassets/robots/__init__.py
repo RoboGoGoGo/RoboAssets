@@ -7,6 +7,7 @@ from .cleaning import CLEANING
 from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
+from .hands import HANDS
 from .harvester import tomato_harvester
 from .hexapod import survey_hexapod
 from .humanoids import HUMANOIDS
@@ -20,6 +21,7 @@ from .service import SERVICE
 from .subsea import submersible
 
 __all__ = [
+    "HANDS",
     "MARINE",
     "TRACKED",
     "delta_positions",
@@ -59,6 +61,7 @@ TRACKED = {"inspection_crawler": tracked_crawler()}
 MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
 RIGS = {
+    **HANDS,
     **MARINE,
     **TRACKED,
     **ARMS,
@@ -76,4 +79,4 @@ ROBOT_MODELS = {
     **ACCESSORIES,
     **DOCKS,
 }
-ROBOT_IDS = frozenset(ROBOT_MODELS).difference(DOCKS, ACCESSORIES)
+ROBOT_IDS = frozenset(ROBOT_MODELS).difference(DOCKS, ACCESSORIES, HANDS)

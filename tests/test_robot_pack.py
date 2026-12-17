@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 import roboassets as ra
-from roboassets.robots import DOCKS, RIGS, ROBOT_IDS, ROBOT_MODELS, load_robot
+from roboassets.robots import RIGS, ROBOT_MODELS, load_robot
 
 
 def test_robot_pack():
@@ -30,10 +30,14 @@ def test_robot_pack():
         assert index["version"] == version("roboassets")
         rows = index["models"]
         assert rows.keys() == ROBOT_MODELS.keys()
+        for role, expected in (
+            ("robot", ra.robots.ROBOT_IDS),
+            ("end_effector", ra.robots.HANDS),
+            ("dock", ra.robots.DOCKS),
+            ("accessory", ra.robots.ACCESSORIES),
+        ):
+            assert {k for k, row in rows.items() if row["role"] == role} == set(expected)
         for key, row in rows.items():
-            assert row["role"] == (
-                "robot" if key in ROBOT_IDS else "dock" if key in DOCKS else "accessory"
-            )
             assert ra.ggg.loads(archive.read(row["ggg"])) == ra.load(key)
             glb = archive.read(row["glb"])
             assert glb.startswith(b"glTF")

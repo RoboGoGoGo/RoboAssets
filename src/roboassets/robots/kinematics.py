@@ -161,17 +161,26 @@ class Robot:
             result[j.name] = min(j.upper, max(j.lower, value))
         return result
 
-    def interaction_points(self, positions=None):
-        """Transform the asset's action sites through all upstream joints."""
+    def site_frames(self, positions=None):
+        """Frames at action points, with axes parallel to the asset at rest.
+
+        Each frame follows its site's link. For example a hand placed with
+        wrist @ inv(hand.site_frames()["mount"]) extends along wrist +Z.
+        """
         poses = self.part_poses(positions)
         parts = {p.name: p for p in self.asset.parts}
         return {
-            s.name: (poses[s.part] @ np.r_[parts[s.part].half * s.offset, 1])[:3]
-            for s in self.asset.sites
+            s.name: poses[s.part] @ frame(parts[s.part].half * s.offset) for s in self.asset.sites
         }
+
+    def interaction_points(self, positions=None):
+        """Transform the asset's action sites through all upstream joints."""
+        return {name: pose[:3, 3] for name, pose in self.site_frames(positions).items()}
 
     def description(self):
         """Serializable companion to the neutral GLB, keyed by visible node names."""
+        owners = {p: j.name for j in self.joints for p in j.members}
+        points = self.interaction_points()
         return {
             "schema": "roboassets/robot/1",
             "name": self.asset.name,
@@ -179,6 +188,15 @@ class Robot:
             "units": "metres, radians, kilograms, seconds, newtons",
             "base_mass": self.base_mass,
             "joints": [asdict(j) for j in self.joints],
+            "sites": {
+                s.name: {
+                    "member": s.part,
+                    "link": owners.get(s.part, "base"),
+                    "point": points[s.name].tolist(),
+                    "actions": s.actions,
+                }
+                for s in self.asset.sites
+            },
             "poses": {key: dict(q) for key, q in self.poses.items()},
             **({"controller": self.controller} if self.controller else {}),
         }
