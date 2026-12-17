@@ -17,6 +17,7 @@ from . import (
     supermarket,
 )
 from .automation import AUTOMATION_PARTS
+from .barista import BARISTA
 from .cell_equipment import CELL_EQUIPMENT
 from .construction import Block, Motion, Stock, register, rod, row
 from .flight_kit import FLIGHT_KIT
@@ -117,6 +118,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["coffee_equipment"] = BARISTA
 COLLECTIONS["terrain_equipment"] = TERRAIN
 COLLECTIONS["marine_equipment"] = MARINE_EQUIPMENT
 COLLECTIONS["plant_equipment"] = PLANT
