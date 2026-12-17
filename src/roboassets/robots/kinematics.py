@@ -263,7 +263,11 @@ class Blueprint:
 
 
 def robot(family, environment, base_mass, base, links, sites, poses, *, mobile=False):
-    """Author a tree with neutral mm coordinates. Use degrees and mm in example poses."""
+    """Author a tree with neutral mm coordinates. Use degrees and mm in example poses.
+
+    Axis shorthands such as "z" and "slide_-x" cover cardinal directions.
+    For oblique drives pass (kind, unit_vector) in the same neutral frame.
+    """
 
     def name_parts(key, parts):
         return tuple(replace(p, name=p.name or f"{key}_{i}") for i, p in enumerate(parts))
@@ -274,16 +278,20 @@ def robot(family, environment, base_mass, base, links, sites, poses, *, mobile=F
     for name, parent, axis, origin, limits, mass, effort, speed, parts in links:
         blocks = name_parts(name, parts)
         members.extend(blocks)
-        linear = axis.startswith("slide_")
-        axis = axis.removeprefix("slide_")
-        sign = -1 if axis.startswith("-") else 1
-        direction = tuple(sign if v == axis.lstrip("-") else 0 for v in "xyz")
+        if isinstance(axis, str):
+            kind = "prismatic" if axis.startswith("slide_") else "revolute"
+            axis = axis.removeprefix("slide_")
+            sign = -1 if axis.startswith("-") else 1
+            direction = tuple(sign if v == axis.lstrip("-") else 0 for v in "xyz")
+        else:
+            kind, direction = axis
+        linear = kind == "prismatic"
         units[name] = 0.001 if linear else radians(1)
         joints.append(
             Axis(
                 name,
                 parent,
-                "prismatic" if linear else "revolute",
+                kind,
                 direction,
                 tuple(v / 1000 for v in origin),
                 limits[0] * units[name],

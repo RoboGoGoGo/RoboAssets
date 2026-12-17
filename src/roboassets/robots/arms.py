@@ -3,6 +3,7 @@
 from .. import construction as c
 from ..construction import Block as B
 from ..construction import rim, rod, row
+from .collaborative import collaborative
 from .hardware import amber, cyan, cylinder, pin, shell, slate, turquoise, visor
 from .kinematics import robot
 
@@ -379,6 +380,7 @@ def _gantry():
 
 
 ARMS = {
+    "seven_axis_cobot": collaborative(),
     "scara_pick_robot": _scara(),
     "six_axis_robot": _six_axis(),
     "cartesian_gantry_robot": _gantry(),
