@@ -178,10 +178,12 @@ class LiquidScene:
         return contacts
 
 
-def deformable(place, *, resolution=5):
-    """Instantiate a triangulated sheet or a tetrahedral foam block in world space."""
+def deformable(place, *, resolution=5, with_surfaces=False):
+    """Create a world-space sheet or solid. Optionally return (body, finish to faces)."""
     from robophysics.elastic import Elastic, SoftBody
     from robophysics.sheet import Material, Sheet
+
+    from . import softgoods
 
     if type(resolution) is not int or not 2 <= resolution <= 32:
         raise ValueError("Expected resolution between 2 and 32")
@@ -189,6 +191,11 @@ def deformable(place, *, resolution=5):
     kind = place.asset.behavior
     if kind not in ("sheet", "foam"):
         raise ValueError("Choose an L3 sheet or foam asset")
+    if place.asset.name in softgoods.CLOTHING:
+        return softgoods.garment(place, part, resolution, with_surfaces)
+    if place.asset.name in softgoods.FOOD:
+        return softgoods.food(place, part, resolution, with_surfaces)
+    stock = next(p.finish for p in place.asset.parts if p.visible)
     w, d, h = part.size
     lo = np.subtract(part.center, part.half)
 
@@ -199,7 +206,10 @@ def deformable(place, *, resolution=5):
     if kind == "foam":
         material = Elastic.blatz_ko(part.mass / (w * d * h), 7500)
         block = SoftBody.block(part.size, (n, n, max(2, n // 2)), material, origin=lo)
-        return SoftBody(transform(block.rest), block.cells, material)
+        solid = SoftBody(transform(block.rest), block.cells, material)
+        if with_surfaces:
+            return solid, {stock: softgoods.boundary(solid.rest, solid.cells)}
+        return solid
     vertices = (
         np.array([(w * i / n, d * j / n, 0.0) for i in range(n + 1) for j in range(n + 1)]) + lo
     )
@@ -209,4 +219,5 @@ def deformable(place, *, resolution=5):
             a = i * (n + 1) + j
             b = a + n + 1
             faces.extend(((a, b, b + 1), (a, b + 1, a + 1)))
-    return Sheet(transform(vertices), faces, Material(part.mass / (w * d), 0.002, 1500, 0.0002))
+    sheet = Sheet(transform(vertices), faces, Material(part.mass / (w * d), 0.002, 1500, 0.0002))
+    return (sheet, {stock: sheet.faces}) if with_surfaces else sheet

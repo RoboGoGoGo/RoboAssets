@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from functools import lru_cache, partial
 
-from . import appliances, catalog, powered, workspace
+from . import appliances, catalog, powered, softgoods, workspace
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -61,7 +61,7 @@ _BASE = {
 
 def _entries():
     for name in catalog.ITEM_KINDS:
-        if name in KITS:
+        if name in KITS or name in softgoods.SOFT:
             continue
         if name in DESIGNS:
             yield _task(name, DESIGNS[name])
@@ -96,6 +96,9 @@ def _entries():
             spec.mechanisms,
             components=spec.components,
         )
+
+    for name in softgoods.SOFT:
+        yield softgoods.entry(name)
 
 
 ENTRIES = tuple(_entries())
@@ -160,7 +163,9 @@ def load(name, *, fidelity="L0"):
             "bath_mat",
         ):
             return replace(load(name), behavior="sheet")
-        if name == "sponge":
+        if name in softgoods.CLOTHING:
+            return replace(load(name), behavior="sheet")
+        if name == "sponge" or name in softgoods.FOOD:
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":

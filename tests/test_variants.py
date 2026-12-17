@@ -21,7 +21,7 @@ def test_designs_and_interpolation():
             model = ra.create(t.key, width_mm=w)
             assert np.ptp(model.bounds[:, 0]) * 1000 == pytest.approx(w)
             assert ra.Asset.loads(model.dumps()) == model
-    assert len(names) == 1077 + sum(bool(t.components) for t in ra.designs())
+    assert len(names) == 1101 + sum(bool(t.components) for t in ra.designs())
     assert ra.create("soap_pump").joints
     assert ra.create("dispensers/soap_pump", width_mm=78).movable
     with pytest.raises(ValueError, match="Ambiguous"):

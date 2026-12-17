@@ -127,8 +127,10 @@ class Part:
             area = sum(r * h - s * z for (r, z), (s, h) in pairs)
             if (
                 area <= 0
-                or profile[0][0] != 0
-                or profile[-1][0] != 0
+                or not (
+                    profile[0][0] == profile[-1][0] == 0
+                    or (profile[0] == profile[-1] and profile[0][0] > 0)
+                )
                 or any(r <= 0 for r, _ in profile[1:-1])
                 or any(r > radius or abs(z) > height / 2 + 1e-10 for r, z in profile)
                 or any(a == b for a, b in pairs)

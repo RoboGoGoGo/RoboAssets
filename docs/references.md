@@ -239,7 +239,7 @@ An action describes the purpose of a part. Task success depends on the environme
 | `checkout_lane` | L0 | — | `divider` (separate, slide) |
 | `bagging_station` | L2 | paired | `left` (hang, spread), `right` (hang, spread) |
 
-![indexing_table through morse_key](task-7.jpg)
+![indexing_table through strawberry](task-7.jpg)
 
 | Name | Level | Behavior | Interaction points |
 | --- | --- | --- | --- |
@@ -268,3 +268,32 @@ An action describes the purpose of a part. Task success depends on the environme
 | `motorized_slider` | L2 | powered | `control` (press, switch), `display` (read), `carriage` (slide) |
 | `turntable_player` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
 | `morse_key` | L2 | powered | `control` (press, switch), `display` (read) |
+| `glazed_doughnut` | L3 | foam | `top` (grasp, compress) |
+| `custard_flan` | L3 | foam | `top` (grasp, compress) |
+| `macaron` | L3 | foam | `top` (grasp, compress) |
+| `button_mushroom` | L3 | foam | `top` (grasp, compress) |
+| `strawberry` | L3 | foam | `top` (grasp, compress) |
+
+![steamed_bun through baby_bib](task-8.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
+| `steamed_bun` | L3 | foam | `top` (grasp, compress) |
+| `cupcake` | L3 | foam | `top` (grasp, compress) |
+| `rice_ball` | L3 | foam | `top` (grasp, compress) |
+| `tofu_block` | L3 | foam | `top` (grasp, compress) |
+| `club_sandwich` | L3 | foam | `top` (grasp, compress) |
+| `sponge_cake` | L3 | foam | `top` (grasp, compress) |
+| `salmon_fillet` | L3 | foam | `top` (grasp, compress) |
+| `striped_tee` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `long_sleeve_tee` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `tank_top` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `zip_jacket` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `work_apron` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `leggings` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `running_shorts` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `tennis_skirt` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `sun_dress` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `oven_mitt` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `crew_sock` | L3 | sheet | `grip` (pinch, fold, drape) |
+| `baby_bib` | L3 | sheet | `grip` (pinch, fold, drape) |

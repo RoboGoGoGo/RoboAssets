@@ -1,6 +1,6 @@
 """Original parametric stock. Origins are at floor or support level, fronts face -Y."""
 
-from . import elements
+from . import elements, softgoods
 from .assembly import assemble
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
@@ -44,6 +44,7 @@ ITEM_KINDS = (
     *RECIPES,
     *(k for k, d in DESIGNS.items() if d.grams),
     *(k for k, d in KITS.items() if d.motion == "free"),
+    *softgoods.SOFT,
 )
 
 
@@ -124,6 +125,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in softgoods.SOFT:
+        return softgoods.build(kind, finish)
     if kind in KITS and KITS[kind].motion == "free":
         return KITS[kind].build(kind, finish)
     if kind in DESIGNS and DESIGNS[kind].grams:

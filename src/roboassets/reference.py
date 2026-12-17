@@ -4,6 +4,7 @@ import json
 from dataclasses import replace
 from importlib.resources import files
 
+from . import softgoods
 from .finishes import BRASS, INK, IVORY, OAK, RED, STEEL, TEAL
 from .model import Asset, Joint, Marking, Part, Radial, Site
 from .powered import POWERED, reference_spec
@@ -17,6 +18,7 @@ _SPECS.update(
     json.loads(files("roboassets").joinpath("data", "task_sites.json").read_text(encoding="utf-8"))
 )
 _SPECS.update({n: reference_spec(n) for n in POWERED})
+_SPECS.update({n: softgoods.reference_spec(n) for n in softgoods.SOFT})
 REFERENCES = tuple(_SPECS)
 
 

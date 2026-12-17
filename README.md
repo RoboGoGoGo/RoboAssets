@@ -2,17 +2,42 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,077 base definitions and 2,640 modular assemblies in 160 families** · 5,477 preset IDs · 4,088 movable objects · 193 fixed fixtures · 1,196 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**1,101 base definitions and 2,640 modular assemblies in 162 families** · 5,501 preset IDs · 4,112 movable objects · 193 fixed fixtures · 1,196 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-`ra.designs()` returns **3,717** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **3,741** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 637 | 637 |
+| Standalone | Stock objects, fixtures and task models | 661 | 661 |
 | Product lines | Five catalog sizes per line | 440 | 2,200 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
+
+### Compress food and lift clothing
+
+[![Two solver runs showing custard under a moving plate and a shirt lifted by its shoulders](docs/deformable.webp)](examples/softgoods.py)
+
+Choose one of [12 foods](docs/catalog/soft_food.jpg) or [12 garments](docs/catalog/clothing.jpg). Use `ra.load` for fast rigid placement. For material behavior, pass the L3 reference to `ra.deformable`. It builds the simulation mesh in world coordinates. This example releases compressed custard and suspends a shirt from one point.
+
+```python
+import roboassets as ra
+
+food = ra.deformable(ra.Place("dessert", ra.reference("custard_flan")))
+food.x[:, 2] *= 0.85
+for _ in range(12):
+    food.step(food.max_dt / 2, floor=0)
+
+shirt = ra.Place("shirt", ra.reference("striped_tee"), (0, 0, 0.5))
+cloth, groups = ra.deformable(shirt, with_surfaces=True)
+cloth.pinned[0] = True
+cloth.step(0.002, floor=0)
+print(len(cloth.x), sum(len(faces) for faces in groups.values()))
+```
+
+The [food profiles](src/roboassets/data/food.json) define layers in millimetres, mass in grams and shear modulus in pascals. Tetrahedra follow the profile, including the doughnut hole. Each item uses one elastic material with estimated properties. Colored layers stick together. Seeds and marbling are static visual details. Cutting, fracture, cooking and permanent changes to texture are outside this model.
+
+The [garment patterns](src/roboassets/data/clothing.json) define fabric regions and gaps. Each dot is empty. Adjacent fabric cells share nodes across color boundaries. These are single flat panels with stretch and bending constraints. Pockets, cuffs and zippers are markings. The default sheet has no self-contact or sewn interior. Each increase of five in `resolution` adds a subdivision per fabric cell. For both solvers, `with_surfaces=True` returns triangles grouped by finish. Use the current `body.x` with those indices to [render motion](examples/softgoods.py). A rigid export preserves the rest appearance and a box collider. The native solver uses the installed design data and object ID.
 
 ### Operate appliances and electronics
 
@@ -144,7 +169,7 @@ Each assembled tool is a single rigid body. L0 uses one enclosing collider. L1 b
 
 [![Twenty reference objects including a microwave, a keyboard, open cookware, tools and an entry door](docs/references.jpg)](src/roboassets/data/references.json)
 
-[Browse all 225 annotated reference models](docs/references.md) including 141 objects with detailed contact geometry and 50 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
+[Browse all 249 annotated reference models](docs/references.md) including 141 objects with detailed contact geometry and 50 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
 
 [![Switches, workholding, kitchen tools, plugs and handling equipment](docs/task-objects.jpg)](docs/references.md)
 
@@ -248,7 +273,7 @@ with TemporaryDirectory() as directory:
 
 All non-JSON exports write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD keep detailed box assemblies and approximate hollow vessels with a cylindrical floor and tilted wall segments. The seams can overlap and tapered sections have approximate thickness. Use the native model or MJCF when the exact convex components matter. L0 keeps its simple proxies.
 
-From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 225 references and five external formats.
+From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 249 references and five external formats.
 
 For third-party meshes, `ra.import_mesh("object.glb", name="product", mass=0.45)` returns an imported visual skin with an enclosing box. The optional RoboGraphics mesh loader supports trusted local GLB, glTF, OBJ and STL files. Set `scale` in metres per source unit and choose `up="Z"` or `up="Y"` as needed. Omit mass for stationary geometry. The mesh importer has no way to infer real articulation or material properties.
 
@@ -272,7 +297,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **637 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **661 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -492,13 +517,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [4,088 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [4,112 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,088 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 4,112 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
