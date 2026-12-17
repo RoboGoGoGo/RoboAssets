@@ -4,8 +4,13 @@ from math import pi
 
 import numpy as np
 
+from . import furnished
+from .flooring import THICKNESS
 from .library import load, search
 from .model import frame
+from .robot_rooms import ROOMS
+from .robots import ROBOT_IDS
+from .room_notes import DESCRIPTIONS
 from .scene import Place
 
 
@@ -292,6 +297,7 @@ _LAYOUTS["neighborhood_market"] = (
     ("hand_basket", 2400, -505, 910, 1),
 )
 _LAYOUTS["studio_apartment"] = (
+    ("studio_oak_floor", 0, 0, -THICKNESS, 0),
     ("wainscot_wall", -3000, 2620, 0, 0),
     ("picture_bay", -1500, 2620, 0, 0),
     ("batten_wall", 0, 2620, 0, 0),
@@ -299,8 +305,7 @@ _LAYOUTS["studio_apartment"] = (
     ("french_bay", 2850, 2620, 0, 0),
     ("panel_door", -3675, 1890, 0, 1),
     ("mirror_wall", -3675, 750, 0, 1),
-    ("tile_wall", -3675, -450, 0, 1),
-    ("tile_wall", -3675, -1650, 0, 1),
+    ("kitchen_storage_wall", -3675, -1050, 0, 1),
     ("spindle_single", -1650, 1290, 0, 0),
     ("single_mattress", -1650, 1290, 300, 0),
     ("single_quilt", -1650, 1000, 462, 0),
@@ -321,7 +326,7 @@ _LAYOUTS["studio_apartment"] = (
     ("batch_brewer", -3050, -1820, 900, 1),
     ("pastry_station", -870, -1900, 0, 1),
     ("counter_stool", 0, -2150, 0, -1),
-    ("counter_stool", 0, -1570, 0, -1),
+    ("rg_mobile_duo", 710, -1180, 0, 0),
 )
 _LAYOUTS["freight_terminal"] = (
     *_section("loading_dock", -4770, 2110),
@@ -332,7 +337,22 @@ _LAYOUTS["freight_terminal"] = (
     ("stringer_export_pallet", -6960, -1970, 0, 0),
     *(("bollard", x, -1050, 0, 0) for x in (-7650, -6090, -4530, -2970)),
 )
+furnished.homes(_LAYOUTS)
+furnished.benches(_LAYOUTS)
+furnished.restaurants(_LAYOUTS)
+furnished.markets(_LAYOUTS)
+furnished.production(_LAYOUTS)
+furnished.transport(_LAYOUTS)
+_LAYOUTS.update(ROOMS)
 ENVIRONMENTS = tuple(_LAYOUTS)
+
+
+def environment_info(name):
+    """Return a description and the robot model IDs in placement order."""
+    return {
+        "description": DESCRIPTIONS[name],
+        "robots": [key for key, *_ in _LAYOUTS[name] if key in ROBOT_IDS],
+    }
 
 
 def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix=""):

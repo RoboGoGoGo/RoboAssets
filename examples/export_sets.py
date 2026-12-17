@@ -47,6 +47,11 @@ def build(output, *, environments=False):
         "notes": "GLBs contain visuals only. Use the inline GGG models for L1 physics and interaction points. Mass and friction are estimates.",
         "sets": {},
     }
+    if environments:
+        index["environments"] = {key: ra.environment_info(key) for key in layouts}
+        content["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+        notice = "mobile_dual_arm.NOTICE.txt"
+        content[notice] = (ROOT / "src/roboassets/data" / notice).read_bytes()
     with TemporaryDirectory() as temp:
         for key in layouts:
             places = place(key)

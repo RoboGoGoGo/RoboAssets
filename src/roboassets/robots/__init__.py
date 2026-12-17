@@ -22,6 +22,7 @@ __all__ = [
     "AERIAL",
     "RIGS",
     "ROBOT_MODELS",
+    "ROBOT_IDS",
     "Robot",
     "ARMS",
     "load_robot",
@@ -52,3 +53,4 @@ ROBOT_MODELS = {
     **ACCESSORIES,
     **DOCKS,
 }
+ROBOT_IDS = frozenset(ROBOT_MODELS).difference(DOCKS, ACCESSORIES)

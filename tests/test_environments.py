@@ -66,7 +66,9 @@ def test_environment(key):
     for a, b in combinations(places, 2):
         assert not _intersects(_boxes(a), _boxes(b)), (a.name, b.name)
     with ZipFile(Path(__file__).resolve().parents[1] / "docs/environments.zip") as archive:
-        rows = json.loads(archive.read("index.json"))["sets"][key]
+        index = json.loads(archive.read("index.json"))
+        assert index["environments"][key] == ra.environment_info(key)
+        rows = index["sets"][key]
         assert archive.read(f"sets/{key}.glb").startswith(b"glTF")
         for p, row in zip(places, rows, strict=True):
             assert (p.name, p.asset.name, p.center, p.yaw) == (
@@ -169,6 +171,9 @@ def test_stock_labels():
     codes = set()
     for entry in ra.search(environment="supermarket", interaction="scan"):
         model = ra.load(entry.name, fidelity="L1")
+        if entry.name in ra.robots.ROBOT_IDS:
+            assert any("scan" in s.actions for s in model.sites)
+            continue
         title, barcode = model.markings
         assert title.text == entry.name.replace("_", " ").upper()
         assert barcode.style == "barcode" and barcode.face == "back"

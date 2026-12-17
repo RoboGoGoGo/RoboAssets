@@ -52,7 +52,7 @@ def _apartment():
     )
 
 
-def _cafe_table(x, y):
+def cafe_table(x, y):
     return (
         ("breakfast_table", x, y, 0, 0),
         ("spindle_chair", x, y - 685, 0, 2),
@@ -79,8 +79,8 @@ def _cafe():
         ("braided_loaf", 716, 2310, 929, 0),
         ("plate_stacker", 1580, 2295, 900, 0),
         ("dish_return_station", 2530, 2360, 0, 0),
-        *_cafe_table(-2080, -1280),
-        *_cafe_table(1750, -1280),
+        *cafe_table(-2080, -1280),
+        *cafe_table(1750, -1280),
         ("service_robot_dock", -85, 2580, 0, 0),
         ("tray_service_robot", -85, -612, 0, 0),
         # Independent payloads placed on the actual mat faces of the serving robot.
@@ -140,8 +140,52 @@ def _lobby():
         ("floor_reading_lamp", 3190, 2240, 0, 0),
         ("service_robot_dock", 955, 2470, 0, 0),
         ("concierge_robot", 955, -240, 0, 0),
-        ("service_robot_dock", 3530, 932, 0, -1),
-        ("floor_scrubber_robot", 2650, 932, 0, -1),
+        ("potted_rubber_tree", 3510, 453, 0, -1),
+        ("queue_rail", 3187, -281, 0, 0),
+    )
+
+
+def _warehouse():
+    # Face each carrier away from its own pair of charger contacts. The
+    # central packing island separates the two clear, marked traffic lanes.
+    return (
+        *shell(
+            "warehouse_floor",
+            "utility_wall clerestory_bay service_door utility_wall clerestory_bay transom_bay",
+            "plain_wall clerestory_bay utility_wall studio_bay",
+        ),
+        ("service_robot_dock", -2280, 2975, 0, 0),
+        ("parcel_delivery_robot", -2280, -1270, 0, 0),
+        ("large_parcel", -2280, -1251, 381, 0),
+        ("parcel_robot_lid", -2280, -1251, 683, 0),
+        ("service_robot_dock", 2270, 2975, 0, 0),
+        ("floor_scrubber_robot", 2270, -984, 0, 0),
+        ("stock_rack", -4050, 1360, 0, 1),
+        *(
+            ("large_parcel", -3997, 1360 + y, 85 + i * 2210 / 7, 1)
+            for i in (0, 1, 3, 4, 6)
+            for y in (-500, 0, 500)
+            if (i, y) not in ((3, 0), (6, -500))
+        ),
+        ("line_tote", -4050, 1494, 85 + 2 * 2210 / 7, 1),
+        ("wire_tote", -4050, 918, 85 + 5 * 2210 / 7, 1),
+        ("collection_lockers", -3966, -1901, 0, 1),
+        ("packing_bench", 0, 1733, 0, 0),
+        ("large_parcel", -501, 1662, 936, 0),
+        ("packing_tape", -15, 1682, 936, 0),
+        ("medium_parcel", 492, 1643, 936, 0),
+        ("roller_infeed", 0, -118, 0, 1),
+        ("medium_parcel", 0, 124, 800, 1),
+        ("large_parcel", 0, -388, 800, 1),
+        ("pack_out", 0, -1338, 0, 1),
+        ("small_parcel", 106, -1121, 800, 1),
+        ("operator_pedestal", 793, -1205, 0, 0),
+        ("stringer_export_pallet", 3854, -1615, 0, 0),
+        ("banded_freight_crate", 3854, -1615, 129, 0),
+        ("stocking_trolley", 3711, 655, 0, 0),
+        ("return_crate", 3711, 655, 288, 0),
+        ("two_deck_half_pallet", 3840, 1731, 0, 0),
+        ("large_parcel", 3840, 1731, 129, 0),
     )
 
 
@@ -150,6 +194,7 @@ ROOMS = {
     "robot_cafe": _cafe(),
     "hybrid_meeting_room": _meeting(),
     "hotel_robot_lobby": _lobby(),
+    "delivery_warehouse": _warehouse(),
 }
 
 
@@ -164,8 +209,9 @@ APPROACHES = {
         ),
     ),
     "hybrid_meeting_room": (("telepresence_robot", "service_robot_dock", ()),),
-    "hotel_robot_lobby": (
-        ("concierge_robot", "service_robot_dock", ()),
+    "hotel_robot_lobby": (("concierge_robot", "service_robot_dock", ()),),
+    "delivery_warehouse": (
+        ("parcel_delivery_robot", "service_robot_dock", ("large_parcel", "parcel_robot_lid")),
         ("floor_scrubber_robot", "service_robot_dock_2", ()),
     ),
 }

@@ -1,32 +1,14 @@
 """Check support, clearances and the entire straight path to each charge dock."""
 
-from collections import Counter
 from itertools import combinations
-from math import pi
 
 import numpy as np
 import pytest
 
 import roboassets as ra
 from roboassets.flooring import FLOORS
-from roboassets.robot_rooms import APPROACHES, ROOMS
-from roboassets.robots import CLEANING, DOCKS, SERVICE, dock_robot, drive, wheel_angles
-from roboassets.solids import detailed
-
-
-def _places(key):
-    models = {**FLOORS, **DOCKS, **CLEANING, **SERVICE}
-    count = Counter()
-    for name, x, y, z, turns in ROOMS[key]:
-        asset = models[name].build(name) if name in models else ra.load(name)
-        count[name] += 1
-        instance = name if count[name] == 1 else f"{name}_{count[name]}"
-        yield ra.Place(
-            instance,
-            detailed(asset) if asset.movable else asset,
-            (x / 1000, y / 1000, z / 1000),
-            turns * pi / 2,
-        )
+from roboassets.robot_rooms import APPROACHES
+from roboassets.robots import ACCESSORIES, DOCKS, ROBOT_MODELS, dock_robot, drive, wheel_angles
 
 
 def _boxes(place):
@@ -43,9 +25,18 @@ def _overlap(a, b):
     return h[:, None] + j - abs(x[:, None] - y)
 
 
-@pytest.mark.parametrize("key", ROOMS)
+@pytest.mark.parametrize("key", ra.ENVIRONMENTS)
 def test_supported_room(key):
-    places = tuple(_places(key))
+    places = ra.place_environment(key)
+    robots = ROBOT_MODELS.keys() - DOCKS.keys() - ACCESSORIES.keys()
+    units = [p.asset.name for p in places if p.asset.name in robots]
+    info = ra.environment_info(key)
+    assert info["robots"] == units
+    assert info["description"]
+    if key == "delivery_warehouse":
+        assert len(units) > 1
+    else:
+        assert len(units) == 1, units
     floor = places[0]
     assert floor.asset.name in FLOORS
     assert floor.bounds[1, 2] == pytest.approx(0)
@@ -72,7 +63,7 @@ def test_supported_room(key):
 def test_clear_docking_lane(key):
     # A straight translation along one room axis sweeps each box exactly into
     # the union of its start and end extents. Include the payload and overhangs.
-    places = {p.name: p for p in _places(key)}
+    places = {p.name: p for p in ra.place_environment(key)}
     for unit, dock, payload in APPROACHES[key]:
         robot = places[unit]
         goal = dock_robot(robot, places[dock])
@@ -88,3 +79,30 @@ def test_clear_docking_lane(key):
                     name,
                     other,
                 )
+
+
+@pytest.mark.parametrize(
+    "room,model,pose,target,part",
+    [
+        ("slide_assembly", "scara_pick_robot", "pick", "limit_switch_module", "grip"),
+        ("drive_assembly", "six_axis_robot", "grasp", "flanged_drive_spindle", "grip"),
+        ("fixture_station", "seven_axis_cobot", "center", "brass_valve_insert", "grip"),
+        ("positioning_bench", "desktop_teaching_arm", "pinch", "square_dowel", "body_0"),
+        ("machine_shop", "cartesian_gantry_robot", "pickup", "sealed_drive_case", "grip"),
+        ("inspection_line", "delta_picker_robot", "pickup", "inspection_coupon", "body_3"),
+    ],
+)
+def test_tool_meets_placed_workpiece(room, model, pose, target, part):
+    objects = {p.name: p for p in ra.place_environment(room)}
+    robot = ra.robots.load_robot(model)
+    points = robot.interaction_points(robot.poses[pose])
+    sites = [p for k, p in points.items() if "contact" in k or "pad_center" in k or k == "suction"]
+    point = (objects[model].root @ np.r_[np.mean(sites, axis=0), 1])[:3]
+    sample = objects[target]
+    body = next(b for b in sample.asset.parts if b.name == part)
+    center = (sample.root @ np.r_[body.center, 1])[:3]
+    np.testing.assert_allclose(point[:2], center[:2], atol=1e-7)
+    if "suction" in points:
+        assert point[2] == pytest.approx(center[2] + body.half[2])
+    else:
+        assert abs(point[2] - center[2]) < body.half[2]
