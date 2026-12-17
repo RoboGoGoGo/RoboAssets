@@ -47,3 +47,18 @@ def test_palletizer_reaches_real_carton_without_landing_on_label():
             for other in parts.values():
                 if other != carton:
                     assert np.any(np.abs(center - other.center[:2]) > other.half[:2] + p.half[:2])
+
+
+def test_teaching_arm_pinch_fits_square_dowel():
+    import roboassets as ra
+
+    arm = load_robot("desktop_teaching_arm")
+    dowel = ra.load("square_dowel")
+    points = arm.interaction_points(arm.poses["pinch"])
+    radius = next(p.half[1] for p in arm.asset.parts if p.name == "left_pad")
+    left, right = points["left_pad_center"], points["right_pad_center"]
+    assert left[1] - right[1] - 2 * radius == pytest.approx(np.ptp(dowel.bounds[:, 1]))
+    np.testing.assert_allclose(left[[0, 2]], right[[0, 2]])
+    assert 0.016 < left[2] < dowel.bounds[1, 2] - 0.016
+    raised = arm.interaction_points(arm.poses["show"])
+    assert min(raised[k][2] for k in ("left_pad_center", "right_pad_center")) > dowel.bounds[1, 2]
