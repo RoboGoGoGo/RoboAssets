@@ -23,6 +23,7 @@ from .flooring import FLOORS
 from .robots import ROBOT_MODELS
 from .room_details import ROOM_DETAILS
 from .site_equipment import SITE_EQUIPMENT
+from .ward import WARD
 
 _STOCK = {k: v for k, v in vars(construction).items() if isinstance(v, Stock)}
 
@@ -110,6 +111,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["ward_equipment"] = WARD
 COLLECTIONS["cell_equipment"] = CELL_EQUIPMENT
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):
     if group.family in COLLECTIONS:

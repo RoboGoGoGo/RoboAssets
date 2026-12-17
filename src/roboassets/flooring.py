@@ -81,6 +81,22 @@ def _lanes(w, d, centers, stock):
 
 
 FLOORS = {
+    "ward_vinyl_floor": _floor(
+        6000,
+        4800,
+        _stock((193, 212, 210), "polymer"),
+        _tiles(
+            10,
+            8,
+            (
+                _stock((220, 229, 223), "polymer"),
+                _stock((170, 204, 198), "polymer"),
+                _stock((110, 168, 173), "polymer"),
+            ),
+            lambda i, j: 2 if i in (0, 9) else int(i in (5, 6) or j in (0, 7)),
+        ),
+        "clinic",
+    ),
     "oak_apartment_floor": _floor(6000, 4800, c.wood, _boards(), "home"),
     "cafe_tile_floor": _floor(
         7200,
