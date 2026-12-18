@@ -1,6 +1,7 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
+    "turning_cell": "A polar arm takes a bronze bushing off the stock carousel, turns it through 90 degrees and seats it in a four-jaw lathe chuck.",
     "music_studio": "A wheeled two-handed player faces a 61-key piano. Monitors flank a mixing desk beside a rack of audio processors and a vocal microphone.",
     "gripper_lab": "An instrumented manipulation lab with a rotary column, two locating nests, six interchangeable tools and a dimensional inspection bench.",
     "tomato_greenhouse": "A mobile harvester picks a tomato from a trellis and folds its arm over the crate. The greenhouse includes seedling trays, a potting station, nutrient dosing and irrigation.",

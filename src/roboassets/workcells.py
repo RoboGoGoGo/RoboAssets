@@ -10,6 +10,9 @@ from .robot_rooms import shell
 from .robots import load_robot
 from .robots.assistant import WRIST_Y
 from .robots.cylindrical import DROP, PICK
+from .robots.polar import REACH, SEAT
+from .toolroom import HOLDER_BASE, POCKETS, RACK_TOP, TOOLS
+from .turning import AXIS, BED, CHUCK_RADIUS, HEAD, PITCH, POCKET, TABLE
 
 
 def _ward():
@@ -464,6 +467,14 @@ def _tomato_greenhouse():
     )
 
 
+def _racked_tool(key, x, y, height, turn=0):
+    """Center each asymmetric hand on its mounting face at rest."""
+    dx, dy, _ = load_robot(key).interaction_points()["mount"] * 1000
+    for _ in range(turn % 4):
+        dx, dy = -dy, dx
+    return (("wrist_tool_stand", x, y, height, turn), (key, x - dx, y - dy, height + STAND, turn))
+
+
 def _gripper_lab():
     x, y = 100, -160
     # Match the stand to the center of the flange, even on asymmetric hands.
@@ -479,13 +490,7 @@ def _gripper_lab():
         )
     ):
         u, v = -1200 + i * 300, 1270
-        dx, dy, _ = load_robot(key).interaction_points()["mount"] * 1000
-        tools.extend(
-            (
-                ("wrist_tool_stand", u, v, RAIL, 0),
-                (key, u - dx, v - dy, RAIL + STAND, 0),
-            )
-        )
+        tools.extend(_racked_tool(key, u, v, RAIL))
     return (
         *shell(
             "technical_floor", "peg_wall pass_through_bay service_door", "utility_wall picture_bay"
@@ -575,7 +580,79 @@ def _music_studio():
     )
 
 
+def _turning_cell():
+    x, y = 225, 0
+    # The three datums are the center of the pedestal, chuck stops and first nest.
+    stop = x - SEAT - 15
+    stock = y - REACH - PITCH
+    return (
+        *shell(
+            "turning_cell_floor",
+            "plain_wall picture_bay service_door utility_wall",
+            "plain_wall peg_wall utility_wall",
+        ),
+        ("polar_loading_robot", x, y, 0, 0),
+        ("lathe_bed", stop, y, 0, 0),
+        ("spindle_headstock", stop + HEAD, y, BED, 0),
+        ("independent_lathe_chuck", stop, y, BED + AXIS - CHUCK_RADIUS, 0),
+        ("indexing_turret", stop + 401, y + 66, BED, 0),
+        ("lathe_splashback", stop - 113, y + 438, 693, 0),
+        ("coolant_reservoir", stop - 1115, y + 184, 0, 0),
+        ("stock_carousel", x, stock, 0, 0),
+        *(
+            (key, x + u, stock + v, z, 0)
+            for u, v in ((0, PITCH), (-PITCH, 0), (0, -PITCH), (PITCH, 0))
+            for key, z in (("bushing_nest", TABLE), ("flanged_bronze_bushing", TABLE + POCKET))
+        ),
+        ("cnc_operator_station", -995, -1025, 0, 0),
+        ("swarf_hopper", -1862, -1100, 0, 0),
+        ("hand_truck", -2286, -1536, 0, 1),
+        ("tool_exchange_bench", -1260, 1550, 0, 0),
+        ("toolholder_rack", -1817, 1652, RAIL, 0),
+        *(
+            (key, -1817 + u, 1652, RAIL + RACK_TOP - HOLDER_BASE, 0)
+            for key, u in zip(TOOLS, POCKETS, strict=True)
+        ),
+        ("bench_micrometer", -1340, 1660, RAIL, 0),
+        ("dial_bore_gauge", -898, 1647, RAIL, 0),
+        ("dial_comparator", -596, 1656, RAIL, 0),
+        ("limit_plug_gauge", -923, 1420, RAIL, 0),
+        ("caliper", -1280, 1410, RAIL, 0),
+        ("flanged_bronze_bushing", -1840, 1414, RAIL, 0),
+        ("bearing_inner_race", -1710, 1414, RAIL, 0),
+        ("poly_v_pulley", -1558, 1414, RAIL, 0),
+        ("pipe_ferrule", -597, 1420, RAIL, 0),
+        ("field_case_480mm", -1780, 1550, 160, 0),
+        ("field_case_360mm", -1260, 1550, 160, 0),
+        ("precision_gauge_case", -841, 1550, 160, 0),
+        ("work_table", 2218, 30, 0, -1),
+        *(
+            _item
+            for i, k in enumerate(
+                ("internal_bore_gripper", "roller_feed_gripper", "precision_tweezers")
+            )
+            for _item in _racked_tool(k, 2404, 671 - 341 * i, 923, -1)
+        ),
+        ("instrument_case", 2374, -553, 923, -1),
+        ("teach_pendant", 1976, -600, 923, -1),
+        ("centering_jig", 1996, 46, 923, -1),
+        ("compression_load_cell", 1986, 368, 923, -1),
+        ("sealed_drive_case", 1981, 705, 923, -1),
+        ("flanged_drive_spindle", 1975, -240, 923, -1),
+        ("field_case_480mm", 2226, -427, 210.445, -1),
+        ("field_case_360mm", 2226, 134, 210.445, -1),
+        ("field_case_300mm", 2226, 561, 210.445, -1),
+        ("workshop_trolley", 2030, -1580, 0, 0),
+        ("field_case_480mm", 2030, -1580, 108, 0),
+        ("wire_tote", 2030, -1580, 483, 0),
+        ("service_caddy", 1905, -1580, 858, 0),
+        ("optical_tachometer", 2185, -1589, 858, 0),
+        ("open_end_wrench", 2291, -1582, 858, 0),
+    )
+
+
 STATIONS = {
+    "turning_cell": _turning_cell(),
     "music_studio": _music_studio(),
     "gripper_lab": _gripper_lab(),
     "tomato_greenhouse": _tomato_greenhouse(),

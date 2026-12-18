@@ -31,9 +31,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length);
-  assert.equal(models.length, 6733);
-  assert.equal(catalog.filters.family.length, 292);
-  assert.equal(search({ section: "environments" }).length, 40);
+  assert.equal(models.length, 6752);
+  assert.equal(catalog.filters.family.length, 294);
+  assert.equal(search({ section: "environments" }).length, 41);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
   for (const name of featured) assert(byName.has(name), name);
@@ -320,7 +320,7 @@ test("hands have their own shelf, pose data and wrist placement examples", () =>
 test("robot discovery includes families, arm aliases and the deployed units in each room", () => {
   const rooms = search({ section: "environments" });
   const robots = search({ category: "robots" });
-  assert.equal(robots.length, 33);
+  assert.equal(robots.length, 34);
   assert.deepEqual(ids({ q: "robodog" }), ["robot_dog"]);
   assert.deepEqual(ids({ q: "six legged" }), ["survey_hexapod"]);
   assert.deepEqual(ids({ q: "submersible" }), ["inspection_rov"]);
@@ -348,7 +348,10 @@ test("robot discovery includes families, arm aliases and the deployed units in e
     ),
   );
   const arms = search({ family: "robot_arms" }).map((i) => i.name);
-  assert(arms.length >= 8);
+  assert(arms.length >= 11);
+  assert.deepEqual(ids({ q: "rrp" }), ["polar_loading_robot"]);
+  assert(ids({ category: "machinery" }).includes("independent_lathe_chuck"));
+  assert(ids({ category: "tools" }).includes("toolholder_rack"));
   for (const q of ["roboarm", "roboarms", "robot arm", "arm"]) {
     assert.deepEqual(new Set(ids({ q }).slice(0, arms.length)), new Set(arms));
   }

@@ -62,7 +62,7 @@ def test_cart_loads_and_path(name):
 
 @pytest.mark.parametrize("name", _HANDLING)
 def test_load_follows_gripper(name):
-    cargo, _, site, _ = _HANDLING[name]
+    cargo, start, site, sequence = _HANDLING[name]
     places = {p.name: p for p in ra.place_environment(name)}
     unit = next(p for p in places.values() if p.asset.name in ra.robots.ROBOT_IDS)
     rig = ra.robots.load_robot(unit.asset.name)
@@ -75,10 +75,11 @@ def test_load_follows_gripper(name):
         load = move.get(cargo, np.eye(4)) @ places[cargo].root
         return np.linalg.inv(head) @ load
 
-    assert cargo not in poses[0]
-    assert poses[1][cargo][2, 3] > 0
-    for changed in poses[1:]:
-        np.testing.assert_allclose(relative(changed), relative(poses[0]), atol=1e-9)
+    contact = [key for _, key in sequence].index(start)
+    assert all(cargo not in pose for pose in poses[: contact + 1])
+    assert poses[contact + 1][cargo][2, 3] > 0
+    for changed in poses[contact + 1 :]:
+        np.testing.assert_allclose(relative(changed), relative(poses[contact]), atol=1e-9)
 
 
 def test_rounded_feet_stay_on_floor_in_mesh():

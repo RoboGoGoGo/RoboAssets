@@ -66,6 +66,20 @@ _PRESETS = {
 # The held piece follows a tool frame measured at first contact. In
 # particular, the suction frames also turn during transfer.
 _HANDLING = {
+    "turning_cell": (
+        "flanged_bronze_bushing",
+        "grasp",
+        "mount",
+        (
+            ("Insert", "insert"),
+            ("Expand", "grasp"),
+            ("Lift", "lift"),
+            ("Tilt", "swing"),
+            ("Align", "line_up"),
+            ("Seat", "seat"),
+            ("Clamp", "release"),
+        ),
+    ),
     "gripper_lab": (
         "grip_coupon",
         "grasp",
@@ -181,6 +195,7 @@ def _rigged(name, machine):
         grip = robot.part_poses(robot.poses[start])[member]
     else:
         poses = _PRESETS[name]
+    holding = False
     for title, key in poses:
         q = robot.poses[key]
         links = robot.transforms(q)
@@ -193,9 +208,11 @@ def _rigged(name, machine):
             result[machine.name] = _quadruped_stance(robot, q)
         if name == "rooftop_inspection":
             result[machine.name] = frame((0, 0, 1.32 if key == "survey" else 0.69))
-        if carried and key != start:
+        if holding:
             tool = machine.root @ robot.part_poses(q)[member]
             result[load] = tool @ np.linalg.inv(machine.root @ grip)
+        if carried and key == start:
+            holding = True
         yield title, result
 
 
@@ -203,6 +220,12 @@ def _drive_snapshot(unit, distance, payload):
     end = drive(unit, *wheel_angles(unit.asset, distance))
     delta = frame(np.subtract(end.center, unit.center))
     return dict.fromkeys((unit.name, *payload), delta)
+
+
+def _stroke(changes, instance, joint):
+    for part in instance.asset.parts:
+        if part.link == joint.name:
+            changes[f"{instance.name}.{part.name}"] = joint.transform(joint.travel)
 
 
 def _snapshots(name, places):
@@ -223,8 +246,15 @@ def _snapshots(name, places):
     if name in _TRAVEL:
         title, distance, payload = _TRAVEL[name]
         yield title, _drive_snapshot(machine, distance, payload.split())
+    elif name == "turning_cell":
+        chuck = places["independent_lathe_chuck"]
+        for title, changes in _rigged(name, machine):
+            if title == "Clamp":
+                for joint in chuck.asset.joints:
+                    _stroke(changes, chuck, joint)
+            yield title, changes
     elif name == "music_studio":
-        piano = places["stage_piano"].asset
+        piano = places["stage_piano"]
         # A note moves both the front and the narrower back of the key.
         struck = {
             "A5": ("a5",),
@@ -234,10 +264,8 @@ def _snapshots(name, places):
         }
         for title, changes in _rigged(name, machine):
             for key in struck.get(title, ()):
-                joint = next(j for j in piano.joints if j.name == "key_" + key)
-                for part in piano.parts:
-                    if part.link == joint.name:
-                        changes[f"stage_piano.{part.name}"] = joint.transform(joint.travel)
+                joint = next(j for j in piano.asset.joints if j.name == "key_" + key)
+                _stroke(changes, piano, joint)
             yield title, changes
     elif name == "tote_transfer":
         conveyor = places["belt_conveyor"]

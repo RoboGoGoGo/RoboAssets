@@ -12,6 +12,7 @@ from .hardware import amber, cyan, cylinder, pin, shell, slate, turquoise, visor
 from .kinematics import robot
 from .palletizer import palletizer
 from .panda import panda
+from .polar import polar
 
 
 def _parallel_jaws(x, y, z, parent):
@@ -386,6 +387,7 @@ def _gantry():
 
 
 ARMS = {
+    "polar_loading_robot": polar(),
     "cylindrical_robot": cylindrical(),
     "panda_arm": panda(),
     "delta_picker_robot": delta(),

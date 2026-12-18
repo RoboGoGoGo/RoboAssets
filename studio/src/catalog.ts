@@ -106,9 +106,9 @@ const groups: Record<Category, string> = {
   groceries:
     "produce bottles tins jars pantry_boxes cartons checkout shopping_equipment dry_groceries chilled_groceries beverage_packs bakery_counter deli_counter counter_packages store_bays retail_counters soft_food",
   tools:
-    "greenhouse_equipment mallets brushes scrapers chisels rules levels bar_clamps floats pliers squeegees hand_tools layout_tools groundskeeping cleaning cordless_tools cleaning_heads artists_tools garden_heads wash_heads care_heads decorating_heads masonry_heads service_heads board_heads fabric_heads craft_heads workshop_heads field_heads packing_heads appliance_heads",
+    "toolroom_equipment greenhouse_equipment mallets brushes scrapers chisels rules levels bar_clamps floats pliers squeegees hand_tools layout_tools groundskeeping cleaning cordless_tools cleaning_heads artists_tools garden_heads wash_heads care_heads decorating_heads masonry_heads service_heads board_heads fabric_heads craft_heads workshop_heads field_heads packing_heads appliance_heads",
   machinery:
-    "grasp_equipment terrain_equipment marine_equipment plant_equipment cell_equipment electric_motors platforms press_buttons workholding presses switches flow_controls lifting rotary_stages routing controls positioning_stages transfer_line machine_tools",
+    "turning_equipment grasp_equipment terrain_equipment marine_equipment plant_equipment cell_equipment electric_motors platforms press_buttons workholding presses switches flow_controls lifting rotary_stages routing controls positioning_stages transfer_line machine_tools",
   hardware:
     "turned_parts robot_docks robot_accessories automation_parts filters castors alignment mounting fixture_plates fixture_studs fixture_hardware drive_shafts square_drive_hubs insertion latching locks",
   storage:
@@ -167,6 +167,7 @@ export const featured = [
   "survey_hexapod",
   "panda_arm",
   "cylindrical_robot",
+  "polar_loading_robot",
   "tomato_harvester",
   "warehouse_forklift",
   "espresso_machine",
@@ -203,6 +204,7 @@ export const featured = [
   "studio_apartment",
   "drive_assembly",
   "music_studio",
+  "turning_cell",
   "robot_cafe",
   "espresso_bar",
   "tomato_greenhouse",
@@ -418,6 +420,10 @@ const modelAliases: Record<string, string> = {
   servo_parallel_gripper:
     "two finger gripper independent jaws flat offset block",
   three_finger_gripper: "radial jaw three finger round tripod cylinder",
+  polar_loading_robot:
+    "spherical polar rrp lathe tending loader arm with expanding bore gripper",
+  limit_plug_gauge: "go no go size test bore measure",
+  independent_lathe_chuck: "four jaw metal lathe chuck",
   cylindrical_robot:
     "cylindrical rpp rotary column parallel gripper end tooling",
   panda_arm: "franka emika 7 axis 7dof collaborative cobot parallel gripper",

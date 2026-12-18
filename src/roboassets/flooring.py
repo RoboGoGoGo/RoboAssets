@@ -379,3 +379,20 @@ def _glasshouse():
 
 
 FLOORS["glasshouse_floor"] = _floor(6800, 5600, _grout, _glasshouse(), "horticulture")
+
+
+FLOORS["turning_cell_floor"] = _pavement(
+    5600,
+    4200,
+    _stock((151, 158, 154), "stone", "stone"),
+    (
+        (_mark, -1890, 935, 755, 813),
+        (_mark, 877, 935, -1495, 755),
+        (_mark, -711, 877, -1495, -1437),
+        (_mark, -711, -653, -1437, -650),
+        (_mark, -1890, -653, -650, -592),
+        (_mark, -1890, -1832, -592, 755),
+        *((_traffic, 1090, 1290, y, y + 54) for y in range(-1740, 962, 333)),
+    ),
+    "manufacturing",
+)
