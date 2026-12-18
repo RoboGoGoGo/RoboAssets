@@ -37,6 +37,13 @@ _TRAVEL = {
 
 # Presets use the same joint coordinates as the downloadable rigs.
 _PRESETS = {
+    "music_studio": (
+        ("Hands ready", "ready"),
+        ("A5", "melody"),
+        ("B2", "reply"),
+        ("D3 and C6", "interval"),
+        ("Four notes", "chord"),
+    ),
     "terrain_lab": (
         ("Tripod A", "tripod_a"),
         ("Tripod B", "tripod_b"),
@@ -216,6 +223,22 @@ def _snapshots(name, places):
     if name in _TRAVEL:
         title, distance, payload = _TRAVEL[name]
         yield title, _drive_snapshot(machine, distance, payload.split())
+    elif name == "music_studio":
+        piano = places["stage_piano"].asset
+        # A note moves both the front and the narrower back of the key.
+        struck = {
+            "A5": ("a5",),
+            "B2": ("b2",),
+            "D3 and C6": ("d3", "c6"),
+            "Four notes": ("b2", "e3", "a5", "d6"),
+        }
+        for title, changes in _rigged(name, machine):
+            for key in struck.get(title, ()):
+                joint = next(j for j in piano.joints if j.name == "key_" + key)
+                for part in piano.parts:
+                    if part.link == joint.name:
+                        changes[f"stage_piano.{part.name}"] = joint.transform(joint.travel)
+            yield title, changes
     elif name == "tote_transfer":
         conveyor = places["belt_conveyor"]
         delta = machine.center[1] - conveyor.center[1]

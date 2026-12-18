@@ -4,8 +4,11 @@ from .flooring import THICKNESS
 from .furnished import _electronics, _stores
 from .grasp_lab import NEST, RAIL, SLAB, STAND
 from .handling import LEVELS
+from .music import STAND_HEIGHT
+from .recording import SHELVES
 from .robot_rooms import shell
 from .robots import load_robot
+from .robots.assistant import WRIST_Y
 from .robots.cylindrical import DROP, PICK
 
 
@@ -518,7 +521,62 @@ def _gripper_lab():
     )
 
 
+def _music_studio():
+    x, y = 354, -45
+    # The mobile model is centered on its bounds. Set the origin on the
+    # steering footprint before positioning the keyboard under the fingers.
+    hand = load_robot("wheeled_humanoid").interaction_points()["right_mount"]
+    origin = y + WRIST_Y - hand[1] * 1000
+    rack = (
+        "rack_amplifier",
+        "valve_preamp",
+        "stereo_compressor",
+        "graphic_equalizer",
+        "audio_patchbay",
+    )
+    return (
+        *shell(
+            "walnut_parquet_floor",
+            "acoustic_wall picture_bay office_door",
+            "mullion_bay acoustic_wall",
+        ),
+        ("wheeled_humanoid", x, origin, 0, 0),
+        ("keyboard_cross_stand", x, y - 656, 0, 2),
+        ("stage_piano", x, y - 656, STAND_HEIGHT, 2),
+        ("sustain_pedal", x - 234, y - 419, 0, 2),
+        ("wood_diffuser_screen", -1894, 427, 0, 1),
+        ("wood_diffuser_screen", -1894, -308, 0, 1),
+        ("condenser_microphone", -907, -440, 0, 0),
+        ("piano_stool", -962, -1265, 0, 0),
+        ("studio_rack", -1818, -1140, 0, 1),
+        *((key, -1787, -1140, z, 1) for key, z in zip(rack, SHELVES, strict=True)),
+        ("pendulum_metronome", -1757, -1060, 797, 1),
+        ("headphones", -1848, -1266, 797, 1),
+        ("work_table", -532, 1141, 0, 0),
+        ("turntable_player", -1119, 1283, 923, 0),
+        ("synth_module", -535, 1347, 923, 0),
+        ("drum_machine", -84, 1347, 923, 0),
+        ("piano_light", -552, 1128, 923, 0),
+        ("fader_bank", -641, 891, 923, 0),
+        ("sampler_pad", -242, 920, 923, 0),
+        ("monitor_controller", 165, 901, 923, 0),
+        ("music_notebook_150mm", -1168, 922, 923, 1),
+        ("microphone_case_300mm", 236, 1294, 923, 0),
+        ("musician_flight_case", -874, 1141, 210.445, 0),
+        ("field_case_480mm", -156, 1141, 210.445, 0),
+        *(
+            (name, u, 1157, z, 0)
+            for u in (-1778, 717)
+            for name, z in (("nearfield_stand", 0), ("studio_monitor", 1013))
+        ),
+        ("active_subwoofer", -1212, 234, 0, 0),
+        ("reading_armchair", 1671, -487, 0, -1),
+        ("guitar_amplifier", 1450, -1281, 0, 0),
+    )
+
+
 STATIONS = {
+    "music_studio": _music_studio(),
     "gripper_lab": _gripper_lab(),
     "tomato_greenhouse": _tomato_greenhouse(),
     "espresso_bar": _espresso_bar(),

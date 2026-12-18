@@ -2,6 +2,7 @@
 
 from .aerial import AERIAL
 from .arms import ARMS
+from .assistant import assistant
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
 from .crawler import tracked_crawler
@@ -13,7 +14,7 @@ from .grippers import GRIPPERS, gripper_positions
 from .hands import DEXTEROUS
 from .harvester import tomato_harvester
 from .hexapod import survey_hexapod
-from .humanoids import HUMANOIDS
+from .humanoids import HUMANOIDS as BIPEDS
 from .kinematics import Robot
 from .logistics import WAREHOUSE
 from .mobile_duo import MOBILE_MANIPULATORS as DUO
@@ -59,6 +60,7 @@ def load_robot(name):
     return RIGS[name].build(name)
 
 
+HUMANOIDS = {**BIPEDS, "wheeled_humanoid": assistant()}
 MOBILE_MANIPULATORS = {
     **DUO,
     "tomato_harvester": tomato_harvester(),

@@ -28,6 +28,7 @@ from .horticulture import HORTICULTURE
 from .marine import MARINE_EQUIPMENT
 from .music import STAGE
 from .plant import PLANT
+from .recording import RECORDING
 from .robots import ROBOT_MODELS
 from .rooftop import ROOFTOP
 from .room_details import ROOM_DETAILS
@@ -121,6 +122,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["recording_equipment"] = RECORDING
 COLLECTIONS["stage_equipment"] = STAGE
 COLLECTIONS["grasp_equipment"] = GRASP_EQUIPMENT
 COLLECTIONS["greenhouse_equipment"] = HORTICULTURE

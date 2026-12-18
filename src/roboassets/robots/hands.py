@@ -5,6 +5,8 @@ values increase with flexion on both sides. No mechanical coupling or motor
 controller is implied by the grasp configurations.
 """
 
+from math import asin, degrees
+
 from .. import construction as c
 from ..construction import Block as B
 from ..construction import rod, row
@@ -105,7 +107,7 @@ def _digits(s):
             key + "_pip",
             "x",
             (x, y, tip),
-            (0, 79),
+            (-20, 79),
             0.014,
             0.56,
             4.9,
@@ -176,6 +178,16 @@ def _thumb(s):
             panel(carbon, 13, 14, 4, 140 * s, y, z - 8, 1.9),
         ),
     )
+
+
+def press_angle(digit, depth):
+    """MCP angle to reach a plane depth mm ahead of the palm, with a flat tip.
+
+    The distal joint extends through the opposite angle. Account for the
+    slightly staggered knuckles and 11 mm offset of the pad surface.
+    """
+    _, _, y, _, a, b, _, _ = next(d for d in _DIGITS if d[0] == digit)
+    return degrees(asin((depth + y - 11) / (a + b)))
 
 
 def _posture(thumb, *digits):
