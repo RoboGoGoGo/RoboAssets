@@ -4,7 +4,6 @@ The two fixtures are 520 and 600 mm from the column. The wrist counterturns
 on the way to the second nest, keeping the workpiece square to the bench.
 """
 
-from dataclasses import replace
 from math import atan2, cos, degrees, pi, sin
 
 from .. import construction as c
@@ -16,6 +15,7 @@ from .coupling import carbon, ceramic
 from .grippers import GRIPPERS, gripper_positions
 from .hardware import amber, cyan, slate, visor
 from .kinematics import robot
+from .mounting import DOWN, attach
 
 _deep = c.Stock("steel", Finish((24, 77, 93), 0.4, 0.34), 0.49)
 _tangerine = c.Stock("polymer", Finish((238, 102, 56), 0.37), 0.52)
@@ -82,69 +82,13 @@ def _boom():
     yield rod(c.steel, "z", 12, 96, 0, -520, 459)
 
 
-def _attachment():
-    """Turn the standalone parallel hand 180° around Y at its mounting face.
-
-    Use the original millimetre blocks before the free asset is centered.
-    All housings and both slides are axis-aligned in this particular tool.
-    """
-    hand = GRIPPERS["servo_parallel_gripper"]
-    owners = {name: j.name for j in hand.axes for name in j.members}
-    sections = {j.name: [] for j in hand.axes}
-    sections["base"] = []
-    for part in hand.design.members:
-        inverted = replace(
-            part,
-            x=-part.x,
-            y=PICK[1] + part.y,
-            z=_WRIST - part.z - part.height,
-            name="tool_" + part.name,
-        )
-        sections[owners.get(part.name, "base")].append(inverted)
+def cylindrical():
+    tool = attach(GRIPPERS["servo_parallel_gripper"], "wrist", (*PICK, _WRIST), DOWN)
     wrist = (
         rod(c.iron, "z", 29, 83, 0, -520, _WRIST),
         rod(cyan, "z", 5, 85, 0, -520, 444),
-        *sections["base"],
+        *tool.base,
     )
-    links = [
-        (
-            "wrist",
-            "extension",
-            "z",
-            (0, -520, _WRIST),
-            (-180, 180),
-            0.47 + hand.base_mass,
-            14,
-            3.7,
-            wrist,
-        )
-    ]
-    # Remove the centering offset of the free hand from its joint pivots.
-    shift = hand.build("servo_parallel_gripper").interaction_points()["mount"] * 1000
-    for j in hand.axes:
-        x, y, z = (v * 1000 for v in j.origin)
-        links.append(
-            (
-                j.name,
-                "wrist",
-                "slide_-x" if j.axis[0] > 0 else "slide_x",
-                (-x + shift[0], PICK[1] + y - shift[1], _WRIST - z + shift[2]),
-                (j.lower * 1000, j.upper * 1000),
-                j.mass,
-                j.effort,
-                j.speed,
-                tuple(sections[j.name]),
-            )
-        )
-    sites = []
-    for site in hand.design.sites:
-        x, y, z = site.offset
-        sites.append(replace(site, part="tool_" + site.part, offset=(-x, y, -z)))
-    return links, sites
-
-
-def cylindrical():
-    tool, sites = _attachment()
     opening = gripper_positions("servo_parallel_gripper", 0.032)
     grip = {k: value * 1000 for k, value in opening.items()}
     angle = degrees(atan2(DROP[0], -DROP[1]))
@@ -179,9 +123,20 @@ def cylindrical():
                 0.38,
                 tuple(_boom()),
             ),
-            *tool,
+            (
+                "wrist",
+                "extension",
+                "z",
+                (*PICK, _WRIST),
+                (-180, 180),
+                0.47 + tool.base_mass,
+                14,
+                3.7,
+                wrist,
+            ),
+            *tool.links,
         ),
-        tuple(sites),
+        tool.sites,
         {
             "approach": lower,
             "grasp": {**lower, **grip},
