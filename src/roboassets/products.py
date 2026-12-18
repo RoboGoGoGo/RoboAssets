@@ -2,14 +2,18 @@
 
 from .finishes import BRASS, INK, IVORY, OAK, STEEL, TEAL
 from .model import Part, Radial
-from .series import OPEN
+from .series import OPEN, RECIPES
 
 
 def vessel(recipe):
     """One section list drives both the visual profile and the collision hulls."""
     r, h = recipe.size[0] / 2000, recipe.size[1] / 1000
     foot = recipe.feature / 100
-    if recipe.family == "mixing_bowls":
+    if recipe.family in RECIPES.vessels:
+        from .stock.vessels import sections
+
+        rows = sections(recipe.family, foot)
+    elif recipe.family == "mixing_bowls":
         rows = ((0.09, foot + 0.13, foot), (0.46, 0.88, 0.82), (1.0, 1.0, 0.95))
     elif recipe.family == "planters":
         rows = ((0.08, foot + 0.012, foot - 0.052), (0.82, 0.942, 0.89), (1.0, 1.0, 0.907))
@@ -20,15 +24,19 @@ def vessel(recipe):
     return Radial(r * foot, tuple((z * h, outer * r, inner * r) for z, outer, inner in rows))
 
 
+def shell(radial, color):
+    outer = [(b, z) for z, b, _ in radial.sections]
+    inner = [(a, z) for z, _, a in reversed(radial.sections)]
+    profile = [(0, 0), (radial.foot, 0), *outer, *inner, (0, inner[-1][1])]
+    return Part.revolved("shell", profile, color, "body")
+
+
 def round_goods(recipe, parts, color, band, turn):
     family, k = recipe.family, recipe.feature
     r, h = recipe.size[0] / 2000, recipe.size[1] / 1000
     if family in OPEN:
         radial = vessel(recipe)
-        outer = [(b, z) for z, b, _ in radial.sections]
-        inner = [(a, z) for z, _, a in reversed(radial.sections)]
-        profile = [(0, 0), (radial.foot, 0), *outer, *inner, (0, inner[-1][1])]
-        parts.append(Part.revolved("shell", profile, color, "body"))
+        parts.append(shell(radial, color))
         if family == "beakers":
             for j in range(1, 10):
                 z = j / 10

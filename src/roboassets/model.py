@@ -393,6 +393,7 @@ class Asset:
                 "signal": "control",
                 "water": "valve",
                 "spring_water": "valve",
+                "spring_press": "stamp",
             }
             if self.behavior not in required or required[self.behavior] not in links:
                 raise ValueError("Unknown behavior or missing joint")

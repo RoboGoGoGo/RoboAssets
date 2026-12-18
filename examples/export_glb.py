@@ -12,6 +12,7 @@ import trimesh
 
 import roboassets as ra
 from roboassets.exchange import _glb
+from roboassets.series import MODULES, RECIPES
 
 
 def _convert(entry):
@@ -30,10 +31,15 @@ def _convert(entry):
     return data
 
 
-def build(output, family=None, workers=1):
+def build(output, family=None, workers=1, subset=None):
     entries = ra.search(family=family)
     if not entries:
         raise ValueError(f"Unknown family {family}")
+    if subset is not None:
+        sizes = RECIPES.aliases.keys() | MODULES.aliases.keys()
+        entries = [e for e in entries if (e.name in sizes) == (subset == "sizes")]
+        if not entries:
+            raise ValueError(f"No {subset} entries for {family}")
     index = io.StringIO()
     rows = csv.writer(index)
     rows.writerow(("file", "name", "family", "motion", "environment", "interactions", "materials"))
@@ -77,6 +83,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--family")
+    parser.add_argument(
+        "--subset",
+        choices=("base", "sizes"),
+        help="Export standalone and modular models (base) or adjustable product lines (sizes)",
+    )
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    build(args.output, args.family, args.workers)
+    build(args.output, args.family, args.workers, args.subset)

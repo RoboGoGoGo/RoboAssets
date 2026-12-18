@@ -157,6 +157,86 @@ def test_visual_import_and_glb(tmp_path):
         assert set(visuals.labels) == {"item.body"}
 
 
+def test_golf_ball_recesses_preserve_spherical_contact(tmp_path):
+    tm = pytest.importorskip("trimesh")
+    for name in ("golf_ball", "table_tennis_ball"):
+        model = ra.load(name)
+        (proxy,) = (p for p in model.parts if p.collision)
+        (radius,) = proxy.size
+        path = tmp_path / f"{name}.glb"
+        ra.export(model, path)
+        scene = tm.load_scene(path, process=False)
+        _, key = scene.graph["ball"]
+        shell = scene.geometry[key]
+        assert shell.is_volume
+        np.testing.assert_allclose(shell.extents, 2 * radius, atol=1e-8)
+        radii = np.linalg.norm(shell.vertices, axis=1)
+        assert radii.max() == pytest.approx(radius)
+        if name == "golf_ball":
+            assert radii.min() == pytest.approx(0.989 * radius)
+            assert np.count_nonzero(radii < 0.995 * radius) > 1000
+            with pytest.raises(ValueError, match="dimples"):
+                ra.export(model, tmp_path / "golf_ball.xml", strict=True)
+        else:
+            np.testing.assert_allclose(radii, radius, atol=1e-8)
+            np.testing.assert_allclose(shell.vertex_normals, shell.vertices / radius, atol=1e-6)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "sencha_cup_82mm",
+        "tomato_punnet_148mm",
+        "flanged_bronze_bushing",
+        "phone",
+        "table_tennis_ball",
+    ],
+)
+def test_curved_parts_ship_normals(name):
+    # A loader can silently synthesize normals. Check the file itself.
+    pytest.importorskip("trimesh")
+    from roboassets.exchange import _glb
+
+    glb = _glb(ra.load(name))
+    header = json.loads(glb[20 : 20 + int.from_bytes(glb[12:16], "little")])
+    checked = 0
+    for mesh in header["meshes"]:
+        if mesh["name"].startswith("print."):
+            continue
+        for primitive in mesh["primitives"]:
+            attrs = primitive["attributes"]
+            count = header["accessors"][attrs["POSITION"]]["count"]
+            if count == 8:  # Plain boxes use flat shading.
+                continue
+            normals = header["accessors"][attrs["NORMAL"]]
+            assert normals["count"] == count
+            checked += 1
+    assert checked
+
+
+@pytest.mark.parametrize("sides", [12, 48])
+def test_revolved_sharp_bore_and_outer_wall(sides):
+    tm = pytest.importorskip("trimesh")
+    from roboassets.surfaces import revolved
+
+    inner, outer, h = 0.006, 0.012, 0.004
+    section = ((inner, -h), (outer, -h), (outer, h), (inner, h), (inner, -h))
+    points, faces, normals = revolved(section, sides)
+    mesh = tm.Trimesh(points, faces, process=False)
+    assert mesh.is_volume and mesh.euler_number == 0
+    assert mesh.volume == pytest.approx(
+        sides * np.sin(2 * np.pi / sides) * h * (outer**2 - inner**2)
+    )
+    np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0)
+    # Check the vertical walls right up to the shoulder and the flat rim.
+    for radius, sign in ((outer, 1), (inner, -1)):
+        wall = np.isclose(np.linalg.norm(points[:, :2], axis=1), radius) & (abs(points[:, 2]) < h)
+        assert wall.sum() == sides * 2
+        np.testing.assert_allclose(normals[wall, :2], sign * points[wall, :2] / radius, atol=1e-9)
+    rim = np.isclose(points[:, 2], h) & (normals[:, 2] == 1)
+    assert rim.sum() == sides * 2
+
+
 def test_bullet_hollow_mug(tmp_path):
     pytest.importorskip("robophysics")
     pb = pytest.importorskip("pybullet")

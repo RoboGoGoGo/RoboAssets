@@ -1,14 +1,25 @@
 """Freestanding supports and single-joint assemblies in configurable widths."""
 
+from dataclasses import replace
+
 from .finishes import BRASS, INK, IVORY, OAK, STEEL
 from .model import Asset, Joint, Part
 from .series import MODULES
 from .series import Module as Module
 
 
-def build_module(name, *, spec=None):
+def build_module(name, *, spec=None, fidelity="L0"):
     if spec is None:
         spec = MODULES[name]
+    if fidelity != "L0":
+        behavior = MODULES.facets.get(spec.family, {}).get("behavior")
+        if fidelity == "L2" and behavior:
+            return replace(build_module(name, spec=spec), behavior=behavior)
+        raise ValueError(f"Unsupported fidelity {fidelity!r} for {spec.family}")
+    if spec.family in MODULES.facets:
+        from .stock import build
+
+        return build(name, spec)
     w, d, h = (mm / 1000 for mm in spec.size)
     color, n = spec.finish, spec.count
     parts = []

@@ -1,20 +1,27 @@
 # Offline viewer
 
-[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.20.0.zip), extract the archive, and open `RoboAssets.html` with a WebGL 2 browser. The HTML includes Three.js, fflate, previews, metadata and model data. It works from a local file without a server. Use About & license for attribution.
+[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip), extract the archive, and open `RoboAssets.html` with a WebGL 2 browser. The HTML includes Three.js, fflate, previews, metadata and model data. It works from a local file without a server. Use About & license for attribution.
 
-To build from the repository root, install the package with the exchange extra and make RoboGraphics available for rendering scene thumbnails. The build uses the matching version of the visual archive, the two scene archives and the rendered catalog sheets in `docs/`. Regenerate these first when changing the library. Use the same catalog order for the sheets and model entries.
+To build from the repository root, install the package with the exchange extra and make RoboGraphics available for rendering scene thumbnails. The build uses the matching versions of the standalone and sized GLB archives, the two scene archives and the rendered catalog sheets in `docs/`. Regenerate these first when changing the library. Use the same catalog order for the sheets and model entries.
 
 ```sh
+python examples/export_glb.py docs/visuals-0.21.0.zip --subset base
+python examples/export_glb.py docs/sizes-0.21.0.zip --subset sizes
 npm --prefix browser ci
 npm --prefix browser run build
 python examples/export_browser.py
 python -m pytest -q tests/test_browser.py
 ```
 
+The GLB exporter creates new files and refuses to overwrite an existing ZIP. Move previous builds aside before regenerating them. Omit `--subset` to generate a single local archive containing all presets. The browser stores repeated glTF buffers once and reconstructs the selected GLB on demand. The download test checks every file byte for byte.
+
 The exporter writes a local cache at `build/library.json`. For viewer-only changes, rebuild the JavaScript and run `python -c 'from examples.export_browser import bundle; bundle()'` with the cache in place. The package version must match the cache.
 
 ## Interaction checks
 
+- Search for `assembly vise`, change its width and move the clamp. Download the GLB to check the rest pose. Search for `accounting calculator` to inspect printed keys.
+- Open the turning cell and step through **Insert**, **Tilt** and **Clamp**. Select the polar loading robot for the independent arm and hand presets.
+- Search for `precision tweezers`, try **Wire** and **Relay** and download the joint tree with **Robot URDF**. The [Studio configurator](../studio/README.md) also lets you fit the hand to an arm.
 - Open the terrain lab, try **Tripod A** and **Step up**, and choose **Start** to return to the six-foot stance. The robot appears first in the object list with a green outline.
 - Select the survey hexapod, preview a pose and save **Robot URDF**. The articulated robot files use primitive geometry. GLB and GGG keep the neutral assembly.
 - Open the extracted HTML in an offline browser. Orbit the guest suite, toggle the grid and reset the view.

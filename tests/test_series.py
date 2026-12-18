@@ -21,7 +21,7 @@ def test_dimensioned_lines():
         model = ra.load(e.name)
         assert np.ptp(model.bounds[:, 0]) * 1000 == pytest.approx(width)
         lines[name].append((width, sum(p.mass for p in model.parts)))
-    assert len(lines) == 440
+    assert len(lines) == 1160
     for sizes in lines.values():
         widths, masses = zip(*sizes, strict=True)
         assert len(set(widths)) == len(widths) == 5

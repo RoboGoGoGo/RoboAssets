@@ -53,7 +53,7 @@ def _gain(x, z, label):
     yield rod(_nickel, "y", 4, 45, x, -158, z - 22.5)
     for i in range(11):
         a = (i - 5) * pi * 0.15
-        yield rod(_charcoal, "y", 1.5, 2.3, x + 20 * sin(a), -160, z + 20 * cos(a) - 1.15)
+        yield rod(_charcoal, "y", 1.5, 2.3, x + 20 * sin(a), -159.7, z + 20 * cos(a) - 1.15)
     yield Motion(
         label,
         (0, 1, 0),
@@ -66,6 +66,7 @@ def _gain(x, z, label):
         ),
         0.16,
         (x, -171, z),
+        handle_member=-1,  # Dial marker
     )
 
 

@@ -8,12 +8,13 @@ import robographics as rg
 from PIL import Image, ImageDraw, ImageFont
 
 import roboassets as ra
+from roboassets.series import MODULES, RECIPES
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 GALLERY = DOCS / "catalog"
 
 
-def render(renderer, floor, model, *, opened=False, device=None):
+def render(renderer, floor, model, *, opened=False, device=None, fit=False):
     sample = device.snapshot() if device else ra.Place("sample", model)
     bounds = sample.swept_bounds if opened else sample.bounds
     center = bounds.mean(axis=0)
@@ -34,10 +35,19 @@ def render(renderer, floor, model, *, opened=False, device=None):
     z = 1.85 if span[2] < scale * 0.56 else 0.81
     if opened:
         z = 3.7
-    eye = center + np.array([0.96, -2.32, z]) * scale * 2
-    cam = rg.Camera(
-        tuple(eye), tuple(center), near=scale, far=scale * 12, ortho_height=scale * 1.52
-    )
+    direction = np.array([0.96, -2.32, z])
+    height = scale * 1.52
+    if fit:
+        # Show the flanks of vehicles and the working ends of long tools.
+        if span[1] > 1.64 * span[0] and not opened:
+            direction = np.array([2.06, -1.43, 1.03 if span[2] > 0.21 * scale else z])
+        right = np.array([-direction[1], direction[0], 0])
+        right /= np.linalg.norm(right)
+        up = np.cross(direction / np.linalg.norm(direction), right)
+        width = np.abs(right) @ span
+        height = min(height, 1.19 * max(width * 400 / 480, np.abs(up) @ span))
+    eye = center + direction * scale * 2
+    cam = rg.Camera(tuple(eye), tuple(center), near=scale, far=scale * 12, ortho_height=height)
     frame = renderer.render(view.scene, cam)
     mask = (frame.instance > 0) & (frame.instance != 1000)
     if not mask.any() or mask[[0, -1]].any() or mask[:, [0, -1]].any():
@@ -114,6 +124,23 @@ def main():
     tasks = {}
     selected = []
     components = {}
+    stock = (
+        "jack_hand_plane_67mm",
+        "tomato_punnet_148mm",
+        "heritage_tram_55mm",
+        "channel_selector_dial_147mm",
+        "report_binder_230mm",
+        "milk_saucepan_184mm",
+        "accounting_calculator_107mm",
+        "garden_hopper_162mm",
+        "assembly_vise_212mm",
+        "coastal_feeder_73mm",
+        "alto_kalimba_121mm",
+        "shipping_bench_1220mm",
+        "drill_hardcase_286mm",
+        "sencha_cup_82mm",
+        "classroom_projector_168mm",
+    )
     sample_names = (
         "basket_skimmer_loop",
         "dough_docker_raised",
@@ -154,7 +181,13 @@ def main():
         tiles = []
         for e in ra.search(family=family):
             model = ra.load(e.name)
-            if draw or e.name in sample_names or e.name in highlights or e.name in case_names:
+            if (
+                draw
+                or e.name in sample_names
+                or e.name in highlights
+                or e.name in case_names
+                or e.name in stock
+            ):
                 tiles.append(
                     (
                         e.name,
@@ -162,11 +195,12 @@ def main():
                             renderer,
                             floor,
                             model,
-                            opened=e.family.endswith("_cases") and bool(e.components),
+                            opened=e.family.endswith("_cases") and bool(model.joints),
+                            fit=family in RECIPES.facets or family in MODULES.facets,
                         ),
                     )
                 )
-            if e.name in sample_names or e.name in case_names:
+            if e.name in sample_names or e.name in case_names or e.name in stock:
                 components[e.name] = tiles[-1]
             if e.name in highlights:
                 tasks[e.name] = tiles[-1]
@@ -209,6 +243,7 @@ def main():
     (DOCS / "catalog.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sheet([components[n] for n in sample_names]).save(DOCS / "modular-tools.jpg", quality=93)
     sheet([components[n] for n in case_names]).save(DOCS / "storage-kits.jpg", quality=94)
+    sheet([components[n] for n in stock]).save(DOCS / "product-lines.jpg", quality=94)
     if reuse:
         return
     sheet([tasks[name] for name in highlights]).save(DOCS / "interactions.jpg", quality=94)

@@ -2,9 +2,13 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**1,942 base definitions and 2,958 modular assemblies in 285 families** · 6,660 preset IDs · 5,080 movable objects · 324 fixed fixtures · 1,256 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**5,712 designs in 414 families** · 10,352 preset IDs · 8,128 movable objects · 655 fixed fixtures · 1,569 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
 
-**New in 0.20** · [29 robots](#work-with-robots) in [36 furnished environments](#place-a-furnished-layout). Try a shelf pickup, a two-arm circuit board inspection or a hexapod step in Studio. Every room has one robot except the delivery warehouse, which has a courier and a floor scrubber. [Install](#install)
+**New in 0.21** · [120 product families](#choose-the-right-size) add 720 designs with five stock widths each. Try a matched dowel pair, a vise with moving jaws, an open drinking vessel or a spring-return ticket press.
+
+[![A hand plane, fruit tray, tram, selector dial, binder and ten more adjustable designs](docs/product-lines.jpg)](#choose-the-right-size)
+
+[Nine wrist tools](#fit-a-hand-to-an-arm), [34 robots](#work-with-robots) and [41 furnished environments](#place-a-furnished-layout). Fit a dexterous hand to an arm, inspect a 1 mm pin between tweezers or follow a bushing into the lathe. Every room has one robot except the delivery warehouse, which has a courier and a floor scrubber. [Install](#install)
 
 [![Furnished interiors, mechanical assemblies, supermarket aisles, vehicles and freight facilities](docs/environments.jpg)](#place-a-furnished-layout)
 
@@ -20,36 +24,42 @@ With Node.js 22.13 or newer and npm, run `make run` here or `make roboassets/run
 
 | Package | Contents |
 | --- | --- |
-| [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.20.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
-| [Robots and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.20.0.zip) | 29 robots, two charging stations and a cargo lid. Includes GLB and GGG models, 16 articulated URDFs, joint trees, poses and the Mobile Duo reference |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 36 GLB scenes with 1,445 placed instances of 413 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
+| [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 34 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 46 URDFs with companion joint data, GLBs, native GGG files and reference notices |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 41 GLB scenes with 1,731 placements of 537 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
-| [Full visual library](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.20.0.zip) | 6,660 GLBs grouped by family, with a CSV inventory. Open individual models directly in a glTF viewer |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.20.0.zip) | 6,660 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.20.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Standalone and modular GLBs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | 4,552 files grouped by family, including 1,594 standalone models and 2,958 modular assemblies. Includes a CSV inventory |
+| [Adjustable product GLBs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | 5,800 files grouped by family, with nominal widths in their names and a CSV inventory |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 10,352 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.21.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
-The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
+Together the two GLB archives cover every preset once. Extract them into separate directories to keep both inventories. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
 ## Browse offline
 
-[![RoboAssets offline viewer showing the stocked neighborhood market](docs/browser.jpg)](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.20.0.zip)
+[![RoboAssets offline viewer showing the stocked neighborhood market](docs/browser.jpg)](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip)
 
-[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.20.0.zip) and open the extracted HTML. Search across names, components, environments, actions, materials and product codes. Try `RA101` to find the corn flakes or `cabover` to compare truck configurations. Select an object in a layout to inspect it separately. Change the size or swap compatible components using the selectors on supported models. Sliders preview individual hinges and slides. Downloads keep the original rest pose. Use GLB for visual models, GGG for native models and JSON for layout coordinates.
+[Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) and open the extracted HTML. Search across names, components, environments, actions, materials and product codes. Try `RA101` to find the corn flakes or `cabover` to compare truck configurations. Select an object in a layout to inspect it separately. Change the size or swap compatible components using the selectors on supported models. Sliders preview individual hinges and slides. Downloads keep the original rest pose. Use GLB for visual models, GGG for native models and JSON for layout coordinates.
 
 The robot appears first in each room’s object list. Try the preview buttons in the room or open a robot to inspect its poses and download its URDF when available. The viewer works without a network connection or Python installation. [Build and test the browser](browser/README.md).
 
 ## Work with robots
 
-Open [Robots](http://127.0.0.1:3019/?category=robots) in Studio. The [arm family](http://127.0.0.1:3019/?family=robot_arms) includes a desktop teaching arm, SCARA, six-axis industrial arm, seven-axis cobot, Cartesian gantry, delta picker, vacuum palletizer and bimanual assembly station. The [mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) include the wheeled RG Mobile Duo and a telescoping shelf picker.
+Open [Robots](http://127.0.0.1:3019/?category=robots) in Studio. The [arm family](http://127.0.0.1:3019/?family=robot_arms) includes 11 manipulators, from a small teaching arm to an industrial palletizer. The Panda uses the RoboPhysics HOME pose and joint parameters. [See the source notice](src/roboassets/data/panda.NOTICE.txt). The [mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) include the wheeled RG Mobile Duo, a tomato harvester and a telescoping shelf picker.
 
 | Explore | What to try |
 | --- | --- |
+| [Gripper lab](http://127.0.0.1:3019/?id=gripper_lab) | Transfer a 32 mm block between nests. Open the cylindrical arm to change its wrist tool. |
+| [Turning cell](http://127.0.0.1:3019/?id=turning_cell) | Follow a bronze bushing through insertion, expansion, lifting and a quarter turn into the chuck. |
+| [Music studio](http://127.0.0.1:3019/?id=music_studio) | See the wheeled humanoid play four notes. Open the 61-key piano to press keys independently. |
+| [Espresso bar](http://127.0.0.1:3019/?id=espresso_bar) | Watch the Panda move a handled mug onto a coaster. |
+| [Tomato greenhouse](http://127.0.0.1:3019/?id=tomato_greenhouse) | Check the harvester’s gripper alignment at the fruit and the receiving crate. |
 | [Parts stockroom](http://127.0.0.1:3019/?id=parts_stockroom) | Pick, lift and retract the stock cartridge. Focus the picker or open its model to move individual axes. |
 | [Terrain lab](http://127.0.0.1:3019/?id=terrain_lab) | Alternate tripod stances or put the hexapod’s front foot on a 64 mm step. |
 | [Pump room](http://127.0.0.1:3019/?id=pump_room) | Aim the tracked crawler’s camera at the manifold gauge. |
 | [ROV launch bay](http://127.0.0.1:3019/?id=rov_launch_bay) | Extend the sampler and close it around the 32 mm test weight grip. |
 | [Rooftop inspection](http://127.0.0.1:3019/?id=rooftop_inspection) | Compare the drone’s landing, survey and inspection poses. |
 
-Use `ra.robots.ROBOT_IDS` to list robots without accessories. Use `ra.robots.RIGS` for the 16 robots with joint trees. Each tree includes link masses, axis limits, poses and named interaction points. The remaining 13 wheeled robots support planar motion through `wheel_angles` and `drive`.
+Use `ra.robots.ROBOT_IDS` to list robots without accessories. Use `ra.robots.RIGS` for the 21 articulated robots and nine standalone hands. Each tree includes link masses, axis limits, poses and named interaction points. The remaining 13 wheeled robots support planar motion through `wheel_angles` and `drive`.
 
 ```python
 from pathlib import Path
@@ -72,6 +82,23 @@ Mass, friction and joint limits are estimates unless a reference is credited. Th
 
 ### Fit a hand to an arm
 
+[![Two dexterous hands, precision tweezers, feed rolls, bore pins, parallel and radial jaws, suction cups and adaptive fins](docs/catalog/robot_hands.jpg)](http://127.0.0.1:3019/?category=hands)
+
+In [Robot hands](http://127.0.0.1:3019/?category=hands), open a model, choose **Mount on arm** and select a **Wrist tool**. Choose an example pose and **Inspect grasp** to zoom in on the contact. Saving, sharing or exporting preserves the arm and tool combination. The [robot archive](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) lists all 18 combinations in `index.json` under `mounts`. Two are the standard assemblies. Find those in `models` and the other 16 in `configurations`.
+
+| Hand | Example | Control |
+| --- | --- | --- |
+| [Left](http://127.0.0.1:3019/?id=dexterous_left_hand) and [right](http://127.0.0.1:3019/?id=dexterous_right_hand) dexterous hands | Pinch a 24 mm ball or curl each finger independently | 20 joints per hand |
+| [Precision tweezers](http://127.0.0.1:3019/?id=precision_tweezers) | Pick up a wire, chip or bead | `tweezer_positions` for 0.5–32 mm gaps |
+| [Roller feed](http://127.0.0.1:3019/?id=roller_feed_gripper) | Turn a can or feed a flat strip | `roller_positions` for 2–96 mm gaps |
+| [Expanding pins](http://127.0.0.1:3019/?id=internal_bore_gripper) | Reach inside a pulley, bushing, race or ferrule | `bore_positions` for 32–80 mm bores |
+| [Parallel jaws](http://127.0.0.1:3019/?id=servo_parallel_gripper) | Grip a block off center | `gripper_positions` for 4–112 mm gaps |
+| [Three fingers](http://127.0.0.1:3019/?id=three_finger_gripper) | Center a drum, bottle or ball | `gripper_positions` for 38–120 mm diameters |
+| [Vacuum array](http://127.0.0.1:3019/?id=vacuum_array_gripper) | Spread the cup rails to reach a wide plate | Two rails and four independent plungers |
+| [Adaptive fins](http://127.0.0.1:3019/?id=adaptive_fin_gripper) | Wrap the fingers around fruit | `fin_positions` for 60–120 mm diameters |
+
+Opening helpers in `ra.robots` take metres. Angles use radians. Each standalone hand’s `mount` site sits at the center of the wrist face. With a rigid wrist transform `wrist`, place the hand using `wrist @ numpy.linalg.inv(hand.site_frames()["mount"])`. The fingers extend along local +Z.
+
 Use `ra.robots.HANDS` to list standalone hands and `ra.robots.MOUNTS` to see which arms accept each one. Pick a tool by ID to get a single joint tree with the tool mass, wrist, fingers and contact sites. The standard tool keeps its room poses. Alternate tools have reach and presentation poses plus the tool’s own presets.
 
 ```python
@@ -91,7 +118,7 @@ Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show w
 
 Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own name and pose. Use the same prefix for a complete installation, or place another copy with a different prefix. The download stores locations in metres and yaw in radians, with Z up.
 
-`ra.environment_info(name)` gives the room description and robot IDs. `ra.room_poses(name)` returns named previews for the default layout. Its 4 × 4 matrices act on the left of the original placement transform for instance names, or on the left of the member transform within the object for `instance.member` names. Start from the original pose for each preview. The 57 previews across the collection leave the physical world and exported layout unchanged.
+`ra.environment_info(name)` gives the room description and robot IDs. `ra.room_poses(name)` returns named previews for the default layout. Its 4 × 4 matrices act on the left of the original placement transform for instance names, or on the left of the member transform within the object for `instance.member` names. Start from the original pose for each preview. The 86 previews across the collection leave the physical world and exported layout unchanged.
 
 ```python
 import roboassets as ra
@@ -239,12 +266,12 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **4,900** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **5,712** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 1,502 | 1,502 |
-| Product lines | Five catalog sizes per line | 440 | 2,200 |
+| Standalone | Stock objects, fixtures and task models | 1,594 | 1,594 |
+| Product lines | Five catalog sizes per line | 1,160 | 5,800 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
 | Keyed adapters | 20 input patterns × 20 output patterns | 400 | 400 |
@@ -699,7 +726,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **440 adjustable product lines** with **1,502 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **1,160 adjustable product lines** with **1,594 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 ```python
 import roboassets as ra
@@ -735,23 +762,50 @@ print(ra.search(behavior="latched"))
 print(ra.search(material="brass", interaction="insert"))
 ```
 
-These filters cover the task collection. Its 54 interaction tags describe intended tasks. For example, `strike` identifies a striking tool. Sound, material damage and cutting require separate simulation. `mechanism` filters for slides and hinges. `behavior` selects an optional L2 system. The [catalog](docs/catalog.md) lists these tags alongside each new model.
+The task collection and the new product lines include searchable action and material tags. An action describes the intended use. For example, `strike` identifies a striking tool. Sound, material damage and cutting require separate simulation. `mechanism` filters for slides and hinges. `behavior` selects an optional L2 system. The [catalog](docs/catalog.md) lists these tags alongside each new model.
 
 ### Choose the right size
 
 [![Fifteen dimensioned products including tools, cameras, kitchenware and mechanisms](docs/collection.jpg)](docs/catalog.md)
 
-In addition to the modular assemblies and 300 task objects, the catalog has 321 earlier entries and 440 product designs in five sizes each. Each of the 2,200 size variants has a separate ID and distinct geometry. Models in a family share a construction method. Finishes alone never count as new entries. [Preview all 113 families](docs/catalog.jpg) or [see every model with dimensions, mass and joint names](docs/catalog.md).
+The 1,160 adjustable lines account for 5,800 presets. Each line has five published widths and accepts any integer width in millimetres between the first and last preset. Finishes alone never count as new designs. [See every preset with dimensions, mass and joint names](docs/catalog.md).
+
+The 120 new families include 100 families of loose objects, ten of fixed fixtures and ten of single-joint mechanisms. Their six designs per family differ in profile, part arrangement or working features. The [product data](src/roboassets/data/products.json) and [fixture data](src/roboassets/data/modules.json) describe what varies in each family.
+
+```python
+import roboassets as ra
+
+# Use the same width and pin count on both sides of the interface.
+key = ra.create("quad_dowel_key", width_mm=93, fidelity="L1")
+receiver = ra.create("quad_dowel_receiver", width_mm=93, fidelity="L1")
+press = ra.create("date_imprinter", width_mm=157, fidelity="L2")
+cup = ra.create("sencha_cup", width_mm=84, fidelity="L3")
+```
+
+Choose L1 for the dowel and keyway openings. The dowels have 0.5 mm clearance on each side. The first keyway is wider than the others to reject a reversed plug. At L2 a spring lifts the stamp when you release the applied force. The L3 cup uses its wall profile for containment. A named point such as `press_decimal` locates a surface on a rigid calculator key. It does not simulate the calculator electronics.
+
+On the [assembly vise](http://127.0.0.1:3019/?id=assembly_vise_212mm), `bed` gives the rail height and `fixed_face` and `moving_face` mark opposing jaw pads. Measure the gap along local X. For this unrotated placement the open gap is 85.436 mm.
+
+```python
+vise = ra.Place("vise", ra.load("assembly_vise_212mm"))
+points = vise.interaction_points()
+gap = points["moving_face"][0] - points["fixed_face"][0]
+print(f"{gap * 1000:.3f} mm")
+```
+
+Pass the simulated world to `vise.interaction_points(world)` to track closure. The [contact tests](tests/test_product_families.py) close every stock vise empty and around a 40 mm workpiece. One slide models jaw travel. The thread pattern is visual and the simulation does not resolve screw torque.
 
 | Task | Example IDs | Browse related families |
 | --- | --- | --- |
+| Align and insert | `quad_dowel_key_96mm`, `quad_dowel_receiver_96mm` | [Pins](docs/catalog.md#dowel_arrays), [sockets](docs/catalog.md#dowel_sockets), [keyways](docs/catalog.md#keyway_beds), [plugs](docs/catalog.md#keyway_plugs) |
+| Clamp, index and press | `assembly_vise_212mm`, `date_imprinter_164mm` | [Vises](docs/catalog.md#bench_vises), [selectors](docs/catalog.md#indexing_dials), [ticket presses](docs/catalog.md#ticket_presses) |
 | Pick and sort tools | `rubber_mallet_280mm`, `paint_brush_200mm`, `joinery_clamp_280mm` | [Mallets](docs/catalog.md#mallets), [brushes](docs/catalog.md#brushes), [clamps](docs/catalog.md#bar_clamps), [pliers](docs/catalog.md#pliers) |
 | Fill and transfer | `salad_bowl_220mm`, `measuring_beaker_68mm` | [Bowls](docs/catalog.md#mixing_bowls), [beakers](docs/catalog.md#beakers), [ramekins](docs/catalog.md#ramekins), [planters](docs/catalog.md#planters) |
 | Arrange a workbench | `compact_camera_110mm`, `portrait_lens_64mm`, `coffee_scale_165mm` | [Cameras](docs/catalog.md#cameras), [lenses](docs/catalog.md#lenses), [scales](docs/catalog.md#scales), [keypads](docs/catalog.md#keypads) |
 | Organize stock | `apple_crate_380mm`, `mechanic_box_360mm`, `picnic_basket_280mm` | [Crates](docs/catalog.md#crates), [toolboxes](docs/catalog.md#toolboxes), [baskets](docs/catalog.md#baskets) |
 | Operate a mechanism | `start_button_70mm`, `toy_chest_420mm`, `media_console_660mm` | [Press](docs/catalog.md#press_buttons), [lift](docs/catalog.md#lift_lids), [slide](docs/catalog.md#sliding_panels), [pull](docs/catalog.md#pull_trays) |
 
-Tools, handheld electronics and portable cases are individual rigid props. Tool jaws, switches on handheld props and portable case latches are visual details. Choose the articulated families for independent motion.
+Free tools, handheld electronics, packed food trays and tabletop vehicles are rigid props. For example, the wheelsets on a model tram stay fixed to its body. Choose an articulated family such as [hinged cases](docs/catalog.md#hinged_cases) for independent motion. GLBs preserve the detailed profiles, rounded corners and printed surfaces. The simulation uses simpler contact shapes. Dimensions, mass, friction and spring forces are design estimates.
 
 ### See the physics in action
 
@@ -919,13 +973,13 @@ The frame is right handed with Z up, a support-level origin and fronts toward ne
 | `table()` | Top, four legs and trim | Fixed support |
 | `rack(levels=4)` | Steel posts, clips, foot pads, wooden decks, front beams and rear guards | Fixed shelves |
 | `organizer(cells=3)` | Open tray with dividers, label holders and individual cell floors | Fixed compartment walls and floors |
-| `item(kind)` | [5,080 movable objects](#movable-objects) | One free rigid body each |
+| `item(kind)` | [8,128 movable objects](#movable-objects) | One free rigid body each |
 
 ## Movable objects
 
 [![Fifteen objects for pickup and sorting, from bowls to books](docs/goods.jpg)](examples/goods.py)
 
-Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 5,080 movable items](docs/catalog.md). The dimensions in the package are in metres.
+Use `ra.ITEM_KINDS` to enumerate the catalog. The gallery shows individual close-ups from the original 24 models. [View all 8,128 movable items](docs/catalog.md). The dimensions in the package are in metres.
 
 | Group | Names for `ra.item` |
 | --- | --- |
@@ -1200,7 +1254,7 @@ Radial shapes, functional behaviors and physical records start at `roboassets/3`
 
 The [versioned JSON representation](src/roboassets/model.py) stores a name, parts and joints. Each part references a fixed link, a moving joint or a free body. A part can be visual, physical or both. Moving collision parts provide mass in kilograms, friction and analytic dimensions. A joint has an axis, travel limit, handle point, damping, resistance and an optional pivot. Hinges take torque in N·m and slides take force in N. Moving assemblies use multiple colliders. By default free objects use one proxy, with enclosing boxes for cylinders and a sphere for the fruit. Handles have physical bars. Decorative trim and labels are visual.
 
-The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid in L0. Ball models use simple spheres with optional stripes. The default cup has a solid proxy. Cooling requires L2. Check layout clearances against fixed geometry even when moving fixture contacts are enabled. Scene generation, control policies and rendering are separate responsibilities.
+The catalog uses estimated dimensions and physical parameters. Treat the names as simulation presets. Fabrics remain rigid in L0. Balls use spherical contacts. The [golf ball](http://127.0.0.1:3019/?id=golf_ball) has 356 modeled dimples in the GLB and high-detail native render. The default cup has a solid proxy. Cooling requires L2. Check layout clearances against fixed geometry even when moving fixture contacts are enabled. Scene generation, control policies and rendering are separate responsibilities.
 
 ## Local validation
 
@@ -1208,6 +1262,8 @@ The catalog uses estimated dimensions and physical parameters. Treat the names a
 python -m pip install '.[test]'
 python -m pytest -q
 ```
+
+For release geometry checks, install `python-fcl` together with the exchange extra. Run `python -m pytest -q tests/test_product_meshes.py` to check the shipped product GLBs for watertight solids, detached parts and exposed grasp points. These checks measure local clearance at each point. Test the approach path and finger span with your own gripper. [Build instructions](browser/README.md) cover both visual archives and the offline viewer.
 
 Adapter tests run when the respective engine is installed. They cover JSON round trips, invalid handles, travel stops, rotated placements, shared geometry, visual alignment, blocked placements, nested trays, a falling object settling on a support and a free jar moving with a drawer.
 

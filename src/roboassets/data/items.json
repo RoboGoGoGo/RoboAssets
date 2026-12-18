@@ -272,7 +272,7 @@
   },
   {
     "family": "balls",
-    "detail": "Ball diameter and a decorative equatorial stripe width. Zero leaves a plain ball.",
+    "detail": "Ball diameter and equatorial stripe width. Zero omits the stripe. The golf ball has a dimpled visual shell.",
     "rows": [
       ["table_tennis_ball", 40, 3, "ivory", 0],
       ["tennis_ball", 67, 58, "leaf", 3],

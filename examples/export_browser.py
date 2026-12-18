@@ -4,6 +4,7 @@ import base64
 import io
 import json
 import zlib
+from collections import Counter
 from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
@@ -13,6 +14,7 @@ import numpy as np
 from PIL import Image
 
 import roboassets as ra
+from roboassets.series import MODULES, RECIPES
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -22,6 +24,46 @@ BROWSER = ROOT / "browser"
 
 def encode(data):
     return base64.b64encode(data).decode("ascii")
+
+
+def _views_in_file(glb):
+    """Yield binary glTF views with absolute byte offsets. Keep headers and padding local."""
+    end = 20 + int.from_bytes(glb[12:16], "little")
+    views = json.loads(glb[20:end]).get("bufferViews", [])
+    previous = end + 8
+    for view in sorted(views, key=lambda v: v.get("byteOffset", 0)):
+        start = end + 8 + view.get("byteOffset", 0)
+        stop = start + view["byteLength"]
+        if start < previous or stop > len(glb):
+            raise ValueError("Overlapping or invalid GLB buffer views")
+        if stop - start >= 128:
+            yield start, glb[start:stop]
+        previous = stop
+
+
+def pack(records):
+    """Store repeated meshes and textures once across models, sets and rooms.
+
+    Each record retains its exact GLB header and unique bytes. The offline
+    viewer restores shared blocks at their original offsets only on demand.
+    """
+    counts = Counter(block for row in records for _, block in _views_in_file(row["file"]))
+    pool = {block: i for i, block in enumerate(b for b, n in counts.items() if n > 1)}
+    del counts
+    for row in records:
+        glb = row["file"]
+        shared = []
+        local = bytearray()
+        previous = 0
+        for start, block in _views_in_file(glb):
+            if block in pool:
+                shared.append((start, pool[block]))
+                local.extend(glb[previous:start])
+                previous = start + len(block)
+        local.extend(glb[previous:])
+        row["file"] = encode(zlib.compress(local))
+        row["shared"] = shared
+    return {"items": records, "buffers": [encode(zlib.compress(b)) for b in pool]}
 
 
 def preview(image):
@@ -111,7 +153,7 @@ def package():
                         **({"roomViews": room_views(name)} if kind == "Rooms" else {}),
                         "size": dimensions(bounds[:, 1].max(0) - bounds[:, 0].min(0)),
                         "image": preview(render(renderer, places)),
-                        "file": encode(zlib.compress(archive.read(f"sets/{name}.glb"))),
+                        "file": archive.read(f"sets/{name}.glb"),
                         "native": encode(
                             json.dumps(
                                 {"units": "metres, radians", "up": "Z", "instances": rows}, indent=2
@@ -119,7 +161,10 @@ def package():
                         ),
                     }
                 )
-    with ZipFile(DOCS / f"visuals-{version('roboassets')}.zip") as archive:
+    with (
+        ZipFile(DOCS / f"visuals-{version('roboassets')}.zip") as visuals,
+        ZipFile(DOCS / f"sizes-{version('roboassets')}.zip") as sizes,
+    ):
         for family in dict.fromkeys(e.family for e in ra.search()):
             with Image.open(DOCS / "catalog" / (family + ".jpg")) as sheet:
                 cols = sheet.width // 240
@@ -130,6 +175,8 @@ def package():
                     # Preserve a usable through bore in the downloaded native file.
                     fidelity = "L1" if entry.family == "turned_parts" else "L0"
                     model = ra.load(entry.name, fidelity=fidelity)
+                    sized = entry.name in RECIPES.aliases or entry.name in MODULES.aliases
+                    archive = sizes if sized else visuals
                     native = ra.ggg.dumps(model, inline=True)
                     if ra.ggg.loads(native) != model:
                         raise ValueError(entry.name)
@@ -141,7 +188,7 @@ def package():
                             size=dimensions(np.ptp(model.bounds, axis=0)),
                             joints=[joint(model, j) for j in model.joints],
                             image=preview(sheet.crop((x, y, x + 240, y + 200))),
-                            file=encode(zlib.compress(archive.read(f"{family}/{entry.name}.glb"))),
+                            file=archive.read(f"{family}/{entry.name}.glb"),
                             native=encode(native),
                         )
                     )
@@ -154,7 +201,7 @@ def dimensions(extent):
 
 def main():
     records = package()
-    data = json.dumps(records, separators=(",", ":")).replace("<", "\\u003c")
+    data = json.dumps(pack(records), separators=(",", ":")).replace("<", "\\u003c")
     (BUILD / "library.json").write_text(data)
     bundle()
 

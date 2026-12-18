@@ -91,14 +91,14 @@ def _entries():
             family = RECIPES.aliases[name][0].family
         else:
             family = RECIPES[name].family if name in RECIPES else "household"
-        yield Entry(name, family, "free")
+        yield Entry(name, family, "free", **RECIPES.facets.get(family, {}))
     for name in _BASE:
         fixed = name in ("table", "organizer", "rack", "chair")
         yield Entry(name, "fixtures", "fixed" if fixed else "articulated")
     for name, spec in FIXTURES.items():
         yield Entry(name, spec.family, spec.motion)
     for name, (spec, _) in MODULES.aliases.items():
-        yield Entry(name, spec.family, spec.motion)
+        yield Entry(name, spec.family, spec.motion, **MODULES.facets.get(spec.family, {}))
 
     for name, spec in DESIGNS.items():
         if not spec.grams:
@@ -194,6 +194,8 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
+        if name in MODULES:
+            return build_module(name, fidelity=fidelity)
         if name in powered.POWERED:
             return replace(load(name), behavior="powered")
         if name in DESIGNS:

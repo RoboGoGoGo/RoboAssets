@@ -3,6 +3,8 @@
 import json
 import zlib
 from base64 import b64decode
+from hashlib import sha256
+from importlib.metadata import version
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -10,11 +12,32 @@ import numpy as np
 
 import roboassets as ra
 
+VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
+def test_studio_previews_match_release():
+    """Catch a missing, incomplete or stale preview archive before Studio starts."""
+    digest = sha256((DOCS / f"browser-{VERSION}.zip").read_bytes())
+    robots = DOCS / f"robots-{VERSION}.zip"
+    digest.update(robots.read_bytes())
+    with ZipFile(robots) as archive:
+        variants = json.loads(archive.read("index.json"))["configurations"]
+    models = {entry.name for entry in ra.search()} | set(variants)
+    layouts = set(ra.ENVIRONMENTS) | set(ra.SETS)
+    with ZipFile(DOCS / f"studio-previews-{VERSION}.zip") as previews:
+        assert previews.read("source.sha256").decode().strip() == digest.hexdigest()
+        names = [name for name in previews.namelist() if name.endswith(".webp")]
+        assert len(names) == len(set(names))
+        assert set(names) == {f"{name}.webp" for name in models | layouts}
+        for name in names:
+            image = previews.read(name)
+            assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", name
+            assert int.from_bytes(image[4:8], "little") + 8 == len(image), name
+
+
 def _library():
-    with ZipFile(DOCS / "browser-0.20.0.zip") as archive:
+    with ZipFile(DOCS / f"browser-{VERSION}.zip") as archive:
         assert archive.testzip() is None
         html = archive.read("RoboAssets.html")
     assert b"/* viewer-bundle */" not in html and b"<script src=" not in html
@@ -22,7 +45,26 @@ def _library():
     robots = html.split(b'<script type="application/json" id="robots">', 1)[1].split(
         b"</script>", 1
     )[0]
-    return json.loads(data), json.loads(robots)
+    library = json.loads(data)
+    buffers = [zlib.decompress(b64decode(value)) for value in library["buffers"]]
+    return library["items"], buffers, json.loads(robots)
+
+
+def _glb(row, buffers):
+    data = zlib.decompress(b64decode(row["file"]))
+    # Offsets in the table refer to the complete file, including shared views.
+    pieces = []
+    index = 0
+    restored = 0
+    for offset, block in row["shared"]:
+        assert 0 <= block < len(buffers)
+        stop = offset - restored
+        assert index <= stop <= len(data)
+        pieces.extend((data[index:stop], buffers[block]))
+        restored += len(buffers[block])
+        index = stop
+    pieces.append(data[index:])
+    return b"".join(pieces)
 
 
 def _check_room(row, glb):
@@ -53,19 +95,27 @@ def _check_views(glb, views, poses):
 
 
 def test_offline_downloads():
-    items, robots = _library()
+    items, buffers, robots = _library()
     assert robots.keys() == ra.robots.RIGS.keys()
     entries = ra.search()
     assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS)
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
-    with ZipFile(DOCS / "visuals-0.20.0.zip") as visuals:
+    with (
+        ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,
+        ZipFile(DOCS / f"sizes-{VERSION}.zip") as sizes,
+    ):
+        base_ids = {p for p in visuals.namelist() if p.endswith(".glb")}
+        size_ids = {p for p in sizes.namelist() if p.endswith(".glb")}
+        assert base_ids.isdisjoint(size_ids)
+        assert base_ids | size_ids == {f"{e.family}/{e.name}.glb" for e in entries}
         for entry in entries:
             row = index[entry.name]
             assert row["kind"] == "Models"
             assert tuple(row["components"]) == entry.components
-            glb = zlib.decompress(b64decode(row["file"]))
-            assert glb == visuals.read(f"{entry.family}/{entry.name}.glb")
+            glb = _glb(row, buffers)
+            archive = sizes if entry.name.endswith("mm") else visuals
+            assert glb == archive.read(f"{entry.family}/{entry.name}.glb")
             assert b64decode(row["image"])[8:12] == b"WEBP"
             asset = ra.load(entry.name, fidelity="L1" if entry.family == "turned_parts" else "L0")
             if entry.name in robots:
@@ -96,7 +146,7 @@ def test_offline_downloads():
             layouts = json.loads(bundle.read("index.json"))["sets"]
             for key in keys:
                 row = index[key]
-                glb = zlib.decompress(b64decode(row["file"]))
+                glb = _glb(row, buffers)
                 assert glb == bundle.read(f"sets/{key}.glb")
                 if key in ra.ENVIRONMENTS:
                     _check_room(row, glb)

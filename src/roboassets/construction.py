@@ -95,7 +95,8 @@ class Motion:
     grams: float
     members: tuple
     resistance: float
-    pivot: tuple | None = None  # in mm. First member provides the grasp point.
+    pivot: tuple | None = None  # in mm
+    handle_member: int = 0  # Use an off-axis grip for a rotating assembly.
 
 
 @dataclass(frozen=True)
@@ -212,7 +213,7 @@ class Design:
                     drive.name,
                     drive.axis,
                     travel,
-                    drive.members[0].center,
+                    drive.members[drive.handle_member].center,
                     pivot,
                     damping=3 if pivot is None else 0.26,
                     resistance=drive.resistance,

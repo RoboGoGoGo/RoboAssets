@@ -8,9 +8,11 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 [![Shelf picker framed in the parts stockroom, with pickup and transfer controls](../docs/studio-stockroom.png)](../docs/studio-stockroom.png)
 
-Open [Robots](http://127.0.0.1:3019/?category=robots) to browse the 29 robots. [Robot arms](http://127.0.0.1:3019/?family=robot_arms) groups the eight fixed manipulators. [Mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) includes the wheeled dual arm and the telescoping shelf picker. Searches in [Environments](http://127.0.0.1:3019/?section=environments) match the robot as well as the room and its objects.
+Open [Robots](http://127.0.0.1:3019/?category=robots) to browse the 34 robots. [Robot arms](http://127.0.0.1:3019/?family=robot_arms) groups the 11 fixed manipulators. [Mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) includes the wheeled dual arm, the tomato harvester and the telescoping shelf picker. Searches in [Environments](http://127.0.0.1:3019/?section=environments) match the robot as well as the room and its objects.
 
 Try **Pick**, **Lift** and **Retract** in the [parts stockroom](http://127.0.0.1:3019/?id=parts_stockroom). The cartridge moves with the gripper. The crosshair next to the robot name frames it in the room. Click the name to open its model, see the joint tree or use the presets. **Start** restores a room's initial placement. These previews leave the files you download unchanged.
+
+Open [Robot hands](http://127.0.0.1:3019/?category=hands) to inspect nine independent tools, from the two mirrored 20-joint hands to the roller feeder. The [gripper lab](http://127.0.0.1:3019/?id=gripper_lab) shows a transfer with the parallel jaws. The [music studio](http://127.0.0.1:3019/?id=music_studio) shows two articulated hands operating individual piano keys.
 
 ## Run locally
 
@@ -26,12 +28,15 @@ npm run dev
 
 Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2 is unavailable, the gallery, static previews, configurator and file downloads still work. All fonts, images and models are served locally.
 
+If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` from the matching checkout. The release includes this file so normal startup needs no rendering. The [release guide](#release-inputs) explains how to rebuild it locally with Chromium.
+
 ## Inspect a workspace
 
 - Press `/` or `Ctrl/Cmd K` to search the current section. Try `RA101`, `truck chassis`, `740 mm` or `cnc mill`. Use **Filters** for family, motion, materials, mechanisms, actions, size or setting. The list view shows width, depth and height at rest in millimetres.
 - Use **Compare** on a model or in the library to [line up models at the same scale](http://127.0.0.1:3019/?compare=golf_ball,table_tennis_ball). Add up to four and choose front, side or top for orthographic projections on a common grid. You can share the comparison and download the models together. Without WebGL, Studio displays measured outlines.
 - In [Neighborhood market](http://127.0.0.1:3019/?id=neighborhood_market&instance=corn_flakes_2), select an object in the view or the searchable placement list. **Focus selection** frames it, **Isolate selection** hides its neighbors and **Open model** opens the original asset. Share the room with its selected placement or use the breadcrumb to return from an individual object.
 - Drag to orbit, scroll or pinch to zoom, and right-drag or use two fingers to pan. Focus the canvas and use the arrow keys to orbit, `+` and `-` to zoom and `R` to reset. Use the camera menu for front, back, side, top and bottom views. The scale bar is approximate at the orbit centre.
+- Open the [assembly vise](http://127.0.0.1:3019/?id=assembly_vise_212mm), change **Nominal width** and move **Clamp**. Try the [tool case](http://127.0.0.1:3019/?id=drill_hardcase_286mm) to see the internal channels or the [calculator](http://127.0.0.1:3019/?id=accounting_calculator_107mm) to inspect key targets.
 - Try [a truck](http://127.0.0.1:3019/?id=cabover_drop_side) or [a sliding guide](http://127.0.0.1:3019/?id=twin_way_idler). Each selection keeps the other components and resolves to an existing model ID. **Share** copies the current asset or placement link. Search, filters and page numbers are preserved in the address bar.
 - Use [the refrigerator](http://127.0.0.1:3019/?id=refrigerator) to check hinge clearance. Switch to collision shapes to inspect contact geometry and select parts for link and friction information. Interaction markers follow the native links. The coordinates in the inspector are the original Z-up positions at rest.
 - Pick a [robot hand](http://127.0.0.1:3019/?category=hands) and choose **Mount on arm**. Use **Wrist tool** to change hands. On the [cylindrical arm with tweezers](http://127.0.0.1:3019/?id=cylindrical_robot_with_precision_tweezers), select **Wire** and **Inspect grasp** to see the 1 mm pin. The pin is a removable reference for the contact points. Saving or downloading the model keeps the selected arm and hand.
@@ -42,7 +47,7 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 ## Interpret the files
 
-GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the six release archives, sizes and SHA-256 checksums. **Use in Python** provides the call for the current ID.
+GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the seven release archives, sizes and SHA-256 checksums. **Use in Python** provides the call for the current ID.
 
 For articulated robots and hands, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 
@@ -71,7 +76,7 @@ To deploy, serve the contents of `out/` at the root of a static HTTP origin. The
 
 `npm run prepare:catalog` reads the release version in `../pyproject.toml` and extracts the embedded records from the matching [offline browser export](../examples/export_browser.py). It validates GLB nodes and placement references, derives mechanism filters from real joints, and writes a compressed search index, per-entry data and previews, archive downloads and license notices under the ignored `public/catalog/` directory. Both development and production builds run this step. Keep release archives in `../docs/` synchronized with the Python sources.
 
-The checked-in `studio-previews-<version>.zip` contains 480 × 360 WebP model renders, 864 × 576 room and set renders, and a digest of the browser archive. The small thumbnails embedded in the standalone HTML stay in that viewer. Studio checks that the entire preview archive matches the release and the expected image sizes before replacing the public catalog.
+The checked-in `studio-previews-<version>.zip` contains 480 × 360 WebP model renders, 864 × 576 room and set renders, and a digest covering the browser and robot archives. The small thumbnails embedded in the standalone HTML stay in that viewer. Studio checks that the entire preview archive matches the release and the expected image sizes before replacing the public catalog.
 
 To build a new release, first generate the [robot archive](../examples/export_robots.py), visual and layout archives, and the [offline browser](../browser/README.md). Then run `npm run previews` from this directory, followed by `npm run prepare:catalog`. The renderer reads both the browser archive and the wrist assemblies from the robot archive, uses local Chromium with the same Three.js lighting as the viewer, and caches each result in `generated/`. It can resume a partial render and reuse unchanged models across releases. Run `npm run previews -- survey_hexapod` to inspect a single render without replacing the ZIP.
 

@@ -155,7 +155,10 @@ def _turret():
                 rod(amber, "x", 10, 19, -333 + 4 * i, y, z - 9.5),
             )
         )
-    yield Motion("index", (1, 0, 0), pi / 3, 2500, tuple(disc), 1.1, (-197, 179, AXIS))
+    # Turn using the first socket collar, away from the central cap.
+    yield Motion(
+        "index", (1, 0, 0), pi / 3, 2500, tuple(disc), 1.1, (-197, 179, AXIS), handle_member=5
+    )
 
 
 def _return():
@@ -198,7 +201,8 @@ def _carousel():
         deck.append(rod(c.iron, "z", 4, 23, x, y, 796))
         if i % 2:
             deck.append(rod(copper, "z", 5, 56, 198 * cos(a), 198 * sin(a), 795))
-    yield Motion("index", (0, 0, 1), pi / 2, 3750, tuple(deck), 1.1, (0, 0, 758))
+    # The first rim pin defines the hand position for indexing.
+    yield Motion("index", (0, 0, 1), pi / 2, 3750, tuple(deck), 1.1, (0, 0, 758), handle_member=2)
 
 
 def _nest():

@@ -158,9 +158,7 @@ def _product(line, width, fidelity):
     if width in line.widths:
         return load(name, fidelity=fidelity)
     if line.grams is None:
-        if fidelity != "L0":
-            raise ValueError("This fixture supports L0")
-        return build_module(name, spec=spec)
+        return build_module(name, spec=spec, fidelity=fidelity)
     model = build_item(name, spec=spec)
     if fidelity == "L0":
         return model

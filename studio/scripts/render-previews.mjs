@@ -70,8 +70,10 @@ try {
   for (const { name, kind: rawKind, family, file, joints } of entries) {
     if (args.length && !args.includes(name)) continue;
     const kind = types[rawKind];
+    // The same GLB can be compressed differently by Python and Node.js.
+    const model = inflateSync(Buffer.from(file, "base64"));
     const digest = createHash("sha256")
-      .update(file)
+      .update(model)
       .update(JSON.stringify([kind, family, joints]))
       .digest("hex")
       .slice(0, 20);
@@ -80,7 +82,7 @@ try {
       const data = await page.evaluate(
         (params) => window.preview(...params),
         [
-          inflateSync(Buffer.from(file, "base64")).toString("base64"),
+          model.toString("base64"),
           kind !== "model",
           /fleet|vehicles|transport|truck/.test(family),
           family?.endsWith("_cases") ? joints : [],

@@ -189,7 +189,7 @@ def _comparator():
     yield rod(c.steel, "z", 247, 32, -94, 34, 66)
     yield panel(_ink, 185, 53, 39, -34, 34, 226, 9)
     yield panel(slate, 51, 75, 48, 33, 14, 226, 10)
-    yield rod(_ink, "y", 59, 126, 33, -10, 161)
+    yield rod(_ink, "y", 46, 126, 33, -27.5, 161)
     yield rod(c.steel, "y", 21, 119, 33, -41, 164.5)
     yield cylinder("face", shell, "y", 5, 107, 33, -53, 170.5)
     for i in range(24):
@@ -207,7 +207,8 @@ def _comparator():
         )
     yield panel(coral, 3, 3, 63, 43, -58, 237, 1, pitch=38)
     yield rod(slate, "y", 4, 11, 33, -59, 218.5)
-    yield rod(c.steel, "z", 35, 24, 33, 0, 130)
+    # 9 mm open guide for the 8 mm shaft, behind the dial face.
+    yield from c.rim(c.steel, 24, 24, 48, 7.5, x=33, z=121)
     yield Motion(
         "probe",
         (0, 0, -1),
@@ -215,7 +216,7 @@ def _comparator():
         86,
         (
             cylinder("collar", slate, "z", 13, 22, 33, 0, 107),
-            rod(c.steel, "z", 75, 8, 33, 0, 92),
+            rod(c.steel, "z", 82, 8, 33, 0, 92),
             cylinder("stylus", _bronze, "z", 6, 11, 33, 0, 89),
         ),
         3,
@@ -225,12 +226,16 @@ def _comparator():
 def _micrometer():
     yield panel(_ink, 336, 116, 29, 0, 0, 14.5, 7)
     yield B(_sand, 257, 99, 9, 0, 0, 29)
-    for x in (-118, 89):
-        yield panel(turquoise, 46, 73, 86, x, 0, 80, 12)
-        yield rod(turquoise, "x", 44, 74, x, 0, 74)
+    yield panel(turquoise, 46, 73, 86, -118, 0, 80, 12)
+    yield rod(turquoise, "x", 44, 74, -118, 0, 74)
+    yield panel(turquoise, 46, 73, 58, 89, 0, 66, 12)
+    # Split the moving-side support and sleeve around a continuous 20 mm bore.
+    for stock, x, length, span in ((turquoise, 89, 44, 74), (slate, 123, 25, 42)):
+        wall = (span - 20) / 2
+        yield from row(2, 20 + wall, B(stock, length, wall, span, x, 0, 111 - span / 2), "y")
+        yield from row(2, 20 + wall, B(stock, length, 20, wall, x, 0, 111 - wall / 2), "z")
     yield rod(c.steel, "x", 61, 27, -86, 0, 97.5)
     yield cylinder("anvil", c.iron, "x", 10, 25, -51, 0, 98.5)
-    yield rod(slate, "x", 69, 42, 101, 0, 90)
     yield panel(slate, 80, 21, 39, 73, -41, 77, 6)
     yield panel(visor, 66, 4, 27, 73, -52, 77, 1.9, "display")
     yield from row(5, 9, B(cyan, 5, 1, 12, 72, -54, 71))

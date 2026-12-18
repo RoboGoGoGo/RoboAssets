@@ -149,40 +149,32 @@ class Place:
 
 
 def _revolve(profile, sides):
-    """Smooth shallow bends while retaining hard edges at rims and bases."""
     import robographics as rg
 
-    return rg.Mesh(*_profile_mesh(profile, sides))
+    from .surfaces import revolved
 
-
-def _profile_mesh(profile, sides):
-    angles = np.arange(sides) * (2 * np.pi / sides)
-    radial = np.column_stack((np.cos(angles), np.sin(angles), np.zeros(sides)))
-    i = np.arange(sides)
-    j = (i + 1) % sides
-    vertices, normals, faces = [], [], []
-    dr, dz = np.diff(profile, axis=0).T
-    normal = np.column_stack((dz, -dr)) / np.hypot(dr, dz)[:, None]
-    ends = np.repeat(normal, 2, axis=0)
-    for k in range(1, len(normal)):
-        if normal[k - 1] @ normal[k] > np.cos(np.deg2rad(38)):
-            ends[2 * k - 1 : 2 * k + 1] = normal[k - 1] + normal[k]
-    for k, ((r, z), (s, h)) in enumerate(zip(profile, profile[1:], strict=False)):
-        a, b = i + 2 * k * sides, j + 2 * k * sides
-        for radius, height in ((r, z), (s, h)):
-            vertices.append(radial * radius + (0, 0, height))
-            nr, nz = ends[len(normals)]
-            normals.append(radial * nr + (0, 0, nz))
-        if r:
-            faces.append(np.column_stack((a, b, a + sides)))
-        if s:
-            faces.append(np.column_stack((a + sides, b, b + sides)))
-    return np.vstack(vertices), np.vstack(faces), np.vstack(normals)
+    return rg.Mesh(*revolved(profile, sides))
 
 
 @lru_cache(maxsize=512)
-def _geometry(size, bevel, profile=(), coarse=False, oval=False, segment=None, leaf_angles=None):
+def _geometry(
+    size,
+    bevel,
+    profile=(),
+    coarse=False,
+    oval=False,
+    segment=None,
+    leaf_angles=None,
+    sections=(),
+    dimpled=False,
+):
     import robographics as rg
+
+    if sections:
+        from .surfaces import loft
+
+        low = rg.Mesh(*loft(sections, 2))
+        return low if coarse else rg.Mesh(*loft(sections)).with_lod(low)
 
     if leaf_angles is not None:
         from .surfaces import leaf
@@ -212,6 +204,10 @@ def _geometry(size, bevel, profile=(), coarse=False, oval=False, segment=None, l
     if profile:
         return _revolve(profile, 48).with_lod(_revolve(profile, 12))
     if len(size) == 1:
+        if dimpled:
+            from .surfaces import golf_ball
+
+            return rg.Mesh(*golf_ball(*size)).with_lod(rg.sphere(*size, 16))
         return rg.sphere(*size, 32).with_lod(rg.sphere(*size, 10))
     if len(size) == 2:
         return rg.cylinder(*size, bevel, 36).with_lod(rg.cylinder(*size, sides=10))
@@ -271,6 +267,7 @@ class Visuals:
                     self._groups.setdefault(key, []).append((live, piece.local))
                 continue
             from .robots.bodywork import casings, rotation, skin
+            from .surfaces import has_dimples
 
             panels = casings(p.asset.name)
             for part in p.asset.parts:
@@ -300,6 +297,8 @@ class Visuals:
                         profile is not None and profile.kind == "ellipsoid",
                         loop(p.asset.name, part.name),
                         profile.angles if profile and profile.kind == "leaf" else None,
+                        profile.sections if profile else (),
+                        dimpled=has_dimples(p.asset.name, part),
                     ),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,

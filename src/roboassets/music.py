@@ -129,8 +129,10 @@ def _stand():
 
 def _pedal():
     yield panel(c.rubber, 84, 204, 19, 0, 0, 9.5, 8)
-    yield panel(_black, 80, 71, 34, 0, 64, 29, 9)
-    yield rod(slate, "x", 78, 26, 0, 34, 33)
+    yield panel(_black, 80, 60, 34, 0, 69, 29, 9)
+    # Support the pivot at the sides, leaving the shoe free between the pins.
+    yield from row(2, 68, B(_black, 11, 34, 38, 0, 40, 19))
+    yield from row(2, 67, rod(slate, "x", 12, 26, 0, 34, 33))
     yield Motion(
         "press",
         (1, 0, 0),

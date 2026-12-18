@@ -6,8 +6,8 @@ from xml.etree import ElementTree as ET
 import numpy as np
 
 from .exchange import links, mass_properties, portable_shapes, primitive
-from .scene import _profile_mesh
 from .solids import body_frame
+from .surfaces import revolved
 
 node = ET.SubElement
 _ROT = {"x": (0, pi / 2, 0), "y": (-pi / 2, 0, 0), "z": (0, 0, 0)}
@@ -67,7 +67,7 @@ def _mjcf(a):
                     else {"rgba": _rgba(p), "contype": "0", "conaffinity": "0", "group": "2"}
                 )
                 if p.profile and not collision:
-                    vertices, faces, normals = _profile_mesh(p.profile, 48)
+                    vertices, faces, normals = revolved(p.profile)
                     name = "surface_" + p.name
                     node(
                         meshes,

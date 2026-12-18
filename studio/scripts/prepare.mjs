@@ -11,9 +11,9 @@ import {
 } from "node:fs";
 import { gzipSync, inflateSync } from "node:zlib";
 import { unzipSync } from "fflate";
-import { release, types, checkPreview } from "./release.mjs";
+import { release, releaseVersion, types, checkPreview } from "./release.mjs";
 
-// A second dev server or a local check must not invalidate all 13,000
+// A second dev server or a local check must not invalidate all
 // cached files while another browser is using the same checkout.
 function writeChanged(path, bytes) {
   const content = Buffer.from(bytes);
@@ -21,14 +21,17 @@ function writeChanged(path, bytes) {
   writeFileSync(path, content);
 }
 const read = (path) => readFileSync(path, "utf8");
-const { version, entries, robots, robotIndex, digest } = release();
+const version = releaseVersion();
 const root = "public/catalog";
 const folder = `${root}/${version}`;
 const thumbnails = `../docs/studio-previews-${version}.zip`;
-assert(
-  existsSync(thumbnails),
-  "Missing studio previews. Generate them with npm run previews.",
-);
+if (!existsSync(thumbnails)) {
+  console.error(
+    `Missing docs/studio-previews-${version}.zip. Restore it from the matching release or run npm run previews in studio/ to render the catalog locally.`,
+  );
+  process.exit(1);
+}
+const { entries, robots, robotIndex, digest } = release(version);
 const previews = unzipSync(readFileSync(thumbnails));
 assert.equal(
   Buffer.from(previews["source.sha256"]).toString().trim(),
@@ -177,6 +180,7 @@ const downloads = [
   "browser",
   "robots",
   "visuals",
+  "sizes",
   "environments",
   "everyday",
   "catalog",

@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { unzlibSync } from "fflate";
+import { unpack } from "./unpack.mjs";
 
 const $ = (id) => document.getElementById(id);
 const bytes = (src) => Uint8Array.from(atob(src), (ch) => ch.charCodeAt(0));
@@ -18,8 +19,11 @@ const label = (s) =>
     );
 const robots = JSON.parse($("robots").textContent);
 $("robots").remove();
-const items = JSON.parse($("data").textContent);
+const { items, buffers } = JSON.parse($("data").textContent);
 $("data").remove();
+const inflate = (value) => unzlibSync(bytes(value));
+const glb = ({ file, shared }) =>
+  unpack(inflate(file), shared, (index) => inflate(buffers[index]));
 const byName = new Map(items.map((r) => [r.name, r]));
 const models = items.filter((r) => r.kind === "Models");
 for (const r of items) {
@@ -282,7 +286,7 @@ async function view(r) {
   $("error").textContent = "";
   try {
     const { scene: root } = await loader.parseAsync(
-      unzlibSync(bytes(r.file)).slice().buffer,
+      glb(r).slice().buffer,
       "",
     );
     if (id !== revision) {
@@ -329,7 +333,7 @@ function download(suffix, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-$("glb").onclick = () => download("glb", unzlibSync(bytes(current.file)));
+$("glb").onclick = () => download("glb", glb(current));
 $("native").onclick = () =>
   download(current.parts ? "json" : "ggg", bytes(current.native));
 $("urdf").onclick = () => download("urdf", bytes(robots[current.name].urdf));

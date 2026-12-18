@@ -25,6 +25,15 @@ def components(place, aliases):
         return obj
 
     kind = place.asset.behavior
+    if kind == "spring_press":
+        ram = aliases[f"{place.name}.stamp"]
+        stroke = next(j.travel for j in place.asset.joints if j.name == "stamp")
+        # Increase force by 10 N over the stroke. A small preload beyond
+        # weight and guide friction seats the stamp at the upper stop.
+        stiffness = 10 / stroke
+        preload = ram.mass * 9.81 + ram.frictionloss + 0.6
+        spring = Spring(ram, stiffness, rest=-preload / stiffness, damping=4)
+        return [bind("return_spring", spring)]
     if kind == "powered":
         from .powered import circuit
 

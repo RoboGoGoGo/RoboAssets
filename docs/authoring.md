@@ -13,6 +13,16 @@ To distribute an object, [save it as GGG/1](../README.md#save-inspect-and-reload
 
 Dimensions occupy consecutive fields in millimetres. Round goods use diameter and height. Spheres use diameter. A product line gives ordered preset widths. The middle width is the mass and size reference. For example, the row `["salad_bowl", 92, 480, "leaf", 47]` specifies the height, mass, finish and foot radius as a percentage of rim radius. A new bowl uses the same family generator. Add a row for a new design, never for a new color. New geometric families require a generator and contact tests.
 
+## Adjustable products and mechanisms
+
+The [stock builders](../src/roboassets/stock) use the `facets` field on a product or module group for search. List the primary material first, then the other materials present in the assembly. Give each group an environment, interaction verbs and a description of its detail parameter. A module can also specify a mechanism and an optional L2 behavior. Open, rotationally symmetric vessels use `vessel` and share one section list between visual and liquid geometry.
+
+Register a builder by its family ID in [stock/__init__.py](../src/roboassets/stock/__init__.py). The arguments are width, depth, height, primary stock and the line's detail value. Dimensions are in millimetres and Z is the bottom of the part. Yield fixed or rigid parts, motions, action sites and markings. A motion uses the middle width as its mass reference. Use `grip` for paired contacts and `target` for a specific action. Keep a rotating control's grip off the pivot axis.
+
+Put contact points on exposed surfaces. For a frame, use `grip(front, opposite=back)` to mark the outside of both rails. Use `banded_grip` for a ribbed shaft and `grip(shell, widest=True)` for a flared loft. The [mesh tests](../tests/test_product_meshes.py) measure the distance to the named triangle surface and check local clearance just outside it.
+
+Test the smallest, middle, largest and intermediate widths. The [product tests](../tests/test_product_families.py) check shape differences after removing overall scale and finish, drop inserts onto paired receivers and close vises against a workpiece. Rebuild changed sheets with `python examples/catalog.py --reuse --refresh FAMILY`. After exporting the [two visual packs](../browser/README.md), install `python-fcl` and run `python -m pytest -q tests/test_product_meshes.py` to inspect the shipped triangle surfaces.
+
 ## Assemblies
 
 `implements.json`, `settings.json` and `mechanisms.json` group models by environment and family. An assembly with a positive mass in grams represents one movable body. Omit grams for a fixed base. The following record can be added to an existing group.

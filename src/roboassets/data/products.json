@@ -643,5 +643,1415 @@
       ["equipment_parcel", 211, 157, 1943, "ink", 54],
       ["courier_box", 143, 108, 600, "citrus", 41]
     ]
+  },
+  {
+    "family": "tea_cups",
+    "vessel": true,
+    "widths_mm": [70, 76, 82, 88, 94],
+    "facets": {"environment": "cafe", "interactions": ["grasp", "fill", "pour"], "materials": ["ceramic"]},
+    "detail": "Foot radius as a percentage of the flared rim.",
+    "rows": [
+      ["sencha_cup", 63, 120, "mint", 53],
+      ["matcha_cup", 70, 170, "teal", 55],
+      ["oolong_cup", 55, 95, "ivory", 47],
+      ["yunomi_cup", 87, 188, "blue", 60],
+      ["genmaicha_cup", 67, 135, "clay", 63],
+      ["porcelain_tasting_cup", 48, 93, "pink", 41]
+    ]
+  },
+  {
+    "family": "tumblers",
+    "vessel": true,
+    "widths_mm": [60, 68, 76, 84, 92],
+    "facets": {"environment": "cafe", "interactions": ["grasp", "fill", "pour"], "materials": ["glass"]},
+    "detail": "Radius of the heavy base in percent.",
+    "rows": [
+      ["juice_tumbler", 104, 205, "mint", 82],
+      ["water_tumbler", 128, 255, "blue", 79],
+      ["rocks_tumbler", 84, 260, "stone", 91],
+      ["cooler_tumbler", 155, 292, "teal", 72],
+      ["soda_tumbler", 144, 216, "pink", 77],
+      ["lemonade_tumbler", 113, 235, "gold", 87]
+    ]
+  },
+  {
+    "family": "dessert_stems",
+    "vessel": true,
+    "widths_mm": [90, 100, 110, 120, 130],
+    "facets": {"environment": "cafe", "interactions": ["grasp", "fill", "serve"], "materials": ["ceramic"]},
+    "detail": "Foot diameter as a percentage of the cup diameter.",
+    "rows": [
+      ["gelato_stem", 98, 240, "mint", 57],
+      ["sundae_stem", 140, 340, "ivory", 62],
+      ["parfait_stem", 165, 361, "pink", 61],
+      ["sherbet_stem", 86, 232, "blue", 55],
+      ["trifle_stem", 125, 260, "plum", 64],
+      ["granita_stem", 108, 227, "citrus", 53]
+    ]
+  },
+  {
+    "family": "dipping_dishes",
+    "vessel": true,
+    "widths_mm": [68, 76, 84, 92, 100],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "fill", "serve"], "materials": ["ceramic"]},
+    "detail": "Base diameter as a percentage of the lip diameter.",
+    "rows": [
+      ["soy_saucer", 19, 53, "ink", 58],
+      ["olive_dipping_dish", 31, 77, "leaf", 66],
+      ["chutney_dish", 37, 90, "citrus", 59],
+      ["salsa_dish", 44, 104, "clay", 54],
+      ["butter_saucer", 24, 64, "ivory", 72],
+      ["relish_dish", 29, 68, "red", 62]
+    ]
+  },
+  {
+    "family": "flower_vases",
+    "vessel": true,
+    "widths_mm": [96, 112, 128, 144, 160],
+    "facets": {"environment": "living_room", "interactions": ["grasp", "fill", "place"], "materials": ["ceramic"]},
+    "detail": "Foot diameter relative to the widest part of the shoulder.",
+    "rows": [
+      ["peony_vase", 173, 611, "pink", 52],
+      ["rosebud_vase", 231, 480, "blue", 43],
+      ["lily_vase", 267, 710, "mint", 58],
+      ["iris_vase", 194, 534, "plum", 61],
+      ["tulip_vase", 156, 573, "ivory", 55],
+      ["willow_vase", 285, 785, "teal", 48]
+    ]
+  },
+  {
+    "family": "storage_crocks",
+    "vessel": true,
+    "widths_mm": [110, 125, 140, 155, 170],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "fill", "store"], "materials": ["ceramic"]},
+    "detail": "Base radius as a percentage of the reinforced lip.",
+    "rows": [
+      ["utensil_crock", 186, 770, "teal", 82],
+      ["pickle_crock", 199, 930, "stone", 79],
+      ["butter_keeper_crock", 84, 430, "gold", 84],
+      ["garlic_crock", 123, 516, "clay", 76],
+      ["honey_crock", 146, 650, "ivory", 73],
+      ["salt_crock", 95, 445, "mint", 88]
+    ]
+  },
+  {
+    "family": "carafes",
+    "vessel": true,
+    "widths_mm": [86, 94, 102, 110, 118],
+    "facets": {"environment": "cafe", "interactions": ["grasp", "fill", "pour"], "materials": ["glass"]},
+    "detail": "Base width relative to the widest part of the body.",
+    "rows": [
+      ["breakfast_carafe", 206, 405, "mint", 81],
+      ["water_carafe", 261, 524, "blue", 85],
+      ["tea_carafe", 179, 390, "teal", 78],
+      ["bedside_carafe", 194, 346, "pink", 76],
+      ["juice_carafe", 232, 491, "gold", 87],
+      ["cream_carafe", 151, 338, "ivory", 74]
+    ]
+  },
+  {
+    "family": "mortars",
+    "vessel": true,
+    "widths_mm": [105, 120, 135, 150, 165],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "fill", "grind"], "materials": ["stone"]},
+    "detail": "Foot radius as a percentage of the grinding rim.",
+    "rows": [
+      ["herb_mortar", 69, 765, "mint", 48],
+      ["pepper_mortar", 82, 985, "ink", 54],
+      ["pesto_mortar", 92, 1180, "stone", 61],
+      ["garlic_mortar", 75, 857, "ivory", 58],
+      ["seed_mortar", 87, 930, "kraft", 49],
+      ["spice_mortar", 98, 1320, "teal", 63]
+    ]
+  },
+  {
+    "family": "catchalls",
+    "vessel": true,
+    "widths_mm": [120, 145, 170, 195, 220],
+    "facets": {"environment": "entryway", "interactions": ["grasp", "fill", "sort"], "materials": ["wood"]},
+    "detail": "Foot radius as a percentage of the rolled rim.",
+    "rows": [
+      ["key_catchall", 39, 151, "oak", 72],
+      ["coin_catchall", 33, 124, "red", 78],
+      ["trinket_catchall", 45, 172, "rail", 64],
+      ["ring_catchall", 26, 104, "plum", 66],
+      ["bead_catchall", 49, 190, "mint", 68],
+      ["button_catchall", 36, 129, "blue", 75]
+    ]
+  },
+  {
+    "family": "cachepots",
+    "vessel": true,
+    "widths_mm": [100, 130, 160, 190, 220],
+    "facets": {"environment": "greenhouse", "interactions": ["grasp", "fill", "plant"], "materials": ["clay"]},
+    "detail": "Foot radius as a percentage of the shoulder radius.",
+    "rows": [
+      ["fern_cachepot", 145, 649, "leaf", 62],
+      ["orchid_cachepot", 185, 827, "pink", 68],
+      ["aloe_cachepot", 104, 510, "clay", 71],
+      ["cactus_cachepot", 119, 577, "gold", 66],
+      ["bonsai_cachepot", 76, 460, "teal", 78],
+      ["ivy_cachepot", 156, 730, "ivory", 64]
+    ]
+  },
+  {
+    "family": "sauce_pans",
+    "widths_mm": [152, 168, 184, 200, 216],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "cook", "lift"], "materials": ["steel", "rubber"]},
+    "detail": "Number of insulating grip ribs on the long handle.",
+    "rows": [
+      ["saucier_pan", 348, 79, 750, "teal", 4],
+      ["milk_saucepan", 325, 108, 825, "ivory", 3],
+      ["risotto_pan", 366, 64, 870, "red", 5],
+      ["reduction_pan", 351, 87, 695, "steel", 6],
+      ["braising_pan", 389, 71, 930, "ink", 7],
+      ["porridge_pan", 367, 98, 913, "blue", 8]
+    ]
+  },
+  {
+    "family": "griddle_plates",
+    "widths_mm": [235, 260, 285, 310, 335],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "cook", "place"], "materials": ["steel"]},
+    "detail": "Number of raised searing bars between two lifting ears.",
+    "rows": [
+      ["panini_plate", 187, 32, 1180, "ink", 8],
+      ["breakfast_griddle", 201, 28, 1060, "teal", 7],
+      ["searing_plate", 230, 38, 1490, "red", 10],
+      ["stovetop_grill", 192, 41, 1280, "blue", 11],
+      ["sandwich_press_plate", 172, 35, 1100, "steel", 6],
+      ["camp_griddle", 243, 33, 1070, "leaf", 9]
+    ]
+  },
+  {
+    "family": "box_graters",
+    "widths_mm": [75, 85, 95, 105, 115],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "scrape"], "materials": ["steel", "rubber"]},
+    "detail": "Number of rows of cutting lips.",
+    "rows": [
+      ["zest_box_grater", 67, 184, 146, "mint", 7],
+      ["cheddar_grater", 81, 218, 197, "teal", 5],
+      ["root_grater", 85, 204, 204, "red", 4],
+      ["nutmeg_grater", 63, 151, 124, "ivory", 8],
+      ["salad_grater", 73, 194, 163, "gold", 6],
+      ["fine_box_grater", 68, 211, 172, "ink", 9]
+    ]
+  },
+  {
+    "family": "straining_baskets",
+    "widths_mm": [140, 165, 190, 215, 240],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "strain", "lift"], "materials": ["steel"]},
+    "detail": "Number of longitudinal drain rails.",
+    "rows": [
+      ["berry_strainer", 148, 71, 190, "red", 6],
+      ["noodle_strainer", 178, 94, 230, "teal", 8],
+      ["tea_leaf_basket", 135, 105, 182, "steel", 11],
+      ["rice_wash_basket", 162, 65, 167, "ivory", 10],
+      ["herb_rinse_basket", 127, 58, 154, "leaf", 7],
+      ["salad_strainer", 188, 81, 225, "mint", 9]
+    ]
+  },
+  {
+    "family": "carving_forks",
+    "widths_mm": [38, 44, 50, 56, 62],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "pierce", "serve"], "materials": ["steel", "brass", "wood"]},
+    "detail": "Number of long tines.",
+    "rows": [
+      ["roast_fork", 296, 21, 114, "ink", 2],
+      ["salad_lift_fork", 245, 17, 89, "mint", 5],
+      ["fruit_carving_fork", 217, 18, 76, "red", 4],
+      ["turkey_fork", 318, 23, 139, "oak", 3],
+      ["noodle_serving_fork", 262, 20, 124, "teal", 6],
+      ["cake_lift_fork", 234, 16, 83, "ivory", 7]
+    ]
+  },
+  {
+    "family": "pasta_cutters",
+    "widths_mm": [104, 116, 128, 140, 152],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "roll", "cut"], "materials": ["steel", "wood"]},
+    "detail": "Number of parallel cutter wheels.",
+    "rows": [
+      ["ravioli_wheel_set", 171, 49, 187, "red", 3],
+      ["tagliatelle_cutter", 166, 43, 213, "teal", 8],
+      ["lasagna_wheel_set", 183, 58, 162, "blue", 2],
+      ["fettuccine_roller", 175, 47, 229, "mint", 9],
+      ["pappardelle_roller", 195, 54, 213, "oak", 5],
+      ["noodle_divider", 189, 45, 198, "gold", 7]
+    ]
+  },
+  {
+    "family": "pastry_stamps",
+    "widths_mm": [52, 60, 68, 76, 84],
+    "facets": {"environment": "bakery", "interactions": ["grasp", "press", "stamp"], "materials": ["wood", "brass", "steel"]},
+    "detail": "Number of ridges on the embossing face.",
+    "rows": [
+      ["biscuit_stamp", 52, 62, 97, "oak", 4],
+      ["mooncake_stamp", 68, 84, 141, "red", 7],
+      ["ravioli_stamp", 64, 79, 118, "teal", 5],
+      ["wafer_stamp", 48, 67, 103, "kraft", 8],
+      ["shortbread_press", 73, 75, 143, "mint", 6],
+      ["cookie_embosser", 60, 91, 136, "plum", 9]
+    ]
+  },
+  {
+    "family": "ice_molds",
+    "widths_mm": [164, 182, 200, 218, 236],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "fill", "freeze"], "materials": ["polymer"]},
+    "detail": "Number of cells along the long edge of a two-row tray.",
+    "rows": [
+      ["cocktail_cube_mold", 96, 42, 147, "blue", 4],
+      ["coffee_ice_mold", 88, 32, 105, "teal", 6],
+      ["juice_cube_mold", 93, 37, 116, "citrus", 5],
+      ["mini_cube_mold", 82, 23, 82, "mint", 8],
+      ["stock_cube_mold", 87, 28, 101, "leaf", 7],
+      ["jumbo_ice_mold", 116, 49, 171, "red", 3]
+    ]
+  },
+  {
+    "family": "bottle_carriers",
+    "widths_mm": [184, 204, 224, 244, 264],
+    "facets": {"environment": "delivery", "interactions": ["grasp", "carry", "store"], "materials": ["polymer"]},
+    "detail": "Number of bottle slots on each side of the carrying handle.",
+    "rows": [
+      ["milk_bottle_carrier", 143, 196, 460, "mint", 3],
+      ["juice_bottle_carrier", 137, 178, 441, "citrus", 4],
+      ["water_flask_carrier", 169, 235, 516, "blue", 2],
+      ["syrup_carrier", 112, 183, 391, "red", 5],
+      ["tonic_carrier", 102, 165, 334, "teal", 6],
+      ["sample_vial_carrier", 86, 142, 285, "ivory", 7]
+    ]
+  },
+  {
+    "family": "pepper_mills",
+    "widths_mm": [46, 52, 58, 64, 70],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "twist", "grind"], "materials": ["wood", "steel"]},
+    "detail": "Number of turned bands at the neck.",
+    "rows": [
+      ["walnut_pepper_mill", 58, 213, 249, "oak", 4],
+      ["sea_salt_mill", 58, 176, 196, "ivory", 3],
+      ["black_pepper_mill", 58, 248, 270, "ink", 5],
+      ["chili_mill", 58, 151, 185, "red", 2],
+      ["herb_mill", 58, 161, 176, "leaf", 6],
+      ["table_salt_mill", 58, 189, 202, "teal", 7]
+    ]
+  },
+  {
+    "family": "soap_dishes",
+    "widths_mm": [100, 112, 124, 136, 148],
+    "facets": {"environment": "bathroom", "interactions": ["grasp", "place", "drain"], "materials": ["ceramic"]},
+    "detail": "Number of raised drainage ribs.",
+    "rows": [
+      ["basin_soap_dish", 83, 21, 185, "mint", 4],
+      ["shower_soap_dish", 94, 27, 224, "blue", 5],
+      ["guest_soap_dish", 72, 19, 141, "ivory", 3],
+      ["vanity_soap_dish", 81, 24, 192, "pink", 6],
+      ["counter_soap_dish", 86, 28, 231, "teal", 7],
+      ["washstand_soap_dish", 77, 23, 160, "clay", 8]
+    ]
+  },
+  {
+    "family": "bath_caddies",
+    "widths_mm": [180, 205, 230, 255, 280],
+    "facets": {"environment": "bathroom", "interactions": ["grasp", "carry", "sort"], "materials": ["polymer"]},
+    "detail": "Number of vertical front slots.",
+    "rows": [
+      ["shampoo_caddy", 108, 166, 310, "mint", 5],
+      ["vanity_caddy", 123, 137, 287, "pink", 6],
+      ["towel_caddy", 149, 178, 349, "blue", 4],
+      ["toiletry_caddy", 116, 151, 324, "ivory", 8],
+      ["bath_toy_caddy", 133, 171, 338, "gold", 7],
+      ["spa_bottle_caddy", 96, 184, 296, "teal", 9]
+    ]
+  },
+  {
+    "family": "pill_sorters",
+    "widths_mm": [112, 126, 140, 154, 168],
+    "facets": {"environment": "healthcare", "interactions": ["grasp", "sort", "store"], "materials": ["polymer"]},
+    "detail": "Number of snap lid compartments.",
+    "rows": [
+      ["weekday_sorter", 46, 24, 76, "blue", 5],
+      ["weekly_sorter", 40, 22, 69, "mint", 7],
+      ["meal_pill_sorter", 52, 29, 82, "citrus", 3],
+      ["four_dose_case", 45, 28, 74, "teal", 4],
+      ["travel_dose_case", 38, 21, 64, "plum", 6],
+      ["cycle_pill_sorter", 51, 25, 79, "pink", 8]
+    ]
+  },
+  {
+    "family": "ointment_tubes",
+    "widths_mm": [32, 38, 44, 50, 56],
+    "facets": {"environment": "bathroom", "interactions": ["grasp", "squeeze", "apply"], "materials": ["polymer"]},
+    "detail": "Number of raised ribs on the screw cap.",
+    "rows": [
+      ["balm_tube", 117, 24, 61, "mint", 2],
+      ["sunblock_tube", 158, 28, 94, "gold", 4],
+      ["handcream_tube", 146, 22, 70, "pink", 3],
+      ["gel_ointment_tube", 138, 23, 68, "blue", 5],
+      ["barrier_cream_tube", 152, 30, 107, "teal", 6],
+      ["aftercare_tube", 163, 27, 99, "ivory", 7]
+    ]
+  },
+  {
+    "family": "pump_bottles",
+    "widths_mm": [54, 62, 70, 78, 86],
+    "facets": {"environment": "bathroom", "interactions": ["grasp", "press", "dispense"], "materials": ["polymer"]},
+    "detail": "Number of molded rings on the neck.",
+    "rows": [
+      ["lotion_pump_flask", 82, 185, 315, "ivory", 2],
+      ["sanitizer_pump_flask", 76, 212, 380, "mint", 4],
+      ["shampoo_pump_flask", 86, 233, 439, "teal", 3],
+      ["shower_gel_dispenser", 79, 198, 372, "blue", 5],
+      ["cleanser_pump_flask", 69, 162, 258, "pink", 6],
+      ["sunscreen_pump_flask", 72, 174, 282, "gold", 7]
+    ]
+  },
+  {
+    "family": "pocket_combs",
+    "widths_mm": [114, 132, 150, 168, 186],
+    "facets": {"environment": "beauty_salon", "interactions": ["grasp", "comb"], "materials": ["polymer"]},
+    "detail": "Number of teeth under the spine.",
+    "rows": [
+      ["coarse_comb", 41, 9, 31, "teal", 8],
+      ["tail_comb", 26, 7, 22, "plum", 14],
+      ["shower_comb", 55, 11, 49, "blue", 7],
+      ["fringe_comb", 33, 8, 28, "mint", 17],
+      ["curl_comb", 48, 10, 38, "citrus", 10],
+      ["beard_pocket_comb", 36, 8, 33, "ink", 12]
+    ]
+  },
+  {
+    "family": "shaving_brushes",
+    "widths_mm": [38, 42, 46, 50, 54],
+    "facets": {"environment": "bathroom", "interactions": ["grasp", "brush"], "materials": ["wood", "steel", "textile"]},
+    "detail": "Number of fiber tufts across the knot.",
+    "rows": [
+      ["boar_shaving_brush", 40, 117, 91, "oak", 4],
+      ["synthetic_shave_brush", 44, 106, 84, "blue", 5],
+      ["travel_lather_brush", 39, 82, 64, "red", 3],
+      ["barber_lather_brush", 46, 124, 118, "ink", 6],
+      ["soft_shave_brush", 45, 98, 82, "mint", 7],
+      ["face_lather_brush", 42, 111, 105, "teal", 8]
+    ]
+  },
+  {
+    "family": "roller_massagers",
+    "widths_mm": [86, 98, 110, 122, 134],
+    "facets": {"environment": "healthcare", "interactions": ["grasp", "roll", "massage"], "materials": ["wood", "rubber", "steel"]},
+    "detail": "Number of rollers on the transverse shaft.",
+    "rows": [
+      ["calf_roller", 173, 39, 167, "oak", 4],
+      ["face_roller", 155, 28, 108, "pink", 2],
+      ["shoulder_massager", 196, 43, 204, "mint", 3],
+      ["foot_roller", 168, 47, 241, "teal", 6],
+      ["palm_roller", 153, 33, 137, "blue", 5],
+      ["forearm_massager", 185, 37, 183, "leaf", 7]
+    ]
+  },
+  {
+    "family": "reflex_hammers",
+    "widths_mm": [68, 76, 84, 92, 100],
+    "facets": {"environment": "clinic", "interactions": ["grasp", "tap"], "materials": ["rubber", "polymer", "steel"]},
+    "detail": "Number of grip rings along the stem.",
+    "rows": [
+      ["pediatric_reflex_hammer", 155, 22, 77, "mint", 3],
+      ["neurology_hammer", 213, 28, 126, "red", 5],
+      ["pocket_reflex_hammer", 136, 19, 68, "blue", 4],
+      ["tendon_testing_hammer", 221, 26, 152, "ink", 6],
+      ["clinic_tapper", 184, 23, 105, "teal", 7],
+      ["ward_tapper", 202, 25, 118, "plum", 8]
+    ]
+  },
+  {
+    "family": "specimen_racks",
+    "widths_mm": [136, 152, 168, 184, 200],
+    "facets": {"environment": "laboratory", "interactions": ["grasp", "hold", "sort"], "materials": ["polymer", "glass"]},
+    "detail": "Number of capped specimen tubes supported by the rack.",
+    "rows": [
+      ["swab_tube_stand", 52, 113, 210, "mint", 6],
+      ["sample_tube_stand", 67, 89, 248, "blue", 4],
+      ["assay_vial_stand", 43, 65, 149, "red", 8],
+      ["saliva_tube_stand", 57, 106, 184, "teal", 5],
+      ["archive_tube_stand", 48, 92, 171, "plum", 7],
+      ["transport_vial_stand", 65, 81, 217, "gold", 3]
+    ]
+  },
+  {
+    "family": "ring_binders",
+    "widths_mm": [180, 205, 230, 255, 280],
+    "facets": {"environment": "office", "interactions": ["grasp", "store", "read"], "materials": ["paper", "steel", "polymer"]},
+    "detail": "Number of steel rings, cover fasteners and index tabs.",
+    "rows": [
+      ["report_binder", 295, 38, 495, "blue", 3],
+      ["archive_binder", 311, 59, 693, "red", 2],
+      ["journal_binder", 276, 27, 391, "teal", 6],
+      ["folio_binder", 328, 44, 558, "ink", 4],
+      ["lecture_binder", 288, 31, 438, "leaf", 5],
+      ["planner_binder", 244, 34, 383, "plum", 7]
+    ]
+  },
+  {
+    "family": "clipboards",
+    "widths_mm": [164, 186, 208, 230, 252],
+    "facets": {"environment": "office", "interactions": ["grasp", "clip", "write"], "materials": ["wood", "paper", "polymer", "steel"]},
+    "detail": "Number of lines on the clipped form.",
+    "rows": [
+      ["dispatch_clipboard", 304, 18, 280, "oak", 6],
+      ["score_clipboard", 278, 21, 243, "blue", 5],
+      ["intake_clipboard", 319, 19, 305, "mint", 8],
+      ["survey_clipboard", 288, 23, 267, "teal", 7],
+      ["inventory_clipboard", 327, 22, 339, "red", 9],
+      ["sketch_clipboard", 272, 17, 237, "kraft", 3]
+    ]
+  },
+  {
+    "family": "file_sorters",
+    "widths_mm": [205, 230, 255, 280, 305],
+    "facets": {"environment": "office", "interactions": ["grasp", "sort", "store"], "materials": ["polymer", "paper"]},
+    "detail": "Number of upright slots for folders.",
+    "rows": [
+      ["invoice_divider", 179, 135, 470, "teal", 5],
+      ["letter_divider", 151, 122, 363, "ivory", 4],
+      ["docket_divider", 192, 173, 580, "blue", 6],
+      ["magazine_divider", 214, 195, 662, "red", 3],
+      ["mail_divider", 145, 114, 328, "mint", 7],
+      ["card_file_divider", 122, 98, 282, "plum", 8]
+    ]
+  },
+  {
+    "family": "desktop_punches",
+    "widths_mm": [122, 138, 154, 170, 186],
+    "facets": {"environment": "office", "interactions": ["grasp", "press", "pierce"], "materials": ["steel", "rubber"]},
+    "detail": "Number of punching dies under the press bar.",
+    "rows": [
+      ["ticket_punch", 78, 51, 287, "red", 2],
+      ["archive_punch", 109, 86, 612, "ink", 4],
+      ["planner_punch", 86, 69, 463, "teal", 6],
+      ["notebook_punch", 95, 75, 480, "blue", 5],
+      ["ledger_punch", 102, 72, 514, "ivory", 3],
+      ["calendar_punch", 82, 62, 402, "mint", 7]
+    ]
+  },
+  {
+    "family": "tape_dispensers",
+    "widths_mm": [52, 60, 68, 76, 84],
+    "facets": {"environment": "office", "interactions": ["grasp", "cut", "unwind"], "materials": ["polymer", "paper", "steel"]},
+    "detail": "Number of teeth on the guarded cutting edge.",
+    "rows": [
+      ["gift_tape_stand", 157, 78, 362, "citrus", 6],
+      ["draft_tape_stand", 184, 94, 425, "blue", 9],
+      ["packing_tape_stand", 196, 105, 581, "red", 5],
+      ["desk_tape_stand", 146, 74, 386, "teal", 8],
+      ["label_tape_stand", 172, 83, 409, "mint", 7],
+      ["craft_tape_stand", 151, 88, 355, "pink", 10]
+    ]
+  },
+  {
+    "family": "stamp_pads",
+    "widths_mm": [73, 84, 95, 106, 117],
+    "facets": {"environment": "office", "interactions": ["grasp", "stamp", "press"], "materials": ["polymer"]},
+    "detail": "Number of separate ink wells.",
+    "rows": [
+      ["single_ink_pad", 56, 17, 65, "ink", 1],
+      ["ledger_ink_pad", 63, 22, 83, "blue", 2],
+      ["classroom_ink_pad", 65, 21, 91, "red", 4],
+      ["rainbow_ink_pad", 73, 25, 104, "plum", 6],
+      ["date_stamp_pad", 48, 19, 57, "teal", 3],
+      ["craft_ink_pad", 69, 23, 88, "mint", 5]
+    ]
+  },
+  {
+    "family": "drafting_templates",
+    "widths_mm": [141, 163, 185, 207, 229],
+    "facets": {"environment": "education", "interactions": ["grasp", "trace", "align"], "materials": ["polymer"]},
+    "detail": "Number of rectangular drafting windows.",
+    "rows": [
+      ["panel_template", 78, 6, 44, "mint", 4],
+      ["block_letter_guide", 54, 5, 31, "gold", 7],
+      ["cabinet_template", 89, 7, 51, "teal", 3],
+      ["label_template", 62, 4, 28, "blue", 6],
+      ["signwriting_guide", 65, 6, 38, "red", 5],
+      ["diagram_template", 47, 5, 22, "leaf", 8]
+    ]
+  },
+  {
+    "family": "counting_frames",
+    "widths_mm": [162, 184, 206, 228, 250],
+    "facets": {"environment": "education", "interactions": ["grasp", "count", "slide"], "materials": ["wood", "polymer", "steel"]},
+    "detail": "Number of bead rails across the counting frame.",
+    "rows": [
+      ["kindergarten_abacus", 137, 26, 309, "oak", 3],
+      ["arithmetic_frame", 166, 31, 431, "teal", 5],
+      ["decimal_abacus", 193, 28, 492, "blue", 6],
+      ["pocket_counting_frame", 96, 21, 212, "red", 2],
+      ["sorting_abacus", 155, 29, 369, "mint", 4],
+      ["math_lab_frame", 205, 34, 528, "kraft", 7]
+    ]
+  },
+  {
+    "family": "page_flags",
+    "widths_mm": [78, 88, 98, 108, 118],
+    "facets": {"environment": "office", "interactions": ["grasp", "mark", "peel"], "materials": ["paper", "polymer"]},
+    "detail": "Number of color tabs mounted on the backing.",
+    "rows": [
+      ["index_tab_strip", 52, 9, 28, "citrus", 5],
+      ["review_tab_strip", 63, 13, 41, "teal", 4],
+      ["bookmark_strip", 71, 11, 36, "red", 3],
+      ["study_tab_strip", 46, 8, 21, "plum", 6],
+      ["reference_tab_strip", 59, 12, 37, "blue", 7],
+      ["annotation_strip", 48, 10, 25, "mint", 8]
+    ]
+  },
+  {
+    "family": "pencil_cups",
+    "widths_mm": [72, 82, 92, 102, 112],
+    "facets": {"environment": "education", "interactions": ["grasp", "store", "sort"], "materials": ["polymer", "wood"]},
+    "detail": "Number of pencils held in an open square cup.",
+    "rows": [
+      ["graphite_cup", 76, 167, 145, "ink", 4],
+      ["crayon_cup", 84, 102, 167, "blue", 6],
+      ["marker_cup", 85, 154, 203, "mint", 5],
+      ["pastel_cup", 72, 115, 128, "pink", 7],
+      ["color_pencil_cup", 81, 183, 177, "leaf", 8],
+      ["studio_pencil_cup", 79, 175, 153, "teal", 3]
+    ]
+  },
+  {
+    "family": "xylophones",
+    "widths_mm": [210, 240, 270, 300, 330],
+    "facets": {"environment": "music", "interactions": ["grasp", "strike", "play"], "materials": ["wood", "polymer"]},
+    "detail": "Number of graduated tone bars.",
+    "rows": [
+      ["pentatonic_xylophone", 132, 43, 430, "oak", 5],
+      ["octave_xylophone", 141, 51, 521, "teal", 8],
+      ["festival_xylophone", 155, 62, 655, "red", 10],
+      ["junior_xylophone", 119, 38, 388, "mint", 6],
+      ["rhythm_xylophone", 125, 44, 497, "blue", 7],
+      ["chime_xylophone", 149, 48, 579, "ink", 9]
+    ]
+  },
+  {
+    "family": "thumb_pianos",
+    "widths_mm": [95, 108, 121, 134, 147],
+    "facets": {"environment": "music", "interactions": ["grasp", "pluck", "play"], "materials": ["wood", "polymer", "steel"]},
+    "detail": "Number of tuned steel tines.",
+    "rows": [
+      ["alto_kalimba", 163, 43, 226, "oak", 9],
+      ["mini_kalimba", 123, 33, 152, "mint", 5],
+      ["tenor_kalimba", 185, 54, 321, "ink", 11],
+      ["practice_kalimba", 147, 36, 198, "red", 7],
+      ["soprano_kalimba", 136, 39, 187, "teal", 8],
+      ["chord_kalimba", 178, 51, 287, "rail", 10]
+    ]
+  },
+  {
+    "family": "jingle_sticks",
+    "widths_mm": [42, 50, 58, 66, 74],
+    "facets": {"environment": "music", "interactions": ["grasp", "shake", "play"], "materials": ["wood", "steel"]},
+    "detail": "Number of paired jingles along the rail.",
+    "rows": [
+      ["hand_jingle", 203, 33, 113, "red", 3],
+      ["percussion_wand", 271, 38, 181, "blue", 6],
+      ["sleigh_jingle", 247, 41, 174, "leaf", 5],
+      ["rhythm_jingle", 222, 35, 145, "oak", 4],
+      ["lesson_jingle", 177, 28, 88, "mint", 2],
+      ["parade_jingle", 291, 43, 219, "gold", 7]
+    ]
+  },
+  {
+    "family": "toy_castles",
+    "widths_mm": [134, 157, 180, 203, 226],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "stack", "place"], "materials": ["wood", "polymer"]},
+    "detail": "Number of battlements across the gatehouse.",
+    "rows": [
+      ["harbor_keep", 76, 119, 296, "blue", 4],
+      ["hilltop_fort", 82, 137, 357, "clay", 5],
+      ["courtyard_castle", 91, 108, 312, "ivory", 6],
+      ["forest_fort", 69, 104, 255, "leaf", 3],
+      ["sandstone_citadel", 83, 124, 326, "kraft", 7],
+      ["winter_palace", 74, 146, 362, "mint", 8]
+    ]
+  },
+  {
+    "family": "brick_plates",
+    "widths_mm": [48, 56, 64, 72, 80],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "align", "stack"], "materials": ["polymer"]},
+    "detail": "Stud columns across a two-row building block.",
+    "rows": [
+      ["bridge_brick", 24, 13, 16, "red", 5],
+      ["tower_brick", 39, 31, 43, "blue", 3],
+      ["step_brick", 33, 21, 28, "leaf", 4],
+      ["roof_tile_brick", 21, 9, 10, "gold", 6],
+      ["beam_brick", 18, 15, 14, "mint", 7],
+      ["wall_brick", 16, 19, 17, "plum", 8]
+    ]
+  },
+  {
+    "family": "stacking_pyramids",
+    "widths_mm": [78, 92, 106, 120, 134],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "stack", "sort"], "materials": ["wood", "polymer"]},
+    "detail": "Number of graduated discs threaded on the central post.",
+    "rows": [
+      ["rainbow_stack", 110, 148, 379, "blue", 6],
+      ["toddler_stack", 104, 127, 306, "mint", 4],
+      ["counting_stack", 112, 183, 489, "gold", 8],
+      ["nursery_stack", 96, 112, 253, "pink", 3],
+      ["spectrum_stack", 103, 166, 413, "leaf", 7],
+      ["activity_stack", 115, 153, 395, "red", 5]
+    ]
+  },
+  {
+    "family": "domino_tiles",
+    "widths_mm": [24, 28, 32, 36, 40],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "place", "align"], "materials": ["polymer"]},
+    "detail": "Number of pips on the upper half of a double tile.",
+    "rows": [
+      ["double_one_tile", 65, 13, 25, "blue", 1],
+      ["double_two_tile", 64, 15, 29, "red", 2],
+      ["double_three_tile", 67, 14, 28, "teal", 3],
+      ["double_four_tile", 70, 17, 36, "ink", 4],
+      ["double_five_tile", 62, 12, 23, "leaf", 5],
+      ["double_six_tile", 69, 16, 34, "plum", 6]
+    ]
+  },
+  {
+    "family": "skateboards",
+    "widths_mm": [132, 152, 172, 192, 212],
+    "facets": {"environment": "outdoor", "interactions": ["grasp", "roll", "steer"], "materials": ["wood", "polymer", "rubber", "steel"]},
+    "detail": "Number of grip tape segments between the trucks.",
+    "rows": [
+      ["street_deck", 647, 84, 1450, "red", 4],
+      ["cruiser_deck", 715, 93, 1790, "mint", 3],
+      ["slalom_deck", 783, 88, 2100, "blue", 5],
+      ["freestyle_deck", 618, 79, 1380, "gold", 6],
+      ["park_deck", 677, 90, 1760, "plum", 7],
+      ["touring_deck", 833, 102, 2340, "oak", 8]
+    ]
+  },
+  {
+    "family": "table_paddles",
+    "widths_mm": [125, 137, 149, 161, 173],
+    "facets": {"environment": "gym", "interactions": ["grasp", "strike", "play"], "materials": ["rubber", "wood"]},
+    "detail": "Number of raised bands on the paddle handle.",
+    "rows": [
+      ["spin_paddle", 254, 26, 166, "red", 4],
+      ["practice_paddle", 236, 23, 149, "blue", 3],
+      ["defense_paddle", 262, 29, 185, "ink", 6],
+      ["rebound_paddle", 242, 24, 156, "teal", 5],
+      ["junior_paddle", 219, 21, 127, "mint", 2],
+      ["attack_paddle", 265, 27, 178, "citrus", 7]
+    ]
+  },
+  {
+    "family": "hand_grippers",
+    "widths_mm": [76, 86, 96, 106, 116],
+    "facets": {"environment": "gym", "interactions": ["grasp", "squeeze", "exercise"], "materials": ["rubber", "steel"]},
+    "detail": "Number of parallel spring coils.",
+    "rows": [
+      ["therapy_hand_grip", 124, 24, 105, "mint", 3],
+      ["climbing_grip", 169, 33, 203, "ink", 6],
+      ["warmup_gripper", 138, 26, 139, "blue", 4],
+      ["strength_gripper", 161, 35, 226, "red", 7],
+      ["travel_hand_grip", 118, 23, 97, "teal", 2],
+      ["training_hand_grip", 152, 31, 180, "gold", 5]
+    ]
+  },
+  {
+    "family": "usb_hubs",
+    "widths_mm": [82, 96, 110, 124, 138],
+    "facets": {"environment": "electronics", "interactions": ["grasp", "connect", "plug"], "materials": ["polymer", "steel"]},
+    "detail": "Number of USB sockets across the front bezel.",
+    "rows": [
+      ["travel_usb_hub", 36, 15, 58, "mint", 3],
+      ["desktop_usb_hub", 49, 21, 97, "ink", 4],
+      ["data_usb_hub", 39, 18, 79, "blue", 5],
+      ["slim_usb_hub", 33, 12, 46, "gold", 6],
+      ["peripheral_hub", 52, 23, 113, "teal", 7],
+      ["charging_hub", 61, 26, 155, "ivory", 8]
+    ]
+  },
+  {
+    "family": "power_strips",
+    "widths_mm": [218, 246, 274, 302, 330],
+    "facets": {"environment": "electrical", "interactions": ["grasp", "plug", "switch"], "materials": ["polymer", "steel"]},
+    "detail": "Number of recessed power outlets.",
+    "rows": [
+      ["counter_power_strip", 53, 32, 235, "mint", 4],
+      ["workstation_strip", 66, 42, 352, "ink", 6],
+      ["bench_socket_strip", 78, 51, 418, "citrus", 5],
+      ["travel_socket_strip", 49, 28, 181, "ivory", 3],
+      ["server_power_bar", 55, 37, 374, "blue", 8],
+      ["desk_power_bar", 62, 35, 253, "teal", 7]
+    ]
+  },
+  {
+    "family": "midi_controllers",
+    "widths_mm": [215, 242, 269, 296, 323],
+    "facets": {"environment": "music", "interactions": ["grasp", "play", "press"], "materials": ["polymer", "glass", "steel"]},
+    "detail": "Number of piano keys in the lower bank.",
+    "rows": [
+      ["pocket_synth", 137, 37, 588, "red", 8],
+      ["pad_keyboard", 165, 44, 709, "teal", 10],
+      ["bass_key_controller", 179, 51, 852, "ink", 12],
+      ["loop_controller", 122, 34, 466, "mint", 7],
+      ["midi_phrase_pad", 147, 39, 679, "plum", 9],
+      ["chord_keyboard", 158, 46, 732, "blue", 11]
+    ]
+  },
+  {
+    "family": "graphics_tablets",
+    "widths_mm": [186, 214, 242, 270, 298],
+    "facets": {"environment": "art_studio", "interactions": ["grasp", "draw", "press"], "materials": ["polymer", "glass", "steel"]},
+    "detail": "Number of shortcut keys beside the drawing area.",
+    "rows": [
+      ["sketch_tablet", 157, 12, 235, "ink", 4],
+      ["animation_tablet", 178, 16, 332, "blue", 6],
+      ["pen_display_pad", 163, 18, 354, "mint", 5],
+      ["draft_tablet", 189, 21, 463, "teal", 8],
+      ["signature_pad", 124, 15, 192, "ivory", 3],
+      ["retouching_pad", 171, 14, 288, "plum", 7]
+    ]
+  },
+  {
+    "family": "led_worklights",
+    "widths_mm": [95, 115, 135, 155, 175],
+    "facets": {"environment": "garage", "interactions": ["grasp", "light", "carry"], "materials": ["polymer", "glass", "steel"]},
+    "detail": "Number of LED columns in the two-row array.",
+    "rows": [
+      ["bench_floodlight", 58, 114, 286, "citrus", 3],
+      ["inspection_floodlight", 63, 102, 335, "ink", 5],
+      ["service_floodlight", 74, 138, 442, "red", 4],
+      ["site_floodlight", 86, 146, 563, "blue", 6],
+      ["workshop_floodlight", 69, 123, 464, "teal", 7],
+      ["area_floodlight", 77, 159, 607, "gold", 8]
+    ]
+  },
+  {
+    "family": "memory_modules",
+    "widths_mm": [88, 100, 112, 124, 136],
+    "facets": {"environment": "electronics_lab", "interactions": ["grasp", "align", "insert"], "materials": ["polymer", "brass", "steel"]},
+    "detail": "Number of memory packages along the circuit board.",
+    "rows": [
+      ["embedded_memory", 25, 6, 13, "leaf", 4],
+      ["workstation_memory", 37, 9, 27, "blue", 8],
+      ["compute_memory", 42, 11, 34, "ink", 10],
+      ["compact_memory", 22, 5, 10, "teal", 5],
+      ["controller_memory", 31, 7, 19, "red", 6],
+      ["buffer_memory", 34, 8, 22, "mint", 7]
+    ]
+  },
+  {
+    "family": "battery_chargers",
+    "widths_mm": [88, 104, 120, 136, 152],
+    "facets": {"environment": "electronics", "interactions": ["grasp", "charge", "insert"], "materials": ["polymer", "steel"]},
+    "detail": "Number of independent cylindrical cell cradles.",
+    "rows": [
+      ["camera_cell_charger", 89, 29, 156, "ivory", 2],
+      ["radio_cell_charger", 114, 36, 224, "ink", 4],
+      ["torch_cell_charger", 98, 31, 179, "red", 3],
+      ["field_cell_charger", 126, 42, 279, "blue", 5],
+      ["workshop_cell_charger", 119, 39, 244, "mint", 6],
+      ["multi_cell_station", 135, 41, 307, "teal", 7]
+    ]
+  },
+  {
+    "family": "portable_projectors",
+    "widths_mm": [128, 148, 168, 188, 208],
+    "facets": {"environment": "office", "interactions": ["grasp", "project", "aim"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of front cooling slots beside the lens.",
+    "rows": [
+      ["meeting_projector", 125, 58, 630, "ivory", 6],
+      ["pico_projector", 96, 39, 349, "ink", 4],
+      ["classroom_projector", 149, 72, 908, "blue", 8],
+      ["movie_projector", 138, 66, 814, "mint", 7],
+      ["travel_projector", 109, 49, 453, "red", 5],
+      ["studio_projector", 155, 77, 982, "teal", 9]
+    ]
+  },
+  {
+    "family": "rack_switches",
+    "widths_mm": [178, 208, 238, 268, 298],
+    "facets": {"environment": "electronics_lab", "interactions": ["grasp", "connect", "route"], "materials": ["steel", "polymer"]},
+    "detail": "Number of shielded network ports on the faceplate.",
+    "rows": [
+      ["lab_lan_switch", 119, 35, 521, "blue", 6],
+      ["rack_lan_switch", 158, 43, 863, "ink", 12],
+      ["office_lan_switch", 135, 38, 662, "teal", 8],
+      ["edge_network_switch", 107, 31, 422, "steel", 5],
+      ["camera_network_switch", 129, 42, 711, "red", 10],
+      ["desktop_lan_switch", 93, 27, 348, "ivory", 4]
+    ]
+  },
+  {
+    "family": "desktop_calculators",
+    "widths_mm": [81, 94, 107, 120, 133],
+    "facets": {"environment": "office", "interactions": ["grasp", "press", "calculate"], "materials": ["polymer", "glass"]},
+    "detail": "Number of four-column keypad rows.",
+    "rows": [
+      ["cash_desk_calculator", 153, 26, 153, "ink", 6],
+      ["pocket_calculator", 102, 14, 65, "mint", 4],
+      ["accounting_calculator", 164, 30, 213, "ivory", 7],
+      ["school_calculator", 133, 18, 94, "blue", 5],
+      ["scientific_keypad", 175, 23, 155, "teal", 8],
+      ["engineering_keypad", 181, 28, 194, "gold", 9]
+    ]
+  },
+  {
+    "family": "pipe_wrenches",
+    "widths_mm": [60, 72, 84, 96, 108],
+    "facets": {"environment": "plumbing", "interactions": ["grasp", "turn", "clamp"], "materials": ["steel", "rubber"]},
+    "detail": "Number of serrations in the heel jaw.",
+    "rows": [
+      ["plumber_wrench", 315, 28, 740, "red", 6],
+      ["service_pipe_wrench", 271, 25, 580, "blue", 5],
+      ["offset_pipe_wrench", 364, 31, 937, "ink", 7],
+      ["valve_wrench", 288, 27, 682, "teal", 4],
+      ["drain_wrench", 339, 35, 831, "citrus", 8],
+      ["fitting_wrench", 243, 23, 493, "leaf", 3]
+    ]
+  },
+  {
+    "family": "hand_planes",
+    "widths_mm": [51, 59, 67, 75, 83],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "plane", "slide"], "materials": ["steel", "brass", "wood"]},
+    "detail": "Number of ribs on the clamping iron.",
+    "rows": [
+      ["jack_hand_plane", 281, 111, 1440, "teal", 4],
+      ["smoothing_plane", 214, 96, 1160, "ink", 3],
+      ["block_hand_plane", 169, 78, 649, "red", 2],
+      ["bench_plane", 249, 105, 1320, "blue", 5],
+      ["jointer_plane", 338, 122, 1740, "steel", 7],
+      ["fore_plane", 305, 113, 1670, "leaf", 6]
+    ]
+  },
+  {
+    "family": "wood_rasps",
+    "widths_mm": [21, 26, 31, 36, 41],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "file", "shape"], "materials": ["steel", "wood"]},
+    "detail": "Number of cutting ridges across the working face.",
+    "rows": [
+      ["cabinet_rasp", 278, 19, 183, "ink", 9],
+      ["pattern_rasp", 239, 16, 157, "blue", 11],
+      ["carving_rasp", 218, 14, 118, "teal", 10],
+      ["joinery_rasp", 286, 21, 206, "steel", 7],
+      ["shoemaker_rasp", 259, 18, 168, "red", 8],
+      ["coarse_wood_file", 291, 22, 233, "citrus", 6]
+    ]
+  },
+  {
+    "family": "socket_rails",
+    "widths_mm": [135, 158, 181, 204, 227],
+    "facets": {"environment": "garage", "interactions": ["grasp", "store", "sort"], "materials": ["polymer", "steel"]},
+    "detail": "Number of graduated socket holders.",
+    "rows": [
+      ["metric_socket_rail", 33, 42, 375, "blue", 6],
+      ["deep_socket_strip", 39, 68, 631, "red", 5],
+      ["small_drive_strip", 28, 37, 218, "mint", 8],
+      ["impact_socket_rail", 44, 53, 671, "ink", 4],
+      ["shallow_socket_rail", 32, 34, 289, "teal", 7],
+      ["bit_socket_rail", 25, 41, 241, "citrus", 9]
+    ]
+  },
+  {
+    "family": "feeler_gauges",
+    "widths_mm": [19, 23, 27, 31, 35],
+    "facets": {"environment": "inspection", "interactions": ["grasp", "measure", "insert"], "materials": ["steel", "brass"]},
+    "detail": "Number of stacked shim leaves.",
+    "rows": [
+      ["engine_gap_gauge", 117, 12, 67, "blue", 5],
+      ["alignment_leaf_gauge", 143, 15, 92, "steel", 8],
+      ["tappet_gauge", 122, 14, 81, "red", 6],
+      ["valve_gap_set", 128, 16, 97, "ink", 7],
+      ["spark_gap_set", 91, 11, 54, "brass", 4],
+      ["shim_book", 154, 18, 107, "teal", 9]
+    ]
+  },
+  {
+    "family": "tap_handles",
+    "widths_mm": [126, 152, 178, 204, 230],
+    "facets": {"environment": "machine_shop", "interactions": ["grasp", "turn", "thread"], "materials": ["steel", "rubber"]},
+    "detail": "Number of knurled bands on each handle.",
+    "rows": [
+      ["thread_tap_handle", 41, 53, 281, "ink", 5],
+      ["machine_tap_wrench", 53, 64, 408, "blue", 6],
+      ["mini_tap_bar", 32, 38, 167, "steel", 2],
+      ["rethreading_handle", 44, 58, 335, "red", 4],
+      ["reamer_handle", 49, 71, 457, "teal", 7],
+      ["chuck_crossbar", 36, 47, 243, "citrus", 3]
+    ]
+  },
+  {
+    "family": "putty_knives",
+    "widths_mm": [47, 60, 73, 86, 99],
+    "facets": {"environment": "construction", "interactions": ["grasp", "scrape", "spread"], "materials": ["steel", "polymer"]},
+    "detail": "Number of molded ridges along the handle.",
+    "rows": [
+      ["glazing_knife", 182, 18, 115, "blue", 3],
+      ["filling_knife", 211, 23, 148, "red", 5],
+      ["drywall_joint_blade", 245, 25, 177, "ink", 7],
+      ["patch_spatula", 176, 17, 108, "teal", 4],
+      ["trim_spatula", 198, 21, 124, "gold", 6],
+      ["flexible_spreader", 227, 19, 143, "mint", 8]
+    ]
+  },
+  {
+    "family": "notched_trowels",
+    "widths_mm": [162, 186, 210, 234, 258],
+    "facets": {"environment": "construction", "interactions": ["grasp", "spread", "comb"], "materials": ["steel", "rubber"]},
+    "detail": "Number of teeth on the working edge.",
+    "rows": [
+      ["tile_comb", 98, 69, 328, "red", 10],
+      ["adhesive_trowel", 106, 74, 364, "blue", 8],
+      ["flooring_comb", 116, 78, 421, "ink", 12],
+      ["mortar_spreader", 112, 81, 485, "steel", 7],
+      ["wall_tile_trowel", 91, 63, 284, "teal", 9],
+      ["mosaic_comb", 88, 64, 256, "citrus", 13]
+    ]
+  },
+  {
+    "family": "pin_vises",
+    "widths_mm": [16, 20, 24, 28, 32],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "drill", "turn"], "materials": ["steel", "brass"]},
+    "detail": "Number of grip collars behind the chuck.",
+    "rows": [
+      ["model_pin_vise", 129, 19, 76, "ink", 3],
+      ["jewelers_pin_vise", 103, 16, 54, "brass", 4],
+      ["hand_drill_chuck", 154, 23, 123, "blue", 6],
+      ["precision_bit_holder", 136, 18, 93, "red", 5],
+      ["wire_pin_vise", 119, 17, 67, "teal", 2],
+      ["hobby_pin_chuck", 149, 21, 105, "steel", 7]
+    ]
+  },
+  {
+    "family": "sanding_blocks",
+    "widths_mm": [79, 93, 107, 121, 135],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "sand", "smooth"], "materials": ["rubber", "paper"]},
+    "detail": "Number of transverse finger grooves along the top.",
+    "rows": [
+      ["finishing_block", 144, 48, 129, "mint", 5],
+      ["abrasive_hand_pad", 123, 39, 98, "ink", 3],
+      ["corner_sanding_block", 138, 44, 115, "blue", 4],
+      ["panel_sander", 179, 57, 189, "red", 7],
+      ["paint_prep_block", 156, 51, 143, "teal", 6],
+      ["polishing_block", 164, 43, 121, "citrus", 8]
+    ]
+  },
+  {
+    "family": "dowel_arrays",
+    "widths_mm": [64, 80, 96, 112, 128],
+    "facets": {"environment": "assembly", "interactions": ["grasp", "align", "insert"], "materials": ["polymer", "steel"]},
+    "detail": "Number of downward pins that mate with the matching dowel socket.",
+    "rows": [
+      ["twin_dowel_key", 32, 23, 65, "mint", 2],
+      ["triple_dowel_key", 38, 28, 88, "red", 3],
+      ["quad_dowel_key", 41, 25, 95, "blue", 4],
+      ["five_dowel_key", 36, 24, 84, "citrus", 5],
+      ["six_dowel_key", 46, 27, 102, "teal", 6],
+      ["seven_dowel_key", 34, 22, 76, "plum", 7]
+    ]
+  },
+  {
+    "family": "dowel_sockets",
+    "widths_mm": [64, 80, 96, 112, 128],
+    "facets": {"environment": "assembly", "interactions": ["grasp", "align", "receive"], "materials": ["polymer"]},
+    "detail": "Number of through sockets sized for the corresponding dowel array.",
+    "rows": [
+      ["twin_dowel_receiver", 32, 16, 36, "mint", 2],
+      ["triple_dowel_receiver", 38, 19, 51, "red", 3],
+      ["quad_dowel_receiver", 41, 18, 53, "blue", 4],
+      ["five_dowel_receiver", 36, 17, 41, "citrus", 5],
+      ["six_dowel_receiver", 46, 19, 59, "teal", 6],
+      ["seven_dowel_receiver", 34, 15, 37, "plum", 7]
+    ]
+  },
+  {
+    "family": "keyway_plugs",
+    "widths_mm": [74, 88, 102, 116, 130],
+    "facets": {"environment": "assembly", "interactions": ["grasp", "align", "insert"], "materials": ["steel", "polymer"]},
+    "detail": "Number of ribs in an asymmetric sliding key.",
+    "rows": [
+      ["double_keyway_insert", 54, 19, 181, "blue", 2],
+      ["triple_keyway_insert", 61, 23, 212, "red", 3],
+      ["quad_keyway_insert", 58, 21, 206, "leaf", 4],
+      ["five_keyway_insert", 68, 25, 238, "citrus", 5],
+      ["six_keyway_insert", 49, 17, 149, "mint", 6],
+      ["seven_keyway_insert", 55, 20, 193, "teal", 7]
+    ]
+  },
+  {
+    "family": "keyway_beds",
+    "widths_mm": [74, 88, 102, 116, 130],
+    "facets": {"environment": "assembly", "interactions": ["grasp", "align", "receive"], "materials": ["steel"]},
+    "detail": "Number of asymmetric open channels matching a sliding key.",
+    "rows": [
+      ["double_keyway_bed", 54, 18, 231, "blue", 2],
+      ["triple_keyway_bed", 61, 23, 283, "red", 3],
+      ["quad_keyway_bed", 58, 21, 255, "leaf", 4],
+      ["five_keyway_bed", 68, 25, 326, "citrus", 5],
+      ["six_keyway_bed", 49, 16, 189, "mint", 6],
+      ["seven_keyway_bed", 55, 20, 239, "teal", 7]
+    ]
+  },
+  {
+    "family": "slotted_shims",
+    "widths_mm": [58, 70, 82, 94, 106],
+    "facets": {"environment": "assembly", "interactions": ["grasp", "slide", "align"], "materials": ["steel"]},
+    "detail": "Number of open adjustment slots along the top edge.",
+    "rows": [
+      ["shaft_shim_pack", 53, 4, 84, "steel", 2],
+      ["leveling_shim_pack", 61, 6, 127, "blue", 3],
+      ["motor_foot_shim", 69, 5, 108, "red", 4],
+      ["guide_shim_plate", 74, 8, 183, "teal", 5],
+      ["slide_spacing_shim", 48, 3, 55, "ink", 6],
+      ["fixture_shim_pack", 56, 7, 141, "brass", 7]
+    ]
+  },
+  {
+    "family": "roller_guides",
+    "widths_mm": [105, 120, 135, 150, 165],
+    "facets": {"environment": "factory", "interactions": ["grasp", "roll", "guide"], "materials": ["steel", "rubber"]},
+    "detail": "Number of parallel guide rollers between the side cheeks.",
+    "rows": [
+      ["infeed_roller_guide", 86, 52, 522, "blue", 3],
+      ["feed_table_guide", 96, 48, 483, "steel", 5],
+      ["line_roller_bank", 107, 64, 667, "red", 4],
+      ["carton_roller_guide", 83, 44, 389, "mint", 6],
+      ["sheet_roller_guide", 78, 37, 372, "teal", 7],
+      ["cable_roller_pair", 112, 69, 642, "ink", 2]
+    ]
+  },
+  {
+    "family": "heat_sinks",
+    "widths_mm": [48, 60, 72, 84, 96],
+    "facets": {"environment": "electronics_lab", "interactions": ["grasp", "mount", "cool"], "materials": ["aluminum", "steel"]},
+    "detail": "Number of heat-dissipating fins.",
+    "rows": [
+      ["processor_heat_sink", 68, 36, 136, "ink", 8],
+      ["regulator_heat_sink", 44, 22, 73, "steel", 5],
+      ["drive_heat_sink", 79, 42, 198, "blue", 9],
+      ["chipset_heat_sink", 53, 25, 89, "teal", 7],
+      ["power_heat_sink", 86, 51, 228, "red", 10],
+      ["sensor_heat_sink", 39, 18, 53, "gold", 6]
+    ]
+  },
+  {
+    "family": "cable_combs",
+    "widths_mm": [54, 68, 82, 96, 110],
+    "facets": {"environment": "electrical", "interactions": ["grasp", "guide", "route"], "materials": ["polymer"]},
+    "detail": "Number of open cable paths between the retention fingers.",
+    "rows": [
+      ["ribbon_cable_guide", 21, 19, 18, "mint", 6],
+      ["loom_separator", 27, 24, 26, "red", 5],
+      ["patch_lead_comb", 32, 28, 31, "blue", 8],
+      ["fiber_routing_comb", 23, 22, 22, "ivory", 7],
+      ["hose_separator", 41, 38, 47, "teal", 3],
+      ["wire_harness_comb", 29, 31, 34, "ink", 4]
+    ]
+  },
+  {
+    "family": "pallet_collars",
+    "widths_mm": [334, 382, 430, 478, 526],
+    "facets": {"environment": "logistics", "interactions": ["grasp", "stack", "store"], "materials": ["wood", "steel"]},
+    "detail": "Number of slats on each long side of an open pallet collar.",
+    "rows": [
+      ["harvest_box_collar", 322, 154, 1890, "oak", 3],
+      ["parts_pallet_collar", 286, 178, 2120, "blue", 4],
+      ["shipping_collar", 341, 207, 2460, "rail", 5],
+      ["display_crate_collar", 242, 122, 1450, "mint", 2],
+      ["produce_pallet_collar", 309, 191, 2250, "leaf", 6],
+      ["freight_collar", 367, 231, 2890, "red", 7]
+    ]
+  },
+  {
+    "family": "transit_trays",
+    "widths_mm": [192, 222, 252, 282, 312],
+    "facets": {"environment": "logistics", "interactions": ["grasp", "carry", "sort"], "materials": ["polymer", "rubber"]},
+    "detail": "Number of cushioned channels in a reusable parts tray.",
+    "rows": [
+      ["shaft_transit_tray", 142, 42, 264, "mint", 5],
+      ["sample_mailer_tray", 134, 34, 205, "teal", 6],
+      ["lens_transit_tray", 184, 61, 448, "blue", 3],
+      ["tool_insert_tray", 161, 57, 387, "ink", 4],
+      ["pin_transport_tray", 116, 32, 191, "red", 8],
+      ["connector_transit_tray", 128, 37, 239, "citrus", 7]
+    ]
+  },
+  {
+    "family": "motor_coaches",
+    "widths_mm": [48, 56, 64, 72, 80],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "park"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of passenger window bays on each side.",
+    "rows": [
+      ["airport_coach", 223, 76, 206, "blue", 6],
+      ["intercity_motor_coach", 246, 81, 254, "ivory", 7],
+      ["school_coach", 193, 72, 185, "gold", 5],
+      ["sightseeing_coach", 254, 87, 278, "red", 8],
+      ["resort_shuttle", 169, 65, 149, "mint", 4],
+      ["express_coach", 281, 89, 324, "teal", 9]
+    ]
+  },
+  {
+    "family": "double_deckers",
+    "widths_mm": [46, 54, 62, 70, 78],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "park"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of upper-deck windows per side.",
+    "rows": [
+      ["city_double_decker", 214, 109, 267, "red", 6],
+      ["tour_double_decker", 236, 116, 318, "mint", 7],
+      ["commuter_decker", 245, 119, 341, "blue", 8],
+      ["museum_decker", 186, 101, 238, "ivory", 5],
+      ["promenade_bus", 163, 92, 202, "gold", 4],
+      ["metropolitan_decker", 258, 125, 383, "teal", 9]
+    ]
+  },
+  {
+    "family": "street_trams",
+    "widths_mm": [39, 47, 55, 63, 71],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "guide"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of side windows between the end cabs.",
+    "rows": [
+      ["heritage_tram", 183, 93, 194, "red", 5],
+      ["city_streetcar", 231, 101, 267, "teal", 7],
+      ["harbor_tram", 172, 87, 174, "blue", 4],
+      ["boulevard_tram", 209, 96, 243, "mint", 6],
+      ["metro_tram", 248, 107, 288, "ivory", 8],
+      ["low_floor_tram", 267, 89, 303, "leaf", 9]
+    ]
+  },
+  {
+    "family": "freight_wagons",
+    "widths_mm": [46, 54, 62, 70, 78],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "load"], "materials": ["polymer", "rubber", "steel"]},
+    "detail": "Number of vertical stiffeners on each open wagon side.",
+    "rows": [
+      ["coal_gondola", 152, 58, 157, "ink", 5],
+      ["ore_wagon", 143, 63, 163, "red", 4],
+      ["scrap_gondola", 176, 66, 209, "blue", 6],
+      ["timber_wagon", 184, 49, 168, "leaf", 7],
+      ["gravel_wagon", 162, 61, 193, "clay", 8],
+      ["rail_skip_wagon", 129, 53, 132, "gold", 3]
+    ]
+  },
+  {
+    "family": "tank_wagons",
+    "widths_mm": [46, 54, 62, 70, 78],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "transport"], "materials": ["polymer", "rubber", "steel"]},
+    "detail": "Number of steel bands around the horizontal tank.",
+    "rows": [
+      ["rail_milk_tank", 144, 79, 186, "ivory", 3],
+      ["rail_water_tank", 169, 87, 229, "blue", 4],
+      ["rail_syrup_tank", 156, 84, 211, "gold", 5],
+      ["rail_oil_tank", 181, 89, 247, "ink", 6],
+      ["rail_air_tank", 133, 75, 154, "mint", 2],
+      ["rail_wash_tank", 191, 93, 273, "teal", 7]
+    ]
+  },
+  {
+    "family": "rail_locomotives",
+    "widths_mm": [48, 56, 64, 72, 80],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "tow"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of hood vents behind the cab.",
+    "rows": [
+      ["yard_switcher", 152, 77, 219, "citrus", 4],
+      ["freight_locomotive", 205, 89, 339, "red", 7],
+      ["diesel_shunter", 164, 78, 241, "blue", 5],
+      ["mine_locomotive", 137, 68, 184, "gold", 3],
+      ["works_switcher", 182, 83, 288, "teal", 6],
+      ["line_haul_diesel", 224, 91, 365, "leaf", 8]
+    ]
+  },
+  {
+    "family": "container_ships",
+    "widths_mm": [51, 62, 73, 84, 95],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "load", "transport"], "materials": ["polymer", "glass"]},
+    "detail": "Number of transverse container rows on deck.",
+    "rows": [
+      ["coastal_feeder", 212, 73, 249, "blue", 4],
+      ["ocean_carrier", 314, 97, 412, "red", 8],
+      ["island_feeder", 191, 68, 227, "leaf", 3],
+      ["port_carrier", 239, 81, 295, "teal", 5],
+      ["panamax_model", 285, 93, 378, "ink", 7],
+      ["canal_freighter", 268, 87, 334, "gold", 6]
+    ]
+  },
+  {
+    "family": "harbor_tugs",
+    "widths_mm": [53, 63, 73, 83, 93],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "tow", "guide"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of round fenders mounted on each side.",
+    "rows": [
+      ["river_tug", 147, 83, 173, "teal", 3],
+      ["pilot_tug", 155, 91, 207, "red", 4],
+      ["rescue_tug", 183, 102, 263, "citrus", 6],
+      ["dock_tug", 139, 76, 154, "gold", 2],
+      ["escort_tug", 171, 97, 233, "blue", 5],
+      ["channel_tug", 195, 105, 282, "leaf", 7]
+    ]
+  },
+  {
+    "family": "deck_barges",
+    "widths_mm": [67, 79, 91, 103, 115],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "load", "carry"], "materials": ["polymer", "steel"]},
+    "detail": "Number of cargo partitions on a flat river hull.",
+    "rows": [
+      ["sand_barge", 184, 49, 192, "clay", 2],
+      ["river_lighter", 211, 55, 242, "blue", 3],
+      ["coal_barge", 257, 68, 323, "ink", 5],
+      ["grain_barge", 238, 62, 288, "gold", 4],
+      ["cargo_pontoon", 271, 57, 314, "leaf", 6],
+      ["harbor_lighter", 289, 73, 373, "red", 7]
+    ]
+  },
+  {
+    "family": "survey_rovers",
+    "widths_mm": [82, 94, 106, 118, 130],
+    "facets": {"environment": "playroom", "interactions": ["grasp", "roll", "explore"], "materials": ["polymer", "glass", "rubber", "steel"]},
+    "detail": "Number of raised sensor apertures across the front.",
+    "rows": [
+      ["crater_scout", 136, 86, 282, "ivory", 3],
+      ["valley_rover", 158, 96, 316, "citrus", 4],
+      ["ridge_surveyor", 141, 91, 301, "teal", 5],
+      ["dune_explorer", 168, 106, 357, "red", 6],
+      ["polar_scout", 128, 78, 244, "blue", 2],
+      ["terrain_mapper", 176, 112, 396, "mint", 7]
+    ]
+  },
+  {
+    "family": "chocolate_slabs",
+    "widths_mm": [65, 77, 89, 101, 113],
+    "facets": {"environment": "food", "interactions": ["grasp", "break", "stack"], "materials": ["food"]},
+    "detail": "Number of scored rows on the chocolate slab.",
+    "rows": [
+      ["milk_chocolate_bar", 147, 13, 103, "kraft", 5],
+      ["dark_chocolate_bar", 162, 11, 91, "ink", 6],
+      ["white_chocolate_bar", 139, 16, 119, "ivory", 4],
+      ["strawberry_bar", 176, 12, 107, "pink", 7],
+      ["caramel_bar", 125, 19, 127, "oak", 3],
+      ["coffee_chocolate_bar", 185, 14, 136, "clay", 8]
+    ]
+  },
+  {
+    "family": "egg_cartons",
+    "widths_mm": [138, 164, 190, 216, 242],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "carry", "store"], "materials": ["paper", "food"]},
+    "detail": "Number of egg pairs in an open carton.",
+    "rows": [
+      ["farm_egg_carton", 92, 64, 389, "kraft", 3],
+      ["quail_egg_carton", 68, 39, 193, "mint", 6],
+      ["duck_egg_carton", 116, 72, 458, "blue", 2],
+      ["breakfast_egg_carton", 98, 61, 511, "ivory", 4],
+      ["market_egg_carton", 87, 56, 496, "pink", 5],
+      ["mini_egg_carton", 59, 37, 180, "leaf", 7]
+    ]
+  },
+  {
+    "family": "produce_punnets",
+    "widths_mm": [116, 132, 148, 164, 180],
+    "facets": {"environment": "food", "interactions": ["grasp", "carry", "sort"], "materials": ["paper", "food"]},
+    "detail": "Number of fruit columns across the top layer in a pulp tray.",
+    "rows": [
+      ["berry_punnet", 89, 54, 219, "kraft", 6],
+      ["tomato_punnet", 107, 68, 385, "leaf", 4],
+      ["apricot_punnet", 112, 74, 409, "mint", 3],
+      ["cherry_punnet", 86, 51, 276, "blue", 5],
+      ["plum_punnet", 121, 82, 487, "pink", 2],
+      ["grape_punnet", 82, 58, 247, "ivory", 7]
+    ]
+  },
+  {
+    "family": "sushi_trays",
+    "widths_mm": [148, 170, 192, 214, 236],
+    "facets": {"environment": "food", "interactions": ["grasp", "serve", "carry"], "materials": ["polymer", "food"]},
+    "detail": "Number of rice rolls presented in a serving tray.",
+    "rows": [
+      ["maki_platter", 71, 46, 173, "ink", 5],
+      ["nori_roll_tray", 86, 52, 208, "red", 4],
+      ["picnic_sushi_tray", 94, 61, 265, "teal", 3],
+      ["cucumber_roll_box", 68, 42, 191, "mint", 6],
+      ["tasting_roll_box", 65, 38, 159, "blue", 7],
+      ["party_maki_tray", 73, 45, 231, "leaf", 8]
+    ]
+  },
+  {
+    "family": "bakery_loaves",
+    "widths_mm": [84, 96, 108, 120, 132],
+    "facets": {"environment": "bakery", "interactions": ["grasp", "slice", "serve"], "materials": ["food"]},
+    "detail": "Number of scored loaf sections.",
+    "rows": [
+      ["sourdough_tin_loaf", 214, 109, 601, "kraft", 6],
+      ["brioche_tin_loaf", 199, 118, 484, "gold", 5],
+      ["wheat_sandwich_loaf", 231, 112, 675, "oak", 8],
+      ["white_toast_loaf", 244, 117, 623, "ivory", 9],
+      ["rye_pan_loaf", 182, 91, 539, "clay", 4],
+      ["oatmeal_loaf", 224, 104, 565, "kraft", 7]
+    ]
+  },
+  {
+    "family": "seed_trays",
+    "widths_mm": [202, 232, 262, 292, 322],
+    "facets": {"environment": "greenhouse", "interactions": ["grasp", "fill", "plant"], "materials": ["polymer"]},
+    "detail": "Number of propagation cells per row.",
+    "rows": [
+      ["herb_seed_tray", 146, 49, 185, "leaf", 5],
+      ["flower_seed_tray", 163, 58, 222, "mint", 6],
+      ["nursery_seed_tray", 182, 76, 275, "ink", 4],
+      ["rooting_tray", 194, 87, 305, "teal", 3],
+      ["microgreen_cells", 124, 36, 166, "ivory", 8],
+      ["vegetable_seed_tray", 157, 64, 217, "blue", 7]
+    ]
+  },
+  {
+    "family": "garden_forks",
+    "widths_mm": [69, 81, 93, 105, 117],
+    "facets": {"environment": "garden", "interactions": ["grasp", "dig", "rake"], "materials": ["steel", "brass", "wood"]},
+    "detail": "Number of flat tines on the cultivating head.",
+    "rows": [
+      ["bulb_fork", 249, 31, 238, "leaf", 3],
+      ["bed_cultivator", 282, 34, 327, "ink", 4],
+      ["compost_hand_fork", 314, 39, 394, "teal", 5],
+      ["deweeding_fork", 225, 28, 188, "citrus", 2],
+      ["soil_fork", 301, 36, 345, "red", 6],
+      ["seedbed_rake", 293, 33, 312, "blue", 7]
+    ]
+  },
+  {
+    "family": "plant_labels",
+    "widths_mm": [62, 76, 90, 104, 118],
+    "facets": {"environment": "garden", "interactions": ["grasp", "mark", "insert"], "materials": ["polymer"]},
+    "detail": "Number of guide lines on a stake label.",
+    "rows": [
+      ["orchard_marker", 166, 8, 18, "leaf", 3],
+      ["seedling_marker", 114, 5, 11, "gold", 2],
+      ["herb_marker", 137, 7, 15, "mint", 4],
+      ["nursery_marker", 182, 9, 24, "blue", 5],
+      ["perennial_marker", 209, 10, 31, "teal", 6],
+      ["garden_row_sign", 238, 12, 46, "ivory", 7]
+    ]
+  },
+  {
+    "family": "watering_cans",
+    "widths_mm": [98, 114, 130, 146, 162],
+    "facets": {"environment": "garden", "interactions": ["grasp", "carry", "fill", "pour"], "materials": ["polymer", "steel"]},
+    "detail": "Number of reinforcing bands on the round reservoir.",
+    "rows": [
+      ["bonsai_watering_can", 286, 147, 249, "mint", 2],
+      ["balcony_watering_can", 327, 162, 352, "leaf", 4],
+      ["seedling_watering_can", 264, 138, 213, "gold", 3],
+      ["greenhouse_can", 376, 213, 508, "teal", 6],
+      ["patio_watering_can", 339, 181, 427, "blue", 5],
+      ["potting_can", 394, 226, 543, "red", 7]
+    ]
+  },
+  {
+    "family": "bird_feeders",
+    "widths_mm": [122, 142, 162, 182, 202],
+    "facets": {"environment": "garden", "interactions": ["grasp", "fill", "hang"], "materials": ["wood", "brass", "polymer", "steel"]},
+    "detail": "Number of feed openings along the front.",
+    "rows": [
+      ["finch_feeder", 103, 183, 454, "oak", 4],
+      ["sparrow_feeder", 111, 169, 421, "leaf", 3],
+      ["garden_hopper", 126, 209, 567, "teal", 5],
+      ["terrace_feeder", 97, 148, 361, "mint", 2],
+      ["small_seed_feeder", 115, 224, 522, "red", 6],
+      ["window_feeder", 87, 195, 392, "blue", 7]
+    ]
   }
 ]

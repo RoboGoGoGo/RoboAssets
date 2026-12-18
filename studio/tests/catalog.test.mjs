@@ -36,8 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 6752);
-  assert.equal(catalog.filters.family.length, 294);
+  assert.equal(models.length, 10352);
+  assert.equal(catalog.filters.family.length, 414);
+  assert.equal(search({ feature: "sized" }).length, 5800);
   assert.equal(search({ section: "environments" }).length, 41);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
@@ -48,13 +49,33 @@ test("every model, layout and downloadable file resolves in the static export in
     models.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 6);
+  assert.equal(catalog.downloads.length, 7);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
     assert.equal(hash(bytes), pack.sha256);
     assert.equal(hash(readFileSync("../docs/" + pack.file)), pack.sha256);
   }
+});
+
+test("product lines have category, mechanism, width and material filters", () => {
+  const vises = search({
+    category: "machinery",
+    family: "bench_vises",
+    mechanism: "slide",
+    action: "clamp",
+    material: "steel",
+  });
+  assert.equal(vises.length, 30);
+  assert.equal(search({ family: "bench_vises", mechanism: "hinge" }).length, 0);
+  assert.equal(category(byName.get("tomato_punnet_148mm")), "groceries");
+  assert.equal(category(byName.get("heritage_tram_55mm")), "vehicles");
+  const [width] = variants(byName.get("assembly_vise_212mm"), models);
+  assert.equal(width.name, "Nominal width");
+  assert.deepEqual(
+    width.choices.map((option) => option.name),
+    [156, 184, 212, 240, 268].map((w) => `assembly_vise_${w}mm`),
+  );
 });
 
 test("search ranks exact names, human phrases and codes and combines physical filters", () => {

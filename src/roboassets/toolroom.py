@@ -73,8 +73,12 @@ def _pendant():
         ),
         0.26,
         (-92, -122, 1088),
+        handle_member=-1,  # Crank grip
     )
-    yield rod(amber, "y", 23, 79, -137, -114, 901.5)
+    # Recess the stop stem into the yellow bezel during its 8 mm stroke.
+    yield rod(amber, "y", 16, 79, -137, -110.5, 901.5)
+    yield from row(2, 53, B(amber, 13, 10, 40, -137, -123.5, 921))
+    yield from row(2, 53, B(amber, 40, 10, 13, -137, -123.5, 934.5), "z")
     yield Motion(
         "stop",
         (0, 1, 0),
@@ -89,9 +93,9 @@ def _pendant():
     for i, stock in enumerate((_olive, _cast, coral)):
         yield rod(slate, "y", 23, 48, 27 + 59 * i, -109, 917)
         yield rod(stock, "y", 15, 34, 27 + 59 * i, -127, 924)
-    yield from row(2, 392, rod(carbon, "z", 182, 19, 0, -118, 997))
+    yield from row(2, 408, rod(carbon, "z", 182, 19, 0, -118, 997))
     for z in (1000, 1155):
-        yield from row(2, 392, rod(carbon, "y", 53, 21, 0, -102, z))
+        yield from row(2, 408, rod(carbon, "y", 53, 21, 0, -102, z))
 
 
 def _rack():

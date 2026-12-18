@@ -274,6 +274,22 @@ try {
   await view("entry_bench_740mm");
   await field("Nominal width").selectOption("entry_bench_1280mm");
   await ready("entry_bench_1280mm");
+  await view("assembly_vise_212mm");
+  await field("Nominal width").selectOption("assembly_vise_268mm");
+  await ready("assembly_vise_268mm");
+  const clamp = range("Clamp");
+  await clamp.press("End");
+  assert.equal(await clamp.inputValue(), "100");
+  const vise = "bench_vises/assembly_vise_268mm.glb";
+  const sizes = unzipSync(
+    readFileSync(`out/catalog/${version}/sizes-${version}.zip`),
+    { filter: ({ name }) => name === vise },
+  );
+  assert.equal(
+    sha256(await download("Download GLB", "assembly_vise_268mm.glb")),
+    sha256(sizes[vise]),
+  );
+  await shoot("vise");
   await view("twin_way_idler");
   await field("Guide").selectOption("quad_way_idler");
   await ready("quad_way_idler");
@@ -437,11 +453,13 @@ try {
   assert.equal(await page.locator(".ruler").textContent(), roomScale);
   await view("precision_tweezers");
   await button("Wire").click();
+  await page.mouse.move(0, 0);
   const fullTool = await frame();
   await button("Inspect grasp").click();
   assert.notEqual(await frame(), fullTool);
   await audit("grasp close-up");
   await button("Fit view").click();
+  await page.mouse.move(0, 0);
   assert.equal(await frame(), fullTool);
   await page.locator(".sample-toggle input").uncheck();
   assert.equal(await button("Inspect grasp").count(), 0);
@@ -456,7 +474,7 @@ try {
   await field("Wrist tool").selectOption(replacement);
   await ready(replacement);
   await button("Pinch").click();
-  await field("Joint group").selectOption("arm");
+  await field("Finger controls").selectOption("arm");
   assert.equal(await page.locator(".sliders input").count(), 4);
   assert.equal(
     sha256(await download("Robot URDF", replacement + ".urdf")),
@@ -506,7 +524,7 @@ try {
   await link("Open Warehouse forklift").waitFor();
   await noOverflow();
   console.log(
-    "All six archive downloads and the unknown-ID recovery link passed",
+    `All ${downloads.length} archive downloads and the unknown-ID recovery link passed`,
   );
   const phone = await newPage({
     viewport: { width: 390, height: 844 },

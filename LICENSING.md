@@ -21,6 +21,13 @@ RoboGoGoGo under the Apache License 2.0. The
 original revision, credits and adaptations. Keep that notice and the license
 with copies of the reference and its adaptations.
 
+## Panda reference parameters
+
+The [Panda parameter file](src/roboassets/data/panda.json) adapts the joint
+and inertial data used by RoboPhysics. Its [source notice](src/roboassets/data/panda.NOTICE.txt)
+identifies the revision, the transformations and the upstream robosuite
+MIT license. The geometry and preview poses are original.
+
 ## Third-party material
 
 This policy applies only to original work whose rights the project holds.

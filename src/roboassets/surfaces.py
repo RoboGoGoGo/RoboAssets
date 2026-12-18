@@ -5,6 +5,59 @@ from functools import lru_cache
 import numpy as np
 
 
+@lru_cache(maxsize=128)
+def revolved(profile, sides=48):
+    """Lathe a solid or a through bore with shared rings and analytic normals."""
+    path = np.asarray(profile)
+    step = np.diff(path, axis=0)
+    length = np.linalg.norm(step, axis=1)
+    tangent = step / length[:, None]
+    slopes = tangent[:, ::-1] * (1, -1)
+    bore = profile[0][0] > 0
+    rings, normals = [], []
+    for k in range(0 if bore else 1, len(path) - 1):
+        before, after = slopes[k - 1], slopes[k]
+        # A shared vertex has a single normal. Bracket sharp shoulders with
+        # support rings on the existing faces to keep the highlight local
+        # (at most 50 microns) without cutting into the wall or splitting it.
+        sharp = before @ after <= np.cos(np.deg2rad(38))
+        if sharp:
+            rings.append(path[k] - tangent[k - 1] * min(length[k - 1] / 8, 5e-5))
+            normals.append(before)
+        rings.append(path[k])
+        bisector = before + after
+        scale = np.linalg.norm(bisector)
+        if scale < 1e-12:
+            raise ValueError("Revolved profile folds back on itself")
+        normals.append(bisector / scale)
+        if sharp:
+            rings.append(path[k] + tangent[k] * min(length[k] / 8, 5e-5))
+            normals.append(after)
+
+    angle = np.arange(sides) * (2 * np.pi / sides)
+    radial = np.column_stack((np.cos(angle), np.sin(angle), np.zeros(sides)))
+
+    def spin(rows):
+        r, z = np.asarray(rows).T
+        xyz = r[:, None, None] * radial
+        xyz[:, :, 2] = z[:, None]
+        return xyz.reshape(-1, 3)
+
+    points, directions = spin(rings), spin(normals)
+    grid = np.arange(len(points)).reshape(-1, sides)
+    nxt = np.roll(grid, -1, axis=1)
+    a, b = (grid, nxt) if bore else (grid[:-1], nxt[:-1])
+    c, d = (a + sides) % len(points), (b + sides) % len(points)
+    faces = np.stack((a, b, c, c, b, d), axis=-1).reshape(-1, 3)
+    if not bore:
+        # One vertex per pole keeps even tapered tips watertight.
+        low = np.full(sides, len(points))
+        faces = np.vstack((faces, np.c_[grid[0], low, nxt[0]], np.c_[grid[-1], nxt[-1], low + 1]))
+        points = np.vstack((points, (0, 0, path[0, 1]), (0, 0, path[-1, 1])))
+        directions = np.vstack((directions, (0, 0, -1), (0, 0, 1)))
+    return points, faces, directions
+
+
 @lru_cache(maxsize=256)
 def _box(size, edge, steps):
     # Six patches with planar centers. Weld boundaries before exporting normals.
@@ -112,6 +165,44 @@ def ellipsoid(size, sides=48, angles=()):
         ]
     )
     return xyz * size / 2, faces, normals
+
+
+def has_dimples(name, part):
+    return name == "golf_ball" and part.name == "ball" and len(part.size) == 1
+
+
+@lru_cache(maxsize=8)
+def golf_ball(radius):
+    """Recess dimples into a single watertight shell. Keep the poles and equator full size."""
+    unit, faces, _ = ellipsoid((2, 2, 2), sides=288)
+    x, y, z = unit.T
+    # Stagger successive parallels and reduce the count near the poles.
+    # Each patch lies within its own band, so only the nearest meridian
+    # of that band needs to be evaluated for each vertex.
+    bands = 18
+    pitch = np.pi / bands
+    row = np.minimum(np.floor(np.arccos(z) / pitch), bands - 1)
+    theta = (row + 0.5) * pitch
+    count = np.rint(31 * np.sin(theta))
+    step = 2 * np.pi / count
+    phase = (row % 2) / 2
+    phi = (np.rint(np.arctan2(y, x) / step - phase) + phase) * step
+    center = np.column_stack(
+        (np.sin(theta) * np.cos(phi), np.sin(theta) * np.sin(phi), np.cos(theta))
+    )
+    # Distance to the rim in angular coordinates. A quadratic in 1-cos(a)
+    # gives a smooth transition with zero slope at the edge of each recess.
+    half = np.minimum(pitch / 2, np.arcsin(np.sin(theta) * np.sin(step / 2)))
+    width = 1 - np.cos(0.956 * half)
+    dot = np.einsum("ij,ij->i", unit, center)
+    q = np.maximum(0, 1 - (1 - dot) / width)
+    depth = 0.011
+    scale = 1 - depth * q**2
+    points = unit * scale[:, None]
+    tangent = center - dot[:, None] * unit
+    normals = points + (2 * depth * q / width)[:, None] * tangent
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    return points * radius, faces, normals
 
 
 def housing(kind, size, axis, edge, *, compact=False, angles=()):
@@ -235,3 +326,60 @@ def leaf(size, angles):
     xyz, triangles, normals = _leaf_blank(size)
     center, _ = leaf_bounds(size, angles)
     return xyz - center @ rotation(angles), triangles, normals
+
+
+@lru_cache(maxsize=256)
+def loft(sections, steps=5):
+    """Join rounded-rectangle cross sections, with smooth sides and flat end faces.
+
+    Each section gives elevation, width, depth, corner radius and center X and Y.
+    Matching the same angle at each corner keeps the side normals continuous
+    across the transition from a straight wall into a fillet.
+    """
+    data = np.asarray(sections, dtype=float)
+    if (
+        data.ndim != 2
+        or data.shape[1] != 6
+        or not np.isfinite(data).all()
+        or type(steps) is not int
+        or steps < 1
+    ):
+        raise ValueError("Invalid loft sections or corner subdivision")
+    z, w, d, radius, x, y = data.T
+    if (
+        len(z) < 2
+        or np.any(np.diff(z) <= 0)
+        or np.any(radius <= 0)
+        or np.any(2 * radius >= np.minimum(w, d))
+    ):
+        raise ValueError("Invalid cross section or elevation")
+    corners = np.array([[1, 1], [-1, 1], [-1, -1], [1, -1]])
+    angles = np.arange(4)[:, None] * np.pi / 2 + np.linspace(0, np.pi / 2, steps + 1)
+    radial = np.column_stack((np.cos(angles.ravel()), np.sin(angles.ravel())))
+    signs = np.repeat(corners, steps + 1, axis=0)
+    count = len(radial)
+    middle = np.column_stack((x, y))
+    core = np.column_stack((w, d)) / 2 - radius[:, None]
+    xy = middle[:, None, :] + core[:, None, :] * signs + radius[:, None, None] * radial
+    points = np.concatenate((xy, np.broadcast_to(z[:, None, None], (*xy.shape[:2], 1))), axis=-1)
+    rise = np.diff(points, axis=0)
+    slant = -np.sum(rise[:, :, :2] * radial, axis=-1) / rise[:, :, 2]
+    normals = np.empty_like(rise)
+    normals[:, :, :2] = radial
+    normals[:, :, 2] = slant
+    normals /= np.linalg.norm(normals, axis=2, keepdims=True)
+    side = np.vstack((normals[:1], normals[1:] + normals[:-1], normals[-1:]))
+    side /= np.linalg.norm(side, axis=2, keepdims=True)
+    vertices = [points.reshape(-1, 3)]
+    shading = [side.reshape(-1, 3)]
+    a = np.arange(count * (len(z) - 1))
+    b = a + 1 - ((a + 1) % count == 0) * count
+    faces = [np.column_stack((a, b, a + count)), np.column_stack((b, b + count, a + count))]
+    # Duplicate the two rims to keep the cap normals independent of the walls.
+    for index, sign in ((0, -1), (-1, 1)):
+        first = sum(map(len, vertices))
+        vertices.append(np.vstack((points[index], [x[index], y[index], z[index]])))
+        shading.append(np.tile((0, 0, sign), (count + 1, 1)))
+        ring = first + np.arange(count)
+        faces.append(np.column_stack((ring, np.roll(ring, -sign), np.full(count, first + count))))
+    return np.vstack(vertices), np.vstack(faces), np.vstack(shading)

@@ -1,12 +1,12 @@
 # Asset catalog
 
-6,660 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
+10,352 named models. Each preview is scaled separately. Dimensions include trim and handles at rest.
 
 Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
 A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.
 
-[household](#household) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [drinkware](#drinkware) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [room_decor](#room_decor) · [marine_robots](#marine_robots) · [tracked_robots](#tracked_robots) · [aerial_robots](#aerial_robots) · [legged_robots](#legged_robots) · [humanoid_robots](#humanoid_robots) · [mobile_manipulators](#mobile_manipulators) · [warehouse_robots](#warehouse_robots) · [cleaning_robots](#cleaning_robots) · [service_robots](#service_robots) · [delivery_robots](#delivery_robots) · [robot_accessories](#robot_accessories) · [automation_parts](#automation_parts) · [dock_equipment](#dock_equipment) · [marine_equipment](#marine_equipment) · [flight_equipment](#flight_equipment) · [stock_handling](#stock_handling) · [ward_equipment](#ward_equipment) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [passenger_vehicles](#passenger_vehicles) · [truck_chassis](#truck_chassis) · [truck_bodies](#truck_bodies) · [depot_vehicles](#depot_vehicles) · [public_transport](#public_transport) · [shopping_equipment](#shopping_equipment) · [dry_groceries](#dry_groceries) · [chilled_groceries](#chilled_groceries) · [beverage_packs](#beverage_packs) · [fixture_plates](#fixture_plates) · [fixture_studs](#fixture_studs) · [fixture_hardware](#fixture_hardware) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [store_bays](#store_bays) · [retail_counters](#retail_counters) · [wall_sections](#wall_sections) · [window_bays](#window_bays) · [swing_doors](#swing_doors) · [sliding_doors](#sliding_doors) · [positioning_stages](#positioning_stages) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [room_floors](#room_floors) · [robot_arms](#robot_arms) · [robot_docks](#robot_docks) · [transit_stops](#transit_stops) · [terrain_equipment](#terrain_equipment) · [plant_equipment](#plant_equipment) · [rooftop_equipment](#rooftop_equipment) · [cell_equipment](#cell_equipment) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [cabover_fleet](#cabover_fleet) · [bonnet_fleet](#bonnet_fleet) · [tandem_fleet](#tandem_fleet) · [crew_cab_fleet](#crew_cab_fleet) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
+[household](#household) · [drinkware](#drinkware) · [turned_parts](#turned_parts) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [tea_cups](#tea_cups) · [tumblers](#tumblers) · [dessert_stems](#dessert_stems) · [dipping_dishes](#dipping_dishes) · [flower_vases](#flower_vases) · [storage_crocks](#storage_crocks) · [carafes](#carafes) · [mortars](#mortars) · [catchalls](#catchalls) · [cachepots](#cachepots) · [sauce_pans](#sauce_pans) · [griddle_plates](#griddle_plates) · [box_graters](#box_graters) · [straining_baskets](#straining_baskets) · [carving_forks](#carving_forks) · [pasta_cutters](#pasta_cutters) · [pastry_stamps](#pastry_stamps) · [ice_molds](#ice_molds) · [bottle_carriers](#bottle_carriers) · [pepper_mills](#pepper_mills) · [soap_dishes](#soap_dishes) · [bath_caddies](#bath_caddies) · [pill_sorters](#pill_sorters) · [ointment_tubes](#ointment_tubes) · [pump_bottles](#pump_bottles) · [pocket_combs](#pocket_combs) · [shaving_brushes](#shaving_brushes) · [roller_massagers](#roller_massagers) · [reflex_hammers](#reflex_hammers) · [specimen_racks](#specimen_racks) · [ring_binders](#ring_binders) · [clipboards](#clipboards) · [file_sorters](#file_sorters) · [desktop_punches](#desktop_punches) · [tape_dispensers](#tape_dispensers) · [stamp_pads](#stamp_pads) · [drafting_templates](#drafting_templates) · [counting_frames](#counting_frames) · [page_flags](#page_flags) · [pencil_cups](#pencil_cups) · [xylophones](#xylophones) · [thumb_pianos](#thumb_pianos) · [jingle_sticks](#jingle_sticks) · [toy_castles](#toy_castles) · [brick_plates](#brick_plates) · [stacking_pyramids](#stacking_pyramids) · [domino_tiles](#domino_tiles) · [skateboards](#skateboards) · [table_paddles](#table_paddles) · [hand_grippers](#hand_grippers) · [usb_hubs](#usb_hubs) · [power_strips](#power_strips) · [midi_controllers](#midi_controllers) · [graphics_tablets](#graphics_tablets) · [led_worklights](#led_worklights) · [memory_modules](#memory_modules) · [battery_chargers](#battery_chargers) · [portable_projectors](#portable_projectors) · [rack_switches](#rack_switches) · [desktop_calculators](#desktop_calculators) · [pipe_wrenches](#pipe_wrenches) · [hand_planes](#hand_planes) · [wood_rasps](#wood_rasps) · [socket_rails](#socket_rails) · [feeler_gauges](#feeler_gauges) · [tap_handles](#tap_handles) · [putty_knives](#putty_knives) · [notched_trowels](#notched_trowels) · [pin_vises](#pin_vises) · [sanding_blocks](#sanding_blocks) · [dowel_arrays](#dowel_arrays) · [dowel_sockets](#dowel_sockets) · [keyway_plugs](#keyway_plugs) · [keyway_beds](#keyway_beds) · [slotted_shims](#slotted_shims) · [roller_guides](#roller_guides) · [heat_sinks](#heat_sinks) · [cable_combs](#cable_combs) · [pallet_collars](#pallet_collars) · [transit_trays](#transit_trays) · [motor_coaches](#motor_coaches) · [double_deckers](#double_deckers) · [street_trams](#street_trams) · [freight_wagons](#freight_wagons) · [tank_wagons](#tank_wagons) · [rail_locomotives](#rail_locomotives) · [container_ships](#container_ships) · [harbor_tugs](#harbor_tugs) · [deck_barges](#deck_barges) · [survey_rovers](#survey_rovers) · [chocolate_slabs](#chocolate_slabs) · [egg_cartons](#egg_cartons) · [produce_punnets](#produce_punnets) · [sushi_trays](#sushi_trays) · [bakery_loaves](#bakery_loaves) · [seed_trays](#seed_trays) · [garden_forks](#garden_forks) · [plant_labels](#plant_labels) · [watering_cans](#watering_cans) · [bird_feeders](#bird_feeders) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [room_decor](#room_decor) · [robot_hands](#robot_hands) · [marine_robots](#marine_robots) · [tracked_robots](#tracked_robots) · [aerial_robots](#aerial_robots) · [legged_robots](#legged_robots) · [humanoid_robots](#humanoid_robots) · [mobile_manipulators](#mobile_manipulators) · [warehouse_robots](#warehouse_robots) · [cleaning_robots](#cleaning_robots) · [service_robots](#service_robots) · [delivery_robots](#delivery_robots) · [robot_accessories](#robot_accessories) · [automation_parts](#automation_parts) · [dock_equipment](#dock_equipment) · [toolroom_equipment](#toolroom_equipment) · [recording_equipment](#recording_equipment) · [grasp_equipment](#grasp_equipment) · [greenhouse_equipment](#greenhouse_equipment) · [coffee_equipment](#coffee_equipment) · [marine_equipment](#marine_equipment) · [flight_equipment](#flight_equipment) · [stock_handling](#stock_handling) · [ward_equipment](#ward_equipment) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [passenger_vehicles](#passenger_vehicles) · [truck_chassis](#truck_chassis) · [truck_bodies](#truck_bodies) · [depot_vehicles](#depot_vehicles) · [public_transport](#public_transport) · [shopping_equipment](#shopping_equipment) · [dry_groceries](#dry_groceries) · [chilled_groceries](#chilled_groceries) · [beverage_packs](#beverage_packs) · [fixture_plates](#fixture_plates) · [fixture_studs](#fixture_studs) · [fixture_hardware](#fixture_hardware) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [console_tables](#console_tables) · [nightstands](#nightstands) · [record_consoles](#record_consoles) · [potting_benches](#potting_benches) · [work_islands](#work_islands) · [display_counters](#display_counters) · [shoe_benches](#shoe_benches) · [raised_walkways](#raised_walkways) · [instrument_carts](#instrument_carts) · [packing_stations](#packing_stations) · [bench_vises](#bench_vises) · [linear_shuttles](#linear_shuttles) · [ticket_presses](#ticket_presses) · [slide_bolts](#slide_bolts) · [lift_stages](#lift_stages) · [indexing_dials](#indexing_dials) · [hand_capstans](#hand_capstans) · [barrier_arms](#barrier_arms) · [swing_diverters](#swing_diverters) · [hinged_cases](#hinged_cases) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [store_bays](#store_bays) · [retail_counters](#retail_counters) · [wall_sections](#wall_sections) · [window_bays](#window_bays) · [swing_doors](#swing_doors) · [sliding_doors](#sliding_doors) · [positioning_stages](#positioning_stages) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [room_floors](#room_floors) · [robot_arms](#robot_arms) · [robot_docks](#robot_docks) · [transit_stops](#transit_stops) · [turning_equipment](#turning_equipment) · [stage_equipment](#stage_equipment) · [terrain_equipment](#terrain_equipment) · [plant_equipment](#plant_equipment) · [rooftop_equipment](#rooftop_equipment) · [cell_equipment](#cell_equipment) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [cabover_fleet](#cabover_fleet) · [bonnet_fleet](#bonnet_fleet) · [tandem_fleet](#tandem_fleet) · [crew_cab_fleet](#crew_cab_fleet) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
 
 ## household
 
@@ -38,6 +38,40 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `sponge` | 106 × 70 × 36 | 26 | free | — |
 | `parcel` | 211 × 153 × 102 | 580 | free | — |
 | `cutting_board` | 316 × 204 × 19 | 590 | free | — |
+
+## drinkware
+
+![drinkware](catalog/drinkware.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cortado_mug` | 64 × 99 × 80 | 184 | free | — | cafe | grasp, fill, pour, hook | — |
+| `porcelain_demitasse` | 56 × 79 × 54 | 102 | free | — | cafe | grasp, fill, pour, hook | — |
+| `stoneware_diner_mug` | 86 × 131 × 100 | 358 | free | — | cafe | grasp, fill, pour, hook | — |
+| `latte_bowl` | 120 × 120 × 68 | 295 | free | — | cafe | grasp, fill, pour | — |
+| `matcha_chawan` | 130 × 130 × 76 | 392 | free | — | cafe | grasp, fill, pour | — |
+| `cold_brew_glass` | 75 × 75 × 152 | 282 | free | — | cafe | grasp, fill, pour | — |
+| `espresso_cup` | 61 × 61 × 58 | 99 | free | — |
+| `tea_cup` | 88 × 88 × 72 | 146 | free | — |
+| `juice_cup` | 73 × 73 × 107 | 129 | free | — |
+| `coffee_beaker` | 89 × 89 × 121 | 246 | free | — |
+| `latte_cup` | 99 × 99 × 108 | 292 | free | — |
+| `water_goblet` | 82 × 82 × 149 | 221 | free | — |
+| `camp_cup` | 90 × 90 × 85 | 94 | free | — |
+| `soda_cup` | 98 × 98 × 165 | 121 | free | — |
+| `smoothie_cup` | 104 × 104 × 178 | 153 | free | — |
+| `sample_cup` | 52 × 52 × 61 | 31 | free | — |
+
+## turned_parts
+
+![turned_parts](catalog/turned_parts.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `flanged_bronze_bushing` | 62 × 62 × 30 | 229 | free | — | assembly | align, insert, grasp | — |
+| `bearing_inner_race` | 60 × 60 × 22 | 182 | free | — | assembly | align, insert, grasp | — |
+| `poly_v_pulley` | 92 × 92 × 30 | 270 | free | — | assembly | align, insert, grasp | — |
+| `pipe_ferrule` | 101 × 101 × 34 | 330 | free | — | assembly | align, insert, grasp | — |
 
 ## produce
 
@@ -474,23 +508,6 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `dinner_plate` | 264 × 264 × 28 | 552 | free | — |
 | `pasta_plate` | 233 × 233 × 47 | 539 | free | — |
 | `saucer` | 138 × 138 × 19 | 161 | free | — |
-
-## drinkware
-
-![drinkware](catalog/drinkware.jpg)
-
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- |
-| `espresso_cup` | 61 × 61 × 58 | 99 | free | — |
-| `tea_cup` | 88 × 88 × 72 | 146 | free | — |
-| `juice_cup` | 73 × 73 × 107 | 129 | free | — |
-| `coffee_beaker` | 89 × 89 × 121 | 246 | free | — |
-| `latte_cup` | 99 × 99 × 108 | 292 | free | — |
-| `water_goblet` | 82 × 82 × 149 | 221 | free | — |
-| `camp_cup` | 90 × 90 × 85 | 94 | free | — |
-| `soda_cup` | 98 × 98 × 165 | 121 | free | — |
-| `smoothie_cup` | 104 × 104 × 178 | 153 | free | — |
-| `sample_cup` | 52 × 52 × 61 | 31 | free | — |
 
 ## ceramics
 
@@ -2555,6 +2572,3706 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `machine_keypad_126mm` | 126 × 198 × 48 | 615 | free | — |
 | `machine_keypad_144mm` | 144 × 212 × 52 | 815 | free | — |
 
+## tea_cups
+
+![tea_cups](catalog/tea_cups.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sencha_cup_70mm` | 70 × 70 × 59 | 82 | free | — | cafe | grasp, fill, pour | — |
+| `sencha_cup_76mm` | 76 × 76 × 61 | 100 | free | — | cafe | grasp, fill, pour | — |
+| `sencha_cup_82mm` | 82 × 82 × 63 | 120 | free | — | cafe | grasp, fill, pour | — |
+| `sencha_cup_88mm` | 88 × 88 × 65 | 143 | free | — | cafe | grasp, fill, pour | — |
+| `sencha_cup_94mm` | 94 × 94 × 67 | 168 | free | — | cafe | grasp, fill, pour | — |
+| `matcha_cup_70mm` | 70 × 70 × 65 | 115 | free | — | cafe | grasp, fill, pour | — |
+| `matcha_cup_76mm` | 76 × 76 × 68 | 142 | free | — | cafe | grasp, fill, pour | — |
+| `matcha_cup_82mm` | 82 × 82 × 70 | 170 | free | — | cafe | grasp, fill, pour | — |
+| `matcha_cup_88mm` | 88 × 88 × 72 | 201 | free | — | cafe | grasp, fill, pour | — |
+| `matcha_cup_94mm` | 94 × 94 × 75 | 239 | free | — | cafe | grasp, fill, pour | — |
+| `oolong_cup_70mm` | 70 × 70 × 51 | 64 | free | — | cafe | grasp, fill, pour | — |
+| `oolong_cup_76mm` | 76 × 76 × 53 | 79 | free | — | cafe | grasp, fill, pour | — |
+| `oolong_cup_82mm` | 82 × 82 × 55 | 95 | free | — | cafe | grasp, fill, pour | — |
+| `oolong_cup_88mm` | 88 × 88 × 57 | 113 | free | — | cafe | grasp, fill, pour | — |
+| `oolong_cup_94mm` | 94 × 94 × 59 | 134 | free | — | cafe | grasp, fill, pour | — |
+| `yunomi_cup_70mm` | 70 × 70 × 81 | 128 | free | — | cafe | grasp, fill, pour | — |
+| `yunomi_cup_76mm` | 76 × 76 × 84 | 156 | free | — | cafe | grasp, fill, pour | — |
+| `yunomi_cup_82mm` | 82 × 82 × 87 | 188 | free | — | cafe | grasp, fill, pour | — |
+| `yunomi_cup_88mm` | 88 × 88 × 90 | 224 | free | — | cafe | grasp, fill, pour | — |
+| `yunomi_cup_94mm` | 94 × 94 × 93 | 264 | free | — | cafe | grasp, fill, pour | — |
+| `genmaicha_cup_70mm` | 70 × 70 × 63 | 93 | free | — | cafe | grasp, fill, pour | — |
+| `genmaicha_cup_76mm` | 76 × 76 × 65 | 113 | free | — | cafe | grasp, fill, pour | — |
+| `genmaicha_cup_82mm` | 82 × 82 × 67 | 135 | free | — | cafe | grasp, fill, pour | — |
+| `genmaicha_cup_88mm` | 88 × 88 × 69 | 160 | free | — | cafe | grasp, fill, pour | — |
+| `genmaicha_cup_94mm` | 94 × 94 × 71 | 188 | free | — | cafe | grasp, fill, pour | — |
+| `porcelain_tasting_cup_70mm` | 70 × 70 × 45 | 64 | free | — | cafe | grasp, fill, pour | — |
+| `porcelain_tasting_cup_76mm` | 76 × 76 × 46 | 77 | free | — | cafe | grasp, fill, pour | — |
+| `porcelain_tasting_cup_82mm` | 82 × 82 × 48 | 93 | free | — | cafe | grasp, fill, pour | — |
+| `porcelain_tasting_cup_88mm` | 88 × 88 × 50 | 112 | free | — | cafe | grasp, fill, pour | — |
+| `porcelain_tasting_cup_94mm` | 94 × 94 × 51 | 130 | free | — | cafe | grasp, fill, pour | — |
+
+## tumblers
+
+![tumblers](catalog/tumblers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `juice_tumbler_60mm` | 60 × 60 × 94 | 115 | free | — | cafe | grasp, fill, pour | — |
+| `juice_tumbler_68mm` | 68 × 68 × 99 | 156 | free | — | cafe | grasp, fill, pour | — |
+| `juice_tumbler_76mm` | 76 × 76 × 104 | 205 | free | — | cafe | grasp, fill, pour | — |
+| `juice_tumbler_84mm` | 84 × 84 × 109 | 262 | free | — | cafe | grasp, fill, pour | — |
+| `juice_tumbler_92mm` | 92 × 92 × 114 | 329 | free | — | cafe | grasp, fill, pour | — |
+| `water_tumbler_60mm` | 60 × 60 × 116 | 144 | free | — | cafe | grasp, fill, pour | — |
+| `water_tumbler_68mm` | 68 × 68 × 122 | 195 | free | — | cafe | grasp, fill, pour | — |
+| `water_tumbler_76mm` | 76 × 76 × 128 | 255 | free | — | cafe | grasp, fill, pour | — |
+| `water_tumbler_84mm` | 84 × 84 × 134 | 326 | free | — | cafe | grasp, fill, pour | — |
+| `water_tumbler_92mm` | 92 × 92 × 140 | 409 | free | — | cafe | grasp, fill, pour | — |
+| `rocks_tumbler_60mm` | 60 × 60 × 76 | 147 | free | — | cafe | grasp, fill, pour | — |
+| `rocks_tumbler_68mm` | 68 × 68 × 80 | 198 | free | — | cafe | grasp, fill, pour | — |
+| `rocks_tumbler_76mm` | 76 × 76 × 84 | 260 | free | — | cafe | grasp, fill, pour | — |
+| `rocks_tumbler_84mm` | 84 × 84 × 88 | 333 | free | — | cafe | grasp, fill, pour | — |
+| `rocks_tumbler_92mm` | 92 × 92 × 92 | 417 | free | — | cafe | grasp, fill, pour | — |
+| `cooler_tumbler_60mm` | 60 × 60 × 140 | 164 | free | — | cafe | grasp, fill, pour | — |
+| `cooler_tumbler_68mm` | 68 × 68 × 148 | 223 | free | — | cafe | grasp, fill, pour | — |
+| `cooler_tumbler_76mm` | 76 × 76 × 155 | 292 | free | — | cafe | grasp, fill, pour | — |
+| `cooler_tumbler_84mm` | 84 × 84 × 162 | 373 | free | — | cafe | grasp, fill, pour | — |
+| `cooler_tumbler_92mm` | 92 × 92 × 170 | 469 | free | — | cafe | grasp, fill, pour | — |
+| `soda_tumbler_60mm` | 60 × 60 × 130 | 122 | free | — | cafe | grasp, fill, pour | — |
+| `soda_tumbler_68mm` | 68 × 68 × 137 | 165 | free | — | cafe | grasp, fill, pour | — |
+| `soda_tumbler_76mm` | 76 × 76 × 144 | 216 | free | — | cafe | grasp, fill, pour | — |
+| `soda_tumbler_84mm` | 84 × 84 × 151 | 277 | free | — | cafe | grasp, fill, pour | — |
+| `soda_tumbler_92mm` | 92 × 92 × 158 | 347 | free | — | cafe | grasp, fill, pour | — |
+| `lemonade_tumbler_60mm` | 60 × 60 × 102 | 132 | free | — | cafe | grasp, fill, pour | — |
+| `lemonade_tumbler_68mm` | 68 × 68 × 108 | 180 | free | — | cafe | grasp, fill, pour | — |
+| `lemonade_tumbler_76mm` | 76 × 76 × 113 | 235 | free | — | cafe | grasp, fill, pour | — |
+| `lemonade_tumbler_84mm` | 84 × 84 × 118 | 300 | free | — | cafe | grasp, fill, pour | — |
+| `lemonade_tumbler_92mm` | 92 × 92 × 124 | 378 | free | — | cafe | grasp, fill, pour | — |
+
+## dessert_stems
+
+![dessert_stems](catalog/dessert_stems.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gelato_stem_90mm` | 90 × 90 × 90 | 148 | free | — | cafe | grasp, fill, serve | — |
+| `gelato_stem_100mm` | 100 × 100 × 94 | 190 | free | — | cafe | grasp, fill, serve | — |
+| `gelato_stem_110mm` | 110 × 110 × 98 | 240 | free | — | cafe | grasp, fill, serve | — |
+| `gelato_stem_120mm` | 120 × 120 × 102 | 297 | free | — | cafe | grasp, fill, serve | — |
+| `gelato_stem_130mm` | 130 × 130 × 106 | 363 | free | — | cafe | grasp, fill, serve | — |
+| `sundae_stem_90mm` | 90 × 90 × 129 | 210 | free | — | cafe | grasp, fill, serve | — |
+| `sundae_stem_100mm` | 100 × 100 × 134 | 269 | free | — | cafe | grasp, fill, serve | — |
+| `sundae_stem_110mm` | 110 × 110 × 140 | 340 | free | — | cafe | grasp, fill, serve | — |
+| `sundae_stem_120mm` | 120 × 120 × 146 | 422 | free | — | cafe | grasp, fill, serve | — |
+| `sundae_stem_130mm` | 130 × 130 × 151 | 512 | free | — | cafe | grasp, fill, serve | — |
+| `parfait_stem_90mm` | 90 × 90 × 152 | 223 | free | — | cafe | grasp, fill, serve | — |
+| `parfait_stem_100mm` | 100 × 100 × 158 | 286 | free | — | cafe | grasp, fill, serve | — |
+| `parfait_stem_110mm` | 110 × 110 × 165 | 361 | free | — | cafe | grasp, fill, serve | — |
+| `parfait_stem_120mm` | 120 × 120 × 172 | 448 | free | — | cafe | grasp, fill, serve | — |
+| `parfait_stem_130mm` | 130 × 130 × 179 | 547 | free | — | cafe | grasp, fill, serve | — |
+| `sherbet_stem_90mm` | 90 × 90 × 79 | 143 | free | — | cafe | grasp, fill, serve | — |
+| `sherbet_stem_100mm` | 100 × 100 × 82 | 183 | free | — | cafe | grasp, fill, serve | — |
+| `sherbet_stem_110mm` | 110 × 110 × 86 | 232 | free | — | cafe | grasp, fill, serve | — |
+| `sherbet_stem_120mm` | 120 × 120 × 90 | 289 | free | — | cafe | grasp, fill, serve | — |
+| `sherbet_stem_130mm` | 130 × 130 × 93 | 350 | free | — | cafe | grasp, fill, serve | — |
+| `trifle_stem_90mm` | 90 × 90 × 115 | 160 | free | — | cafe | grasp, fill, serve | — |
+| `trifle_stem_100mm` | 100 × 100 × 120 | 206 | free | — | cafe | grasp, fill, serve | — |
+| `trifle_stem_110mm` | 110 × 110 × 125 | 260 | free | — | cafe | grasp, fill, serve | — |
+| `trifle_stem_120mm` | 120 × 120 × 130 | 322 | free | — | cafe | grasp, fill, serve | — |
+| `trifle_stem_130mm` | 130 × 130 × 135 | 392 | free | — | cafe | grasp, fill, serve | — |
+| `granita_stem_90mm` | 90 × 90 × 99 | 139 | free | — | cafe | grasp, fill, serve | — |
+| `granita_stem_100mm` | 100 × 100 × 104 | 181 | free | — | cafe | grasp, fill, serve | — |
+| `granita_stem_110mm` | 110 × 110 × 108 | 227 | free | — | cafe | grasp, fill, serve | — |
+| `granita_stem_120mm` | 120 × 120 × 112 | 280 | free | — | cafe | grasp, fill, serve | — |
+| `granita_stem_130mm` | 130 × 130 × 117 | 343 | free | — | cafe | grasp, fill, serve | — |
+
+## dipping_dishes
+
+![dipping_dishes](catalog/dipping_dishes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `soy_saucer_68mm` | 68 × 68 × 17 | 31 | free | — | kitchen | grasp, fill, serve | — |
+| `soy_saucer_76mm` | 76 × 76 × 18 | 41 | free | — | kitchen | grasp, fill, serve | — |
+| `soy_saucer_84mm` | 84 × 84 × 19 | 53 | free | — | kitchen | grasp, fill, serve | — |
+| `soy_saucer_92mm` | 92 × 92 × 20 | 67 | free | — | kitchen | grasp, fill, serve | — |
+| `soy_saucer_100mm` | 100 × 100 × 21 | 83 | free | — | kitchen | grasp, fill, serve | — |
+| `olive_dipping_dish_68mm` | 68 × 68 × 28 | 46 | free | — | kitchen | grasp, fill, serve | — |
+| `olive_dipping_dish_76mm` | 76 × 76 × 30 | 61 | free | — | kitchen | grasp, fill, serve | — |
+| `olive_dipping_dish_84mm` | 84 × 84 × 31 | 77 | free | — | kitchen | grasp, fill, serve | — |
+| `olive_dipping_dish_92mm` | 92 × 92 × 32 | 95 | free | — | kitchen | grasp, fill, serve | — |
+| `olive_dipping_dish_100mm` | 100 × 100 × 34 | 120 | free | — | kitchen | grasp, fill, serve | — |
+| `chutney_dish_68mm` | 68 × 68 × 34 | 54 | free | — | kitchen | grasp, fill, serve | — |
+| `chutney_dish_76mm` | 76 × 76 × 35 | 70 | free | — | kitchen | grasp, fill, serve | — |
+| `chutney_dish_84mm` | 84 × 84 × 37 | 90 | free | — | kitchen | grasp, fill, serve | — |
+| `chutney_dish_92mm` | 92 × 92 × 39 | 114 | free | — | kitchen | grasp, fill, serve | — |
+| `chutney_dish_100mm` | 100 × 100 × 40 | 138 | free | — | kitchen | grasp, fill, serve | — |
+| `salsa_dish_68mm` | 68 × 68 × 40 | 62 | free | — | kitchen | grasp, fill, serve | — |
+| `salsa_dish_76mm` | 76 × 76 × 42 | 81 | free | — | kitchen | grasp, fill, serve | — |
+| `salsa_dish_84mm` | 84 × 84 × 44 | 104 | free | — | kitchen | grasp, fill, serve | — |
+| `salsa_dish_92mm` | 92 × 92 × 46 | 130 | free | — | kitchen | grasp, fill, serve | — |
+| `salsa_dish_100mm` | 100 × 100 × 48 | 161 | free | — | kitchen | grasp, fill, serve | — |
+| `butter_saucer_68mm` | 68 × 68 × 22 | 38 | free | — | kitchen | grasp, fill, serve | — |
+| `butter_saucer_76mm` | 76 × 76 × 23 | 50 | free | — | kitchen | grasp, fill, serve | — |
+| `butter_saucer_84mm` | 84 × 84 × 24 | 64 | free | — | kitchen | grasp, fill, serve | — |
+| `butter_saucer_92mm` | 92 × 92 × 25 | 80 | free | — | kitchen | grasp, fill, serve | — |
+| `butter_saucer_100mm` | 100 × 100 × 26 | 98 | free | — | kitchen | grasp, fill, serve | — |
+| `relish_dish_68mm` | 68 × 68 × 27 | 41 | free | — | kitchen | grasp, fill, serve | — |
+| `relish_dish_76mm` | 76 × 76 × 28 | 54 | free | — | kitchen | grasp, fill, serve | — |
+| `relish_dish_84mm` | 84 × 84 × 29 | 68 | free | — | kitchen | grasp, fill, serve | — |
+| `relish_dish_92mm` | 92 × 92 × 30 | 84 | free | — | kitchen | grasp, fill, serve | — |
+| `relish_dish_100mm` | 100 × 100 × 31 | 103 | free | — | kitchen | grasp, fill, serve | — |
+
+## flower_vases
+
+![flower_vases](catalog/flower_vases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `peony_vase_96mm` | 96 × 96 × 154 | 306 | free | — | living_room | grasp, fill, place | — |
+| `peony_vase_112mm` | 112 × 112 × 163 | 441 | free | — | living_room | grasp, fill, place | — |
+| `peony_vase_128mm` | 128 × 128 × 173 | 611 | free | — | living_room | grasp, fill, place | — |
+| `peony_vase_144mm` | 144 × 144 × 183 | 818 | free | — | living_room | grasp, fill, place | — |
+| `peony_vase_160mm` | 160 × 160 × 192 | 1060 | free | — | living_room | grasp, fill, place | — |
+| `rosebud_vase_96mm` | 96 × 96 × 205 | 240 | free | — | living_room | grasp, fill, place | — |
+| `rosebud_vase_112mm` | 112 × 112 × 218 | 347 | free | — | living_room | grasp, fill, place | — |
+| `rosebud_vase_128mm` | 128 × 128 × 231 | 480 | free | — | living_room | grasp, fill, place | — |
+| `rosebud_vase_144mm` | 144 × 144 × 244 | 642 | free | — | living_room | grasp, fill, place | — |
+| `rosebud_vase_160mm` | 160 × 160 × 257 | 834 | free | — | living_room | grasp, fill, place | — |
+| `lily_vase_96mm` | 96 × 96 × 237 | 355 | free | — | living_room | grasp, fill, place | — |
+| `lily_vase_112mm` | 112 × 112 × 252 | 513 | free | — | living_room | grasp, fill, place | — |
+| `lily_vase_128mm` | 128 × 128 × 267 | 710 | free | — | living_room | grasp, fill, place | — |
+| `lily_vase_144mm` | 144 × 144 × 282 | 949 | free | — | living_room | grasp, fill, place | — |
+| `lily_vase_160mm` | 160 × 160 × 297 | 1234 | free | — | living_room | grasp, fill, place | — |
+| `iris_vase_96mm` | 96 × 96 × 172 | 266 | free | — | living_room | grasp, fill, place | — |
+| `iris_vase_112mm` | 112 × 112 × 183 | 386 | free | — | living_room | grasp, fill, place | — |
+| `iris_vase_128mm` | 128 × 128 × 194 | 534 | free | — | living_room | grasp, fill, place | — |
+| `iris_vase_144mm` | 144 × 144 × 205 | 714 | free | — | living_room | grasp, fill, place | — |
+| `iris_vase_160mm` | 160 × 160 × 216 | 929 | free | — | living_room | grasp, fill, place | — |
+| `tulip_vase_96mm` | 96 × 96 × 138 | 285 | free | — | living_room | grasp, fill, place | — |
+| `tulip_vase_112mm` | 112 × 112 × 147 | 413 | free | — | living_room | grasp, fill, place | — |
+| `tulip_vase_128mm` | 128 × 128 × 156 | 573 | free | — | living_room | grasp, fill, place | — |
+| `tulip_vase_144mm` | 144 × 144 × 165 | 767 | free | — | living_room | grasp, fill, place | — |
+| `tulip_vase_160mm` | 160 × 160 × 174 | 999 | free | — | living_room | grasp, fill, place | — |
+| `willow_vase_96mm` | 96 × 96 × 253 | 392 | free | — | living_room | grasp, fill, place | — |
+| `willow_vase_112mm` | 112 × 112 × 269 | 567 | free | — | living_room | grasp, fill, place | — |
+| `willow_vase_128mm` | 128 × 128 × 285 | 785 | free | — | living_room | grasp, fill, place | — |
+| `willow_vase_144mm` | 144 × 144 × 301 | 1049 | free | — | living_room | grasp, fill, place | — |
+| `willow_vase_160mm` | 160 × 160 × 317 | 1364 | free | — | living_room | grasp, fill, place | — |
+
+## storage_crocks
+
+![storage_crocks](catalog/storage_crocks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `utensil_crock_110mm` | 110 × 110 × 168 | 429 | free | — | kitchen | grasp, fill, store | — |
+| `utensil_crock_125mm` | 125 × 125 × 177 | 584 | free | — | kitchen | grasp, fill, store | — |
+| `utensil_crock_140mm` | 140 × 140 × 186 | 770 | free | — | kitchen | grasp, fill, store | — |
+| `utensil_crock_155mm` | 155 × 155 × 195 | 990 | free | — | kitchen | grasp, fill, store | — |
+| `utensil_crock_170mm` | 170 × 170 × 204 | 1245 | free | — | kitchen | grasp, fill, store | — |
+| `pickle_crock_110mm` | 110 × 110 × 180 | 519 | free | — | kitchen | grasp, fill, store | — |
+| `pickle_crock_125mm` | 125 × 125 × 189 | 704 | free | — | kitchen | grasp, fill, store | — |
+| `pickle_crock_140mm` | 140 × 140 × 199 | 930 | free | — | kitchen | grasp, fill, store | — |
+| `pickle_crock_155mm` | 155 × 155 × 209 | 1197 | free | — | kitchen | grasp, fill, store | — |
+| `pickle_crock_170mm` | 170 × 170 × 218 | 1502 | free | — | kitchen | grasp, fill, store | — |
+| `butter_keeper_crock_110mm` | 110 × 110 × 76 | 240 | free | — | kitchen | grasp, fill, store | — |
+| `butter_keeper_crock_125mm` | 125 × 125 × 80 | 326 | free | — | kitchen | grasp, fill, store | — |
+| `butter_keeper_crock_140mm` | 140 × 140 × 84 | 430 | free | — | kitchen | grasp, fill, store | — |
+| `butter_keeper_crock_155mm` | 155 × 155 × 88 | 552 | free | — | kitchen | grasp, fill, store | — |
+| `butter_keeper_crock_170mm` | 170 × 170 × 92 | 694 | free | — | kitchen | grasp, fill, store | — |
+| `garlic_crock_110mm` | 110 × 110 × 111 | 287 | free | — | kitchen | grasp, fill, store | — |
+| `garlic_crock_125mm` | 125 × 125 × 117 | 391 | free | — | kitchen | grasp, fill, store | — |
+| `garlic_crock_140mm` | 140 × 140 × 123 | 516 | free | — | kitchen | grasp, fill, store | — |
+| `garlic_crock_155mm` | 155 × 155 × 129 | 663 | free | — | kitchen | grasp, fill, store | — |
+| `garlic_crock_170mm` | 170 × 170 × 135 | 835 | free | — | kitchen | grasp, fill, store | — |
+| `honey_crock_110mm` | 110 × 110 × 132 | 363 | free | — | kitchen | grasp, fill, store | — |
+| `honey_crock_125mm` | 125 × 125 × 139 | 493 | free | — | kitchen | grasp, fill, store | — |
+| `honey_crock_140mm` | 140 × 140 × 146 | 650 | free | — | kitchen | grasp, fill, store | — |
+| `honey_crock_155mm` | 155 × 155 × 153 | 835 | free | — | kitchen | grasp, fill, store | — |
+| `honey_crock_170mm` | 170 × 170 × 160 | 1050 | free | — | kitchen | grasp, fill, store | — |
+| `salt_crock_110mm` | 110 × 110 × 86 | 249 | free | — | kitchen | grasp, fill, store | — |
+| `salt_crock_125mm` | 125 × 125 × 90 | 336 | free | — | kitchen | grasp, fill, store | — |
+| `salt_crock_140mm` | 140 × 140 × 95 | 445 | free | — | kitchen | grasp, fill, store | — |
+| `salt_crock_155mm` | 155 × 155 × 100 | 574 | free | — | kitchen | grasp, fill, store | — |
+| `salt_crock_170mm` | 170 × 170 × 104 | 718 | free | — | kitchen | grasp, fill, store | — |
+
+## carafes
+
+![carafes](catalog/carafes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `breakfast_carafe_86mm` | 86 × 86 × 191 | 267 | free | — | cafe | grasp, fill, pour | — |
+| `breakfast_carafe_94mm` | 94 × 94 × 199 | 332 | free | — | cafe | grasp, fill, pour | — |
+| `breakfast_carafe_102mm` | 102 × 102 × 206 | 405 | free | — | cafe | grasp, fill, pour | — |
+| `breakfast_carafe_110mm` | 110 × 110 × 213 | 487 | free | — | cafe | grasp, fill, pour | — |
+| `breakfast_carafe_118mm` | 118 × 118 × 221 | 581 | free | — | cafe | grasp, fill, pour | — |
+| `water_carafe_86mm` | 86 × 86 × 243 | 347 | free | — | cafe | grasp, fill, pour | — |
+| `water_carafe_94mm` | 94 × 94 × 252 | 430 | free | — | cafe | grasp, fill, pour | — |
+| `water_carafe_102mm` | 102 × 102 × 261 | 524 | free | — | cafe | grasp, fill, pour | — |
+| `water_carafe_110mm` | 110 × 110 × 270 | 630 | free | — | cafe | grasp, fill, pour | — |
+| `water_carafe_118mm` | 118 × 118 × 279 | 750 | free | — | cafe | grasp, fill, pour | — |
+| `tea_carafe_86mm` | 86 × 86 × 166 | 257 | free | — | cafe | grasp, fill, pour | — |
+| `tea_carafe_94mm` | 94 × 94 × 173 | 320 | free | — | cafe | grasp, fill, pour | — |
+| `tea_carafe_102mm` | 102 × 102 × 179 | 390 | free | — | cafe | grasp, fill, pour | — |
+| `tea_carafe_110mm` | 110 × 110 × 185 | 469 | free | — | cafe | grasp, fill, pour | — |
+| `tea_carafe_118mm` | 118 × 118 × 192 | 560 | free | — | cafe | grasp, fill, pour | — |
+| `bedside_carafe_86mm` | 86 × 86 × 180 | 228 | free | — | cafe | grasp, fill, pour | — |
+| `bedside_carafe_94mm` | 94 × 94 × 187 | 283 | free | — | cafe | grasp, fill, pour | — |
+| `bedside_carafe_102mm` | 102 × 102 × 194 | 346 | free | — | cafe | grasp, fill, pour | — |
+| `bedside_carafe_110mm` | 110 × 110 × 201 | 417 | free | — | cafe | grasp, fill, pour | — |
+| `bedside_carafe_118mm` | 118 × 118 × 208 | 496 | free | — | cafe | grasp, fill, pour | — |
+| `juice_carafe_86mm` | 86 × 86 × 216 | 325 | free | — | cafe | grasp, fill, pour | — |
+| `juice_carafe_94mm` | 94 × 94 × 224 | 403 | free | — | cafe | grasp, fill, pour | — |
+| `juice_carafe_102mm` | 102 × 102 × 232 | 491 | free | — | cafe | grasp, fill, pour | — |
+| `juice_carafe_110mm` | 110 × 110 × 240 | 591 | free | — | cafe | grasp, fill, pour | — |
+| `juice_carafe_118mm` | 118 × 118 × 248 | 702 | free | — | cafe | grasp, fill, pour | — |
+| `cream_carafe_86mm` | 86 × 86 × 140 | 223 | free | — | cafe | grasp, fill, pour | — |
+| `cream_carafe_94mm` | 94 × 94 × 146 | 278 | free | — | cafe | grasp, fill, pour | — |
+| `cream_carafe_102mm` | 102 × 102 × 151 | 338 | free | — | cafe | grasp, fill, pour | — |
+| `cream_carafe_110mm` | 110 × 110 × 156 | 406 | free | — | cafe | grasp, fill, pour | — |
+| `cream_carafe_118mm` | 118 × 118 × 162 | 485 | free | — | cafe | grasp, fill, pour | — |
+
+## mortars
+
+![mortars](catalog/mortars.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `herb_mortar_105mm` | 105 × 105 × 62 | 416 | free | — | kitchen | grasp, fill, grind | — |
+| `herb_mortar_120mm` | 120 × 120 × 66 | 578 | free | — | kitchen | grasp, fill, grind | — |
+| `herb_mortar_135mm` | 135 × 135 × 69 | 765 | free | — | kitchen | grasp, fill, grind | — |
+| `herb_mortar_150mm` | 150 × 150 × 72 | 986 | free | — | kitchen | grasp, fill, grind | — |
+| `herb_mortar_165mm` | 165 × 165 × 76 | 1259 | free | — | kitchen | grasp, fill, grind | — |
+| `pepper_mortar_105mm` | 105 × 105 × 74 | 538 | free | — | kitchen | grasp, fill, grind | — |
+| `pepper_mortar_120mm` | 120 × 120 × 78 | 740 | free | — | kitchen | grasp, fill, grind | — |
+| `pepper_mortar_135mm` | 135 × 135 × 82 | 985 | free | — | kitchen | grasp, fill, grind | — |
+| `pepper_mortar_150mm` | 150 × 150 × 86 | 1275 | free | — | kitchen | grasp, fill, grind | — |
+| `pepper_mortar_165mm` | 165 × 165 × 90 | 1615 | free | — | kitchen | grasp, fill, grind | — |
+| `pesto_mortar_105mm` | 105 × 105 × 83 | 644 | free | — | kitchen | grasp, fill, grind | — |
+| `pesto_mortar_120mm` | 120 × 120 × 87 | 882 | free | — | kitchen | grasp, fill, grind | — |
+| `pesto_mortar_135mm` | 135 × 135 × 92 | 1180 | free | — | kitchen | grasp, fill, grind | — |
+| `pesto_mortar_150mm` | 150 × 150 × 97 | 1536 | free | — | kitchen | grasp, fill, grind | — |
+| `pesto_mortar_165mm` | 165 × 165 × 101 | 1935 | free | — | kitchen | grasp, fill, grind | — |
+| `garlic_mortar_105mm` | 105 × 105 × 68 | 470 | free | — | kitchen | grasp, fill, grind | — |
+| `garlic_mortar_120mm` | 120 × 120 × 71 | 641 | free | — | kitchen | grasp, fill, grind | — |
+| `garlic_mortar_135mm` | 135 × 135 × 75 | 857 | free | — | kitchen | grasp, fill, grind | — |
+| `garlic_mortar_150mm` | 150 × 150 × 79 | 1114 | free | — | kitchen | grasp, fill, grind | — |
+| `garlic_mortar_165mm` | 165 × 165 × 82 | 1400 | free | — | kitchen | grasp, fill, grind | — |
+| `seed_mortar_105mm` | 105 × 105 × 78 | 504 | free | — | kitchen | grasp, fill, grind | — |
+| `seed_mortar_120mm` | 120 × 120 × 83 | 701 | free | — | kitchen | grasp, fill, grind | — |
+| `seed_mortar_135mm` | 135 × 135 × 87 | 930 | free | — | kitchen | grasp, fill, grind | — |
+| `seed_mortar_150mm` | 150 × 150 × 91 | 1201 | free | — | kitchen | grasp, fill, grind | — |
+| `seed_mortar_165mm` | 165 × 165 × 96 | 1533 | free | — | kitchen | grasp, fill, grind | — |
+| `spice_mortar_105mm` | 105 × 105 × 88 | 717 | free | — | kitchen | grasp, fill, grind | — |
+| `spice_mortar_120mm` | 120 × 120 × 93 | 990 | free | — | kitchen | grasp, fill, grind | — |
+| `spice_mortar_135mm` | 135 × 135 × 98 | 1320 | free | — | kitchen | grasp, fill, grind | — |
+| `spice_mortar_150mm` | 150 × 150 × 103 | 1713 | free | — | kitchen | grasp, fill, grind | — |
+| `spice_mortar_165mm` | 165 × 165 × 108 | 2173 | free | — | kitchen | grasp, fill, grind | — |
+
+## catchalls
+
+![catchalls](catalog/catchalls.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `key_catchall_120mm` | 120 × 120 × 34 | 66 | free | — | entryway | grasp, fill, sort | — |
+| `key_catchall_145mm` | 145 × 145 × 36 | 101 | free | — | entryway | grasp, fill, sort | — |
+| `key_catchall_170mm` | 170 × 170 × 39 | 151 | free | — | entryway | grasp, fill, sort | — |
+| `key_catchall_195mm` | 195 × 195 × 42 | 214 | free | — | entryway | grasp, fill, sort | — |
+| `key_catchall_220mm` | 220 × 220 × 44 | 285 | free | — | entryway | grasp, fill, sort | — |
+| `coin_catchall_120mm` | 120 × 120 × 29 | 54 | free | — | entryway | grasp, fill, sort | — |
+| `coin_catchall_145mm` | 145 × 145 × 31 | 85 | free | — | entryway | grasp, fill, sort | — |
+| `coin_catchall_170mm` | 170 × 170 × 33 | 124 | free | — | entryway | grasp, fill, sort | — |
+| `coin_catchall_195mm` | 195 × 195 × 35 | 173 | free | — | entryway | grasp, fill, sort | — |
+| `coin_catchall_220mm` | 220 × 220 × 37 | 233 | free | — | entryway | grasp, fill, sort | — |
+| `trinket_catchall_120mm` | 120 × 120 × 39 | 74 | free | — | entryway | grasp, fill, sort | — |
+| `trinket_catchall_145mm` | 145 × 145 × 42 | 117 | free | — | entryway | grasp, fill, sort | — |
+| `trinket_catchall_170mm` | 170 × 170 × 45 | 172 | free | — | entryway | grasp, fill, sort | — |
+| `trinket_catchall_195mm` | 195 × 195 × 48 | 241 | free | — | entryway | grasp, fill, sort | — |
+| `trinket_catchall_220mm` | 220 × 220 × 51 | 326 | free | — | entryway | grasp, fill, sort | — |
+| `ring_catchall_120mm` | 120 × 120 × 23 | 46 | free | — | entryway | grasp, fill, sort | — |
+| `ring_catchall_145mm` | 145 × 145 × 24 | 70 | free | — | entryway | grasp, fill, sort | — |
+| `ring_catchall_170mm` | 170 × 170 × 26 | 104 | free | — | entryway | grasp, fill, sort | — |
+| `ring_catchall_195mm` | 195 × 195 × 28 | 147 | free | — | entryway | grasp, fill, sort | — |
+| `ring_catchall_220mm` | 220 × 220 × 29 | 194 | free | — | entryway | grasp, fill, sort | — |
+| `bead_catchall_120mm` | 120 × 120 × 43 | 83 | free | — | entryway | grasp, fill, sort | — |
+| `bead_catchall_145mm` | 145 × 145 × 46 | 130 | free | — | entryway | grasp, fill, sort | — |
+| `bead_catchall_170mm` | 170 × 170 × 49 | 190 | free | — | entryway | grasp, fill, sort | — |
+| `bead_catchall_195mm` | 195 × 195 × 52 | 265 | free | — | entryway | grasp, fill, sort | — |
+| `bead_catchall_220mm` | 220 × 220 × 55 | 357 | free | — | entryway | grasp, fill, sort | — |
+| `button_catchall_120mm` | 120 × 120 × 31 | 55 | free | — | entryway | grasp, fill, sort | — |
+| `button_catchall_145mm` | 145 × 145 × 34 | 89 | free | — | entryway | grasp, fill, sort | — |
+| `button_catchall_170mm` | 170 × 170 × 36 | 129 | free | — | entryway | grasp, fill, sort | — |
+| `button_catchall_195mm` | 195 × 195 × 38 | 179 | free | — | entryway | grasp, fill, sort | — |
+| `button_catchall_220mm` | 220 × 220 × 41 | 246 | free | — | entryway | grasp, fill, sort | — |
+
+## cachepots
+
+![cachepots](catalog/cachepots.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `fern_cachepot_100mm` | 100 × 100 × 121 | 212 | free | — | greenhouse | grasp, fill, plant | — |
+| `fern_cachepot_130mm` | 130 × 130 × 133 | 393 | free | — | greenhouse | grasp, fill, plant | — |
+| `fern_cachepot_160mm` | 160 × 160 × 145 | 649 | free | — | greenhouse | grasp, fill, plant | — |
+| `fern_cachepot_190mm` | 190 × 190 × 157 | 991 | free | — | greenhouse | grasp, fill, plant | — |
+| `fern_cachepot_220mm` | 220 × 220 × 169 | 1430 | free | — | greenhouse | grasp, fill, plant | — |
+| `orchid_cachepot_100mm` | 100 × 100 × 154 | 269 | free | — | greenhouse | grasp, fill, plant | — |
+| `orchid_cachepot_130mm` | 130 × 130 × 169 | 499 | free | — | greenhouse | grasp, fill, plant | — |
+| `orchid_cachepot_160mm` | 160 × 160 × 185 | 827 | free | — | greenhouse | grasp, fill, plant | — |
+| `orchid_cachepot_190mm` | 190 × 190 × 201 | 1267 | free | — | greenhouse | grasp, fill, plant | — |
+| `orchid_cachepot_220mm` | 220 × 220 × 216 | 1826 | free | — | greenhouse | grasp, fill, plant | — |
+| `aloe_cachepot_100mm` | 100 × 100 × 86 | 165 | free | — | greenhouse | grasp, fill, plant | — |
+| `aloe_cachepot_130mm` | 130 × 130 × 95 | 308 | free | — | greenhouse | grasp, fill, plant | — |
+| `aloe_cachepot_160mm` | 160 × 160 × 104 | 510 | free | — | greenhouse | grasp, fill, plant | — |
+| `aloe_cachepot_190mm` | 190 × 190 × 113 | 781 | free | — | greenhouse | grasp, fill, plant | — |
+| `aloe_cachepot_220mm` | 220 × 220 × 122 | 1131 | free | — | greenhouse | grasp, fill, plant | — |
+| `cactus_cachepot_100mm` | 100 × 100 × 99 | 188 | free | — | greenhouse | grasp, fill, plant | — |
+| `cactus_cachepot_130mm` | 130 × 130 × 109 | 349 | free | — | greenhouse | grasp, fill, plant | — |
+| `cactus_cachepot_160mm` | 160 × 160 × 119 | 577 | free | — | greenhouse | grasp, fill, plant | — |
+| `cactus_cachepot_190mm` | 190 × 190 × 129 | 882 | free | — | greenhouse | grasp, fill, plant | — |
+| `cactus_cachepot_220mm` | 220 × 220 × 139 | 1274 | free | — | greenhouse | grasp, fill, plant | — |
+| `bonsai_cachepot_100mm` | 100 × 100 × 63 | 149 | free | — | greenhouse | grasp, fill, plant | — |
+| `bonsai_cachepot_130mm` | 130 × 130 × 70 | 280 | free | — | greenhouse | grasp, fill, plant | — |
+| `bonsai_cachepot_160mm` | 160 × 160 × 76 | 460 | free | — | greenhouse | grasp, fill, plant | — |
+| `bonsai_cachepot_190mm` | 190 × 190 × 82 | 700 | free | — | greenhouse | grasp, fill, plant | — |
+| `bonsai_cachepot_220mm` | 220 × 220 × 89 | 1018 | free | — | greenhouse | grasp, fill, plant | — |
+| `ivy_cachepot_100mm` | 100 × 100 × 130 | 238 | free | — | greenhouse | grasp, fill, plant | — |
+| `ivy_cachepot_130mm` | 130 × 130 × 143 | 442 | free | — | greenhouse | grasp, fill, plant | — |
+| `ivy_cachepot_160mm` | 160 × 160 × 156 | 730 | free | — | greenhouse | grasp, fill, plant | — |
+| `ivy_cachepot_190mm` | 190 × 190 × 169 | 1115 | free | — | greenhouse | grasp, fill, plant | — |
+| `ivy_cachepot_220mm` | 220 × 220 × 182 | 1610 | free | — | greenhouse | grasp, fill, plant | — |
+
+## sauce_pans
+
+![sauce_pans](catalog/sauce_pans.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `saucier_pan_152mm` | 152 × 321 × 73 | 528 | free | — | kitchen | grasp, cook, lift | — |
+| `saucier_pan_168mm` | 168 × 334 × 76 | 632 | free | — | kitchen | grasp, cook, lift | — |
+| `saucier_pan_184mm` | 184 × 348 × 79 | 750 | free | — | kitchen | grasp, cook, lift | — |
+| `saucier_pan_200mm` | 200 × 362 × 82 | 880 | free | — | kitchen | grasp, cook, lift | — |
+| `saucier_pan_216mm` | 216 × 375 × 85 | 1021 | free | — | kitchen | grasp, cook, lift | — |
+| `milk_saucepan_152mm` | 152 × 300 × 100 | 582 | free | — | kitchen | grasp, cook, lift | — |
+| `milk_saucepan_168mm` | 168 × 312 × 104 | 696 | free | — | kitchen | grasp, cook, lift | — |
+| `milk_saucepan_184mm` | 184 × 325 × 108 | 825 | free | — | kitchen | grasp, cook, lift | — |
+| `milk_saucepan_200mm` | 200 × 338 × 112 | 967 | free | — | kitchen | grasp, cook, lift | — |
+| `milk_saucepan_216mm` | 216 × 350 × 116 | 1120 | free | — | kitchen | grasp, cook, lift | — |
+| `risotto_pan_152mm` | 152 × 337 × 59 | 610 | free | — | kitchen | grasp, cook, lift | — |
+| `risotto_pan_168mm` | 168 × 352 × 61 | 728 | free | — | kitchen | grasp, cook, lift | — |
+| `risotto_pan_184mm` | 184 × 366 × 64 | 870 | free | — | kitchen | grasp, cook, lift | — |
+| `risotto_pan_200mm` | 200 × 380 × 67 | 1028 | free | — | kitchen | grasp, cook, lift | — |
+| `risotto_pan_216mm` | 216 × 395 × 69 | 1188 | free | — | kitchen | grasp, cook, lift | — |
+| `reduction_pan_152mm` | 152 × 324 × 80 | 487 | free | — | kitchen | grasp, cook, lift | — |
+| `reduction_pan_168mm` | 168 × 337 × 84 | 588 | free | — | kitchen | grasp, cook, lift | — |
+| `reduction_pan_184mm` | 184 × 351 × 87 | 695 | free | — | kitchen | grasp, cook, lift | — |
+| `reduction_pan_200mm` | 200 × 365 × 90 | 813 | free | — | kitchen | grasp, cook, lift | — |
+| `reduction_pan_216mm` | 216 × 378 × 94 | 949 | free | — | kitchen | grasp, cook, lift | — |
+| `braising_pan_152mm` | 152 × 359 × 65 | 649 | free | — | kitchen | grasp, cook, lift | — |
+| `braising_pan_168mm` | 168 × 374 × 68 | 782 | free | — | kitchen | grasp, cook, lift | — |
+| `braising_pan_184mm` | 184 × 389 × 71 | 930 | free | — | kitchen | grasp, cook, lift | — |
+| `braising_pan_200mm` | 200 × 404 × 74 | 1094 | free | — | kitchen | grasp, cook, lift | — |
+| `braising_pan_216mm` | 216 × 419 × 77 | 1275 | free | — | kitchen | grasp, cook, lift | — |
+| `porridge_pan_152mm` | 152 × 338 × 90 | 638 | free | — | kitchen | grasp, cook, lift | — |
+| `porridge_pan_168mm` | 168 × 353 × 94 | 769 | free | — | kitchen | grasp, cook, lift | — |
+| `porridge_pan_184mm` | 184 × 367 × 98 | 913 | free | — | kitchen | grasp, cook, lift | — |
+| `porridge_pan_200mm` | 200 × 381 × 102 | 1072 | free | — | kitchen | grasp, cook, lift | — |
+| `porridge_pan_216mm` | 216 × 396 × 106 | 1251 | free | — | kitchen | grasp, cook, lift | — |
+
+## griddle_plates
+
+![griddle_plates](catalog/griddle_plates.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `panini_plate_235mm` | 235 × 172 × 29 | 811 | free | — | kitchen | grasp, cook, place | — |
+| `panini_plate_260mm` | 260 × 180 × 31 | 1004 | free | — | kitchen | grasp, cook, place | — |
+| `panini_plate_285mm` | 285 × 187 × 32 | 1180 | free | — | kitchen | grasp, cook, place | — |
+| `panini_plate_310mm` | 310 × 194 × 33 | 1373 | free | — | kitchen | grasp, cook, place | — |
+| `panini_plate_335mm` | 335 × 202 × 35 | 1639 | free | — | kitchen | grasp, cook, place | — |
+| `breakfast_griddle_235mm` | 235 × 185 × 26 | 747 | free | — | kitchen | grasp, cook, place | — |
+| `breakfast_griddle_260mm` | 260 × 193 × 27 | 895 | free | — | kitchen | grasp, cook, place | — |
+| `breakfast_griddle_285mm` | 285 × 201 × 28 | 1060 | free | — | kitchen | grasp, cook, place | — |
+| `breakfast_griddle_310mm` | 310 × 209 × 29 | 1242 | free | — | kitchen | grasp, cook, place | — |
+| `breakfast_griddle_335mm` | 335 × 217 × 30 | 1441 | free | — | kitchen | grasp, cook, place | — |
+| `searing_plate_235mm` | 235 × 212 × 35 | 1043 | free | — | kitchen | grasp, cook, place | — |
+| `searing_plate_260mm` | 260 × 221 × 36 | 1237 | free | — | kitchen | grasp, cook, place | — |
+| `searing_plate_285mm` | 285 × 230 × 38 | 1490 | free | — | kitchen | grasp, cook, place | — |
+| `searing_plate_310mm` | 310 × 239 × 40 | 1773 | free | — | kitchen | grasp, cook, place | — |
+| `searing_plate_335mm` | 335 × 248 × 41 | 2038 | free | — | kitchen | grasp, cook, place | — |
+| `stovetop_grill_235mm` | 235 × 177 × 38 | 902 | free | — | kitchen | grasp, cook, place | — |
+| `stovetop_grill_260mm` | 260 × 184 × 39 | 1064 | free | — | kitchen | grasp, cook, place | — |
+| `stovetop_grill_285mm` | 285 × 192 × 41 | 1280 | free | — | kitchen | grasp, cook, place | — |
+| `stovetop_grill_310mm` | 310 × 200 × 43 | 1521 | free | — | kitchen | grasp, cook, place | — |
+| `stovetop_grill_335mm` | 335 × 207 × 44 | 1741 | free | — | kitchen | grasp, cook, place | — |
+| `sandwich_press_plate_235mm` | 235 × 158 × 32 | 762 | free | — | kitchen | grasp, cook, place | — |
+| `sandwich_press_plate_260mm` | 260 × 165 × 34 | 935 | free | — | kitchen | grasp, cook, place | — |
+| `sandwich_press_plate_285mm` | 285 × 172 × 35 | 1100 | free | — | kitchen | grasp, cook, place | — |
+| `sandwich_press_plate_310mm` | 310 × 179 × 36 | 1281 | free | — | kitchen | grasp, cook, place | — |
+| `sandwich_press_plate_335mm` | 335 × 186 × 38 | 1518 | free | — | kitchen | grasp, cook, place | — |
+| `camp_griddle_235mm` | 235 × 224 × 30 | 739 | free | — | kitchen | grasp, cook, place | — |
+| `camp_griddle_260mm` | 260 × 233 × 32 | 908 | free | — | kitchen | grasp, cook, place | — |
+| `camp_griddle_285mm` | 285 × 243 × 33 | 1070 | free | — | kitchen | grasp, cook, place | — |
+| `camp_griddle_310mm` | 310 × 253 × 34 | 1248 | free | — | kitchen | grasp, cook, place | — |
+| `camp_griddle_335mm` | 335 × 262 × 36 | 1479 | free | — | kitchen | grasp, cook, place | — |
+
+## box_graters
+
+![box_graters](catalog/box_graters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `zest_box_grater_75mm` | 75 × 61 × 167 | 95 | free | — | kitchen | grasp, scrape | — |
+| `zest_box_grater_85mm` | 85 × 64 × 175 | 119 | free | — | kitchen | grasp, scrape | — |
+| `zest_box_grater_95mm` | 95 × 67 × 184 | 146 | free | — | kitchen | grasp, scrape | — |
+| `zest_box_grater_105mm` | 105 × 70 × 193 | 177 | free | — | kitchen | grasp, scrape | — |
+| `zest_box_grater_115mm` | 115 × 73 × 201 | 210 | free | — | kitchen | grasp, scrape | — |
+| `cheddar_grater_75mm` | 75 × 73 × 197 | 127 | free | — | kitchen | grasp, scrape | — |
+| `cheddar_grater_85mm` | 85 × 77 × 208 | 160 | free | — | kitchen | grasp, scrape | — |
+| `cheddar_grater_95mm` | 95 × 81 × 218 | 197 | free | — | kitchen | grasp, scrape | — |
+| `cheddar_grater_105mm` | 105 × 85 × 228 | 239 | free | — | kitchen | grasp, scrape | — |
+| `cheddar_grater_115mm` | 115 × 89 × 239 | 287 | free | — | kitchen | grasp, scrape | — |
+| `root_grater_75mm` | 75 × 77 × 185 | 132 | free | — | kitchen | grasp, scrape | — |
+| `root_grater_85mm` | 85 × 81 × 194 | 165 | free | — | kitchen | grasp, scrape | — |
+| `root_grater_95mm` | 95 × 85 × 204 | 204 | free | — | kitchen | grasp, scrape | — |
+| `root_grater_105mm` | 105 × 89 × 214 | 248 | free | — | kitchen | grasp, scrape | — |
+| `root_grater_115mm` | 115 × 93 × 223 | 295 | free | — | kitchen | grasp, scrape | — |
+| `nutmeg_grater_75mm` | 75 × 57 × 137 | 80 | free | — | kitchen | grasp, scrape | — |
+| `nutmeg_grater_85mm` | 85 × 60 × 144 | 101 | free | — | kitchen | grasp, scrape | — |
+| `nutmeg_grater_95mm` | 95 × 63 × 151 | 124 | free | — | kitchen | grasp, scrape | — |
+| `nutmeg_grater_105mm` | 105 × 66 × 158 | 150 | free | — | kitchen | grasp, scrape | — |
+| `nutmeg_grater_115mm` | 115 × 69 × 165 | 180 | free | — | kitchen | grasp, scrape | — |
+| `salad_grater_75mm` | 75 × 66 × 176 | 106 | free | — | kitchen | grasp, scrape | — |
+| `salad_grater_85mm` | 85 × 70 × 185 | 133 | free | — | kitchen | grasp, scrape | — |
+| `salad_grater_95mm` | 95 × 73 × 194 | 163 | free | — | kitchen | grasp, scrape | — |
+| `salad_grater_105mm` | 105 × 76 × 203 | 196 | free | — | kitchen | grasp, scrape | — |
+| `salad_grater_115mm` | 115 × 80 × 212 | 236 | free | — | kitchen | grasp, scrape | — |
+| `fine_box_grater_75mm` | 75 × 62 × 191 | 112 | free | — | kitchen | grasp, scrape | — |
+| `fine_box_grater_85mm` | 85 × 65 × 201 | 140 | free | — | kitchen | grasp, scrape | — |
+| `fine_box_grater_95mm` | 95 × 68 × 211 | 172 | free | — | kitchen | grasp, scrape | — |
+| `fine_box_grater_105mm` | 105 × 71 × 221 | 208 | free | — | kitchen | grasp, scrape | — |
+| `fine_box_grater_115mm` | 115 × 74 × 231 | 248 | free | — | kitchen | grasp, scrape | — |
+
+## straining_baskets
+
+![straining_baskets](catalog/straining_baskets.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `berry_strainer_140mm` | 140 × 130 × 63 | 109 | free | — | kitchen | grasp, strain, lift | — |
+| `berry_strainer_165mm` | 165 × 139 × 67 | 146 | free | — | kitchen | grasp, strain, lift | — |
+| `berry_strainer_190mm` | 190 × 148 × 71 | 190 | free | — | kitchen | grasp, strain, lift | — |
+| `berry_strainer_215mm` | 215 × 157 × 75 | 241 | free | — | kitchen | grasp, strain, lift | — |
+| `berry_strainer_240mm` | 240 × 166 × 79 | 300 | free | — | kitchen | grasp, strain, lift | — |
+| `noodle_strainer_140mm` | 140 × 157 × 83 | 132 | free | — | kitchen | grasp, strain, lift | — |
+| `noodle_strainer_165mm` | 165 × 167 × 88 | 175 | free | — | kitchen | grasp, strain, lift | — |
+| `noodle_strainer_190mm` | 190 × 178 × 94 | 230 | free | — | kitchen | grasp, strain, lift | — |
+| `noodle_strainer_215mm` | 215 × 189 × 100 | 294 | free | — | kitchen | grasp, strain, lift | — |
+| `noodle_strainer_240mm` | 240 × 199 × 105 | 363 | free | — | kitchen | grasp, strain, lift | — |
+| `tea_leaf_basket_140mm` | 140 × 119 × 93 | 105 | free | — | kitchen | grasp, strain, lift | — |
+| `tea_leaf_basket_165mm` | 165 × 127 × 99 | 140 | free | — | kitchen | grasp, strain, lift | — |
+| `tea_leaf_basket_190mm` | 190 × 135 × 105 | 182 | free | — | kitchen | grasp, strain, lift | — |
+| `tea_leaf_basket_215mm` | 215 × 143 × 111 | 231 | free | — | kitchen | grasp, strain, lift | — |
+| `tea_leaf_basket_240mm` | 240 × 151 × 117 | 287 | free | — | kitchen | grasp, strain, lift | — |
+| `rice_wash_basket_140mm` | 140 × 143 × 57 | 95 | free | — | kitchen | grasp, strain, lift | — |
+| `rice_wash_basket_165mm` | 165 × 152 × 61 | 128 | free | — | kitchen | grasp, strain, lift | — |
+| `rice_wash_basket_190mm` | 190 × 162 × 65 | 167 | free | — | kitchen | grasp, strain, lift | — |
+| `rice_wash_basket_215mm` | 215 × 172 × 69 | 213 | free | — | kitchen | grasp, strain, lift | — |
+| `rice_wash_basket_240mm` | 240 × 181 × 73 | 265 | free | — | kitchen | grasp, strain, lift | — |
+| `herb_rinse_basket_140mm` | 140 × 112 × 51 | 88 | free | — | kitchen | grasp, strain, lift | — |
+| `herb_rinse_basket_165mm` | 165 × 119 × 55 | 119 | free | — | kitchen | grasp, strain, lift | — |
+| `herb_rinse_basket_190mm` | 190 × 127 × 58 | 154 | free | — | kitchen | grasp, strain, lift | — |
+| `herb_rinse_basket_215mm` | 215 × 135 × 61 | 195 | free | — | kitchen | grasp, strain, lift | — |
+| `herb_rinse_basket_240mm` | 240 × 142 × 65 | 244 | free | — | kitchen | grasp, strain, lift | — |
+| `salad_strainer_140mm` | 140 × 166 × 71 | 128 | free | — | kitchen | grasp, strain, lift | — |
+| `salad_strainer_165mm` | 165 × 177 × 76 | 173 | free | — | kitchen | grasp, strain, lift | — |
+| `salad_strainer_190mm` | 190 × 188 × 81 | 225 | free | — | kitchen | grasp, strain, lift | — |
+| `salad_strainer_215mm` | 215 × 199 × 86 | 286 | free | — | kitchen | grasp, strain, lift | — |
+| `salad_strainer_240mm` | 240 × 210 × 91 | 357 | free | — | kitchen | grasp, strain, lift | — |
+
+## carving_forks
+
+![carving_forks](catalog/carving_forks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `roast_fork_38mm` | 38 × 264 × 19 | 70 | free | — | kitchen | grasp, pierce, serve | — |
+| `roast_fork_44mm` | 44 × 280 × 20 | 90 | free | — | kitchen | grasp, pierce, serve | — |
+| `roast_fork_50mm` | 50 × 296 × 21 | 114 | free | — | kitchen | grasp, pierce, serve | — |
+| `roast_fork_56mm` | 56 × 312 × 22 | 141 | free | — | kitchen | grasp, pierce, serve | — |
+| `roast_fork_62mm` | 62 × 328 × 23 | 172 | free | — | kitchen | grasp, pierce, serve | — |
+| `salad_lift_fork_38mm` | 38 × 219 × 15 | 53 | free | — | kitchen | grasp, pierce, serve | — |
+| `salad_lift_fork_44mm` | 44 × 232 × 16 | 70 | free | — | kitchen | grasp, pierce, serve | — |
+| `salad_lift_fork_50mm` | 50 × 245 × 17 | 89 | free | — | kitchen | grasp, pierce, serve | — |
+| `salad_lift_fork_56mm` | 56 × 258 × 18 | 111 | free | — | kitchen | grasp, pierce, serve | — |
+| `salad_lift_fork_62mm` | 62 × 271 × 19 | 136 | free | — | kitchen | grasp, pierce, serve | — |
+| `fruit_carving_fork_38mm` | 38 × 194 × 16 | 46 | free | — | kitchen | grasp, pierce, serve | — |
+| `fruit_carving_fork_44mm` | 44 × 205 × 17 | 60 | free | — | kitchen | grasp, pierce, serve | — |
+| `fruit_carving_fork_50mm` | 50 × 217 × 18 | 76 | free | — | kitchen | grasp, pierce, serve | — |
+| `fruit_carving_fork_56mm` | 56 × 229 × 19 | 95 | free | — | kitchen | grasp, pierce, serve | — |
+| `fruit_carving_fork_62mm` | 62 × 240 × 20 | 116 | free | — | kitchen | grasp, pierce, serve | — |
+| `turkey_fork_38mm` | 38 × 284 × 21 | 86 | free | — | kitchen | grasp, pierce, serve | — |
+| `turkey_fork_44mm` | 44 × 301 × 22 | 111 | free | — | kitchen | grasp, pierce, serve | — |
+| `turkey_fork_50mm` | 50 × 318 × 23 | 139 | free | — | kitchen | grasp, pierce, serve | — |
+| `turkey_fork_56mm` | 56 × 335 × 24 | 171 | free | — | kitchen | grasp, pierce, serve | — |
+| `turkey_fork_62mm` | 62 × 352 × 25 | 207 | free | — | kitchen | grasp, pierce, serve | — |
+| `noodle_serving_fork_38mm` | 38 × 234 × 18 | 76 | free | — | kitchen | grasp, pierce, serve | — |
+| `noodle_serving_fork_44mm` | 44 × 248 × 19 | 98 | free | — | kitchen | grasp, pierce, serve | — |
+| `noodle_serving_fork_50mm` | 50 × 262 × 20 | 124 | free | — | kitchen | grasp, pierce, serve | — |
+| `noodle_serving_fork_56mm` | 56 × 276 × 21 | 154 | free | — | kitchen | grasp, pierce, serve | — |
+| `noodle_serving_fork_62mm` | 62 × 290 × 22 | 187 | free | — | kitchen | grasp, pierce, serve | — |
+| `cake_lift_fork_38mm` | 38 × 209 × 14 | 49 | free | — | kitchen | grasp, pierce, serve | — |
+| `cake_lift_fork_44mm` | 44 × 221 × 15 | 65 | free | — | kitchen | grasp, pierce, serve | — |
+| `cake_lift_fork_50mm` | 50 × 234 × 16 | 83 | free | — | kitchen | grasp, pierce, serve | — |
+| `cake_lift_fork_56mm` | 56 × 247 × 17 | 104 | free | — | kitchen | grasp, pierce, serve | — |
+| `cake_lift_fork_62mm` | 62 × 259 × 18 | 128 | free | — | kitchen | grasp, pierce, serve | — |
+
+## pasta_cutters
+
+![pasta_cutters](catalog/pasta_cutters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ravioli_wheel_set_104mm` | 104 × 157 × 45 | 128 | free | — | kitchen | grasp, roll, cut | — |
+| `ravioli_wheel_set_116mm` | 116 × 164 × 47 | 156 | free | — | kitchen | grasp, roll, cut | — |
+| `ravioli_wheel_set_128mm` | 128 × 171 × 49 | 187 | free | — | kitchen | grasp, roll, cut | — |
+| `ravioli_wheel_set_140mm` | 140 × 178 × 51 | 222 | free | — | kitchen | grasp, roll, cut | — |
+| `ravioli_wheel_set_152mm` | 152 × 185 × 53 | 260 | free | — | kitchen | grasp, roll, cut | — |
+| `tagliatelle_cutter_104mm` | 104 × 152 × 39 | 144 | free | — | kitchen | grasp, roll, cut | — |
+| `tagliatelle_cutter_116mm` | 116 × 159 × 41 | 176 | free | — | kitchen | grasp, roll, cut | — |
+| `tagliatelle_cutter_128mm` | 128 × 166 × 43 | 213 | free | — | kitchen | grasp, roll, cut | — |
+| `tagliatelle_cutter_140mm` | 140 × 173 × 45 | 254 | free | — | kitchen | grasp, roll, cut | — |
+| `tagliatelle_cutter_152mm` | 152 × 180 × 47 | 300 | free | — | kitchen | grasp, roll, cut | — |
+| `lasagna_wheel_set_104mm` | 104 × 168 × 53 | 110 | free | — | kitchen | grasp, roll, cut | — |
+| `lasagna_wheel_set_116mm` | 116 × 175 × 56 | 136 | free | — | kitchen | grasp, roll, cut | — |
+| `lasagna_wheel_set_128mm` | 128 × 183 × 58 | 162 | free | — | kitchen | grasp, roll, cut | — |
+| `lasagna_wheel_set_140mm` | 140 × 191 × 60 | 191 | free | — | kitchen | grasp, roll, cut | — |
+| `lasagna_wheel_set_152mm` | 152 × 198 × 63 | 226 | free | — | kitchen | grasp, roll, cut | — |
+| `fettuccine_roller_104mm` | 104 × 160 × 43 | 156 | free | — | kitchen | grasp, roll, cut | — |
+| `fettuccine_roller_116mm` | 116 × 168 × 45 | 191 | free | — | kitchen | grasp, roll, cut | — |
+| `fettuccine_roller_128mm` | 128 × 175 × 47 | 229 | free | — | kitchen | grasp, roll, cut | — |
+| `fettuccine_roller_140mm` | 140 × 182 × 49 | 272 | free | — | kitchen | grasp, roll, cut | — |
+| `fettuccine_roller_152mm` | 152 × 190 × 51 | 320 | free | — | kitchen | grasp, roll, cut | — |
+| `pappardelle_roller_104mm` | 104 × 179 × 49 | 144 | free | — | kitchen | grasp, roll, cut | — |
+| `pappardelle_roller_116mm` | 116 × 187 × 52 | 178 | free | — | kitchen | grasp, roll, cut | — |
+| `pappardelle_roller_128mm` | 128 × 195 × 54 | 213 | free | — | kitchen | grasp, roll, cut | — |
+| `pappardelle_roller_140mm` | 140 × 203 × 56 | 252 | free | — | kitchen | grasp, roll, cut | — |
+| `pappardelle_roller_152mm` | 152 × 211 × 59 | 299 | free | — | kitchen | grasp, roll, cut | — |
+| `noodle_divider_104mm` | 104 × 173 × 41 | 134 | free | — | kitchen | grasp, roll, cut | — |
+| `noodle_divider_116mm` | 116 × 181 × 43 | 164 | free | — | kitchen | grasp, roll, cut | — |
+| `noodle_divider_128mm` | 128 × 189 × 45 | 198 | free | — | kitchen | grasp, roll, cut | — |
+| `noodle_divider_140mm` | 140 × 197 × 47 | 236 | free | — | kitchen | grasp, roll, cut | — |
+| `noodle_divider_152mm` | 152 × 205 × 49 | 278 | free | — | kitchen | grasp, roll, cut | — |
+
+## pastry_stamps
+
+![pastry_stamps](catalog/pastry_stamps.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `biscuit_stamp_52mm` | 52 × 46 × 55 | 58 | free | — | bakery | grasp, press, stamp | — |
+| `biscuit_stamp_60mm` | 60 × 49 × 59 | 77 | free | — | bakery | grasp, press, stamp | — |
+| `biscuit_stamp_68mm` | 68 × 52 × 62 | 97 | free | — | bakery | grasp, press, stamp | — |
+| `biscuit_stamp_76mm` | 76 × 55 × 65 | 120 | free | — | bakery | grasp, press, stamp | — |
+| `biscuit_stamp_84mm` | 84 × 58 × 69 | 149 | free | — | bakery | grasp, press, stamp | — |
+| `mooncake_stamp_52mm` | 52 × 61 × 75 | 86 | free | — | bakery | grasp, press, stamp | — |
+| `mooncake_stamp_60mm` | 60 × 64 × 80 | 112 | free | — | bakery | grasp, press, stamp | — |
+| `mooncake_stamp_68mm` | 68 × 68 × 84 | 141 | free | — | bakery | grasp, press, stamp | — |
+| `mooncake_stamp_76mm` | 76 × 72 × 88 | 175 | free | — | bakery | grasp, press, stamp | — |
+| `mooncake_stamp_84mm` | 84 × 75 × 93 | 213 | free | — | bakery | grasp, press, stamp | — |
+| `ravioli_stamp_52mm` | 52 × 57 × 71 | 72 | free | — | bakery | grasp, press, stamp | — |
+| `ravioli_stamp_60mm` | 60 × 61 × 75 | 94 | free | — | bakery | grasp, press, stamp | — |
+| `ravioli_stamp_68mm` | 68 × 64 × 79 | 118 | free | — | bakery | grasp, press, stamp | — |
+| `ravioli_stamp_76mm` | 76 × 67 × 83 | 145 | free | — | bakery | grasp, press, stamp | — |
+| `ravioli_stamp_84mm` | 84 × 71 × 87 | 178 | free | — | bakery | grasp, press, stamp | — |
+| `wafer_stamp_52mm` | 52 × 43 × 60 | 63 | free | — | bakery | grasp, press, stamp | — |
+| `wafer_stamp_60mm` | 60 × 45 × 63 | 80 | free | — | bakery | grasp, press, stamp | — |
+| `wafer_stamp_68mm` | 68 × 48 × 67 | 103 | free | — | bakery | grasp, press, stamp | — |
+| `wafer_stamp_76mm` | 76 × 51 × 71 | 130 | free | — | bakery | grasp, press, stamp | — |
+| `wafer_stamp_84mm` | 84 × 53 × 74 | 155 | free | — | bakery | grasp, press, stamp | — |
+| `shortbread_press_52mm` | 52 × 65 × 67 | 87 | free | — | bakery | grasp, press, stamp | — |
+| `shortbread_press_60mm` | 60 × 69 × 71 | 113 | free | — | bakery | grasp, press, stamp | — |
+| `shortbread_press_68mm` | 68 × 73 × 75 | 143 | free | — | bakery | grasp, press, stamp | — |
+| `shortbread_press_76mm` | 76 × 77 × 79 | 178 | free | — | bakery | grasp, press, stamp | — |
+| `shortbread_press_84mm` | 84 × 81 × 83 | 217 | free | — | bakery | grasp, press, stamp | — |
+| `cookie_embosser_52mm` | 52 × 54 × 81 | 83 | free | — | bakery | grasp, press, stamp | — |
+| `cookie_embosser_60mm` | 60 × 57 × 86 | 108 | free | — | bakery | grasp, press, stamp | — |
+| `cookie_embosser_68mm` | 68 × 60 × 91 | 136 | free | — | bakery | grasp, press, stamp | — |
+| `cookie_embosser_76mm` | 76 × 63 × 96 | 168 | free | — | bakery | grasp, press, stamp | — |
+| `cookie_embosser_84mm` | 84 × 66 × 101 | 205 | free | — | bakery | grasp, press, stamp | — |
+
+## ice_molds
+
+![ice_molds](catalog/ice_molds.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cocktail_cube_mold_164mm` | 164 × 88 × 39 | 103 | free | — | kitchen | grasp, fill, freeze | — |
+| `cocktail_cube_mold_182mm` | 182 × 92 × 40 | 122 | free | — | kitchen | grasp, fill, freeze | — |
+| `cocktail_cube_mold_200mm` | 200 × 96 × 42 | 147 | free | — | kitchen | grasp, fill, freeze | — |
+| `cocktail_cube_mold_218mm` | 218 × 100 × 44 | 175 | free | — | kitchen | grasp, fill, freeze | — |
+| `cocktail_cube_mold_236mm` | 236 × 104 × 45 | 201 | free | — | kitchen | grasp, fill, freeze | — |
+| `coffee_ice_mold_164mm` | 164 × 81 × 29 | 72 | free | — | kitchen | grasp, fill, freeze | — |
+| `coffee_ice_mold_182mm` | 182 × 84 × 31 | 88 | free | — | kitchen | grasp, fill, freeze | — |
+| `coffee_ice_mold_200mm` | 200 × 88 × 32 | 105 | free | — | kitchen | grasp, fill, freeze | — |
+| `coffee_ice_mold_218mm` | 218 × 92 × 33 | 123 | free | — | kitchen | grasp, fill, freeze | — |
+| `coffee_ice_mold_236mm` | 236 × 95 × 35 | 146 | free | — | kitchen | grasp, fill, freeze | — |
+| `juice_cube_mold_164mm` | 164 × 85 × 34 | 80 | free | — | kitchen | grasp, fill, freeze | — |
+| `juice_cube_mold_182mm` | 182 × 89 × 36 | 98 | free | — | kitchen | grasp, fill, freeze | — |
+| `juice_cube_mold_200mm` | 200 × 93 × 37 | 116 | free | — | kitchen | grasp, fill, freeze | — |
+| `juice_cube_mold_218mm` | 218 × 97 × 38 | 135 | free | — | kitchen | grasp, fill, freeze | — |
+| `juice_cube_mold_236mm` | 236 × 101 × 40 | 161 | free | — | kitchen | grasp, fill, freeze | — |
+| `mini_cube_mold_164mm` | 164 × 75 × 21 | 56 | free | — | kitchen | grasp, fill, freeze | — |
+| `mini_cube_mold_182mm` | 182 × 79 × 22 | 69 | free | — | kitchen | grasp, fill, freeze | — |
+| `mini_cube_mold_200mm` | 200 × 82 × 23 | 82 | free | — | kitchen | grasp, fill, freeze | — |
+| `mini_cube_mold_218mm` | 218 × 85 × 24 | 97 | free | — | kitchen | grasp, fill, freeze | — |
+| `mini_cube_mold_236mm` | 236 × 89 × 25 | 114 | free | — | kitchen | grasp, fill, freeze | — |
+| `stock_cube_mold_164mm` | 164 × 80 × 26 | 71 | free | — | kitchen | grasp, fill, freeze | — |
+| `stock_cube_mold_182mm` | 182 × 83 × 27 | 85 | free | — | kitchen | grasp, fill, freeze | — |
+| `stock_cube_mold_200mm` | 200 × 87 × 28 | 101 | free | — | kitchen | grasp, fill, freeze | — |
+| `stock_cube_mold_218mm` | 218 × 91 × 29 | 119 | free | — | kitchen | grasp, fill, freeze | — |
+| `stock_cube_mold_236mm` | 236 × 94 × 30 | 138 | free | — | kitchen | grasp, fill, freeze | — |
+| `jumbo_ice_mold_164mm` | 164 × 107 × 45 | 119 | free | — | kitchen | grasp, fill, freeze | — |
+| `jumbo_ice_mold_182mm` | 182 × 111 × 47 | 143 | free | — | kitchen | grasp, fill, freeze | — |
+| `jumbo_ice_mold_200mm` | 200 × 116 × 49 | 171 | free | — | kitchen | grasp, fill, freeze | — |
+| `jumbo_ice_mold_218mm` | 218 × 121 × 51 | 202 | free | — | kitchen | grasp, fill, freeze | — |
+| `jumbo_ice_mold_236mm` | 236 × 125 × 53 | 235 | free | — | kitchen | grasp, fill, freeze | — |
+
+## bottle_carriers
+
+![bottle_carriers](catalog/bottle_carriers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `milk_bottle_carrier_184mm` | 184 × 132 × 180 | 320 | free | — | delivery | grasp, carry, store | — |
+| `milk_bottle_carrier_204mm` | 204 × 137 × 188 | 385 | free | — | delivery | grasp, carry, store | — |
+| `milk_bottle_carrier_224mm` | 224 × 143 × 196 | 460 | free | — | delivery | grasp, carry, store | — |
+| `milk_bottle_carrier_244mm` | 244 × 149 × 204 | 543 | free | — | delivery | grasp, carry, store | — |
+| `milk_bottle_carrier_264mm` | 264 × 154 × 212 | 632 | free | — | delivery | grasp, carry, store | — |
+| `juice_bottle_carrier_184mm` | 184 × 126 × 164 | 307 | free | — | delivery | grasp, carry, store | — |
+| `juice_bottle_carrier_204mm` | 204 × 131 × 171 | 369 | free | — | delivery | grasp, carry, store | — |
+| `juice_bottle_carrier_224mm` | 224 × 137 × 178 | 441 | free | — | delivery | grasp, carry, store | — |
+| `juice_bottle_carrier_244mm` | 244 × 143 × 185 | 521 | free | — | delivery | grasp, carry, store | — |
+| `juice_bottle_carrier_264mm` | 264 × 148 × 192 | 606 | free | — | delivery | grasp, carry, store | — |
+| `water_flask_carrier_184mm` | 184 × 155 × 216 | 357 | free | — | delivery | grasp, carry, store | — |
+| `water_flask_carrier_204mm` | 204 × 162 × 226 | 433 | free | — | delivery | grasp, carry, store | — |
+| `water_flask_carrier_224mm` | 224 × 169 × 235 | 516 | free | — | delivery | grasp, carry, store | — |
+| `water_flask_carrier_244mm` | 244 × 176 × 244 | 608 | free | — | delivery | grasp, carry, store | — |
+| `water_flask_carrier_264mm` | 264 × 183 × 254 | 712 | free | — | delivery | grasp, carry, store | — |
+| `syrup_carrier_184mm` | 184 × 103 × 168 | 271 | free | — | delivery | grasp, carry, store | — |
+| `syrup_carrier_204mm` | 204 × 108 × 176 | 330 | free | — | delivery | grasp, carry, store | — |
+| `syrup_carrier_224mm` | 224 × 112 × 183 | 391 | free | — | delivery | grasp, carry, store | — |
+| `syrup_carrier_244mm` | 244 × 116 × 190 | 458 | free | — | delivery | grasp, carry, store | — |
+| `syrup_carrier_264mm` | 264 × 121 × 198 | 539 | free | — | delivery | grasp, carry, store | — |
+| `tonic_carrier_184mm` | 184 × 94 × 152 | 233 | free | — | delivery | grasp, carry, store | — |
+| `tonic_carrier_204mm` | 204 × 98 × 158 | 280 | free | — | delivery | grasp, carry, store | — |
+| `tonic_carrier_224mm` | 224 × 102 × 165 | 334 | free | — | delivery | grasp, carry, store | — |
+| `tonic_carrier_244mm` | 244 × 106 × 172 | 394 | free | — | delivery | grasp, carry, store | — |
+| `tonic_carrier_264mm` | 264 × 110 × 178 | 458 | free | — | delivery | grasp, carry, store | — |
+| `sample_vial_carrier_184mm` | 184 × 79 × 131 | 198 | free | — | delivery | grasp, carry, store | — |
+| `sample_vial_carrier_204mm` | 204 × 83 × 136 | 240 | free | — | delivery | grasp, carry, store | — |
+| `sample_vial_carrier_224mm` | 224 × 86 × 142 | 285 | free | — | delivery | grasp, carry, store | — |
+| `sample_vial_carrier_244mm` | 244 × 89 × 148 | 335 | free | — | delivery | grasp, carry, store | — |
+| `sample_vial_carrier_264mm` | 264 × 93 × 153 | 391 | free | — | delivery | grasp, carry, store | — |
+
+## pepper_mills
+
+![pepper_mills](catalog/pepper_mills.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `walnut_pepper_mill_46mm` | 46 × 53 × 193 | 164 | free | — | kitchen | grasp, twist, grind | — |
+| `walnut_pepper_mill_52mm` | 52 × 55 × 203 | 202 | free | — | kitchen | grasp, twist, grind | — |
+| `walnut_pepper_mill_58mm` | 58 × 58 × 213 | 249 | free | — | kitchen | grasp, twist, grind | — |
+| `walnut_pepper_mill_64mm` | 64 × 61 × 223 | 303 | free | — | kitchen | grasp, twist, grind | — |
+| `walnut_pepper_mill_70mm` | 70 × 63 × 233 | 357 | free | — | kitchen | grasp, twist, grind | — |
+| `sea_salt_mill_46mm` | 46 × 53 × 160 | 129 | free | — | kitchen | grasp, twist, grind | — |
+| `sea_salt_mill_52mm` | 52 × 55 × 168 | 159 | free | — | kitchen | grasp, twist, grind | — |
+| `sea_salt_mill_58mm` | 58 × 58 × 176 | 196 | free | — | kitchen | grasp, twist, grind | — |
+| `sea_salt_mill_64mm` | 64 × 61 × 184 | 238 | free | — | kitchen | grasp, twist, grind | — |
+| `sea_salt_mill_70mm` | 70 × 63 × 192 | 280 | free | — | kitchen | grasp, twist, grind | — |
+| `black_pepper_mill_46mm` | 46 × 53 × 225 | 178 | free | — | kitchen | grasp, twist, grind | — |
+| `black_pepper_mill_52mm` | 52 × 55 × 236 | 218 | free | — | kitchen | grasp, twist, grind | — |
+| `black_pepper_mill_58mm` | 58 × 58 × 248 | 270 | free | — | kitchen | grasp, twist, grind | — |
+| `black_pepper_mill_64mm` | 64 × 61 × 260 | 329 | free | — | kitchen | grasp, twist, grind | — |
+| `black_pepper_mill_70mm` | 70 × 63 × 271 | 387 | free | — | kitchen | grasp, twist, grind | — |
+| `chili_mill_46mm` | 46 × 53 × 137 | 122 | free | — | kitchen | grasp, twist, grind | — |
+| `chili_mill_52mm` | 52 × 55 × 144 | 150 | free | — | kitchen | grasp, twist, grind | — |
+| `chili_mill_58mm` | 58 × 58 × 151 | 185 | free | — | kitchen | grasp, twist, grind | — |
+| `chili_mill_64mm` | 64 × 61 × 158 | 225 | free | — | kitchen | grasp, twist, grind | — |
+| `chili_mill_70mm` | 70 × 63 × 165 | 265 | free | — | kitchen | grasp, twist, grind | — |
+| `herb_mill_46mm` | 46 × 53 × 146 | 116 | free | — | kitchen | grasp, twist, grind | — |
+| `herb_mill_52mm` | 52 × 55 × 154 | 143 | free | — | kitchen | grasp, twist, grind | — |
+| `herb_mill_58mm` | 58 × 58 × 161 | 176 | free | — | kitchen | grasp, twist, grind | — |
+| `herb_mill_64mm` | 64 × 61 × 168 | 213 | free | — | kitchen | grasp, twist, grind | — |
+| `herb_mill_70mm` | 70 × 63 × 176 | 252 | free | — | kitchen | grasp, twist, grind | — |
+| `table_salt_mill_46mm` | 46 × 53 × 171 | 132 | free | — | kitchen | grasp, twist, grind | — |
+| `table_salt_mill_52mm` | 52 × 55 × 180 | 164 | free | — | kitchen | grasp, twist, grind | — |
+| `table_salt_mill_58mm` | 58 × 58 × 189 | 202 | free | — | kitchen | grasp, twist, grind | — |
+| `table_salt_mill_64mm` | 64 × 61 × 198 | 246 | free | — | kitchen | grasp, twist, grind | — |
+| `table_salt_mill_70mm` | 70 × 63 × 207 | 290 | free | — | kitchen | grasp, twist, grind | — |
+
+## soap_dishes
+
+![soap_dishes](catalog/soap_dishes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `basin_soap_dish_100mm` | 100 × 76 × 19 | 124 | free | — | bathroom | grasp, place, drain | — |
+| `basin_soap_dish_112mm` | 112 × 79 × 20 | 151 | free | — | bathroom | grasp, place, drain | — |
+| `basin_soap_dish_124mm` | 124 × 83 × 21 | 185 | free | — | bathroom | grasp, place, drain | — |
+| `basin_soap_dish_136mm` | 136 × 87 × 22 | 223 | free | — | bathroom | grasp, place, drain | — |
+| `basin_soap_dish_148mm` | 148 × 90 × 23 | 262 | free | — | bathroom | grasp, place, drain | — |
+| `shower_soap_dish_100mm` | 100 × 86 × 25 | 153 | free | — | bathroom | grasp, place, drain | — |
+| `shower_soap_dish_112mm` | 112 × 90 × 26 | 187 | free | — | bathroom | grasp, place, drain | — |
+| `shower_soap_dish_124mm` | 124 × 94 × 27 | 224 | free | — | bathroom | grasp, place, drain | — |
+| `shower_soap_dish_136mm` | 136 × 98 × 28 | 266 | free | — | bathroom | grasp, place, drain | — |
+| `shower_soap_dish_148mm` | 148 × 102 × 29 | 312 | free | — | bathroom | grasp, place, drain | — |
+| `guest_soap_dish_100mm` | 100 × 66 × 17 | 93 | free | — | bathroom | grasp, place, drain | — |
+| `guest_soap_dish_112mm` | 112 × 69 × 18 | 116 | free | — | bathroom | grasp, place, drain | — |
+| `guest_soap_dish_124mm` | 124 × 72 × 19 | 141 | free | — | bathroom | grasp, place, drain | — |
+| `guest_soap_dish_136mm` | 136 × 75 × 20 | 170 | free | — | bathroom | grasp, place, drain | — |
+| `guest_soap_dish_148mm` | 148 × 78 × 21 | 202 | free | — | bathroom | grasp, place, drain | — |
+| `vanity_soap_dish_100mm` | 100 × 74 × 22 | 130 | free | — | bathroom | grasp, place, drain | — |
+| `vanity_soap_dish_112mm` | 112 × 77 × 23 | 158 | free | — | bathroom | grasp, place, drain | — |
+| `vanity_soap_dish_124mm` | 124 × 81 × 24 | 192 | free | — | bathroom | grasp, place, drain | — |
+| `vanity_soap_dish_136mm` | 136 × 85 × 25 | 230 | free | — | bathroom | grasp, place, drain | — |
+| `vanity_soap_dish_148mm` | 148 × 88 × 26 | 270 | free | — | bathroom | grasp, place, drain | — |
+| `counter_soap_dish_100mm` | 100 × 79 × 26 | 159 | free | — | bathroom | grasp, place, drain | — |
+| `counter_soap_dish_112mm` | 112 × 82 × 27 | 192 | free | — | bathroom | grasp, place, drain | — |
+| `counter_soap_dish_124mm` | 124 × 86 × 28 | 231 | free | — | bathroom | grasp, place, drain | — |
+| `counter_soap_dish_136mm` | 136 × 90 × 29 | 275 | free | — | bathroom | grasp, place, drain | — |
+| `counter_soap_dish_148mm` | 148 × 93 × 30 | 319 | free | — | bathroom | grasp, place, drain | — |
+| `washstand_soap_dish_100mm` | 100 × 70 × 21 | 107 | free | — | bathroom | grasp, place, drain | — |
+| `washstand_soap_dish_112mm` | 112 × 74 × 22 | 133 | free | — | bathroom | grasp, place, drain | — |
+| `washstand_soap_dish_124mm` | 124 × 77 × 23 | 160 | free | — | bathroom | grasp, place, drain | — |
+| `washstand_soap_dish_136mm` | 136 × 80 × 24 | 190 | free | — | bathroom | grasp, place, drain | — |
+| `washstand_soap_dish_148mm` | 148 × 84 × 25 | 226 | free | — | bathroom | grasp, place, drain | — |
+
+## bath_caddies
+
+![bath_caddies](catalog/bath_caddies.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `shampoo_caddy_180mm` | 180 × 97 × 150 | 197 | free | — | bathroom | grasp, carry, sort | — |
+| `shampoo_caddy_205mm` | 205 × 103 × 158 | 251 | free | — | bathroom | grasp, carry, sort | — |
+| `shampoo_caddy_230mm` | 230 × 108 × 166 | 310 | free | — | bathroom | grasp, carry, sort | — |
+| `shampoo_caddy_255mm` | 255 × 113 × 174 | 377 | free | — | bathroom | grasp, carry, sort | — |
+| `shampoo_caddy_280mm` | 280 × 119 × 182 | 456 | free | — | bathroom | grasp, carry, sort | — |
+| `vanity_caddy_180mm` | 180 × 111 × 124 | 183 | free | — | bathroom | grasp, carry, sort | — |
+| `vanity_caddy_205mm` | 205 × 117 × 130 | 231 | free | — | bathroom | grasp, carry, sort | — |
+| `vanity_caddy_230mm` | 230 × 123 × 137 | 287 | free | — | bathroom | grasp, carry, sort | — |
+| `vanity_caddy_255mm` | 255 × 129 × 144 | 351 | free | — | bathroom | grasp, carry, sort | — |
+| `vanity_caddy_280mm` | 280 × 135 × 150 | 420 | free | — | bathroom | grasp, carry, sort | — |
+| `towel_caddy_180mm` | 180 × 134 × 161 | 222 | free | — | bathroom | grasp, carry, sort | — |
+| `towel_caddy_205mm` | 205 × 142 × 169 | 281 | free | — | bathroom | grasp, carry, sort | — |
+| `towel_caddy_230mm` | 230 × 149 × 178 | 349 | free | — | bathroom | grasp, carry, sort | — |
+| `towel_caddy_255mm` | 255 × 156 × 187 | 426 | free | — | bathroom | grasp, carry, sort | — |
+| `towel_caddy_280mm` | 280 × 164 × 195 | 512 | free | — | bathroom | grasp, carry, sort | — |
+| `toiletry_caddy_180mm` | 180 × 105 × 136 | 207 | free | — | bathroom | grasp, carry, sort | — |
+| `toiletry_caddy_205mm` | 205 × 110 × 144 | 261 | free | — | bathroom | grasp, carry, sort | — |
+| `toiletry_caddy_230mm` | 230 × 116 × 151 | 324 | free | — | bathroom | grasp, carry, sort | — |
+| `toiletry_caddy_255mm` | 255 × 122 × 158 | 395 | free | — | bathroom | grasp, carry, sort | — |
+| `toiletry_caddy_280mm` | 280 × 127 × 166 | 475 | free | — | bathroom | grasp, carry, sort | — |
+| `bath_toy_caddy_180mm` | 180 × 120 × 154 | 215 | free | — | bathroom | grasp, carry, sort | — |
+| `bath_toy_caddy_205mm` | 205 × 126 × 163 | 272 | free | — | bathroom | grasp, carry, sort | — |
+| `bath_toy_caddy_230mm` | 230 × 133 × 171 | 338 | free | — | bathroom | grasp, carry, sort | — |
+| `bath_toy_caddy_255mm` | 255 × 140 × 179 | 413 | free | — | bathroom | grasp, carry, sort | — |
+| `bath_toy_caddy_280mm` | 280 × 146 × 188 | 497 | free | — | bathroom | grasp, carry, sort | — |
+| `spa_bottle_caddy_180mm` | 180 × 87 × 166 | 189 | free | — | bathroom | grasp, carry, sort | — |
+| `spa_bottle_caddy_205mm` | 205 × 91 × 175 | 238 | free | — | bathroom | grasp, carry, sort | — |
+| `spa_bottle_caddy_230mm` | 230 × 96 × 184 | 296 | free | — | bathroom | grasp, carry, sort | — |
+| `spa_bottle_caddy_255mm` | 255 × 101 × 193 | 362 | free | — | bathroom | grasp, carry, sort | — |
+| `spa_bottle_caddy_280mm` | 280 × 105 × 202 | 433 | free | — | bathroom | grasp, carry, sort | — |
+
+## pill_sorters
+
+![pill_sorters](catalog/pill_sorters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `weekday_sorter_112mm` | 112 × 42 × 22 | 51 | free | — | healthcare | grasp, sort, store | — |
+| `weekday_sorter_126mm` | 126 × 44 × 23 | 63 | free | — | healthcare | grasp, sort, store | — |
+| `weekday_sorter_140mm` | 140 × 46 × 24 | 76 | free | — | healthcare | grasp, sort, store | — |
+| `weekday_sorter_154mm` | 154 × 48 × 25 | 91 | free | — | healthcare | grasp, sort, store | — |
+| `weekday_sorter_168mm` | 168 × 50 × 26 | 107 | free | — | healthcare | grasp, sort, store | — |
+| `weekly_sorter_112mm` | 112 × 36 × 20 | 45 | free | — | healthcare | grasp, sort, store | — |
+| `weekly_sorter_126mm` | 126 × 38 × 21 | 56 | free | — | healthcare | grasp, sort, store | — |
+| `weekly_sorter_140mm` | 140 × 40 × 22 | 69 | free | — | healthcare | grasp, sort, store | — |
+| `weekly_sorter_154mm` | 154 × 42 × 23 | 83 | free | — | healthcare | grasp, sort, store | — |
+| `weekly_sorter_168mm` | 168 × 44 × 24 | 99 | free | — | healthcare | grasp, sort, store | — |
+| `meal_pill_sorter_112mm` | 112 × 47 × 26 | 53 | free | — | healthcare | grasp, sort, store | — |
+| `meal_pill_sorter_126mm` | 126 × 50 × 28 | 69 | free | — | healthcare | grasp, sort, store | — |
+| `meal_pill_sorter_140mm` | 140 × 52 × 29 | 82 | free | — | healthcare | grasp, sort, store | — |
+| `meal_pill_sorter_154mm` | 154 × 54 × 30 | 97 | free | — | healthcare | grasp, sort, store | — |
+| `meal_pill_sorter_168mm` | 168 × 57 × 32 | 119 | free | — | healthcare | grasp, sort, store | — |
+| `four_dose_case_112mm` | 112 × 41 × 25 | 48 | free | — | healthcare | grasp, sort, store | — |
+| `four_dose_case_126mm` | 126 × 43 × 27 | 61 | free | — | healthcare | grasp, sort, store | — |
+| `four_dose_case_140mm` | 140 × 45 × 28 | 74 | free | — | healthcare | grasp, sort, store | — |
+| `four_dose_case_154mm` | 154 × 47 × 29 | 88 | free | — | healthcare | grasp, sort, store | — |
+| `four_dose_case_168mm` | 168 × 49 × 31 | 107 | free | — | healthcare | grasp, sort, store | — |
+| `travel_dose_case_112mm` | 112 × 35 × 19 | 43 | free | — | healthcare | grasp, sort, store | — |
+| `travel_dose_case_126mm` | 126 × 36 × 20 | 52 | free | — | healthcare | grasp, sort, store | — |
+| `travel_dose_case_140mm` | 140 × 38 × 21 | 64 | free | — | healthcare | grasp, sort, store | — |
+| `travel_dose_case_154mm` | 154 × 40 × 22 | 78 | free | — | healthcare | grasp, sort, store | — |
+| `travel_dose_case_168mm` | 168 × 41 × 23 | 91 | free | — | healthcare | grasp, sort, store | — |
+| `cycle_pill_sorter_112mm` | 112 × 46 × 23 | 52 | free | — | healthcare | grasp, sort, store | — |
+| `cycle_pill_sorter_126mm` | 126 × 49 × 24 | 66 | free | — | healthcare | grasp, sort, store | — |
+| `cycle_pill_sorter_140mm` | 140 × 51 × 25 | 79 | free | — | healthcare | grasp, sort, store | — |
+| `cycle_pill_sorter_154mm` | 154 × 53 × 26 | 94 | free | — | healthcare | grasp, sort, store | — |
+| `cycle_pill_sorter_168mm` | 168 × 56 × 27 | 112 | free | — | healthcare | grasp, sort, store | — |
+
+## ointment_tubes
+
+![ointment_tubes](catalog/ointment_tubes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `balm_tube_32mm` | 32 × 103 × 21 | 34 | free | — | bathroom | grasp, squeeze, apply | — |
+| `balm_tube_38mm` | 38 × 110 × 23 | 47 | free | — | bathroom | grasp, squeeze, apply | — |
+| `balm_tube_44mm` | 44 × 117 × 24 | 61 | free | — | bathroom | grasp, squeeze, apply | — |
+| `balm_tube_50mm` | 50 × 124 × 25 | 77 | free | — | bathroom | grasp, squeeze, apply | — |
+| `balm_tube_56mm` | 56 × 131 × 27 | 98 | free | — | bathroom | grasp, squeeze, apply | — |
+| `sunblock_tube_32mm` | 32 × 139 × 25 | 54 | free | — | bathroom | grasp, squeeze, apply | — |
+| `sunblock_tube_38mm` | 38 × 148 × 26 | 71 | free | — | bathroom | grasp, squeeze, apply | — |
+| `sunblock_tube_44mm` | 44 × 158 × 28 | 94 | free | — | bathroom | grasp, squeeze, apply | — |
+| `sunblock_tube_50mm` | 50 × 168 × 30 | 122 | free | — | bathroom | grasp, squeeze, apply | — |
+| `sunblock_tube_56mm` | 56 × 177 × 31 | 148 | free | — | bathroom | grasp, squeeze, apply | — |
+| `handcream_tube_32mm` | 32 × 128 × 19 | 39 | free | — | bathroom | grasp, squeeze, apply | — |
+| `handcream_tube_38mm` | 38 × 137 × 21 | 54 | free | — | bathroom | grasp, squeeze, apply | — |
+| `handcream_tube_44mm` | 44 × 146 × 22 | 70 | free | — | bathroom | grasp, squeeze, apply | — |
+| `handcream_tube_50mm` | 50 × 155 × 23 | 88 | free | — | bathroom | grasp, squeeze, apply | — |
+| `handcream_tube_56mm` | 56 × 164 × 25 | 114 | free | — | bathroom | grasp, squeeze, apply | — |
+| `gel_ointment_tube_32mm` | 32 × 121 × 20 | 38 | free | — | bathroom | grasp, squeeze, apply | — |
+| `gel_ointment_tube_38mm` | 38 × 130 × 22 | 53 | free | — | bathroom | grasp, squeeze, apply | — |
+| `gel_ointment_tube_44mm` | 44 × 138 × 23 | 68 | free | — | bathroom | grasp, squeeze, apply | — |
+| `gel_ointment_tube_50mm` | 50 × 146 × 24 | 85 | free | — | bathroom | grasp, squeeze, apply | — |
+| `gel_ointment_tube_56mm` | 56 × 155 × 26 | 110 | free | — | bathroom | grasp, squeeze, apply | — |
+| `barrier_cream_tube_32mm` | 32 × 133 × 26 | 59 | free | — | bathroom | grasp, squeeze, apply | — |
+| `barrier_cream_tube_38mm` | 38 × 143 × 28 | 81 | free | — | bathroom | grasp, squeeze, apply | — |
+| `barrier_cream_tube_44mm` | 44 × 152 × 30 | 107 | free | — | bathroom | grasp, squeeze, apply | — |
+| `barrier_cream_tube_50mm` | 50 × 161 × 32 | 137 | free | — | bathroom | grasp, squeeze, apply | — |
+| `barrier_cream_tube_56mm` | 56 × 171 × 34 | 174 | free | — | bathroom | grasp, squeeze, apply | — |
+| `aftercare_tube_32mm` | 32 × 143 × 24 | 56 | free | — | bathroom | grasp, squeeze, apply | — |
+| `aftercare_tube_38mm` | 38 × 153 × 25 | 74 | free | — | bathroom | grasp, squeeze, apply | — |
+| `aftercare_tube_44mm` | 44 × 163 × 27 | 99 | free | — | bathroom | grasp, squeeze, apply | — |
+| `aftercare_tube_50mm` | 50 × 173 × 29 | 128 | free | — | bathroom | grasp, squeeze, apply | — |
+| `aftercare_tube_56mm` | 56 × 183 × 30 | 157 | free | — | bathroom | grasp, squeeze, apply | — |
+
+## pump_bottles
+
+![pump_bottles](catalog/pump_bottles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lotion_pump_flask_54mm` | 54 × 74 × 166 | 197 | free | — | bathroom | grasp, press, dispense | — |
+| `lotion_pump_flask_62mm` | 62 × 78 × 175 | 251 | free | — | bathroom | grasp, press, dispense | — |
+| `lotion_pump_flask_70mm` | 70 × 82 × 185 | 315 | free | — | bathroom | grasp, press, dispense | — |
+| `lotion_pump_flask_78mm` | 78 × 86 × 195 | 388 | free | — | bathroom | grasp, press, dispense | — |
+| `lotion_pump_flask_86mm` | 86 × 90 × 204 | 468 | free | — | bathroom | grasp, press, dispense | — |
+| `sanitizer_pump_flask_54mm` | 54 × 68 × 190 | 235 | free | — | bathroom | grasp, press, dispense | — |
+| `sanitizer_pump_flask_62mm` | 62 × 72 × 201 | 302 | free | — | bathroom | grasp, press, dispense | — |
+| `sanitizer_pump_flask_70mm` | 70 × 76 × 212 | 380 | free | — | bathroom | grasp, press, dispense | — |
+| `sanitizer_pump_flask_78mm` | 78 × 80 × 223 | 469 | free | — | bathroom | grasp, press, dispense | — |
+| `sanitizer_pump_flask_86mm` | 86 × 84 × 234 | 570 | free | — | bathroom | grasp, press, dispense | — |
+| `shampoo_pump_flask_54mm` | 54 × 77 × 209 | 272 | free | — | bathroom | grasp, press, dispense | — |
+| `shampoo_pump_flask_62mm` | 62 × 82 × 221 | 352 | free | — | bathroom | grasp, press, dispense | — |
+| `shampoo_pump_flask_70mm` | 70 × 86 × 233 | 439 | free | — | bathroom | grasp, press, dispense | — |
+| `shampoo_pump_flask_78mm` | 78 × 90 × 245 | 538 | free | — | bathroom | grasp, press, dispense | — |
+| `shampoo_pump_flask_86mm` | 86 × 95 × 257 | 657 | free | — | bathroom | grasp, press, dispense | — |
+| `shower_gel_dispenser_54mm` | 54 × 71 × 178 | 232 | free | — | bathroom | grasp, press, dispense | — |
+| `shower_gel_dispenser_62mm` | 62 × 75 × 188 | 297 | free | — | bathroom | grasp, press, dispense | — |
+| `shower_gel_dispenser_70mm` | 70 × 79 × 198 | 372 | free | — | bathroom | grasp, press, dispense | — |
+| `shower_gel_dispenser_78mm` | 78 × 83 × 208 | 457 | free | — | bathroom | grasp, press, dispense | — |
+| `shower_gel_dispenser_86mm` | 86 × 87 × 218 | 554 | free | — | bathroom | grasp, press, dispense | — |
+| `cleanser_pump_flask_54mm` | 54 × 62 × 145 | 160 | free | — | bathroom | grasp, press, dispense | — |
+| `cleanser_pump_flask_62mm` | 62 × 65 × 154 | 205 | free | — | bathroom | grasp, press, dispense | — |
+| `cleanser_pump_flask_70mm` | 70 × 69 × 162 | 258 | free | — | bathroom | grasp, press, dispense | — |
+| `cleanser_pump_flask_78mm` | 78 × 73 × 170 | 319 | free | — | bathroom | grasp, press, dispense | — |
+| `cleanser_pump_flask_86mm` | 86 × 76 × 179 | 386 | free | — | bathroom | grasp, press, dispense | — |
+| `sunscreen_pump_flask_54mm` | 54 × 65 × 156 | 176 | free | — | bathroom | grasp, press, dispense | — |
+| `sunscreen_pump_flask_62mm` | 62 × 68 × 165 | 224 | free | — | bathroom | grasp, press, dispense | — |
+| `sunscreen_pump_flask_70mm` | 70 × 72 × 174 | 282 | free | — | bathroom | grasp, press, dispense | — |
+| `sunscreen_pump_flask_78mm` | 78 × 76 × 183 | 349 | free | — | bathroom | grasp, press, dispense | — |
+| `sunscreen_pump_flask_86mm` | 86 × 79 × 192 | 419 | free | — | bathroom | grasp, press, dispense | — |
+
+## pocket_combs
+
+![pocket_combs](catalog/pocket_combs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `coarse_comb_114mm` | 114 × 37 × 8 | 19 | free | — | beauty_salon | grasp, comb | — |
+| `coarse_comb_132mm` | 132 × 39 × 9 | 26 | free | — | beauty_salon | grasp, comb | — |
+| `coarse_comb_150mm` | 150 × 41 × 9 | 31 | free | — | beauty_salon | grasp, comb | — |
+| `coarse_comb_168mm` | 168 × 43 × 9 | 36 | free | — | beauty_salon | grasp, comb | — |
+| `coarse_comb_186mm` | 186 × 45 × 10 | 47 | free | — | beauty_salon | grasp, comb | — |
+| `tail_comb_114mm` | 114 × 23 × 6 | 13 | free | — | beauty_salon | grasp, comb | — |
+| `tail_comb_132mm` | 132 × 25 × 7 | 19 | free | — | beauty_salon | grasp, comb | — |
+| `tail_comb_150mm` | 150 × 26 × 7 | 22 | free | — | beauty_salon | grasp, comb | — |
+| `tail_comb_168mm` | 168 × 27 × 7 | 26 | free | — | beauty_salon | grasp, comb | — |
+| `tail_comb_186mm` | 186 × 29 × 8 | 35 | free | — | beauty_salon | grasp, comb | — |
+| `shower_comb_114mm` | 114 × 49 × 10 | 30 | free | — | beauty_salon | grasp, comb | — |
+| `shower_comb_132mm` | 132 × 52 × 10 | 37 | free | — | beauty_salon | grasp, comb | — |
+| `shower_comb_150mm` | 150 × 55 × 11 | 49 | free | — | beauty_salon | grasp, comb | — |
+| `shower_comb_168mm` | 168 × 58 × 12 | 63 | free | — | beauty_salon | grasp, comb | — |
+| `shower_comb_186mm` | 186 × 61 × 12 | 74 | free | — | beauty_salon | grasp, comb | — |
+| `fringe_comb_114mm` | 114 × 29 × 7 | 16 | free | — | beauty_salon | grasp, comb | — |
+| `fringe_comb_132mm` | 132 × 31 × 8 | 23 | free | — | beauty_salon | grasp, comb | — |
+| `fringe_comb_150mm` | 150 × 33 × 8 | 28 | free | — | beauty_salon | grasp, comb | — |
+| `fringe_comb_168mm` | 168 × 35 × 8 | 33 | free | — | beauty_salon | grasp, comb | — |
+| `fringe_comb_186mm` | 186 × 37 × 9 | 44 | free | — | beauty_salon | grasp, comb | — |
+| `curl_comb_114mm` | 114 × 43 × 9 | 23 | free | — | beauty_salon | grasp, comb | — |
+| `curl_comb_132mm` | 132 × 45 × 9 | 28 | free | — | beauty_salon | grasp, comb | — |
+| `curl_comb_150mm` | 150 × 48 × 10 | 38 | free | — | beauty_salon | grasp, comb | — |
+| `curl_comb_168mm` | 168 × 51 × 11 | 50 | free | — | beauty_salon | grasp, comb | — |
+| `curl_comb_186mm` | 186 × 53 × 11 | 57 | free | — | beauty_salon | grasp, comb | — |
+| `beard_pocket_comb_114mm` | 114 × 32 × 7 | 20 | free | — | beauty_salon | grasp, comb | — |
+| `beard_pocket_comb_132mm` | 132 × 34 × 8 | 27 | free | — | beauty_salon | grasp, comb | — |
+| `beard_pocket_comb_150mm` | 150 × 36 × 8 | 33 | free | — | beauty_salon | grasp, comb | — |
+| `beard_pocket_comb_168mm` | 168 × 38 × 8 | 39 | free | — | beauty_salon | grasp, comb | — |
+| `beard_pocket_comb_186mm` | 186 × 40 × 9 | 51 | free | — | beauty_salon | grasp, comb | — |
+
+## shaving_brushes
+
+![shaving_brushes](catalog/shaving_brushes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `boar_shaving_brush_38mm` | 38 × 37 × 108 | 64 | free | — | bathroom | grasp, brush | — |
+| `boar_shaving_brush_42mm` | 42 × 38 × 112 | 76 | free | — | bathroom | grasp, brush | — |
+| `boar_shaving_brush_46mm` | 46 × 40 × 117 | 91 | free | — | bathroom | grasp, brush | — |
+| `boar_shaving_brush_50mm` | 50 × 42 × 122 | 108 | free | — | bathroom | grasp, brush | — |
+| `boar_shaving_brush_54mm` | 54 × 43 × 126 | 124 | free | — | bathroom | grasp, brush | — |
+| `synthetic_shave_brush_38mm` | 38 × 41 × 98 | 60 | free | — | bathroom | grasp, brush | — |
+| `synthetic_shave_brush_42mm` | 42 × 42 × 102 | 70 | free | — | bathroom | grasp, brush | — |
+| `synthetic_shave_brush_46mm` | 46 × 44 × 106 | 84 | free | — | bathroom | grasp, brush | — |
+| `synthetic_shave_brush_50mm` | 50 × 46 × 110 | 99 | free | — | bathroom | grasp, brush | — |
+| `synthetic_shave_brush_54mm` | 54 × 47 × 114 | 113 | free | — | bathroom | grasp, brush | — |
+| `travel_lather_brush_38mm` | 38 × 36 × 76 | 45 | free | — | bathroom | grasp, brush | — |
+| `travel_lather_brush_42mm` | 42 × 37 × 79 | 53 | free | — | bathroom | grasp, brush | — |
+| `travel_lather_brush_46mm` | 46 × 39 × 82 | 64 | free | — | bathroom | grasp, brush | — |
+| `travel_lather_brush_50mm` | 50 × 41 × 85 | 76 | free | — | bathroom | grasp, brush | — |
+| `travel_lather_brush_54mm` | 54 × 42 × 88 | 87 | free | — | bathroom | grasp, brush | — |
+| `barber_lather_brush_38mm` | 38 × 42 × 114 | 82 | free | — | bathroom | grasp, brush | — |
+| `barber_lather_brush_42mm` | 42 × 44 × 119 | 99 | free | — | bathroom | grasp, brush | — |
+| `barber_lather_brush_46mm` | 46 × 46 × 124 | 118 | free | — | bathroom | grasp, brush | — |
+| `barber_lather_brush_50mm` | 50 × 48 × 129 | 139 | free | — | bathroom | grasp, brush | — |
+| `barber_lather_brush_54mm` | 54 × 50 × 134 | 163 | free | — | bathroom | grasp, brush | — |
+| `soft_shave_brush_38mm` | 38 × 41 × 90 | 57 | free | — | bathroom | grasp, brush | — |
+| `soft_shave_brush_42mm` | 42 × 43 × 94 | 69 | free | — | bathroom | grasp, brush | — |
+| `soft_shave_brush_46mm` | 46 × 45 × 98 | 82 | free | — | bathroom | grasp, brush | — |
+| `soft_shave_brush_50mm` | 50 × 47 × 102 | 97 | free | — | bathroom | grasp, brush | — |
+| `soft_shave_brush_54mm` | 54 × 49 × 106 | 113 | free | — | bathroom | grasp, brush | — |
+| `face_lather_brush_38mm` | 38 × 39 × 102 | 74 | free | — | bathroom | grasp, brush | — |
+| `face_lather_brush_42mm` | 42 × 40 × 107 | 88 | free | — | bathroom | grasp, brush | — |
+| `face_lather_brush_46mm` | 46 × 42 × 111 | 105 | free | — | bathroom | grasp, brush | — |
+| `face_lather_brush_50mm` | 50 × 44 × 115 | 124 | free | — | bathroom | grasp, brush | — |
+| `face_lather_brush_54mm` | 54 × 45 × 120 | 143 | free | — | bathroom | grasp, brush | — |
+
+## roller_massagers
+
+![roller_massagers](catalog/roller_massagers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `calf_roller_86mm` | 86 × 156 × 35 | 106 | free | — | healthcare | grasp, roll, massage | — |
+| `calf_roller_98mm` | 98 × 165 × 37 | 135 | free | — | healthcare | grasp, roll, massage | — |
+| `calf_roller_110mm` | 110 × 173 × 39 | 167 | free | — | healthcare | grasp, roll, massage | — |
+| `calf_roller_122mm` | 122 × 181 × 41 | 204 | free | — | healthcare | grasp, roll, massage | — |
+| `calf_roller_134mm` | 134 × 190 × 43 | 246 | free | — | healthcare | grasp, roll, massage | — |
+| `face_roller_86mm` | 86 × 140 × 25 | 68 | free | — | healthcare | grasp, roll, massage | — |
+| `face_roller_98mm` | 98 × 147 × 27 | 88 | free | — | healthcare | grasp, roll, massage | — |
+| `face_roller_110mm` | 110 × 155 × 28 | 108 | free | — | healthcare | grasp, roll, massage | — |
+| `face_roller_122mm` | 122 × 163 × 29 | 130 | free | — | healthcare | grasp, roll, massage | — |
+| `face_roller_134mm` | 134 × 170 × 31 | 160 | free | — | healthcare | grasp, roll, massage | — |
+| `shoulder_massager_86mm` | 86 × 177 × 39 | 131 | free | — | healthcare | grasp, roll, massage | — |
+| `shoulder_massager_98mm` | 98 × 186 × 41 | 164 | free | — | healthcare | grasp, roll, massage | — |
+| `shoulder_massager_110mm` | 110 × 196 × 43 | 204 | free | — | healthcare | grasp, roll, massage | — |
+| `shoulder_massager_122mm` | 122 × 206 × 45 | 249 | free | — | healthcare | grasp, roll, massage | — |
+| `shoulder_massager_134mm` | 134 × 215 × 47 | 298 | free | — | healthcare | grasp, roll, massage | — |
+| `foot_roller_86mm` | 86 × 152 × 42 | 152 | free | — | healthcare | grasp, roll, massage | — |
+| `foot_roller_98mm` | 98 × 160 × 45 | 196 | free | — | healthcare | grasp, roll, massage | — |
+| `foot_roller_110mm` | 110 × 168 × 47 | 241 | free | — | healthcare | grasp, roll, massage | — |
+| `foot_roller_122mm` | 122 × 176 × 49 | 292 | free | — | healthcare | grasp, roll, massage | — |
+| `foot_roller_134mm` | 134 × 184 × 52 | 356 | free | — | healthcare | grasp, roll, massage | — |
+| `palm_roller_86mm` | 86 × 138 × 30 | 88 | free | — | healthcare | grasp, roll, massage | — |
+| `palm_roller_98mm` | 98 × 145 × 31 | 109 | free | — | healthcare | grasp, roll, massage | — |
+| `palm_roller_110mm` | 110 × 153 × 33 | 137 | free | — | healthcare | grasp, roll, massage | — |
+| `palm_roller_122mm` | 122 × 161 × 35 | 170 | free | — | healthcare | grasp, roll, massage | — |
+| `palm_roller_134mm` | 134 × 168 × 36 | 200 | free | — | healthcare | grasp, roll, massage | — |
+| `forearm_massager_86mm` | 86 × 167 × 33 | 115 | free | — | healthcare | grasp, roll, massage | — |
+| `forearm_massager_98mm` | 98 × 176 × 35 | 147 | free | — | healthcare | grasp, roll, massage | — |
+| `forearm_massager_110mm` | 110 × 185 × 37 | 183 | free | — | healthcare | grasp, roll, massage | — |
+| `forearm_massager_122mm` | 122 × 194 × 39 | 224 | free | — | healthcare | grasp, roll, massage | — |
+| `forearm_massager_134mm` | 134 × 203 × 41 | 271 | free | — | healthcare | grasp, roll, massage | — |
+
+## reflex_hammers
+
+![reflex_hammers](catalog/reflex_hammers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `pediatric_reflex_hammer_68mm` | 68 × 142 × 20 | 52 | free | — | clinic | grasp, tap | — |
+| `pediatric_reflex_hammer_76mm` | 76 × 148 × 21 | 63 | free | — | clinic | grasp, tap | — |
+| `pediatric_reflex_hammer_84mm` | 84 × 155 × 22 | 77 | free | — | clinic | grasp, tap | — |
+| `pediatric_reflex_hammer_92mm` | 92 × 162 × 23 | 92 | free | — | clinic | grasp, tap | — |
+| `pediatric_reflex_hammer_100mm` | 100 × 168 × 24 | 108 | free | — | clinic | grasp, tap | — |
+| `neurology_hammer_68mm` | 68 × 195 × 26 | 87 | free | — | clinic | grasp, tap | — |
+| `neurology_hammer_76mm` | 76 × 204 × 27 | 105 | free | — | clinic | grasp, tap | — |
+| `neurology_hammer_84mm` | 84 × 213 × 28 | 126 | free | — | clinic | grasp, tap | — |
+| `neurology_hammer_92mm` | 92 × 222 × 29 | 149 | free | — | clinic | grasp, tap | — |
+| `neurology_hammer_100mm` | 100 × 231 × 30 | 174 | free | — | clinic | grasp, tap | — |
+| `pocket_reflex_hammer_68mm` | 68 × 124 × 17 | 45 | free | — | clinic | grasp, tap | — |
+| `pocket_reflex_hammer_76mm` | 76 × 130 × 18 | 56 | free | — | clinic | grasp, tap | — |
+| `pocket_reflex_hammer_84mm` | 84 × 136 × 19 | 68 | free | — | clinic | grasp, tap | — |
+| `pocket_reflex_hammer_92mm` | 92 × 142 × 20 | 82 | free | — | clinic | grasp, tap | — |
+| `pocket_reflex_hammer_100mm` | 100 × 148 × 21 | 97 | free | — | clinic | grasp, tap | — |
+| `tendon_testing_hammer_68mm` | 68 × 202 × 24 | 104 | free | — | clinic | grasp, tap | — |
+| `tendon_testing_hammer_76mm` | 76 × 212 × 25 | 127 | free | — | clinic | grasp, tap | — |
+| `tendon_testing_hammer_84mm` | 84 × 221 × 26 | 152 | free | — | clinic | grasp, tap | — |
+| `tendon_testing_hammer_92mm` | 92 × 230 × 27 | 180 | free | — | clinic | grasp, tap | — |
+| `tendon_testing_hammer_100mm` | 100 × 240 × 28 | 212 | free | — | clinic | grasp, tap | — |
+| `clinic_tapper_68mm` | 68 × 168 × 21 | 71 | free | — | clinic | grasp, tap | — |
+| `clinic_tapper_76mm` | 76 × 176 × 22 | 87 | free | — | clinic | grasp, tap | — |
+| `clinic_tapper_84mm` | 84 × 184 × 23 | 105 | free | — | clinic | grasp, tap | — |
+| `clinic_tapper_92mm` | 92 × 192 × 24 | 125 | free | — | clinic | grasp, tap | — |
+| `clinic_tapper_100mm` | 100 × 200 × 25 | 148 | free | — | clinic | grasp, tap | — |
+| `ward_tapper_68mm` | 68 × 185 × 23 | 80 | free | — | clinic | grasp, tap | — |
+| `ward_tapper_76mm` | 76 × 193 × 24 | 98 | free | — | clinic | grasp, tap | — |
+| `ward_tapper_84mm` | 84 × 202 × 25 | 118 | free | — | clinic | grasp, tap | — |
+| `ward_tapper_92mm` | 92 × 211 × 26 | 140 | free | — | clinic | grasp, tap | — |
+| `ward_tapper_100mm` | 100 × 219 × 27 | 164 | free | — | clinic | grasp, tap | — |
+
+## specimen_racks
+
+![specimen_racks](catalog/specimen_racks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `swab_tube_stand_136mm` | 136 × 48 × 103 | 143 | free | — | laboratory | grasp, hold, sort | — |
+| `swab_tube_stand_152mm` | 152 × 50 × 108 | 175 | free | — | laboratory | grasp, hold, sort | — |
+| `swab_tube_stand_168mm` | 168 × 52 × 113 | 210 | free | — | laboratory | grasp, hold, sort | — |
+| `swab_tube_stand_184mm` | 184 × 54 × 118 | 249 | free | — | laboratory | grasp, hold, sort | — |
+| `swab_tube_stand_200mm` | 200 × 56 × 123 | 293 | free | — | laboratory | grasp, hold, sort | — |
+| `sample_tube_stand_136mm` | 136 × 61 × 81 | 166 | free | — | laboratory | grasp, hold, sort | — |
+| `sample_tube_stand_152mm` | 152 × 64 × 85 | 205 | free | — | laboratory | grasp, hold, sort | — |
+| `sample_tube_stand_168mm` | 168 × 67 × 89 | 248 | free | — | laboratory | grasp, hold, sort | — |
+| `sample_tube_stand_184mm` | 184 × 70 × 93 | 297 | free | — | laboratory | grasp, hold, sort | — |
+| `sample_tube_stand_200mm` | 200 × 73 × 97 | 351 | free | — | laboratory | grasp, hold, sort | — |
+| `assay_vial_stand_136mm` | 136 × 39 × 59 | 99 | free | — | laboratory | grasp, hold, sort | — |
+| `assay_vial_stand_152mm` | 152 × 41 × 62 | 123 | free | — | laboratory | grasp, hold, sort | — |
+| `assay_vial_stand_168mm` | 168 × 43 × 65 | 149 | free | — | laboratory | grasp, hold, sort | — |
+| `assay_vial_stand_184mm` | 184 × 45 × 68 | 179 | free | — | laboratory | grasp, hold, sort | — |
+| `assay_vial_stand_200mm` | 200 × 47 × 71 | 212 | free | — | laboratory | grasp, hold, sort | — |
+| `saliva_tube_stand_136mm` | 136 × 52 × 97 | 124 | free | — | laboratory | grasp, hold, sort | — |
+| `saliva_tube_stand_152mm` | 152 × 55 × 101 | 153 | free | — | laboratory | grasp, hold, sort | — |
+| `saliva_tube_stand_168mm` | 168 × 57 × 106 | 184 | free | — | laboratory | grasp, hold, sort | — |
+| `saliva_tube_stand_184mm` | 184 × 59 × 111 | 218 | free | — | laboratory | grasp, hold, sort | — |
+| `saliva_tube_stand_200mm` | 200 × 62 × 115 | 258 | free | — | laboratory | grasp, hold, sort | — |
+| `archive_tube_stand_136mm` | 136 × 44 × 84 | 116 | free | — | laboratory | grasp, hold, sort | — |
+| `archive_tube_stand_152mm` | 152 × 46 × 88 | 142 | free | — | laboratory | grasp, hold, sort | — |
+| `archive_tube_stand_168mm` | 168 × 48 × 92 | 171 | free | — | laboratory | grasp, hold, sort | — |
+| `archive_tube_stand_184mm` | 184 × 50 × 96 | 204 | free | — | laboratory | grasp, hold, sort | — |
+| `archive_tube_stand_200mm` | 200 × 52 × 100 | 240 | free | — | laboratory | grasp, hold, sort | — |
+| `transport_vial_stand_136mm` | 136 × 59 × 74 | 146 | free | — | laboratory | grasp, hold, sort | — |
+| `transport_vial_stand_152mm` | 152 × 62 × 78 | 180 | free | — | laboratory | grasp, hold, sort | — |
+| `transport_vial_stand_168mm` | 168 × 65 × 81 | 217 | free | — | laboratory | grasp, hold, sort | — |
+| `transport_vial_stand_184mm` | 184 × 68 × 84 | 258 | free | — | laboratory | grasp, hold, sort | — |
+| `transport_vial_stand_200mm` | 200 × 71 × 88 | 307 | free | — | laboratory | grasp, hold, sort | — |
+
+## ring_binders
+
+![ring_binders](catalog/ring_binders.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `report_binder_180mm` | 180 × 266 × 34 | 313 | free | — | office | grasp, store, read | — |
+| `report_binder_205mm` | 205 × 281 × 36 | 398 | free | — | office | grasp, store, read | — |
+| `report_binder_230mm` | 230 × 295 × 38 | 495 | free | — | office | grasp, store, read | — |
+| `report_binder_255mm` | 255 × 309 × 40 | 605 | free | — | office | grasp, store, read | — |
+| `report_binder_280mm` | 280 × 324 × 42 | 732 | free | — | office | grasp, store, read | — |
+| `archive_binder_180mm` | 180 × 281 × 53 | 440 | free | — | office | grasp, store, read | — |
+| `archive_binder_205mm` | 205 × 296 × 56 | 558 | free | — | office | grasp, store, read | — |
+| `archive_binder_230mm` | 230 × 311 × 59 | 693 | free | — | office | grasp, store, read | — |
+| `archive_binder_255mm` | 255 × 326 × 62 | 846 | free | — | office | grasp, store, read | — |
+| `archive_binder_280mm` | 280 × 341 × 65 | 1019 | free | — | office | grasp, store, read | — |
+| `journal_binder_180mm` | 180 × 249 × 24 | 245 | free | — | office | grasp, store, read | — |
+| `journal_binder_205mm` | 205 × 263 × 26 | 320 | free | — | office | grasp, store, read | — |
+| `journal_binder_230mm` | 230 × 276 × 27 | 391 | free | — | office | grasp, store, read | — |
+| `journal_binder_255mm` | 255 × 290 × 28 | 472 | free | — | office | grasp, store, read | — |
+| `journal_binder_280mm` | 280 × 303 × 30 | 581 | free | — | office | grasp, store, read | — |
+| `folio_binder_180mm` | 180 × 296 × 40 | 358 | free | — | office | grasp, store, read | — |
+| `folio_binder_205mm` | 205 × 312 × 42 | 452 | free | — | office | grasp, store, read | — |
+| `folio_binder_230mm` | 230 × 328 × 44 | 558 | free | — | office | grasp, store, read | — |
+| `folio_binder_255mm` | 255 × 344 × 46 | 678 | free | — | office | grasp, store, read | — |
+| `folio_binder_280mm` | 280 × 360 × 48 | 813 | free | — | office | grasp, store, read | — |
+| `lecture_binder_180mm` | 180 × 260 × 28 | 280 | free | — | office | grasp, store, read | — |
+| `lecture_binder_205mm` | 205 × 274 × 29 | 347 | free | — | office | grasp, store, read | — |
+| `lecture_binder_230mm` | 230 × 288 × 31 | 438 | free | — | office | grasp, store, read | — |
+| `lecture_binder_255mm` | 255 × 302 × 33 | 542 | free | — | office | grasp, store, read | — |
+| `lecture_binder_280mm` | 280 × 316 × 34 | 642 | free | — | office | grasp, store, read | — |
+| `planner_binder_180mm` | 180 × 220 × 31 | 246 | free | — | office | grasp, store, read | — |
+| `planner_binder_205mm` | 205 × 232 × 32 | 305 | free | — | office | grasp, store, read | — |
+| `planner_binder_230mm` | 230 × 244 × 34 | 383 | free | — | office | grasp, store, read | — |
+| `planner_binder_255mm` | 255 × 256 × 36 | 472 | free | — | office | grasp, store, read | — |
+| `planner_binder_280mm` | 280 × 268 × 37 | 557 | free | — | office | grasp, store, read | — |
+
+## clipboards
+
+![clipboards](catalog/clipboards.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dispatch_clipboard_164mm` | 164 × 275 × 16 | 178 | free | — | office | grasp, clip, write | — |
+| `dispatch_clipboard_186mm` | 186 × 290 × 17 | 226 | free | — | office | grasp, clip, write | — |
+| `dispatch_clipboard_208mm` | 208 × 304 × 18 | 280 | free | — | office | grasp, clip, write | — |
+| `dispatch_clipboard_230mm` | 230 × 318 × 19 | 342 | free | — | office | grasp, clip, write | — |
+| `dispatch_clipboard_252mm` | 252 × 333 × 20 | 413 | free | — | office | grasp, clip, write | — |
+| `score_clipboard_164mm` | 164 × 252 × 19 | 157 | free | — | office | grasp, clip, write | — |
+| `score_clipboard_186mm` | 186 × 265 × 20 | 197 | free | — | office | grasp, clip, write | — |
+| `score_clipboard_208mm` | 208 × 278 × 21 | 243 | free | — | office | grasp, clip, write | — |
+| `score_clipboard_230mm` | 230 × 291 × 22 | 295 | free | — | office | grasp, clip, write | — |
+| `score_clipboard_252mm` | 252 × 304 × 23 | 353 | free | — | office | grasp, clip, write | — |
+| `intake_clipboard_164mm` | 164 × 289 × 17 | 195 | free | — | office | grasp, clip, write | — |
+| `intake_clipboard_186mm` | 186 × 304 × 18 | 246 | free | — | office | grasp, clip, write | — |
+| `intake_clipboard_208mm` | 208 × 319 × 19 | 305 | free | — | office | grasp, clip, write | — |
+| `intake_clipboard_230mm` | 230 × 334 × 20 | 372 | free | — | office | grasp, clip, write | — |
+| `intake_clipboard_252mm` | 252 × 349 × 21 | 447 | free | — | office | grasp, clip, write | — |
+| `survey_clipboard_164mm` | 164 × 261 × 21 | 174 | free | — | office | grasp, clip, write | — |
+| `survey_clipboard_186mm` | 186 × 274 × 22 | 217 | free | — | office | grasp, clip, write | — |
+| `survey_clipboard_208mm` | 208 × 288 × 23 | 267 | free | — | office | grasp, clip, write | — |
+| `survey_clipboard_230mm` | 230 × 302 × 24 | 323 | free | — | office | grasp, clip, write | — |
+| `survey_clipboard_252mm` | 252 × 315 × 25 | 385 | free | — | office | grasp, clip, write | — |
+| `inventory_clipboard_164mm` | 164 × 296 × 20 | 220 | free | — | office | grasp, clip, write | — |
+| `inventory_clipboard_186mm` | 186 × 311 × 21 | 275 | free | — | office | grasp, clip, write | — |
+| `inventory_clipboard_208mm` | 208 × 327 × 22 | 339 | free | — | office | grasp, clip, write | — |
+| `inventory_clipboard_230mm` | 230 × 343 × 23 | 411 | free | — | office | grasp, clip, write | — |
+| `inventory_clipboard_252mm` | 252 × 358 × 24 | 491 | free | — | office | grasp, clip, write | — |
+| `sketch_clipboard_164mm` | 164 × 246 × 15 | 149 | free | — | office | grasp, clip, write | — |
+| `sketch_clipboard_186mm` | 186 × 259 × 16 | 190 | free | — | office | grasp, clip, write | — |
+| `sketch_clipboard_208mm` | 208 × 272 × 17 | 237 | free | — | office | grasp, clip, write | — |
+| `sketch_clipboard_230mm` | 230 × 285 × 18 | 291 | free | — | office | grasp, clip, write | — |
+| `sketch_clipboard_252mm` | 252 × 298 × 19 | 352 | free | — | office | grasp, clip, write | — |
+
+## file_sorters
+
+![file_sorters](catalog/file_sorters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `invoice_divider_205mm` | 205 × 163 × 123 | 313 | free | — | office | grasp, sort, store | — |
+| `invoice_divider_230mm` | 230 × 171 × 129 | 387 | free | — | office | grasp, sort, store | — |
+| `invoice_divider_255mm` | 255 × 179 × 135 | 470 | free | — | office | grasp, sort, store | — |
+| `invoice_divider_280mm` | 280 × 187 × 141 | 563 | free | — | office | grasp, sort, store | — |
+| `invoice_divider_305mm` | 305 × 195 × 147 | 667 | free | — | office | grasp, sort, store | — |
+| `letter_divider_205mm` | 205 × 138 × 111 | 243 | free | — | office | grasp, sort, store | — |
+| `letter_divider_230mm` | 230 × 144 × 117 | 299 | free | — | office | grasp, sort, store | — |
+| `letter_divider_255mm` | 255 × 151 × 122 | 363 | free | — | office | grasp, sort, store | — |
+| `letter_divider_280mm` | 280 × 158 × 127 | 434 | free | — | office | grasp, sort, store | — |
+| `letter_divider_305mm` | 305 × 164 × 133 | 514 | free | — | office | grasp, sort, store | — |
+| `docket_divider_205mm` | 205 × 175 × 158 | 388 | free | — | office | grasp, sort, store | — |
+| `docket_divider_230mm` | 230 × 184 × 165 | 478 | free | — | office | grasp, sort, store | — |
+| `docket_divider_255mm` | 255 × 192 × 173 | 580 | free | — | office | grasp, sort, store | — |
+| `docket_divider_280mm` | 280 × 200 × 181 | 694 | free | — | office | grasp, sort, store | — |
+| `docket_divider_305mm` | 305 × 209 × 188 | 821 | free | — | office | grasp, sort, store | — |
+| `magazine_divider_205mm` | 205 × 195 × 178 | 443 | free | — | office | grasp, sort, store | — |
+| `magazine_divider_230mm` | 230 × 205 × 186 | 546 | free | — | office | grasp, sort, store | — |
+| `magazine_divider_255mm` | 255 × 214 × 195 | 662 | free | — | office | grasp, sort, store | — |
+| `magazine_divider_280mm` | 280 × 223 × 204 | 792 | free | — | office | grasp, sort, store | — |
+| `magazine_divider_305mm` | 305 × 233 × 212 | 937 | free | — | office | grasp, sort, store | — |
+| `mail_divider_205mm` | 205 × 132 × 104 | 219 | free | — | office | grasp, sort, store | — |
+| `mail_divider_230mm` | 230 × 139 × 109 | 271 | free | — | office | grasp, sort, store | — |
+| `mail_divider_255mm` | 255 × 145 × 114 | 328 | free | — | office | grasp, sort, store | — |
+| `mail_divider_280mm` | 280 × 151 × 119 | 392 | free | — | office | grasp, sort, store | — |
+| `mail_divider_305mm` | 305 × 158 × 124 | 465 | free | — | office | grasp, sort, store | — |
+| `card_file_divider_205mm` | 205 × 111 × 89 | 187 | free | — | office | grasp, sort, store | — |
+| `card_file_divider_230mm` | 230 × 117 × 94 | 234 | free | — | office | grasp, sort, store | — |
+| `card_file_divider_255mm` | 255 × 122 × 98 | 282 | free | — | office | grasp, sort, store | — |
+| `card_file_divider_280mm` | 280 × 127 × 102 | 335 | free | — | office | grasp, sort, store | — |
+| `card_file_divider_305mm` | 305 × 133 × 107 | 401 | free | — | office | grasp, sort, store | — |
+
+## desktop_punches
+
+![desktop_punches](catalog/desktop_punches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ticket_punch_122mm` | 122 × 71 × 46 | 187 | free | — | office | grasp, press, pierce | — |
+| `ticket_punch_138mm` | 138 × 74 × 49 | 234 | free | — | office | grasp, press, pierce | — |
+| `ticket_punch_154mm` | 154 × 78 × 51 | 287 | free | — | office | grasp, press, pierce | — |
+| `ticket_punch_170mm` | 170 × 82 × 53 | 346 | free | — | office | grasp, press, pierce | — |
+| `ticket_punch_186mm` | 186 × 85 × 56 | 415 | free | — | office | grasp, press, pierce | — |
+| `archive_punch_122mm` | 122 × 99 × 78 | 399 | free | — | office | grasp, press, pierce | — |
+| `archive_punch_138mm` | 138 × 104 × 82 | 499 | free | — | office | grasp, press, pierce | — |
+| `archive_punch_154mm` | 154 × 109 × 86 | 612 | free | — | office | grasp, press, pierce | — |
+| `archive_punch_170mm` | 170 × 114 × 90 | 739 | free | — | office | grasp, press, pierce | — |
+| `archive_punch_186mm` | 186 × 119 × 94 | 882 | free | — | office | grasp, press, pierce | — |
+| `planner_punch_122mm` | 122 × 78 × 63 | 304 | free | — | office | grasp, press, pierce | — |
+| `planner_punch_138mm` | 138 × 82 × 66 | 378 | free | — | office | grasp, press, pierce | — |
+| `planner_punch_154mm` | 154 × 86 × 69 | 463 | free | — | office | grasp, press, pierce | — |
+| `planner_punch_170mm` | 170 × 90 × 72 | 558 | free | — | office | grasp, press, pierce | — |
+| `planner_punch_186mm` | 186 × 94 × 75 | 664 | free | — | office | grasp, press, pierce | — |
+| `notebook_punch_122mm` | 122 × 86 × 68 | 312 | free | — | office | grasp, press, pierce | — |
+| `notebook_punch_138mm` | 138 × 91 × 71 | 390 | free | — | office | grasp, press, pierce | — |
+| `notebook_punch_154mm` | 154 × 95 × 75 | 480 | free | — | office | grasp, press, pierce | — |
+| `notebook_punch_170mm` | 170 × 99 × 79 | 582 | free | — | office | grasp, press, pierce | — |
+| `notebook_punch_186mm` | 186 × 104 × 82 | 694 | free | — | office | grasp, press, pierce | — |
+| `ledger_punch_122mm` | 122 × 92 × 65 | 332 | free | — | office | grasp, press, pierce | — |
+| `ledger_punch_138mm` | 138 × 97 × 69 | 420 | free | — | office | grasp, press, pierce | — |
+| `ledger_punch_154mm` | 154 × 102 × 72 | 514 | free | — | office | grasp, press, pierce | — |
+| `ledger_punch_170mm` | 170 × 107 × 75 | 620 | free | — | office | grasp, press, pierce | — |
+| `ledger_punch_186mm` | 186 × 112 × 79 | 748 | free | — | office | grasp, press, pierce | — |
+| `calendar_punch_122mm` | 122 × 74 × 56 | 260 | free | — | office | grasp, press, pierce | — |
+| `calendar_punch_138mm` | 138 × 78 × 59 | 326 | free | — | office | grasp, press, pierce | — |
+| `calendar_punch_154mm` | 154 × 82 × 62 | 402 | free | — | office | grasp, press, pierce | — |
+| `calendar_punch_170mm` | 170 × 86 × 65 | 488 | free | — | office | grasp, press, pierce | — |
+| `calendar_punch_186mm` | 186 × 90 × 68 | 584 | free | — | office | grasp, press, pierce | — |
+
+## tape_dispensers
+
+![tape_dispensers](catalog/tape_dispensers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gift_tape_stand_52mm` | 52 × 140 × 70 | 222 | free | — | office | grasp, cut, unwind | — |
+| `gift_tape_stand_60mm` | 60 × 149 × 74 | 288 | free | — | office | grasp, cut, unwind | — |
+| `gift_tape_stand_68mm` | 68 × 157 × 78 | 362 | free | — | office | grasp, cut, unwind | — |
+| `gift_tape_stand_76mm` | 76 × 165 × 82 | 447 | free | — | office | grasp, cut, unwind | — |
+| `gift_tape_stand_84mm` | 84 × 174 × 86 | 546 | free | — | office | grasp, cut, unwind | — |
+| `draft_tape_stand_52mm` | 52 × 165 × 84 | 260 | free | — | office | grasp, cut, unwind | — |
+| `draft_tape_stand_60mm` | 60 × 174 × 89 | 336 | free | — | office | grasp, cut, unwind | — |
+| `draft_tape_stand_68mm` | 68 × 184 × 94 | 425 | free | — | office | grasp, cut, unwind | — |
+| `draft_tape_stand_76mm` | 76 × 194 × 99 | 527 | free | — | office | grasp, cut, unwind | — |
+| `draft_tape_stand_84mm` | 84 × 203 × 104 | 641 | free | — | office | grasp, cut, unwind | — |
+| `packing_tape_stand_52mm` | 52 × 175 × 94 | 355 | free | — | office | grasp, cut, unwind | — |
+| `packing_tape_stand_60mm` | 60 × 186 × 99 | 459 | free | — | office | grasp, cut, unwind | — |
+| `packing_tape_stand_68mm` | 68 × 196 × 105 | 581 | free | — | office | grasp, cut, unwind | — |
+| `packing_tape_stand_76mm` | 76 × 206 × 111 | 721 | free | — | office | grasp, cut, unwind | — |
+| `packing_tape_stand_84mm` | 84 × 217 × 116 | 878 | free | — | office | grasp, cut, unwind | — |
+| `desk_tape_stand_52mm` | 52 × 131 × 66 | 236 | free | — | office | grasp, cut, unwind | — |
+| `desk_tape_stand_60mm` | 60 × 138 × 70 | 305 | free | — | office | grasp, cut, unwind | — |
+| `desk_tape_stand_68mm` | 68 × 146 × 74 | 386 | free | — | office | grasp, cut, unwind | — |
+| `desk_tape_stand_76mm` | 76 × 154 × 78 | 480 | free | — | office | grasp, cut, unwind | — |
+| `desk_tape_stand_84mm` | 84 × 161 × 82 | 583 | free | — | office | grasp, cut, unwind | — |
+| `label_tape_stand_52mm` | 52 × 154 × 74 | 250 | free | — | office | grasp, cut, unwind | — |
+| `label_tape_stand_60mm` | 60 × 163 × 79 | 326 | free | — | office | grasp, cut, unwind | — |
+| `label_tape_stand_68mm` | 68 × 172 × 83 | 409 | free | — | office | grasp, cut, unwind | — |
+| `label_tape_stand_76mm` | 76 × 181 × 87 | 504 | free | — | office | grasp, cut, unwind | — |
+| `label_tape_stand_84mm` | 84 × 190 × 92 | 619 | free | — | office | grasp, cut, unwind | — |
+| `craft_tape_stand_52mm` | 52 × 135 × 79 | 218 | free | — | office | grasp, cut, unwind | — |
+| `craft_tape_stand_60mm` | 60 × 143 × 83 | 280 | free | — | office | grasp, cut, unwind | — |
+| `craft_tape_stand_68mm` | 68 × 151 × 88 | 355 | free | — | office | grasp, cut, unwind | — |
+| `craft_tape_stand_76mm` | 76 × 159 × 93 | 442 | free | — | office | grasp, cut, unwind | — |
+| `craft_tape_stand_84mm` | 84 × 167 × 97 | 535 | free | — | office | grasp, cut, unwind | — |
+
+## stamp_pads
+
+![stamp_pads](catalog/stamp_pads.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `single_ink_pad_73mm` | 73 × 50 × 15 | 39 | free | — | office | grasp, stamp, press | — |
+| `single_ink_pad_84mm` | 84 × 53 × 16 | 51 | free | — | office | grasp, stamp, press | — |
+| `single_ink_pad_95mm` | 95 × 56 × 17 | 65 | free | — | office | grasp, stamp, press | — |
+| `single_ink_pad_106mm` | 106 × 59 × 18 | 81 | free | — | office | grasp, stamp, press | — |
+| `single_ink_pad_117mm` | 117 × 62 × 19 | 99 | free | — | office | grasp, stamp, press | — |
+| `ledger_ink_pad_73mm` | 73 × 56 × 20 | 52 | free | — | office | grasp, stamp, press | — |
+| `ledger_ink_pad_84mm` | 84 × 60 × 21 | 67 | free | — | office | grasp, stamp, press | — |
+| `ledger_ink_pad_95mm` | 95 × 63 × 22 | 83 | free | — | office | grasp, stamp, press | — |
+| `ledger_ink_pad_106mm` | 106 × 66 × 23 | 101 | free | — | office | grasp, stamp, press | — |
+| `ledger_ink_pad_117mm` | 117 × 70 × 24 | 124 | free | — | office | grasp, stamp, press | — |
+| `classroom_ink_pad_73mm` | 73 × 58 × 19 | 56 | free | — | office | grasp, stamp, press | — |
+| `classroom_ink_pad_84mm` | 84 × 62 × 20 | 73 | free | — | office | grasp, stamp, press | — |
+| `classroom_ink_pad_95mm` | 95 × 65 × 21 | 91 | free | — | office | grasp, stamp, press | — |
+| `classroom_ink_pad_106mm` | 106 × 68 × 22 | 111 | free | — | office | grasp, stamp, press | — |
+| `classroom_ink_pad_117mm` | 117 × 72 × 23 | 136 | free | — | office | grasp, stamp, press | — |
+| `rainbow_ink_pad_73mm` | 73 × 65 × 22 | 63 | free | — | office | grasp, stamp, press | — |
+| `rainbow_ink_pad_84mm` | 84 × 69 × 24 | 83 | free | — | office | grasp, stamp, press | — |
+| `rainbow_ink_pad_95mm` | 95 × 73 × 25 | 104 | free | — | office | grasp, stamp, press | — |
+| `rainbow_ink_pad_106mm` | 106 × 77 × 26 | 127 | free | — | office | grasp, stamp, press | — |
+| `rainbow_ink_pad_117mm` | 117 × 81 × 28 | 159 | free | — | office | grasp, stamp, press | — |
+| `date_stamp_pad_73mm` | 73 × 43 × 17 | 35 | free | — | office | grasp, stamp, press | — |
+| `date_stamp_pad_84mm` | 84 × 45 × 18 | 45 | free | — | office | grasp, stamp, press | — |
+| `date_stamp_pad_95mm` | 95 × 48 × 19 | 57 | free | — | office | grasp, stamp, press | — |
+| `date_stamp_pad_106mm` | 106 × 51 × 20 | 71 | free | — | office | grasp, stamp, press | — |
+| `date_stamp_pad_117mm` | 117 × 53 × 21 | 86 | free | — | office | grasp, stamp, press | — |
+| `craft_ink_pad_73mm` | 73 × 62 × 21 | 55 | free | — | office | grasp, stamp, press | — |
+| `craft_ink_pad_84mm` | 84 × 65 × 22 | 70 | free | — | office | grasp, stamp, press | — |
+| `craft_ink_pad_95mm` | 95 × 69 × 23 | 88 | free | — | office | grasp, stamp, press | — |
+| `craft_ink_pad_106mm` | 106 × 73 × 24 | 108 | free | — | office | grasp, stamp, press | — |
+| `craft_ink_pad_117mm` | 117 × 76 × 25 | 130 | free | — | office | grasp, stamp, press | — |
+
+## drafting_templates
+
+![drafting_templates](catalog/drafting_templates.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `panel_template_141mm` | 141 × 70 × 5 | 25 | free | — | education | grasp, trace, align | — |
+| `panel_template_163mm` | 163 × 74 × 6 | 37 | free | — | education | grasp, trace, align | — |
+| `panel_template_185mm` | 185 × 78 × 6 | 44 | free | — | education | grasp, trace, align | — |
+| `panel_template_207mm` | 207 × 82 × 6 | 52 | free | — | education | grasp, trace, align | — |
+| `panel_template_229mm` | 229 × 86 × 7 | 70 | free | — | education | grasp, trace, align | — |
+| `block_letter_guide_141mm` | 141 × 48 × 4 | 17 | free | — | education | grasp, trace, align | — |
+| `block_letter_guide_163mm` | 163 × 51 × 5 | 26 | free | — | education | grasp, trace, align | — |
+| `block_letter_guide_185mm` | 185 × 54 × 5 | 31 | free | — | education | grasp, trace, align | — |
+| `block_letter_guide_207mm` | 207 × 57 × 5 | 37 | free | — | education | grasp, trace, align | — |
+| `block_letter_guide_229mm` | 229 × 60 × 6 | 51 | free | — | education | grasp, trace, align | — |
+| `cabinet_template_141mm` | 141 × 79 × 6 | 30 | free | — | education | grasp, trace, align | — |
+| `cabinet_template_163mm` | 163 × 84 × 7 | 42 | free | — | education | grasp, trace, align | — |
+| `cabinet_template_185mm` | 185 × 89 × 7 | 51 | free | — | education | grasp, trace, align | — |
+| `cabinet_template_207mm` | 207 × 94 × 7 | 60 | free | — | education | grasp, trace, align | — |
+| `cabinet_template_229mm` | 229 × 99 × 8 | 80 | free | — | education | grasp, trace, align | — |
+| `label_template_141mm` | 141 × 55 × 4 | 19 | free | — | education | grasp, trace, align | — |
+| `label_template_163mm` | 163 × 59 × 4 | 23 | free | — | education | grasp, trace, align | — |
+| `label_template_185mm` | 185 × 62 × 4 | 28 | free | — | education | grasp, trace, align | — |
+| `label_template_207mm` | 207 × 65 × 4 | 33 | free | — | education | grasp, trace, align | — |
+| `label_template_229mm` | 229 × 69 × 4 | 39 | free | — | education | grasp, trace, align | — |
+| `signwriting_guide_141mm` | 141 × 58 × 5 | 22 | free | — | education | grasp, trace, align | — |
+| `signwriting_guide_163mm` | 163 × 62 × 6 | 32 | free | — | education | grasp, trace, align | — |
+| `signwriting_guide_185mm` | 185 × 65 × 6 | 38 | free | — | education | grasp, trace, align | — |
+| `signwriting_guide_207mm` | 207 × 68 × 6 | 44 | free | — | education | grasp, trace, align | — |
+| `signwriting_guide_229mm` | 229 × 72 × 7 | 61 | free | — | education | grasp, trace, align | — |
+| `diagram_template_141mm` | 141 × 42 × 4 | 12 | free | — | education | grasp, trace, align | — |
+| `diagram_template_163mm` | 163 × 44 × 5 | 18 | free | — | education | grasp, trace, align | — |
+| `diagram_template_185mm` | 185 × 47 × 5 | 22 | free | — | education | grasp, trace, align | — |
+| `diagram_template_207mm` | 207 × 50 × 5 | 26 | free | — | education | grasp, trace, align | — |
+| `diagram_template_229mm` | 229 × 52 × 6 | 36 | free | — | education | grasp, trace, align | — |
+
+## counting_frames
+
+![counting_frames](catalog/counting_frames.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `kindergarten_abacus_162mm` | 162 × 124 × 24 | 203 | free | — | education | grasp, count, slide | — |
+| `kindergarten_abacus_184mm` | 184 × 130 × 25 | 252 | free | — | education | grasp, count, slide | — |
+| `kindergarten_abacus_206mm` | 206 × 137 × 26 | 309 | free | — | education | grasp, count, slide | — |
+| `kindergarten_abacus_228mm` | 228 × 144 × 27 | 373 | free | — | education | grasp, count, slide | — |
+| `kindergarten_abacus_250mm` | 250 × 150 × 28 | 442 | free | — | education | grasp, count, slide | — |
+| `arithmetic_frame_162mm` | 162 × 150 × 28 | 277 | free | — | education | grasp, count, slide | — |
+| `arithmetic_frame_184mm` | 184 × 158 × 30 | 355 | free | — | education | grasp, count, slide | — |
+| `arithmetic_frame_206mm` | 206 × 166 × 31 | 431 | free | — | education | grasp, count, slide | — |
+| `arithmetic_frame_228mm` | 228 × 174 × 32 | 516 | free | — | education | grasp, count, slide | — |
+| `arithmetic_frame_250mm` | 250 × 182 × 34 | 629 | free | — | education | grasp, count, slide | — |
+| `decimal_abacus_162mm` | 162 × 174 × 25 | 311 | free | — | education | grasp, count, slide | — |
+| `decimal_abacus_184mm` | 184 × 184 × 27 | 404 | free | — | education | grasp, count, slide | — |
+| `decimal_abacus_206mm` | 206 × 193 × 28 | 492 | free | — | education | grasp, count, slide | — |
+| `decimal_abacus_228mm` | 228 × 202 × 29 | 590 | free | — | education | grasp, count, slide | — |
+| `decimal_abacus_250mm` | 250 × 212 × 31 | 726 | free | — | education | grasp, count, slide | — |
+| `pocket_counting_frame_162mm` | 162 × 87 × 19 | 137 | free | — | education | grasp, count, slide | — |
+| `pocket_counting_frame_184mm` | 184 × 91 × 20 | 171 | free | — | education | grasp, count, slide | — |
+| `pocket_counting_frame_206mm` | 206 × 96 × 21 | 212 | free | — | education | grasp, count, slide | — |
+| `pocket_counting_frame_228mm` | 228 × 101 × 22 | 259 | free | — | education | grasp, count, slide | — |
+| `pocket_counting_frame_250mm` | 250 × 105 × 23 | 308 | free | — | education | grasp, count, slide | — |
+| `sorting_abacus_162mm` | 162 × 140 × 26 | 235 | free | — | education | grasp, count, slide | — |
+| `sorting_abacus_184mm` | 184 × 148 × 28 | 304 | free | — | education | grasp, count, slide | — |
+| `sorting_abacus_206mm` | 206 × 155 × 29 | 369 | free | — | education | grasp, count, slide | — |
+| `sorting_abacus_228mm` | 228 × 162 × 30 | 442 | free | — | education | grasp, count, slide | — |
+| `sorting_abacus_250mm` | 250 × 170 × 32 | 542 | free | — | education | grasp, count, slide | — |
+| `math_lab_frame_162mm` | 162 × 185 × 31 | 342 | free | — | education | grasp, count, slide | — |
+| `math_lab_frame_184mm` | 184 × 195 × 32 | 422 | free | — | education | grasp, count, slide | — |
+| `math_lab_frame_206mm` | 206 × 205 × 34 | 528 | free | — | education | grasp, count, slide | — |
+| `math_lab_frame_228mm` | 228 × 215 × 36 | 649 | free | — | education | grasp, count, slide | — |
+| `math_lab_frame_250mm` | 250 × 225 × 37 | 765 | free | — | education | grasp, count, slide | — |
+
+## page_flags
+
+![page_flags](catalog/page_flags.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `index_tab_strip_78mm` | 78 × 47 × 8 | 18 | free | — | office | grasp, mark, peel | — |
+| `index_tab_strip_88mm` | 88 × 50 × 9 | 24 | free | — | office | grasp, mark, peel | — |
+| `index_tab_strip_98mm` | 98 × 52 × 9 | 28 | free | — | office | grasp, mark, peel | — |
+| `index_tab_strip_108mm` | 108 × 54 × 9 | 32 | free | — | office | grasp, mark, peel | — |
+| `index_tab_strip_118mm` | 118 × 57 × 10 | 41 | free | — | office | grasp, mark, peel | — |
+| `review_tab_strip_78mm` | 78 × 57 × 12 | 27 | free | — | office | grasp, mark, peel | — |
+| `review_tab_strip_88mm` | 88 × 60 × 12 | 32 | free | — | office | grasp, mark, peel | — |
+| `review_tab_strip_98mm` | 98 × 63 × 13 | 41 | free | — | office | grasp, mark, peel | — |
+| `review_tab_strip_108mm` | 108 × 66 × 14 | 51 | free | — | office | grasp, mark, peel | — |
+| `review_tab_strip_118mm` | 118 × 69 × 14 | 58 | free | — | office | grasp, mark, peel | — |
+| `bookmark_strip_78mm` | 78 × 64 × 10 | 23 | free | — | office | grasp, mark, peel | — |
+| `bookmark_strip_88mm` | 88 × 68 × 10 | 28 | free | — | office | grasp, mark, peel | — |
+| `bookmark_strip_98mm` | 98 × 71 × 11 | 36 | free | — | office | grasp, mark, peel | — |
+| `bookmark_strip_108mm` | 108 × 74 × 12 | 45 | free | — | office | grasp, mark, peel | — |
+| `bookmark_strip_118mm` | 118 × 78 × 12 | 52 | free | — | office | grasp, mark, peel | — |
+| `study_tab_strip_78mm` | 78 × 42 × 7 | 13 | free | — | office | grasp, mark, peel | — |
+| `study_tab_strip_88mm` | 88 × 44 × 8 | 18 | free | — | office | grasp, mark, peel | — |
+| `study_tab_strip_98mm` | 98 × 46 × 8 | 21 | free | — | office | grasp, mark, peel | — |
+| `study_tab_strip_108mm` | 108 × 48 × 8 | 24 | free | — | office | grasp, mark, peel | — |
+| `study_tab_strip_118mm` | 118 × 50 × 9 | 31 | free | — | office | grasp, mark, peel | — |
+| `reference_tab_strip_78mm` | 78 × 54 × 11 | 25 | free | — | office | grasp, mark, peel | — |
+| `reference_tab_strip_88mm` | 88 × 56 × 11 | 29 | free | — | office | grasp, mark, peel | — |
+| `reference_tab_strip_98mm` | 98 × 59 × 12 | 37 | free | — | office | grasp, mark, peel | — |
+| `reference_tab_strip_108mm` | 108 × 62 × 13 | 46 | free | — | office | grasp, mark, peel | — |
+| `reference_tab_strip_118mm` | 118 × 64 × 13 | 52 | free | — | office | grasp, mark, peel | — |
+| `annotation_strip_78mm` | 78 × 44 × 9 | 16 | free | — | office | grasp, mark, peel | — |
+| `annotation_strip_88mm` | 88 × 46 × 10 | 22 | free | — | office | grasp, mark, peel | — |
+| `annotation_strip_98mm` | 98 × 48 × 10 | 25 | free | — | office | grasp, mark, peel | — |
+| `annotation_strip_108mm` | 108 × 50 × 10 | 29 | free | — | office | grasp, mark, peel | — |
+| `annotation_strip_118mm` | 118 × 52 × 11 | 36 | free | — | office | grasp, mark, peel | — |
+
+## pencil_cups
+
+![pencil_cups](catalog/pencil_cups.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `graphite_cup_72mm` | 72 × 69 × 151 | 93 | free | — | education | grasp, store, sort | — |
+| `graphite_cup_82mm` | 82 × 72 × 159 | 117 | free | — | education | grasp, store, sort | — |
+| `graphite_cup_92mm` | 92 × 76 × 167 | 145 | free | — | education | grasp, store, sort | — |
+| `graphite_cup_102mm` | 102 × 80 × 175 | 177 | free | — | education | grasp, store, sort | — |
+| `graphite_cup_112mm` | 112 × 83 × 183 | 211 | free | — | education | grasp, store, sort | — |
+| `crayon_cup_72mm` | 72 × 76 × 92 | 107 | free | — | education | grasp, store, sort | — |
+| `crayon_cup_82mm` | 82 × 80 × 97 | 135 | free | — | education | grasp, store, sort | — |
+| `crayon_cup_92mm` | 92 × 84 × 102 | 167 | free | — | education | grasp, store, sort | — |
+| `crayon_cup_102mm` | 102 × 88 × 107 | 203 | free | — | education | grasp, store, sort | — |
+| `crayon_cup_112mm` | 112 × 92 × 112 | 244 | free | — | education | grasp, store, sort | — |
+| `marker_cup_72mm` | 72 × 77 × 139 | 130 | free | — | education | grasp, store, sort | — |
+| `marker_cup_82mm` | 82 × 81 × 146 | 163 | free | — | education | grasp, store, sort | — |
+| `marker_cup_92mm` | 92 × 85 × 154 | 203 | free | — | education | grasp, store, sort | — |
+| `marker_cup_102mm` | 102 × 89 × 162 | 248 | free | — | education | grasp, store, sort | — |
+| `marker_cup_112mm` | 112 × 93 × 169 | 297 | free | — | education | grasp, store, sort | — |
+| `pastel_cup_72mm` | 72 × 65 × 104 | 82 | free | — | education | grasp, store, sort | — |
+| `pastel_cup_82mm` | 82 × 68 × 109 | 102 | free | — | education | grasp, store, sort | — |
+| `pastel_cup_92mm` | 92 × 72 × 115 | 128 | free | — | education | grasp, store, sort | — |
+| `pastel_cup_102mm` | 102 × 76 × 121 | 158 | free | — | education | grasp, store, sort | — |
+| `pastel_cup_112mm` | 112 × 79 × 126 | 187 | free | — | education | grasp, store, sort | — |
+| `color_pencil_cup_72mm` | 72 × 73 × 165 | 113 | free | — | education | grasp, store, sort | — |
+| `color_pencil_cup_82mm` | 82 × 77 × 174 | 143 | free | — | education | grasp, store, sort | — |
+| `color_pencil_cup_92mm` | 92 × 81 × 183 | 177 | free | — | education | grasp, store, sort | — |
+| `color_pencil_cup_102mm` | 102 × 85 × 192 | 216 | free | — | education | grasp, store, sort | — |
+| `color_pencil_cup_112mm` | 112 × 89 × 201 | 260 | free | — | education | grasp, store, sort | — |
+| `studio_pencil_cup_72mm` | 72 × 71 × 158 | 97 | free | — | education | grasp, store, sort | — |
+| `studio_pencil_cup_82mm` | 82 × 75 × 166 | 123 | free | — | education | grasp, store, sort | — |
+| `studio_pencil_cup_92mm` | 92 × 79 × 175 | 153 | free | — | education | grasp, store, sort | — |
+| `studio_pencil_cup_102mm` | 102 × 83 × 184 | 187 | free | — | education | grasp, store, sort | — |
+| `studio_pencil_cup_112mm` | 112 × 87 × 192 | 225 | free | — | education | grasp, store, sort | — |
+
+## xylophones
+
+![xylophones](catalog/xylophones.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `pentatonic_xylophone_210mm` | 210 × 119 × 39 | 273 | free | — | music | grasp, strike, play | — |
+| `pentatonic_xylophone_240mm` | 240 × 125 × 41 | 345 | free | — | music | grasp, strike, play | — |
+| `pentatonic_xylophone_270mm` | 270 × 132 × 43 | 430 | free | — | music | grasp, strike, play | — |
+| `pentatonic_xylophone_300mm` | 300 × 139 × 45 | 527 | free | — | music | grasp, strike, play | — |
+| `pentatonic_xylophone_330mm` | 330 × 145 × 47 | 631 | free | — | music | grasp, strike, play | — |
+| `octave_xylophone_210mm` | 210 × 127 × 46 | 329 | free | — | music | grasp, strike, play | — |
+| `octave_xylophone_240mm` | 240 × 134 × 48 | 414 | free | — | music | grasp, strike, play | — |
+| `octave_xylophone_270mm` | 270 × 141 × 51 | 521 | free | — | music | grasp, strike, play | — |
+| `octave_xylophone_300mm` | 300 × 148 × 54 | 643 | free | — | music | grasp, strike, play | — |
+| `octave_xylophone_330mm` | 330 × 155 × 56 | 769 | free | — | music | grasp, strike, play | — |
+| `festival_xylophone_210mm` | 210 × 140 × 56 | 416 | free | — | music | grasp, strike, play | — |
+| `festival_xylophone_240mm` | 240 × 147 × 59 | 525 | free | — | music | grasp, strike, play | — |
+| `festival_xylophone_270mm` | 270 × 155 × 62 | 655 | free | — | music | grasp, strike, play | — |
+| `festival_xylophone_300mm` | 300 × 163 × 65 | 802 | free | — | music | grasp, strike, play | — |
+| `festival_xylophone_330mm` | 330 × 170 × 68 | 963 | free | — | music | grasp, strike, play | — |
+| `junior_xylophone_210mm` | 210 × 107 × 34 | 243 | free | — | music | grasp, strike, play | — |
+| `junior_xylophone_240mm` | 240 × 113 × 36 | 310 | free | — | music | grasp, strike, play | — |
+| `junior_xylophone_270mm` | 270 × 119 × 38 | 388 | free | — | music | grasp, strike, play | — |
+| `junior_xylophone_300mm` | 300 × 125 × 40 | 477 | free | — | music | grasp, strike, play | — |
+| `junior_xylophone_330mm` | 330 × 131 × 42 | 577 | free | — | music | grasp, strike, play | — |
+| `rhythm_xylophone_210mm` | 210 × 113 × 40 | 318 | free | — | music | grasp, strike, play | — |
+| `rhythm_xylophone_240mm` | 240 × 119 × 42 | 401 | free | — | music | grasp, strike, play | — |
+| `rhythm_xylophone_270mm` | 270 × 125 × 44 | 497 | free | — | music | grasp, strike, play | — |
+| `rhythm_xylophone_300mm` | 300 × 131 × 46 | 605 | free | — | music | grasp, strike, play | — |
+| `rhythm_xylophone_330mm` | 330 × 138 × 48 | 732 | free | — | music | grasp, strike, play | — |
+| `chime_xylophone_210mm` | 210 × 134 × 43 | 363 | free | — | music | grasp, strike, play | — |
+| `chime_xylophone_240mm` | 240 × 142 × 46 | 470 | free | — | music | grasp, strike, play | — |
+| `chime_xylophone_270mm` | 270 × 149 × 48 | 579 | free | — | music | grasp, strike, play | — |
+| `chime_xylophone_300mm` | 300 × 156 × 50 | 702 | free | — | music | grasp, strike, play | — |
+| `chime_xylophone_330mm` | 330 × 164 × 53 | 860 | free | — | music | grasp, strike, play | — |
+
+## thumb_pianos
+
+![thumb_pianos](catalog/thumb_pianos.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `alto_kalimba_95mm` | 95 × 147 × 39 | 145 | free | — | music | grasp, pluck, play | — |
+| `alto_kalimba_108mm` | 108 × 155 × 41 | 183 | free | — | music | grasp, pluck, play | — |
+| `alto_kalimba_121mm` | 121 × 163 × 43 | 226 | free | — | music | grasp, pluck, play | — |
+| `alto_kalimba_134mm` | 134 × 171 × 45 | 275 | free | — | music | grasp, pluck, play | — |
+| `alto_kalimba_147mm` | 147 × 179 × 47 | 330 | free | — | music | grasp, pluck, play | — |
+| `mini_kalimba_95mm` | 95 × 111 × 30 | 98 | free | — | music | grasp, pluck, play | — |
+| `mini_kalimba_108mm` | 108 × 117 × 31 | 121 | free | — | music | grasp, pluck, play | — |
+| `mini_kalimba_121mm` | 121 × 123 × 33 | 152 | free | — | music | grasp, pluck, play | — |
+| `mini_kalimba_134mm` | 134 × 129 × 35 | 187 | free | — | music | grasp, pluck, play | — |
+| `mini_kalimba_147mm` | 147 × 135 × 36 | 221 | free | — | music | grasp, pluck, play | — |
+| `tenor_kalimba_95mm` | 95 × 167 × 49 | 206 | free | — | music | grasp, pluck, play | — |
+| `tenor_kalimba_108mm` | 108 × 176 × 51 | 257 | free | — | music | grasp, pluck, play | — |
+| `tenor_kalimba_121mm` | 121 × 185 × 54 | 321 | free | — | music | grasp, pluck, play | — |
+| `tenor_kalimba_134mm` | 134 × 194 × 57 | 393 | free | — | music | grasp, pluck, play | — |
+| `tenor_kalimba_147mm` | 147 × 203 × 59 | 468 | free | — | music | grasp, pluck, play | — |
+| `practice_kalimba_95mm` | 95 × 133 × 33 | 129 | free | — | music | grasp, pluck, play | — |
+| `practice_kalimba_108mm` | 108 × 140 × 34 | 159 | free | — | music | grasp, pluck, play | — |
+| `practice_kalimba_121mm` | 121 × 147 × 36 | 198 | free | — | music | grasp, pluck, play | — |
+| `practice_kalimba_134mm` | 134 × 154 × 38 | 242 | free | — | music | grasp, pluck, play | — |
+| `practice_kalimba_147mm` | 147 × 161 × 39 | 285 | free | — | music | grasp, pluck, play | — |
+| `soprano_kalimba_95mm` | 95 × 123 × 35 | 119 | free | — | music | grasp, pluck, play | — |
+| `soprano_kalimba_108mm` | 108 × 129 × 37 | 150 | free | — | music | grasp, pluck, play | — |
+| `soprano_kalimba_121mm` | 121 × 136 × 39 | 187 | free | — | music | grasp, pluck, play | — |
+| `soprano_kalimba_134mm` | 134 × 143 × 41 | 229 | free | — | music | grasp, pluck, play | — |
+| `soprano_kalimba_147mm` | 147 × 149 × 43 | 274 | free | — | music | grasp, pluck, play | — |
+| `chord_kalimba_95mm` | 95 × 161 × 46 | 184 | free | — | music | grasp, pluck, play | — |
+| `chord_kalimba_108mm` | 108 × 169 × 49 | 234 | free | — | music | grasp, pluck, play | — |
+| `chord_kalimba_121mm` | 121 × 178 × 51 | 287 | free | — | music | grasp, pluck, play | — |
+| `chord_kalimba_134mm` | 134 × 187 × 53 | 347 | free | — | music | grasp, pluck, play | — |
+| `chord_kalimba_147mm` | 147 × 195 × 56 | 419 | free | — | music | grasp, pluck, play | — |
+
+## jingle_sticks
+
+![jingle_sticks](catalog/jingle_sticks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `hand_jingle_42mm` | 42 × 178 × 29 | 63 | free | — | music | grasp, shake, play | — |
+| `hand_jingle_50mm` | 50 × 190 × 31 | 86 | free | — | music | grasp, shake, play | — |
+| `hand_jingle_58mm` | 58 × 203 × 33 | 113 | free | — | music | grasp, shake, play | — |
+| `hand_jingle_66mm` | 66 × 216 × 35 | 145 | free | — | music | grasp, shake, play | — |
+| `hand_jingle_74mm` | 74 × 228 × 37 | 182 | free | — | music | grasp, shake, play | — |
+| `percussion_wand_42mm` | 42 × 237 × 33 | 100 | free | — | music | grasp, shake, play | — |
+| `percussion_wand_50mm` | 50 × 254 × 36 | 139 | free | — | music | grasp, shake, play | — |
+| `percussion_wand_58mm` | 58 × 271 × 38 | 181 | free | — | music | grasp, shake, play | — |
+| `percussion_wand_66mm` | 66 × 288 × 40 | 230 | free | — | music | grasp, shake, play | — |
+| `percussion_wand_74mm` | 74 × 305 × 43 | 294 | free | — | music | grasp, shake, play | — |
+| `sleigh_jingle_42mm` | 42 × 216 × 36 | 97 | free | — | music | grasp, shake, play | — |
+| `sleigh_jingle_50mm` | 50 × 232 × 38 | 131 | free | — | music | grasp, shake, play | — |
+| `sleigh_jingle_58mm` | 58 × 247 × 41 | 174 | free | — | music | grasp, shake, play | — |
+| `sleigh_jingle_66mm` | 66 × 262 × 44 | 225 | free | — | music | grasp, shake, play | — |
+| `sleigh_jingle_74mm` | 74 × 278 × 46 | 280 | free | — | music | grasp, shake, play | — |
+| `rhythm_jingle_42mm` | 42 × 194 × 31 | 81 | free | — | music | grasp, shake, play | — |
+| `rhythm_jingle_50mm` | 50 × 208 × 33 | 110 | free | — | music | grasp, shake, play | — |
+| `rhythm_jingle_58mm` | 58 × 222 × 35 | 145 | free | — | music | grasp, shake, play | — |
+| `rhythm_jingle_66mm` | 66 × 236 × 37 | 185 | free | — | music | grasp, shake, play | — |
+| `rhythm_jingle_74mm` | 74 × 250 × 39 | 232 | free | — | music | grasp, shake, play | — |
+| `lesson_jingle_42mm` | 42 × 155 × 25 | 50 | free | — | music | grasp, shake, play | — |
+| `lesson_jingle_50mm` | 50 × 166 × 26 | 66 | free | — | music | grasp, shake, play | — |
+| `lesson_jingle_58mm` | 58 × 177 × 28 | 88 | free | — | music | grasp, shake, play | — |
+| `lesson_jingle_66mm` | 66 × 188 × 30 | 114 | free | — | music | grasp, shake, play | — |
+| `lesson_jingle_74mm` | 74 × 199 × 31 | 140 | free | — | music | grasp, shake, play | — |
+| `parade_jingle_42mm` | 42 × 255 × 38 | 123 | free | — | music | grasp, shake, play | — |
+| `parade_jingle_50mm` | 50 × 273 × 40 | 165 | free | — | music | grasp, shake, play | — |
+| `parade_jingle_58mm` | 58 × 291 × 43 | 219 | free | — | music | grasp, shake, play | — |
+| `parade_jingle_66mm` | 66 × 309 × 46 | 283 | free | — | music | grasp, shake, play | — |
+| `parade_jingle_74mm` | 74 × 327 × 48 | 350 | free | — | music | grasp, shake, play | — |
+
+## toy_castles
+
+![toy_castles](catalog/toy_castles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `harbor_keep_134mm` | 134 × 67 × 105 | 171 | free | — | playroom | grasp, stack, place | — |
+| `harbor_keep_157mm` | 157 × 72 × 112 | 230 | free | — | playroom | grasp, stack, place | — |
+| `harbor_keep_180mm` | 180 × 76 × 119 | 296 | free | — | playroom | grasp, stack, place | — |
+| `harbor_keep_203mm` | 203 × 80 × 126 | 372 | free | — | playroom | grasp, stack, place | — |
+| `harbor_keep_226mm` | 226 × 85 × 133 | 465 | free | — | playroom | grasp, stack, place | — |
+| `hilltop_fort_134mm` | 134 × 73 × 121 | 209 | free | — | playroom | grasp, stack, place | — |
+| `hilltop_fort_157mm` | 157 × 77 × 129 | 275 | free | — | playroom | grasp, stack, place | — |
+| `hilltop_fort_180mm` | 180 × 82 × 137 | 357 | free | — | playroom | grasp, stack, place | — |
+| `hilltop_fort_203mm` | 203 × 87 × 145 | 452 | free | — | playroom | grasp, stack, place | — |
+| `hilltop_fort_226mm` | 226 × 91 × 153 | 556 | free | — | playroom | grasp, stack, place | — |
+| `courtyard_castle_134mm` | 134 × 81 × 96 | 184 | free | — | playroom | grasp, stack, place | — |
+| `courtyard_castle_157mm` | 157 × 86 × 102 | 243 | free | — | playroom | grasp, stack, place | — |
+| `courtyard_castle_180mm` | 180 × 91 × 108 | 312 | free | — | playroom | grasp, stack, place | — |
+| `courtyard_castle_203mm` | 203 × 96 × 114 | 392 | free | — | playroom | grasp, stack, place | — |
+| `courtyard_castle_226mm` | 226 × 101 × 120 | 483 | free | — | playroom | grasp, stack, place | — |
+| `forest_fort_134mm` | 134 × 61 × 92 | 148 | free | — | playroom | grasp, stack, place | — |
+| `forest_fort_157mm` | 157 × 65 × 98 | 197 | free | — | playroom | grasp, stack, place | — |
+| `forest_fort_180mm` | 180 × 69 × 104 | 255 | free | — | playroom | grasp, stack, place | — |
+| `forest_fort_203mm` | 203 × 73 × 110 | 322 | free | — | playroom | grasp, stack, place | — |
+| `forest_fort_226mm` | 226 × 77 × 116 | 399 | free | — | playroom | grasp, stack, place | — |
+| `sandstone_citadel_134mm` | 134 × 73 × 110 | 189 | free | — | playroom | grasp, stack, place | — |
+| `sandstone_citadel_157mm` | 157 × 78 × 117 | 252 | free | — | playroom | grasp, stack, place | — |
+| `sandstone_citadel_180mm` | 180 × 83 × 124 | 326 | free | — | playroom | grasp, stack, place | — |
+| `sandstone_citadel_203mm` | 203 × 88 × 131 | 412 | free | — | playroom | grasp, stack, place | — |
+| `sandstone_citadel_226mm` | 226 × 93 × 138 | 510 | free | — | playroom | grasp, stack, place | — |
+| `winter_palace_134mm` | 134 × 65 × 129 | 209 | free | — | playroom | grasp, stack, place | — |
+| `winter_palace_157mm` | 157 × 70 × 138 | 282 | free | — | playroom | grasp, stack, place | — |
+| `winter_palace_180mm` | 180 × 74 × 146 | 362 | free | — | playroom | grasp, stack, place | — |
+| `winter_palace_203mm` | 203 × 78 × 154 | 454 | free | — | playroom | grasp, stack, place | — |
+| `winter_palace_226mm` | 226 × 83 × 163 | 569 | free | — | playroom | grasp, stack, place | — |
+
+## brick_plates
+
+![brick_plates](catalog/brick_plates.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bridge_brick_48mm` | 48 × 21 × 12 | 10 | free | — | playroom | grasp, align, stack | — |
+| `bridge_brick_56mm` | 56 × 23 × 12 | 12 | free | — | playroom | grasp, align, stack | — |
+| `bridge_brick_64mm` | 64 × 24 × 13 | 16 | free | — | playroom | grasp, align, stack | — |
+| `bridge_brick_72mm` | 72 × 25 × 14 | 20 | free | — | playroom | grasp, align, stack | — |
+| `bridge_brick_80mm` | 80 × 27 × 14 | 24 | free | — | playroom | grasp, align, stack | — |
+| `tower_brick_48mm` | 48 × 35 × 28 | 26 | free | — | playroom | grasp, align, stack | — |
+| `tower_brick_56mm` | 56 × 37 × 29 | 33 | free | — | playroom | grasp, align, stack | — |
+| `tower_brick_64mm` | 64 × 39 × 31 | 43 | free | — | playroom | grasp, align, stack | — |
+| `tower_brick_72mm` | 72 × 41 × 33 | 54 | free | — | playroom | grasp, align, stack | — |
+| `tower_brick_80mm` | 80 × 43 × 34 | 65 | free | — | playroom | grasp, align, stack | — |
+| `step_brick_48mm` | 48 × 29 × 19 | 17 | free | — | playroom | grasp, align, stack | — |
+| `step_brick_56mm` | 56 × 31 × 20 | 22 | free | — | playroom | grasp, align, stack | — |
+| `step_brick_64mm` | 64 × 33 × 21 | 28 | free | — | playroom | grasp, align, stack | — |
+| `step_brick_72mm` | 72 × 35 × 22 | 35 | free | — | playroom | grasp, align, stack | — |
+| `step_brick_80mm` | 80 × 37 × 23 | 43 | free | — | playroom | grasp, align, stack | — |
+| `roof_tile_brick_48mm` | 48 × 19 × 8 | 6 | free | — | playroom | grasp, align, stack | — |
+| `roof_tile_brick_56mm` | 56 × 20 × 8 | 7 | free | — | playroom | grasp, align, stack | — |
+| `roof_tile_brick_64mm` | 64 × 21 × 9 | 10 | free | — | playroom | grasp, align, stack | — |
+| `roof_tile_brick_72mm` | 72 × 22 × 10 | 13 | free | — | playroom | grasp, align, stack | — |
+| `roof_tile_brick_80mm` | 80 × 23 × 10 | 15 | free | — | playroom | grasp, align, stack | — |
+| `beam_brick_48mm` | 48 × 16 × 13 | 8 | free | — | playroom | grasp, align, stack | — |
+| `beam_brick_56mm` | 56 × 17 × 14 | 11 | free | — | playroom | grasp, align, stack | — |
+| `beam_brick_64mm` | 64 × 18 × 15 | 14 | free | — | playroom | grasp, align, stack | — |
+| `beam_brick_72mm` | 72 × 19 × 16 | 18 | free | — | playroom | grasp, align, stack | — |
+| `beam_brick_80mm` | 80 × 20 × 17 | 22 | free | — | playroom | grasp, align, stack | — |
+| `wall_brick_48mm` | 48 × 14 × 17 | 10 | free | — | playroom | grasp, align, stack | — |
+| `wall_brick_56mm` | 56 × 15 × 18 | 13 | free | — | playroom | grasp, align, stack | — |
+| `wall_brick_64mm` | 64 × 16 × 19 | 17 | free | — | playroom | grasp, align, stack | — |
+| `wall_brick_72mm` | 72 × 17 × 20 | 21 | free | — | playroom | grasp, align, stack | — |
+| `wall_brick_80mm` | 80 × 18 × 21 | 26 | free | — | playroom | grasp, align, stack | — |
+
+## stacking_pyramids
+
+![stacking_pyramids](catalog/stacking_pyramids.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `rainbow_stack_78mm` | 78 × 97 × 130 | 216 | free | — | playroom | grasp, stack, sort | — |
+| `rainbow_stack_92mm` | 92 × 103 × 139 | 289 | free | — | playroom | grasp, stack, sort | — |
+| `rainbow_stack_106mm` | 106 × 110 × 148 | 379 | free | — | playroom | grasp, stack, sort | — |
+| `rainbow_stack_120mm` | 120 × 117 × 157 | 484 | free | — | playroom | grasp, stack, sort | — |
+| `rainbow_stack_134mm` | 134 × 123 × 166 | 601 | free | — | playroom | grasp, stack, sort | — |
+| `toddler_stack_78mm` | 78 × 92 × 112 | 176 | free | — | playroom | grasp, stack, sort | — |
+| `toddler_stack_92mm` | 92 × 98 × 119 | 234 | free | — | playroom | grasp, stack, sort | — |
+| `toddler_stack_106mm` | 106 × 104 × 127 | 306 | free | — | playroom | grasp, stack, sort | — |
+| `toddler_stack_120mm` | 120 × 110 × 135 | 389 | free | — | playroom | grasp, stack, sort | — |
+| `toddler_stack_134mm` | 134 × 116 × 142 | 482 | free | — | playroom | grasp, stack, sort | — |
+| `counting_stack_78mm` | 78 × 99 × 161 | 280 | free | — | playroom | grasp, stack, sort | — |
+| `counting_stack_92mm` | 92 × 105 × 172 | 374 | free | — | playroom | grasp, stack, sort | — |
+| `counting_stack_106mm` | 106 × 112 × 183 | 489 | free | — | playroom | grasp, stack, sort | — |
+| `counting_stack_120mm` | 120 × 119 × 194 | 624 | free | — | playroom | grasp, stack, sort | — |
+| `counting_stack_134mm` | 134 × 125 × 205 | 773 | free | — | playroom | grasp, stack, sort | — |
+| `nursery_stack_78mm` | 78 × 85 × 99 | 146 | free | — | playroom | grasp, stack, sort | — |
+| `nursery_stack_92mm` | 92 × 90 × 105 | 193 | free | — | playroom | grasp, stack, sort | — |
+| `nursery_stack_106mm` | 106 × 96 × 112 | 253 | free | — | playroom | grasp, stack, sort | — |
+| `nursery_stack_120mm` | 120 × 102 × 119 | 323 | free | — | playroom | grasp, stack, sort | — |
+| `nursery_stack_134mm` | 134 × 107 × 125 | 398 | free | — | playroom | grasp, stack, sort | — |
+| `spectrum_stack_78mm` | 78 × 91 × 146 | 236 | free | — | playroom | grasp, stack, sort | — |
+| `spectrum_stack_92mm` | 92 × 97 × 156 | 317 | free | — | playroom | grasp, stack, sort | — |
+| `spectrum_stack_106mm` | 106 × 103 × 166 | 413 | free | — | playroom | grasp, stack, sort | — |
+| `spectrum_stack_120mm` | 120 × 109 × 176 | 525 | free | — | playroom | grasp, stack, sort | — |
+| `spectrum_stack_134mm` | 134 × 115 × 186 | 653 | free | — | playroom | grasp, stack, sort | — |
+| `activity_stack_78mm` | 78 × 101 × 135 | 225 | free | — | playroom | grasp, stack, sort | — |
+| `activity_stack_92mm` | 92 × 108 × 144 | 303 | free | — | playroom | grasp, stack, sort | — |
+| `activity_stack_106mm` | 106 × 115 × 153 | 395 | free | — | playroom | grasp, stack, sort | — |
+| `activity_stack_120mm` | 120 × 122 × 162 | 502 | free | — | playroom | grasp, stack, sort | — |
+| `activity_stack_134mm` | 134 × 129 × 171 | 626 | free | — | playroom | grasp, stack, sort | — |
+
+## domino_tiles
+
+![domino_tiles](catalog/domino_tiles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `double_one_tile_24mm` | 24 × 58 × 12 | 15 | free | — | playroom | grasp, place, align | — |
+| `double_one_tile_28mm` | 28 × 61 × 12 | 19 | free | — | playroom | grasp, place, align | — |
+| `double_one_tile_32mm` | 32 × 65 × 13 | 25 | free | — | playroom | grasp, place, align | — |
+| `double_one_tile_36mm` | 36 × 69 × 14 | 32 | free | — | playroom | grasp, place, align | — |
+| `double_one_tile_40mm` | 40 × 72 × 14 | 37 | free | — | playroom | grasp, place, align | — |
+| `double_two_tile_24mm` | 24 × 57 × 13 | 17 | free | — | playroom | grasp, place, align | — |
+| `double_two_tile_28mm` | 28 × 60 × 14 | 22 | free | — | playroom | grasp, place, align | — |
+| `double_two_tile_32mm` | 32 × 64 × 15 | 29 | free | — | playroom | grasp, place, align | — |
+| `double_two_tile_36mm` | 36 × 68 × 16 | 37 | free | — | playroom | grasp, place, align | — |
+| `double_two_tile_40mm` | 40 × 71 × 17 | 46 | free | — | playroom | grasp, place, align | — |
+| `double_three_tile_24mm` | 24 × 59 × 12 | 16 | free | — | playroom | grasp, place, align | — |
+| `double_three_tile_28mm` | 28 × 63 × 13 | 21 | free | — | playroom | grasp, place, align | — |
+| `double_three_tile_32mm` | 32 × 67 × 14 | 28 | free | — | playroom | grasp, place, align | — |
+| `double_three_tile_36mm` | 36 × 71 × 15 | 36 | free | — | playroom | grasp, place, align | — |
+| `double_three_tile_40mm` | 40 × 75 × 16 | 45 | free | — | playroom | grasp, place, align | — |
+| `double_four_tile_24mm` | 24 × 62 × 15 | 21 | free | — | playroom | grasp, place, align | — |
+| `double_four_tile_28mm` | 28 × 66 × 16 | 28 | free | — | playroom | grasp, place, align | — |
+| `double_four_tile_32mm` | 32 × 70 × 17 | 36 | free | — | playroom | grasp, place, align | — |
+| `double_four_tile_36mm` | 36 × 74 × 18 | 45 | free | — | playroom | grasp, place, align | — |
+| `double_four_tile_40mm` | 40 × 78 × 19 | 56 | free | — | playroom | grasp, place, align | — |
+| `double_five_tile_24mm` | 24 × 55 × 11 | 14 | free | — | playroom | grasp, place, align | — |
+| `double_five_tile_28mm` | 28 × 59 × 11 | 18 | free | — | playroom | grasp, place, align | — |
+| `double_five_tile_32mm` | 32 × 62 × 12 | 23 | free | — | playroom | grasp, place, align | — |
+| `double_five_tile_36mm` | 36 × 65 × 13 | 29 | free | — | playroom | grasp, place, align | — |
+| `double_five_tile_40mm` | 40 × 69 × 13 | 35 | free | — | playroom | grasp, place, align | — |
+| `double_six_tile_24mm` | 24 × 61 × 14 | 20 | free | — | playroom | grasp, place, align | — |
+| `double_six_tile_28mm` | 28 × 65 × 15 | 26 | free | — | playroom | grasp, place, align | — |
+| `double_six_tile_32mm` | 32 × 69 × 16 | 34 | free | — | playroom | grasp, place, align | — |
+| `double_six_tile_36mm` | 36 × 73 × 17 | 43 | free | — | playroom | grasp, place, align | — |
+| `double_six_tile_40mm` | 40 × 77 × 18 | 53 | free | — | playroom | grasp, place, align | — |
+
+## skateboards
+
+![skateboards](catalog/skateboards.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `street_deck_132mm` | 132 × 579 × 75 | 889 | free | — | outdoor | grasp, roll, steer | — |
+| `street_deck_152mm` | 152 × 613 × 80 | 1156 | free | — | outdoor | grasp, roll, steer | — |
+| `street_deck_172mm` | 172 × 647 × 84 | 1450 | free | — | outdoor | grasp, roll, steer | — |
+| `street_deck_192mm` | 192 × 681 × 88 | 1785 | free | — | outdoor | grasp, roll, steer | — |
+| `street_deck_212mm` | 212 × 715 × 93 | 2187 | free | — | outdoor | grasp, roll, steer | — |
+| `cruiser_deck_132mm` | 132 × 640 × 83 | 1097 | free | — | outdoor | grasp, roll, steer | — |
+| `cruiser_deck_152mm` | 152 × 678 × 88 | 1419 | free | — | outdoor | grasp, roll, steer | — |
+| `cruiser_deck_172mm` | 172 × 715 × 93 | 1790 | free | — | outdoor | grasp, roll, steer | — |
+| `cruiser_deck_192mm` | 192 × 752 × 98 | 2215 | free | — | outdoor | grasp, roll, steer | — |
+| `cruiser_deck_212mm` | 212 × 790 × 103 | 2700 | free | — | outdoor | grasp, roll, steer | — |
+| `slalom_deck_132mm` | 132 × 701 × 79 | 1295 | free | — | outdoor | grasp, roll, steer | — |
+| `slalom_deck_152mm` | 152 × 742 × 83 | 1659 | free | — | outdoor | grasp, roll, steer | — |
+| `slalom_deck_172mm` | 172 × 783 × 88 | 2100 | free | — | outdoor | grasp, roll, steer | — |
+| `slalom_deck_192mm` | 192 × 824 × 93 | 2607 | free | — | outdoor | grasp, roll, steer | — |
+| `slalom_deck_212mm` | 212 × 865 × 97 | 3152 | free | — | outdoor | grasp, roll, steer | — |
+| `freestyle_deck_132mm` | 132 × 553 × 71 | 852 | free | — | outdoor | grasp, roll, steer | — |
+| `freestyle_deck_152mm` | 152 × 586 × 75 | 1098 | free | — | outdoor | grasp, roll, steer | — |
+| `freestyle_deck_172mm` | 172 × 618 × 79 | 1380 | free | — | outdoor | grasp, roll, steer | — |
+| `freestyle_deck_192mm` | 192 × 650 × 83 | 1702 | free | — | outdoor | grasp, roll, steer | — |
+| `freestyle_deck_212mm` | 212 × 683 × 87 | 2070 | free | — | outdoor | grasp, roll, steer | — |
+| `park_deck_132mm` | 132 × 606 × 81 | 1088 | free | — | outdoor | grasp, roll, steer | — |
+| `park_deck_152mm` | 152 × 642 × 85 | 1393 | free | — | outdoor | grasp, roll, steer | — |
+| `park_deck_172mm` | 172 × 677 × 90 | 1760 | free | — | outdoor | grasp, roll, steer | — |
+| `park_deck_192mm` | 192 × 712 × 95 | 2181 | free | — | outdoor | grasp, roll, steer | — |
+| `park_deck_212mm` | 212 × 748 × 99 | 2636 | free | — | outdoor | grasp, roll, steer | — |
+| `touring_deck_132mm` | 132 × 746 × 91 | 1435 | free | — | outdoor | grasp, roll, steer | — |
+| `touring_deck_152mm` | 152 × 789 × 97 | 1863 | free | — | outdoor | grasp, roll, steer | — |
+| `touring_deck_172mm` | 172 × 833 × 102 | 2340 | free | — | outdoor | grasp, roll, steer | — |
+| `touring_deck_192mm` | 192 × 877 × 107 | 2885 | free | — | outdoor | grasp, roll, steer | — |
+| `touring_deck_212mm` | 212 × 920 × 113 | 3529 | free | — | outdoor | grasp, roll, steer | — |
+
+## table_paddles
+
+![table_paddles](catalog/table_paddles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `spin_paddle_125mm` | 125 × 236 × 24 | 119 | free | — | gym | grasp, strike, play | — |
+| `spin_paddle_137mm` | 137 × 245 × 25 | 142 | free | — | gym | grasp, strike, play | — |
+| `spin_paddle_149mm` | 149 × 254 × 26 | 166 | free | — | gym | grasp, strike, play | — |
+| `spin_paddle_161mm` | 161 × 263 × 27 | 193 | free | — | gym | grasp, strike, play | — |
+| `spin_paddle_173mm` | 173 × 272 × 28 | 222 | free | — | gym | grasp, strike, play | — |
+| `practice_paddle_125mm` | 125 × 219 × 21 | 106 | free | — | gym | grasp, strike, play | — |
+| `practice_paddle_137mm` | 137 × 227 × 22 | 126 | free | — | gym | grasp, strike, play | — |
+| `practice_paddle_149mm` | 149 × 236 × 23 | 149 | free | — | gym | grasp, strike, play | — |
+| `practice_paddle_161mm` | 161 × 245 × 24 | 174 | free | — | gym | grasp, strike, play | — |
+| `practice_paddle_173mm` | 173 × 253 × 25 | 202 | free | — | gym | grasp, strike, play | — |
+| `defense_paddle_125mm` | 125 × 243 × 27 | 134 | free | — | gym | grasp, strike, play | — |
+| `defense_paddle_137mm` | 137 × 253 × 28 | 159 | free | — | gym | grasp, strike, play | — |
+| `defense_paddle_149mm` | 149 × 262 × 29 | 185 | free | — | gym | grasp, strike, play | — |
+| `defense_paddle_161mm` | 161 × 271 × 30 | 214 | free | — | gym | grasp, strike, play | — |
+| `defense_paddle_173mm` | 173 × 281 × 31 | 246 | free | — | gym | grasp, strike, play | — |
+| `rebound_paddle_125mm` | 125 × 224 × 22 | 111 | free | — | gym | grasp, strike, play | — |
+| `rebound_paddle_137mm` | 137 × 233 × 23 | 132 | free | — | gym | grasp, strike, play | — |
+| `rebound_paddle_149mm` | 149 × 242 × 24 | 156 | free | — | gym | grasp, strike, play | — |
+| `rebound_paddle_161mm` | 161 × 251 × 25 | 182 | free | — | gym | grasp, strike, play | — |
+| `rebound_paddle_173mm` | 173 × 260 × 26 | 211 | free | — | gym | grasp, strike, play | — |
+| `junior_paddle_125mm` | 125 × 203 × 19 | 89 | free | — | gym | grasp, strike, play | — |
+| `junior_paddle_137mm` | 137 × 211 × 20 | 107 | free | — | gym | grasp, strike, play | — |
+| `junior_paddle_149mm` | 149 × 219 × 21 | 127 | free | — | gym | grasp, strike, play | — |
+| `junior_paddle_161mm` | 161 × 227 × 22 | 149 | free | — | gym | grasp, strike, play | — |
+| `junior_paddle_173mm` | 173 × 235 × 23 | 173 | free | — | gym | grasp, strike, play | — |
+| `attack_paddle_125mm` | 125 × 246 × 25 | 128 | free | — | gym | grasp, strike, play | — |
+| `attack_paddle_137mm` | 137 × 255 × 26 | 152 | free | — | gym | grasp, strike, play | — |
+| `attack_paddle_149mm` | 149 × 265 × 27 | 178 | free | — | gym | grasp, strike, play | — |
+| `attack_paddle_161mm` | 161 × 275 × 28 | 207 | free | — | gym | grasp, strike, play | — |
+| `attack_paddle_173mm` | 173 × 284 × 29 | 238 | free | — | gym | grasp, strike, play | — |
+
+## hand_grippers
+
+![hand_grippers](catalog/hand_grippers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `therapy_hand_grip_76mm` | 76 × 112 × 22 | 69 | free | — | gym | grasp, squeeze, exercise | — |
+| `therapy_hand_grip_86mm` | 86 × 118 × 23 | 86 | free | — | gym | grasp, squeeze, exercise | — |
+| `therapy_hand_grip_96mm` | 96 × 124 × 24 | 105 | free | — | gym | grasp, squeeze, exercise | — |
+| `therapy_hand_grip_106mm` | 106 × 130 × 25 | 127 | free | — | gym | grasp, squeeze, exercise | — |
+| `therapy_hand_grip_116mm` | 116 × 136 × 26 | 151 | free | — | gym | grasp, squeeze, exercise | — |
+| `climbing_grip_76mm` | 76 × 153 × 30 | 132 | free | — | gym | grasp, squeeze, exercise | — |
+| `climbing_grip_86mm` | 86 × 161 × 31 | 163 | free | — | gym | grasp, squeeze, exercise | — |
+| `climbing_grip_96mm` | 96 × 169 × 33 | 203 | free | — | gym | grasp, squeeze, exercise | — |
+| `climbing_grip_106mm` | 106 × 177 × 35 | 249 | free | — | gym | grasp, squeeze, exercise | — |
+| `climbing_grip_116mm` | 116 × 185 × 36 | 293 | free | — | gym | grasp, squeeze, exercise | — |
+| `warmup_gripper_76mm` | 76 × 125 × 24 | 92 | free | — | gym | grasp, squeeze, exercise | — |
+| `warmup_gripper_86mm` | 86 × 132 × 25 | 115 | free | — | gym | grasp, squeeze, exercise | — |
+| `warmup_gripper_96mm` | 96 × 138 × 26 | 139 | free | — | gym | grasp, squeeze, exercise | — |
+| `warmup_gripper_106mm` | 106 × 144 × 27 | 166 | free | — | gym | grasp, squeeze, exercise | — |
+| `warmup_gripper_116mm` | 116 × 151 × 28 | 198 | free | — | gym | grasp, squeeze, exercise | — |
+| `strength_gripper_76mm` | 76 × 146 × 32 | 148 | free | — | gym | grasp, squeeze, exercise | — |
+| `strength_gripper_86mm` | 86 × 153 × 33 | 181 | free | — | gym | grasp, squeeze, exercise | — |
+| `strength_gripper_96mm` | 96 × 161 × 35 | 226 | free | — | gym | grasp, squeeze, exercise | — |
+| `strength_gripper_106mm` | 106 × 169 × 37 | 277 | free | — | gym | grasp, squeeze, exercise | — |
+| `strength_gripper_116mm` | 116 × 176 × 38 | 324 | free | — | gym | grasp, squeeze, exercise | — |
+| `travel_hand_grip_76mm` | 76 × 107 × 21 | 64 | free | — | gym | grasp, squeeze, exercise | — |
+| `travel_hand_grip_86mm` | 86 × 112 × 22 | 79 | free | — | gym | grasp, squeeze, exercise | — |
+| `travel_hand_grip_96mm` | 96 × 118 × 23 | 97 | free | — | gym | grasp, squeeze, exercise | — |
+| `travel_hand_grip_106mm` | 106 × 124 × 24 | 117 | free | — | gym | grasp, squeeze, exercise | — |
+| `travel_hand_grip_116mm` | 116 × 129 × 25 | 139 | free | — | gym | grasp, squeeze, exercise | — |
+| `training_hand_grip_76mm` | 76 × 138 × 28 | 117 | free | — | gym | grasp, squeeze, exercise | — |
+| `training_hand_grip_86mm` | 86 × 145 × 30 | 149 | free | — | gym | grasp, squeeze, exercise | — |
+| `training_hand_grip_96mm` | 96 × 152 × 31 | 180 | free | — | gym | grasp, squeeze, exercise | — |
+| `training_hand_grip_106mm` | 106 × 159 × 32 | 215 | free | — | gym | grasp, squeeze, exercise | — |
+| `training_hand_grip_116mm` | 116 × 166 × 34 | 261 | free | — | gym | grasp, squeeze, exercise | — |
+
+## usb_hubs
+
+![usb_hubs](catalog/usb_hubs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `travel_usb_hub_82mm` | 82 × 32 × 13 | 33 | free | — | electronics | grasp, connect, plug | — |
+| `travel_usb_hub_96mm` | 96 × 34 × 14 | 45 | free | — | electronics | grasp, connect, plug | — |
+| `travel_usb_hub_110mm` | 110 × 36 × 15 | 58 | free | — | electronics | grasp, connect, plug | — |
+| `travel_usb_hub_124mm` | 124 × 38 × 16 | 74 | free | — | electronics | grasp, connect, plug | — |
+| `travel_usb_hub_138mm` | 138 × 40 × 17 | 92 | free | — | electronics | grasp, connect, plug | — |
+| `desktop_usb_hub_82mm` | 82 × 43 × 19 | 57 | free | — | electronics | grasp, connect, plug | — |
+| `desktop_usb_hub_96mm` | 96 × 46 × 20 | 76 | free | — | electronics | grasp, connect, plug | — |
+| `desktop_usb_hub_110mm` | 110 × 49 × 21 | 97 | free | — | electronics | grasp, connect, plug | — |
+| `desktop_usb_hub_124mm` | 124 × 52 × 22 | 122 | free | — | electronics | grasp, connect, plug | — |
+| `desktop_usb_hub_138mm` | 138 × 55 × 23 | 150 | free | — | electronics | grasp, connect, plug | — |
+| `data_usb_hub_82mm` | 82 × 35 × 16 | 47 | free | — | electronics | grasp, connect, plug | — |
+| `data_usb_hub_96mm` | 96 × 37 × 17 | 62 | free | — | electronics | grasp, connect, plug | — |
+| `data_usb_hub_110mm` | 110 × 39 × 18 | 79 | free | — | electronics | grasp, connect, plug | — |
+| `data_usb_hub_124mm` | 124 × 41 × 19 | 99 | free | — | electronics | grasp, connect, plug | — |
+| `data_usb_hub_138mm` | 138 × 43 × 20 | 121 | free | — | electronics | grasp, connect, plug | — |
+| `slim_usb_hub_82mm` | 82 × 29 × 11 | 28 | free | — | electronics | grasp, connect, plug | — |
+| `slim_usb_hub_96mm` | 96 × 31 × 11 | 35 | free | — | electronics | grasp, connect, plug | — |
+| `slim_usb_hub_110mm` | 110 × 33 × 12 | 46 | free | — | electronics | grasp, connect, plug | — |
+| `slim_usb_hub_124mm` | 124 × 35 × 13 | 60 | free | — | electronics | grasp, connect, plug | — |
+| `slim_usb_hub_138mm` | 138 × 37 × 13 | 70 | free | — | electronics | grasp, connect, plug | — |
+| `peripheral_hub_82mm` | 82 × 46 × 20 | 65 | free | — | electronics | grasp, connect, plug | — |
+| `peripheral_hub_96mm` | 96 × 49 × 22 | 89 | free | — | electronics | grasp, connect, plug | — |
+| `peripheral_hub_110mm` | 110 × 52 × 23 | 113 | free | — | electronics | grasp, connect, plug | — |
+| `peripheral_hub_124mm` | 124 × 55 × 24 | 141 | free | — | electronics | grasp, connect, plug | — |
+| `peripheral_hub_138mm` | 138 × 58 × 26 | 179 | free | — | electronics | grasp, connect, plug | — |
+| `charging_hub_82mm` | 82 × 54 × 23 | 90 | free | — | electronics | grasp, connect, plug | — |
+| `charging_hub_96mm` | 96 × 58 × 25 | 124 | free | — | electronics | grasp, connect, plug | — |
+| `charging_hub_110mm` | 110 × 61 × 26 | 155 | free | — | electronics | grasp, connect, plug | — |
+| `charging_hub_124mm` | 124 × 64 × 27 | 190 | free | — | electronics | grasp, connect, plug | — |
+| `charging_hub_138mm` | 138 × 68 × 29 | 242 | free | — | electronics | grasp, connect, plug | — |
+
+## power_strips
+
+![power_strips](catalog/power_strips.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `counter_power_strip_218mm` | 218 × 48 × 29 | 153 | free | — | electrical | grasp, plug, switch | — |
+| `counter_power_strip_246mm` | 246 × 51 × 31 | 197 | free | — | electrical | grasp, plug, switch | — |
+| `counter_power_strip_274mm` | 274 × 53 × 32 | 235 | free | — | electrical | grasp, plug, switch | — |
+| `counter_power_strip_302mm` | 302 × 55 × 33 | 277 | free | — | electrical | grasp, plug, switch | — |
+| `counter_power_strip_330mm` | 330 × 58 × 35 | 339 | free | — | electrical | grasp, plug, switch | — |
+| `workstation_strip_218mm` | 218 × 60 × 38 | 230 | free | — | electrical | grasp, plug, switch | — |
+| `workstation_strip_246mm` | 246 × 63 × 40 | 287 | free | — | electrical | grasp, plug, switch | — |
+| `workstation_strip_274mm` | 274 × 66 × 42 | 352 | free | — | electrical | grasp, plug, switch | — |
+| `workstation_strip_302mm` | 302 × 69 × 44 | 425 | free | — | electrical | grasp, plug, switch | — |
+| `workstation_strip_330mm` | 330 × 72 × 46 | 507 | free | — | electrical | grasp, plug, switch | — |
+| `bench_socket_strip_218mm` | 218 × 71 × 46 | 273 | free | — | electrical | grasp, plug, switch | — |
+| `bench_socket_strip_246mm` | 246 × 74 × 49 | 342 | free | — | electrical | grasp, plug, switch | — |
+| `bench_socket_strip_274mm` | 274 × 78 × 51 | 418 | free | — | electrical | grasp, plug, switch | — |
+| `bench_socket_strip_302mm` | 302 × 82 × 53 | 503 | free | — | electrical | grasp, plug, switch | — |
+| `bench_socket_strip_330mm` | 330 × 85 × 56 | 602 | free | — | electrical | grasp, plug, switch | — |
+| `travel_socket_strip_218mm` | 218 × 44 × 25 | 115 | free | — | electrical | grasp, plug, switch | — |
+| `travel_socket_strip_246mm` | 246 × 47 × 27 | 150 | free | — | electrical | grasp, plug, switch | — |
+| `travel_socket_strip_274mm` | 274 × 49 × 28 | 181 | free | — | electrical | grasp, plug, switch | — |
+| `travel_socket_strip_302mm` | 302 × 51 × 29 | 215 | free | — | electrical | grasp, plug, switch | — |
+| `travel_socket_strip_330mm` | 330 × 54 × 31 | 266 | free | — | electrical | grasp, plug, switch | — |
+| `server_power_bar_218mm` | 218 × 50 × 34 | 249 | free | — | electrical | grasp, plug, switch | — |
+| `server_power_bar_246mm` | 246 × 52 × 35 | 300 | free | — | electrical | grasp, plug, switch | — |
+| `server_power_bar_274mm` | 274 × 55 × 37 | 374 | free | — | electrical | grasp, plug, switch | — |
+| `server_power_bar_302mm` | 302 × 58 × 39 | 458 | free | — | electrical | grasp, plug, switch | — |
+| `server_power_bar_330mm` | 330 × 60 × 40 | 531 | free | — | electrical | grasp, plug, switch | — |
+| `desk_power_bar_218mm` | 218 × 56 × 32 | 166 | free | — | electrical | grasp, plug, switch | — |
+| `desk_power_bar_246mm` | 246 × 59 × 33 | 204 | free | — | electrical | grasp, plug, switch | — |
+| `desk_power_bar_274mm` | 274 × 62 × 35 | 253 | free | — | electrical | grasp, plug, switch | — |
+| `desk_power_bar_302mm` | 302 × 65 × 37 | 309 | free | — | electrical | grasp, plug, switch | — |
+| `desk_power_bar_330mm` | 330 × 68 × 38 | 363 | free | — | electrical | grasp, plug, switch | — |
+
+## midi_controllers
+
+![midi_controllers](catalog/midi_controllers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `pocket_synth_215mm` | 215 × 125 × 34 | 394 | free | — | music | grasp, play, press | — |
+| `pocket_synth_242mm` | 242 × 131 × 35 | 478 | free | — | music | grasp, play, press | — |
+| `pocket_synth_269mm` | 269 × 137 × 37 | 588 | free | — | music | grasp, play, press | — |
+| `pocket_synth_296mm` | 296 × 143 × 39 | 712 | free | — | music | grasp, play, press | — |
+| `pocket_synth_323mm` | 323 × 149 × 40 | 830 | free | — | music | grasp, play, press | — |
+| `pad_keyboard_215mm` | 215 × 150 × 40 | 468 | free | — | music | grasp, play, press | — |
+| `pad_keyboard_242mm` | 242 × 158 × 42 | 583 | free | — | music | grasp, play, press | — |
+| `pad_keyboard_269mm` | 269 × 165 × 44 | 709 | free | — | music | grasp, play, press | — |
+| `pad_keyboard_296mm` | 296 × 172 × 46 | 850 | free | — | music | grasp, play, press | — |
+| `pad_keyboard_323mm` | 323 × 180 × 48 | 1013 | free | — | music | grasp, play, press | — |
+| `bass_key_controller_215mm` | 215 × 163 × 46 | 559 | free | — | music | grasp, play, press | — |
+| `bass_key_controller_242mm` | 242 × 171 × 49 | 704 | free | — | music | grasp, play, press | — |
+| `bass_key_controller_269mm` | 269 × 179 × 51 | 852 | free | — | music | grasp, play, press | — |
+| `bass_key_controller_296mm` | 296 × 187 × 53 | 1018 | free | — | music | grasp, play, press | — |
+| `bass_key_controller_323mm` | 323 × 195 × 56 | 1224 | free | — | music | grasp, play, press | — |
+| `loop_controller_215mm` | 215 × 111 × 31 | 309 | free | — | music | grasp, play, press | — |
+| `loop_controller_242mm` | 242 × 116 × 32 | 375 | free | — | music | grasp, play, press | — |
+| `loop_controller_269mm` | 269 × 122 × 34 | 466 | free | — | music | grasp, play, press | — |
+| `loop_controller_296mm` | 296 × 128 × 36 | 570 | free | — | music | grasp, play, press | — |
+| `loop_controller_323mm` | 323 × 133 × 37 | 664 | free | — | music | grasp, play, press | — |
+| `midi_phrase_pad_215mm` | 215 × 134 × 35 | 444 | free | — | music | grasp, play, press | — |
+| `midi_phrase_pad_242mm` | 242 × 140 × 37 | 552 | free | — | music | grasp, play, press | — |
+| `midi_phrase_pad_269mm` | 269 × 147 × 39 | 679 | free | — | music | grasp, play, press | — |
+| `midi_phrase_pad_296mm` | 296 × 154 × 41 | 823 | free | — | music | grasp, play, press | — |
+| `midi_phrase_pad_323mm` | 323 × 160 × 43 | 978 | free | — | music | grasp, play, press | — |
+| `chord_keyboard_215mm` | 215 × 144 × 42 | 487 | free | — | music | grasp, play, press | — |
+| `chord_keyboard_242mm` | 242 × 151 × 44 | 602 | free | — | music | grasp, play, press | — |
+| `chord_keyboard_269mm` | 269 × 158 × 46 | 732 | free | — | music | grasp, play, press | — |
+| `chord_keyboard_296mm` | 296 × 165 × 48 | 878 | free | — | music | grasp, play, press | — |
+| `chord_keyboard_323mm` | 323 × 172 × 50 | 1040 | free | — | music | grasp, play, press | — |
+
+## graphics_tablets
+
+![graphics_tablets](catalog/graphics_tablets.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sketch_tablet_186mm` | 186 × 141 × 11 | 149 | free | — | art_studio | grasp, draw, press | — |
+| `sketch_tablet_214mm` | 214 × 149 × 11 | 181 | free | — | art_studio | grasp, draw, press | — |
+| `sketch_tablet_242mm` | 242 × 157 × 12 | 235 | free | — | art_studio | grasp, draw, press | — |
+| `sketch_tablet_270mm` | 270 × 165 × 13 | 299 | free | — | art_studio | grasp, draw, press | — |
+| `sketch_tablet_298mm` | 298 × 173 × 13 | 345 | free | — | art_studio | grasp, draw, press | — |
+| `animation_tablet_186mm` | 186 × 159 × 14 | 199 | free | — | art_studio | grasp, draw, press | — |
+| `animation_tablet_214mm` | 214 × 169 × 15 | 261 | free | — | art_studio | grasp, draw, press | — |
+| `animation_tablet_242mm` | 242 × 178 × 16 | 332 | free | — | art_studio | grasp, draw, press | — |
+| `animation_tablet_270mm` | 270 × 187 × 17 | 413 | free | — | art_studio | grasp, draw, press | — |
+| `animation_tablet_298mm` | 298 × 197 × 18 | 509 | free | — | art_studio | grasp, draw, press | — |
+| `pen_display_pad_186mm` | 186 × 146 × 16 | 217 | free | — | art_studio | grasp, draw, press | — |
+| `pen_display_pad_214mm` | 214 × 155 × 17 | 281 | free | — | art_studio | grasp, draw, press | — |
+| `pen_display_pad_242mm` | 242 × 163 × 18 | 354 | free | — | art_studio | grasp, draw, press | — |
+| `pen_display_pad_270mm` | 270 × 171 × 19 | 437 | free | — | art_studio | grasp, draw, press | — |
+| `pen_display_pad_298mm` | 298 × 180 × 20 | 535 | free | — | art_studio | grasp, draw, press | — |
+| `draft_tablet_186mm` | 186 × 169 × 19 | 288 | free | — | art_studio | grasp, draw, press | — |
+| `draft_tablet_214mm` | 214 × 179 × 20 | 369 | free | — | art_studio | grasp, draw, press | — |
+| `draft_tablet_242mm` | 242 × 189 × 21 | 463 | free | — | art_studio | grasp, draw, press | — |
+| `draft_tablet_270mm` | 270 × 199 × 22 | 570 | free | — | art_studio | grasp, draw, press | — |
+| `draft_tablet_298mm` | 298 × 209 × 23 | 691 | free | — | art_studio | grasp, draw, press | — |
+| `signature_pad_186mm` | 186 × 111 × 13 | 114 | free | — | art_studio | grasp, draw, press | — |
+| `signature_pad_214mm` | 214 × 118 × 14 | 151 | free | — | art_studio | grasp, draw, press | — |
+| `signature_pad_242mm` | 242 × 124 × 15 | 192 | free | — | art_studio | grasp, draw, press | — |
+| `signature_pad_270mm` | 270 × 130 × 16 | 240 | free | — | art_studio | grasp, draw, press | — |
+| `signature_pad_298mm` | 298 × 137 × 17 | 296 | free | — | art_studio | grasp, draw, press | — |
+| `retouching_pad_186mm` | 186 × 153 × 13 | 184 | free | — | art_studio | grasp, draw, press | — |
+| `retouching_pad_214mm` | 214 × 162 × 13 | 224 | free | — | art_studio | grasp, draw, press | — |
+| `retouching_pad_242mm` | 242 × 171 × 14 | 288 | free | — | art_studio | grasp, draw, press | — |
+| `retouching_pad_270mm` | 270 × 180 × 15 | 362 | free | — | art_studio | grasp, draw, press | — |
+| `retouching_pad_298mm` | 298 × 189 × 15 | 420 | free | — | art_studio | grasp, draw, press | — |
+
+## led_worklights
+
+![led_worklights](catalog/led_worklights.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bench_floodlight_95mm` | 95 × 50 × 99 | 151 | free | — | garage | grasp, light, carry | — |
+| `bench_floodlight_115mm` | 115 × 54 × 106 | 211 | free | — | garage | grasp, light, carry | — |
+| `bench_floodlight_135mm` | 135 × 58 × 114 | 286 | free | — | garage | grasp, light, carry | — |
+| `bench_floodlight_155mm` | 155 × 62 × 122 | 376 | free | — | garage | grasp, light, carry | — |
+| `bench_floodlight_175mm` | 175 × 66 × 129 | 477 | free | — | garage | grasp, light, carry | — |
+| `inspection_floodlight_95mm` | 95 × 55 × 88 | 178 | free | — | garage | grasp, light, carry | — |
+| `inspection_floodlight_115mm` | 115 × 59 × 95 | 249 | free | — | garage | grasp, light, carry | — |
+| `inspection_floodlight_135mm` | 135 × 63 × 102 | 335 | free | — | garage | grasp, light, carry | — |
+| `inspection_floodlight_155mm` | 155 × 67 × 109 | 437 | free | — | garage | grasp, light, carry | — |
+| `inspection_floodlight_175mm` | 175 × 71 × 116 | 557 | free | — | garage | grasp, light, carry | — |
+| `service_floodlight_95mm` | 95 × 64 × 120 | 234 | free | — | garage | grasp, light, carry | — |
+| `service_floodlight_115mm` | 115 × 69 × 129 | 328 | free | — | garage | grasp, light, carry | — |
+| `service_floodlight_135mm` | 135 × 74 × 138 | 442 | free | — | garage | grasp, light, carry | — |
+| `service_floodlight_155mm` | 155 × 79 × 147 | 577 | free | — | garage | grasp, light, carry | — |
+| `service_floodlight_175mm` | 175 × 84 × 156 | 735 | free | — | garage | grasp, light, carry | — |
+| `site_floodlight_95mm` | 95 × 75 × 127 | 301 | free | — | garage | grasp, light, carry | — |
+| `site_floodlight_115mm` | 115 × 80 × 136 | 416 | free | — | garage | grasp, light, carry | — |
+| `site_floodlight_135mm` | 135 × 86 × 146 | 563 | free | — | garage | grasp, light, carry | — |
+| `site_floodlight_155mm` | 155 × 92 × 156 | 739 | free | — | garage | grasp, light, carry | — |
+| `site_floodlight_175mm` | 175 × 97 × 165 | 930 | free | — | garage | grasp, light, carry | — |
+| `workshop_floodlight_95mm` | 95 × 60 × 107 | 247 | free | — | garage | grasp, light, carry | — |
+| `workshop_floodlight_115mm` | 115 × 64 × 115 | 343 | free | — | garage | grasp, light, carry | — |
+| `workshop_floodlight_135mm` | 135 × 69 × 123 | 464 | free | — | garage | grasp, light, carry | — |
+| `workshop_floodlight_155mm` | 155 × 74 × 131 | 609 | free | — | garage | grasp, light, carry | — |
+| `workshop_floodlight_175mm` | 175 × 78 × 139 | 768 | free | — | garage | grasp, light, carry | — |
+| `area_floodlight_95mm` | 95 × 67 × 138 | 323 | free | — | garage | grasp, light, carry | — |
+| `area_floodlight_115mm` | 115 × 72 × 148 | 450 | free | — | garage | grasp, light, carry | — |
+| `area_floodlight_135mm` | 135 × 77 × 159 | 607 | free | — | garage | grasp, light, carry | — |
+| `area_floodlight_155mm` | 155 × 82 × 170 | 794 | free | — | garage | grasp, light, carry | — |
+| `area_floodlight_175mm` | 175 × 87 × 180 | 1006 | free | — | garage | grasp, light, carry | — |
+
+## memory_modules
+
+![memory_modules](catalog/memory_modules.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `embedded_memory_88mm` | 88 × 23 × 5 | 8 | free | — | electronics_lab | grasp, align, insert | — |
+| `embedded_memory_100mm` | 100 × 24 × 6 | 11 | free | — | electronics_lab | grasp, align, insert | — |
+| `embedded_memory_112mm` | 112 × 25 × 6 | 13 | free | — | electronics_lab | grasp, align, insert | — |
+| `embedded_memory_124mm` | 124 × 26 × 6 | 15 | free | — | electronics_lab | grasp, align, insert | — |
+| `embedded_memory_136mm` | 136 × 27 × 7 | 20 | free | — | electronics_lab | grasp, align, insert | — |
+| `workstation_memory_88mm` | 88 × 33 × 8 | 17 | free | — | electronics_lab | grasp, align, insert | — |
+| `workstation_memory_100mm` | 100 × 35 × 9 | 23 | free | — | electronics_lab | grasp, align, insert | — |
+| `workstation_memory_112mm` | 112 × 37 × 9 | 27 | free | — | electronics_lab | grasp, align, insert | — |
+| `workstation_memory_124mm` | 124 × 39 × 9 | 32 | free | — | electronics_lab | grasp, align, insert | — |
+| `workstation_memory_136mm` | 136 × 41 × 10 | 40 | free | — | electronics_lab | grasp, align, insert | — |
+| `compute_memory_88mm` | 88 × 38 × 10 | 22 | free | — | electronics_lab | grasp, align, insert | — |
+| `compute_memory_100mm` | 100 × 40 × 10 | 26 | free | — | electronics_lab | grasp, align, insert | — |
+| `compute_memory_112mm` | 112 × 42 × 11 | 34 | free | — | electronics_lab | grasp, align, insert | — |
+| `compute_memory_124mm` | 124 × 44 × 12 | 43 | free | — | electronics_lab | grasp, align, insert | — |
+| `compute_memory_136mm` | 136 × 46 × 12 | 49 | free | — | electronics_lab | grasp, align, insert | — |
+| `compact_memory_88mm` | 88 × 20 × 5 | 7 | free | — | electronics_lab | grasp, align, insert | — |
+| `compact_memory_100mm` | 100 × 21 × 5 | 9 | free | — | electronics_lab | grasp, align, insert | — |
+| `compact_memory_112mm` | 112 × 22 × 5 | 10 | free | — | electronics_lab | grasp, align, insert | — |
+| `compact_memory_124mm` | 124 × 23 × 5 | 12 | free | — | electronics_lab | grasp, align, insert | — |
+| `compact_memory_136mm` | 136 × 24 × 5 | 13 | free | — | electronics_lab | grasp, align, insert | — |
+| `controller_memory_88mm` | 88 × 28 × 6 | 12 | free | — | electronics_lab | grasp, align, insert | — |
+| `controller_memory_100mm` | 100 × 30 × 7 | 16 | free | — | electronics_lab | grasp, align, insert | — |
+| `controller_memory_112mm` | 112 × 31 × 7 | 19 | free | — | electronics_lab | grasp, align, insert | — |
+| `controller_memory_124mm` | 124 × 32 × 7 | 22 | free | — | electronics_lab | grasp, align, insert | — |
+| `controller_memory_136mm` | 136 × 34 × 8 | 29 | free | — | electronics_lab | grasp, align, insert | — |
+| `buffer_memory_88mm` | 88 × 31 × 7 | 14 | free | — | electronics_lab | grasp, align, insert | — |
+| `buffer_memory_100mm` | 100 × 32 × 8 | 18 | free | — | electronics_lab | grasp, align, insert | — |
+| `buffer_memory_112mm` | 112 × 34 × 8 | 22 | free | — | electronics_lab | grasp, align, insert | — |
+| `buffer_memory_124mm` | 124 × 36 × 8 | 26 | free | — | electronics_lab | grasp, align, insert | — |
+| `buffer_memory_136mm` | 136 × 37 × 9 | 33 | free | — | electronics_lab | grasp, align, insert | — |
+
+## battery_chargers
+
+![battery_chargers](catalog/battery_chargers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `camera_cell_charger_88mm` | 88 × 78 × 26 | 90 | free | — | electronics | grasp, charge, insert | — |
+| `camera_cell_charger_104mm` | 104 × 84 × 27 | 119 | free | — | electronics | grasp, charge, insert | — |
+| `camera_cell_charger_120mm` | 120 × 89 × 29 | 156 | free | — | electronics | grasp, charge, insert | — |
+| `camera_cell_charger_136mm` | 136 × 94 × 31 | 200 | free | — | electronics | grasp, charge, insert | — |
+| `camera_cell_charger_152mm` | 152 × 100 × 32 | 245 | free | — | electronics | grasp, charge, insert | — |
+| `radio_cell_charger_88mm` | 88 × 100 × 32 | 128 | free | — | electronics | grasp, charge, insert | — |
+| `radio_cell_charger_104mm` | 104 × 107 × 34 | 172 | free | — | electronics | grasp, charge, insert | — |
+| `radio_cell_charger_120mm` | 120 × 114 × 36 | 224 | free | — | electronics | grasp, charge, insert | — |
+| `radio_cell_charger_136mm` | 136 × 121 × 38 | 284 | free | — | electronics | grasp, charge, insert | — |
+| `radio_cell_charger_152mm` | 152 × 128 × 40 | 354 | free | — | electronics | grasp, charge, insert | — |
+| `torch_cell_charger_88mm` | 88 × 86 × 27 | 100 | free | — | electronics | grasp, charge, insert | — |
+| `torch_cell_charger_104mm` | 104 × 92 × 29 | 136 | free | — | electronics | grasp, charge, insert | — |
+| `torch_cell_charger_120mm` | 120 × 98 × 31 | 179 | free | — | electronics | grasp, charge, insert | — |
+| `torch_cell_charger_136mm` | 136 × 104 × 33 | 229 | free | — | electronics | grasp, charge, insert | — |
+| `torch_cell_charger_152mm` | 152 × 110 × 35 | 287 | free | — | electronics | grasp, charge, insert | — |
+| `field_cell_charger_88mm` | 88 × 111 × 37 | 159 | free | — | electronics | grasp, charge, insert | — |
+| `field_cell_charger_104mm` | 104 × 118 × 39 | 210 | free | — | electronics | grasp, charge, insert | — |
+| `field_cell_charger_120mm` | 120 × 126 × 42 | 279 | free | — | electronics | grasp, charge, insert | — |
+| `field_cell_charger_136mm` | 136 × 134 × 45 | 360 | free | — | electronics | grasp, charge, insert | — |
+| `field_cell_charger_152mm` | 152 × 141 × 47 | 443 | free | — | electronics | grasp, charge, insert | — |
+| `workshop_cell_charger_88mm` | 88 × 105 × 34 | 138 | free | — | electronics | grasp, charge, insert | — |
+| `workshop_cell_charger_104mm` | 104 × 112 × 37 | 189 | free | — | electronics | grasp, charge, insert | — |
+| `workshop_cell_charger_120mm` | 120 × 119 × 39 | 244 | free | — | electronics | grasp, charge, insert | — |
+| `workshop_cell_charger_136mm` | 136 × 126 × 41 | 308 | free | — | electronics | grasp, charge, insert | — |
+| `workshop_cell_charger_152mm` | 152 × 133 × 44 | 390 | free | — | electronics | grasp, charge, insert | — |
+| `multi_cell_station_88mm` | 88 × 119 × 36 | 174 | free | — | electronics | grasp, charge, insert | — |
+| `multi_cell_station_104mm` | 104 × 127 × 39 | 238 | free | — | electronics | grasp, charge, insert | — |
+| `multi_cell_station_120mm` | 120 × 135 × 41 | 307 | free | — | electronics | grasp, charge, insert | — |
+| `multi_cell_station_136mm` | 136 × 143 × 43 | 387 | free | — | electronics | grasp, charge, insert | — |
+| `multi_cell_station_152mm` | 152 × 151 × 46 | 488 | free | — | electronics | grasp, charge, insert | — |
+
+## portable_projectors
+
+![portable_projectors](catalog/portable_projectors.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `meeting_projector_128mm` | 128 × 112 × 52 | 386 | free | — | office | grasp, project, aim | — |
+| `meeting_projector_148mm` | 148 × 118 × 55 | 497 | free | — | office | grasp, project, aim | — |
+| `meeting_projector_168mm` | 168 × 125 × 58 | 630 | free | — | office | grasp, project, aim | — |
+| `meeting_projector_188mm` | 188 × 132 × 61 | 783 | free | — | office | grasp, project, aim | — |
+| `meeting_projector_208mm` | 208 × 138 × 64 | 950 | free | — | office | grasp, project, aim | — |
+| `pico_projector_128mm` | 128 × 86 × 35 | 214 | free | — | office | grasp, project, aim | — |
+| `pico_projector_148mm` | 148 × 91 × 37 | 276 | free | — | office | grasp, project, aim | — |
+| `pico_projector_168mm` | 168 × 96 × 39 | 349 | free | — | office | grasp, project, aim | — |
+| `pico_projector_188mm` | 188 × 101 × 41 | 432 | free | — | office | grasp, project, aim | — |
+| `pico_projector_208mm` | 208 × 106 × 43 | 526 | free | — | office | grasp, project, aim | — |
+| `classroom_projector_128mm` | 128 × 133 × 64 | 549 | free | — | office | grasp, project, aim | — |
+| `classroom_projector_148mm` | 148 × 141 × 68 | 715 | free | — | office | grasp, project, aim | — |
+| `classroom_projector_168mm` | 168 × 149 × 72 | 908 | free | — | office | grasp, project, aim | — |
+| `classroom_projector_188mm` | 188 × 157 × 76 | 1130 | free | — | office | grasp, project, aim | — |
+| `classroom_projector_208mm` | 208 × 165 × 80 | 1383 | free | — | office | grasp, project, aim | — |
+| `movie_projector_128mm` | 128 × 123 × 59 | 494 | free | — | office | grasp, project, aim | — |
+| `movie_projector_148mm` | 148 × 131 × 62 | 639 | free | — | office | grasp, project, aim | — |
+| `movie_projector_168mm` | 168 × 138 × 66 | 814 | free | — | office | grasp, project, aim | — |
+| `movie_projector_188mm` | 188 × 145 × 70 | 1015 | free | — | office | grasp, project, aim | — |
+| `movie_projector_208mm` | 208 × 153 × 73 | 1236 | free | — | office | grasp, project, aim | — |
+| `travel_projector_128mm` | 128 × 97 × 44 | 276 | free | — | office | grasp, project, aim | — |
+| `travel_projector_148mm` | 148 × 103 × 46 | 354 | free | — | office | grasp, project, aim | — |
+| `travel_projector_168mm` | 168 × 109 × 49 | 453 | free | — | office | grasp, project, aim | — |
+| `travel_projector_188mm` | 188 × 115 × 52 | 568 | free | — | office | grasp, project, aim | — |
+| `travel_projector_208mm` | 208 × 121 × 54 | 686 | free | — | office | grasp, project, aim | — |
+| `studio_projector_128mm` | 128 × 138 × 69 | 597 | free | — | office | grasp, project, aim | — |
+| `studio_projector_148mm` | 148 × 147 × 73 | 778 | free | — | office | grasp, project, aim | — |
+| `studio_projector_168mm` | 168 × 155 × 77 | 982 | free | — | office | grasp, project, aim | — |
+| `studio_projector_188mm` | 188 × 163 × 81 | 1216 | free | — | office | grasp, project, aim | — |
+| `studio_projector_208mm` | 208 × 172 × 85 | 1489 | free | — | office | grasp, project, aim | — |
+
+## rack_switches
+
+![rack_switches](catalog/rack_switches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lab_lan_switch_178mm` | 178 × 106 × 31 | 307 | free | — | electronics_lab | grasp, connect, route | — |
+| `lab_lan_switch_208mm` | 208 × 112 × 33 | 404 | free | — | electronics_lab | grasp, connect, route | — |
+| `lab_lan_switch_238mm` | 238 × 119 × 35 | 521 | free | — | electronics_lab | grasp, connect, route | — |
+| `lab_lan_switch_268mm` | 268 × 126 × 37 | 657 | free | — | electronics_lab | grasp, connect, route | — |
+| `lab_lan_switch_298mm` | 298 × 132 × 39 | 806 | free | — | electronics_lab | grasp, connect, route | — |
+| `rack_lan_switch_178mm` | 178 × 140 × 38 | 505 | free | — | electronics_lab | grasp, connect, route | — |
+| `rack_lan_switch_208mm` | 208 × 149 × 41 | 678 | free | — | electronics_lab | grasp, connect, route | — |
+| `rack_lan_switch_238mm` | 238 × 158 × 43 | 863 | free | — | electronics_lab | grasp, connect, route | — |
+| `rack_lan_switch_268mm` | 268 × 167 × 45 | 1075 | free | — | electronics_lab | grasp, connect, route | — |
+| `rack_lan_switch_298mm` | 298 × 176 × 48 | 1344 | free | — | electronics_lab | grasp, connect, route | — |
+| `office_lan_switch_178mm` | 178 × 120 × 34 | 394 | free | — | electronics_lab | grasp, connect, route | — |
+| `office_lan_switch_208mm` | 208 × 127 × 36 | 516 | free | — | electronics_lab | grasp, connect, route | — |
+| `office_lan_switch_238mm` | 238 × 135 × 38 | 662 | free | — | electronics_lab | grasp, connect, route | — |
+| `office_lan_switch_268mm` | 268 × 143 × 40 | 831 | free | — | electronics_lab | grasp, connect, route | — |
+| `office_lan_switch_298mm` | 298 × 150 × 42 | 1018 | free | — | electronics_lab | grasp, connect, route | — |
+| `edge_network_switch_178mm` | 178 × 95 × 27 | 244 | free | — | electronics_lab | grasp, connect, route | — |
+| `edge_network_switch_208mm` | 208 × 101 × 29 | 326 | free | — | electronics_lab | grasp, connect, route | — |
+| `edge_network_switch_238mm` | 238 × 107 × 31 | 422 | free | — | electronics_lab | grasp, connect, route | — |
+| `edge_network_switch_268mm` | 268 × 113 × 33 | 534 | free | — | electronics_lab | grasp, connect, route | — |
+| `edge_network_switch_298mm` | 298 × 119 × 35 | 663 | free | — | electronics_lab | grasp, connect, route | — |
+| `camera_network_switch_178mm` | 178 × 114 × 37 | 414 | free | — | electronics_lab | grasp, connect, route | — |
+| `camera_network_switch_208mm` | 208 × 122 × 40 | 560 | free | — | electronics_lab | grasp, connect, route | — |
+| `camera_network_switch_238mm` | 238 × 129 × 42 | 711 | free | — | electronics_lab | grasp, connect, route | — |
+| `camera_network_switch_268mm` | 268 × 136 × 44 | 884 | free | — | electronics_lab | grasp, connect, route | — |
+| `camera_network_switch_298mm` | 298 × 144 × 47 | 1112 | free | — | electronics_lab | grasp, connect, route | — |
+| `desktop_lan_switch_178mm` | 178 × 82 × 24 | 204 | free | — | electronics_lab | grasp, connect, route | — |
+| `desktop_lan_switch_208mm` | 208 × 88 × 25 | 266 | free | — | electronics_lab | grasp, connect, route | — |
+| `desktop_lan_switch_238mm` | 238 × 93 × 27 | 348 | free | — | electronics_lab | grasp, connect, route | — |
+| `desktop_lan_switch_268mm` | 268 × 98 × 29 | 444 | free | — | electronics_lab | grasp, connect, route | — |
+| `desktop_lan_switch_298mm` | 298 × 104 × 30 | 541 | free | — | electronics_lab | grasp, connect, route | — |
+
+## desktop_calculators
+
+![desktop_calculators](catalog/desktop_calculators.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cash_desk_calculator_81mm` | 81 × 136 × 23 | 91 | free | — | office | grasp, press, calculate | — |
+| `cash_desk_calculator_94mm` | 94 × 145 × 25 | 122 | free | — | office | grasp, press, calculate | — |
+| `cash_desk_calculator_107mm` | 107 × 153 × 26 | 153 | free | — | office | grasp, press, calculate | — |
+| `cash_desk_calculator_120mm` | 120 × 161 × 27 | 188 | free | — | office | grasp, press, calculate | — |
+| `cash_desk_calculator_133mm` | 133 × 170 × 29 | 236 | free | — | office | grasp, press, calculate | — |
+| `pocket_calculator_81mm` | 81 × 91 × 12 | 38 | free | — | office | grasp, press, calculate | — |
+| `pocket_calculator_94mm` | 94 × 96 × 13 | 50 | free | — | office | grasp, press, calculate | — |
+| `pocket_calculator_107mm` | 107 × 102 × 14 | 65 | free | — | office | grasp, press, calculate | — |
+| `pocket_calculator_120mm` | 120 × 108 × 15 | 83 | free | — | office | grasp, press, calculate | — |
+| `pocket_calculator_133mm` | 133 × 113 × 16 | 102 | free | — | office | grasp, press, calculate | — |
+| `accounting_calculator_81mm` | 81 × 146 × 27 | 129 | free | — | office | grasp, press, calculate | — |
+| `accounting_calculator_94mm` | 94 × 155 × 28 | 165 | free | — | office | grasp, press, calculate | — |
+| `accounting_calculator_107mm` | 107 × 164 × 30 | 213 | free | — | office | grasp, press, calculate | — |
+| `accounting_calculator_120mm` | 120 × 173 × 32 | 269 | free | — | office | grasp, press, calculate | — |
+| `accounting_calculator_133mm` | 133 × 182 × 33 | 323 | free | — | office | grasp, press, calculate | — |
+| `school_calculator_81mm` | 81 × 118 × 16 | 56 | free | — | office | grasp, press, calculate | — |
+| `school_calculator_94mm` | 94 × 126 × 17 | 74 | free | — | office | grasp, press, calculate | — |
+| `school_calculator_107mm` | 107 × 133 × 18 | 94 | free | — | office | grasp, press, calculate | — |
+| `school_calculator_120mm` | 120 × 140 × 19 | 117 | free | — | office | grasp, press, calculate | — |
+| `school_calculator_133mm` | 133 × 148 × 20 | 144 | free | — | office | grasp, press, calculate | — |
+| `scientific_keypad_81mm` | 81 × 156 × 20 | 91 | free | — | office | grasp, press, calculate | — |
+| `scientific_keypad_94mm` | 94 × 165 × 22 | 123 | free | — | office | grasp, press, calculate | — |
+| `scientific_keypad_107mm` | 107 × 175 × 23 | 155 | free | — | office | grasp, press, calculate | — |
+| `scientific_keypad_120mm` | 120 × 185 × 24 | 192 | free | — | office | grasp, press, calculate | — |
+| `scientific_keypad_133mm` | 133 × 194 × 26 | 241 | free | — | office | grasp, press, calculate | — |
+| `engineering_keypad_81mm` | 81 × 161 × 25 | 117 | free | — | office | grasp, press, calculate | — |
+| `engineering_keypad_94mm` | 94 × 171 × 26 | 150 | free | — | office | grasp, press, calculate | — |
+| `engineering_keypad_107mm` | 107 × 181 × 28 | 194 | free | — | office | grasp, press, calculate | — |
+| `engineering_keypad_120mm` | 120 × 191 × 30 | 246 | free | — | office | grasp, press, calculate | — |
+| `engineering_keypad_133mm` | 133 × 201 × 31 | 296 | free | — | office | grasp, press, calculate | — |
+
+## pipe_wrenches
+
+![pipe_wrenches](catalog/pipe_wrenches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `plumber_wrench_60mm` | 60 × 274 × 24 | 394 | free | — | plumbing | grasp, turn, clamp | — |
+| `plumber_wrench_72mm` | 72 × 295 × 26 | 552 | free | — | plumbing | grasp, turn, clamp | — |
+| `plumber_wrench_84mm` | 84 × 315 × 28 | 740 | free | — | plumbing | grasp, turn, clamp | — |
+| `plumber_wrench_96mm` | 96 × 335 × 30 | 964 | free | — | plumbing | grasp, turn, clamp | — |
+| `plumber_wrench_108mm` | 108 × 356 × 32 | 1229 | free | — | plumbing | grasp, turn, clamp | — |
+| `service_pipe_wrench_60mm` | 60 × 236 × 22 | 317 | free | — | plumbing | grasp, turn, clamp | — |
+| `service_pipe_wrench_72mm` | 72 × 254 × 23 | 429 | free | — | plumbing | grasp, turn, clamp | — |
+| `service_pipe_wrench_84mm` | 84 × 271 × 25 | 580 | free | — | plumbing | grasp, turn, clamp | — |
+| `service_pipe_wrench_96mm` | 96 × 288 × 27 | 761 | free | — | plumbing | grasp, turn, clamp | — |
+| `service_pipe_wrench_108mm` | 108 × 306 × 28 | 943 | free | — | plumbing | grasp, turn, clamp | — |
+| `offset_pipe_wrench_60mm` | 60 × 317 × 27 | 508 | free | — | plumbing | grasp, turn, clamp | — |
+| `offset_pipe_wrench_72mm` | 72 × 341 × 29 | 704 | free | — | plumbing | grasp, turn, clamp | — |
+| `offset_pipe_wrench_84mm` | 84 × 364 × 31 | 937 | free | — | plumbing | grasp, turn, clamp | — |
+| `offset_pipe_wrench_96mm` | 96 × 387 × 33 | 1212 | free | — | plumbing | grasp, turn, clamp | — |
+| `offset_pipe_wrench_108mm` | 108 × 411 × 35 | 1536 | free | — | plumbing | grasp, turn, clamp | — |
+| `valve_wrench_60mm` | 60 × 251 × 24 | 377 | free | — | plumbing | grasp, turn, clamp | — |
+| `valve_wrench_72mm` | 72 × 269 × 25 | 506 | free | — | plumbing | grasp, turn, clamp | — |
+| `valve_wrench_84mm` | 84 × 288 × 27 | 682 | free | — | plumbing | grasp, turn, clamp | — |
+| `valve_wrench_96mm` | 96 × 307 × 29 | 892 | free | — | plumbing | grasp, turn, clamp | — |
+| `valve_wrench_108mm` | 108 × 325 × 30 | 1099 | free | — | plumbing | grasp, turn, clamp | — |
+| `drain_wrench_60mm` | 60 × 295 × 30 | 443 | free | — | plumbing | grasp, turn, clamp | — |
+| `drain_wrench_72mm` | 72 × 317 × 33 | 628 | free | — | plumbing | grasp, turn, clamp | — |
+| `drain_wrench_84mm` | 84 × 339 × 35 | 831 | free | — | plumbing | grasp, turn, clamp | — |
+| `drain_wrench_96mm` | 96 × 361 × 37 | 1069 | free | — | plumbing | grasp, turn, clamp | — |
+| `drain_wrench_108mm` | 108 × 383 × 40 | 1380 | free | — | plumbing | grasp, turn, clamp | — |
+| `fitting_wrench_60mm` | 60 × 212 × 20 | 267 | free | — | plumbing | grasp, turn, clamp | — |
+| `fitting_wrench_72mm` | 72 × 227 × 22 | 378 | free | — | plumbing | grasp, turn, clamp | — |
+| `fitting_wrench_84mm` | 84 × 243 × 23 | 493 | free | — | plumbing | grasp, turn, clamp | — |
+| `fitting_wrench_96mm` | 96 × 259 × 24 | 627 | free | — | plumbing | grasp, turn, clamp | — |
+| `fitting_wrench_108mm` | 108 × 274 × 26 | 808 | free | — | plumbing | grasp, turn, clamp | — |
+
+## hand_planes
+
+![hand_planes](catalog/hand_planes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `jack_hand_plane_51mm` | 51 × 251 × 99 | 873 | free | — | workshop | grasp, plane, slide | — |
+| `jack_hand_plane_59mm` | 59 × 266 × 105 | 1135 | free | — | workshop | grasp, plane, slide | — |
+| `jack_hand_plane_67mm` | 67 × 281 × 111 | 1440 | free | — | workshop | grasp, plane, slide | — |
+| `jack_hand_plane_75mm` | 75 × 296 × 117 | 1790 | free | — | workshop | grasp, plane, slide | — |
+| `jack_hand_plane_83mm` | 83 × 311 × 123 | 2188 | free | — | workshop | grasp, plane, slide | — |
+| `smoothing_plane_51mm` | 51 × 191 × 86 | 706 | free | — | workshop | grasp, plane, slide | — |
+| `smoothing_plane_59mm` | 59 × 203 × 91 | 919 | free | — | workshop | grasp, plane, slide | — |
+| `smoothing_plane_67mm` | 67 × 214 × 96 | 1160 | free | — | workshop | grasp, plane, slide | — |
+| `smoothing_plane_75mm` | 75 × 225 × 101 | 1436 | free | — | workshop | grasp, plane, slide | — |
+| `smoothing_plane_83mm` | 83 × 237 × 106 | 1757 | free | — | workshop | grasp, plane, slide | — |
+| `block_hand_plane_51mm` | 51 × 151 × 70 | 396 | free | — | workshop | grasp, plane, slide | — |
+| `block_hand_plane_59mm` | 59 × 160 × 74 | 513 | free | — | workshop | grasp, plane, slide | — |
+| `block_hand_plane_67mm` | 67 × 169 × 78 | 649 | free | — | workshop | grasp, plane, slide | — |
+| `block_hand_plane_75mm` | 75 × 178 × 82 | 804 | free | — | workshop | grasp, plane, slide | — |
+| `block_hand_plane_83mm` | 83 × 187 × 86 | 981 | free | — | workshop | grasp, plane, slide | — |
+| `bench_plane_51mm` | 51 × 222 × 94 | 802 | free | — | workshop | grasp, plane, slide | — |
+| `bench_plane_59mm` | 59 × 236 × 99 | 1039 | free | — | workshop | grasp, plane, slide | — |
+| `bench_plane_67mm` | 67 × 249 × 105 | 1320 | free | — | workshop | grasp, plane, slide | — |
+| `bench_plane_75mm` | 75 × 262 × 111 | 1644 | free | — | workshop | grasp, plane, slide | — |
+| `bench_plane_83mm` | 83 × 276 × 116 | 2002 | free | — | workshop | grasp, plane, slide | — |
+| `jointer_plane_51mm` | 51 × 302 × 109 | 1057 | free | — | workshop | grasp, plane, slide | — |
+| `jointer_plane_59mm` | 59 × 320 × 115 | 1367 | free | — | workshop | grasp, plane, slide | — |
+| `jointer_plane_67mm` | 67 × 338 × 122 | 1740 | free | — | workshop | grasp, plane, slide | — |
+| `jointer_plane_75mm` | 75 × 356 × 129 | 2169 | free | — | workshop | grasp, plane, slide | — |
+| `jointer_plane_83mm` | 83 × 374 × 135 | 2639 | free | — | workshop | grasp, plane, slide | — |
+| `fore_plane_51mm` | 51 × 272 × 101 | 1013 | free | — | workshop | grasp, plane, slide | — |
+| `fore_plane_59mm` | 59 × 289 × 107 | 1319 | free | — | workshop | grasp, plane, slide | — |
+| `fore_plane_67mm` | 67 × 305 × 113 | 1670 | free | — | workshop | grasp, plane, slide | — |
+| `fore_plane_75mm` | 75 × 321 × 119 | 2072 | free | — | workshop | grasp, plane, slide | — |
+| `fore_plane_83mm` | 83 × 338 × 125 | 2536 | free | — | workshop | grasp, plane, slide | — |
+
+## wood_rasps
+
+![wood_rasps](catalog/wood_rasps.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cabinet_rasp_21mm` | 21 × 238 × 16 | 89 | free | — | workshop | grasp, file, shape | — |
+| `cabinet_rasp_26mm` | 26 × 258 × 18 | 135 | free | — | workshop | grasp, file, shape | — |
+| `cabinet_rasp_31mm` | 31 × 278 × 19 | 183 | free | — | workshop | grasp, file, shape | — |
+| `cabinet_rasp_36mm` | 36 × 298 × 20 | 240 | free | — | workshop | grasp, file, shape | — |
+| `cabinet_rasp_41mm` | 41 × 318 × 22 | 321 | free | — | workshop | grasp, file, shape | — |
+| `pattern_rasp_21mm` | 21 × 204 × 14 | 79 | free | — | workshop | grasp, file, shape | — |
+| `pattern_rasp_26mm` | 26 × 222 × 15 | 115 | free | — | workshop | grasp, file, shape | — |
+| `pattern_rasp_31mm` | 31 × 239 × 16 | 157 | free | — | workshop | grasp, file, shape | — |
+| `pattern_rasp_36mm` | 36 × 256 × 17 | 207 | free | — | workshop | grasp, file, shape | — |
+| `pattern_rasp_41mm` | 41 × 274 × 18 | 268 | free | — | workshop | grasp, file, shape | — |
+| `carving_rasp_21mm` | 21 × 186 × 12 | 58 | free | — | workshop | grasp, file, shape | — |
+| `carving_rasp_26mm` | 26 × 202 × 13 | 85 | free | — | workshop | grasp, file, shape | — |
+| `carving_rasp_31mm` | 31 × 218 × 14 | 118 | free | — | workshop | grasp, file, shape | — |
+| `carving_rasp_36mm` | 36 × 234 × 15 | 158 | free | — | workshop | grasp, file, shape | — |
+| `carving_rasp_41mm` | 41 × 250 × 16 | 205 | free | — | workshop | grasp, file, shape | — |
+| `joinery_rasp_21mm` | 21 × 244 × 18 | 102 | free | — | workshop | grasp, file, shape | — |
+| `joinery_rasp_26mm` | 26 × 265 × 19 | 145 | free | — | workshop | grasp, file, shape | — |
+| `joinery_rasp_31mm` | 31 × 286 × 21 | 206 | free | — | workshop | grasp, file, shape | — |
+| `joinery_rasp_36mm` | 36 × 307 × 23 | 281 | free | — | workshop | grasp, file, shape | — |
+| `joinery_rasp_41mm` | 41 × 328 × 24 | 357 | free | — | workshop | grasp, file, shape | — |
+| `shoemaker_rasp_21mm` | 21 × 221 × 15 | 81 | free | — | workshop | grasp, file, shape | — |
+| `shoemaker_rasp_26mm` | 26 × 240 × 17 | 123 | free | — | workshop | grasp, file, shape | — |
+| `shoemaker_rasp_31mm` | 31 × 259 × 18 | 168 | free | — | workshop | grasp, file, shape | — |
+| `shoemaker_rasp_36mm` | 36 × 278 × 19 | 221 | free | — | workshop | grasp, file, shape | — |
+| `shoemaker_rasp_41mm` | 41 × 297 × 21 | 297 | free | — | workshop | grasp, file, shape | — |
+| `coarse_wood_file_21mm` | 21 × 249 × 19 | 117 | free | — | workshop | grasp, file, shape | — |
+| `coarse_wood_file_26mm` | 26 × 270 × 20 | 165 | free | — | workshop | grasp, file, shape | — |
+| `coarse_wood_file_31mm` | 31 × 291 × 22 | 233 | free | — | workshop | grasp, file, shape | — |
+| `coarse_wood_file_36mm` | 36 × 312 × 24 | 316 | free | — | workshop | grasp, file, shape | — |
+| `coarse_wood_file_41mm` | 41 × 333 × 25 | 401 | free | — | workshop | grasp, file, shape | — |
+
+## socket_rails
+
+![socket_rails](catalog/socket_rails.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `metric_socket_rail_135mm` | 135 × 29 × 37 | 217 | free | — | garage | grasp, store, sort | — |
+| `metric_socket_rail_158mm` | 158 × 31 × 40 | 293 | free | — | garage | grasp, store, sort | — |
+| `metric_socket_rail_181mm` | 181 × 33 × 42 | 375 | free | — | garage | grasp, store, sort | — |
+| `metric_socket_rail_204mm` | 204 × 35 × 44 | 470 | free | — | garage | grasp, store, sort | — |
+| `metric_socket_rail_227mm` | 227 × 37 × 47 | 590 | free | — | garage | grasp, store, sort | — |
+| `deep_socket_strip_135mm` | 135 × 35 × 60 | 373 | free | — | garage | grasp, store, sort | — |
+| `deep_socket_strip_158mm` | 158 × 37 × 64 | 492 | free | — | garage | grasp, store, sort | — |
+| `deep_socket_strip_181mm` | 181 × 39 × 68 | 631 | free | — | garage | grasp, store, sort | — |
+| `deep_socket_strip_204mm` | 204 × 41 × 72 | 792 | free | — | garage | grasp, store, sort | — |
+| `deep_socket_strip_227mm` | 227 × 43 × 76 | 975 | free | — | garage | grasp, store, sort | — |
+| `small_drive_strip_135mm` | 135 × 25 × 33 | 129 | free | — | garage | grasp, store, sort | — |
+| `small_drive_strip_158mm` | 158 × 26 × 35 | 167 | free | — | garage | grasp, store, sort | — |
+| `small_drive_strip_181mm` | 181 × 28 × 37 | 218 | free | — | garage | grasp, store, sort | — |
+| `small_drive_strip_204mm` | 204 × 30 × 39 | 277 | free | — | garage | grasp, store, sort | — |
+| `small_drive_strip_227mm` | 227 × 31 × 41 | 335 | free | — | garage | grasp, store, sort | — |
+| `impact_socket_rail_135mm` | 135 × 39 × 47 | 393 | free | — | garage | grasp, store, sort | — |
+| `impact_socket_rail_158mm` | 158 × 41 × 50 | 515 | free | — | garage | grasp, store, sort | — |
+| `impact_socket_rail_181mm` | 181 × 44 × 53 | 671 | free | — | garage | grasp, store, sort | — |
+| `impact_socket_rail_204mm` | 204 × 47 × 56 | 854 | free | — | garage | grasp, store, sort | — |
+| `impact_socket_rail_227mm` | 227 × 49 × 59 | 1043 | free | — | garage | grasp, store, sort | — |
+| `shallow_socket_rail_135mm` | 135 × 28 × 30 | 166 | free | — | garage | grasp, store, sort | — |
+| `shallow_socket_rail_158mm` | 158 × 30 × 32 | 223 | free | — | garage | grasp, store, sort | — |
+| `shallow_socket_rail_181mm` | 181 × 32 × 34 | 289 | free | — | garage | grasp, store, sort | — |
+| `shallow_socket_rail_204mm` | 204 × 34 × 36 | 366 | free | — | garage | grasp, store, sort | — |
+| `shallow_socket_rail_227mm` | 227 × 36 × 38 | 456 | free | — | garage | grasp, store, sort | — |
+| `bit_socket_rail_135mm` | 135 × 22 × 36 | 139 | free | — | garage | grasp, store, sort | — |
+| `bit_socket_rail_158mm` | 158 × 24 × 39 | 192 | free | — | garage | grasp, store, sort | — |
+| `bit_socket_rail_181mm` | 181 × 25 × 41 | 241 | free | — | garage | grasp, store, sort | — |
+| `bit_socket_rail_204mm` | 204 × 26 × 43 | 296 | free | — | garage | grasp, store, sort | — |
+| `bit_socket_rail_227mm` | 227 × 28 × 46 | 380 | free | — | garage | grasp, store, sort | — |
+
+## feeler_gauges
+
+![feeler_gauges](catalog/feeler_gauges.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `engine_gap_gauge_19mm` | 19 × 101 × 10 | 34 | free | — | inspection | grasp, measure, insert | — |
+| `engine_gap_gauge_23mm` | 23 × 109 × 11 | 49 | free | — | inspection | grasp, measure, insert | — |
+| `engine_gap_gauge_27mm` | 27 × 117 × 12 | 67 | free | — | inspection | grasp, measure, insert | — |
+| `engine_gap_gauge_31mm` | 31 × 125 × 13 | 89 | free | — | inspection | grasp, measure, insert | — |
+| `engine_gap_gauge_35mm` | 35 × 133 × 14 | 115 | free | — | inspection | grasp, measure, insert | — |
+| `alignment_leaf_gauge_19mm` | 19 × 124 × 13 | 49 | free | — | inspection | grasp, measure, insert | — |
+| `alignment_leaf_gauge_23mm` | 23 × 133 × 14 | 68 | free | — | inspection | grasp, measure, insert | — |
+| `alignment_leaf_gauge_27mm` | 27 × 143 × 15 | 92 | free | — | inspection | grasp, measure, insert | — |
+| `alignment_leaf_gauge_31mm` | 31 × 153 × 16 | 121 | free | — | inspection | grasp, measure, insert | — |
+| `alignment_leaf_gauge_35mm` | 35 × 162 × 17 | 153 | free | — | inspection | grasp, measure, insert | — |
+| `tappet_gauge_19mm` | 19 × 106 × 12 | 42 | free | — | inspection | grasp, measure, insert | — |
+| `tappet_gauge_23mm` | 23 × 114 × 13 | 60 | free | — | inspection | grasp, measure, insert | — |
+| `tappet_gauge_27mm` | 27 × 122 × 14 | 81 | free | — | inspection | grasp, measure, insert | — |
+| `tappet_gauge_31mm` | 31 × 130 × 15 | 106 | free | — | inspection | grasp, measure, insert | — |
+| `tappet_gauge_35mm` | 35 × 138 × 16 | 136 | free | — | inspection | grasp, measure, insert | — |
+| `valve_gap_set_19mm` | 19 × 111 × 14 | 52 | free | — | inspection | grasp, measure, insert | — |
+| `valve_gap_set_23mm` | 23 × 119 × 15 | 72 | free | — | inspection | grasp, measure, insert | — |
+| `valve_gap_set_27mm` | 27 × 128 × 16 | 97 | free | — | inspection | grasp, measure, insert | — |
+| `valve_gap_set_31mm` | 31 × 137 × 17 | 127 | free | — | inspection | grasp, measure, insert | — |
+| `valve_gap_set_35mm` | 35 × 145 × 18 | 160 | free | — | inspection | grasp, measure, insert | — |
+| `spark_gap_set_19mm` | 19 × 79 × 10 | 30 | free | — | inspection | grasp, measure, insert | — |
+| `spark_gap_set_23mm` | 23 × 85 × 10 | 39 | free | — | inspection | grasp, measure, insert | — |
+| `spark_gap_set_27mm` | 27 × 91 × 11 | 54 | free | — | inspection | grasp, measure, insert | — |
+| `spark_gap_set_31mm` | 31 × 97 × 12 | 72 | free | — | inspection | grasp, measure, insert | — |
+| `spark_gap_set_35mm` | 35 × 103 × 12 | 86 | free | — | inspection | grasp, measure, insert | — |
+| `shim_book_19mm` | 19 × 133 × 16 | 58 | free | — | inspection | grasp, measure, insert | — |
+| `shim_book_23mm` | 23 × 144 × 17 | 80 | free | — | inspection | grasp, measure, insert | — |
+| `shim_book_27mm` | 27 × 154 × 18 | 107 | free | — | inspection | grasp, measure, insert | — |
+| `shim_book_31mm` | 31 × 164 × 19 | 138 | free | — | inspection | grasp, measure, insert | — |
+| `shim_book_35mm` | 35 × 175 × 20 | 175 | free | — | inspection | grasp, measure, insert | — |
+
+## tap_handles
+
+![tap_handles](catalog/tap_handles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `thread_tap_handle_126mm` | 126 × 36 × 46 | 152 | free | — | machine_shop | grasp, turn, thread | — |
+| `thread_tap_handle_152mm` | 152 × 38 × 50 | 210 | free | — | machine_shop | grasp, turn, thread | — |
+| `thread_tap_handle_178mm` | 178 × 41 × 53 | 281 | free | — | machine_shop | grasp, turn, thread | — |
+| `thread_tap_handle_204mm` | 204 × 44 × 56 | 365 | free | — | machine_shop | grasp, turn, thread | — |
+| `thread_tap_handle_230mm` | 230 × 46 × 60 | 461 | free | — | machine_shop | grasp, turn, thread | — |
+| `machine_tap_wrench_126mm` | 126 × 46 × 56 | 219 | free | — | machine_shop | grasp, turn, thread | — |
+| `machine_tap_wrench_152mm` | 152 × 50 × 60 | 308 | free | — | machine_shop | grasp, turn, thread | — |
+| `machine_tap_wrench_178mm` | 178 × 53 × 64 | 408 | free | — | machine_shop | grasp, turn, thread | — |
+| `machine_tap_wrench_204mm` | 204 × 56 × 68 | 525 | free | — | machine_shop | grasp, turn, thread | — |
+| `machine_tap_wrench_230mm` | 230 × 60 × 72 | 671 | free | — | machine_shop | grasp, turn, thread | — |
+| `mini_tap_bar_126mm` | 126 × 28 × 33 | 90 | free | — | machine_shop | grasp, turn, thread | — |
+| `mini_tap_bar_152mm` | 152 × 30 × 36 | 127 | free | — | machine_shop | grasp, turn, thread | — |
+| `mini_tap_bar_178mm` | 178 × 32 × 38 | 167 | free | — | machine_shop | grasp, turn, thread | — |
+| `mini_tap_bar_204mm` | 204 × 34 × 40 | 214 | free | — | machine_shop | grasp, turn, thread | — |
+| `mini_tap_bar_230mm` | 230 × 36 × 43 | 275 | free | — | machine_shop | grasp, turn, thread | — |
+| `rethreading_handle_126mm` | 126 × 38 × 50 | 177 | free | — | machine_shop | grasp, turn, thread | — |
+| `rethreading_handle_152mm` | 152 × 41 × 54 | 248 | free | — | machine_shop | grasp, turn, thread | — |
+| `rethreading_handle_178mm` | 178 × 44 × 58 | 335 | free | — | machine_shop | grasp, turn, thread | — |
+| `rethreading_handle_204mm` | 204 × 47 × 62 | 438 | free | — | machine_shop | grasp, turn, thread | — |
+| `rethreading_handle_230mm` | 230 × 50 × 66 | 560 | free | — | machine_shop | grasp, turn, thread | — |
+| `reamer_handle_126mm` | 126 × 43 × 62 | 248 | free | — | machine_shop | grasp, turn, thread | — |
+| `reamer_handle_152mm` | 152 × 46 × 66 | 341 | free | — | machine_shop | grasp, turn, thread | — |
+| `reamer_handle_178mm` | 178 × 49 × 71 | 457 | free | — | machine_shop | grasp, turn, thread | — |
+| `reamer_handle_204mm` | 204 × 52 × 76 | 595 | free | — | machine_shop | grasp, turn, thread | — |
+| `reamer_handle_230mm` | 230 × 55 × 80 | 747 | free | — | machine_shop | grasp, turn, thread | — |
+| `chuck_crossbar_126mm` | 126 × 31 × 41 | 129 | free | — | machine_shop | grasp, turn, thread | — |
+| `chuck_crossbar_152mm` | 152 × 34 × 44 | 183 | free | — | machine_shop | grasp, turn, thread | — |
+| `chuck_crossbar_178mm` | 178 × 36 × 47 | 243 | free | — | machine_shop | grasp, turn, thread | — |
+| `chuck_crossbar_204mm` | 204 × 38 × 50 | 313 | free | — | machine_shop | grasp, turn, thread | — |
+| `chuck_crossbar_230mm` | 230 × 41 × 53 | 403 | free | — | machine_shop | grasp, turn, thread | — |
+
+## putty_knives
+
+![putty_knives](catalog/putty_knives.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `glazing_knife_47mm` | 47 × 153 × 15 | 52 | free | — | construction | grasp, scrape, spread | — |
+| `glazing_knife_60mm` | 60 × 167 × 17 | 82 | free | — | construction | grasp, scrape, spread | — |
+| `glazing_knife_73mm` | 73 × 182 × 18 | 115 | free | — | construction | grasp, scrape, spread | — |
+| `glazing_knife_86mm` | 86 × 197 × 19 | 155 | free | — | construction | grasp, scrape, spread | — |
+| `glazing_knife_99mm` | 99 × 211 × 21 | 211 | free | — | construction | grasp, scrape, spread | — |
+| `filling_knife_47mm` | 47 × 177 × 19 | 66 | free | — | construction | grasp, scrape, spread | — |
+| `filling_knife_60mm` | 60 × 194 × 21 | 102 | free | — | construction | grasp, scrape, spread | — |
+| `filling_knife_73mm` | 73 × 211 × 23 | 148 | free | — | construction | grasp, scrape, spread | — |
+| `filling_knife_86mm` | 86 × 228 × 25 | 205 | free | — | construction | grasp, scrape, spread | — |
+| `filling_knife_99mm` | 99 × 245 × 27 | 274 | free | — | construction | grasp, scrape, spread | — |
+| `drywall_joint_blade_47mm` | 47 × 206 × 21 | 80 | free | — | construction | grasp, scrape, spread | — |
+| `drywall_joint_blade_60mm` | 60 × 225 × 23 | 123 | free | — | construction | grasp, scrape, spread | — |
+| `drywall_joint_blade_73mm` | 73 × 245 × 25 | 177 | free | — | construction | grasp, scrape, spread | — |
+| `drywall_joint_blade_86mm` | 86 × 265 × 27 | 244 | free | — | construction | grasp, scrape, spread | — |
+| `drywall_joint_blade_99mm` | 99 × 284 × 29 | 323 | free | — | construction | grasp, scrape, spread | — |
+| `patch_spatula_47mm` | 47 × 148 × 14 | 48 | free | — | construction | grasp, scrape, spread | — |
+| `patch_spatula_60mm` | 60 × 162 × 16 | 77 | free | — | construction | grasp, scrape, spread | — |
+| `patch_spatula_73mm` | 73 × 176 × 17 | 108 | free | — | construction | grasp, scrape, spread | — |
+| `patch_spatula_86mm` | 86 × 190 × 18 | 145 | free | — | construction | grasp, scrape, spread | — |
+| `patch_spatula_99mm` | 99 × 204 × 20 | 200 | free | — | construction | grasp, scrape, spread | — |
+| `trim_spatula_47mm` | 47 × 166 × 18 | 57 | free | — | construction | grasp, scrape, spread | — |
+| `trim_spatula_60mm` | 60 × 182 × 19 | 85 | free | — | construction | grasp, scrape, spread | — |
+| `trim_spatula_73mm` | 73 × 198 × 21 | 124 | free | — | construction | grasp, scrape, spread | — |
+| `trim_spatula_86mm` | 86 × 214 × 23 | 173 | free | — | construction | grasp, scrape, spread | — |
+| `trim_spatula_99mm` | 99 × 230 × 24 | 223 | free | — | construction | grasp, scrape, spread | — |
+| `flexible_spreader_47mm` | 47 × 191 × 16 | 65 | free | — | construction | grasp, scrape, spread | — |
+| `flexible_spreader_60mm` | 60 × 209 × 17 | 97 | free | — | construction | grasp, scrape, spread | — |
+| `flexible_spreader_73mm` | 73 × 227 × 19 | 143 | free | — | construction | grasp, scrape, spread | — |
+| `flexible_spreader_86mm` | 86 × 245 × 21 | 201 | free | — | construction | grasp, scrape, spread | — |
+| `flexible_spreader_99mm` | 99 × 263 × 22 | 260 | free | — | construction | grasp, scrape, spread | — |
+
+## notched_trowels
+
+![notched_trowels](catalog/notched_trowels.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `tile_comb_162mm` | 162 × 88 × 62 | 204 | free | — | construction | grasp, spread, comb | — |
+| `tile_comb_186mm` | 186 × 93 × 65 | 260 | free | — | construction | grasp, spread, comb | — |
+| `tile_comb_210mm` | 210 × 98 × 69 | 328 | free | — | construction | grasp, spread, comb | — |
+| `tile_comb_234mm` | 234 × 103 × 73 | 406 | free | — | construction | grasp, spread, comb | — |
+| `tile_comb_258mm` | 258 × 108 × 76 | 489 | free | — | construction | grasp, spread, comb | — |
+| `adhesive_trowel_162mm` | 162 × 95 × 66 | 224 | free | — | construction | grasp, spread, comb | — |
+| `adhesive_trowel_186mm` | 186 × 101 × 70 | 291 | free | — | construction | grasp, spread, comb | — |
+| `adhesive_trowel_210mm` | 210 × 106 × 74 | 364 | free | — | construction | grasp, spread, comb | — |
+| `adhesive_trowel_234mm` | 234 × 111 × 78 | 448 | free | — | construction | grasp, spread, comb | — |
+| `adhesive_trowel_258mm` | 258 × 117 × 82 | 547 | free | — | construction | grasp, spread, comb | — |
+| `flooring_comb_162mm` | 162 × 104 × 70 | 261 | free | — | construction | grasp, spread, comb | — |
+| `flooring_comb_186mm` | 186 × 110 × 74 | 335 | free | — | construction | grasp, spread, comb | — |
+| `flooring_comb_210mm` | 210 × 116 × 78 | 421 | free | — | construction | grasp, spread, comb | — |
+| `flooring_comb_234mm` | 234 × 122 × 82 | 519 | free | — | construction | grasp, spread, comb | — |
+| `flooring_comb_258mm` | 258 × 128 × 86 | 629 | free | — | construction | grasp, spread, comb | — |
+| `mortar_spreader_162mm` | 162 × 100 × 73 | 301 | free | — | construction | grasp, spread, comb | — |
+| `mortar_spreader_186mm` | 186 × 106 × 77 | 386 | free | — | construction | grasp, spread, comb | — |
+| `mortar_spreader_210mm` | 210 × 112 × 81 | 485 | free | — | construction | grasp, spread, comb | — |
+| `mortar_spreader_234mm` | 234 × 118 × 85 | 597 | free | — | construction | grasp, spread, comb | — |
+| `mortar_spreader_258mm` | 258 × 124 × 89 | 725 | free | — | construction | grasp, spread, comb | — |
+| `wall_tile_trowel_162mm` | 162 × 82 × 57 | 179 | free | — | construction | grasp, spread, comb | — |
+| `wall_tile_trowel_186mm` | 186 × 86 × 60 | 226 | free | — | construction | grasp, spread, comb | — |
+| `wall_tile_trowel_210mm` | 210 × 91 × 63 | 284 | free | — | construction | grasp, spread, comb | — |
+| `wall_tile_trowel_234mm` | 234 × 96 × 66 | 350 | free | — | construction | grasp, spread, comb | — |
+| `wall_tile_trowel_258mm` | 258 × 100 × 69 | 420 | free | — | construction | grasp, spread, comb | — |
+| `mosaic_comb_162mm` | 162 × 79 × 57 | 158 | free | — | construction | grasp, spread, comb | — |
+| `mosaic_comb_186mm` | 186 × 83 × 61 | 204 | free | — | construction | grasp, spread, comb | — |
+| `mosaic_comb_210mm` | 210 × 88 × 64 | 256 | free | — | construction | grasp, spread, comb | — |
+| `mosaic_comb_234mm` | 234 × 93 × 67 | 316 | free | — | construction | grasp, spread, comb | — |
+| `mosaic_comb_258mm` | 258 × 97 × 71 | 385 | free | — | construction | grasp, spread, comb | — |
+
+## pin_vises
+
+![pin_vises](catalog/pin_vises.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `model_pin_vise_16mm` | 16 × 110 × 16 | 36 | free | — | workshop | grasp, drill, turn | — |
+| `model_pin_vise_20mm` | 20 × 119 × 18 | 55 | free | — | workshop | grasp, drill, turn | — |
+| `model_pin_vise_24mm` | 24 × 129 × 19 | 76 | free | — | workshop | grasp, drill, turn | — |
+| `model_pin_vise_28mm` | 28 × 139 × 20 | 101 | free | — | workshop | grasp, drill, turn | — |
+| `model_pin_vise_32mm` | 32 × 148 × 22 | 135 | free | — | workshop | grasp, drill, turn | — |
+| `jewelers_pin_vise_16mm` | 16 × 88 × 14 | 27 | free | — | workshop | grasp, drill, turn | — |
+| `jewelers_pin_vise_20mm` | 20 × 95 × 15 | 39 | free | — | workshop | grasp, drill, turn | — |
+| `jewelers_pin_vise_24mm` | 24 × 103 × 16 | 54 | free | — | workshop | grasp, drill, turn | — |
+| `jewelers_pin_vise_28mm` | 28 × 111 × 17 | 72 | free | — | workshop | grasp, drill, turn | — |
+| `jewelers_pin_vise_32mm` | 32 × 118 × 18 | 93 | free | — | workshop | grasp, drill, turn | — |
+| `hand_drill_chuck_16mm` | 16 × 131 × 20 | 61 | free | — | workshop | grasp, drill, turn | — |
+| `hand_drill_chuck_20mm` | 20 × 142 × 21 | 86 | free | — | workshop | grasp, drill, turn | — |
+| `hand_drill_chuck_24mm` | 24 × 154 × 23 | 123 | free | — | workshop | grasp, drill, turn | — |
+| `hand_drill_chuck_28mm` | 28 × 166 × 25 | 168 | free | — | workshop | grasp, drill, turn | — |
+| `hand_drill_chuck_32mm` | 32 × 177 × 26 | 213 | free | — | workshop | grasp, drill, turn | — |
+| `precision_bit_holder_16mm` | 16 × 116 × 15 | 44 | free | — | workshop | grasp, drill, turn | — |
+| `precision_bit_holder_20mm` | 20 × 126 × 17 | 68 | free | — | workshop | grasp, drill, turn | — |
+| `precision_bit_holder_24mm` | 24 × 136 × 18 | 93 | free | — | workshop | grasp, drill, turn | — |
+| `precision_bit_holder_28mm` | 28 × 146 × 19 | 123 | free | — | workshop | grasp, drill, turn | — |
+| `precision_bit_holder_32mm` | 32 × 156 × 21 | 166 | free | — | workshop | grasp, drill, turn | — |
+| `wire_pin_vise_16mm` | 16 × 101 × 14 | 31 | free | — | workshop | grasp, drill, turn | — |
+| `wire_pin_vise_20mm` | 20 × 110 × 16 | 49 | free | — | workshop | grasp, drill, turn | — |
+| `wire_pin_vise_24mm` | 24 × 119 × 17 | 67 | free | — | workshop | grasp, drill, turn | — |
+| `wire_pin_vise_28mm` | 28 × 128 × 18 | 89 | free | — | workshop | grasp, drill, turn | — |
+| `wire_pin_vise_32mm` | 32 × 137 × 20 | 121 | free | — | workshop | grasp, drill, turn | — |
+| `hobby_pin_chuck_16mm` | 16 × 127 × 18 | 51 | free | — | workshop | grasp, drill, turn | — |
+| `hobby_pin_chuck_20mm` | 20 × 138 × 19 | 73 | free | — | workshop | grasp, drill, turn | — |
+| `hobby_pin_chuck_24mm` | 24 × 149 × 21 | 105 | free | — | workshop | grasp, drill, turn | — |
+| `hobby_pin_chuck_28mm` | 28 × 160 × 23 | 144 | free | — | workshop | grasp, drill, turn | — |
+| `hobby_pin_chuck_32mm` | 32 × 171 × 24 | 184 | free | — | workshop | grasp, drill, turn | — |
+
+## sanding_blocks
+
+![sanding_blocks](catalog/sanding_blocks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `finishing_block_79mm` | 79 × 127 × 42 | 73 | free | — | workshop | grasp, sand, smooth | — |
+| `finishing_block_93mm` | 93 × 136 × 45 | 99 | free | — | workshop | grasp, sand, smooth | — |
+| `finishing_block_107mm` | 107 × 144 × 48 | 129 | free | — | workshop | grasp, sand, smooth | — |
+| `finishing_block_121mm` | 121 × 152 × 51 | 164 | free | — | workshop | grasp, sand, smooth | — |
+| `finishing_block_135mm` | 135 × 161 × 54 | 205 | free | — | workshop | grasp, sand, smooth | — |
+| `abrasive_hand_pad_79mm` | 79 × 109 × 34 | 56 | free | — | workshop | grasp, sand, smooth | — |
+| `abrasive_hand_pad_93mm` | 93 × 116 × 37 | 76 | free | — | workshop | grasp, sand, smooth | — |
+| `abrasive_hand_pad_107mm` | 107 × 123 × 39 | 98 | free | — | workshop | grasp, sand, smooth | — |
+| `abrasive_hand_pad_121mm` | 121 × 130 × 41 | 123 | free | — | workshop | grasp, sand, smooth | — |
+| `abrasive_hand_pad_135mm` | 135 × 137 × 44 | 155 | free | — | workshop | grasp, sand, smooth | — |
+| `corner_sanding_block_79mm` | 79 × 122 × 39 | 67 | free | — | workshop | grasp, sand, smooth | — |
+| `corner_sanding_block_93mm` | 93 × 130 × 41 | 88 | free | — | workshop | grasp, sand, smooth | — |
+| `corner_sanding_block_107mm` | 107 × 138 × 44 | 115 | free | — | workshop | grasp, sand, smooth | — |
+| `corner_sanding_block_121mm` | 121 × 146 × 47 | 147 | free | — | workshop | grasp, sand, smooth | — |
+| `corner_sanding_block_135mm` | 135 × 154 × 49 | 180 | free | — | workshop | grasp, sand, smooth | — |
+| `panel_sander_79mm` | 79 × 158 × 50 | 108 | free | — | workshop | grasp, sand, smooth | — |
+| `panel_sander_93mm` | 93 × 168 × 54 | 146 | free | — | workshop | grasp, sand, smooth | — |
+| `panel_sander_107mm` | 107 × 179 × 57 | 189 | free | — | workshop | grasp, sand, smooth | — |
+| `panel_sander_121mm` | 121 × 190 × 60 | 239 | free | — | workshop | grasp, sand, smooth | — |
+| `panel_sander_135mm` | 135 × 200 × 64 | 299 | free | — | workshop | grasp, sand, smooth | — |
+| `paint_prep_block_79mm` | 79 × 138 × 45 | 82 | free | — | workshop | grasp, sand, smooth | — |
+| `paint_prep_block_93mm` | 93 × 147 × 48 | 110 | free | — | workshop | grasp, sand, smooth | — |
+| `paint_prep_block_107mm` | 107 × 156 × 51 | 143 | free | — | workshop | grasp, sand, smooth | — |
+| `paint_prep_block_121mm` | 121 × 165 × 54 | 181 | free | — | workshop | grasp, sand, smooth | — |
+| `paint_prep_block_135mm` | 135 × 174 × 57 | 225 | free | — | workshop | grasp, sand, smooth | — |
+| `polishing_block_79mm` | 79 × 145 × 38 | 70 | free | — | workshop | grasp, sand, smooth | — |
+| `polishing_block_93mm` | 93 × 154 × 40 | 92 | free | — | workshop | grasp, sand, smooth | — |
+| `polishing_block_107mm` | 107 × 164 × 43 | 121 | free | — | workshop | grasp, sand, smooth | — |
+| `polishing_block_121mm` | 121 × 174 × 46 | 155 | free | — | workshop | grasp, sand, smooth | — |
+| `polishing_block_135mm` | 135 × 183 × 48 | 190 | free | — | workshop | grasp, sand, smooth | — |
+
+## dowel_arrays
+
+![dowel_arrays](catalog/dowel_arrays.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `twin_dowel_key_64mm` | 64 × 27 × 20 | 32 | free | — | assembly | grasp, align, insert | — |
+| `twin_dowel_key_80mm` | 80 × 30 × 21 | 46 | free | — | assembly | grasp, align, insert | — |
+| `twin_dowel_key_96mm` | 96 × 32 × 23 | 65 | free | — | assembly | grasp, align, insert | — |
+| `twin_dowel_key_112mm` | 112 × 34 × 25 | 88 | free | — | assembly | grasp, align, insert | — |
+| `twin_dowel_key_128mm` | 128 × 37 × 26 | 113 | free | — | assembly | grasp, align, insert | — |
+| `triple_dowel_key_64mm` | 64 × 32 × 24 | 42 | free | — | assembly | grasp, align, insert | — |
+| `triple_dowel_key_80mm` | 80 × 35 × 26 | 63 | free | — | assembly | grasp, align, insert | — |
+| `triple_dowel_key_96mm` | 96 × 38 × 28 | 88 | free | — | assembly | grasp, align, insert | — |
+| `triple_dowel_key_112mm` | 112 × 41 × 30 | 119 | free | — | assembly | grasp, align, insert | — |
+| `triple_dowel_key_128mm` | 128 × 44 × 32 | 155 | free | — | assembly | grasp, align, insert | — |
+| `quad_dowel_key_64mm` | 64 × 35 × 21 | 45 | free | — | assembly | grasp, align, insert | — |
+| `quad_dowel_key_80mm` | 80 × 38 × 23 | 68 | free | — | assembly | grasp, align, insert | — |
+| `quad_dowel_key_96mm` | 96 × 41 × 25 | 95 | free | — | assembly | grasp, align, insert | — |
+| `quad_dowel_key_112mm` | 112 × 44 × 27 | 128 | free | — | assembly | grasp, align, insert | — |
+| `quad_dowel_key_128mm` | 128 × 47 × 29 | 168 | free | — | assembly | grasp, align, insert | — |
+| `five_dowel_key_64mm` | 64 × 31 × 20 | 40 | free | — | assembly | grasp, align, insert | — |
+| `five_dowel_key_80mm` | 80 × 33 × 22 | 59 | free | — | assembly | grasp, align, insert | — |
+| `five_dowel_key_96mm` | 96 × 36 × 24 | 84 | free | — | assembly | grasp, align, insert | — |
+| `five_dowel_key_112mm` | 112 × 39 × 26 | 115 | free | — | assembly | grasp, align, insert | — |
+| `five_dowel_key_128mm` | 128 × 41 × 28 | 149 | free | — | assembly | grasp, align, insert | — |
+| `six_dowel_key_64mm` | 64 × 39 × 23 | 49 | free | — | assembly | grasp, align, insert | — |
+| `six_dowel_key_80mm` | 80 × 43 × 25 | 74 | free | — | assembly | grasp, align, insert | — |
+| `six_dowel_key_96mm` | 96 × 46 × 27 | 102 | free | — | assembly | grasp, align, insert | — |
+| `six_dowel_key_112mm` | 112 × 49 × 29 | 136 | free | — | assembly | grasp, align, insert | — |
+| `six_dowel_key_128mm` | 128 × 53 × 31 | 180 | free | — | assembly | grasp, align, insert | — |
+| `seven_dowel_key_64mm` | 64 × 29 × 19 | 37 | free | — | assembly | grasp, align, insert | — |
+| `seven_dowel_key_80mm` | 80 × 31 × 20 | 52 | free | — | assembly | grasp, align, insert | — |
+| `seven_dowel_key_96mm` | 96 × 34 × 22 | 76 | free | — | assembly | grasp, align, insert | — |
+| `seven_dowel_key_112mm` | 112 × 37 × 24 | 105 | free | — | assembly | grasp, align, insert | — |
+| `seven_dowel_key_128mm` | 128 × 39 × 25 | 132 | free | — | assembly | grasp, align, insert | — |
+
+## dowel_sockets
+
+![dowel_sockets](catalog/dowel_sockets.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `twin_dowel_receiver_64mm` | 64 × 27 × 14 | 18 | free | — | assembly | grasp, align, receive | — |
+| `twin_dowel_receiver_80mm` | 80 × 30 × 15 | 26 | free | — | assembly | grasp, align, receive | — |
+| `twin_dowel_receiver_96mm` | 96 × 32 × 16 | 36 | free | — | assembly | grasp, align, receive | — |
+| `twin_dowel_receiver_112mm` | 112 × 34 × 17 | 47 | free | — | assembly | grasp, align, receive | — |
+| `twin_dowel_receiver_128mm` | 128 × 37 × 18 | 62 | free | — | assembly | grasp, align, receive | — |
+| `triple_dowel_receiver_64mm` | 64 × 32 × 16 | 24 | free | — | assembly | grasp, align, receive | — |
+| `triple_dowel_receiver_80mm` | 80 × 35 × 18 | 37 | free | — | assembly | grasp, align, receive | — |
+| `triple_dowel_receiver_96mm` | 96 × 38 × 19 | 51 | free | — | assembly | grasp, align, receive | — |
+| `triple_dowel_receiver_112mm` | 112 × 41 × 20 | 68 | free | — | assembly | grasp, align, receive | — |
+| `triple_dowel_receiver_128mm` | 128 × 44 × 22 | 91 | free | — | assembly | grasp, align, receive | — |
+| `quad_dowel_receiver_64mm` | 64 × 35 × 15 | 25 | free | — | assembly | grasp, align, receive | — |
+| `quad_dowel_receiver_80mm` | 80 × 38 × 17 | 39 | free | — | assembly | grasp, align, receive | — |
+| `quad_dowel_receiver_96mm` | 96 × 41 × 18 | 53 | free | — | assembly | grasp, align, receive | — |
+| `quad_dowel_receiver_112mm` | 112 × 44 × 19 | 70 | free | — | assembly | grasp, align, receive | — |
+| `quad_dowel_receiver_128mm` | 128 × 47 × 21 | 95 | free | — | assembly | grasp, align, receive | — |
+| `five_dowel_receiver_64mm` | 64 × 31 × 14 | 19 | free | — | assembly | grasp, align, receive | — |
+| `five_dowel_receiver_80mm` | 80 × 33 × 16 | 29 | free | — | assembly | grasp, align, receive | — |
+| `five_dowel_receiver_96mm` | 96 × 36 × 17 | 41 | free | — | assembly | grasp, align, receive | — |
+| `five_dowel_receiver_112mm` | 112 × 39 × 18 | 55 | free | — | assembly | grasp, align, receive | — |
+| `five_dowel_receiver_128mm` | 128 × 41 × 20 | 73 | free | — | assembly | grasp, align, receive | — |
+| `six_dowel_receiver_64mm` | 64 × 39 × 16 | 28 | free | — | assembly | grasp, align, receive | — |
+| `six_dowel_receiver_80mm` | 80 × 43 × 18 | 44 | free | — | assembly | grasp, align, receive | — |
+| `six_dowel_receiver_96mm` | 96 × 46 × 19 | 59 | free | — | assembly | grasp, align, receive | — |
+| `six_dowel_receiver_112mm` | 112 × 49 × 20 | 77 | free | — | assembly | grasp, align, receive | — |
+| `six_dowel_receiver_128mm` | 128 × 53 × 22 | 105 | free | — | assembly | grasp, align, receive | — |
+| `seven_dowel_receiver_64mm` | 64 × 29 × 13 | 18 | free | — | assembly | grasp, align, receive | — |
+| `seven_dowel_receiver_80mm` | 80 × 31 × 14 | 26 | free | — | assembly | grasp, align, receive | — |
+| `seven_dowel_receiver_96mm` | 96 × 34 × 15 | 37 | free | — | assembly | grasp, align, receive | — |
+| `seven_dowel_receiver_112mm` | 112 × 37 × 16 | 50 | free | — | assembly | grasp, align, receive | — |
+| `seven_dowel_receiver_128mm` | 128 × 39 × 17 | 64 | free | — | assembly | grasp, align, receive | — |
+
+## keyway_plugs
+
+![keyway_plugs](catalog/keyway_plugs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `double_keyway_insert_74mm` | 74 × 47 × 17 | 102 | free | — | assembly | grasp, align, insert | — |
+| `double_keyway_insert_88mm` | 88 × 51 × 18 | 140 | free | — | assembly | grasp, align, insert | — |
+| `double_keyway_insert_102mm` | 102 × 54 × 19 | 181 | free | — | assembly | grasp, align, insert | — |
+| `double_keyway_insert_116mm` | 116 × 57 × 20 | 229 | free | — | assembly | grasp, align, insert | — |
+| `double_keyway_insert_130mm` | 130 × 61 × 21 | 288 | free | — | assembly | grasp, align, insert | — |
+| `triple_keyway_insert_74mm` | 74 × 53 × 20 | 116 | free | — | assembly | grasp, align, insert | — |
+| `triple_keyway_insert_88mm` | 88 × 57 × 22 | 163 | free | — | assembly | grasp, align, insert | — |
+| `triple_keyway_insert_102mm` | 102 × 61 × 23 | 212 | free | — | assembly | grasp, align, insert | — |
+| `triple_keyway_insert_116mm` | 116 × 65 × 24 | 268 | free | — | assembly | grasp, align, insert | — |
+| `triple_keyway_insert_130mm` | 130 × 69 × 26 | 345 | free | — | assembly | grasp, align, insert | — |
+| `quad_keyway_insert_74mm` | 74 × 51 × 18 | 113 | free | — | assembly | grasp, align, insert | — |
+| `quad_keyway_insert_88mm` | 88 × 54 × 20 | 158 | free | — | assembly | grasp, align, insert | — |
+| `quad_keyway_insert_102mm` | 102 × 58 × 21 | 206 | free | — | assembly | grasp, align, insert | — |
+| `quad_keyway_insert_116mm` | 116 × 62 × 22 | 262 | free | — | assembly | grasp, align, insert | — |
+| `quad_keyway_insert_130mm` | 130 × 65 × 24 | 336 | free | — | assembly | grasp, align, insert | — |
+| `five_keyway_insert_74mm` | 74 × 60 × 22 | 134 | free | — | assembly | grasp, align, insert | — |
+| `five_keyway_insert_88mm` | 88 × 64 × 23 | 178 | free | — | assembly | grasp, align, insert | — |
+| `five_keyway_insert_102mm` | 102 × 68 × 25 | 238 | free | — | assembly | grasp, align, insert | — |
+| `five_keyway_insert_116mm` | 116 × 72 × 27 | 310 | free | — | assembly | grasp, align, insert | — |
+| `five_keyway_insert_130mm` | 130 × 76 × 28 | 380 | free | — | assembly | grasp, align, insert | — |
+| `six_keyway_insert_74mm` | 74 × 43 × 15 | 84 | free | — | assembly | grasp, align, insert | — |
+| `six_keyway_insert_88mm` | 88 × 46 × 16 | 114 | free | — | assembly | grasp, align, insert | — |
+| `six_keyway_insert_102mm` | 102 × 49 × 17 | 149 | free | — | assembly | grasp, align, insert | — |
+| `six_keyway_insert_116mm` | 116 × 52 × 18 | 190 | free | — | assembly | grasp, align, insert | — |
+| `six_keyway_insert_130mm` | 130 × 55 × 19 | 238 | free | — | assembly | grasp, align, insert | — |
+| `seven_keyway_insert_74mm` | 74 × 48 × 18 | 110 | free | — | assembly | grasp, align, insert | — |
+| `seven_keyway_insert_88mm` | 88 × 52 × 19 | 150 | free | — | assembly | grasp, align, insert | — |
+| `seven_keyway_insert_102mm` | 102 × 55 × 20 | 193 | free | — | assembly | grasp, align, insert | — |
+| `seven_keyway_insert_116mm` | 116 × 58 × 21 | 243 | free | — | assembly | grasp, align, insert | — |
+| `seven_keyway_insert_130mm` | 130 × 62 × 22 | 305 | free | — | assembly | grasp, align, insert | — |
+
+## keyway_beds
+
+![keyway_beds](catalog/keyway_beds.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `double_keyway_bed_74mm` | 74 × 47 × 16 | 130 | free | — | assembly | grasp, align, receive | — |
+| `double_keyway_bed_88mm` | 88 × 51 × 17 | 178 | free | — | assembly | grasp, align, receive | — |
+| `double_keyway_bed_102mm` | 102 × 54 × 18 | 231 | free | — | assembly | grasp, align, receive | — |
+| `double_keyway_bed_116mm` | 116 × 57 × 19 | 293 | free | — | assembly | grasp, align, receive | — |
+| `double_keyway_bed_130mm` | 130 × 61 × 20 | 370 | free | — | assembly | grasp, align, receive | — |
+| `triple_keyway_bed_74mm` | 74 × 53 × 20 | 155 | free | — | assembly | grasp, align, receive | — |
+| `triple_keyway_bed_88mm` | 88 × 57 × 22 | 218 | free | — | assembly | grasp, align, receive | — |
+| `triple_keyway_bed_102mm` | 102 × 61 × 23 | 283 | free | — | assembly | grasp, align, receive | — |
+| `triple_keyway_bed_116mm` | 116 × 65 × 24 | 358 | free | — | assembly | grasp, align, receive | — |
+| `triple_keyway_bed_130mm` | 130 × 69 × 26 | 461 | free | — | assembly | grasp, align, receive | — |
+| `quad_keyway_bed_74mm` | 74 × 51 × 18 | 139 | free | — | assembly | grasp, align, receive | — |
+| `quad_keyway_bed_88mm` | 88 × 54 × 20 | 195 | free | — | assembly | grasp, align, receive | — |
+| `quad_keyway_bed_102mm` | 102 × 58 × 21 | 255 | free | — | assembly | grasp, align, receive | — |
+| `quad_keyway_bed_116mm` | 116 × 62 × 22 | 325 | free | — | assembly | grasp, align, receive | — |
+| `quad_keyway_bed_130mm` | 130 × 65 × 24 | 416 | free | — | assembly | grasp, align, receive | — |
+| `five_keyway_bed_74mm` | 74 × 60 × 22 | 184 | free | — | assembly | grasp, align, receive | — |
+| `five_keyway_bed_88mm` | 88 × 64 × 23 | 244 | free | — | assembly | grasp, align, receive | — |
+| `five_keyway_bed_102mm` | 102 × 68 × 25 | 326 | free | — | assembly | grasp, align, receive | — |
+| `five_keyway_bed_116mm` | 116 × 72 × 27 | 424 | free | — | assembly | grasp, align, receive | — |
+| `five_keyway_bed_130mm` | 130 × 76 × 28 | 520 | free | — | assembly | grasp, align, receive | — |
+| `six_keyway_bed_74mm` | 74 × 43 × 14 | 105 | free | — | assembly | grasp, align, receive | — |
+| `six_keyway_bed_88mm` | 88 × 46 × 15 | 144 | free | — | assembly | grasp, align, receive | — |
+| `six_keyway_bed_102mm` | 102 × 49 × 16 | 189 | free | — | assembly | grasp, align, receive | — |
+| `six_keyway_bed_116mm` | 116 × 52 × 17 | 242 | free | — | assembly | grasp, align, receive | — |
+| `six_keyway_bed_130mm` | 130 × 55 × 18 | 304 | free | — | assembly | grasp, align, receive | — |
+| `seven_keyway_bed_74mm` | 74 × 48 × 18 | 136 | free | — | assembly | grasp, align, receive | — |
+| `seven_keyway_bed_88mm` | 88 × 52 × 19 | 185 | free | — | assembly | grasp, align, receive | — |
+| `seven_keyway_bed_102mm` | 102 × 55 × 20 | 239 | free | — | assembly | grasp, align, receive | — |
+| `seven_keyway_bed_116mm` | 116 × 58 × 21 | 301 | free | — | assembly | grasp, align, receive | — |
+| `seven_keyway_bed_130mm` | 130 × 62 × 22 | 378 | free | — | assembly | grasp, align, receive | — |
+
+## slotted_shims
+
+![slotted_shims](catalog/slotted_shims.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `shaft_shim_pack_58mm` | 58 × 46 × 3 | 39 | free | — | assembly | grasp, slide, align | — |
+| `shaft_shim_pack_70mm` | 70 × 50 × 4 | 68 | free | — | assembly | grasp, slide, align | — |
+| `shaft_shim_pack_82mm` | 82 × 53 × 4 | 84 | free | — | assembly | grasp, slide, align | — |
+| `shaft_shim_pack_94mm` | 94 × 56 × 4 | 102 | free | — | assembly | grasp, slide, align | — |
+| `shaft_shim_pack_106mm` | 106 × 60 × 5 | 154 | free | — | assembly | grasp, slide, align | — |
+| `leveling_shim_pack_58mm` | 58 × 53 × 5 | 65 | free | — | assembly | grasp, slide, align | — |
+| `leveling_shim_pack_70mm` | 70 × 57 × 6 | 101 | free | — | assembly | grasp, slide, align | — |
+| `leveling_shim_pack_82mm` | 82 × 61 × 6 | 127 | free | — | assembly | grasp, slide, align | — |
+| `leveling_shim_pack_94mm` | 94 × 65 × 6 | 155 | free | — | assembly | grasp, slide, align | — |
+| `leveling_shim_pack_106mm` | 106 × 69 × 7 | 217 | free | — | assembly | grasp, slide, align | — |
+| `motor_foot_shim_58mm` | 58 × 60 × 4 | 53 | free | — | assembly | grasp, slide, align | — |
+| `motor_foot_shim_70mm` | 70 × 64 × 5 | 86 | free | — | assembly | grasp, slide, align | — |
+| `motor_foot_shim_82mm` | 82 × 69 × 5 | 108 | free | — | assembly | grasp, slide, align | — |
+| `motor_foot_shim_94mm` | 94 × 74 × 5 | 133 | free | — | assembly | grasp, slide, align | — |
+| `motor_foot_shim_106mm` | 106 × 78 × 6 | 189 | free | — | assembly | grasp, slide, align | — |
+| `guide_shim_plate_58mm` | 58 × 64 × 7 | 98 | free | — | assembly | grasp, slide, align | — |
+| `guide_shim_plate_70mm` | 70 × 69 × 7 | 127 | free | — | assembly | grasp, slide, align | — |
+| `guide_shim_plate_82mm` | 82 × 74 × 8 | 183 | free | — | assembly | grasp, slide, align | — |
+| `guide_shim_plate_94mm` | 94 × 79 × 9 | 252 | free | — | assembly | grasp, slide, align | — |
+| `guide_shim_plate_106mm` | 106 × 84 × 9 | 302 | free | — | assembly | grasp, slide, align | — |
+| `slide_spacing_shim_58mm` | 58 × 42 × 3 | 34 | free | — | assembly | grasp, slide, align | — |
+| `slide_spacing_shim_70mm` | 70 × 45 × 3 | 44 | free | — | assembly | grasp, slide, align | — |
+| `slide_spacing_shim_82mm` | 82 × 48 × 3 | 55 | free | — | assembly | grasp, slide, align | — |
+| `slide_spacing_shim_94mm` | 94 × 51 × 3 | 67 | free | — | assembly | grasp, slide, align | — |
+| `slide_spacing_shim_106mm` | 106 × 54 × 3 | 80 | free | — | assembly | grasp, slide, align | — |
+| `fixture_shim_pack_58mm` | 58 × 49 × 6 | 75 | free | — | assembly | grasp, slide, align | — |
+| `fixture_shim_pack_70mm` | 70 × 52 × 7 | 112 | free | — | assembly | grasp, slide, align | — |
+| `fixture_shim_pack_82mm` | 82 × 56 × 7 | 141 | free | — | assembly | grasp, slide, align | — |
+| `fixture_shim_pack_94mm` | 94 × 60 × 7 | 173 | free | — | assembly | grasp, slide, align | — |
+| `fixture_shim_pack_106mm` | 106 × 63 × 8 | 234 | free | — | assembly | grasp, slide, align | — |
+
+## roller_guides
+
+![roller_guides](catalog/roller_guides.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `infeed_roller_guide_105mm` | 105 × 77 × 47 | 329 | free | — | factory | grasp, roll, guide | — |
+| `infeed_roller_guide_120mm` | 120 × 82 × 49 | 417 | free | — | factory | grasp, roll, guide | — |
+| `infeed_roller_guide_135mm` | 135 × 86 × 52 | 522 | free | — | factory | grasp, roll, guide | — |
+| `infeed_roller_guide_150mm` | 150 × 90 × 55 | 642 | free | — | factory | grasp, roll, guide | — |
+| `infeed_roller_guide_165mm` | 165 × 95 × 57 | 773 | free | — | factory | grasp, roll, guide | — |
+| `feed_table_guide_105mm` | 105 × 86 × 43 | 301 | free | — | factory | grasp, roll, guide | — |
+| `feed_table_guide_120mm` | 120 × 91 × 46 | 390 | free | — | factory | grasp, roll, guide | — |
+| `feed_table_guide_135mm` | 135 × 96 × 48 | 483 | free | — | factory | grasp, roll, guide | — |
+| `feed_table_guide_150mm` | 150 × 101 × 50 | 588 | free | — | factory | grasp, roll, guide | — |
+| `feed_table_guide_165mm` | 165 × 106 × 53 | 720 | free | — | factory | grasp, roll, guide | — |
+| `line_roller_bank_105mm` | 105 × 96 × 58 | 422 | free | — | factory | grasp, roll, guide | — |
+| `line_roller_bank_120mm` | 120 × 102 × 61 | 539 | free | — | factory | grasp, roll, guide | — |
+| `line_roller_bank_135mm` | 135 × 107 × 64 | 667 | free | — | factory | grasp, roll, guide | — |
+| `line_roller_bank_150mm` | 150 × 112 × 67 | 812 | free | — | factory | grasp, roll, guide | — |
+| `line_roller_bank_165mm` | 165 × 118 × 70 | 983 | free | — | factory | grasp, roll, guide | — |
+| `carton_roller_guide_105mm` | 105 × 75 × 40 | 249 | free | — | factory | grasp, roll, guide | — |
+| `carton_roller_guide_120mm` | 120 × 79 × 42 | 314 | free | — | factory | grasp, roll, guide | — |
+| `carton_roller_guide_135mm` | 135 × 83 × 44 | 389 | free | — | factory | grasp, roll, guide | — |
+| `carton_roller_guide_150mm` | 150 × 87 × 46 | 474 | free | — | factory | grasp, roll, guide | — |
+| `carton_roller_guide_165mm` | 165 × 91 × 48 | 569 | free | — | factory | grasp, roll, guide | — |
+| `sheet_roller_guide_105mm` | 105 × 70 × 33 | 232 | free | — | factory | grasp, roll, guide | — |
+| `sheet_roller_guide_120mm` | 120 × 74 × 35 | 297 | free | — | factory | grasp, roll, guide | — |
+| `sheet_roller_guide_135mm` | 135 × 78 × 37 | 372 | free | — | factory | grasp, roll, guide | — |
+| `sheet_roller_guide_150mm` | 150 × 82 × 39 | 458 | free | — | factory | grasp, roll, guide | — |
+| `sheet_roller_guide_165mm` | 165 × 86 × 41 | 555 | free | — | factory | grasp, roll, guide | — |
+| `cable_roller_pair_105mm` | 105 × 101 × 62 | 405 | free | — | factory | grasp, roll, guide | — |
+| `cable_roller_pair_120mm` | 120 × 106 × 66 | 517 | free | — | factory | grasp, roll, guide | — |
+| `cable_roller_pair_135mm` | 135 × 112 × 69 | 642 | free | — | factory | grasp, roll, guide | — |
+| `cable_roller_pair_150mm` | 150 × 118 × 72 | 784 | free | — | factory | grasp, roll, guide | — |
+| `cable_roller_pair_165mm` | 165 × 123 × 76 | 949 | free | — | factory | grasp, roll, guide | — |
+
+## heat_sinks
+
+![heat_sinks](catalog/heat_sinks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `processor_heat_sink_48mm` | 48 × 58 × 31 | 67 | free | — | electronics_lab | grasp, mount, cool | — |
+| `processor_heat_sink_60mm` | 60 × 63 × 33 | 96 | free | — | electronics_lab | grasp, mount, cool | — |
+| `processor_heat_sink_72mm` | 72 × 68 × 36 | 136 | free | — | electronics_lab | grasp, mount, cool | — |
+| `processor_heat_sink_84mm` | 84 × 73 × 39 | 185 | free | — | electronics_lab | grasp, mount, cool | — |
+| `processor_heat_sink_96mm` | 96 × 78 × 41 | 237 | free | — | electronics_lab | grasp, mount, cool | — |
+| `regulator_heat_sink_48mm` | 48 × 37 × 19 | 35 | free | — | electronics_lab | grasp, mount, cool | — |
+| `regulator_heat_sink_60mm` | 60 × 41 × 20 | 52 | free | — | electronics_lab | grasp, mount, cool | — |
+| `regulator_heat_sink_72mm` | 72 × 44 × 22 | 73 | free | — | electronics_lab | grasp, mount, cool | — |
+| `regulator_heat_sink_84mm` | 84 × 47 × 24 | 99 | free | — | electronics_lab | grasp, mount, cool | — |
+| `regulator_heat_sink_96mm` | 96 × 51 × 25 | 128 | free | — | electronics_lab | grasp, mount, cool | — |
+| `drive_heat_sink_48mm` | 48 × 67 × 36 | 96 | free | — | electronics_lab | grasp, mount, cool | — |
+| `drive_heat_sink_60mm` | 60 × 73 × 39 | 142 | free | — | electronics_lab | grasp, mount, cool | — |
+| `drive_heat_sink_72mm` | 72 × 79 × 42 | 198 | free | — | electronics_lab | grasp, mount, cool | — |
+| `drive_heat_sink_84mm` | 84 × 85 × 45 | 266 | free | — | electronics_lab | grasp, mount, cool | — |
+| `drive_heat_sink_96mm` | 96 × 91 × 48 | 348 | free | — | electronics_lab | grasp, mount, cool | — |
+| `chipset_heat_sink_48mm` | 48 × 45 × 21 | 42 | free | — | electronics_lab | grasp, mount, cool | — |
+| `chipset_heat_sink_60mm` | 60 × 49 × 23 | 63 | free | — | electronics_lab | grasp, mount, cool | — |
+| `chipset_heat_sink_72mm` | 72 × 53 × 25 | 89 | free | — | electronics_lab | grasp, mount, cool | — |
+| `chipset_heat_sink_84mm` | 84 × 57 × 27 | 121 | free | — | electronics_lab | grasp, mount, cool | — |
+| `chipset_heat_sink_96mm` | 96 × 61 × 29 | 158 | free | — | electronics_lab | grasp, mount, cool | — |
+| `power_heat_sink_48mm` | 48 × 73 × 43 | 109 | free | — | electronics_lab | grasp, mount, cool | — |
+| `power_heat_sink_60mm` | 60 × 80 × 47 | 163 | free | — | electronics_lab | grasp, mount, cool | — |
+| `power_heat_sink_72mm` | 72 × 86 × 51 | 228 | free | — | electronics_lab | grasp, mount, cool | — |
+| `power_heat_sink_84mm` | 84 × 92 × 55 | 307 | free | — | electronics_lab | grasp, mount, cool | — |
+| `power_heat_sink_96mm` | 96 × 99 × 59 | 405 | free | — | electronics_lab | grasp, mount, cool | — |
+| `sensor_heat_sink_48mm` | 48 × 33 × 15 | 25 | free | — | electronics_lab | grasp, mount, cool | — |
+| `sensor_heat_sink_60mm` | 60 × 36 × 17 | 39 | free | — | electronics_lab | grasp, mount, cool | — |
+| `sensor_heat_sink_72mm` | 72 × 39 × 18 | 53 | free | — | electronics_lab | grasp, mount, cool | — |
+| `sensor_heat_sink_84mm` | 84 × 42 × 19 | 70 | free | — | electronics_lab | grasp, mount, cool | — |
+| `sensor_heat_sink_96mm` | 96 × 45 × 21 | 95 | free | — | electronics_lab | grasp, mount, cool | — |
+
+## cable_combs
+
+![cable_combs](catalog/cable_combs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ribbon_cable_guide_54mm` | 54 × 18 × 16 | 9 | free | — | electrical | grasp, guide, route | — |
+| `ribbon_cable_guide_68mm` | 68 × 19 × 18 | 13 | free | — | electrical | grasp, guide, route | — |
+| `ribbon_cable_guide_82mm` | 82 × 21 × 19 | 18 | free | — | electrical | grasp, guide, route | — |
+| `ribbon_cable_guide_96mm` | 96 × 23 × 20 | 24 | free | — | electrical | grasp, guide, route | — |
+| `ribbon_cable_guide_110mm` | 110 × 24 × 22 | 32 | free | — | electrical | grasp, guide, route | — |
+| `loom_separator_54mm` | 54 × 23 × 20 | 12 | free | — | electrical | grasp, guide, route | — |
+| `loom_separator_68mm` | 68 × 25 × 22 | 18 | free | — | electrical | grasp, guide, route | — |
+| `loom_separator_82mm` | 82 × 27 × 24 | 26 | free | — | electrical | grasp, guide, route | — |
+| `loom_separator_96mm` | 96 × 29 × 26 | 35 | free | — | electrical | grasp, guide, route | — |
+| `loom_separator_110mm` | 110 × 31 × 28 | 47 | free | — | electrical | grasp, guide, route | — |
+| `patch_lead_comb_54mm` | 54 × 27 × 24 | 15 | free | — | electrical | grasp, guide, route | — |
+| `patch_lead_comb_68mm` | 68 × 30 × 26 | 22 | free | — | electrical | grasp, guide, route | — |
+| `patch_lead_comb_82mm` | 82 × 32 × 28 | 31 | free | — | electrical | grasp, guide, route | — |
+| `patch_lead_comb_96mm` | 96 × 34 × 30 | 41 | free | — | electrical | grasp, guide, route | — |
+| `patch_lead_comb_110mm` | 110 × 37 × 32 | 55 | free | — | electrical | grasp, guide, route | — |
+| `fiber_routing_comb_54mm` | 54 × 19 × 19 | 10 | free | — | electrical | grasp, guide, route | — |
+| `fiber_routing_comb_68mm` | 68 × 21 × 20 | 15 | free | — | electrical | grasp, guide, route | — |
+| `fiber_routing_comb_82mm` | 82 × 23 × 22 | 22 | free | — | electrical | grasp, guide, route | — |
+| `fiber_routing_comb_96mm` | 96 × 25 × 24 | 31 | free | — | electrical | grasp, guide, route | — |
+| `fiber_routing_comb_110mm` | 110 × 27 × 25 | 39 | free | — | electrical | grasp, guide, route | — |
+| `hose_separator_54mm` | 54 × 35 × 32 | 22 | free | — | electrical | grasp, guide, route | — |
+| `hose_separator_68mm` | 68 × 38 × 35 | 33 | free | — | electrical | grasp, guide, route | — |
+| `hose_separator_82mm` | 82 × 41 × 38 | 47 | free | — | electrical | grasp, guide, route | — |
+| `hose_separator_96mm` | 96 × 44 × 41 | 64 | free | — | electrical | grasp, guide, route | — |
+| `hose_separator_110mm` | 110 × 47 × 44 | 84 | free | — | electrical | grasp, guide, route | — |
+| `wire_harness_comb_54mm` | 54 × 25 × 26 | 16 | free | — | electrical | grasp, guide, route | — |
+| `wire_harness_comb_68mm` | 68 × 27 × 29 | 25 | free | — | electrical | grasp, guide, route | — |
+| `wire_harness_comb_82mm` | 82 × 29 × 31 | 34 | free | — | electrical | grasp, guide, route | — |
+| `wire_harness_comb_96mm` | 96 × 31 × 33 | 45 | free | — | electrical | grasp, guide, route | — |
+| `wire_harness_comb_110mm` | 110 × 33 × 36 | 60 | free | — | electrical | grasp, guide, route | — |
+
+## pallet_collars
+
+![pallet_collars](catalog/pallet_collars.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `harvest_box_collar_334mm` | 334 × 290 × 139 | 1193 | free | — | logistics | grasp, stack, store | — |
+| `harvest_box_collar_382mm` | 382 × 306 × 146 | 1513 | free | — | logistics | grasp, stack, store | — |
+| `harvest_box_collar_430mm` | 430 × 322 × 154 | 1890 | free | — | logistics | grasp, stack, store | — |
+| `harvest_box_collar_478mm` | 478 × 338 × 162 | 2320 | free | — | logistics | grasp, stack, store | — |
+| `harvest_box_collar_526mm` | 526 × 354 × 169 | 2789 | free | — | logistics | grasp, stack, store | — |
+| `parts_pallet_collar_334mm` | 334 × 257 × 160 | 1330 | free | — | logistics | grasp, stack, store | — |
+| `parts_pallet_collar_382mm` | 382 × 272 × 169 | 1701 | free | — | logistics | grasp, stack, store | — |
+| `parts_pallet_collar_430mm` | 430 × 286 × 178 | 2120 | free | — | logistics | grasp, stack, store | — |
+| `parts_pallet_collar_478mm` | 478 × 300 × 187 | 2597 | free | — | logistics | grasp, stack, store | — |
+| `parts_pallet_collar_526mm` | 526 × 315 × 196 | 3145 | free | — | logistics | grasp, stack, store | — |
+| `shipping_collar_334mm` | 334 × 307 × 186 | 1546 | free | — | logistics | grasp, stack, store | — |
+| `shipping_collar_382mm` | 382 × 324 × 197 | 1976 | free | — | logistics | grasp, stack, store | — |
+| `shipping_collar_430mm` | 430 × 341 × 207 | 2460 | free | — | logistics | grasp, stack, store | — |
+| `shipping_collar_478mm` | 478 × 358 × 217 | 3010 | free | — | logistics | grasp, stack, store | — |
+| `shipping_collar_526mm` | 526 × 375 × 228 | 3645 | free | — | logistics | grasp, stack, store | — |
+| `display_crate_collar_334mm` | 334 × 218 × 110 | 915 | free | — | logistics | grasp, stack, store | — |
+| `display_crate_collar_382mm` | 382 × 230 × 116 | 1164 | free | — | logistics | grasp, stack, store | — |
+| `display_crate_collar_430mm` | 430 × 242 × 122 | 1450 | free | — | logistics | grasp, stack, store | — |
+| `display_crate_collar_478mm` | 478 × 254 × 128 | 1775 | free | — | logistics | grasp, stack, store | — |
+| `display_crate_collar_526mm` | 526 × 266 × 134 | 2141 | free | — | logistics | grasp, stack, store | — |
+| `produce_pallet_collar_334mm` | 334 × 278 × 172 | 1416 | free | — | logistics | grasp, stack, store | — |
+| `produce_pallet_collar_382mm` | 382 × 293 × 181 | 1796 | free | — | logistics | grasp, stack, store | — |
+| `produce_pallet_collar_430mm` | 430 × 309 × 191 | 2250 | free | — | logistics | grasp, stack, store | — |
+| `produce_pallet_collar_478mm` | 478 × 325 × 201 | 2768 | free | — | logistics | grasp, stack, store | — |
+| `produce_pallet_collar_526mm` | 526 × 340 × 210 | 3330 | free | — | logistics | grasp, stack, store | — |
+| `freight_collar_334mm` | 334 × 330 × 208 | 1818 | free | — | logistics | grasp, stack, store | — |
+| `freight_collar_382mm` | 382 × 349 × 219 | 2315 | free | — | logistics | grasp, stack, store | — |
+| `freight_collar_430mm` | 430 × 367 × 231 | 2890 | free | — | logistics | grasp, stack, store | — |
+| `freight_collar_478mm` | 478 × 385 × 243 | 3545 | free | — | logistics | grasp, stack, store | — |
+| `freight_collar_526mm` | 526 × 404 × 254 | 4279 | free | — | logistics | grasp, stack, store | — |
+
+## transit_trays
+
+![transit_trays](catalog/transit_trays.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `shaft_transit_tray_192mm` | 192 × 127 × 38 | 163 | free | — | logistics | grasp, carry, sort | — |
+| `shaft_transit_tray_222mm` | 222 × 134 × 40 | 209 | free | — | logistics | grasp, carry, sort | — |
+| `shaft_transit_tray_252mm` | 252 × 142 × 42 | 264 | free | — | logistics | grasp, carry, sort | — |
+| `shaft_transit_tray_282mm` | 282 × 150 × 44 | 327 | free | — | logistics | grasp, carry, sort | — |
+| `shaft_transit_tray_312mm` | 312 × 157 × 46 | 396 | free | — | logistics | grasp, carry, sort | — |
+| `sample_mailer_tray_192mm` | 192 × 120 × 30 | 123 | free | — | logistics | grasp, carry, sort | — |
+| `sample_mailer_tray_222mm` | 222 × 127 × 32 | 161 | free | — | logistics | grasp, carry, sort | — |
+| `sample_mailer_tray_252mm` | 252 × 134 × 34 | 205 | free | — | logistics | grasp, carry, sort | — |
+| `sample_mailer_tray_282mm` | 282 × 141 × 36 | 256 | free | — | logistics | grasp, carry, sort | — |
+| `sample_mailer_tray_312mm` | 312 × 148 × 38 | 313 | free | — | logistics | grasp, carry, sort | — |
+| `lens_transit_tray_192mm` | 192 × 164 × 54 | 269 | free | — | logistics | grasp, carry, sort | — |
+| `lens_transit_tray_222mm` | 222 × 174 × 58 | 355 | free | — | logistics | grasp, carry, sort | — |
+| `lens_transit_tray_252mm` | 252 × 184 × 61 | 448 | free | — | logistics | grasp, carry, sort | — |
+| `lens_transit_tray_282mm` | 282 × 194 × 64 | 555 | free | — | logistics | grasp, carry, sort | — |
+| `lens_transit_tray_312mm` | 312 × 204 × 68 | 686 | free | — | logistics | grasp, carry, sort | — |
+| `tool_insert_tray_192mm` | 192 × 144 × 51 | 236 | free | — | logistics | grasp, carry, sort | — |
+| `tool_insert_tray_222mm` | 222 × 152 × 54 | 305 | free | — | logistics | grasp, carry, sort | — |
+| `tool_insert_tray_252mm` | 252 × 161 × 57 | 387 | free | — | logistics | grasp, carry, sort | — |
+| `tool_insert_tray_282mm` | 282 × 170 × 60 | 481 | free | — | logistics | grasp, carry, sort | — |
+| `tool_insert_tray_312mm` | 312 × 178 × 63 | 585 | free | — | logistics | grasp, carry, sort | — |
+| `pin_transport_tray_192mm` | 192 × 104 × 29 | 118 | free | — | logistics | grasp, carry, sort | — |
+| `pin_transport_tray_222mm` | 222 × 110 × 30 | 150 | free | — | logistics | grasp, carry, sort | — |
+| `pin_transport_tray_252mm` | 252 × 116 × 32 | 191 | free | — | logistics | grasp, carry, sort | — |
+| `pin_transport_tray_282mm` | 282 × 122 × 34 | 239 | free | — | logistics | grasp, carry, sort | — |
+| `pin_transport_tray_312mm` | 312 × 128 × 35 | 285 | free | — | logistics | grasp, carry, sort | — |
+| `connector_transit_tray_192mm` | 192 × 114 × 33 | 145 | free | — | logistics | grasp, carry, sort | — |
+| `connector_transit_tray_222mm` | 222 × 121 × 35 | 188 | free | — | logistics | grasp, carry, sort | — |
+| `connector_transit_tray_252mm` | 252 × 128 × 37 | 239 | free | — | logistics | grasp, carry, sort | — |
+| `connector_transit_tray_282mm` | 282 × 135 × 39 | 297 | free | — | logistics | grasp, carry, sort | — |
+| `connector_transit_tray_312mm` | 312 × 142 × 41 | 364 | free | — | logistics | grasp, carry, sort | — |
+
+## motor_coaches
+
+![motor_coaches](catalog/motor_coaches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `airport_coach_48mm` | 48 × 198 × 67 | 121 | free | — | playroom | grasp, roll, park | — |
+| `airport_coach_56mm` | 56 × 210 × 72 | 161 | free | — | playroom | grasp, roll, park | — |
+| `airport_coach_64mm` | 64 × 223 × 76 | 206 | free | — | playroom | grasp, roll, park | — |
+| `airport_coach_72mm` | 72 × 236 × 80 | 258 | free | — | playroom | grasp, roll, park | — |
+| `airport_coach_80mm` | 80 × 248 × 85 | 320 | free | — | playroom | grasp, roll, park | — |
+| `intercity_motor_coach_48mm` | 48 × 218 × 72 | 150 | free | — | playroom | grasp, roll, park | — |
+| `intercity_motor_coach_56mm` | 56 × 232 × 76 | 197 | free | — | playroom | grasp, roll, park | — |
+| `intercity_motor_coach_64mm` | 64 × 246 × 81 | 254 | free | — | playroom | grasp, roll, park | — |
+| `intercity_motor_coach_72mm` | 72 × 260 × 86 | 321 | free | — | playroom | grasp, roll, park | — |
+| `intercity_motor_coach_80mm` | 80 × 274 × 90 | 393 | free | — | playroom | grasp, roll, park | — |
+| `school_coach_48mm` | 48 × 171 × 64 | 109 | free | — | playroom | grasp, roll, park | — |
+| `school_coach_56mm` | 56 × 182 × 68 | 144 | free | — | playroom | grasp, roll, park | — |
+| `school_coach_64mm` | 64 × 193 × 72 | 185 | free | — | playroom | grasp, roll, park | — |
+| `school_coach_72mm` | 72 × 204 × 76 | 232 | free | — | playroom | grasp, roll, park | — |
+| `school_coach_80mm` | 80 × 215 × 80 | 286 | free | — | playroom | grasp, roll, park | — |
+| `sightseeing_coach_48mm` | 48 × 225 × 77 | 163 | free | — | playroom | grasp, roll, park | — |
+| `sightseeing_coach_56mm` | 56 × 240 × 82 | 217 | free | — | playroom | grasp, roll, park | — |
+| `sightseeing_coach_64mm` | 64 × 254 × 87 | 278 | free | — | playroom | grasp, roll, park | — |
+| `sightseeing_coach_72mm` | 72 × 268 × 92 | 349 | free | — | playroom | grasp, roll, park | — |
+| `sightseeing_coach_80mm` | 80 × 283 × 97 | 432 | free | — | playroom | grasp, roll, park | — |
+| `resort_shuttle_48mm` | 48 × 150 × 58 | 89 | free | — | playroom | grasp, roll, park | — |
+| `resort_shuttle_56mm` | 56 × 159 × 61 | 115 | free | — | playroom | grasp, roll, park | — |
+| `resort_shuttle_64mm` | 64 × 169 × 65 | 149 | free | — | playroom | grasp, roll, park | — |
+| `resort_shuttle_72mm` | 72 × 179 × 69 | 188 | free | — | playroom | grasp, roll, park | — |
+| `resort_shuttle_80mm` | 80 × 188 × 72 | 230 | free | — | playroom | grasp, roll, park | — |
+| `express_coach_48mm` | 48 × 249 × 79 | 191 | free | — | playroom | grasp, roll, park | — |
+| `express_coach_56mm` | 56 × 265 × 84 | 252 | free | — | playroom | grasp, roll, park | — |
+| `express_coach_64mm` | 64 × 281 × 89 | 324 | free | — | playroom | grasp, roll, park | — |
+| `express_coach_72mm` | 72 × 297 × 94 | 407 | free | — | playroom | grasp, roll, park | — |
+| `express_coach_80mm` | 80 × 313 × 99 | 502 | free | — | playroom | grasp, roll, park | — |
+
+## double_deckers
+
+![double_deckers](catalog/double_deckers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `city_double_decker_46mm` | 46 × 189 × 96 | 154 | free | — | playroom | grasp, roll, park | — |
+| `city_double_decker_54mm` | 54 × 202 × 103 | 207 | free | — | playroom | grasp, roll, park | — |
+| `city_double_decker_62mm` | 62 × 214 × 109 | 267 | free | — | playroom | grasp, roll, park | — |
+| `city_double_decker_70mm` | 70 × 226 × 115 | 336 | free | — | playroom | grasp, roll, park | — |
+| `city_double_decker_78mm` | 78 × 239 × 122 | 420 | free | — | playroom | grasp, roll, park | — |
+| `tour_double_decker_46mm` | 46 × 209 × 103 | 186 | free | — | playroom | grasp, roll, park | — |
+| `tour_double_decker_54mm` | 54 × 222 × 109 | 245 | free | — | playroom | grasp, roll, park | — |
+| `tour_double_decker_62mm` | 62 × 236 × 116 | 318 | free | — | playroom | grasp, roll, park | — |
+| `tour_double_decker_70mm` | 70 × 250 × 123 | 403 | free | — | playroom | grasp, roll, park | — |
+| `tour_double_decker_78mm` | 78 × 263 × 129 | 496 | free | — | playroom | grasp, roll, park | — |
+| `commuter_decker_46mm` | 46 × 217 × 105 | 198 | free | — | playroom | grasp, roll, park | — |
+| `commuter_decker_54mm` | 54 × 231 × 112 | 264 | free | — | playroom | grasp, roll, park | — |
+| `commuter_decker_62mm` | 62 × 245 × 119 | 341 | free | — | playroom | grasp, roll, park | — |
+| `commuter_decker_70mm` | 70 × 259 × 126 | 431 | free | — | playroom | grasp, roll, park | — |
+| `commuter_decker_78mm` | 78 × 273 × 133 | 534 | free | — | playroom | grasp, roll, park | — |
+| `museum_decker_46mm` | 46 × 164 × 89 | 137 | free | — | playroom | grasp, roll, park | — |
+| `museum_decker_54mm` | 54 × 175 × 95 | 183 | free | — | playroom | grasp, roll, park | — |
+| `museum_decker_62mm` | 62 × 186 × 101 | 238 | free | — | playroom | grasp, roll, park | — |
+| `museum_decker_70mm` | 70 × 197 × 107 | 302 | free | — | playroom | grasp, roll, park | — |
+| `museum_decker_78mm` | 78 × 208 × 113 | 375 | free | — | playroom | grasp, roll, park | — |
+| `promenade_bus_46mm` | 46 × 144 × 81 | 117 | free | — | playroom | grasp, roll, park | — |
+| `promenade_bus_54mm` | 54 × 154 × 87 | 157 | free | — | playroom | grasp, roll, park | — |
+| `promenade_bus_62mm` | 62 × 163 × 92 | 202 | free | — | playroom | grasp, roll, park | — |
+| `promenade_bus_70mm` | 70 × 172 × 97 | 254 | free | — | playroom | grasp, roll, park | — |
+| `promenade_bus_78mm` | 78 × 182 × 103 | 318 | free | — | playroom | grasp, roll, park | — |
+| `metropolitan_decker_46mm` | 46 × 228 × 110 | 221 | free | — | playroom | grasp, roll, park | — |
+| `metropolitan_decker_54mm` | 54 × 243 × 118 | 297 | free | — | playroom | grasp, roll, park | — |
+| `metropolitan_decker_62mm` | 62 × 258 × 125 | 383 | free | — | playroom | grasp, roll, park | — |
+| `metropolitan_decker_70mm` | 70 × 273 × 132 | 483 | free | — | playroom | grasp, roll, park | — |
+| `metropolitan_decker_78mm` | 78 × 288 × 140 | 602 | free | — | playroom | grasp, roll, park | — |
+
+## street_trams
+
+![street_trams](catalog/street_trams.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `heritage_tram_39mm` | 39 × 159 × 81 | 104 | free | — | playroom | grasp, roll, guide | — |
+| `heritage_tram_47mm` | 47 × 171 × 87 | 145 | free | — | playroom | grasp, roll, guide | — |
+| `heritage_tram_55mm` | 55 × 183 × 93 | 194 | free | — | playroom | grasp, roll, guide | — |
+| `heritage_tram_63mm` | 63 × 195 × 99 | 252 | free | — | playroom | grasp, roll, guide | — |
+| `heritage_tram_71mm` | 71 × 207 × 105 | 320 | free | — | playroom | grasp, roll, guide | — |
+| `city_streetcar_39mm` | 39 × 201 × 88 | 144 | free | — | playroom | grasp, roll, guide | — |
+| `city_streetcar_47mm` | 47 × 216 × 94 | 199 | free | — | playroom | grasp, roll, guide | — |
+| `city_streetcar_55mm` | 55 × 231 × 101 | 267 | free | — | playroom | grasp, roll, guide | — |
+| `city_streetcar_63mm` | 63 × 246 × 108 | 348 | free | — | playroom | grasp, roll, guide | — |
+| `city_streetcar_71mm` | 71 × 261 × 114 | 440 | free | — | playroom | grasp, roll, guide | — |
+| `harbor_tram_39mm` | 39 × 149 × 76 | 93 | free | — | playroom | grasp, roll, guide | — |
+| `harbor_tram_47mm` | 47 × 161 × 81 | 130 | free | — | playroom | grasp, roll, guide | — |
+| `harbor_tram_55mm` | 55 × 172 × 87 | 174 | free | — | playroom | grasp, roll, guide | — |
+| `harbor_tram_63mm` | 63 × 183 × 93 | 227 | free | — | playroom | grasp, roll, guide | — |
+| `harbor_tram_71mm` | 71 × 195 × 98 | 287 | free | — | playroom | grasp, roll, guide | — |
+| `boulevard_tram_39mm` | 39 × 182 × 83 | 130 | free | — | playroom | grasp, roll, guide | — |
+| `boulevard_tram_47mm` | 47 × 195 × 90 | 182 | free | — | playroom | grasp, roll, guide | — |
+| `boulevard_tram_55mm` | 55 × 209 × 96 | 243 | free | — | playroom | grasp, roll, guide | — |
+| `boulevard_tram_63mm` | 63 × 223 × 102 | 316 | free | — | playroom | grasp, roll, guide | — |
+| `boulevard_tram_71mm` | 71 × 236 × 109 | 402 | free | — | playroom | grasp, roll, guide | — |
+| `metro_tram_39mm` | 39 × 216 × 93 | 155 | free | — | playroom | grasp, roll, guide | — |
+| `metro_tram_47mm` | 47 × 232 × 100 | 215 | free | — | playroom | grasp, roll, guide | — |
+| `metro_tram_55mm` | 55 × 248 × 107 | 288 | free | — | playroom | grasp, roll, guide | — |
+| `metro_tram_63mm` | 63 × 264 × 114 | 374 | free | — | playroom | grasp, roll, guide | — |
+| `metro_tram_71mm` | 71 × 280 × 121 | 475 | free | — | playroom | grasp, roll, guide | — |
+| `low_floor_tram_39mm` | 39 × 232 × 77 | 162 | free | — | playroom | grasp, roll, guide | — |
+| `low_floor_tram_47mm` | 47 × 250 × 83 | 226 | free | — | playroom | grasp, roll, guide | — |
+| `low_floor_tram_55mm` | 55 × 267 × 89 | 303 | free | — | playroom | grasp, roll, guide | — |
+| `low_floor_tram_63mm` | 63 × 284 × 95 | 394 | free | — | playroom | grasp, roll, guide | — |
+| `low_floor_tram_71mm` | 71 × 302 × 101 | 502 | free | — | playroom | grasp, roll, guide | — |
+
+## freight_wagons
+
+![freight_wagons](catalog/freight_wagons.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `coal_gondola_46mm` | 46 × 134 × 51 | 90 | free | — | playroom | grasp, roll, load | — |
+| `coal_gondola_54mm` | 54 × 143 × 55 | 122 | free | — | playroom | grasp, roll, load | — |
+| `coal_gondola_62mm` | 62 × 152 × 58 | 157 | free | — | playroom | grasp, roll, load | — |
+| `coal_gondola_70mm` | 70 × 161 × 61 | 197 | free | — | playroom | grasp, roll, load | — |
+| `coal_gondola_78mm` | 78 × 170 × 65 | 248 | free | — | playroom | grasp, roll, load | — |
+| `ore_wagon_46mm` | 46 × 126 × 56 | 95 | free | — | playroom | grasp, roll, load | — |
+| `ore_wagon_54mm` | 54 × 135 × 59 | 126 | free | — | playroom | grasp, roll, load | — |
+| `ore_wagon_62mm` | 62 × 143 × 63 | 163 | free | — | playroom | grasp, roll, load | — |
+| `ore_wagon_70mm` | 70 × 151 × 67 | 207 | free | — | playroom | grasp, roll, load | — |
+| `ore_wagon_78mm` | 78 × 160 × 70 | 255 | free | — | playroom | grasp, roll, load | — |
+| `scrap_gondola_46mm` | 46 × 156 × 58 | 121 | free | — | playroom | grasp, roll, load | — |
+| `scrap_gondola_54mm` | 54 × 166 × 62 | 161 | free | — | playroom | grasp, roll, load | — |
+| `scrap_gondola_62mm` | 62 × 176 × 66 | 209 | free | — | playroom | grasp, roll, load | — |
+| `scrap_gondola_70mm` | 70 × 186 × 70 | 264 | free | — | playroom | grasp, roll, load | — |
+| `scrap_gondola_78mm` | 78 × 196 × 74 | 328 | free | — | playroom | grasp, roll, load | — |
+| `timber_wagon_46mm` | 46 × 163 × 43 | 97 | free | — | playroom | grasp, roll, load | — |
+| `timber_wagon_54mm` | 54 × 173 × 46 | 129 | free | — | playroom | grasp, roll, load | — |
+| `timber_wagon_62mm` | 62 × 184 × 49 | 168 | free | — | playroom | grasp, roll, load | — |
+| `timber_wagon_70mm` | 70 × 195 × 52 | 213 | free | — | playroom | grasp, roll, load | — |
+| `timber_wagon_78mm` | 78 × 205 × 55 | 264 | free | — | playroom | grasp, roll, load | — |
+| `gravel_wagon_46mm` | 46 × 143 × 54 | 112 | free | — | playroom | grasp, roll, load | — |
+| `gravel_wagon_54mm` | 54 × 153 × 57 | 148 | free | — | playroom | grasp, roll, load | — |
+| `gravel_wagon_62mm` | 62 × 162 × 61 | 193 | free | — | playroom | grasp, roll, load | — |
+| `gravel_wagon_70mm` | 70 × 171 × 65 | 245 | free | — | playroom | grasp, roll, load | — |
+| `gravel_wagon_78mm` | 78 × 181 × 68 | 302 | free | — | playroom | grasp, roll, load | — |
+| `rail_skip_wagon_46mm` | 46 × 114 × 47 | 77 | free | — | playroom | grasp, roll, load | — |
+| `rail_skip_wagon_54mm` | 54 × 122 × 50 | 103 | free | — | playroom | grasp, roll, load | — |
+| `rail_skip_wagon_62mm` | 62 × 129 × 53 | 132 | free | — | playroom | grasp, roll, load | — |
+| `rail_skip_wagon_70mm` | 70 × 136 × 56 | 166 | free | — | playroom | grasp, roll, load | — |
+| `rail_skip_wagon_78mm` | 78 × 144 × 59 | 206 | free | — | playroom | grasp, roll, load | — |
+
+## tank_wagons
+
+![tank_wagons](catalog/tank_wagons.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `rail_milk_tank_46mm` | 46 × 127 × 70 | 108 | free | — | playroom | grasp, roll, transport | — |
+| `rail_milk_tank_54mm` | 54 × 136 × 74 | 143 | free | — | playroom | grasp, roll, transport | — |
+| `rail_milk_tank_62mm` | 62 × 144 × 79 | 186 | free | — | playroom | grasp, roll, transport | — |
+| `rail_milk_tank_70mm` | 70 × 152 × 84 | 236 | free | — | playroom | grasp, roll, transport | — |
+| `rail_milk_tank_78mm` | 78 × 161 × 88 | 291 | free | — | playroom | grasp, roll, transport | — |
+| `rail_water_tank_46mm` | 46 × 149 × 77 | 133 | free | — | playroom | grasp, roll, transport | — |
+| `rail_water_tank_54mm` | 54 × 159 × 82 | 177 | free | — | playroom | grasp, roll, transport | — |
+| `rail_water_tank_62mm` | 62 × 169 × 87 | 229 | free | — | playroom | grasp, roll, transport | — |
+| `rail_water_tank_70mm` | 70 × 179 × 92 | 290 | free | — | playroom | grasp, roll, transport | — |
+| `rail_water_tank_78mm` | 78 × 189 × 97 | 359 | free | — | playroom | grasp, roll, transport | — |
+| `rail_syrup_tank_46mm` | 46 × 138 × 74 | 122 | free | — | playroom | grasp, roll, transport | — |
+| `rail_syrup_tank_54mm` | 54 × 147 × 79 | 163 | free | — | playroom | grasp, roll, transport | — |
+| `rail_syrup_tank_62mm` | 62 × 156 × 84 | 211 | free | — | playroom | grasp, roll, transport | — |
+| `rail_syrup_tank_70mm` | 70 × 165 × 89 | 267 | free | — | playroom | grasp, roll, transport | — |
+| `rail_syrup_tank_78mm` | 78 × 174 × 94 | 331 | free | — | playroom | grasp, roll, transport | — |
+| `rail_oil_tank_46mm` | 46 × 160 × 79 | 144 | free | — | playroom | grasp, roll, transport | — |
+| `rail_oil_tank_54mm` | 54 × 170 × 84 | 191 | free | — | playroom | grasp, roll, transport | — |
+| `rail_oil_tank_62mm` | 62 × 181 × 89 | 247 | free | — | playroom | grasp, roll, transport | — |
+| `rail_oil_tank_70mm` | 70 × 192 × 94 | 312 | free | — | playroom | grasp, roll, transport | — |
+| `rail_oil_tank_78mm` | 78 × 202 × 99 | 386 | free | — | playroom | grasp, roll, transport | — |
+| `rail_air_tank_46mm` | 46 × 118 × 66 | 89 | free | — | playroom | grasp, roll, transport | — |
+| `rail_air_tank_54mm` | 54 × 125 × 71 | 119 | free | — | playroom | grasp, roll, transport | — |
+| `rail_air_tank_62mm` | 62 × 133 × 75 | 154 | free | — | playroom | grasp, roll, transport | — |
+| `rail_air_tank_70mm` | 70 × 141 × 79 | 194 | free | — | playroom | grasp, roll, transport | — |
+| `rail_air_tank_78mm` | 78 × 148 × 84 | 241 | free | — | playroom | grasp, roll, transport | — |
+| `rail_wash_tank_46mm` | 46 × 169 × 82 | 158 | free | — | playroom | grasp, roll, transport | — |
+| `rail_wash_tank_54mm` | 54 × 180 × 88 | 212 | free | — | playroom | grasp, roll, transport | — |
+| `rail_wash_tank_62mm` | 62 × 191 × 93 | 273 | free | — | playroom | grasp, roll, transport | — |
+| `rail_wash_tank_70mm` | 70 × 202 × 98 | 344 | free | — | playroom | grasp, roll, transport | — |
+| `rail_wash_tank_78mm` | 78 × 213 × 104 | 428 | free | — | playroom | grasp, roll, transport | — |
+
+## rail_locomotives
+
+![rail_locomotives](catalog/rail_locomotives.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `yard_switcher_48mm` | 48 × 135 × 68 | 129 | free | — | playroom | grasp, roll, tow | — |
+| `yard_switcher_56mm` | 56 × 143 × 73 | 171 | free | — | playroom | grasp, roll, tow | — |
+| `yard_switcher_64mm` | 64 × 152 × 77 | 219 | free | — | playroom | grasp, roll, tow | — |
+| `yard_switcher_72mm` | 72 × 161 × 81 | 275 | free | — | playroom | grasp, roll, tow | — |
+| `yard_switcher_80mm` | 80 × 169 × 86 | 340 | free | — | playroom | grasp, roll, tow | — |
+| `freight_locomotive_48mm` | 48 × 182 × 79 | 200 | free | — | playroom | grasp, roll, tow | — |
+| `freight_locomotive_56mm` | 56 × 193 × 84 | 264 | free | — | playroom | grasp, roll, tow | — |
+| `freight_locomotive_64mm` | 64 × 205 × 89 | 339 | free | — | playroom | grasp, roll, tow | — |
+| `freight_locomotive_72mm` | 72 × 217 × 94 | 426 | free | — | playroom | grasp, roll, tow | — |
+| `freight_locomotive_80mm` | 80 × 228 × 99 | 524 | free | — | playroom | grasp, roll, tow | — |
+| `diesel_shunter_48mm` | 48 × 146 × 69 | 142 | free | — | playroom | grasp, roll, tow | — |
+| `diesel_shunter_56mm` | 56 × 155 × 74 | 189 | free | — | playroom | grasp, roll, tow | — |
+| `diesel_shunter_64mm` | 64 × 164 × 78 | 241 | free | — | playroom | grasp, roll, tow | — |
+| `diesel_shunter_72mm` | 72 × 173 × 82 | 301 | free | — | playroom | grasp, roll, tow | — |
+| `diesel_shunter_80mm` | 80 × 182 × 87 | 373 | free | — | playroom | grasp, roll, tow | — |
+| `mine_locomotive_48mm` | 48 × 122 × 60 | 108 | free | — | playroom | grasp, roll, tow | — |
+| `mine_locomotive_56mm` | 56 × 129 × 64 | 143 | free | — | playroom | grasp, roll, tow | — |
+| `mine_locomotive_64mm` | 64 × 137 × 68 | 184 | free | — | playroom | grasp, roll, tow | — |
+| `mine_locomotive_72mm` | 72 × 145 × 72 | 232 | free | — | playroom | grasp, roll, tow | — |
+| `mine_locomotive_80mm` | 80 × 152 × 76 | 285 | free | — | playroom | grasp, roll, tow | — |
+| `works_switcher_48mm` | 48 × 162 × 74 | 171 | free | — | playroom | grasp, roll, tow | — |
+| `works_switcher_56mm` | 56 × 172 × 78 | 224 | free | — | playroom | grasp, roll, tow | — |
+| `works_switcher_64mm` | 64 × 182 × 83 | 288 | free | — | playroom | grasp, roll, tow | — |
+| `works_switcher_72mm` | 72 × 192 × 88 | 362 | free | — | playroom | grasp, roll, tow | — |
+| `works_switcher_80mm` | 80 × 202 × 92 | 443 | free | — | playroom | grasp, roll, tow | — |
+| `line_haul_diesel_48mm` | 48 × 199 × 81 | 216 | free | — | playroom | grasp, roll, tow | — |
+| `line_haul_diesel_56mm` | 56 × 211 × 86 | 284 | free | — | playroom | grasp, roll, tow | — |
+| `line_haul_diesel_64mm` | 64 × 224 × 91 | 365 | free | — | playroom | grasp, roll, tow | — |
+| `line_haul_diesel_72mm` | 72 × 237 × 96 | 458 | free | — | playroom | grasp, roll, tow | — |
+| `line_haul_diesel_80mm` | 80 × 249 × 101 | 563 | free | — | playroom | grasp, roll, tow | — |
+
+## container_ships
+
+![container_ships](catalog/container_ships.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `coastal_feeder_51mm` | 51 × 183 × 63 | 130 | free | — | playroom | grasp, load, transport | — |
+| `coastal_feeder_62mm` | 62 × 198 × 68 | 184 | free | — | playroom | grasp, load, transport | — |
+| `coastal_feeder_73mm` | 73 × 212 × 73 | 249 | free | — | playroom | grasp, load, transport | — |
+| `coastal_feeder_84mm` | 84 × 226 × 78 | 326 | free | — | playroom | grasp, load, transport | — |
+| `coastal_feeder_95mm` | 95 × 241 × 83 | 419 | free | — | playroom | grasp, load, transport | — |
+| `ocean_carrier_51mm` | 51 × 271 × 84 | 215 | free | — | playroom | grasp, load, transport | — |
+| `ocean_carrier_62mm` | 62 × 293 × 90 | 303 | free | — | playroom | grasp, load, transport | — |
+| `ocean_carrier_73mm` | 73 × 314 × 97 | 412 | free | — | playroom | grasp, load, transport | — |
+| `ocean_carrier_84mm` | 84 × 335 × 104 | 542 | free | — | playroom | grasp, load, transport | — |
+| `ocean_carrier_95mm` | 95 × 357 × 110 | 691 | free | — | playroom | grasp, load, transport | — |
+| `island_feeder_51mm` | 51 × 165 × 59 | 119 | free | — | playroom | grasp, load, transport | — |
+| `island_feeder_62mm` | 62 × 178 × 63 | 166 | free | — | playroom | grasp, load, transport | — |
+| `island_feeder_73mm` | 73 × 191 × 68 | 227 | free | — | playroom | grasp, load, transport | — |
+| `island_feeder_84mm` | 84 × 204 × 73 | 299 | free | — | playroom | grasp, load, transport | — |
+| `island_feeder_95mm` | 95 × 217 × 77 | 380 | free | — | playroom | grasp, load, transport | — |
+| `port_carrier_51mm` | 51 × 207 × 70 | 154 | free | — | playroom | grasp, load, transport | — |
+| `port_carrier_62mm` | 62 × 223 × 76 | 219 | free | — | playroom | grasp, load, transport | — |
+| `port_carrier_73mm` | 73 × 239 × 81 | 295 | free | — | playroom | grasp, load, transport | — |
+| `port_carrier_84mm` | 84 × 255 × 86 | 385 | free | — | playroom | grasp, load, transport | — |
+| `port_carrier_95mm` | 95 × 271 × 92 | 494 | free | — | playroom | grasp, load, transport | — |
+| `panamax_model_51mm` | 51 × 246 × 80 | 196 | free | — | playroom | grasp, load, transport | — |
+| `panamax_model_62mm` | 62 × 266 × 87 | 280 | free | — | playroom | grasp, load, transport | — |
+| `panamax_model_73mm` | 73 × 285 × 93 | 378 | free | — | playroom | grasp, load, transport | — |
+| `panamax_model_84mm` | 84 × 304 × 99 | 494 | free | — | playroom | grasp, load, transport | — |
+| `panamax_model_95mm` | 95 × 324 × 106 | 637 | free | — | playroom | grasp, load, transport | — |
+| `canal_freighter_51mm` | 51 × 232 × 75 | 174 | free | — | playroom | grasp, load, transport | — |
+| `canal_freighter_62mm` | 62 × 250 × 81 | 246 | free | — | playroom | grasp, load, transport | — |
+| `canal_freighter_73mm` | 73 × 268 × 87 | 334 | free | — | playroom | grasp, load, transport | — |
+| `canal_freighter_84mm` | 84 × 286 × 93 | 438 | free | — | playroom | grasp, load, transport | — |
+| `canal_freighter_95mm` | 95 × 304 × 99 | 561 | free | — | playroom | grasp, load, transport | — |
+
+## harbor_tugs
+
+![harbor_tugs](catalog/harbor_tugs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `river_tug_53mm` | 53 × 129 × 73 | 97 | free | — | playroom | grasp, tow, guide | — |
+| `river_tug_63mm` | 63 × 138 × 78 | 132 | free | — | playroom | grasp, tow, guide | — |
+| `river_tug_73mm` | 73 × 147 × 83 | 173 | free | — | playroom | grasp, tow, guide | — |
+| `river_tug_83mm` | 83 × 156 × 88 | 221 | free | — | playroom | grasp, tow, guide | — |
+| `river_tug_93mm` | 93 × 165 × 93 | 277 | free | — | playroom | grasp, tow, guide | — |
+| `pilot_tug_53mm` | 53 × 136 × 80 | 116 | free | — | playroom | grasp, tow, guide | — |
+| `pilot_tug_63mm` | 63 × 145 × 85 | 156 | free | — | playroom | grasp, tow, guide | — |
+| `pilot_tug_73mm` | 73 × 155 × 91 | 207 | free | — | playroom | grasp, tow, guide | — |
+| `pilot_tug_83mm` | 83 × 165 × 97 | 267 | free | — | playroom | grasp, tow, guide | — |
+| `pilot_tug_93mm` | 93 × 174 × 102 | 332 | free | — | playroom | grasp, tow, guide | — |
+| `rescue_tug_53mm` | 53 × 160 × 89 | 146 | free | — | playroom | grasp, tow, guide | — |
+| `rescue_tug_63mm` | 63 × 172 × 96 | 201 | free | — | playroom | grasp, tow, guide | — |
+| `rescue_tug_73mm` | 73 × 183 × 102 | 263 | free | — | playroom | grasp, tow, guide | — |
+| `rescue_tug_83mm` | 83 × 194 × 108 | 336 | free | — | playroom | grasp, tow, guide | — |
+| `rescue_tug_93mm` | 93 × 206 × 115 | 425 | free | — | playroom | grasp, tow, guide | — |
+| `dock_tug_53mm` | 53 × 122 × 67 | 87 | free | — | playroom | grasp, tow, guide | — |
+| `dock_tug_63mm` | 63 × 130 × 71 | 116 | free | — | playroom | grasp, tow, guide | — |
+| `dock_tug_73mm` | 73 × 139 × 76 | 154 | free | — | playroom | grasp, tow, guide | — |
+| `dock_tug_83mm` | 83 × 148 × 81 | 199 | free | — | playroom | grasp, tow, guide | — |
+| `dock_tug_93mm` | 93 × 156 × 85 | 246 | free | — | playroom | grasp, tow, guide | — |
+| `escort_tug_53mm` | 53 × 150 × 85 | 130 | free | — | playroom | grasp, tow, guide | — |
+| `escort_tug_63mm` | 63 × 160 × 91 | 177 | free | — | playroom | grasp, tow, guide | — |
+| `escort_tug_73mm` | 73 × 171 × 97 | 233 | free | — | playroom | grasp, tow, guide | — |
+| `escort_tug_83mm` | 83 × 182 × 103 | 299 | free | — | playroom | grasp, tow, guide | — |
+| `escort_tug_93mm` | 93 × 192 × 109 | 375 | free | — | playroom | grasp, tow, guide | — |
+| `channel_tug_53mm` | 53 × 171 × 92 | 157 | free | — | playroom | grasp, tow, guide | — |
+| `channel_tug_63mm` | 63 × 183 × 99 | 215 | free | — | playroom | grasp, tow, guide | — |
+| `channel_tug_73mm` | 73 × 195 × 105 | 282 | free | — | playroom | grasp, tow, guide | — |
+| `channel_tug_83mm` | 83 × 207 × 111 | 360 | free | — | playroom | grasp, tow, guide | — |
+| `channel_tug_93mm` | 93 × 219 × 118 | 453 | free | — | playroom | grasp, tow, guide | — |
+
+## deck_barges
+
+![deck_barges](catalog/deck_barges.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sand_barge_67mm` | 67 × 162 × 43 | 109 | free | — | playroom | grasp, load, carry | — |
+| `sand_barge_79mm` | 79 × 173 × 46 | 147 | free | — | playroom | grasp, load, carry | — |
+| `sand_barge_91mm` | 91 × 184 × 49 | 192 | free | — | playroom | grasp, load, carry | — |
+| `sand_barge_103mm` | 103 × 195 × 52 | 244 | free | — | playroom | grasp, load, carry | — |
+| `sand_barge_115mm` | 115 × 206 × 55 | 305 | free | — | playroom | grasp, load, carry | — |
+| `river_lighter_67mm` | 67 × 186 × 48 | 137 | free | — | playroom | grasp, load, carry | — |
+| `river_lighter_79mm` | 79 × 198 × 52 | 186 | free | — | playroom | grasp, load, carry | — |
+| `river_lighter_91mm` | 91 × 211 × 55 | 242 | free | — | playroom | grasp, load, carry | — |
+| `river_lighter_103mm` | 103 × 224 × 58 | 307 | free | — | playroom | grasp, load, carry | — |
+| `river_lighter_115mm` | 115 × 236 × 62 | 386 | free | — | playroom | grasp, load, carry | — |
+| `coal_barge_67mm` | 67 × 226 × 60 | 185 | free | — | playroom | grasp, load, carry | — |
+| `coal_barge_79mm` | 79 × 242 × 64 | 249 | free | — | playroom | grasp, load, carry | — |
+| `coal_barge_91mm` | 91 × 257 × 68 | 323 | free | — | playroom | grasp, load, carry | — |
+| `coal_barge_103mm` | 103 × 272 × 72 | 410 | free | — | playroom | grasp, load, carry | — |
+| `coal_barge_115mm` | 115 × 288 × 76 | 511 | free | — | playroom | grasp, load, carry | — |
+| `grain_barge_67mm` | 67 × 210 × 55 | 166 | free | — | playroom | grasp, load, carry | — |
+| `grain_barge_79mm` | 79 × 224 × 58 | 220 | free | — | playroom | grasp, load, carry | — |
+| `grain_barge_91mm` | 91 × 238 × 62 | 288 | free | — | playroom | grasp, load, carry | — |
+| `grain_barge_103mm` | 103 × 252 × 66 | 367 | free | — | playroom | grasp, load, carry | — |
+| `grain_barge_115mm` | 115 × 266 × 69 | 453 | free | — | playroom | grasp, load, carry | — |
+| `cargo_pontoon_67mm` | 67 × 239 × 50 | 179 | free | — | playroom | grasp, load, carry | — |
+| `cargo_pontoon_79mm` | 79 × 255 × 54 | 243 | free | — | playroom | grasp, load, carry | — |
+| `cargo_pontoon_91mm` | 91 × 271 × 57 | 314 | free | — | playroom | grasp, load, carry | — |
+| `cargo_pontoon_103mm` | 103 × 287 × 60 | 396 | free | — | playroom | grasp, load, carry | — |
+| `cargo_pontoon_115mm` | 115 × 303 × 64 | 498 | free | — | playroom | grasp, load, carry | — |
+| `harbor_lighter_67mm` | 67 × 255 × 64 | 212 | free | — | playroom | grasp, load, carry | — |
+| `harbor_lighter_79mm` | 79 × 272 × 69 | 288 | free | — | playroom | grasp, load, carry | — |
+| `harbor_lighter_91mm` | 91 × 289 × 73 | 373 | free | — | playroom | grasp, load, carry | — |
+| `harbor_lighter_103mm` | 103 × 306 × 77 | 472 | free | — | playroom | grasp, load, carry | — |
+| `harbor_lighter_115mm` | 115 × 323 × 82 | 592 | free | — | playroom | grasp, load, carry | — |
+
+## survey_rovers
+
+![survey_rovers](catalog/survey_rovers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `crater_scout_82mm` | 82 × 122 × 77 | 175 | free | — | playroom | grasp, roll, explore | — |
+| `crater_scout_94mm` | 94 × 129 × 82 | 226 | free | — | playroom | grasp, roll, explore | — |
+| `crater_scout_106mm` | 106 × 136 × 86 | 282 | free | — | playroom | grasp, roll, explore | — |
+| `crater_scout_118mm` | 118 × 143 × 90 | 345 | free | — | playroom | grasp, roll, explore | — |
+| `crater_scout_130mm` | 130 × 150 × 95 | 421 | free | — | playroom | grasp, roll, explore | — |
+| `valley_rover_82mm` | 82 × 142 × 86 | 197 | free | — | playroom | grasp, roll, explore | — |
+| `valley_rover_94mm` | 94 × 150 × 91 | 252 | free | — | playroom | grasp, roll, explore | — |
+| `valley_rover_106mm` | 106 × 158 × 96 | 316 | free | — | playroom | grasp, roll, explore | — |
+| `valley_rover_118mm` | 118 × 166 × 101 | 389 | free | — | playroom | grasp, roll, explore | — |
+| `valley_rover_130mm` | 130 × 174 × 106 | 471 | free | — | playroom | grasp, roll, explore | — |
+| `ridge_surveyor_82mm` | 82 × 127 × 82 | 189 | free | — | playroom | grasp, roll, explore | — |
+| `ridge_surveyor_94mm` | 94 × 134 × 86 | 240 | free | — | playroom | grasp, roll, explore | — |
+| `ridge_surveyor_106mm` | 106 × 141 × 91 | 301 | free | — | playroom | grasp, roll, explore | — |
+| `ridge_surveyor_118mm` | 118 × 148 × 96 | 371 | free | — | playroom | grasp, roll, explore | — |
+| `ridge_surveyor_130mm` | 130 × 155 × 100 | 446 | free | — | playroom | grasp, roll, explore | — |
+| `dune_explorer_82mm` | 82 × 151 × 95 | 222 | free | — | playroom | grasp, roll, explore | — |
+| `dune_explorer_94mm` | 94 × 159 × 101 | 285 | free | — | playroom | grasp, roll, explore | — |
+| `dune_explorer_106mm` | 106 × 168 × 106 | 357 | free | — | playroom | grasp, roll, explore | — |
+| `dune_explorer_118mm` | 118 × 177 × 111 | 438 | free | — | playroom | grasp, roll, explore | — |
+| `dune_explorer_130mm` | 130 × 185 × 117 | 532 | free | — | playroom | grasp, roll, explore | — |
+| `polar_scout_82mm` | 82 × 115 × 70 | 152 | free | — | playroom | grasp, roll, explore | — |
+| `polar_scout_94mm` | 94 × 121 × 74 | 194 | free | — | playroom | grasp, roll, explore | — |
+| `polar_scout_106mm` | 106 × 128 × 78 | 244 | free | — | playroom | grasp, roll, explore | — |
+| `polar_scout_118mm` | 118 × 135 × 82 | 301 | free | — | playroom | grasp, roll, explore | — |
+| `polar_scout_130mm` | 130 × 141 × 86 | 363 | free | — | playroom | grasp, roll, explore | — |
+| `terrain_mapper_82mm` | 82 × 158 × 101 | 248 | free | — | playroom | grasp, roll, explore | — |
+| `terrain_mapper_94mm` | 94 × 167 × 106 | 315 | free | — | playroom | grasp, roll, explore | — |
+| `terrain_mapper_106mm` | 106 × 176 × 112 | 396 | free | — | playroom | grasp, roll, explore | — |
+| `terrain_mapper_118mm` | 118 × 185 × 118 | 488 | free | — | playroom | grasp, roll, explore | — |
+| `terrain_mapper_130mm` | 130 × 194 × 123 | 588 | free | — | playroom | grasp, roll, explore | — |
+
+## chocolate_slabs
+
+![chocolate_slabs](catalog/chocolate_slabs.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `milk_chocolate_bar_65mm` | 65 × 129 × 11 | 56 | free | — | food | grasp, break, stack | — |
+| `milk_chocolate_bar_77mm` | 77 × 138 × 12 | 77 | free | — | food | grasp, break, stack | — |
+| `milk_chocolate_bar_89mm` | 89 × 147 × 13 | 103 | free | — | food | grasp, break, stack | — |
+| `milk_chocolate_bar_101mm` | 101 × 156 × 14 | 134 | free | — | food | grasp, break, stack | — |
+| `milk_chocolate_bar_113mm` | 113 × 165 × 15 | 169 | free | — | food | grasp, break, stack | — |
+| `dark_chocolate_bar_65mm` | 65 × 142 × 10 | 53 | free | — | food | grasp, break, stack | — |
+| `dark_chocolate_bar_77mm` | 77 × 152 × 10 | 67 | free | — | food | grasp, break, stack | — |
+| `dark_chocolate_bar_89mm` | 89 × 162 × 11 | 91 | free | — | food | grasp, break, stack | — |
+| `dark_chocolate_bar_101mm` | 101 × 172 × 12 | 120 | free | — | food | grasp, break, stack | — |
+| `dark_chocolate_bar_113mm` | 113 × 182 × 12 | 142 | free | — | food | grasp, break, stack | — |
+| `white_chocolate_bar_65mm` | 65 × 122 × 14 | 67 | free | — | food | grasp, break, stack | — |
+| `white_chocolate_bar_77mm` | 77 × 131 × 15 | 91 | free | — | food | grasp, break, stack | — |
+| `white_chocolate_bar_89mm` | 89 × 139 × 16 | 119 | free | — | food | grasp, break, stack | — |
+| `white_chocolate_bar_101mm` | 101 × 147 × 17 | 152 | free | — | food | grasp, break, stack | — |
+| `white_chocolate_bar_113mm` | 113 × 156 × 18 | 191 | free | — | food | grasp, break, stack | — |
+| `strawberry_bar_65mm` | 65 × 155 × 11 | 63 | free | — | food | grasp, break, stack | — |
+| `strawberry_bar_77mm` | 77 × 165 × 11 | 80 | free | — | food | grasp, break, stack | — |
+| `strawberry_bar_89mm` | 89 × 176 × 12 | 107 | free | — | food | grasp, break, stack | — |
+| `strawberry_bar_101mm` | 101 × 187 × 13 | 140 | free | — | food | grasp, break, stack | — |
+| `strawberry_bar_113mm` | 113 × 197 × 13 | 165 | free | — | food | grasp, break, stack | — |
+| `caramel_bar_65mm` | 65 × 110 × 17 | 73 | free | — | food | grasp, break, stack | — |
+| `caramel_bar_77mm` | 77 × 117 × 18 | 97 | free | — | food | grasp, break, stack | — |
+| `caramel_bar_89mm` | 89 × 125 × 19 | 127 | free | — | food | grasp, break, stack | — |
+| `caramel_bar_101mm` | 101 × 133 × 20 | 161 | free | — | food | grasp, break, stack | — |
+| `caramel_bar_113mm` | 113 × 140 × 21 | 200 | free | — | food | grasp, break, stack | — |
+| `coffee_chocolate_bar_65mm` | 65 × 163 × 12 | 75 | free | — | food | grasp, break, stack | — |
+| `coffee_chocolate_bar_77mm` | 77 × 174 × 13 | 103 | free | — | food | grasp, break, stack | — |
+| `coffee_chocolate_bar_89mm` | 89 × 185 × 14 | 136 | free | — | food | grasp, break, stack | — |
+| `coffee_chocolate_bar_101mm` | 101 × 196 × 15 | 175 | free | — | food | grasp, break, stack | — |
+| `coffee_chocolate_bar_113mm` | 113 × 207 × 16 | 221 | free | — | food | grasp, break, stack | — |
+
+## egg_cartons
+
+![egg_cartons](catalog/egg_cartons.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `farm_egg_carton_138mm` | 138 × 81 × 56 | 218 | free | — | kitchen | grasp, carry, store | — |
+| `farm_egg_carton_164mm` | 164 × 86 × 60 | 294 | free | — | kitchen | grasp, carry, store | — |
+| `farm_egg_carton_190mm` | 190 × 92 × 64 | 389 | free | — | kitchen | grasp, carry, store | — |
+| `farm_egg_carton_216mm` | 216 × 98 × 68 | 501 | free | — | kitchen | grasp, carry, store | — |
+| `farm_egg_carton_242mm` | 242 × 103 × 72 | 624 | free | — | kitchen | grasp, carry, store | — |
+| `quail_egg_carton_138mm` | 138 × 60 × 34 | 108 | free | — | kitchen | grasp, carry, store | — |
+| `quail_egg_carton_164mm` | 164 × 64 × 37 | 149 | free | — | kitchen | grasp, carry, store | — |
+| `quail_egg_carton_190mm` | 190 × 68 × 39 | 193 | free | — | kitchen | grasp, carry, store | — |
+| `quail_egg_carton_216mm` | 216 × 72 × 41 | 244 | free | — | kitchen | grasp, carry, store | — |
+| `quail_egg_carton_242mm` | 242 × 76 × 44 | 310 | free | — | kitchen | grasp, carry, store | — |
+| `duck_egg_carton_138mm` | 138 × 102 × 63 | 256 | free | — | kitchen | grasp, carry, store | — |
+| `duck_egg_carton_164mm` | 164 × 109 × 68 | 351 | free | — | kitchen | grasp, carry, store | — |
+| `duck_egg_carton_190mm` | 190 × 116 × 72 | 458 | free | — | kitchen | grasp, carry, store | — |
+| `duck_egg_carton_216mm` | 216 × 123 × 76 | 583 | free | — | kitchen | grasp, carry, store | — |
+| `duck_egg_carton_242mm` | 242 × 130 × 81 | 735 | free | — | kitchen | grasp, carry, store | — |
+| `breakfast_egg_carton_138mm` | 138 × 86 × 53 | 283 | free | — | kitchen | grasp, carry, store | — |
+| `breakfast_egg_carton_164mm` | 164 × 92 × 57 | 387 | free | — | kitchen | grasp, carry, store | — |
+| `breakfast_egg_carton_190mm` | 190 × 98 × 61 | 511 | free | — | kitchen | grasp, carry, store | — |
+| `breakfast_egg_carton_216mm` | 216 × 104 × 65 | 657 | free | — | kitchen | grasp, carry, store | — |
+| `breakfast_egg_carton_242mm` | 242 × 110 × 69 | 826 | free | — | kitchen | grasp, carry, store | — |
+| `market_egg_carton_138mm` | 138 × 76 × 49 | 275 | free | — | kitchen | grasp, carry, store | — |
+| `market_egg_carton_164mm` | 164 × 82 × 53 | 382 | free | — | kitchen | grasp, carry, store | — |
+| `market_egg_carton_190mm` | 190 × 87 × 56 | 496 | free | — | kitchen | grasp, carry, store | — |
+| `market_egg_carton_216mm` | 216 × 92 × 59 | 628 | free | — | kitchen | grasp, carry, store | — |
+| `market_egg_carton_242mm` | 242 × 98 × 63 | 801 | free | — | kitchen | grasp, carry, store | — |
+| `mini_egg_carton_138mm` | 138 × 52 × 32 | 100 | free | — | kitchen | grasp, carry, store | — |
+| `mini_egg_carton_164mm` | 164 × 55 × 35 | 137 | free | — | kitchen | grasp, carry, store | — |
+| `mini_egg_carton_190mm` | 190 × 59 × 37 | 180 | free | — | kitchen | grasp, carry, store | — |
+| `mini_egg_carton_216mm` | 216 × 63 × 39 | 230 | free | — | kitchen | grasp, carry, store | — |
+| `mini_egg_carton_242mm` | 242 × 66 × 42 | 291 | free | — | kitchen | grasp, carry, store | — |
+
+## produce_punnets
+
+![produce_punnets](catalog/produce_punnets.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `berry_punnet_116mm` | 116 × 80 × 49 | 140 | free | — | food | grasp, carry, sort | — |
+| `berry_punnet_132mm` | 132 × 85 × 51 | 176 | free | — | food | grasp, carry, sort | — |
+| `berry_punnet_148mm` | 148 × 89 × 54 | 219 | free | — | food | grasp, carry, sort | — |
+| `berry_punnet_164mm` | 164 × 93 × 57 | 268 | free | — | food | grasp, carry, sort | — |
+| `berry_punnet_180mm` | 180 × 98 × 59 | 320 | free | — | food | grasp, carry, sort | — |
+| `tomato_punnet_116mm` | 116 × 97 × 61 | 245 | free | — | food | grasp, carry, sort | — |
+| `tomato_punnet_132mm` | 132 × 102 × 65 | 313 | free | — | food | grasp, carry, sort | — |
+| `tomato_punnet_148mm` | 148 × 107 × 68 | 385 | free | — | food | grasp, carry, sort | — |
+| `tomato_punnet_164mm` | 164 × 112 × 71 | 466 | free | — | food | grasp, carry, sort | — |
+| `tomato_punnet_180mm` | 180 × 117 × 75 | 565 | free | — | food | grasp, carry, sort | — |
+| `apricot_punnet_116mm` | 116 × 101 × 67 | 262 | free | — | food | grasp, carry, sort | — |
+| `apricot_punnet_132mm` | 132 × 107 × 70 | 330 | free | — | food | grasp, carry, sort | — |
+| `apricot_punnet_148mm` | 148 × 112 × 74 | 409 | free | — | food | grasp, carry, sort | — |
+| `apricot_punnet_164mm` | 164 × 117 × 78 | 499 | free | — | food | grasp, carry, sort | — |
+| `apricot_punnet_180mm` | 180 × 123 × 81 | 598 | free | — | food | grasp, carry, sort | — |
+| `cherry_punnet_116mm` | 116 × 78 × 46 | 177 | free | — | food | grasp, carry, sort | — |
+| `cherry_punnet_132mm` | 132 × 82 × 49 | 226 | free | — | food | grasp, carry, sort | — |
+| `cherry_punnet_148mm` | 148 × 86 × 51 | 276 | free | — | food | grasp, carry, sort | — |
+| `cherry_punnet_164mm` | 164 × 90 × 53 | 333 | free | — | food | grasp, carry, sort | — |
+| `cherry_punnet_180mm` | 180 × 94 × 56 | 403 | free | — | food | grasp, carry, sort | — |
+| `plum_punnet_116mm` | 116 × 109 × 74 | 310 | free | — | food | grasp, carry, sort | — |
+| `plum_punnet_132mm` | 132 × 115 × 78 | 393 | free | — | food | grasp, carry, sort | — |
+| `plum_punnet_148mm` | 148 × 121 × 82 | 487 | free | — | food | grasp, carry, sort | — |
+| `plum_punnet_164mm` | 164 × 127 × 86 | 594 | free | — | food | grasp, carry, sort | — |
+| `plum_punnet_180mm` | 180 × 133 × 90 | 715 | free | — | food | grasp, carry, sort | — |
+| `grape_punnet_116mm` | 116 × 74 × 52 | 157 | free | — | food | grasp, carry, sort | — |
+| `grape_punnet_132mm` | 132 × 78 × 55 | 199 | free | — | food | grasp, carry, sort | — |
+| `grape_punnet_148mm` | 148 × 82 × 58 | 247 | free | — | food | grasp, carry, sort | — |
+| `grape_punnet_164mm` | 164 × 86 × 61 | 302 | free | — | food | grasp, carry, sort | — |
+| `grape_punnet_180mm` | 180 × 90 × 64 | 364 | free | — | food | grasp, carry, sort | — |
+
+## sushi_trays
+
+![sushi_trays](catalog/sushi_trays.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `maki_platter_148mm` | 148 × 64 × 41 | 107 | free | — | food | grasp, serve, carry | — |
+| `maki_platter_170mm` | 170 × 67 × 44 | 138 | free | — | food | grasp, serve, carry | — |
+| `maki_platter_192mm` | 192 × 71 × 46 | 173 | free | — | food | grasp, serve, carry | — |
+| `maki_platter_214mm` | 214 × 75 × 48 | 213 | free | — | food | grasp, serve, carry | — |
+| `maki_platter_236mm` | 236 × 78 × 51 | 259 | free | — | food | grasp, serve, carry | — |
+| `nori_roll_tray_148mm` | 148 × 77 × 47 | 130 | free | — | food | grasp, serve, carry | — |
+| `nori_roll_tray_170mm` | 170 × 82 × 49 | 165 | free | — | food | grasp, serve, carry | — |
+| `nori_roll_tray_192mm` | 192 × 86 × 52 | 208 | free | — | food | grasp, serve, carry | — |
+| `nori_roll_tray_214mm` | 214 × 90 × 55 | 257 | free | — | food | grasp, serve, carry | — |
+| `nori_roll_tray_236mm` | 236 × 95 × 57 | 310 | free | — | food | grasp, serve, carry | — |
+| `picnic_sushi_tray_148mm` | 148 × 84 × 55 | 165 | free | — | food | grasp, serve, carry | — |
+| `picnic_sushi_tray_170mm` | 170 × 89 × 58 | 211 | free | — | food | grasp, serve, carry | — |
+| `picnic_sushi_tray_192mm` | 192 × 94 × 61 | 265 | free | — | food | grasp, serve, carry | — |
+| `picnic_sushi_tray_214mm` | 214 × 99 × 64 | 326 | free | — | food | grasp, serve, carry | — |
+| `picnic_sushi_tray_236mm` | 236 × 104 × 67 | 396 | free | — | food | grasp, serve, carry | — |
+| `cucumber_roll_box_148mm` | 148 × 61 × 38 | 119 | free | — | food | grasp, serve, carry | — |
+| `cucumber_roll_box_170mm` | 170 × 64 × 40 | 152 | free | — | food | grasp, serve, carry | — |
+| `cucumber_roll_box_192mm` | 192 × 68 × 42 | 191 | free | — | food | grasp, serve, carry | — |
+| `cucumber_roll_box_214mm` | 214 × 72 × 44 | 236 | free | — | food | grasp, serve, carry | — |
+| `cucumber_roll_box_236mm` | 236 × 75 × 46 | 284 | free | — | food | grasp, serve, carry | — |
+| `tasting_roll_box_148mm` | 148 × 58 × 34 | 98 | free | — | food | grasp, serve, carry | — |
+| `tasting_roll_box_170mm` | 170 × 62 × 36 | 127 | free | — | food | grasp, serve, carry | — |
+| `tasting_roll_box_192mm` | 192 × 65 × 38 | 159 | free | — | food | grasp, serve, carry | — |
+| `tasting_roll_box_214mm` | 214 × 68 × 40 | 195 | free | — | food | grasp, serve, carry | — |
+| `tasting_roll_box_236mm` | 236 × 72 × 42 | 239 | free | — | food | grasp, serve, carry | — |
+| `party_maki_tray_148mm` | 148 × 65 × 40 | 141 | free | — | food | grasp, serve, carry | — |
+| `party_maki_tray_170mm` | 170 × 69 × 43 | 185 | free | — | food | grasp, serve, carry | — |
+| `party_maki_tray_192mm` | 192 × 73 × 45 | 231 | free | — | food | grasp, serve, carry | — |
+| `party_maki_tray_214mm` | 214 × 77 × 47 | 284 | free | — | food | grasp, serve, carry | — |
+| `party_maki_tray_236mm` | 236 × 81 × 50 | 350 | free | — | food | grasp, serve, carry | — |
+
+## bakery_loaves
+
+![bakery_loaves](catalog/bakery_loaves.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sourdough_tin_loaf_84mm` | 84 × 193 × 98 | 379 | free | — | bakery | grasp, slice, serve | — |
+| `sourdough_tin_loaf_96mm` | 96 × 203 × 104 | 484 | free | — | bakery | grasp, slice, serve | — |
+| `sourdough_tin_loaf_108mm` | 108 × 214 × 109 | 601 | free | — | bakery | grasp, slice, serve | — |
+| `sourdough_tin_loaf_120mm` | 120 × 225 × 114 | 734 | free | — | bakery | grasp, slice, serve | — |
+| `sourdough_tin_loaf_132mm` | 132 × 235 × 120 | 888 | free | — | bakery | grasp, slice, serve | — |
+| `brioche_tin_loaf_84mm` | 84 × 179 × 106 | 304 | free | — | bakery | grasp, slice, serve | — |
+| `brioche_tin_loaf_96mm` | 96 × 189 × 112 | 388 | free | — | bakery | grasp, slice, serve | — |
+| `brioche_tin_loaf_108mm` | 108 × 199 × 118 | 484 | free | — | bakery | grasp, slice, serve | — |
+| `brioche_tin_loaf_120mm` | 120 × 209 × 124 | 594 | free | — | bakery | grasp, slice, serve | — |
+| `brioche_tin_loaf_132mm` | 132 × 219 × 130 | 717 | free | — | bakery | grasp, slice, serve | — |
+| `wheat_sandwich_loaf_84mm` | 84 × 208 × 101 | 426 | free | — | bakery | grasp, slice, serve | — |
+| `wheat_sandwich_loaf_96mm` | 96 × 219 × 106 | 538 | free | — | bakery | grasp, slice, serve | — |
+| `wheat_sandwich_loaf_108mm` | 108 × 231 × 112 | 675 | free | — | bakery | grasp, slice, serve | — |
+| `wheat_sandwich_loaf_120mm` | 120 × 243 × 118 | 831 | free | — | bakery | grasp, slice, serve | — |
+| `wheat_sandwich_loaf_132mm` | 132 × 254 × 123 | 996 | free | — | bakery | grasp, slice, serve | — |
+| `white_toast_loaf_84mm` | 84 × 220 × 105 | 392 | free | — | bakery | grasp, slice, serve | — |
+| `white_toast_loaf_96mm` | 96 × 232 × 111 | 500 | free | — | bakery | grasp, slice, serve | — |
+| `white_toast_loaf_108mm` | 108 × 244 × 117 | 623 | free | — | bakery | grasp, slice, serve | — |
+| `white_toast_loaf_120mm` | 120 × 256 × 123 | 764 | free | — | bakery | grasp, slice, serve | — |
+| `white_toast_loaf_132mm` | 132 × 268 × 129 | 922 | free | — | bakery | grasp, slice, serve | — |
+| `rye_pan_loaf_84mm` | 84 × 164 × 82 | 340 | free | — | bakery | grasp, slice, serve | — |
+| `rye_pan_loaf_96mm` | 96 × 173 × 86 | 430 | free | — | bakery | grasp, slice, serve | — |
+| `rye_pan_loaf_108mm` | 108 × 182 × 91 | 539 | free | — | bakery | grasp, slice, serve | — |
+| `rye_pan_loaf_120mm` | 120 × 191 × 96 | 663 | free | — | bakery | grasp, slice, serve | — |
+| `rye_pan_loaf_132mm` | 132 × 200 × 100 | 796 | free | — | bakery | grasp, slice, serve | — |
+| `oatmeal_loaf_84mm` | 84 × 202 × 94 | 358 | free | — | bakery | grasp, slice, serve | — |
+| `oatmeal_loaf_96mm` | 96 × 213 × 99 | 455 | free | — | bakery | grasp, slice, serve | — |
+| `oatmeal_loaf_108mm` | 108 × 224 × 104 | 565 | free | — | bakery | grasp, slice, serve | — |
+| `oatmeal_loaf_120mm` | 120 × 235 × 109 | 690 | free | — | bakery | grasp, slice, serve | — |
+| `oatmeal_loaf_132mm` | 132 × 246 × 114 | 831 | free | — | bakery | grasp, slice, serve | — |
+
+## seed_trays
+
+![seed_trays](catalog/seed_trays.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `herb_seed_tray_202mm` | 202 × 131 × 44 | 115 | free | — | greenhouse | grasp, fill, plant | — |
+| `herb_seed_tray_232mm` | 232 × 138 × 46 | 145 | free | — | greenhouse | grasp, fill, plant | — |
+| `herb_seed_tray_262mm` | 262 × 146 × 49 | 185 | free | — | greenhouse | grasp, fill, plant | — |
+| `herb_seed_tray_292mm` | 292 × 154 × 52 | 231 | free | — | greenhouse | grasp, fill, plant | — |
+| `herb_seed_tray_322mm` | 322 × 161 × 54 | 276 | free | — | greenhouse | grasp, fill, plant | — |
+| `flower_seed_tray_202mm` | 202 × 146 × 52 | 137 | free | — | greenhouse | grasp, fill, plant | — |
+| `flower_seed_tray_232mm` | 232 × 155 × 55 | 177 | free | — | greenhouse | grasp, fill, plant | — |
+| `flower_seed_tray_262mm` | 262 × 163 × 58 | 222 | free | — | greenhouse | grasp, fill, plant | — |
+| `flower_seed_tray_292mm` | 292 × 171 × 61 | 273 | free | — | greenhouse | grasp, fill, plant | — |
+| `flower_seed_tray_322mm` | 322 × 180 × 64 | 332 | free | — | greenhouse | grasp, fill, plant | — |
+| `nursery_seed_tray_202mm` | 202 × 163 × 68 | 170 | free | — | greenhouse | grasp, fill, plant | — |
+| `nursery_seed_tray_232mm` | 232 × 173 × 72 | 219 | free | — | greenhouse | grasp, fill, plant | — |
+| `nursery_seed_tray_262mm` | 262 × 182 × 76 | 275 | free | — | greenhouse | grasp, fill, plant | — |
+| `nursery_seed_tray_292mm` | 292 × 191 × 80 | 339 | free | — | greenhouse | grasp, fill, plant | — |
+| `nursery_seed_tray_322mm` | 322 × 201 × 84 | 413 | free | — | greenhouse | grasp, fill, plant | — |
+| `rooting_tray_202mm` | 202 × 174 × 78 | 189 | free | — | greenhouse | grasp, fill, plant | — |
+| `rooting_tray_232mm` | 232 × 184 × 83 | 244 | free | — | greenhouse | grasp, fill, plant | — |
+| `rooting_tray_262mm` | 262 × 194 × 87 | 305 | free | — | greenhouse | grasp, fill, plant | — |
+| `rooting_tray_292mm` | 292 × 204 × 91 | 374 | free | — | greenhouse | grasp, fill, plant | — |
+| `rooting_tray_322mm` | 322 × 214 × 96 | 456 | free | — | greenhouse | grasp, fill, plant | — |
+| `microgreen_cells_202mm` | 202 × 111 × 32 | 102 | free | — | greenhouse | grasp, fill, plant | — |
+| `microgreen_cells_232mm` | 232 × 118 × 34 | 132 | free | — | greenhouse | grasp, fill, plant | — |
+| `microgreen_cells_262mm` | 262 × 124 × 36 | 166 | free | — | greenhouse | grasp, fill, plant | — |
+| `microgreen_cells_292mm` | 292 × 130 × 38 | 205 | free | — | greenhouse | grasp, fill, plant | — |
+| `microgreen_cells_322mm` | 322 × 137 × 40 | 250 | free | — | greenhouse | grasp, fill, plant | — |
+| `vegetable_seed_tray_202mm` | 202 × 141 × 57 | 134 | free | — | greenhouse | grasp, fill, plant | — |
+| `vegetable_seed_tray_232mm` | 232 × 149 × 61 | 174 | free | — | greenhouse | grasp, fill, plant | — |
+| `vegetable_seed_tray_262mm` | 262 × 157 × 64 | 217 | free | — | greenhouse | grasp, fill, plant | — |
+| `vegetable_seed_tray_292mm` | 292 × 165 × 67 | 266 | free | — | greenhouse | grasp, fill, plant | — |
+| `vegetable_seed_tray_322mm` | 322 × 173 × 71 | 326 | free | — | greenhouse | grasp, fill, plant | — |
+
+## garden_forks
+
+![garden_forks](catalog/garden_forks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bulb_fork_69mm` | 69 × 220 × 27 | 136 | free | — | garden | grasp, dig, rake | — |
+| `bulb_fork_81mm` | 81 × 235 × 29 | 183 | free | — | garden | grasp, dig, rake | — |
+| `bulb_fork_93mm` | 93 × 249 × 31 | 238 | free | — | garden | grasp, dig, rake | — |
+| `bulb_fork_105mm` | 105 × 263 × 33 | 302 | free | — | garden | grasp, dig, rake | — |
+| `bulb_fork_117mm` | 117 × 278 × 35 | 377 | free | — | garden | grasp, dig, rake | — |
+| `bed_cultivator_69mm` | 69 × 249 × 30 | 189 | free | — | garden | grasp, dig, rake | — |
+| `bed_cultivator_81mm` | 81 × 266 × 32 | 253 | free | — | garden | grasp, dig, rake | — |
+| `bed_cultivator_93mm` | 93 × 282 × 34 | 327 | free | — | garden | grasp, dig, rake | — |
+| `bed_cultivator_105mm` | 105 × 298 × 36 | 413 | free | — | garden | grasp, dig, rake | — |
+| `bed_cultivator_117mm` | 117 × 315 × 38 | 514 | free | — | garden | grasp, dig, rake | — |
+| `compost_hand_fork_69mm` | 69 × 278 × 34 | 226 | free | — | garden | grasp, dig, rake | — |
+| `compost_hand_fork_81mm` | 81 × 296 × 37 | 307 | free | — | garden | grasp, dig, rake | — |
+| `compost_hand_fork_93mm` | 93 × 314 × 39 | 394 | free | — | garden | grasp, dig, rake | — |
+| `compost_hand_fork_105mm` | 105 × 332 × 41 | 494 | free | — | garden | grasp, dig, rake | — |
+| `compost_hand_fork_117mm` | 117 × 350 × 44 | 623 | free | — | garden | grasp, dig, rake | — |
+| `deweeding_fork_69mm` | 69 × 199 × 25 | 110 | free | — | garden | grasp, dig, rake | — |
+| `deweeding_fork_81mm` | 81 × 212 × 26 | 143 | free | — | garden | grasp, dig, rake | — |
+| `deweeding_fork_93mm` | 93 × 225 × 28 | 188 | free | — | garden | grasp, dig, rake | — |
+| `deweeding_fork_105mm` | 105 × 238 × 30 | 241 | free | — | garden | grasp, dig, rake | — |
+| `deweeding_fork_117mm` | 117 × 251 × 31 | 292 | free | — | garden | grasp, dig, rake | — |
+| `soil_fork_69mm` | 69 × 266 × 32 | 201 | free | — | garden | grasp, dig, rake | — |
+| `soil_fork_81mm` | 81 × 284 × 34 | 268 | free | — | garden | grasp, dig, rake | — |
+| `soil_fork_93mm` | 93 × 301 × 36 | 345 | free | — | garden | grasp, dig, rake | — |
+| `soil_fork_105mm` | 105 × 318 × 38 | 434 | free | — | garden | grasp, dig, rake | — |
+| `soil_fork_117mm` | 117 × 336 × 40 | 538 | free | — | garden | grasp, dig, rake | — |
+| `seedbed_rake_69mm` | 69 × 259 × 29 | 180 | free | — | garden | grasp, dig, rake | — |
+| `seedbed_rake_81mm` | 81 × 276 × 31 | 240 | free | — | garden | grasp, dig, rake | — |
+| `seedbed_rake_93mm` | 93 × 293 × 33 | 312 | free | — | garden | grasp, dig, rake | — |
+| `seedbed_rake_105mm` | 105 × 310 × 35 | 395 | free | — | garden | grasp, dig, rake | — |
+| `seedbed_rake_117mm` | 117 × 327 × 37 | 491 | free | — | garden | grasp, dig, rake | — |
+
+## plant_labels
+
+![plant_labels](catalog/plant_labels.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `orchard_marker_62mm` | 62 × 143 × 7 | 9 | free | — | garden | grasp, mark, insert | — |
+| `orchard_marker_76mm` | 76 × 154 × 7 | 12 | free | — | garden | grasp, mark, insert | — |
+| `orchard_marker_90mm` | 90 × 166 × 8 | 18 | free | — | garden | grasp, mark, insert | — |
+| `orchard_marker_104mm` | 104 × 178 × 9 | 25 | free | — | garden | grasp, mark, insert | — |
+| `orchard_marker_118mm` | 118 × 189 × 9 | 30 | free | — | garden | grasp, mark, insert | — |
+| `seedling_marker_62mm` | 62 × 98 × 4 | 5 | free | — | garden | grasp, mark, insert | — |
+| `seedling_marker_76mm` | 76 × 106 × 5 | 9 | free | — | garden | grasp, mark, insert | — |
+| `seedling_marker_90mm` | 90 × 114 × 5 | 11 | free | — | garden | grasp, mark, insert | — |
+| `seedling_marker_104mm` | 104 × 122 × 5 | 14 | free | — | garden | grasp, mark, insert | — |
+| `seedling_marker_118mm` | 118 × 130 × 6 | 20 | free | — | garden | grasp, mark, insert | — |
+| `herb_marker_62mm` | 62 × 118 × 6 | 8 | free | — | garden | grasp, mark, insert | — |
+| `herb_marker_76mm` | 76 × 127 × 7 | 12 | free | — | garden | grasp, mark, insert | — |
+| `herb_marker_90mm` | 90 × 137 × 7 | 15 | free | — | garden | grasp, mark, insert | — |
+| `herb_marker_104mm` | 104 × 147 × 7 | 19 | free | — | garden | grasp, mark, insert | — |
+| `herb_marker_118mm` | 118 × 156 × 8 | 26 | free | — | garden | grasp, mark, insert | — |
+| `nursery_marker_62mm` | 62 × 157 × 8 | 13 | free | — | garden | grasp, mark, insert | — |
+| `nursery_marker_76mm` | 76 × 169 × 8 | 17 | free | — | garden | grasp, mark, insert | — |
+| `nursery_marker_90mm` | 90 × 182 × 9 | 24 | free | — | garden | grasp, mark, insert | — |
+| `nursery_marker_104mm` | 104 × 195 × 10 | 33 | free | — | garden | grasp, mark, insert | — |
+| `nursery_marker_118mm` | 118 × 207 × 10 | 40 | free | — | garden | grasp, mark, insert | — |
+| `perennial_marker_62mm` | 62 × 180 × 9 | 17 | free | — | garden | grasp, mark, insert | — |
+| `perennial_marker_76mm` | 76 × 194 × 9 | 22 | free | — | garden | grasp, mark, insert | — |
+| `perennial_marker_90mm` | 90 × 209 × 10 | 31 | free | — | garden | grasp, mark, insert | — |
+| `perennial_marker_104mm` | 104 × 224 × 11 | 42 | free | — | garden | grasp, mark, insert | — |
+| `perennial_marker_118mm` | 118 × 238 × 11 | 51 | free | — | garden | grasp, mark, insert | — |
+| `garden_row_sign_62mm` | 62 × 205 × 10 | 23 | free | — | garden | grasp, mark, insert | — |
+| `garden_row_sign_76mm` | 76 × 221 × 11 | 33 | free | — | garden | grasp, mark, insert | — |
+| `garden_row_sign_90mm` | 90 × 238 × 12 | 46 | free | — | garden | grasp, mark, insert | — |
+| `garden_row_sign_104mm` | 104 × 255 × 13 | 62 | free | — | garden | grasp, mark, insert | — |
+| `garden_row_sign_118mm` | 118 × 271 × 14 | 80 | free | — | garden | grasp, mark, insert | — |
+
+## watering_cans
+
+![watering_cans](catalog/watering_cans.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bonsai_watering_can_98mm` | 98 × 254 × 131 | 149 | free | — | garden | grasp, carry, fill, pour | — |
+| `bonsai_watering_can_114mm` | 114 × 270 × 139 | 195 | free | — | garden | grasp, carry, fill, pour | — |
+| `bonsai_watering_can_130mm` | 130 × 286 × 147 | 249 | free | — | garden | grasp, carry, fill, pour | — |
+| `bonsai_watering_can_146mm` | 146 × 302 × 155 | 311 | free | — | garden | grasp, carry, fill, pour | — |
+| `bonsai_watering_can_162mm` | 162 × 318 × 163 | 383 | free | — | garden | grasp, carry, fill, pour | — |
+| `balcony_watering_can_98mm` | 98 × 291 × 144 | 210 | free | — | garden | grasp, carry, fill, pour | — |
+| `balcony_watering_can_114mm` | 114 × 309 × 153 | 275 | free | — | garden | grasp, carry, fill, pour | — |
+| `balcony_watering_can_130mm` | 130 × 327 × 162 | 352 | free | — | garden | grasp, carry, fill, pour | — |
+| `balcony_watering_can_146mm` | 146 × 345 × 171 | 440 | free | — | garden | grasp, carry, fill, pour | — |
+| `balcony_watering_can_162mm` | 162 × 363 × 180 | 541 | free | — | garden | grasp, carry, fill, pour | — |
+| `seedling_watering_can_98mm` | 98 × 235 × 123 | 127 | free | — | garden | grasp, carry, fill, pour | — |
+| `seedling_watering_can_114mm` | 114 × 249 × 130 | 166 | free | — | garden | grasp, carry, fill, pour | — |
+| `seedling_watering_can_130mm` | 130 × 264 × 138 | 213 | free | — | garden | grasp, carry, fill, pour | — |
+| `seedling_watering_can_146mm` | 146 × 279 × 146 | 267 | free | — | garden | grasp, carry, fill, pour | — |
+| `seedling_watering_can_162mm` | 162 × 293 × 153 | 327 | free | — | garden | grasp, carry, fill, pour | — |
+| `greenhouse_can_98mm` | 98 × 334 × 189 | 302 | free | — | garden | grasp, carry, fill, pour | — |
+| `greenhouse_can_114mm` | 114 × 355 × 201 | 397 | free | — | garden | grasp, carry, fill, pour | — |
+| `greenhouse_can_130mm` | 130 × 376 × 213 | 508 | free | — | garden | grasp, carry, fill, pour | — |
+| `greenhouse_can_146mm` | 146 × 397 × 225 | 636 | free | — | garden | grasp, carry, fill, pour | — |
+| `greenhouse_can_162mm` | 162 × 418 × 237 | 783 | free | — | garden | grasp, carry, fill, pour | — |
+| `patio_watering_can_98mm` | 98 × 301 × 161 | 254 | free | — | garden | grasp, carry, fill, pour | — |
+| `patio_watering_can_114mm` | 114 × 320 × 171 | 334 | free | — | garden | grasp, carry, fill, pour | — |
+| `patio_watering_can_130mm` | 130 × 339 × 181 | 427 | free | — | garden | grasp, carry, fill, pour | — |
+| `patio_watering_can_146mm` | 146 × 358 × 191 | 534 | free | — | garden | grasp, carry, fill, pour | — |
+| `patio_watering_can_162mm` | 162 × 377 × 201 | 657 | free | — | garden | grasp, carry, fill, pour | — |
+| `potting_can_98mm` | 98 × 350 × 201 | 323 | free | — | garden | grasp, carry, fill, pour | — |
+| `potting_can_114mm` | 114 × 372 × 213 | 424 | free | — | garden | grasp, carry, fill, pour | — |
+| `potting_can_130mm` | 130 × 394 × 226 | 543 | free | — | garden | grasp, carry, fill, pour | — |
+| `potting_can_146mm` | 146 × 416 × 239 | 681 | free | — | garden | grasp, carry, fill, pour | — |
+| `potting_can_162mm` | 162 × 438 × 251 | 835 | free | — | garden | grasp, carry, fill, pour | — |
+
+## bird_feeders
+
+![bird_feeders](catalog/bird_feeders.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `finch_feeder_122mm` | 122 × 92 × 163 | 272 | free | — | garden | grasp, fill, hang | — |
+| `finch_feeder_142mm` | 142 × 97 × 173 | 354 | free | — | garden | grasp, fill, hang | — |
+| `finch_feeder_162mm` | 162 × 103 × 183 | 454 | free | — | garden | grasp, fill, hang | — |
+| `finch_feeder_182mm` | 182 × 109 × 193 | 569 | free | — | garden | grasp, fill, hang | — |
+| `finch_feeder_202mm` | 202 × 114 × 203 | 695 | free | — | garden | grasp, fill, hang | — |
+| `sparrow_feeder_122mm` | 122 × 99 × 150 | 251 | free | — | garden | grasp, fill, hang | — |
+| `sparrow_feeder_142mm` | 142 × 105 × 160 | 330 | free | — | garden | grasp, fill, hang | — |
+| `sparrow_feeder_162mm` | 162 × 111 × 169 | 421 | free | — | garden | grasp, fill, hang | — |
+| `sparrow_feeder_182mm` | 182 × 117 × 178 | 525 | free | — | garden | grasp, fill, hang | — |
+| `sparrow_feeder_202mm` | 202 × 123 × 188 | 647 | free | — | garden | grasp, fill, hang | — |
+| `garden_hopper_122mm` | 122 × 112 × 186 | 338 | free | — | garden | grasp, fill, hang | — |
+| `garden_hopper_142mm` | 142 × 119 × 197 | 442 | free | — | garden | grasp, fill, hang | — |
+| `garden_hopper_162mm` | 162 × 126 × 209 | 567 | free | — | garden | grasp, fill, hang | — |
+| `garden_hopper_182mm` | 182 × 133 × 221 | 711 | free | — | garden | grasp, fill, hang | — |
+| `garden_hopper_202mm` | 202 × 140 × 232 | 872 | free | — | garden | grasp, fill, hang | — |
+| `terrace_feeder_122mm` | 122 × 86 × 132 | 215 | free | — | garden | grasp, fill, hang | — |
+| `terrace_feeder_142mm` | 142 × 92 × 140 | 284 | free | — | garden | grasp, fill, hang | — |
+| `terrace_feeder_162mm` | 162 × 97 × 148 | 361 | free | — | garden | grasp, fill, hang | — |
+| `terrace_feeder_182mm` | 182 × 102 × 156 | 450 | free | — | garden | grasp, fill, hang | — |
+| `terrace_feeder_202mm` | 202 × 108 × 164 | 555 | free | — | garden | grasp, fill, hang | — |
+| `small_seed_feeder_122mm` | 122 × 102 × 199 | 310 | free | — | garden | grasp, fill, hang | — |
+| `small_seed_feeder_142mm` | 142 × 109 × 212 | 410 | free | — | garden | grasp, fill, hang | — |
+| `small_seed_feeder_162mm` | 162 × 115 × 224 | 522 | free | — | garden | grasp, fill, hang | — |
+| `small_seed_feeder_182mm` | 182 × 121 × 236 | 650 | free | — | garden | grasp, fill, hang | — |
+| `small_seed_feeder_202mm` | 202 × 128 × 249 | 805 | free | — | garden | grasp, fill, hang | — |
+| `window_feeder_122mm` | 122 × 77 × 173 | 232 | free | — | garden | grasp, fill, hang | — |
+| `window_feeder_142mm` | 142 × 82 × 184 | 306 | free | — | garden | grasp, fill, hang | — |
+| `window_feeder_162mm` | 162 × 87 × 195 | 392 | free | — | garden | grasp, fill, hang | — |
+| `window_feeder_182mm` | 182 × 92 × 206 | 492 | free | — | garden | grasp, fill, hang | — |
+| `window_feeder_202mm` | 202 × 97 × 217 | 606 | free | — | garden | grasp, fill, hang | — |
+
 ## cutlery
 
 ![cutlery](catalog/cutlery.jpg)
@@ -2974,6 +6691,22 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `tabletop_radio` | 280 × 175 × 169 | 986 | free | — | home | tune, carry | — |
 | `kitchen_storage_wall` | 2400 × 322 × 2700 | — | fixed | — | home | partition, store | — |
 
+## robot_hands
+
+![robot_hands](catalog/robot_hands.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dexterous_right_hand` | 198 × 82 × 256 | 903 | free | — | manipulation | attach, press, support, pinch, grasp, touch | — |
+| `dexterous_left_hand` | 198 × 82 × 256 | 903 | free | — | manipulation | attach, press, support, pinch, grasp, touch | — |
+| `precision_tweezers` | 82 × 82 × 149 | 335 | free | — | manipulation | attach, inspect, pick, pinch | — |
+| `roller_feed_gripper` | 178 × 82 × 182 | 1060 | free | — | manipulation | attach, grasp, roll, feed, track | — |
+| `internal_bore_gripper` | 117 × 118 × 150 | 918 | free | — | manipulation | attach, expand, grasp | — |
+| `servo_parallel_gripper` | 177 × 82 × 171 | 1026 | free | — | manipulation | attach, grasp, clamp | — |
+| `three_finger_gripper` | 144 × 158 × 194 | 1301 | free | — | manipulation | attach, grasp, center | — |
+| `vacuum_array_gripper` | 243 × 152 × 156 | 1330 | free | — | manipulation | attach, seal, lift, release | — |
+| `adaptive_fin_gripper` | 165 × 82 × 191 | 776 | free | — | manipulation | attach, grasp, conform | — |
+
 ## marine_robots
 
 ![marine_robots](catalog/marine_robots.jpg)
@@ -3014,6 +6747,7 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `humanoid_robot` | 636 × 287 × 1650 | 49072 | free | — | workshop | observe, signal, charge, grasp, step | — |
+| `wheeled_humanoid` | 607 × 883 × 1456 | 86986 | free | — | service | scan, inspect, attach, press, support, pinch, grasp, touch | — |
 
 ## mobile_manipulators
 
@@ -3022,6 +6756,7 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `rg_mobile_duo` | 893 × 1027 × 1720 | 94386 | free | — | workshop | drive, steer, reach, grasp, inspect | — |
+| `tomato_harvester` | 782 × 901 × 1739 | 98902 | free | — | horticulture | look, inspect, navigate, stop, press, place, grasp, pick | — |
 | `shelf_picker_robot` | 584 × 704 × 1719 | 63986 | free | — | warehouse | drive, stop, press, dock, charge, look, inspect, reach, grasp, pick | — |
 
 ## warehouse_robots
@@ -3094,6 +6829,93 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `dock_shutter` | 3598 × 464 × 4000 | — | fixed | — | warehouse | align, unload | — |
 | `depot_cladding` | 1800 × 240 × 4000 | — | fixed | — | warehouse | partition | — |
 | `collection_lockers` | 1996 × 844 × 2161 | — | fixed | — | warehouse | read, collect | — |
+
+## toolroom_equipment
+
+![toolroom_equipment](catalog/toolroom_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `insert_boring_bar` | 69 × 69 × 295 | 1860 | free | — | manufacturing | install, cut, store | — |
+| `parting_blade_holder` | 69 × 69 × 249 | 1580 | free | — | manufacturing | install, cut, store | — |
+| `threading_insert_holder` | 69 × 69 × 237 | 1530 | free | — | manufacturing | install, cut, store | — |
+| `chamfer_mill_holder` | 69 × 69 × 250 | 1680 | free | — | manufacturing | install, cut, store | — |
+| `limit_plug_gauge` | 211 × 42 × 42 | 451 | free | — | manufacturing | align, measure, insert | — |
+| `swarf_hopper` | 814 × 467 × 679 | 25900 | free | — | manufacturing | collect, push, roll | — |
+| `cnc_operator_station` | 502 × 456 × 1525 | — | articulated | jog, stop | manufacturing | stop, control, jog | — |
+| `toolholder_rack` | 496 × 179 × 101 | — | fixed | — | manufacturing | store, locate | — |
+| `dial_bore_gauge` | 178 × 209 × 394 | — | articulated | probe | manufacturing | measure, compare | — |
+
+## recording_equipment
+
+![recording_equipment](catalog/recording_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `rack_amplifier` | 478 × 328 × 84 | 7800 | free | — | music | move, install | — |
+| `valve_preamp` | 478 × 330 × 84 | 2900 | free | — | music | move, install | — |
+| `audio_patchbay` | 478 × 315 × 84 | 2100 | free | — | music | connect, install | — |
+| `condenser_microphone` | 342 × 399 × 1396 | 6500 | free | — | music | record, position | — |
+| `studio_rack` | 562 × 430 × 797 | — | fixed | — | music | support, install | — |
+| `stereo_compressor` | 478 × 335 × 84 | — | articulated | threshold, output | music | turn, adjust | — |
+| `graphic_equalizer` | 478 × 324 × 84 | — | articulated | band_31, band_63, band_125, band_250, band_500, band_1000, band_2000, band_4000, band_8000, band_16000 | music | tune, slide | — |
+
+## grasp_equipment
+
+![grasp_equipment](catalog/grasp_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `grip_coupon` | 32 × 40 × 52 | 213 | free | — | manipulation | grasp, measure, transfer | — |
+| `compression_load_cell` | 64 × 64 × 60 | 367 | free | — | manipulation | press, gauge | — |
+| `vacuum_test_plate` | 192 × 172 × 10 | 411 | free | — | manipulation | seal, lift | — |
+| `teach_pendant` | 155 × 215 × 76 | 698 | free | — | manipulation | jog, stop | — |
+| `metrology_island` | 1800 × 1103 × 820 | — | fixed | — | manipulation | support, mount | — |
+| `tool_exchange_bench` | 1872 × 480 × 902 | — | fixed | — | manipulation | stage, support | — |
+| `wrist_tool_stand` | 162 × 144 × 132 | — | fixed | — | manipulation | attach, release | — |
+| `coupon_nest` | 154 × 122 × 43 | — | fixed | — | manipulation | align, insert | — |
+| `vacuum_regulator` | 240 × 122 × 238 | — | fixed | — | manipulation | adjust, read | — |
+| `dial_comparator` | 318 × 175 × 313 | — | articulated | probe | manipulation | measure, probe | — |
+| `bench_micrometer` | 410 × 116 × 148 | — | articulated | spindle | manipulation | measure, clamp | — |
+| `instrument_case` | 388 × 296 × 107 | — | articulated | lid | manipulation | store, open, close | — |
+
+## greenhouse_equipment
+
+![greenhouse_equipment](catalog/greenhouse_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `vine_tomato` | 80 × 78 × 94 | 213 | free | — | horticulture | pick, grasp, sort | — |
+| `vented_produce_lug` | 266 × 308 × 104 | 732 | free | — | horticulture | carry, fill, stack | — |
+| `propagation_tray` | 488 × 323 × 163 | 3200 | free | — | horticulture | carry, water, transplant | — |
+| `potted_basil` | 205 × 209 × 430 | 973 | free | — | horticulture | grasp, grow, water | — |
+| `butterhead_lettuce` | 316 × 345 × 152 | 382 | free | — | horticulture | pick, grasp | — |
+| `marigold_planter` | 233 × 233 × 413 | 2650 | free | — | horticulture | water, move | — |
+| `tomato_trellis` | 1488 × 709 × 2144 | — | fixed | — | horticulture | grow, pick | — |
+| `grow_light_bench` | 1646 × 739 × 1976 | — | fixed | — | horticulture | grow, support | — |
+| `irrigation_cistern` | 761 × 924 × 1164 | — | fixed | — | horticulture | store, water | — |
+| `nutrient_injector` | 1100 × 462 × 1395 | — | fixed | — | horticulture | dose, mix | — |
+| `glasshouse_bay` | 1596 × 556 × 2895 | — | fixed | — | horticulture | shelter | — |
+| `extractor_bay` | 1596 × 556 × 2895 | — | fixed | — | horticulture | ventilate | — |
+
+## coffee_equipment
+
+![coffee_equipment](catalog/coffee_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `espresso_tamper` | 58 × 58 × 96 | 426 | free | — | cafe | grasp, press | — |
+| `bottomless_portafilter` | 91 × 248 × 28 | 374 | free | — | cafe | grasp, twist | — |
+| `barista_knock_box` | 206 × 185 × 149 | 777 | free | — | cafe | knock, empty | — |
+| `espresso_scale` | 166 × 214 × 40 | 335 | free | — | cafe | weigh, tare | — |
+| `patisserie_stand` | 459 × 459 × 507 | 1980 | free | — | cafe | arrange, display | — |
+| `pavement_menu` | 671 × 464 × 1088 | 6300 | free | — | cafe | move, display | — |
+| `cork_coaster` | 129 × 129 × 12 | 47 | free | — | cafe | place, serve | — |
+| `espresso_island` | 2660 × 1175 × 912 | — | fixed | — | cafe | mount, serve | — |
+| `backbar_dresser` | 2000 × 704 × 2108 | — | fixed | — | cafe | store, display | — |
+| `bistro_table` | 762 × 762 × 765 | — | fixed | — | cafe | serve, clear | — |
+| `twin_group_espresso_machine` | 721 × 604 × 542 | — | fixed | — | cafe | brew, steam | — |
+| `burr_coffee_grinder` | 227 × 348 × 706 | — | fixed | — | cafe | grind, dispense | — |
 
 ## marine_equipment
 
@@ -4623,6 +8445,746 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `pantry_slide_600mm` | 600 × 499 × 226 | — | articulated | pull |
 | `pantry_slide_680mm` | 680 × 499 × 226 | — | articulated | pull |
 
+## console_tables
+
+![console_tables](catalog/console_tables.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `hall_console_780mm` | 780 × 315 × 786 | — | fixed | — | entryway | place, store, support | — |
+| `hall_console_920mm` | 920 × 315 × 786 | — | fixed | — | entryway | place, store, support | — |
+| `hall_console_1060mm` | 1060 × 315 × 786 | — | fixed | — | entryway | place, store, support | — |
+| `hall_console_1200mm` | 1200 × 315 × 786 | — | fixed | — | entryway | place, store, support | — |
+| `hall_console_1340mm` | 1340 × 315 × 786 | — | fixed | — | entryway | place, store, support | — |
+| `foyer_console_780mm` | 780 × 358 × 824 | — | fixed | — | entryway | place, store, support | — |
+| `foyer_console_920mm` | 920 × 358 × 824 | — | fixed | — | entryway | place, store, support | — |
+| `foyer_console_1060mm` | 1060 × 358 × 824 | — | fixed | — | entryway | place, store, support | — |
+| `foyer_console_1200mm` | 1200 × 358 × 824 | — | fixed | — | entryway | place, store, support | — |
+| `foyer_console_1340mm` | 1340 × 358 × 824 | — | fixed | — | entryway | place, store, support | — |
+| `sofa_console_780mm` | 780 × 284 × 678 | — | fixed | — | entryway | place, store, support | — |
+| `sofa_console_920mm` | 920 × 284 × 678 | — | fixed | — | entryway | place, store, support | — |
+| `sofa_console_1060mm` | 1060 × 284 × 678 | — | fixed | — | entryway | place, store, support | — |
+| `sofa_console_1200mm` | 1200 × 284 × 678 | — | fixed | — | entryway | place, store, support | — |
+| `sofa_console_1340mm` | 1340 × 284 × 678 | — | fixed | — | entryway | place, store, support | — |
+| `lobby_console_780mm` | 780 × 405 × 887 | — | fixed | — | entryway | place, store, support | — |
+| `lobby_console_920mm` | 920 × 405 × 887 | — | fixed | — | entryway | place, store, support | — |
+| `lobby_console_1060mm` | 1060 × 405 × 887 | — | fixed | — | entryway | place, store, support | — |
+| `lobby_console_1200mm` | 1200 × 405 × 887 | — | fixed | — | entryway | place, store, support | — |
+| `lobby_console_1340mm` | 1340 × 405 × 887 | — | fixed | — | entryway | place, store, support | — |
+| `corridor_console_780mm` | 780 × 294 × 742 | — | fixed | — | entryway | place, store, support | — |
+| `corridor_console_920mm` | 920 × 294 × 742 | — | fixed | — | entryway | place, store, support | — |
+| `corridor_console_1060mm` | 1060 × 294 × 742 | — | fixed | — | entryway | place, store, support | — |
+| `corridor_console_1200mm` | 1200 × 294 × 742 | — | fixed | — | entryway | place, store, support | — |
+| `corridor_console_1340mm` | 1340 × 294 × 742 | — | fixed | — | entryway | place, store, support | — |
+| `reception_console_780mm` | 780 × 429 × 914 | — | fixed | — | entryway | place, store, support | — |
+| `reception_console_920mm` | 920 × 429 × 914 | — | fixed | — | entryway | place, store, support | — |
+| `reception_console_1060mm` | 1060 × 429 × 914 | — | fixed | — | entryway | place, store, support | — |
+| `reception_console_1200mm` | 1200 × 429 × 914 | — | fixed | — | entryway | place, store, support | — |
+| `reception_console_1340mm` | 1340 × 429 × 914 | — | fixed | — | entryway | place, store, support | — |
+
+## nightstands
+
+![nightstands](catalog/nightstands.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `guest_nightstand_300mm` | 300 × 369 × 515 | — | fixed | — | bedroom | place, store, reach | — |
+| `guest_nightstand_365mm` | 365 × 369 × 515 | — | fixed | — | bedroom | place, store, reach | — |
+| `guest_nightstand_430mm` | 430 × 369 × 515 | — | fixed | — | bedroom | place, store, reach | — |
+| `guest_nightstand_495mm` | 495 × 369 × 515 | — | fixed | — | bedroom | place, store, reach | — |
+| `guest_nightstand_560mm` | 560 × 369 × 515 | — | fixed | — | bedroom | place, store, reach | — |
+| `reading_nightstand_300mm` | 300 × 398 × 579 | — | fixed | — | bedroom | place, store, reach | — |
+| `reading_nightstand_365mm` | 365 × 398 × 579 | — | fixed | — | bedroom | place, store, reach | — |
+| `reading_nightstand_430mm` | 430 × 398 × 579 | — | fixed | — | bedroom | place, store, reach | — |
+| `reading_nightstand_495mm` | 495 × 398 × 579 | — | fixed | — | bedroom | place, store, reach | — |
+| `reading_nightstand_560mm` | 560 × 398 × 579 | — | fixed | — | bedroom | place, store, reach | — |
+| `low_bedside_unit_300mm` | 300 × 344 × 421 | — | fixed | — | bedroom | place, store, reach | — |
+| `low_bedside_unit_365mm` | 365 × 344 × 421 | — | fixed | — | bedroom | place, store, reach | — |
+| `low_bedside_unit_430mm` | 430 × 344 × 421 | — | fixed | — | bedroom | place, store, reach | — |
+| `low_bedside_unit_495mm` | 495 × 344 × 421 | — | fixed | — | bedroom | place, store, reach | — |
+| `low_bedside_unit_560mm` | 560 × 344 × 421 | — | fixed | — | bedroom | place, store, reach | — |
+| `loft_bedside_unit_300mm` | 300 × 416 × 685 | — | fixed | — | bedroom | place, store, reach | — |
+| `loft_bedside_unit_365mm` | 365 × 416 × 685 | — | fixed | — | bedroom | place, store, reach | — |
+| `loft_bedside_unit_430mm` | 430 × 416 × 685 | — | fixed | — | bedroom | place, store, reach | — |
+| `loft_bedside_unit_495mm` | 495 × 416 × 685 | — | fixed | — | bedroom | place, store, reach | — |
+| `loft_bedside_unit_560mm` | 560 × 416 × 685 | — | fixed | — | bedroom | place, store, reach | — |
+| `narrow_bedside_unit_300mm` | 300 × 312 × 612 | — | fixed | — | bedroom | place, store, reach | — |
+| `narrow_bedside_unit_365mm` | 365 × 312 × 612 | — | fixed | — | bedroom | place, store, reach | — |
+| `narrow_bedside_unit_430mm` | 430 × 312 × 612 | — | fixed | — | bedroom | place, store, reach | — |
+| `narrow_bedside_unit_495mm` | 495 × 312 × 612 | — | fixed | — | bedroom | place, store, reach | — |
+| `narrow_bedside_unit_560mm` | 560 × 312 × 612 | — | fixed | — | bedroom | place, store, reach | — |
+| `hotel_nightstand_300mm` | 300 × 444 × 746 | — | fixed | — | bedroom | place, store, reach | — |
+| `hotel_nightstand_365mm` | 365 × 444 × 746 | — | fixed | — | bedroom | place, store, reach | — |
+| `hotel_nightstand_430mm` | 430 × 444 × 746 | — | fixed | — | bedroom | place, store, reach | — |
+| `hotel_nightstand_495mm` | 495 × 444 × 746 | — | fixed | — | bedroom | place, store, reach | — |
+| `hotel_nightstand_560mm` | 560 × 444 × 746 | — | fixed | — | bedroom | place, store, reach | — |
+
+## record_consoles
+
+![record_consoles](catalog/record_consoles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `vinyl_console_640mm` | 640 × 384 × 671 | — | fixed | — | living_room | place, store, sort | — |
+| `vinyl_console_800mm` | 800 × 384 × 671 | — | fixed | — | living_room | place, store, sort | — |
+| `vinyl_console_960mm` | 960 × 384 × 671 | — | fixed | — | living_room | place, store, sort | — |
+| `vinyl_console_1120mm` | 1120 × 384 × 671 | — | fixed | — | living_room | place, store, sort | — |
+| `vinyl_console_1280mm` | 1280 × 384 × 671 | — | fixed | — | living_room | place, store, sort | — |
+| `album_sideboard_640mm` | 640 × 427 × 729 | — | fixed | — | living_room | place, store, sort | — |
+| `album_sideboard_800mm` | 800 × 427 × 729 | — | fixed | — | living_room | place, store, sort | — |
+| `album_sideboard_960mm` | 960 × 427 × 729 | — | fixed | — | living_room | place, store, sort | — |
+| `album_sideboard_1120mm` | 1120 × 427 × 729 | — | fixed | — | living_room | place, store, sort | — |
+| `album_sideboard_1280mm` | 1280 × 427 × 729 | — | fixed | — | living_room | place, store, sort | — |
+| `listening_station_640mm` | 640 × 466 × 803 | — | fixed | — | living_room | place, store, sort | — |
+| `listening_station_800mm` | 800 × 466 × 803 | — | fixed | — | living_room | place, store, sort | — |
+| `listening_station_960mm` | 960 × 466 × 803 | — | fixed | — | living_room | place, store, sort | — |
+| `listening_station_1120mm` | 1120 × 466 × 803 | — | fixed | — | living_room | place, store, sort | — |
+| `listening_station_1280mm` | 1280 × 466 × 803 | — | fixed | — | living_room | place, store, sort | — |
+| `lp_storage_console_640mm` | 640 × 395 × 642 | — | fixed | — | living_room | place, store, sort | — |
+| `lp_storage_console_800mm` | 800 × 395 × 642 | — | fixed | — | living_room | place, store, sort | — |
+| `lp_storage_console_960mm` | 960 × 395 × 642 | — | fixed | — | living_room | place, store, sort | — |
+| `lp_storage_console_1120mm` | 1120 × 395 × 642 | — | fixed | — | living_room | place, store, sort | — |
+| `lp_storage_console_1280mm` | 1280 × 395 × 642 | — | fixed | — | living_room | place, store, sort | — |
+| `record_kiosk_640mm` | 640 × 443 × 862 | — | fixed | — | living_room | place, store, sort | — |
+| `record_kiosk_800mm` | 800 × 443 × 862 | — | fixed | — | living_room | place, store, sort | — |
+| `record_kiosk_960mm` | 960 × 443 × 862 | — | fixed | — | living_room | place, store, sort | — |
+| `record_kiosk_1120mm` | 1120 × 443 × 862 | — | fixed | — | living_room | place, store, sort | — |
+| `record_kiosk_1280mm` | 1280 × 443 × 862 | — | fixed | — | living_room | place, store, sort | — |
+| `music_console_640mm` | 640 × 403 × 748 | — | fixed | — | living_room | place, store, sort | — |
+| `music_console_800mm` | 800 × 403 × 748 | — | fixed | — | living_room | place, store, sort | — |
+| `music_console_960mm` | 960 × 403 × 748 | — | fixed | — | living_room | place, store, sort | — |
+| `music_console_1120mm` | 1120 × 403 × 748 | — | fixed | — | living_room | place, store, sort | — |
+| `music_console_1280mm` | 1280 × 403 × 748 | — | fixed | — | living_room | place, store, sort | — |
+
+## potting_benches
+
+![potting_benches](catalog/potting_benches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `seed_starting_bench_720mm` | 720 × 532 × 1175 | — | fixed | — | greenhouse | place, plant, store | — |
+| `seed_starting_bench_890mm` | 890 × 532 × 1175 | — | fixed | — | greenhouse | place, plant, store | — |
+| `seed_starting_bench_1060mm` | 1060 × 532 × 1175 | — | fixed | — | greenhouse | place, plant, store | — |
+| `seed_starting_bench_1230mm` | 1230 × 532 × 1175 | — | fixed | — | greenhouse | place, plant, store | — |
+| `seed_starting_bench_1400mm` | 1400 × 532 × 1175 | — | fixed | — | greenhouse | place, plant, store | — |
+| `garden_worktable_720mm` | 720 × 581 × 1269 | — | fixed | — | greenhouse | place, plant, store | — |
+| `garden_worktable_890mm` | 890 × 581 × 1269 | — | fixed | — | greenhouse | place, plant, store | — |
+| `garden_worktable_1060mm` | 1060 × 581 × 1269 | — | fixed | — | greenhouse | place, plant, store | — |
+| `garden_worktable_1230mm` | 1230 × 581 × 1269 | — | fixed | — | greenhouse | place, plant, store | — |
+| `garden_worktable_1400mm` | 1400 × 581 × 1269 | — | fixed | — | greenhouse | place, plant, store | — |
+| `orchid_workbench_720mm` | 720 × 505 × 1117 | — | fixed | — | greenhouse | place, plant, store | — |
+| `orchid_workbench_890mm` | 890 × 505 × 1117 | — | fixed | — | greenhouse | place, plant, store | — |
+| `orchid_workbench_1060mm` | 1060 × 505 × 1117 | — | fixed | — | greenhouse | place, plant, store | — |
+| `orchid_workbench_1230mm` | 1230 × 505 × 1117 | — | fixed | — | greenhouse | place, plant, store | — |
+| `orchid_workbench_1400mm` | 1400 × 505 × 1117 | — | fixed | — | greenhouse | place, plant, store | — |
+| `nursery_workbench_720mm` | 720 × 637 × 1344 | — | fixed | — | greenhouse | place, plant, store | — |
+| `nursery_workbench_890mm` | 890 × 637 × 1344 | — | fixed | — | greenhouse | place, plant, store | — |
+| `nursery_workbench_1060mm` | 1060 × 637 × 1344 | — | fixed | — | greenhouse | place, plant, store | — |
+| `nursery_workbench_1230mm` | 1230 × 637 × 1344 | — | fixed | — | greenhouse | place, plant, store | — |
+| `nursery_workbench_1400mm` | 1400 × 637 × 1344 | — | fixed | — | greenhouse | place, plant, store | — |
+| `soil_mixing_table_720mm` | 720 × 667 × 1280 | — | fixed | — | greenhouse | place, plant, store | — |
+| `soil_mixing_table_890mm` | 890 × 667 × 1280 | — | fixed | — | greenhouse | place, plant, store | — |
+| `soil_mixing_table_1060mm` | 1060 × 667 × 1280 | — | fixed | — | greenhouse | place, plant, store | — |
+| `soil_mixing_table_1230mm` | 1230 × 667 × 1280 | — | fixed | — | greenhouse | place, plant, store | — |
+| `soil_mixing_table_1400mm` | 1400 × 667 × 1280 | — | fixed | — | greenhouse | place, plant, store | — |
+| `potting_station_720mm` | 720 × 614 × 1420 | — | fixed | — | greenhouse | place, plant, store | — |
+| `potting_station_890mm` | 890 × 614 × 1420 | — | fixed | — | greenhouse | place, plant, store | — |
+| `potting_station_1060mm` | 1060 × 614 × 1420 | — | fixed | — | greenhouse | place, plant, store | — |
+| `potting_station_1230mm` | 1230 × 614 × 1420 | — | fixed | — | greenhouse | place, plant, store | — |
+| `potting_station_1400mm` | 1400 × 614 × 1420 | — | fixed | — | greenhouse | place, plant, store | — |
+
+## work_islands
+
+![work_islands](catalog/work_islands.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `prep_island_960mm` | 960 × 741 × 914 | — | fixed | — | kitchen | place, prepare, store | — |
+| `prep_island_1120mm` | 1120 × 741 × 914 | — | fixed | — | kitchen | place, prepare, store | — |
+| `prep_island_1280mm` | 1280 × 741 × 914 | — | fixed | — | kitchen | place, prepare, store | — |
+| `prep_island_1440mm` | 1440 × 741 × 914 | — | fixed | — | kitchen | place, prepare, store | — |
+| `prep_island_1600mm` | 1600 × 741 × 914 | — | fixed | — | kitchen | place, prepare, store | — |
+| `bakers_island_960mm` | 960 × 806 × 868 | — | fixed | — | kitchen | place, prepare, store | — |
+| `bakers_island_1120mm` | 1120 × 806 × 868 | — | fixed | — | kitchen | place, prepare, store | — |
+| `bakers_island_1280mm` | 1280 × 806 × 868 | — | fixed | — | kitchen | place, prepare, store | — |
+| `bakers_island_1440mm` | 1440 × 806 × 868 | — | fixed | — | kitchen | place, prepare, store | — |
+| `bakers_island_1600mm` | 1600 × 806 × 868 | — | fixed | — | kitchen | place, prepare, store | — |
+| `butcher_block_island_960mm` | 960 × 784 × 939 | — | fixed | — | kitchen | place, prepare, store | — |
+| `butcher_block_island_1120mm` | 1120 × 784 × 939 | — | fixed | — | kitchen | place, prepare, store | — |
+| `butcher_block_island_1280mm` | 1280 × 784 × 939 | — | fixed | — | kitchen | place, prepare, store | — |
+| `butcher_block_island_1440mm` | 1440 × 784 × 939 | — | fixed | — | kitchen | place, prepare, store | — |
+| `butcher_block_island_1600mm` | 1600 × 784 × 939 | — | fixed | — | kitchen | place, prepare, store | — |
+| `galley_island_960mm` | 960 × 608 × 881 | — | fixed | — | kitchen | place, prepare, store | — |
+| `galley_island_1120mm` | 1120 × 608 × 881 | — | fixed | — | kitchen | place, prepare, store | — |
+| `galley_island_1280mm` | 1280 × 608 × 881 | — | fixed | — | kitchen | place, prepare, store | — |
+| `galley_island_1440mm` | 1440 × 608 × 881 | — | fixed | — | kitchen | place, prepare, store | — |
+| `galley_island_1600mm` | 1600 × 608 × 881 | — | fixed | — | kitchen | place, prepare, store | — |
+| `serving_island_960mm` | 960 × 715 × 974 | — | fixed | — | kitchen | place, prepare, store | — |
+| `serving_island_1120mm` | 1120 × 715 × 974 | — | fixed | — | kitchen | place, prepare, store | — |
+| `serving_island_1280mm` | 1280 × 715 × 974 | — | fixed | — | kitchen | place, prepare, store | — |
+| `serving_island_1440mm` | 1440 × 715 × 974 | — | fixed | — | kitchen | place, prepare, store | — |
+| `serving_island_1600mm` | 1600 × 715 × 974 | — | fixed | — | kitchen | place, prepare, store | — |
+| `pastry_island_960mm` | 960 × 853 × 926 | — | fixed | — | kitchen | place, prepare, store | — |
+| `pastry_island_1120mm` | 1120 × 853 × 926 | — | fixed | — | kitchen | place, prepare, store | — |
+| `pastry_island_1280mm` | 1280 × 853 × 926 | — | fixed | — | kitchen | place, prepare, store | — |
+| `pastry_island_1440mm` | 1440 × 853 × 926 | — | fixed | — | kitchen | place, prepare, store | — |
+| `pastry_island_1600mm` | 1600 × 853 × 926 | — | fixed | — | kitchen | place, prepare, store | — |
+
+## display_counters
+
+![display_counters](catalog/display_counters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `jewelry_showcase_840mm` | 840 × 462 × 953 | — | fixed | — | retail | place, display, stock | — |
+| `jewelry_showcase_1000mm` | 1000 × 462 × 953 | — | fixed | — | retail | place, display, stock | — |
+| `jewelry_showcase_1160mm` | 1160 × 462 × 953 | — | fixed | — | retail | place, display, stock | — |
+| `jewelry_showcase_1320mm` | 1320 × 462 × 953 | — | fixed | — | retail | place, display, stock | — |
+| `jewelry_showcase_1480mm` | 1480 × 462 × 953 | — | fixed | — | retail | place, display, stock | — |
+| `electronics_showcase_840mm` | 840 × 588 × 1031 | — | fixed | — | retail | place, display, stock | — |
+| `electronics_showcase_1000mm` | 1000 × 588 × 1031 | — | fixed | — | retail | place, display, stock | — |
+| `electronics_showcase_1160mm` | 1160 × 588 × 1031 | — | fixed | — | retail | place, display, stock | — |
+| `electronics_showcase_1320mm` | 1320 × 588 × 1031 | — | fixed | — | retail | place, display, stock | — |
+| `electronics_showcase_1480mm` | 1480 × 588 × 1031 | — | fixed | — | retail | place, display, stock | — |
+| `museum_counter_840mm` | 840 × 651 × 991 | — | fixed | — | retail | place, display, stock | — |
+| `museum_counter_1000mm` | 1000 × 651 × 991 | — | fixed | — | retail | place, display, stock | — |
+| `museum_counter_1160mm` | 1160 × 651 × 991 | — | fixed | — | retail | place, display, stock | — |
+| `museum_counter_1320mm` | 1320 × 651 × 991 | — | fixed | — | retail | place, display, stock | — |
+| `museum_counter_1480mm` | 1480 × 651 × 991 | — | fixed | — | retail | place, display, stock | — |
+| `watch_showcase_840mm` | 840 × 509 × 928 | — | fixed | — | retail | place, display, stock | — |
+| `watch_showcase_1000mm` | 1000 × 509 × 928 | — | fixed | — | retail | place, display, stock | — |
+| `watch_showcase_1160mm` | 1160 × 509 × 928 | — | fixed | — | retail | place, display, stock | — |
+| `watch_showcase_1320mm` | 1320 × 509 × 928 | — | fixed | — | retail | place, display, stock | — |
+| `watch_showcase_1480mm` | 1480 × 509 × 928 | — | fixed | — | retail | place, display, stock | — |
+| `optical_display_case_840mm` | 840 × 567 × 1083 | — | fixed | — | retail | place, display, stock | — |
+| `optical_display_case_1000mm` | 1000 × 567 × 1083 | — | fixed | — | retail | place, display, stock | — |
+| `optical_display_case_1160mm` | 1160 × 567 × 1083 | — | fixed | — | retail | place, display, stock | — |
+| `optical_display_case_1320mm` | 1320 × 567 × 1083 | — | fixed | — | retail | place, display, stock | — |
+| `optical_display_case_1480mm` | 1480 × 567 × 1083 | — | fixed | — | retail | place, display, stock | — |
+| `collectibles_counter_840mm` | 840 × 632 × 1012 | — | fixed | — | retail | place, display, stock | — |
+| `collectibles_counter_1000mm` | 1000 × 632 × 1012 | — | fixed | — | retail | place, display, stock | — |
+| `collectibles_counter_1160mm` | 1160 × 632 × 1012 | — | fixed | — | retail | place, display, stock | — |
+| `collectibles_counter_1320mm` | 1320 × 632 × 1012 | — | fixed | — | retail | place, display, stock | — |
+| `collectibles_counter_1480mm` | 1480 × 632 × 1012 | — | fixed | — | retail | place, display, stock | — |
+
+## shoe_benches
+
+![shoe_benches](catalog/shoe_benches.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `boot_bench_570mm` | 570 × 411 × 496 | — | fixed | — | entryway | place, sit, store | — |
+| `boot_bench_700mm` | 700 × 411 × 496 | — | fixed | — | entryway | place, sit, store | — |
+| `boot_bench_830mm` | 830 × 411 × 496 | — | fixed | — | entryway | place, sit, store | — |
+| `boot_bench_960mm` | 960 × 411 × 496 | — | fixed | — | entryway | place, sit, store | — |
+| `boot_bench_1090mm` | 1090 × 411 × 496 | — | fixed | — | entryway | place, sit, store | — |
+| `mudroom_bench_570mm` | 570 × 453 × 535 | — | fixed | — | entryway | place, sit, store | — |
+| `mudroom_bench_700mm` | 700 × 453 × 535 | — | fixed | — | entryway | place, sit, store | — |
+| `mudroom_bench_830mm` | 830 × 453 × 535 | — | fixed | — | entryway | place, sit, store | — |
+| `mudroom_bench_960mm` | 960 × 453 × 535 | — | fixed | — | entryway | place, sit, store | — |
+| `mudroom_bench_1090mm` | 1090 × 453 × 535 | — | fixed | — | entryway | place, sit, store | — |
+| `entry_seat_rack_570mm` | 570 × 371 × 462 | — | fixed | — | entryway | place, sit, store | — |
+| `entry_seat_rack_700mm` | 700 × 371 × 462 | — | fixed | — | entryway | place, sit, store | — |
+| `entry_seat_rack_830mm` | 830 × 371 × 462 | — | fixed | — | entryway | place, sit, store | — |
+| `entry_seat_rack_960mm` | 960 × 371 × 462 | — | fixed | — | entryway | place, sit, store | — |
+| `entry_seat_rack_1090mm` | 1090 × 371 × 462 | — | fixed | — | entryway | place, sit, store | — |
+| `locker_room_bench_570mm` | 570 × 485 × 516 | — | fixed | — | entryway | place, sit, store | — |
+| `locker_room_bench_700mm` | 700 × 485 × 516 | — | fixed | — | entryway | place, sit, store | — |
+| `locker_room_bench_830mm` | 830 × 485 × 516 | — | fixed | — | entryway | place, sit, store | — |
+| `locker_room_bench_960mm` | 960 × 485 × 516 | — | fixed | — | entryway | place, sit, store | — |
+| `locker_room_bench_1090mm` | 1090 × 485 × 516 | — | fixed | — | entryway | place, sit, store | — |
+| `slipper_bench_570mm` | 570 × 318 × 403 | — | fixed | — | entryway | place, sit, store | — |
+| `slipper_bench_700mm` | 700 × 318 × 403 | — | fixed | — | entryway | place, sit, store | — |
+| `slipper_bench_830mm` | 830 × 318 × 403 | — | fixed | — | entryway | place, sit, store | — |
+| `slipper_bench_960mm` | 960 × 318 × 403 | — | fixed | — | entryway | place, sit, store | — |
+| `slipper_bench_1090mm` | 1090 × 318 × 403 | — | fixed | — | entryway | place, sit, store | — |
+| `changing_room_seat_570mm` | 570 × 394 × 487 | — | fixed | — | entryway | place, sit, store | — |
+| `changing_room_seat_700mm` | 700 × 394 × 487 | — | fixed | — | entryway | place, sit, store | — |
+| `changing_room_seat_830mm` | 830 × 394 × 487 | — | fixed | — | entryway | place, sit, store | — |
+| `changing_room_seat_960mm` | 960 × 394 × 487 | — | fixed | — | entryway | place, sit, store | — |
+| `changing_room_seat_1090mm` | 1090 × 394 × 487 | — | fixed | — | entryway | place, sit, store | — |
+
+## raised_walkways
+
+![raised_walkways](catalog/raised_walkways.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `service_catwalk_680mm` | 680 × 1930 × 1290 | — | fixed | — | factory | place, walk, support | — |
+| `service_catwalk_810mm` | 810 × 1930 × 1290 | — | fixed | — | factory | place, walk, support | — |
+| `service_catwalk_940mm` | 940 × 1930 × 1290 | — | fixed | — | factory | place, walk, support | — |
+| `service_catwalk_1070mm` | 1070 × 1930 × 1290 | — | fixed | — | factory | place, walk, support | — |
+| `service_catwalk_1200mm` | 1200 × 1930 × 1290 | — | fixed | — | factory | place, walk, support | — |
+| `loading_walkway_680mm` | 680 × 1610 × 1180 | — | fixed | — | factory | place, walk, support | — |
+| `loading_walkway_810mm` | 810 × 1610 × 1180 | — | fixed | — | factory | place, walk, support | — |
+| `loading_walkway_940mm` | 940 × 1610 × 1180 | — | fixed | — | factory | place, walk, support | — |
+| `loading_walkway_1070mm` | 1070 × 1610 × 1180 | — | fixed | — | factory | place, walk, support | — |
+| `loading_walkway_1200mm` | 1200 × 1610 × 1180 | — | fixed | — | factory | place, walk, support | — |
+| `inspection_catwalk_680mm` | 680 × 2490 × 1440 | — | fixed | — | factory | place, walk, support | — |
+| `inspection_catwalk_810mm` | 810 × 2490 × 1440 | — | fixed | — | factory | place, walk, support | — |
+| `inspection_catwalk_940mm` | 940 × 2490 × 1440 | — | fixed | — | factory | place, walk, support | — |
+| `inspection_catwalk_1070mm` | 1070 × 2490 × 1440 | — | fixed | — | factory | place, walk, support | — |
+| `inspection_catwalk_1200mm` | 1200 × 2490 × 1440 | — | fixed | — | factory | place, walk, support | — |
+| `factory_crossing_680mm` | 680 × 2780 × 1360 | — | fixed | — | factory | place, walk, support | — |
+| `factory_crossing_810mm` | 810 × 2780 × 1360 | — | fixed | — | factory | place, walk, support | — |
+| `factory_crossing_940mm` | 940 × 2780 × 1360 | — | fixed | — | factory | place, walk, support | — |
+| `factory_crossing_1070mm` | 1070 × 2780 × 1360 | — | fixed | — | factory | place, walk, support | — |
+| `factory_crossing_1200mm` | 1200 × 2780 × 1360 | — | fixed | — | factory | place, walk, support | — |
+| `platform_walkway_680mm` | 680 × 3120 × 1270 | — | fixed | — | factory | place, walk, support | — |
+| `platform_walkway_810mm` | 810 × 3120 × 1270 | — | fixed | — | factory | place, walk, support | — |
+| `platform_walkway_940mm` | 940 × 3120 × 1270 | — | fixed | — | factory | place, walk, support | — |
+| `platform_walkway_1070mm` | 1070 × 3120 × 1270 | — | fixed | — | factory | place, walk, support | — |
+| `platform_walkway_1200mm` | 1200 × 3120 × 1270 | — | fixed | — | factory | place, walk, support | — |
+| `line_access_bridge_680mm` | 680 × 1360 × 1210 | — | fixed | — | factory | place, walk, support | — |
+| `line_access_bridge_810mm` | 810 × 1360 × 1210 | — | fixed | — | factory | place, walk, support | — |
+| `line_access_bridge_940mm` | 940 × 1360 × 1210 | — | fixed | — | factory | place, walk, support | — |
+| `line_access_bridge_1070mm` | 1070 × 1360 × 1210 | — | fixed | — | factory | place, walk, support | — |
+| `line_access_bridge_1200mm` | 1200 × 1360 × 1210 | — | fixed | — | factory | place, walk, support | — |
+
+## instrument_carts
+
+![instrument_carts](catalog/instrument_carts.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `clinic_trolley_420mm` | 420 × 467 × 907 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_trolley_510mm` | 510 × 467 × 907 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_trolley_600mm` | 600 × 467 × 907 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_trolley_690mm` | 690 × 467 × 907 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_trolley_780mm` | 780 × 467 × 907 | — | fixed | — | clinic | place, support, store | — |
+| `bedside_monitor_trolley_420mm` | 420 × 523 × 987 | — | fixed | — | clinic | place, support, store | — |
+| `bedside_monitor_trolley_510mm` | 510 × 523 × 987 | — | fixed | — | clinic | place, support, store | — |
+| `bedside_monitor_trolley_600mm` | 600 × 523 × 987 | — | fixed | — | clinic | place, support, store | — |
+| `bedside_monitor_trolley_690mm` | 690 × 523 × 987 | — | fixed | — | clinic | place, support, store | — |
+| `bedside_monitor_trolley_780mm` | 780 × 523 × 987 | — | fixed | — | clinic | place, support, store | — |
+| `lab_caddy_cart_420mm` | 420 × 489 × 943 | — | fixed | — | clinic | place, support, store | — |
+| `lab_caddy_cart_510mm` | 510 × 489 × 943 | — | fixed | — | clinic | place, support, store | — |
+| `lab_caddy_cart_600mm` | 600 × 489 × 943 | — | fixed | — | clinic | place, support, store | — |
+| `lab_caddy_cart_690mm` | 690 × 489 × 943 | — | fixed | — | clinic | place, support, store | — |
+| `lab_caddy_cart_780mm` | 780 × 489 × 943 | — | fixed | — | clinic | place, support, store | — |
+| `instrument_trolley_420mm` | 420 × 564 × 1030 | — | fixed | — | clinic | place, support, store | — |
+| `instrument_trolley_510mm` | 510 × 564 × 1030 | — | fixed | — | clinic | place, support, store | — |
+| `instrument_trolley_600mm` | 600 × 564 × 1030 | — | fixed | — | clinic | place, support, store | — |
+| `instrument_trolley_690mm` | 690 × 564 × 1030 | — | fixed | — | clinic | place, support, store | — |
+| `instrument_trolley_780mm` | 780 × 564 × 1030 | — | fixed | — | clinic | place, support, store | — |
+| `ward_supply_cart_420mm` | 420 × 581 × 1084 | — | fixed | — | clinic | place, support, store | — |
+| `ward_supply_cart_510mm` | 510 × 581 × 1084 | — | fixed | — | clinic | place, support, store | — |
+| `ward_supply_cart_600mm` | 600 × 581 × 1084 | — | fixed | — | clinic | place, support, store | — |
+| `ward_supply_cart_690mm` | 690 × 581 × 1084 | — | fixed | — | clinic | place, support, store | — |
+| `ward_supply_cart_780mm` | 780 × 581 × 1084 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_sample_trolley_420mm` | 420 × 442 × 914 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_sample_trolley_510mm` | 510 × 442 × 914 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_sample_trolley_600mm` | 600 × 442 × 914 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_sample_trolley_690mm` | 690 × 442 × 914 | — | fixed | — | clinic | place, support, store | — |
+| `clinic_sample_trolley_780mm` | 780 × 442 × 914 | — | fixed | — | clinic | place, support, store | — |
+
+## packing_stations
+
+![packing_stations](catalog/packing_stations.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `parcel_packing_bench_860mm` | 860 × 682 × 1257 | — | fixed | — | packing | place, pack, store | — |
+| `parcel_packing_bench_1040mm` | 1040 × 682 × 1257 | — | fixed | — | packing | place, pack, store | — |
+| `parcel_packing_bench_1220mm` | 1220 × 682 × 1257 | — | fixed | — | packing | place, pack, store | — |
+| `parcel_packing_bench_1400mm` | 1400 × 682 × 1257 | — | fixed | — | packing | place, pack, store | — |
+| `parcel_packing_bench_1580mm` | 1580 × 682 × 1257 | — | fixed | — | packing | place, pack, store | — |
+| `fulfillment_table_860mm` | 860 × 792 × 1378 | — | fixed | — | packing | place, pack, store | — |
+| `fulfillment_table_1040mm` | 1040 × 792 × 1378 | — | fixed | — | packing | place, pack, store | — |
+| `fulfillment_table_1220mm` | 1220 × 792 × 1378 | — | fixed | — | packing | place, pack, store | — |
+| `fulfillment_table_1400mm` | 1400 × 792 × 1378 | — | fixed | — | packing | place, pack, store | — |
+| `fulfillment_table_1580mm` | 1580 × 792 × 1378 | — | fixed | — | packing | place, pack, store | — |
+| `shipping_bench_860mm` | 860 × 714 × 1304 | — | fixed | — | packing | place, pack, store | — |
+| `shipping_bench_1040mm` | 1040 × 714 × 1304 | — | fixed | — | packing | place, pack, store | — |
+| `shipping_bench_1220mm` | 1220 × 714 × 1304 | — | fixed | — | packing | place, pack, store | — |
+| `shipping_bench_1400mm` | 1400 × 714 × 1304 | — | fixed | — | packing | place, pack, store | — |
+| `shipping_bench_1580mm` | 1580 × 714 × 1304 | — | fixed | — | packing | place, pack, store | — |
+| `wrap_station_860mm` | 860 × 658 × 1216 | — | fixed | — | packing | place, pack, store | — |
+| `wrap_station_1040mm` | 1040 × 658 × 1216 | — | fixed | — | packing | place, pack, store | — |
+| `wrap_station_1220mm` | 1220 × 658 × 1216 | — | fixed | — | packing | place, pack, store | — |
+| `wrap_station_1400mm` | 1400 × 658 × 1216 | — | fixed | — | packing | place, pack, store | — |
+| `wrap_station_1580mm` | 1580 × 658 × 1216 | — | fixed | — | packing | place, pack, store | — |
+| `order_packing_bench_860mm` | 860 × 837 × 1452 | — | fixed | — | packing | place, pack, store | — |
+| `order_packing_bench_1040mm` | 1040 × 837 × 1452 | — | fixed | — | packing | place, pack, store | — |
+| `order_packing_bench_1220mm` | 1220 × 837 × 1452 | — | fixed | — | packing | place, pack, store | — |
+| `order_packing_bench_1400mm` | 1400 × 837 × 1452 | — | fixed | — | packing | place, pack, store | — |
+| `order_packing_bench_1580mm` | 1580 × 837 × 1452 | — | fixed | — | packing | place, pack, store | — |
+| `mailroom_station_860mm` | 860 × 733 × 1337 | — | fixed | — | packing | place, pack, store | — |
+| `mailroom_station_1040mm` | 1040 × 733 × 1337 | — | fixed | — | packing | place, pack, store | — |
+| `mailroom_station_1220mm` | 1220 × 733 × 1337 | — | fixed | — | packing | place, pack, store | — |
+| `mailroom_station_1400mm` | 1400 × 733 × 1337 | — | fixed | — | packing | place, pack, store | — |
+| `mailroom_station_1580mm` | 1580 × 733 × 1337 | — | fixed | — | packing | place, pack, store | — |
+
+## bench_vises
+
+![bench_vises](catalog/bench_vises.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `modelers_bench_vise_156mm` | 156 × 106 × 89 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `modelers_bench_vise_184mm` | 184 × 106 × 89 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `modelers_bench_vise_212mm` | 212 × 106 × 89 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `modelers_bench_vise_240mm` | 240 × 106 × 89 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `modelers_bench_vise_268mm` | 268 × 106 × 89 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `joiners_clamp_vise_156mm` | 156 × 163 × 128 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `joiners_clamp_vise_184mm` | 184 × 163 × 128 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `joiners_clamp_vise_212mm` | 212 × 163 × 128 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `joiners_clamp_vise_240mm` | 240 × 163 × 128 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `joiners_clamp_vise_268mm` | 268 × 163 × 128 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `assembly_vise_156mm` | 156 × 137 × 108 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `assembly_vise_184mm` | 184 × 137 × 108 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `assembly_vise_212mm` | 212 × 137 × 108 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `assembly_vise_240mm` | 240 × 137 × 108 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `assembly_vise_268mm` | 268 × 137 × 108 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `instrument_vise_156mm` | 156 × 118 × 96 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `instrument_vise_184mm` | 184 × 118 × 96 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `instrument_vise_212mm` | 212 × 118 × 96 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `instrument_vise_240mm` | 240 × 118 × 96 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `instrument_vise_268mm` | 268 × 118 × 96 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `repair_vise_156mm` | 156 × 151 × 115 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `repair_vise_184mm` | 184 × 151 × 115 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `repair_vise_212mm` | 212 × 151 × 115 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `repair_vise_240mm` | 240 × 151 × 115 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `repair_vise_268mm` | 268 × 151 × 115 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `fixture_bench_vise_156mm` | 156 × 172 × 141 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `fixture_bench_vise_184mm` | 184 × 172 × 141 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `fixture_bench_vise_212mm` | 212 × 172 × 141 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `fixture_bench_vise_240mm` | 240 × 172 × 141 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+| `fixture_bench_vise_268mm` | 268 × 172 × 141 | — | articulated | clamp | workshop | grasp, slide, clamp, place | — |
+
+## linear_shuttles
+
+![linear_shuttles](catalog/linear_shuttles.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `inspection_shuttle_226mm` | 226 × 158 × 64 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `inspection_shuttle_264mm` | 264 × 158 × 64 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `inspection_shuttle_302mm` | 302 × 158 × 64 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `inspection_shuttle_340mm` | 340 × 158 × 64 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `inspection_shuttle_378mm` | 378 × 158 × 64 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `line_transfer_sled_226mm` | 226 × 184 × 72 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `line_transfer_sled_264mm` | 264 × 184 × 72 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `line_transfer_sled_302mm` | 302 × 184 × 72 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `line_transfer_sled_340mm` | 340 × 184 × 72 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `line_transfer_sled_378mm` | 378 × 184 × 72 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `tool_transfer_sled_226mm` | 226 × 198 × 83 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `tool_transfer_sled_264mm` | 264 × 198 × 83 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `tool_transfer_sled_302mm` | 302 × 198 × 83 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `tool_transfer_sled_340mm` | 340 × 198 × 83 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `tool_transfer_sled_378mm` | 378 × 198 × 83 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `packing_shuttle_226mm` | 226 × 209 × 78 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `packing_shuttle_264mm` | 264 × 209 × 78 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `packing_shuttle_302mm` | 302 × 209 × 78 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `packing_shuttle_340mm` | 340 × 209 × 78 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `packing_shuttle_378mm` | 378 × 209 × 78 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `parts_shuttle_226mm` | 226 × 143 × 61 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `parts_shuttle_264mm` | 264 × 143 × 61 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `parts_shuttle_302mm` | 302 × 143 × 61 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `parts_shuttle_340mm` | 340 × 143 × 61 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `parts_shuttle_378mm` | 378 × 143 × 61 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `sensor_test_sled_226mm` | 226 × 167 × 67 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `sensor_test_sled_264mm` | 264 × 167 × 67 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `sensor_test_sled_302mm` | 302 × 167 × 67 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `sensor_test_sled_340mm` | 340 × 167 × 67 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+| `sensor_test_sled_378mm` | 378 × 167 × 67 | — | articulated | transfer | factory | grasp, slide, transfer, place | — |
+
+## ticket_presses
+
+![ticket_presses](catalog/ticket_presses.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `date_imprinter_124mm` | 124 × 138 × 186 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `date_imprinter_144mm` | 144 × 138 × 186 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `date_imprinter_164mm` | 164 × 138 × 186 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `date_imprinter_184mm` | 184 × 138 × 186 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `date_imprinter_204mm` | 204 × 138 × 186 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `ticket_imprinter_124mm` | 124 × 127 × 161 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `ticket_imprinter_144mm` | 144 × 127 × 161 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `ticket_imprinter_164mm` | 164 × 127 × 161 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `ticket_imprinter_184mm` | 184 × 127 × 161 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `ticket_imprinter_204mm` | 204 × 127 × 161 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `time_stamp_press_124mm` | 124 × 144 × 199 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `time_stamp_press_144mm` | 144 × 144 × 199 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `time_stamp_press_164mm` | 164 × 144 × 199 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `time_stamp_press_184mm` | 184 × 144 × 199 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `time_stamp_press_204mm` | 204 × 144 × 199 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `batch_imprinter_124mm` | 124 × 165 × 218 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `batch_imprinter_144mm` | 144 × 165 × 218 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `batch_imprinter_164mm` | 164 × 165 × 218 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `batch_imprinter_184mm` | 184 × 165 × 218 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `batch_imprinter_204mm` | 204 × 165 × 218 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `folio_press_124mm` | 124 × 155 × 206 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `folio_press_144mm` | 144 × 155 × 206 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `folio_press_164mm` | 164 × 155 × 206 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `folio_press_184mm` | 184 × 155 × 206 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `folio_press_204mm` | 204 × 155 × 206 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `serial_imprinter_124mm` | 124 × 174 × 225 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `serial_imprinter_144mm` | 144 × 174 × 225 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `serial_imprinter_164mm` | 164 × 174 × 225 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `serial_imprinter_184mm` | 184 × 174 × 225 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+| `serial_imprinter_204mm` | 204 × 174 × 225 | — | articulated | stamp | office | grasp, press, stamp | spring_press |
+
+## slide_bolts
+
+![slide_bolts](catalog/slide_bolts.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `garden_gate_bolt_126mm` | 126 × 55 × 47 | — | articulated | lock | building | grasp, slide, lock | — |
+| `garden_gate_bolt_151mm` | 151 × 55 × 47 | — | articulated | lock | building | grasp, slide, lock | — |
+| `garden_gate_bolt_176mm` | 176 × 55 × 47 | — | articulated | lock | building | grasp, slide, lock | — |
+| `garden_gate_bolt_201mm` | 201 × 55 × 47 | — | articulated | lock | building | grasp, slide, lock | — |
+| `garden_gate_bolt_226mm` | 226 × 55 × 47 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shed_latch_bolt_126mm` | 126 × 62 × 53 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shed_latch_bolt_151mm` | 151 × 62 × 53 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shed_latch_bolt_176mm` | 176 × 62 × 53 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shed_latch_bolt_201mm` | 201 × 62 × 53 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shed_latch_bolt_226mm` | 226 × 62 × 53 | — | articulated | lock | building | grasp, slide, lock | — |
+| `cabinet_barrel_bolt_126mm` | 126 × 44 × 36 | — | articulated | lock | building | grasp, slide, lock | — |
+| `cabinet_barrel_bolt_151mm` | 151 × 44 × 36 | — | articulated | lock | building | grasp, slide, lock | — |
+| `cabinet_barrel_bolt_176mm` | 176 × 44 × 36 | — | articulated | lock | building | grasp, slide, lock | — |
+| `cabinet_barrel_bolt_201mm` | 201 × 44 × 36 | — | articulated | lock | building | grasp, slide, lock | — |
+| `cabinet_barrel_bolt_226mm` | 226 × 44 × 36 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shutter_slide_bolt_126mm` | 126 × 49 × 41 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shutter_slide_bolt_151mm` | 151 × 49 × 41 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shutter_slide_bolt_176mm` | 176 × 49 × 41 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shutter_slide_bolt_201mm` | 201 × 49 × 41 | — | articulated | lock | building | grasp, slide, lock | — |
+| `shutter_slide_bolt_226mm` | 226 × 49 × 41 | — | articulated | lock | building | grasp, slide, lock | — |
+| `door_tower_bolt_126mm` | 126 × 68 × 61 | — | articulated | lock | building | grasp, slide, lock | — |
+| `door_tower_bolt_151mm` | 151 × 68 × 61 | — | articulated | lock | building | grasp, slide, lock | — |
+| `door_tower_bolt_176mm` | 176 × 68 × 61 | — | articulated | lock | building | grasp, slide, lock | — |
+| `door_tower_bolt_201mm` | 201 × 68 × 61 | — | articulated | lock | building | grasp, slide, lock | — |
+| `door_tower_bolt_226mm` | 226 × 68 × 61 | — | articulated | lock | building | grasp, slide, lock | — |
+| `workshop_gate_bolt_126mm` | 126 × 72 × 65 | — | articulated | lock | building | grasp, slide, lock | — |
+| `workshop_gate_bolt_151mm` | 151 × 72 × 65 | — | articulated | lock | building | grasp, slide, lock | — |
+| `workshop_gate_bolt_176mm` | 176 × 72 × 65 | — | articulated | lock | building | grasp, slide, lock | — |
+| `workshop_gate_bolt_201mm` | 201 × 72 × 65 | — | articulated | lock | building | grasp, slide, lock | — |
+| `workshop_gate_bolt_226mm` | 226 × 72 × 65 | — | articulated | lock | building | grasp, slide, lock | — |
+
+## lift_stages
+
+![lift_stages](catalog/lift_stages.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `optics_elevator_167mm` | 167 × 168 × 137 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `optics_elevator_199mm` | 199 × 168 × 137 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `optics_elevator_231mm` | 231 × 168 × 137 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `optics_elevator_263mm` | 263 × 168 × 137 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `optics_elevator_295mm` | 295 × 168 × 137 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `camera_elevator_167mm` | 167 × 154 × 119 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `camera_elevator_199mm` | 199 × 154 × 119 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `camera_elevator_231mm` | 231 × 154 × 119 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `camera_elevator_263mm` | 263 × 154 × 119 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `camera_elevator_295mm` | 295 × 154 × 119 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `sample_lift_stage_167mm` | 167 × 138 × 112 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `sample_lift_stage_199mm` | 199 × 138 × 112 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `sample_lift_stage_231mm` | 231 × 138 × 112 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `sample_lift_stage_263mm` | 263 × 138 × 112 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `sample_lift_stage_295mm` | 295 × 138 × 112 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `instrument_elevator_167mm` | 167 × 211 × 176 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `instrument_elevator_199mm` | 199 × 211 × 176 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `instrument_elevator_231mm` | 231 × 211 × 176 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `instrument_elevator_263mm` | 263 × 211 × 176 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `instrument_elevator_295mm` | 295 × 211 × 176 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `test_head_elevator_167mm` | 167 × 192 × 154 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `test_head_elevator_199mm` | 199 × 192 × 154 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `test_head_elevator_231mm` | 231 × 192 × 154 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `test_head_elevator_263mm` | 263 × 192 × 154 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `test_head_elevator_295mm` | 295 × 192 × 154 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `metrology_elevator_167mm` | 167 × 229 × 188 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `metrology_elevator_199mm` | 199 × 229 × 188 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `metrology_elevator_231mm` | 231 × 229 × 188 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `metrology_elevator_263mm` | 263 × 229 × 188 | — | articulated | raise | laboratory | grasp, raise, position | — |
+| `metrology_elevator_295mm` | 295 × 229 × 188 | — | articulated | raise | laboratory | grasp, raise, position | — |
+
+## indexing_dials
+
+![indexing_dials](catalog/indexing_dials.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `three_position_dial_105mm` | 105 × 132 × 67 | — | articulated | select | inspection | grasp, turn, select | — |
+| `three_position_dial_126mm` | 126 × 132 × 67 | — | articulated | select | inspection | grasp, turn, select | — |
+| `three_position_dial_147mm` | 147 × 132 × 67 | — | articulated | select | inspection | grasp, turn, select | — |
+| `three_position_dial_168mm` | 168 × 132 × 67 | — | articulated | select | inspection | grasp, turn, select | — |
+| `three_position_dial_189mm` | 189 × 132 × 67 | — | articulated | select | inspection | grasp, turn, select | — |
+| `quadrant_selector_105mm` | 105 × 149 × 64 | — | articulated | select | inspection | grasp, turn, select | — |
+| `quadrant_selector_126mm` | 126 × 149 × 64 | — | articulated | select | inspection | grasp, turn, select | — |
+| `quadrant_selector_147mm` | 147 × 149 × 64 | — | articulated | select | inspection | grasp, turn, select | — |
+| `quadrant_selector_168mm` | 168 × 149 × 64 | — | articulated | select | inspection | grasp, turn, select | — |
+| `quadrant_selector_189mm` | 189 × 149 × 64 | — | articulated | select | inspection | grasp, turn, select | — |
+| `range_selector_dial_105mm` | 105 × 169 × 75 | — | articulated | select | inspection | grasp, turn, select | — |
+| `range_selector_dial_126mm` | 126 × 169 × 75 | — | articulated | select | inspection | grasp, turn, select | — |
+| `range_selector_dial_147mm` | 147 × 169 × 75 | — | articulated | select | inspection | grasp, turn, select | — |
+| `range_selector_dial_168mm` | 168 × 169 × 75 | — | articulated | select | inspection | grasp, turn, select | — |
+| `range_selector_dial_189mm` | 189 × 169 × 75 | — | articulated | select | inspection | grasp, turn, select | — |
+| `channel_selector_dial_105mm` | 105 × 194 × 87 | — | articulated | select | inspection | grasp, turn, select | — |
+| `channel_selector_dial_126mm` | 126 × 194 × 87 | — | articulated | select | inspection | grasp, turn, select | — |
+| `channel_selector_dial_147mm` | 147 × 194 × 87 | — | articulated | select | inspection | grasp, turn, select | — |
+| `channel_selector_dial_168mm` | 168 × 194 × 87 | — | articulated | select | inspection | grasp, turn, select | — |
+| `channel_selector_dial_189mm` | 189 × 194 × 87 | — | articulated | select | inspection | grasp, turn, select | — |
+| `instrument_selector_105mm` | 105 × 172 × 79 | — | articulated | select | inspection | grasp, turn, select | — |
+| `instrument_selector_126mm` | 126 × 172 × 79 | — | articulated | select | inspection | grasp, turn, select | — |
+| `instrument_selector_147mm` | 147 × 172 × 79 | — | articulated | select | inspection | grasp, turn, select | — |
+| `instrument_selector_168mm` | 168 × 172 × 79 | — | articulated | select | inspection | grasp, turn, select | — |
+| `instrument_selector_189mm` | 189 × 172 × 79 | — | articulated | select | inspection | grasp, turn, select | — |
+| `station_indexer_105mm` | 105 × 181 × 83 | — | articulated | select | inspection | grasp, turn, select | — |
+| `station_indexer_126mm` | 126 × 181 × 83 | — | articulated | select | inspection | grasp, turn, select | — |
+| `station_indexer_147mm` | 147 × 181 × 83 | — | articulated | select | inspection | grasp, turn, select | — |
+| `station_indexer_168mm` | 168 × 181 × 83 | — | articulated | select | inspection | grasp, turn, select | — |
+| `station_indexer_189mm` | 189 × 181 × 83 | — | articulated | select | inspection | grasp, turn, select | — |
+
+## hand_capstans
+
+![hand_capstans](catalog/hand_capstans.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dinghy_capstan_146mm` | 146 × 153 × 128 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dinghy_capstan_174mm` | 174 × 153 × 128 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dinghy_capstan_202mm` | 202 × 153 × 128 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dinghy_capstan_230mm` | 230 × 153 × 128 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dinghy_capstan_258mm` | 258 × 153 × 128 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `mooring_winch_146mm` | 146 × 181 × 152 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `mooring_winch_174mm` | 174 × 181 × 152 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `mooring_winch_202mm` | 202 × 181 × 152 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `mooring_winch_230mm` | 230 × 181 × 152 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `mooring_winch_258mm` | 258 × 181 × 152 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `awning_winch_146mm` | 146 × 161 × 135 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `awning_winch_174mm` | 174 × 161 × 135 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `awning_winch_202mm` | 202 × 161 × 135 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `awning_winch_230mm` | 230 × 161 × 135 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `awning_winch_258mm` | 258 × 161 × 135 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dock_line_capstan_146mm` | 146 × 199 × 179 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dock_line_capstan_174mm` | 174 × 199 × 179 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dock_line_capstan_202mm` | 202 × 199 × 179 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dock_line_capstan_230mm` | 230 × 199 × 179 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `dock_line_capstan_258mm` | 258 × 199 × 179 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `sail_winch_146mm` | 146 × 173 × 148 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `sail_winch_174mm` | 174 × 173 × 148 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `sail_winch_202mm` | 202 × 173 × 148 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `sail_winch_230mm` | 230 × 173 × 148 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `sail_winch_258mm` | 258 × 173 × 148 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `hoist_line_winch_146mm` | 146 × 218 × 191 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `hoist_line_winch_174mm` | 174 × 218 × 191 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `hoist_line_winch_202mm` | 202 × 218 × 191 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `hoist_line_winch_230mm` | 230 × 218 × 191 | — | articulated | wind | marine | grasp, wind, turn | — |
+| `hoist_line_winch_258mm` | 258 × 218 × 191 | — | articulated | wind | marine | grasp, wind, turn | — |
+
+## barrier_arms
+
+![barrier_arms](catalog/barrier_arms.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `parcel_lane_barrier_540mm` | 540 × 118 × 197 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `parcel_lane_barrier_645mm` | 645 × 118 × 197 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `parcel_lane_barrier_750mm` | 750 × 118 × 197 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `parcel_lane_barrier_855mm` | 855 × 118 × 197 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `parcel_lane_barrier_960mm` | 960 × 118 × 197 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `station_exit_gate_540mm` | 540 × 147 × 227 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `station_exit_gate_645mm` | 645 × 147 × 227 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `station_exit_gate_750mm` | 750 × 147 × 227 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `station_exit_gate_855mm` | 855 × 147 × 227 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `station_exit_gate_960mm` | 960 × 147 × 227 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `loading_lane_arm_540mm` | 540 × 136 × 204 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `loading_lane_arm_645mm` | 645 × 136 × 204 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `loading_lane_arm_750mm` | 750 × 136 × 204 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `loading_lane_arm_855mm` | 855 × 136 × 204 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `loading_lane_arm_960mm` | 960 × 136 × 204 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `carpark_entry_arm_540mm` | 540 × 151 × 259 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `carpark_entry_arm_645mm` | 645 × 151 × 259 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `carpark_entry_arm_750mm` | 750 × 151 × 259 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `carpark_entry_arm_855mm` | 855 × 151 × 259 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `carpark_entry_arm_960mm` | 960 × 151 × 259 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `yard_crossing_arm_540mm` | 540 × 164 × 274 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `yard_crossing_arm_645mm` | 645 × 164 × 274 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `yard_crossing_arm_750mm` | 750 × 164 × 274 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `yard_crossing_arm_855mm` | 855 × 164 × 274 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `yard_crossing_arm_960mm` | 960 × 164 × 274 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `stockroom_gate_arm_540mm` | 540 × 109 × 183 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `stockroom_gate_arm_645mm` | 645 × 109 × 183 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `stockroom_gate_arm_750mm` | 750 × 109 × 183 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `stockroom_gate_arm_855mm` | 855 × 109 × 183 | — | articulated | raise | depot | grasp, raise, gate | — |
+| `stockroom_gate_arm_960mm` | 960 × 109 × 183 | — | articulated | raise | depot | grasp, raise, gate | — |
+
+## swing_diverters
+
+![swing_diverters](catalog/swing_diverters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `parcel_diverter_224mm` | 224 × 241 × 103 | — | articulated | route | factory | grasp, turn, route | — |
+| `parcel_diverter_262mm` | 262 × 241 × 103 | — | articulated | route | factory | grasp, turn, route | — |
+| `parcel_diverter_300mm` | 300 × 241 × 103 | — | articulated | route | factory | grasp, turn, route | — |
+| `parcel_diverter_338mm` | 338 × 241 × 103 | — | articulated | route | factory | grasp, turn, route | — |
+| `parcel_diverter_376mm` | 376 × 241 × 103 | — | articulated | route | factory | grasp, turn, route | — |
+| `line_diverter_224mm` | 224 × 262 × 111 | — | articulated | route | factory | grasp, turn, route | — |
+| `line_diverter_262mm` | 262 × 262 × 111 | — | articulated | route | factory | grasp, turn, route | — |
+| `line_diverter_300mm` | 300 × 262 × 111 | — | articulated | route | factory | grasp, turn, route | — |
+| `line_diverter_338mm` | 338 × 262 × 111 | — | articulated | route | factory | grasp, turn, route | — |
+| `line_diverter_376mm` | 376 × 262 × 111 | — | articulated | route | factory | grasp, turn, route | — |
+| `carton_diverter_224mm` | 224 × 291 × 124 | — | articulated | route | factory | grasp, turn, route | — |
+| `carton_diverter_262mm` | 262 × 291 × 124 | — | articulated | route | factory | grasp, turn, route | — |
+| `carton_diverter_300mm` | 300 × 291 × 124 | — | articulated | route | factory | grasp, turn, route | — |
+| `carton_diverter_338mm` | 338 × 291 × 124 | — | articulated | route | factory | grasp, turn, route | — |
+| `carton_diverter_376mm` | 376 × 291 × 124 | — | articulated | route | factory | grasp, turn, route | — |
+| `part_gate_diverter_224mm` | 224 × 223 × 91 | — | articulated | route | factory | grasp, turn, route | — |
+| `part_gate_diverter_262mm` | 262 × 223 × 91 | — | articulated | route | factory | grasp, turn, route | — |
+| `part_gate_diverter_300mm` | 300 × 223 × 91 | — | articulated | route | factory | grasp, turn, route | — |
+| `part_gate_diverter_338mm` | 338 × 223 × 91 | — | articulated | route | factory | grasp, turn, route | — |
+| `part_gate_diverter_376mm` | 376 × 223 × 91 | — | articulated | route | factory | grasp, turn, route | — |
+| `sort_arm_diverter_224mm` | 224 × 273 × 117 | — | articulated | route | factory | grasp, turn, route | — |
+| `sort_arm_diverter_262mm` | 262 × 273 × 117 | — | articulated | route | factory | grasp, turn, route | — |
+| `sort_arm_diverter_300mm` | 300 × 273 × 117 | — | articulated | route | factory | grasp, turn, route | — |
+| `sort_arm_diverter_338mm` | 338 × 273 × 117 | — | articulated | route | factory | grasp, turn, route | — |
+| `sort_arm_diverter_376mm` | 376 × 273 × 117 | — | articulated | route | factory | grasp, turn, route | — |
+| `freight_diverter_224mm` | 224 × 314 × 139 | — | articulated | route | factory | grasp, turn, route | — |
+| `freight_diverter_262mm` | 262 × 314 × 139 | — | articulated | route | factory | grasp, turn, route | — |
+| `freight_diverter_300mm` | 300 × 314 × 139 | — | articulated | route | factory | grasp, turn, route | — |
+| `freight_diverter_338mm` | 338 × 314 × 139 | — | articulated | route | factory | grasp, turn, route | — |
+| `freight_diverter_376mm` | 376 × 314 × 139 | — | articulated | route | factory | grasp, turn, route | — |
+
+## hinged_cases
+
+![hinged_cases](catalog/hinged_cases.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `calibration_hardcase_206mm` | 206 × 186 × 103 | — | articulated | open | field_service | grasp, open, store | — |
+| `calibration_hardcase_246mm` | 246 × 186 × 103 | — | articulated | open | field_service | grasp, open, store | — |
+| `calibration_hardcase_286mm` | 286 × 186 × 103 | — | articulated | open | field_service | grasp, open, store | — |
+| `calibration_hardcase_326mm` | 326 × 186 × 103 | — | articulated | open | field_service | grasp, open, store | — |
+| `calibration_hardcase_366mm` | 366 × 186 × 103 | — | articulated | open | field_service | grasp, open, store | — |
+| `lens_hardcase_206mm` | 206 × 214 × 127 | — | articulated | open | field_service | grasp, open, store | — |
+| `lens_hardcase_246mm` | 246 × 214 × 127 | — | articulated | open | field_service | grasp, open, store | — |
+| `lens_hardcase_286mm` | 286 × 214 × 127 | — | articulated | open | field_service | grasp, open, store | — |
+| `lens_hardcase_326mm` | 326 × 214 × 127 | — | articulated | open | field_service | grasp, open, store | — |
+| `lens_hardcase_366mm` | 366 × 214 × 127 | — | articulated | open | field_service | grasp, open, store | — |
+| `drill_hardcase_206mm` | 206 × 239 × 139 | — | articulated | open | field_service | grasp, open, store | — |
+| `drill_hardcase_246mm` | 246 × 239 × 139 | — | articulated | open | field_service | grasp, open, store | — |
+| `drill_hardcase_286mm` | 286 × 239 × 139 | — | articulated | open | field_service | grasp, open, store | — |
+| `drill_hardcase_326mm` | 326 × 239 × 139 | — | articulated | open | field_service | grasp, open, store | — |
+| `drill_hardcase_366mm` | 366 × 239 × 139 | — | articulated | open | field_service | grasp, open, store | — |
+| `fitting_hardcase_206mm` | 206 × 196 × 114 | — | articulated | open | field_service | grasp, open, store | — |
+| `fitting_hardcase_246mm` | 246 × 196 × 114 | — | articulated | open | field_service | grasp, open, store | — |
+| `fitting_hardcase_286mm` | 286 × 196 × 114 | — | articulated | open | field_service | grasp, open, store | — |
+| `fitting_hardcase_326mm` | 326 × 196 × 114 | — | articulated | open | field_service | grasp, open, store | — |
+| `fitting_hardcase_366mm` | 366 × 196 × 114 | — | articulated | open | field_service | grasp, open, store | — |
+| `cable_hardcase_206mm` | 206 × 221 × 119 | — | articulated | open | field_service | grasp, open, store | — |
+| `cable_hardcase_246mm` | 246 × 221 × 119 | — | articulated | open | field_service | grasp, open, store | — |
+| `cable_hardcase_286mm` | 286 × 221 × 119 | — | articulated | open | field_service | grasp, open, store | — |
+| `cable_hardcase_326mm` | 326 × 221 × 119 | — | articulated | open | field_service | grasp, open, store | — |
+| `cable_hardcase_366mm` | 366 × 221 × 119 | — | articulated | open | field_service | grasp, open, store | — |
+| `field_instrument_case_206mm` | 206 × 252 × 145 | — | articulated | open | field_service | grasp, open, store | — |
+| `field_instrument_case_246mm` | 246 × 252 × 145 | — | articulated | open | field_service | grasp, open, store | — |
+| `field_instrument_case_286mm` | 286 × 252 × 145 | — | articulated | open | field_service | grasp, open, store | — |
+| `field_instrument_case_326mm` | 326 × 252 × 145 | — | articulated | open | field_service | grasp, open, store | — |
+| `field_instrument_case_366mm` | 366 × 252 × 145 | — | articulated | open | field_service | grasp, open, store | — |
+
 ## lounge
 
 ![lounge](catalog/lounge.jpg)
@@ -5075,6 +9637,8 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `transit_paving` | 14400 × 10800 × 72 | — | fixed | — | transport | support | — |
 | `dispatch_apron` | 14400 × 12000 × 72 | — | fixed | — | transport | support | — |
 | `freight_apron` | 21600 × 13200 × 72 | — | fixed | — | warehouse | support | — |
+| `glasshouse_floor` | 6800 × 5600 × 72 | — | fixed | — | horticulture | support | — |
+| `turning_cell_floor` | 5600 × 4200 × 72 | — | fixed | — | manufacturing | support | — |
 
 ## robot_arms
 
@@ -5082,6 +9646,9 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cylindrical_robot` | 307 × 738 × 947 | — | fixed | — | manipulation | attach, grasp, clamp | — |
+| `polar_loading_robot` | 478 × 1024 × 1322 | — | fixed | — | assembly | attach, expand, grasp | — |
+| `panda_arm` | 227 × 639 × 756 | — | fixed | — | assembly | attach, grasp | — |
 | `delta_picker_robot` | 1185 × 1081 × 1137 | — | fixed | — | production | pick, transfer, release | — |
 | `bimanual_assembly_robot` | 1176 × 793 × 890 | — | fixed | — | assembly | inspect, test, pick, release | — |
 | `desktop_teaching_arm` | 362 × 206 × 260 | — | fixed | — | education | grasp, inspect | — |
@@ -5109,6 +9676,34 @@ A size suffix such as `_220mm` gives the X dimension, or the diameter for a roun
 | `ticket_machine` | 636 × 524 × 1676 | — | fixed | — | transport | read, pay, collect | — |
 | `departure_board` | 876 × 432 × 2724 | — | fixed | — | transport | read, navigate | — |
 | `street_lamp` | 391 × 1551 × 4010 | — | fixed | — | transport | illuminate | — |
+
+## turning_equipment
+
+![turning_equipment](catalog/turning_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lathe_bed` | 1572 × 964 × 783 | — | fixed | — | manufacturing | support, align | — |
+| `spindle_headstock` | 749 × 657 × 848 | — | fixed | — | manufacturing | mount, drive | — |
+| `independent_lathe_chuck` | 191 × 340 × 340 | — | articulated | upper_jaw, lower_jaw, near_jaw, far_jaw | manufacturing | clamp, release | — |
+| `indexing_turret` | 531 × 650 × 515 | — | articulated | index | manufacturing | index, cut | — |
+| `coolant_reservoir` | 354 × 544 × 656 | — | fixed | — | manufacturing | fill, pump | — |
+| `lathe_splashback` | 1500 × 193 × 1035 | — | fixed | — | manufacturing | shield, illuminate | — |
+| `stock_carousel` | 675 × 675 × 800 | — | articulated | index | manufacturing | index, present | — |
+| `bushing_nest` | 130 × 130 × 55 | — | fixed | — | manufacturing | seat, locate | — |
+
+## stage_equipment
+
+![stage_equipment](catalog/stage_equipment.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `stage_piano` | 1082 × 312 × 138 | — | articulated | key_c2, key_cs2, key_d2, key_ds2, key_e2, key_f2, key_fs2, key_g2, key_gs2, key_a2, key_as2, key_b2, key_c3, key_cs3, key_d3, key_ds3, key_e3, key_f3, key_fs3, key_g3, key_gs3, key_a3, key_as3, key_b3, key_c4, key_cs4, key_d4, key_ds4, key_e4, key_f4, key_fs4, key_g4, key_gs4, key_a4, key_as4, key_b4, key_c5, key_cs5, key_d5, key_ds5, key_e5, key_f5, key_fs5, key_g5, key_gs5, key_a5, key_as5, key_b5, key_c6, key_cs6, key_d6, key_ds6, key_e6, key_f6, key_fs6, key_g6, key_gs6, key_a6, key_as6, key_b6, key_c7 | music | play, press | — |
+| `keyboard_cross_stand` | 1154 × 435 × 712 | — | fixed | — | music | support | — |
+| `sustain_pedal` | 84 × 204 × 59 | — | articulated | press | music | press, release | — |
+| `pendulum_metronome` | 108 × 126 × 206 | — | articulated | beat | music | swing | — |
+| `nearfield_stand` | 368 × 403 × 1013 | — | fixed | — | music | support | — |
+| `wood_diffuser_screen` | 701 × 469 × 1831 | — | fixed | — | music | partition | — |
 
 ## terrain_equipment
 

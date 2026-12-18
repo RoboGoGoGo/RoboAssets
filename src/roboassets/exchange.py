@@ -10,6 +10,7 @@ import numpy as np
 
 from .model import Asset, Part
 from .solids import body_frame
+from .surfaces import has_dimples
 
 _FORMATS = {
     ".glb": "glb",
@@ -43,6 +44,8 @@ def _losses(a, kind):
     else:
         if a.markings:
             yield "Printed regions require the visual GLB or native renderer."
+        if any(has_dimples(a.name, p) for p in a.parts):
+            yield "Golf ball dimples require the visual GLB or native renderer."
         if any(p.profile or p.bevel or p.finish.pattern != "plain" for p in a.parts):
             yield "Surface details such as bevels and procedural finishes are simplified."
         if kind != "mjcf" and any(p.profile for p in a.parts):
@@ -245,12 +248,20 @@ def _glb(model):
     from .printing import surface, texture
     from .robots import robot_design
     from .robots.bodywork import casings, rotation, skin
-    from .surfaces import housing, loop_segment
+    from .surfaces import golf_ball, housing, loft, loop_segment, revolved
 
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
     design = robot_design(model.name)
     panels = casings(model.name)
+
+    def surface_mesh(vertices, faces, normals):
+        return tm.Trimesh(
+            vertices=vertices.copy(),
+            faces=faces.copy(),
+            vertex_normals=normals.copy(),
+            process=False,
+        )
 
     def add(mesh, p, name, material, uv=None):
         mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
@@ -267,30 +278,34 @@ def _glb(model):
         profile = skin(p, panels.get(p.name))
         if profile:
             _, dims, axis = profile.primitive()
-            mesh = (
-                tm.creation.revolve(np.asarray(profile.contour), sections=48)
-                if profile.contour
-                else housing(profile.kind, dims, axis, profile.edge, angles=profile.angles)
-            )
+            if profile.sections:
+                mesh = surface_mesh(*loft(profile.sections))
+            elif profile.contour:
+                mesh = surface_mesh(*revolved(profile.contour))
+            else:
+                mesh = housing(profile.kind, dims, axis, profile.edge, angles=profile.angles)
             orient = np.eye(4)
             orient[:3, :3] = rotation(profile.angles)
             mesh.apply_transform(orient)
         elif segment := loop(model.name, p.name):
-            v, f, n = loop_segment(size, segment)
-            mesh = tm.Trimesh(
-                vertices=v.copy(), faces=f.copy(), vertex_normals=n.copy(), process=False
-            )
+            mesh = surface_mesh(*loop_segment(size, segment))
         elif p.bevel and kind in ("box", "cylinder"):
             mesh = housing(kind, size, axis, p.bevel, compact=not design)
         elif p.profile:
-            mesh = tm.creation.revolve(np.array(p.profile), sections=48)
+            mesh = surface_mesh(*revolved(p.profile))
         elif kind == "box":
             mesh = tm.creation.box(size)
+        elif has_dimples(model.name, p):
+            mesh = surface_mesh(*golf_ball(size[0]))
         elif kind == "sphere":
             mesh = tm.creation.icosphere(radius=size[0])
+            mesh.vertex_normals = mesh.vertices / size[0]
         else:
-            mesh = tm.creation.cylinder(*size, sections=48)
-            mesh.vertices = mesh.vertices @ np.roll(np.eye(3), "xyz".index(axis) + 1, axis=0).T
+            r, h = size[0], size[1] / 2
+            mesh = surface_mesh(*revolved(((0, -h), (r, -h), (r, h), (0, h))))
+            orient = np.eye(4)
+            orient[:3, :3] = np.roll(np.eye(3), "xyz".index(axis) + 1, axis=0)
+            mesh.apply_transform(orient)
         f = p.finish
         color = np.rint((np.array(f.rgb) / 255) ** 2.2 * 255).astype(np.uint8)
         add(

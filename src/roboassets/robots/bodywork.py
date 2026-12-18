@@ -16,6 +16,7 @@ class Panel(Block):
     edge: float = 0
     kind: str = "box"
     contour: tuple = ()
+    sections: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ class Skin:
     edge: float
     kind: str
     contour: tuple = ()
+    sections: tuple = ()
 
     def primitive(self):
         """URDF has no ellipsoid. Enclose that surface in its local box."""
@@ -126,6 +128,7 @@ def skin(part, panel):
                 panel.edge * scale,
                 panel.kind,
                 tuple((r * scale, h * scale) for r, h in panel.contour),
+                tuple(tuple(value * scale for value in row) for row in panel.sections),
             )
     return None
 
@@ -136,6 +139,10 @@ def casings(name):
     from . import robot_design
 
     design = DESIGNS.get(name) or robot_design(name)
+    if not design and name.endswith("mm"):
+        from ..stock import design_for_size
+
+        design = design_for_size(name)
     if not design:
         return {}
     prefix = "body" if design.grams else "fixed"

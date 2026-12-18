@@ -7,8 +7,6 @@ from .model import Finish
 from .presets import RECIPES as _BASE
 from .presets import Recipe, records
 
-OPEN = {"mixing_bowls", "ramekins", "planters", "beakers"}
-
 
 @dataclass(frozen=True)
 class Module:
@@ -17,6 +15,7 @@ class Module:
     size: tuple
     finish: Finish
     count: int
+    width_scale: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -42,7 +41,12 @@ class Line:
         if self.grams is None:
             # Hardware and rail spacing depend on the fixture family.
             return Module(
-                self.family, self.motion, (width, *self.dimensions), self.finish, self.detail
+                self.family,
+                self.motion,
+                (width, *self.dimensions),
+                self.finish,
+                self.detail,
+                width / self.middle,
             )
         scale = width / self.middle
         size = (width, *(round(mm * (0.55 + 0.45 * scale)) for mm in self.dimensions))
@@ -61,8 +65,18 @@ class Series(Mapping):
         self.base = base or {}
         self.lines = {}
         self.aliases = {}
+        self.facets = {}
+        self.vessels = set()
         for name, group, values, finish, feature in records(collection):
             free = collection == "products"
+            family = group["family"]
+            if "facets" in group and family not in self.facets:
+                self.facets[family] = {
+                    key: tuple(value) if isinstance(value, list) else value
+                    for key, value in group["facets"].items()
+                }
+            if group.get("vessel"):
+                self.vessels.add(family)
             widths = tuple(group["widths_mm"])
             if (
                 not widths
@@ -72,7 +86,7 @@ class Series(Mapping):
                 raise ValueError(f"Invalid widths for {name}")
             line = Line(
                 name,
-                group["family"],
+                family,
                 group.get("motion", "free"),
                 widths,
                 values[:-1] if free else values,
@@ -106,3 +120,4 @@ class Series(Mapping):
 
 RECIPES = Series("products", _BASE)
 MODULES = Series("modules")
+OPEN = {"mixing_bowls", "ramekins", "planters", "beakers"} | RECIPES.vessels

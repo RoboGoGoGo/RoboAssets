@@ -95,5 +95,305 @@
       ["sample_slide", 349, 142, "teal", 4],
       ["pantry_slide", 461, 226, "oak", 3]
     ]
+  },
+  {
+    "family": "console_tables",
+    "motion": "fixed",
+    "widths_mm": [780, 920, 1060, 1200, 1340],
+    "facets": {"environment": "entryway", "interactions": ["place", "store", "support"], "materials": ["wood", "brass", "steel"]},
+    "detail": "Number of slats in the lower shelf.",
+    "rows": [
+      ["hall_console", 315, 786, "oak", 5],
+      ["foyer_console", 358, 824, "teal", 6],
+      ["sofa_console", 284, 678, "ink", 7],
+      ["lobby_console", 405, 887, "rail", 8],
+      ["corridor_console", 294, 742, "mint", 4],
+      ["reception_console", 429, 914, "clay", 9]
+    ]
+  },
+  {
+    "family": "nightstands",
+    "motion": "fixed",
+    "widths_mm": [300, 365, 430, 495, 560],
+    "facets": {"environment": "bedroom", "interactions": ["place", "store", "reach"], "materials": ["wood"]},
+    "detail": "Number of open bedside shelves below the top.",
+    "rows": [
+      ["guest_nightstand", 369, 515, "oak", 2],
+      ["reading_nightstand", 398, 579, "teal", 3],
+      ["low_bedside_unit", 344, 421, "mint", 1],
+      ["loft_bedside_unit", 416, 685, "blue", 4],
+      ["narrow_bedside_unit", 312, 612, "ivory", 5],
+      ["hotel_nightstand", 444, 746, "ink", 6]
+    ]
+  },
+  {
+    "family": "record_consoles",
+    "motion": "fixed",
+    "widths_mm": [640, 800, 960, 1120, 1280],
+    "facets": {"environment": "living_room", "interactions": ["place", "store", "sort"], "materials": ["wood", "steel"]},
+    "detail": "Number of vertical record slots.",
+    "rows": [
+      ["vinyl_console", 384, 671, "oak", 4],
+      ["album_sideboard", 427, 729, "blue", 6],
+      ["listening_station", 466, 803, "ink", 5],
+      ["lp_storage_console", 395, 642, "rail", 8],
+      ["record_kiosk", 443, 862, "teal", 7],
+      ["music_console", 403, 748, "leaf", 9]
+    ]
+  },
+  {
+    "family": "potting_benches",
+    "motion": "fixed",
+    "widths_mm": [720, 890, 1060, 1230, 1400],
+    "facets": {"environment": "greenhouse", "interactions": ["place", "plant", "store"], "materials": ["wood", "steel"]},
+    "detail": "Number of backboard rails above the work surface.",
+    "rows": [
+      ["seed_starting_bench", 532, 1175, "leaf", 3],
+      ["garden_worktable", 581, 1269, "teal", 4],
+      ["orchid_workbench", 505, 1117, "oak", 2],
+      ["nursery_workbench", 637, 1344, "mint", 6],
+      ["soil_mixing_table", 667, 1280, "rail", 5],
+      ["potting_station", 614, 1420, "blue", 7]
+    ]
+  },
+  {
+    "family": "work_islands",
+    "motion": "fixed",
+    "widths_mm": [960, 1120, 1280, 1440, 1600],
+    "facets": {"environment": "kitchen", "interactions": ["place", "prepare", "store"], "materials": ["wood", "polymer", "steel"]},
+    "detail": "Number of open sections below the cutting top.",
+    "rows": [
+      ["prep_island", 741, 914, "ivory", 3],
+      ["bakers_island", 806, 868, "oak", 2],
+      ["butcher_block_island", 784, 939, "teal", 4],
+      ["galley_island", 608, 881, "blue", 5],
+      ["serving_island", 715, 974, "ink", 6],
+      ["pastry_island", 853, 926, "mint", 7]
+    ]
+  },
+  {
+    "family": "display_counters",
+    "motion": "fixed",
+    "widths_mm": [840, 1000, 1160, 1320, 1480],
+    "facets": {"environment": "retail", "interactions": ["place", "display", "stock"], "materials": ["steel", "glass", "paper"]},
+    "detail": "Number of vertical display bays under the glass.",
+    "rows": [
+      ["jewelry_showcase", 462, 953, "brass", 4],
+      ["electronics_showcase", 588, 1031, "ink", 3],
+      ["museum_counter", 651, 991, "steel", 2],
+      ["watch_showcase", 509, 928, "teal", 5],
+      ["optical_display_case", 567, 1083, "blue", 6],
+      ["collectibles_counter", 632, 1012, "ivory", 7]
+    ]
+  },
+  {
+    "family": "shoe_benches",
+    "motion": "fixed",
+    "widths_mm": [570, 700, 830, 960, 1090],
+    "facets": {"environment": "entryway", "interactions": ["place", "sit", "store"], "materials": ["wood", "steel"]},
+    "detail": "Number of horizontal shoe supports below the seat.",
+    "rows": [
+      ["boot_bench", 411, 496, "oak", 3],
+      ["mudroom_bench", 453, 535, "teal", 4],
+      ["entry_seat_rack", 371, 462, "blue", 5],
+      ["locker_room_bench", 485, 516, "ink", 6],
+      ["slipper_bench", 318, 403, "mint", 8],
+      ["changing_room_seat", 394, 487, "rail", 7]
+    ]
+  },
+  {
+    "family": "raised_walkways",
+    "motion": "fixed",
+    "widths_mm": [680, 810, 940, 1070, 1200],
+    "facets": {"environment": "factory", "interactions": ["place", "walk", "support"], "materials": ["steel", "polymer"]},
+    "detail": "Number of guard posts along each side of the raised deck.",
+    "rows": [
+      ["service_catwalk", 1930, 1290, "steel", 4],
+      ["loading_walkway", 1610, 1180, "blue", 3],
+      ["inspection_catwalk", 2490, 1440, "citrus", 5],
+      ["factory_crossing", 2780, 1360, "ink", 6],
+      ["platform_walkway", 3120, 1270, "teal", 7],
+      ["line_access_bridge", 1360, 1210, "gold", 2]
+    ]
+  },
+  {
+    "family": "instrument_carts",
+    "motion": "fixed",
+    "widths_mm": [420, 510, 600, 690, 780],
+    "facets": {"environment": "clinic", "interactions": ["place", "support", "store"], "materials": ["steel", "rubber"]},
+    "detail": "Number of equipment trays below the top.",
+    "rows": [
+      ["clinic_trolley", 467, 907, "ivory", 2],
+      ["bedside_monitor_trolley", 523, 987, "blue", 1],
+      ["lab_caddy_cart", 489, 943, "mint", 3],
+      ["instrument_trolley", 564, 1030, "steel", 4],
+      ["ward_supply_cart", 581, 1084, "teal", 5],
+      ["clinic_sample_trolley", 442, 914, "red", 6]
+    ]
+  },
+  {
+    "family": "packing_stations",
+    "motion": "fixed",
+    "widths_mm": [860, 1040, 1220, 1400, 1580],
+    "facets": {"environment": "packing", "interactions": ["place", "pack", "store"], "materials": ["steel", "paper", "wood"]},
+    "detail": "Number of packing rolls on the rear spindle.",
+    "rows": [
+      ["parcel_packing_bench", 682, 1257, "blue", 3],
+      ["fulfillment_table", 792, 1378, "steel", 5],
+      ["shipping_bench", 714, 1304, "teal", 4],
+      ["wrap_station", 658, 1216, "mint", 2],
+      ["order_packing_bench", 837, 1452, "ink", 6],
+      ["mailroom_station", 733, 1337, "red", 7]
+    ]
+  },
+  {
+    "family": "bench_vises",
+    "motion": "articulated",
+    "widths_mm": [156, 184, 212, 240, 268],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "slide", "clamp", "place"], "materials": ["steel", "rubber"], "mechanisms": ["slide"]},
+    "detail": "Number of protective pads on each vise jaw.",
+    "rows": [
+      ["modelers_bench_vise", 106, 89, "blue", 2],
+      ["joiners_clamp_vise", 163, 128, "oak", 6],
+      ["assembly_vise", 137, 108, "teal", 4],
+      ["instrument_vise", 118, 96, "ink", 3],
+      ["repair_vise", 151, 115, "red", 5],
+      ["fixture_bench_vise", 172, 141, "steel", 7]
+    ]
+  },
+  {
+    "family": "linear_shuttles",
+    "motion": "articulated",
+    "widths_mm": [226, 264, 302, 340, 378],
+    "facets": {"environment": "factory", "interactions": ["grasp", "slide", "transfer", "place"], "materials": ["aluminum", "polymer", "steel"], "mechanisms": ["slide"]},
+    "detail": "Number of locating rails for parts on the shuttle.",
+    "rows": [
+      ["inspection_shuttle", 158, 64, "steel", 3],
+      ["line_transfer_sled", 184, 72, "blue", 4],
+      ["tool_transfer_sled", 198, 83, "teal", 6],
+      ["packing_shuttle", 209, 78, "mint", 5],
+      ["parts_shuttle", 143, 61, "ink", 2],
+      ["sensor_test_sled", 167, 67, "red", 7]
+    ]
+  },
+  {
+    "family": "ticket_presses",
+    "motion": "articulated",
+    "widths_mm": [124, 144, 164, 184, 204],
+    "facets": {"environment": "office", "interactions": ["grasp", "press", "stamp"], "materials": ["steel", "polymer", "rubber"], "mechanisms": ["slide"], "behavior": "spring_press"},
+    "detail": "Number of marking wheels on the stamp bar.",
+    "rows": [
+      ["date_imprinter", 138, 186, "blue", 6],
+      ["ticket_imprinter", 127, 161, "ink", 4],
+      ["time_stamp_press", 144, 199, "teal", 5],
+      ["batch_imprinter", 165, 218, "red", 7],
+      ["folio_press", 155, 206, "mint", 3],
+      ["serial_imprinter", 174, 225, "steel", 8]
+    ]
+  },
+  {
+    "family": "slide_bolts",
+    "motion": "articulated",
+    "widths_mm": [126, 151, 176, 201, 226],
+    "facets": {"environment": "building", "interactions": ["grasp", "slide", "lock"], "materials": ["steel", "brass"], "mechanisms": ["slide"]},
+    "detail": "Number of grooves on the sliding bolt knob.",
+    "rows": [
+      ["garden_gate_bolt", 55, 47, "ink", 5],
+      ["shed_latch_bolt", 62, 53, "steel", 4],
+      ["cabinet_barrel_bolt", 44, 36, "brass", 3],
+      ["shutter_slide_bolt", 49, 41, "teal", 2],
+      ["door_tower_bolt", 68, 61, "blue", 6],
+      ["workshop_gate_bolt", 72, 65, "red", 7]
+    ]
+  },
+  {
+    "family": "lift_stages",
+    "motion": "articulated",
+    "widths_mm": [167, 199, 231, 263, 295],
+    "facets": {"environment": "laboratory", "interactions": ["grasp", "raise", "position"], "materials": ["aluminum", "rubber", "steel"], "mechanisms": ["slide"]},
+    "detail": "Number of isolation strips on the moving top plate.",
+    "rows": [
+      ["optics_elevator", 168, 137, "steel", 4],
+      ["camera_elevator", 154, 119, "ink", 3],
+      ["sample_lift_stage", 138, 112, "teal", 2],
+      ["instrument_elevator", 211, 176, "blue", 6],
+      ["test_head_elevator", 192, 154, "red", 5],
+      ["metrology_elevator", 229, 188, "mint", 7]
+    ]
+  },
+  {
+    "family": "indexing_dials",
+    "motion": "articulated",
+    "widths_mm": [105, 126, 147, 168, 189],
+    "facets": {"environment": "inspection", "interactions": ["grasp", "turn", "select"], "materials": ["steel", "brass", "polymer"], "mechanisms": ["hinge"]},
+    "detail": "Number of index marks along the selector arc.",
+    "rows": [
+      ["three_position_dial", 132, 67, "ink", 3],
+      ["quadrant_selector", 149, 64, "teal", 4],
+      ["range_selector_dial", 169, 75, "blue", 5],
+      ["channel_selector_dial", 194, 87, "red", 8],
+      ["instrument_selector", 172, 79, "steel", 6],
+      ["station_indexer", 181, 83, "gold", 7]
+    ]
+  },
+  {
+    "family": "hand_capstans",
+    "motion": "articulated",
+    "widths_mm": [146, 174, 202, 230, 258],
+    "facets": {"environment": "marine", "interactions": ["grasp", "wind", "turn"], "materials": ["steel", "brass", "wood"], "mechanisms": ["hinge"]},
+    "detail": "Number of rope wraps on the horizontal drum.",
+    "rows": [
+      ["dinghy_capstan", 153, 128, "mint", 4],
+      ["mooring_winch", 181, 152, "teal", 6],
+      ["awning_winch", 161, 135, "ivory", 5],
+      ["dock_line_capstan", 199, 179, "ink", 8],
+      ["sail_winch", 173, 148, "blue", 7],
+      ["hoist_line_winch", 218, 191, "red", 9]
+    ]
+  },
+  {
+    "family": "barrier_arms",
+    "motion": "articulated",
+    "widths_mm": [540, 645, 750, 855, 960],
+    "facets": {"environment": "depot", "interactions": ["grasp", "raise", "gate"], "materials": ["steel", "polymer"], "mechanisms": ["hinge"]},
+    "detail": "Number of contrast bands on the pivoting boom.",
+    "rows": [
+      ["parcel_lane_barrier", 118, 197, "citrus", 5],
+      ["station_exit_gate", 147, 227, "red", 6],
+      ["loading_lane_arm", 136, 204, "blue", 7],
+      ["carpark_entry_arm", 151, 259, "teal", 8],
+      ["yard_crossing_arm", 164, 274, "gold", 9],
+      ["stockroom_gate_arm", 109, 183, "ink", 4]
+    ]
+  },
+  {
+    "family": "swing_diverters",
+    "motion": "articulated",
+    "widths_mm": [224, 262, 300, 338, 376],
+    "facets": {"environment": "factory", "interactions": ["grasp", "turn", "route"], "materials": ["steel", "polymer"], "mechanisms": ["hinge"]},
+    "detail": "Number of idler rollers in the routing bed.",
+    "rows": [
+      ["parcel_diverter", 241, 103, "blue", 6],
+      ["line_diverter", 262, 111, "teal", 8],
+      ["carton_diverter", 291, 124, "citrus", 9],
+      ["part_gate_diverter", 223, 91, "mint", 5],
+      ["sort_arm_diverter", 273, 117, "red", 7],
+      ["freight_diverter", 314, 139, "steel", 10]
+    ]
+  },
+  {
+    "family": "hinged_cases",
+    "motion": "articulated",
+    "widths_mm": [206, 246, 286, 326, 366],
+    "facets": {"environment": "field_service", "interactions": ["grasp", "open", "store"], "materials": ["polymer", "rubber", "steel"], "mechanisms": ["hinge"]},
+    "detail": "Number of tool channels under the hinged lid.",
+    "rows": [
+      ["calibration_hardcase", 186, 103, "mint", 4],
+      ["lens_hardcase", 214, 127, "ink", 3],
+      ["drill_hardcase", 239, 139, "blue", 5],
+      ["fitting_hardcase", 196, 114, "red", 7],
+      ["cable_hardcase", 221, 119, "gold", 6],
+      ["field_instrument_case", 252, 145, "teal", 8]
+    ]
   }
 ]

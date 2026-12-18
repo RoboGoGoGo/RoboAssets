@@ -2,7 +2,8 @@ import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { unzipSync } from "fflate";
-import { deflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
+import { unpack } from "../../browser/unpack.mjs";
 
 export const types = { Models: "model", Rooms: "environment", Sets: "set" };
 
@@ -52,20 +53,33 @@ export function addWristTools(entries, robots) {
   return index;
 }
 
-export function release() {
+export function releaseVersion() {
   const version = /^version\s*=\s*"(\d+\.\d+\.\d+)"/m.exec(
     readFileSync("../pyproject.toml", "utf8"),
   )?.[1];
   assert(version, "Missing RoboAssets release version");
+  return version;
+}
+
+export function release(version = releaseVersion()) {
   const archive = readFileSync(`../docs/browser-${version}.zip`);
   const files = unzipSync(archive);
   const html = Buffer.from(files["RoboAssets.html"]).toString("utf8");
   const marker = '<script type="application/json" id="data">';
   const start = html.indexOf(marker);
   assert(start !== -1, "Missing embedded catalog");
-  const entries = JSON.parse(
+  const library = JSON.parse(
     html.slice(start + marker.length, html.indexOf("</script>", start)),
   );
+  const inflate = (value) => inflateSync(Buffer.from(value, "base64"));
+  // Studio prepares every model. Inflate each shared view once for the batch.
+  const views = library.buffers?.map(inflate);
+  const entries = Array.isArray(library)
+    ? library
+    : library.items.map(({ shared, file, ...row }) => {
+        const glb = unpack(inflate(file), shared, (index) => views[index]);
+        return { ...row, file: deflateSync(glb).toString("base64") };
+      });
   const robotArchive = readFileSync(`../docs/robots-${version}.zip`);
   const robots = unzipSync(robotArchive);
   const robotIndex = addWristTools(entries, robots);

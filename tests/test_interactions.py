@@ -8,6 +8,7 @@ import pytest
 
 import roboassets as ra
 from roboassets.inventory import DESIGNS
+from roboassets.series import MODULES, RECIPES
 from roboassets.solids import body_frame
 
 
@@ -37,7 +38,13 @@ def test_task_search():
 
 
 def test_connected_members():
-    for name in DESIGNS:
+    products = [
+        name
+        for series in (RECIPES, MODULES)
+        for name, (line, _) in series.aliases.items()
+        if line.family in series.facets
+    ]
+    for name in (*DESIGNS, *products):
         a = ra.load(name)
         for link in {p.link for p in a.parts}:
             parts = [p for p in a.parts if p.visible and p.link == link]
@@ -47,8 +54,11 @@ def test_connected_members():
                 abs(centers[:, None] - centers[None, :]) <= radii[:, None] + radii[None, :] + 1e-9
             ).all(2)
             seen = {0}
-            for _ in parts:
+            while True:
+                size = len(seen)
                 seen.update(np.flatnonzero(adjacent[list(seen)].any(0)))
+                if size == len(seen):
+                    break
             assert len(seen) == len(parts), name
 
 
@@ -67,9 +77,13 @@ def test_mechanisms_start_at_rest():
 def test_clearance_through_stroke():
     # All rotations in this collection are around a coordinate axis. The face
     # normals of both boxes cover all separating axes for that case.
-    for name, d in DESIGNS.items():
-        if not d.drives:
-            continue
+    moving_designs = [name for name, d in DESIGNS.items() if d.drives]
+    moving_designs.extend(
+        name
+        for name, (line, _) in MODULES.aliases.items()
+        if line.family in MODULES.facets and line.motion == "articulated"
+    )
+    for name in moving_designs:
         a = ra.load(name)
         for j in a.joints:
             if j.pivot:
@@ -177,6 +191,10 @@ def test_controls(entry):
         active = step(control=5)
         assert read(active, "load", "current") > 0
         assert read(step(control=-5), "load", "current") == pytest.approx(0, abs=1e-9)
+    elif entry.behavior == "spring_press":
+        assert read(step(), "stamp") == pytest.approx(0, abs=1e-10)
+        assert read(step(stamp=30), "stamp") == pytest.approx(a.joints[0].travel)
+        assert read(step(stamp=0), "stamp") == pytest.approx(0, abs=1e-7)
     elif entry.behavior == "latched":
         assert read(step(door=4), "door") == 0
         assert read(step(door=4, release=20), "door") > 0.05
