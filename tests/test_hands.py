@@ -259,3 +259,32 @@ def test_internal_bore(diameter):
         assert point[2] == pytest.approx(0.125)
     with pytest.raises(ValueError):
         bore_positions(0.081)
+
+
+@pytest.mark.parametrize(
+    "opening,turn,feed",
+    [(0.003, 0, 0.036), (0.065, np.pi / 2, 0), (0.096, -np.pi, 0), (0.002, 0, -0.050)],
+)
+def test_driven_contacts(opening, turn, feed):
+    from roboassets.robots import roller_positions
+
+    hand = load_robot("roller_feed_gripper")
+    q = roller_positions(opening, turn=turn, feed=feed)
+    # Measure the actual pitch radius from the tire circumference. The +X
+    # material point on the left roll advances in +Y for a positive angle.
+    for side, sign in (("left", -1), ("right", 1)):
+        roll = next(j for j in hand.joints if j.name == side + "_roll")
+        p = hand.interaction_points()[side + "_contact"]
+        radius = abs(roll.origin[0] - p[0])
+        assert -sign * q[roll.name] * radius == pytest.approx(feed + sign * opening * turn / 2)
+        assert abs(roll.origin[0]) - q[side + "_carriage"] - radius == pytest.approx(opening / 2)
+
+
+@pytest.mark.parametrize(
+    "width,turn,feed", [(0.001, 0, 0), (0.08, 0.3, 0.01), (0.1, 0, 0), (0.04, 0, 0.2), (0.09, 5, 0)]
+)
+def test_unreachable_rolls(width, turn, feed):
+    from roboassets.robots import roller_positions
+
+    with pytest.raises(ValueError):
+        roller_positions(width, turn=turn, feed=feed)

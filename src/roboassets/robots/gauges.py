@@ -35,6 +35,16 @@ def grasp_samples(hand):
     key = hand.asset.name
     if key in ("dexterous_left_hand", "dexterous_right_hand"):
         add("pinch", "gauge_ball", midpoint("pinch", "index", "thumb"), (12,), _amber)
+    elif key == "roller_feed_gripper":
+        from .roller import OPERATIONS
+
+        # The roller marks follow the tire, while the nip stays between the axes.
+        center = midpoint("can", "left", "right")
+        for pose, (opening, _, feed) in OPERATIONS.items():
+            if opening == 0.003:
+                add(pose, "feed_strip", center + [0, feed, 0], (3, 116, 40), _turquoise)
+            else:
+                add(pose, "test_cylinder", center, (opening * 500, 48), _amber)
     elif key == "internal_bore_gripper":
         from .bore import WORKPIECES
 

@@ -22,6 +22,7 @@ from .mobile_duo import MOBILE_MANIPULATORS as DUO
 from .motion import drive, wheel_angles
 from .quadrupeds import LEGGED as QUADRUPEDS
 from .reach import shelf_picker
+from .roller import roller, roller_positions
 from .service import SERVICE
 from .subsea import submersible
 from .vacuum import vacuum
@@ -31,6 +32,7 @@ __all__ = [
     "grasp_samples",
     "gripper_positions",
     "fin_positions",
+    "roller_positions",
     "bore_positions",
     "MARINE",
     "TRACKED",
@@ -73,6 +75,7 @@ MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
 HANDS = {
     **DEXTEROUS,
+    "roller_feed_gripper": roller(),
     "internal_bore_gripper": bore_gripper(),
     **GRIPPERS,
     "vacuum_array_gripper": vacuum(),
