@@ -176,6 +176,22 @@ export async function loadAsset(
   const response = await request(catalog.base + item.name + ".json", signal);
   return decodeAsset(await response.json(), item);
 }
+// A grasp moves one root instance. Keyed equipment (e.g. the piano)
+// may instead have only local member motion. Avoid choosing among loads.
+export function roomTarget(item: Item, asset: Asset) {
+  if (item.kind !== "environment" || !asset.roomViews) return;
+  const nodes = new Set(
+    asset.roomViews.flatMap((p) => p.moves.flatMap((m) => m.nodes)),
+  );
+  const roots = new Set(Array.from(nodes, (k) => k.split(".")[0]));
+  const changing = asset.instances.filter(
+    (i) => roots.has(i.name) && !item.robots?.includes(i.asset ?? i.name),
+  );
+  const loads = changing.filter((i) => nodes.has(i.name));
+  const targets = loads.length ? loads : changing;
+  if (targets.length === 1) return targets[0];
+}
+
 export function download(data: Uint8Array, filename: string) {
   const blob = new Blob([new Uint8Array(data)], {
     type: filename.endsWith(".glb")

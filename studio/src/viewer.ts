@@ -11,6 +11,7 @@ export type Settings = Pose & {
   grid: boolean;
   points: boolean;
   rotate: boolean;
+  follow?: boolean;
 };
 export type CameraView =
   "overview" | "front" | "back" | "top" | "bottom" | "left" | "right";
@@ -196,15 +197,18 @@ export async function createViewer(
     const right = new T.Vector3().crossVectors(camera.up, forward).normalize();
     const up = new T.Vector3().crossVectors(forward, right);
     const tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
-    const fillY = sample
-      ? 0.43
-      : canvas.clientHeight < 420
-        ? selection
-          ? 0.54
-          : 0.62
-        : selection
-          ? 0.65
-          : 0.73;
+    const tracking = selection && current?.follow;
+    const fillY = tracking
+      ? 0.3
+      : sample
+        ? 0.43
+        : canvas.clientHeight < 420
+          ? selection
+            ? 0.54
+            : 0.62
+          : selection
+            ? 0.65
+            : 0.73;
     let distance = 0.01;
     const point = new T.Vector3();
     group.traverseVisible((node) => {
@@ -221,7 +225,8 @@ export async function createViewer(
           .applyMatrix4(node.matrixWorld)
           .sub(target);
         const needed = Math.max(
-          Math.abs(point.dot(right)) / (camera.aspect * (sample ? 0.52 : 0.81)),
+          Math.abs(point.dot(right)) /
+            (camera.aspect * (tracking ? 0.48 : sample ? 0.52 : 0.81)),
           Math.abs(point.dot(up)) / fillY,
         );
         distance = Math.max(distance, point.dot(forward) + needed / tan);
@@ -249,6 +254,7 @@ export async function createViewer(
     current = next;
     const poseChanged =
       !prev ||
+      next.follow !== prev.follow ||
       next.roomView !== prev.roomView ||
       next.hideSample !== prev.hideSample ||
       next.explode !== prev.explode ||
@@ -273,15 +279,22 @@ export async function createViewer(
       )
         shadow.update(assembly.base);
       renderer.shadowMap.needsUpdate = true;
-      if (!selectedBounds.isEmpty() && !next.isolate) {
+      if (!selectedBounds.isEmpty() && !next.isolate && !next.follow) {
         const pad = selectedBounds.getSize(unit).length() * 0.02;
         outline.box.copy(selectedBounds).expandByScalar(pad);
         outline.visible = true;
       }
     }
     controls.autoRotate = next.rotate;
-    if (!prev) fit(hero);
+    if (!prev) fit(hero, next.follow ? "selection" : "all");
     else if (
+      (next.follow && (!prev.follow || next.roomView !== prev.roomView)) ||
+      (prev.follow && !next.follow && !next.selected)
+    ) {
+      fit(direction(), next.follow ? "selection" : "all");
+      if (next.follow && !prev.follow)
+        canvas.scrollIntoView({ block: "nearest", inline: "nearest" });
+    } else if (
       next.isolate !== prev.isolate ||
       ((next.isolate || focused !== "all") && next.selected !== prev.selected)
     )
@@ -364,6 +377,7 @@ export async function createViewer(
         break;
       case "r":
       case "R":
+        if (current?.follow) select("");
         fit(hero);
         break;
       default:

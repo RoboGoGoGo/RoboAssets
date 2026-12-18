@@ -846,6 +846,13 @@
   min-height: 34px;
   padding: 5px 10px;
 }
+.btn.follow-object {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 34px;
+  white-space: normal;
+}
+.follow-object[aria-pressed="true"],
 .robot-poses .btn[aria-pressed="true"] {
   color: #a33600;
   border-color: #ff9869;

@@ -14,7 +14,12 @@ import {
   supportsPreset,
   variants,
 } from "../src/catalog.ts";
-import { decodeAsset, interactionPoints, pythonCode } from "../src/assets.ts";
+import {
+  decodeAsset,
+  interactionPoints,
+  pythonCode,
+  roomTarget,
+} from "../src/assets.ts";
 import { collect } from "../src/pack.ts";
 import { checkPreview } from "../scripts/release.mjs";
 
@@ -283,6 +288,25 @@ test("comparison uses equal millimetres and the right axes at every viewport wid
       );
       assert(tick * pixelsPerMM > 15);
     }
+  }
+});
+
+test("the room camera follows an individual load, never an arbitrary robot or a second copy", () => {
+  for (const [name, target] of Object.entries({
+    turning_cell: "flanged_bronze_bushing",
+    music_studio: "stage_piano",
+    espresso_bar: "cortado_mug",
+    tomato_greenhouse: "vine_tomato",
+    gripper_lab: "grip_coupon",
+    tote_transfer: "line_tote",
+    delivery_warehouse: undefined,
+    studio_lounge: undefined,
+  })) {
+    const item = byName.get(name);
+    assert.equal(
+      roomTarget(item, decodeAsset(packet(name), item))?.name,
+      target,
+    );
   }
 });
 

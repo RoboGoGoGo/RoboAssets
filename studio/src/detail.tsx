@@ -7,7 +7,7 @@ import {
   RefreshCw,
   Ruler,
 } from "lucide-react";
-import { loadAsset, type Asset } from "./assets";
+import { loadAsset, roomTarget, type Asset } from "./assets";
 import {
   format,
   href,
@@ -96,6 +96,7 @@ export function Detail({ item }: { item: Item }) {
     grid: false,
     points: false,
     rotate: false,
+    follow: false,
   });
   useEffect(() => {
     const controller = new AbortController();
@@ -113,12 +114,13 @@ export function Detail({ item }: { item: Item }) {
       setSettings((s) =>
         s.selected === route.instance
           ? s
-          : { ...s, selected: route.instance!, isolate: false },
+          : { ...s, selected: route.instance!, isolate: false, follow: false },
       );
     }
   }, [asset, route.instance]);
 
   const layout = item.kind !== "model";
+  const target = asset && roomTarget(item, asset);
   const origin = route.from ? catalog.byName.get(route.from) : null;
   const parent = origin && origin.kind !== "model" ? origin : null;
   const back: Route = {
@@ -142,7 +144,13 @@ export function Detail({ item }: { item: Item }) {
           : "Environments"
         : "Asset library";
   function update(patch: Partial<Settings>) {
-    setSettings((s) => ({ ...s, ...patch }));
+    setSettings((s) => ({
+      ...s,
+      ...(patch.selected !== undefined || patch.isolate || patch.explode
+        ? { follow: false }
+        : {}),
+      ...patch,
+    }));
     if (
       layout &&
       patch.selected !== undefined &&
@@ -258,6 +266,7 @@ export function Detail({ item }: { item: Item }) {
                                 ...settings,
                                 selected: instance,
                                 isolate: false,
+                                follow: false,
                               });
                               viewer.focus();
                             }
@@ -269,6 +278,23 @@ export function Detail({ item }: { item: Item }) {
                     </div>
                   );
                 })}
+                {ready && target && (
+                  <button
+                    className="btn follow-object"
+                    aria-pressed={!!settings.follow}
+                    onClick={() =>
+                      update({
+                        follow: !settings.follow,
+                        selected: settings.follow ? "" : target.name,
+                        isolate: false,
+                        explode: 0,
+                      })
+                    }
+                  >
+                    <LocateFixed size={15} />
+                    Follow {label(target.asset ?? target.name).toLowerCase()}
+                  </button>
+                )}
                 {ready && asset?.roomViews?.length ? (
                   <div
                     className="robot-poses"

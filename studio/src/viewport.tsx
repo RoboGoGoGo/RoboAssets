@@ -121,6 +121,7 @@ export function Viewport({
     !settings.isolate;
   function view(name: CameraView) {
     setAngle(name);
+    if (settings.follow) update({ follow: false, selected: "" });
     viewer?.view(name);
   }
 
@@ -290,7 +291,10 @@ export function Viewport({
                 className="icon"
                 aria-label="Fit view"
                 title="Fit view"
-                onClick={() => viewer.frame()}
+                onClick={() => {
+                  if (settings.follow) update({ follow: false, selected: "" });
+                  viewer.frame();
+                }}
               >
                 <Scan size={18} />
               </button>
@@ -318,7 +322,7 @@ export function Viewport({
                 {settings.rotate ? <Pause size={17} /> : <Play size={17} />}
               </button>
             </div>
-            {settings.selected && (
+            {settings.selected && !settings.follow && (
               <div className="selection glass">
                 <span>{label(settings.selected)}</span>
                 <button
