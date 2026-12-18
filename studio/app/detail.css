@@ -894,3 +894,43 @@
 .room-unit button[aria-pressed="true"] {
   color: var(--accent);
 }
+
+.sample-toggle {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  background: var(--wash);
+  cursor: pointer;
+}
+.sample-toggle input {
+  accent-color: var(--accent);
+}
+.finger-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.finger-controls select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  padding: 7px;
+  color: var(--ink);
+}
+.finger-controls output {
+  color: var(--ink);
+  font: 12px var(--mono);
+}
+.sample-size {
+  margin-left: auto;
+  font: 12px var(--mono);
+}

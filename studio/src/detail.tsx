@@ -328,6 +328,7 @@ export function Detail({ item }: { item: Item }) {
               <>
                 {!layout && ready && (
                   <JointPanel
+                    key={asset.name}
                     model={item}
                     asset={asset}
                     settings={settings}

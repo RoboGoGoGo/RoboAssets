@@ -13,6 +13,7 @@ import numpy as np
 
 from ..construction import Design
 from ..model import Asset, Joint, frame
+from .gauges import grasp_samples
 
 
 @dataclass(frozen=True)
@@ -181,6 +182,10 @@ class Robot:
         """Serializable companion to the neutral GLB, keyed by visible node names."""
         owners = {p: j.name for j in self.joints for p in j.members}
         points = self.interaction_points()
+        samples = {
+            pose: {"name": p.name, "center": p.center, "size": p.size, "rgb": p.finish.rgb}
+            for pose, p in grasp_samples(self).items()
+        }
         return {
             "schema": "roboassets/robot/1",
             "name": self.asset.name,
@@ -198,6 +203,7 @@ class Robot:
                 for s in self.asset.sites
             },
             "poses": {key: dict(q) for key, q in self.poses.items()},
+            **({"samples": samples} if samples else {}),
             **({"controller": self.controller} if self.controller else {}),
         }
 

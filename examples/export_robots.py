@@ -38,7 +38,12 @@ credited. These are illustrative simulations with no hardware certification.
 End effectors share a mount site centered on the mating face. Tool +Z
 points away from the wrist. In Python use the 4x4 base transform
 wrist @ numpy.linalg.inv(hand.site_frames()["mount"]) with a rigid wrist
-pose. The hand presets show configurations without a payload or controller.
+pose. Some presets include stationary test geometry in rig.samples. Use
+grasp_samples(hand) for the same geometry in Python. Sizes follow Part in
+metres. A single number is a sphere radius. Two give cylinder radius and
+height. Three give box width, depth and height. No sample is attached to
+the hand. The fin joints approximate flexion geometrically and vacuum cup
+travel does not add adhesion.
 
 The delta picker has a parallel mechanism. Its URDF opens the linkage.
 Use the coordinated poses or roboassets.robots.delta_positions(xyz) for all

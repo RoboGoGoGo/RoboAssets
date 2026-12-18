@@ -242,6 +242,7 @@ export async function createViewer(
     const poseChanged =
       !prev ||
       next.roomView !== prev.roomView ||
+      next.hideSample !== prev.hideSample ||
       next.explode !== prev.explode ||
       next.fractions !== prev.fractions ||
       next.mode !== prev.mode ||
@@ -259,6 +260,7 @@ export async function createViewer(
           prev.isolate ||
           prev.explode ||
           next.roomView !== prev.roomView ||
+          next.hideSample !== prev.hideSample ||
           prev.fractions !== next.fractions)
       )
         shadow.update(assembly.base);
@@ -280,7 +282,9 @@ export async function createViewer(
       next.explode !== prev.explode ||
       next.mode !== prev.mode ||
       (autoFit &&
-        (next.fractions !== prev.fractions || next.roomView !== prev.roomView))
+        (next.fractions !== prev.fractions ||
+          next.roomView !== prev.roomView ||
+          next.hideSample !== prev.hideSample))
     )
       fit(direction(), focused);
     invalidate();

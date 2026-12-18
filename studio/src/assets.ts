@@ -10,7 +10,14 @@ export type Joint = {
   travel: number;
   members: string[];
 };
+export type Sample = {
+  name: string;
+  center: Vec3;
+  size: number[];
+  rgb: Vec3;
+};
 export type Rig = {
+  samples?: Record<string, Sample>;
   name: string;
   base_mass: number;
   controller?: {

@@ -8,6 +8,7 @@ from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
 from .fins import adaptive, fin_positions
+from .gauges import grasp_samples
 from .grippers import GRIPPERS, gripper_positions
 from .hands import DEXTEROUS
 from .harvester import tomato_harvester
@@ -25,6 +26,7 @@ from .vacuum import vacuum
 
 __all__ = [
     "HANDS",
+    "grasp_samples",
     "gripper_positions",
     "fin_positions",
     "MARINE",

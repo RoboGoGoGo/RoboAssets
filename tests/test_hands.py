@@ -195,3 +195,31 @@ def test_fin_limits():
     for size in (0.0599, 0.1201, np.nan):
         with pytest.raises(ValueError):
             fin_positions(size)
+
+
+@pytest.mark.parametrize("name", HANDS)
+def test_exported_sample_contacts(name):
+    from roboassets.robots import grasp_samples
+
+    hand = load_robot(name)
+    examples = grasp_samples(hand)
+    exported = hand.description()["samples"]
+    assert examples.keys() == exported.keys()
+    for label, obj in examples.items():
+        assert exported[label]["center"] == obj.center
+        assert exported[label]["size"] == obj.size
+        kind = ("SPHERE", "CYLINDER", "BOX")[len(obj.size) - 1]
+        dims = list(obj.size) + [0] * (3 - len(obj.size))
+        if kind == "BOX":
+            dims = [v / 2 for v in dims]
+        elif kind == "CYLINDER":
+            dims[1] /= 2
+        dims[2 if obj.name == "test_plate" else 0] += 0.00005
+        contacts = _contacts(hand, hand.poses[label], obj.center, kind, dims)
+        pads = {
+            s.part for s in hand.asset.sites if "_contact" in s.name or s.name.endswith("_seal")
+        }
+        if label == "pinch":
+            pads = {"thumb_pad", "index_pad"}
+        assert contacts.keys() == {"contact_" + k for k in pads}, label
+        assert all(-0.000051 <= v < 0 for v in contacts.values()), label

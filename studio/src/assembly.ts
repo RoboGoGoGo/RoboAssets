@@ -1,11 +1,39 @@
 import * as T from "three";
-import { fractionAt, interactionPoints, type Asset } from "./assets.ts";
-import { collider, motionMatrix, vector } from "./geometry.ts";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { interactionPoints, type Asset, type Sample } from "./assets.ts";
+import { collider, vector } from "./geometry.ts";
 import { releaseObject, stageObject } from "./lighting.ts";
-import { jointFractions } from "./delta.ts";
+import { linkTransforms, sampleAt } from "./pose.ts";
+
+function testPiece(sample: Sample) {
+  const [a, b, c] = sample.size;
+  const shape =
+    c !== undefined
+      ? new RoundedBoxGeometry(a, c, b, 3, Math.min(a, b, c, 0.009) * 0.15)
+      : b !== undefined
+        ? new T.CylinderGeometry(a, a, b, 64)
+        : new T.SphereGeometry(a, 48, 32);
+  const [r, g, blue] = sample.rgb;
+  const color = new T.Color().setRGB(
+    r / 255,
+    g / 255,
+    blue / 255,
+    T.SRGBColorSpace,
+  );
+  const piece = new T.Mesh(
+    shape,
+    new T.MeshStandardMaterial({ color, roughness: 0.38 }),
+  );
+  piece.name = sample.name;
+  piece.castShadow = piece.receiveShadow = true;
+  piece.position.copy(vector(sample.center));
+  piece.visible = false;
+  return piece;
+}
 
 export type Pose = {
   roomView?: string;
+  hideSample?: boolean;
   fractions: Record<string, number>;
   explode: number;
   mode: "solid" | "wire" | "collision";
@@ -140,20 +168,27 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
       return [view.title, moves] as const;
     }),
   );
+  // Test pieces stay outside the selectable and downloadable model tree.
+  const samples = new Map(
+    Object.entries(asset.rig?.samples ?? {}).map(([name, spec]) => {
+      const mesh = testPiece(spec);
+      group.add(mesh);
+      return [name, mesh] as const;
+    }),
+  );
   const identity = new T.Matrix4();
   const bounds = new T.Box3(),
     selectedBounds = new T.Box3();
   function apply(pose: Pose) {
     group.position.y = restingHeight;
-    // Joint axes share the model's neutral frame, in parent-first order.
-    const transforms = new Map<string, T.Matrix4>();
-    const fractions = jointFractions(asset, pose.fractions);
-    for (const j of asset.joints) {
-      const local = motionMatrix(j, fractions[j.name] ?? fractionAt(j));
-      const parent = j.parent && transforms.get(j.parent);
-      if (parent) local.premultiply(parent);
-      transforms.set(j.name, local);
-    }
+    const transforms = linkTransforms(asset, pose.fractions);
+    const currentSample =
+      !pose.hideSample &&
+      !pose.explode &&
+      !pose.isolate &&
+      pose.mode === "solid" &&
+      sampleAt(asset, pose.fractions);
+    for (const [name, mesh] of samples) mesh.visible = currentSample === name;
     const physical = pose.mode === "collision";
     for (const material of wireframes)
       material.wireframe = pose.mode === "wire";

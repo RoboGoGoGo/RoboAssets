@@ -8,6 +8,7 @@ import { createAssembly } from "../src/assembly.ts";
 import { decodeAsset, fractionAt, interactionPoints } from "../src/assets.ts";
 import { controls, deltaPositions, jointFractions } from "../src/delta.ts";
 import { motionMatrix, vector } from "../src/geometry.ts";
+import { posedPoints, preset, sampleAt } from "../src/pose.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
 const rest = {
@@ -206,4 +207,57 @@ test("room previews move both the dog body and its local members and reset exact
   assert(body.matrix.equals(root) && foot.matrix.equals(local));
   assert(assembly.bounds.equals(initial));
   assembly.dispose();
+});
+
+test("test pieces follow exact hand presets and the inspector tracks the same points as the scene", async () => {
+  let shown = 0;
+  for (const item of catalog.items.filter(
+    (row) => row.family === "robot_hands",
+  )) {
+    const { asset, assembly } = await instantiate(item.name);
+    try {
+      const pieces = assembly.group.children.filter(
+        (p) => p.isMesh && !assembly.names.has(p),
+      );
+      const active = () => pieces.filter((p) => p.visible);
+      assert.equal(active().length, 0);
+      for (const [key, sample] of Object.entries(asset.rig.samples)) {
+        const fractions = preset(asset, key);
+        assert.equal(sampleAt(asset, fractions), key);
+        assembly.apply({ ...rest, fractions });
+        assert.equal(active().length, 1);
+        assert.equal(active()[0].name, sample.name);
+        near(active()[0].position.distanceTo(vector(sample.center)), 0);
+        const points = posedPoints(asset, fractions);
+        for (const [i, point] of points.entries()) {
+          const world = vector(point.position).applyMatrix4(
+            assembly.group.matrixWorld,
+          );
+          near(world.distanceTo(assembly.markers[i]), 0);
+        }
+        if (key === "pinch") {
+          const position = (name) =>
+            vector(points.find((p) => p.name === name).position);
+          near(
+            position("thumb_contact").distanceTo(position("index_contact")),
+            0.024,
+          );
+        }
+        for (const overrides of [
+          { hideSample: true },
+          { explode: 0.01 },
+          { mode: "collision" },
+          { isolate: true },
+          { fractions: {} },
+        ]) {
+          assembly.apply({ ...rest, fractions, ...overrides });
+          assert.equal(active().length, 0);
+        }
+        shown++;
+      }
+    } finally {
+      assembly.dispose();
+    }
+  }
+  assert(shown >= 17);
 });

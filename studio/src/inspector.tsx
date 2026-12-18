@@ -11,13 +11,13 @@ import {
 import {
   download,
   fractionAt,
-  interactionPoints,
   pythonCode,
   scenarioCode,
   type Asset,
   type Control,
 } from "./assets";
 import { controls } from "./delta";
+import { matchesPose, posedPoints, preset, sampleAt } from "./pose";
 import { format, label, variants, type Item, type Model } from "./catalog";
 import { Copy, ExportPack, Link, useStudio } from "./ui";
 import type { Settings } from "./viewer";
@@ -75,10 +75,26 @@ export function JointPanel({
   settings,
   update,
 }: { model: Model } & Panel) {
+  const [finger, setFinger] = useState("");
   if (!asset.joints.length) return null;
   const paired = model.behavior === "paired";
   const controller = asset.rig?.controller;
   const fields = controls(asset);
+  const digits =
+    model.family === "robot_hands" &&
+    fields.some((j) => j.name === "index_mcp");
+  const shown = paired
+    ? fields.slice(0, 1)
+    : digits && finger
+      ? fields.filter((j) => j.name.startsWith(finger + "_"))
+      : fields;
+  const contacts = digits ? posedPoints(asset, settings.fractions) : [];
+  const thumb = contacts.find((p) => p.name === "thumb_contact");
+  const index = contacts.find((p) => p.name === "index_contact");
+  const key = sampleAt(asset, settings.fractions);
+  const sample = key && asset.rig?.samples?.[key];
+  const sampleVisible =
+    settings.mode === "solid" && !settings.isolate && !settings.explode;
   return (
     <section className="inspector-section joints">
       <div className="section-head">
@@ -96,23 +112,9 @@ export function JointPanel({
       </div>
       {asset.rig && (
         <div className="robot-poses" role="group" aria-label="Example poses">
-          {Object.entries(asset.rig.poses).map(([name, q]) => {
-            const fractions = Object.fromEntries(
-              fields.map((j, i) => [
-                j.name,
-                fractionAt(
-                  j,
-                  controller ? controller.targets[name][i] : q[j.name],
-                ),
-              ]),
-            );
-            const active = fields.every(
-              (j) =>
-                Math.abs(
-                  (settings.fractions[j.name] ?? fractionAt(j)) -
-                    fractions[j.name],
-                ) < 1e-8,
-            );
+          {Object.keys(asset.rig.poses).map((name) => {
+            const fractions = preset(asset, name);
+            const active = matchesPose(asset, settings.fractions, fractions);
             return (
               <button
                 type="button"
@@ -127,8 +129,54 @@ export function JointPanel({
           })}
         </div>
       )}
-      <div className="sliders">
-        {(paired ? fields.slice(0, 1) : fields).map((j) => {
+      {sample && sampleVisible && (
+        <label className="sample-toggle">
+          <input
+            type="checkbox"
+            checked={!settings.hideSample}
+            onChange={(event) => update({ hideSample: !event.target.checked })}
+          />
+          <span>Show {label(sample.name).toLowerCase()}</span>
+          <span className="sample-size">
+            {sample.size.length < 3 && "Ø"}
+            {sample.size
+              .map((v, i) =>
+                format(v * (sample.size.length < 3 && i === 0 ? 2000 : 1000)),
+              )
+              .join(" × ")}{" "}
+            mm
+          </span>
+        </label>
+      )}
+      {thumb && index && (
+        <div className="finger-controls">
+          <select
+            aria-label="Finger controls"
+            value={finger}
+            onChange={(e) => setFinger(e.target.value)}
+          >
+            <option value="">All fingers ({fields.length})</option>
+            {["thumb", "index", "middle", "ring", "little"].map((id) => (
+              <option key={id} value={id}>
+                {label(id)}
+              </option>
+            ))}
+          </select>
+          <span>
+            Thumb to index{" "}
+            <output>
+              {format(
+                Math.hypot(
+                  ...thumb.position.map((x, i) => x - index.position[i]),
+                ) * 1000,
+              )}{" "}
+              mm
+            </output>
+          </span>
+        </div>
+      )}
+      <div className="sliders" key={finger}>
+        {shown.map((j) => {
           const fraction = settings.fractions[j.name] ?? fractionAt(j);
           const name = paired ? "Paired jaws" : label(j.name);
           return (
@@ -357,7 +405,7 @@ export function ModelInfo({
     ? asset.rig.joints.reduce((total, j) => total + j.mass, asset.rig.base_mass)
     : native.parts.reduce((total, part) => total + part.mass, 0);
   const selected = native.parts.find((p) => p.name === settings.selected);
-  const points = interactionPoints(native);
+  const points = posedPoints(asset, settings.fractions);
   const pointMode =
     settings.points && !settings.isolate && settings.mode !== "collision";
   return (
@@ -464,7 +512,10 @@ export function ModelInfo({
               {pointMode ? "Hide markers" : "Show markers"}
             </button>
           )}
-          <p>XYZ at rest in millimetres, Z up</p>
+          <p>
+            XYZ in millimetres, Z up
+            {asset.joints.length ? " · Current pose" : ""}
+          </p>
           {points.map((point, i) => (
             <div key={i} className="point-row">
               <span>
