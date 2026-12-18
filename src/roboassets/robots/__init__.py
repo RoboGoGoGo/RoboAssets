@@ -7,6 +7,7 @@ from .cleaning import CLEANING
 from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
+from .fins import adaptive, fin_positions
 from .grippers import GRIPPERS, gripper_positions
 from .hands import DEXTEROUS
 from .harvester import tomato_harvester
@@ -25,6 +26,7 @@ from .vacuum import vacuum
 __all__ = [
     "HANDS",
     "gripper_positions",
+    "fin_positions",
     "MARINE",
     "TRACKED",
     "delta_positions",
@@ -63,7 +65,12 @@ MOBILE_MANIPULATORS = {
 TRACKED = {"inspection_crawler": tracked_crawler()}
 MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
-HANDS = {**DEXTEROUS, **GRIPPERS, "vacuum_array_gripper": vacuum()}
+HANDS = {
+    **DEXTEROUS,
+    **GRIPPERS,
+    "vacuum_array_gripper": vacuum(),
+    "adaptive_fin_gripper": adaptive(),
+}
 RIGS = {
     **HANDS,
     **MARINE,

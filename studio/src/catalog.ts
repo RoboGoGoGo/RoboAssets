@@ -395,6 +395,7 @@ const modelAliases: Record<string, string> = {
     "anthropomorphic left handed five finger gripper opposable thumb",
   dexterous_right_hand:
     "anthropomorphic right handed five finger gripper opposable thumb",
+  adaptive_fin_gripper: "soft finger compliant fin ray produce fruit grasp",
   vacuum_array_gripper:
     "suction cups vacuum spreader bellows pick and place lifting pallet",
   servo_parallel_gripper:

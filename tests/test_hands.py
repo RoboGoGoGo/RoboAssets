@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from roboassets.robots import HANDS, ROBOT_IDS, gripper_positions, load_robot
+from roboassets.robots import HANDS, ROBOT_IDS, fin_positions, gripper_positions, load_robot
 
 _DEXTEROUS = ("dexterous_right_hand", "dexterous_left_hand")
 
@@ -169,3 +169,29 @@ def test_plunger_step():
     for row in ("front", "rear"):
         delta = sites["right_" + row + "_seal"] - sites["left_" + row + "_seal"]
         np.testing.assert_allclose(delta, [0.126, 0, 0.010], atol=1e-12)
+
+
+@pytest.mark.parametrize("diameter", [0.06, 0.064, 0.08, 0.093, 0.105, 0.12])
+def test_fins_conform_to_sphere(diameter):
+    hand = load_robot("adaptive_fin_gripper")
+    q = fin_positions(diameter)
+    sites = hand.site_frames(q)
+    points = [t[:3, 3] for k, t in sites.items() if "_contact_" in k]
+    center = np.mean(points, axis=0)
+    assert len(points) == 8
+    targets = {}
+    for key, sign in (("left", 1), ("right", -1)):
+        for i in range(1, 5):
+            site = sites[f"{key}_contact_{i}"]
+            np.testing.assert_allclose(
+                site[:3, 3] + sign * site[:3, 0] * diameter / 2, center, atol=1e-12
+            )
+            targets[f"contact_{key}_pad_{i}"] = -0.00005
+    contacts = _contacts(hand, q, center, "SPHERE", [diameter / 2 + 0.00005, 0, 0])
+    assert contacts == pytest.approx(targets, abs=1e-9)
+
+
+def test_fin_limits():
+    for size in (0.0599, 0.1201, np.nan):
+        with pytest.raises(ValueError):
+            fin_positions(size)
