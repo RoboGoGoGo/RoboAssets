@@ -445,6 +445,25 @@ try {
   assert.equal(await frame(), fullTool);
   await page.locator(".sample-toggle input").uncheck();
   assert.equal(await button("Inspect grasp").count(), 0);
+  const fitted = "cylindrical_robot_with_precision_tweezers";
+  await field("Mount on arm").selectOption(fitted);
+  await ready(fitted);
+  await button("Wire").click();
+  await button("Inspect grasp").click();
+  await audit("wrist tool");
+  await shoot("wrist-tool");
+  const replacement = "cylindrical_robot_with_dexterous_right_hand";
+  await field("Wrist tool").selectOption(replacement);
+  await ready(replacement);
+  await button("Pinch").click();
+  await field("Joint group").selectOption("arm");
+  assert.equal(await page.locator(".sliders input").count(), 4);
+  assert.equal(
+    sha256(await download("Robot URDF", replacement + ".urdf")),
+    sha256(robotFiles["robots/" + replacement + ".urdf"]),
+  );
+  await field("Mount on arm").selectOption("dexterous_right_hand");
+  await ready("dexterous_right_hand");
   await view("internal_bore_gripper");
   await button("Pulley").click();
   await page.locator(".part-link").click();

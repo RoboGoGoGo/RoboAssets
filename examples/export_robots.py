@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import roboassets as ra
 from roboassets.exchange import _glb
-from roboassets.robots import RIGS, ROBOT_IDS, ROBOT_MODELS, load_robot
+from roboassets.robots import MOUNTS, RIGS, ROBOT_IDS, ROBOT_MODELS, load_robot, robot_design
 
 ROOT = Path(__file__).resolve().parents[1]
 README = """RoboAssets robots
@@ -18,6 +18,11 @@ https://github.com/RoboGoGoGo/RoboAssets
 
 Read index.json for the models, compatible files and joint counts. Docks,
 end effectors and payload accessories have their own entries. Units are metric.
+"mounts" maps each compatible arm and hand to its assembly ID. Look up the
+standard assembly in "models" and other tools in "configurations". For example,
+load_robot("polar_loading_robot", hand="precision_tweezers") returns a single
+articulated tree. Each alternate assembly includes reach, presentation and
+hand poses. Room-specific motions belong to the standard assembly only.
 
 objects/*.glb       Rest visuals, glTF Y up. Nodes have stable member names.
 objects/*.ggg       Inline rest models, Z up. Load using roboassets.ggg.loads.
@@ -70,6 +75,8 @@ def build(output):
         "source": "https://github.com/RoboGoGoGo/RoboAssets",
         "units": "metres, radians, kilograms, seconds",
         "models": {},
+        "mounts": MOUNTS,
+        "configurations": {},
     }
     with ZipFile(output, "x") as archive:
 
@@ -93,19 +100,23 @@ def build(output):
             **dict.fromkeys(ra.robots.DOCKS, "dock"),
             **dict.fromkeys(ra.robots.ACCESSORIES, "accessory"),
         }
-        for key, design in sorted(ROBOT_MODELS.items()):
+        alternate = {
+            key for arm, options in MOUNTS.items() for key in options.values() if key != arm
+        }
+        for key in sorted(ROBOT_MODELS.keys() | alternate):
+            design = robot_design(key)
             asset = ra.load(key)
             native = ra.ggg.dumps(asset, inline=True)
             if ra.ggg.loads(native) != asset:
                 raise ValueError(f"Cannot restore {key}")
             row = {
                 "family": design.family,
-                "role": roles[key],
+                "role": "robot" if key in alternate else roles[key],
                 "glb": add(f"objects/{key}.glb", _glb(asset)),
                 "ggg": add(f"objects/{key}.ggg", native),
                 "joints": 0,
             }
-            if key in RIGS:
+            if key in RIGS or key in alternate:
                 robot = load_robot(key)
                 urdf = robot.urdf()
                 joints = ET.fromstring(urdf).findall("joint")
@@ -118,7 +129,16 @@ def build(output):
                     urdf=add(f"robots/{key}.urdf", urdf),
                     rig=add(f"robots/{key}.rig.json", _json(robot.description())),
                 )
-            index["models"][key] = row
+            if key in alternate:
+                lo, hi = asset.bounds
+                row.update(
+                    size_mm=[round(float(v) * 1000, 1) for v in hi - lo],
+                    materials=design.materials,
+                    interactions=design.actions,
+                )
+                index["configurations"][key] = row
+            else:
+                index["models"][key] = row
         add("index.json", _json(index))
 
 

@@ -354,7 +354,9 @@ export function Library() {
         {section === "saved" && saved.size > 0 && (
           <ExportPack
             name="roboassets-saved"
-            items={catalog.items.filter((i) => saved.has(i.name))}
+            items={Array.from(catalog.byName.values()).filter((i) =>
+              saved.has(i.name),
+            )}
           >
             Download all ({saved.size})
           </ExportPack>

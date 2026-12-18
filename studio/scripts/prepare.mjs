@@ -21,7 +21,7 @@ function writeChanged(path, bytes) {
   writeFileSync(path, content);
 }
 const read = (path) => readFileSync(path, "utf8");
-const { version, entries, digest } = release();
+const { version, entries, robots, robotIndex, digest } = release();
 const root = "public/catalog";
 const folder = `${root}/${version}`;
 const thumbnails = `../docs/studio-previews-${version}.zip`;
@@ -49,9 +49,7 @@ const layouts = unzipSync(readFileSync("../docs/environments.zip"), {
   filter: ({ name }) => name === "index.json" || name.endsWith(".ggg"),
 });
 const rooms = JSON.parse(Buffer.from(layouts["index.json"])).environments;
-const robots = unzipSync(readFileSync(`../docs/robots-${version}.zip`));
-const robotIndex = JSON.parse(Buffer.from(robots["index.json"]));
-assert.equal(robotIndex.version, version);
+const configurations = [];
 const sources = ["mobile_dual_arm.NOTICE.txt", "mobile_dual_arm.urdf"];
 if (models.has("panda_arm")) sources.push("panda.NOTICE.txt", "panda.json");
 for (const name of sources) {
@@ -85,7 +83,7 @@ for (const row of entries) {
     const placed = layouts[`objects/${name}.ggg`];
     if (placed && !Buffer.from(placed).equals(source))
       packet.placed = Buffer.from(placed).toString("base64");
-    const robot = robotIndex.models[name];
+    const robot = robotIndex.models[name] ?? robotIndex.configurations?.[name];
     if (robot) {
       assert.equal(robot.family, fields.family, name);
       assert(Buffer.from(robots[robot.ggg]).equals(source), name);
@@ -169,7 +167,8 @@ for (const row of entries) {
   // Keep the exact bytes of both download formats, separate from the search data.
   writeChanged(`${path}.json`, JSON.stringify(packet));
   writeChanged(`${path}.webp`, preview);
-  index.push({ kind: types[kind], name, ...fields });
+  const list = robotIndex.configurations?.[name] ? configurations : index;
+  list.push({ kind: types[kind], name, ...fields });
 }
 function hash(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
@@ -194,7 +193,13 @@ for (const name of ["LICENSE", "LICENSE-CONTENT"])
   writeChanged(`${root}/${name}.txt`, readFileSync(`../${name}`));
 writeChanged(`${root}/notices.txt`, notices());
 const manifest = gzipSync(
-  JSON.stringify({ version, items: index, downloads }),
+  JSON.stringify({
+    version,
+    items: index,
+    configurations,
+    mounts: robotIndex.mounts,
+    downloads,
+  }),
   { level: 9 },
 );
 writeChanged(`${root}/index.gz`, manifest);

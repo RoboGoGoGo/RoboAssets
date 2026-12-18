@@ -12,6 +12,7 @@ import { motionMatrix, vector } from "../src/geometry.ts";
 import { posedPoints, preset, sampleAt } from "../src/pose.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
+const all = [...catalog.items, ...catalog.configurations];
 const rest = {
   fractions: {},
   explode: 0,
@@ -25,7 +26,7 @@ function load(name) {
   );
   return decodeAsset(
     packet,
-    catalog.items.find((i) => i.name === name),
+    all.find((i) => i.name === name),
   );
 }
 async function instantiate(name) {
@@ -212,9 +213,7 @@ test("room previews move both the dog body and its local members and reset exact
 
 test("test pieces follow exact hand presets and the inspector tracks the same points as the scene", async () => {
   let shown = 0;
-  for (const item of catalog.items.filter(
-    (row) => row.family === "robot_hands",
-  )) {
+  for (const item of all.filter((row) => row.mount)) {
     const { asset, assembly } = await instantiate(item.name);
     try {
       const pieces = assembly.group.children.filter(
@@ -275,7 +274,7 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
       assembly.dispose();
     }
   }
-  assert(shown >= 31);
+  assert.equal(shown, 31 * (1 + Object.keys(catalog.mounts).length));
 });
 
 test("grouped controls cover both mounted hands, steerable wheels and every note once", () => {
@@ -283,6 +282,8 @@ test("grouped controls cover both mounted hands, steerable wheels and every note
     "wheeled_humanoid",
     "dexterous_left_hand",
     "dexterous_right_hand",
+    "polar_loading_robot_with_dexterous_left_hand",
+    "cylindrical_robot_with_dexterous_right_hand",
     "stage_piano",
   ]) {
     const fields = controls(load(name));

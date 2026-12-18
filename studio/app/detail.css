@@ -410,6 +410,7 @@
   margin-top: 13px;
   gap: 12px;
 }
+.config .wrist .field,
 .config .field:only-child,
 .config .field:nth-child(3) {
   grid-column: 1/-1;

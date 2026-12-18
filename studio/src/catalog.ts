@@ -11,6 +11,7 @@ export interface Model extends Base {
   materials: string[];
   interactions: string[];
   codes: string[];
+  mount?: { arm?: string; hand: string };
   components: string[];
   mechanisms: ("slide" | "hinge")[];
   behavior: string | null;
@@ -29,7 +30,10 @@ export type Pack = {
   bytes: number;
   sha256: string;
 };
+type Mounts = Record<string, Record<string, string>>;
 export interface Manifest {
+  configurations?: Model[];
+  mounts?: Mounts;
   version: string;
   downloads: Pack[];
   items: Item[];
@@ -337,7 +341,7 @@ export function sectionFor(item: Item): Section {
       : "environments";
 }
 export function supportsPreset(r: Model) {
-  return r.components.length > 0 || /_\d+mm$/.test(r.name);
+  return !!r.mount || r.components.length > 0 || /_\d+mm$/.test(r.name);
 }
 export const features = {
   configurable: "Configurable",
@@ -470,14 +474,16 @@ function options(models: Model[], get: (m: Model) => string | string[]) {
 }
 const collator = new Intl.Collator("en", { numeric: true });
 export function createCatalog(manifest: Manifest) {
-  const byName = new Map(manifest.items.map((item) => [item.name, item]));
+  const configurations = manifest.configurations ?? [];
+  const all = [...manifest.items, ...configurations];
+  const byName = new Map(all.map((item) => [item.name, item]));
   const models = manifest.items.filter((m): m is Model => m.kind === "model");
   const families = options(models, (m) => m.family);
   const counts = new Map<string, number>();
   const priority = new Map(
     featured.map((name, i) => [name, i - featured.length]),
   );
-  const ranked = manifest.items
+  const ranked = all
     .map((item) => {
       const family = item.kind === "model" ? item.family : item.kind;
       const n = counts.get(family) ?? 0;
@@ -518,7 +524,10 @@ export function createCatalog(manifest: Manifest) {
       if (
         section === "saved"
           ? !saved.has(item.name)
-          : section !== sectionFor(item)
+          : section !== sectionFor(item) ||
+            (item.kind === "model" &&
+              item.mount?.arm &&
+              item.name !== item.mount.arm)
       )
         continue;
       if (words.length && !words.every((term) => text.includes(term))) continue;
@@ -572,6 +581,7 @@ export function createCatalog(manifest: Manifest) {
   }
   return {
     ...manifest,
+    configurations,
     byName,
     models,
     filters,
@@ -589,9 +599,30 @@ const slots: Record<string, string[]> = {
   adapters: ["Input", "Output"],
   cases: ["Case", "Base", "Opening"],
 };
-export function variants(item: Model, models: Model[]) {
+export function variants(item: Model, models: Model[], mounts: Mounts = {}) {
   const groups: { name: string; choices: { name: string; title: string }[] }[] =
     [];
+  if (item.mount) {
+    const { arm, hand } = item.mount;
+    groups.push({
+      name: "Mount on arm",
+      choices: [
+        { name: hand, title: "Standalone hand" },
+        ...Object.entries(mounts).flatMap(([key, tools]) =>
+          tools[hand] ? [{ name: tools[hand], title: label(key) }] : [],
+        ),
+      ],
+    });
+    if (arm)
+      groups.push({
+        name: "Wrist tool",
+        choices: Object.entries(mounts[arm]).map(([id, name]) => ({
+          name,
+          title: label(id),
+        })),
+      });
+    return groups;
+  }
   const parts = item.components;
   const labels = slots[item.family.split("_").at(-1) ?? ""];
   parts.forEach((_, i) => {

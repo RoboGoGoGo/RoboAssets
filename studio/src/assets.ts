@@ -224,6 +224,15 @@ q = hand.poses["${pose}"]
 for name, frame in hand.site_frames(q).items():
     print(name, (base @ frame)[:3, 3])`;
   }
+  if (rig && item.kind === "model" && item.mount?.arm) {
+    const { arm, hand } = item.mount;
+    const key = Object.keys(rig.samples ?? {})[0] ?? Object.keys(rig.poses)[0];
+    return `from roboassets.robots import load_robot
+
+robot = load_robot("${arm}", hand="${hand}")
+q = robot.poses["${key}"]
+print(robot.interaction_points(q))`;
+  }
   if (rig)
     return `from roboassets.robots import load_robot\n\nrobot = load_robot("${item.name}")\nprint(robot.poses)\nposes = robot.part_poses()`;
   const call =

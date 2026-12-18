@@ -2,8 +2,55 @@ import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { unzipSync } from "fflate";
+import { deflateSync } from "node:zlib";
 
 export const types = { Models: "model", Rooms: "environment", Sets: "set" };
+
+// Each tool change has its own mesh, native assembly and joint tree. Only
+// standard assemblies belong to the searchable inventory.
+export function addWristTools(entries, robots) {
+  const index = JSON.parse(Buffer.from(robots["index.json"]));
+  const original = new Map(entries.map((entry) => [entry.name, entry]));
+  const active = new Set();
+  for (const [arm, options] of Object.entries(index.mounts ?? {})) {
+    const base = original.get(arm);
+    assert(base?.family === "robot_arms", arm);
+    for (const [hand, name] of Object.entries(options)) {
+      const tool = original.get(hand);
+      assert(tool?.family === "robot_hands", hand);
+      tool.mount = { hand };
+      assert(!active.has(name), name);
+      active.add(name);
+      if (name === arm) {
+        base.mount = { arm, hand };
+        continue;
+      }
+      const file = index.configurations[name];
+      assert(!original.has(name) && file?.family === base.family, name);
+      entries.push({
+        name,
+        kind: "Models",
+        family: file.family,
+        mount: { arm, hand },
+        size: file.size_mm,
+        materials: file.materials,
+        interactions: file.interactions,
+        environment: base.environment,
+        motion: "articulated",
+        behavior: null,
+        components: [],
+        codes: [],
+        joints: [],
+        file: deflateSync(robots[file.glb]).toString("base64"),
+        native: Buffer.from(robots[file.ggg]).toString("base64"),
+      });
+    }
+    assert(base.mount, arm);
+  }
+  for (const key of Object.keys(index.configurations ?? {}))
+    assert(active.has(key), key);
+  return index;
+}
 
 export function release() {
   const version = /^version\s*=\s*"(\d+\.\d+\.\d+)"/m.exec(
@@ -19,10 +66,18 @@ export function release() {
   const entries = JSON.parse(
     html.slice(start + marker.length, html.indexOf("</script>", start)),
   );
+  const robotArchive = readFileSync(`../docs/robots-${version}.zip`);
+  const robots = unzipSync(robotArchive);
+  const robotIndex = addWristTools(entries, robots);
+  assert.equal(robotIndex.version, version);
+  const hash = createHash("sha256").update(archive);
+  if (robotIndex.mounts) hash.update(robotArchive);
   return {
     version,
     entries,
-    digest: createHash("sha256").update(archive).digest("hex"),
+    robots,
+    robotIndex,
+    digest: hash.digest("hex"),
   };
 }
 

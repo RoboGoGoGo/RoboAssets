@@ -37,14 +37,29 @@ def test_robot_pack():
             ("accessory", ra.robots.ACCESSORIES),
         ):
             assert {k for k, row in rows.items() if row["role"] == role} == set(expected)
-        for key, row in rows.items():
+        assert index["mounts"] == ra.robots.MOUNTS
+        variants = index["configurations"]
+        assert not variants.keys() & rows.keys()
+        for arm, hands in index["mounts"].items():
+            assert hands.keys() == ra.robots.HANDS.keys()
+            assert arm in hands.values()
+            for hand, key in hands.items():
+                model = load_robot(arm, hand=hand).asset
+                assert model == ra.load(key)
+                if key != arm:
+                    lo, hi = model.bounds
+                    assert variants[key]["size_mm"] == [round(float(x) * 1000, 1) for x in hi - lo]
+        assert variants.keys() == {
+            key for arm, hands in index["mounts"].items() for key in hands.values() if key != arm
+        }
+        for key, row in (rows | variants).items():
             assert ra.ggg.loads(archive.read(row["ggg"])) == ra.load(key)
             glb = archive.read(row["glb"])
             assert glb.startswith(b"glTF")
             nodes = json.loads(glb[20 : 20 + int.from_bytes(glb[12:16], "little")])["nodes"]
             members = {n["name"] for n in nodes}
             assert {p.name for p in ra.load(key).parts if p.visible} <= members
-            if key in RIGS:
+            if key in RIGS or key in variants:
                 robot = load_robot(key)
                 rig = json.loads(archive.read(row["rig"]))
                 assert rig == json.loads(json.dumps(robot.description()))

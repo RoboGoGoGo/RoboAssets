@@ -56,5 +56,9 @@ export function controlGroups(name: string, fields: Control[]): Group[] {
       select("wheels", (k) => /_(wheel|steer)$/.test(k)),
     ];
   }
-  return fields.some((j) => j.name === "index_mcp") ? fingers("") : [];
+  if (fields.some((j) => j.name === "index_mcp")) {
+    const arm = select("arm", (k) => !digits.includes(k.split("_")[0]));
+    return arm.fields.length ? [arm, ...fingers("")] : fingers("");
+  }
+  return [];
 }

@@ -35,7 +35,7 @@ const ids = (route) => search(route).map((m) => m.name);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
-  assert.equal(byName.size, items.length);
+  assert.equal(byName.size, items.length + catalog.configurations.length);
   assert.equal(models.length, 6752);
   assert.equal(catalog.filters.family.length, 294);
   assert.equal(search({ section: "environments" }).length, 41);
@@ -138,7 +138,7 @@ test("all compatible swaps change only the selected slot and lead to published m
   assert.equal(modular.length, 2958);
   const tuples = new Set(modular.map((m) => m.components.join("|")));
   assert.equal(tuples.size, modular.length);
-  for (const model of models.filter(supportsPreset)) {
+  for (const model of models.filter((m) => supportsPreset(m) && !m.mount)) {
     const slots = variants(model, models);
     assert(slots.length, model.name);
     if (model.components.length)
@@ -341,6 +341,52 @@ test("hands have their own shelf, pose data and wrist placement examples", () =>
   }
 });
 
+test("arm and wrist selections preserve hand poses without duplicating the inventory", () => {
+  const hands = ids({ category: "hands" });
+  const options = (model) => variants(model, models, catalog.mounts);
+  const arms = Object.keys(catalog.mounts);
+  const alt = new Set(catalog.configurations.map((m) => m.name));
+  assert.equal(alt.size, arms.length * (hands.length - 1));
+  assert.equal(arms.length, 2);
+  assert.deepEqual(
+    new Set(search({ section: "saved" }, alt).map((m) => m.name)),
+    alt,
+  );
+  assert(!ids({ family: "robot_arms" }).some((id) => alt.has(id)));
+  const configurable = new Set(ids({ feature: "configurable" }));
+  for (const hand of hands) {
+    const standalone = byName.get(hand);
+    const source = packet(hand).rig;
+    assert(configurable.has(hand));
+    const targets = options(standalone)[0].choices.map((c) => c.name);
+    assert(targets.includes(hand));
+    for (const arm of arms) {
+      assert(configurable.has(arm));
+      const key = catalog.mounts[arm][hand];
+      const item = byName.get(key);
+      assert(targets.includes(key));
+      assert.deepEqual(item.mount, { arm, hand });
+      const [wrist, tools] = options(item);
+      assert.deepEqual(wrist.choices, options(standalone)[0].choices);
+      assert.deepEqual(
+        new Set(tools.choices.map((c) => c.name)),
+        new Set(Object.values(catalog.mounts[arm])),
+      );
+      const asset = decodeAsset(packet(key), item);
+      assert.equal(asset.rig.name, key);
+      assert(asset.urdf.length > 0);
+      assert(pythonCode(item, asset.rig).includes('hand="' + hand + '"'));
+      assert.deepEqual(
+        Object.keys(asset.rig.samples),
+        Object.keys(source.samples),
+      );
+      for (const [key, pose] of Object.entries(source.poses))
+        assert.deepEqual(asset.rig.poses[key], pose);
+      checkPreview(read(key + ".webp"), "model", key);
+    }
+  }
+});
+
 test("robot discovery includes families, arm aliases and the deployed units in each room", () => {
   const rooms = search({ section: "environments" });
   const robots = search({ category: "robots" });
@@ -429,13 +475,19 @@ test("robot packs keep the source URDF, calibrated poses and moving member names
         byName.get("studio_apartment"),
         byName.get("delta_picker_robot"),
         byName.get("espresso_bar"),
+        byName.get("polar_loading_robot_with_precision_tweezers"),
       ],
       new AbortController().signal,
       () => {},
     ),
   );
   const source = unzipSync(read("robots-" + catalog.version + ".zip"));
-  for (const id of ["rg_mobile_duo", "delta_picker_robot", "panda_arm"]) {
+  for (const id of [
+    "rg_mobile_duo",
+    "delta_picker_robot",
+    "panda_arm",
+    "polar_loading_robot_with_precision_tweezers",
+  ]) {
     const model = byName.get(id);
     const asset = decodeAsset(packet(id), model);
     assert.equal(model.motion, "articulated");

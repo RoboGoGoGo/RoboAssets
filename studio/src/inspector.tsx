@@ -27,7 +27,7 @@ import type { Settings } from "./viewer";
 export function Configure({ model }: { model: Model }) {
   const { route, go, catalog } = useStudio();
   const groups = useMemo(
-    () => variants(model, catalog.models),
+    () => variants(model, catalog.models, catalog.mounts),
     [model, catalog],
   );
   if (!groups.length) return null;
@@ -37,7 +37,7 @@ export function Configure({ model }: { model: Model }) {
         <SlidersHorizontal size={16} />
         Configure
       </h2>
-      <div className="fields">
+      <div className={model.mount ? "fields wrist" : "fields"}>
         {groups.map(({ name, choices }) => (
           <label className="field" key={name}>
             {name}
@@ -88,7 +88,7 @@ export function JointPanel({
   const groups = controlGroups(model.name, fields);
   const selected = groups.find((g) => g.id === group);
   const shown = paired ? fields.slice(0, 1) : (selected?.fields ?? fields);
-  const digits = model.family === "robot_hands";
+  const digits = !!model.mount || model.family === "robot_hands";
   const hand = selected?.hand ?? (digits ? "" : undefined);
   const contacts =
     hand !== undefined ? posedPoints(asset, settings.fractions) : [];
