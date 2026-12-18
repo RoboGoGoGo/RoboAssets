@@ -2,8 +2,11 @@
 
 from .flooring import THICKNESS
 from .furnished import _electronics, _stores
+from .grasp_lab import NEST, RAIL, SLAB, STAND
 from .handling import LEVELS
 from .robot_rooms import shell
+from .robots import load_robot
+from .robots.cylindrical import DROP, PICK
 
 
 def _ward():
@@ -458,7 +461,65 @@ def _tomato_greenhouse():
     )
 
 
+def _gripper_lab():
+    x, y = 100, -160
+    # Match the stand to the center of the flange, even on asymmetric hands.
+    tools = []
+    for i, key in enumerate(
+        (
+            "adaptive_fin_gripper",
+            "dexterous_left_hand",
+            "three_finger_gripper",
+            "vacuum_array_gripper",
+            "dexterous_right_hand",
+            "servo_parallel_gripper",
+        )
+    ):
+        u, v = -1200 + i * 300, 1270
+        dx, dy, _ = load_robot(key).interaction_points()["mount"] * 1000
+        tools.extend(
+            (
+                ("wrist_tool_stand", u, v, RAIL, 0),
+                (key, u - dx, v - dy, RAIL + STAND, 0),
+            )
+        )
+    return (
+        *shell(
+            "technical_floor", "peg_wall pass_through_bay service_door", "utility_wall picture_bay"
+        ),
+        ("tool_exchange_bench", -450, 1270, 0, 0),
+        *tools,
+        ("field_case_360mm", -927, 1270, 160, 0),
+        ("precision_gauge_case", -437, 1270, 160, 0),
+        ("field_case_300mm", 89, 1270, 160, 0),
+        ("metrology_island", x, y - 330, 0, 0),
+        ("cylindrical_robot", x, y, SLAB, 0),
+        *(("coupon_nest", x + u, y + v, SLAB, 0) for u, v in (PICK, DROP)),
+        ("grip_coupon", x + PICK[0], y + PICK[1], SLAB + NEST, 0),
+        ("vacuum_test_plate", x - 651, y - 489, SLAB, 0),
+        ("teach_pendant", x - 679, y - 716, SLAB, 1),
+        ("compression_load_cell", x - 508, y - 503, SLAB, 0),
+        ("instrument_case", x - 596, y - 8, SLAB, 0),
+        ("caliper", x + 595, y - 757, SLAB, 0),
+        ("field_case_480mm", x - 315, y - 330, 230, 0),
+        ("field_case_360mm", x + 248, y - 330, 230, 0),
+        ("work_table", -1466, -432, 0, 1),
+        ("dial_comparator", -1623, -955, 923, 1),
+        ("bench_micrometer", -1324, -931, 923, 1),
+        ("vacuum_regulator", -1702, -496, 923, 1),
+        ("handheld_multimeter", -1316, -448, 923, 1),
+        ("digital_oscilloscope", -1677, 112, 923, 1),
+        ("bench_multimeter", -1341, 113, 923, 1),
+        ("cable_reel", -1621, -234, 923, 1),
+        ("precision_gauge_case", -1466, -760, 210.445, 1),
+        ("field_case_360mm", -1466, 85, 210.445, 1),
+        ("counter_stool", -950, -1581, 0, 1),
+        ("operator_pedestal", 1603, 162, 0, 0),
+    )
+
+
 STATIONS = {
+    "gripper_lab": _gripper_lab(),
     "tomato_greenhouse": _tomato_greenhouse(),
     "espresso_bar": _espresso_bar(),
     "terrain_lab": _terrain_lab(),

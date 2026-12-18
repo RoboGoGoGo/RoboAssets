@@ -22,6 +22,7 @@ from .cell_equipment import CELL_EQUIPMENT
 from .construction import Block, Motion, Stock, register, rod, row
 from .flight_kit import FLIGHT_KIT
 from .flooring import FLOORS
+from .grasp_lab import GRASP_EQUIPMENT
 from .handling import HANDLING
 from .horticulture import HORTICULTURE
 from .marine import MARINE_EQUIPMENT
@@ -119,6 +120,7 @@ COLLECTIONS["room_decor"] = ROOM_DETAILS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
+COLLECTIONS["grasp_equipment"] = GRASP_EQUIPMENT
 COLLECTIONS["greenhouse_equipment"] = HORTICULTURE
 COLLECTIONS["coffee_equipment"] = BARISTA
 COLLECTIONS["terrain_equipment"] = TERRAIN

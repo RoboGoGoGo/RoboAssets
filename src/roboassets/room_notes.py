@@ -1,6 +1,7 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
+    "gripper_lab": "An instrumented manipulation lab with a rotary column, two locating nests, six interchangeable tools and a dimensional inspection bench.",
     "tomato_greenhouse": "A mobile harvester picks a tomato from a trellis and folds its arm over the crate. The greenhouse includes seedling trays, a potting station, nutrient dosing and irrigation.",
     "espresso_bar": "A Panda arm transfers a cortado mug between two coasters beside the espresso machine and pastry stand. The back bar holds spare cups and brewing tools.",
     "terrain_lab": "A six-legged survey robot steps onto a 64 mm foothold past a timing gate, with a slatted crossing, uneven blocks and motion capture cameras.",
