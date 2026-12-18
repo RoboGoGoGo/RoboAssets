@@ -67,7 +67,7 @@ def test_offline_downloads():
             glb = zlib.decompress(b64decode(row["file"]))
             assert glb == visuals.read(f"{entry.family}/{entry.name}.glb")
             assert b64decode(row["image"])[8:12] == b"WEBP"
-            asset = ra.load(entry.name)
+            asset = ra.load(entry.name, fidelity="L1" if entry.family == "turned_parts" else "L0")
             if entry.name in robots:
                 data = robots[entry.name]
                 robot = ra.robots.load_robot(entry.name)

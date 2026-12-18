@@ -63,6 +63,16 @@ def _entries():
     for name in catalog.ITEM_KINDS:
         if name in KITS or name in softgoods.SOFT:
             continue
+        if name in catalog.TURNINGS:
+            yield Entry(
+                name,
+                "turned_parts",
+                "free",
+                "assembly",
+                ("align", "insert", "grasp"),
+                (catalog.TURNINGS[name].material,),
+            )
+            continue
         if name in catalog.DRINKWARE:
             spec = catalog.DRINKWARE[name]
             yield Entry(

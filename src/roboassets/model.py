@@ -197,7 +197,12 @@ class Joint:
 
 @dataclass(frozen=True)
 class Radial:
-    """Polygonal base followed by annular walls. All dimensions in metres."""
+    """Polygonal base followed by annular walls. All dimensions in metres.
+
+    A zero foot and first height specify an open through bore. In that case
+    inner radii are measured to the flats of the regular polygon so a shaft
+    of the nominal size can fit along the entire axis.
+    """
 
     foot: float
     sections: tuple
@@ -210,11 +215,18 @@ class Radial:
             type(self.sides) is int
             and 8 <= self.sides <= 48
             and self.sides % 4 == 0
-            and 0 < self.foot < math.inf
+            and 0 <= self.foot < math.inf
             and 1 <= len(rows) <= 16
         ):
             raise ValueError("Invalid radial resolution or base")
-        last = 0
+        if self.foot == 0:
+            if len(rows) < 2 or rows[0][0] != 0:
+                raise ValueError(
+                    "An open bore starts at zero height and needs two or more sections"
+                )
+            if any(i >= r * math.cos(math.pi / self.sides) for _, r, i in rows):
+                raise ValueError("Bore crosses the outer wall")
+        last = 0 if self.foot else -1
         for z, outer, inner in rows:
             if z <= last or not 0 <= inner < outer or (inner == 0) != (len(rows) == 1):
                 raise ValueError("Expected increasing height and valid wall radii")
@@ -223,6 +235,8 @@ class Radial:
     @property
     def capacity(self):
         """Interior volume below the rim in cubic metres."""
+        if not self.foot:
+            return 0.0
         area = self.sides * math.sin(2 * math.pi / self.sides) / 2
         return area * sum(
             (h - z) * (a * a + a * b + b * b) / 3

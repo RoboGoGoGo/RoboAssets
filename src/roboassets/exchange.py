@@ -172,27 +172,30 @@ def _shell(model, proxy, finish):
     x, y, z = proxy.center
     z -= proxy.size[1] / 2
     base, outer, _ = spec.sections[0]
-    yield (
-        Part(
-            "radial_base",
-            (x, y, z + base / 2),
-            (max(spec.foot, outer), base),
-            finish,
-            friction=proxy.friction,
-        ),
-        None,
-    )
+    if spec.foot:
+        yield (
+            Part(
+                "radial_base",
+                (x, y, z + base / 2),
+                (max(spec.foot, outer), base),
+                finish,
+                friction=proxy.friction,
+            ),
+            None,
+        )
     half_angle = pi / spec.sides
     for band, (lower, upper) in enumerate(zip(spec.sections[:-1], spec.sections[1:], strict=True)):
         a, ra, ia = lower
         b, rb, ib = upper
         r0, r1 = (ra + ia) / 2, (rb + ib) / 2
         r = (r0 + r1) / 2
-        pitch = atan2(r1 - r0, b - a)
+        # On through stock preserve the opening even at abrupt outer steps.
+        pitch = atan2(r1 - r0, b - a) if spec.foot else 0
+        height = hypot(r1 - r0, b - a) if spec.foot else b - a
         thickness = ((ra - ia) + (rb - ib)) / 2 * cos(pitch)
-        size = (thickness, 2 * max(ra, rb) * tan(half_angle), hypot(r1 - r0, b - a))
+        size = (thickness, 2 * max(ra, rb) * tan(half_angle), height)
         for k in range(spec.sides):
-            yaw = (2 * k + 1) * half_angle
+            yaw = (2 * k + (1 if spec.foot else 0)) * half_angle
             center = (x + r * cos(yaw), y + r * sin(yaw), z + (a + b) / 2)
             yield (
                 Part(f"radial_wall_{band}_{k}", center, size, finish, friction=proxy.friction),
@@ -206,7 +209,7 @@ def portable_shapes(model, parts):
     if detailed:
         proxy = next(p for p in parts if p.collision)
     shell = None
-    if model.radial and model.radial.capacity:
+    if model.radial and len(model.radial.sections) > 1:
         shell = max((p for p in parts if p.profile), key=lambda p: p.size[1], default=None)
     for p in parts:
         # Some vessels have a separately finished inner floor that would be

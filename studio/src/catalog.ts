@@ -110,7 +110,7 @@ const groups: Record<Category, string> = {
   machinery:
     "grasp_equipment terrain_equipment marine_equipment plant_equipment cell_equipment electric_motors platforms press_buttons workholding presses switches flow_controls lifting rotary_stages routing controls positioning_stages transfer_line machine_tools",
   hardware:
-    "robot_docks robot_accessories automation_parts filters castors alignment mounting fixture_plates fixture_studs fixture_hardware drive_shafts square_drive_hubs insertion latching locks",
+    "turned_parts robot_docks robot_accessories automation_parts filters castors alignment mounting fixture_plates fixture_studs fixture_hardware drive_shafts square_drive_hubs insertion latching locks",
   storage:
     "stock_handling dock_equipment cases shipping drums crates toolboxes baskets load_handling order_picking field_cases freight_platforms roll_stock travel_luggage service_carts line_handling sorting pallets",
   architecture:

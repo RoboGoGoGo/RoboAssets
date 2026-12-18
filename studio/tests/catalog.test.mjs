@@ -31,8 +31,8 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length);
-  assert.equal(models.length, 6726);
-  assert.equal(catalog.filters.family.length, 291);
+  assert.equal(models.length, 6730);
+  assert.equal(catalog.filters.family.length, 292);
   assert.equal(search({ section: "environments" }).length, 40);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
@@ -283,6 +283,16 @@ test("comparison uses equal millimetres and the right axes at every viewport wid
       );
       assert(tick * pixelsPerMM > 15);
     }
+  }
+});
+
+test("turned parts preserve the through hole in Python and standalone downloads", () => {
+  const stock = search({ category: "hardware", family: "turned_parts" });
+  assert.equal(stock.length, 4);
+  for (const item of stock) {
+    assert(pythonCode(item).includes('fidelity="L1"'));
+    const asset = decodeAsset(packet(item.name), item);
+    assert(asset.native.length > 0);
   }
 });
 

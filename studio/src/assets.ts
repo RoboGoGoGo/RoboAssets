@@ -192,6 +192,9 @@ export function download(data: Uint8Array, filename: string) {
   setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
 }
 export function pythonCode(item: Item, rig?: Rig) {
+  if (item.kind === "model" && item.family === "turned_parts") {
+    return `import roboassets as ra\n\nmodel = ra.load("${item.name}", fidelity="L1")`;
+  }
   if (rig && item.kind === "model" && item.family === "robot_hands") {
     const pose = "pinch" in rig.poses ? "pinch" : Object.keys(rig.poses)[0];
     return `import numpy as np

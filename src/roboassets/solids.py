@@ -6,6 +6,7 @@ from functools import lru_cache
 import numpy as np
 
 from .drinkware import DRINKWARE
+from .machined import TURNINGS
 from .model import Part, Radial
 from .products import vessel
 from .series import OPEN, RECIPES
@@ -21,6 +22,8 @@ _VESSELS = {
 def detailed(asset):
     if not asset.movable:
         raise ValueError("L1 requires a free body")
+    if asset.name in TURNINGS:
+        return replace(asset, radial=TURNINGS[asset.name].radial)
     if asset.name in DRINKWARE:
         return DRINKWARE[asset.name].detailed(asset)
     proxy = next(p for p in asset.parts if p.collision)
@@ -51,6 +54,11 @@ def _solid(spec, center, height, attachments=()):
 
     vertices, faces = [], []
     theta = np.arange(spec.sides) * 2 * np.pi / spec.sides
+    inner_scale = 1
+    if not spec.foot:
+        # Put a flat opposite each of the four expanding pins.
+        theta += np.pi / spec.sides
+        inner_scale = 1 / np.cos(np.pi / spec.sides)
     direction = np.column_stack((np.cos(theta), np.sin(theta)))
 
     def ring(r, z):
@@ -69,12 +77,13 @@ def _solid(spec, center, height, attachments=()):
             faces.extend(((a, b, a + n), (b, b + n, a + n)))
 
     z, r, _ = spec.sections[0]
-    loft(ring(spec.foot, 0), ring(r, z))
+    if spec.foot:
+        loft(ring(spec.foot, 0), ring(r, z))
     last = None
     for z, outer, inner in spec.sections:
         if not inner:
             break
-        a, b = ring(outer, z), ring(inner, z)
+        a, b = ring(outer, z), ring(inner * inner_scale, z)
         current = np.stack((a, np.roll(a, -1, axis=0), np.roll(b, -1, axis=0), b), axis=1)
         if last is not None:
             for lo, hi in zip(last, current, strict=True):

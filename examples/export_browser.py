@@ -127,7 +127,9 @@ def package():
                     x, y = (i % cols) * 240, (i // cols) * 233
                     if y + 200 > sheet.height:
                         raise ValueError(f"Regenerate catalog image for {family}")
-                    model = ra.load(entry.name)
+                    # Preserve a usable through bore in the downloaded native file.
+                    fidelity = "L1" if entry.family == "turned_parts" else "L0"
+                    model = ra.load(entry.name, fidelity=fidelity)
                     native = ra.ggg.dumps(model, inline=True)
                     if ra.ggg.loads(native) != model:
                         raise ValueError(entry.name)
