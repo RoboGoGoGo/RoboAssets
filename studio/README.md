@@ -2,6 +2,12 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
+The model library has **5,712 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
+
+For an intermediate width, search for [Sandstone citadel 191 mm](http://127.0.0.1:3019/?q=sandstone+citadel+191+mm) and open the result. **Use in Python** sets `width_mm=191` in the copied example. Edit this value to build the model at any whole millimetre between 134 and 226. The preview, measurements and downloads stay at the selected preset.
+
+In a furnished room, select an adjustable object before opening **Use in Python**. Try [the second wide case in the turning cell](http://127.0.0.1:3019/?id=turning_cell&instance=field_case_480mm_2). Changing its width to 391 mm gives you an example that resizes just that placement. Check the available space and support when you change a layout.
+
 [![Model gallery with categories, search and bookmarks](../docs/studio-library.png)](../docs/studio-library.png)
 
 ## Explore a robot in its room
@@ -47,7 +53,7 @@ If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` f
 
 ## Interpret the files
 
-GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the seven release archives, sizes and SHA-256 checksums. **Use in Python** provides the call for the current ID.
+GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the seven release archives, sizes and SHA-256 checksums. **All designs** includes a single GLB per design. **Additional widths** includes the other 4,640 presets.
 
 For articulated robots and hands, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 

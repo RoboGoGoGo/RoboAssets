@@ -10,6 +10,17 @@ import roboassets as ra
 def test_seat_release_mass_and_serialization(name):
     c = ra.ScrewCap(name)
     initial = ra.load(name)
+    # A released lid must take its trim and any off-axis flip hinge with it.
+    moving = {"knob", "disk", "skirt", "hinge", "cap", "lid"}
+    before = {p.name: p for p in initial.parts if p.visible}
+    on_cap = {p.name: p for p in c.cap.parts if p.visible}
+    assert on_cap.keys() == moving & before.keys()
+    assert {p.name for p in c.container.parts if p.visible} == before.keys() - moving
+    for key, part in on_cap.items():
+        np.testing.assert_allclose(
+            np.add(part.center, (0, 0, c.seat)), before[key].center, atol=1e-12
+        )
+    assert all(m.part in on_cap for m in c.cap.markings)
     assert c.step(0.1, steps=20) == 0
     assert c.step(0.4, steps=30) > 0
     assert not c.released

@@ -5,12 +5,12 @@
     "style": "carton",
     "link": "example.body",
     "instance": 2,
-    "pixels": 62392,
+    "pixels": 60224,
     "box": [
-      282,
-      248,
-      431,
-      688
+      283,
+      231,
+      432,
+      657
     ]
   },
   "example.print.ingredients": {
@@ -19,12 +19,12 @@
     "style": "paper",
     "link": "example.body",
     "instance": 3,
-    "pixels": 17784,
+    "pixels": 17388,
     "box": [
       453,
       243,
-      524,
-      537
+      523,
+      534
     ]
   },
   "example.print.lot": {
@@ -33,12 +33,12 @@
     "style": "barcode",
     "link": "example.body",
     "instance": 4,
-    "pixels": 5526,
+    "pixels": 5408,
     "box": [
       451,
-      547,
-      526,
-      666
+      544,
+      525,
+      662
     ]
   }
 }

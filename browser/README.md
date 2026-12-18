@@ -2,11 +2,13 @@
 
 [Download the browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip), extract the archive, and open `RoboAssets.html` with a WebGL 2 browser. The HTML includes Three.js, fflate, previews, metadata and model data. It works from a local file without a server. Use About & license for attribution.
 
-To build from the repository root, install the package with the exchange extra and make RoboGraphics available for rendering scene thumbnails. The build uses the matching versions of the standalone and sized GLB archives, the two scene archives and the rendered catalog sheets in `docs/`. Regenerate these first when changing the library. Use the same catalog order for the sheets and model entries.
+Browse one result per design. Search for `Sandstone citadel 203 mm` for an exact preset or choose **Width** to change the preview and downloads. For an intermediate width, search for `Sandstone citadel 191 mm`. The nearest preset stays visible and **Use in Python** provides code to build the requested size in your environment.
+
+To build from the repository root, install the package with the exchange extra and make RoboGraphics available for rendering scene thumbnails. The build uses the matching versions of the default and alternate GLB archives, the two scene archives and the rendered catalog sheets in `docs/`. Regenerate these first when changing the library. Each family sheet follows the default IDs in `ra.designs(family=family)` order.
 
 ```sh
-python examples/export_glb.py docs/visuals-0.21.0.zip --subset base
-python examples/export_glb.py docs/sizes-0.21.0.zip --subset sizes
+python examples/export_glb.py docs/visuals-0.21.0.zip --subset designs
+python examples/export_glb.py docs/sizes-0.21.0.zip --subset alternates
 npm --prefix browser ci
 npm --prefix browser run build
 python examples/export_browser.py

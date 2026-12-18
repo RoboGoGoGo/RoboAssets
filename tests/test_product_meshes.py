@@ -18,9 +18,18 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 
 @pytest.fixture(scope="module")
-def sizes():
-    with ZipFile(DOCS / f"sizes-{version('roboassets')}.zip") as archive:
-        yield archive
+def model_files():
+    release = version("roboassets")
+    with (
+        ZipFile(DOCS / f"visuals-{release}.zip") as designs,
+        ZipFile(DOCS / f"sizes-{release}.zip") as alternates,
+    ):
+        yield {
+            name: archive
+            for archive in (designs, alternates)
+            for name in archive.namelist()
+            if name.endswith(".glb")
+        }
 
 
 def _surface(scene, name):
@@ -89,9 +98,10 @@ def _check_grasps(scene, model):
 
 
 @pytest.mark.parametrize("family", [*RECIPES.facets, *MODULES.facets])
-def test_watertight_parts_and_connected_links(sizes, family):
+def test_watertight_parts_and_connected_links(model_files, family):
     for entry in ra.search(family=family):
-        glb = sizes.read(f"{family}/{entry.name}.glb")
+        path = f"{family}/{entry.name}.glb"
+        glb = model_files[path].read(path)
         scene = trimesh.load_scene(io.BytesIO(glb), file_type="glb", process=False)
         model = ra.load(entry.name)
         if model.movable:

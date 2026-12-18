@@ -39,7 +39,7 @@ def render(renderer, floor, model, *, opened=False, device=None, fit=False):
     height = scale * 1.52
     if fit:
         # Show the flanks of vehicles and the working ends of long tools.
-        if span[1] > 1.64 * span[0] and not opened:
+        if span[1] > 1.64 * span[0] and not opened and not model.markings:
             direction = np.array([2.06, -1.43, 1.03 if span[2] > 0.21 * scale else z])
         right = np.array([-direction[1], direction[0], 0])
         right /= np.linalg.norm(right)
@@ -82,15 +82,20 @@ def main():
     GALLERY.mkdir(exist_ok=True, parents=True)
     renderer = rg.Renderer(480, 400, shadow_size=1024)
     floor = rg.box((50, 50, 0.01))
-    families = tuple(dict.fromkeys(e.family for e in ra.search()))
+    designs = {t.default_id: t for t in ra.designs()}
+    families = tuple(dict.fromkeys(t.family for t in designs.values()))
     lines = [
         "# Asset catalog",
         "",
-        f"{len(ra.search()):,} named models. Each preview is scaled separately. Dimensions include trim and handles at rest.",
+        f"{len(designs):,} designs across {len(families)} families. Each design appears once at its default size. Previews are scaled separately.",
         "",
-        "Load a model with `ra.load(name)`. Sizes are in millimetres. Mass is an estimate for free objects. See the [usage guide](../README.md).",
+        "Load the listed ID with `ra.load(name)`. Dimensions include trim and handles at rest. Mass is an estimate for free objects. See the [usage guide](../README.md).",
         "",
-        "A size suffix such as `_220mm` gives the X dimension, or the diameter for a round item. Try `ra.search(width_mm=220)`.",
+        "Adjustable designs accept any whole millimetre from the first to the last listed width. Width is the X dimension or the diameter of a round item.",
+        "",
+        'Try `ra.designs(width_mm=191)` and `ra.create("toy_castles/sandstone_citadel", width_mm=191)` when building a scene.',
+        "",
+        f"Use `ra.search()` for all {len(ra.search()):,} preset IDs or `ra.search(width_mm=203)` for a stocked width.",
         "",
         " · ".join(f"[{f}](#{f})" for f in families),
     ]
@@ -179,7 +184,9 @@ def main():
         draw = family in args.refresh or not reuse or not (GALLERY / f"{family}.jpg").exists()
         rows = []
         tiles = []
-        for e in ra.search(family=family):
+        entries = [e for e in ra.search(family=family) if e.name in designs]
+        adjustable = any(designs[e.name].widths_mm for e in entries)
+        for e in entries:
             model = ra.load(e.name)
             if (
                 draw
@@ -207,7 +214,11 @@ def main():
             size = " × ".join(f"{x:.0f}" for x in np.ptp(model.bounds, axis=0) * 1000)
             mass = str(round(sum(p.mass for p in model.parts) * 1000)) if model.movable else "—"
             joints = ", ".join(j.name for j in model.joints) or "—"
-            row = f"| `{e.name}` | {size} | {mass} | {e.motion} | {joints} |"
+            row = f"| `{e.name}` |"
+            if adjustable:
+                choices = ", ".join(map(str, designs[e.name].widths_mm)) or "—"
+                row += f" {choices} |"
+            row += f" {size} | {mass} | {e.motion} | {joints} |"
             if e.environment:
                 row += f" {e.environment} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
             rows.append(row)
@@ -216,15 +227,16 @@ def main():
                 sheet(tiles, columns=5 if len(tiles) == 10 else 4).save(
                     GALLERY / f"{family}.jpg", quality=94
                 )
-            elif family in ra.SETS or family == "food_storage":
+            elif family in ra.SETS or family == "food_storage" or (adjustable and len(tiles) == 6):
                 sheet(tiles, columns=3).save(GALLERY / f"{family}.jpg", quality=94)
             else:
                 sheet(tiles).save(GALLERY / f"{family}.jpg", quality=92)
         if not reuse:
-            selected.append(tiles[2] if len(tiles) == 50 else tiles[min(1, len(tiles) - 1)])
-        header = "| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |"
-        rule = "| --- | --- | --- | --- | --- |"
-        if ra.search(family=family)[0].environment:
+            selected.append(tiles[0] if adjustable else tiles[min(1, len(tiles) - 1)])
+        header = "| Default ID | Width presets (mm) |" if adjustable else "| Asset |"
+        header += " X × Y × Z (mm) | Mass (g) | Motion | Joints |"
+        rule = "| --- | --- | --- | --- | --- |" + (" --- |" if adjustable else "")
+        if entries[0].environment:
             header += " Environment | Task tags | L2 behavior |"
             rule += " --- | --- | --- |"
         lines.extend(

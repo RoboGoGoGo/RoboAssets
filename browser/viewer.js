@@ -4,12 +4,20 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { unzlibSync } from "fflate";
 import { unpack } from "./unpack.mjs";
+import {
+  defaultWidth,
+  indexDesigns,
+  matchingWidth,
+  widthCode,
+  widthRequest,
+} from "./designs.ts";
 
 const $ = (id) => document.getElementById(id);
 const bytes = (src) => Uint8Array.from(atob(src), (ch) => ch.charCodeAt(0));
 const label = (s) =>
   s
     .replaceAll("_", " ")
+    .replace(/(\d+)mm$/, "$1 mm")
     .replace(/^./, (ch) => ch.toUpperCase())
     .replace(/^Rg mobile duo$/, "RG Mobile Duo")
     .replace(/\b(rov|scara|cnc|pcb|usb|led)\b/gi, (term) => term.toUpperCase())
@@ -26,6 +34,7 @@ const glb = ({ file, shared }) =>
   unpack(inflate(file), shared, (index) => inflate(buffers[index]));
 const byName = new Map(items.map((r) => [r.name, r]));
 const models = items.filter((r) => r.kind === "Models");
+const { designs, widths } = indexDesigns(items);
 for (const r of items) {
   if (robots[r.name]) r.motion = "articulated";
   r.terms = [
@@ -63,8 +72,8 @@ for (const r of items) {
 }
 const families = Array.from(new Set(models.map((r) => r.family))).sort();
 $("total").textContent =
-  models.length.toLocaleString("en-US") +
-  " models · " +
+  designs.filter((r) => r.kind === "Models").length.toLocaleString("en-US") +
+  " designs · " +
   families.length +
   " families";
 $("family").add(new Option("All families", ""));
@@ -285,10 +294,7 @@ async function view(r) {
   }
   $("error").textContent = "";
   try {
-    const { scene: root } = await loader.parseAsync(
-      glb(r).slice().buffer,
-      "",
-    );
+    const { scene: root } = await loader.parseAsync(glb(r).slice().buffer, "");
     if (id !== revision) {
       dispose(root);
       return;
@@ -340,6 +346,7 @@ $("urdf").onclick = () => download("urdf", bytes(robots[current.name].urdf));
 function choices(r) {
   const options = $("options");
   options.replaceChildren();
+  $("python").hidden = true;
   if (r.parts) {
     const counts = new Map((r.robots ?? []).map((id) => [id, 0]));
     for (const id of r.parts) counts.set(id, (counts.get(id) || 0) + 1);
@@ -369,18 +376,27 @@ function choices(r) {
         r,
       );
     });
-    const size = r.name.match(/^(.*)_\d+mm$/);
-    if (size)
-      selector(
-        "Width",
-        models.filter(
-          (a) =>
-            a.family === r.family &&
-            a.name.match(/^(.*)_\d+mm$/)?.[1] === size[1],
-        ),
-        (a) => a.name.split("_").pop().replace("mm", " mm"),
-        r,
-      );
+    const sizes = widths.get(r.name);
+    if (sizes) {
+      selector("Width", sizes, (a) => a.size[0] + " mm", r);
+      const request = widthRequest(sizes, $("search").value);
+      const input = $("width");
+      input.min = sizes[0].size[0];
+      input.max = sizes.at(-1).size[0];
+      input.value = request?.mm ?? r.size[0];
+      $("python").hidden = false;
+      $("python").open = !!request;
+      $("range").textContent = `${input.min}–${input.max} mm`;
+      input.oninput = () => {
+        const valid = input.validity.valid;
+        $("width-hint").textContent = valid
+          ? `Preview and downloads stay at ${r.size[0]} mm.`
+          : `Enter a whole number from ${input.min} to ${input.max}.`;
+        $("code").hidden = !valid;
+        $("code").textContent = valid ? widthCode(r, input.valueAsNumber) : "";
+      };
+      input.oninput();
+    }
   }
 }
 function selector(title, values, format, r) {
@@ -447,7 +463,9 @@ function more(limit = shown + 48) {
     const image = new Image();
     image.alt = "";
     image.loading = "lazy";
-    image.src = "data:image/webp;base64," + item.image;
+    const sizes = widths.get(item.name);
+    const poster = sizes ? defaultWidth(sizes) : item;
+    image.src = "data:image/webp;base64," + poster.image;
     const title = document.createElement("span"),
       desc = document.createElement("small");
     desc.textContent = item.parts
@@ -458,7 +476,18 @@ function more(limit = shown + 48) {
       : label(item.family) +
         " · " +
         (item.motion === "free" ? "Movable" : label(item.motion));
-    title.append(label(item.name), desc);
+    const request = widthRequest(sizes, $("search").value);
+    if (sizes) {
+      const range = request
+        ? `${request.mm} mm in Python`
+        : `${sizes[0].size[0]}–${sizes.at(-1).size[0]} mm`;
+      desc.textContent = range + " · " + desc.textContent;
+    }
+    const titleId =
+      item.line && (request || !/\d/.test($("search").value))
+        ? item.line
+        : item.name;
+    title.append(label(titleId), desc);
     button.append(image, title);
     button.onclick = () => {
       select(item);
@@ -479,16 +508,34 @@ function filter(target) {
   const terms = $("search")
     .value.toLowerCase()
     .trim()
+    .replace(/(\d+)\s+mm\b/g, "$1mm")
     .split(/[\s_-]+/);
   const motion = $("motion").value,
     family = $("family").value;
-  matches = items.filter(
-    (r) =>
-      (kind === "All" || r.kind === kind) &&
-      (!motion || motion === r.motion) &&
-      (!family || family === r.family) &&
-      terms.every((t) => r.terms.includes(t)),
-  );
+  const inCategory = (r) =>
+    (kind === "All" || r.kind === kind) &&
+    (!motion || motion === r.motion) &&
+    (!family || family === r.family);
+  const accepts = (r) =>
+    inCategory(r) && terms.every((t) => r.terms.includes(t));
+  matches = [];
+  for (const design of designs) {
+    const sizes = widths.get(design.name);
+    if (sizes) {
+      const request = widthRequest(sizes, $("search").value);
+      if (request) {
+        if (inCategory(request.preview)) matches.push(request.preview);
+        continue;
+      }
+      // Keep a selected width highlighted when the user changes it or
+      // arrives from an object in a room.
+      const match =
+        sizes.includes(target) && accepts(target)
+          ? target
+          : matchingWidth(sizes, accepts);
+      if (match) matches.push(match);
+    } else if (accepts(design)) matches.push(design);
+  }
   if (terms[0]) {
     const direct = (r) => terms.every((t) => r.name.includes(t));
     const exact = terms.join("_");

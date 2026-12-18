@@ -38,7 +38,9 @@ test("every model, layout and downloadable file resolves in the static export in
   assert.equal(byName.size, items.length + catalog.configurations.length);
   assert.equal(models.length, 10352);
   assert.equal(catalog.filters.family.length, 414);
-  assert.equal(search({ feature: "sized" }).length, 5800);
+  assert.equal(catalog.designs.length, 5712);
+  assert.equal(catalog.widths.size, 5800);
+  assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 41);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
@@ -46,7 +48,7 @@ test("every model, layout and downloadable file resolves in the static export in
   const groups = catalog.search({}, new Set()).counts;
   assert.equal(
     Object.values(groups).reduce((sum, n) => sum + n, 0),
-    models.length,
+    catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
   assert.equal(catalog.downloads.length, 7);
@@ -66,7 +68,7 @@ test("product lines have category, mechanism, width and material filters", () =>
     action: "clamp",
     material: "steel",
   });
-  assert.equal(vises.length, 30);
+  assert.equal(vises.length, 6);
   assert.equal(search({ family: "bench_vises", mechanism: "hinge" }).length, 0);
   assert.equal(category(byName.get("tomato_punnet_148mm")), "groceries");
   assert.equal(category(byName.get("heritage_tram_55mm")), "vehicles");
@@ -76,6 +78,70 @@ test("product lines have category, mechanism, width and material filters", () =>
     width.choices.map((option) => option.name),
     [156, 184, 212, 240, 268].map((w) => `assembly_vise_${w}mm`),
   );
+});
+
+test("one card per design, with all sizes available by ID, width and bookmark", () => {
+  const castle = "sandstone_citadel";
+  const names = [134, 157, 180, 203, 226].map((mm) => `${castle}_${mm}mm`);
+  const defaults = new Set(ids({}));
+  assert.equal(defaults.size, catalog.designs.length);
+  for (const model of models) {
+    const sizes = catalog.widths.get(model.name);
+    if (!sizes) {
+      assert(defaults.has(model.name), model.name);
+      continue;
+    }
+    assert(sizes.includes(model));
+    assert.deepEqual(
+      sizes.filter((m) => defaults.has(m.name)),
+      [sizes[2]],
+    );
+  }
+  assert.deepEqual(ids({ q: "Sandstone citadel" }), [names[2]]);
+  assert.deepEqual(ids({ q: "Sandstone citadel 203 mm" }), [names[3]]);
+  assert.deepEqual(ids({ q: "Sandstone citadel 191 mm" }), [names[2]]);
+  assert.deepEqual(ids({ q: "sandstone_citadel_199mm" }), [names[3]]);
+  assert.deepEqual(ids({ q: "sandstone_citadel_227mm" }), []);
+  assert.deepEqual(ids({ q: "sandstone_citadel_133mm" }), []);
+  assert.deepEqual(ids({ q: "Sandstone citadel 191 mm", motion: "fixed" }), []);
+  for (const name of names) assert.deepEqual(ids({ q: name }), [name]);
+  const selected = byName.get(names[3]);
+  const code = pythonCode(selected);
+  assert(code.includes('"toy_castles/sandstone_citadel"'));
+  assert(code.includes("width_mm=203"));
+  assert(code.includes('fidelity="L1"'));
+  assert(!pythonCode(byName.get("assembly_vise_212mm")).includes("fidelity"));
+  assert(code.includes('ra.Place("sandstone_citadel", model)'));
+  assert(pythonCode(selected, undefined, 191).includes("width_mm=191"));
+  assert(
+    pythonCode(byName.get("corn_flakes")).includes('ra.load("corn_flakes")'),
+  );
+  const family = { family: "toy_castles" };
+  assert.equal(ids(family).length, 6);
+  for (const [sort, mm] of [
+    ["small", 134],
+    ["large", 226],
+  ]) {
+    const matches = search({ ...family, sort });
+    assert.equal(matches.length, 6);
+    assert(matches.every((m) => m.size[0] === mm));
+  }
+  const range = { ...family, min: "200", max: "210" };
+  const { result, total, counts } = catalog.search(range, new Set());
+  assert.equal(total, 6);
+  assert.equal(counts.leisure, 6);
+  assert.equal(result.length, 6);
+  assert(result.every((m) => m.size[0] === 203));
+  assert.equal(search({ ...range, min: "205" }).length, 0);
+  const saved = [names[0], names[4]];
+  assert.deepEqual(
+    search({ section: "saved" }, saved).map((m) => m.name),
+    saved,
+  );
+  // A packaged product and an adjustable prop may share a base name.
+  assert(defaults.has("corn_flakes"));
+  assert(defaults.has("corn_flakes_125mm"));
+  assert(!catalog.widths.has("corn_flakes"));
 });
 
 test("search ranks exact names, human phrases and codes and combines physical filters", () => {
@@ -107,7 +173,16 @@ test("search ranks exact names, human phrases and codes and combines physical fi
       max: "1600",
     }).includes("cnc_mill"),
   );
-  assert.equal(ids({ feature: "barcode" }).length, 34);
+  const tagged = search({ feature: "barcode" });
+  assert.equal(tagged.filter((item) => item.family !== "shipping").length, 34);
+  assert.equal(tagged.filter((item) => item.family === "shipping").length, 15);
+  // Every printed waybill still resolves to its specific width.
+  const parcels = models.filter(
+    (m) => m.family === "shipping" && m.codes.length,
+  );
+  assert.equal(parcels.length, 47);
+  for (const { name, codes } of parcels)
+    assert.deepEqual(ids({ q: codes[0] }), [name]);
   assert.deepEqual(ids({ category: "vehicles", q: "RA101" }), []);
   assert(
     ids({ section: "environments", q: "corn flakes" }).includes(

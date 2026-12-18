@@ -1,5 +1,7 @@
 """The offline viewer must serve the same models as the Python API and the archives."""
 
+import csv
+import io
 import json
 import zlib
 from base64 import b64decode
@@ -101,6 +103,7 @@ def test_offline_downloads():
     assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS)
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
+    defaults = {t.default_id for t in ra.designs()}
     with (
         ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,
         ZipFile(DOCS / f"sizes-{VERSION}.zip") as sizes,
@@ -109,15 +112,37 @@ def test_offline_downloads():
         size_ids = {p for p in sizes.namelist() if p.endswith(".glb")}
         assert base_ids.isdisjoint(size_ids)
         assert base_ids | size_ids == {f"{e.family}/{e.name}.glb" for e in entries}
+        assert base_ids == {f"{t.family}/{t.default_id}.glb" for t in ra.designs()}
+        assert len(size_ids) == sum(len(t.widths_mm) - 1 for t in ra.designs() if t.widths_mm)
+        for archive, files in ((visuals, base_ids), (sizes, size_ids)):
+            table = list(csv.DictReader(io.StringIO(archive.read("index.csv").decode())))
+            assert sorted(row["file"] for row in table) == sorted(files)
+            for row in table:
+                design = ra.design_for(row["name"])
+                assert row["file"] == f"{design.family}/{row['name']}.glb"
+                assert row["design"] == design.key
+                assert row["default_id"] == design.default_id
+                widths = design.widths_mm
+                assert row["min_width_mm"] == (str(widths[0]) if widths else "")
+                assert row["max_width_mm"] == (str(widths[-1]) if widths else "")
+                width = widths[design.preset_ids.index(row["name"])] if widths else ""
+                assert row["width_mm"] == str(width)
         for entry in entries:
             row = index[entry.name]
             assert row["kind"] == "Models"
             assert tuple(row["components"]) == entry.components
             glb = _glb(row, buffers)
-            archive = sizes if entry.name.endswith("mm") else visuals
+            design = ra.design_for(entry.name)
+            assert row.get("line") == (design.key.split("/")[1] if design.widths_mm else None)
+            archive = visuals if entry.name in defaults else sizes
             assert glb == archive.read(f"{entry.family}/{entry.name}.glb")
-            assert b64decode(row["image"])[8:12] == b"WEBP"
-            asset = ra.load(entry.name, fidelity="L1" if entry.family == "turned_parts" else "L0")
+            assert ("image" in row) == (entry.name in defaults)
+            if entry.name in defaults:
+                assert b64decode(row["image"])[8:12] == b"WEBP"
+            through = entry.family in ("turned_parts", "spools", "castors")
+            asset = ra.load(entry.name, fidelity="L1" if through else "L0")
+            if through:
+                assert asset.radial.foot == 0
             if entry.name in robots:
                 data = robots[entry.name]
                 robot = ra.robots.load_robot(entry.name)

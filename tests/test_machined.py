@@ -42,12 +42,43 @@ def test_through_stock(name):
     assert mesh.volume * density == pytest.approx(stock.grams / 1000, rel=0.012)
 
 
-@pytest.mark.parametrize("name", TURNINGS)
+@pytest.mark.parametrize(
+    "name,width,bore",
+    [
+        ("skate_wheel_75mm", None, 8),
+        ("castors/skate_wheel", 79, 8),
+        ("filament_reel", None, 52),
+        ("spools/paracord", 71, 12),
+    ],
+)
+def test_axle_diameter(name, width, bore):
+    model = ra.create(name, width_mm=width, fidelity="L1")
+    assert model.radial.foot == 0
+    assert {inner for _, _, inner in model.radial.sections} == {bore / 2000}
+    for part, _, _, _ in portable_shapes(model, model.parts):
+        assert np.hypot(*part.center[:2]) - part.half[0] >= bore / 2000 - 1e-10
+    # The visual opening must also remain clear for an axle of this diameter.
+    tm = pytest.importorskip("trimesh")
+    mesh = tm.load_scene(BytesIO(_glb(model)), file_type="glb").to_geometry()
+    assert np.hypot(mesh.vertices[:, 0], mesh.vertices[:, 2]).min() == pytest.approx(
+        bore / 2000, abs=1e-7
+    )
+
+
+@pytest.mark.parametrize(
+    "name,width",
+    [
+        *((name, None) for name in TURNINGS),
+        ("filament_reel", None),
+        ("skate_wheel_75mm", None),
+        ("spools/paracord", 71),
+    ],
+)
 @pytest.mark.parametrize("clearance", [0.00025, -0.0005])
-def test_drop_onto_shaft(name, clearance):
+def test_drop_onto_shaft(name, width, clearance):
     pytest.importorskip("robophysics")
-    stock = ra.load(name, fidelity="L1")
-    r = TURNINGS[name].radius - clearance
+    stock = ra.create(name, width_mm=width, fidelity="L1")
+    r = stock.radial.sections[0][2] - clearance
     h = 0.04
     part = ra.Part("probe", (0, 0, h / 2), (r, h), ra.Finish((65, 85, 99)), "body", 0.12)
     pin = ra.Asset("shaft", [part], radial=ra.Radial(r, ((h, r, 0),), 32))
@@ -55,9 +86,17 @@ def test_drop_onto_shaft(name, clearance):
         [ra.Place("shaft", pin), ra.Place("workpiece", stock, (0, 0, 0.064))], dt=0.002
     )
     state = world.step(steps=86)
-    center = state[world.key("workpiece.body", "position")]
-    bottom = center - body_frame(stock)[0][:3, 3]
-    np.testing.assert_allclose(bottom, (0, 0, 0 if clearance > 0 else h), atol=0.0001)
+
+    def point(link, model, height):
+        # Both bodies are free to tilt. Compare the actual mating faces.
+        local = body_frame(model)[0]
+        offset = local[:3, :3].T @ ((0, 0, height) - local[:3, 3])
+        return state[world.key(link, "position")] + state[world.key(link, "rotation")] @ offset
+
+    bottom = point("workpiece.body", stock, 0)
+    target = point("shaft.body", pin, 0 if clearance > 0 else h)
+    np.testing.assert_allclose(bottom, target, atol=0.0001)
+    assert bottom[2] == pytest.approx(0 if clearance > 0 else h, abs=0.0001)
 
 
 @pytest.mark.parametrize(

@@ -245,6 +245,8 @@
   {
     "family": "levels",
     "widths_mm": [180, 250, 320, 390, 460],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "align", "place"], "materials": ["polymer", "steel"]},
+    "detail": "Number of spirit vials. Their axes and support rails follow the application.",
     "rows": [
       ["torpedo_level", 46, 22, 218, "citrus", 2],
       ["beam_level", 54, 27, 303, "red", 3],
@@ -293,6 +295,8 @@
   {
     "family": "pliers",
     "widths_mm": [120, 145, 170, 195, 220],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "place"], "materials": ["polymer", "steel"]},
+    "detail": "Nose length beyond the joint shoulder as a percentage of overall length.",
     "rows": [
       ["long_nose_pliers", 48, 16, 141, "red", 31],
       ["combination_pliers", 56, 22, 215, "gold", 20],
@@ -325,7 +329,8 @@
   {
     "family": "boards",
     "widths_mm": [190, 240, 290, 340, 390],
-    "detail": "Surface features, latch locations, slots, keys and panel controls.",
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "place"], "materials": ["wood"]},
+    "detail": "Number of strips or sections across the work surface.",
     "rows": [
       ["cutting_board", 194, 22, 733, "oak", 4],
       ["cheese_board", 172, 19, 556, "kraft", 5],
@@ -342,6 +347,8 @@
   {
     "family": "baking_trays",
     "widths_mm": [210, 260, 310, 360, 410],
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "place", "fill"], "materials": ["steel"]},
+    "detail": "Count of supports, ribs, dividers or reinforcing bands, according to pan type.",
     "rows": [
       ["roasting_tray", 219, 59, 652, "ink", 3],
       ["sheet_pan", 226, 25, 407, "steel", 2],
@@ -358,6 +365,8 @@
   {
     "family": "crates",
     "widths_mm": [240, 310, 380, 450, 520],
+    "facets": {"environment": "warehouse", "interactions": ["grasp", "carry", "place"], "materials": ["wood", "steel"]},
+    "detail": "Slats on each long wall of a wooden transport crate.",
     "rows": [
       ["apple_crate", 274, 181, 1290, "oak", 3],
       ["wine_crate", 238, 214, 1685, "kraft", 5],
@@ -374,6 +383,8 @@
   {
     "family": "toolboxes",
     "widths_mm": [240, 300, 360, 420, 480],
+    "facets": {"environment": "workshop", "interactions": ["grasp", "carry", "place"], "materials": ["polymer", "steel", "rubber"]},
+    "detail": "Number of front clasps. The cases are rigid and closed.",
     "rows": [
       ["mechanic_box", 185, 189, 1684, "red", 2],
       ["tackle_box", 211, 176, 913, "blue", 3],
@@ -390,6 +401,8 @@
   {
     "family": "baskets",
     "widths_mm": [180, 230, 280, 330, 380],
+    "facets": {"environment": "household", "interactions": ["grasp", "carry", "place"], "materials": ["polymer"]},
+    "detail": "Ribs in each long side of a moulded basket.",
     "rows": [
       ["picnic_basket", 196, 174, 451, "kraft", 6],
       ["laundry_basket", 209, 220, 383, "mint", 9],
@@ -422,6 +435,8 @@
   {
     "family": "speakers",
     "widths_mm": [80, 100, 120, 140, 160],
+    "facets": {"environment": "studio", "interactions": ["grasp", "place"], "materials": ["wood", "polymer", "steel", "rubber"]},
+    "detail": "Number of drivers in the front baffle.",
     "rows": [
       ["bookshelf_speaker", 136, 204, 1592, "oak", 2],
       ["desk_speaker", 91, 143, 558, "ink", 1],
@@ -470,6 +485,8 @@
   {
     "family": "keypads",
     "widths_mm": [72, 90, 108, 126, 144],
+    "facets": {"environment": "office", "interactions": ["grasp", "place", "press"], "materials": ["polymer", "steel", "glass"]},
+    "detail": "Number of columns in a grid of labeled press targets. The keys are fixed.",
     "rows": [
       ["cash_keypad", 147, 31, 237, "ink", 4],
       ["door_keypad", 136, 24, 197, "steel", 3],
@@ -550,6 +567,7 @@
   },
   {
     "family": "pantry_boxes",
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "place"], "materials": ["paper"]},
     "widths_mm": [85, 105, 125, 145, 165],
     "rows": [
       ["granola_box", 63, 218, 384, "kraft", 76],
@@ -566,6 +584,7 @@
   },
   {
     "family": "cartons",
+    "facets": {"environment": "kitchen", "interactions": ["grasp", "place"], "materials": ["paper", "polymer"]},
     "widths_mm": [52, 60, 68, 76, 84],
     "rows": [
       ["almond_milk", 69, 214, 912, "kraft", 35],
@@ -582,6 +601,7 @@
   },
   {
     "family": "stationery",
+    "facets": {"environment": "office", "interactions": ["grasp", "place"], "materials": ["paper", "textile", "steel"]},
     "widths_mm": [100, 125, 150, 175, 200],
     "rows": [
       ["field_journal", 219, 29, 471, "leaf", 3],
@@ -598,6 +618,7 @@
   },
   {
     "family": "cases",
+    "facets": {"environment": "household", "interactions": ["grasp", "place", "carry"], "materials": ["polymer", "steel"]},
     "widths_mm": [140, 180, 220, 260, 300],
     "rows": [
       ["camera_case", 164, 96, 399, "ink", 28],
@@ -630,6 +651,7 @@
   },
   {
     "family": "shipping",
+    "facets": {"environment": "warehouse", "interactions": ["grasp", "place", "carry"], "materials": ["paper"]},
     "widths_mm": [160, 210, 260, 310, 360],
     "rows": [
       ["book_mailer", 192, 53, 818, "kraft", 43],
@@ -1260,7 +1282,7 @@
     "family": "toy_castles",
     "widths_mm": [134, 157, 180, 203, 226],
     "facets": {"environment": "playroom", "interactions": ["grasp", "stack", "place"], "materials": ["wood", "polymer"]},
-    "detail": "Number of battlements across the gatehouse.",
+    "detail": "Number of merlons across the gatehouse.",
     "rows": [
       ["harbor_keep", 76, 119, 296, "blue", 4],
       ["hilltop_fort", 82, 137, 357, "clay", 5],

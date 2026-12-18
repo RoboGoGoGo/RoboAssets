@@ -26,6 +26,54 @@ import {
 import { drawing, selectedModels, type Drawing, type Plane } from "./scale";
 import { Copy, Dialog, ExportPack, Link, Save, useStudio } from "./ui";
 
+function Choice({
+  model,
+  widths,
+  choose,
+}: {
+  model: Model;
+  widths?: Model[];
+  choose: (model: Model) => void;
+}) {
+  const [selected, setSelected] = useState(model);
+  const { catalog } = useStudio();
+  return (
+    <div className="choose-row">
+      <button
+        type="button"
+        onClick={() => choose(selected)}
+        aria-label={`Choose ${label(selected.name)} ${dimensions(selected)}`}
+      >
+        <img
+          src={catalog.base + selected.name + ".webp"}
+          alt=""
+          width="72"
+          height="54"
+          loading="lazy"
+        />
+        <span>
+          {label(widths && selected.line ? selected.line : selected.name)}
+          <small>{dimensions(selected)}</small>
+        </span>
+        <Plus size={17} />
+      </button>
+      {widths && widths.length > 1 && (
+        <select
+          aria-label={"Width of " + label(model.line ?? model.name)}
+          value={selected.name}
+          onChange={(event) => setSelected(widths[event.target.selectedIndex])}
+        >
+          {widths.map((item) => (
+            <option key={item.name} value={item.name}>
+              {format(item.size[0])} mm
+            </option>
+          ))}
+        </select>
+      )}
+    </div>
+  );
+}
+
 function PickModel({
   models,
   replace,
@@ -42,11 +90,12 @@ function PickModel({
   const [savedOnly, setSavedOnly] = useState(false);
   const choices = useMemo(() => {
     const list = catalog
-      .search({ q: query, section: savedOnly ? "saved" : "models" }, saved)
-      .result.filter(
-        (item): item is Model =>
-          item.kind === "model" && !models.includes(item),
-      );
+      .search(
+        { q: query, section: savedOnly ? "saved" : "models" },
+        saved,
+        new Set(models.map((model) => model.name)),
+      )
+      .result.filter((item): item is Model => item.kind === "model");
     if (!query) {
       const rank = (m: Model) =>
         saved.has(m.name)
@@ -81,27 +130,20 @@ function PickModel({
           Saved models only
         </label>
       )}
-      <div className="choose-list" key={query}>
+      <div className="choose-list" key={JSON.stringify([query, savedOnly])}>
         {choices.map((model) => (
-          <button
-            type="button"
+          <Choice
             key={model.name}
-            onClick={() => choose(model)}
-            aria-label={`Choose ${label(model.name)} ${dimensions(model)}`}
-          >
-            <img
-              src={catalog.base + model.name + ".webp"}
-              alt=""
-              width="72"
-              height="54"
-              loading="lazy"
-            />
-            <span>
-              {label(model.name)}
-              <small>{dimensions(model)}</small>
-            </span>
-            <Plus size={17} />
-          </button>
+            model={model}
+            widths={
+              savedOnly
+                ? undefined
+                : catalog.widths
+                    .get(model.name)
+                    ?.filter((m) => !models.includes(m))
+            }
+            choose={choose}
+          />
         ))}
         {!choices.length && <p>No other models match. Try another search.</p>}
       </div>

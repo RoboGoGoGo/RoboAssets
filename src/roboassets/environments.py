@@ -12,6 +12,7 @@ from .robot_rooms import ROOMS
 from .robots import ROBOT_IDS
 from .room_notes import DESCRIPTIONS
 from .scene import Place
+from .variants import create, design_for
 from .workcells import STATIONS
 
 
@@ -357,17 +358,31 @@ def environment_info(name):
     }
 
 
-def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix=""):
-    """Place independent bodies with unique instance IDs, in metres and radians."""
+def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix="", widths_mm=None):
+    """Place independent bodies with unique instance IDs, in metres and radians.
+
+    widths_mm maps local instance names (before prefix) to integer widths.
+    Resizing keeps the layout's anchors and names. Check support and clearance
+    if a new footprint or height affects neighbouring objects.
+    """
     root = frame(center, yaw)
+    widths = {} if widths_mm is None else dict(widths_mm)
     result = []
     counts = {}
     for key, x, y, z, turns in _LAYOUTS[name]:
         counts[key] = counts.get(key, 0) + 1
         label = key if counts[key] == 1 else f"{key}_{counts[key]}"
-        asset = load(key)
-        if asset.movable:
-            asset = load(key, fidelity="L1")
+        design = design_for(key)
+        fidelity = "L1" if design.motion == "free" else "L0"
+        if label in widths:
+            width = widths.pop(label)
+            if not design.widths_mm:
+                raise ValueError(f"{label} has no adjustable width")
+            if type(width) is not int:
+                raise ValueError(f"{label} requires an integer width in mm")
+            asset = create(design.key, width_mm=width, fidelity=fidelity)
+        else:
+            asset = load(key, fidelity=fidelity)
         result.append(
             Place(
                 prefix + label,
@@ -376,6 +391,8 @@ def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix=""):
                 yaw + turns * pi / 2,
             )
         )
+    if widths:
+        raise ValueError(f"Unknown width override in {name}: {next(iter(widths))}")
     return tuple(result)
 
 

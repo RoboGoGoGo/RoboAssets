@@ -24,6 +24,14 @@ class Template:
     widths_mm: tuple[int, ...] = ()
     components: tuple[str, ...] = ()
 
+    @property
+    def preset_ids(self):
+        """Published IDs in ascending width order, or just the standalone ID."""
+        if not self.widths_mm:
+            return (self.default_id,)
+        line = self.key.split("/")[1]
+        return tuple(f"{line}_{w}mm" for w in self.widths_mm)
+
 
 _LINES = {
     line.family + "/" + line.name: line
@@ -50,12 +58,21 @@ def _templates():
 
 
 _TEMPLATES = {t.key: t for t in _templates()}
-_BY_NAME = {t.default_id: t for t in _TEMPLATES.values()}
+_BY_NAME = {name: t for t in _TEMPLATES.values() for name in t.preset_ids}
 _SHORT = {line.name: key for key, line in _LINES.items()}
 
 
-def designs(query="", *, family=None, motion=None, component=None):
-    """One result per parameterized definition, including standalone stock."""
+def design_for(name):
+    """Resolve a published asset ID to its design without building the model."""
+    return _BY_NAME[name]
+
+
+def designs(query="", *, family=None, motion=None, component=None, width_mm=None):
+    """One row per design. A width selects lines that can build that size, including
+    intermediate widths. Use search(width_mm=...) to look up stocked presets.
+    """
+    if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
+        raise ValueError("Select a positive integer series width in mm")
     terms = query.casefold().replace("_", " ").split()
     return tuple(
         t
@@ -63,6 +80,7 @@ def designs(query="", *, family=None, motion=None, component=None):
         if (family is None or t.family == family)
         and (motion is None or t.motion == motion)
         and (component is None or component in t.components)
+        and (width_mm is None or (t.widths_mm and t.widths_mm[0] <= width_mm <= t.widths_mm[-1]))
         and all(word in t.key for word in terms)
     )
 
@@ -162,22 +180,24 @@ def _product(line, width, fidelity):
     model = build_item(name, spec=spec)
     if fidelity == "L0":
         return model
-    if line.family in OPEN and fidelity in ("L1", "L3"):
-        return replace(model, radial=vessel(spec), behavior="liquid" if fidelity == "L3" else None)
+    if line.family in OPEN and fidelity == "L3":
+        return replace(model, radial=vessel(spec), behavior="liquid")
     if fidelity == "L1":
-        return detailed(model)
+        return detailed(model, recipe=spec)
     raise ValueError(f"Unsupported fidelity {fidelity!r}")
 
 
 def create(
     name, *, width_mm=None, scale=1, color=None, finish=None, part=None, fidelity="L0", **dimensions
 ):
-    """Build a design or legacy ID. Cabinet dimensions are metres, series widths are mm."""
+    """Build a design or preset. width_mm overrides a preset within its product line."""
     if name in _SHORT:
         if name not in _BY_NAME:
             name = _SHORT[name]
         elif width_mm is not None:
             raise ValueError(f"Ambiguous stock ID. Use {_SHORT[name]} for this series")
+    if width_mm is not None and name in _BY_NAME:
+        name = design_for(name).key
     template = _TEMPLATES.get(name)
     key = template.default_id if template else name
     if width_mm is not None:

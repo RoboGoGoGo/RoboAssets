@@ -1,5 +1,6 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "esbuild viewer.js --bundle --minify --outfile=../build/viewer.js"
   },

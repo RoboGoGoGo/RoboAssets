@@ -14,7 +14,6 @@ import numpy as np
 from PIL import Image
 
 import roboassets as ra
-from roboassets.series import MODULES, RECIPES
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -61,9 +60,9 @@ def pack(records):
                 local.extend(glb[previous:start])
                 previous = start + len(block)
         local.extend(glb[previous:])
-        row["file"] = encode(zlib.compress(local))
+        row["file"] = encode(zlib.compress(local, 9))
         row["shared"] = shared
-    return {"items": records, "buffers": [encode(zlib.compress(b)) for b in pool]}
+    return {"items": records, "buffers": [encode(zlib.compress(b, 9)) for b in pool]}
 
 
 def preview(image):
@@ -168,26 +167,36 @@ def package():
         for family in dict.fromkeys(e.family for e in ra.search()):
             with Image.open(DOCS / "catalog" / (family + ".jpg")) as sheet:
                 cols = sheet.width // 240
-                for i, entry in enumerate(ra.search(family=family)):
-                    x, y = (i % cols) * 240, (i // cols) * 233
-                    if y + 200 > sheet.height:
-                        raise ValueError(f"Regenerate catalog image for {family}")
+                # Only the default ID owns the family card. The selected preset
+                # has its own geometry, native data and interactive preview.
+                cells = {t.default_id: i for i, t in enumerate(ra.designs(family=family))}
+                if not cols or (len(cells) + cols - 1) // cols * 233 != sheet.height:
+                    raise ValueError(f"Regenerate catalog image for {family}")
+                for entry in ra.search(family=family):
+                    poster = {}
+                    if entry.name in cells:
+                        i = cells[entry.name]
+                        x, y = (i % cols) * 240, (i // cols) * 233
+                        poster["image"] = preview(sheet.crop((x, y, x + 240, y + 200)))
                     # Preserve a usable through bore in the downloaded native file.
-                    fidelity = "L1" if entry.family == "turned_parts" else "L0"
+                    fidelity = (
+                        "L1" if entry.family in ("turned_parts", "castors", "spools") else "L0"
+                    )
                     model = ra.load(entry.name, fidelity=fidelity)
-                    sized = entry.name in RECIPES.aliases or entry.name in MODULES.aliases
-                    archive = sizes if sized else visuals
+                    design = ra.design_for(entry.name)
+                    archive = visuals if entry.name in cells else sizes
                     native = ra.ggg.dumps(model, inline=True)
                     if ra.ggg.loads(native) != model:
                         raise ValueError(entry.name)
                     result.append(
                         dict(
                             **asdict(entry),
+                            **({"line": design.key.split("/")[1]} if design.widths_mm else {}),
                             kind="Models",
                             codes=[m.text for m in model.markings if m.style == "barcode"],
                             size=dimensions(np.ptp(model.bounds, axis=0)),
                             joints=[joint(model, j) for j in model.joints],
-                            image=preview(sheet.crop((x, y, x + 240, y + 200))),
+                            **poster,
                             file=archive.read(f"{family}/{entry.name}.glb"),
                             native=encode(native),
                         )

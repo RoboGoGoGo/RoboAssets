@@ -35,18 +35,40 @@ def build(output, family=None, workers=1, subset=None):
     entries = ra.search(family=family)
     if not entries:
         raise ValueError(f"Unknown family {family}")
-    if subset is not None:
+    if subset in ("designs", "alternates"):
+        defaults = {design.default_id for design in ra.designs()}
+        entries = [e for e in entries if (e.name in defaults) == (subset == "designs")]
+    elif subset in ("base", "sizes"):
         sizes = RECIPES.aliases.keys() | MODULES.aliases.keys()
         entries = [e for e in entries if (e.name in sizes) == (subset == "sizes")]
-        if not entries:
-            raise ValueError(f"No {subset} entries for {family}")
+    elif subset is not None:
+        raise ValueError(f"Unknown subset {subset!r}")
+    if not entries:
+        raise ValueError(f"No {subset} entries for {family}")
     index = io.StringIO()
     rows = csv.writer(index)
-    rows.writerow(("file", "name", "family", "motion", "environment", "interactions", "materials"))
+    rows.writerow(
+        (
+            "file",
+            "name",
+            "family",
+            "motion",
+            "environment",
+            "interactions",
+            "materials",
+            "design",
+            "default_id",
+            "width_mm",
+            "min_width_mm",
+            "max_width_mm",
+        )
+    )
     with ProcessPoolExecutor(max_workers=workers) as pool, ZipFile(output, "x") as archive:
         for entry, data in zip(entries, pool.map(_convert, entries, chunksize=12), strict=True):
             path = f"{entry.family}/{entry.name}.glb"
-            archive.writestr(ZipInfo(path), data, compress_type=ZIP_DEFLATED)
+            archive.writestr(ZipInfo(path), data, compress_type=ZIP_DEFLATED, compresslevel=9)
+            design = ra.design_for(entry.name)
+            widths = design.widths_mm
             rows.writerow(
                 (
                     path,
@@ -56,6 +78,11 @@ def build(output, family=None, workers=1, subset=None):
                     entry.environment,
                     " ".join(entry.interactions),
                     " ".join(entry.materials),
+                    design.key,
+                    design.default_id,
+                    widths[design.preset_ids.index(entry.name)] if widths else "",
+                    widths[0] if widths else "",
+                    widths[-1] if widths else "",
                 )
             )
         archive.writestr(ZipInfo("index.csv"), index.getvalue(), compress_type=ZIP_DEFLATED)
@@ -75,6 +102,8 @@ def build(output, family=None, workers=1, subset=None):
                 "GLB visuals in metres, Y up, at rest. Materials are approximations.\n"
                 "Motion and interaction tags in index.csv describe the native models.\n"
                 "Load the same name with roboassets.load for simulation and contact.\n"
+                "Where index.csv gives a width range, call roboassets.create(design, width_mm=width)\n"
+                "with any whole millimetre in that range when building a scene.\n"
             ),
         )
 
@@ -85,8 +114,8 @@ if __name__ == "__main__":
     parser.add_argument("--family")
     parser.add_argument(
         "--subset",
-        choices=("base", "sizes"),
-        help="Export standalone and modular models (base) or adjustable product lines (sizes)",
+        choices=("designs", "alternates", "base", "sizes"),
+        help="Export one model per design or just the alternate widths. The older base/sizes split selects standalone and modular models or all adjustable presets.",
     )
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()

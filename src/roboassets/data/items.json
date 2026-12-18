@@ -160,6 +160,7 @@
   },
   {
     "family": "linens",
+    "facets": {"environment": "household", "interactions": ["grasp", "place"], "materials": ["textile"]},
     "detail": "Number of folded layers.",
     "rows": [
       ["washcloth", 142, 132, 29, 87, "mint", 3],
@@ -192,7 +193,8 @@
   },
   {
     "family": "electronics",
-    "detail": "Number of button columns below the display.",
+    "facets": {"environment": "office", "interactions": ["grasp", "place", "press"], "materials": ["polymer", "glass", "steel"]},
+    "detail": "Button columns or primary controls.",
     "rows": [
       ["calculator", 83, 147, 18, 109, "ink", 5],
       ["label_maker", 112, 202, 41, 318, "blue", 6],

@@ -319,6 +319,14 @@
   margin-top: 2px;
   line-height: 1.45;
 }
+.width-count {
+  color: var(--ink);
+  font-weight: 550;
+}
+.width-count::after {
+  content: " · ";
+  color: var(--muted);
+}
 .card-size {
   font: 13px var(--mono);
   color: var(--muted);

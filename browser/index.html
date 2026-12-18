@@ -351,6 +351,30 @@
         accent-color: var(--accent);
         padding: 0;
       }
+      #python {
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      #python summary {
+        width: fit-content;
+        cursor: pointer;
+        font-weight: 550;
+        color: var(--accent);
+      }
+      #python input {
+        margin: 10px 6px;
+        padding: 4px 8px;
+        width: 78px;
+      }
+      #code {
+        background: #f4f8f7;
+        padding: 10px;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 0;
+        user-select: all;
+      }
       #tags {
         color: var(--muted);
         margin: 12px 0 0;
@@ -559,6 +583,21 @@
         </div>
         <div id="poses" role="group" aria-label="Preview positions"></div>
         <div id="options"></div>
+        <details id="python" hidden>
+          <summary>Use in Python · <span id="range"></span></summary>
+          <label
+            >Width in Python (mm)
+            <input
+              type="number"
+              step="1"
+              id="width"
+              required
+              aria-describedby="width-hint"
+            />
+          </label>
+          <small id="width-hint" aria-live="polite"></small>
+          <pre id="code"></pre>
+        </details>
         <div id="tags"></div>
       </div>
       <footer>
@@ -578,7 +617,9 @@
         GLB files use metres and Y up. Joint previews show travel from the rest
         pose. Downloads preserve the original model. GGG files store native
         models for RoboAssets. Layout JSON uses metres, radians and Z up.
-        Component selectors switch between compatible presets.
+        Component selectors switch between compatible presets. For adjustable
+        designs, choose a preview width from the menu or enter any whole
+        millimetre in the displayed range under Use in Python.
       </p>
       <p>
         In a room, the robot appears first in the object list. Preview named

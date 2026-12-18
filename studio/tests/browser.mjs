@@ -161,7 +161,7 @@ try {
   await field("Motion").selectOption("articulated");
   await shoot("filters");
   await audit("filters");
-  await page.getByRole("button", { name: /Show \d.*model/ }).click();
+  await page.getByRole("button", { name: /Show \d.*design/ }).click();
   await page.keyboard.press("/");
   const search = page.getByRole("searchbox");
   assert(await search.evaluate((i) => i === document.activeElement));
@@ -271,6 +271,88 @@ try {
   await button("Remove Table tennis ball").click();
   await page.locator('.drawing[data-status="ready"]').waitFor();
   assert.equal(await page.locator(".compare-titles h2").count(), 1);
+  await page.goto(origin + "/?family=toy_castles");
+  await link("Open Sandstone citadel").waitFor();
+  assert.equal(await page.locator(".card").count(), 6);
+  await search.fill("Sandstone citadel");
+  await page.locator(".card:only-child").waitFor();
+  await search.fill("Sandstone citadel 191 mm");
+  await page.getByText("191 mm in Python", { exact: true }).waitFor();
+  await link("Open Sandstone citadel").click();
+  await ready("sandstone_citadel_180mm");
+  const customWidth = role("spinbutton", "Width in Python (mm)");
+  await customWidth.waitFor();
+  assert.equal(await customWidth.inputValue(), "191");
+  assert.match(await page.locator("#width-hint").innerText(), /180 mm/);
+  await page.goto(origin + "/?family=toy_castles");
+  await link("Open Sandstone citadel").waitFor();
+  await search.fill("Sandstone citadel 203 mm");
+  await link("Open Sandstone citadel 203 mm").click();
+  await ready("sandstone_citadel_203mm");
+  assert.equal(await field("Nominal width").locator("option").count(), 5);
+  assert.equal(await page.locator(".more .card").count(), 4);
+  assert.equal(
+    await page
+      .locator(".more")
+      .getByText(/Sandstone citadel/)
+      .count(),
+    0,
+  );
+  await page.locator(".usage summary").click();
+  assert.equal(await customWidth.inputValue(), "203");
+  await customWidth.fill("227");
+  assert.equal(await button("Copy Python code").count(), 0);
+  await customWidth.fill("191");
+  await button("Copy Python code").click();
+  const python = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(python, /toy_castles\/sandstone_citadel/);
+  assert.match(python, /width_mm=191/);
+  assert.equal(
+    await field("Nominal width").inputValue(),
+    "sandstone_citadel_203mm",
+  );
+  await shoot("custom-width");
+  await audit("custom-width");
+  await field("Nominal width").selectOption("sandstone_citadel_180mm");
+  await ready("sandstone_citadel_180mm");
+  await link("Compare sizes").click();
+  await page.getByLabel("Search comparison models").fill("sandstone citadel");
+  const castleWidths = field("Width of Sandstone citadel");
+  assert.equal(await castleWidths.locator("option").count(), 4);
+  await castleWidths.selectOption("sandstone_citadel_203mm");
+  await page
+    .getByRole("button", { name: /^Choose Sandstone citadel 203 mm/ })
+    .click();
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  assert.deepEqual(
+    (await page.locator(".compare-titles h2").allTextContents()).map((t) =>
+      t.trim(),
+    ),
+    ["Sandstone citadel 180 mm", "Sandstone citadel 203 mm"],
+  );
+  await page.goto(origin + "/?id=turning_cell&instance=field_case_480mm_2");
+  await ready("turning_cell");
+  const usage = page
+    .locator(".usage summary")
+    .filter({ hasText: "Use in Python" });
+  await usage.click();
+  const caseWidth = role("spinbutton", "Width for field_case_480mm_2 (mm)");
+  assert.equal(await caseWidth.inputValue(), "480");
+  await caseWidth.fill("391");
+  await button("Copy Python code").click();
+  const roomCode = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(roomCode, /ra\.place_environment\(\s+"turning_cell"/);
+  assert(roomCode.includes('widths_mm={"field_case_480mm_2": 391}'));
+  await shoot("instance-width");
+  await audit("instance-width");
+  await button("Clear selection").click();
+  await usage.click();
+  assert.equal(await caseWidth.count(), 0);
+  assert(
+    !(await page.locator(".usage code").first().innerText()).includes(
+      "widths_mm",
+    ),
+  );
   await view("entry_bench_740mm");
   await field("Nominal width").selectOption("entry_bench_1280mm");
   await ready("entry_bench_1280mm");

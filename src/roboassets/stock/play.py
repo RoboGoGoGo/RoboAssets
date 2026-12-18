@@ -138,26 +138,6 @@ def jingle_sticks(w, d, h, coat, n):
             yield from row(2, 0.129 * w, disks)
 
 
-def toy_castles(w, d, h, coat, n):
-    yield rounded(wood, w, d, 0.08 * h, corner=0.069)
-    tower = 0.283 * w
-    for x in (-0.351 * w, 0.351 * w):
-        yield rod(coat, "z", 0.693 * h, tower, x=x, z=0.08 * h)
-        yield rod(wood, "z", 0.059 * h, tower * 1.051, x=x, z=0.733 * h)
-        yield lathe(
-            red,
-            0.298 * w,
-            0.208 * h,
-            ((0, 0), (0, 1), (0.088, 1), (0.982, 0.132), (1, 0)),
-            x=x,
-            z=0.792 * h,
-        )
-        yield B(slate, 0.06 * w, 3, 0.181 * h, x=x, y=1 - tower / 2, z=0.461 * h)
-    yield from row(2, 0.396 * w, B(coat, 0.159 * w, 0.344 * d, 0.391 * h, z=0.08 * h))
-    yield from grip(B(coat, 0.67 * w, 0.344 * d, 0.148 * h, z=0.471 * h))
-    yield from row(n, 0.57 * w / n, B(coat, 0.288 * w / n, 0.327 * d, 0.118 * h, z=0.619 * h))
-
-
 def brick_plates(w, d, h, coat, n):
     # The underside is hollow, with central bosses between pairs of studs.
     t = min(w / n, d / 2)

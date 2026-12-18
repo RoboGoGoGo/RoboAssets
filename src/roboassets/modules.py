@@ -2,8 +2,8 @@
 
 from dataclasses import replace
 
-from .finishes import BRASS, INK, IVORY, OAK, STEEL
-from .model import Asset, Joint, Part
+from .finishes import BRASS, INK, OAK, STEEL
+from .model import Asset, Joint, Marking, Part
 from .series import MODULES
 from .series import Module as Module
 
@@ -24,8 +24,9 @@ def build_module(name, *, spec=None, fidelity="L0"):
     color, n = spec.finish, spec.count
     parts = []
     joints = []
+    markings = []
 
-    def add(key, center, size, mat=color, link="fixed", mass=0, *, trim=False):
+    def add(key, center, size, mat=color, link="fixed", mass=0, *, trim=False, axis=None):
         parts.append(
             Part(
                 key,
@@ -35,6 +36,7 @@ def build_module(name, *, spec=None, fidelity="L0"):
                 link,
                 mass,
                 collision=not trim,
+                round_axis=axis,
                 bevel=min(0.003, min(size) * 0.12),
             )
         )
@@ -78,11 +80,14 @@ def build_module(name, *, spec=None, fidelity="L0"):
         # Leave a recess for the entire stroke. The frame stays fixed as
         # the button face moves behind its resting plane.
         add("base", (0, 0.195 * d, h * 0.5), (w, 0.61 * d, h), INK)
+        # Fixed guide behind the sliding cap. It telescopes into the plunger.
+        add("guide", (0, -0.185 * d, h * 0.5), (0.18 * w, 0.15 * d, 0.19 * h), STEEL, trim=True)
+        stop = spec.product == "stop_button"
         for i, sign in enumerate((-1, 1)):
             add(
                 f"bezel_side_{i}",
-                (sign * 0.405 * w, -0.185 * d, h * 0.5),
-                (0.13 * w, 0.15 * d, 0.88 * h),
+                (sign * 0.405 * w, (-0.255 if stop else -0.185) * d, h * 0.5),
+                (0.13 * w, (0.29 if stop else 0.15) * d, 0.88 * h),
                 STEEL,
             )
             add(
@@ -91,22 +96,35 @@ def build_module(name, *, spec=None, fidelity="L0"):
                 (0.68 * w, 0.15 * d, 0.12 * h),
                 STEEL,
             )
+        markings.append(
+            Marking(
+                "legend",
+                "bezel_bar_0",
+                spec.product.split("_")[0].upper(),
+                size=(0.786, 0.883),
+                style="key",
+                language="en",
+            )
+        )
+        circle = stop or spec.product == "start_button"
+        diameter = min(0.64 * w, 0.587 * h)
+        height = 0.403 if spec.product == "confirm_button" else 0.58
         add(
             "plunger",
             (0, -0.38 * d, h * 0.5),
-            (0.64 * w, 0.24 * d, 0.58 * h),
+            (diameter, 0.24 * d, diameter) if circle else (0.64 * w, 0.24 * d, height * h),
             color,
             "press",
             0.067,
+            axis="y" if circle else None,
         )
         for i in range(n):
-            x = w * 0.46 * ((i + 0.5) / n - 0.5)
+            x = w * 0.521 * ((i + 0.5) / n - 0.5)
             add(
                 f"mark_{i}",
-                (x, -0.498 * d, 0.5 * h),
-                (0.034 * w, 0.006 * d, 0.26 * h),
-                IVORY,
-                "press",
+                (x, -0.263 * d, 0.88 * h),
+                (0.088 * w, 0.006 * d, 0.05 * h),
+                color,
                 trim=True,
             )
         joints.append(
@@ -185,4 +203,4 @@ def build_module(name, *, spec=None, fidelity="L0"):
         joints.append(Joint("pull", (0, -1, 0), 0.78 * d, handle, damping=4))
     else:
         raise ValueError(f"Unknown module family: {spec.family}")
-    return Asset(name, parts, joints)
+    return Asset(name, parts, joints, markings=markings)

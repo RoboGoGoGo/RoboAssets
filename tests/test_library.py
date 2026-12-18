@@ -38,9 +38,14 @@ def test_all_geometry_is_distinct():
 def test_catalog_index():
     docs = Path(__file__).resolve().parents[1] / "docs"
     index = (docs / "catalog.md").read_text(encoding="utf-8")
-    for e in ra.search():
-        assert f"| `{e.name}` |" in index
-        assert (docs / "catalog" / (e.family + ".jpg")).is_file()
+    rows = [line.split("|") for line in index.splitlines() if line.startswith("| `")]
+    entries = {row[1].strip(" `"): row for row in rows}
+    assert len(entries) == len(rows) == len(ra.designs())
+    for design in ra.designs():
+        row = entries[design.default_id]
+        if design.widths_mm:
+            assert tuple(map(int, row[2].split(","))) == design.widths_mm
+        assert (docs / "catalog" / (design.family + ".jpg")).is_file()
 
 
 def test_render_bindings():

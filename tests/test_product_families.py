@@ -13,7 +13,8 @@ from roboassets.surfaces import loft
 
 def _shape(model):
     """Ignore the paint, identifiers, labels and overall dimensions on each axis."""
-    span = np.ptp(model.bounds, axis=0)
+    lower, upper = model.bounds
+    span = upper - lower
     parts = []
     for part in model.parts:
         if not part.visible:
@@ -21,7 +22,8 @@ def _shape(model):
         section = tuple((round(r / span[0], 5), round(z / span[2], 5)) for r, z in part.profile)
         parts.append(
             (
-                tuple(np.round(part.center / span, 5)),
+                part.round_axis or "",
+                tuple(np.round((part.center - lower) / span, 5)),
                 tuple(np.round(part.half / span, 5)),
                 section,
             )
@@ -29,20 +31,35 @@ def _shape(model):
     return tuple(sorted(parts))
 
 
-def test_distinct_designs_and_action_tags():
+def test_no_size_only_designs():
+    # The smooth contact spheres have intentionally different sizes and masses.
+    # The golf ball also has a dimpled surface in the GLB and native renderer.
+    spheres = set()
     shapes = {}
+    for template in ra.designs():
+        model = ra.load(template.default_id)
+        visible = [p for p in model.parts if p.visible]
+        if len(visible) == 1 and len(visible[0].size) == 1:
+            spheres.add(model.name)
+            continue
+        signature = _shape(model)
+        assert signature not in shapes, (shapes.get(signature), model.name)
+        shapes[signature] = model.name
+    assert spheres == {"fruit", "table_tennis_ball", "squash_ball", "golf_ball"}
+
+
+def test_distinct_designs_and_action_tags():
+    count = 0
     for series in (RECIPES, MODULES):
         for family in series.facets:
             entries = ra.search(family=family)
-            assert len(entries) == 30
+            designs = ra.designs(family=family)
+            assert len(entries) == sum(5 if t.widths_mm else 1 for t in designs)
             for entry in entries:
-                line, width = series.aliases[entry.name]
-                if width != line.middle:
+                if entry.name != ra.design_for(entry.name).default_id:
                     continue
                 model = ra.load(entry.name)
-                signature = _shape(model)
-                assert signature not in shapes, (shapes.get(signature), entry.name)
-                shapes[signature] = entry.name
+                count += 1
                 assert model.sites
                 assert {action for site in model.sites for action in site.actions} <= set(
                     entry.interactions
@@ -50,12 +67,28 @@ def test_distinct_designs_and_action_tags():
                 if entry.motion == "free":
                     assert {"grasp_left", "grasp_right"} <= {s.name for s in model.sites}
                 if family not in series.vessels:
-                    design = _design(line.at(width))
+                    design = _design(series[entry.name])
                     assert set(design.materials) == set(entry.materials)
                 assert set(entry.mechanisms) == {
                     "hinge" if j.pivot else "slide" for j in model.joints
                 }
-    assert len(shapes) == 720
+    assert count == 930
+
+
+def test_castle_arch_clearance():
+    """Every playset has an unobstructed 18 × 16 mm path through its L1 gate."""
+    for design in ra.designs(family="toy_castles"):
+        for width in (*design.widths_mm, 191):
+            model = ra.create(design.key, width_mm=width, fidelity="L1")
+            assert model.compound
+            height = model.bounds[1, 2]
+            floor = height * 0.1
+            for part in model.parts:
+                if not part.visible or abs(part.center[0]) >= part.half[0] + 0.009:
+                    continue
+                bottom = part.center[2] - part.half[2]
+                top = part.center[2] + part.half[2]
+                assert top <= floor or bottom >= floor + 0.016, (model.name, part.name)
 
 
 @pytest.mark.parametrize("steps", [2, 5])
@@ -95,6 +128,18 @@ def test_calculator_keys_match_their_printed_legends():
         if entry.name.startswith("accounting_"):
             assert printed[keys["press_tax_in"]] == "TAX+"
             assert "sin" not in printed.values()
+
+
+def test_keypad_sites_match_their_legends():
+    for entry in ra.search(family="keypads"):
+        model = ra.load(entry.name)
+        targets = {s.part for s in model.sites if "press" in s.actions}
+        labels = {m.part: m.text for m in model.markings if m.part != "readout"}
+        assert targets == labels.keys()
+        assert len(targets) == len(set(labels.values()))
+        assert len(targets) >= 12
+        if entry.name.startswith("pin_pad"):
+            assert set("0123456789") | {"OK", "CLR", "DEL"} <= set(labels.values())
 
 
 def test_intermediate_press_has_return_spring():

@@ -4,8 +4,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from .model import Finish
+from .presets import FACETS, Recipe, facets, records
 from .presets import RECIPES as _BASE
-from .presets import Recipe, records
 
 
 @dataclass(frozen=True)
@@ -16,6 +16,7 @@ class Module:
     finish: Finish
     count: int
     width_scale: float = 1.0
+    product: str = ""
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class Line:
                 self.finish,
                 self.detail,
                 width / self.middle,
+                self.name,
             )
         scale = width / self.middle
         size = (width, *(round(mm * (0.55 + 0.45 * scale)) for mm in self.dimensions))
@@ -54,27 +56,30 @@ class Line:
         for new, old in zip(size[1:], self.dimensions, strict=True):
             volume *= new / old
         return Recipe(
-            self.family, size, max(1, round(self.grams * volume)), self.finish, self.detail
+            self.family,
+            size,
+            max(1, round(self.grams * volume)),
+            self.finish,
+            self.detail,
+            self.name,
+            adjustable=True,
         )
 
 
 class Series(Mapping):
     """Keep only rows and small ID references until a particular recipe is requested."""
 
-    def __init__(self, collection, base=None):
+    def __init__(self, collection, base=None, tags=None):
         self.base = base or {}
         self.lines = {}
         self.aliases = {}
-        self.facets = {}
+        self.facets = dict(tags or {})
         self.vessels = set()
         for name, group, values, finish, feature in records(collection):
             free = collection == "products"
             family = group["family"]
             if "facets" in group and family not in self.facets:
-                self.facets[family] = {
-                    key: tuple(value) if isinstance(value, list) else value
-                    for key, value in group["facets"].items()
-                }
+                self.facets[family] = facets(group)
             if group.get("vessel"):
                 self.vessels.add(family)
             widths = tuple(group["widths_mm"])
@@ -118,6 +123,6 @@ class Series(Mapping):
         return line.at(width)
 
 
-RECIPES = Series("products", _BASE)
+RECIPES = Series("products", _BASE, FACETS)
 MODULES = Series("modules")
 OPEN = {"mixing_bowls", "ramekins", "planters", "beakers"} | RECIPES.vessels

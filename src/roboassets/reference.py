@@ -309,16 +309,6 @@ def reference(
             ]
         )
         model = replace(model, parts=tuple(parts))
-    if name == "milk_carton":
-        model = replace(
-            model,
-            parts=tuple(
-                replace(p, size=(0.068, 0.00065, 0.180), center=(0, -0.03633, 0.095))
-                if p.name == "label"
-                else p
-                for p in model.parts
-            ),
-        )
     if name == "screwdriver":
         model = replace(
             model,

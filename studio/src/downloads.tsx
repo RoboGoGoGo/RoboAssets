@@ -6,9 +6,6 @@ export function Downloads() {
   const { catalog } = useStudio();
   const count = (kind: "set" | "environment") =>
     catalog.items.filter((item) => item.kind === kind).length;
-  const sizes = catalog.models.filter((model) =>
-    /_\d+mm$/.test(model.name),
-  ).length;
   const packs: Record<Pack["id"], [string, string, string]> = {
     browser: [
       "Offline 3D browser",
@@ -21,14 +18,14 @@ export function Downloads() {
       "GLB and native models for robots, hands, docks and accessories. Articulated models include URDF files, joint limits and pose presets. Includes the original RG Mobile Duo reference.",
     ],
     visuals: [
-      "Standalone & modular models",
+      "All designs",
       "cabover_drop_side",
-      `${format(catalog.models.length - sizes)} GLBs grouped by family, including robots, furnishings and modular assemblies. Includes a CSV inventory.`,
+      `One GLB per design, with adjustable models at their default width. Includes ${format(catalog.designs.length)} models and a CSV inventory.`,
     ],
     sizes: [
-      "Adjustable product lines",
+      "Additional widths",
       "jack_hand_plane_67mm",
-      `${format(sizes)} GLBs with nominal widths in the filenames. Includes all five sizes of each product and a CSV inventory.`,
+      `${format(catalog.models.length - catalog.designs.length)} extra GLBs for ${format(catalog.designs.filter((model) => model.line).length)} adjustable designs. The default width is in All designs.`,
     ],
     environments: [
       "Furnished environments",

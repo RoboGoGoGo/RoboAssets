@@ -8,15 +8,28 @@ from ..model import Finish, Marking, Site
 from ..presets import Recipe
 from ..series import MODULES, RECIPES
 from . import (
+    audio,
+    bakeware,
+    bench,
+    books,
     care,
+    carry,
+    cases,
+    castles,
     electronics,
     furniture,
+    handheld,
     handling,
+    keypads,
     kitchen,
+    linens,
     market,
     mechanisms,
     office,
+    paperboard,
+    parcels,
     play,
+    toolboxes,
     tools,
     transit,
     vessels,
@@ -108,7 +121,6 @@ _BUILDERS = {
         play.xylophones,
         play.thumb_pianos,
         play.jingle_sticks,
-        play.toy_castles,
         play.brick_plates,
         play.stacking_pyramids,
         play.domino_tiles,
@@ -138,6 +150,28 @@ _BUILDERS = {
     )
 }
 
+# Some families need a different assembly plan for each named product. Keep
+# that choice independent of the number of keys, latches or other features.
+_PLANS = {
+    "cases": cases.cases,
+    "shipping": parcels.shipping,
+    "electronics": handheld.electronics,
+    "linens": linens.linens,
+    "stationery": books.stationery,
+    "cartons": paperboard.cartons,
+    "pantry_boxes": paperboard.pantry_boxes,
+    "baskets": carry.baskets,
+    "crates": carry.crates,
+    "boards": bakeware.boards,
+    "baking_trays": bakeware.baking_trays,
+    "keypads": keypads.keypads,
+    "speakers": audio.speakers,
+    "toolboxes": toolboxes.toolboxes,
+    "levels": bench.levels,
+    "pliers": bench.pliers,
+    "toy_castles": castles.toy_castles,
+}
+
 # Estimated coefficients for the primary stock. A supplied finish always
 # overrides the catalog tint and surface treatment.
 _FRICTION = {
@@ -160,6 +194,7 @@ _ROUGHNESS = {
     "paper": 0.71,
     "rubber": 0.82,
     "food": 0.66,
+    "textile": 0.89,
 }
 
 
@@ -191,7 +226,19 @@ def _design(spec, finish=None):
     loose = isinstance(spec, Recipe)
     facets = (RECIPES if loose else MODULES).facets[spec.family]
     detail = spec.feature if loose else spec.count
-    assembly = tuple(_BUILDERS[spec.family](*spec.size, _stock(spec, finish), detail))
+    stock = _stock(spec, finish)
+    if spec.family in _PLANS:
+        product = spec.product
+        if (
+            loose
+            and not spec.adjustable
+            and product in RECIPES.lines
+            and RECIPES.lines[product].family == spec.family
+        ):
+            product += "@stock"
+        assembly = tuple(_PLANS[spec.family](*spec.size, stock, detail, product))
+    else:
+        assembly = tuple(_BUILDERS[spec.family](*spec.size, stock, detail))
     blocks = tuple(b for b in assembly if isinstance(b, Block))
     # Only width varies for a fixture. Moving masses are specified at the
     # middle width and scale with the span of the moving assembly.
@@ -216,12 +263,17 @@ def _design(spec, finish=None):
 
 
 def design_for_size(name):
-    """Resolve surface detail for stocked and intermediate widths."""
+    """Resolve surface detail for standalone products, stocked and intermediate widths."""
+    if name in RECIPES.base:
+        spec = RECIPES.base[name]
+        return _design(spec) if spec.family in _PLANS else None
     if not name.endswith("mm"):
         return None
     base, _, suffix = name[:-2].rpartition("_")
     line = RECIPES.lines.get(base) or MODULES.lines.get(base)
-    if not line or line.family not in _BUILDERS or not suffix.isdecimal():
+    if not line or not suffix.isdecimal():
+        return None
+    if line.family not in _BUILDERS and line.family not in _PLANS:
         return None
     if len(suffix) > len(str(line.widths[-1])):
         return None

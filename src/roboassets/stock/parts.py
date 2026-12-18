@@ -52,16 +52,16 @@ def _contact(block, axis, sign, widest):
     return tuple(min(1, max(-1, v)) for v in offset)
 
 
-def grip(block, axis="y", *, opposite=None, widest=False):
+def grip(block, axis="y", *, opposite=None, widest=False, name="grip"):
     """Mark outside faces on a single handle or on opposite sides of a frame."""
-    yield replace(block, name="grip")
+    yield replace(block, name=name)
     other = replace(opposite, name="opposite") if opposite is not None else None
     if other:
         yield other
-    yield Site("grasp_left", "grip", ("grasp",), _contact(block, axis, -1, widest))
+    yield Site("grasp_left", name, ("grasp",), _contact(block, axis, -1, widest))
     yield Site(
         "grasp_right",
-        other.name if other else "grip",
+        other.name if other else name,
         ("grasp",),
         _contact(other or block, axis, 1, widest),
     )

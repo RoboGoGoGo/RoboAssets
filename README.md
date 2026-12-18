@@ -2,7 +2,7 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**5,712 designs in 414 families** · 10,352 preset IDs · 8,128 movable objects · 655 fixed fixtures · 1,569 articulated fixtures · [Browse all sizes, masses and joints](docs/catalog.md)
+**5,712 designs in 414 families** · 1,160 with adjustable width · 10,352 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
 
 **New in 0.21** · [120 product families](#choose-the-right-size) add 720 designs with five stock widths each. Try a matched dowel pair, a vise with moving jaws, an open drinking vessel or a spring-return ticket press.
 
@@ -20,6 +20,8 @@
 
 With Node.js 22.13 or newer and npm, run `make run` here or `make roboassets/run` from the micro-repo root. Open [127.0.0.1:3019](http://127.0.0.1:3019). Use `make run PORT=3020` for another port, or `make build` to export the static site to `studio/out/`.
 
+Studio shows one card per design. Try the [six toy castles](http://127.0.0.1:3019/?family=toy_castles). Choose **Nominal width** to switch between downloadable sizes. Choose **Use in Python** to [build any whole-millimetre width in the range](#create-variations-without-copying-models).
+
 ## Downloads
 
 | Package | Contents |
@@ -28,8 +30,8 @@ With Node.js 22.13 or newer and npm, run `make run` here or `make roboassets/run
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 34 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 46 URDFs with companion joint data, GLBs, native GGG files and reference notices |
 | [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 41 GLB scenes with 1,731 placements of 537 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
-| [Standalone and modular GLBs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | 4,552 files grouped by family, including 1,594 standalone models and 2,958 modular assemblies. Includes a CSV inventory |
-| [Adjustable product GLBs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | 5,800 files grouped by family, with nominal widths in their names and a CSV inventory |
+| [All designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,594 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
+| [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
 | [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 10,352 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.21.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 Together the two GLB archives cover every preset once. Extract them into separate directories to keep both inventories. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
@@ -123,12 +125,15 @@ Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own n
 ```python
 import roboassets as ra
 
-room = ra.place_environment("guest_suite", (0, 0, 0), prefix="west_")
+room = ra.place_environment("guest_suite", prefix="west_",
+                            widths_mm={"piano_bench_1100mm": 965})
 lamp = next(p for p in room if p.name == "west_bedside_lamp_2")
 print(lamp.asset.name, lamp.center)
 world = ra.make_world(room, dt=0.002)  # requires RoboPhysics
 world.step(steps=120)
 ```
+
+`widths_mm` takes the local placement names from the original layout, before adding the prefix. The bench keeps its placement name `west_piano_bench_1100mm` and pose. Its new asset ID is `piano_bench_965mm`. To resize only the second wide case in the turning cell, use `ra.place_environment("turning_cell", widths_mm={"field_case_480mm_2": 391})`. Check clearances and support after resizing. Neighbouring objects stay at their original positions.
 
 | Layout IDs | Included families and capabilities |
 | --- | --- |
@@ -728,6 +733,22 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 Browse one row per definition with `ra.designs()`. The catalog combines **1,160 adjustable product lines** with **1,594 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
+For example, the five downloadable widths of Sandstone Citadel share one design. Pick the width when building a scene, or sample it per episode with a seed.
+
+```python
+import roboassets as ra
+
+design = ra.design_for("sandstone_citadel_203mm")
+print(design.widths_mm)  # (134, 157, 180, 203, 226)
+castle = ra.create(design.key, width_mm=191, fidelity="L1")
+scene = [ra.Place("citadel", castle)]
+episodes = ra.sample(design.key, count=8, seed=42, width_mm=(134, 226), fidelity="L1")
+```
+
+`ra.designs(width_mm=191)` finds every line that can be built at 191 mm. `ra.search(width_mm=191)` finds only published presets with exactly that width. Use `design.preset_ids` for the complete list of download IDs. You can also pass a preset directly to `ra.create("sandstone_citadel_203mm", width_mm=191)`. Without an override it keeps its original size. Use L1 for contact through the castle gate. L0 uses a simple box.
+
+Customise the same design further or build furniture with independent dimensions.
+
 ```python
 import roboassets as ra
 
@@ -768,7 +789,7 @@ The task collection and the new product lines include searchable action and mate
 
 [![Fifteen dimensioned products including tools, cameras, kitchenware and mechanisms](docs/collection.jpg)](docs/catalog.md)
 
-The 1,160 adjustable lines account for 5,800 presets. Each line has five published widths and accepts any integer width in millimetres between the first and last preset. Finishes alone never count as new designs. [See every preset with dimensions, mass and joint names](docs/catalog.md).
+The 1,160 adjustable lines account for 5,800 presets. Each line has five published widths and accepts any integer width in millimetres between the first and last preset. Finishes alone never count as new designs. [See each design with its published widths and default measurements](docs/catalog.md).
 
 The 120 new families include 100 families of loose objects, ten of fixed fixtures and ten of single-joint mechanisms. Their six designs per family differ in profile, part arrangement or working features. The [product data](src/roboassets/data/products.json) and [fixture data](src/roboassets/data/modules.json) describe what varies in each family.
 
@@ -1145,7 +1166,9 @@ Run `python examples/benchmark_fidelity.py` to compare a resting ball on a proxy
 
 ### Choose collision detail per object
 
-`L0` is the default. Use `L1` for free objects with cylindrical envelopes. The cup, bowl, tumbler and all 200 sizes in `mixing_bowls`, `ramekins`, `beakers` and `planters` have an open rim, a solid base and tapered or straight walls. Other cylinders stay closed. For **1,282 box assemblies**, including all 204 new portable models, `L1` builds a solid from the union of visible part envelopes. The solver integrates each occupied region once, preserving slots and cavities between parts. Cylindrical details such as wheels and handles use conservative boxes in these assemblies. Bevels remain visual. Check `model.supports_detail` before requesting L1. Build detailed solids selectively because each additional contact shape adds work.
+`L0` is the default. Use `L1` for detailed contact. The cup, bowl, tumbler and all 200 sizes in `mixing_bowls`, `ramekins`, `beakers` and `planters` have an open rim, a solid base and tapered or straight walls. Castors and spools keep an open axle bore as the outer diameter changes. Many other cylinders have a closed contact envelope.
+
+For box assemblies, `L1` builds a solid from the union of visible part envelopes. The solver integrates each occupied region once, preserving slots and cavities between parts. Cylindrical details such as wheels and handles use conservative boxes in these assemblies. Bevels remain visual. Check `model.supports_detail` before requesting L1. Build detailed solids selectively because each additional contact shape adds work.
 
 **Try an insertion task.** Load the portable part at L1 and the fixed receiver at L0. Center both at the same X and Y. In the example below, only the pin is free. Change its yaw to `0.785398` to see the blocked orientation.
 

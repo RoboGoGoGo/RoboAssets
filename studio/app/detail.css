@@ -520,6 +520,19 @@
   font-size: 11px;
   text-align: right;
 }
+.python-range {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.usage #width-hint {
+  margin: 6px 0 12px;
+}
+.usage .field:has(input[aria-invalid="true"]) + #width-hint {
+  color: #ab3012;
+}
 .usage > div {
   background: var(--wash);
   padding: 10px;

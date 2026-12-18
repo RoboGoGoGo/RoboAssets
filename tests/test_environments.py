@@ -53,6 +53,43 @@ def test_drive_fit():
             assert _intersects(base, shape, (0.002, 0, 0.016))
 
 
+def test_width_overrides_are_local_and_keep_anchors():
+    default = ra.place_environment("turning_cell", prefix="east_", yaw=0.3)
+    overrides = {"field_case_480mm_2": 391}
+    adjusted = ra.place_environment("turning_cell", prefix="east_", yaw=0.3, widths_mm=overrides)
+    assert overrides == {"field_case_480mm_2": 391}
+    changed = []
+    for original, current in zip(default, adjusted, strict=True):
+        assert original.name == current.name
+        np.testing.assert_allclose(original.root, current.root)
+        if original.asset != current.asset:
+            changed.append(current.name)
+            assert current.asset == ra.create("field_case_480mm", width_mm=391, fidelity="L1")
+            assert np.ptp(current.asset.bounds[:, 0]) == pytest.approx(0.391)
+    assert changed == ["east_field_case_480mm_2"]
+    suite = ra.place_environment("guest_suite", widths_mm={"piano_bench_1100mm": 965})
+    bench = next(p for p in suite if p.name == "piano_bench_1100mm")
+    assert bench.asset.name == "piano_bench_965mm"
+    assert np.ptp(bench.asset.bounds[:, 0]) == pytest.approx(0.965)
+    for a, b in combinations(suite, 2):
+        assert not _intersects(_boxes(a), _boxes(b)), (a.name, b.name)
+
+
+@pytest.mark.parametrize(
+    "label, width, message",
+    [
+        ("missing", 965, "Unknown width override"),
+        ("wingback_queen", 965, "no adjustable width"),
+        ("piano_bench_1100mm", 1461, "740..1460"),
+        ("piano_bench_1100mm", None, "integer width"),
+        ("piano_bench_1100mm", 965.5, "integer width"),
+    ],
+)
+def test_invalid_width_override(label, width, message):
+    with pytest.raises(ValueError, match=message):
+        ra.place_environment("guest_suite", widths_mm={label: width})
+
+
 @pytest.mark.parametrize("key", ra.ENVIRONMENTS)
 def test_environment(key):
     places = ra.place_environment(key)

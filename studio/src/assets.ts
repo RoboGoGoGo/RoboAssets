@@ -1,4 +1,5 @@
 import { gunzipSync, unzlibSync } from "fflate";
+import { widthCode } from "../../browser/designs.ts";
 import type { Catalog, Item, Manifest, Vec3 } from "./catalog";
 
 export type Joint = {
@@ -208,8 +209,25 @@ export function download(data: Uint8Array, filename: string) {
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
 }
-export function pythonCode(item: Item, rig?: Rig) {
-  if (item.kind === "model" && item.family === "turned_parts") {
+export function pythonCode(
+  item: Item,
+  rig?: Rig,
+  width = item.size[0],
+  instance?: string,
+) {
+  if (item.kind === "environment" && instance) {
+    return `import roboassets as ra
+
+objects = ra.place_environment(
+    "${item.name}",
+    widths_mm={"${instance}": ${width}},
+)`;
+  }
+  if (item.kind === "model" && item.line) return widthCode(item, width);
+  if (
+    item.kind === "model" &&
+    (item.family === "turned_parts" || item.family === "spools")
+  ) {
     return `import roboassets as ra\n\nmodel = ra.load("${item.name}", fidelity="L1")`;
   }
   if (rig && item.kind === "model" && item.family === "robot_hands") {

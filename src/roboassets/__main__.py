@@ -21,6 +21,9 @@ def main():
     browse.add_argument("query", nargs="?", default="")
     browse.add_argument("--family")
     browse.add_argument("--component")
+    browse.add_argument(
+        "--width-mm", type=int, help="Lines that can build this width, including intermediate sizes"
+    )
     ref = commands.add_parser("reference", help="Show an annotated reference model")
     ref.add_argument("name", choices=REFERENCES)
     show = commands.add_parser("show", help="Print the asset as JSON")
@@ -35,7 +38,11 @@ def main():
     if args.command == "reference":
         print(reference(args.name).dumps())
     elif args.command == "designs":
-        for t in designs(args.query, family=args.family, component=args.component):
+        if args.width_mm is not None and args.width_mm < 1:
+            parser.error("Choose a positive width")
+        for t in designs(
+            args.query, family=args.family, component=args.component, width_mm=args.width_mm
+        ):
             widths = t.widths_mm
             print(
                 t.key,

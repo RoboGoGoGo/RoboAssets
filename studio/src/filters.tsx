@@ -292,7 +292,7 @@ export function FilterDialog({ close }: { close: () => void }) {
             Reset filters
           </button>
           <button type="submit" className="btn primary" disabled={invalid}>
-            Show {format(count)} {count === 1 ? "model" : "models"}
+            Show {format(count)} {count === 1 ? "design" : "designs"}
           </button>
         </div>
       </form>

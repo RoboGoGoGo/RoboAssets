@@ -1,7 +1,7 @@
 """Single-start threads for hand-held, upright bottles and jars."""
 
 from dataclasses import replace
-from math import copysign, isfinite, pi
+from math import copysign, hypot, isfinite, pi
 
 from .library import load, search
 from .model import Asset, Marking, Part, Radial, Site
@@ -27,15 +27,19 @@ def _mouth(p):
 
 
 def _hollow(p, seat):
+    p = replace(p, center=(*p.center[:2], p.center[2] - seat))
+    if p.name not in ("cap", "lid", "skirt"):
+        return p
     r, h = p.size[0], p.size[1] / 2
     inside = r * 0.94
-    profile = ((0, h * 0.78), (inside, h * 0.78), (inside, -h), (r, -h), (r, h), (0, h))
-    return replace(
-        p,
-        center=(0, 0, p.center[2] - seat),
-        profile=profile if p.name in ("cap", "lid") else p.profile,
-        bevel=0 if p.name in ("cap", "lid") else p.bevel,
-    )
+    if p.name == "skirt":
+        profile = ((inside, h), (inside, -h), (r, -h), (r, h), (inside, h))
+    else:
+        # Preserve the sloping roof of a turned lid and bore only the straight wall.
+        outer = p.profile[1:] if p.profile else ((r, -h), (r, h), (0, h))
+        ceiling = min(h * 0.78, outer[1][1])
+        profile = ((0, ceiling), (inside, ceiling), (inside, -h), *outer)
+    return replace(p, profile=profile, bevel=0)
 
 
 class ScrewCap:
@@ -69,9 +73,10 @@ class ScrewCap:
         ):
             raise ValueError("Invalid thread parameters")
         parts = {p.name: p for p in model.parts}
-        moving = {"cap"} if "cap" in parts else {"lid", "disk"}
-        if not {"body", "proxy", *moving} <= parts.keys() or any(
-            len(p.size) != 2 or p.center[:2] != (0, 0) for p in model.parts
+        closure = "cap" if "cap" in parts else "lid"
+        moving = {closure, "disk", "skirt", "knob", "hinge"} & parts.keys()
+        if not {"body", "proxy", closure} <= parts.keys() or any(
+            len(p.size) != 2 or p.center[:2] != (0, 0) for p in model.parts if p.name != "hinge"
         ):
             raise ValueError("Expected coaxial packaging with a separate cap")
         proxy = parts["proxy"]
@@ -79,7 +84,12 @@ class ScrewCap:
         body = [_mouth(p) for p in model.parts if p.name not in moving and p.visible]
         self.seat = float(min(p.center[2] - p.half[2] for p in cap))
         neck = float(max(p.center[2] + p.half[2] for p in body))
-        radius = max(p.size[0] for p in cap)
+        radius = max(
+            hypot(abs(p.center[0]) + p.half[0], abs(p.center[1]) + p.half[1])
+            if p.name == "hinge"
+            else p.size[0]
+            for p in cap
+        )
         height = float(max(p.center[2] + p.half[2] for p in cap) - self.seat)
         if not 0 < self.seat < neck or proxy.visible or not proxy.collision:
             raise ValueError("Expected an overlapping neck and cap")
@@ -125,7 +135,7 @@ class ScrewCap:
             markings=annotations(model.markings, False),
             sites=annotations(model.sites, False) or (Site("grip", "body", ("grasp", "hold")),),
         )
-        top = "disk" if "disk" in moving else "cap"
+        top = max(cap, key=lambda p: p.center[2] + p.half[2] if p.name != "hinge" else 0).name
         marks = annotations(model.markings, True)
         if not any(m.face == "top" for m in marks):
             marks += (Marking("open_arrow", top, "↶ OPEN", "top", (0.71, 0.30), style="key"),)

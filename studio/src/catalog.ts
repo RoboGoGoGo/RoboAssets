@@ -1,3 +1,9 @@
+import {
+  indexDesigns,
+  matchingWidth,
+  widthRequest,
+} from "../../browser/designs.ts";
+
 export type Vec3 = [number, number, number];
 interface Base {
   name: string;
@@ -6,6 +12,7 @@ interface Base {
 export interface Model extends Base {
   kind: "model";
   family: string;
+  line?: string;
   motion: "free" | "fixed" | "articulated";
   environment: string | null;
   materials: string[];
@@ -206,7 +213,7 @@ export const featured = [
   "toy_robot",
   "refrigerator",
   "digital_oscilloscope",
-  "entry_bench_740mm",
+  "entry_bench_1100mm",
   "toy_airplane",
   "cutlery_sled_fold",
   "desk_lantern",
@@ -357,12 +364,12 @@ export function sectionFor(item: Item): Section {
       : "environments";
 }
 export function supportsPreset(r: Model) {
-  return !!r.mount || r.components.length > 0 || /_\d+mm$/.test(r.name);
+  return !!r.mount || r.components.length > 0 || !!r.line;
 }
 export const features = {
   configurable: "Configurable",
   modular: "Modular",
-  sized: "Multiple sizes",
+  sized: "Adjustable width",
   barcode: "Barcode",
   powered: "Powered",
 };
@@ -390,7 +397,7 @@ function matches(item: Model, r: Route) {
     case "configurable":
       return supportsPreset(item);
     case "sized":
-      return /_\d+mm$/.test(item.name);
+      return !!item.line;
     case "barcode":
       return item.codes.length > 0;
     case "powered":
@@ -494,37 +501,46 @@ export function createCatalog(manifest: Manifest) {
   const all = [...manifest.items, ...configurations];
   const byName = new Map(all.map((item) => [item.name, item]));
   const models = manifest.items.filter((m): m is Model => m.kind === "model");
+  const { designs, widths } = indexDesigns(models);
   const families = options(models, (m) => m.family);
   const counts = new Map<string, number>();
   const priority = new Map(
     featured.map((name, i) => [name, i - featured.length]),
   );
-  const ranked = all
-    .map((item) => {
-      const family = item.kind === "model" ? item.family : item.kind;
-      const n = counts.get(family) ?? 0;
-      counts.set(family, n + 1);
+  const text = new Map(
+    all.map((item) => {
       const robots = item.kind === "environment" ? (item.robots ?? []) : [];
       const robotTerms = robots.map((id) => {
         const robot = byName.get(id);
         return robot?.kind === "model" ? terms(robot) : "";
       });
-      return {
-        item,
-        text: [terms(item), ...robotTerms].join(" "),
-        rank: priority.get(item.name) ?? n,
-      };
+      return [item, [terms(item), ...robotTerms].join(" ")] as const;
+    }),
+  );
+  // Interleave families by design. Five widths should take one position.
+  const ranked = [
+    ...designs,
+    ...manifest.items.filter((i) => i.kind !== "model"),
+  ]
+    .map((item) => {
+      const family = item.kind === "model" ? item.family : item.kind;
+      const n = counts.get(family) ?? 0;
+      counts.set(family, n + 1);
+      return { item, rank: priority.get(item.name) ?? n };
     })
-    .sort((a, b) => a.rank - b.rank);
-  // Interleave unfeatured sizes and families so a single assembly grid
-  // doesn't crowd out every other tool on the first page.
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ item }) => item);
   const filters = {
     family: families,
     material: options(models, (m) => m.materials),
     action: options(models, (m) => m.interactions),
     environment: options(models, (m) => m.environment ?? ""),
   };
-  function search(route: Route, saved: ReadonlySet<string>) {
+  function search(
+    route: Route,
+    saved: ReadonlySet<string>,
+    exclude?: ReadonlySet<string>,
+  ) {
     const { section = "models", q = "", sort = "featured" } = route;
     const query = normalize(q);
     const words = query.split(" ").filter(Boolean);
@@ -536,26 +552,41 @@ export function createCatalog(manifest: Manifest) {
       route.family === "robot_arms" &&
       (!route.category || route.category === "robots");
     const sharedFilters = armShortcut ? { ...route, family: undefined } : route;
-    for (const { item, text } of ranked) {
-      if (
-        section === "saved"
-          ? !saved.has(item.name)
-          : section !== sectionFor(item) ||
-            (item.kind === "model" &&
-              item.mount?.arm &&
-              item.name !== item.mount.arm)
-      )
+    const found = (item: Item) =>
+      !exclude?.has(item.name) &&
+      words.every((term) => text.get(item)!.includes(term));
+    const accepts = (model: Model) =>
+      found(model) && matches(model, sharedFilters);
+    // Saved is a collection of explicit IDs. Two saved widths must remain
+    // independently selectable and downloadable.
+    for (const primary of section === "saved" ? all : ranked) {
+      if (section === "saved") {
+        if (saved.has(primary.name) && found(primary)) result.push(primary);
         continue;
-      if (words.length && !words.every((term) => text.includes(term))) continue;
-      if (item.kind === "model" && section === "models") {
-        if (!matches(item, sharedFilters)) continue;
-        if (item.family === "robot_arms") armCount++;
-        const key = category(item);
-        counts[key] = (counts[key] ?? 0) + 1;
-        total++;
-        if (armShortcut && item.family !== "robot_arms") continue;
-        if (route.category && route.category !== key) continue;
       }
+      if (section !== sectionFor(primary)) continue;
+      if (primary.kind !== "model") {
+        if (found(primary)) result.push(primary);
+        continue;
+      }
+      const line = widths.get(primary.name);
+      const request = !exclude && widthRequest(line, query);
+      const item = request
+        ? matches(request.preview, sharedFilters)
+          ? request.preview
+          : undefined
+        : line
+          ? matchingWidth(line, accepts, sort)
+          : accepts(primary)
+            ? primary
+            : undefined;
+      if (!item) continue;
+      if (item.family === "robot_arms") armCount++;
+      const key = category(item);
+      counts[key] = (counts[key] ?? 0) + 1;
+      total++;
+      if (armShortcut && item.family !== "robot_arms") continue;
+      if (route.category && route.category !== key) continue;
       result.push(item);
     }
     if (sort === "name")
@@ -572,6 +603,12 @@ export function createCatalog(manifest: Manifest) {
           (item.kind === "model" && item.codes.includes(query.toUpperCase()))
         )
           return 0;
+        if (
+          item.kind === "model" &&
+          item.line &&
+          normalize(item.line) === query
+        )
+          return 1;
         if (
           item.kind === "model" &&
           /^(?:(?:robo|robot|robotic) ?)?arms?$/.test(query)
@@ -600,6 +637,8 @@ export function createCatalog(manifest: Manifest) {
     configurations,
     byName,
     models,
+    designs,
+    widths,
     filters,
     search,
     base: `/catalog/${manifest.version}/`,
@@ -656,18 +695,16 @@ export function variants(item: Model, models: Model[], mounts: Mounts = {}) {
         })),
       });
   });
-  const base = item.name.match(/^(.*)_\d+mm$/)?.[1];
-  if (base) {
-    const sizes = models.filter(
-      (m) =>
-        m.family === item.family && m.name.match(/^(.*)_\d+mm$/)?.[1] === base,
-    );
+  if (item.line) {
+    const sizes = models
+      .filter((m) => m.family === item.family && m.line === item.line)
+      .sort((a, b) => a.size[0] - b.size[0]);
     if (sizes.length > 1)
       groups.push({
         name: "Nominal width",
         choices: sizes.map((m) => ({
           name: m.name,
-          title: label(m.name.split("_").at(-1)!),
+          title: `${format(m.size[0])} mm`,
         })),
       });
   }

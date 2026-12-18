@@ -20,7 +20,7 @@ from .reference import REFERENCES, reference, references
 from .room_poses import room_poses
 from .scene import Place, Visuals, make_world
 from .sets import DISPLAYS, SETS, place_set
-from .variants import Template, create, customize, designs, sample
+from .variants import Template, create, customize, design_for, designs, sample
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
@@ -51,6 +51,7 @@ __all__ = [
     "create",
     "customize",
     "designs",
+    "design_for",
     "dock",
     "sample",
     "REFERENCES",

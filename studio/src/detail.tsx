@@ -37,8 +37,11 @@ function More({ item }: { item: Item }) {
   const layouts = catalog.items.filter(
     (i) => i.kind !== "model" && i.parts.includes(item.name),
   );
-  const other = catalog.models.filter(
-    (m) => m.family === item.family && m.name !== item.name,
+  const other = catalog.designs.filter(
+    (m) =>
+      m.family === item.family &&
+      m.name !== item.name &&
+      (!item.line || m.line !== item.line),
   );
   if (!layouts.length && !other.length) return null;
   return (
@@ -120,6 +123,10 @@ export function Detail({ item }: { item: Item }) {
   }, [asset, route.instance]);
 
   const layout = item.kind !== "model";
+  const adjustable = !layout && !!item.line;
+  const usage = asset && (
+    <Usage key={route.instance} item={item} asset={asset} />
+  );
   const target = asset && roomTarget(item, asset);
   const origin = route.from ? catalog.byName.get(route.from) : null;
   const parent = origin && origin.kind !== "model" ? origin : null;
@@ -352,6 +359,7 @@ export function Detail({ item }: { item: Item }) {
           ) : (
             asset && (
               <>
+                {adjustable && usage}
                 {!layout && ready && (
                   <JointPanel
                     key={asset.name}
@@ -375,7 +383,7 @@ export function Detail({ item }: { item: Item }) {
                     ready={ready}
                   />
                 )}
-                <Usage item={item} asset={asset} />
+                {!adjustable && usage}
               </>
             )
           )}

@@ -233,6 +233,25 @@
   border-radius: 10px;
   outline-offset: -2px;
 }
+.choose-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.choose-row select {
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: inherit;
+  background: white;
+}
+@media (max-width: 480px) {
+  .choose-row:has(select) img {
+    display: none;
+  }
+}
 .choose-list button:hover {
   background: var(--wash);
 }

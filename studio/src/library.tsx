@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { widthRequest } from "../../browser/designs.ts";
 import {
   ArrowDownWideNarrow,
   Bookmark,
@@ -126,6 +127,19 @@ export function Card({
 }) {
   const { catalog, route } = useStudio();
   const model = item.kind === "model";
+  const sizes = catalog.widths.get(item.name);
+  const request =
+    !to && route.section !== "saved" && widthRequest(sizes, route.q);
+  const exact =
+    !to &&
+    !request &&
+    (route.section === "saved" ||
+      route.min ||
+      route.max ||
+      route.sort === "small" ||
+      route.sort === "large" ||
+      /\d/.test(route.q ?? ""));
+  const title = label(model && item.line && !exact ? item.line : item.name);
   const robots = item.kind === "environment" ? item.robots : undefined;
   return (
     <article className="card">
@@ -143,9 +157,9 @@ export function Card({
           <h3>
             <Link
               to={to ?? { ...route, id: item.name }}
-              aria-label={`Open ${label(item.name)}`}
+              aria-label={`Open ${title}`}
             >
-              {label(item.name)}
+              {title}
             </Link>
           </h3>
           {robots?.length ? (
@@ -154,10 +168,25 @@ export function Card({
               {robots.map(label).join(" · ")}
             </span>
           ) : (
-            <span>{subtitle(item)}</span>
+            <span>
+              {sizes && !exact && (
+                <span
+                  className="width-count"
+                  title={`Whole millimetres in Python · ${sizes.length} preset downloads`}
+                >
+                  {request
+                    ? `${request.mm} mm in Python`
+                    : `${sizes[0].size[0]}–${sizes[sizes.length - 1].size[0]} mm`}
+                </span>
+              )}
+              {subtitle(item)}
+            </span>
           )}
         </div>
-        <span className="card-size">{dimensions(item)}</span>
+        <span className="card-size">
+          {request && "Preview "}
+          {dimensions(item)}
+        </span>
         <span className={"tag " + (model ? item.motion : item.kind)}>
           <span className={"dot " + (model ? item.motion : item.kind)} />
           {model
@@ -333,7 +362,7 @@ export function Library() {
   const page = Math.max(1, Math.min(route.page ?? 1, pages));
   const shown = result.slice((page - 1) * pageSize, page * pageSize);
   const filters = modelFilters.filter((key) => route[key]).length;
-  const noun = section === "saved" ? "assets" : section;
+  const noun = section === "saved" ? "assets" : models ? "designs" : section;
   return (
     <div
       className={"library " + (section === "saved" ? "library-saved" : section)}

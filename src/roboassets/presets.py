@@ -28,6 +28,8 @@ class Recipe:
     grams: int
     material: Finish
     feature: int
+    product: str
+    adjustable: bool = False
 
 
 PALETTE = {
@@ -57,7 +59,21 @@ def records(collection):
             yield name, group, tuple(values), PALETTE[finish], feature
 
 
-RECIPES = {
-    name: Recipe(group["family"], values[:-1], values[-1], finish, feature)
-    for name, group, values, finish, feature in records("items")
-}
+def facets(group):
+    return {
+        key: tuple(value) if isinstance(value, list) else value
+        for key, value in group["facets"].items()
+    }
+
+
+def _items():
+    recipes, tags = {}, {}
+    for name, group, values, finish, feature in records("items"):
+        family = group["family"]
+        recipes[name] = Recipe(family, values[:-1], values[-1], finish, feature, name)
+        if "facets" in group and family not in tags:
+            tags[family] = facets(group)
+    return recipes, tags
+
+
+RECIPES, FACETS = _items()

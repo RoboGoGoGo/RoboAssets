@@ -13,6 +13,7 @@ def test_designs_and_interpolation():
     for t in ra.designs():
         assert t.key not in names
         names.add(t.key)
+        assert all(ra.design_for(name) == t for name in t.preset_ids)
         assert ra.create(t.key) == ra.load(t.default_id)
         if t.widths_mm:
             for w in t.widths_mm:
@@ -21,11 +22,48 @@ def test_designs_and_interpolation():
             model = ra.create(t.key, width_mm=w)
             assert np.ptp(model.bounds[:, 0]) * 1000 == pytest.approx(w)
             assert ra.Asset.loads(model.dumps()) == model
+            if t.motion == "free":
+                detailed = ra.create(t.key, width_mm=w, fidelity="L1")
+                assert detailed.compound or detailed.radial
+                np.testing.assert_allclose(detailed.bounds, model.bounds)
     assert len(names) == 2754 + sum(bool(t.components) for t in ra.designs())
+    presets = [name for t in ra.designs() for name in t.preset_ids]
+    assert sorted(presets) == sorted(e.name for e in ra.search())
     assert ra.create("soap_pump").joints
     assert ra.create("dispensers/soap_pump", width_mm=78).movable
     with pytest.raises(ValueError, match="Ambiguous"):
         ra.create("soap_pump", width_mm=80)
+
+
+def test_find_and_build_an_intermediate_width():
+    castles = ra.designs(family="toy_castles")
+    assert len(castles) == 6
+    for width in (134, 191, 203, 226):
+        assert ra.designs(family="toy_castles", width_mm=width) == castles
+    assert not ra.designs(family="toy_castles", width_mm=133)
+    assert not ra.designs(family="toy_castles", width_mm=227)
+    assert not ra.search(family="toy_castles", width_mm=191)
+    for invalid in (True, 0, -5, 191.5):
+        with pytest.raises(ValueError, match="positive integer"):
+            ra.designs(width_mm=invalid)
+    (design,) = ra.designs("sandstone citadel", width_mm=191)
+    assert ra.design_for("sandstone_citadel_203mm") == design
+    with pytest.raises(KeyError):
+        ra.design_for("sandstone_citadel_191mm")
+    model = ra.create(design.key, width_mm=191, fidelity="L1")
+    assert ra.create("sandstone_citadel_203mm", width_mm=191, fidelity="L1") == model
+    assert ra.create("sandstone_citadel_203mm") == ra.load("sandstone_citadel_203mm")
+    placed = ra.Place("citadel", model)
+    np.testing.assert_allclose(np.ptp(placed.bounds, axis=0) * 1000, (191, 85, 127))
+    assert model.compound
+    assert model.name not in {e.name for e in ra.search()}
+    assert ra.ggg.loads(ra.ggg.dumps(model, inline=True)) == model
+    assert ra.designs(family="toy_castles") == castles
+    result = subprocess.check_output(
+        [sys.executable, "-m", "roboassets", "designs", "sandstone", "--width-mm", "191"],
+        text=True,
+    )
+    assert result.strip() == f"{design.key}\tfree\t134..226 mm"
 
 
 def test_scale_and_color():

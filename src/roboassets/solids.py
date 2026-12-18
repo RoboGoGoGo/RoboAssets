@@ -10,6 +10,7 @@ from .machined import TURNINGS
 from .model import Part, Radial
 from .products import vessel
 from .series import OPEN, RECIPES
+from .spindles import spindle
 
 # Base radius at the underside and wall sections (height, outside, inside).
 _VESSELS = {
@@ -19,7 +20,7 @@ _VESSELS = {
 }
 
 
-def detailed(asset):
+def detailed(asset, *, recipe=None):
     if not asset.movable:
         raise ValueError("L1 requires a free body")
     if asset.name in TURNINGS:
@@ -33,8 +34,11 @@ def detailed(asset):
         raise ValueError("Expected a cylindrical envelope or a box assembly")
     r, h = proxy.size
     spec = _VESSELS.get(asset.name, Radial(r, ((h, r, 0),)))
-    if asset.name in RECIPES and RECIPES[asset.name].family in OPEN:
-        spec = vessel(RECIPES[asset.name])
+    recipe = recipe or RECIPES.get(asset.name)
+    if recipe and recipe.family in OPEN:
+        spec = vessel(recipe)
+    if recipe and recipe.family in ("spools", "castors"):
+        spec = spindle(recipe)
     if asset.name == "cup":
         finish = next(p.finish for p in asset.parts if p.name == "shell")
         shell = Part.revolved(

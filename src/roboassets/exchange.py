@@ -212,8 +212,11 @@ def portable_shapes(model, parts):
     if detailed:
         proxy = next(p for p in parts if p.collision)
     shell = None
+    through = model.radial is not None and model.radial.foot == 0
     if model.radial and len(model.radial.sections) > 1:
-        shell = max((p for p in parts if p.profile), key=lambda p: p.size[1], default=None)
+        shell = max(
+            (p for p in parts if p.profile), key=lambda p: p.size[0 if through else 1], default=None
+        )
     for p in parts:
         # Some vessels have a separately finished inner floor that would be
         # coplanar with the top of the generated disk.
@@ -226,7 +229,10 @@ def portable_shapes(model, parts):
             and abs(p.size[1] - model.radial.sections[0][0]) < 1e-10
             and abs(p.center[2] - p.size[1] / 2 - proxy.center[2] + proxy.size[1] / 2) < 1e-10
         )
-        if p.visible and p is not shell and not covered:
+        # Through stock can consist of many annuli (e.g. tyre, rim and bearing).
+        # Drawing any of them as a primitive cylinder would seal the bore.
+        annulus = through and p.profile and p.center[:2] == proxy.center[:2]
+        if p.visible and p is not shell and not covered and not annulus:
             yield p, False, primitive(p, False), None
         if not detailed and p.collision:
             yield p, True, primitive(p, True), None

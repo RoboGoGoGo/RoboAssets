@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { widthRequest } from "../../browser/designs.ts";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -628,19 +629,80 @@ export function ModelInfo({
 }
 
 export function Usage({ item, asset }: { item: Item; asset: Asset }) {
-  const code = pythonCode(item, asset.rig);
+  const { catalog, route } = useStudio();
+  const instance =
+    item.kind === "environment"
+      ? asset.instances.find((entry) => entry.name === route.instance)
+      : undefined;
+  const target = instance?.asset ?? instance?.name ?? item.name;
+  const sizes = catalog.widths.get(target);
+  const preset = sizes?.find((model) => model.name === target) ?? item;
+  const request =
+    route.section === "saved" ? undefined : widthRequest(sizes, route.q);
+  const requested = request?.preview === item ? request.mm : undefined;
+  const [width, setWidth] = useState(String(requested ?? preset.size[0]));
+  const min = sizes?.[0].size[0];
+  const max = sizes?.at(-1)?.size[0];
+  const adjustable = min !== undefined && max !== undefined;
+  const valid =
+    !adjustable ||
+    (Number.isInteger(Number(width)) &&
+      Number(width) >= min &&
+      Number(width) <= max);
+  const code = pythonCode(
+    item,
+    asset.rig,
+    Number(width),
+    adjustable ? instance?.name : undefined,
+  );
   return (
     <>
-      <details className="inspector-section properties usage">
+      <details
+        className="inspector-section properties usage"
+        open={requested ? true : undefined}
+      >
         <summary>
-          Use in Python <ChevronDown size={17} />
+          Use in Python
+          {adjustable && (
+            <span className="python-range">
+              {min}–{max} mm
+            </span>
+          )}
+          <ChevronDown size={17} />
         </summary>
-        <div>
-          <pre>
-            <code>{code}</code>
-          </pre>
-          <Copy title="Copy Python code" value={code} />
-        </div>
+        {adjustable && (
+          <>
+            <label className="field">
+              {instance
+                ? `Width for ${instance.name} (mm)`
+                : "Width in Python (mm)"}
+              <input
+                type="number"
+                min={min}
+                max={max}
+                step={1}
+                required
+                value={width}
+                onChange={(event) => setWidth(event.target.value)}
+                aria-invalid={!valid}
+                aria-describedby="width-hint"
+              />
+            </label>
+            <p id="width-hint" aria-live="polite">
+              {valid
+                ? `Preview and downloads stay at ${preset.size[0]} mm.${instance ? " Check nearby clearances after resizing." : ""}`
+                : `Enter a whole number from ${min} to ${max}.`}
+            </p>
+          </>
+        )}
+        {valid && (
+          <div>
+            <pre>
+              <code>{code}</code>
+            </pre>
+            <Copy title="Copy Python code" value={code} />
+          </div>
+        )}
       </details>
       {item.kind === "environment" && (
         <details className="inspector-section properties usage">

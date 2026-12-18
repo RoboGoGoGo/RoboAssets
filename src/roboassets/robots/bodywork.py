@@ -139,7 +139,7 @@ def casings(name):
     from . import robot_design
 
     design = DESIGNS.get(name) or robot_design(name)
-    if not design and name.endswith("mm"):
+    if not design:
         from ..stock import design_for_size
 
         design = design_for_size(name)
