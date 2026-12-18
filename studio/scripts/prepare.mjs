@@ -52,7 +52,10 @@ const rooms = JSON.parse(Buffer.from(layouts["index.json"])).environments;
 const robots = unzipSync(readFileSync(`../docs/robots-${version}.zip`));
 const robotIndex = JSON.parse(Buffer.from(robots["index.json"]));
 assert.equal(robotIndex.version, version);
-for (const name of ["mobile_dual_arm.NOTICE.txt", "mobile_dual_arm.urdf"]) {
+const sources = ["mobile_dual_arm.NOTICE.txt", "mobile_dual_arm.urdf"];
+if (models.has("panda_arm")) sources.push("panda.NOTICE.txt", "panda.json");
+for (const name of sources) {
+  assert(robots[`source/${name}`]?.length, `Missing robot source ${name}`);
   writeChanged(`${folder}/${name}`, robots[`source/${name}`]);
 }
 for (const row of entries) {

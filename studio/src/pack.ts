@@ -58,19 +58,28 @@ export async function collect(
   }
   await Promise.all(Array.from({ length: Math.min(6, queue.length) }, worker));
   signal.throwIfAborted();
+  const sources: [string, string][] = [];
   if (ids.has("rg_mobile_duo")) {
-    for (const [path, key] of [
-      ["/catalog/LICENSE.txt", "LICENSE.txt"],
-      [catalog.base + "mobile_dual_arm.NOTICE.txt", "robots/source/NOTICE.txt"],
-      [
-        catalog.base + "mobile_dual_arm.urdf",
-        "robots/source/mobile_dual_arm.urdf",
-      ],
-    ]) {
-      files[key] = new Uint8Array(
-        await (await request(path, signal)).arrayBuffer(),
-      );
-    }
+    sources.push(
+      ["mobile_dual_arm.NOTICE.txt", "NOTICE.txt"],
+      ["mobile_dual_arm.urdf", "mobile_dual_arm.urdf"],
+    );
+  }
+  if (ids.has("panda_arm")) {
+    sources.push(
+      ["panda.NOTICE.txt", "panda.NOTICE.txt"],
+      ["panda.json", "panda.json"],
+    );
+  }
+  if (sources.length) {
+    const license = await request("/catalog/LICENSE.txt", signal);
+    files["LICENSE.txt"] = new Uint8Array(await license.arrayBuffer());
+  }
+  for (const [name, destination] of sources) {
+    const source = await request(catalog.base + name, signal);
+    files["robots/source/" + destination] = new Uint8Array(
+      await source.arrayBuffer(),
+    );
   }
   files["index.json"] = encode({
     version: catalog.version,

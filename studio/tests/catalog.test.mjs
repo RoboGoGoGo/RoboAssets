@@ -387,13 +387,17 @@ test("robot packs keep the source URDF, calibrated poses and moving member names
   const files = unzipSync(
     await collect(
       catalog,
-      [byName.get("studio_apartment"), byName.get("delta_picker_robot")],
+      [
+        byName.get("studio_apartment"),
+        byName.get("delta_picker_robot"),
+        byName.get("espresso_bar"),
+      ],
       new AbortController().signal,
       () => {},
     ),
   );
   const source = unzipSync(read("robots-" + catalog.version + ".zip"));
-  for (const id of ["rg_mobile_duo", "delta_picker_robot"]) {
+  for (const id of ["rg_mobile_duo", "delta_picker_robot", "panda_arm"]) {
     const model = byName.get(id);
     const asset = decodeAsset(packet(id), model);
     assert.equal(model.motion, "articulated");
@@ -416,6 +420,10 @@ test("robot packs keep the source URDF, calibrated poses and moving member names
     files["robots/source/NOTICE.txt"],
     source["source/mobile_dual_arm.NOTICE.txt"],
   );
+  for (const name of ["panda.NOTICE.txt", "panda.json"]) {
+    assert(files["robots/source/" + name]?.length);
+    assert.deepEqual(files["robots/source/" + name], source["source/" + name]);
+  }
   assert(files["LICENSE.txt"].length > 0);
 });
 
