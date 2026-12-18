@@ -3,8 +3,9 @@
 import numpy as np
 import pytest
 
+import roboassets as ra
 from roboassets import construction as c
-from roboassets.robots import HANDS, load_robot
+from roboassets.robots import HANDS, MOUNTS, load_robot
 from roboassets.robots.bodywork import Panel, rotation
 from roboassets.robots.kinematics import robot
 from roboassets.robots.mounting import DOWN, FORWARD, attach
@@ -55,3 +56,41 @@ def test_reorient_entire_tool(key, axes):
 def test_reject_invalid_wrist_basis(axes):
     with pytest.raises(ValueError, match="right-handed"):
         attach(HANDS["dexterous_left_hand"], "base", (0, 0, 0), axes)
+
+
+@pytest.mark.parametrize("arm", MOUNTS)
+@pytest.mark.parametrize("tool", HANDS)
+def test_change_wrist_tool(arm, tool):
+    hand = load_robot(tool)
+    model = load_robot(arm, hand=tool)
+    key = MOUNTS[arm][tool]
+    assert key == model.asset.name
+    assert load_robot(key) == model
+    assert ra.ggg.loads(ra.ggg.dumps(model.asset)) == ra.load(key) == model.asset
+    assert (key in ra.robots.ROBOT_IDS) == (key == arm)
+    assert (key in {m.name for m in ra.search(family="robot_arms")}) == (key == arm)
+    if key != arm:
+        assert {"reach", "present"} == model.poses.keys() - hand.poses.keys()
+    assert model.joints[-len(hand.joints)].parent in {"wrist", "wrist_roll"}
+    assert [a.name for a in model.joints[-len(hand.joints) :]] == [a.name for a in hand.joints]
+    move = model.poses[
+        "present" if key != arm else "carry" if arm == "cylindrical_robot" else "inspect"
+    ]
+    for label, q in hand.poses.items():
+        assert model.poses[label] == q
+        # Rotate the wrist and articulate the fingers at the same time.
+        combined = {**move, **{j.name: q.get(j.name, 0) for j in hand.joints}}
+        wrist = model.site_frames(combined)["mount"]
+        mount = wrist @ np.diag([-1, 1, -1, 1]) @ np.linalg.inv(hand.site_frames()["mount"])
+        sites = model.interaction_points(combined)
+        for name, point in hand.interaction_points(q).items():
+            np.testing.assert_allclose((mount @ np.r_[point, 1])[:3], sites[name], atol=1e-12)
+
+
+def test_unknown_wrist_tool():
+    with pytest.raises(ValueError, match="wrist"):
+        load_robot("panda_arm", hand="three_finger_gripper")
+    with pytest.raises(ValueError, match="hand"):
+        load_robot("polar_loading_robot", hand="panda_arm")
+    with pytest.raises(KeyError):
+        ra.load("polar_loading_robot_with_panda_arm")

@@ -243,13 +243,13 @@ def _glb(model):
 
     from .drinkware import loop
     from .printing import surface, texture
-    from .robots import ROBOT_MODELS
+    from .robots import robot_design
     from .robots.bodywork import casings, rotation, skin
     from .surfaces import housing, loop_segment
 
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
-    design = ROBOT_MODELS.get(model.name)
+    design = robot_design(model.name)
     panels = casings(model.name)
 
     def add(mesh, p, name, material, uv=None):

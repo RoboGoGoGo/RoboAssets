@@ -20,6 +20,25 @@ def grasp_samples(hand):
     Each part touches the intended pads at that pose. Hold and lift forces
     are left to a downstream controller. Dimensions follow model.Part.
     """
+    from .equipment import CONFIGURATIONS, HANDS
+    from .mounting import DOWN
+
+    if hand.asset.name in CONFIGURATIONS:
+        _, tool = CONFIGURATIONS[hand.asset.name]
+        standalone = HANDS[tool].build(tool)
+        origin = hand.interaction_points()["mount"]
+        offset = standalone.interaction_points()["mount"]
+        # Both wrists face down at rest. Mirror the radial profile in Z,
+        # reversing its winding to keep the outside of the part facing out.
+        return {
+            label: replace(
+                part,
+                center=tuple(origin + DOWN @ (part.center - offset)),
+                profile=tuple((r, -z) for r, z in reversed(part.profile)),
+            )
+            for label, part in grasp_samples(standalone).items()
+        }
+
     samples = {}
 
     def points(pose):

@@ -217,10 +217,10 @@ class Robot:
         """Standalone articulated URDF with primitive geometry and estimated dynamics."""
         from ..exchange import mass_properties, primitive
         from ..robot_xml import _INERTIA, _pose, _shape, node, tensor, vec
-        from . import ROBOT_MODELS
+        from . import robot_design
         from .bodywork import skin
 
-        panels = {b.name: b for b in ROBOT_MODELS[self.asset.name].members}
+        panels = {b.name: b for b in robot_design(self.asset.name).members}
 
         root = ET.Element("robot", name=self.asset.name)
         if self.controller and self.controller["kind"] == "delta":

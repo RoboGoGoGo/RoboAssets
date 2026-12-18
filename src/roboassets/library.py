@@ -208,6 +208,10 @@ def load(name, *, fidelity="L0"):
     if fidelity != "L0":
         raise ValueError("Unknown fidelity")
     if name not in _INDEX:
+        from .robots.equipment import CONFIGURATIONS, equipped
+
+        if name in CONFIGURATIONS:
+            return equipped(name).design.build(name)
         raise KeyError(f"Unknown asset {name!r}")
     if name in DESIGNS:
         return DESIGNS[name].build(name)

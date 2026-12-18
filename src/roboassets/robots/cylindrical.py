@@ -12,7 +12,7 @@ from ..construction import rod, row
 from ..model import Finish
 from .bodywork import panel
 from .coupling import carbon, ceramic
-from .grippers import GRIPPERS, gripper_positions
+from .grippers import gripper_positions
 from .hardware import amber, cyan, slate, visor
 from .kinematics import robot
 from .mounting import DOWN, attach
@@ -82,8 +82,8 @@ def _boom():
     yield rod(c.steel, "z", 12, 96, 0, -520, 459)
 
 
-def cylindrical():
-    tool = attach(GRIPPERS["servo_parallel_gripper"], "wrist", (*PICK, _WRIST), DOWN)
+def cylindrical(hand, *, standard):
+    tool = attach(hand, "wrist", (*PICK, _WRIST), DOWN)
     wrist = (
         rod(c.iron, "z", 29, 83, 0, -520, _WRIST),
         rod(cyan, "z", 5, 85, 0, -520, 444),
@@ -145,5 +145,10 @@ def cylindrical():
             "carry": {**across, **grip, "lift": 35},
             "seat": {**across, **lower, **grip},
             "release": {**across, **lower},
+        }
+        if standard
+        else {
+            "reach": {"extension": 102, "turn": 28, "wrist": -28, "lift": -100},
+            "present": {"turn": -44, "lift": 92, "wrist": 122},
         },
     )

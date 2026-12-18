@@ -8,10 +8,10 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.robots import RIGS, load_robot
+from roboassets.robots import MOUNTS, RIGS, load_robot
 
 
-@pytest.fixture(params=RIGS)
+@pytest.fixture(params=sorted(set(RIGS).union(*(opts.values() for opts in MOUNTS.values()))))
 def robot(request):
     return load_robot(request.param)
 

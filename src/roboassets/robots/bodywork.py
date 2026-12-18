@@ -133,8 +133,9 @@ def skin(part, panel):
 def casings(name):
     """Resolve authored profiles without changing names in the inline collision model."""
     from ..inventory import DESIGNS
+    from . import robot_design
 
-    design = DESIGNS.get(name)
+    design = DESIGNS.get(name) or robot_design(name)
     if not design:
         return {}
     prefix = "body" if design.grams else "fixed"

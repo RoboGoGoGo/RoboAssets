@@ -3,8 +3,9 @@
 import numpy as np
 import pytest
 
-from roboassets.robots import HANDS, ROBOT_IDS, fin_positions, gripper_positions, load_robot
+from roboassets.robots import HANDS, MOUNTS, ROBOT_IDS, fin_positions, gripper_positions, load_robot
 
+_TOOLS = [*HANDS, *(key for options in MOUNTS.values() for key in options.values())]
 _DEXTEROUS = ("dexterous_right_hand", "dexterous_left_hand")
 
 
@@ -22,7 +23,7 @@ def test_end_effector_mount(name):
         np.testing.assert_allclose(base @ hand.site_frames(q)["mount"], wrist)
 
 
-@pytest.mark.parametrize("name", HANDS)
+@pytest.mark.parametrize("name", _TOOLS)
 def test_approach_poses(name):
     """Straight joint interpolation from home must leave the fingers clear."""
     mj = pytest.importorskip("mujoco")
@@ -212,7 +213,7 @@ def test_fin_limits():
             fin_positions(size)
 
 
-@pytest.mark.parametrize("name", HANDS)
+@pytest.mark.parametrize("name", _TOOLS)
 def test_exported_sample_contacts(name):
     from roboassets.robots import grasp_samples
 
@@ -234,7 +235,10 @@ def test_exported_sample_contacts(name):
             from roboassets.machined import TURNINGS
 
             stock = TURNINGS[obj.name]
-            assert exported[label]["profile"] == obj.profile == stock.surface(obj.name).profile
+            profile = stock.surface(obj.name).profile
+            if name not in HANDS:
+                profile = tuple((r, -z) for r, z in reversed(profile))
+            assert exported[label]["profile"] == obj.profile == profile
             kind = "BORE"
             dims = [stock.radius, obj.size[1], stock.radial.sides]
         contacts = _contacts(hand, hand.poses[label], obj.center, kind, dims)
@@ -242,7 +246,8 @@ def test_exported_sample_contacts(name):
             s.part for s in hand.asset.sites if "_contact" in s.name or s.name.endswith("_seal")
         }
         if label == "pinch":
-            pads = {"thumb_pad", "index_pad"}
+            prefix = "" if name in HANDS else "tool_"
+            pads = {prefix + "thumb_pad", prefix + "index_pad"}
         assert contacts.keys() == {"contact_" + k for k in pads}, label
         assert all(-0.000051 <= v < 0 for v in contacts.values()), label
 

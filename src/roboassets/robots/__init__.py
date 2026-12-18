@@ -3,16 +3,16 @@
 from .aerial import AERIAL
 from .arms import ARMS
 from .assistant import assistant
-from .bore import bore_gripper, bore_positions
+from .bore import bore_positions
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
 from .crawler import tracked_crawler
 from .delivery import ACCESSORIES, DELIVERY
 from .delta import delta_positions
-from .fins import adaptive, fin_positions
+from .equipment import CONFIGURATIONS, HANDS, MOUNTS, equipped
+from .fins import fin_positions
 from .gauges import grasp_samples
-from .grippers import GRIPPERS, gripper_positions
-from .hands import DEXTEROUS
+from .grippers import gripper_positions
 from .harvester import tomato_harvester
 from .hexapod import survey_hexapod
 from .humanoids import HUMANOIDS as BIPEDS
@@ -22,14 +22,14 @@ from .mobile_duo import MOBILE_MANIPULATORS as DUO
 from .motion import drive, wheel_angles
 from .quadrupeds import LEGGED as QUADRUPEDS
 from .reach import shelf_picker
-from .roller import roller, roller_positions
+from .roller import roller_positions
 from .service import SERVICE
 from .subsea import submersible
-from .tweezers import tweezer_positions, tweezers
-from .vacuum import vacuum
+from .tweezers import tweezer_positions
 
 __all__ = [
     "HANDS",
+    "MOUNTS",
     "grasp_samples",
     "gripper_positions",
     "fin_positions",
@@ -61,9 +61,24 @@ __all__ = [
 ]
 
 
-def load_robot(name):
-    """Load the joint tree and the corresponding neutral assembly by robot ID."""
-    return RIGS[name].build(name)
+def load_robot(name, *, hand=None):
+    """Build an articulated robot, optionally replacing a compatible wrist tool.
+
+    MOUNTS[arm] maps each supported hand ID to its resolved assembly ID.
+    The standard hand retains the arm ID and the room-specific poses.
+    """
+    if hand is not None:
+        if name not in MOUNTS:
+            raise ValueError(f"No interchangeable wrist for {name!r}")
+        if hand not in MOUNTS[name]:
+            raise ValueError(f"Unsupported hand {hand!r} on {name!r}")
+        name = MOUNTS[name][hand]
+    blueprint = equipped(name) if name in CONFIGURATIONS else RIGS[name]
+    return blueprint.build(name)
+
+
+def robot_design(name):
+    return equipped(name).design if name in CONFIGURATIONS else ROBOT_MODELS.get(name)
 
 
 HUMANOIDS = {**BIPEDS, "wheeled_humanoid": assistant()}
@@ -75,15 +90,6 @@ MOBILE_MANIPULATORS = {
 TRACKED = {"inspection_crawler": tracked_crawler()}
 MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
-HANDS = {
-    **DEXTEROUS,
-    "precision_tweezers": tweezers(),
-    "roller_feed_gripper": roller(),
-    "internal_bore_gripper": bore_gripper(),
-    **GRIPPERS,
-    "vacuum_array_gripper": vacuum(),
-    "adaptive_fin_gripper": adaptive(),
-}
 RIGS = {
     **HANDS,
     **MARINE,

@@ -5,14 +5,13 @@ from ..construction import Block as B
 from ..construction import rim, rod, row
 from .bimanual import bimanual
 from .collaborative import collaborative
-from .cylindrical import cylindrical
 from .delta import delta
 from .desktop import desktop
+from .equipment import MOUNTS, equipped
 from .hardware import amber, cyan, cylinder, pin, shell, slate, turquoise, visor
 from .kinematics import robot
 from .palletizer import palletizer
 from .panda import panda
-from .polar import polar
 
 
 def _parallel_jaws(x, y, z, parent):
@@ -387,8 +386,7 @@ def _gantry():
 
 
 ARMS = {
-    "polar_loading_robot": polar(),
-    "cylindrical_robot": cylindrical(),
+    **{name: equipped(name) for name in MOUNTS},
     "panda_arm": panda(),
     "delta_picker_robot": delta(),
     "bimanual_assembly_robot": bimanual(),

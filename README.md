@@ -70,6 +70,23 @@ The native room model and GLB preserve the starting assembly. Use the URDF for a
 
 Mass, friction and joint limits are estimates unless a reference is credited. The examples describe kinematics. They omit whole-body controllers, track dynamics, flight dynamics and underwater forces. [Rebuild the robot pack](examples/export_robots.py) with `python examples/export_robots.py robots.zip`.
 
+### Fit a hand to an arm
+
+Use `ra.robots.HANDS` to list standalone hands and `ra.robots.MOUNTS` to see which arms accept each one. Pick a tool by ID to get a single joint tree with the tool mass, wrist, fingers and contact sites. The standard tool keeps its room poses. Alternate tools have reach and presentation poses plus the tool’s own presets.
+
+```python
+from pathlib import Path
+import roboassets as ra
+
+rig = ra.robots.load_robot("cylindrical_robot", hand="precision_tweezers")
+q = rig.poses["wire"]
+print(rig.interaction_points(q)["left_contact"])
+print(ra.robots.grasp_samples(rig)["wire"])
+Path(f"{rig.asset.name}.urdf").write_bytes(rig.urdf())
+```
+
+Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show where a part meets the fingers in each preset. The part stays separate. Holding, lifting and suction require a controller or contact model. The adaptive fin joints approximate bending with rigid segments.
+
 ## Place a furnished layout
 
 Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own name and pose. Use the same prefix for a complete installation, or place another copy with a different prefix. The download stores locations in metres and yaw in radians, with Z up.

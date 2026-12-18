@@ -11,7 +11,7 @@ from ..construction import Block as B
 from ..construction import rod, row
 from ..model import Finish
 from .bodywork import panel, turned
-from .bore import bore_gripper, bore_positions
+from .bore import bore_positions
 from .coupling import carbon, ceramic, copper
 from .hardware import amber, cyan, cylinder, slate, visor
 from .kinematics import robot
@@ -146,8 +146,8 @@ def _stance(azimuth, distance, z, pitch, grip=True):
     return state
 
 
-def polar():
-    tool = attach(bore_gripper(), "wrist_roll", (0, -REACH, HEIGHT - FACE), DOWN)
+def polar(hand, *, standard):
+    tool = attach(hand, "wrist_roll", (0, -REACH, HEIGHT - FACE), DOWN)
     wrist = (
         rod(carbon, "z", 19, 85, 0, -REACH, HEIGHT - 85),
         rod(cyan, "z", 4, 86, 0, -REACH, HEIGHT - 83),
@@ -208,5 +208,10 @@ def polar():
             "seat": _stance(-90, SEAT, HEIGHT, -90),
             "release": _stance(-90, SEAT, HEIGHT, -90, False),
             "inspect": {**_stance(42, 923, 1236, -26), "wrist_roll": 75},
+        }
+        if standard
+        else {
+            "reach": {"azimuth": -38, "extension": 152, "elevation": -12, "wrist_pitch": -12},
+            "present": {"azimuth": 31, "wrist_pitch": -86, "wrist_roll": 65},
         },
     )
