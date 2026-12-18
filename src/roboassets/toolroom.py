@@ -138,7 +138,8 @@ def _cutter(index):
     elif index == 2:
         yield panel(_bright, 30, 29, 93, 0, 0, 173.5, 3)
         yield panel(slate, 44, 34, 32, -6, 0, 214, 6)
-        yield panel(copper, 19, 8, 19, -18, -14, 224, 1.5, "tip", pitch=45)
+        # Keep the cutting corner sharp. The bevel shortens the 45° tip by 62 µm.
+        yield panel(copper, 19, 8, 19, -18, -14, 224, 0.15, "tip", pitch=45)
         yield rod(carbon, "y", 6, 7, -18, -18, 220.5)
         yield from row(3, 6, B(carbon, 23, 2, 2, 0, -14, 166), "z")
     else:
