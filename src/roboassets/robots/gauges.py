@@ -35,6 +35,17 @@ def grasp_samples(hand):
     key = hand.asset.name
     if key in ("dexterous_left_hand", "dexterous_right_hand"):
         add("pinch", "gauge_ball", midpoint("pinch", "index", "thumb"), (12,), _amber)
+    elif key == "precision_tweezers":
+        from .tweezers import SAMPLES
+
+        for pose, (name, size) in SAMPLES.items():
+            add(
+                pose,
+                name,
+                midpoint(pose, "left", "right"),
+                size,
+                {"wire": _amber, "chip": _turquoise, "bead": _corundum}.get(pose, _alloy),
+            )
     elif key == "roller_feed_gripper":
         from .roller import OPERATIONS
 

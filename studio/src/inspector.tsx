@@ -5,6 +5,7 @@ import {
   Download,
   LocateFixed,
   RotateCcw,
+  ScanSearch,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
@@ -71,11 +72,12 @@ function amount(joint: Control, fraction: number) {
     : format(travel * 1000) + " mm";
 }
 export function JointPanel({
+  onInspect,
   model,
   asset,
   settings,
   update,
-}: { model: Model } & Panel) {
+}: { model: Model; onInspect: () => void } & Panel) {
   const { catalog, route } = useStudio();
   const piano = model.name === "stage_piano";
   const [group, setGroup] = useState(piano ? "4" : "");
@@ -154,6 +156,12 @@ export function JointPanel({
             mm
           </span>
         </label>
+      )}
+      {sample && sampleVisible && !settings.hideSample && (
+        <button type="button" className="btn inspect-grasp" onClick={onInspect}>
+          <ScanSearch size={15} />
+          Inspect grasp
+        </button>
       )}
       {part && sample && sampleVisible && (
         <Link to={{ ...route, id: part.name }} className="part-link">

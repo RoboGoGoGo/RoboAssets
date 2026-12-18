@@ -992,3 +992,8 @@
   margin-left: auto;
   color: var(--muted);
 }
+
+.joints .inspect-grasp {
+  margin-top: 8px;
+  width: 100%;
+}

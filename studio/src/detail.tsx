@@ -329,6 +329,7 @@ export function Detail({ item }: { item: Item }) {
                 {!layout && ready && (
                   <JointPanel
                     key={asset.name}
+                    onInspect={() => viewer?.focusSample()}
                     model={item}
                     asset={asset}
                     settings={settings}

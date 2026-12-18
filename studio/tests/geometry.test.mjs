@@ -228,6 +228,7 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
         assembly.apply({ ...rest, fractions });
         assert.equal(active().length, 1);
         assert.equal(active()[0].name, sample.name);
+        assert.equal(assembly.sample, active()[0]);
         near(active()[0].position.distanceTo(vector(sample.center)), 0);
         if (sample.profile) {
           const stock = load(sample.name);
@@ -266,6 +267,7 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
         ]) {
           assembly.apply({ ...rest, fractions, ...overrides });
           assert.equal(active().length, 0);
+          assert.equal(assembly.sample, undefined);
         }
         shown++;
       }
@@ -273,7 +275,7 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
       assembly.dispose();
     }
   }
-  assert(shown >= 21);
+  assert(shown >= 31);
 });
 
 test("grouped controls cover both mounted hands, steerable wheels and every note once", () => {

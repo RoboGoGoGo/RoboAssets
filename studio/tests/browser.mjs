@@ -421,6 +421,38 @@ try {
   );
   await audit("robot");
   await shoot("robot");
+  await view("precision_tweezers");
+  await button("Wire").click();
+  const fullTool = await frame();
+  await button("Inspect grasp").click();
+  assert.notEqual(await frame(), fullTool);
+  await audit("grasp close-up");
+  await button("Fit view").click();
+  assert.equal(await frame(), fullTool);
+  await page.locator(".sample-toggle input").uncheck();
+  assert.equal(await button("Inspect grasp").count(), 0);
+  await view("internal_bore_gripper");
+  await button("Pulley").click();
+  await page.locator(".part-link").click();
+  await ready("poly_v_pulley");
+  await view("wheeled_humanoid");
+  await button("Pinch").click();
+  await field("Joint group").selectOption("left_index");
+  assert.equal(await page.locator(".sliders input").count(), 4);
+  assert.equal(
+    await page.locator(".finger-controls output").textContent(),
+    "24 mm",
+  );
+  await view("stage_piano");
+  await button("C♯4").click();
+  await field("Keyboard range").selectOption("6");
+  await button("C7").click();
+  assert.equal(
+    await page.locator(".pressed-keys").textContent(),
+    "Pressed C♯4, C7",
+  );
+  await audit("keyboard");
+  await noOverflow();
   console.log(
     "Room previews, robot focus, articulation and robot downloads passed",
   );

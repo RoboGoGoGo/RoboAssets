@@ -406,6 +406,8 @@ const modelAliases: Record<string, string> = {
     "anthropomorphic left handed five finger gripper opposable thumb",
   dexterous_right_hand:
     "anthropomorphic right handed five finger gripper opposable thumb",
+  precision_tweezers:
+    "precision micro fine tweezer gripper pincer small component picker chip",
   roller_feed_gripper:
     "servo pinch rollers material feed in hand manipulation spindle cylinder",
   internal_bore_gripper:

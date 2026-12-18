@@ -25,6 +25,7 @@ from .reach import shelf_picker
 from .roller import roller, roller_positions
 from .service import SERVICE
 from .subsea import submersible
+from .tweezers import tweezer_positions, tweezers
 from .vacuum import vacuum
 
 __all__ = [
@@ -32,6 +33,7 @@ __all__ = [
     "grasp_samples",
     "gripper_positions",
     "fin_positions",
+    "tweezer_positions",
     "roller_positions",
     "bore_positions",
     "MARINE",
@@ -75,6 +77,7 @@ MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
 HANDS = {
     **DEXTEROUS,
+    "precision_tweezers": tweezers(),
     "roller_feed_gripper": roller(),
     "internal_bore_gripper": bore_gripper(),
     **GRIPPERS,

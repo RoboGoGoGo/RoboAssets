@@ -288,3 +288,19 @@ def test_unreachable_rolls(width, turn, feed):
 
     with pytest.raises(ValueError):
         roller_positions(width, turn=turn, feed=feed)
+
+
+@pytest.mark.parametrize(
+    "opening,dx", [(0.0005, 0), (0.001, 0), (0.005, 0.0015), (0.012, -0.002), (0.032, 0)]
+)
+def test_tweezer_faces(opening, dx):
+    from roboassets.robots import tweezer_positions
+
+    tool = load_robot("precision_tweezers")
+    sites = tool.site_frames(tweezer_positions(opening, offset=dx))
+    for side, s in (("left", -1), ("right", 1)):
+        point = sites[side + "_contact"]
+        np.testing.assert_allclose(point[:3, :3], np.eye(3), atol=1e-10)
+        assert point[0, 3] == pytest.approx(dx + s * opening / 2, abs=1e-10)
+    with pytest.raises(ValueError):
+        tweezer_positions(0.005, offset=0.003)

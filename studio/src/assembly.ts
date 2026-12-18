@@ -252,6 +252,9 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
     extent,
     bounds,
     selectedBounds,
+    get sample() {
+      return Array.from(samples.values()).find((m) => m.visible);
+    },
     names,
     markers,
     apply,

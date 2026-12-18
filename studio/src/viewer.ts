@@ -87,11 +87,12 @@ export async function createViewer(
     left: new T.Vector3(-1, 0, 0),
     right: new T.Vector3(1, 0, 0),
   };
+  type Framing = "all" | "selection" | "sample";
   let current: Settings | undefined,
     frame = 0,
     disposed = false,
     autoFit = true,
-    focused = false;
+    focused: Framing = "all";
   let last = 0;
   const unit = new T.Vector3();
   function draw(time: number) {
@@ -180,18 +181,24 @@ export async function createViewer(
 
   // Fit in camera space with padding on both axes. A sphere alone leaves
   // narrow pieces very small and crops wide rooms in a portrait viewport.
-  function fit(direction: T.Vector3, selection = false) {
-    const box =
-      selection && !selectedBounds.isEmpty() ? selectedBounds : bounds;
+  function fit(direction: T.Vector3, scope: Framing = "all") {
+    const sample = scope === "sample" ? assembly.sample : undefined;
+    const selection = scope === "selection" && !selectedBounds.isEmpty();
+    const box = sample
+      ? new T.Box3().setFromObject(sample, true)
+      : selection
+        ? selectedBounds
+        : bounds;
     if (box.isEmpty()) return;
-    focused = box === selectedBounds;
+    focused = sample ? "sample" : selection ? "selection" : "all";
     const target = box.getCenter(controls.target);
     const forward = direction.clone().normalize();
     const right = new T.Vector3().crossVectors(camera.up, forward).normalize();
     const up = new T.Vector3().crossVectors(forward, right);
     const tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
-    const fillY =
-      canvas.clientHeight < 420
+    const fillY = sample
+      ? 0.43
+      : canvas.clientHeight < 420
         ? selection
           ? 0.54
           : 0.62
@@ -203,7 +210,8 @@ export async function createViewer(
     group.traverseVisible((node) => {
       if (
         !(node instanceof T.Mesh) ||
-        (focused && names.get(node) !== current?.selected)
+        (sample && node !== sample) ||
+        (selection && names.get(node) !== current?.selected)
       )
         return;
       const vertices = node.geometry.getAttribute("position");
@@ -213,7 +221,7 @@ export async function createViewer(
           .applyMatrix4(node.matrixWorld)
           .sub(target);
         const needed = Math.max(
-          Math.abs(point.dot(right)) / (camera.aspect * 0.81),
+          Math.abs(point.dot(right)) / (camera.aspect * (sample ? 0.52 : 0.81)),
           Math.abs(point.dot(up)) / fillY,
         );
         distance = Math.max(distance, point.dot(forward) + needed / tan);
@@ -275,10 +283,12 @@ export async function createViewer(
     if (!prev) fit(hero);
     else if (
       next.isolate !== prev.isolate ||
-      ((next.isolate || focused) && next.selected !== prev.selected)
+      ((next.isolate || focused !== "all") && next.selected !== prev.selected)
     )
-      fit(direction(), !!next.selected);
+      fit(direction(), next.selected ? "selection" : "all");
     else if (
+      (focused === "sample" &&
+        (!assembly.sample || next.fractions !== prev.fractions)) ||
       next.explode !== prev.explode ||
       next.mode !== prev.mode ||
       (autoFit &&
@@ -391,7 +401,12 @@ export async function createViewer(
     apply,
     zoom,
     view: (name: CameraView) => fit(views[name]),
-    focus: () => fit(direction(), true),
+    focus: () => fit(direction(), "selection"),
+    focusSample: () => {
+      if (!assembly.sample) return;
+      fit(direction(), "sample");
+      canvas.scrollIntoView({ block: "nearest", inline: "nearest" });
+    },
     frame: () => fit(direction()),
   };
 }
