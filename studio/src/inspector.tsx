@@ -76,6 +76,7 @@ export function JointPanel({
   settings,
   update,
 }: { model: Model } & Panel) {
+  const { catalog, route } = useStudio();
   const piano = model.name === "stage_piano";
   const [group, setGroup] = useState(piano ? "4" : "");
   if (!asset.joints.length) return null;
@@ -98,6 +99,7 @@ export function JointPanel({
     : [];
   const key = sampleAt(asset, settings.fractions);
   const sample = key && asset.rig?.samples?.[key];
+  const part = sample && catalog.byName.get(sample.name);
   const sampleVisible =
     settings.mode === "solid" && !settings.isolate && !settings.explode;
   return (
@@ -152,6 +154,18 @@ export function JointPanel({
             mm
           </span>
         </label>
+      )}
+      {part && sample && sampleVisible && (
+        <Link to={{ ...route, id: part.name }} className="part-link">
+          Open {label(part.name).toLowerCase()}
+          {sample.profile && (
+            <span>
+              Ø{format(2000 * Math.min(...sample.profile.map(([r]) => r)))} mm
+              bore
+            </span>
+          )}
+          <ArrowUpRight size={13} />
+        </Link>
       )}
       {groups.length > 0 && (
         <div className="finger-controls">

@@ -229,6 +229,19 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
         assert.equal(active().length, 1);
         assert.equal(active()[0].name, sample.name);
         near(active()[0].position.distanceTo(vector(sample.center)), 0);
+        if (sample.profile) {
+          const stock = load(sample.name);
+          assert(stock.native.length > 0);
+          const mesh = active()[0].geometry;
+          const positions = mesh.getAttribute("position");
+          let inner = Infinity;
+          for (let i = 0; i < positions.count; i++)
+            inner = Math.min(
+              inner,
+              Math.hypot(positions.getX(i), positions.getZ(i)),
+            );
+          near(inner, Math.min(...sample.profile.map(([r]) => r)));
+        }
         const points = posedPoints(asset, fractions);
         for (const [i, point] of points.entries()) {
           const world = vector(point.position).applyMatrix4(
@@ -260,7 +273,7 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
       assembly.dispose();
     }
   }
-  assert(shown >= 17);
+  assert(shown >= 21);
 });
 
 test("grouped controls cover both mounted hands, steerable wheels and every note once", () => {

@@ -1,9 +1,11 @@
 """Nominal contact geometry for inspecting a hand without closing a servo loop."""
 
+from dataclasses import replace
 from math import radians, sin
 
 import numpy as np
 
+from ..machined import TURNINGS
 from ..model import Finish, Part
 
 _amber = Finish((245, 169, 52), 0.34)
@@ -33,6 +35,12 @@ def grasp_samples(hand):
     key = hand.asset.name
     if key in ("dexterous_left_hand", "dexterous_right_hand"):
         add("pinch", "gauge_ball", midpoint("pinch", "index", "thumb"), (12,), _amber)
+    elif key == "internal_bore_gripper":
+        from .bore import WORKPIECES
+
+        for pose, name in WORKPIECES.items():
+            center = midpoint(pose, "left", "right", "front", "rear")
+            samples[pose] = replace(TURNINGS[name].surface(name), center=tuple(center))
     elif key == "servo_parallel_gripper":
         for pose, width in (("wide", 84), ("block", 32), ("offset", 32), ("thin", 6)):
             add(pose, "test_block", midpoint(pose, "left", "right"), (width, 40, 40), _turquoise)

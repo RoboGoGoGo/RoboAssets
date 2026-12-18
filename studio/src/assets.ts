@@ -11,6 +11,7 @@ export type Joint = {
   members: string[];
 };
 export type Sample = {
+  profile?: [number, number][];
   name: string;
   center: Vec3;
   size: number[];

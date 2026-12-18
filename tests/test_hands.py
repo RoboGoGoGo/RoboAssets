@@ -59,7 +59,22 @@ def _contacts(hand, q, center, shape, size):
     spec = mj.MjSpec.from_string(hand.urdf().decode())
     body = spec.worldbody.add_body(name="gauge", pos=center)
     body.add_freejoint()
-    body.add_geom(type=getattr(mj.mjtGeom, "mjGEOM_" + shape), size=size, name="target")
+    if shape == "BORE":
+        # Extrude the bore into the same set of tangent flats as the detailed
+        # part. Reduce its radius by 50 microns to expose all pad contacts.
+        radius, height, sides = size
+        for i in range(sides):
+            a = 2 * np.pi * i / sides
+            r = radius + 0.001 - 0.00005
+            body.add_geom(
+                type=mj.mjtGeom.mjGEOM_BOX,
+                size=[0.001, radius * np.tan(np.pi / sides), height / 2],
+                name=f"target_{i}",
+                pos=[r * np.cos(a), r * np.sin(a), 0],
+                quat=[np.cos(a / 2), 0, 0, np.sin(a / 2)],
+            )
+    else:
+        body.add_geom(type=getattr(mj.mjtGeom, "mjGEOM_" + shape), size=size, name="target")
     model = spec.compile()
     data = mj.MjData(model)
     for name, value in q.items():
@@ -68,8 +83,8 @@ def _contacts(hand, q, center, shape, size):
     contacts = {}
     for (i, j), dist in zip(data.contact.geom, data.contact.dist, strict=True):
         pair = {model.geom(i).name, model.geom(j).name}
-        if "target" in pair:
-            key = (pair - {"target"}).pop()
+        if any(n.startswith("target") for n in pair):
+            key = next(n for n in pair if not n.startswith("target"))
             contacts[key] = min(contacts.get(key, 0), dist)
     return contacts
 
@@ -215,6 +230,13 @@ def test_exported_sample_contacts(name):
         elif kind == "CYLINDER":
             dims[1] /= 2
         dims[2 if obj.name == "test_plate" else 0] += 0.00005
+        if obj.profile:
+            from roboassets.machined import TURNINGS
+
+            stock = TURNINGS[obj.name]
+            assert exported[label]["profile"] == obj.profile == stock.surface(obj.name).profile
+            kind = "BORE"
+            dims = [stock.radius, obj.size[1], stock.radial.sides]
         contacts = _contacts(hand, hand.poses[label], obj.center, kind, dims)
         pads = {
             s.part for s in hand.asset.sites if "_contact" in s.name or s.name.endswith("_seal")
@@ -223,3 +245,17 @@ def test_exported_sample_contacts(name):
             pads = {"thumb_pad", "index_pad"}
         assert contacts.keys() == {"contact_" + k for k in pads}, label
         assert all(-0.000051 <= v < 0 for v in contacts.values()), label
+
+
+@pytest.mark.parametrize("diameter", [0.032, 0.038, 0.046, 0.060, 0.075, 0.080])
+def test_internal_bore(diameter):
+    from roboassets.robots import bore_positions
+
+    hand = load_robot("internal_bore_gripper")
+    sites = hand.interaction_points(bore_positions(diameter))
+    for key in ("left", "right", "rear", "front"):
+        point = sites[key + "_contact"]
+        assert np.linalg.norm((point - sites["mount"])[:2]) == pytest.approx(diameter / 2)
+        assert point[2] == pytest.approx(0.125)
+    with pytest.raises(ValueError):
+        bore_positions(0.081)

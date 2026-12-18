@@ -183,7 +183,13 @@ class Robot:
         owners = {p: j.name for j in self.joints for p in j.members}
         points = self.interaction_points()
         samples = {
-            pose: {"name": p.name, "center": p.center, "size": p.size, "rgb": p.finish.rgb}
+            pose: {
+                "name": p.name,
+                "center": p.center,
+                "size": p.size,
+                "rgb": p.finish.rgb,
+                **({"profile": p.profile} if p.profile else {}),
+            }
             for pose, p in grasp_samples(self).items()
         }
         return {

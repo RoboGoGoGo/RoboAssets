@@ -977,3 +977,18 @@
   margin-top: 10px;
   color: var(--muted);
 }
+
+.part-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 9px;
+  color: var(--accent);
+}
+.part-link span {
+  margin-left: auto;
+  color: var(--muted);
+}

@@ -3,6 +3,7 @@
 from .aerial import AERIAL
 from .arms import ARMS
 from .assistant import assistant
+from .bore import bore_gripper, bore_positions
 from .charging import DOCKS, dock_robot
 from .cleaning import CLEANING
 from .crawler import tracked_crawler
@@ -30,6 +31,7 @@ __all__ = [
     "grasp_samples",
     "gripper_positions",
     "fin_positions",
+    "bore_positions",
     "MARINE",
     "TRACKED",
     "delta_positions",
@@ -71,6 +73,7 @@ MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
 HANDS = {
     **DEXTEROUS,
+    "internal_bore_gripper": bore_gripper(),
     **GRIPPERS,
     "vacuum_array_gripper": vacuum(),
     "adaptive_fin_gripper": adaptive(),

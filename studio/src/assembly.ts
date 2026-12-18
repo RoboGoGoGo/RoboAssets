@@ -7,8 +7,12 @@ import { linkTransforms, sampleAt } from "./pose.ts";
 
 function testPiece(sample: Sample) {
   const [a, b, c] = sample.size;
-  const shape =
-    c !== undefined
+  const shape = sample.profile
+    ? new T.LatheGeometry(
+        sample.profile.map(([r, z]) => new T.Vector2(r, z)),
+        64,
+      )
+    : c !== undefined
       ? new RoundedBoxGeometry(a, c, b, 3, Math.min(a, b, c, 0.009) * 0.15)
       : b !== undefined
         ? new T.CylinderGeometry(a, a, b, 64)

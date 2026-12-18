@@ -31,7 +31,7 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length);
-  assert.equal(models.length, 6730);
+  assert.equal(models.length, 6731);
   assert.equal(catalog.filters.family.length, 292);
   assert.equal(search({ section: "environments" }).length, 40);
   assert.equal(search({ section: "sets" }).length, 87);
@@ -298,6 +298,7 @@ test("turned parts preserve the through hole in Python and standalone downloads"
 
 test("hands have their own shelf, pose data and wrist placement examples", () => {
   const hands = ids({ category: "hands" });
+  assert(hands.includes("internal_bore_gripper"));
   assert.deepEqual(hands, ids({ family: "robot_hands" }));
   assert(
     hands.includes("dexterous_left_hand") &&
