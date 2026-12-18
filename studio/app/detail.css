@@ -934,3 +934,46 @@
   margin-left: auto;
   font: 12px var(--mono);
 }
+
+.piano-keys {
+  display: grid;
+  margin-top: 14px;
+  height: 96px;
+}
+.piano-keys button {
+  grid-row: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 7px;
+  min-width: 0;
+  font: 12px var(--mono);
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 0 0 6px 6px;
+  color: var(--ink);
+}
+.piano-keys .sharp {
+  z-index: 1;
+  height: 59%;
+  margin: 0 9%;
+  font-size: 11px;
+  color: white;
+  border-color: transparent;
+  background: var(--ink);
+}
+.piano-keys button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: white;
+  box-shadow: inset 0 4px 0 #0002;
+}
+.piano-keys button:focus-visible {
+  z-index: 2;
+}
+.pressed-keys {
+  display: block;
+  font: 12px/1.6 var(--mono);
+  margin-top: 10px;
+  color: var(--muted);
+}

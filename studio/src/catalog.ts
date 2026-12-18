@@ -100,7 +100,7 @@ const groups: Record<Category, string> = {
   furniture:
     "seating open_shelving sofa_sections bedding racks cubbies tables drawer_banks cupboards lockers workbenches desks pedestals benches tiered_stands sliding_panels lift_lids pull_trays lounge sleeping bed_frames bedroom_storage fixtures",
   electronics:
-    "flight_equipment electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics",
+    "recording_equipment flight_equipment electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics",
   kitchen:
     "coffee_equipment dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads",
   groceries:
@@ -118,7 +118,7 @@ const groups: Record<Category, string> = {
   household:
     "room_decor household dispensers ceramics linens stationery spools candles planters grooming garment_care desk_supplies entryway oral_care writing_supplies laundry_day pet_supplies plant_propagation tabletop_displays cosmetics stationery_shop workplace clothing",
   leisure:
-    "balls instruments toys camping equipment table_games wooden_railway model_trucks model_road model_trailers free_weights",
+    "stage_equipment balls instruments toys camping equipment table_games wooden_railway model_trucks model_road model_trailers free_weights",
   care: "ward_equipment beakers patient_care lab_supplies patient_monitors accessibility",
 };
 const familyCategory = new Map<string, Category>();
@@ -161,6 +161,7 @@ export const featured = [
   "bimanual_assembly_robot",
   "delta_picker_robot",
   "shelf_picker_robot",
+  "wheeled_humanoid",
   "inspection_crawler",
   "inspection_rov",
   "survey_hexapod",
@@ -201,6 +202,7 @@ export const featured = [
   "dining_armchair",
   "studio_apartment",
   "drive_assembly",
+  "music_studio",
   "robot_cafe",
   "espresso_bar",
   "tomato_greenhouse",
@@ -389,10 +391,17 @@ const familyAliases: Record<string, string> = {
   marine_robots:
     "submersible underwater robot drone remotely operated vehicle sampling claw thrusters",
   tracked_robots: "tracked inspection robot tank tread rover flippers",
-  humanoid_robots: "biped humanoid bot anthropomorphic",
+  humanoid_robots: "humanoid bot anthropomorphic",
   aerial_robots: "quadcopter quadrotor uav",
 };
 const modelAliases: Record<string, string> = {
+  humanoid_robot: "biped bipedal",
+  wheeled_humanoid:
+    "wheeled mobile robot on wheels bimanual pianist piano player",
+  stage_piano: "instrument keyboard keys synthesizer",
+  keyboard_cross_stand: "piano stand",
+  studio_rack: "recording audio gear rack",
+  condenser_microphone: "microphone pop filter vocal recording studio",
   dexterous_left_hand:
     "anthropomorphic left handed five finger gripper opposable thumb",
   dexterous_right_hand:

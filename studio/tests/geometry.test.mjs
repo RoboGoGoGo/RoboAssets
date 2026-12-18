@@ -6,6 +6,7 @@ import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createAssembly } from "../src/assembly.ts";
 import { decodeAsset, fractionAt, interactionPoints } from "../src/assets.ts";
+import { controlGroups, noteName } from "../src/controlGroups.ts";
 import { controls, deltaPositions, jointFractions } from "../src/delta.ts";
 import { motionMatrix, vector } from "../src/geometry.ts";
 import { posedPoints, preset, sampleAt } from "../src/pose.ts";
@@ -260,4 +261,36 @@ test("test pieces follow exact hand presets and the inspector tracks the same po
     }
   }
   assert(shown >= 17);
+});
+
+test("grouped controls cover both mounted hands, steerable wheels and every note once", () => {
+  for (const name of [
+    "wheeled_humanoid",
+    "dexterous_left_hand",
+    "dexterous_right_hand",
+    "stage_piano",
+  ]) {
+    const fields = controls(load(name));
+    const groups = controlGroups(name, fields);
+    const keys = (list) => list.map((j) => j.name).sort();
+    assert.deepEqual(keys(groups.flatMap((g) => g.fields)), keys(fields));
+    assert(groups.every((g) => g.fields.length > 0));
+    if (name === "stage_piano") {
+      assert.deepEqual(
+        groups.map((g) => g.name),
+        ["C2 – B2", "C3 – B3", "C4 – B4", "C5 – B5", "C6 – C7"],
+      );
+      assert.equal(noteName(groups[2].fields[1].name), "C♯4");
+      continue;
+    }
+    const mounted = name === "wheeled_humanoid";
+    const fingers = groups.filter((g) => g.hand !== undefined);
+    assert.equal(fingers.length, mounted ? 10 : 5);
+    assert(fingers.every((g) => g.fields.length === 4));
+    if (mounted)
+      assert.deepEqual(
+        groups.filter((g) => !g.hand).map((g) => g.fields.length),
+        [4, 6, 6, 8],
+      );
+  }
 });

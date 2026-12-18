@@ -17,6 +17,7 @@ import {
   type Control,
 } from "./assets";
 import { controls } from "./delta";
+import { controlGroups, noteName } from "./controlGroups";
 import { matchesPose, posedPoints, preset, sampleAt } from "./pose";
 import { format, label, variants, type Item, type Model } from "./catalog";
 import { Copy, ExportPack, Link, useStudio } from "./ui";
@@ -75,22 +76,26 @@ export function JointPanel({
   settings,
   update,
 }: { model: Model } & Panel) {
-  const [finger, setFinger] = useState("");
+  const piano = model.name === "stage_piano";
+  const [group, setGroup] = useState(piano ? "4" : "");
   if (!asset.joints.length) return null;
   const paired = model.behavior === "paired";
   const controller = asset.rig?.controller;
   const fields = controls(asset);
-  const digits =
-    model.family === "robot_hands" &&
-    fields.some((j) => j.name === "index_mcp");
-  const shown = paired
-    ? fields.slice(0, 1)
-    : digits && finger
-      ? fields.filter((j) => j.name.startsWith(finger + "_"))
-      : fields;
-  const contacts = digits ? posedPoints(asset, settings.fractions) : [];
-  const thumb = contacts.find((p) => p.name === "thumb_contact");
-  const index = contacts.find((p) => p.name === "index_contact");
+  const groups = controlGroups(model.name, fields);
+  const selected = groups.find((g) => g.id === group);
+  const shown = paired ? fields.slice(0, 1) : (selected?.fields ?? fields);
+  const digits = model.family === "robot_hands";
+  const hand = selected?.hand ?? (digits ? "" : undefined);
+  const contacts =
+    hand !== undefined ? posedPoints(asset, settings.fractions) : [];
+  const thumb = contacts.find((p) => p.name === hand + "thumb_contact");
+  const index = contacts.find((p) => p.name === hand + "index_contact");
+  const sounding = piano
+    ? fields
+        .filter((j) => settings.fractions[j.name] > 0)
+        .map((j) => noteName(j.name))
+    : [];
   const key = sampleAt(asset, settings.fractions);
   const sample = key && asset.rig?.samples?.[key];
   const sampleVisible =
@@ -148,37 +153,105 @@ export function JointPanel({
           </span>
         </label>
       )}
-      {thumb && index && (
+      {groups.length > 0 && (
         <div className="finger-controls">
           <select
-            aria-label="Finger controls"
-            value={finger}
-            onChange={(e) => setFinger(e.target.value)}
+            aria-label={
+              piano
+                ? "Keyboard range"
+                : digits
+                  ? "Finger controls"
+                  : "Joint group"
+            }
+            value={group}
+            onChange={(e) => setGroup(e.target.value)}
           >
-            <option value="">All fingers ({fields.length})</option>
-            {["thumb", "index", "middle", "ring", "little"].map((id) => (
+            {!piano && (
+              <option value="">
+                {digits ? "All fingers" : "All joints"} ({fields.length})
+              </option>
+            )}
+            {groups.map(({ id, name }) => (
               <option key={id} value={id}>
-                {label(id)}
+                {name}
               </option>
             ))}
           </select>
-          <span>
-            Thumb to index{" "}
-            <output>
-              {format(
-                Math.hypot(
-                  ...thumb.position.map((x, i) => x - index.position[i]),
-                ) * 1000,
-              )}{" "}
-              mm
-            </output>
-          </span>
+          {thumb && index ? (
+            <span>
+              Thumb to index{" "}
+              <output>
+                {format(
+                  Math.hypot(
+                    ...thumb.position.map((x, i) => x - index.position[i]),
+                  ) * 1000,
+                )}{" "}
+                mm
+              </output>
+            </span>
+          ) : piano ? (
+            <span>
+              {sounding.length
+                ? `${sounding.length} pressed`
+                : "Tap to press a key"}
+            </span>
+          ) : (
+            <span>{shown.length} joints</span>
+          )}
         </div>
       )}
-      <div className="sliders" key={finger}>
+      {piano && (
+        <>
+          <div
+            className="piano-keys"
+            role="group"
+            aria-label="Piano keys"
+            style={{
+              gridTemplateColumns: `repeat(${shown.length === 13 ? 16 : 14},1fr)`,
+            }}
+          >
+            {shown.map(({ name }, i) => {
+              const note = noteName(name);
+              const sharp = note.includes("♯");
+              const down = settings.fractions[name] > 0;
+              const col = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15][i];
+              return (
+                <button
+                  type="button"
+                  key={name}
+                  className={sharp ? "sharp" : ""}
+                  aria-label={note}
+                  aria-pressed={down}
+                  style={{ gridColumn: `${col} / span 2` }}
+                  onClick={() =>
+                    update({
+                      fractions: {
+                        ...settings.fractions,
+                        [name]: down ? 0 : 1,
+                      },
+                    })
+                  }
+                >
+                  {note}
+                </button>
+              );
+            })}
+          </div>
+          {sounding.length > 0 && (
+            <output className="pressed-keys">
+              Pressed {sounding.join(", ")}
+            </output>
+          )}
+        </>
+      )}
+      <div className="sliders" key={group}>
         {shown.map((j) => {
           const fraction = settings.fractions[j.name] ?? fractionAt(j);
-          const name = paired ? "Paired jaws" : label(j.name);
+          const name = paired
+            ? "Paired jaws"
+            : piano
+              ? noteName(j.name)
+              : label(j.name);
           return (
             <label key={j.name} className="joint">
               <span>
