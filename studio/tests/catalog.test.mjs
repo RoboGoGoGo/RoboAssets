@@ -31,7 +31,7 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length);
-  assert.equal(models.length, 6697);
+  assert.equal(models.length, 6698);
   assert.equal(catalog.filters.family.length, 288);
   assert.equal(search({ section: "environments" }).length, 38);
   assert.equal(search({ section: "sets" }).length, 87);

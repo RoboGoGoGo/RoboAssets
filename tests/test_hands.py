@@ -144,3 +144,28 @@ def test_three_finger_cradle():
 def test_unreachable_openings(name, opening, offset):
     with pytest.raises(ValueError):
         gripper_positions(name, opening, offset=offset)
+
+
+@pytest.mark.parametrize(
+    ("pose", "span", "height"),
+    [("compact", 0.056, 0.156), ("span", 0.180, 0.156), ("seal", 0.126, 0.148)],
+)
+def test_four_cup_plane(pose, span, height):
+    hand = load_robot("vacuum_array_gripper")
+    q = hand.poses[pose]
+    sites = hand.interaction_points(q)
+    origin = sites.pop("mount")
+    seals = np.stack(list(sites.values())) - origin
+    np.testing.assert_allclose(np.ptp(seals, axis=0), [span, 0.108, 0], atol=1e-12)
+    np.testing.assert_allclose(seals[:, 2], height)
+    center = origin + [0, 0, height + 0.005]
+    contacts = _contacts(hand, q, center, "BOX", [span / 2 + 0.025, 0.08, 0.00505])
+    assert contacts.keys() == {"contact_" + k.removesuffix("_seal") + "_cup" for k in sites}
+
+
+def test_plunger_step():
+    hand = load_robot("vacuum_array_gripper")
+    sites = hand.interaction_points(hand.poses["step"])
+    for row in ("front", "rear"):
+        delta = sites["right_" + row + "_seal"] - sites["left_" + row + "_seal"]
+        np.testing.assert_allclose(delta, [0.126, 0, 0.010], atol=1e-12)

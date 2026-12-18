@@ -295,7 +295,7 @@ class Visuals:
                     _geometry(
                         size,
                         bevel,
-                        part.profile,
+                        profile.contour if profile else part.profile,
                         p.name in background,
                         profile is not None and profile.kind == "ellipsoid",
                         loop(p.asset.name, part.name),

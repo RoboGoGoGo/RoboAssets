@@ -20,6 +20,7 @@ from .quadrupeds import LEGGED as QUADRUPEDS
 from .reach import shelf_picker
 from .service import SERVICE
 from .subsea import submersible
+from .vacuum import vacuum
 
 __all__ = [
     "HANDS",
@@ -62,7 +63,7 @@ MOBILE_MANIPULATORS = {
 TRACKED = {"inspection_crawler": tracked_crawler()}
 MARINE = {"inspection_rov": submersible()}
 LEGGED = {**QUADRUPEDS, "survey_hexapod": survey_hexapod()}
-HANDS = {**DEXTEROUS, **GRIPPERS}
+HANDS = {**DEXTEROUS, **GRIPPERS, "vacuum_array_gripper": vacuum()}
 RIGS = {
     **HANDS,
     **MARINE,

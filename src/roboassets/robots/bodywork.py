@@ -6,6 +6,7 @@ from math import cos, radians, sin
 import numpy as np
 
 from ..construction import Block
+from ..model import Part
 
 
 @dataclass(frozen=True)
@@ -14,6 +15,7 @@ class Panel(Block):
     angles: tuple = ()
     edge: float = 0
     kind: str = "box"
+    contour: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,7 @@ class Skin:
     angles: tuple
     edge: float
     kind: str
+    contour: tuple = ()
 
     def primitive(self):
         """URDF has no ellipsoid. Enclose that surface in its local box."""
@@ -47,6 +50,31 @@ def panel(stock, w, d, h, x, y, z, edge, name="", *, roll=0, pitch=0, yaw=0):
     """Rounded housing, specified by center in mm and intrinsic XYZ roll/pitch/yaw in degrees."""
     return casing(
         stock, "box", (w, d, h), (x, y, z), tuple(map(radians, (roll, pitch, yaw))), edge, name
+    )
+
+
+def turned(stock, x, y, z, profile, name=""):
+    """Lathed part, specified as a closed radius/height contour in mm.
+
+    Reuse the native profile validator and its local, mid-height datum.
+    The URDF keeps a coaxial cylinder for contact.
+    """
+    section = Part.revolved(name or "section", profile, stock.finish)
+    radius, height = section.size
+    size = (2 * radius, 2 * radius, height)
+    return Panel(
+        stock,
+        *size,
+        x,
+        y,
+        z + section.center[2] - height / 2,
+        name,
+        None,
+        size,
+        (0, 0, 0),
+        0,
+        "cylinder",
+        section.profile,
     )
 
 
@@ -97,6 +125,7 @@ def skin(part, panel):
                 panel.angles,
                 panel.edge * scale,
                 panel.kind,
+                tuple((r * scale, h * scale) for r, h in panel.contour),
             )
     return None
 

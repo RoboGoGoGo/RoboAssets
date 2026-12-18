@@ -264,7 +264,11 @@ def _glb(model):
         profile = skin(p, panels.get(p.name))
         if profile:
             _, dims, axis = profile.primitive()
-            mesh = housing(profile.kind, dims, axis, profile.edge, angles=profile.angles)
+            mesh = (
+                tm.creation.revolve(np.asarray(profile.contour), sections=48)
+                if profile.contour
+                else housing(profile.kind, dims, axis, profile.edge, angles=profile.angles)
+            )
             orient = np.eye(4)
             orient[:3, :3] = rotation(profile.angles)
             mesh.apply_transform(orient)
