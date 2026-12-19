@@ -1118,3 +1118,46 @@
     padding: 5px 0;
   }
 }
+.joint-test {
+  margin-top: 12px;
+  border-radius: 10px;
+  background: var(--wash);
+  padding: 12px;
+  font-size: 13px;
+}
+.joint-test summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.joint-test > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.joint-test label,
+.joint-test .btn {
+  flex: 1;
+  min-width: 0;
+}
+.joint-test .btn {
+  font-size: 13px;
+  padding: 6px 1px;
+  min-height: 34px;
+}
+.joint-test input,
+.joint-test select {
+  display: block;
+  margin-top: 5px;
+  padding: 7px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.joint-test output {
+  display: block;
+  margin-top: 8px;
+  min-height: 1.4em;
+  font: 12px var(--mono);
+}

@@ -17,18 +17,14 @@ function proxy(name) {
 const upright = { height: 0.1, tilt: 0, friction: 0.6 };
 
 test("only independent free bodies enter the drop test", () => {
-  for (const name of [
-    "refrigerator",
-    "family_sedan",
-    "humanoid_robot",
-    "espresso_bar",
-  ])
+  for (const name of ["refrigerator", "humanoid_robot", "espresso_bar"])
     assert.equal(proxy(name), undefined);
 });
 
 test("free fall and rest heights respect each native primitive in metres", async () => {
   for (const [name, kind] of [
     ["corn_flakes", 3],
+    ["family_sedan", 3],
     ["nalgene_2104_0016", 2],
     ["golf_ball", 1],
   ]) {

@@ -1,0 +1,63 @@
+import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import assert from "node:assert/strict";
+import { decodeAsset } from "../src/assets.ts";
+import { mechanism } from "../src/fixture.ts";
+
+const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
+function load(item) {
+  return decodeAsset(
+    JSON.parse(
+      readFileSync(`public/catalog/${catalog.version}/${item.name}.json`),
+    ),
+    item,
+  );
+}
+
+// RoboPhysics 75cfa42. Start from rest with dt=0.002, drive the first
+// fixture for 125 steps and then apply zero effort for another 50.
+// Use L2 for the geared gripper and spring-loaded Morse key, L0 otherwise.
+test("single joint positions match native pulse and release", () => {
+  for (const [name, force, loaded, released] of [
+    ["refrigerator", 1, 0.01938285207403055, 0.032943899640800064],
+    ["laptop", 1, 0.30937507305547934, 0.24255324576867515],
+    ["writing_desk", 5, 0.03424704007385889, 0.049773972132808354],
+    ["parallel_gripper", 1, 0.03161272489312724, 0.03679508140724322],
+    ["morse_key", 2, 0.002437783244899311, 0],
+  ]) {
+    const item = catalog.items.find((i) => i.name === name);
+    const asset = load(item);
+    const m = mechanism(asset, item.behavior, asset.model.joints[0]);
+    let state = { q: 0, v: 0 };
+    for (let i = 0; i < 125; i++) state = m.step(state.q, state.v, force);
+    assert.ok(Math.abs(state.q - loaded) < 1e-9, name);
+    for (let i = 0; i < 50; i++) state = m.step(state.q, state.v, 0);
+    assert.ok(Math.abs(state.q - released) < 1e-9, name);
+  }
+});
+
+test("every non-rig joint responds to its suggested effort and stays within its stops", () => {
+  let count = 0;
+  for (const item of catalog.items) {
+    if (item.motion !== "articulated") continue;
+    const asset = load(item);
+    if (asset.rig) continue;
+    for (const joint of asset.model.joints) {
+      count++;
+      const m = mechanism(asset, item.behavior, joint);
+      const key = item.name + "." + joint.name;
+      assert.ok(m.inertia > 0, key);
+      let state = { q: 0, v: 0 };
+      for (let i = 0; i < 1000; i++) {
+        state = m.step(state.q, state.v, i < 125 ? m.suggested : 0);
+        if (i === 124) assert.ok(state.q > 0, key);
+        assert.ok(
+          state.q >= 0 && state.q <= joint.travel && Number.isFinite(state.v),
+          key,
+        );
+      }
+    }
+  }
+  assert.equal(count, 2393);
+});

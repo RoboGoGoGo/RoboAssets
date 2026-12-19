@@ -18,6 +18,7 @@ import {
   type Asset,
   type Control,
 } from "./assets";
+import { JointTest } from "./jointTest";
 import { controls } from "./delta";
 import { controlGroups, noteName } from "./controlGroups";
 import { matchesPose, posedPoints, preset, sampleAt } from "./pose";
@@ -266,6 +267,14 @@ export function JointPanel({
             </output>
           )}
         </>
+      )}
+      {!asset.rig && !!asset.model?.joints.length && (
+        <JointTest
+          asset={asset}
+          behavior={model.behavior}
+          fractions={settings.fractions}
+          move={(fractions) => update({ fractions })}
+        />
       )}
       <div className="sliders" key={group}>
         {shown.map((j) => {

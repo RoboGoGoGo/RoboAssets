@@ -52,7 +52,19 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) and ch
 
 Studio loads Rapier locally on demand. It simulates one rigid body above a level plane at 480 steps per second until the body sleeps or three simulated seconds elapse. A replay can end while the object is moving. Gravity is 9.81 m/s². The contact coefficient is the geometric mean of the object and floor friction. Restitution is zero. Mass and friction are estimates.
 
-The test covers 8,137 free-body presets with a single box, cylinder or sphere. Use **Collision shapes** before the test to see the proxy. Details such as curved shoulders, open interiors and handles can extend beyond it or sit inside it. The proxy has uniform density. The test omits deformation, moving contents, rig dynamics and damage. Use [RoboPhysics in Python](../README.md#install) for native simulation. The two engines can produce different trajectories.
+The test covers all 8,207 free-body presets with a single box, cylinder or sphere. Use **Collision shapes** before the test to see the proxy. Details such as curved shoulders, open interiors and handles can extend beyond it or sit inside it. The proxy has uniform density. The test omits deformation, moving contents, rig dynamics and damage. Use [RoboPhysics in Python](../README.md#install) for native simulation. The two engines can produce different trajectories.
+
+## Test a hinge or slide
+
+Under **Motion preview**, expand **Joint physics**. Try the [laptop lid](http://127.0.0.1:3019/?id=laptop), [desk drawers](http://127.0.0.1:3019/?id=writing_desk) or [paired jaws](http://127.0.0.1:3019/?id=parallel_gripper). Choose a joint and set its initial position with the preview slider.
+
+- **+ Pulse** applies the displayed force in newtons or torque in newton metres for 0.25 seconds. **− Pulse** acts in the opposite direction. The suggested magnitude is an editable starting value based on the joint’s inertia, resistance, damping and load.
+- **Release** starts from the selected position without applied effort. Each trial starts at zero speed, runs for two simulated seconds and leaves the joint at its final position. The readout shows elapsed time and joint speed. Moving a slider, pressing **Reset** or closing the panel interrupts the test.
+- On the [locking till](http://127.0.0.1:3019/?id=locking_till), move the release slider to at least 65% before testing the door. The other independent joints hold their positions throughout the trial.
+
+The browser integrates the selected joint every 2 ms using moving collider masses, gravity, damping, dry friction and travel limits. Paired jaws and the bench screw press reflect the connected parts’ inertia and resistance onto the selected joint. Return springs are included for spring presses, signal switches, latched releases, spring valves, the Morse key, the motorized slider and the screw press. The [tests](tests/fixture.test.mjs) compare five pulse and release responses with RoboPhysics and check all 2,393 joints across 1,569 presets.
+
+The base stays anchored. The test omits contacts between moving parts, powered operation, fluid flow and continuous latch dynamics. The independent robot and hand rig controls remain kinematic. The catalog includes 30 such rigs and 644 fixed presets.
 
 ## Drive a vehicle
 
@@ -60,7 +72,7 @@ Search for [drivable](http://127.0.0.1:3019/?q=drivable), open a [family sedan](
 
 Hold **W** to accelerate or **S** to reverse. Hold **A** or **D** to steer and **Space** to brake. You can also hold two on-screen buttons together. Release the controls to slow down and straighten the wheels. Drag to orbit and scroll to zoom. The readout shows signed speed, total path length and steering angle. **Reset drive** restarts the trip and **Exit drive** restores inspection controls. The grid moves under the vehicle as the camera follows it.
 
-Drive is a low-speed kinematic preview on level ground. The lamps are emissive surfaces and the brake lights respond to the brake command. The preview leaves downloads unchanged. Open **Use in Python** to copy a [driving example](../README.md#drive-a-car-or-truck).
+Use **Drop test** to release the vehicle as a rigid body with stationary wheels. **Drive** is a separate low-speed kinematic preview on level ground. The lamps are emissive surfaces and the brake lights respond to the brake command. The preview leaves downloads unchanged. Open **Use in Python** to copy a [driving example](../README.md#drive-a-car-or-truck).
 
 ## Inspect a workspace
 
@@ -91,7 +103,7 @@ GLB files contain Y-up visual geometry at rest in metres. Individual GGG files c
 
 For articulated robots and hands, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 
-Outside the drop test, the viewer previews rigid joint motion and couples paired mechanisms. Those previews omit collision detection, dynamics, actuators and latch logic. Exploded views separate geometry for inspection. Gallery images are framed individually, and configurable cases are pictured open to show the interior. Preview positions, camera settings and exploded offsets do not change exported models.
+The ordinary preview sliders set joint positions directly. Use **Joint physics** for force or torque response and **Drop test** for rigid contact with the floor. Exploded views separate geometry for inspection. Gallery images are framed individually, and configurable cases are pictured open to show the interior. Preview positions, camera settings and exploded offsets do not change exported models.
 
 ## Build and validate
 

@@ -396,7 +396,8 @@ export function Viewport({
               >
                 <ArrowDownToLine size={17} /> Drop test
               </button>
-            ) : viewer.drive ? (
+            ) : null}
+            {viewer.drive ? (
               <button
                 className="btn primary"
                 onClick={() => {
@@ -415,7 +416,7 @@ export function Viewport({
                 <Car size={17} />
                 Drive
               </button>
-            ) : (
+            ) : !viewer.proxy ? (
               <span className="hints">
                 {item.kind === "model" ? (
                   <Orbit size={16} />
@@ -428,7 +429,7 @@ export function Viewport({
                     ? "Drag to orbit · Scroll to zoom"
                     : "Select an object · Drag to orbit"}
               </span>
-            )}
+            ) : null}
             <span className="sr-only">
               Use arrow keys to orbit, plus and minus to zoom, and R to reset
               the camera.

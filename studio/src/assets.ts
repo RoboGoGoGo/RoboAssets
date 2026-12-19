@@ -83,11 +83,16 @@ export type Instance = {
   yaw: number;
   actions: string[];
 };
+export type FixtureJoint = Pick<Joint, "name" | "axis" | "travel" | "pivot"> & {
+  handle: Vec3;
+  damping: number;
+  resistance: number;
+};
 type NativeModel = {
   name: string;
   parts: Part[];
   sites?: Site[];
-  joints: { name: string; handle: Vec3 }[];
+  joints: FixtureJoint[];
   markings?: { part: string; name: string }[];
 };
 export type RoomView = {
@@ -318,7 +323,6 @@ export function dropProxy(item: Item, asset: Asset) {
   if (
     item.kind !== "model" ||
     item.motion !== "free" ||
-    isRoadVehicle(item) ||
     asset.rig ||
     asset.joints.length
   )
