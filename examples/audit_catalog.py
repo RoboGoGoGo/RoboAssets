@@ -13,6 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import numpy as np
 
 import roboassets as ra
+from roboassets.presets import LAB_BOTTLES
 from roboassets.reference import reference_id
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +79,8 @@ def audit():
             "grade",
             "kind",
             "definition",
+            "collection",
+            "product_variants",
             "physical_basis",
             "annotation",
             "motion",
@@ -129,6 +132,10 @@ def audit():
                 counts["designs_with_reference"] += 1
             counts["designs"] += 1
             counts["designs_" + quality.grade] += 1
+            counts["designs_" + entry.collection] += 1
+        counts["presets_" + entry.collection] += 1
+        if entry.product and quality.product_variants[0] == name:
+            counts["product_groups"] += 1
         groups[quality.group].append(name)
         counts["presets"] += 1
         counts["presets_" + quality.grade] += 1
@@ -168,7 +175,9 @@ def audit():
                 quality.grade,
                 quality.kind,
                 quality.definition,
-                "estimated",
+                entry.collection,
+                " ".join(quality.product_variants),
+                "supplier dimensions, estimated mass" if name in LAB_BOTTLES else "estimated",
                 annotation,
                 entry.motion,
                 *np.round(span * 1000, 3),
@@ -187,6 +196,7 @@ def audit():
         )
         items[name] = {
             **asdict(quality),
+            **({"specification": asdict(LAB_BOTTLES[name])} if name in LAB_BOTTLES else {}),
             "mass": grams,
             "colliders": collision,
             "sites": len(sites),
@@ -213,7 +223,10 @@ def audit():
         "quality.json": json.dumps(
             {"version": VERSION, "items": items}, separators=(",", ":"), ensure_ascii=False
         ),
-        "README.txt": """RoboAssets catalog audit. Geometry dimensions and moving masses are model estimates.
+        "README.txt": """RoboAssets catalog audit. Moving masses are model estimates.
+The lab_bottles series uses supplier diameter, height with cap, nominal closure size and bore.
+Other dimensions are estimates. Collection identifies the individual ID. A product line may
+include several different packages or representations, identified in product_variants.
 Fixed hardware has no simulated mass. Moving mass on articulated models covers moving links only.
 Q0 has no direct product identity. Component, family, size and candidate references are comparisons only.
 Q1 identifies a real reference product. Measurements, appearance and operation remain unverified.

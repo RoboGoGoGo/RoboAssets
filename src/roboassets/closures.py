@@ -6,12 +6,13 @@ from math import copysign, hypot, isfinite, pi
 from .library import load, search
 from .model import Asset, Marking, Part, Radial, Site
 from .molded import MOLDED
+from .presets import LAB_BOTTLES
 from .scene import Place, make_world
 
-CLOSURES = tuple(e.name for e in search() if e.family in ("bottles", "jars"))
+CLOSURES = tuple(e.name for e in search() if e.family in ("bottles", "jars", "lab_bottles"))
 
 
-def _mouth(p):
+def _mouth(p, bore_radius=None):
     """Recess the visible neck and add two molded ridges on straight necks."""
     if p.name != "body" or not p.profile:
         return p
@@ -21,7 +22,7 @@ def _mouth(p):
     if r == r0 and h - h0 > 0.005:
         for z in (h - 0.004, h - 0.002):
             points.extend(((r, z), (r * 1.05, z + 0.0003), (r * 1.05, z + 0.0006), (r, z + 0.0009)))
-    inside = r * 0.85
+    inside = r * 0.85 if bore_radius is None else bore_radius
     floor = h - min(p.size[1] * 0.23, 0.032)
     points.extend(((r, h), (inside, h), (inside, floor), (0, floor)))
     return replace(p, profile=tuple(points))
@@ -96,7 +97,9 @@ class ScrewCap:
             for p in model.parts
             if p.name in moving
         ]
-        body = [_mouth(p) for p in model.parts if p.name not in moving and p.visible]
+        lab = LAB_BOTTLES.get(model.name)
+        bore = proxy.size[0] * lab.bore_mm / lab.diameter_mm if lab else None
+        body = [_mouth(p, bore) for p in model.parts if p.name not in moving and p.visible]
         if molded:
             # Give the closed shell a short neck inside the screw-on collar.
             extension = min(0.003, parts[closure].size[2] * 0.5)

@@ -1,6 +1,7 @@
 """Local, lazy asset lookup by stable ID. Searching never instantiates meshes."""
 
 import json
+import re
 import unicodedata
 from dataclasses import dataclass, replace
 from functools import lru_cache, partial
@@ -25,6 +26,7 @@ class Product:
 
 def _normalize(text):
     text = unicodedata.normalize("NFKD", text.casefold())
+    text = re.sub(r"\b([0-9]+)\s*ml\b", r"\1ml", text)
     return (
         "".join(c for c in text if not unicodedata.combining(c) and c not in "'’")
         .replace("_", " ")
@@ -41,6 +43,44 @@ _PRODUCTS = {
 _PRODUCT_TERMS = {key: _normalize(value.name) for key, value in _PRODUCTS.items()}
 
 
+def _matches_product(name, term):
+    text = _PRODUCT_TERMS.get(name, "")
+    # An exact capacity prevents 500 mL queries from matching 1500 mL bottles.
+    if term.endswith("ml") and term[:-2].isdigit():
+        return term in text.split()
+    return term in text
+
+
+COLLECTIONS = {
+    "products": "Real Products",
+    "parametric": "Parametric Assets",
+    "simulation": "Simulation Components",
+}
+
+
+def _validate_collection(value):
+    if value is not None and value not in COLLECTIONS:
+        raise ValueError(f"Unknown collection {value!r}. Choose from {tuple(COLLECTIONS)}")
+
+
+# Reviewed alternate representations. Do not merge by URL (one data sheet can
+# list many SKUs), shared components, approximate geometry or product type.
+_PRODUCT_GROUPS = (
+    ("ketchup_squeeze_bottle", "ketchup"),
+    ("ginger_ale_bottle", "ginger_ale"),
+    ("baking_soda_box", "baking_soda"),
+    ("iced_cupcake", "cupcake"),
+)
+_ALTERNATES = {name: group for group in _PRODUCT_GROUPS for name in group}
+
+
+def product_variants(name):
+    """All direct examples of the same product line, including package alternatives."""
+    if not product(name):
+        return ()
+    return _ALTERNATES.get(name, (name,))
+
+
 @dataclass(frozen=True)
 class Entry:
     name: str
@@ -53,6 +93,17 @@ class Entry:
     behavior: str | None = None
     components: tuple[str, ...] = ()
     product: Product | None = None
+
+    @property
+    def collection(self):
+        """One collection per stocked ID. Comparisons never supply product identity."""
+        if self.product:
+            return "products"
+        if self.name in RECIPES.aliases or self.name in MODULES.aliases:
+            return "parametric"
+        if self.components and not self.family.endswith(("_adapters", "_mounts", "_slides")):
+            return "parametric"
+        return "simulation"
 
 
 def _task(name, spec):
@@ -120,6 +171,16 @@ def _entries():
             continue
         if name in RETAIL and RETAIL[name].family != "pantry_boxes":
             family = RETAIL[name].family
+            if family == "lab_bottles":
+                yield Entry(
+                    name,
+                    family,
+                    "free",
+                    "laboratory",
+                    ("grasp", "place", "turn", "lift"),
+                    ("polymer",),
+                )
+                continue
             material = {"bottles": "polymer", "tins": "steel", "jars": "glass"}[family]
             yield Entry(name, family, "free", "retail", ("grasp", "place"), (material,))
             continue
@@ -185,8 +246,10 @@ def search(
     mechanism=None,
     behavior=None,
     component=None,
+    collection=None,
 ):
     """Return matching entries sorted in catalog order. Filters combine with AND."""
+    _validate_collection(collection)
     if motion is not None and motion not in ("free", "fixed", "articulated"):
         raise ValueError("Choose free, fixed or articulated motion")
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
@@ -197,6 +260,7 @@ def search(
         e
         for e in ENTRIES
         if (family is None or e.family == family)
+        and (collection is None or e.collection == collection)
         and (motion is None or e.motion == motion)
         and (environment is None or e.environment == environment)
         and (interaction is None or interaction in e.interactions)
@@ -206,8 +270,7 @@ def search(
         and (behavior is None or behavior == e.behavior)
         and e.name.endswith(suffix)
         and all(
-            term in e.name or term in e.family or term in _PRODUCT_TERMS.get(e.name, "")
-            for term in terms
+            term in e.name or term in e.family or _matches_product(e.name, term) for term in terms
         )
     )
 

@@ -964,3 +964,38 @@
 .grid .card-title:has(.card-robot) ~ .tag .dot {
   display: none;
 }
+
+.collection-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -10px 0 26px;
+}
+.collection-tabs a {
+  padding: 9px 15px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.collection-tabs a:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.collection-tabs a[aria-current] {
+  color: var(--accent);
+  background: var(--tint);
+}
+@media (max-width: 660px) {
+  .collection-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 16px;
+    gap: 4px;
+  }
+  .collection-tabs a {
+    font-size: 13px;
+    padding: 9px 4px;
+    text-align: center;
+  }
+}

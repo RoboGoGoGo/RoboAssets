@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10422);
-  assert.equal(catalog.filters.family.length, 414);
-  assert.equal(catalog.designs.length, 5782);
+  assert.equal(models.length, 10450);
+  assert.equal(catalog.filters.family.length, 415);
+  assert.equal(catalog.designs.length, 5810);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 41);
@@ -662,7 +662,7 @@ test("retail search and downloads include the new packaging", () => {
   const pack = catalog.downloads.find(({ id }) => id === "retail");
   const files = unzipSync(read(pack.file));
   const { models } = JSON.parse(Buffer.from(files["index.json"]));
-  assert.equal(models.length, 70);
+  assert.equal(models.length, 98);
   assert.deepEqual(
     ids({ q: "retail expansion" }).sort(),
     models.map((m) => m.name).sort(),
@@ -709,4 +709,77 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
     byName.get("mustard_jar_62mm").quality.references[0].scope,
     "default size",
   );
+});
+
+test("collections partition presets while preserving exact ID access and package choices", () => {
+  const products = search({ collection: "products" });
+  assert.equal(products.length, 582);
+  assert.equal(
+    new Set(products.map((m) => m.quality.product_variants[0])).size,
+    products.length,
+  );
+  assert(products.every((m) => m.product && m.quality.grade === "Q1"));
+  assert.equal(ids({ collection: "simulation" }).length, 1816);
+  assert.equal(ids({ collection: "parametric" }).length, 3448);
+  for (const collection of ["products", "parametric", "simulation"]) {
+    const route = { collection, q: "search", page: 2 };
+    assert.deepEqual(readRoute(href(route).slice(1)), route);
+    const result = search({ collection });
+    assert(result.every((m) => m.quality.collection === collection));
+    const members = new Set(
+      result.flatMap((m) =>
+        collection === "products"
+          ? m.quality.product_variants
+          : (catalog.widths.get(m.name) ?? [m])
+              .filter((i) => i.quality.collection === collection)
+              .map((i) => i.name),
+      ),
+    );
+    assert.deepEqual(
+      members,
+      new Set(
+        models
+          .filter((m) => m.quality.collection === collection)
+          .map((m) => m.name),
+      ),
+    );
+  }
+  assert.equal(readRoute("?collection=unknown").collection, undefined);
+  assert.equal(
+    readRoute("?section=saved&collection=products").collection,
+    undefined,
+  );
+  assert.deepEqual(
+    ids({ collection: "products", family: "beverage_packs", q: "Canada Dry" }),
+    ["ginger_ale"],
+  );
+  assert.deepEqual(ids({ collection: "products", q: "ketchup" }), [
+    "ketchup",
+    "oval_ketchup_squeeze_bottle",
+  ]);
+  assert(
+    ids({ collection: "parametric", q: "cabover" }).includes(
+      "cabover_drop_side",
+    ),
+  );
+  assert(
+    ids({ collection: "simulation", q: "anvil_to_tower" }).includes(
+      "anvil_to_tower",
+    ),
+  );
+  assert.deepEqual(ids({ collection: "products", q: "mustard_jar_62mm" }), []);
+  assert.deepEqual(ids({ collection: "products", q: "mustard_jar_77mm" }), []);
+  assert.deepEqual(ids({ collection: "parametric", q: "mustard_jar_62mm" }), [
+    "mustard_jar_62mm",
+  ]);
+  for (const q of ["Nalgene 500 mL", "Nalgene 500ml"]) {
+    const bottles = search({ collection: "products", q });
+    assert.equal(bottles.length, 3);
+    assert(
+      bottles.every(
+        (m) =>
+          m.quality.specification.capacity_ml === 500 && category(m) === "care",
+      ),
+    );
+  }
 });

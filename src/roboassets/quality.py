@@ -29,6 +29,8 @@ class Quality:
     kind: str
     group: str
     definition: str
+    collection: str
+    product_variants: tuple[str, ...]
     references: tuple[Reference, ...]
 
 
@@ -56,6 +58,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if t.family == "lab_bottles":
+        return "data/lab_bottles.json"
     if name in lib.RETAIL:
         return "data/retail.json"
     if name in lib.KITS:
@@ -132,4 +136,12 @@ def quality(name):
         if not refs:
             related("family", t.family)
 
-    return Quality("Q1" if direct else "Q0", kind, group, _definition(t), tuple(refs))
+    return Quality(
+        "Q1" if direct else "Q0",
+        kind,
+        group,
+        _definition(t),
+        lib._INDEX[name].collection,
+        lib.product_variants(name),
+        tuple(refs),
+    )

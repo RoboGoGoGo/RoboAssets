@@ -2154,5 +2154,193 @@
   "microwave": {
     "name": "IKEA TILLREDA Microwave Oven",
     "source": "https://www.ikea.com/us/en/p/tillreda-microwave-oven-white-40493420/"
+  },
+  "nalgene_2104_0001": {
+    "name": "Thermo Scientific Nalgene 2104-0001 Wide-Mouth HDPE Bottle 30 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2104_0002": {
+    "name": "Thermo Scientific Nalgene 2104-0002 Wide-Mouth HDPE Bottle 60 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2104_0004": {
+    "name": "Thermo Scientific Nalgene 2104-0004 Wide-Mouth HDPE Bottle 125 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2104_0008": {
+    "name": "Thermo Scientific Nalgene 2104-0008 Wide-Mouth HDPE Bottle 250 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2104_0016": {
+    "name": "Thermo Scientific Nalgene 2104-0016 Wide-Mouth HDPE Bottle 500 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2104_0032": {
+    "name": "Thermo Scientific Nalgene 2104-0032 Wide-Mouth HDPE Bottle 1000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2104_0048": {
+    "name": "Thermo Scientific Nalgene 2104-0048 Wide-Mouth HDPE Bottle 1500 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2120_0005": {
+    "name": "Thermo Scientific Nalgene 2120-0005 Wide-Mouth HDPE Bottle 2000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2120_0010": {
+    "name": "Thermo Scientific Nalgene 2120-0010 Wide-Mouth HDPE Bottle 4000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=5"
+  },
+  "nalgene_2006_9125": {
+    "name": "Thermo Scientific Nalgene 2006-9125 Narrow-Mouth PPCO Bottle 4 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_9025": {
+    "name": "Thermo Scientific Nalgene 2006-9025 Narrow-Mouth PPCO Bottle 8 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_9050": {
+    "name": "Thermo Scientific Nalgene 2006-9050 Narrow-Mouth PPCO Bottle 15 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_0001": {
+    "name": "Thermo Scientific Nalgene 2006-0001 Narrow-Mouth PPCO Bottle 30 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_0002": {
+    "name": "Thermo Scientific Nalgene 2006-0002 Narrow-Mouth PPCO Bottle 60 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_0004": {
+    "name": "Thermo Scientific Nalgene 2006-0004 Narrow-Mouth PPCO Bottle 125 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_0008": {
+    "name": "Thermo Scientific Nalgene 2006-0008 Narrow-Mouth PPCO Bottle 250 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_0016": {
+    "name": "Thermo Scientific Nalgene 2006-0016 Narrow-Mouth PPCO Bottle 500 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2006_0032": {
+    "name": "Thermo Scientific Nalgene 2006-0032 Narrow-Mouth PPCO Bottle 1000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2203_0005": {
+    "name": "Thermo Scientific Nalgene 2203-0005 Narrow-Mouth PPCO Bottle 2000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2203_0010": {
+    "name": "Thermo Scientific Nalgene 2203-0010 Narrow-Mouth PPCO Bottle 4000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_2203_0020": {
+    "name": "Thermo Scientific Nalgene 2203-0020 Narrow-Mouth PPCO Bottle 8000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0001": {
+    "name": "Thermo Scientific Nalgene 1600-0001 Narrow-Mouth FEP Bottle 30 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0002": {
+    "name": "Thermo Scientific Nalgene 1600-0002 Narrow-Mouth FEP Bottle 60 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0004": {
+    "name": "Thermo Scientific Nalgene 1600-0004 Narrow-Mouth FEP Bottle 125 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0008": {
+    "name": "Thermo Scientific Nalgene 1600-0008 Narrow-Mouth FEP Bottle 250 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0016": {
+    "name": "Thermo Scientific Nalgene 1600-0016 Narrow-Mouth FEP Bottle 500 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0032": {
+    "name": "Thermo Scientific Nalgene 1600-0032 Narrow-Mouth FEP Bottle 1000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "nalgene_1600_0064": {
+    "name": "Thermo Scientific Nalgene 1600-0064 Narrow-Mouth FEP Bottle 2000 mL",
+    "source": "https://documents.thermofisher.com/TFS-Assets/LCD/brochures/BTGH-Brochure-BRLSPBTGH-EN.pdf#page=6"
+  },
+  "microplate": {
+    "name": "Corning 3596 96-Well Clear Flat Bottom Microplate",
+    "source": "https://ecatalog.corning.com/life-sciences/b2b/US/en/Microplates/Assay-Microplates/96-Well-Microplates/Corning%C2%AE-96-well-Clear-Polystyrene-Microplates/p/3596"
+  },
+  "lab_tube_rack": {
+    "name": "Thermo Scientific Nalgene Unwire Test Tube Rack 5976-0013",
+    "source": "https://www.thermofisher.com/order/catalog/product/5976-0013"
+  },
+  "glass_slide": {
+    "name": "Thermo Scientific Premium Plain Glass Microscope Slide 125441",
+    "source": "https://www.thermofisher.com/order/catalog/product/kr/en/125441"
+  },
+  "electric_kettle": {
+    "name": "Hamilton Beach 40893 Stainless Steel Electric Kettle",
+    "source": "https://hamiltonbeach.com/1-7-liter-stainless-steel-electric-kettle-40893"
+  },
+  "induction_hob": {
+    "name": "IKEA TILLREDA Portable Induction Cooktop",
+    "source": "https://www.ikea.com/us/en/p/tillreda-portable-induction-cooktop-1-zone-white-10493520/"
+  },
+  "bench_blender": {
+    "name": "Hamilton Beach Wave Crusher Blender 58143",
+    "source": "https://hamiltonbeach.com/wave-crusher-blender-58143"
+  },
+  "cooling_fan": {
+    "name": "Vornado 460 Small Air Circulator",
+    "source": "https://vornado.com/products/460-small-air-circulator"
+  },
+  "sandwich_press": {
+    "name": "Breville Panini Duo BSG520",
+    "source": "https://www.breville.com/en-us/product/bsg520"
+  },
+  "ramekin": {
+    "name": "Le Creuset Straight Wall Ramekin",
+    "source": "https://www.lecreuset.com/straight-wall-ramekin-7-fl-oz-oyster/70403120444000.html"
+  },
+  "rice_bowl": {
+    "name": "IKEA GLADELIG Bowl",
+    "source": "https://www.ikea.com/us/en/p/gladelig-bowl-gray-80600748/"
+  },
+  "sauce_dish": {
+    "name": "IKEA FÖSSTA Sauce Dish",
+    "source": "https://www.ikea.com/us/en/p/foessta-sauce-dish-yellow-pink-70640151/"
+  },
+  "pasta_plate": {
+    "name": "IKEA STOCKHOLM 2025 Deep Plate",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-deep-plate-bowl-white-80592423/"
+  },
+  "stoneware_diner_mug": {
+    "name": "Acopa 12 oz. Bright White C-Handle Stoneware Mug",
+    "source": "https://www.webstaurantstore.com/acopa-12-oz-bright-white-customizable-c-handle-stoneware-mug-case/303MCH12WH.html"
+  },
+  "matcha_chawan": {
+    "name": "Ippodo Cream Mino-yaki Matcha Tea Bowl",
+    "source": "https://ippodotea.com/collections/all/products/matcha-tea-bowl-cream"
+  },
+  "juice_cup": {
+    "name": "Libbey Heavy Base Juice Glass",
+    "source": "https://shop.libbey.com/collections/heavy-base/products/libbey-heavy-base-juice-glasses-set-of-8"
+  },
+  "soda_cup": {
+    "name": "Choice 16 oz. Red Plastic Cup",
+    "source": "https://www.webstaurantstore.com/choice-16-oz-red-plastic-cup-pack/999CC16R.html"
+  },
+  "sample_cup": {
+    "name": "Choice 2 oz. Clear Plastic Portion Cup",
+    "source": "https://www.webstaurantstore.com/choice-2-oz-clear-plastic-souffle-cup-portion-cup-pack/999P2C.html"
+  },
+  "coffee_beaker": {
+    "name": "Bodum Spare Glass Beaker 01-1504-10-230",
+    "source": "https://www.bodum.com/us/en/01-1504-10-230-spare-beaker"
+  },
+  "waffle_iron": {
+    "name": "Hamilton Beach Belgian Waffle Maker 26009MN",
+    "source": "https://hamiltonbeach.com/belgian-style-waffle-maker-26009mn"
   }
 }

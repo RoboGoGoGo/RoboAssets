@@ -4,7 +4,7 @@ import argparse
 import json
 from dataclasses import asdict
 
-from .library import search
+from .library import COLLECTIONS, search
 from .quality import configurations, quality
 from .reference import REFERENCES, reference
 from .variants import create, designs
@@ -24,6 +24,8 @@ def main():
     browse.add_argument("query", nargs="?", default="")
     browse.add_argument("--family")
     browse.add_argument("--component")
+    for command in (browse, find):
+        command.add_argument("--collection", choices=COLLECTIONS)
     browse.add_argument(
         "--width-mm", type=int, help="Lines that can build this width, including intermediate sizes"
     )
@@ -58,7 +60,11 @@ def main():
         if args.width_mm is not None and args.width_mm < 1:
             parser.error("Choose a positive width")
         for t in designs(
-            args.query, family=args.family, component=args.component, width_mm=args.width_mm
+            args.query,
+            collection=args.collection,
+            family=args.family,
+            component=args.component,
+            width_mm=args.width_mm,
         ):
             widths = t.widths_mm
             print(
@@ -74,6 +80,7 @@ def main():
             args.query,
             family=args.family,
             motion=args.motion,
+            collection=args.collection,
             width_mm=args.width_mm,
             environment=args.environment,
             interaction=args.interaction,

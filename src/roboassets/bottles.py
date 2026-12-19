@@ -413,3 +413,43 @@ def dispenser(spec, parts, color, band, turn):
         )
     )
     return _label(spec, band, color, 0.272 if spec.adjustable else 0.156, 0.529, 1)
+
+
+def lab_bottle(spec, color, band, turn):
+    """Use the specified outside diameter, closed height, closure and bore.
+    Shoulder curvature, thread engagement and label artwork are illustrative.
+    """
+    from .presets import LAB_BOTTLES
+
+    lab = LAB_BOTTLES[spec.product]
+    d, h = spec.size
+    cap = lab.closure_mm / d
+    neck = (lab.bore_mm + 0.54 * (lab.closure_mm - lab.bore_mm)) / d
+    wide = lab.material == "HDPE"
+    seat = 1 - min(0.25, (4 + lab.closure_mm * 0.27) / h)
+    shoulder = seat - (0.025 if wide else 0.048)
+    barrel = shoulder - (1 - neck) * d * (0.45 if wide else 0.64) / h
+    turn(
+        "body",
+        color,
+        (0, 0),
+        (0.88, 0),
+        (0.94, 0.004),
+        (0.985, 0.015),
+        (1, 0.041),
+        (1, barrel),
+        (0.99, barrel + (shoulder - barrel) * 0.19),
+        (0.96, barrel + (shoulder - barrel) * 0.38),
+        (neck + (1 - neck) * 0.63, barrel + (shoulder - barrel) * 0.68),
+        (neck + (1 - neck) * 0.15, shoulder - 0.007),
+        (neck, shoulder),
+        (neck, seat + min(0.55 * (1 - seat), 8 / h)),
+        (0, seat + min(0.55 * (1 - seat), 8 / h)),
+    )
+    band("neck_ring", neck * 1.055, shoulder, shoulder + 0.009, color)
+    # An inset pad on the lid carries the capacity and moves with the cap.
+    band("cap", cap, seat, 1 - (1 - seat) * 0.035, IVORY, 0.055)
+    band("disk", cap * 0.87, 1 - (1 - seat) * 0.065, 1, color, 0.14)
+    return Marking(
+        "capacity", "disk", f"{lab.capacity_ml} mL", "top", (0.75, 0.25), style="key", language="en"
+    )

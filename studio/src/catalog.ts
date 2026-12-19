@@ -4,6 +4,13 @@ import {
   widthRequest,
 } from "../../browser/designs.ts";
 
+export const collections = {
+  products: "Real Products",
+  parametric: "Parametric Assets",
+  simulation: "Simulation Components",
+} as const;
+export type Collection = keyof typeof collections;
+
 export type Vec3 = [number, number, number];
 interface Base {
   name: string;
@@ -13,12 +20,22 @@ export interface Model extends Base {
   kind: "model";
   family: string;
   line?: string;
-  collection?: string;
+  supplement?: string;
   quality?: {
     grade: "Q0" | "Q1";
     kind: string;
     group: string;
     definition: string;
+    collection: Collection;
+    product_variants: string[];
+    specification?: {
+      capacity_ml: number;
+      material: string;
+      closure_mm: number;
+      bore_mm: number;
+      diameter_mm: number;
+      height_mm: number;
+    };
     mass: number | null;
     colliders: number;
     sites: number;
@@ -87,13 +104,13 @@ export function label(id: string) {
     .replace(/(\d+)mm\b/g, "$1 mm");
 }
 export function itemTitle(item: Item) {
-  return item.kind === "model" && item.collection && item.product
+  return item.kind === "model" && item.supplement && item.product
     ? item.product.name
     : label(item.name);
 }
 export function subtitle(item: Item) {
   if (item.kind === "model" && item.product)
-    return item.collection ? label(item.name) : item.product.name;
+    return item.supplement ? label(item.name) : item.product.name;
   return item.kind === "model"
     ? label(item.family)
     : `${format(item.parts.length)} objects`;
@@ -158,7 +175,7 @@ const groups: Record<Category, string> = {
     "room_decor household dispensers ceramics linens stationery spools candles planters grooming garment_care desk_supplies entryway oral_care writing_supplies laundry_day pet_supplies plant_propagation tabletop_displays cosmetics stationery_shop workplace clothing flower_vases catchalls cachepots soap_dishes bath_caddies ring_binders clipboards file_sorters desktop_punches tape_dispensers stamp_pads drafting_templates page_flags pencil_cups seed_trays plant_labels watering_cans bird_feeders",
   leisure:
     "stage_equipment balls instruments toys camping equipment table_games wooden_railway model_trucks model_road model_trailers free_weights counting_frames xylophones thumb_pianos jingle_sticks toy_castles brick_plates stacking_pyramids domino_tiles skateboards table_paddles hand_grippers",
-  care: "ward_equipment beakers patient_care lab_supplies patient_monitors accessibility pill_sorters ointment_tubes pump_bottles pocket_combs shaving_brushes roller_massagers reflex_hammers specimen_racks",
+  care: "ward_equipment lab_bottles beakers patient_care lab_supplies patient_monitors accessibility pill_sorters ointment_tubes pump_bottles pocket_combs shaving_brushes roller_massagers reflex_hammers specimen_racks",
 };
 const familyCategory = new Map<string, Category>();
 for (const key of Object.keys(groups) as Category[]) {
@@ -295,6 +312,7 @@ export function normalize(text: string) {
     .replace(/[\u0300-\u036f'’]/g, "")
     .trim()
     .replace(/[_\s-]+/g, " ")
+    .replace(/\b(\d+)\s+ml\b/g, "$1ml")
     .replace(/(\d+)\s+mm\b/g, "$1mm");
 }
 export const sorts = {
@@ -321,6 +339,7 @@ export type Filter = (typeof modelFilters)[number];
 export type Filters = Partial<Record<Filter, string>>;
 export type Route = Filters & {
   section?: Section;
+  collection?: Collection;
   id?: string;
   instance?: string;
   from?: string;
@@ -339,6 +358,9 @@ export function readRoute(query: string): Route {
   const sec = p.get("section") as Section;
   if (["environments", "sets", "saved", "downloads"].includes(sec))
     route.section = sec;
+  const collection = p.get("collection") as Collection;
+  if (!route.section && Object.hasOwn(collections, collection))
+    route.collection = collection;
   const plane = p.get("plane");
   if (plane === "side" || plane === "top") route.plane = plane;
   for (const key of [
@@ -399,6 +421,7 @@ export const features = {
 };
 function matches(item: Model, r: Route) {
   if (
+    (r.collection && item.quality?.collection !== r.collection) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
     (r.environment && item.environment !== r.environment)
@@ -506,7 +529,7 @@ function terms(item: Item) {
     item.kind === "model"
       ? [
           categories[category(item)],
-          item.collection,
+          item.supplement,
           item.product?.name,
           item.family,
           item.motion,
@@ -582,6 +605,8 @@ export function createCatalog(manifest: Manifest) {
     const query = normalize(q);
     const words = query.split(" ").filter(Boolean);
     const result: Item[] = [];
+    const products = route.collection === "products";
+    const shownProducts = new Set<string>();
     const counts: Partial<Record<Category, number>> = {};
     let total = 0;
     let armCount = 0;
@@ -597,6 +622,8 @@ export function createCatalog(manifest: Manifest) {
       if (related && !(evidence?.grade === "Q0" && evidence.references.length))
         return false;
       return words.every((term) => {
+        if (/^\d+ml$/.test(term))
+          return text.get(item)!.split(" ").includes(term);
         if (term === "related") return true;
         if (term === "unsourced") return evidence?.references.length === 0;
         if (term === "q0" || term === "q1")
@@ -625,7 +652,7 @@ export function createCatalog(manifest: Manifest) {
         continue;
       }
       const line = widths.get(primary.name);
-      const request = !exclude && widthRequest(line, query);
+      const request = !products && !exclude && widthRequest(line, query);
       const item = request
         ? matches(request.preview, sharedFilters)
           ? request.preview
@@ -636,6 +663,20 @@ export function createCatalog(manifest: Manifest) {
             ? primary
             : undefined;
       if (!item) continue;
+      // Filter first. A package-specific search or category must be able to
+      // select any representation even when another one ranks ahead of it.
+      if (products && !exclude) {
+        const variants = item.quality!.product_variants;
+        const canonical = variants[0];
+        if (
+          variants.length > 1 &&
+          variants.some((id) => normalize(id) === query) &&
+          normalize(item.name) !== query
+        )
+          continue;
+        if (shownProducts.has(canonical)) continue;
+        shownProducts.add(canonical);
+      }
       if (item.family === "robot_arms") armCount++;
       const key = category(item);
       counts[key] = (counts[key] ?? 0) + 1;
@@ -645,7 +686,12 @@ export function createCatalog(manifest: Manifest) {
       result.push(item);
     }
     if (sort === "name")
-      result.sort((a, b) => collator.compare(itemTitle(a), itemTitle(b)));
+      result.sort((a, b) =>
+        collator.compare(
+          products && a.kind === "model" ? a.product!.name : itemTitle(a),
+          products && b.kind === "model" ? b.product!.name : itemTitle(b),
+        ),
+      );
     else if (sort === "large" || sort === "small")
       result.sort(
         (a, b) => (a.size[0] - b.size[0]) * (sort === "small" ? 1 : -1),

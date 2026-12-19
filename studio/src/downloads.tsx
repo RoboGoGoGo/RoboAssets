@@ -25,12 +25,12 @@ export function Downloads() {
     retail: [
       "Retail expansion",
       "mustard_squeeze_bottle",
-      "70 bottles, jars, tins and cartons with their GLB and GGG files, previews and dimensions.",
+      `${format(catalog.models.filter((m) => m.supplement === "retail expansion").length)} products including lab bottles, jars, tins and cartons with GLB and GGG files, previews and dimensions.`,
     ],
     visuals: [
       "Base designs",
       "cabover_drop_side",
-      `One GLB per design, with adjustable models at their default width. Includes ${format(catalog.designs.filter((m) => !m.collection).length)} models and a CSV inventory.`,
+      `One GLB per design, with adjustable models at their default width. Includes ${format(catalog.designs.filter((m) => !m.supplement).length)} models and a CSV inventory.`,
     ],
     sizes: [
       "Additional widths",

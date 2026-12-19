@@ -180,6 +180,7 @@ export function Categories({
 export function clearFilters(route: Route): Route {
   return {
     section: route.section,
+    collection: route.collection,
     view: route.view,
     sort: route.sort,
     q: route.q,

@@ -1505,6 +1505,42 @@
     "flight_battery": {
       "name": "DJI Mini 3 Series Intelligent Flight Battery",
       "source": "https://store.dji.com/uk/product/dji-mini-3-pro-intelligent-flight-battery"
+    },
+    "centrifuge_carrier": {
+      "name": "Thermo Scientific DualSpin Swinging Bucket 75008816",
+      "source": "https://www.thermofisher.com/order/catalog/product/75008816"
+    },
+    "range_hood": {
+      "name": "IKEA UTDRAGBAR Under Cabinet Range Hood",
+      "source": "https://www.ikea.com/us/en/p/utdragbar-under-cabinet-range-hood-stainless-steel-90462138/"
+    },
+    "latte_bowl": {
+      "name": "Anthropologie Amelie Latte Stoneware Cereal Bowl",
+      "source": "https://www.anthropologie.com/shop/amelie-latte-portuguese-stoneware-cereal-bowls-set-of-4"
+    },
+    "porcelain_demitasse": {
+      "name": "Le Creuset London Espresso Mug",
+      "source": "https://www.lecreuset.com/espresso-mug-white/70305110010000.html"
+    },
+    "cold_brew_glass": {
+      "name": "KINTO CAST Iced Tea Glass 350 mL",
+      "source": "https://kinto-usa.com/collections/drinkware/products/8431"
+    },
+    "smoothie_cup": {
+      "name": "Choice 24 oz. Clear PET Cold Cup with Flat Lid",
+      "source": "https://www.webstaurantstore.com/choice-24-oz-clear-pet-plastic-cold-cup-with-flat-lid-pack/500CC24LFLAT.html"
+    },
+    "gas_hob": {
+      "name": "Coleman Classic 1-Burner Butane Camping Stove",
+      "source": "https://www.coleman.com/grills-stoves/camping-stoves/single-burner/classic-1-burner-butane-camping-stove/SAP_2000037885.html"
+    },
+    "sample_cuvette": {
+      "name": "PerkinElmer Special Quartz Macro Cuvette 100 mm",
+      "source": "https://www.fishersci.com/shop/products/special-quartz-macro-cuvette-w-2/502093281"
+    },
+    "cortado_mug": {
+      "name": "Discommon Goods Cortado Cup",
+      "source": "https://discommongoods.com/collections/not-sculptures/products/cortado-cup"
     }
   }
 }

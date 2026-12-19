@@ -651,6 +651,35 @@ try {
     "www.mccormick.com",
   );
   await noOverflow();
+  await page.goto(origin + "/?q=Nalgene+2104-0016");
+  await link("Real Products").click();
+  const name =
+    "Thermo Scientific Nalgene 2104-0016 Wide-Mouth HDPE Bottle 500 mL";
+  await link("Open " + name).click();
+  await ready("nalgene_2104_0016");
+  await page
+    .locator(".room-summary")
+    .filter({ hasText: "44 mm bore" })
+    .waitFor();
+  await noOverflow();
+  await page.goto(origin + "/?collection=products&q=ketchup");
+  await link("Open Heinz Tomato Ketchup").click();
+  await ready("ketchup");
+  await page
+    .locator(".room-summary")
+    .getByRole("link", { name: "Ketchup squeeze bottle" })
+    .click();
+  await ready("ketchup_squeeze_bottle");
+  await page.goto(origin + "/?q=anvil_to_tower");
+  await link("Simulation Components").click();
+  await link("Open Anvil to tower").waitFor();
+  await link("Parametric Assets").click();
+  await page.getByRole("searchbox").fill("cabover drop side");
+  await link("Open Cabover drop side").waitFor();
+  await audit("collections");
+  console.log(
+    "Product references, package variants and collection navigation passed",
+  );
   await page.goto(origin + "/?id=nonexistent");
   await page.getByText("Asset not found").waitFor();
   await link("Browse models").click();

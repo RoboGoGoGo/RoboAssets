@@ -119,7 +119,7 @@ export function retail(files, version) {
     return {
       ...row,
       kind: "Models",
-      collection: "retail expansion",
+      supplement: "retail expansion",
       codes: [],
       joints: [],
       file: deflateSync(files[stem + ".glb"]).toString("base64"),

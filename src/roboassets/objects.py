@@ -2,7 +2,7 @@
 
 from math import sqrt
 
-from .bottles import bottle, dispenser
+from .bottles import bottle, dispenser, lab_bottle
 from .finishes import BRASS, INK, IVORY, OAK, STEEL, TEAL
 from .model import Asset, Part, Site
 from .packaging import jar, tin
@@ -92,6 +92,8 @@ def build_item(name, finish=None, *, spec=None):
             (0, 0.88),
         )
         band("stem", 0.064, 0.87, 1, OAK)
+    elif family == "lab_bottles":
+        markings.append(lab_bottle(spec, color, band, turn))
     elif family == "bottles":
         markings.append(bottle(spec, parts, color, band, turn))
     elif family == "tins":
@@ -188,7 +190,13 @@ def build_item(name, finish=None, *, spec=None):
     else:
         rectangular(spec, parts, color, box)
     sites = ()
-    if name in RETAIL:
+    if family == "lab_bottles":
+        sites = (
+            Site("grasp_left", "body", ("grasp",), (-1, 0, -0.16)),
+            Site("grasp_right", "body", ("grasp",), (1, 0, -0.16)),
+            Site("lid", "cap", ("turn", "lift"), (1, 0, 0)),
+        )
+    elif name in RETAIL:
         grip = "wrap" if family == "tins" else "label"
         sites = (
             Site("grasp_left", grip, ("grasp",), (-1, 0, 0)),

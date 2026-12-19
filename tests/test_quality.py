@@ -29,7 +29,9 @@ def test_evidence_for_every_published_id():
     for entry, row in zip(entries, inventory, strict=True):
         n = entry.name
         assert row["id"] == n
-        assert row["physical_basis"] == "estimated"
+        assert row["physical_basis"] == (
+            "supplier dimensions, estimated mass" if entry.family == "lab_bottles" else "estimated"
+        )
         quality = ra.quality(n)
         values = json.loads(json.dumps(asdict(quality)))
         assert all(items[n][k] == v for k, v in values.items()), n

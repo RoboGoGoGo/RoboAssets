@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { loadAsset, roomTarget, type Asset } from "./assets";
 import {
+  collections,
   format,
   href,
   kindLabels,
@@ -222,7 +223,13 @@ export function Detail({ item }: { item: Item }) {
               )}
               {!layout && item.codes.map((c) => <code key={c}>{c}</code>)}
             </div>
-            <h1>{itemTitle(item)}</h1>
+            <h1>
+              {route.collection === "products" &&
+              item.kind === "model" &&
+              item.product
+                ? item.product.name
+                : itemTitle(item)}
+            </h1>
             <div className="asset-id">
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
@@ -230,13 +237,19 @@ export function Detail({ item }: { item: Item }) {
             {item.kind === "model" && item.quality && (
               <div className="room-summary">
                 <p>
+                  <Link to={{ collection: item.quality.collection }}>
+                    {collections[item.quality.collection]}
+                  </Link>
+                  {" · "}
                   <Link to={{ q: item.quality.grade }}>
                     {item.quality.grade}
                   </Link>
                   {" · "}
                   {item.product ? (
                     <>
-                      {item.collection ? "" : item.product.name + " · "}
+                      {item.supplement || route.collection === "products"
+                        ? ""
+                        : item.product.name + " · "}
                       <a
                         className="link-text"
                         href={item.product.source}
@@ -264,10 +277,37 @@ export function Detail({ item }: { item: Item }) {
                       </a>
                     </p>
                   ))}
-                <p>
-                  Dimensions and mass are estimates. Appearance and behavior
-                  have no physical validation.
-                </p>
+                {item.quality.product_variants.length > 1 && (
+                  <p>
+                    Other models of this product{" · "}
+                    {item.quality.product_variants
+                      .filter((id) => id !== item.name)
+                      .map((id) => (
+                        <Link
+                          className="link-text"
+                          key={id}
+                          to={{ ...route, id }}
+                        >
+                          {label(id)}
+                        </Link>
+                      ))}
+                  </p>
+                )}
+                {item.quality.specification ? (
+                  <p>
+                    {item.quality.specification.material} ·{" "}
+                    {item.quality.specification.capacity_ml} mL ·{" "}
+                    {item.quality.specification.closure_mm} mm closure ·{" "}
+                    {item.quality.specification.bore_mm} mm bore. Diameter and
+                    closed height follow the supplier catalog. Empty mass and
+                    thread behavior are estimates.
+                  </p>
+                ) : (
+                  <p>
+                    Dimensions and mass are estimates. Appearance and behavior
+                    have no physical validation.
+                  </p>
+                )}
               </div>
             )}
             {item.kind === "environment" && item.description && (

@@ -9,6 +9,7 @@ import roboassets as ra
 
 FAMILIES = {
     "bottles": "bottle",
+    "lab_bottles": "lab bottle",
     "pump_bottles": "pump bottle",
     "jars": "jar",
     "tins": "tin",

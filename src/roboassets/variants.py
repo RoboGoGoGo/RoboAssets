@@ -5,7 +5,15 @@ from math import isfinite
 from random import Random
 
 from . import catalog
-from .library import _PRODUCT_TERMS, ENTRIES, _normalize, load, product
+from .library import (
+    _INDEX,
+    ENTRIES,
+    _matches_product,
+    _normalize,
+    _validate_collection,
+    load,
+    product,
+)
 from .model import Finish
 from .modules import build_module
 from .objects import build_item
@@ -72,10 +80,12 @@ def design_for(name):
     return _BY_NAME[name]
 
 
-def designs(query="", *, family=None, motion=None, component=None, width_mm=None):
+def designs(query="", *, family=None, motion=None, component=None, width_mm=None, collection=None):
     """One row per design. A width selects lines that can build that size, including
-    intermediate widths. Use search(width_mm=...) to look up stocked presets.
+    intermediate widths. Collections here refer to the design’s default ID.
+    Use search(width_mm=...) to look up stocked presets.
     """
+    _validate_collection(collection)
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
     terms = _normalize(query).split()
@@ -83,10 +93,11 @@ def designs(query="", *, family=None, motion=None, component=None, width_mm=None
         t
         for t in _TEMPLATES.values()
         if (family is None or t.family == family)
+        and (collection is None or _INDEX[t.default_id].collection == collection)
         and (motion is None or t.motion == motion)
         and (component is None or component in t.components)
         and (width_mm is None or (t.widths_mm and t.widths_mm[0] <= width_mm <= t.widths_mm[-1]))
-        and all(word in t.key or word in _PRODUCT_TERMS.get(t.default_id, "") for word in terms)
+        and all(word in t.key or _matches_product(t.default_id, word) for word in terms)
     )
 
 

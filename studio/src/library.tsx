@@ -16,6 +16,8 @@ import {
   X,
 } from "lucide-react";
 import {
+  collections,
+  type Collection,
   dimensions,
   format,
   kindLabels,
@@ -140,8 +142,12 @@ export function Card({
       route.sort === "small" ||
       route.sort === "large" ||
       /\d/.test(route.q ?? ""));
-  const title =
-    model && item.line && !exact ? label(item.line) : itemTitle(item);
+  const product = route.collection === "products" && model && item.product;
+  const title = product
+    ? product.name
+    : model && item.line && !exact
+      ? label(item.line)
+      : itemTitle(item);
   const robots = item.kind === "environment" ? item.robots : undefined;
   return (
     <article className="card">
@@ -171,7 +177,7 @@ export function Card({
             </span>
           ) : (
             <span>
-              {sizes && !exact && (
+              {sizes && !exact && !product && (
                 <span
                   className="width-count"
                   title={`Whole millimetres in Python · ${sizes.length} preset downloads`}
@@ -181,7 +187,7 @@ export function Card({
                     : `${sizes[0].size[0]}–${sizes[sizes.length - 1].size[0]} mm`}
                 </span>
               )}
-              {subtitle(item)}
+              {product ? label(item.name) : subtitle(item)}
             </span>
           )}
         </div>
@@ -364,7 +370,14 @@ export function Library() {
   const page = Math.max(1, Math.min(route.page ?? 1, pages));
   const shown = result.slice((page - 1) * pageSize, page * pageSize);
   const filters = modelFilters.filter((key) => route[key]).length;
-  const noun = section === "saved" ? "assets" : models ? "designs" : section;
+  const noun =
+    route.collection === "products"
+      ? "products"
+      : section === "saved"
+        ? "assets"
+        : models
+          ? "designs"
+          : section;
   return (
     <div
       className={"library " + (section === "saved" ? "library-saved" : section)}
@@ -393,6 +406,23 @@ export function Library() {
           </ExportPack>
         )}
       </div>
+      {models && (
+        <nav className="collection-tabs" aria-label="Model collections">
+          {(
+            [undefined, ...Object.keys(collections)] as (
+              Collection | undefined
+            )[]
+          ).map((key) => (
+            <Link
+              key={key ?? "all"}
+              to={{ ...route, collection: key, page: undefined }}
+              aria-current={route.collection === key ? "page" : undefined}
+            >
+              {key ? collections[key] : "All designs"}
+            </Link>
+          ))}
+        </nav>
+      )}
       <div className="browse">
         {models && (
           <Categories counts={counts} total={total} armCount={armCount} />
@@ -403,12 +433,16 @@ export function Library() {
             <p role="status">
               <strong>{format(result.length)}</strong>{" "}
               {result.length === 1 ? noun.slice(0, -1) : noun}
-              {models && !filters && !route.q && !route.category && (
-                <span className="families">
-                  {" "}
-                  in {catalog.filters.family.length} families
-                </span>
-              )}
+              {models &&
+                !route.collection &&
+                !filters &&
+                !route.q &&
+                !route.category && (
+                  <span className="families">
+                    {" "}
+                    in {catalog.filters.family.length} families
+                  </span>
+                )}
               {section === "saved" && (
                 <span className="families"> on this device</span>
               )}

@@ -1,0 +1,226 @@
+{
+  "nalgene_2104_0001": {
+    "capacity_ml": 30,
+    "material": "HDPE",
+    "closure_mm": 28,
+    "bore_mm": 21,
+    "diameter_mm": 34,
+    "height_mm": 63
+  },
+  "nalgene_2104_0002": {
+    "capacity_ml": 60,
+    "material": "HDPE",
+    "closure_mm": 28,
+    "bore_mm": 21,
+    "diameter_mm": 39,
+    "height_mm": 86
+  },
+  "nalgene_2104_0004": {
+    "capacity_ml": 125,
+    "material": "HDPE",
+    "closure_mm": 38,
+    "bore_mm": 28,
+    "diameter_mm": 50,
+    "height_mm": 99
+  },
+  "nalgene_2104_0008": {
+    "capacity_ml": 250,
+    "material": "HDPE",
+    "closure_mm": 43,
+    "bore_mm": 33,
+    "diameter_mm": 61,
+    "height_mm": 131
+  },
+  "nalgene_2104_0016": {
+    "capacity_ml": 500,
+    "material": "HDPE",
+    "closure_mm": 53,
+    "bore_mm": 44,
+    "diameter_mm": 73,
+    "height_mm": 168
+  },
+  "nalgene_2104_0032": {
+    "capacity_ml": 1000,
+    "material": "HDPE",
+    "closure_mm": 63,
+    "bore_mm": 53,
+    "diameter_mm": 91,
+    "height_mm": 199
+  },
+  "nalgene_2104_0048": {
+    "capacity_ml": 1500,
+    "material": "HDPE",
+    "closure_mm": 63,
+    "bore_mm": 52,
+    "diameter_mm": 91,
+    "height_mm": 284
+  },
+  "nalgene_2120_0005": {
+    "capacity_ml": 2000,
+    "material": "HDPE",
+    "closure_mm": 100,
+    "bore_mm": 89,
+    "diameter_mm": 119,
+    "height_mm": 244
+  },
+  "nalgene_2120_0010": {
+    "capacity_ml": 4000,
+    "material": "HDPE",
+    "closure_mm": 100,
+    "bore_mm": 89,
+    "diameter_mm": 153,
+    "height_mm": 288
+  },
+  "nalgene_2006_9125": {
+    "capacity_ml": 4,
+    "material": "PPCO",
+    "closure_mm": 13,
+    "bore_mm": 8,
+    "diameter_mm": 16,
+    "height_mm": 41
+  },
+  "nalgene_2006_9025": {
+    "capacity_ml": 8,
+    "material": "PPCO",
+    "closure_mm": 20,
+    "bore_mm": 14,
+    "diameter_mm": 25,
+    "height_mm": 45
+  },
+  "nalgene_2006_9050": {
+    "capacity_ml": 15,
+    "material": "PPCO",
+    "closure_mm": 20,
+    "bore_mm": 14,
+    "diameter_mm": 25,
+    "height_mm": 58
+  },
+  "nalgene_2006_0001": {
+    "capacity_ml": 30,
+    "material": "PPCO",
+    "closure_mm": 20,
+    "bore_mm": 14,
+    "diameter_mm": 34,
+    "height_mm": 61
+  },
+  "nalgene_2006_0002": {
+    "capacity_ml": 60,
+    "material": "PPCO",
+    "closure_mm": 20,
+    "bore_mm": 14,
+    "diameter_mm": 37,
+    "height_mm": 85
+  },
+  "nalgene_2006_0004": {
+    "capacity_ml": 125,
+    "material": "PPCO",
+    "closure_mm": 24,
+    "bore_mm": 18,
+    "diameter_mm": 50,
+    "height_mm": 101
+  },
+  "nalgene_2006_0008": {
+    "capacity_ml": 250,
+    "material": "PPCO",
+    "closure_mm": 24,
+    "bore_mm": 18,
+    "diameter_mm": 61,
+    "height_mm": 133
+  },
+  "nalgene_2006_0016": {
+    "capacity_ml": 500,
+    "material": "PPCO",
+    "closure_mm": 28,
+    "bore_mm": 21,
+    "diameter_mm": 73,
+    "height_mm": 170
+  },
+  "nalgene_2006_0032": {
+    "capacity_ml": 1000,
+    "material": "PPCO",
+    "closure_mm": 38,
+    "bore_mm": 27,
+    "diameter_mm": 91,
+    "height_mm": 216
+  },
+  "nalgene_2203_0005": {
+    "capacity_ml": 2000,
+    "material": "PPCO",
+    "closure_mm": 38,
+    "bore_mm": 25,
+    "diameter_mm": 121,
+    "height_mm": 249
+  },
+  "nalgene_2203_0010": {
+    "capacity_ml": 4000,
+    "material": "PPCO",
+    "closure_mm": 38,
+    "bore_mm": 25,
+    "diameter_mm": 152,
+    "height_mm": 333
+  },
+  "nalgene_2203_0020": {
+    "capacity_ml": 8000,
+    "material": "PPCO",
+    "closure_mm": 53,
+    "bore_mm": 37,
+    "diameter_mm": 193,
+    "height_mm": 409
+  },
+  "nalgene_1600_0001": {
+    "capacity_ml": 30,
+    "material": "FEP",
+    "closure_mm": 20,
+    "bore_mm": 14,
+    "diameter_mm": 32,
+    "height_mm": 75
+  },
+  "nalgene_1600_0002": {
+    "capacity_ml": 60,
+    "material": "FEP",
+    "closure_mm": 20,
+    "bore_mm": 14,
+    "diameter_mm": 39,
+    "height_mm": 84
+  },
+  "nalgene_1600_0004": {
+    "capacity_ml": 125,
+    "material": "FEP",
+    "closure_mm": 24,
+    "bore_mm": 17,
+    "diameter_mm": 46,
+    "height_mm": 115
+  },
+  "nalgene_1600_0008": {
+    "capacity_ml": 250,
+    "material": "FEP",
+    "closure_mm": 24,
+    "bore_mm": 17,
+    "diameter_mm": 60,
+    "height_mm": 134
+  },
+  "nalgene_1600_0016": {
+    "capacity_ml": 500,
+    "material": "FEP",
+    "closure_mm": 28,
+    "bore_mm": 20,
+    "diameter_mm": 73,
+    "height_mm": 166
+  },
+  "nalgene_1600_0032": {
+    "capacity_ml": 1000,
+    "material": "FEP",
+    "closure_mm": 38,
+    "bore_mm": 26,
+    "diameter_mm": 90,
+    "height_mm": 203
+  },
+  "nalgene_1600_0064": {
+    "capacity_ml": 2000,
+    "material": "FEP",
+    "closure_mm": 38,
+    "bore_mm": 24,
+    "diameter_mm": 121,
+    "height_mm": 245
+  }
+}

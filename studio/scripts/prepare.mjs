@@ -221,6 +221,20 @@ for (const row of entries) {
   if (kind === "Models" && !robotIndex.configurations?.[name]) {
     const quality = audit.items[name];
     const product = products[name];
+    assert(
+      ["products", "parametric", "simulation"].includes(quality.collection),
+      name,
+    );
+    assert.equal(quality.collection === "products", Boolean(product), name);
+    if (product) {
+      assert(quality.product_variants.includes(name), name);
+      for (const id of quality.product_variants)
+        assert.deepEqual(
+          audit.items[id].product_variants,
+          quality.product_variants,
+          name,
+        );
+    } else assert.deepEqual(quality.product_variants, [], name);
     if (fields.product) assert.deepEqual(product, fields.product, name);
     assert.equal(quality.grade, product ? "Q1" : "Q0", name);
     for (const ref of quality.references)
