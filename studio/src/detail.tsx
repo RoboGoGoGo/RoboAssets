@@ -153,6 +153,7 @@ export function Detail({ item }: { item: Item }) {
   function update(patch: Partial<Settings>) {
     setSettings((s) => ({
       ...s,
+      ...(patch.points ? { driving: false } : {}),
       ...(patch.selected !== undefined || patch.isolate || patch.explode
         ? { follow: false }
         : {}),

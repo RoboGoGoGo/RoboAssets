@@ -348,6 +348,23 @@ class Visuals:
         for live, local in self._groups[key]:
             np.matmul(matrix, local, out=live)
 
+    def set_vehicle(self, vehicle):
+        """Display a driven native vehicle. A world update restores the rigid pose."""
+        place = vehicle.place
+        original = next((p for p in self._places if p.name == place.name), None)
+        pieces = self._groups.get(f"{place.name}.body", ())
+        parts = [p for p in place.asset.parts if p.visible]
+        if original is None or original.asset != place.asset or len(parts) != len(pieces):
+            raise ValueError("Expected a matching native vehicle placement")
+        root = place.root
+        poses = {}
+        for wheel in vehicle.wheels:
+            matrix = root @ wheel.transform
+            for name in wheel.members:
+                poses[name] = matrix
+        for part, (live, local) in zip(parts, pieces, strict=True):
+            np.matmul(poses.get(part.name, root), local, out=live)
+
     def set_joint(self, placement, joint, q):
         """Preview one joint without a world. The next simulation update restores its state."""
         place = next((p for p in self._places if p.name == placement), None)

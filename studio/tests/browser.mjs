@@ -231,6 +231,38 @@ try {
   assert.equal(await field("Chassis").inputValue(), "tandem_water_body");
   await shoot("truck");
   await audit("truck");
+  await button("Drive").click();
+  const telemetry = page.locator(".drive-stats");
+  await telemetry.waitFor();
+  const readDrive = (pattern) =>
+    page.waitForFunction(
+      (pattern) =>
+        new RegExp(pattern).test(
+          document.querySelector(".drive-stats")?.textContent ?? "",
+        ),
+      pattern.source,
+    );
+  await page.keyboard.down("w");
+  await page.keyboard.down("a");
+  await readDrive(/^[1-9].*32° L$/);
+  await page.keyboard.up("w");
+  await page.keyboard.up("a");
+  await page.keyboard.down("Space");
+  await readDrive(/^0\.0 km\/h/);
+  await page.keyboard.up("Space");
+  await button("Reset drive").click();
+  await readDrive(/^0\.0 km\/h · 0\.0 m · 0°$/);
+  const reverse = await button("Reverse").boundingBox();
+  await page.mouse.move(reverse.x + 10, reverse.y + 10);
+  await page.mouse.down();
+  await readDrive(/^-/);
+  await page.mouse.move(10, 10);
+  await page.mouse.up();
+  await readDrive(/^0\.0 km\/h/);
+  await audit("drive");
+  await button("Exit drive").click();
+  await button("Drive").waitFor();
+  assert.equal(await telemetry.count(), 0);
   await button("Save Tandem water body").click();
   await link("Saved 2").click();
   await link("Open Tandem water body").waitFor();

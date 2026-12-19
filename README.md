@@ -174,7 +174,34 @@ assembled = ra.load("cabover_flat_deck", fidelity="L1")
 print(ra.search(component="flat_deck_module"))
 ```
 
-All 48 combinations are checked against their assembled presets. These vehicles represent parked equipment. Steering, driving, wheel rotation and powered lifting are outside the models.
+All 48 combinations are checked against their assembled presets.
+
+### Drive a car or truck
+
+[Search for drivable vehicles in Studio](http://127.0.0.1:3019/?q=drivable) and choose **Drive** on a model. Hold **W/S** for forward and reverse, **A/D** to steer and **Space** to brake. The on-screen buttons also support simultaneous steering and throttle. Try a [sedan](http://127.0.0.1:3019/?id=family_sedan) and a [tandem tanker](http://127.0.0.1:3019/?id=tandem_water_body) to compare turning radii. The camera follows the vehicle over a metric grid. Exit Drive to restore the parked model.
+
+`ra.ROAD_IDS` covers ten passenger vehicles and pickups, eight buses and vans, four bare chassis and all 48 assembled trucks. Use the assembled model to move a truck and body together. A separate cargo module, a miniature or a forklift has no road controls.
+
+```python
+import roboassets as ra
+
+start = ra.Place("truck", ra.load("tandem_water_body"), yaw=0.5)
+truck = ra.Vehicle(start)
+truck.drive(4.0)                         # metres forward
+turn = truck.drive(6.0, steering=0.35)   # radians, positive left
+print(turn.center, turn.yaw)
+print([(wheel.steering, wheel.roll) for wheel in truck.wheels])
+
+# Optional RoboGraphics preview
+view = ra.Visuals([start])
+view.set_vehicle(truck)
+truck.drive(-6.0, steering=0.35)         # retrace the turn
+view.set_vehicle(truck)
+```
+
+Each call advances the vehicle and returns a new immutable placement. At zero yaw the nose points along −X. Signed travel follows the center of the rear axle group. The virtual front steering angle is limited to ±32°. The front wheels use different inner and outer angles, and each wheel rolls according to its radius and path. Tandems use a single effective rear axle with fixed parallel wheels.
+
+This is a level-ground kinematic model. It omits tire forces, suspension, collision response and powered lifting. Use `vehicle.place` when creating a new world at the resulting pose. The physics body remains rigid and `Visuals.update(world)` restores its simulated pose. Downloads retain their rest geometry.
 
 ### Assemble a fixture
 
@@ -220,7 +247,7 @@ chair = ra.load("spindle_chair", fidelity="L1")
 print(ra.Place("chair", chair).interaction_points()["seat"])
 ```
 
-The products in these displays are rigid bodies with estimated dimensions and masses. Use L1 for open spaces such as pallet channels, shelf bays and the cells in masonry blocks. Rounded parts use box contact envelopes. The three miniature transport families are roughly 1:32. The new fleet uses full-scale dimensions. Wheels, handles and controls remain fixed. Motors and instruments are unpowered, and foods are rigid.
+The products in these displays are rigid bodies with estimated dimensions and masses. Use L1 for open spaces such as pallet channels, shelf bays and the cells in masonry blocks. Rounded parts use box contact envelopes. The three miniature transport families are roughly 1:32. The full-scale [road vehicles](#drive-a-car-or-truck) support kinematic driving. The miniature wheels and controls remain fixed. Motors and instruments are unpowered, and foods are rigid.
 
 ### Match a fitting to a socket
 

@@ -60,6 +60,16 @@ test("every model, layout and downloadable file resolves in the static export in
   }
 });
 
+test("find drivable models and get a vehicle-specific Python example", () => {
+  const road = ids({ q: "drivable" });
+  assert.equal(road.length, 70);
+  for (const id of road) {
+    const code = pythonCode(byName.get(id));
+    assert(code.includes('ra.load("' + id + '")'));
+    assert(code.includes("vehicle.drive("));
+  }
+});
+
 test("product lines have category, mechanism, width and material filters", () => {
   const vises = search({
     category: "machinery",

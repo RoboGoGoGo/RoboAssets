@@ -3,11 +3,13 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createAssembly, type Pose } from "./assembly";
 import { type Asset } from "./assets";
-import { type Item } from "./catalog";
+import { isRoadVehicle, type Item } from "./catalog";
+import { createDrive } from "./vehicle";
 import { contactShadow } from "./ground";
 import { overview, releaseObject, studioLight } from "./lighting";
 
 export type Settings = Pose & {
+  driving?: boolean;
   grid: boolean;
   points: boolean;
   rotate: boolean;
@@ -94,6 +96,20 @@ export async function createViewer(
     disposed = false,
     autoFit = true,
     focused: Framing = "all";
+  const drive = isRoadVehicle(item)
+    ? createDrive(asset, root, invalidate)
+    : undefined;
+  // Rotate the cached underbody footprint in the ground plane.
+  shadow.plane.rotation.order = "YXZ";
+  function resetDrive() {
+    drive?.reset(true);
+    shadow.plane.rotation.y = 0;
+    grid.position.x = grid.position.z = 0;
+    grid.visible = false;
+    shadow.update(assembly.base, bounds);
+    renderer.shadowMap.needsUpdate = true;
+    fit(hero);
+  }
   let last = 0;
   const unit = new T.Vector3();
   function draw(time: number) {
@@ -103,11 +119,22 @@ export async function createViewer(
       controls.update(Math.min(0.1, (time - last) / 1000));
       invalidate();
     }
+    if (current.driving && drive) {
+      // Follow the catalog origin. Wrap the ground by whole cells to avoid
+      // drift on long trips and reuse both shadow maps on straight runs.
+      const turning = drive.tick(Math.min(0.1, (time - last) / 1000));
+      grid.position.x = -(drive.pose.x % gridStep) * scale;
+      grid.position.z = (drive.pose.y % gridStep) * scale;
+      if (turning) {
+        shadow.plane.rotation.y = drive.pose.yaw;
+        renderer.shadowMap.needsUpdate = true;
+      }
+    }
     last = time;
     const above = camera.position.y > assembly.base;
     shadow.plane.visible =
       above && current.mode === "solid" && !current.isolate && !current.explode;
-    grid.visible = current.grid && above;
+    grid.visible = (current.grid || !!current.driving) && above;
     renderer.render(scene, camera);
     if (current.points && !current.isolate && current.mode !== "collision") {
       // Offset coincident labels in screen space. A leader line still
@@ -232,6 +259,14 @@ export async function createViewer(
         distance = Math.max(distance, point.dot(forward) + needed / tan);
       }
     });
+    if (current?.driving) {
+      // Leave enough space for the longest diagonal at any heading.
+      const radius = (extent.length() * scale) / 2;
+      distance = Math.max(
+        distance,
+        radius / Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.78)),
+      );
+    }
     camera.position.copy(target).addScaledVector(forward, distance);
     camera.near = Math.max(0.00001, Math.min(distance / 500, 0.002));
     camera.updateProjectionMatrix();
@@ -252,7 +287,14 @@ export async function createViewer(
   function apply(next: Settings) {
     const prev = current;
     current = next;
+    const switchDrive = !!next.driving !== !!prev?.driving;
+    if (switchDrive && drive) {
+      drive.reset(!!next.driving);
+      shadow.plane.rotation.y = 0;
+      grid.position.x = grid.position.z = 0;
+    }
     const poseChanged =
+      switchDrive ||
       !prev ||
       next.follow !== prev.follow ||
       next.roomView !== prev.roomView ||
@@ -269,7 +311,8 @@ export async function createViewer(
         next.mode === "solid" &&
         !next.isolate &&
         !next.explode &&
-        (!prev ||
+        (switchDrive ||
+          !prev ||
           prev.mode !== "solid" ||
           prev.isolate ||
           prev.explode ||
@@ -286,7 +329,7 @@ export async function createViewer(
       }
     }
     controls.autoRotate = next.rotate;
-    if (!prev) fit(hero, next.follow ? "selection" : "all");
+    if (!prev || switchDrive) fit(hero, next.follow ? "selection" : "all");
     else if (
       (next.follow && (!prev.follow || next.roomView !== prev.roomView)) ||
       (prev.follow && !next.follow && !next.selected)
@@ -322,6 +365,7 @@ export async function createViewer(
         : undefined;
   }
   function up(event: PointerEvent) {
+    if (current?.driving) return;
     const from = start;
     start = undefined;
     if (
@@ -402,6 +446,7 @@ export async function createViewer(
     observer.disconnect();
     cancelAnimationFrame(frame);
     controls.dispose();
+    drive?.dispose();
     assembly.dispose();
     outline.dispose();
     grid.dispose();
@@ -412,6 +457,8 @@ export async function createViewer(
   }
   signal.addEventListener("abort", dispose, { once: true });
   return {
+    drive,
+    resetDrive,
     apply,
     zoom,
     view: (name: CameraView) => fit(views[name]),

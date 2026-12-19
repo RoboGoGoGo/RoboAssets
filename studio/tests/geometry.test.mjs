@@ -4,6 +4,8 @@ import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { isRoadVehicle } from "../src/catalog.ts";
+import { createDrive, roadWheels, travel } from "../src/vehicle.ts";
 import { createAssembly } from "../src/assembly.ts";
 import { decodeAsset, fractionAt, interactionPoints } from "../src/assets.ts";
 import { controlGroups, noteName } from "../src/controlGroups.ts";
@@ -45,6 +47,70 @@ function near(actual, expected, tolerance = 1e-6) {
     `Expected ${actual} ≈ ${expected}`,
   );
 }
+
+test("all road models have paired wheels and reversible steering", () => {
+  const road = all.filter(isRoadVehicle);
+  assert.equal(road.length, 70);
+  assert(!road.some((item) => item.name === "flat_deck_module"));
+  for (const { name } of road) {
+    const asset = load(name);
+    const gear = roadWheels(asset);
+    const pose = { x: 0, y: 0, yaw: 0 };
+    assert.equal(
+      gear.wheels.length,
+      name.startsWith("tandem_") || name === "intercity_coach" ? 6 : 4,
+    );
+    assert(gear.wheels.every((w) => w.parts.length === 3));
+    travel(gear, pose, 4, 0.35);
+    const [left, right] = gear.wheels;
+    assert(left.steering > right.steering && right.steering > 0);
+    assert(Math.abs(left.roll) < Math.abs(right.roll));
+    assert(gear.wheels.slice(2).every((w) => w.steering === 0));
+    if (name === "family_sedan") {
+      near(pose.x, -3.64896593257416);
+      near(pose.y, -1.69290184574041);
+      near(pose.yaw, 0.50771739016138);
+      near(left.roll, -11.81796051125639);
+    }
+    travel(gear, pose, -4, 0.35);
+    for (const value of Object.values(pose)) near(value, 0);
+    for (const w of gear.wheels) near(w.roll, 0);
+  }
+});
+
+test("driving steers the complete front wheel, lights the brakes and resets the rig", async () => {
+  const { asset, assembly } = await instantiate("family_sedan");
+  const root = assembly.group.children[0];
+  const tire = root.getObjectByName("body_1");
+  const rim = root.getObjectByName("body_2");
+  const tail = root.getObjectByName("body_22");
+  const original = tail.material;
+  const restTire = tire.matrix.clone();
+  const restRim = rim.matrix.clone();
+  const drive = createDrive(asset, root, () => {});
+  drive.reset(true);
+  drive.input("forward", true);
+  drive.input("left", true);
+  for (let i = 0; i < 10; i++) drive.tick(0.05);
+  assert(root.rotation.y > 0);
+  assert(!tire.matrix.equals(restTire));
+  assert(!rim.matrix.equals(restRim));
+  const delta = tire.matrix.clone().multiply(restTire.clone().invert());
+  const moved = delta.multiply(restRim);
+  moved.elements.forEach((v, i) => near(v, rim.matrix.elements[i]));
+  const pose = { ...drive.pose };
+  drive.input("brake", true);
+  drive.tick(0.05);
+  assert.deepEqual(drive.pose, pose);
+  assert(tail.material.emissiveIntensity > 1);
+  drive.reset(false);
+  assert(tire.matrix.equals(restTire));
+  assert(rim.matrix.equals(restRim));
+  assert.equal(tail.material, original);
+  assert.equal(root.rotation.y, 0);
+  drive.dispose();
+  assembly.dispose();
+});
 
 test("wood and stone share tiles per assembly and stay attached during motion", async () => {
   const { asset, assembly } = await instantiate("writing_desk");

@@ -467,6 +467,16 @@ const modelAliases: Record<string, string> = {
   robot_dog: "quadruped robodog robot dog",
   survey_hexapod: "six legged robot walker tripod gait terrain spider",
 };
+export function isRoadVehicle(item: Item) {
+  return (
+    item.kind === "model" &&
+    (["passenger_vehicles", "public_transport", "truck_chassis"].includes(
+      item.family,
+    ) ||
+      item.family.endsWith("_fleet"))
+  );
+}
+
 function terms(item: Item) {
   const tags =
     item.kind === "model"
@@ -485,6 +495,7 @@ function terms(item: Item) {
           familyAliases[item.family],
           modelAliases[item.name],
           item.family.endsWith("_fleet") ? "truck" : "",
+          isRoadVehicle(item) ? "drivable" : "",
           item.codes.length ? "barcode" : "",
           item.components.length ? "modular" : "",
           supportsPreset(item) ? "configurable" : "",

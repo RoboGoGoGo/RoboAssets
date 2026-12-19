@@ -1,7 +1,13 @@
 import { gunzipSync, unzlibSync } from "fflate";
 import { widthCode } from "../../browser/designs.ts";
 import type { Pattern } from "./finishes";
-import type { Catalog, Item, Manifest, Vec3 } from "./catalog";
+import {
+  isRoadVehicle,
+  type Catalog,
+  type Item,
+  type Manifest,
+  type Vec3,
+} from "./catalog.ts";
 
 export type Joint = {
   name: string;
@@ -53,6 +59,7 @@ export function fractionAt(joint: Control, value = 0) {
   return (value - (joint.lower ?? 0)) / joint.travel;
 }
 export type Part = {
+  round_axis?: string;
   name: string;
   center: Vec3;
   link: string;
@@ -227,6 +234,13 @@ objects = ra.place_environment(
     widths_mm={"${instance}": ${width}},
 )`;
   }
+  if (isRoadVehicle(item))
+    return `import roboassets as ra
+
+model = ra.load("${item.name}")
+vehicle = ra.Vehicle(ra.Place("road", model))
+pose = vehicle.drive(4.0, steering=0.35)
+print(pose.center, pose.yaw)`;
   if (item.kind === "model" && item.line) return widthCode(item, width);
   if (
     item.kind === "model" &&

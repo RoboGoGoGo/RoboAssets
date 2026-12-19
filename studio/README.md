@@ -36,6 +36,14 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` from the matching checkout. The release includes this file so normal startup needs no rendering. The [release guide](#release-inputs) explains how to rebuild it locally with Chromium.
 
+## Drive a vehicle
+
+Search for [drivable](http://127.0.0.1:3019/?q=drivable), open a [family sedan](http://127.0.0.1:3019/?id=family_sedan) or [cabover truck](http://127.0.0.1:3019/?id=cabover_drop_side), and press **Drive**. Each of the 70 road vehicles uses its own wheelbase, track and tire size. On a truck, changing **Chassis** or **Truck body** opens that configuration at rest.
+
+Hold **W** to accelerate or **S** to reverse. Hold **A** or **D** to steer and **Space** to brake. You can also hold two on-screen buttons together. Release the controls to slow down and straighten the wheels. Drag to orbit and scroll to zoom. The readout shows signed speed, total path length and steering angle. **Reset drive** restarts the trip and **Exit drive** restores inspection controls. The grid moves under the vehicle as the camera follows it.
+
+Drive is a low-speed kinematic preview on level ground. The lamps are emissive surfaces and the brake lights respond to the brake command. The preview leaves downloads unchanged. Open **Use in Python** to copy a [driving example](../README.md#drive-a-car-or-truck).
+
 ## Inspect a workspace
 
 - Press `/` or `Ctrl/Cmd K` to search the current section. Try `RA101`, `truck chassis`, `740 mm` or `cnc mill`. Use **Filters** for family, motion, materials, mechanisms, actions, size or setting. The list view shows width, depth and height at rest in millimetres.

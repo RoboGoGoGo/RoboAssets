@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  Car,
   Box,
   Boxes,
   ChevronDown,
@@ -21,6 +22,7 @@ import {
   SquareDashed,
   X,
 } from "lucide-react";
+import { DrivePad } from "./drivePad";
 import { interactionPoints, type Asset } from "./assets";
 import { label, type Item } from "./catalog";
 import { useStudio } from "./ui";
@@ -170,7 +172,10 @@ export function Viewport({
             </button>
           ))}
         </div>
-        {ready && (
+        {ready && settings.driving && viewer.drive && (
+          <DrivePad viewer={viewer} exit={() => update({ driving: false })} />
+        )}
+        {ready && !settings.driving && (
           <>
             <div className="stage-actions">
               <label className="view-picker glass">
@@ -360,25 +365,48 @@ export function Viewport({
         <div
           className="ruler"
           ref={ruler}
-          hidden={!ready}
+          hidden={!ready || settings.driving}
           title="Approximate scale at orbit centre"
         />
       </div>
       <div className="stage-foot" id="view-help">
-        {ready ? (
+        {ready && settings.driving ? (
+          <span>Hold W/S to drive · A/D to steer · Space to brake</span>
+        ) : ready ? (
           <>
-            <span className="hints">
-              {item.kind === "model" ? (
-                <Orbit size={16} />
-              ) : (
-                <MousePointer2 size={16} />
-              )}
-              {settings.mode === "collision"
-                ? "Contact shapes · Select to inspect"
-                : item.kind === "model"
-                  ? "Drag to orbit · Scroll to zoom"
-                  : "Select an object · Drag to orbit"}
-            </span>
+            {viewer.drive ? (
+              <button
+                className="btn primary"
+                onClick={() => {
+                  setAngle("overview");
+                  update({
+                    driving: true,
+                    mode: "solid",
+                    isolate: false,
+                    selected: "",
+                    explode: 0,
+                    points: false,
+                    rotate: false,
+                  });
+                }}
+              >
+                <Car size={17} />
+                Drive
+              </button>
+            ) : (
+              <span className="hints">
+                {item.kind === "model" ? (
+                  <Orbit size={16} />
+                ) : (
+                  <MousePointer2 size={16} />
+                )}
+                {settings.mode === "collision"
+                  ? "Contact shapes · Select to inspect"
+                  : item.kind === "model"
+                    ? "Drag to orbit · Scroll to zoom"
+                    : "Select an object · Drag to orbit"}
+              </span>
+            )}
             <span className="sr-only">
               Use arrow keys to orbit, plus and minus to zoom, and R to reset
               the camera.
