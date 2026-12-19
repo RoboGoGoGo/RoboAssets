@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Car,
+  ArrowDownToLine,
   Box,
   Boxes,
   ChevronDown,
@@ -22,6 +23,7 @@ import {
   SquareDashed,
   X,
 } from "lucide-react";
+import { DropPanel } from "./dropPanel";
 import { DrivePad } from "./drivePad";
 import { interactionPoints, type Asset } from "./assets";
 import { itemTitle, label, type Item } from "./catalog";
@@ -175,7 +177,7 @@ export function Viewport({
         {ready && settings.driving && viewer.drive && (
           <DrivePad viewer={viewer} exit={() => update({ driving: false })} />
         )}
-        {ready && !settings.driving && (
+        {ready && !settings.driving && !settings.dropping && (
           <>
             <div className="stage-actions">
               <label className="view-picker glass">
@@ -370,11 +372,31 @@ export function Viewport({
         />
       </div>
       <div className="stage-foot" id="view-help">
-        {ready && settings.driving ? (
+        {ready && settings.dropping && viewer.proxy ? (
+          <DropPanel viewer={viewer} exit={() => update({ dropping: false })} />
+        ) : ready && settings.driving ? (
           <span>Hold W/S to drive · A/D to steer · Space to brake</span>
         ) : ready ? (
           <>
-            {viewer.drive ? (
+            {viewer.proxy ? (
+              <button
+                className="btn primary"
+                onClick={() => {
+                  setAngle("overview");
+                  update({
+                    dropping: true,
+                    mode: "solid",
+                    isolate: false,
+                    selected: "",
+                    explode: 0,
+                    points: false,
+                    rotate: false,
+                  });
+                }}
+              >
+                <ArrowDownToLine size={17} /> Drop test
+              </button>
+            ) : viewer.drive ? (
               <button
                 className="btn primary"
                 onClick={() => {

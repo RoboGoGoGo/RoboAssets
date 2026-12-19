@@ -2,14 +2,17 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createAssembly, type Pose } from "./assembly";
-import { type Asset } from "./assets";
+import { dropProxy, type Asset } from "./assets";
 import { isRoadVehicle, type Item } from "./catalog";
+import type { DropFrame } from "./drop";
+import { vector } from "./geometry";
 import { createDrive } from "./vehicle";
 import { contactShadow } from "./ground";
 import { overview, releaseObject, studioLight } from "./lighting";
 
 export type Settings = Pose & {
   driving?: boolean;
+  dropping?: boolean;
   grid: boolean;
   points: boolean;
   rotate: boolean;
@@ -99,6 +102,30 @@ export async function createViewer(
   const drive = isRoadVehicle(item)
     ? createDrive(asset, root, invalidate)
     : undefined;
+  const proxy = dropProxy(item, asset);
+  const restPosition = group.position.clone();
+  let dropHeight = 0;
+  function showDrop({ position, rotation }: DropFrame, height: number) {
+    if (!proxy || !current?.dropping || disposed) return;
+    group.quaternion.copy(rotation);
+    // Rotate about the proxy centre. Track horizontal motion with the grid.
+    group.position
+      .copy(vector(proxy.center))
+      .multiplyScalar(-scale)
+      .applyQuaternion(group.quaternion);
+    group.position.y += assembly.base + position.y * scale;
+    grid.position.x = -(position.x % gridStep) * scale;
+    grid.position.z = -(position.z % gridStep) * scale;
+    grid.visible = false;
+    shadow.update(assembly.base);
+    renderer.shadowMap.needsUpdate = true;
+    if (dropHeight !== height) {
+      dropHeight = height;
+      fit(hero);
+    }
+    invalidate();
+  }
+
   // Rotate the cached underbody footprint in the ground plane.
   shadow.plane.rotation.order = "YXZ";
   function resetDrive() {
@@ -135,7 +162,8 @@ export async function createViewer(
     const above = camera.position.y > assembly.base;
     shadow.plane.visible =
       above && current.mode === "solid" && !current.isolate && !current.explode;
-    grid.visible = (current.grid || !!current.driving) && above;
+    grid.visible =
+      (current.grid || !!current.driving || !!current.dropping) && above;
     if (assembly.metalDetail) {
       window.clearTimeout(detailTimer);
       assembly.metalDetail(false);
@@ -279,6 +307,14 @@ export async function createViewer(
         distance = Math.max(distance, point.dot(forward) + needed / tan);
       }
     });
+    if (current?.dropping && dropHeight) {
+      // Keep the release and floor in view without zooming during a tumble.
+      const radius = (extent.length() * scale) / 2;
+      target.set(0, assembly.base + radius + (dropHeight * scale) / 2, 0);
+      distance =
+        (radius + (dropHeight * scale) / 2) /
+        Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.83));
+    }
     if (current?.driving) {
       // Leave enough space for the longest diagonal at any heading.
       const radius = (extent.length() * scale) / 2;
@@ -307,6 +343,13 @@ export async function createViewer(
   function apply(next: Settings) {
     const prev = current;
     current = next;
+    const switchDrop = !!next.dropping !== !!prev?.dropping;
+    if (switchDrop) {
+      dropHeight = 0;
+      group.position.copy(restPosition);
+      group.quaternion.identity();
+      grid.position.x = grid.position.z = 0;
+    }
     const switchDrive = !!next.driving !== !!prev?.driving;
     if (switchDrive && drive) {
       drive.reset(!!next.driving);
@@ -314,6 +357,7 @@ export async function createViewer(
       grid.position.x = grid.position.z = 0;
     }
     const poseChanged =
+      switchDrop ||
       switchDrive ||
       !prev ||
       next.follow !== prev.follow ||
@@ -331,7 +375,8 @@ export async function createViewer(
         next.mode === "solid" &&
         !next.isolate &&
         !next.explode &&
-        (switchDrive ||
+        (switchDrop ||
+          switchDrive ||
           !prev ||
           prev.mode !== "solid" ||
           prev.isolate ||
@@ -349,7 +394,8 @@ export async function createViewer(
       }
     }
     controls.autoRotate = next.rotate;
-    if (!prev || switchDrive) fit(hero, next.follow ? "selection" : "all");
+    if (!prev || switchDrive || switchDrop)
+      fit(hero, next.follow ? "selection" : "all");
     else if (
       (next.follow && (!prev.follow || next.roomView !== prev.roomView)) ||
       (prev.follow && !next.follow && !next.selected)
@@ -385,7 +431,7 @@ export async function createViewer(
         : undefined;
   }
   function up(event: PointerEvent) {
-    if (current?.driving) return;
+    if (current?.driving || current?.dropping) return;
     const from = start;
     start = undefined;
     if (
@@ -481,6 +527,8 @@ export async function createViewer(
   return {
     drive,
     resetDrive,
+    proxy,
+    showDrop,
     apply,
     zoom,
     view: (name: CameraView) => fit(views[name]),

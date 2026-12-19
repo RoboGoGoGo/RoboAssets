@@ -24,6 +24,12 @@ Studio shows one card per design. Try the [six toy castles](http://127.0.0.1:301
 
 Studio and Python share detailed [road vehicles and upholstered furniture](studio/README.md#surface-detail). Use **Download GLB** on a Studio model or export it from Python to get the current visual geometry. The versioned 0.21.0 archives below retain the earlier meshes.
 
+### Try a drop test
+
+Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Studio and choose **Drop test**. Compare an upright release with a 25° tilt at the same height. Pause and drag the timeline to inspect the first contact. The [Studio guide](studio/README.md#drop-an-object) covers the controls and limits.
+
+The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on 8,137 free-body presets. For scenes with several objects or more detailed contact geometry, use `ra.make_world` with RoboPhysics in Python.
+
 ## Browse collections
 
 [All designs](http://127.0.0.1:3019/) keeps the complete library. Each preset belongs to one collection. Search, filter and save individual models as before.

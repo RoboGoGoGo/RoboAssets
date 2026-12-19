@@ -417,6 +417,7 @@ try {
     "Camera, labels, collision display, geometry downloads, variants and saved ZIP passed",
   );
   await view("refrigerator");
+  assert.equal(await button("Drop test").count(), 0);
   const closed = await frame();
   const original = await download("Download GLB", "refrigerator.glb");
   await range("Door").press("End");
@@ -662,6 +663,32 @@ try {
     .filter({ hasText: "44 mm bore" })
     .waitFor();
   await noOverflow();
+  const beforeDrop = await frame();
+  await button("Drop test").click();
+  const timeline = range("Drop time");
+  await button("Drop").click();
+  await page.waitForFunction(
+    () => Number(document.querySelector('[aria-label="Drop time"]').value) > 0,
+  );
+  await button("Pause").click();
+  await button("Resume").waitFor();
+  await timeline.press("End");
+  await button("Replay").waitFor();
+  const tipped = await frame();
+  await button("Reset drop").click();
+  assert.equal(await timeline.inputValue(), "0");
+  assert.notEqual(await frame(), tipped);
+  await field("Tilt").selectOption("0");
+  await field("Height").selectOption("0.168");
+  await field("Floor friction").selectOption("0.2");
+  await field("Playback").selectOption("1");
+  await button("Drop").click();
+  await button("Replay").waitFor();
+  assert.notEqual(await frame(), tipped);
+  await audit("drop test");
+  await noOverflow();
+  await button("Exit drop test").click();
+  assert.equal(await frame(), beforeDrop);
   await page.goto(origin + "/?collection=products&q=ketchup");
   await link("Open Heinz Tomato Ketchup").click();
   await ready("ketchup");

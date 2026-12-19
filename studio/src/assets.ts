@@ -311,3 +311,19 @@ export function interactionPoints(model: NativeModel) {
     })),
   ];
 }
+
+// Studio displays the primitive contact envelope even for native models
+// that additionally describe a hollow radial solid.
+export function dropProxy(item: Item, asset: Asset) {
+  if (
+    item.kind !== "model" ||
+    item.motion !== "free" ||
+    isRoadVehicle(item) ||
+    asset.rig ||
+    asset.joints.length
+  )
+    return;
+  const parts = asset.model?.parts.filter((part) => part.collision);
+  if (parts?.length === 1 && parts[0].link === "body" && parts[0].mass > 0)
+    return parts[0];
+}

@@ -42,6 +42,18 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` from the matching checkout. The release includes this file so normal startup needs no rendering. The [release guide](#release-inputs) explains how to rebuild it locally with Chromium.
 
+## Drop an object
+
+Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) and choose **Drop test** below the viewer. Leave **Height** at 100 mm, set **Tilt** to 0° and press **Drop**. Repeat at 25° to see the bottle tip over. Compare the same tilted release with **Floor friction** set to zero to see how contact changes the motion.
+
+- Height measures the gap between the floor and the lowest point of the tilted collision shape. The available heights scale with the model. Spheres omit the tilt control.
+- The grid tracks horizontal travel. Drag to orbit and scroll to zoom. Pause or drag the timeline to inspect an impact. The readout gives simulation time and the speed of the body centre. Playback starts at quarter speed.
+- Changing the release or floor prepares a new trial. **Reset drop** returns to the release pose. **Exit drop test** restores the inspection view. Downloads keep the original rest pose.
+
+Studio loads Rapier locally on demand. It simulates one rigid body above a level plane at 480 steps per second until the body sleeps or three simulated seconds elapse. A replay can end while the object is moving. Gravity is 9.81 m/s². The contact coefficient is the geometric mean of the object and floor friction. Restitution is zero. Mass and friction are estimates.
+
+The test covers 8,137 free-body presets with a single box, cylinder or sphere. Use **Collision shapes** before the test to see the proxy. Details such as curved shoulders, open interiors and handles can extend beyond it or sit inside it. The proxy has uniform density. The test omits deformation, moving contents, rig dynamics and damage. Use [RoboPhysics in Python](../README.md#install) for native simulation. The two engines can produce different trajectories.
+
 ## Drive a vehicle
 
 Search for [drivable](http://127.0.0.1:3019/?q=drivable), open a [family sedan](http://127.0.0.1:3019/?id=family_sedan) or [cabover truck](http://127.0.0.1:3019/?id=cabover_drop_side), and press **Drive**. Each of the 70 road vehicles uses its own wheelbase, track and tire size. On a truck, changing **Chassis** or **Truck body** opens that configuration at rest.
@@ -79,7 +91,7 @@ GLB files contain Y-up visual geometry at rest in metres. Individual GGG files c
 
 For articulated robots and hands, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 
-The viewer previews rigid joint motion and couples paired mechanisms. It does not run collision detection, dynamics, actuators or latch logic. Exploded views separate geometry for inspection. Gallery images are framed individually, and configurable cases are pictured open to show the interior. Preview positions, camera settings and exploded offsets do not change exported models.
+Outside the drop test, the viewer previews rigid joint motion and couples paired mechanisms. Those previews omit collision detection, dynamics, actuators and latch logic. Exploded views separate geometry for inspection. Gallery images are framed individually, and configurable cases are pictured open to show the interior. Preview positions, camera settings and exploded offsets do not change exported models.
 
 ## Build and validate
 
