@@ -114,3 +114,14 @@ def test_watertight_parts_and_connected_links(model_files, family):
         for link, names in links.items():
             detached = _connected(scene, names)
             assert not detached, (entry.name, link, detached)
+
+
+def test_revised_studio_shells_stay_connected():
+    from roboassets.exchange import _glb
+    from roboassets.trim import UPHOLSTERY
+
+    for name in (*ra.ROAD_IDS, *sorted(UPHOLSTERY)):
+        asset = ra.load(name)
+        scene = trimesh.load_scene(io.BytesIO(_glb(asset)), file_type="glb", process=False)
+        detached = _connected(scene, [part.name for part in asset.parts if part.visible])
+        assert not detached, (name, detached)

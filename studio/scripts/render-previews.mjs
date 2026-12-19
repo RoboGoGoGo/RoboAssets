@@ -7,8 +7,9 @@ import ts from "typescript";
 import { launchBrowser } from "./chromium.mjs";
 
 import { release, types, checkPreview } from "./release.mjs";
-const { version, entries, digest: hash } = release();
-const args = process.argv.slice(2);
+const { version, entries, revised, meshDigest, digest: hash } = release();
+const meshesOnly = process.argv[2] === "--meshes";
+const args = meshesOnly ? [...revised] : process.argv.slice(2);
 // Version render logic separately from each model. Adding a room should not
 // invalidate previews for thousands of unchanged meshes.
 const inputs = createHash("sha256");
@@ -105,7 +106,8 @@ try {
     checkPreview(previews[`${name}.webp`], kind, name);
     if (++count % 200 === 0 || args.length) console.log(count, name, target);
   }
-  if (!args.length) {
+  if (!args.length || meshesOnly) {
+    previews["meshes.sha256"] = Buffer.from(meshDigest);
     previews["source.sha256"] = Buffer.from(hash + "\n");
     previews["LICENSE-CONTENT"] = readFileSync("../LICENSE-CONTENT");
     previews["LICENSE"] = readFileSync("../LICENSE");
@@ -116,7 +118,7 @@ try {
       `RoboAssets ${version} studio renders by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\n`,
     );
     writeFileSync(
-      `../docs/studio-previews-${version}.zip`,
+      `../docs/studio-${meshesOnly ? "details" : "previews"}-${version}.zip`,
       zipSync(previews, { level: 3, mtime: new Date(2020, 0, 1) }),
     );
     console.log("Packed", count, "previews");

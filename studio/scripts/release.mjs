@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { unzipSync } from "fflate";
-import { deflateSync, inflateSync } from "node:zlib";
+import { deflateSync, gunzipSync, inflateSync } from "node:zlib";
 import { unpack } from "../../browser/unpack.mjs";
 
 export const types = { Models: "model", Rooms: "environment", Sets: "set" };
@@ -91,6 +91,18 @@ function addPatterns(entries) {
   }
 }
 
+function expand(library) {
+  const inflate = (value) => inflateSync(Buffer.from(value, "base64"));
+  // Studio prepares every model. Inflate each shared view once for the batch.
+  const views = library.buffers?.map(inflate);
+  return Array.isArray(library)
+    ? library
+    : library.items.map(({ shared, file, ...row }) => {
+        const glb = unpack(inflate(file), shared, (index) => views[index]);
+        return { ...row, file: deflateSync(glb).toString("base64") };
+      });
+}
+
 export function release(version = releaseVersion()) {
   const archive = readFileSync(`../docs/browser-${version}.zip`);
   const files = unzipSync(archive);
@@ -101,15 +113,16 @@ export function release(version = releaseVersion()) {
   const library = JSON.parse(
     html.slice(start + marker.length, html.indexOf("</script>", start)),
   );
-  const inflate = (value) => inflateSync(Buffer.from(value, "base64"));
-  // Studio prepares every model. Inflate each shared view once for the batch.
-  const views = library.buffers?.map(inflate);
-  const entries = Array.isArray(library)
-    ? library
-    : library.items.map(({ shared, file, ...row }) => {
-        const glb = unpack(inflate(file), shared, (index) => views[index]);
-        return { ...row, file: deflateSync(glb).toString("base64") };
-      });
+  const entries = expand(library);
+  // Keep the offline release and its archive downloads intact. Studio uses
+  // the newer Python GLBs for these models and their complete layouts.
+  const meshes = readFileSync(`../docs/studio-meshes-${version}.json.gz`);
+  const revised = expand(JSON.parse(gunzipSync(meshes)));
+  const byName = new Map(entries.map((row) => [row.name, row]));
+  for (const { name, file } of revised) {
+    assert(byName.has(name), name);
+    byName.get(name).file = file;
+  }
   const robotArchive = readFileSync(`../docs/robots-${version}.zip`);
   const robots = unzipSync(robotArchive);
   const robotIndex = addWristTools(entries, robots);
@@ -122,6 +135,8 @@ export function release(version = releaseVersion()) {
     entries,
     robots,
     robotIndex,
+    revised: new Set(revised.map((row) => row.name)),
+    meshDigest: createHash("sha256").update(meshes).digest("hex"),
     digest: hash.digest("hex"),
   };
 }

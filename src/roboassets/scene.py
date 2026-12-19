@@ -253,6 +253,7 @@ class Visuals:
         self._local = {
             p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
         }
+        shell_meshes = {}
         for p in self._places:
             if p.name in skins and p.name not in background:
                 imported = skins[p.name]
@@ -268,19 +269,28 @@ class Visuals:
                 continue
             from .robots.bodywork import casings, rotation, skin
             from .surfaces import has_dimples
+            from .trim import shells
 
+            details = {} if p.name in background else shells(p.asset)
             panels = casings(p.asset.name)
             for part in p.asset.parts:
                 if not part.visible:
                     continue
                 key = f"{p.name}.{part.link}"
-                id = self.labels.setdefault(key, len(self.labels) + 1)
+                ident = self.labels.setdefault(key, len(self.labels) + 1)
                 f = part.finish
                 local = frame(part.center)
                 size = part.size
                 bevel = part.bevel
                 profile = skin(part, panels.get(part.name))
-                if profile:
+                detail = details.get(part.name)
+                if detail:
+                    # Repeated placements use the same part-local shell.
+                    mesh_key = (id(p.asset), part.name)
+                    if mesh_key not in shell_meshes:
+                        shell_meshes[mesh_key] = rg.Mesh(*detail[:3])
+                    f = detail[3]
+                elif profile:
                     _, size, _ = profile.primitive()
                     bevel = profile.edge
                     local[:3, :3] = rotation(profile.angles)
@@ -289,7 +299,9 @@ class Visuals:
                     size = (part.size[(i + 1) % 3] / 2, part.size[i])
                     local[:3, :3] = np.roll(np.eye(3), i + 1, axis=0)
                 live = self.scene.add(
-                    _geometry(
+                    shell_meshes[mesh_key]
+                    if detail
+                    else _geometry(
                         size,
                         bevel,
                         profile.contour if profile else part.profile,
@@ -302,7 +314,7 @@ class Visuals:
                     ),
                     rg.Material(f.rgb, f.roughness, f.metal, f.pattern),
                     p.root @ local,
-                    instance=id,
+                    instance=ident,
                 )
                 self._groups.setdefault(key, []).append((live, local))
 

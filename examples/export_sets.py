@@ -28,6 +28,21 @@ def _verify(data, places):
     np.testing.assert_allclose(scene.bounds, expected, atol=1e-6)
 
 
+def add_instance(scene, p, source):
+    item = trimesh.load_scene(source, file_type="glb")
+    scene.graph.update(frame_to=p.name, matrix=Y_UP @ p.root @ Y_UP.T)
+    for node in item.graph.nodes_geometry:
+        transform, mesh = item.graph[node]
+        label = f"{p.name}.{node}"
+        scene.add_geometry(
+            item.geometry[mesh],
+            geom_name=label,
+            node_name=label,
+            parent_node_name=p.name,
+            transform=transform,
+        )
+
+
 def build(output, *, environments=False):
     layouts = ra.ENVIRONMENTS if environments else ra.SETS
     place = ra.place_environment if environments else ra.place_set
@@ -74,18 +89,7 @@ def build(output, *, environments=False):
                         "actions": p.asset.affordances(),
                     }
                 )
-                item = trimesh.load_scene(path)
-                scene.graph.update(frame_to=p.name, matrix=Y_UP @ p.root @ Y_UP.T)
-                for node in item.graph.nodes_geometry:
-                    transform, mesh = item.graph[node]
-                    label = f"{p.name}.{node}"
-                    scene.add_geometry(
-                        item.geometry[mesh],
-                        geom_name=label,
-                        node_name=label,
-                        parent_node_name=p.name,
-                        transform=transform,
-                    )
+                add_instance(scene, p, path)
             data = scene.export(file_type="glb")
             _verify(data, places)
             content[f"sets/{key}.glb"] = data

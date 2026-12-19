@@ -15,6 +15,7 @@ export function catalogState(version) {
     "../LICENSE-CONTENT",
     "../docs/everyday.zip",
     "../docs/environments.zip",
+    `../docs/studio-meshes-${version}.json.gz`,
     ...[
       "browser",
       "robots",
@@ -22,6 +23,7 @@ export function catalogState(version) {
       "sizes",
       "catalog",
       "studio-previews",
+      "studio-details",
     ].map((name) => `../docs/${name}-${version}.zip`),
   ];
   return JSON.stringify(

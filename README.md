@@ -22,6 +22,8 @@ With Node.js 22.13 or newer and npm, run `make run` here or `make roboassets/run
 
 Studio shows one card per design. Try the [six toy castles](http://127.0.0.1:3019/?family=toy_castles). Choose **Nominal width** to switch between downloadable sizes. Choose **Use in Python** to [build any whole-millimetre width in the range](#create-variations-without-copying-models).
 
+Studio and Python share detailed [road vehicles and upholstered furniture](studio/README.md#surface-detail). Use **Download GLB** on a Studio model or export it from Python to get the current visual geometry. The versioned 0.21.0 archives below retain the earlier meshes.
+
 ## Downloads
 
 | Package | Contents |

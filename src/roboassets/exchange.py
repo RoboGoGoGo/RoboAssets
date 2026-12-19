@@ -255,7 +255,9 @@ def _glb(model):
     from .robots import robot_design
     from .robots.bodywork import casings, rotation, skin
     from .surfaces import golf_ball, housing, loft, loop_segment, revolved
+    from .trim import shells
 
+    details = shells(model)
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
     design = robot_design(model.name)
@@ -282,7 +284,11 @@ def _glb(model):
             continue
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
-        if profile:
+        f = p.finish
+        if p.name in details:
+            vertices, faces, normals, f = details[p.name]
+            mesh = surface_mesh(vertices, faces, normals)
+        elif profile:
             _, dims, axis = profile.primitive()
             if profile.sections:
                 mesh = surface_mesh(*loft(profile.sections))
@@ -312,7 +318,6 @@ def _glb(model):
             orient = np.eye(4)
             orient[:3, :3] = np.roll(np.eye(3), "xyz".index(axis) + 1, axis=0)
             mesh.apply_transform(orient)
-        f = p.finish
         color = np.rint((np.array(f.rgb) / 255) ** 2.2 * 255).astype(np.uint8)
         add(
             mesh,

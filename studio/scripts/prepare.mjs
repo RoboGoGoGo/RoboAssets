@@ -36,12 +36,26 @@ if (!existsSync(thumbnails)) {
   );
   process.exit(1);
 }
-const { entries, robots, robotIndex, digest } = release(version);
+const { entries, robots, robotIndex, digest, revised, meshDigest } =
+  release(version);
 const previews = unzipSync(readFileSync(thumbnails));
 assert.equal(
   Buffer.from(previews["source.sha256"]).toString().trim(),
   digest,
   "Rebuild previews for this browser release with npm run previews",
+);
+if (Buffer.from(previews["meshes.sha256"] ?? []).toString() !== meshDigest) {
+  const details = unzipSync(
+    readFileSync(`../docs/studio-details-${version}.zip`),
+  );
+  for (const name of revised)
+    previews[name + ".webp"] = details[name + ".webp"];
+  previews["meshes.sha256"] = details["meshes.sha256"];
+}
+assert.equal(
+  Buffer.from(previews["meshes.sha256"]).toString(),
+  meshDigest,
+  "Refresh the revised Studio previews with npm run previews -- --meshes",
 );
 // Check the complete preview pack before replacing any files served by Next.
 for (const { name, kind } of entries) {
