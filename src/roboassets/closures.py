@@ -5,6 +5,7 @@ from math import copysign, hypot, isfinite, pi
 
 from .library import load, search
 from .model import Asset, Marking, Part, Radial, Site
+from .molded import MOLDED
 from .scene import Place, make_world
 
 CLOSURES = tuple(e.name for e in search() if e.family in ("bottles", "jars"))
@@ -73,23 +74,51 @@ class ScrewCap:
         ):
             raise ValueError("Invalid thread parameters")
         parts = {p.name: p for p in model.parts}
-        closure = "cap" if "cap" in parts else "lid"
-        moving = {closure, "disk", "skirt", "knob", "hinge"} & parts.keys()
-        if not {"body", "proxy", closure} <= parts.keys() or any(
-            len(p.size) != 2 or p.center[:2] != (0, 0) for p in model.parts if p.name != "hinge"
-        ):
-            raise ValueError("Expected coaxial packaging with a separate cap")
+        molded = model.name in MOLDED
+        if molded:
+            # The molded generator emits a neck and collar, then either a
+            # tip, flip top or trigger assembly. Keep their published part IDs.
+            closure = "body_3"
+            if not {"proxy", "grip", "label", "body_2", closure} <= parts.keys():
+                raise ValueError("Missing molded neck or closure")
+            moving = parts.keys() - {"grip", "label", "proxy", "body_2"}
+        else:
+            closure = "cap" if "cap" in parts else "lid"
+            moving = {closure, "disk", "skirt", "knob", "hinge", "nozzle"} & parts.keys()
+            if not {"body", "proxy", closure} <= parts.keys() or any(
+                len(p.size) != 2 or p.center[:2] != (0, 0) for p in model.parts if p.name != "hinge"
+            ):
+                raise ValueError("Expected coaxial packaging with a separate cap")
         proxy = parts["proxy"]
-        cap = [p for p in model.parts if p.name in moving]
+        self.axis = parts[closure].center[:2]
+        cap = [
+            replace(p, center=(p.center[0] - self.axis[0], p.center[1] - self.axis[1], p.center[2]))
+            for p in model.parts
+            if p.name in moving
+        ]
         body = [_mouth(p) for p in model.parts if p.name not in moving and p.visible]
+        if molded:
+            # Give the closed shell a short neck inside the screw-on collar.
+            extension = min(0.003, parts[closure].size[2] * 0.5)
+            body = [
+                replace(
+                    p,
+                    size=(*p.size[:2], p.size[2] + extension),
+                    center=(*p.center[:2], p.center[2] + extension / 2),
+                )
+                if p.name == "body_2"
+                else p
+                for p in body
+            ]
         self.seat = float(min(p.center[2] - p.half[2] for p in cap))
         neck = float(max(p.center[2] + p.half[2] for p in body))
         radius = max(
             hypot(abs(p.center[0]) + p.half[0], abs(p.center[1]) + p.half[1])
-            if p.name == "hinge"
-            else p.size[0]
+            if len(p.size) == 3 and p.round_axis is None
+            else hypot(*p.center[:2]) + p.half[0]
             for p in cap
         )
+        radius = float(radius)
         height = float(max(p.center[2] + p.half[2] for p in cap) - self.seat)
         if not 0 < self.seat < neck or proxy.visible or not proxy.collision:
             raise ValueError("Expected an overlapping neck and cap")
@@ -110,7 +139,7 @@ class ScrewCap:
         case = replace(
             proxy,
             center=(0, 0, neck / 2),
-            size=(proxy.size[0], neck),
+            size=(*proxy.size[:-1], neck),
             mass=proxy.mass - cap_mass,
             mass_source=None,
         )
@@ -131,7 +160,7 @@ class ScrewCap:
         self.container = Asset(
             model.name,
             (case, *body),
-            radial=Radial(case.size[0], ((neck, case.size[0], 0),)),
+            radial=None if molded else Radial(case.size[0], ((neck, case.size[0], 0),)),
             markings=annotations(model.markings, False),
             sites=annotations(model.sites, False) or (Site("grip", "body", ("grasp", "hold")),),
         )
@@ -190,7 +219,7 @@ class ScrewCap:
             raise ValueError("Lift the cap only after release")
         return (
             Place("container", self.container),
-            Place("cap", self.cap, (0, 0, self.seat + self.rise + lift), yaw=self.angle),
+            Place("cap", self.cap, (*self.axis, self.seat + self.rise + lift), yaw=self.angle),
         )
 
     def world(self, *, lift=0.0, **options):

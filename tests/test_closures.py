@@ -11,14 +11,16 @@ def test_seat_release_mass_and_serialization(name):
     c = ra.ScrewCap(name)
     initial = ra.load(name)
     # A released lid must take its trim and any off-axis flip hinge with it.
-    moving = {"knob", "disk", "skirt", "hinge", "cap", "lid"}
+    moving = {"knob", "disk", "skirt", "hinge", "cap", "lid", "nozzle"}
+    if any(p.name == "body_3" for p in initial.parts):
+        moving.update({"body_3", "body_4", "body_5", "head", "trigger"})
     before = {p.name: p for p in initial.parts if p.visible}
     on_cap = {p.name: p for p in c.cap.parts if p.visible}
     assert on_cap.keys() == moving & before.keys()
     assert {p.name for p in c.container.parts if p.visible} == before.keys() - moving
     for key, part in on_cap.items():
         np.testing.assert_allclose(
-            np.add(part.center, (0, 0, c.seat)), before[key].center, atol=1e-12
+            np.add(part.center, (*c.axis, c.seat)), before[key].center, atol=1e-12
         )
     assert all(m.part in on_cap for m in c.cap.markings)
     assert c.step(0.1, steps=20) == 0
@@ -75,3 +77,24 @@ def test_reference_and_rigid_handoff():
     )
     world.reset()
     np.testing.assert_allclose(q.interaction_points(world)["lid"], initial, atol=1e-8)
+
+
+@pytest.mark.parametrize(
+    "name", ["surface_cleaner_bottle", "window_cleaner_bottle", "stain_remover_bottle"]
+)
+def test_sprayer_turns_about_its_offset_neck(name):
+    initial = ra.load(name)
+    neck = next(p for p in initial.parts if p.name == "body_2")
+    c = ra.ScrewCap(name)
+    assert c.axis == neck.center[:2] and c.axis[0] != 0
+    c.step(0.4, steps=20)
+    _, lid = c.placements()
+    assert lid.yaw > 0
+    collar = next(p for p in lid.asset.parts if p.name == "body_3")
+    np.testing.assert_allclose((lid.root @ np.r_[collar.center, 1])[:2], neck.center[:2])
+    assert {"head", "trigger", "nozzle"} <= {p.name for p in lid.asset.parts}
+    c.step(0.6, steps=2000)
+    assert c.released
+    pytest.importorskip("robophysics")
+    world = c.world(lift=0.01)
+    world.step(steps=5)

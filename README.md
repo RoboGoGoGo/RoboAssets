@@ -32,7 +32,7 @@ All 70 retail models have references. Search by product name in Studio, `ra.sear
 
 ## Match retail packaging
 
-The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) adds 40 bottles, 10 jars, 10 tins and 10 pantry boxes. Compare the [round mustard bottle](http://127.0.0.1:3019/?id=mustard_squeeze_bottle), [oval bottle](http://127.0.0.1:3019/?id=oval_mustard_squeeze_bottle) and [flip cap](http://127.0.0.1:3019/?id=mustard_flip_cap_bottle). The models have rigid collision geometry and opposing grasp sites. Masses and dimensions are estimates. Caps and triggers are fixed, and the models do not simulate liquid flow or deformation.
+The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) adds 40 bottles, 10 jars, 10 tins and 10 pantry boxes. Compare the [round mustard bottle](http://127.0.0.1:3019/?id=mustard_squeeze_bottle), [oval bottle](http://127.0.0.1:3019/?id=oval_mustard_squeeze_bottle) and [flip cap](http://127.0.0.1:3019/?id=mustard_flip_cap_bottle). The models have rigid collision geometry and opposing grasp sites. Masses and dimensions are estimates. Use `ra.ScrewCap` to remove a bottle cap or jar lid. The trigger stays rigid on the removable sprayer. These packages do not simulate liquid flow or deformation.
 
 ```python
 import roboassets as ra
@@ -587,7 +587,7 @@ Supply a list of L3 vessel placements for other layouts. Keep the outlet and ves
 
 [![A cap breaking free, turning and lifting off the neck](docs/screw-cap.jpg)](examples/screw_cap.py)
 
-`ra.ScrewCap` works with the 120 bottle and jar presets in `ra.CLOSURES`. Use a preset ID, an annotated water bottle or a compatible customized model. Normal catalog loads keep the cap attached and have no thread simulation cost.
+`ra.ScrewCap` works with all 170 bottle and jar presets in `ra.CLOSURES`. Nozzles, flip tops and trigger assemblies lift off with the collar. Offset sprayers turn about the neck axis. Thread torque and pitch are simulation parameters. Use a preset ID, an annotated water bottle or a compatible customized model. Normal catalog loads keep the cap attached and have no thread simulation cost.
 
 ```python
 import roboassets as ra
