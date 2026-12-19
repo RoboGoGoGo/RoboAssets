@@ -215,9 +215,9 @@ def _geometry(
     return block.with_lod(rg.box(size)) if bevel else block
 
 
-def _unique(places):
+def _unique(places, *, allow_empty=False):
     places = tuple(places)
-    if not places or len({p.name for p in places}) != len(places):
+    if (not places and not allow_empty) or len({p.name for p in places}) != len(places):
         raise ValueError("Expected distinct named placements")
     return places
 
@@ -405,7 +405,7 @@ class Visuals:
 
 
 def make_world(places, *, dt=0.005, **options):
-    """Create a RoboPhysics world. Radial solids use integrated mass properties."""
+    """Create a RoboPhysics world. A mounted arm can be the only moving system."""
     from robophysics.fixture import Fixture
     from robophysics.functional import Machine, Spring
     from robophysics.rigid import Body
@@ -417,7 +417,8 @@ def make_world(places, *, dt=0.005, **options):
     fixed, fixtures, bodies, aliases = [], [], [], {}
     systems = []
     gears = []
-    for p in _unique(places):
+    has_arm = options.get("arm") is not None
+    for p in _unique(places, allow_empty=has_arm):
         if p.asset.fidelity == "L3":
             raise ValueError("Use LiquidScene or deformable for L3")
         model = bind_dynamics(p.asset)
@@ -493,7 +494,7 @@ def make_world(places, *, dt=0.005, **options):
                     driver = fixtures.index(aliases[f"{p.name}.shaft"])
                     driven = fixtures.index(aliases[f"{p.name}.ram"])
                     gears.append(lead_screw(driver, driven, p.asset.drive.parameters[1] * 0.001))
-    if not (bodies or fixtures):
+    if not (bodies or fixtures or has_arm):
         raise ValueError("Add at least one movable body or articulated asset")
     if fixed:
         options["scene"] = StaticScene(fixed)
