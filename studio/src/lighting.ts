@@ -1,9 +1,13 @@
 import * as T from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { applyFinishes, type Pattern } from "./finishes.ts";
 
 // Normalize the longest axis to two scene units for consistent shadow precision
 // from a small fastener to a whole building. The original mesh units stay intact.
-export function stageObject(object: T.Object3D) {
+export function stageObject(
+  object: T.Object3D,
+  patterns?: Record<string, Pattern>,
+) {
+  if (patterns) applyFinishes(object, patterns);
   const box = new T.Box3().setFromObject(object, true);
   const center = box.getCenter(new T.Vector3());
   const extent = box.getSize(new T.Vector3());
@@ -25,20 +29,44 @@ export function studioLight(
   renderer: T.WebGLRenderer,
   shadowSize: number,
 ) {
-  const room = new RoomEnvironment();
+  // Bake broad highlights and bounce light into the existing prefiltered
+  // environment. Only the shadow-casting key is evaluated as a direct light.
+  const room = new T.Scene();
+  room.background = new T.Color().setRGB(0.115, 0.13, 0.16);
+  const panel = new T.PlaneGeometry();
+  function softbox(
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    color: number,
+    power: number,
+  ) {
+    const material = new T.MeshBasicMaterial({ color });
+    material.color.multiplyScalar(power);
+    const card = new T.Mesh(panel, material);
+    card.position.set(x, y, z);
+    card.scale.set(w, h, 1);
+    card.lookAt(0, 0, 0);
+    room.add(card);
+  }
+  softbox(-4, 5, 3, 5, 4, 0xfff5e8, 4.7);
+  softbox(4, 2, -4, 2, 7, 0xdceaff, 5.2);
+  softbox(-4, 1, -4, 4, 5, 0xe2edff, 2.7);
+  softbox(2, 1, 5, 2, 5, 0xffffff, 2.2);
+  softbox(0, -3, 0, 12, 12, 0xfff5eb, 0.44);
   const generator = new T.PMREMGenerator(renderer);
   const environment = generator.fromScene(room, 0.04);
-  room.dispose();
+  releaseObject(room);
   generator.dispose();
   scene.environment = environment.texture;
-  scene.environmentIntensity = 0.48;
-  // Keep pale casings below display white under the key and rim lights.
   renderer.toneMapping = T.NeutralToneMapping;
-  renderer.toneMappingExposure = 0.9;
+  renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
-  const key = new T.DirectionalLight(0xfff6ec, 1.85);
-  key.position.set(-3, 7, 4);
+  const key = new T.DirectionalLight(0xfff6ec, 2.3);
+  key.position.set(-4, 7, 3);
   key.castShadow = true;
   key.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(key.shadow.camera, {
@@ -52,9 +80,7 @@ export function studioLight(
   key.shadow.camera.updateProjectionMatrix();
   key.shadow.normalBias = 0.002;
   key.shadow.radius = 4;
-  const rim = new T.DirectionalLight(0xe1efff, 1.1);
-  rim.position.set(1, 2, -4);
-  scene.add(key, new T.HemisphereLight(0xf7fbff, 0xfff3de, 0.72), rim);
+  scene.add(key);
   return {
     dispose() {
       key.shadow.dispose();
@@ -74,6 +100,7 @@ export function overview(extent: T.Vector3, layout: boolean, vehicle: boolean) {
 export function releaseObject(object: T.Object3D) {
   object.removeFromParent();
   const materials = new Set<T.Material>();
+  const textures = new Set<T.Texture>();
   object.traverse((node) => {
     if (node instanceof T.Mesh || node instanceof T.Line) {
       node.geometry.dispose();
@@ -85,7 +112,8 @@ export function releaseObject(object: T.Object3D) {
   });
   for (const material of materials) {
     for (const value of Object.values(material)) {
-      if (value instanceof T.Texture) {
+      if (value instanceof T.Texture && !textures.has(value)) {
+        textures.add(value);
         value.image?.close?.();
         value.dispose();
       }

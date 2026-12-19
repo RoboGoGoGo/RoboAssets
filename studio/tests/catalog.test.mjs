@@ -276,10 +276,24 @@ test("decode every packet and reconcile native parts, markings, hinges and place
     assert.equal(glb.toString("ascii", 0, 4), "glTF", name);
     const json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)));
     const nodes = new Set(json.nodes.map((n) => n.name));
+    for (const [key, pattern] of Object.entries(data.patterns ?? {})) {
+      assert(nodes.has(key), name + " " + key);
+      assert(["oak", "oak_cross", "stone"].includes(pattern));
+    }
     const preview = read(name + ".webp");
     checkPreview(preview, item.kind, name);
     if (data.model) {
       const { model } = data;
+      for (const part of model.parts) {
+        const pattern = part.finish.pattern;
+        const textured =
+          part.visible && ["oak", "oak_cross", "stone"].includes(pattern);
+        assert.equal(
+          data.patterns?.[part.name],
+          textured ? pattern : undefined,
+          name + " " + part.name,
+        );
+      }
       for (const part of model.parts)
         if (part.visible) assert(nodes.has(part.name), name + " " + part.name);
       for (const mark of model.markings ?? [])

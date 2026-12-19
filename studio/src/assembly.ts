@@ -53,7 +53,10 @@ type Piece = {
   key: string;
 };
 export function createAssembly(asset: Asset, root: T.Object3D) {
-  const { group, base, scale, center, extent } = stageObject(root);
+  const { group, base, scale, center, extent } = stageObject(
+    root,
+    asset.patterns,
+  );
   const native = asset.model;
   const floatingBase =
     asset.rig && native?.parts.some((p) => p.link === "body");

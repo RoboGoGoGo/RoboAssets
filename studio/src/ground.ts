@@ -14,7 +14,7 @@ export function contactShadow(renderer: T.WebGLRenderer, scene: T.Scene) {
     vertexShader:
       "void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
     fragmentShader:
-      "void main(){gl_FragColor=vec4(1.0,1.0,1.0,exp(-20.0*gl_FragCoord.z));}",
+      "void main(){gl_FragColor=vec4(1.0,1.0,1.0,0.68*exp(-28.0*gl_FragCoord.z)+0.32*exp(-5.0*gl_FragCoord.z));}",
   });
   const uniforms = {
     inputMap: { value: depth.texture },
@@ -33,7 +33,7 @@ export function contactShadow(renderer: T.WebGLRenderer, scene: T.Scene) {
         float total=0.0;
         for (int i=-7;i<=7;i++){
           float f=float(i);
-          float w=exp(-f*f/14.0);
+          float w=exp(-f*f/4.0)+0.24*exp(-f*f/26.0);
           total+=w;
           v+=w*texture2D(inputMap,tex+stepUV*f).a;
         }
@@ -50,13 +50,23 @@ export function contactShadow(renderer: T.WebGLRenderer, scene: T.Scene) {
       map: depth.texture,
       transparent: true,
       depthWrite: false,
-      opacity: 0.38,
+      opacity: 0.58,
+      toneMapped: false,
       side: T.BackSide,
     }),
   );
   plane.rotation.x = Math.PI / 2;
   scene.add(plane);
-  function update(base: number) {
+  function update(base: number, bounds?: T.Box3) {
+    // Restrict alpha blending to the projected footprint and the seven-pixel
+    // blur margin. Posed assemblies may extend beyond the normalized box.
+    const half = (min = -1, max = 1) =>
+      Math.min(2, Math.max(0, -min, max) + 8 * (4 / 256));
+    const x = half(bounds?.min.x, bounds?.max.x) / 2;
+    const z = half(bounds?.min.z, bounds?.max.z) / 2;
+    plane.scale.set(x, z, 1);
+    depth.texture.repeat.set(x, z);
+    depth.texture.offset.set((1 - x) / 2, (1 - z) / 2);
     plane.position.y = base - 0.001;
     camera.position.set(0, base - 0.004, 0);
     camera.lookAt(0, base + 1, 0);

@@ -25,7 +25,7 @@ const vertex = new T.Vector3();
 const matrix = new T.Matrix4();
 const bounds = new T.Box3();
 
-window.preview = async (glb, layout, vehicle, lids, adapter) => {
+window.preview = async (glb, layout, vehicle, lids, adapter, patterns) => {
   const bytes = Uint8Array.fromBase64(glb);
   const { scene: object } = await loader.parseAsync(bytes.buffer, "");
   // An open lid exposes the actual compartment design. Poses in the
@@ -35,7 +35,7 @@ window.preview = async (glb, layout, vehicle, lids, adapter) => {
     for (const member of joint.members)
       object.getObjectByName(member).applyMatrix4(pose);
   }
-  const { group, extent, base } = stageObject(object);
+  const { group, extent, base } = stageObject(object, patterns);
   scene.add(group);
   shadow.update(base);
   const width = layout ? 864 : 480,

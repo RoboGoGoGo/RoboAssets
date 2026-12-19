@@ -277,7 +277,7 @@ export async function createViewer(
           next.hideSample !== prev.hideSample ||
           prev.fractions !== next.fractions)
       )
-        shadow.update(assembly.base);
+        shadow.update(assembly.base, bounds);
       renderer.shadowMap.needsUpdate = true;
       if (!selectedBounds.isEmpty() && !next.isolate && !next.follow) {
         const pad = selectedBounds.getSize(unit).length() * 0.02;

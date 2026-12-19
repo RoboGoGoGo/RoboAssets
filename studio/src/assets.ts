@@ -1,5 +1,6 @@
 import { gunzipSync, unzlibSync } from "fflate";
 import { widthCode } from "../../browser/designs.ts";
+import type { Pattern } from "./finishes";
 import type { Catalog, Item, Manifest, Vec3 } from "./catalog";
 
 export type Joint = {
@@ -87,6 +88,7 @@ export type RoomView = {
   moves: { nodes: string[]; matrix: number[] }[];
 };
 export interface Asset {
+  patterns?: Record<string, Pattern>;
   roomViews?: RoomView[];
   name: string;
   placed?: Uint8Array;
@@ -99,6 +101,7 @@ export interface Asset {
   instances: Instance[];
 }
 export interface Packet {
+  patterns?: Record<string, Pattern>;
   roomViews?: RoomView[];
   name: string;
   placed?: string;
@@ -147,6 +150,7 @@ export function decodeAsset(packet: Packet, item: Item): Asset {
   return {
     name: item.name,
     roomViews: packet.roomViews,
+    patterns: packet.patterns,
     glb,
     native,
     joints,

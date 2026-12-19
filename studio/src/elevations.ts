@@ -20,7 +20,7 @@ export async function elevations(
         new Uint8Array(asset.glb).buffer,
         "",
       );
-      return stageObject(scene);
+      return stageObject(scene, asset.patterns);
     }),
   );
   if (signal.aborted) {

@@ -60,7 +60,17 @@ for (const name of sources) {
   writeChanged(`${folder}/${name}`, robots[`source/${name}`]);
 }
 for (const row of entries) {
-  const { kind, name, image, file, native, joints, roomViews, ...fields } = row;
+  const {
+    kind,
+    name,
+    image,
+    file,
+    native,
+    joints,
+    roomViews,
+    patterns,
+    ...fields
+  } = row;
   assert(
     /^[a-z0-9_]+$/.test(name) && !names.has(name) && types[kind],
     `Invalid or duplicate entry ${name}`,
@@ -76,7 +86,7 @@ for (const row of entries) {
     binary.toString("utf8", 20, 20 + binary.readUInt32LE(12)),
   );
   const nodes = new Set(gltf.nodes.map((node) => node.name));
-  const packet = { name, file, native, joints };
+  const packet = { name, file, native, joints, patterns };
   if (kind === "Models") {
     assert.equal(source.subarray(0, 6).toString("hex"), "474747014901", name);
     // Earlier presets sometimes have live joints but no mechanism tags.

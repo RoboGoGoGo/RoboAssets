@@ -15,6 +15,7 @@ const inputs = createHash("sha256");
 for (const path of [
   "scripts/render-previews.mjs",
   "src/lighting.ts",
+  "src/finishes.ts",
   "src/ground.ts",
   "src/geometry.ts",
   "scripts/preview-scene.mjs",
@@ -33,6 +34,7 @@ const compile = (name) =>
 const browser = await launchBrowser();
 const files = {
   "/lighting.js": compile("lighting"),
+  "/finishes.ts": compile("finishes"),
   "/ground.js": compile("ground"),
   "/geometry.js": compile("geometry"),
   "/preview-scene.mjs": readFileSync("scripts/preview-scene.mjs"),
@@ -67,14 +69,21 @@ try {
   });
   const previews = {};
   let count = 0;
-  for (const { name, kind: rawKind, family, file, joints } of entries) {
+  for (const {
+    name,
+    kind: rawKind,
+    family,
+    file,
+    joints,
+    patterns,
+  } of entries) {
     if (args.length && !args.includes(name)) continue;
     const kind = types[rawKind];
     // The same GLB can be compressed differently by Python and Node.js.
     const model = inflateSync(Buffer.from(file, "base64"));
     const digest = createHash("sha256")
       .update(model)
-      .update(JSON.stringify([kind, family, joints]))
+      .update(JSON.stringify([kind, family, joints, patterns]))
       .digest("hex")
       .slice(0, 20);
     const target = `${output}/${name}-${digest}.webp`;
@@ -87,6 +96,7 @@ try {
           /fleet|vehicles|transport|truck/.test(family),
           family?.endsWith("_cases") ? joints : [],
           family?.endsWith("_adapters"),
+          patterns,
         ],
       );
       writeFileSync(target, Buffer.from(data, "base64"));

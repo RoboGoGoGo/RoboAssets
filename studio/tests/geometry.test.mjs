@@ -46,6 +46,54 @@ function near(actual, expected, tolerance = 1e-6) {
   );
 }
 
+test("wood and stone share tiles per assembly and stay attached during motion", async () => {
+  const { asset, assembly } = await instantiate("writing_desk");
+  const mesh = (name) => assembly.group.getObjectByName(name);
+  const oak = mesh("top").material.map;
+  const stone = mesh("pedestal_cap").material.map;
+  assert(oak.isDataTexture && stone.isDataTexture && oak !== stone);
+  const drawer = mesh("pedestal_drawer_0_panel");
+  assert.equal(drawer.material.map, oak);
+  assert.equal(mesh("pedestal_drawer_0_rail_a").material.map, oak);
+  for (const tile of [oak, stone]) {
+    assert(tile.generateMipmaps);
+    assert.equal(tile.wrapS, T.RepeatWrapping);
+    assert.equal(tile.wrapT, T.RepeatWrapping);
+    assert(new Set(tile.image.data).size > 32);
+  }
+  const uv = drawer.geometry.getAttribute("uv");
+  assert.equal(uv.count, drawer.geometry.getAttribute("position").count);
+  assert(uv.array.every(Number.isFinite));
+  const original = uv.array.slice();
+  const pose = drawer.matrix.clone();
+  const joint = asset.joints.find((j) => j.members.includes(drawer.name));
+  assembly.apply({ ...rest, fractions: { [joint.name]: 1 } });
+  assert(!pose.equals(drawer.matrix));
+  assert.deepEqual(drawer.geometry.getAttribute("uv").array, original);
+  let disposed = 0;
+  oak.addEventListener("dispose", () => disposed++);
+  assembly.dispose();
+  assert.equal(disposed, 1);
+});
+
+test("room patterns use qualified names and offset adjacent floorboards", async () => {
+  const { assembly } = await instantiate("vacuum_apartment");
+  const boards = [];
+  assembly.group.traverse((node) => {
+    if (node.userData.name?.startsWith("oak_apartment_floor.fixed_"))
+      boards.push(node);
+  });
+  assert(boards.length > 1);
+  const [a, b] = boards;
+  assert(a.material.map?.isDataTexture);
+  assert.equal(a.material.map, b.material.map);
+  assert.notDeepEqual(
+    a.geometry.attributes.uv.array,
+    b.geometry.attributes.uv.array,
+  );
+  assembly.dispose();
+});
+
 test("native Z-up handle, barcode and hinge pivot map into glTF Y-up space", () => {
   const fridge = load("refrigerator");
   const hinge = fridge.joints[0];

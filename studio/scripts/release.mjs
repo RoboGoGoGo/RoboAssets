@@ -61,6 +61,36 @@ export function releaseVersion() {
   return version;
 }
 
+// Released GLBs store flat PBR factors. Keep authored patterns separate so
+// downloads remain byte-identical and layouts need no extra model requests.
+function addPatterns(entries) {
+  const models = new Map();
+  for (const row of entries) {
+    if (row.kind !== "Models") continue;
+    const native = Buffer.from(row.native, "base64");
+    const { asset } = JSON.parse(inflateSync(native.subarray(6)));
+    const patterns = asset.parts
+      .filter(
+        (part) =>
+          part.visible &&
+          ["oak", "oak_cross", "stone"].includes(part.finish.pattern),
+      )
+      .map((part) => [part.name, part.finish.pattern]);
+    if (patterns.length) row.patterns = Object.fromEntries(patterns);
+    models.set(row.name, patterns);
+  }
+  for (const row of entries) {
+    if (row.kind === "Models") continue;
+    const { instances } = JSON.parse(Buffer.from(row.native, "base64"));
+    const patterns = instances.flatMap(({ name, asset }) =>
+      models
+        .get(asset ?? name)
+        .map(([part, pattern]) => [name + "." + part, pattern]),
+    );
+    if (patterns.length) row.patterns = Object.fromEntries(patterns);
+  }
+}
+
 export function release(version = releaseVersion()) {
   const archive = readFileSync(`../docs/browser-${version}.zip`);
   const files = unzipSync(archive);
@@ -84,6 +114,7 @@ export function release(version = releaseVersion()) {
   const robots = unzipSync(robotArchive);
   const robotIndex = addWristTools(entries, robots);
   assert.equal(robotIndex.version, version);
+  addPatterns(entries);
   const hash = createHash("sha256").update(archive);
   if (robotIndex.mounts) hash.update(robotArchive);
   return {

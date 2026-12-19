@@ -51,6 +51,12 @@ If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` f
 
 [![Neighborhood market with a selected product and its placement coordinates](../docs/studio-market.png)](../docs/studio-market.png)
 
+## Surface detail
+
+Inspect the [writing desk](http://127.0.0.1:3019/?id=writing_desk) and slide a drawer, or zoom in on the floorboards in the [guest suite](http://127.0.0.1:3019/?id=guest_suite). Studio reads the native oak, cross-grain oak and stone finishes and projects small repeating textures in each part’s local coordinates. The grain stays attached through joint motion and exploded views. Printed labels retain their own textures.
+
+The viewer, comparison view and preview generator share one shadow-casting light and a prefiltered environment for reflections. Each assembly uses at most two extra 256 × 256 textures. The viewer updates contact shadows when geometry moves and limits blending to the model footprint. These effects leave the downloaded GLBs, native definitions and collision geometry unchanged. Gallery cards use the images packed at release time.
+
 ## Interpret the files
 
 GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the seven release archives, sizes and SHA-256 checksums. **All designs** includes a single GLB per design. **Additional widths** includes the other 4,640 presets.
