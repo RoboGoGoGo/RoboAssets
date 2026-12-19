@@ -15,7 +15,7 @@ from .reference import reference, reference_id
 from .softgoods import SOFT
 from .variants import create
 
-__all__ = ["Catalog", "build_catalog", "pack", "recipe", "loads", "dumps", "to_text"]
+__all__ = ["Catalog", "build_catalog", "pack", "recipe", "loads", "dumps", "to_text", "save_layout"]
 
 _MAGIC = b"GGG\x01"
 _SCHEMA = "ggg/1"
@@ -50,7 +50,7 @@ def _parse(text):
 def _digest(asset):
     # Some physical parameters are looked up by name at simulation time.
     data = None
-    if asset.behavior == "powered":
+    if asset.behavior == "powered" and asset.drive is None:
         data = POWERED[asset.name]
     elif asset.behavior in ("sheet", "foam"):
         data = SOFT.get(asset.name)
@@ -306,3 +306,51 @@ def dumps(model, *, inline=False):
     if len(raw) > _LIMIT:
         raise ValueError("Inline GGG asset exceeds 16 MiB")
     return _frame(b"I\x01" + zlib.compress(raw) + digest)
+
+
+def save_layout(path, name, places):
+    """Write a native RoboScenario layout with one inline definition per distinct model.
+
+    A placement owns its transform and instance name. Multiple instances may use
+    the same catalog ID with different physical parameters. No live state is saved.
+    """
+    from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+    from .dynamics import bind_dynamics
+    from .scene import Place
+    from .scene import _unique as unique_placements
+
+    if not isinstance(name, str) or not name.isidentifier():
+        raise ValueError("Expected a layout identifier")
+    rows, definitions = [], {}
+    places = tuple(places)
+    if not all(isinstance(p, Place) for p in places):
+        raise ValueError("Expected RoboAssets placements")
+    for place in unique_placements(places):
+        model = bind_dynamics(place.asset)
+        if model.fidelity == "L3":
+            raise ValueError("This layout requires rigid or functional assets, not L3 solvers")
+        record = dumps(model, inline=True)
+        if len(record) > _LIMIT:
+            raise ValueError("Layout object exceeds 16 MiB")
+        digest = sha256(record).hexdigest()
+        definitions.setdefault(model.name, {})[digest] = record
+        rows.append(
+            {
+                "name": place.name,
+                "asset": model.name,
+                "center": place.center,
+                "yaw": place.yaw,
+                "sha256": digest,
+            }
+        )
+    index = _json({"units": "metres, radians", "coordinates": "Z up", "sets": {name: rows}})
+    if len(index) > 8 << 20:
+        raise ValueError("Layout index exceeds 8 MiB")
+    with ZipFile(path, "x") as archive:
+        archive.writestr(ZipInfo("index.json"), index, compress_type=ZIP_DEFLATED)
+        for key, variants in definitions.items():
+            for digest, record in variants.items():
+                # Preserve the original path for unambiguous catalog IDs.
+                stem = key if len(variants) == 1 else f"{key}/{digest}"
+                archive.writestr(ZipInfo(f"objects/{stem}.ggg"), record)

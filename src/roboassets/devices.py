@@ -3,6 +3,7 @@
 from dataclasses import replace
 from math import ceil, cos, pi, sin
 
+from .dynamics import bind_dynamics
 from .model import Asset, Finish, Part
 from .powered import POWERED
 from .reference import reference, reference_id, references
@@ -24,6 +25,7 @@ class Device:
             raise ValueError("No reference controller")
         self.name = name
         self.place = Place("device", model if model is not None else reference(name, **options))
+        self.drive = bind_dynamics(self.place.asset).drive
         if name in references(fidelity="L2") and self.place.asset.fidelity != "L2":
             raise ValueError("A working controller requires L2")
         self.world = make_world([self.place], dt=dt)
@@ -81,7 +83,7 @@ class Device:
         actions = {
             self.world.key("device." + key, "effort"): v for key, v in (efforts or {}).items()
         }
-        if self.name in POWERED:
+        if self.drive:
             # These controls live entirely in the physical circuit.
             self.world.step(actions, steps=steps)
             return self._powered_display()
@@ -117,7 +119,7 @@ class Device:
         self.running = bool(status["switch.closed"] and abs(status["load.current"]) > 1e-8)
         self.screen = "OFF"
         if self.running:
-            kind = POWERED[self.name]["kind"]
+            kind = self.drive.kind
             self.screen = "ON"
             if kind == "burner":
                 self.screen = f"{status['burner.watts']:.0f} W"
@@ -141,7 +143,7 @@ class Device:
 
     def switch(self, on=True):
         """Move a maintained switch through its travel, then remove the force."""
-        if self.name not in POWERED or POWERED[self.name]["kind"] == "pulse":
+        if not self.drive or self.drive.kind == "pulse":
             raise ValueError("Expected a maintained switch")
         self.step({"control": 4 if on else -4}, steps=max(1, ceil(0.04 / self.world.dt)))
         return self.step({"control": 0})
@@ -158,7 +160,7 @@ class Device:
 
     def press(self, key, *, force=2.0):
         """Apply and release a key using force in N. Requires an unambiguous legend or ID."""
-        if self.name in POWERED and key in ("control", "power", "switch"):
+        if self.drive and key in ("control", "power", "switch"):
             n = max(1, ceil(0.04 / self.world.dt))
             self.step({"control": force}, steps=n)
             return self.step({"control": 0}, steps=n)
@@ -180,17 +182,18 @@ class Device:
         parts = a.parts
         spec = POWERED.get(self.name, {})
         lamp = spec.get("lamp")
-        if lamp and self.running:
-            brightness = min(1, self.place.state(self.world)["load.heat_w"] / spec["power"][1])
+        if lamp and self.running and self.drive.kind == "light":
+            brightness = min(1, self.place.state(self.world)["load.heat_w"] / self.drive.watts)
             rgb = tuple(60 + int(x * brightness) for x in (195, 170, 55))
             parts = tuple(
                 replace(p, finish=replace(p.finish, rgb=rgb)) if p.name == lamp else p
                 for p in parts
             )
-        if "flame" in spec:
+        if "flame" in spec and self.drive.kind == "burner":
             power = self.place.state(self.world)["burner.watts"]
             if power > 0:
-                fraction = power / (spec["power"][2] * spec["power"][3])
+                rating, efficiency, _ = self.drive.parameters
+                fraction = power / (rating * efficiency)
                 x, y, z, r, count = spec["flame"]
                 jets = []
                 for k in range(count):

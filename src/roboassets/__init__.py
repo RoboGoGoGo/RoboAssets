@@ -8,9 +8,11 @@ from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, tabl
 from .closures import CLOSURES, ScrewCap
 from .coupled import LiquidScene, deformable
 from .devices import Device
+from .dynamics import Drive, Spring, bind_dynamics, simulation_asset
 from .environments import ENVIRONMENTS, environment_info, place_environment, place_truck
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
+from .ggg import save_layout
 from .kits import dock
 from .library import COLLECTIONS, Entry, Product, load, product, product_variants, search
 from .materials import Material, Reading, apply_material, fit_slip
@@ -45,6 +47,7 @@ __all__ = [
     "Report",
     "export",
     "ggg",
+    "save_layout",
     "Observation",
     "ObservationLibrary",
     "build_collection",
@@ -65,6 +68,10 @@ __all__ = [
     "references",
     "Asset",
     "Device",
+    "Drive",
+    "Spring",
+    "bind_dynamics",
+    "simulation_asset",
     "Entry",
     "Product",
     "Quality",

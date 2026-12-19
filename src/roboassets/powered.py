@@ -109,7 +109,6 @@ def circuit(place, aliases, bind):
         Resistor,
         Rheostat,
         Rotor,
-        Spring,
         Switch,
         Tank,
         ThermalMass,
@@ -117,9 +116,9 @@ def circuit(place, aliases, bind):
         Valve,
     )
 
-    spec = POWERED[place.asset.name]
-    kind = spec["kind"]
-    voltage, watts, *extra = spec["power"]
+    spec = place.asset.drive
+    kind = spec.kind
+    voltage, watts, extra = spec.voltage, spec.watts, spec.parameters
 
     def joint(key):
         return aliases[f"{place.name}.{key}"]
@@ -132,7 +131,7 @@ def circuit(place, aliases, bind):
     systems = []
     source = "bus"
     resistance = voltage**2 / watts
-    if spec["guard"]:
+    if spec.guard:
         guard = bind("open", Trigger(joint("lid"), 0.04, 0.01))
         branches.append(
             bind("interlock", Switch(source, "safe", 0.01, trigger=guard, inverted=True))
@@ -167,18 +166,14 @@ def circuit(place, aliases, bind):
         load = Motor(source, "-", resistance, drive, extra[0])
         if kind in ("motor", "pump"):
             systems.append(Rotor(drive))
-        if "fan" in spec:
+        if spec.fan:
             target = bind("target", ThermalMass(110, 343.15))
             systems.extend(
                 (
-                    bind("air", Fan(drive, target, 293.15, *spec["fan"])),
+                    bind("air", Fan(drive, target, 293.15, *spec.fan)),
                     bind("passive", Conductor(target, 293.15, 0.45)),
                 )
             )
-        if kind == "screw":
-            systems.append(bind("return_spring", Spring(drive, 0.002, rest=-4)))
-        if kind == "linear":
-            systems.append(bind("return_spring", Spring(drive, 15, damping=3)))
         if kind == "pump":
             tank = bind("reservoir", Tank(0.010, 0.0015, volume=0.001))
             cup = bind("drink", Tank(0.004, 0.0004, elevation=0.14, overflow=True))
@@ -186,7 +181,5 @@ def circuit(place, aliases, bind):
             systems.append(bind("brew", Valve(tank, cup, 1.8e-6, pump=pump)))
     else:
         load = Resistor(source, "-", resistance)
-        if kind == "pulse":
-            systems.append(bind("return_spring", Spring(button, 650, rest=-0.0004, damping=1)))
     branches.append(bind("load", load))
     return [*systems, Circuit(supply, *branches)]

@@ -69,7 +69,9 @@ def build(output, *, environments=False):
             content[notice] = (ROOT / "src/roboassets/data" / notice).read_bytes()
     with TemporaryDirectory() as temp:
         for key in layouts:
-            places = place(key)
+            # Reproduce the original public downloads. New simulation layouts
+            # use ra.save_layout and keep distinct variants of each catalog ID.
+            places = place(key, simulation=False) if environments else place(key)
             scene = trimesh.Scene()
             records = []
             for p in places:
@@ -78,7 +80,8 @@ def build(output, *, environments=False):
                     raise ValueError(f"Cannot restore {p.name}")
                 path = Path(temp) / f"{p.name}.glb"
                 ra.export(p.asset, path)
-                content[f"objects/{p.asset.name}.ggg"] = native
+                if content.setdefault(f"objects/{p.asset.name}.ggg", native) != native:
+                    raise ValueError(f"Multiple definitions of {p.asset.name}, use ra.save_layout")
                 content[f"objects/{p.asset.name}.glb"] = path.read_bytes()
                 records.append(
                     {

@@ -5,6 +5,7 @@ from math import pi
 import numpy as np
 
 from . import furnished
+from .dynamics import bind_dynamics, simulation_asset
 from .flooring import THICKNESS
 from .library import load, search
 from .model import frame
@@ -358,9 +359,12 @@ def environment_info(name):
     }
 
 
-def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix="", widths_mm=None):
+def place_environment(
+    name, center=(0, 0, 0), *, yaw=0.0, prefix="", widths_mm=None, simulation=True
+):
     """Place independent bodies with unique instance IDs, in metres and radians.
 
+    Set simulation=False to reproduce the original L0 fixture layouts.
     widths_mm maps local instance names (before prefix) to integer widths.
     Resizing keeps the layout's anchors and names. Check support and clearance
     if a new footprint or height affects neighbouring objects.
@@ -373,16 +377,17 @@ def place_environment(name, center=(0, 0, 0), *, yaw=0.0, prefix="", widths_mm=N
         counts[key] = counts.get(key, 0) + 1
         label = key if counts[key] == 1 else f"{key}_{counts[key]}"
         design = design_for(key)
-        fidelity = "L1" if design.motion == "free" else "L0"
+        if simulation and design.motion != "free":
+            asset = simulation_asset(key)
+        else:
+            asset = load(key, fidelity="L1" if design.motion == "free" else "L0")
         if label in widths:
             width = widths.pop(label)
             if not design.widths_mm:
                 raise ValueError(f"{label} has no adjustable width")
             if type(width) is not int:
                 raise ValueError(f"{label} requires an integer width in mm")
-            asset = create(design.key, width_mm=width, fidelity=fidelity)
-        else:
-            asset = load(key, fidelity=fidelity)
+            asset = bind_dynamics(create(design.key, width_mm=width, fidelity=asset.fidelity))
         result.append(
             Place(
                 prefix + label,

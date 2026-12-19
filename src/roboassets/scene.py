@@ -1,6 +1,6 @@
 """Independent visual and physical adapters. No simulator import at module load."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import product
 
@@ -407,10 +407,12 @@ class Visuals:
 def make_world(places, *, dt=0.005, **options):
     """Create a RoboPhysics world. Radial solids use integrated mass properties."""
     from robophysics.fixture import Fixture
-    from robophysics.functional import Machine
+    from robophysics.functional import Machine, Spring
     from robophysics.rigid import Body
     from robophysics.scene import Fixed, StaticScene
     from robophysics.world import World
+
+    from .dynamics import bind_dynamics, spring_label
 
     fixed, fixtures, bodies, aliases = [], [], [], {}
     systems = []
@@ -418,6 +420,9 @@ def make_world(places, *, dt=0.005, **options):
     for p in _unique(places):
         if p.asset.fidelity == "L3":
             raise ValueError("Use LiquidScene or deformable for L3")
+        model = bind_dynamics(p.asset)
+        if model is not p.asset:
+            p = replace(p, asset=model)
         root = p.root
         rotation = root[:3, :3]
         groups = {j.name: [] for j in p.asset.joints}
@@ -464,6 +469,14 @@ def make_world(places, *, dt=0.005, **options):
             )
             fixtures.append(joint)
             aliases[key] = joint
+            if j.spring:
+                spec = j.spring
+                spring = Spring(joint, spec.stiffness, rest=spec.rest, damping=spec.damping)
+                label = spring_label(p.asset, j)
+                if f"{p.name}.{label}" in aliases or label in groups:
+                    raise ValueError("Spring name conflicts with another component")
+                aliases[f"{p.name}.{label}"] = spring
+                systems.append(spring)
         if p.asset.behavior == "paired":
             from robophysics.fixture import Gear
 
@@ -476,13 +489,10 @@ def make_world(places, *, dt=0.005, **options):
             if p.asset.behavior == "powered":
                 from robophysics.functional import lead_screw
 
-                from .powered import POWERED
-
-                spec = POWERED[p.asset.name]
-                if spec["kind"] == "screw":
+                if p.asset.drive.kind == "screw":
                     driver = fixtures.index(aliases[f"{p.name}.shaft"])
                     driven = fixtures.index(aliases[f"{p.name}.ram"])
-                    gears.append(lead_screw(driver, driven, spec["power"][3] * 0.001))
+                    gears.append(lead_screw(driver, driven, p.asset.drive.parameters[1] * 0.001))
     if not (bodies or fixtures):
         raise ValueError("Add at least one movable body or articulated asset")
     if fixed:

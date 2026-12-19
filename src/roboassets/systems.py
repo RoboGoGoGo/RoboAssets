@@ -8,7 +8,6 @@ def components(place, aliases):
         HeatPump,
         Latch,
         Resistor,
-        Spring,
         Switch,
         Tank,
         ThermalMass,
@@ -25,48 +24,17 @@ def components(place, aliases):
         return obj
 
     kind = place.asset.behavior
-    if kind == "spring_press":
-        ram = aliases[f"{place.name}.stamp"]
-        stroke = next(j.travel for j in place.asset.joints if j.name == "stamp")
-        # Increase force by 10 N over the stroke. A small preload beyond
-        # weight and guide friction seats the stamp at the upper stop.
-        stiffness = 10 / stroke
-        preload = ram.mass * 9.81 + ram.frictionloss + 0.6
-        spring = Spring(ram, stiffness, rest=-preload / stiffness, damping=4)
-        return [bind("return_spring", spring)]
+    if kind in ("spring_press", "keyboard"):
+        return []
     if kind == "powered":
         from .powered import circuit
 
         return circuit(place, aliases, bind)
-    buttons = []
-    if kind in ("keyboard", "microwave"):
-        for j in place.asset.joints:
-            if j.name.startswith("press_"):
-                joint = aliases[f"{place.name}.{j.name}"]
-                buttons.append(
-                    bind("return_" + j.name, Spring(joint, 520, rest=-0.00015, damping=1.6))
-                )
-        if kind == "keyboard":
-            return buttons
     if kind in ("signal", "latched", "water", "spring_water"):
         drive = {"signal": "control", "latched": "release"}.get(kind, "valve")
         joint = aliases[f"{place.name}.{drive}"]
         travel = next(j.travel for j in place.asset.joints if j.name == drive)
         parts = []
-        if kind != "water":
-            # Preload the return spring to keep the moving pad seated under gravity.
-            torque = joint.pivot is not None
-            parts.append(
-                bind(
-                    "return_spring",
-                    Spring(
-                        joint,
-                        (1.5 if torque else 12) / travel,
-                        rest=-travel * (0.14 if torque else (0.04 + joint.mass * 9.81 / 12)),
-                        damping=0.12 if torque else 2,
-                    ),
-                )
-            )
         if kind in ("water", "spring_water"):
             source = bind("supply", Tank(0.05, 0.02, volume=0.015, pressure=60000))
             basin = bind("basin", Tank(0.08, 0.025, overflow=True))
@@ -101,13 +69,11 @@ def components(place, aliases):
     cooling = kind == "refrigerator"
     node = bind("inside", ThermalMass(2400 if cooling else 6000, 285.15 if cooling else 293.15))
     vent = Vent(door, node, 293.15, 1.2 if cooling else 5, 45)
-    spring = bind("closer", Spring(door, 0.65, damping=0.28))
     if cooling:
         thermostat = bind("thermostat", Trigger(node, 279.15, 276.15))
         switch = bind("switch", Switch("+", "in", 0.01, trigger=thermostat))
         load = bind("load", Resistor("in", "-", 120**2 / watts))
         return [
-            spring,
             vent,
             Circuit(supply, switch, load),
             bind("cooler", HeatPump(load, node, 293.15, 2)),
@@ -119,4 +85,4 @@ def components(place, aliases):
         sensor = bind("open", Trigger(door, 0.02, 0.005))
     cutoff = bind("cutoff", Switch("enable", "in", 0.01, trigger=sensor, inverted=True))
     load = bind("load", Resistor("in", "-", 120**2 / watts, thermal=node))
-    return [*buttons, spring, vent, Circuit(supply, switch, cutoff, load)]
+    return [vent, Circuit(supply, switch, cutoff, load)]

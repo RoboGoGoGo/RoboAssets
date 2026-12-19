@@ -107,7 +107,8 @@ def test_environment(key):
         assert index["environments"][key] == ra.environment_info(key)
         rows = index["sets"][key]
         assert archive.read(f"sets/{key}.glb").startswith(b"glTF")
-        for p, row in zip(places, rows, strict=True):
+        original = ra.place_environment(key, simulation=False)
+        for p, row in zip(original, rows, strict=True):
             assert (p.name, p.asset.name, p.center, p.yaw) == (
                 row["name"],
                 row["asset"],

@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
+from .dynamics import Drive, Spring
 from .materials import Material, Reading
 
 
@@ -162,9 +163,12 @@ class Joint:
     pivot: tuple | None = None
     damping: float = 2.0
     resistance: float = 0.05
+    spring: Spring | None = None
 
     def __post_init__(self):
         _name(self.name)
+        if self.spring is not None and not isinstance(self.spring, Spring):
+            raise ValueError("Invalid joint spring")
         if self.name in ("fixed", "body") or not (
             0 < self.travel < math.inf
             and 0 <= self.damping < math.inf
@@ -331,6 +335,7 @@ class Asset:
     markings: tuple = ()
     sites: tuple = ()
     attachments: tuple = ()
+    drive: Drive | None = None
 
     def __post_init__(self):
         _name(self.name)
@@ -358,6 +363,10 @@ class Asset:
                 raise ValueError("A free asset needs one collision proxy and no fixtures")
         elif used - {"fixed"} != links:
             raise ValueError("Joint and link names do not match")
+        if self.drive is not None and (
+            not isinstance(self.drive, Drive) or self.behavior != "powered"
+        ):
+            raise ValueError("Expected a powered asset")
         if self.behavior in ("liquid", "sheet", "foam"):
             proxy = next((p for p in self.parts if p.collision), None)
             if not self.movable or proxy is None:
@@ -372,10 +381,30 @@ class Asset:
             elif len(proxy.size) != 3:
                 raise ValueError("Expected a box for deformable geometry")
         elif self.behavior == "powered":
-            from .powered import POWERED
+            if self.drive is None:
+                from .powered import POWERED
 
-            if self.name not in POWERED or {r[0] for r in POWERED[self.name]["drives"]} != links:
-                raise ValueError("Invalid powered device or missing joint")
+                if (
+                    self.name not in POWERED
+                    or {r[0] for r in POWERED[self.name]["drives"]} != links
+                ):
+                    raise ValueError("Invalid powered device or missing joint")
+            else:
+                required = {"control"}
+                if self.drive.guard:
+                    required.add("lid")
+                required.update(
+                    {
+                        "motor": ("shaft",),
+                        "pump": ("shaft",),
+                        "screw": ("shaft", "ram"),
+                        "linear": ("carriage",),
+                        "burner": ("valve",),
+                        "sound": ("tuner",),
+                    }.get(self.drive.kind, ())
+                )
+                if not required <= links:
+                    raise ValueError("Missing drive joint")
         elif self.behavior == "paired":
             if len(self.joints) != 2:
                 raise ValueError("Paired motion requires exactly two joints")
@@ -520,6 +549,15 @@ class Asset:
                 version = "roboassets/5"
             else:
                 del spec[key]
+        if self.drive is None:
+            del spec["drive"]
+        else:
+            version = "roboassets/6"
+        for row in spec["joints"]:
+            if row["spring"] is None:
+                del row["spring"]
+            else:
+                version = "roboassets/6"
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
@@ -531,13 +569,24 @@ class Asset:
             "roboassets/3",
             "roboassets/4",
             "roboassets/5",
+            "roboassets/6",
         ):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
         version = int(doc["schema"][-1])
-        if ("markings" in spec or "sites" in spec or "attachments" in spec) != (version == 5):
+        dynamics = "drive" in spec or any("spring" in j for j in spec["joints"])
+        if dynamics != (version == 6):
+            raise ValueError("Drive ratings and springs require roboassets/6")
+        if "drive" in spec:
+            spec["drive"] = Drive(**spec["drive"])
+        for row in spec["joints"]:
+            if "spring" in row:
+                row["spring"] = Spring(**row["spring"])
+        if version < 6 and ("markings" in spec or "sites" in spec or "attachments" in spec) != (
+            version == 5
+        ):
             raise ValueError("Annotations require roboassets/5")
-        if version == 5:
+        if version >= 5:
             spec["markings"] = tuple(Marking(**m) for m in spec.get("markings", ()))
             spec["sites"] = tuple(Site(**m) for m in spec.get("sites", ()))
         rounded = "compound" in spec or any("round_axis" in row for row in spec["parts"])
@@ -550,7 +599,7 @@ class Asset:
         if "behavior" in spec and version < 3:
             raise ValueError("Behavior requires roboassets/3")
         if "radial" in spec:
-            if version not in (3, 5):
+            if version not in (3, 5, 6):
                 raise ValueError("Radial shapes require roboassets/3")
             spec["radial"] = Radial(**spec["radial"])
         parts = []

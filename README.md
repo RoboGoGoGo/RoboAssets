@@ -32,6 +32,40 @@ The browser uses Rapier with the asset’s estimated mass, friction and primitiv
 
 Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 2,393 hinges and slides on 1,569 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
+### Carry physics into RoboScenario
+
+Use `ra.simulation_asset(id)` to select a catalog model for simulation. It selects L2 for functional fixtures, L1 for free bodies with detailed collision geometry, and L0 otherwise. Mass, friction and collision geometry belong to the parts. Joints carry travel, resistance, damping and optional springs. Powered devices carry their drive ratings. RoboPhysics creates fresh state for each placement.
+
+With the matching RoboScenario and RoboPhysics checkouts on your Python path, try two copies of a fan with different motor ratings.
+
+```python
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import roboassets as ra
+from roboscenario.asset_room import from_environment, from_placements
+
+fan = ra.simulation_asset("cooling_fan")
+quiet = replace(fan, drive=replace(fan.drive, watts=fan.drive.watts / 2))
+places = [ra.Place("left", fan), ra.Place("right", quiet, (1, 0, 0))]
+room = from_placements("bench", places)
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "bench.zip"
+    ra.save_layout(path, room.name, room.places)
+    restored = from_environment("bench", archive=path)
+
+world = restored.world()
+state = world.step({world.key("left.control", "effort"): 4}, steps=40)
+assert state[world.key("left.load", "current")] > 0
+assert state[world.key("right.load", "current")] == 0
+```
+
+`ra.save_layout` creates a new ZIP with placements and inline GGG definitions. Identical assets share a definition. Calibrated copies with the same catalog ID keep their separate values. The archive records the initial layout, excluding live velocities and switch state. Use `ra.bind_dynamics(model)` to embed defaults in an existing L2 model before saving it individually. Existing GGG records remain readable. Models with explicit drives or springs use `roboassets/6` JSON.
+
+`ra.place_environment` now loads functional fixtures where available. Use `simulation=False` to reproduce the original downloaded layouts. For a specific fidelity, pass an explicit `ra.load` result to `ra.Place`. Keep powered appliances as separate placements. L3 liquids and deformable materials use their dedicated solvers.
+
 ## Browse collections
 
 [All designs](http://127.0.0.1:3019/) keeps the complete library. Each preset belongs to one collection. Search, filter and save individual models as before.
