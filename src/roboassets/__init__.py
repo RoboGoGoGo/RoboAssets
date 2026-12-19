@@ -12,7 +12,7 @@ from .environments import ENVIRONMENTS, environment_info, place_environment, pla
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .kits import dock
-from .library import Entry, load, search
+from .library import Entry, Product, load, product, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
 from .observations import Observation, ObservationLibrary, build_collection
@@ -63,6 +63,8 @@ __all__ = [
     "Asset",
     "Device",
     "Entry",
+    "Product",
+    "product",
     "Finish",
     "Joint",
     "Marking",

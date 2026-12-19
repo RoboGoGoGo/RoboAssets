@@ -5,7 +5,7 @@ from math import isfinite
 from random import Random
 
 from . import catalog
-from .library import ENTRIES, load
+from .library import _PRODUCT_TERMS, ENTRIES, _normalize, load, product
 from .model import Finish
 from .modules import build_module
 from .objects import build_item
@@ -23,6 +23,11 @@ class Template:
     default_id: str
     widths_mm: tuple[int, ...] = ()
     components: tuple[str, ...] = ()
+
+    @property
+    def product(self):
+        """Real product associated with the default preset, if available."""
+        return product(self.default_id)
 
     @property
     def preset_ids(self):
@@ -73,7 +78,7 @@ def designs(query="", *, family=None, motion=None, component=None, width_mm=None
     """
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
-    terms = query.casefold().replace("_", " ").split()
+    terms = _normalize(query).split()
     return tuple(
         t
         for t in _TEMPLATES.values()
@@ -81,7 +86,7 @@ def designs(query="", *, family=None, motion=None, component=None, width_mm=None
         and (motion is None or t.motion == motion)
         and (component is None or component in t.components)
         and (width_mm is None or (t.widths_mm and t.widths_mm[0] <= width_mm <= t.widths_mm[-1]))
-        and all(word in t.key for word in terms)
+        and all(word in t.key or word in _PRODUCT_TERMS.get(t.default_id, "") for word in terms)
     )
 
 

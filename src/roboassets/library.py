@@ -1,7 +1,10 @@
 """Local, lazy asset lookup by stable ID. Searching never instantiates meshes."""
 
+import json
+import unicodedata
 from dataclasses import dataclass, replace
 from functools import lru_cache, partial
+from importlib.resources import files
 
 from . import appliances, catalog, powered, softgoods, workspace
 from .furniture import FIXTURES, build_fixture
@@ -10,6 +13,32 @@ from .kits import KITS
 from .modules import MODULES, build_module
 from .presets import RETAIL
 from .series import OPEN, RECIPES
+
+
+@dataclass(frozen=True)
+class Product:
+    """Real-world reference for a model. Dimensions and markings may differ."""
+
+    name: str
+    source: str
+
+
+def _normalize(text):
+    text = unicodedata.normalize("NFKD", text.casefold())
+    return (
+        "".join(c for c in text if not unicodedata.combining(c) and c not in "'’")
+        .replace("_", " ")
+        .replace("-", " ")
+    )
+
+
+_PRODUCTS = {
+    name: Product(**row)
+    for name, row in json.loads(
+        files("roboassets").joinpath("data", "product_names.json").read_text(encoding="utf-8")
+    ).items()
+}
+_PRODUCT_TERMS = {key: _normalize(value.name) for key, value in _PRODUCTS.items()}
 
 
 @dataclass(frozen=True)
@@ -23,6 +52,7 @@ class Entry:
     mechanisms: tuple[str, ...] = ()
     behavior: str | None = None
     components: tuple[str, ...] = ()
+    product: Product | None = None
 
 
 def _task(name, spec):
@@ -128,12 +158,19 @@ def _entries():
         yield softgoods.entry(name)
 
 
-ENTRIES = tuple(_entries())
+ENTRIES = tuple(
+    replace(e, product=_PRODUCTS[e.name]) if e.name in _PRODUCTS else e for e in _entries()
+)
 _INDEX = {entry.name: entry for entry in ENTRIES}
 if len(ENTRIES) != len(_INDEX):
     raise ValueError(
         f"Duplicate catalog names {[e.name for e in ENTRIES if _INDEX[e.name] is not e]}"
     )
+
+
+def product(name: str) -> Product | None:
+    """Look up a real product reference by stable preset ID. Legacy IDs may lack one."""
+    return _INDEX[name].product
 
 
 def search(
@@ -155,7 +192,7 @@ def search(
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
     suffix = f"_{width_mm}mm" if width_mm is not None else ""
-    terms = query.casefold().replace("_", " ").split()
+    terms = _normalize(query).split()
     return tuple(
         e
         for e in ENTRIES
@@ -168,7 +205,10 @@ def search(
         and (material is None or material in e.materials)
         and (behavior is None or behavior == e.behavior)
         and e.name.endswith(suffix)
-        and all(term in e.name or term in e.family for term in terms)
+        and all(
+            term in e.name or term in e.family or term in _PRODUCT_TERMS.get(e.name, "")
+            for term in terms
+        )
     )
 
 

@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { DrivePad } from "./drivePad";
 import { interactionPoints, type Asset } from "./assets";
-import { label, type Item } from "./catalog";
+import { itemTitle, label, type Item } from "./catalog";
 import { useStudio } from "./ui";
 import type { CameraView, Settings, Viewer } from "./viewer";
 
@@ -135,7 +135,7 @@ export function Viewport({
       <div className="stage">
         <canvas
           ref={canvas}
-          aria-label={"Interactive 3D view of " + label(item.name)}
+          aria-label={"Interactive 3D view of " + itemTitle(item)}
           tabIndex={ready ? 0 : -1}
           aria-describedby="view-help"
         />
@@ -143,7 +143,7 @@ export function Viewport({
           <div className="preview">
             <img
               src={catalog.base + item.name + ".webp"}
-              alt={label(item.name)}
+              alt={itemTitle(item)}
             />
             <span role="status">
               {failed ? (

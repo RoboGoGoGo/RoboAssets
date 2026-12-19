@@ -12,6 +12,7 @@ import {
   format,
   href,
   kindLabels,
+  itemTitle,
   label,
   motionLabels,
   sectionFor,
@@ -221,11 +222,25 @@ export function Detail({ item }: { item: Item }) {
               )}
               {!layout && item.codes.map((c) => <code key={c}>{c}</code>)}
             </div>
-            <h1>{label(item.name)}</h1>
+            <h1>{itemTitle(item)}</h1>
             <div className="asset-id">
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
             </div>
+            {item.kind === "model" && item.product && (
+              <p className="room-summary">
+                Approximate model. Packaging and dimensions may differ from the{" "}
+                <a
+                  className="link-text"
+                  href={item.product.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  reference product
+                </a>
+                .
+              </p>
+            )}
             {item.kind === "environment" && item.description && (
               <div className="room-summary">
                 <p>{item.description}</p>

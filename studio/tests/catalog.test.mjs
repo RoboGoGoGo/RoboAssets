@@ -670,7 +670,12 @@ test("retail search and downloads include the new packaging", () => {
   assert(mustard.includes("mustard_squeeze_bottle"));
   assert(mustard.includes("oval_mustard_squeeze_bottle"));
   assert(mustard.every((name) => byName.get(name).family === "bottles"));
-  for (const { name, family } of models) {
+  assert.deepEqual(ids({ q: "frenchs mustard" }), ["mustard_squeeze_bottle"]);
+  assert.deepEqual(ids({ q: "Cafe Bustelo" }), ["coffee_can"]);
+  for (const { name, family, product } of models) {
+    assert.deepEqual(byName.get(name).product, product);
+    assert(ids({ q: product.name }).includes(name), name);
+    assert.equal(new URL(product.source).protocol, "https:");
     assert.deepEqual(
       read(name + ".webp"),
       Buffer.from(files["previews/" + name + ".webp"]),

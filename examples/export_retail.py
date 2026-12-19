@@ -31,6 +31,8 @@ def build():
         for entry in ra.search():
             if entry.name not in names:
                 continue
+            if not entry.product:
+                raise ValueError(f"Missing real product name and source for {entry.name}")
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
             if not model.movable or model.joints or ra.ggg.loads(native) != model:
@@ -51,7 +53,7 @@ def build():
         )
         write(
             "README.txt",
-            "RoboAssets retail supplement by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nMass and dimensions are illustrative. All containers are rigid.\n",
+            "RoboAssets retail supplement by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. All containers are rigid.\n",
         )
     print(f"Staged {len(rows)} products in {dest}")
 

@@ -4,6 +4,8 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 The model library has **5,782 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
 
+Search for [French’s Classic Yellow Mustard](http://127.0.0.1:3019/?q=frenchs+mustard) or `mustard_squeeze_bottle` to find the same model. All 70 retail cards show a real product name. Open a card and follow **reference product** to check the source. Studio keeps the stable ID for downloads and scene links. The geometry and labels are approximate. Source pages load only when you open the link.
+
 For an intermediate width, search for [Sandstone citadel 191 mm](http://127.0.0.1:3019/?q=sandstone+citadel+191+mm) and open the result. **Use in Python** sets `width_mm=191` in the copied example. Edit this value to build the model at any whole millimetre between 134 and 226. The preview, measurements and downloads stay at the selected preset.
 
 In a furnished room, select an adjustable object before opening **Use in Python**. Try [the second wide case in the turning cell](http://127.0.0.1:3019/?id=turning_cell&instance=field_case_480mm_2). Changing its width to 391 mm gives you an example that resizes just that placement. Check the available space and support when you change a layout.

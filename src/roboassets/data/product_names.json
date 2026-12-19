@@ -1,0 +1,282 @@
+{
+  "mustard_squeeze_bottle": {
+    "name": "French's Classic Yellow Mustard",
+    "source": "https://www.mccormick.com/products/frenchs-classic-yellow-mustard-squeeze-table-top-8-oz"
+  },
+  "ketchup_squeeze_bottle": {
+    "name": "Heinz Tomato Ketchup",
+    "source": "https://www.heinz.com/products/00013000001038-tomato-ketchup"
+  },
+  "mayonnaise_squeeze_bottle": {
+    "name": "Kewpie Mayonnaise",
+    "source": "https://www.kewpieshop.com/pages/kewpie-mayonnaise"
+  },
+  "honey_squeeze_bottle": {
+    "name": "Nate's 100% Pure Raw & Unfiltered Honey",
+    "source": "https://nateshoney.com/products/raw-unfiltered-honey/"
+  },
+  "sriracha_squeeze_bottle": {
+    "name": "Huy Fong Sriracha Hot Chili Sauce",
+    "source": "https://www.huyfong.com/services/english-2/"
+  },
+  "barbecue_squeeze_bottle": {
+    "name": "Sweet Baby Ray's Original Barbecue Sauce",
+    "source": "https://www.sweetbabyrays.com/sauces/barbecue-sauces/original-barbecue-sauce"
+  },
+  "chocolate_squeeze_bottle": {
+    "name": "Hershey's Simply 5 Chocolate Syrup",
+    "source": "https://www.hersheyland.com/products/hersheys-simply-5-chocolate-syrup-21-8-oz-bottle.html"
+  },
+  "caramel_squeeze_bottle": {
+    "name": "Ghirardelli Premium Caramel Sauce",
+    "source": "https://www.ghirardelli.com/ghirardelli-premium-caramel-sauce"
+  },
+  "glue_squeeze_bottle": {
+    "name": "Elmer's Washable Liquid School Glue",
+    "source": "https://www.elmers.com/glue/liquid-school-glue/elmers-liquid-school-glue-washable-7.625-ounces-1-count---great-for-making-slime/SAP_E308.html"
+  },
+  "paint_squeeze_bottle": {
+    "name": "Crayola Washable Paint, Blue",
+    "source": "https://www.crayola.com/en-ca/products/paint-and-brushes/crayola-2oz-washable-paint-blue-542842"
+  },
+  "cleaner_bottle": {
+    "name": "Soft Scrub Cleanser with Bleach",
+    "source": "https://www.softscrub.com/products/soft-scrub-bleach-cleanser.html"
+  },
+  "dishwashing_liquid_bottle": {
+    "name": "Dawn Original Dish Soap",
+    "source": "https://dawn-dish.com/en-us/products/dawn-ultra/"
+  },
+  "laundry_detergent_bottle": {
+    "name": "Tide Original Boosted Liquid Laundry Detergent",
+    "source": "https://tide.com/en-us/shop/type/liquid/tide-original-liquid"
+  },
+  "fabric_softener_bottle": {
+    "name": "Downy Ultimate Soft April Fresh Fabric Softener",
+    "source": "https://downy.com/en-us/fabric-softener/liquid-fabric-softener/ultimate-soft-april-fresh"
+  },
+  "bleach_bottle": {
+    "name": "Clorox Disinfecting Bleach",
+    "source": "https://www.clorox.com/products/clorox-disinfecting-bleach/"
+  },
+  "rubbing_alcohol_bottle": {
+    "name": "up&up 70% Isopropyl Alcohol, Wintergreen",
+    "source": "https://www.target.com/p/-/A-14668026"
+  },
+  "contact_solution_bottle": {
+    "name": "Biotrue Multi-Purpose Solution",
+    "source": "https://www.biotrue.com/products/contact-solution/"
+  },
+  "sunscreen_bottle": {
+    "name": "Banana Boat Ultra Sport Sunscreen Lotion SPF 50+",
+    "source": "https://www.target.com/p/-/A-11082880"
+  },
+  "baby_powder_bottle": {
+    "name": "Johnson's Cornstarch Baby Powder with Aloe & Vitamin E",
+    "source": "https://www.johnsonsbaby.com/baby-products/johnsons-baby-powder-aloe-vitamin-e"
+  },
+  "vitamin_bottle": {
+    "name": "Nature Made Vitamin C 500 mg Tablets",
+    "source": "https://www.naturemade.com/products/vitamin-c-500-mg-tablets"
+  },
+  "lemon_juice_bottle": {
+    "name": "ReaLemon Lemon Juice",
+    "source": "https://www.realemon.ca/en/products"
+  },
+  "lime_juice_bottle": {
+    "name": "ReaLime Lime Juice",
+    "source": "https://www.realemon.ca/en/products/realime"
+  },
+  "orange_juice_bottle": {
+    "name": "Simply Orange Pulp Free",
+    "source": "https://www.coca-cola.com/us/en/brands/simply/products/orange-juices/pulp-free"
+  },
+  "iced_tea_bottle": {
+    "name": "Pure Leaf Unsweetened Tea",
+    "source": "https://www.pureleaf.com/our-products/?product=Unsweetened+Tea"
+  },
+  "kombucha_bottle": {
+    "name": "GT's Synergy Trilogy Kombucha",
+    "source": "https://gtslivingfoods.com/products/gts-kombucha-trilogy"
+  },
+  "cola_bottle": {
+    "name": "Coca-Cola Original Taste",
+    "source": "https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste"
+  },
+  "ginger_ale_bottle": {
+    "name": "Canada Dry Ginger Ale",
+    "source": "https://www.canadadry.com/products/ginger-ale"
+  },
+  "smoothie_bottle": {
+    "name": "Bolthouse Farms Strawberry Banana",
+    "source": "https://www.bolthouse.com/product/strawberry-banana/"
+  },
+  "protein_shake_bottle": {
+    "name": "Core Power Chocolate Protein Shake",
+    "source": "https://fairlife.com/core-power/chocolate-protein-shake/"
+  },
+  "sports_drink_bottle": {
+    "name": "Gatorade Thirst Quencher Cool Blue",
+    "source": "https://www.gatorade.com/sports-drinks/gatorade-thirst-quencher/cool-blue-00052000135176"
+  },
+  "tomato_soup_tin": {
+    "name": "Campbell's Condensed Tomato Soup",
+    "source": "https://www.campbells.com/products/condensed/tomato-soup/"
+  },
+  "chicken_soup_tin": {
+    "name": "Campbell's Condensed Chicken Noodle Soup",
+    "source": "https://www.campbells.com/products/condensed/chicken-noodle-soup/"
+  },
+  "green_peas_tin": {
+    "name": "Del Monte Sweet Peas",
+    "source": "https://www.delmonte.com/products/vegetables/peas/sweet-peas"
+  },
+  "pineapple_tin": {
+    "name": "Dole Tropical Gold Pineapple Chunks in 100% Juice",
+    "source": "https://www.dolesunshine.com/us/en/products/tropical-gold-chunks/"
+  },
+  "black_beans_tin": {
+    "name": "Goya Black Beans",
+    "source": "https://www.goya.com/en/products/black-beans-can/"
+  },
+  "olives_tin": {
+    "name": "Lindsay Black Ripe Pitted Olives",
+    "source": "https://www.ilovelindsay.com/products/black-ripe-olives/black-ripe-olives"
+  },
+  "lentil_soup_tin": {
+    "name": "Progresso Vegetable Classics Lentil Soup",
+    "source": "https://www.progresso.com/products/vegetable-classic-lentil"
+  },
+  "evaporated_milk_tin": {
+    "name": "Carnation Evaporated Milk",
+    "source": "https://www.verybestbaking.com/carnation/products/nestle-carnation-evaporated-milk/"
+  },
+  "coffee_can": {
+    "name": "Café Bustelo Ground Espresso Coffee",
+    "source": "https://www.cafebustelo.com/coffee/ground/espresso-style-can"
+  },
+  "dog_food_tin": {
+    "name": "Pedigree Chopped Ground Dinner with Beef",
+    "source": "https://www.pedigree.com/products/wet/chopped-ground-dinner-adult-wet-dog-food-can-beef"
+  },
+  "peanut_butter_jar": {
+    "name": "Jif Creamy Peanut Butter",
+    "source": "https://www.jif.com/products/creamy/creamy-peanut-butter"
+  },
+  "strawberry_jam_jar": {
+    "name": "Bonne Maman Strawberry Preserves",
+    "source": "https://bonnemaman.us/products/strawberry-preserves"
+  },
+  "hazelnut_spread_jar": {
+    "name": "Nutella Hazelnut Spread",
+    "source": "https://www.nutella.com/int/en/products/nutella"
+  },
+  "pickled_onions_jar": {
+    "name": "Haywards Traditional Pickled Onions",
+    "source": "https://www.tesco.com/shop/en-GB/products/291456793"
+  },
+  "green_olives_jar": {
+    "name": "Goya Manzanilla Spanish Olives Stuffed with Minced Pimientos",
+    "source": "https://www.goya.com/en/products/manzanilla-olives-stuffed-with-minced-pimientos/"
+  },
+  "baby_food_jar": {
+    "name": "Beech-Nut Naturals Apple",
+    "source": "https://www.beechnut.com/product/naturals-just-apples-jar/"
+  },
+  "cinnamon_jar": {
+    "name": "Spice Islands Ground Saigon Cinnamon",
+    "source": "https://spiceislands.com/product/ground-saigon-cinnamon/"
+  },
+  "pepper_jar": {
+    "name": "Spice Islands Fine Grind Black Pepper",
+    "source": "https://spiceislands.com/product/fine-grind-black-pepper/"
+  },
+  "curry_paste_jar": {
+    "name": "Thai Kitchen Gluten Free Red Curry Paste",
+    "source": "https://www.mccormick.com/products/thai-kitchen-r-gluten-free-red-curry-paste-4-oz"
+  },
+  "instant_coffee_jar": {
+    "name": "Nescafé Classic Instant Coffee",
+    "source": "https://www.nescafe.com/coffees/classic"
+  },
+  "sugar_box": {
+    "name": "Domino Granulated Sugar",
+    "source": "https://www.dominosugar.com/products/granulated-sugar"
+  },
+  "cracker_box": {
+    "name": "Cheez-It Original Snack Crackers",
+    "source": "https://www.cheezit.com/en-us/products/cheez-it-original-crackers-product.html"
+  },
+  "pudding_mix_box": {
+    "name": "Jell-O Chocolate Instant Pudding & Pie Filling Mix",
+    "source": "https://www.kraftheinz.com/jell-o/products/00043000204313-chocolate-instant-pudding-pie-filling-mix"
+  },
+  "gelatin_box": {
+    "name": "Knox Original Unflavored Gelatine",
+    "source": "https://smartlabel.kraftheinz.com/KNOX/product/00043000048689"
+  },
+  "jelly_box": {
+    "name": "Jell-O Strawberry Gelatin Dessert Mix",
+    "source": "https://www.kraftheinz.com/jell-o/products/00043000200018-strawberry-gelatin-dessert-mix"
+  },
+  "macaroni_box": {
+    "name": "Kraft Original Mac & Cheese",
+    "source": "https://www.kraftheinz.com/kraft-mac-and-cheese/products/00021000057849-original-mac-cheese-macaroni-and-cheese-dinner"
+  },
+  "pancake_mix_box": {
+    "name": "Pearl Milling Company Original Pancake & Waffle Mix",
+    "source": "https://www.pearlmillingcompany.com/products/pancake_waffle_mixes/original_pancakes"
+  },
+  "baking_soda_box": {
+    "name": "Arm & Hammer Pure Baking Soda",
+    "source": "https://www.armandhammer.com/en/aah/website/home/baking-soda/baking-soda-products/pure-baking-soda/baking-soda-box-8-oz"
+  },
+  "salt_box": {
+    "name": "Diamond Crystal Kosher Salt",
+    "source": "https://www.diamondcrystalsalt.com/product/kosher-salt"
+  },
+  "lasagna_box": {
+    "name": "Barilla Oven-Ready Lasagne",
+    "source": "https://www.barilla.com/en-ca/products/pasta/classic-blue-box/oven-ready-lasagne"
+  },
+  "oval_mustard_squeeze_bottle": {
+    "name": "Heinz Yellow Mustard",
+    "source": "https://www.heinz.com/products/00013000002127-yellow-mustard"
+  },
+  "oval_ketchup_squeeze_bottle": {
+    "name": "Hunt's 100% Natural Tomato Ketchup",
+    "source": "https://www.hunts.com/ketchup/100-natural-tomato-ketchup"
+  },
+  "oval_mayonnaise_squeeze_bottle": {
+    "name": "Hellmann's Real Squeezy Mayonnaise",
+    "source": "https://www.hellmanns.com/uk/p/real-squeezy-mayonnaise.html/08722700479475"
+  },
+  "mustard_flip_cap_bottle": {
+    "name": "Gulden's Spicy Brown Mustard",
+    "source": "https://www.target.com/p/-/A-12935440"
+  },
+  "surface_cleaner_bottle": {
+    "name": "Clorox Clean-Up Cleaner + Bleach Spray",
+    "source": "https://www.clorox.com/products/clorox-clean-up-cleaner-bleach/original/"
+  },
+  "window_cleaner_bottle": {
+    "name": "Windex Original Glass Cleaner",
+    "source": "https://windex.com/en-us/products/glass/original-glass-cleaner"
+  },
+  "stain_remover_bottle": {
+    "name": "Shout Triple-Acting Stain Remover",
+    "source": "https://shoutitout.com/en-us/products/everyday-stain-remover/triple-acting"
+  },
+  "oval_shampoo_bottle": {
+    "name": "Dove Damage Therapy Daily Moisture Shampoo",
+    "source": "https://www.dove.com/us/en/p/damage-therapy-daily-moisture-shampoo.html/00079400866608"
+  },
+  "oval_hand_lotion_bottle": {
+    "name": "Vaseline Intensive Care Aloe Soothe Lotion",
+    "source": "https://www.vaseline.com/uk/p/vaseline-intensive-care-aloe-soothe-lotion.html/08712561481663"
+  },
+  "squeeze_glue_bottle": {
+    "name": "Titebond Original Wood Glue",
+    "source": "https://www.homedepot.com/p/202180088"
+  }
+}

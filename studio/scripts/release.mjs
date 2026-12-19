@@ -108,6 +108,11 @@ export function retail(files, version) {
   assert.equal(index.version, version);
   assert.equal(index.units, "mm");
   return index.models.map((row) => {
+    assert(
+      row.product?.name?.trim() &&
+        new URL(row.product.source).protocol === "https:",
+      `Missing product reference for ${row.name}`,
+    );
     const stem = row.family + "/" + row.name;
     return {
       ...row,

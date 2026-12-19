@@ -2,6 +2,7 @@
 
 import argparse
 import re
+import unicodedata
 from pathlib import Path
 
 import roboassets as ra
@@ -22,6 +23,8 @@ ALIASES = {"can": "tin", "crackers": "cracker", "sprayer": "spray"}
 
 def words(text):
     text = text.casefold().replace("_", " ").replace("cleaning liquid", "cleaner")
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c) and c not in "'’")
     return {ALIASES.get(w, w) for w in re.findall(r"[a-z0-9]+", text)} - {"of", "a", "the"}
 
 
@@ -31,6 +34,8 @@ def inventory():
             continue
         name = design.default_id
         tags = words(name) | words(FAMILIES[design.family])
+        if design.product:
+            tags.update(words(design.product.name) - PACKAGING)
         if design.family == "bottles" and any(p.name == "trigger" for p in ra.load(name).parts):
             tags.update(("spray", "trigger"))
         yield name, tags

@@ -14,6 +14,7 @@ export interface Model extends Base {
   family: string;
   line?: string;
   collection?: string;
+  product?: { name: string; source: string } | null;
   motion: "free" | "fixed" | "articulated";
   environment: string | null;
   materials: string[];
@@ -73,7 +74,13 @@ export function label(id: string) {
     )
     .replace(/(\d+)mm\b/g, "$1 mm");
 }
+export function itemTitle(item: Item) {
+  return item.kind === "model" && item.product
+    ? item.product.name
+    : label(item.name);
+}
 export function subtitle(item: Item) {
+  if (item.kind === "model" && item.product) return label(item.name);
   return item.kind === "model"
     ? label(item.family)
     : `${format(item.parts.length)} objects`;
@@ -271,6 +278,8 @@ export const featured = [
 export function normalize(text: string) {
   return text
     .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f'’]/g, "")
     .trim()
     .replace(/[_\s-]+/g, " ")
     .replace(/(\d+)\s+mm\b/g, "$1mm");
@@ -485,6 +494,7 @@ function terms(item: Item) {
       ? [
           categories[category(item)],
           item.collection,
+          item.product?.name,
           item.family,
           item.motion,
           motionLabels[item.motion],
@@ -604,7 +614,7 @@ export function createCatalog(manifest: Manifest) {
       result.push(item);
     }
     if (sort === "name")
-      result.sort((a, b) => collator.compare(a.name, b.name));
+      result.sort((a, b) => collator.compare(itemTitle(a), itemTitle(b)));
     else if (sort === "large" || sort === "small")
       result.sort(
         (a, b) => (a.size[0] - b.size[0]) * (sort === "small" ? 1 : -1),

@@ -19,7 +19,7 @@ import {
 import {
   format,
   href,
-  label,
+  itemTitle,
   type Catalog,
   type Item,
   type Route,
@@ -80,7 +80,7 @@ export function Save({
 }) {
   const { toggle, saved } = useStudio();
   const active = saved.has(item.name);
-  const title = (active ? "Unsave " : "Save ") + label(item.name);
+  const title = (active ? "Unsave " : "Save ") + itemTitle(item);
   return (
     <button
       className={compact ? "icon save compact" : "btn save"}
@@ -88,7 +88,7 @@ export function Save({
       aria-pressed={active}
       aria-label={
         active && !compact
-          ? "Saved " + label(item.name) + ". Remove from saved"
+          ? "Saved " + itemTitle(item) + ". Remove from saved"
           : title
       }
       title={title}

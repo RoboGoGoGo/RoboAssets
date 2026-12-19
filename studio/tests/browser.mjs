@@ -632,6 +632,21 @@ try {
     ]);
     assert.equal(sha256(readFileSync(await result.path())), pack.sha256);
   }
+  await page.goto(origin + "/?q=frenchs+mustard");
+  await link("Open French's Classic Yellow Mustard").click();
+  await page
+    .locator("h1")
+    .filter({ hasText: "French's Classic Yellow Mustard" })
+    .waitFor();
+  await page
+    .locator(".asset-id code")
+    .filter({ hasText: "mustard_squeeze_bottle" })
+    .waitFor();
+  assert.equal(
+    new URL(await link("reference product").getAttribute("href")).hostname,
+    "www.mccormick.com",
+  );
+  await noOverflow();
   await page.goto(origin + "/?id=nonexistent");
   await page.getByText("Asset not found").waitFor();
   await link("Browse models").click();

@@ -187,6 +187,7 @@ def main():
         entries = [e for e in ra.search(family=family) if e.name in designs]
         adjustable = any(designs[e.name].widths_mm for e in entries)
         tasks_visible = any(e.environment for e in entries)
+        show_products = any(e.product for e in entries)
         for e in entries:
             model = ra.load(e.name)
             if (
@@ -224,6 +225,9 @@ def main():
                 row += (
                     f" {e.environment or '—'} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
                 )
+            if show_products:
+                reference = f"[{e.product.name}]({e.product.source})" if e.product else "—"
+                row += f" {reference} |"
             rows.append(row)
         if draw:
             if family in ra.DISPLAYS:
@@ -242,6 +246,9 @@ def main():
         if tasks_visible:
             header += " Environment | Task tags | L2 behavior |"
             rule += " --- | --- | --- |"
+        if show_products:
+            header += " Reference product (approximate model) |"
+            rule += " --- |"
         lines.extend(
             [
                 "",

@@ -98,179 +98,179 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![bottles](catalog/bottles.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `olive_oil` | — | 78 × 78 × 301 | 920 | free | — | — |  | — |
-| `vinegar` | — | 66 × 66 × 247 | 630 | free | — | — |  | — |
-| `soy_sauce` | — | 58 × 58 × 186 | 328 | free | — | — |  | — |
-| `mineral_water` | — | 83 × 83 × 284 | 1050 | free | — | — |  | — |
-| `juice_bottle` | — | 92 × 92 × 235 | 962 | free | — | — |  | — |
-| `ketchup` | — | 71 × 71 × 221 | 530 | free | — | — |  | — |
-| `maple_syrup` | — | 89 × 89 × 190 | 675 | free | — | — |  | — |
-| `milk_bottle` | — | 86 × 86 × 256 | 1100 | free | — | — |  | — |
-| `hot_sauce` | — | 44 × 44 × 174 | 190 | free | — | — |  | — |
-| `travel_flask` | — | 73 × 73 × 212 | 320 | free | — | — |  | — |
-| `mustard_squeeze_bottle` | — | 55 × 55 × 181 | 287 | free | — | retail | grasp, place | — |
-| `ketchup_squeeze_bottle` | — | 62 × 62 × 204 | 406 | free | — | retail | grasp, place | — |
-| `mayonnaise_squeeze_bottle` | — | 74 × 74 × 191 | 476 | free | — | retail | grasp, place | — |
-| `honey_squeeze_bottle` | — | 65 × 65 × 173 | 513 | free | — | retail | grasp, place | — |
-| `sriracha_squeeze_bottle` | — | 71 × 71 × 244 | 688 | free | — | retail | grasp, place | — |
-| `barbecue_squeeze_bottle` | — | 68 × 68 × 209 | 553 | free | — | retail | grasp, place | — |
-| `chocolate_squeeze_bottle` | — | 78 × 78 × 215 | 663 | free | — | retail | grasp, place | — |
-| `caramel_squeeze_bottle` | — | 53 × 53 × 196 | 356 | free | — | retail | grasp, place | — |
-| `glue_squeeze_bottle` | — | 47 × 47 × 148 | 166 | free | — | retail | grasp, place | — |
-| `paint_squeeze_bottle` | — | 51 × 51 × 162 | 225 | free | — | retail | grasp, place | — |
-| `cleaner_bottle` | — | 80 × 80 × 235 | 775 | free | — | retail | grasp, place | — |
-| `dishwashing_liquid_bottle` | — | 63 × 63 × 219 | 527 | free | — | retail | grasp, place | — |
-| `laundry_detergent_bottle` | — | 98 × 98 × 266 | 1460 | free | — | retail | grasp, place | — |
-| `fabric_softener_bottle` | — | 89 × 89 × 274 | 1268 | free | — | retail | grasp, place | — |
-| `bleach_bottle` | — | 91 × 91 × 249 | 1210 | free | — | retail | grasp, place | — |
-| `rubbing_alcohol_bottle` | — | 61 × 61 × 157 | 343 | free | — | retail | grasp, place | — |
-| `contact_solution_bottle` | — | 56 × 56 × 179 | 342 | free | — | retail | grasp, place | — |
-| `sunscreen_bottle` | — | 49 × 49 × 151 | 211 | free | — | retail | grasp, place | — |
-| `baby_powder_bottle` | — | 69 × 69 × 174 | 244 | free | — | retail | grasp, place | — |
-| `vitamin_bottle` | — | 64 × 64 × 106 | 132 | free | — | retail | grasp, place | — |
-| `lemon_juice_bottle` | — | 57 × 57 × 164 | 321 | free | — | retail | grasp, place | — |
-| `lime_juice_bottle` | — | 53 × 53 × 167 | 306 | free | — | retail | grasp, place | — |
-| `orange_juice_bottle` | — | 86 × 86 × 226 | 975 | free | — | retail | grasp, place | — |
-| `iced_tea_bottle` | — | 68 × 68 × 213 | 535 | free | — | retail | grasp, place | — |
-| `kombucha_bottle` | — | 67 × 67 × 224 | 608 | free | — | retail | grasp, place | — |
-| `cola_bottle` | — | 70 × 70 × 229 | 596 | free | — | retail | grasp, place | — |
-| `ginger_ale_bottle` | — | 61 × 61 × 198 | 417 | free | — | retail | grasp, place | — |
-| `smoothie_bottle` | — | 73 × 73 × 159 | 468 | free | — | retail | grasp, place | — |
-| `protein_shake_bottle` | — | 75 × 75 × 187 | 489 | free | — | retail | grasp, place | — |
-| `sports_drink_bottle` | — | 77 × 77 × 222 | 761 | free | — | retail | grasp, place | — |
-| `sesame_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 222 | 632 | free | — | — |  | — |
-| `chili_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 191 | 498 | free | — | — |  | — |
-| `grape_juice_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 236 | 721 | free | — | — |  | — |
-| `sparkling_water_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 262 | 811 | free | — | — |  | — |
-| `salad_dressing_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 186 | 423 | free | — | — |  | — |
-| `teriyaki_sauce_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 201 | 569 | free | — | — |  | — |
-| `dish_soap_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 218 | 604 | free | — | — |  | — |
-| `shampoo_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 184 | 413 | free | — | — |  | — |
-| `conditioner_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 179 | 402 | free | — | — |  | — |
-| `vanilla_extract_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 154 | 358 | free | — | — |  | — |
-| `oval_mustard_squeeze_bottle` | — | 86 × 53 × 190 | 505 | free | — | retail | grasp, place | — |
-| `oval_ketchup_squeeze_bottle` | — | 82 × 57 × 224 | 620 | free | — | retail | grasp, place | — |
-| `oval_mayonnaise_squeeze_bottle` | — | 91 × 62 × 198 | 565 | free | — | retail | grasp, place | — |
-| `mustard_flip_cap_bottle` | — | 76 × 49 × 158 | 321 | free | — | retail | grasp, place | — |
-| `surface_cleaner_bottle` | — | 92 × 54 × 241 | 708 | free | — | household | grasp, place | — |
-| `window_cleaner_bottle` | — | 120 × 59 × 267 | 809 | free | — | household | grasp, place | — |
-| `stain_remover_bottle` | — | 101 × 61 × 254 | 790 | free | — | household | grasp, place | — |
-| `oval_shampoo_bottle` | — | 78 × 44 × 201 | 437 | free | — | retail | grasp, place | — |
-| `oval_hand_lotion_bottle` | — | 75 × 46 × 184 | 365 | free | — | retail | grasp, place | — |
-| `squeeze_glue_bottle` | — | 68 × 33 × 146 | 165 | free | — | retail | grasp, place | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `olive_oil` | — | 78 × 78 × 301 | 920 | free | — | — |  | — | — |
+| `vinegar` | — | 66 × 66 × 247 | 630 | free | — | — |  | — | — |
+| `soy_sauce` | — | 58 × 58 × 186 | 328 | free | — | — |  | — | — |
+| `mineral_water` | — | 83 × 83 × 284 | 1050 | free | — | — |  | — | — |
+| `juice_bottle` | — | 92 × 92 × 235 | 962 | free | — | — |  | — | — |
+| `ketchup` | — | 71 × 71 × 221 | 530 | free | — | — |  | — | — |
+| `maple_syrup` | — | 89 × 89 × 190 | 675 | free | — | — |  | — | — |
+| `milk_bottle` | — | 86 × 86 × 256 | 1100 | free | — | — |  | — | — |
+| `hot_sauce` | — | 44 × 44 × 174 | 190 | free | — | — |  | — | — |
+| `travel_flask` | — | 73 × 73 × 212 | 320 | free | — | — |  | — | — |
+| `mustard_squeeze_bottle` | — | 55 × 55 × 181 | 287 | free | — | retail | grasp, place | — | [French's Classic Yellow Mustard](https://www.mccormick.com/products/frenchs-classic-yellow-mustard-squeeze-table-top-8-oz) |
+| `ketchup_squeeze_bottle` | — | 62 × 62 × 204 | 406 | free | — | retail | grasp, place | — | [Heinz Tomato Ketchup](https://www.heinz.com/products/00013000001038-tomato-ketchup) |
+| `mayonnaise_squeeze_bottle` | — | 74 × 74 × 191 | 476 | free | — | retail | grasp, place | — | [Kewpie Mayonnaise](https://www.kewpieshop.com/pages/kewpie-mayonnaise) |
+| `honey_squeeze_bottle` | — | 65 × 65 × 173 | 513 | free | — | retail | grasp, place | — | [Nate's 100% Pure Raw & Unfiltered Honey](https://nateshoney.com/products/raw-unfiltered-honey/) |
+| `sriracha_squeeze_bottle` | — | 71 × 71 × 244 | 688 | free | — | retail | grasp, place | — | [Huy Fong Sriracha Hot Chili Sauce](https://www.huyfong.com/services/english-2/) |
+| `barbecue_squeeze_bottle` | — | 68 × 68 × 209 | 553 | free | — | retail | grasp, place | — | [Sweet Baby Ray's Original Barbecue Sauce](https://www.sweetbabyrays.com/sauces/barbecue-sauces/original-barbecue-sauce) |
+| `chocolate_squeeze_bottle` | — | 78 × 78 × 215 | 663 | free | — | retail | grasp, place | — | [Hershey's Simply 5 Chocolate Syrup](https://www.hersheyland.com/products/hersheys-simply-5-chocolate-syrup-21-8-oz-bottle.html) |
+| `caramel_squeeze_bottle` | — | 53 × 53 × 196 | 356 | free | — | retail | grasp, place | — | [Ghirardelli Premium Caramel Sauce](https://www.ghirardelli.com/ghirardelli-premium-caramel-sauce) |
+| `glue_squeeze_bottle` | — | 47 × 47 × 148 | 166 | free | — | retail | grasp, place | — | [Elmer's Washable Liquid School Glue](https://www.elmers.com/glue/liquid-school-glue/elmers-liquid-school-glue-washable-7.625-ounces-1-count---great-for-making-slime/SAP_E308.html) |
+| `paint_squeeze_bottle` | — | 51 × 51 × 162 | 225 | free | — | retail | grasp, place | — | [Crayola Washable Paint, Blue](https://www.crayola.com/en-ca/products/paint-and-brushes/crayola-2oz-washable-paint-blue-542842) |
+| `cleaner_bottle` | — | 80 × 80 × 235 | 775 | free | — | retail | grasp, place | — | [Soft Scrub Cleanser with Bleach](https://www.softscrub.com/products/soft-scrub-bleach-cleanser.html) |
+| `dishwashing_liquid_bottle` | — | 63 × 63 × 219 | 527 | free | — | retail | grasp, place | — | [Dawn Original Dish Soap](https://dawn-dish.com/en-us/products/dawn-ultra/) |
+| `laundry_detergent_bottle` | — | 98 × 98 × 266 | 1460 | free | — | retail | grasp, place | — | [Tide Original Boosted Liquid Laundry Detergent](https://tide.com/en-us/shop/type/liquid/tide-original-liquid) |
+| `fabric_softener_bottle` | — | 89 × 89 × 274 | 1268 | free | — | retail | grasp, place | — | [Downy Ultimate Soft April Fresh Fabric Softener](https://downy.com/en-us/fabric-softener/liquid-fabric-softener/ultimate-soft-april-fresh) |
+| `bleach_bottle` | — | 91 × 91 × 249 | 1210 | free | — | retail | grasp, place | — | [Clorox Disinfecting Bleach](https://www.clorox.com/products/clorox-disinfecting-bleach/) |
+| `rubbing_alcohol_bottle` | — | 61 × 61 × 157 | 343 | free | — | retail | grasp, place | — | [up&up 70% Isopropyl Alcohol, Wintergreen](https://www.target.com/p/-/A-14668026) |
+| `contact_solution_bottle` | — | 56 × 56 × 179 | 342 | free | — | retail | grasp, place | — | [Biotrue Multi-Purpose Solution](https://www.biotrue.com/products/contact-solution/) |
+| `sunscreen_bottle` | — | 49 × 49 × 151 | 211 | free | — | retail | grasp, place | — | [Banana Boat Ultra Sport Sunscreen Lotion SPF 50+](https://www.target.com/p/-/A-11082880) |
+| `baby_powder_bottle` | — | 69 × 69 × 174 | 244 | free | — | retail | grasp, place | — | [Johnson's Cornstarch Baby Powder with Aloe & Vitamin E](https://www.johnsonsbaby.com/baby-products/johnsons-baby-powder-aloe-vitamin-e) |
+| `vitamin_bottle` | — | 64 × 64 × 106 | 132 | free | — | retail | grasp, place | — | [Nature Made Vitamin C 500 mg Tablets](https://www.naturemade.com/products/vitamin-c-500-mg-tablets) |
+| `lemon_juice_bottle` | — | 57 × 57 × 164 | 321 | free | — | retail | grasp, place | — | [ReaLemon Lemon Juice](https://www.realemon.ca/en/products) |
+| `lime_juice_bottle` | — | 53 × 53 × 167 | 306 | free | — | retail | grasp, place | — | [ReaLime Lime Juice](https://www.realemon.ca/en/products/realime) |
+| `orange_juice_bottle` | — | 86 × 86 × 226 | 975 | free | — | retail | grasp, place | — | [Simply Orange Pulp Free](https://www.coca-cola.com/us/en/brands/simply/products/orange-juices/pulp-free) |
+| `iced_tea_bottle` | — | 68 × 68 × 213 | 535 | free | — | retail | grasp, place | — | [Pure Leaf Unsweetened Tea](https://www.pureleaf.com/our-products/?product=Unsweetened+Tea) |
+| `kombucha_bottle` | — | 67 × 67 × 224 | 608 | free | — | retail | grasp, place | — | [GT's Synergy Trilogy Kombucha](https://gtslivingfoods.com/products/gts-kombucha-trilogy) |
+| `cola_bottle` | — | 70 × 70 × 229 | 596 | free | — | retail | grasp, place | — | [Coca-Cola Original Taste](https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste) |
+| `ginger_ale_bottle` | — | 61 × 61 × 198 | 417 | free | — | retail | grasp, place | — | [Canada Dry Ginger Ale](https://www.canadadry.com/products/ginger-ale) |
+| `smoothie_bottle` | — | 73 × 73 × 159 | 468 | free | — | retail | grasp, place | — | [Bolthouse Farms Strawberry Banana](https://www.bolthouse.com/product/strawberry-banana/) |
+| `protein_shake_bottle` | — | 75 × 75 × 187 | 489 | free | — | retail | grasp, place | — | [Core Power Chocolate Protein Shake](https://fairlife.com/core-power/chocolate-protein-shake/) |
+| `sports_drink_bottle` | — | 77 × 77 × 222 | 761 | free | — | retail | grasp, place | — | [Gatorade Thirst Quencher Cool Blue](https://www.gatorade.com/sports-drinks/gatorade-thirst-quencher/cool-blue-00052000135176) |
+| `sesame_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 222 | 632 | free | — | — |  | — | — |
+| `chili_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 191 | 498 | free | — | — |  | — | — |
+| `grape_juice_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 236 | 721 | free | — | — |  | — | — |
+| `sparkling_water_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 262 | 811 | free | — | — |  | — | — |
+| `salad_dressing_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 186 | 423 | free | — | — |  | — | — |
+| `teriyaki_sauce_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 201 | 569 | free | — | — |  | — | — |
+| `dish_soap_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 218 | 604 | free | — | — |  | — | — |
+| `shampoo_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 184 | 413 | free | — | — |  | — | — |
+| `conditioner_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 179 | 402 | free | — | — |  | — | — |
+| `vanilla_extract_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 154 | 358 | free | — | — |  | — | — |
+| `oval_mustard_squeeze_bottle` | — | 86 × 53 × 190 | 505 | free | — | retail | grasp, place | — | [Heinz Yellow Mustard](https://www.heinz.com/products/00013000002127-yellow-mustard) |
+| `oval_ketchup_squeeze_bottle` | — | 82 × 57 × 224 | 620 | free | — | retail | grasp, place | — | [Hunt's 100% Natural Tomato Ketchup](https://www.hunts.com/ketchup/100-natural-tomato-ketchup) |
+| `oval_mayonnaise_squeeze_bottle` | — | 91 × 62 × 198 | 565 | free | — | retail | grasp, place | — | [Hellmann's Real Squeezy Mayonnaise](https://www.hellmanns.com/uk/p/real-squeezy-mayonnaise.html/08722700479475) |
+| `mustard_flip_cap_bottle` | — | 76 × 49 × 158 | 321 | free | — | retail | grasp, place | — | [Gulden's Spicy Brown Mustard](https://www.target.com/p/-/A-12935440) |
+| `surface_cleaner_bottle` | — | 92 × 54 × 241 | 708 | free | — | household | grasp, place | — | [Clorox Clean-Up Cleaner + Bleach Spray](https://www.clorox.com/products/clorox-clean-up-cleaner-bleach/original/) |
+| `window_cleaner_bottle` | — | 120 × 59 × 267 | 809 | free | — | household | grasp, place | — | [Windex Original Glass Cleaner](https://windex.com/en-us/products/glass/original-glass-cleaner) |
+| `stain_remover_bottle` | — | 101 × 61 × 254 | 790 | free | — | household | grasp, place | — | [Shout Triple-Acting Stain Remover](https://shoutitout.com/en-us/products/everyday-stain-remover/triple-acting) |
+| `oval_shampoo_bottle` | — | 78 × 44 × 201 | 437 | free | — | retail | grasp, place | — | [Dove Damage Therapy Daily Moisture Shampoo](https://www.dove.com/us/en/p/damage-therapy-daily-moisture-shampoo.html/00079400866608) |
+| `oval_hand_lotion_bottle` | — | 75 × 46 × 184 | 365 | free | — | retail | grasp, place | — | [Vaseline Intensive Care Aloe Soothe Lotion](https://www.vaseline.com/uk/p/vaseline-intensive-care-aloe-soothe-lotion.html/08712561481663) |
+| `squeeze_glue_bottle` | — | 68 × 33 × 146 | 165 | free | — | retail | grasp, place | — | [Titebond Original Wood Glue](https://www.homedepot.com/p/202180088) |
 
 ## tins
 
 ![tins](catalog/tins.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `soup_tin` | — | 76 × 76 × 111 | 452 | free | — | — |  | — |
-| `corn_tin` | — | 74 × 74 × 88 | 357 | free | — | — |  | — |
-| `tuna_tin` | — | 86 × 86 × 41 | 197 | free | — | — |  | — |
-| `beans_tin` | — | 72 × 72 × 114 | 454 | free | — | — |  | — |
-| `tomato_paste` | — | 53 × 53 × 80 | 183 | free | — | — |  | — |
-| `tea_tin` | — | 94 × 94 × 145 | 290 | free | — | — |  | — |
-| `coffee_tin` | — | 128 × 128 × 155 | 613 | free | — | — |  | — |
-| `biscuit_tin` | — | 191 × 191 × 68 | 660 | free | — | — |  | — |
-| `cocoa_tin` | — | 92 × 92 × 117 | 321 | free | — | — |  | — |
-| `pet_food_tin` | — | 69 × 69 × 61 | 205 | free | — | — |  | — |
-| `tomato_soup_tin` | — | 66 × 66 × 101 | 349 | free | — | retail | grasp, place | — |
-| `chicken_soup_tin` | — | 74 × 74 × 112 | 451 | free | — | retail | grasp, place | — |
-| `green_peas_tin` | — | 75 × 75 × 105 | 418 | free | — | retail | grasp, place | — |
-| `pineapple_tin` | — | 87 × 87 × 114 | 588 | free | — | retail | grasp, place | — |
-| `black_beans_tin` | — | 73 × 73 × 109 | 448 | free | — | retail | grasp, place | — |
-| `olives_tin` | — | 65 × 65 × 144 | 410 | free | — | retail | grasp, place | — |
-| `lentil_soup_tin` | — | 83 × 83 × 116 | 561 | free | — | retail | grasp, place | — |
-| `evaporated_milk_tin` | — | 74 × 74 × 91 | 412 | free | — | retail | grasp, place | — |
-| `coffee_can` | — | 102 × 102 × 139 | 414 | free | — | retail | grasp, place | — |
-| `dog_food_tin` | — | 76 × 76 × 119 | 462 | free | — | retail | grasp, place | — |
-| `peach_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 119 | 583 | free | — | — |  | — |
-| `chickpea_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 124 | 601 | free | — | — |  | — |
-| `sardine_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 44 | 163 | free | — | — |  | — |
-| `salmon_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 69 | 298 | free | — | — |  | — |
-| `chili_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 132 | 656 | free | — | — |  | — |
-| `coconut_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 127 | 628 | free | — | — |  | — |
-| `mint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 32 | 91 | free | — | — |  | — |
-| `fruit_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 153 | 763 | free | — | — |  | — |
-| `matcha_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 96 | 169 | free | — | — |  | — |
-| `paint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 107 | 581 | free | — | — |  | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `soup_tin` | — | 76 × 76 × 111 | 452 | free | — | — |  | — | — |
+| `corn_tin` | — | 74 × 74 × 88 | 357 | free | — | — |  | — | — |
+| `tuna_tin` | — | 86 × 86 × 41 | 197 | free | — | — |  | — | — |
+| `beans_tin` | — | 72 × 72 × 114 | 454 | free | — | — |  | — | — |
+| `tomato_paste` | — | 53 × 53 × 80 | 183 | free | — | — |  | — | — |
+| `tea_tin` | — | 94 × 94 × 145 | 290 | free | — | — |  | — | — |
+| `coffee_tin` | — | 128 × 128 × 155 | 613 | free | — | — |  | — | — |
+| `biscuit_tin` | — | 191 × 191 × 68 | 660 | free | — | — |  | — | — |
+| `cocoa_tin` | — | 92 × 92 × 117 | 321 | free | — | — |  | — | — |
+| `pet_food_tin` | — | 69 × 69 × 61 | 205 | free | — | — |  | — | — |
+| `tomato_soup_tin` | — | 66 × 66 × 101 | 349 | free | — | retail | grasp, place | — | [Campbell's Condensed Tomato Soup](https://www.campbells.com/products/condensed/tomato-soup/) |
+| `chicken_soup_tin` | — | 74 × 74 × 112 | 451 | free | — | retail | grasp, place | — | [Campbell's Condensed Chicken Noodle Soup](https://www.campbells.com/products/condensed/chicken-noodle-soup/) |
+| `green_peas_tin` | — | 75 × 75 × 105 | 418 | free | — | retail | grasp, place | — | [Del Monte Sweet Peas](https://www.delmonte.com/products/vegetables/peas/sweet-peas) |
+| `pineapple_tin` | — | 87 × 87 × 114 | 588 | free | — | retail | grasp, place | — | [Dole Tropical Gold Pineapple Chunks in 100% Juice](https://www.dolesunshine.com/us/en/products/tropical-gold-chunks/) |
+| `black_beans_tin` | — | 73 × 73 × 109 | 448 | free | — | retail | grasp, place | — | [Goya Black Beans](https://www.goya.com/en/products/black-beans-can/) |
+| `olives_tin` | — | 65 × 65 × 144 | 410 | free | — | retail | grasp, place | — | [Lindsay Black Ripe Pitted Olives](https://www.ilovelindsay.com/products/black-ripe-olives/black-ripe-olives) |
+| `lentil_soup_tin` | — | 83 × 83 × 116 | 561 | free | — | retail | grasp, place | — | [Progresso Vegetable Classics Lentil Soup](https://www.progresso.com/products/vegetable-classic-lentil) |
+| `evaporated_milk_tin` | — | 74 × 74 × 91 | 412 | free | — | retail | grasp, place | — | [Carnation Evaporated Milk](https://www.verybestbaking.com/carnation/products/nestle-carnation-evaporated-milk/) |
+| `coffee_can` | — | 102 × 102 × 139 | 414 | free | — | retail | grasp, place | — | [Café Bustelo Ground Espresso Coffee](https://www.cafebustelo.com/coffee/ground/espresso-style-can) |
+| `dog_food_tin` | — | 76 × 76 × 119 | 462 | free | — | retail | grasp, place | — | [Pedigree Chopped Ground Dinner with Beef](https://www.pedigree.com/products/wet/chopped-ground-dinner-adult-wet-dog-food-can-beef) |
+| `peach_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 119 | 583 | free | — | — |  | — | — |
+| `chickpea_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 124 | 601 | free | — | — |  | — | — |
+| `sardine_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 44 | 163 | free | — | — |  | — | — |
+| `salmon_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 69 | 298 | free | — | — |  | — | — |
+| `chili_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 132 | 656 | free | — | — |  | — | — |
+| `coconut_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 127 | 628 | free | — | — |  | — | — |
+| `mint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 32 | 91 | free | — | — |  | — | — |
+| `fruit_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 153 | 763 | free | — | — |  | — | — |
+| `matcha_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 96 | 169 | free | — | — |  | — | — |
+| `paint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 107 | 581 | free | — | — |  | — | — |
 
 ## jars
 
 ![jars](catalog/jars.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `honey_jar` | — | 84 × 84 × 114 | 563 | free | — | — |  | — |
-| `jam_jar` | — | 77 × 77 × 98 | 422 | free | — | — |  | — |
-| `pickle_jar` | — | 94 × 94 × 168 | 811 | free | — | — |  | — |
-| `pasta_sauce` | — | 82 × 82 × 157 | 672 | free | — | — |  | — |
-| `nut_butter` | — | 91 × 91 × 129 | 563 | free | — | — |  | — |
-| `salt_jar` | — | 65 × 65 × 112 | 251 | free | — | — |  | — |
-| `spice_jar` | — | 46 × 46 × 103 | 126 | free | — | — |  | — |
-| `flour_jar` | — | 132 × 132 × 204 | 1210 | free | — | — |  | — |
-| `rice_jar` | — | 143 × 143 × 249 | 1880 | free | — | — |  | — |
-| `sugar_jar` | — | 112 × 112 × 163 | 844 | free | — | — |  | — |
-| `peanut_butter_jar` | — | 82 × 82 × 124 | 533 | free | — | retail | grasp, place | — |
-| `strawberry_jam_jar` | — | 78 × 78 × 97 | 466 | free | — | retail | grasp, place | — |
-| `hazelnut_spread_jar` | — | 86 × 86 × 113 | 519 | free | — | retail | grasp, place | — |
-| `pickled_onions_jar` | — | 85 × 85 × 153 | 692 | free | — | retail | grasp, place | — |
-| `green_olives_jar` | — | 61 × 61 × 157 | 463 | free | — | retail | grasp, place | — |
-| `baby_food_jar` | — | 58 × 58 × 67 | 173 | free | — | retail | grasp, place | — |
-| `cinnamon_jar` | — | 45 × 45 × 107 | 118 | free | — | retail | grasp, place | — |
-| `pepper_jar` | — | 49 × 49 × 115 | 148 | free | — | retail | grasp, place | — |
-| `curry_paste_jar` | — | 63 × 63 × 84 | 265 | free | — | retail | grasp, place | — |
-| `instant_coffee_jar` | — | 91 × 91 × 176 | 518 | free | — | retail | grasp, place | — |
-| `relish_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 116 | 569 | free | — | — |  | — |
-| `marmalade_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 101 | 499 | free | — | — |  | — |
-| `pesto_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 94 | 408 | free | — | — |  | — |
-| `salsa_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 134 | 669 | free | — | — |  | — |
-| `mustard_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 98 | 478 | free | — | — |  | — |
-| `coffee_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 168 | 418 | free | — | — |  | — |
-| `lentil_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 181 | 883 | free | — | — |  | — |
-| `cookie_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 156 | 551 | free | — | — |  | — |
-| `bath_salt_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 127 | 693 | free | — | — |  | — |
-| `cream_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 67 | 262 | free | — | — |  | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `honey_jar` | — | 84 × 84 × 114 | 563 | free | — | — |  | — | — |
+| `jam_jar` | — | 77 × 77 × 98 | 422 | free | — | — |  | — | — |
+| `pickle_jar` | — | 94 × 94 × 168 | 811 | free | — | — |  | — | — |
+| `pasta_sauce` | — | 82 × 82 × 157 | 672 | free | — | — |  | — | — |
+| `nut_butter` | — | 91 × 91 × 129 | 563 | free | — | — |  | — | — |
+| `salt_jar` | — | 65 × 65 × 112 | 251 | free | — | — |  | — | — |
+| `spice_jar` | — | 46 × 46 × 103 | 126 | free | — | — |  | — | — |
+| `flour_jar` | — | 132 × 132 × 204 | 1210 | free | — | — |  | — | — |
+| `rice_jar` | — | 143 × 143 × 249 | 1880 | free | — | — |  | — | — |
+| `sugar_jar` | — | 112 × 112 × 163 | 844 | free | — | — |  | — | — |
+| `peanut_butter_jar` | — | 82 × 82 × 124 | 533 | free | — | retail | grasp, place | — | [Jif Creamy Peanut Butter](https://www.jif.com/products/creamy/creamy-peanut-butter) |
+| `strawberry_jam_jar` | — | 78 × 78 × 97 | 466 | free | — | retail | grasp, place | — | [Bonne Maman Strawberry Preserves](https://bonnemaman.us/products/strawberry-preserves) |
+| `hazelnut_spread_jar` | — | 86 × 86 × 113 | 519 | free | — | retail | grasp, place | — | [Nutella Hazelnut Spread](https://www.nutella.com/int/en/products/nutella) |
+| `pickled_onions_jar` | — | 85 × 85 × 153 | 692 | free | — | retail | grasp, place | — | [Haywards Traditional Pickled Onions](https://www.tesco.com/shop/en-GB/products/291456793) |
+| `green_olives_jar` | — | 61 × 61 × 157 | 463 | free | — | retail | grasp, place | — | [Goya Manzanilla Spanish Olives Stuffed with Minced Pimientos](https://www.goya.com/en/products/manzanilla-olives-stuffed-with-minced-pimientos/) |
+| `baby_food_jar` | — | 58 × 58 × 67 | 173 | free | — | retail | grasp, place | — | [Beech-Nut Naturals Apple](https://www.beechnut.com/product/naturals-just-apples-jar/) |
+| `cinnamon_jar` | — | 45 × 45 × 107 | 118 | free | — | retail | grasp, place | — | [Spice Islands Ground Saigon Cinnamon](https://spiceislands.com/product/ground-saigon-cinnamon/) |
+| `pepper_jar` | — | 49 × 49 × 115 | 148 | free | — | retail | grasp, place | — | [Spice Islands Fine Grind Black Pepper](https://spiceislands.com/product/fine-grind-black-pepper/) |
+| `curry_paste_jar` | — | 63 × 63 × 84 | 265 | free | — | retail | grasp, place | — | [Thai Kitchen Gluten Free Red Curry Paste](https://www.mccormick.com/products/thai-kitchen-r-gluten-free-red-curry-paste-4-oz) |
+| `instant_coffee_jar` | — | 91 × 91 × 176 | 518 | free | — | retail | grasp, place | — | [Nescafé Classic Instant Coffee](https://www.nescafe.com/coffees/classic) |
+| `relish_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 116 | 569 | free | — | — |  | — | — |
+| `marmalade_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 101 | 499 | free | — | — |  | — | — |
+| `pesto_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 94 | 408 | free | — | — |  | — | — |
+| `salsa_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 134 | 669 | free | — | — |  | — | — |
+| `mustard_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 98 | 478 | free | — | — |  | — | — |
+| `coffee_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 168 | 418 | free | — | — |  | — | — |
+| `lentil_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 181 | 883 | free | — | — |  | — | — |
+| `cookie_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 156 | 551 | free | — | — |  | — | — |
+| `bath_salt_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 127 | 693 | free | — | — |  | — | — |
+| `cream_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 67 | 262 | free | — | — |  | — | — |
 
 ## pantry_boxes
 
 ![pantry_boxes](catalog/pantry_boxes.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cereal` | — | 185 × 65 × 283 | 499 | free | — | kitchen | grasp, place | — |
-| `oats` | — | 148 × 78 × 220 | 565 | free | — | kitchen | grasp, place | — |
-| `crackers` | — | 109 × 55 × 187 | 252 | free | — | kitchen | grasp, place | — |
-| `tea_box` | — | 142 × 71 × 86 | 164 | free | — | kitchen | grasp, place | — |
-| `pasta_box` | — | 86 × 45 × 272 | 534 | free | — | kitchen | grasp, place | — |
-| `biscuits` | — | 177 × 53 × 118 | 309 | free | — | kitchen | grasp, place | — |
-| `rice_box` | — | 111 × 74 × 195 | 793 | free | — | kitchen | grasp, place | — |
-| `baking_mix` | — | 138 × 52 × 179 | 474 | free | — | kitchen | grasp, place | — |
-| `cocoa_box` | — | 104 × 58 × 138 | 311 | free | — | kitchen | grasp, place | — |
-| `cornstarch` | — | 96 × 62 × 151 | 425 | free | — | kitchen | grasp, place | — |
-| `sugar_box` | — | 90 × 38 × 176 | 514 | free | — | kitchen | grasp, place | — |
-| `cracker_box` | — | 159 × 60 × 210 | 411 | free | — | kitchen | grasp, place | — |
-| `pudding_mix_box` | — | 110 × 35 × 89 | 187 | free | — | kitchen | grasp, place | — |
-| `gelatin_box` | — | 85 × 28 × 73 | 97 | free | — | kitchen | grasp, place | — |
-| `jelly_box` | — | 70 × 26 × 84 | 103 | free | — | kitchen | grasp, place | — |
-| `macaroni_box` | — | 104 × 43 × 183 | 246 | free | — | kitchen | grasp, place | — |
-| `pancake_mix_box` | — | 153 × 81 × 235 | 946 | free | — | kitchen | grasp, place | — |
-| `baking_soda_box` | — | 89 × 53 × 122 | 474 | free | — | kitchen | grasp, place | — |
-| `salt_box` | — | 94 × 61 × 155 | 781 | free | — | kitchen | grasp, place | — |
-| `lasagna_box` | — | 101 × 52 × 274 | 506 | free | — | kitchen | grasp, place | — |
-| `granola_box_125mm` | 85, 105, 125, 145, 165 | 125 × 63 × 218 | 384 | free | — | kitchen | grasp, place | — |
-| `rice_cereal_125mm` | 85, 105, 125, 145, 165 | 125 × 71 × 259 | 429 | free | — | kitchen | grasp, place | — |
-| `noodle_box_125mm` | 85, 105, 125, 145, 165 | 125 × 56 × 191 | 333 | free | — | kitchen | grasp, place | — |
-| `soup_mix_125mm` | 85, 105, 125, 145, 165 | 125 × 48 × 157 | 194 | free | — | kitchen | grasp, place | — |
-| `wafer_box_125mm` | 85, 105, 125, 145, 165 | 125 × 57 × 208 | 260 | free | — | kitchen | grasp, place | — |
-| `bread_mix_125mm` | 85, 105, 125, 145, 165 | 125 × 76 × 199 | 571 | free | — | kitchen | grasp, place | — |
-| `cake_mix_125mm` | 85, 105, 125, 145, 165 | 125 × 62 × 187 | 456 | free | — | kitchen | grasp, place | — |
-| `herbal_tea_125mm` | 85, 105, 125, 145, 165 | 125 × 79 × 126 | 153 | free | — | kitchen | grasp, place | — |
-| `corn_flakes_125mm` | 85, 105, 125, 145, 165 | 125 × 65 × 271 | 403 | free | — | kitchen | grasp, place | — |
-| `coffee_pods_125mm` | 85, 105, 125, 145, 165 | 125 × 94 × 148 | 249 | free | — | kitchen | grasp, place | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cereal` | — | 185 × 65 × 283 | 499 | free | — | kitchen | grasp, place | — | — |
+| `oats` | — | 148 × 78 × 220 | 565 | free | — | kitchen | grasp, place | — | — |
+| `crackers` | — | 109 × 55 × 187 | 252 | free | — | kitchen | grasp, place | — | — |
+| `tea_box` | — | 142 × 71 × 86 | 164 | free | — | kitchen | grasp, place | — | — |
+| `pasta_box` | — | 86 × 45 × 272 | 534 | free | — | kitchen | grasp, place | — | — |
+| `biscuits` | — | 177 × 53 × 118 | 309 | free | — | kitchen | grasp, place | — | — |
+| `rice_box` | — | 111 × 74 × 195 | 793 | free | — | kitchen | grasp, place | — | — |
+| `baking_mix` | — | 138 × 52 × 179 | 474 | free | — | kitchen | grasp, place | — | — |
+| `cocoa_box` | — | 104 × 58 × 138 | 311 | free | — | kitchen | grasp, place | — | — |
+| `cornstarch` | — | 96 × 62 × 151 | 425 | free | — | kitchen | grasp, place | — | — |
+| `sugar_box` | — | 90 × 38 × 176 | 514 | free | — | kitchen | grasp, place | — | [Domino Granulated Sugar](https://www.dominosugar.com/products/granulated-sugar) |
+| `cracker_box` | — | 159 × 60 × 210 | 411 | free | — | kitchen | grasp, place | — | [Cheez-It Original Snack Crackers](https://www.cheezit.com/en-us/products/cheez-it-original-crackers-product.html) |
+| `pudding_mix_box` | — | 110 × 35 × 89 | 187 | free | — | kitchen | grasp, place | — | [Jell-O Chocolate Instant Pudding & Pie Filling Mix](https://www.kraftheinz.com/jell-o/products/00043000204313-chocolate-instant-pudding-pie-filling-mix) |
+| `gelatin_box` | — | 85 × 28 × 73 | 97 | free | — | kitchen | grasp, place | — | [Knox Original Unflavored Gelatine](https://smartlabel.kraftheinz.com/KNOX/product/00043000048689) |
+| `jelly_box` | — | 70 × 26 × 84 | 103 | free | — | kitchen | grasp, place | — | [Jell-O Strawberry Gelatin Dessert Mix](https://www.kraftheinz.com/jell-o/products/00043000200018-strawberry-gelatin-dessert-mix) |
+| `macaroni_box` | — | 104 × 43 × 183 | 246 | free | — | kitchen | grasp, place | — | [Kraft Original Mac & Cheese](https://www.kraftheinz.com/kraft-mac-and-cheese/products/00021000057849-original-mac-cheese-macaroni-and-cheese-dinner) |
+| `pancake_mix_box` | — | 153 × 81 × 235 | 946 | free | — | kitchen | grasp, place | — | [Pearl Milling Company Original Pancake & Waffle Mix](https://www.pearlmillingcompany.com/products/pancake_waffle_mixes/original_pancakes) |
+| `baking_soda_box` | — | 89 × 53 × 122 | 474 | free | — | kitchen | grasp, place | — | [Arm & Hammer Pure Baking Soda](https://www.armandhammer.com/en/aah/website/home/baking-soda/baking-soda-products/pure-baking-soda/baking-soda-box-8-oz) |
+| `salt_box` | — | 94 × 61 × 155 | 781 | free | — | kitchen | grasp, place | — | [Diamond Crystal Kosher Salt](https://www.diamondcrystalsalt.com/product/kosher-salt) |
+| `lasagna_box` | — | 101 × 52 × 274 | 506 | free | — | kitchen | grasp, place | — | [Barilla Oven-Ready Lasagne](https://www.barilla.com/en-ca/products/pasta/classic-blue-box/oven-ready-lasagne) |
+| `granola_box_125mm` | 85, 105, 125, 145, 165 | 125 × 63 × 218 | 384 | free | — | kitchen | grasp, place | — | — |
+| `rice_cereal_125mm` | 85, 105, 125, 145, 165 | 125 × 71 × 259 | 429 | free | — | kitchen | grasp, place | — | — |
+| `noodle_box_125mm` | 85, 105, 125, 145, 165 | 125 × 56 × 191 | 333 | free | — | kitchen | grasp, place | — | — |
+| `soup_mix_125mm` | 85, 105, 125, 145, 165 | 125 × 48 × 157 | 194 | free | — | kitchen | grasp, place | — | — |
+| `wafer_box_125mm` | 85, 105, 125, 145, 165 | 125 × 57 × 208 | 260 | free | — | kitchen | grasp, place | — | — |
+| `bread_mix_125mm` | 85, 105, 125, 145, 165 | 125 × 76 × 199 | 571 | free | — | kitchen | grasp, place | — | — |
+| `cake_mix_125mm` | 85, 105, 125, 145, 165 | 125 × 62 × 187 | 456 | free | — | kitchen | grasp, place | — | — |
+| `herbal_tea_125mm` | 85, 105, 125, 145, 165 | 125 × 79 × 126 | 153 | free | — | kitchen | grasp, place | — | — |
+| `corn_flakes_125mm` | 85, 105, 125, 145, 165 | 125 × 65 × 271 | 403 | free | — | kitchen | grasp, place | — | — |
+| `coffee_pods_125mm` | 85, 105, 125, 145, 165 | 125 × 94 × 148 | 249 | free | — | kitchen | grasp, place | — | — |
 
 ## cartons
 

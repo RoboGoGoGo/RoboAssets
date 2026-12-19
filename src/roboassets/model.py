@@ -452,6 +452,13 @@ class Asset:
         return np.stack([lo, hi])
 
     @property
+    def product(self):
+        """Look up the real product associated with this asset ID in the local catalog."""
+        from .library import _PRODUCTS
+
+        return _PRODUCTS.get(self.name)
+
+    @property
     def fidelity(self):
         if self.behavior in ("liquid", "sheet", "foam"):
             return "L3"

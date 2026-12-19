@@ -19,6 +19,7 @@ import {
   dimensions,
   format,
   href,
+  itemTitle,
   label,
   motionLabels,
   type Model,
@@ -42,7 +43,7 @@ function Choice({
       <button
         type="button"
         onClick={() => choose(selected)}
-        aria-label={`Choose ${label(selected.name)} ${dimensions(selected)}`}
+        aria-label={`Choose ${itemTitle(selected)} ${dimensions(selected)}`}
       >
         <img
           src={catalog.base + selected.name + ".webp"}
@@ -52,7 +53,7 @@ function Choice({
           loading="lazy"
         />
         <span>
-          {label(widths && selected.line ? selected.line : selected.name)}
+          {widths && selected.line ? label(selected.line) : itemTitle(selected)}
           <small>{dimensions(selected)}</small>
         </span>
         <Plus size={17} />
@@ -372,14 +373,14 @@ export function Compare() {
                 <div key={model.name}>
                   <h2>
                     <Link to={{ id: model.name }}>
-                      {label(model.name)} <ArrowUpRight size={15} />
+                      {itemTitle(model)} <ArrowUpRight size={15} />
                     </Link>
                   </h2>
                   <div>
                     <button
                       className="replace"
                       onClick={() => setPicker(index)}
-                      aria-label={"Replace " + label(model.name)}
+                      aria-label={"Replace " + itemTitle(model)}
                     >
                       <ArrowLeftRight size={15} />
                       Replace
@@ -387,8 +388,8 @@ export function Compare() {
                     <Save item={model} compact />
                     <button
                       className="icon"
-                      title={"Remove " + label(model.name)}
-                      aria-label={"Remove " + label(model.name)}
+                      title={"Remove " + itemTitle(model)}
+                      aria-label={"Remove " + itemTitle(model)}
                       onClick={() =>
                         change(ids.filter((id) => id !== model.name))
                       }

@@ -19,6 +19,7 @@ import {
   dimensions,
   format,
   kindLabels,
+  itemTitle,
   label,
   modelFilters,
   motionLabels,
@@ -139,7 +140,8 @@ export function Card({
       route.sort === "small" ||
       route.sort === "large" ||
       /\d/.test(route.q ?? ""));
-  const title = label(model && item.line && !exact ? item.line : item.name);
+  const title =
+    model && item.line && !exact ? label(item.line) : itemTitle(item);
   const robots = item.kind === "environment" ? item.robots : undefined;
   return (
     <article className="card">

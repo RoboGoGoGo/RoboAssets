@@ -24,6 +24,12 @@ Studio shows one card per design. Try the [six toy castles](http://127.0.0.1:301
 
 Studio and Python share detailed [road vehicles and upholstered furniture](studio/README.md#surface-detail). Use **Download GLB** on a Studio model or export it from Python to get the current visual geometry. The versioned 0.21.0 archives below retain the earlier meshes.
 
+## Real product names
+
+Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.
+
+All 70 retail models have references. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
+
 ## Match retail packaging
 
 The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) adds 40 bottles, 10 jars, 10 tins and 10 pantry boxes. Compare the [round mustard bottle](http://127.0.0.1:3019/?id=mustard_squeeze_bottle), [oval bottle](http://127.0.0.1:3019/?id=oval_mustard_squeeze_bottle) and [flip cap](http://127.0.0.1:3019/?id=mustard_flip_cap_bottle). The models have rigid collision geometry and opposing grasp sites. Masses and dimensions are estimates. Caps and triggers are fixed, and the models do not simulate liquid flow or deformation.
@@ -32,6 +38,9 @@ The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) adds 40 bottle
 import roboassets as ra
 
 bottle = ra.load("mustard_squeeze_bottle")
+print(bottle.product.name)  # French's Classic Yellow Mustard
+print(ra.product(bottle.name).source)
+by_brand = ra.search("French's mustard")
 candidates = ra.search("mustard bottle", family="bottles")
 ```
 
