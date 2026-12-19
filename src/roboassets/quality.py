@@ -1,0 +1,135 @@
+"""Evidence for the published presets, independent of simulation fidelity."""
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass
+from functools import lru_cache
+from importlib.resources import files
+
+from . import library as lib
+from .library import Product, product
+from .variants import design_for, designs
+
+_DATA = files("roboassets").joinpath("data")
+_COMPARISONS = json.loads(_DATA.joinpath("comparisons.json").read_text(encoding="utf-8"))
+
+
+@dataclass(frozen=True)
+class Reference:
+    scope: str
+    name: str
+    source: str
+
+
+@dataclass(frozen=True)
+class Quality:
+    """Only a direct reference establishes Q1. A similar item never does."""
+
+    grade: str
+    kind: str
+    group: str
+    definition: str
+    references: tuple[Reference, ...]
+
+
+def _group(template):
+    if template.components:
+        # Handles, supports, payloads and interfaces can be exchanged without
+        # changing the head, insert, chassis or first mating profile.
+        return template.family + "/" + template.components[0]
+    return template.key
+
+
+@lru_cache(maxsize=1)
+def _configurations():
+    groups = defaultdict(list)
+    for t in designs():
+        groups[_group(t)].extend(t.preset_ids)
+    return {key: tuple(ids) for key, ids in groups.items()}
+
+
+def configurations(name):
+    """Return compatible catalog alternatives, including the input ID."""
+    return _configurations()[_group(design_for(name))]
+
+
+def _definition(t):
+    """Package-relative entry point for the catalog recipe, independent of any retailer."""
+    name = t.default_id
+    if name in lib.RETAIL:
+        return "data/retail.json"
+    if name in lib.KITS:
+        for suffix, path in (
+            ("_fleet", "fleet.py"),
+            ("_mounts", "mounts.py"),
+            ("_slides", "guides.py"),
+            ("_adapters", "data/keys.json"),
+            ("_heads", "data/heads.json"),
+        ):
+            if t.family.endswith(suffix):
+                return path
+        return "data/inserts.json"
+    if t.widths_mm:
+        return "data/modules.json" if name in lib.MODULES else "data/products.json"
+    if name in lib.DESIGNS:
+        return "inventory.py"
+    if name in lib.powered.POWERED:
+        return "data/powered.json"
+    if name in lib.softgoods.SOFT:
+        return "data/food.json" if name in lib.softgoods.FOOD else "data/clothing.json"
+    if name in lib.FIXTURES:
+        return "data/fixtures.json"
+    if name in lib.RECIPES:
+        return "presets.py"
+    return "library.py"
+
+
+def quality(name):
+    """Describe the scope of the evidence, retaining component and variant boundaries."""
+    t = design_for(name)
+    group = _group(t)
+    direct = product(name)
+    refs = []
+
+    def add(scope, p):
+        if p is not None:
+            refs.append(Reference(scope, p.name, p.source))
+
+    def related(scope, key):
+        row = _COMPARISONS.get(scope, {}).get(key)
+        if row:
+            add(scope, Product(**row))
+
+    if t.family in {"produce", "soft_food"} or name == "fruit":
+        kind = "specimen"
+    elif t.components:
+        kind = "assembly"
+    elif t.widths_mm:
+        kind = "adjustable"
+    elif t.family in {"room_floors", "wall_sections", "window_bays"}:
+        kind = "architecture"
+    elif t.family.endswith("_robots") or t.family in {
+        "robot_arms",
+        "robot_hands",
+        "mobile_manipulators",
+    }:
+        kind = "robot"
+    else:
+        kind = "model"
+
+    if direct:
+        add("product", direct)
+    elif t.default_id != name and t.product:
+        add("default size", t.product)
+    elif t.family.endswith("_fleet"):
+        for scope, key in zip(("chassis", "body"), t.components, strict=True):
+            add(scope, product(key))
+    else:
+        related("specimen", name)
+        related("design", t.default_id)
+        if t.components:
+            related("component", t.components[0])
+        if not refs:
+            related("family", t.family)
+
+    return Quality("Q1" if direct else "Q0", kind, group, _definition(t), tuple(refs))

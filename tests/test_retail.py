@@ -74,7 +74,8 @@ def test_product_names_are_searchable_alongside_stable_ids():
     for query in ("French's", "frenchs", "French’s mustard", "French's squeeze bottle"):
         assert [e.name for e in ra.search(query)] == ["mustard_squeeze_bottle"]
     assert ra.designs("Cafe Bustelo")[0].default_id == "coffee_can"
-    assert ra.product("mustard_jar_90mm") is None
+    assert ra.product("mustard_jar_90mm").name == "Maille Dijon Original Mustard"
+    assert ra.product("mustard_jar_62mm") is None
     with pytest.raises(KeyError):
         ra.product("invalid_preset")
     result = list(audit(["French's mustard squeeze bottle", "Heinz mustard jar"]))

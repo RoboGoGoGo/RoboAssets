@@ -28,7 +28,35 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.
 
-All 70 retail models have references. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
+444 designs have direct product examples, including all 70 retail models. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
+
+### Check the evidence for a model
+
+The [catalog audit](docs/quality-0.21.0.zip) covers all 10,422 presets across 5,782 designs and 414 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
+
+| Evidence | Designs at default width | Presets |
+| --- | ---: | ---: |
+| Q1 · Direct product example | 444 | 444 |
+| Q0 · Related example only | 3,461 | 8,101 |
+| Q0 · No external source | 1,877 | 1,877 |
+
+A [comparison](src/roboassets/data/comparisons.json) can describe a family, component, specimen or default size. For example, the 90 mm mustard jar has a direct product example. Its four other widths only point back to that example. Each assembled truck lists the chassis and body separately. The custom adapters use project-specific pin layouts. A manufacturer selling a similar connector cannot validate those layouts.
+
+```python
+import roboassets as ra
+
+print(ra.quality("cabover_drop_side"))
+print(ra.configurations("mustard_jar_90mm"))
+print(ra.reference("espresso_tamper").sites)
+```
+
+Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 3,050 groups combine a width series or assemblies with a common first component. Each ID keeps its geometry and behavior.
+
+The audit reports simulated dimensions and moving masses as estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
+
+Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 176 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
+
+For a render check, run `python examples/benchmark_catalog.py before.csv` and then `python examples/benchmark_catalog.py after.csv --baseline before.csv` under the same driver and load. The script checks for empty or clipped frames and compares the median and 90th percentile across all presets. Its default tolerance is 5%. It times RoboGraphics at 320 × 240, independently of Studio’s WebGL viewer.
 
 ## Match retail packaging
 
@@ -63,6 +91,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 34 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 46 URDFs with companion joint data, GLBs, native GGG files and reference notices |
 | [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 41 GLB scenes with 1,731 placements of 537 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
+| [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
 | [Retail expansion](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/retail-0.21.0.zip) | 70 products with individual GLB and native GGG files, WebP previews and a JSON index with dimensions in millimetres |
 | [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,594 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
 | [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
@@ -663,7 +692,7 @@ Each assembled tool is a single rigid body. L0 uses one enclosing collider. L1 b
 
 [![Twenty reference objects including a microwave, a keyboard, open cookware, tools and an entry door](docs/references.jpg)](src/roboassets/data/references.json)
 
-[Browse all 261 annotated reference models](docs/references.md) including 141 objects with detailed contact geometry and 62 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
+[Browse all 271 annotated reference models](docs/references.md) including 151 objects with detailed contact geometry and 62 functional L2 mechanisms. The gallery above highlights the first 20. Reference configurations reuse the catalog and specialized generators and are counted separately from preset IDs.
 
 [![Switches, workholding, kitchen tools, plugs and handling equipment](docs/task-objects.jpg)](docs/references.md)
 
@@ -768,7 +797,7 @@ with TemporaryDirectory() as directory:
 
 Exports to GLB, XML, URDF, SDF and USD write a sibling `.robo.json` with a checksum, original model and conversion losses. Keep this file with the export for `ra.import_asset`. Use `strict=True` to reject reported losses before writing. A modified external file requires re-authoring or reconciliation. The checksum detects stale pairings and provides no proof of authorship. Controller code, circuit behavior, particles and deformable mechanics need separate runtime support. XML and USD use primitive visual approximations. URDF, SDF and USD keep detailed box assemblies and approximate hollow vessels with a cylindrical floor and tilted wall segments. The seams can overlap and tapered sections have approximate thickness. Use the native model or MJCF when the exact convex components matter. L0 keeps its simple proxies.
 
-From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 261 references and five external formats.
+From a checkout, install `pip install '.[exchange,usd]'` for GLB and USD support. Detailed inertia and convex collision export require RoboPhysics. Build only the assets you want with `python examples/export_references.py my_pack --models mug microwave --formats glb xml urdf usda`. The [pack builder](examples/export_references.py) creates a new directory with an index and provenance. Omit both filters for all 271 references and five external formats.
 
 For third-party meshes, `ra.import_mesh("object.glb", name="product", mass=0.45)` returns an imported visual skin with an enclosing box. The optional RoboGraphics mesh loader supports trusted local GLB, glTF, OBJ and STL files. Set `scale` in metres per source unit and choose `up="Z"` or `up="Y"` as needed. Omit mass for stationary geometry. The mesh importer has no way to infer real articulation or material properties.
 

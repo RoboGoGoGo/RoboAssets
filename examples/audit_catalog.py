@@ -1,0 +1,252 @@
+"""Audit all published presets and write the evidence used by Studio and offline users."""
+
+import argparse
+import csv
+import io
+import json
+from collections import Counter, defaultdict
+from dataclasses import asdict
+from importlib.metadata import version
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+import numpy as np
+
+import roboassets as ra
+from roboassets.reference import reference_id
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = version("roboassets")
+ARCHIVE = ROOT / f"docs/quality-{VERSION}.zip"
+
+
+def geometry(asset):
+    """Return normalized visible primitives. Ignore color and non-physical label text."""
+    low, high = asset.bounds
+    span = high - low
+    if not np.isfinite(span).all() or (span <= 0).any() or abs(low[2]) > 1e-7:
+        raise ValueError(f"Invalid metric bounds for {asset.name}")
+    visible = []
+    collision = 0
+    for p in asset.parts:
+        collision += int(p.collision)
+        if not p.visible:
+            continue
+        profile = tuple((round(r / span[0], 5), round(z / span[2], 5)) for r, z in p.profile)
+        visible.append(
+            (
+                len(p.size),
+                p.round_axis or "",
+                profile,
+                tuple((p.center - low) / span),
+                tuple(p.half / span),
+            )
+        )
+    if not collision or not visible:
+        raise ValueError(f"Missing collider or visible surface for {asset.name}")
+    visible.sort()
+    layout = tuple(row[:3] for row in visible)
+    values = np.round([v for row in visible for vec in row[3:] for v in vec], 5)
+    return span, collision, layout, values
+
+
+def neighbors(groups):
+    """Flag matching primitive layouts with close normalized coordinates for human review."""
+    for group in groups.values():
+        for i, (key, values) in enumerate(group):
+            if not i:
+                continue
+            delta = np.max(np.abs(np.stack([vec for _, vec in group[:i]]) - values), axis=1)
+            for j in np.flatnonzero(delta <= 0.015):
+                yield group[j][0], key, float(round(delta[j], 6))
+
+
+def sheet(fields):
+    stream = io.StringIO()
+    writer = csv.writer(stream)
+    writer.writerow(fields)
+    return stream, writer
+
+
+def audit():
+    inventory, rows = sheet(
+        (
+            "id",
+            "default_id",
+            "family",
+            "group",
+            "grade",
+            "kind",
+            "definition",
+            "physical_basis",
+            "annotation",
+            "motion",
+            "width_mm",
+            "depth_mm",
+            "height_mm",
+            "moving_mass_g",
+            "visible_parts",
+            "colliders",
+            "joints",
+            "sites",
+            "materials",
+            "actions",
+            "scope",
+            "references",
+            "sources",
+        )
+    )
+    review, flags = sheet(("id", "review"))
+    similar, pairs = sheet(("first", "second", "max_normalized_delta"))
+    families = defaultdict(Counter)
+    layouts = defaultdict(list)
+    groups = defaultdict(list)
+    items = {}
+    counts = Counter()
+    for entry in ra.search():
+        name = entry.name
+        design = ra.design_for(name)
+        model = ra.load(name)
+        quality = ra.quality(name)
+        span, collision, layout, coordinates = geometry(model)
+        mass = sum(p.mass for p in model.parts)
+        if (
+            (entry.motion == "free") != model.movable
+            or mass < 0
+            or not np.isfinite(mass)
+            or (model.movable and not mass)
+        ):
+            raise ValueError(f"Invalid mass or motion for {name}")
+        if bool(model.joints) != (entry.motion == "articulated") or any(
+            j.travel <= 0 for j in model.joints
+        ):
+            raise ValueError(f"Invalid joints for {name}")
+        if name == design.default_id:
+            layouts[layout].append((name, coordinates))
+            families[entry.family]["designs"] += 1
+            families[entry.family][quality.grade] += 1
+            if quality.references:
+                counts["designs_with_reference"] += 1
+            counts["designs"] += 1
+            counts["designs_" + quality.grade] += 1
+        groups[quality.group].append(name)
+        counts["presets"] += 1
+        counts["presets_" + quality.grade] += 1
+        counts[entry.motion] += 1
+        families[entry.family]["presets"] += 1
+        if quality.references:
+            counts["with_reference"] += 1
+        issues = []
+        if not entry.product:
+            issues.append("check related reference" if quality.references else "source needed")
+        if model.movable and len(layout) > 1 and collision == 1:
+            issues.append("single collider for multipart shape")
+        annotation = None
+        sites = model.sites
+        if (
+            not sites
+            or ("grasp" in entry.interactions and not any("grasp" in s.actions for s in sites))
+        ) and (ref := reference_id(name)):
+            sites = ra.reference(ref).sites
+            annotation = ref
+        if (
+            entry.motion == "free"
+            and "grasp" in entry.interactions
+            and not any("grasp" in s.actions for s in sites)
+        ):
+            issues.append("check grasp annotation")
+        for issue in issues:
+            flags.writerow((name, issue))
+            counts[issue] += 1
+        grams = round(mass * 1000, 3) if mass else None
+        rows.writerow(
+            (
+                name,
+                design.default_id,
+                entry.family,
+                quality.group,
+                quality.grade,
+                quality.kind,
+                quality.definition,
+                "estimated",
+                annotation,
+                entry.motion,
+                *np.round(span * 1000, 3),
+                grams,
+                len(layout),
+                collision,
+                len(model.joints),
+                len(sites),
+                " ".join(entry.materials),
+                " ".join(entry.interactions),
+                *(
+                    " | ".join(getattr(r, attr) for r in quality.references)
+                    for attr in ("scope", "name", "source")
+                ),
+            )
+        )
+        items[name] = {
+            **asdict(quality),
+            "mass": grams,
+            "colliders": collision,
+            "sites": len(sites),
+            "annotation": annotation,
+        }
+    for first, second, distance in neighbors(layouts):
+        pairs.writerow((first, second, distance))
+        counts["similar_pairs"] += 1
+        if distance == 0:
+            counts["same_normalized_layout"] += 1
+    counts["groups"] = len(groups)
+    counts["families"] = len(families)
+    family, fw = sheet(("family", "presets", "designs", "Q0", "Q1", "Q2", "Q3", "Q4"))
+    for key, stats in sorted(families.items()):
+        fw.writerow(
+            (key, *(stats[k] for k in ("presets", "designs", "Q0", "Q1", "Q2", "Q3", "Q4")))
+        )
+    return {
+        "inventory.csv": inventory.getvalue(),
+        "review.csv": review.getvalue(),
+        "families.csv": family.getvalue(),
+        "similar.csv": similar.getvalue(),
+        "summary.json": json.dumps(counts, indent=2, sort_keys=True),
+        "quality.json": json.dumps(
+            {"version": VERSION, "items": items}, separators=(",", ":"), ensure_ascii=False
+        ),
+        "README.txt": """RoboAssets catalog audit. Geometry dimensions and moving masses are model estimates.
+Fixed hardware has no simulated mass. Moving mass on articulated models covers moving links only.
+Q0 has no direct product identity. Component, family, size and candidate references are comparisons only.
+Q1 identifies a real reference product. Measurements, appearance and operation remain unverified.
+Use ra.reference(annotation) for sites supplied by an annotated configuration.
+Definition paths are relative to src/roboassets. Use ra.load(id) for the base shape.
+Groups retain all preset IDs. They share a width series or the first module in an assembly.
+Similar pairs share primitive types and profiles with normalized positions and half extents
+within 0.015 on each axis. Review them visually. This test cannot establish interchangeability.
+A review flag is a reason to inspect a model, not a finding that the model is invalid.
+""",
+        "LICENSE": (ROOT / "LICENSE").read_text(),
+        "LICENSE-CONTENT": (ROOT / "LICENSE-CONTENT").read_text(),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--output", type=Path, default=ARCHIVE)
+    args = parser.parse_args()
+    files = audit()
+    print(files["summary.json"])
+    if args.check:
+        with ZipFile(args.output) as archive:
+            if set(archive.namelist()) != files.keys() or any(
+                archive.read(k) != v.encode() for k, v in files.items()
+            ):
+                raise SystemExit("Stale audit. Run python examples/audit_catalog.py")
+        return
+    with ZipFile(args.output, "w") as archive:
+        for name, data in files.items():
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    main()

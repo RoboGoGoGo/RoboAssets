@@ -1,8 +1,11 @@
 """List catalog entries or print a versioned asset document."""
 
 import argparse
+import json
+from dataclasses import asdict
 
 from .library import search
+from .quality import configurations, quality
 from .reference import REFERENCES, reference
 from .variants import create, designs
 
@@ -24,6 +27,8 @@ def main():
     browse.add_argument(
         "--width-mm", type=int, help="Lines that can build this width, including intermediate sizes"
     )
+    evidence = commands.add_parser("quality", help="Show product evidence and related presets")
+    evidence.add_argument("name")
     ref = commands.add_parser("reference", help="Show an annotated reference model")
     ref.add_argument("name", choices=REFERENCES)
     show = commands.add_parser("show", help="Print the asset as JSON")
@@ -35,7 +40,19 @@ def main():
     show.add_argument("--part")
     show.add_argument("--fidelity", choices=("L0", "L1", "L2", "L3"), default="L0")
     args = parser.parse_args()
-    if args.command == "reference":
+    if args.command == "quality":
+        try:
+            info = asdict(quality(args.name))
+            print(
+                json.dumps(
+                    dict(id=args.name, **info, configurations=configurations(args.name)),
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
+        except KeyError:
+            parser.error(f"Unknown asset {args.name!r}")
+    elif args.command == "reference":
         print(reference(args.name).dumps())
     elif args.command == "designs":
         if args.width_mm is not None and args.width_mm < 1:

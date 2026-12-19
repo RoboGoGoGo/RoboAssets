@@ -16,6 +16,7 @@ from .library import Entry, Product, load, product, search
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
 from .observations import Observation, ObservationLibrary, build_collection
+from .quality import Quality, configurations, quality
 from .reference import REFERENCES, reference, references
 from .room_poses import room_poses
 from .scene import Place, Visuals, make_world
@@ -64,6 +65,9 @@ __all__ = [
     "Device",
     "Entry",
     "Product",
+    "Quality",
+    "quality",
+    "configurations",
     "product",
     "Finish",
     "Joint",

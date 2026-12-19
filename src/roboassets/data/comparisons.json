@@ -1,0 +1,1444 @@
+{
+  "family": {
+    "mixing_bowls": {
+      "name": "IKEA VISPAD Mixing Bowl Set",
+      "source": "https://www.ikea.com/gb/en/p/vispad-mixing-bowl-set-of-2-white-50421791/"
+    },
+    "ramekins": {
+      "name": "Le Creuset Straight Wall Ramekin",
+      "source": "https://www.lecreuset.com/straight-wall-ramekin-7-fl-oz-oyster/70403120444000.html"
+    },
+    "planters": {
+      "name": "IKEA FÖRENLIG Plant Pot",
+      "source": "https://www.ikea.com/us/en/p/foerenlig-plant-pot-indoor-outdoor-white-00454821/"
+    },
+    "beakers": {
+      "name": "Corning PYREX 1000-30 Griffin Beaker",
+      "source": "https://ecatalog.corning.com/life-sciences/b2c/US/en/General-Labware/Beakers/Beakers%2C-Glass/PYREX%C2%AE-Beakers%2C-Low-Form%2C-Double-Scale%2C-Graduated/p/1000-30"
+    },
+    "drums": {
+      "name": "Uline Closed Head Steel Drum",
+      "source": "https://www.uline.com/product/detail/S-16914"
+    },
+    "filters": {
+      "name": "FRAM Extra Guard Air Filter",
+      "source": "https://www.canadiantire.ca/en/pdp/ca10159-air-filter-0233019p.0235775.html"
+    },
+    "lenses": {
+      "name": "TTArtisan 50 mm F0.95 Lens",
+      "source": "https://www.jessops.com/p/ttartisan/50mm-f0-95-aps-c-lens-canon-rf-mount-black-silver-218002"
+    },
+    "knobs": {
+      "name": "Davies Molding Control Knobs",
+      "source": "https://daviesmolding.com/catalog/products/knobs/control"
+    },
+    "castors": {
+      "name": "Polyolefin Swivel Caster",
+      "source": "https://castercentral.com/products/colson-casters-2-02256-55-mtg59-brk1"
+    },
+    "flasks": {
+      "name": "Thermos JOS-750",
+      "source": "https://thermosmalaysia.com/products/jos-750-750ml-vacuum-insulated-flask-with-carry-loop"
+    },
+    "mallets": {
+      "name": "Husky 16 oz Rubber Mallet",
+      "source": "https://www.homedepot.com/p/321141117"
+    },
+    "brushes": {
+      "name": "Purdy XL Bow Paint Brush",
+      "source": "https://www.truevalue.com/product/777029/purdy-xl-bow-3-in-paint-brush-777029/"
+    },
+    "scrapers": {
+      "name": "Husky Heavy-Duty Floor Scraper",
+      "source": "https://www.homedepot.com/p/309976353"
+    },
+    "chisels": {
+      "name": "Stanley 12 mm Wood Chisel",
+      "source": "https://www.stanleytools.co.uk/product/0-16-873/12mm-wood-chisel"
+    },
+    "rules": {
+      "name": "Empire 27318 Stainless Steel Ruler",
+      "source": "https://www.jccayer.com/18-stainless-steel-ruler.html"
+    },
+    "levels": {
+      "name": "Empire 581-9 Torpedo Level",
+      "source": "https://www.tenaquip.com/product/empire-level-torpedo-level-9-l-aluminum-3-vials-magnetic-581-9-426-1310"
+    },
+    "bar_clamps": {
+      "name": "Bessey Clutch Style Bar Clamps",
+      "source": "https://besseytools.com/getmedia/24e6be04-58db-4ea7-b4d7-28083eac8980/BESSEY_Clutch-Style-bar-clamps_EN#page=1"
+    },
+    "floats": {
+      "name": "QEP Universal Grout Float",
+      "source": "https://www.homedepot.com/p/100129767"
+    },
+    "pliers": {
+      "name": "Knipex Grip Pliers",
+      "source": "https://www.knipex.com/products/grip-pliers/grip-pliers/grip-pliers/4134165"
+    },
+    "squeegees": {
+      "name": "Unger Window Squeegee",
+      "source": "https://ungerconsumer.com/product/12-window-glass-surface-squeegee/"
+    },
+    "boards": {
+      "name": "IKEA LÄMPLIG Cutting Board",
+      "source": "https://www.ikea.com/us/en/p/laemplig-cutting-board-bamboo-00309829/"
+    },
+    "baking_trays": {
+      "name": "Nordic Ware Naturals Insulated Baking Sheet",
+      "source": "https://www.nordicware.com/products/naturals-insulated-baking-sheet/"
+    },
+    "crates": {
+      "name": "Uline Rigid Milk Crate",
+      "source": "https://www.uline.com/Product/Detail/S-16317BL/Totes-Plastic-Storage-Boxes/Rigid-Milk-Crates-Black-12-x-12-x-10-1-2"
+    },
+    "toolboxes": {
+      "name": "DeWalt ToughSystem DWST08165",
+      "source": "https://www.tenaquip.com/product/dewalt-toughsystem-20-toolbox-21-3-4-x-14-3-4-x-7-black-dwst08165-ter185"
+    },
+    "baskets": {
+      "name": "IKEA BRANÄS Basket",
+      "source": "https://www.ikea.com/gb/en/p/branaes-basket-white-20192729/"
+    },
+    "cameras": {
+      "name": "Sony ZV-1 Digital Camera",
+      "source": "https://electronics.sony.com/imaging/compact-cameras/all-vlog-compact-cameras/p/dczv1-b"
+    },
+    "speakers": {
+      "name": "Klipsch Rebellion Bookshelf Speaker",
+      "source": "https://www.abt.com/Klipsch-Rebellion-Premium-Bookshelf-Speakers-in-Black-Ash-Pair-1080312/p/247504.html"
+    },
+    "radios": {
+      "name": "Sony ICF-P27 Portable Radio",
+      "source": "https://electronics.sony.com/audio/boomboxes-radio/all-boomboxes-radio/p/icfp27"
+    },
+    "scales": {
+      "name": "OXO Good Grips Everyday Glass Food Scale",
+      "source": "https://www.johnlewis.com/oxo-good-grips-everyday-glass-platform-digital-kitchen-scale-5kg/p112838197"
+    },
+    "keypads": {
+      "name": "Targus AKP10US Numeric Keypad",
+      "source": "https://www.bhphotovideo.com/c/product/649582-REG/Targus_AKP10US_Numeric_Keypad.html"
+    },
+    "dispensers": {
+      "name": "Method Foaming Hand Soap",
+      "source": "https://www.canadiantire.ca/en/pdp/method-foaming-hand-soap-with-pump-waterfall-scent-300-ml-1530135p.1530135.html"
+    },
+    "cartons": {
+      "name": "Oatly Barista Edition Oat Milk",
+      "source": "https://www.webstaurantstore.com/oatly-barista-edition-oat-milk-32-fl-oz-case/110OTBAROAT.html"
+    },
+    "stationery": {
+      "name": "Moleskine Classic Soft Cover Notebook",
+      "source": "https://www.moleskine.com/shop/notebooks/the-original-notebook/classic-notebook-black-9788883707261.html"
+    },
+    "cases": {
+      "name": "Pelican 1170 Protector Case",
+      "source": "https://www.adorama.com/pelican-1170-protector-hard-case-watertight/p/pl1170bk"
+    },
+    "shipping": {
+      "name": "Uline Corrugated Box 10 × 7 × 6",
+      "source": "https://www.uline.com/Product/Detail/S-26639/Corrugated-Boxes-200-Text/10-x-7-x-6-Corrugated-Boxes"
+    },
+    "tea_cups": {
+      "name": "IKEA VARDAGEN Teacup",
+      "source": "https://urbanwarehouse.com.pk/products/vardagen-teacup-saucer-26-cl-off-white"
+    },
+    "tumblers": {
+      "name": "IKEA 365+ Drinking Glass",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-glass-clear-glass-60279711/"
+    },
+    "dessert_stems": {
+      "name": "Libbey 5315 Ice Cream Sundae Dish",
+      "source": "https://www.jesrestaurantequipment.com/libbey-glass-5315.html"
+    },
+    "dipping_dishes": {
+      "name": "GET Nara Melamine Dish",
+      "source": "https://www.webstaurantstore.com/get-nara-3-matte-black-melamine-soy-sauce-dish-case/375SDSSBK.html"
+    },
+    "flower_vases": {
+      "name": "IKEA SOCKERÄRT Vase",
+      "source": "https://www.ikea.com/us/en/p/sockeraert-vase-jug-white-80148465/"
+    },
+    "storage_crocks": {
+      "name": "Le Creuset Signature Utensil Crock",
+      "source": "https://www.lecreuset.com/signature-utensil-crock-1-qt-cerise/71500210060005.html"
+    },
+    "carafes": {
+      "name": "IKEA RÖDGASELL Carafe",
+      "source": "https://www.ikea.com/us/en/p/roedgasell-carafe-clear-glass-90625423/"
+    },
+    "mortars": {
+      "name": "IKEA ÄDELSTEN Mortar and Pestle",
+      "source": "https://www.ikea.com/gb/en/p/aedelsten-pestle-and-mortar-marble-black-60201251/"
+    },
+    "catchalls": {
+      "name": "Pottery Barn Ana Medallion Trinket Tray",
+      "source": "https://www.potterybarn.com/products/ana-medallion-trinket-tray/"
+    },
+    "cachepots": {
+      "name": "IKEA FÖRENLIG Plant Pot",
+      "source": "https://www.ikea.com/us/en/p/foerenlig-plant-pot-indoor-outdoor-white-00454821/"
+    },
+    "sauce_pans": {
+      "name": "IKEA 365+ Saucepan",
+      "source": "https://www.ikea.com/gb/en/p/ikea-365-saucepan-stainless-steel-00484229/"
+    },
+    "griddle_plates": {
+      "name": "Lodge Cast Iron Griddle",
+      "source": "https://www.homedepot.com/p/301054023"
+    },
+    "box_graters": {
+      "name": "OXO Box Grater",
+      "source": "https://oxoaustralia.com.au/products/box-grater"
+    },
+    "straining_baskets": {
+      "name": "IKEA KLOCKREN Colander",
+      "source": "https://www.ikea.com/us/en/p/klockren-colander-20578118/"
+    },
+    "carving_forks": {
+      "name": "Wüsthof Classic Carving Fork",
+      "source": "https://cutleryandmore.com/collections/wusthof/products/wusthof-classic-straight-carving-fork-609"
+    },
+    "pasta_cutters": {
+      "name": "Ateco 13955 Five Wheel Pastry Cutter",
+      "source": "https://catalog.webstaurantstore.com/ateco-13955-5-wheel-stainless-steel-pastry-cutter/14413955.html"
+    },
+    "pastry_stamps": {
+      "name": "Nordic Ware Cast Aluminum Cookie Stamps",
+      "source": "https://www.nordicware.com/products/categories/cookie-stamps/"
+    },
+    "ice_molds": {
+      "name": "OXO Good Grips No-Spill Ice Cube Tray",
+      "source": "https://www.kohls.com/product/prd-6358384/oxo-good-grips-no-spill-2-pk-ice-cube-tray.jsp"
+    },
+    "bottle_carriers": {
+      "name": "Caprine Supply Milk Bottle Carrier",
+      "source": "https://www.caprinesupply.com/milk-bottle-carrier.html"
+    },
+    "pepper_mills": {
+      "name": "Peugeot Palace Pepper Mill",
+      "source": "https://boutique.peugeot.com/peugeot-saveurs-palace-pepper-mill-peu26-mou-pal-poi.html"
+    },
+    "soap_dishes": {
+      "name": "IKEA TISKEN Soap Dish",
+      "source": "https://www.ikea.com/us/en/p/tisken-soap-dish-with-suction-cup-white-90381284/"
+    },
+    "bath_caddies": {
+      "name": "Simplehuman Adjustable Shower Caddy",
+      "source": "https://www.simplehuman.com/products/hanging-shower-caddy-standard"
+    },
+    "pill_sorters": {
+      "name": "Ezy Dose Pharmadose Pill Organizer",
+      "source": "https://www.apothecary-brands.com/products/pharmadose-pill-planner-1"
+    },
+    "ointment_tubes": {
+      "name": "Aquaphor Healing Ointment",
+      "source": "https://www.ulta.com/p/healing-ointment-tube-xlsImpprod11821031"
+    },
+    "pump_bottles": {
+      "name": "Moisturising Lotion Pump",
+      "source": "https://uk.lorealdermatologicalbeautypartnershop.com/en/moisturising-lotion-pump/GB3337875597395.html"
+    },
+    "pocket_combs": {
+      "name": "Kent OT Pocket Comb",
+      "source": "https://kentbrushes.com/products/handmade-112mm-pocket-comb-thick-fine-hair-a-ot"
+    },
+    "shaving_brushes": {
+      "name": "Mühle Classic Silvertip Shaving Brush",
+      "source": "https://muhleshaving.com/products/classic-small-black-silvertip-fiber-shaving-brush"
+    },
+    "roller_massagers": {
+      "name": "TriggerPoint GRID STK",
+      "source": "https://tptherapy.ca/products/grid-stk"
+    },
+    "reflex_hammers": {
+      "name": "ADC Taylor Neurological Reflex Hammer",
+      "source": "https://www.tigermedical.com/products/taylor-neurological-reflex-hammer-adc3693bk-oo"
+    },
+    "specimen_racks": {
+      "name": "Thermo Scientific Nalgene Unwire Tube Rack",
+      "source": "https://www.fishersci.com/shop/products/nalgene-unwire-test-tube-racks-resmer-manufacturing-technology/1480943"
+    },
+    "ring_binders": {
+      "name": "Avery Ring Binder",
+      "source": "https://www.garnersupply.com/avery-reg-ring-binder.html"
+    },
+    "clipboards": {
+      "name": "Poppin Plastic Clipboard",
+      "source": "https://www.staples.com/poppin-plastic-clipboard-white-100149/product_570150"
+    },
+    "file_sorters": {
+      "name": "Staples File Organizer",
+      "source": "https://www.staples.ca/products/22403-en-staples-file-organizer-with-file-folders-legal-size"
+    },
+    "desktop_punches": {
+      "name": "Swingline One-Hole Punch",
+      "source": "https://www.swingline.com/p/punches/heavy-duty-and-specialty-punches/1-hole-punch-1-4-hole-5-sheets-a7074005b/"
+    },
+    "tape_dispensers": {
+      "name": "Scotch C38 Desktop Dispenser",
+      "source": "https://www.3m.com/3M/en_US/p/d/v000451438/"
+    },
+    "stamp_pads": {
+      "name": "Ranger Archival Ink Pad Jet Black",
+      "source": "https://rangerink.com/products/archival-ink-pads-jet-black"
+    },
+    "drafting_templates": {
+      "name": "Westcott Five-Piece Drafting Template Set",
+      "source": "https://www.elexp.com/collections/westcott/products/90tcsk52drafting-set-5-pc"
+    },
+    "counting_frames": {
+      "name": "Melissa & Doug Add & Subtract Abacus",
+      "source": "https://www.melissaanddoug.com/products/add-subtract-abacus"
+    },
+    "page_flags": {
+      "name": "Post-it Standard Page Flags",
+      "source": "https://www.officecrave.com/post-it-flags-680gn2.html"
+    },
+    "pencil_cups": {
+      "name": "IKEA DRÖNJÖNS Pen Cup",
+      "source": "https://www.ikea.com/gb/en/p/droenjoens-pen-cup-white-00494879/"
+    },
+    "xylophones": {
+      "name": "Hape Rainbow Xylophone",
+      "source": "https://www.qvc.com/p/hape-wooden-rainbow-toy-xylophone/T57633"
+    },
+    "thumb_pianos": {
+      "name": "Meinl KA7-M-BK Kalimba",
+      "source": "https://www.meinlshop.de/en/MEINL-Percussion-Solid-Series-Kalimba-medium-e-g-d-e-c-a-a-KA7-M-BK/KA7-M-BK"
+    },
+    "jingle_sticks": {
+      "name": "Meinl Professional Steel Jingle Stick",
+      "source": "https://www.steveweissmusic.com/products/meinl-professional-steel-jingle-stick-black"
+    },
+    "toy_castles": {
+      "name": "Melissa & Doug Deluxe Wooden Castle",
+      "source": "https://store.turbify.net/yhst-28553301169418/castle.html"
+    },
+    "brick_plates": {
+      "name": "LEGO Plate 2 × 4 3020",
+      "source": "https://swooshable.com/parts/3020"
+    },
+    "stacking_pyramids": {
+      "name": "Melissa & Doug Rainbow Stacker",
+      "source": "https://www.melissaanddoug.com/products/rainbow-stacker-classic-toy"
+    },
+    "domino_tiles": {
+      "name": "Cardinal Classics Double Six Dominoes",
+      "source": "https://www.maziply.com/products/cardinal-classics-double-six-dominoes-set"
+    },
+    "skateboards": {
+      "name": "Santa Cruz Wired Flame Complete Skateboard",
+      "source": "https://www.zumiez.com/santa-cruz-wired-flame-8-25-assembled-skateboard-complete.html"
+    },
+    "table_paddles": {
+      "name": "Butterfly Nakama S-3 Paddle",
+      "source": "https://www.dickssportinggoods.com/p/butterfly-nakama-s-3-table-tennis-racket-18butunkms3rcktxxstg/18butunkms3rcktxxstg"
+    },
+    "hand_grippers": {
+      "name": "Captains of Crush No. 1 Gripper",
+      "source": "https://www.ironmind-store.com/Captains-of-Crush-No-1-hand-gripper-IronMind/productinfo/1251/"
+    },
+    "usb_hubs": {
+      "name": "Anker Ultra Slim Four-Port USB Hub",
+      "source": "https://www.anker.com/products/a7516"
+    },
+    "power_strips": {
+      "name": "Belkin 12-Outlet Surge Protector",
+      "source": "https://www.belkin.com/p/12-outlet-home%2Foffice-surge-protector-w%2Fphone%2Fethernet%2Fcoax-protection/BE112234-10.html"
+    },
+    "midi_controllers": {
+      "name": "Akai APC Key",
+      "source": "https://tamsta.com/en/midi-keyboards/57008-midi-kontroleris-akai-apc-key-25-mk2.html"
+    },
+    "graphics_tablets": {
+      "name": "Wacom Intuos",
+      "source": "https://www.wacom.com/en-us/products/wacom-intuos"
+    },
+    "led_worklights": {
+      "name": "DeWalt 20V MAX LED Work Light",
+      "source": "https://www.homedepot.com/p/202922462"
+    },
+    "memory_modules": {
+      "name": "Kingston FURY Beast DDR4",
+      "source": "https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr4-memory"
+    },
+    "battery_chargers": {
+      "name": "Energizer Recharge Universal Charger",
+      "source": "https://www.officedepot.com/a/products/610970/Energizer-Recharge-Universal-Battery-Charger-For/"
+    },
+    "portable_projectors": {
+      "name": "Epson EpiqVision Flex CO-W01",
+      "source": "https://www.target.com/p/-/A-89930897"
+    },
+    "rack_switches": {
+      "name": "Netgear GS605v5",
+      "source": "https://www.netgear.com/business/wired/switches/unmanaged/gs605v5/"
+    },
+    "desktop_calculators": {
+      "name": "Casio MJ-12D",
+      "source": "https://1.www.flipkart.com/casio-mj-12d-bk-desktop-basic-calculator/p/itmf5nrzqgcqkqgz"
+    },
+    "pipe_wrenches": {
+      "name": "Ridgid Straight Pipe Wrench",
+      "source": "https://www.homedepot.com/p/303332963"
+    },
+    "hand_planes": {
+      "name": "Stanley No. 5 Hand Plane",
+      "source": "https://beyondtools.com/en-us/products/hand-plane-5-1-12-005-by-stanley"
+    },
+    "wood_rasps": {
+      "name": "Nicholson Half Round Bastard Rasp",
+      "source": "https://www.kmstools.com/nicholson-12-quot-half-round-bastard-wood-rasp.html"
+    },
+    "socket_rails": {
+      "name": "Tekton Socket Rail",
+      "source": "https://www.tekton.com/3-4-inch-drive-x-8-inch-socket-rail-5-clips-black-osr31205"
+    },
+    "feeler_gauges": {
+      "name": "GearWrench 32-Blade Feeler Gauge",
+      "source": "https://www.acmetools.com/gearwrench-feeler-gauge-32-blade-deluxe-sae-metric-161d/082171001611.html"
+    },
+    "tap_handles": {
+      "name": "Starrett 91B Tap Wrench",
+      "source": "https://www.starrett.co.uk/products/precision-hand-tools/tap-wrenches/tap-wrenches-tap-wrenches/91b-tap-wrench/"
+    },
+    "putty_knives": {
+      "name": "Husky Putty Knife",
+      "source": "https://www.homedepot.com/p/326174206"
+    },
+    "notched_trowels": {
+      "name": "QEP Square Notch Trowel",
+      "source": "https://elitsac.com/p/qep-steel-economy-square-notched-trowel-with-d-handle-010306101134"
+    },
+    "pin_vises": {
+      "name": "Starrett 162A Pin Vise",
+      "source": "https://www.mansontool.com/PROD/162A.html"
+    },
+    "sanding_blocks": {
+      "name": "3M 32151 Sanding Block",
+      "source": "https://www.3m.com/3M/en_US/p/d/v101012040/"
+    },
+    "slotted_shims": {
+      "name": "Trinity Brand A Slotted Shims",
+      "source": "https://www.trinitybrand.com/viewitems/stainless-steel-precut-slotted-shim/a-size-stainless-steel-pre-cut-slotted-shims"
+    },
+    "heat_sinks": {
+      "name": "Wakefield Thermal WAVE-425-117",
+      "source": "https://www.digikey.com/en/products/detail/wakefield-thermal-solutions/WAVE-425-117/7068686"
+    },
+    "cable_combs": {
+      "name": "Corsair Premium PSU Cable Comb Kit",
+      "source": "https://www.corsair.com/us/en/p/pc-components-accessories/cp-8920203/premium-psu-cable-comb-kit-cp-8920203"
+    },
+    "pallet_collars": {
+      "name": "Uline Pallet Collars",
+      "source": "https://www.uline.com/BL_439/Pallet-Collars"
+    },
+    "motor_coaches": {
+      "name": "Prevost H3-45",
+      "source": "https://www.busesforsale.com/buses/1008357-2021-prevost-coach-buses"
+    },
+    "double_deckers": {
+      "name": "Alexander Dennis Enviro Double Decker",
+      "source": "https://www.alexander-dennis.com/orion-travels-first-brand-new-double-decker-is-an-alexander-dennis-enviro400/"
+    },
+    "street_trams": {
+      "name": "Siemens Avenio Model Tram",
+      "source": "https://kidero.be/en/product/47402-tram-siemens-avenio-metal-blue"
+    },
+    "freight_wagons": {
+      "name": "Greenbrier Ultra-High-Strength Steel Gondola",
+      "source": "https://www.gbrx.com/railcars/ultra-high-strength-steel-gondola/"
+    },
+    "tank_wagons": {
+      "name": "ScaleTrains Operator TrinityRail Tank Car",
+      "source": "https://www.scaletrains.com/operator-ho-scale-trinityrail-31k-crude-oil-tank-car-stax-stauffer-chemical-co.html"
+    },
+    "rail_locomotives": {
+      "name": "EMD 20B",
+      "source": "https://www.progressrail.com/en/segments/locomotive/locomotives/repowered-locomotives/emd20-b"
+    },
+    "container_ships": {
+      "name": "Colombo Express 1/700 Model Ship",
+      "source": "https://modelbouwkrikke.nl/product/1-700-container-ship-colombo-express-revell-05152/"
+    },
+    "harbor_tugs": {
+      "name": "Damen Harbor Tug",
+      "source": "https://www.marinelink.com/news/kicksoff-harbor-damens436766"
+    },
+    "deck_barges": {
+      "name": "Canal Barge Deck Barge",
+      "source": "https://www.canalbarge.com/resources/barges/deck-barge-drawings"
+    },
+    "survey_rovers": {
+      "name": "NASA Mars Perseverance Rover Model",
+      "source": "https://thespacestore.com/products/nasa-mars-perseverance-rover"
+    },
+    "chocolate_slabs": {
+      "name": "Hershey's Cookies 'n' Creme",
+      "source": "https://www.sabersales.shop/products/hersheys-cookies-n-creme-chocolate-bar"
+    },
+    "egg_cartons": {
+      "name": "Eggland's Best Extra Large Eggs",
+      "source": "https://www.shoprite.com/product/egglands-best-12ct-extra-large-white-eggs-00715141729283"
+    },
+    "produce_punnets": {
+      "name": "8 oz Berry Clamshell",
+      "source": "https://www.yihaopackaging.com/products/8-oz-vented-berry-clamshell-container/"
+    },
+    "sushi_trays": {
+      "name": "Emperor's Select Round Sushi Tray",
+      "source": "https://www.webstaurantstore.com/choice-emperors-select-14-round-sushi-tray-with-lid-case/47814SR.html"
+    },
+    "bakery_loaves": {
+      "name": "Pepperidge Farm White Sandwich Bread",
+      "source": "https://www.walmart.com/ip/12018216"
+    },
+    "seed_trays": {
+      "name": "Burpee SuperSeed 36 Cell Seed Starting Tray",
+      "source": "https://www.burpee.com/products/superseed-seed-starting-tray-36-cell-prod500860"
+    },
+    "garden_forks": {
+      "name": "Fiskars Nyglass Weeding Fork",
+      "source": "https://www.supersaverau.com.au/products/fiskars-nyglass-garden-fork-lightweight-durable-nyglass-3-tines"
+    },
+    "plant_labels": {
+      "name": "Hoss Double-Sided Garden Tags",
+      "source": "https://growhoss.com/products/hoss-garden-tags"
+    },
+    "watering_cans": {
+      "name": "IKEA PS 2002 Watering Can",
+      "source": "https://www.ikea.com/us/en/p/ikea-ps-2002-watering-can-white-60289946/"
+    },
+    "bird_feeders": {
+      "name": "Droll Yankees Seed Saver Bird Feeder",
+      "source": "https://www.truevalue.com/product/0T82JF/droll-yankees-seed-saver-bird-feeder-0t82jf/"
+    },
+    "pedestals": {
+      "name": "Displays2go White Display Pedestal",
+      "source": "https://www.displays2go.com/M-2083/White-Display-Pedestal-Recycled-Acrylic-Toppers-In-47-53-59-Tall-Designs"
+    },
+    "platforms": {
+      "name": "Werner Work Platforms",
+      "source": "https://www.wernerco.com/us/products/ladders/work-platforms/APSeries/AP-2030L-MP2"
+    },
+    "benches": {
+      "name": "IKEA STOCKHOLM 2025 Bench",
+      "source": "https://www.ikea.com/us/en/p/stockholm-2025-bench-with-pad-s29606819/"
+    },
+    "sliding_panels": {
+      "name": "IKEA IVAR Sliding Door Cabinet",
+      "source": "https://www.ikea.com/gb/en/p/ivar-cabinet-with-sliding-doors-pine-00494394/"
+    },
+    "lift_lids": {
+      "name": "KidKraft Austin Toy Box",
+      "source": "https://www.everythingfurniture.com/kk2-austin-toy-box-1.html"
+    },
+    "press_buttons": {
+      "name": "Schneider Electric 9001SKRU10",
+      "source": "https://essentialparts.com/collections/schneider-electric-motor-controls/products/9001skru10"
+    },
+    "pull_trays": {
+      "name": "IKEA KOMPLEMENT Pull-out Tray",
+      "source": "https://www.ikea.com/us/en/p/komplement-pull-out-tray-dark-gray-50509190/"
+    },
+    "console_tables": {
+      "name": "IKEA IDANÄS Console Table",
+      "source": "https://www.ikea.com/gb/en/p/idanaes-console-table-white-90487879/"
+    },
+    "nightstands": {
+      "name": "IKEA TONSTAD Nightstand",
+      "source": "https://www.ikea.com/us/en/p/tonstad-nightstand-oak-veneer-80489322/"
+    },
+    "record_consoles": {
+      "name": "Crosley Greenwich Record Storage Console",
+      "source": "https://www.crosleyradio.com/products/greenwich-medium-record-player-stand-with-vinyl-storage-cf1155"
+    },
+    "potting_benches": {
+      "name": "Cedar Potting Bench",
+      "source": "https://www.gardeners.com/products/cedar-potting-bench"
+    },
+    "work_islands": {
+      "name": "IKEA TORNVIKEN Kitchen Island",
+      "source": "https://www.ikea.com/us/en/p/tornviken-kitchen-island-off-white-oak-00393371/"
+    },
+    "display_counters": {
+      "name": "Displays2go Counter Showcase",
+      "source": "https://www.displays2go.com/P-15143/Counter-Showcase-With-Cherry-Melamine-Finish"
+    },
+    "shoe_benches": {
+      "name": "IKEA TJUSIG Shoe Bench",
+      "source": "https://www.ikea.com/gb/en/p/tjusig-bench-with-shoe-storage-black-50152703/"
+    },
+    "raised_walkways": {
+      "name": "Equipto 978S20 Catwalk",
+      "source": "https://www.globalindustrial.com/p/978s20-catwalk-120-high-unit-walkway-240-x-48"
+    },
+    "instrument_carts": {
+      "name": "Harloff Basic Start Cart",
+      "source": "https://tigermedical.com/products/basic-start-cart-har3218k"
+    },
+    "packing_stations": {
+      "name": "Uline Packing Stations",
+      "source": "https://www.uline.com/BL_2528/Packing-Stations/"
+    },
+    "bench_vises": {
+      "name": "Wilton WL9-11104 Bench Vise",
+      "source": "https://www.homedepot.com/p/345584912"
+    },
+    "linear_shuttles": {
+      "name": "Thorlabs PT1-Z8 Motorized Translation Stage",
+      "source": "https://www.thorlabs.com/catalogpages/Obsolete/2024/PT1-Z8.pdf#page=1"
+    },
+    "ticket_presses": {
+      "name": "Trodat Printy 4820 Date Stamp",
+      "source": "https://www.quill.com/trodat-printy-4820-economy-date-stamp-self-inking-38-x-163-black-ink/cbs/55425500.html"
+    },
+    "slide_bolts": {
+      "name": "Everbilt Slide Bolt",
+      "source": "https://www.homedepot.com/p/327600161"
+    },
+    "lift_stages": {
+      "name": "Thorlabs L490 Lab Jack",
+      "source": "https://4gte.com/products/thorlabs-l490-standard-lab-jack/"
+    },
+    "indexing_dials": {
+      "name": "Destaco 87R Pneumatic Rotary Index Table",
+      "source": "https://www.destaco.com/87R-1000000K8"
+    },
+    "hand_capstans": {
+      "name": "Harken Performa Manual Winch",
+      "source": "https://marinescene.co.uk/products/harken-performa-plain-top-manual-winches"
+    },
+    "barrier_arms": {
+      "name": "FAAC B680H Barrier",
+      "source": "https://allsecurityequipment.com/products/faac-b680h-automatic-barrier-l-kits"
+    },
+    "swing_diverters": {
+      "name": "Dorner FlexMove Merge and Divert",
+      "source": "https://www.dornerconveyors.com/products/flexmove/flexmove-pallet-system/merge-diverts"
+    },
+    "hinged_cases": {
+      "name": "Pelican 1120 Protector Case",
+      "source": "https://www.pelican.com/index.php/us/en/product/cases/protector/1120"
+    },
+    "tiered_stands": {
+      "name": "Displays2go Three Tier Printed Acrylic Display Shelves",
+      "source": "https://www.displays2go.com/M-1558/Three-Tier-Printed-Acrylic-Display-Shelves-Personalized-Header-Back-Sides"
+    },
+    "roller_guides": {
+      "name": "WARN Roller Fairlead",
+      "source": "https://www.kawasaki.com/en-us/shop/featured/kaf080035/kaf90001/warn-roller-fairlead"
+    },
+    "spools": {
+      "name": "Prusament Refillable Spool",
+      "source": "https://prusament.com/how-to-refill-your-prusament-refill-spool/"
+    },
+    "transit_trays": {
+      "name": "Gel-Pak Gel-Tray BD",
+      "source": "https://www.gelpak.com/gel-tray/"
+    },
+    "dowel_arrays": {
+      "name": "Carr Lane Locating Pins",
+      "source": "https://www.carrlane.com/product/locating-pins/locating-pins"
+    },
+    "dowel_sockets": {
+      "name": "Rockler Doweling Jig",
+      "source": "https://www.rockler.com/learn/what-is-this-how-to-use-a-doweling-jig"
+    },
+    "keyway_plugs": {
+      "name": "Kreg Loose Tenons",
+      "source": "https://www.kregtool.com/shop/wood-joinery/mortise-tenon-joinery/loose-tenons/LOOSE-TENONS.html"
+    },
+    "keyway_beds": {
+      "name": "McMaster-Carr Machine Table T-Slots",
+      "source": "https://www.mcmaster.com/products/machine-table-t-slots/"
+    }
+  },
+  "component": {
+    "fish_lifter": {
+      "name": "OXO Fish Turner",
+      "source": "https://www.oxo.com/fish-turner.html"
+    },
+    "wok_shovel": {
+      "name": "Emperor's Select Medium Wok Spatula",
+      "source": "https://www.webstaurantstore.com/emperors-select-4-x-4-1-2-medium-wok-spatula-with-13-3-4-wood-handle/407WSMD445.html"
+    },
+    "basting_spoon": {
+      "name": "OXO Nylon Sauté Spoon",
+      "source": "https://www.oxo.com/oxo-gg-nylon-saute-spoon.html"
+    },
+    "noodle_rake": {
+      "name": "OXO Good Grips Nylon Spaghetti Server",
+      "source": "https://www.oxo.com/nylon-spaghetti-server.html"
+    },
+    "pot_scrubber": {
+      "name": "OXO Dish Brush with Scraper",
+      "source": "https://www.oxo.com/dish-brush-with-scraper.html"
+    },
+    "burger_press": {
+      "name": "Garde XL Burger Press",
+      "source": "https://www.webstaurantstore.com/garde-xl-brgpr12-1-2-lb-burger-press/181BRGPR12.html"
+    },
+    "chop_fork": {
+      "name": "OXO Steel Cooking Fork",
+      "source": "https://www.oxo.com/oxo-steel-cooking-fork.html"
+    },
+    "rice_scoop": {
+      "name": "OXO Good Grips Nylon Rice Paddle",
+      "source": "https://www.oxo.com/oxo-good-grips-nylon-rice-paddle.html"
+    },
+    "basket_skimmer": {
+      "name": "OXO Good Grips Scoop and Strain Skimmer",
+      "source": "https://www.oxo.com/oxo-good-grips-scoop-and-strain-skimmer.html"
+    },
+    "mash_grid": {
+      "name": "OXO Wire Potato Masher",
+      "source": "https://www.oxo.com/wire-potato-masher.html"
+    },
+    "icing_blade": {
+      "name": "TableCraft 4210 Spatula",
+      "source": "https://www.webstaurantstore.com/tablecraft-4210-10-blade-straight-baking-icing-spatula-with-abs-handle/8084210.html"
+    },
+    "dough_scraper": {
+      "name": "Dexter-Russell 17303 Dough Scraper",
+      "source": "https://www.webstaurantstore.com/dexter-russell-17303-sani-safe-6-x-3-dough-cutter-scraper/21017303.html"
+    },
+    "pastry_brush": {
+      "name": "Ateco Boar Bristle Pastry Brush",
+      "source": "https://www.webstaurantstore.com/pastry-brush-3-flat-wood-handle/14460230.html"
+    },
+    "cake_slice": {
+      "name": "Choice Cake Server",
+      "source": "https://www.webstaurantstore.com/choice-10-3-4-hollow-stainless-steel-handle-cake-server/267970028.html"
+    },
+    "dough_docker": {
+      "name": "Ateco 135 Dough Docker",
+      "source": "https://www.webstaurantstore.com/dough-docker-5-plastic/1441357.html"
+    },
+    "crimp_comb": {
+      "name": "Fox Run Pastry Crimper",
+      "source": "https://catalog.webstaurantstore.com/7-stainless-steel-pastry-crimper-with-2-1-2-wheel-and-wood-handle/7145543.html"
+    },
+    "cookie_frame": {
+      "name": "Ateco Square Cookie Cutter Set",
+      "source": "https://www.webstaurantstore.com/ateco-5253-6-piece-stainless-steel-plain-square-cutter-set-august-thomsen/1445253.html"
+    },
+    "dusting_sieve": {
+      "name": "Matfer Flour Sieve Set",
+      "source": "https://www.webstaurantstore.com/matfer-bourgeat-3piece-stainless-steel-sieve-set-115020/980115020.html"
+    },
+    "fondant_roller": {
+      "name": "Wilton Fondant Rolling Pin",
+      "source": "https://wilton.com/fondant-rolling-pin-9-inch/191000294/"
+    },
+    "bread_lame": {
+      "name": "Victorinox Folding Bread Lame",
+      "source": "https://www.webstaurantstore.com/victorinox-0-7830-11-2-1-2-aluminum-folding-bread-lame-dough-scorer/35340990.html"
+    },
+    "melon_spoon": {
+      "name": "OXO Melon Baller",
+      "source": "https://www.oxo.com/more-oxo/melon-baller-480.html"
+    },
+    "apple_divider": {
+      "name": "OXO Apple Divider",
+      "source": "https://www.oxo.com/apple-divider-479.html"
+    },
+    "julienne": {
+      "name": "OXO Julienne Peeler",
+      "source": "https://www.oxo.com/shop/kitchenware/utensils/julienne-peeler.html"
+    },
+    "citrus_channel": {
+      "name": "OXO Good Grips Citrus Zester",
+      "source": "https://www.oxo.com/shop/coffee-beverage/barware/oxo-good-grips-citrus-zester.html"
+    },
+    "paring_blade": {
+      "name": "OXO Paring Knife",
+      "source": "https://www.oxo.com/3-5-paring-knife.html"
+    },
+    "y_peeler": {
+      "name": "OXO Y-Peeler",
+      "source": "https://www.oxo.com/shop/kitchenware/utensils/y-peeler.html"
+    },
+    "seed_scoop": {
+      "name": "OXO Scoop",
+      "source": "https://www.oxo.com/shop/kitchenware/cooking-baking/scoop-1-cup.html"
+    },
+    "herb_comb": {
+      "name": "Chef'n LooseLeaf Plus",
+      "source": "https://www.chefn.com/products/looseleaf-plus"
+    },
+    "cultivator": {
+      "name": "Gardena Hand Grubber",
+      "source": "https://www.gardena.com/uk/products/soil-ground/combisystem/hand-grubber/901205101.html"
+    },
+    "leaf_rake": {
+      "name": "Emsco Cavex Leaf Rake",
+      "source": "https://www.homedepot.com/p/203601977"
+    },
+    "bulb_spade": {
+      "name": "Gardena Classic Hand Trowel",
+      "source": "https://www.gardena.com/za/products/soil-ground/garden-tools/classic-hand-trowel/967095601.html"
+    },
+    "root_fork": {
+      "name": "Gardena Classic Flower Fork",
+      "source": "https://www.gardena.com/int/products/soil-ground/garden-tools/classic-flower-fork/967095901.html"
+    },
+    "edger": {
+      "name": "Manual Half Moon Lawn Edger",
+      "source": "https://www.homedepot.com/p/700414854"
+    },
+    "grub_hoe": {
+      "name": "Gardena PureLine Hoe",
+      "source": "https://www.gardena.com/int/products/soil-ground/garden-tools/pureline-hoe/970828701.html"
+    },
+    "weed_puller": {
+      "name": "Gardena Weed Puller",
+      "source": "https://us.gardena.com/products/weed-puller"
+    },
+    "seed_tamper": {
+      "name": "Connecting Wooden Soil Tamper",
+      "source": "https://connectingtonature.ie/products/soil-tamper-wooden"
+    },
+    "transplant_fork": {
+      "name": "Gardena ClassicLine Fork",
+      "source": "https://www.gardena.com/uk/products/soil-ground/digging-tools/classicline-fork/970741501.html"
+    },
+    "squeegee": {
+      "name": "HDX Window Squeegee",
+      "source": "https://www.homedepot.com/p/204368070"
+    },
+    "grout_brush": {
+      "name": "HDX Tile and Grout Brush",
+      "source": "https://www.homedepot.com/p/327795399"
+    },
+    "deck_brush": {
+      "name": "Quickie Jobsite Deck Scrub Brush",
+      "source": "https://www.homedepot.com/p/302771006"
+    },
+    "glass_pad": {
+      "name": "Unger ProClean Indoor Window Cleaner",
+      "source": "https://www.homedepot.com/p/206753059"
+    },
+    "scouring_pad": {
+      "name": "Scrub Daddy Scour Daddy",
+      "source": "https://www.homedepot.com/p/304007670"
+    },
+    "fender_brush": {
+      "name": "Chemical Guys Detailing Brush",
+      "source": "https://www.chemicalguys.com/products/boars-hair-detailing-brush"
+    },
+    "floor_blade": {
+      "name": "Bully Tools Floor Bully",
+      "source": "https://www.homedepot.com/p/100188949"
+    },
+    "microfiber_mop": {
+      "name": "O-Cedar H2prO Flat Mop",
+      "source": "https://www.homedepot.com/p/333215060"
+    },
+    "lint_roller": {
+      "name": "HDX Lint Roller",
+      "source": "https://www.homedepot.com/p/206722068"
+    },
+    "dust_scoop": {
+      "name": "Libman Upright Dust Pan",
+      "source": "https://www.homedepot.com/p/205561286"
+    },
+    "detangler": {
+      "name": "UNbrush Detangling Brush",
+      "source": "https://www.ulta.com/p/detangling-hair-brush-all-hair-types-pimprod2048456"
+    },
+    "fine_comb": {
+      "name": "Forte Series Fine Hair Comb",
+      "source": "https://www.ulta.com/p/fine-hair-comb-mkt77000849"
+    },
+    "paddle_brush": {
+      "name": "Olivia Garden Ceramic + Ion Brush",
+      "source": "https://www.ulta.com/p/ceramic-ion-anti-static-cushioned-rectangular-paddle-brush-xlsImpprod481694"
+    },
+    "nail_buffer": {
+      "name": "Olive & June Nail Buffer",
+      "source": "https://www.ulta.com/p/nail-buffer-pack-pimprod2057042"
+    },
+    "heel_file": {
+      "name": "Earth Therapeutics Ceramic Foot File",
+      "source": "https://www.ulta.com/p/big-ceramic-foot-file-pimprod2004284%3Fsku%3D2542113"
+    },
+    "shampoo_massager": {
+      "name": "Forte Series Scalp Massager",
+      "source": "https://www.ulta.com/p/scalp-massager-mkt77000848"
+    },
+    "face_roller": {
+      "name": "Humanist Beauty Jade Facial Roller",
+      "source": "https://www.ulta.com/p/gua-sha-jade-facial-roller-tool-mkt77012823"
+    },
+    "mask_spreader": {
+      "name": "Borghese Deluxe Mask Applicator",
+      "source": "https://www.ulta.com/p/deluxe-mask-applicator-mkt77001842"
+    },
+    "shaving_brush": {
+      "name": "Mühle Classic Shaving Brush",
+      "source": "https://www.ulta.com/p/classic-black-silvertip-fiber-shaving-brush-mkt77008207"
+    },
+    "mirror_paddle": {
+      "name": "Zadro Lighted Hand Mirror",
+      "source": "https://www.ulta.com/p/multi-position-led-lighted-hand-mirror-with-10x1x-mkt77004159"
+    },
+    "seam_roller": {
+      "name": "Wallpaper Seam Roller Tool",
+      "source": "https://www.homedepot.com/p/338193654"
+    },
+    "fan_brush": {
+      "name": "Zibra Fan Brush",
+      "source": "https://www.homedepot.com/p/318509355"
+    },
+    "paste_spreader": {
+      "name": "Zinsser Flat Paste Brush",
+      "source": "https://www.homedepot.com/p/205168843"
+    },
+    "wall_scraper": {
+      "name": "Husky Metal Wall Scraper",
+      "source": "https://www.homedepot.com/p/310955143"
+    },
+    "putty_knife": {
+      "name": "Husky Putty Knife",
+      "source": "https://www.homedepot.com/p/326174206"
+    },
+    "glazing_hook": {
+      "name": "HDX 2-in-1 Glazier Tool",
+      "source": "https://www.homedepot.com/p/205046665"
+    },
+    "pattern_comb": {
+      "name": "Dixie Belle Wood Graining Tool Set",
+      "source": "https://dixiebellepaint.com/products/wood-graining-tool-set/"
+    },
+    "stipple_pad": {
+      "name": "Lunao Que Foam Paint Sponge",
+      "source": "https://www.homedepot.com/p/700481658"
+    },
+    "notch_trowel": {
+      "name": "Marshalltown Standard Notched Trowel",
+      "source": "https://marshalltown.com/pro-1627-standard-notched-trowels?variantItemId=15713"
+    },
+    "pointing_trowel": {
+      "name": "TheWorks Pointing Trowel",
+      "source": "https://www.homedepot.com/p/343379309"
+    },
+    "corner_trowel": {
+      "name": "ToolPro Adjustable Corner Trowel",
+      "source": "https://www.homedepot.com/p/206926480"
+    },
+    "float_pad": {
+      "name": "FT8004 Grout Float",
+      "source": "https://www.homedepot.com/p/301651563"
+    },
+    "groove_trowel": {
+      "name": "Bon Tool Groover",
+      "source": "https://www.homedepot.com/p/305979427"
+    },
+    "brick_raker": {
+      "name": "Marshalltown Brick Raker",
+      "source": "https://www.marshalltown.com/blog/brick-jointers-purpose-patterns-practical-applications"
+    },
+    "stone_chisel": {
+      "name": "Bon Tool Carbide Hand Stone Chisel",
+      "source": "https://www.homedepot.com/p/302903231"
+    },
+    "joint_iron": {
+      "name": "Marshalltown Brick Jointer",
+      "source": "https://www.homedepot.com/p/100061435"
+    },
+    "render_comb": {
+      "name": "Bon Tool Scarifier",
+      "source": "https://www.homedepot.com/p/305972963"
+    },
+    "tile_sponge": {
+      "name": "The Tile Doctor Sweepex Sponge",
+      "source": "https://www.homedepot.com/p/320038109"
+    },
+    "blade_driver": {
+      "name": "Stanley Slotted Screwdriver",
+      "source": "https://www.homedepot.com/p/311379094"
+    },
+    "cross_bit": {
+      "name": "Stanley Phillips Screwdriver",
+      "source": "https://www.homedepot.com/p/311380145"
+    },
+    "square_bit": {
+      "name": "Husky Square Screwdriver",
+      "source": "https://www.homedepot.com/p/302347272"
+    },
+    "wing_key": {
+      "name": "POMA Steel Wing Nut Driver",
+      "source": "https://www.homedepot.com/p/202385848"
+    },
+    "spanner_bit": {
+      "name": "Leviton Spanner Tool",
+      "source": "https://www.homedepot.com/p/301753387"
+    },
+    "deep_socket": {
+      "name": "Sunex 6-Point Deep Socket",
+      "source": "https://www.homedepot.com/p/301424377"
+    },
+    "pin_punch": {
+      "name": "Tekton Pin Punch",
+      "source": "https://www.homedepot.com/p/205820407"
+    },
+    "trim_fork": {
+      "name": "Zenith Trim Puller",
+      "source": "https://www.homedepot.com/p/206509569"
+    },
+    "cotter_hook": {
+      "name": "GearWrench Cotter Pin Puller",
+      "source": "https://www.homedepot.com/p/316086813"
+    },
+    "contact_brush": {
+      "name": "Waved Nano PCB Cleaning Brush",
+      "source": "https://polartronix.com/product/waved-nano-pcb-cleaning-brush"
+    },
+    "header_comb": {
+      "name": "IC Pin Straightener Tool",
+      "source": "https://diychris.com/p/ic-pin-straightener-tool-free-with-any-purchase-of-20-or-more"
+    },
+    "chip_lifter": {
+      "name": "iFixit IC Extractor",
+      "source": "https://www.ifixit.com/products/ic-extractor-connector-puller"
+    },
+    "pin_probe": {
+      "name": "P125-A Spring Test Probe",
+      "source": "https://temperosystems.com.au/products/p125-a-spring-test-probe-pogo-pin/"
+    },
+    "spudger": {
+      "name": "iFixit Spudger",
+      "source": "https://www.ifixit.com/products/spudger"
+    },
+    "latch_pick": {
+      "name": "Mini Pick and Hook Set",
+      "source": "https://www.harborfreight.com/hand-tools/specialty-hand-tools/picks-hooks-tweezers-probes/4-piece-pick-and-hook-set-34328.html"
+    },
+    "edge_cleaner": {
+      "name": "ESD Safe PCB Cleaning Brush",
+      "source": "https://www.zedlabz.com/collections/repair-tools/products/pcb-cleaning-brush-esd-safe-anti-static-electronics-dusting-tool-170mm-zedlabz"
+    },
+    "wire_guide": {
+      "name": "TE IDC Insertion Tool",
+      "source": "https://www.pinballlife.com/100-254mm-idc-wire-insertion-tool.html"
+    },
+    "ribbon_press": {
+      "name": "HT-214 IDC Connector Crimping Tool",
+      "source": "https://rajivelectronics.com/product/ht-214-idc-dip-connector-crimping-tool"
+    },
+    "seam_opener": {
+      "name": "White Plastic Seam Ripper",
+      "source": "https://www.michaels.com/product/seam-ripper-white-plastic-667478967232331776"
+    },
+    "button_hook": {
+      "name": "DMI Button Aid",
+      "source": "https://www.livehealthsmart.com/Button-Aid-Zip-Pull-Wooden"
+    },
+    "hem_roller": {
+      "name": "Wooden Quilting Seam Roller",
+      "source": "https://www.michaels.com/product/quilting-seam-roller-wooden-pressing-roller-easy-to-grip-handle-tools-for-quilting-sewing-wallpaper-home-decoration-470105077088731143"
+    },
+    "nap_brush": {
+      "name": "Wawak Suede Brush",
+      "source": "https://www.wawak.com/garment-finishing-and-packaging-supplies/clothing-care-products/lint-removers/suede-brush-with-rubber-crepe-4-78-x-1-58-x-1-18/"
+    },
+    "fabric_smoother": {
+      "name": "Cricut Brayer",
+      "source": "https://cricut.com/en-us/tools-accessories/handheld-tools/crafting-tools/brayer/2004187.html"
+    },
+    "edge_creaser": {
+      "name": "John Bead Leather Edge Creaser",
+      "source": "https://www.michaels.com/product/john-bead-adjustable-leather-creaser-321964016491790351"
+    },
+    "awl_point": {
+      "name": "Wawak Awl",
+      "source": "https://www.wawak.com/cutting-measuring/cutting/leather-hole-punches-and-sewing-awls/awl-4-14/"
+    },
+    "thread_pick": {
+      "name": "Clover Soft Touch Thread Pick",
+      "source": "https://www.2quilters.com/collections/notions/products/clover-soft-touch-thread-pick"
+    },
+    "chalk_edge": {
+      "name": "Kitcheniva Tailor's Chalk",
+      "source": "https://www.michaels.com/product/kitcheniva-48-pcs-white-tailor%27s-chalk-337467509786116097"
+    },
+    "ink_brayer": {
+      "name": "4 Inch Brayer",
+      "source": "https://www.michaels.com/product/4-inch-brayer-667479216282140674"
+    },
+    "fold_bone": {
+      "name": "Fiskars Traditional Bone Folder",
+      "source": "https://www.michaels.com/product/fiskars-traditional-bone-folder-10242441"
+    },
+    "glue_spreader": {
+      "name": "Roylco Goo Spreader",
+      "source": "https://www.michaels.com/product/roylco-goo-spreaders-434-assorted-colors-pkg-of-10-665560561530241036"
+    },
+    "paper_perforator": {
+      "name": "Tim Holtz Mini Rotary Perforator",
+      "source": "https://www.michaels.com/product/tim-holtz-mini-rotary-paper-perforator-tool-395365936430972941"
+    },
+    "wax_seal": {
+      "name": "Wax Seal Stamp Set",
+      "source": "https://www.michaels.com/product/wax-seal-stamp-set-530905536342867970"
+    },
+    "stencil_brush": {
+      "name": "R1111 Stencil Brush",
+      "source": "https://www.michaels.com/product/r1111-series-white-bristle-stencil-brush-488259471595192331"
+    },
+    "palette_knife": {
+      "name": "Langnickel LP-21 Palette Knife",
+      "source": "https://www.michaels.com/product/lp21-langnickel-palette-knife-455203513454837801"
+    },
+    "book_burnisher": {
+      "name": "Talas Bone Folder",
+      "source": "https://www.talasonline.com/Bone-Folders"
+    },
+    "corner_rounder": {
+      "name": "Corner Rounder Punch",
+      "source": "https://www.michaels.com/product/corner-rounder-punch-5-mm-blue-337155280782835712"
+    },
+    "rasp": {
+      "name": "Crescent Nicholson WoodChuck",
+      "source": "https://www.homedepot.com/p/309063304"
+    },
+    "flat_file": {
+      "name": "Crescent Nicholson Double Cut File",
+      "source": "https://www.homedepot.com/p/316896532"
+    },
+    "wire_wheel_brush": {
+      "name": "Avanti Pro End Wire Brush",
+      "source": "https://www.homedepot.com/p/202831064"
+    },
+    "veneer_chisel": {
+      "name": "Buck Bros Wood Chisel",
+      "source": "https://www.homedepot.com/p/100351885"
+    },
+    "gouge": {
+      "name": "Stanley Wood Carving Set",
+      "source": "https://www.homedepot.com/p/308728572"
+    },
+    "nail_fork": {
+      "name": "Estwing Pro-Claw Nail Puller",
+      "source": "https://www.homedepot.com/p/202033610"
+    },
+    "sanding_block": {
+      "name": "Diablo Reusable Sanding Block",
+      "source": "https://www.homedepot.com/p/313834956"
+    },
+    "bench_sweep": {
+      "name": "Harper Wood Counter Brush",
+      "source": "https://www.homedepot.com/p/315707229"
+    },
+    "tenon_saw": {
+      "name": "Veritas Tenon Saw",
+      "source": "https://www.leevalley.com/en-us/shop/tools/hand-tools/saws/back/71370-veritas-rip-and-crosscut-tenon-saws"
+    },
+    "paint_hook": {
+      "name": "Project Select Paint Can Opener",
+      "source": "https://www.homedepot.com/p/202061391"
+    },
+    "camp_spoon": {
+      "name": "AOPSPS Camping Utensil Set",
+      "source": "https://www.homedepot.com/p/332478631"
+    },
+    "snow_scraper": {
+      "name": "Snow Joe Snow Broom and Ice Scraper",
+      "source": "https://www.homedepot.com/p/203580290"
+    },
+    "trail_spade": {
+      "name": "Garden Guru Carbon Steel Trowel",
+      "source": "https://www.homedepot.com/p/700000413"
+    },
+    "grill_fork": {
+      "name": "Nexgrill Extendable Grill Fork",
+      "source": "https://www.homedepot.com/p/321419347"
+    },
+    "grill_scrubber": {
+      "name": "Feasto Bristle Free Grill Cleaner",
+      "source": "https://www.homedepot.com/p/341007825"
+    },
+    "ash_scoop": {
+      "name": "WPPO Ash Shovel",
+      "source": "https://www.homedepot.com/p/315517819"
+    },
+    "ice_pick": {
+      "name": "Wudkey Ice Pick",
+      "source": "https://www.homedepot.com/p/341814833"
+    },
+    "boot_cleaner": {
+      "name": "TrafficMaster Outdoor Boot Scraper",
+      "source": "https://www.homedepot.com/p/203831116"
+    },
+    "fire_poker": {
+      "name": "Sunnydaze Fire Pit Poker",
+      "source": "https://www.homedepot.com/p/305438960"
+    },
+    "carton_scorer": {
+      "name": "Uline Carton Sizer H-101",
+      "source": "https://www.uline.com/Product/Detail/H-101/Boxes-Corrugated/Carton-Sizer"
+    },
+    "strap_puller": {
+      "name": "Uline Steel Strapping Tensioner",
+      "source": "https://www.uline.com/Product/Detail/H-38/Steel-Strapping-Tools/Standard-Steel-Strapping-Tensioner"
+    },
+    "flap_hook": {
+      "name": "C.S. Osborne Box Hooks",
+      "source": "https://www.greenboatstuff.com/coscoboxho.html"
+    },
+    "staple_fork": {
+      "name": "Swingline SWI38121 Staple Remover",
+      "source": "https://voomisupply.com/products/swingline-swi38121-staple-remover-with-magnet"
+    },
+    "film_slitter": {
+      "name": "Olfa Film Slitter SK-15",
+      "source": "https://makemoremoneyllc.com/products/filmslitterolfa"
+    },
+    "box_stamp": {
+      "name": "Invoice Stamp",
+      "source": "https://engineersealstamps.com/products/cute-invoice-business-rubber-stamp-billing-tool-9938-duo"
+    },
+    "pallet_scraper": {
+      "name": "Unger Heavy Duty Floor Scraper",
+      "source": "https://www.uline.com/Product/Detail/H-2842/Floor-Scraper"
+    },
+    "wrap_guide": {
+      "name": "BioGone Stretch Wrap Dispenser",
+      "source": "https://www.biogone.com.au/product/handheld-stretch-wrap-dispenser/"
+    },
+    "coil_brush": {
+      "name": "Milwaukee AIR-TIP Boiler Coil Cleaner",
+      "source": "https://www.homedepot.com/p/341539932"
+    },
+    "filter_hook": {
+      "name": "Captive-Aire Filter Removal Tool",
+      "source": "https://www.homedepot.com/p/700320077"
+    },
+    "vent_comb": {
+      "name": "DiversiTech Condenser Fin Comb",
+      "source": "https://www.homedepot.com/p/341676234"
+    },
+    "seal_cleaner": {
+      "name": "Maauvtor Groove Cleaning Brush",
+      "source": "https://www.flipkart.com/maauvtor-groove-cleaning-brush-window-seal-door-track-2-1-grout-crevice-cleaner-microfibre-wet-dry/p/itmf4d83cce15d98"
+    },
+    "crumb_scraper": {
+      "name": "Winco ATC-16G Crumb Scraper",
+      "source": "https://www.zesco.com/products/winco-atc-16g-6-l-pocket-crumb-scraper-metal"
+    },
+    "steam_tip": {
+      "name": "Breville Steam Wand Tip",
+      "source": "https://www.breville.com/en-us/product/sp0007889"
+    },
+    "spout_cleaner": {
+      "name": "Bottle Spout Cleaning Brush",
+      "source": "https://www.homiestyle.in/products/bottle-spout-cleaning-brush-with-ergonomic-handle-1-pc-22-cm-long"
+    },
+    "cutlery": {
+      "name": "IKEA UPPDATERA Flatware Tray",
+      "source": "https://www.ikea.com/us/en/p/uppdatera-flatware-tray-bamboo-60588120/"
+    },
+    "spice_jars": {
+      "name": "IKEA UPPDATERA Spice Rack",
+      "source": "https://www.ikea.com/us/en/p/uppdatera-spice-rack-white-30600576/"
+    },
+    "tea_caddy": {
+      "name": "Lipper International Bamboo Tea Box",
+      "source": "https://www.target.com/p/-/A-10495917"
+    },
+    "snacks": {
+      "name": "Bentgo Kids Snack Container",
+      "source": "https://bentgo.com/products/bentgo-kids-snack-container"
+    },
+    "bento": {
+      "name": "Bentgo Fresh Lunch Box",
+      "source": "https://bentgo.com/products/bentgo-fresh-lunch-box"
+    },
+    "fruit_cells": {
+      "name": "Bentgo Easyboxes 3-Compartment Containers",
+      "source": "https://bentgo.com/collections/food-storage-meal-prep-containers/products/bentgo-easyboxes-3-compartment-food-containers-8-piece-set-1"
+    },
+    "sewing": {
+      "name": "Singer Sewing Kit Storage Box",
+      "source": "https://www.singer.com/products/singer-sewing-kit-storage-box"
+    },
+    "spools": {
+      "name": "ArtBin 9002AB Thread Box",
+      "source": "https://www.artbin.com/product-catalogs/2022-artbin-craft-catalog-9717ab-low-res.pdf#page=41"
+    },
+    "sock_sorter": {
+      "name": "IKEA SKUBB Box Set",
+      "source": "https://www.ikea.com/us/en/p/skubb-box-set-of-6-dark-gray-40538541/"
+    },
+    "cosmetics": {
+      "name": "IKEA SAXBORGA Storage Box",
+      "source": "https://www.ikea.com/us/en/p/saxborga-storage-box-with-mirrored-lid-plastic-cork-80391882/"
+    },
+    "soap_bar": {
+      "name": "MUJI Portable Urethane Foam Soap Dish",
+      "source": "https://www.muji.us/collections/bathroom-accessories/products/portable-urethane-foam-soap-dish-f9a5004"
+    },
+    "razors": {
+      "name": "Gillette Heated Razor Charging Case",
+      "source": "https://gillette.com/en-us/heated-razor-charging-case"
+    },
+    "bit_index": {
+      "name": "DeWalt MAXFIT ToughCase Bit Set",
+      "source": "https://www.dewalt.com/en-us/product/dwamf50/maxfit-50-piece-screwdriving-bit-set-toughcase"
+    },
+    "socket_rail": {
+      "name": "Tekton Two-Rail Socket Organizer",
+      "source": "https://www.tekton.com/3-4-inch-drive-2-rail-socket-organizer-set-black-10-tool-ost31210"
+    },
+    "fasteners": {
+      "name": "Stanley Multi Level Organizer",
+      "source": "https://www.stanleytools.com/product/stst14028/stanley-multi-level-organizer"
+    },
+    "relay_bank": {
+      "name": "Littelfuse HWB60-AL",
+      "source": "https://www.littelfuse.com/products/power-distribution/hard-wired-pdms/hwb60-al"
+    },
+    "cable_rack": {
+      "name": "Bluelounge CableBox",
+      "source": "https://bluelounge.com/products/cablebox"
+    },
+    "pcb_slots": {
+      "name": "Somerset Solders Small ESD PCB Rack",
+      "source": "https://www.somersetsolders.com/small-esd-pcb-rack"
+    },
+    "card_files": {
+      "name": "Vaultz Locking Card File",
+      "source": "https://www.staples.com/vaultz-locking-card-file-350-card-capacity-3-x-5-black/product_621113"
+    },
+    "pen_tray": {
+      "name": "TRU RED Seven-Compartment Drawer Organizer",
+      "source": "https://www.staples.com/tru-red-7-compartment-plastic-drawer-organizer-black-tr55351/product_24380805"
+    },
+    "stamp_index": {
+      "name": "Riccardo Walnut Stamp Storage Organizer",
+      "source": "https://walnutcreate.com/collections/storage-display/products/riccardo-solid-walnut-storage-organizer-box-for-stamps"
+    },
+    "pick_bins": {
+      "name": "Akro-Mils 30210 AkroBin",
+      "source": "https://akro-mils.com/wp-content/uploads/dlm_uploads/2024/12/Consumer-Catalog.pdf#page=4"
+    },
+    "gasket_rack": {
+      "name": "AR2876 Buna O-Ring Kit",
+      "source": "https://www.grainger.com/product/O-Ring-Kit-Mfr-Part-AR2876-24JJ23"
+    },
+    "parts_return": {
+      "name": "Akro-Mils 39085 Attached Lid Container",
+      "source": "https://akro-mils.com/product/attached-lid-container-39085/"
+    },
+    "olive_picker": {
+      "name": "BarConic Stainless Steel Olive Fork",
+      "source": "https://barproducts.com/collections/citrus-tools-garnish-tools/products/barconic-stainless-steel-olive-fork-garnish-picker"
+    },
+    "furrower": {
+      "name": "Tornadica Hand Furrower",
+      "source": "https://www.bloomcabin.com/mt/accessories/garden-tools/tornadica-hand-furrower-tor-32mark-2-6045244.html"
+    },
+    "wall_roller": {
+      "name": "Purdy Altitude Roller Cover",
+      "source": "https://www.purdy.com/en/altitude"
+    },
+    "trim_brush": {
+      "name": "Purdy Clearcut Sprig Trim Brush",
+      "source": "https://www.purdy.com/en/products/brushes/clearcut-sprig"
+    },
+    "emboss_plate": {
+      "name": "Vaessen Creative Cut Easy Embossing Plate E",
+      "source": "https://www.vaessen-creative.com/en/p/vaessen-creative-cut-easy-embossing-plate-e-2pcs-2137-065"
+    },
+    "tape_press": {
+      "name": "3M L Handle Clutch Roller Tool",
+      "source": "https://www.3m.co.uk/3M/en_GB/p/d/b40069617/"
+    },
+    "tent_puller": {
+      "name": "BasicNature Tent Peg Puller",
+      "source": "https://www.relags.de/en/BasicNature-Tent-Peg-Puller/056817/4021504282194"
+    },
+    "drawer_lifter": {
+      "name": "Lifeswonderful Furniture Lifter Jack",
+      "source": "https://ibspot.com/products/lifeswonderful-furniture-lifter-jack-tool-ideal-for-levelling-up-cabinets-wardrobes-fitting-furniture-glides-etc-1"
+    },
+    "can_hook": {
+      "name": "Dext RingPull Can Opener",
+      "source": "https://www.dextproducts.com/products/ring-pull-pop-top-pull-tab-can-opener"
+    },
+    "nut_fork": {
+      "name": "Stahlwille Double Open Ended Spanner 16 × 18 mm",
+      "source": "https://tools-pro.store/en/chaves-de-boca/61544-stahlwille-double-open-ended-spanner-16x18-mm-4018754017881.html"
+    },
+    "pleat_comb": {
+      "name": "Quick Pleaters Small Set",
+      "source": "https://www.thezipperlady.com/Quick-Pleaters--Small-Set_p_1276.html"
+    },
+    "defrost_blade": {
+      "name": "Electrolux Ice Scraper 2231078029",
+      "source": "https://shop-asm-aftermarket.electrolux.com/fridges-freezers/fridges-freezers/feet-housing/ice-scraper/p/2231078029"
+    },
+    "label_roller": {
+      "name": "Speedball #71 Deluxe Soft Brayer",
+      "source": "https://merriartist.com/products/sp4171"
+    },
+    "screen_brush": {
+      "name": "OXO Good Grips Electronics Cleaning Brush",
+      "source": "https://www.oxo.com/shop/cleaning-organization/home-office/electronics-cleaning-brush.html"
+    },
+    "shield_lifter": {
+      "name": "iFixit Jimmy",
+      "source": "https://www.ifixit.com/products/jimmy"
+    }
+  },
+  "specimen": {
+    "apple": {
+      "name": "Fuji apple",
+      "source": "https://www.stemilt.com/product/fuji/"
+    },
+    "pear": {
+      "name": "Anjou pear",
+      "source": "https://www.usapears.org/pear-varieties"
+    },
+    "fruit": {
+      "name": "Valencia orange",
+      "source": "https://citrusvariety.ucr.edu/citrus-varieties/category-or-type/sweet-oranges/valencia"
+    },
+    "lemon": {
+      "name": "Eureka lemon",
+      "source": "https://citrusvariety.ucr.edu/citrus-varieties/category-or-type/lemons/eureka"
+    },
+    "lime": {
+      "name": "Tahiti lime",
+      "source": "https://citrusvariety.ucr.edu/crc391"
+    },
+    "eggplant": {
+      "name": "Black Beauty eggplant",
+      "source": "https://www.burpee.com/products/eggplant-black-beauty-prod000706"
+    },
+    "peach": {
+      "name": "Yellow peach",
+      "source": "https://specialtyproduce.com/produce/peaches/yellow_13506.php"
+    },
+    "persimmon": {
+      "name": "Fuyu persimmon",
+      "source": "https://specialtyproduce.com/produce/Fuyu_Persimmons_14144.php"
+    },
+    "tomato": {
+      "name": "Beefsteak tomato",
+      "source": "https://specialtyproduce.com/produce/Beefsteak_Tomatoes_10115.php"
+    },
+    "avocado": {
+      "name": "Hass avocado",
+      "source": "https://californiaavocado.com/avocado101/did-you-know/avocado-hass-vs-haas-which-is-it/"
+    },
+    "plum": {
+      "name": "Prunus domestica ‘Victoria’",
+      "source": "https://www.rhs.org.uk/plants/86954/prunus-domestica-victoria-d/details"
+    }
+  }
+}

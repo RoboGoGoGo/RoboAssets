@@ -29,10 +29,20 @@ An action describes the purpose of a part. Task success depends on the environme
 | `towel` | L3 | sheet | `edge` (pinch, lift) |
 | `sponge` | L3 | foam | `pad` (grasp, compress), `scour` (wipe) |
 
-![dinner_fork through nail_file](task-1.jpg)
+![label_roll_holder through casserole](task-1.jpg)
 
 | Name | Level | Behavior | Interaction points |
 | --- | --- | --- | --- |
+| `label_roll_holder` | L1 | — | `grip` (grasp, lift) |
+| `receipt_printer` | L1 | — | `grip` (grasp, lift) |
+| `camera_cage` | L1 | — | `grip` (grasp, lift) |
+| `limit_switch_module` | L1 | — | `grip` (grasp, lift) |
+| `flanged_drive_spindle` | L1 | — | `grip` (grasp, lift) |
+| `brass_valve_insert` | L1 | — | `grip` (grasp, lift) |
+| `potted_basil` | L1 | — | `grip` (grasp, lift) |
+| `butterhead_lettuce` | L1 | — | `grip` (grasp, lift) |
+| `espresso_tamper` | L1 | — | `grip` (grasp, lift), `palm` (press) |
+| `sampler_test_weight` | L1 | — | `grip` (grasp, lift) |
 | `dinner_fork` | L1 | — | `grip` (grasp, lift), `tines` (lift) |
 | `slotted_spatula` | L1 | — | `grip` (grasp, lift), `blade` (turn, lift) |
 | `pasta_server` | L1 | — | `grip` (grasp, lift), `bowl` (scoop, drain) |
@@ -53,6 +63,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `tea_strainer` | L1 | — | `grip` (grasp, lift), `mesh` (carry) |
 | `saucepan` | L1 | — | `grip` (grasp, lift), `floor` (carry, fill) |
 | `casserole` | L1 | — | `grip` (grasp, lift), `floor` (carry, fill) |
+
+![serving_cloche through caliper](task-2.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `serving_cloche` | L1 | — | `grip` (grasp, lift), `rim` (cover) |
 | `condiment_caddy` | L1 | — | `grip` (grasp, lift), `floor` (carry, sort) |
 | `toast_rack` | L1 | — | `grip` (grasp, lift), `divider` (sort) |
@@ -63,11 +78,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `hairbrush` | L1 | — | `grip` (grasp, lift), `bristles` (sweep) |
 | `safety_razor` | L1 | — | `grip` (grasp, lift), `blade` (slide) |
 | `nail_file` | L1 | — | `grip` (grasp, lift), `abrasive` (file) |
-
-![hand_mirror through hoe](task-2.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `hand_mirror` | L1 | — | `grip` (grasp, lift), `mirror` (grasp) |
 | `soap_dish` | L1 | — | `grip` (grasp, lift), `ridge` (carry) |
 | `toothbrush_holder` | L1 | — | `grip` (grasp, lift), `divider` (sort) |
@@ -88,6 +98,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `carpenter_square` | L1 | — | `grip` (grasp, lift), `rule` (align) |
 | `marking_gauge` | L1 | — | `grip` (grasp, lift), `pin` (align) |
 | `caliper` | L1 | — | `grip` (grasp, lift), `jaw` (align) |
+
+![depth_gauge through ribbon_header](task-3.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `depth_gauge` | L1 | — | `grip` (grasp, lift), `probe` (align) |
 | `tape_measure` | L1 | — | `grip` (grasp, lift), `hook` (hook) |
 | `mitre_box` | L1 | — | `grip` (grasp, lift), `fence` (guide) |
@@ -98,11 +113,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `transplant_spade` | L1 | — | `grip` (grasp, lift), `blade` (scoop) |
 | `pruning_saw` | L1 | — | `grip` (grasp, lift), `tooth` (grip) |
 | `hoe` | L1 | — | `grip` (grasp, lift), `blade` (drag) |
-
-![seed_dibber through development_board](task-3.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `seed_dibber` | L1 | — | `grip` (grasp, lift), `tip` (insert) |
 | `hand_broom` | L1 | — | `grip` (grasp, lift), `bristles` (sweep) |
 | `dustpan` | L1 | — | `grip` (grasp, lift), `lip` (scoop) |
@@ -123,6 +133,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `grounded_plug` | L1 | — | `grip` (grasp, lift), `earth` (insert, remove) |
 | `data_connector` | L1 | — | `grip` (grasp, lift), `tongue` (insert) |
 | `ribbon_header` | L1 | — | `grip` (grasp, lift), `pin` (insert) |
+
+![network_plug through wall_cleat](task-4.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `network_plug` | L1 | — | `grip` (grasp, lift), `latch` (insert) |
 | `blade_fuse` | L1 | — | `grip` (grasp, lift), `pin` (insert, remove) |
 | `memory_module` | L1 | — | `grip` (grasp, lift), `pad` (insert) |
@@ -133,11 +148,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `transformer_block` | L1 | — | `grip` (grasp, lift), `tab` (carry) |
 | `relay_cube` | L1 | — | `grip` (grasp, lift), `pin` (insert) |
 | `development_board` | L1 | — | `grip` (grasp, lift), `port` (carry) |
-
-![terminal_strip through stacking_corner](task-4.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `terminal_strip` | L1 | — | `grip` (grasp, lift), `terminal` (insert) |
 | `server_drive` | L1 | — | `grip` (grasp, lift), `connector` (insert) |
 | `power_bank` | L1 | — | `grip` (grasp, lift), `port` (carry) |
@@ -158,6 +168,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `corner_gusset` | L1 | — | `grip` (grasp, lift), `brace` (align) |
 | `pipe_saddle` | L1 | — | `grip` (grasp, lift), `foot` (clamp) |
 | `wall_cleat` | L1 | — | `grip` (grasp, lift), `lip` (hang) |
+
+![mounting_plate through book_press](task-5.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `mounting_plate` | L1 | — | `grip` (grasp, lift), `post` (align) |
 | `latch_striker` | L1 | — | `grip` (grasp, lift), `flange` (insert) |
 | `hand_truck` | L1 | — | `grip` (grasp, lift), `platform` (tilt) |
@@ -168,11 +183,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `packing_dispenser` | L1 | — | `grip` (grasp, lift), `roller` (grip) |
 | `slip_sheet_grip` | L1 | — | `grip` (grasp, lift), `edge` (grip) |
 | `stacking_corner` | L1 | — | `grip` (grasp, lift), `seat` (stack) |
-
-![bedpan through pressure_mat](task-5.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `bedpan` | L1 | — | `grip` (grasp, lift), `floor` (carry) |
 | `medicine_organizer` | L1 | — | `grip` (grasp, lift), `divider` (sort) |
 | `tongue_depressor` | L1 | — | `grip` (grasp, lift), `blade` (press) |
@@ -193,6 +203,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `bench_vise` | L0 | — | `jaw` (clamp, release) |
 | `arbor_press` | L0 | — | `ram` (press, release) |
 | `book_press` | L0 | — | `platen` (press, flatten) |
+
+![edge_clamp through loading_ramp](task-6.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `edge_clamp` | L0 | — | `shoe` (clamp, release) |
 | `corner_clamp` | L0 | — | `shoe` (align, clamp) |
 | `hold_down` | L0 | — | `arm` (clamp, release) |
@@ -203,11 +218,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `paddle_switch` | L2 | signal | `control` (tilt, signal) |
 | `toggle_lever` | L2 | signal | `control` (tilt, signal) |
 | `pressure_mat` | L2 | signal | `control` (press, signal) |
-
-![pull_station through bagging_station](task-6.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `pull_station` | L2 | signal | `control` (pull, signal) |
 | `nurse_call` | L2 | signal | `control` (press, signal) |
 | `elbow_pad` | L2 | signal | `control` (press, signal) |
@@ -228,6 +238,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `forklift_mast` | L0 | — | `carriage` (lift, support) |
 | `lift_table` | L0 | — | `deck` (lift, support) |
 | `loading_ramp` | L0 | — | `deck` (tilt, support) |
+
+![sorting_pusher through pocket_radio](task-7.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `sorting_pusher` | L0 | — | `pusher` (push, sort) |
 | `pallet_stop` | L0 | — | `stop` (lift, block) |
 | `key_safe` | L2 | latched | `release` (press, release), `door` (grasp, pull, close) |
@@ -238,11 +253,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `locking_till` | L2 | latched | `release` (press, release), `door` (grasp, pull, close) |
 | `checkout_lane` | L0 | — | `divider` (separate, slide) |
 | `bagging_station` | L2 | paired | `left` (hang, spread), `right` (hang, spread) |
-
-![indexing_table through electric_griddle](task-7.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `indexing_table` | L0 | — | `stage` (turn, support) |
 | `pottery_wheel` | L0 | — | `wheel` (turn, support) |
 | `diverter_gate` | L0 | — | `guide` (swing, sort) |
@@ -263,6 +273,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `desk_lantern` | L2 | powered | `control` (press, switch), `display` (read) |
 | `signal_beacon` | L2 | powered | `control` (press, switch), `display` (read) |
 | `pocket_radio` | L2 | powered | `control` (press, switch), `display` (read), `tuner` (turn, tune) |
+
+![solder_station through striped_tee](task-8.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `solder_station` | L2 | powered | `control` (press, switch), `display` (read) |
 | `battery_tester` | L2 | powered | `control` (press, switch), `display` (read) |
 | `motorized_slider` | L2 | powered | `control` (press, switch), `display` (read), `carriage` (slide) |
@@ -273,11 +288,6 @@ An action describes the purpose of a part. Task success depends on the environme
 | `coffee_grinder` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `lid` (grasp, open, close) |
 | `stand_mixer` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate), `dial` (turn, adjust) |
 | `electric_griddle` | L2 | powered | `control` (press, switch), `display` (read), `dial` (turn, adjust) |
-
-![milk_frother through crew_sock](task-8.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `milk_frother` | L2 | powered | `control` (press, switch), `display` (read), `shaft` (rotate) |
 | `sandwich_press` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close) |
 | `soup_warmer` | L2 | powered | `control` (press, switch), `display` (read), `lid` (grasp, open, close), `dial` (turn, adjust) |
@@ -298,6 +308,11 @@ An action describes the purpose of a part. Task success depends on the environme
 | `sponge_cake` | L3 | foam | `top` (grasp, compress) |
 | `salmon_fillet` | L3 | foam | `top` (grasp, compress) |
 | `striped_tee` | L3 | sheet | `grip` (pinch, fold, drape) |
+
+![long_sleeve_tee through baby_bib](task-9.jpg)
+
+| Name | Level | Behavior | Interaction points |
+| --- | --- | --- | --- |
 | `long_sleeve_tee` | L3 | sheet | `grip` (pinch, fold, drape) |
 | `tank_top` | L3 | sheet | `grip` (pinch, fold, drape) |
 | `zip_jacket` | L3 | sheet | `grip` (pinch, fold, drape) |
@@ -308,9 +323,4 @@ An action describes the purpose of a part. Task success depends on the environme
 | `sun_dress` | L3 | sheet | `grip` (pinch, fold, drape) |
 | `oven_mitt` | L3 | sheet | `grip` (pinch, fold, drape) |
 | `crew_sock` | L3 | sheet | `grip` (pinch, fold, drape) |
-
-![baby_bib through baby_bib](task-9.jpg)
-
-| Name | Level | Behavior | Interaction points |
-| --- | --- | --- | --- |
 | `baby_bib` | L3 | sheet | `grip` (pinch, fold, drape) |

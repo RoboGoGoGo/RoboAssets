@@ -278,5 +278,1501 @@
   "squeeze_glue_bottle": {
     "name": "Titebond Original Wood Glue",
     "source": "https://www.homedepot.com/p/202180088"
+  },
+  "olive_oil": {
+    "name": "Bertolli Rich Taste Extra Virgin Olive Oil",
+    "source": "https://bertolli.com/oils-and-vinegars/extra-virgin-olive-oil/"
+  },
+  "vinegar": {
+    "name": "Heinz Distilled White Vinegar",
+    "source": "https://www.heinz.com/products/00013000008549-distilled-white-vinegar"
+  },
+  "soy_sauce": {
+    "name": "Kikkoman Soy Sauce",
+    "source": "https://kikkomanusa.com/products/soy-sauce-non-gmo/"
+  },
+  "mineral_water": {
+    "name": "evian Natural Spring Water",
+    "source": "https://www.evian.com/en_us/natural-spring-water/bottled-water/500ml"
+  },
+  "juice_bottle": {
+    "name": "Ocean Spray Original Cranberry Juice Cocktail",
+    "source": "https://www.oceanspray.com/products/cranberry-juice-cocktail-64-oz"
+  },
+  "ketchup": {
+    "name": "Heinz Tomato Ketchup",
+    "source": "https://smartlabel.kraftheinz.com/HEINZ/product/00013000004664"
+  },
+  "maple_syrup": {
+    "name": "Maple Grove Farms Grade A Amber Maple Syrup",
+    "source": "https://maplegrove.com/product/pure-maple-syrup-grade-a-amber-color/"
+  },
+  "milk_bottle": {
+    "name": "Straus Organic Cream-Top Whole Milk",
+    "source": "https://www.strausfamilycreamery.com/product/organic-cream-top-milk/"
+  },
+  "hot_sauce": {
+    "name": "Tabasco Original Red Sauce",
+    "source": "https://www.tabasco.com/products/hot-sauces/original-red-sauce/"
+  },
+  "travel_flask": {
+    "name": "Stanley Classic Legendary Bottle",
+    "source": "https://www.stanley1913.com/products/classic-legendary-bottle-1-1-qt-stanley-create"
+  },
+  "sesame_oil_70mm": {
+    "name": "Kikkoman Non-GMO Sesame Oil",
+    "source": "https://kikkomanusa.com/products/sesame-oil-non-gmo/"
+  },
+  "chili_oil_70mm": {
+    "name": "Lee Kum Kee Chili Oil",
+    "source": "https://usa.lkk.com/en/foodservices/products/chili-oil"
+  },
+  "grape_juice_70mm": {
+    "name": "Welch's Concord Grape Juice",
+    "source": "https://welchs.com/en-us/juices/refrigerated/concord-grape"
+  },
+  "sparkling_water_70mm": {
+    "name": "S.Pellegrino Sparkling Natural Mineral Water",
+    "source": "https://www.sanpellegrino.com/s.pellegrino-water"
+  },
+  "salad_dressing_70mm": {
+    "name": "Hidden Valley Original Ranch Dressing",
+    "source": "https://www.hiddenvalley.com/products/ranch-condiments/original-ranch/original-bottled-ranch/"
+  },
+  "teriyaki_sauce_70mm": {
+    "name": "Kikkoman Teriyaki Marinade & Sauce",
+    "source": "https://kikkomanusa.com/products/teriyaki-marinade-sauce/"
+  },
+  "dish_soap_70mm": {
+    "name": "Palmolive Ultra Original",
+    "source": "https://www.target.com/p/-/A-87533531"
+  },
+  "shampoo_bottle_70mm": {
+    "name": "Pantene Daily Moisture Renewal Shampoo",
+    "source": "https://pantene.com/en-us/products/daily-moisture-renewal-shampoo"
+  },
+  "conditioner_bottle_70mm": {
+    "name": "Pantene Daily Moisture Renewal Conditioner",
+    "source": "https://pantene.com/en-us/products/daily-moisture-renewal-conditioner"
+  },
+  "vanilla_extract_70mm": {
+    "name": "McCormick Pure Vanilla Extract",
+    "source": "https://www.mccormick.com/products/mccormick-pure-vanilla-extract-2-fl-oz"
+  },
+  "soup_tin": {
+    "name": "Campbell's Vegetable Soup",
+    "source": "https://www.campbells.com/products/condensed/vegetable-soup/"
+  },
+  "corn_tin": {
+    "name": "Del Monte White Whole Kernel Corn",
+    "source": "https://www.delmonte.com/products/vegetables/corn/whitewholekernelcorn"
+  },
+  "tuna_tin": {
+    "name": "StarKist Chunk Light Tuna in Water",
+    "source": "https://starkist.com/product/chunk-light-tuna-in-water-can/"
+  },
+  "beans_tin": {
+    "name": "Bush's Original Baked Beans",
+    "source": "https://www.target.com/p/-/A-13599080"
+  },
+  "tomato_paste": {
+    "name": "Hunt's Tomato Paste",
+    "source": "https://www.hunts.com/tomato-sauce-paste/tomato-paste"
+  },
+  "tea_tin": {
+    "name": "Harney & Sons English Breakfast Tea",
+    "source": "https://www.harney.com/products/english-breakfast"
+  },
+  "coffee_tin": {
+    "name": "illy Classico Ground Espresso Coffee",
+    "source": "https://testwww.illy.com/en-us/coffee/ground-espresso-moka-coffee/ground-espresso-classico-coffee-medium-roast-4-4oz-can/8872ST.html"
+  },
+  "biscuit_tin": {
+    "name": "Royal Dansk Danish Butter Cookies",
+    "source": "https://www.royal-dansk.com/en/our-products/butter-cookies"
+  },
+  "cocoa_tin": {
+    "name": "Valrhona Cocoa Powder",
+    "source": "https://www.valrhona.com/en/our-products/for-professionals/chocolate-co/100-cocoa/cocoa-powder/cocoa-powder"
+  },
+  "pet_food_tin": {
+    "name": "Purina Fancy Feast Classic Paté Chicken Feast",
+    "source": "https://shop.purina.com/fancy-feast-classic-pate-chicken-wet-cat-food"
+  },
+  "peach_tin_88mm": {
+    "name": "Del Monte Yellow Cling Peach Slices",
+    "source": "https://www.target.com/p/-/A-12921525"
+  },
+  "chickpea_tin_88mm": {
+    "name": "Goya Chick Peas",
+    "source": "https://www.goya.com/en/products/chick-peas-can/"
+  },
+  "sardine_tin_88mm": {
+    "name": "King Oscar Sardines in Olive Oil",
+    "source": "https://www.kingoscar.com/product/skinless-boneless-sardines-in-olive-oil"
+  },
+  "salmon_tin_88mm": {
+    "name": "Chicken of the Sea Alaskan Pink Salmon",
+    "source": "https://chickenofthesea.com/products/salmon/wild-caught-alaskan-pink-salmon-skinless-boneless/"
+  },
+  "chili_tin_88mm": {
+    "name": "Hormel Chili with Beans",
+    "source": "https://www.hormel.com/brands/hormel-chili/product/chili-with-beans/"
+  },
+  "coconut_tin_88mm": {
+    "name": "Thai Kitchen Unsweetened Coconut Milk",
+    "source": "https://www.mccormick.com/products/thai-kitchen-unsweetened-coconut-milk"
+  },
+  "mint_tin_88mm": {
+    "name": "Simply Mints Peppermint",
+    "source": "https://www.worldmarket.com/p/simply-mints-peppermint-flavored-mints-548850.html"
+  },
+  "fruit_tin_88mm": {
+    "name": "Del Monte Fruit Cocktail",
+    "source": "https://www.delmonte.com/products/fruits/peaches/fruit-cocktail"
+  },
+  "matcha_tin_88mm": {
+    "name": "Ippodo Sayaka Matcha",
+    "source": "https://ippodotea.com/collections/gifts/products/sayaka-no-mukashi"
+  },
+  "paint_tin_88mm": {
+    "name": "Rust-Oleum Stops Rust Protective Enamel",
+    "source": "https://www.homedepot.com/p/100160860"
+  },
+  "honey_jar": {
+    "name": "Bonne Maman Honey",
+    "source": "https://bonnemaman.us/products/honey-1oz"
+  },
+  "jam_jar": {
+    "name": "Smucker's Concord Grape Jam",
+    "source": "https://www.smuckers.com/fruit-spreads/jam/concord-grape-jam"
+  },
+  "pickle_jar": {
+    "name": "Vlasic Kosher Dill Spears",
+    "source": "https://www.vlasic.com/pickles/kosher-dill-spears"
+  },
+  "pasta_sauce": {
+    "name": "Rao's Homemade Marinara Sauce",
+    "source": "https://raos.com/sauces/marinara-sauce/"
+  },
+  "nut_butter": {
+    "name": "Justin's Classic Almond Butter",
+    "source": "https://www.justins.com/products/classic-almond-butter/"
+  },
+  "salt_jar": {
+    "name": "Le Saunier de Camargue Fleur de Sel",
+    "source": "https://gourmet.galerieslafayette.com/p/fleur-de-sel-pot-en-verre/"
+  },
+  "spice_jar": {
+    "name": "McCormick Ground Cumin",
+    "source": "https://www.mccormick.com/products/mccormick-ground-cumin-1-5-oz"
+  },
+  "flour_jar": {
+    "name": "Kilner Square Clip Top Jar",
+    "source": "https://www.kilnerjar.co.uk/products/0025512-clip-top-square-jar-15-litre/"
+  },
+  "rice_jar": {
+    "name": "IKEA 365+ Dry Food Jar",
+    "source": "https://www.ikea.com/gb/en/p/ikea-365-dry-food-jar-with-lid-transparent-white-80066723/"
+  },
+  "sugar_jar": {
+    "name": "Kilner Round Clip Top Jar",
+    "source": "https://www.kilnerjar.co.uk/products/clip-top-jars/0025495-clip-top-round-jar-035-litre/"
+  },
+  "relish_jar_90mm": {
+    "name": "Vlasic Sweet Relish",
+    "source": "https://www.vlasic.com/relish/sweet-relish"
+  },
+  "marmalade_jar_90mm": {
+    "name": "Bonne Maman Orange Marmalade",
+    "source": "https://bonnemaman.us/products/orange-marmalade"
+  },
+  "pesto_jar_90mm": {
+    "name": "Barilla Rustic Basil Pesto",
+    "source": "https://www.barilla.com/en-us/products/pesto/pesto-pasta-sauce/rustic-basil-pesto?pr_rd_page=3"
+  },
+  "salsa_jar_90mm": {
+    "name": "Pace Medium Chunky Salsa",
+    "source": "https://www.campbells.com/pace/products/salsa/chunky-salsa-medium/"
+  },
+  "mustard_jar_90mm": {
+    "name": "Maille Dijon Original Mustard",
+    "source": "https://www.maille.com/us/en/p/maille-dijon-original-mustard-7-5-oz.html/00871256666689"
+  },
+  "coffee_jar_90mm": {
+    "name": "Nescafé Taster's Choice House Blend",
+    "source": "https://www.nescafe.com/us/products/house-blend-medium-roast-coffee-7-oz/"
+  },
+  "lentil_jar_90mm": {
+    "name": "Monjardín Organic Lentils",
+    "source": "https://www.ocado.com/products/monjardin-organic-lentils/431374011"
+  },
+  "cookie_jar_90mm": {
+    "name": "Anchor Hocking Penny Candy Jar",
+    "source": "https://www.anchorhocking.com/wp-content/uploads/2022/02/2022-Retail-Catalog_lr-FINAL.pdf#page=49"
+  },
+  "bath_salt_jar_90mm": {
+    "name": "A&G Gumdrop Lavender & Vanilla Bath Salts",
+    "source": "https://www.worldmarket.com/p/aandg-gumdrop-lavender-and-vanilla-bath-salts-619874.html"
+  },
+  "cream_jar_90mm": {
+    "name": "CeraVe Moisturizing Cream",
+    "source": "https://www.cerave.com/skincare/moisturizers/moisturizing-cream/"
+  },
+  "cereal": {
+    "name": "Original Cheerios",
+    "source": "https://www.cheerios.com/products/original-cheerios"
+  },
+  "oats": {
+    "name": "Quaker Oat So Simple Original",
+    "source": "https://www.quaker.co.uk/products/porridge/quaker-oat-so-simple-sachets/oat-so-simple-original"
+  },
+  "crackers": {
+    "name": "Ritz Original Crackers",
+    "source": "https://www.snackworks.com/products/ritz-original-crackers-snacks-for-kids-and-adults-lunch-snacks-34-oz/"
+  },
+  "tea_box": {
+    "name": "Twinings English Breakfast Black Tea",
+    "source": "https://twiningsusa.com/collections/tea-bags/products/english-breakfast"
+  },
+  "pasta_box": {
+    "name": "Barilla Spaghetti",
+    "source": "https://www.barilla.com/es-es/productos/pasta/clasica/spaghetti"
+  },
+  "biscuits": {
+    "name": "Walker's Shortbread Fingers",
+    "source": "https://www.walkersshortbread.com/shortbread-fingers-250g/"
+  },
+  "rice_box": {
+    "name": "Minute Instant Premium White Rice",
+    "source": "https://minuterice.com/products/premium-rice-instant/"
+  },
+  "baking_mix": {
+    "name": "Betty Crocker Bisquick Original",
+    "source": "https://www.bettycrocker.com/products/bisquick/bisquick-original"
+  },
+  "cocoa_box": {
+    "name": "Swiss Miss Milk Chocolate Hot Cocoa",
+    "source": "https://www.swissmiss.com/classics/milk-chocolate"
+  },
+  "cornstarch": {
+    "name": "Argo Corn Starch",
+    "source": "https://www.walmart.com/ip/2311290180"
+  },
+  "granola_box_125mm": {
+    "name": "Nature Valley Oats 'n Honey Granola Bars",
+    "source": "https://www.naturevalley.com/products/oats-n-honey-crunchy-granola-bars"
+  },
+  "rice_cereal_125mm": {
+    "name": "Kellogg's Rice Krispies",
+    "source": "https://www.target.com/p/-/A-53413123"
+  },
+  "noodle_box_125mm": {
+    "name": "Mueller's Oven Ready Lasagna",
+    "source": "https://www.muellerspasta.com/product/oven-ready-lasagna/"
+  },
+  "soup_mix_125mm": {
+    "name": "Lipton Recipe Secrets Onion Soup & Dip Mix",
+    "source": "https://www.target.com/p/-/A-13373915"
+  },
+  "wafer_box_125mm": {
+    "name": "Nilla Vanilla Wafers",
+    "source": "https://www.snackworks.com/products/nilla-wafers-cookies-vanilla-wafers-11-oz/"
+  },
+  "bread_mix_125mm": {
+    "name": "Krusteaz Cinnamon Swirl Quick Bread Mix",
+    "source": "https://www.krusteaz.com/products/baking-mixes/cinnamon-swirl-quick-bread/"
+  },
+  "cake_mix_125mm": {
+    "name": "Betty Crocker Super Moist Yellow Cake Mix",
+    "source": "https://www.bettycrocker.com/products/betty-crocker-baking-and-cake-mixes/yellow"
+  },
+  "herbal_tea_125mm": {
+    "name": "Celestial Seasonings Sleepytime Herbal Tea",
+    "source": "https://celestialseasonings.com/products/sleepytime-20-ct"
+  },
+  "corn_flakes_125mm": {
+    "name": "Kellogg's Corn Flakes",
+    "source": "https://www.kelloggs.com/en-in/products/corn-flakes/corn-flakes-original-and-the-best-cereal.html"
+  },
+  "coffee_pods_125mm": {
+    "name": "Green Mountain Coffee Breakfast Blend K-Cup Pods",
+    "source": "https://www.target.com/p/-/A-87978700"
+  },
+  "family_sedan": {
+    "name": "Toyota Camry",
+    "source": "https://www.toyota.com/camry/2026/"
+  },
+  "airport_taxi": {
+    "name": "Toyota JPN Taxi",
+    "source": "https://global.toyota/en/jpntaxi/"
+  },
+  "city_hatchback": {
+    "name": "Honda Fit",
+    "source": "https://global.honda/en/newsroom/news/2004/c040913-eng.html"
+  },
+  "compact_crossover": {
+    "name": "Honda HR-V",
+    "source": "https://automobiles.honda.com/HR-V"
+  },
+  "crew_pickup": {
+    "name": "Ford F-150 SuperCrew",
+    "source": "https://www.ford.com/trucks/f150/models/"
+  },
+  "passenger_minivan": {
+    "name": "Toyota Sienna",
+    "source": "https://www.toyota.com/sienna/2026/"
+  },
+  "sport_coupe": {
+    "name": "Toyota GR86",
+    "source": "https://www.toyota.com/gr86/2026/"
+  },
+  "station_wagon": {
+    "name": "Volvo V60",
+    "source": "https://www.volvocars.com/uk/media/press-releases/F692F5691D55B145/"
+  },
+  "trail_suv": {
+    "name": "Toyota 4Runner",
+    "source": "https://www.toyota.com/4runner/"
+  },
+  "work_pickup": {
+    "name": "Ford F-150 Regular Cab",
+    "source": "https://www.ford.com/trucks/f150/build-your-f150/"
+  },
+  "airport_shuttle": {
+    "name": "Ford Transit Passenger Van",
+    "source": "https://www.ford.com/trucks/transit-passenger-van-wagon/2026/"
+  },
+  "ambulance_van": {
+    "name": "Demers TSS Type II Ambulance",
+    "source": "https://www.demers-ambulances.com/us/press_release/demers-ambulances-introduces-new-tss-type-ii-for-essential-ems-transport/"
+  },
+  "cargo_van": {
+    "name": "Mercedes-Benz Sprinter Cargo Van",
+    "source": "https://www.mbvans.com/en/sprinter/cargo-van"
+  },
+  "city_bus": {
+    "name": "New Flyer Xcelsior CHARGE NG",
+    "source": "https://www.newflyer.com/bus/xcelsior-charge-ng/"
+  },
+  "community_minibus": {
+    "name": "Mercedes-Benz Sprinter Passenger Van",
+    "source": "https://www.mbvans.com/en/sprinter/passenger-van"
+  },
+  "intercity_coach": {
+    "name": "MCI J4500",
+    "source": "https://www.mcicoach.com/coach/j-series/"
+  },
+  "parcel_van": {
+    "name": "Morgan Olson Route Star",
+    "source": "https://morganolson.com/wp-content/uploads/2022/02/Morgan-Olson-FCCC-MT45-55-chassisBODYspec-ML002_21A.pdf#page=2"
+  },
+  "school_bus": {
+    "name": "Thomas Built Buses Saf-T-Liner C2",
+    "source": "https://thomasbuiltbuses.com/school-buses/evolved-saf-t-liner-c2/"
+  },
+  "cabover_chassis": {
+    "name": "Isuzu NPR-HD",
+    "source": "https://www.isuzucv.com/en/app/site/pdf?file=2026N-SeriesDieselBrochure_Final.pdf#page=9"
+  },
+  "bonnet_chassis": {
+    "name": "Ford F-650 Diesel",
+    "source": "https://www.ford.com/inventory/details/ford/en_us/f650-f750/vin/1FDNF6DE8TDF00445"
+  },
+  "crew_cab_chassis": {
+    "name": "Ford F-550 XL Chassis Cab",
+    "source": "https://www.ford.com/inventory/details/chassis-cab/vin/1FD0W5HT8TEC24503/09473/56301"
+  },
+  "tandem_chassis": {
+    "name": "Freightliner 114SD Plus",
+    "source": "https://www.freightliner.com/trucks/114sd-plus/"
+  },
+  "flat_deck_module": {
+    "name": "Knapheide Value-Master X Platform Body",
+    "source": "https://www.knapheide.com/platform-bodies/value-master-x"
+  },
+  "drop_side_module": {
+    "name": "Knapheide Drop Side Dump Body",
+    "source": "https://www.knapheide.com/dump-bodies/drop-side"
+  },
+  "curtain_body_module": {
+    "name": "Morgan Curtainsider",
+    "source": "https://beta3.ca.morgancorp.com/dry-freight/curtainsider"
+  },
+  "freight_box_module": {
+    "name": "Morgan Gold Star Dry Freight Body",
+    "source": "https://www.morgancorp.com/dry-freight/gold-star/"
+  },
+  "bottle_rack_module": {
+    "name": "Hackney Non-CDL Side Load",
+    "source": "https://hackneyusa.com/vehicle/non-cdl-side-load/"
+  },
+  "chilled_box_module": {
+    "name": "Morgan Cold Star Refrigerated Body",
+    "source": "https://www.morgancorp.com/refrigerated/cold-star/"
+  },
+  "parcel_body_module": {
+    "name": "Morgan CityMax",
+    "source": "https://www.morgancorp.com/dry-freight/citymax/"
+  },
+  "plant_carrier_module": {
+    "name": "Century VLA Carrier",
+    "source": "https://www.millerind.com/products/car-carriers"
+  },
+  "skip_body_module": {
+    "name": "Palfinger ST 14 Skiploader",
+    "source": "https://www.palfinger.com/europe/en/our-products/container-handling-solutions/skiploaders/models/st-14.html"
+  },
+  "stake_bed_module": {
+    "name": "Knapheide Aluminum Platform Body with Stake Racks",
+    "source": "https://www.knapheide.com/wp-content/uploads/2019/12/Aluminum-Platform-Bodies-Literature_201912.pdf#page=4"
+  },
+  "utility_body_module": {
+    "name": "Knapheide Service Body",
+    "source": "https://www.knapheide.com/service-bodies/"
+  },
+  "water_body_module": {
+    "name": "Ledwell 2,000 Gallon Water Truck",
+    "source": "https://ledwell.com/product/2000-gallon-water-truck/"
+  },
+  "claw_hammer": {
+    "name": "Stanley 16 oz Rip Claw Fiberglass Hammer",
+    "source": "https://www.stanleytools.com/product/stht51511/16-oz-rip-claw-fiberglass-hammer"
+  },
+  "allen_key": {
+    "name": "Bondhus Stubby Ball End L-Wrench",
+    "source": "https://bondhus.com/pages/stubby-ball-end"
+  },
+  "open_end_wrench": {
+    "name": "Tekton Angle Head Open End Wrench",
+    "source": "https://www.tekton.com/1-4-inch-angle-head-open-end-wrench-wae83206"
+  },
+  "socket_driver": {
+    "name": "Klein Tools Hollow Shaft Nut Driver",
+    "source": "https://www.kleintools.com/catalog/single-bit-nut-drivers/14-inch-nut-driver-6-inch-hollow-shaft-0"
+  },
+  "cross_driver": {
+    "name": "Klein Tools Phillips Screwdriver",
+    "source": "https://www.kleintools.com/catalog/fixed-blade-screwdrivers/1-phillips-screwdriver-3-inch-round-shank"
+  },
+  "cat_paw_bar": {
+    "name": "Estwing Nail Puller",
+    "source": "https://www.estwing.com/product/nail-puller/"
+  },
+  "t_bar_handle": {
+    "name": "Facom Sliding T-Handle",
+    "source": "https://www.facom.com/product/m120a/1-sliding-t-handle"
+  },
+  "hex_bit_holder": {
+    "name": "DeWalt Elite Series Locking Magnetic Bit Holder",
+    "source": "https://www.dewalt.com/en-us/product/dwafe12hldl/elite-series-12-locking-magnetic-bit-holder"
+  },
+  "coping_saw": {
+    "name": "Stanley Coping Saw",
+    "source": "https://www.stanleytools.com/product/15-104/coping-saw"
+  },
+  "hand_broom": {
+    "name": "OXO On-The-Go Dustpan & Brush Set",
+    "source": "https://www.oxo.com/on-the-go-dustpan-brush-set.html"
+  },
+  "dustpan": {
+    "name": "Rubbermaid Lobby Pro Dustpan",
+    "source": "https://www.rubbermaidcommercial.com/cleaning/dustpans/executive-series-lobby-pro-dustpan-with-long-handle-black/"
+  },
+  "floor_mop": {
+    "name": "O-Cedar Hardwood Floor Flip Mop",
+    "source": "https://www.ocedar.com/p/mops/microfiber-mops/hardwood-floor-n-more-flip-mop/"
+  },
+  "scrub_brush": {
+    "name": "OXO All Purpose Scrub Brush",
+    "source": "https://www.oxo.com/all-purpose-scrub-brush.html"
+  },
+  "toilet_brush": {
+    "name": "OXO Toilet Brush with Rim Cleaner",
+    "source": "https://www.oxo.com/toilet-brush-with-rim-cleaner.html"
+  },
+  "window_washer": {
+    "name": "Unger Original StripWasher",
+    "source": "https://usa.ungerglobal.com/product/original-stripwasher-complete/"
+  },
+  "carpet_beater": {
+    "name": "Redecker Carpet Beater",
+    "source": "https://www.redecker.de/en/carpet-beater-349400"
+  },
+  "dust_mitt": {
+    "name": "HDX Microfiber Dusting Mitt",
+    "source": "https://www.homedepot.com/p/204368048"
+  },
+  "toothbrush": {
+    "name": "Colgate 360 Toothbrush",
+    "source": "https://www.colgate.com/en-us/products/toothbrush/colgate-360-toothbrush"
+  },
+  "wide_tooth_comb": {
+    "name": "up&up Wide Tooth Styling Comb",
+    "source": "https://www.target.com/p/-/A-92497618"
+  },
+  "hairbrush": {
+    "name": "Conair Velvet Touch Large Paddle Hair Brush",
+    "source": "https://www.target.com/p/-/A-11446023"
+  },
+  "safety_razor": {
+    "name": "King C. Gillette Double Edge Safety Razor",
+    "source": "https://gillette.com/en-us/products/beard-care/king-c-gillette-double-edge-safety-razor?attn_macro=dHJpZ2dlckV2ZW50LnByb2R1Y3QubGluaw%3D%3D&attn_pos=2&bvstate=pg%3A2%2Fct%3Ar&externalId=fISGY"
+  },
+  "nail_file": {
+    "name": "Tweezerman Glass Nail File",
+    "source": "https://tweezerman.com/products/glass-nail-file"
+  },
+  "hand_mirror": {
+    "name": "Conair LED-Lighted Handheld Mirror",
+    "source": "https://www.conair.com/led-lighted-handheld-rechargeable-mirror/BE123HH.html"
+  },
+  "soap_dish": {
+    "name": "IKEA EKOLN Soap Dish",
+    "source": "https://www.ikea.com/us/en/p/ekoln-soap-dish-beige-20493001/"
+  },
+  "toothbrush_holder": {
+    "name": "IKEA EKOLN Toothbrush Holder",
+    "source": "https://www.ikea.com/us/en/p/ekoln-toothbrush-holder-dark-yellow-00618238/"
+  },
+  "cordless_drill": {
+    "name": "DeWalt 20V MAX Compact Drill/Driver",
+    "source": "https://www.dewalt.com/en-us/product/dcd771c2/20v-max-compact-drilldriver-kit-2-batteries"
+  },
+  "tool_battery": {
+    "name": "DeWalt 20V MAX XR Compact Battery",
+    "source": "https://www.dewalt.com/en-us/product/dcbp034/20v-max-xr-compact-battery"
+  },
+  "work_light": {
+    "name": "DeWalt 20V MAX LED Work Light",
+    "source": "https://www.dewalt.com/en-us/product/dcl040/20v-max-led-work-light"
+  },
+  "battery_charger": {
+    "name": "DeWalt DCB1104 Charger",
+    "source": "https://www.dewalt.com/en-us/product/dcb1104/12v20v-max-flexvolt-4-amp-charger"
+  },
+  "flathead_driver": {
+    "name": "Klein Tools Slotted Screw Holding Driver",
+    "source": "https://www.kleintools.com/catalog/fixed-blade-screwdrivers/slotted-screw-holding-driver-14-inch"
+  },
+  "panda_arm": {
+    "name": "Franka Emika Panda",
+    "source": "https://download.franka.de/End-of-Life-Franka-Emika-Robot_EN.pdf#page=1"
+  },
+  "cutting_board": {
+    "name": "July Home Flexible Cutting Board",
+    "source": "https://www.target.com/p/-/A-89782942"
+  },
+  "latte_cup": {
+    "name": "International Tableware Roma Latte Cup",
+    "source": "https://catalog.webstaurantstore.com/international-tableware-822-01-16-oz-ivory-american-white-stoneware-latte-cup-case/393LATTE01.html"
+  },
+  "espresso_cup": {
+    "name": "Libbey 13245220 Espresso Cup",
+    "source": "https://www.webstaurantstore.com/libbey-13245220-2-75-oz-espresso-cup-case/55113245220.html"
+  },
+  "tea_cup": {
+    "name": "Acopa Heika Tea Cup",
+    "source": "https://www.webstaurantstore.com/acopa-heika-5-oz-black-matte-textured-stoneware-tea-cup-case/303FUSSAKE5.html"
+  },
+  "camp_cup": {
+    "name": "Grizzly Double Wall Camp Cup",
+    "source": "https://www.webstaurantstore.com/grizzly-11-oz-double-wall-brushed-stainless-steel-grip-camp-cup/4654450196.html"
+  },
+  "whole_milk": {
+    "name": "PET Dairy Whole Milk",
+    "source": "https://www.target.com/p/-/A-82285268"
+  },
+  "oat_milk": {
+    "name": "Good & Gather Oat Milk",
+    "source": "https://www.target.com/p/-/A-94772533"
+  },
+  "soy_milk": {
+    "name": "MALK Organic Unsweetened Soy Milk",
+    "source": "https://www.target.com/p/-/A-94727852"
+  },
+  "chocolate_milk": {
+    "name": "McArthur Chocolate Milk",
+    "source": "https://www.target.com/p/-/A-94768579"
+  },
+  "hand_wash": {
+    "name": "Method Foaming Hand Wash",
+    "source": "https://www.target.com/p/-/A-94931631"
+  },
+  "dish_soap": {
+    "name": "Dealworthy Liquid Dish Soap",
+    "source": "https://www.target.com/p/-/A-90538592"
+  },
+  "face_cleanser": {
+    "name": "Cetaphil Gentle Skin Cleanser",
+    "source": "https://www.target.com/p/-/A-1010763962"
+  },
+  "body_wash": {
+    "name": "Lume Unscented Body Wash",
+    "source": "https://www.target.com/p/-/A-89558387"
+  },
+  "hand_cream": {
+    "name": "TONYMOLY I Am Honey Hand Cream",
+    "source": "https://www.target.com/p/-/A-94736223"
+  },
+  "salad_bowl": {
+    "name": "IKEA MÄVINN Salad Bowl",
+    "source": "https://www.ikea.com/us/en/p/maevinn-salad-bowl-ceramic-00619964/"
+  },
+  "serving_bowl": {
+    "name": "IKEA OFTAST Serving Bowl",
+    "source": "https://www.ikea.com/us/en/p/oftast-serving-bowl-white-20439392/"
+  },
+  "side_plate": {
+    "name": "IKEA FORELLTETRA Side Plate",
+    "source": "https://www.ikea.com/us/en/p/forelltetra-side-plate-white-10622640/"
+  },
+  "hand_towel": {
+    "name": "IKEA BROKGINST Hand Towel",
+    "source": "https://www.ikea.com/us/en/p/brokginst-hand-towel-black-30614413/"
+  },
+  "bath_towel": {
+    "name": "IKEA VÅGSJÖN Bath Towel",
+    "source": "https://www.ikea.com/us/en/p/vagsjoen-hand-bath-towel-set-s09505958/"
+  },
+  "bath_mat": {
+    "name": "IKEA TOFTBO Bath Mat",
+    "source": "https://www.ikea.com/us/en/p/toftbo-bath-mat-beige-60610263/"
+  },
+  "address_book": {
+    "name": "Staples Phone and Address Book",
+    "source": "https://www.staples.com/staples-5-x-8-phone-address-book-black-st12955/product_24511459"
+  },
+  "memo_pad": {
+    "name": "Eccolo Memo Pad",
+    "source": "https://www.staples.com/eccolo-memo-pad-5-x-7-multicolored-132-sheets-pad-st630/product_24309464"
+  },
+  "label_maker": {
+    "name": "Brother PT-N10 Label Maker",
+    "source": "https://www.bhphotovideo.com/c/product/1895278-REG/brother_pt_n10_label_maker.html"
+  },
+  "desk_phone": {
+    "name": "2N D7A IP Desk Phone",
+    "source": "https://www.bhphotovideo.com/c/product/1794043-REG/2n_02660_001_ip_phone_d7a.html/overview"
+  },
+  "audio_player": {
+    "name": "Onkyo DP-S1 Digital Audio Player",
+    "source": "https://www.bhphotovideo.com/c/product/1334846-REG/onkyo_dps1_dp_s1_digital_audio_player.html/specs"
+  },
+  "pencil_case": {
+    "name": "ZIPIT Lenny Pencil Case",
+    "source": "https://www.target.com/p/-/A-92418851"
+  },
+  "camera_case": {
+    "name": "heyday Instax Camera Case",
+    "source": "https://www.target.com/p/-/A-95017848"
+  },
+  "glasses_case": {
+    "name": "A New Day Clam Shell Glasses Case",
+    "source": "https://www.target.com/p/-/A-84266691"
+  },
+  "snack_box": {
+    "name": "PackIt Freezable Snack Box",
+    "source": "https://www.target.com/p/-/A-94732501"
+  },
+  "storage_tote": {
+    "name": "Hefty MAX Pro Storage Tote",
+    "source": "https://www.target.com/p/-/A-94846661"
+  },
+  "twine_reel": {
+    "name": "Everbilt Nylon Twine",
+    "source": "https://www.homedepot.com/p/320701498"
+  },
+  "cord_reel": {
+    "name": "HDX Extension Cord Storage Reel",
+    "source": "https://www.homedepot.com/p/205038360"
+  },
+  "pillar_candle": {
+    "name": "IKEA FENOMEN Pillar Candle",
+    "source": "https://www.ikea.com/us/en/p/fenomen-unscented-pillar-candle-red-60630690/"
+  },
+  "jar_candle": {
+    "name": "IKEA LUGNARE Scented Candle",
+    "source": "https://www.ikea.com/us/en/p/lugnare-scented-candle-in-ceramic-jar-jasmine-pink-40504428/"
+  },
+  "taper_candle": {
+    "name": "IKEA KLOKHET Taper Candle",
+    "source": "https://www.ikea.com/us/en/p/klokhet-unscented-taper-candle-light-pink-10612698/"
+  },
+  "dinner_fork": {
+    "name": "Choice Dominion Dinner Fork",
+    "source": "https://www.webstaurantstore.com/choice-dominion-7-18-0-stainless-steel-dinner-fork-case/267020005.html"
+  },
+  "slotted_spatula": {
+    "name": "Cambro SPASL14 Slotted Spatula",
+    "source": "https://www.webstaurantstore.com/cambro-spasl14-14-black-high-heat-slotted-turner/214SPASL14BK.html"
+  },
+  "cheese_plane": {
+    "name": "Franmara Cheese Slicer",
+    "source": "https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html"
+  },
+  "pie_server": {
+    "name": "Choice Pie Server",
+    "source": "https://www.webstaurantstore.com/choice-6-pie-server-with-black-nylon-handle/4076PSBK.html"
+  },
+  "box_grater": {
+    "name": "Choice Four-Sided Box Grater",
+    "source": "https://www.webstaurantstore.com/choice-9-4-sided-stainless-steel-box-grater/4074SDGTR.html"
+  },
+  "pastry_blender": {
+    "name": "Choice Stainless Steel Pastry Blender",
+    "source": "https://catalog.webstaurantstore.com/choice-stainless-steel-pastry-blender-with-5-blades-and-black-non-slip-handle/407TPRPBLEND.html"
+  },
+  "condiment_caddy": {
+    "name": "TableCraft CJS12R Condiment Caddy",
+    "source": "https://www.webstaurantstore.com/tablecraft-cjs12r-black-powder-coated-condiment-caddy/808CJS12R.html"
+  },
+  "clothes_hanger": {
+    "name": "Kangaroo Original Clothes Hanger",
+    "source": "https://www.target.com/p/-/A-93712441"
+  },
+  "carpenter_square": {
+    "name": "Empire Steel Carpenter Square",
+    "source": "https://www.homedepot.com/p/100148335"
+  },
+  "marking_gauge": {
+    "name": "WEN Offset Marking Gauge",
+    "source": "https://www.homedepot.com/p/337796329"
+  },
+  "tape_measure": {
+    "name": "Stanley LeverLock Tape Measure",
+    "source": "https://www.homedepot.com/p/204675408"
+  },
+  "hand_cultivator": {
+    "name": "Anvil Hand Cultivator",
+    "source": "https://www.homedepot.com/p/318038901"
+  },
+  "garden_fork": {
+    "name": "DeWalt Five-Tine Garden Fork",
+    "source": "https://www.homedepot.com/p/317719558"
+  },
+  "pruning_saw": {
+    "name": "Zenport Tri-Edge Pruning Saw",
+    "source": "https://www.homedepot.com/p/313269933"
+  },
+  "seed_dibber": {
+    "name": "Garden Guru Steel Dibber",
+    "source": "https://www.homedepot.com/p/324697825"
+  },
+  "letter_opener": {
+    "name": "Westcott KleenEarth Letter Opener",
+    "source": "https://www.staples.com/westcott-kleenearth-9-handle-letter-opener-black-14821/product_792774"
+  },
+  "index_card_box": {
+    "name": "Pendaflex Index Card File Box",
+    "source": "https://www.staples.com/globe-weis-index-card-file-box-black-agate-1000-card-capacity-glw-93-bla/product_194399"
+  },
+  "staple_remover": {
+    "name": "Max RZ-3F Staple Remover",
+    "source": "https://www.staples.com/max-push-staple-remover-black-rz-3f/product_MXBRZ3F"
+  },
+  "development_board": {
+    "name": "STM32F411 BlackPill Development Board",
+    "source": "https://www.adafruit.com/product/4877"
+  },
+  "heat_sink": {
+    "name": "Adafruit Aluminum SMT Heat Sink",
+    "source": "https://www.adafruit.com/product/1493"
+  },
+  "power_bank": {
+    "name": "Adafruit USB Li-Ion Power Bank",
+    "source": "https://www.adafruit.com/product/4288"
+  },
+  "angle_bracket": {
+    "name": "Avalon Tristan Angle Bracket",
+    "source": "https://www.homedepot.com/p/207115484"
+  },
+  "hand_truck": {
+    "name": "Uline Steel Appliance Hand Truck",
+    "source": "https://www.uline.com/Product/Detail/H-5047/Hand-Trucks/Appliance-Hand-Truck-2-Wheel"
+  },
+  "corner_guard": {
+    "name": "Uline Rubber Corner Guard H-5175",
+    "source": "https://www.uline.com/Product/Detail/H-5175/Parking-Lot-Safety/Rubber-Corner-Guard"
+  },
+  "tongue_depressor": {
+    "name": "Sklar Tobold Tongue Depressor",
+    "source": "https://www.medline.com/product/Tobold-Tongue-Depressors/Z05-PF295263"
+  },
+  "forearm_splint": {
+    "name": "DJO Padded Aluminum Forearm Splint",
+    "source": "https://www.medline.com/product/DJO-Padded-Aluminum-Forearm-Splints/Z05-PF68570"
+  },
+  "slide_holder": {
+    "name": "Fisherbrand Slide Holder",
+    "source": "https://www.fishersci.com/shop/products/fisher-scientific-slide-holder/S94844"
+  },
+  "weigh_boat": {
+    "name": "Andwin Scientific PS Weigh Boat",
+    "source": "https://www.fishersci.com/shop/products/vwr-weigh-boat-ps-20ml-500-pk/NC0637689"
+  },
+  "weighing_spatula": {
+    "name": "Fisherbrand Weighing Spatula",
+    "source": "https://www.fishersci.com/shop/products/weighing-lab-spatulas-set-3/13820085"
+  },
+  "cash_tray": {
+    "name": "PointPlus Cash Tray",
+    "source": "https://catalog.webstaurantstore.com/point-plus-cash-box-with-tiered-coin-tray/911CB100.html"
+  },
+  "locking_till": {
+    "name": "APG Vasario VPK-14B-4-BX Locking Till",
+    "source": "https://catalog.webstaurantstore.com/apg-vpk-14b-4-bx-vasario-locking-till-for-1616-and-1618-series/558VPK14B4BX.html"
+  },
+  "tuning_fork": {
+    "name": "K&M 168 Tuning Fork",
+    "source": "https://www.sweetwater.com/store/detail/KM16800--k-and-m-16800-tuning-fork-3.6mm-diameter"
+  },
+  "wood_block": {
+    "name": "Timber Drum Company TBP1 Wood Block",
+    "source": "https://www.sweetwater.com/store/detail/TBP1--timber-drum-company-tbp1-wood-block-set-medium-and-large"
+  },
+  "toy_train": {
+    "name": "Hearth & Hand Toy Train",
+    "source": "https://www.target.com/p/-/A-95184061"
+  },
+  "tent_stake": {
+    "name": "SMC Sno-Tent Stake",
+    "source": "https://zippy.rei.com/product/358111/smc-sno-tent-stake"
+  },
+  "doll_bed": {
+    "name": "Kaplan Wooden Doll Bed",
+    "source": "https://www.target.com/p/-/A-75551783"
+  },
+  "lug_wrench": {
+    "name": "SureBilt Cross Lug Wrench",
+    "source": "https://www.autozone.com/p/surebilt-lug-wrench-sz002/4520"
+  },
+  "tire_gauge": {
+    "name": "Slime Analog Tire Pressure Gauge",
+    "source": "https://www.autozone.com/p/slime-tire-pressure-gauge-20459/562295"
+  },
+  "ignition_coil": {
+    "name": "Duralast C1630 Ignition Coil",
+    "source": "https://www.autozone.com/p/duralast-direct-ignition-coil-c1630/189472"
+  },
+  "camera_cage": {
+    "name": "Fathom Camera Cage One",
+    "source": "https://www.bhphotovideo.com/c/product/1495939-REG/fathom_camera_cam_fc_cage_100_cage_one.html/overview"
+  },
+  "light_meter": {
+    "name": "AstrHori XH-2 Light Meter",
+    "source": "https://www.bhphotovideo.com/c/product/1834302-REG/astrhori_a30b_xh_2_black.html/accessories"
+  },
+  "tripod_plate": {
+    "name": "BlackRapid Tripod Plate 50",
+    "source": "https://www.bhphotovideo.com/c/product/1187150-REG/blackrapid_2503001_tripod_plate_50_quick_release.html"
+  },
+  "cassette_tape": {
+    "name": "Tascam 424-S Cassette",
+    "source": "https://www.sweetwater.com/store/detail/424SCAS--tascam-424-s-studio-cassette"
+  },
+  "foam_roller": {
+    "name": "TriggerPoint GRID 1.0 Foam Roller",
+    "source": "https://www.dickssportinggoods.com/p/trigger-point-the-grid-foam-roller-15tpouthgrdblckxxeac/15tpouthgrdblckxxeac"
+  },
+  "drum_pedal_beater": {
+    "name": "DW DWSM101 Bass Drum Pedal Beater",
+    "source": "https://www.sweetwater.com/store/detail/DWSM101--dw-dwsm101-2-way-bass-drum-pedal-beater"
+  },
+  "ab_wheel": {
+    "name": "Fitness Gear Ab Wheel",
+    "source": "https://www.dickssportinggoods.com/a/fitness-gear-ab-wheel-0axz00a.html"
+  },
+  "yoga_block": {
+    "name": "CALIA Foam Yoga Block",
+    "source": "https://www.dickssportinggoods.com/p/calia-foam-yoga-block-22jloufmygblckxxxeac/22jloufmygblckxxxeac"
+  },
+  "steamer_basket": {
+    "name": "Monix 013227 Steamer Basket",
+    "source": "https://www.webstaurantstore.com/monix-013227-stainless-steel-steamer-basket/980013227.html"
+  },
+  "coir_mat": {
+    "name": "IKEA KONTANTER Door Mat",
+    "source": "https://www.ikea.com/us/en/p/kontanter-door-mat-coir-natural-style-90606655/"
+  },
+  "cribbage_board": {
+    "name": "AreYouGame Solid Wood Cribbage Board",
+    "source": "https://www.target.com/p/-/A-94492951"
+  },
+  "butter_dish": {
+    "name": "American Metalcraft MELBPH Butter Dish",
+    "source": "https://www.webstaurantstore.com/american-metalcraft-melbph-1-oz-melamine-butter-dish/124MELBPH.html"
+  },
+  "butter_stick": {
+    "name": "Grassland Salted Butter",
+    "source": "https://catalog.webstaurantstore.com/1-lb-salted-grade-aa-butter-stick-quarters-18-case/874RE90.html"
+  },
+  "dexterous_right_hand": {
+    "name": "Tilburg Dexterous Robot Hand Right",
+    "source": "https://ca.robotshop.com/products/tilburg-robotics-tilburg-dexterous-robot-hand-right"
+  },
+  "dexterous_left_hand": {
+    "name": "Tilburg Dexterous Robot Hand Left",
+    "source": "https://www.robotshop.com/products/tilburg-robotics-tilburg-dexterous-robot-hand-left"
+  },
+  "servo_parallel_gripper": {
+    "name": "Lynxmotion SES-V2 Mini Parallel Gripper",
+    "source": "https://ca.robotshop.com/products/lynxmotion-ses-mini-parallel-gripper-kit"
+  },
+  "three_finger_gripper": {
+    "name": "DH Robotics CGE-10 Three-Finger Gripper",
+    "source": "https://uk.robotshop.com/products/lynxmotion-ses-pro-dh-robotics-cge-10-10-three-fingers-gripper-kit"
+  },
+  "bottomless_portafilter": {
+    "name": "Nuova Simonelli Bottomless Portafilter",
+    "source": "https://catalog.webstaurantstore.com/portafilter-bottomless/238PFBTMLSS.html"
+  },
+  "cork_coaster": {
+    "name": "Franmara Cork Coaster",
+    "source": "https://catalog.webstaurantstore.com/franmara-4-round-cork-coaster-set-with-holder-set/2089215.html"
+  },
+  "burr_coffee_grinder": {
+    "name": "KitchenAid KCG8433OB Burr Coffee Grinder",
+    "source": "https://www.webstaurantstore.com/kitchenaid-kcg8433ob-black-burr-coffee-grinder-120v/519KCG8433OB.html"
+  },
+  "twin_group_espresso_machine": {
+    "name": "Unic Mira Twin Espresso Machine",
+    "source": "https://www.webstaurantstore.com/unic-mira-twin-two-group-high-profile-semi-automatic-espresso-machine-208v-4700w/385MIRAHP2.html"
+  },
+  "tablet_stand": {
+    "name": "Purely SW60 Tablet Stand",
+    "source": "https://www.target.com/p/-/A-1005215238"
+  },
+  "electric_toothbrush": {
+    "name": "quip Electric Toothbrush",
+    "source": "https://www.target.com/p/-/A-95273833"
+  },
+  "laundry_basket": {
+    "name": "Brightroom Coiled Rope Laundry Basket",
+    "source": "https://www.target.com/p/-/A-89700561"
+  },
+  "chisel_marker": {
+    "name": "Sharpie Tank Chisel Marker",
+    "source": "https://www.staples.com/sharpie-permanent-marker-chisel-tip-black-dozen-38201/product_471514"
+  },
+  "interdental_brush": {
+    "name": "DenTek Easy Brush Interdental Brush",
+    "source": "https://www.target.com/p/-/A-14299922"
+  },
+  "stain_remover": {
+    "name": "up&up Stain Remover",
+    "source": "https://www.target.com/p/-/A-84300911"
+  },
+  "feeding_mat": {
+    "name": "PAW5 Wooly Snuffle Mat",
+    "source": "https://www.chewy.com/paw5-wooly-snuffle-dog-feeding-mat/dp/187882"
+  },
+  "corn_flakes": {
+    "name": "Kellogg's Original Corn Flakes",
+    "source": "https://www.target.com/p/-/A-94967114"
+  },
+  "baking_soda": {
+    "name": "Arm & Hammer Pure Baking Soda",
+    "source": "https://www.target.com/p/-/A-15133726"
+  },
+  "brown_sugar": {
+    "name": "Good & Gather Dark Brown Sugar",
+    "source": "https://www.target.com/p/-/A-78494767"
+  },
+  "cake_flour": {
+    "name": "Swans Down Cake Flour",
+    "source": "https://www.target.com/p/-/A-14778284"
+  },
+  "instant_yeast": {
+    "name": "Hanna's Gourmet Instant Dry Yeast",
+    "source": "https://www.target.com/p/-/A-1004616453"
+  },
+  "heavy_cream": {
+    "name": "DairyPure Heavy Whipping Cream",
+    "source": "https://www.target.com/p/-/A-15407888"
+  },
+  "cheddar_block": {
+    "name": "Kerrygold Sharp Cheddar",
+    "source": "https://www.target.com/p/-/A-95106236"
+  },
+  "pineapple_juice": {
+    "name": "Simply Pineapple Juice Drink",
+    "source": "https://www.target.com/p/-/A-87395786"
+  },
+  "frozen_pizza": {
+    "name": "Counter Frozen Pepperoni Pizza",
+    "source": "https://www.target.com/p/-/A-1011305833"
+  },
+  "sparkling_water": {
+    "name": "Bubly Lime Sparkling Water",
+    "source": "https://www.target.com/p/-/A-53081700"
+  },
+  "lemon_soda": {
+    "name": "Cove Lemon Sorbet Soda",
+    "source": "https://www.target.com/p/-/A-94871388"
+  },
+  "tonic_water": {
+    "name": "Market Pantry Tonic Water",
+    "source": "https://www.target.com/p/-/A-77661202"
+  },
+  "iced_coffee": {
+    "name": "Starbucks Unsweetened Medium Roast Iced Coffee",
+    "source": "https://www.target.com/p/-/A-15605615"
+  },
+  "ginger_ale": {
+    "name": "Canada Dry Ginger Ale",
+    "source": "https://www.target.com/p/-/A-14938367"
+  },
+  "root_beer": {
+    "name": "A&W Root Beer",
+    "source": "https://www.target.com/p/-/A-12989423"
+  },
+  "energy_drink": {
+    "name": "Update Pineapple Energy Drink",
+    "source": "https://www.target.com/p/-/A-1011018245"
+  },
+  "flange_nut": {
+    "name": "McMaster-Carr 93033A101 Flange Nut",
+    "source": "https://www.mcmaster.com/product/93033A101/"
+  },
+  "kraft_paper_roll": {
+    "name": "Uline Kraft Paper Roll",
+    "source": "https://www.uline.com/Product/Detail/S-2208/Kraft-Paper/40-lb-Kraft-Paper-Roll-24-x-900"
+  },
+  "wireless_bridge": {
+    "name": "TP-Link EAP211 Wireless Bridge",
+    "source": "https://www.bhphotovideo.com/c/product/1817026-REG/tp_link_eap211_bridge_kit_wireless_bridge.html/write-a-review"
+  },
+  "poe_injector": {
+    "name": "ACTi PPOE-0001 PoE Injector",
+    "source": "https://www.bhphotovideo.com/c/product/1027506-REG/acti_ppoe_0001_ieee_802_3af_poe_injector.html/overview"
+  },
+  "fiber_gateway": {
+    "name": "Ubiquiti UXG-Fiber Gateway",
+    "source": "https://www.bhphotovideo.com/c/product/1894776-REG/ubiquiti_networks_uxg_fiber_gateway_fiber.html"
+  },
+  "firewall_appliance": {
+    "name": "SonicWall TZ 205 Firewall",
+    "source": "https://www.bhphotovideo.com/c/product/1133498-REG/sonicwall_01_ssc_6945_tz_205_security_appliance.html"
+  },
+  "waveform_generator": {
+    "name": "Keysight 33612A Waveform Generator",
+    "source": "https://www.keysight.com/us/en/product/33612A/waveform-generator-80-mhz-2-channel.html"
+  },
+  "rf_analyzer": {
+    "name": "Keysight FieldFox RF Analyzer",
+    "source": "https://www.keysight.com/us/en/products/network-analyzers/fieldfox-handheld-rf-microwave-analyzers.lzma.html"
+  },
+  "drum_machine": {
+    "name": "Behringer LmDrum",
+    "source": "https://www.sweetwater.com/store/detail/BehrLmDrum--behringer-lmdrum-hybrid-sampling-drum-machine"
+  },
+  "dj_controller": {
+    "name": "Pioneer DJ DDJ-FLX4",
+    "source": "https://www.sweetwater.com/store/detail/DDJFLX4--pioneer-dj-ddj-flx4-2-deck-rekordbox-and-serato-dj-controller-graphite"
+  },
+  "laser_distance_meter": {
+    "name": "Fluke 406E Laser Distance Meter",
+    "source": "https://www.fluke.com/en-au/product/building-infrastructure/laser-distance-meters/fluke-406e-410-laser-distance-meter"
+  },
+  "pulse_monitor": {
+    "name": "Nellcor Portable SpO2 Monitor",
+    "source": "https://www.medline.com/product/Medtronic-Nellcor-Portable-SpO2-Pulse-Oximeter-Monitor/Z05-PF106839"
+  },
+  "counter_stool": {
+    "name": "IKEA NORDVIKEN Bar Stool",
+    "source": "https://www.ikea.com/us/en/p/nordviken-bar-stool-with-backrest-counter-height-white-60424690/"
+  },
+  "shoe_bench": {
+    "name": "IKEA KALLSÖ Shoe Storage Bench",
+    "source": "https://www.ikea.com/us/en/p/kallsoe-bench-with-shoe-storage-gray-20599328/"
+  },
+  "floor_reading_lamp": {
+    "name": "IKEA NYMÅNE Reading Lamp",
+    "source": "https://www.ikea.com/us/en/p/nymane-floor-reading-lamp-white-60336783/"
+  },
+  "night_light": {
+    "name": "IKEA LJUSTER LED Night Light",
+    "source": "https://www.ikea.com/us/en/p/ljuster-led-night-light-white-40268756/"
+  },
+  "vanity_mirror": {
+    "name": "iHome Double-Sided Vanity Mirror",
+    "source": "https://www.bhphotovideo.com/c/product/1349268-REG/ihome_icvbt7sn_9_double_sided_vanity_mirror.html/overview"
+  },
+  "desk_calendar": {
+    "name": "Rite in the Rain Desk Calendar",
+    "source": "https://www.bhphotovideo.com/c/product/1880156-REG/rite_in_the_rain_dc13m_blank_desk_calendar_13.html"
+  },
+  "deck_brush": {
+    "name": "HDX Pro Deck Scrub Brush",
+    "source": "https://www.homedepot.com/p/323273308"
+  },
+  "push_broom": {
+    "name": "HDX Indoor-Outdoor Push Broom",
+    "source": "https://www.homedepot.com/p/318317591"
+  },
+  "floor_squeegee": {
+    "name": "Quickie Professional Floor Squeegee",
+    "source": "https://www.homedepot.com/p/202843370"
+  },
+  "window_squeegee": {
+    "name": "HDX Window Squeegee",
+    "source": "https://www.homedepot.com/p/204368070"
+  },
+  "counter_brush": {
+    "name": "HDX Counter Brush",
+    "source": "https://www.homedepot.com/p/203714415"
+  },
+  "grout_scrubber": {
+    "name": "Unger Grout and Corner Scrubber",
+    "source": "https://www.homedepot.com/p/300240755"
+  },
+  "snow_broom": {
+    "name": "SnoBrum Snow Broom",
+    "source": "https://www.homedepot.com/p/303240928"
+  },
+  "carpet_rake": {
+    "name": "AY20047 Carpet Rake",
+    "source": "https://www.homedepot.com/p/700471354"
+  },
+  "chocolate_bar": {
+    "name": "Hershey's Milk Chocolate XL",
+    "source": "https://www.target.com/p/-/A-13347721"
+  },
+  "butter_waffle": {
+    "name": "St Pierre Brioche Waffle",
+    "source": "https://www.target.com/p/-/A-89043124"
+  },
+  "sandwich_cookie": {
+    "name": "Back to Nature Classic Creme Sandwich Cookie",
+    "source": "https://www.target.com/p/-/A-94875933"
+  },
+  "iced_cupcake": {
+    "name": "Tastykake Buttercreme Iced Cupcake",
+    "source": "https://www.target.com/p/-/A-14986852"
+  },
+  "mascara_tube": {
+    "name": "L'Oréal Double Extend Mascara",
+    "source": "https://www.ulta.com/p/double-extend-beauty-tubes-lengthening-mascara-xlsImpprod930589"
+  },
+  "roll_on_deodorant": {
+    "name": "LOMA Roll-on Deodorant",
+    "source": "https://www.ulta.com/p/roll-on-deodorant-mkt77012787"
+  },
+  "hand_sanitizer": {
+    "name": "Touchland Frosted Mint Power Mist",
+    "source": "https://www.ulta.com/p/power-mist-hydrating-hand-sanitizer-pimprod2028310"
+  },
+  "eye_serum": {
+    "name": "StriVectin Peptight 360 Eye Serum",
+    "source": "https://www.ulta.com/p/peptight-360-tightening-eye-serum-pimprod2017665"
+  },
+  "instant_coffee": {
+    "name": "Folgers Classic Roast Instant Coffee",
+    "source": "https://www.target.com/p/-/A-13478923"
+  },
+  "truffle_box": {
+    "name": "Lindt Gourmet Truffles",
+    "source": "https://www.target.com/p/-/A-82099472"
+  },
+  "flat_wash_brush": {
+    "name": "Simply Simmons Flat Wash Brush",
+    "source": "https://www.michaels.com/product/simply-simmons-short-handle-flat-wash-brush-10472890"
+  },
+  "calligraphy_brush": {
+    "name": "Yasutomo Bamboo Calligraphy Brush",
+    "source": "https://www.michaels.com/product/yasutomo-bamboo-calligraphy-brush-size-1-174161644240470020"
+  },
+  "clay_shaper": {
+    "name": "Armadillo Taper Point Clay Shaper",
+    "source": "https://www.michaels.com/product/armadillo-clay-shaper-taper-point-2-168880520596717586"
+  },
+  "ink_brayer": {
+    "name": "Recollections Ink Brayer",
+    "source": "https://www.michaels.com/product/stamp-ink-brayer-by-recollections-10282818"
+  },
+  "desktop_stapler": {
+    "name": "Poppin Desktop Stapler",
+    "source": "https://www.staples.com/poppin-desktop-stapler-20-sheet-capacity-aqua-100160/product_49057"
+  },
+  "paper_clip_box": {
+    "name": "Advantus Paper Clips",
+    "source": "https://www.staples.com/advantus-paper-clips-medium-assorted-colors-500-box-pc0300/product_518499"
+  },
+  "paper_ream": {
+    "name": "TRU RED Copy Paper",
+    "source": "https://www.staples.com/tru-red-8-5-x-11-copy-paper-20-lbs-92-brightness-500-sheets-ream-3-reams-carton-tr56959/product_24359552"
+  },
+  "whiteboard_eraser": {
+    "name": "Expo Block Whiteboard Eraser",
+    "source": "https://www.staples.com/expo-block-eraser-81505/product_272153"
+  },
+  "blower_motor": {
+    "name": "Century Three-Speed Blower Motor",
+    "source": "https://www.grainger.com/product/CENTURY-Direct-Drive-Blower-Motor-4MB26"
+  },
+  "pump_motor": {
+    "name": "Dayton Electric Pump Motor",
+    "source": "https://www.grainger.com/product/DAYTON-Electric-Drum-Pump-Motor-Corded-1DLK6"
+  },
+  "motor_driver_board": {
+    "name": "Adafruit A4988 Motor Driver Breakout",
+    "source": "https://www.adafruit.com/product/6109"
+  },
+  "sensor_breakout": {
+    "name": "Adafruit ALS-PT19 Analog Light Sensor Breakout",
+    "source": "https://www.adafruit.com/product/2748"
+  },
+  "grass_paver": {
+    "name": "Tileco Grass Paver",
+    "source": "https://www.homedepot.com/p/202522899"
+  },
+  "supply_cart": {
+    "name": "Omnimed Three-Shelf Mobile Supply Cart",
+    "source": "https://www.webstaurantstore.com/omnimed-3-shelf-steel-mobile-supply-cart-264651/292264651.html"
+  },
+  "full_hotel_pan": {
+    "name": "Vigor Full Size Hotel Pan",
+    "source": "https://www.webstaurantstore.com/vigor-full-size-anti-jam-stainless-steel-steam-table-hotel-pan-6-deep/24711622.html"
+  },
+  "flatware_bin": {
+    "name": "Choice Four-Compartment Cutlery Bin",
+    "source": "https://www.webstaurantstore.com/choice-gray-4-compartment-plastic-cutlery-box-flatware-bin-with-handles/407CBP4GY.html"
+  },
+  "napkin_dispenser": {
+    "name": "TableCraft 2212 Napkin Dispenser",
+    "source": "https://www.webstaurantstore.com/tablecraft-2212-tallfold-napkin-dispenser-black/8082212.html"
+  },
+  "condiment_pump": {
+    "name": "TableCraft 662 Condiment Pump",
+    "source": "https://www.webstaurantstore.com/tablecraft-662-1-oz-condiment-pump/808662.html"
+  },
+  "twin_brewer": {
+    "name": "Curtis D1000GH13A000 Twin Brewer",
+    "source": "https://www.webstaurantstore.com/curtis-d1000gh13a000-18-tall-twin-airpot-coffee-brewer-220v/945D1GH13.html"
+  },
+  "queen_mattress": {
+    "name": "IKEA ÅSBYGDA Queen Mattress",
+    "source": "https://www.ikea.com/us/en/p/asbygda-foam-mattress-firm-white-10481503/"
+  },
+  "king_mattress": {
+    "name": "IKEA ÅSBYGDA King Mattress",
+    "source": "https://www.ikea.com/us/en/p/asbygda-foam-mattress-firm-white-50481539/"
+  },
+  "cutlery_tray": {
+    "name": "IKEA UPPDATERA Cutlery Tray",
+    "source": "https://www.ikea.com/us/en/p/uppdatera-cutlery-tray-2-piece-bamboo-s29638962/"
+  },
+  "export_pallet": {
+    "name": "Uline H-1611 Export Pallet",
+    "source": "https://www.uline.com/Product/Detail/H-1611/Pallets/Export-Pallet-48-x-32"
+  },
+  "drum_pallet": {
+    "name": "Uline H-1126 Plastic Drum Pallet",
+    "source": "https://www.uline.com/Product/Detail/H-1126/Pallets/Plastic-Drum-Pallet-48-x-48"
+  },
+  "shoe_rack": {
+    "name": "IKEA VASSKÄR Shoe Rack",
+    "source": "https://www.ikea.com/us/en/p/vasskaer-shoe-rack-bamboo-80624645/"
+  },
+  "towel_rack": {
+    "name": "IKEA TISKEN Towel Rack",
+    "source": "https://www.ikea.com/us/en/p/tisken-towel-rack-with-suction-cup-white-40381286/"
+  },
+  "spice_rack": {
+    "name": "IKEA BEKVÄM Spice Rack",
+    "source": "https://www.ikea.com/us/en/p/bekvaem-spice-rack-aspen-20487175/"
+  },
+  "plant_stand": {
+    "name": "IKEA ALPVIDE Plant Stand",
+    "source": "https://www.ikea.com/us/en/p/alpvide-plant-stand-white-70546262/"
+  },
+  "dining_table": {
+    "name": "IKEA DANDERYD Dining Table",
+    "source": "https://www.ikea.com/us/en/p/danderyd-dining-table-white-00568728/"
+  },
+  "coffee_table": {
+    "name": "IKEA LACK Coffee Table",
+    "source": "https://www.ikea.com/us/en/p/lack-coffee-table-white-90449905/"
+  },
+  "bedside_table": {
+    "name": "IKEA GRÅFJÄLLET Bedside Table",
+    "source": "https://www.ikea.com/us/en/p/grafjaellet-wall-mounted-bedside-table-anthracite-00603114/"
+  },
+  "shoe_cabinet": {
+    "name": "IKEA TRONES Shoe Cabinet",
+    "source": "https://www.ikea.com/us/en/p/trones-shoe-storage-cabinet-white-00397307/"
+  },
+  "double_bed": {
+    "name": "IKEA IDANÄS Double Bed Frame",
+    "source": "https://www.ikea.com/us/en/p/idanaes-bed-frame-white-10458908/"
+  },
+  "bunk_bed": {
+    "name": "IKEA MYDAL Bunk Bed",
+    "source": "https://www.ikea.com/us/en/p/mydal-bunk-bed-frame-pine-00531891/"
+  },
+  "towel_tree": {
+    "name": "Poolmaster 52505 Towel Tree",
+    "source": "https://www.homedepot.com/p/304506517"
+  },
+  "conference_table": {
+    "name": "IKEA MITTZON Conference Table",
+    "source": "https://www.ikea.com/us/en/p/mittzon-conference-table-white-s29530546/"
+  },
+  "traffic_barrier": {
+    "name": "Uline H-4584 Traffic Barrier",
+    "source": "https://www.uline.com/Product/Detail/H-4584/Traffic-Safety/Traffic-Barrier-72-x-16-x-35"
+  },
+  "edge_clamp": {
+    "name": "Bessey Three-Spindle Edge Clamp",
+    "source": "https://www.homedepot.com/p/205971654"
+  },
+  "corner_clamp": {
+    "name": "Kreg Automaxx Corner Clamp",
+    "source": "https://www.homedepot.com/p/311900172"
+  },
+  "bench_vise": {
+    "name": "Olympia 38-606 Bench Vise",
+    "source": "https://www.homedepot.com/p/205149972"
+  },
+  "doorbell_button": {
+    "name": "Defiant Wired Doorbell Push Button",
+    "source": "https://www.homedepot.com/p/322707441"
+  },
+  "paddle_switch": {
+    "name": "Legrand adorne Paddle Switch",
+    "source": "https://www.homedepot.com/p/203516073"
+  },
+  "nurse_call": {
+    "name": "Breathcall Nurse Call System",
+    "source": "https://www.medline.com/product/Breathcall-Nurse-Call-System/Z05-PF11878"
+  },
+  "gate_valve": {
+    "name": "Homewerks Gate Valve",
+    "source": "https://www.homedepot.com/p/300977356"
+  },
+  "drinking_fountain": {
+    "name": "Elkay EZH2O Drinking Fountain",
+    "source": "https://www.homedepot.com/p/306283526"
+  },
+  "soap_pump": {
+    "name": "Delta RP47888 Soap Pump",
+    "source": "https://www.homedepot.com/p/203725429"
+  },
+  "awning_window": {
+    "name": "Jeld-Wen V-4500 Awning Window",
+    "source": "https://www.homedepot.com/p/205720393"
+  },
+  "sliding_screen": {
+    "name": "Ply Gem 580 Series Sliding Screen",
+    "source": "https://www.homedepot.com/p/204313543"
+  },
+  "network_cabinet": {
+    "name": "VEVOR 9U Wall Mount Network Cabinet",
+    "source": "https://www.homedepot.com/p/341912941"
+  },
+  "tool_locker": {
+    "name": "Husky Professional Tool Locker",
+    "source": "https://www.homedepot.com/p/316469105"
+  },
+  "key_safe": {
+    "name": "SentrySafe Security Key Box",
+    "source": "https://www.homedepot.com/p/203447123"
+  },
+  "slide_bolt": {
+    "name": "Everbilt Slide Bolt 24474",
+    "source": "https://www.homedepot.com/p/327600161"
+  },
+  "door_knocker": {
+    "name": "Everbilt Satin Nickel Door Knocker",
+    "source": "https://www.homedepot.com/p/204331329"
+  },
+  "register_stand": {
+    "name": "Displays2go Register Stand",
+    "source": "https://www.displays2go.com/P-23766/Solid-White-Register-Stand-with-Pull-Out-Drawer"
+  },
+  "panel_door": {
+    "name": "RESO Single Panel Door",
+    "source": "https://www.homedepot.com/p/326497538"
+  },
+  "flush_door": {
+    "name": "Belldinni Flush Door",
+    "source": "https://www.homedepot.com/p/333187519"
+  },
+  "louver_door": {
+    "name": "MMI Door Louver Door",
+    "source": "https://www.homedepot.com/p/307648442"
+  },
+  "screen_door": {
+    "name": "Screen Tight Five-Bar Screen Door",
+    "source": "https://www.homedepot.com/p/100650521"
+  },
+  "prep_station": {
+    "name": "Metro CR36SWPREP Prep Station",
+    "source": "https://catalog.webstaurantstore.com/shelf-wall-kit-prep-stat/461CR36SWPRP.html"
+  },
+  "palletizing_robot": {
+    "name": "ABB IRB 660 Palletizing Robot",
+    "source": "https://one.robotics.abb.com/en/robots/p/IRB-660"
+  },
+  "espresso_machine": {
+    "name": "Bunn Crescendo Espresso Machine",
+    "source": "https://www.webstaurantstore.com/bunn-44300-0201-crescendo-series-espresso-machine-120v/234443000201.html"
+  },
+  "slot_toaster": {
+    "name": "Proctor Silex 22215 Two-Slice Toaster",
+    "source": "https://www.webstaurantstore.com/proctor-silex-22215-wide-slot-2-slice-toaster-120v-700w/41222215G.html"
+  },
+  "rice_cooker": {
+    "name": "Galaxy Electric Rice Cooker",
+    "source": "https://www.webstaurantstore.com/galaxy-60-cup-30-cup-raw-electric-rice-cooker-warmer-120v-1550w/177RCSGB60.html"
+  },
+  "electric_griddle": {
+    "name": "Globe PG36E Electric Griddle",
+    "source": "https://www.webstaurantstore.com/globe-pg36e-36-electric-countertop-griddle-5400w/377PG36E.html"
+  },
+  "milk_frother": {
+    "name": "Tenzo Handheld Milk Frother",
+    "source": "https://www.webstaurantstore.com/tenzo-9-white-handheld-milk-frother-matcha-mixer-11015/40711015.html"
+  },
+  "coffee_grinder": {
+    "name": "Bunn G1 HD Coffee Grinder",
+    "source": "https://www.webstaurantstore.com/bunn-22104-0000-g1-hd-1-lb-black-bulk-coffee-grinder/234221040000.html"
+  },
+  "stand_mixer": {
+    "name": "Waring Luna WSM10LT Stand Mixer",
+    "source": "https://www.webstaurantstore.com/waring-luna-wsm10lt-10-qt-planetary-stand-mixer-with-guard-timer-and-standard-accessories-120v-3-4-hp/929WSM10LT.html"
+  },
+  "air_purifier": {
+    "name": "Honeywell Allergen Plus HEPA Air Purifier",
+    "source": "https://www.target.com/p/-/A-94577173"
+  },
+  "tank_top": {
+    "name": "A New Day Tank Top",
+    "source": "https://www.target.com/p/-/A-95101553"
+  },
+  "work_apron": {
+    "name": "Alilang Denim Kitchen Apron",
+    "source": "https://www.target.com/p/-/A-1010700019"
+  },
+  "striped_tee": {
+    "name": "Anna-Kaci Striped Tee",
+    "source": "https://www.target.com/p/-/A-1002115179"
+  },
+  "tennis_skirt": {
+    "name": "Dragonwing Classic Tennis Skirt",
+    "source": "https://www.target.com/p/-/A-1001547110"
+  },
+  "oven_mitt": {
+    "name": "Figmint Blue Oven Mitt",
+    "source": "https://www.target.com/p/-/A-87710088"
+  },
+  "crew_sock": {
+    "name": "Fruit of the Loom Crew Socks",
+    "source": "https://www.target.com/p/-/A-94929430"
+  },
+  "baby_bib": {
+    "name": "BabyBjörn Baby Bib",
+    "source": "https://www.target.com/p/-/A-85870630"
   }
 }
