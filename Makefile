@@ -17,11 +17,11 @@ help:
 
 setup: studio/node_modules/.package-lock.json
 
-studio/node_modules/.package-lock.json: studio/package.json studio/package-lock.json
+studio/node_modules/.package-lock.json: studio/package-lock.json
 	$(NPM) ci --no-audit --no-fund
 
 run dev: setup
-	@node studio/scripts/running.mjs "$(PORT)" || PORT="$(PORT)" $(NPM) run dev
+	@node studio/scripts/running.mjs "$(PORT)" || PORT="$(PORT)" $(NPM) --silent run dev
 
 build: setup
 	$(NPM) run build

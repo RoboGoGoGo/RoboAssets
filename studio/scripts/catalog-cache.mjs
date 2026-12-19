@@ -1,0 +1,51 @@
+// A warm dev launch only stats the inputs and lists the output directory.
+// Builds, tests and explicit preparation still verify every file.
+import { readFileSync, readdirSync, statSync } from "node:fs";
+
+export function catalogState(version) {
+  const inputs = [
+    "scripts/catalog-cache.mjs",
+    "scripts/prepare.mjs",
+    "scripts/release.mjs",
+    "../browser/unpack.mjs",
+    "package.json",
+    "package-lock.json",
+    "../pyproject.toml",
+    "../LICENSE",
+    "../LICENSE-CONTENT",
+    "../docs/everyday.zip",
+    "../docs/environments.zip",
+    ...[
+      "browser",
+      "robots",
+      "visuals",
+      "sizes",
+      "catalog",
+      "studio-previews",
+    ].map((name) => `../docs/${name}-${version}.zip`),
+  ];
+  return JSON.stringify(
+    inputs.map((path) => {
+      const info = statSync(path, { throwIfNoEntry: false });
+      return [path, info?.size, info?.mtimeMs];
+    }),
+  );
+}
+
+export function isPrepared(stamp, state, folder) {
+  try {
+    const saved = JSON.parse(readFileSync(stamp, "utf8"));
+    if (saved.state !== state || !Array.isArray(saved.files)) return false;
+    for (const file of [
+      "index.gz",
+      "LICENSE.txt",
+      "LICENSE-CONTENT.txt",
+      "notices.txt",
+    ])
+      if (!statSync(`${folder}/../${file}`).size) return false;
+    const files = new Set(readdirSync(folder));
+    return saved.files.every((name) => files.has(name));
+  } catch {
+    return false;
+  }
+}

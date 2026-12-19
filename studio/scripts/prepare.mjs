@@ -10,6 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { gzipSync, inflateSync } from "node:zlib";
+import { catalogState, isPrepared } from "./catalog-cache.mjs";
 import { unzipSync } from "fflate";
 import { release, releaseVersion, types, checkPreview } from "./release.mjs";
 
@@ -24,6 +25,10 @@ const read = (path) => readFileSync(path, "utf8");
 const version = releaseVersion();
 const root = "public/catalog";
 const folder = `${root}/${version}`;
+const stamp = "generated/catalog-state.json";
+const state = catalogState(version);
+if (process.argv.includes("--if-needed") && isPrepared(stamp, state, folder))
+  process.exit(0);
 const thumbnails = `../docs/studio-previews-${version}.zip`;
 if (!existsSync(thumbnails)) {
   console.error(
@@ -217,6 +222,12 @@ const manifest = gzipSync(
   { level: 9 },
 );
 writeChanged(`${root}/index.gz`, manifest);
+// Publish the completion marker only after every entry passed validation.
+mkdirSync("generated", { recursive: true });
+writeChanged(
+  stamp,
+  JSON.stringify({ state, files: readdirSync(folder).sort() }),
+);
 console.log(
   `RoboAssets ${version} · ${index.length} entries · ${Math.ceil(manifest.length / 1024)} KiB index · full-size previews`,
 );
