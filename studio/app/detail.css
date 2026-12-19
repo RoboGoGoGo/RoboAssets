@@ -505,6 +505,7 @@
   color: var(--muted);
 }
 .properties dd {
+  overflow-wrap: anywhere;
   text-align: right;
 }
 .properties button.link-text {

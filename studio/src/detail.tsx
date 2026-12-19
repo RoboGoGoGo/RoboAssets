@@ -265,29 +265,9 @@ export function Detail({ item }: { item: Item }) {
                     </p>
                   ))}
                 <p>
-                  Estimated dimensions
-                  {item.quality.mass !== null && (
-                    <> · {format(item.quality.mass)} g moving mass</>
-                  )}
+                  Dimensions and mass are estimates. Appearance and behavior
+                  have no physical validation.
                 </p>
-                <details>
-                  <summary>Model details</summary>
-                  <p>
-                    {item.quality.colliders} collision shapes ·{" "}
-                    {item.quality.sites} interaction points
-                  </p>
-                  {item.quality.annotation && (
-                    <p>
-                      Points from{" "}
-                      <code>ra.reference("{item.quality.annotation}")</code>
-                    </p>
-                  )}
-                  <p>Catalog group · {item.quality.group}</p>
-                  <p>
-                    Geometry, materials and behavior have no physical
-                    validation.
-                  </p>
-                </details>
               </div>
             )}
             {item.kind === "environment" && item.description && (

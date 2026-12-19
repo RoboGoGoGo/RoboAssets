@@ -700,6 +700,11 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
   }
   assert(ids({ q: "Q1 Maille" }).includes("mustard_jar_90mm"));
   assert(ids({ q: "Q0" }).includes("cabover_drop_side"));
+  assert(ids({ q: "related Isuzu" }).includes("cabover_drop_side"));
+  assert(!ids({ q: "Isuzu" }).includes("cabover_drop_side"));
+  const missing = ids({ q: "unsourced" });
+  assert(missing.includes("anvil_to_tower"));
+  assert(missing.every((n) => !byName.get(n).quality.references.length));
   assert.equal(
     byName.get("mustard_jar_62mm").quality.references[0].scope,
     "default size",

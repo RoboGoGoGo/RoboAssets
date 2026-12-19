@@ -589,13 +589,27 @@ export function createCatalog(manifest: Manifest) {
       route.family === "robot_arms" &&
       (!route.category || route.category === "robots");
     const sharedFilters = armShortcut ? { ...route, family: undefined } : route;
-    const found = (item: Item) =>
-      !exclude?.has(item.name) &&
-      words.every((term) =>
-        /^q[01]$/.test(term)
-          ? item.kind === "model" && item.quality?.grade.toLowerCase() === term
-          : text.get(item)!.includes(term),
-      );
+    // Keep brand comparisons out of ordinary product searches.
+    const related = words.includes("related");
+    const found = (item: Item) => {
+      if (exclude?.has(item.name)) return false;
+      const evidence = item.kind === "model" ? item.quality : undefined;
+      if (related && !(evidence?.grade === "Q0" && evidence.references.length))
+        return false;
+      return words.every((term) => {
+        if (term === "related") return true;
+        if (term === "unsourced") return evidence?.references.length === 0;
+        if (term === "q0" || term === "q1")
+          return evidence?.grade.toLowerCase() === term;
+        return (
+          text.get(item)!.includes(term) ||
+          (related &&
+            evidence?.references.some((ref) =>
+              normalize(ref.name).includes(term),
+            ))
+        );
+      });
+    };
     const accepts = (model: Model) =>
       found(model) && matches(model, sharedFilters);
     // Saved is a collection of explicit IDs. Two saved widths must remain

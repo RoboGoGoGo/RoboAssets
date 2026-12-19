@@ -1774,5 +1774,385 @@
   "baby_bib": {
     "name": "BabyBjörn Baby Bib",
     "source": "https://www.target.com/p/-/A-85870630"
+  },
+  "bowl": {
+    "name": "Threshold Porcelain Dinner Bowl",
+    "source": "https://www.target.com/p/-/A-15420016"
+  },
+  "vase": {
+    "name": "Spritz Clear Ribbed Vase",
+    "source": "https://www.target.com/p/-/A-94818794"
+  },
+  "planter": {
+    "name": "Room Essentials Recycled Resin Planter",
+    "source": "https://www.target.com/p/-/A-94434309"
+  },
+  "thermos": {
+    "name": "Thermos Stainless King",
+    "source": "https://www.target.com/p/-/A-82321843"
+  },
+  "mill": {
+    "name": "Baltique Marrakesh Pepper Mill",
+    "source": "https://www.target.com/p/-/A-1012318292"
+  },
+  "soap": {
+    "name": "Dr. Bronner's All-One Pure-Castile Magic Bar Soap",
+    "source": "https://www.target.com/p/-/A-82215662"
+  },
+  "keyboard": {
+    "name": "North Base Computer Keyboard",
+    "source": "https://www.target.com/p/-/A-94814525"
+  },
+  "mouse": {
+    "name": "heyday Wireless Mouse",
+    "source": "https://www.target.com/p/-/A-1009999642"
+  },
+  "sponge": {
+    "name": "up&up Non-Scratch Scrub Multi-Surface Sponge",
+    "source": "https://www.target.com/p/-/A-90429481"
+  },
+  "soup_bowl": {
+    "name": "Threshold Porcelain Noodle Bowl",
+    "source": "https://www.target.com/p/-/A-82304090"
+  },
+  "saucer": {
+    "name": "10 Strawberry Street Ricard Demitasse Saucer",
+    "source": "https://catalog.webstaurantstore.com/10-strawberry-street-rpm-428-s-ricard-4-7-8-white-porcelain-demitasse-saucer-case/850RPM428S.html"
+  },
+  "washcloth": {
+    "name": "IKEA LUDDVIAL Washcloth",
+    "source": "https://www.ikea.com/us/en/p/luddvial-washcloth-white-50586348/"
+  },
+  "pillowcase": {
+    "name": "IKEA NATTJASMIN Pillowcase",
+    "source": "https://www.ikea.com/us/en/p/nattjasmin-pillowcase-white-20343691/"
+  },
+  "table_tennis_ball": {
+    "name": "STIGA Three-Star Table Tennis Ball",
+    "source": "https://www.dickssportinggoods.com/p/stiga-three-star-table-tennis-balls-24-pack-24sgau24pk3strtblstg/24sgau24pk3strtblstg"
+  },
+  "foam_ball": {
+    "name": "SweetSpot Foam Ball",
+    "source": "https://www.dickssportinggoods.com/p/sweetspot-foam-ball-4-pack-24psdufmbll4pkxxxstg/24psdufmbll4pkxxxstg"
+  },
+  "butter_spreader": {
+    "name": "Choice Stainless Steel Butter Spreader",
+    "source": "https://www.webstaurantstore.com/choice-stainless-steel-butter-spreader/176CBS13.html"
+  },
+  "gravy_boat": {
+    "name": "American Metalcraft Stainless Steel Gravy Boat",
+    "source": "https://www.webstaurantstore.com/american-metalcraft-16-oz-stainless-steel-gravy-boat/124GB1600.html"
+  },
+  "casserole": {
+    "name": "Lodge Enameled Cast Iron Casserole",
+    "source": "https://catalog.webstaurantstore.com/lodge-ec3cc33-3-6-qt-caribbean-blue-color-enamel-casserole/530EC3CC33.html"
+  },
+  "caliper": {
+    "name": "Empire 2784 Vernier Caliper",
+    "source": "https://www.homedepot.com/p/203811775"
+  },
+  "clipboard": {
+    "name": "Poppin Plastic Clipboard 100149",
+    "source": "https://www.staples.com/poppin-plastic-clipboard-white-100149/product_570150"
+  },
+  "binder_clip": {
+    "name": "Staples Small Binder Clip",
+    "source": "https://www.staples.com/staples-binder-clips-small-black-12-pack-15350/product_103523"
+  },
+  "packing_dispenser": {
+    "name": "Staples Heavy-Duty Packing Tape Dispenser",
+    "source": "https://www.staples.com/staples-2-packing-tape-dispenser-gray-cw56464/product_523621"
+  },
+  "bedpan": {
+    "name": "Medline Stack-A-Pan Bedpan",
+    "source": "https://athome.medline.com/en/medline-stack-a-pan-stackable-bedpans-shop-all-pf06117"
+  },
+  "instrument_tray": {
+    "name": "Key Surgical Instrument Tray",
+    "source": "https://www.medline.com/product/Key-Surgical-Instrument-Tray/Z05-PF198107"
+  },
+  "display_hook": {
+    "name": "Grid & Go Steel Peg Hook",
+    "source": "https://www.webstaurantstore.com/6-black-steel-peg-hook-for-grid-go-displays/8912201B.html"
+  },
+  "xylophone": {
+    "name": "Rhythm Band RBXYLA Orff Alto Xylophone",
+    "source": "https://www.sweetwater.com/store/detail/RBXYLA--rhythm-band-rbxyla-rbi-orff-alto-xylophone"
+  },
+  "tambourine": {
+    "name": "Pearl PTM50BHR Ultra Grip Tambourine",
+    "source": "https://www.sweetwater.com/store/detail/PTM50BHR--pearl-ultra-grip-tambourine"
+  },
+  "steamer_pan": {
+    "name": "Town 34612 Aluminum Steamer Water Pan",
+    "source": "https://www.webstaurantstore.com/town-34612-10-qt-aluminum-steamer-water-pan/88534612.html"
+  },
+  "condenser_microphone": {
+    "name": "MXL 990 Condenser Microphone",
+    "source": "https://www.sweetwater.com/store/detail/MXL990--mxl-990-large-diaphragm-condenser-microphone"
+  },
+  "overbed_table": {
+    "name": "Medline Fold-Flat Overbed Table",
+    "source": "https://www.medline.com/product/FoldFlat-Overbed-Table/Z05-PF139299"
+  },
+  "slow_feeder": {
+    "name": "Outward Hound Fun Feeder Slow Feeder Dog Bowl",
+    "source": "https://www.chewy.com/outward-hound-fun-feeder-slow-feeder/dp/217251"
+  },
+  "chew_bone": {
+    "name": "Tikaton Nylon Bone Chew",
+    "source": "https://www.chewy.com/tikaton-peanut-butter-flavored-dog/dp/950302"
+  },
+  "utility_cart": {
+    "name": "Regency Chrome Two Basket Utility Cart",
+    "source": "https://www.webstaurantstore.com/regency-chrome-two-basket-and-one-shelf-utility-cart-18-x-48-x-39/460BSCRT1848.html"
+  },
+  "basmati_rice": {
+    "name": "Royal Basmati Rice",
+    "source": "https://www.target.com/p/-/A-91755495"
+  },
+  "penne": {
+    "name": "3 Farm Daughters High Fiber Penne Pasta",
+    "source": "https://www.target.com/p/-/A-94691422"
+  },
+  "kefir": {
+    "name": "Lifeway Raspberry Lowfat Kefir",
+    "source": "https://www.target.com/p/-/A-46774664"
+  },
+  "apple_cider": {
+    "name": "Good & Gather Original Apple Cider",
+    "source": "https://www.target.com/p/-/A-82690887"
+  },
+  "pastry_display_tray": {
+    "name": "WMF Pure Exclusiv Pastry Display Tray",
+    "source": "https://www.webstaurantstore.com/wmf-pure-exclusiv-6-x-2-1-2-stainless-steel-pastry-display-tray/56755012216042.html"
+  },
+  "skin_scanner": {
+    "name": "DermaTemp Infrared Skin Scanner",
+    "source": "https://www.medline.com/product/DermaTemp-Infrared-Surface-Temperature-Skin-Scanner/Z05-PF04393"
+  },
+  "rubber_dumbbell": {
+    "name": "Rogue Rubber Hex Dumbbell",
+    "source": "https://www.roguefitness.com/rogue-dumbbells"
+  },
+  "adjustable_dumbbell": {
+    "name": "XTERRA ADB25 Adjustable Dumbbell",
+    "source": "https://www.dickssportinggoods.com/p/xterra-adb25-adjustable-dumbbell-single-22nvjuxtrrdb25djsslc/22nvjuxtrrdb25djsslc"
+  },
+  "berry_tart": {
+    "name": "Favorite Day Triple Berry Tart",
+    "source": "https://www.target.com/p/-/A-94442113"
+  },
+  "layer_cake": {
+    "name": "Favorite Day Two Layer Vanilla Cake",
+    "source": "https://www.target.com/p/-/A-95202555"
+  },
+  "pepperoni_pizza": {
+    "name": "Red Baron Pepperoni Classic Crust Pizza",
+    "source": "https://www.target.com/p/-/A-13376389"
+  },
+  "lipstick": {
+    "name": "Ulta Beauty Collection Luxe Satin Lipstick",
+    "source": "https://www.ulta.com/p/luxe-satin-lipstick-pimprod2046768"
+  },
+  "nail_polish": {
+    "name": "Le Mini Macaron Cassis Gel Nail Polish",
+    "source": "https://www.target.com/p/-/A-83927156"
+  },
+  "concealer": {
+    "name": "IT Cosmetics Bye Bye Under Eye Concealer",
+    "source": "https://www.ulta.com/p/bye-bye-under-eye-full-coverage-anti-aging-water-resistant-concealer-xlsImpprod5770259"
+  },
+  "cake_box": {
+    "name": "MT Products White Cake Box",
+    "source": "https://www.target.com/p/-/A-1011589156"
+  },
+  "fan_brush": {
+    "name": "Soft-Grip Fan Brush Size 6",
+    "source": "https://www.michaels.com/product/softgrip-fan-brush-10329412"
+  },
+  "stencil_brush": {
+    "name": "R1111 Series White Bristle Stencil Brush",
+    "source": "https://www.michaels.com/product/r1111-series-white-bristle-stencil-brush-488259471595192331"
+  },
+  "fan_motor": {
+    "name": "Dayton 6K403 Pedestal Fan Motor",
+    "source": "https://www.grainger.com/product/DAYTON-Pedestal-Fan-Motor-Single-6K403"
+  },
+  "pier_block": {
+    "name": "Headwaters Concrete Patio Pier Block",
+    "source": "https://www.homedepot.com/p/204230166"
+  },
+  "instrument_cart": {
+    "name": "Rubbermaid Xtra FG409400GRAY Instrument Cart",
+    "source": "https://www.webstaurantstore.com/rubbermaid-fg409400gray-xtra-gray-300-lb-instrument-cart-with-lockable-doors-and-sliding-drawers/690FG4094GY.html"
+  },
+  "scaffold_guard": {
+    "name": "Uline H-3798 Rolling Scaffold Guard Rail Kit",
+    "source": "https://www.uline.com/Product/Detail/H-3798/Ladders/Guard-Rail-Kit-for-6-Rolling-Scaffold"
+  },
+  "full_pan_cover": {
+    "name": "Vigor Full Size Food Pan Cover",
+    "source": "https://catalog.webstaurantstore.com/vigor-full-size-secure-sealing-polyethylene-food-pan-lid/247FP11LS.html"
+  },
+  "double_contact_grill": {
+    "name": "Hatco MCG20G Double Panini Grill",
+    "source": "https://www.webstaurantstore.com/hatco-mcg20g-multi-contact-double-panini-sandwich-grill-with-grooved-cast-iron-plates-20-x-10-1-4-cooking-surface-240v-3760w/413MCG20GM.html"
+  },
+  "hot_dog_roller": {
+    "name": "Carnival King HDRG18 Hot Dog Roller Grill",
+    "source": "https://www.webstaurantstore.com/carnival-king-hdrg18-18-hot-dog-roller-grill-with-7-rollers-120v-910w/382HDRG18.html"
+  },
+  "right_chaise": {
+    "name": "IKEA JÄTTEBO Right Chaise Module",
+    "source": "https://www.ikea.com/us/en/p/jaettebo-chaise-module-right-with-armrest-tonerud-gray-s89494593/"
+  },
+  "loveseat": {
+    "name": "IKEA GLOSTAD Loveseat",
+    "source": "https://www.ikea.com/us/en/p/glostad-loveseat-knisa-dark-gray-70489011/"
+  },
+  "sideboard": {
+    "name": "IKEA SKRUVBY Sideboard",
+    "source": "https://www.ikea.com/us/en/p/skruvby-sideboard-white-60568725/"
+  },
+  "box_shelf": {
+    "name": "IKEA IVAR Shelving Unit with Box Shelf",
+    "source": "https://www.ikea.com/us/en/p/ivar-shelving-unit-with-box-shelf-pine-s49590577/"
+  },
+  "dresser": {
+    "name": "IKEA TONSTAD Six-Drawer Dresser",
+    "source": "https://www.ikea.com/us/en/p/tonstad-6-drawer-dresser-oak-veneer-00614626/"
+  },
+  "ottoman": {
+    "name": "IKEA KIVIK Ottoman with Storage",
+    "source": "https://www.ikea.com/us/en/p/kivik-ottoman-with-storage-gunnared-beige-s99499670/"
+  },
+  "daybed": {
+    "name": "IKEA HEMNES Daybed Frame",
+    "source": "https://www.ikea.com/us/en/p/hemnes-daybed-frame-with-3-drawers-white-30349329/"
+  },
+  "crib": {
+    "name": "IKEA GONATT Crib",
+    "source": "https://www.ikea.com/us/en/p/gonatt-crib-with-drawer-white-30467087/"
+  },
+  "wash_basin": {
+    "name": "Homary Oval Stone Resin Wash Basin",
+    "source": "https://www.homedepot.com/p/343670472"
+  },
+  "shower_pan": {
+    "name": "KPUY Single Threshold Alcove Shower Pan",
+    "source": "https://www.homedepot.com/p/334793905"
+  },
+  "toilet": {
+    "name": "Convenient Height Extra Tall Two-Piece Toilet",
+    "source": "https://www.homedepot.com/p/307532449"
+  },
+  "shower_bench": {
+    "name": "SVOPES Poly Lumber Shower Bench",
+    "source": "https://www.homedepot.com/p/334247706"
+  },
+  "mail_sorter": {
+    "name": "Uline H-4468BL Steel Mail Sorter",
+    "source": "https://www.uline.com/Product/Detail/H-4468BL/Mailroom/Mail-Sorter-Steel-30-Compartment-Black"
+  },
+  "bollard": {
+    "name": "Uline H-7685 Pour-in-Place Safety Bollard",
+    "source": "https://www.uline.com/Product/Detail/H-7685/Safety-Guards-Barriers/Pour-In-Place-Safety-Bollard-55-x-36"
+  },
+  "parallel_gripper": {
+    "name": "ServoCity Servo-Driven Parallel Gripper Kit",
+    "source": "https://www.robotshop.com/products/servocity-servo-driven-parallel-gripper-kit-servo-included"
+  },
+  "pet_flap": {
+    "name": "Ideal Pet Products Cat Flap",
+    "source": "https://www.homedepot.com/p/100404349"
+  },
+  "saloon_doors": {
+    "name": "Helhom Pine Wood Saloon Door",
+    "source": "https://www.homedepot.com/p/343781193"
+  },
+  "lift_table": {
+    "name": "Southworth Scissor Lift Table",
+    "source": "https://www.grainger.com/product/SOUTHWORTH-Scissor-Lift-Table-Not-Powered-4YZ95"
+  },
+  "loading_ramp": {
+    "name": "PIG Loading Ramp",
+    "source": "https://www.grainger.com/product/PIG-Loading-Ramp-38-in-x-29-1-2AE666"
+  },
+  "cnc_router": {
+    "name": "Haas SR Series CNC Sheet Router",
+    "source": "https://www.haascnc.com/machines/vertical-mills/sheet-routers.html"
+  },
+  "valve_manifold": {
+    "name": "Stone Valve Manifold",
+    "source": "https://www.grainger.com/product/STONE-Valve-Manifold-For-1-Circuits-600AH6"
+  },
+  "soup_warmer": {
+    "name": "Avantco S30CP Copper Soup Kettle Warmer",
+    "source": "https://catalog.webstaurantstore.com/avantco-s30cp-11-qt-round-copper-countertop-food-soup-kettle-warmer-120v-400w/177S30CP.html"
+  },
+  "pocket_radio": {
+    "name": "RadioShack Traditional Pocket AM/FM Radio",
+    "source": "https://www.target.com/p/-/A-1007348817"
+  },
+  "turntable_player": {
+    "name": "Electrohome Montrose Wireless Record Player",
+    "source": "https://www.target.com/p/-/A-88168974"
+  },
+  "macaron": {
+    "name": "Favorite Day Macarons",
+    "source": "https://www.target.com/p/-/A-81647303"
+  },
+  "cupcake": {
+    "name": "Tastykake Buttercreme Iced Cupcakes",
+    "source": "https://www.target.com/p/-/A-14986852"
+  },
+  "salmon_fillet": {
+    "name": "C. Wirthy & Co. Atlantic Salmon Fillet",
+    "source": "https://www.target.com/p/-/A-54398237"
+  },
+  "zip_jacket": {
+    "name": "All In Motion Airy Sleek Full Zip Jacket",
+    "source": "https://www.target.com/p/-/A-1011257692"
+  },
+  "water_goblet": {
+    "name": "Nachtmann Noblesse Water Goblet",
+    "source": "https://www.webstaurantstore.com/nachtmann-n102085-noblesse-7-75-oz-water-goblet-case/551N102085.html"
+  },
+  "dinner_plate": {
+    "name": "Threshold Legacy Heirloom Dinner Plate",
+    "source": "https://www.target.com/p/-/A-94893609"
+  },
+  "golf_ball": {
+    "name": "Maxfli Softfli Matte Golf Ball",
+    "source": "https://www.dickssportinggoods.com/p/maxfli-softfli-matte-golf-balls-25maxusftflmttgrngbl/25maxusftflmttgrngbl"
+  },
+  "rolling_pin": {
+    "name": "OXO Non-Stick Rolling Pin",
+    "source": "https://www.webstaurantstore.com/oxo-11249400-12-non-stick-rolling-pin/29773981.html"
+  },
+  "pizza_peel": {
+    "name": "Choice Wooden Tapered Pizza Peel",
+    "source": "https://www.webstaurantstore.com/choice-12-x-14-wooden-tapered-pizza-peel-with-22-handle/407PPW121436.html"
+  },
+  "privacy_screen": {
+    "name": "Medline Three-Panel Vinyl Privacy Screen",
+    "source": "https://www.medline.com/product/Medline-ThreePanel-Vinyl-Privacy-Screens/Z05-PF08311"
+  },
+  "pallet_stacker": {
+    "name": "Tora-Max 2TSB26 Electric Pallet Stacker",
+    "source": "https://shop.toyotaforklift.com/en/categories/equipment/electric-pallet-stackers/tora-max-electric-pallet-stacker/p/2tsb26"
+  },
+  "espresso_beans": {
+    "name": "Intelligentsia Black Cat Analog Espresso",
+    "source": "https://www.target.com/p/-/A-91285022"
+  },
+  "forehead_thermometer": {
+    "name": "Microdot Contactless Infrared Forehead Thermometer",
+    "source": "https://www.medline.com/product/Microdot-Contactless-Infrared-Reading-Forehead-Thermometer/Z05-PF273317"
+  },
+  "microwave": {
+    "name": "IKEA TILLREDA Microwave Oven",
+    "source": "https://www.ikea.com/us/en/p/tillreda-microwave-oven-white-40493420/"
   }
 }

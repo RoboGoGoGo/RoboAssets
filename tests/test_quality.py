@@ -22,8 +22,8 @@ def test_evidence_for_every_published_id():
     assert len(entries) == summary["presets"] == len(items)
     assert len(ra.designs()) == summary["designs"]
     assert {e.name for e in entries} == set(items)
-    assert summary["designs_Q1"] >= 444
-    assert summary["designs_with_reference"] >= 3905
+    assert summary["designs_Q1"] >= 539
+    assert summary["designs_with_reference"] >= 4016
     assert not summary.get("check grasp annotation")
     seen = {}
     for entry, row in zip(entries, inventory, strict=True):

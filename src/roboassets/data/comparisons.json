@@ -1440,5 +1440,71 @@
       "name": "Prunus domestica ‘Victoria’",
       "source": "https://www.rhs.org.uk/plants/86954/prunus-domestica-victoria-d/details"
     }
+  },
+  "design": {
+    "can": {
+      "name": "Dole Light Pineapple Juice Drink",
+      "source": "https://www.target.com/p/-/A-89934269"
+    },
+    "bottle": {
+      "name": "All In Motion Stainless Steel Water Bottle",
+      "source": "https://www.target.com/p/-/A-95008329"
+    },
+    "jar": {
+      "name": "Threshold Glass Jar and Lid",
+      "source": "https://www.target.com/p/-/A-79474165"
+    },
+    "carafe": {
+      "name": "Threshold Glass Beverage Carafe",
+      "source": "https://www.target.com/p/-/A-90006047"
+    },
+    "tumbler": {
+      "name": "All In Motion Stainless Steel Tumbler",
+      "source": "https://www.target.com/p/-/A-94935547"
+    },
+    "rubber_ball": {
+      "name": "DICK’S Sporting Goods Rubber Lacrosse Ball",
+      "source": "https://www.dickssportinggoods.com/p/dicks-sporting-goods-rubber-lacrosse-ball-15ddiunnnlxbllwhtlxt/15ddiunnnlxbllwhtlxt"
+    },
+    "spaghetti": {
+      "name": "It's Skinny Spaghetti Pasta",
+      "source": "https://www.target.com/p/-/A-91236476"
+    },
+    "reach_truck": {
+      "name": "Toyota Electric Reach Truck",
+      "source": "https://www.toyotaforklift.com/lifts/electric-reach-trucks"
+    },
+    "espresso_tamper": {
+      "name": "Estella Caffè 236TAMPSS Espresso Tamper",
+      "source": "https://www.webstaurantstore.com/estella-caffe-58mm-stainless-steel-espresso-tamper/236TAMPSS.html"
+    },
+    "plate": {
+      "name": "Threshold Maribelle Scallop Dinner Plate",
+      "source": "https://www.target.com/p/-/A-1007844853"
+    },
+    "limit_switch": {
+      "name": "Honeywell MICRO SWITCH NGC Compact Limit Switch",
+      "source": "https://eu.mouser.com/de/new/honeywell/honeywell-NGC-MICROSWITCH-limit-switches/"
+    },
+    "sink": {
+      "name": "IKEA BOHOLMEN Sink",
+      "source": "https://www.ikea.com/us/en/p/boholmen-sink-stainless-steel-s89157498/"
+    },
+    "chair": {
+      "name": "IKEA ODGER Chair",
+      "source": "https://www.ikea.com/us/en/p/odger-chair-anthracite-50457313/"
+    },
+    "lamp": {
+      "name": "IKEA ÅRSTID Table Lamp",
+      "source": "https://www.ikea.com/us/en/p/arstid-table-lamp-brass-white-80321380/"
+    },
+    "humanoid_robot": {
+      "name": "PUDU D9",
+      "source": "https://www.pudurobotics.com/en/products/d9"
+    },
+    "flight_battery": {
+      "name": "DJI Mini 3 Series Intelligent Flight Battery",
+      "source": "https://store.dji.com/uk/product/dji-mini-3-pro-intelligent-flight-battery"
+    }
   }
 }

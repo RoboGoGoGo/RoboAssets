@@ -22,7 +22,7 @@ import { controls } from "./delta";
 import { controlGroups, noteName } from "./controlGroups";
 import { matchesPose, posedPoints, preset, sampleAt } from "./pose";
 import { format, label, variants, type Item, type Model } from "./catalog";
-import { Copy, ExportPack, Link, useStudio } from "./ui";
+import { Copy, ExportPack, Link, repository, useStudio } from "./ui";
 import type { Settings } from "./viewer";
 
 export function Configure({ model }: { model: Model }) {
@@ -555,6 +555,31 @@ export function ModelInfo({
           <dd>{native.parts.filter((p) => p.visible).length}</dd>
           <dt>Contact shapes</dt>
           <dd>{native.parts.filter((p) => p.collision).length}</dd>
+          {model.quality && (
+            <>
+              <dt>Catalog group</dt>
+              <dd>{model.quality.group}</dd>
+              <dt>Definition</dt>
+              <dd>
+                <a
+                  className="link-text"
+                  href={`${repository}/blob/main/src/roboassets/${model.quality.definition}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {model.quality.definition}
+                </a>
+              </dd>
+              {model.quality.annotation && (
+                <>
+                  <dt>Annotated points ({model.quality.sites})</dt>
+                  <dd>
+                    <code>ra.reference("{model.quality.annotation}")</code>
+                  </dd>
+                </>
+              )}
+            </>
+          )}
           {model.environment && (
             <>
               <dt>Setting</dt>

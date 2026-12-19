@@ -28,7 +28,7 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.
 
-444 designs have direct product examples, including all 70 retail models. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
+539 designs have direct product examples, including all 70 retail models. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
 
 ### Check the evidence for a model
 
@@ -36,9 +36,9 @@ The [catalog audit](docs/quality-0.21.0.zip) covers all 10,422 presets across 5,
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |
-| Q1 · Direct product example | 444 | 444 |
-| Q0 · Related example only | 3,461 | 8,101 |
-| Q0 · No external source | 1,877 | 1,877 |
+| Q1 · Direct product example | 539 | 539 |
+| Q0 · Related example only | 3,477 | 8,117 |
+| Q0 · No external source | 1,766 | 1,766 |
 
 A [comparison](src/roboassets/data/comparisons.json) can describe a family, component, specimen or default size. For example, the 90 mm mustard jar has a direct product example. Its four other widths only point back to that example. Each assembled truck lists the chassis and body separately. The custom adapters use project-specific pin layouts. A manufacturer selling a similar connector cannot validate those layouts.
 

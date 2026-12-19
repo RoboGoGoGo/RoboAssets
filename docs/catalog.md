@@ -25,21 +25,21 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `fruit` | 82 × 82 × 82 | 160 | free | — | — |
 | `jar` | 95 × 95 × 136 | 380 | free | — | — |
 | `plate` | 212 × 212 × 18 | 290 | free | — | — |
-| `bowl` | 176 × 176 × 72 | 310 | free | — | — |
-| `vase` | 124 × 124 × 205 | 630 | free | — | — |
-| `planter` | 170 × 170 × 142 | 780 | free | — | — |
+| `bowl` | 176 × 176 × 72 | 310 | free | — | [Threshold Porcelain Dinner Bowl](https://www.target.com/p/-/A-15420016) |
+| `vase` | 124 × 124 × 205 | 630 | free | — | [Spritz Clear Ribbed Vase](https://www.target.com/p/-/A-94818794) |
+| `planter` | 170 × 170 × 142 | 780 | free | — | [Room Essentials Recycled Resin Planter](https://www.target.com/p/-/A-94434309) |
 | `carafe` | 106 × 106 × 261 | 470 | free | — | — |
-| `thermos` | 80 × 80 × 246 | 420 | free | — | — |
-| `mill` | 68 × 68 × 203 | 240 | free | — | — |
-| `soap` | 84 × 84 × 191 | 360 | free | — | — |
+| `thermos` | 80 × 80 × 246 | 420 | free | — | [Thermos Stainless King](https://www.target.com/p/-/A-82321843) |
+| `mill` | 68 × 68 × 203 | 240 | free | — | [Baltique Marrakesh Pepper Mill](https://www.target.com/p/-/A-1012318292) |
+| `soap` | 84 × 84 × 191 | 360 | free | — | [Dr. Bronner's All-One Pure-Castile Magic Bar Soap](https://www.target.com/p/-/A-82215662) |
 | `tumbler` | 92 × 92 × 144 | 280 | free | — | — |
 | `lunchbox` | 186 × 128 × 78 | 320 | free | — | — |
-| `keyboard` | 365 × 146 × 22 | 640 | free | — | — |
-| `mouse` | 66 × 110 × 39 | 92 | free | — | — |
+| `keyboard` | 365 × 146 × 22 | 640 | free | — | [North Base Computer Keyboard](https://www.target.com/p/-/A-94814525) |
+| `mouse` | 66 × 110 × 39 | 92 | free | — | [heyday Wireless Mouse](https://www.target.com/p/-/A-1009999642) |
 | `book` | 146 × 208 × 27 | 440 | free | — | — |
 | `remote` | 46 × 166 × 21 | 105 | free | — | — |
 | `phone` | 74 × 152 × 10 | 180 | free | — | — |
-| `sponge` | 106 × 70 × 36 | 26 | free | — | — |
+| `sponge` | 106 × 70 × 36 | 26 | free | — | [up&up Non-Scratch Scrub Multi-Surface Sponge](https://www.target.com/p/-/A-90429481) |
 | `parcel` | 211 × 153 × 102 | 580 | free | — | — |
 | `cutting_board` | 316 × 204 × 19 | 590 | free | — | [July Home Flexible Cutting Board](https://www.target.com/p/-/A-89782942) |
 
@@ -60,7 +60,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `juice_cup` | 73 × 73 × 107 | 129 | free | — | — |  | — | — |
 | `coffee_beaker` | 89 × 89 × 121 | 246 | free | — | — |  | — | — |
 | `latte_cup` | 99 × 99 × 108 | 292 | free | — | — |  | — | [International Tableware Roma Latte Cup](https://catalog.webstaurantstore.com/international-tableware-822-01-16-oz-ivory-american-white-stoneware-latte-cup-case/393LATTE01.html) |
-| `water_goblet` | 82 × 82 × 149 | 221 | free | — | — |  | — | — |
+| `water_goblet` | 82 × 82 × 149 | 221 | free | — | — |  | — | [Nachtmann Noblesse Water Goblet](https://www.webstaurantstore.com/nachtmann-n102085-noblesse-7-75-oz-water-goblet-case/551N102085.html) |
 | `camp_cup` | 90 × 90 × 85 | 94 | free | — | — |  | — | [Grizzly Double Wall Camp Cup](https://www.webstaurantstore.com/grizzly-11-oz-double-wall-brushed-stainless-steel-grip-camp-cup/4654450196.html) |
 | `soda_cup` | 98 × 98 × 165 | 121 | free | — | — |  | — | — |
 | `smoothie_cup` | 104 × 104 × 178 | 153 | free | — | — |  | — | — |
@@ -333,15 +333,15 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- |
 | `rice_bowl` | 122 × 122 × 65 | 244 | free | — | — |
-| `soup_bowl` | 177 × 177 × 77 | 410 | free | — | — |
+| `soup_bowl` | 177 × 177 × 77 | 410 | free | — | [Threshold Porcelain Noodle Bowl](https://www.target.com/p/-/A-82304090) |
 | `salad_bowl` | 242 × 242 × 106 | 705 | free | — | [IKEA MÄVINN Salad Bowl](https://www.ikea.com/us/en/p/maevinn-salad-bowl-ceramic-00619964/) |
 | `ramekin` | 94 × 94 × 52 | 167 | free | — | — |
 | `sauce_dish` | 86 × 86 × 25 | 85 | free | — | — |
 | `serving_bowl` | 278 × 278 × 118 | 931 | free | — | [IKEA OFTAST Serving Bowl](https://www.ikea.com/us/en/p/oftast-serving-bowl-white-20439392/) |
 | `side_plate` | 163 × 163 × 21 | 192 | free | — | [IKEA FORELLTETRA Side Plate](https://www.ikea.com/us/en/p/forelltetra-side-plate-white-10622640/) |
-| `dinner_plate` | 264 × 264 × 28 | 552 | free | — | — |
+| `dinner_plate` | 264 × 264 × 28 | 552 | free | — | [Threshold Legacy Heirloom Dinner Plate](https://www.target.com/p/-/A-94893609) |
 | `pasta_plate` | 233 × 233 × 47 | 539 | free | — | — |
-| `saucer` | 138 × 138 × 19 | 161 | free | — | — |
+| `saucer` | 138 × 138 × 19 | 161 | free | — | [10 Strawberry Street Ricard Demitasse Saucer](https://catalog.webstaurantstore.com/10-strawberry-street-rpm-428-s-ricard-4-7-8-white-porcelain-demitasse-saucer-case/850RPM428S.html) |
 
 ## ceramics
 
@@ -366,12 +366,12 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `washcloth` | 142 × 132 × 29 | 87 | free | — | household | grasp, place | — | — |
+| `washcloth` | 142 × 132 × 29 | 87 | free | — | household | grasp, place | — | [IKEA LUDDVIAL Washcloth](https://www.ikea.com/us/en/p/luddvial-washcloth-white-50586348/) |
 | `hand_towel` | 236 × 158 × 48 | 208 | free | — | household | grasp, place | — | [IKEA BROKGINST Hand Towel](https://www.ikea.com/us/en/p/brokginst-hand-towel-black-30614413/) |
 | `bath_towel` | 334 × 266 × 92 | 610 | free | — | household | grasp, place | — | [IKEA VÅGSJÖN Bath Towel](https://www.ikea.com/us/en/p/vagsjoen-hand-bath-towel-set-s09505958/) |
 | `kitchen_towel` | 192 × 136 × 28 | 119 | free | — | household | grasp, place | — | — |
 | `napkin` | 164 × 160 × 18 | 67 | free | — | household | grasp, place | — | — |
-| `pillowcase` | 251 × 178 × 34 | 203 | free | — | household | grasp, place | — | — |
+| `pillowcase` | 251 × 178 × 34 | 203 | free | — | household | grasp, place | — | [IKEA NATTJASMIN Pillowcase](https://www.ikea.com/us/en/p/nattjasmin-pillowcase-white-20343691/) |
 | `blanket` | 389 × 296 × 140 | 1560 | free | — | household | grasp, place | — | — |
 | `tea_cloth` | 177 × 112 × 19 | 77 | free | — | household | grasp, place | — | — |
 | `dishcloth` | 151 × 94 × 23 | 65 | free | — | household | grasp, place | — | — |
@@ -523,18 +523,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![balls](catalog/balls.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- |
-| `table_tennis_ball` | 40 × 40 × 40 | 3 | free | — |
-| `tennis_ball` | 67 × 67 × 67 | 58 | free | — |
-| `squash_ball` | 41 × 41 × 41 | 24 | free | — |
-| `racquetball` | 57 × 57 × 57 | 40 | free | — |
-| `golf_ball` | 43 × 43 × 43 | 46 | free | — |
-| `billiard_ball` | 58 × 58 × 58 | 168 | free | — |
-| `foam_ball` | 94 × 94 × 94 | 78 | free | — |
-| `rubber_ball` | 81 × 81 × 81 | 146 | free | — |
-| `practice_ball` | 115 × 115 × 115 | 230 | free | — |
-| `play_ball` | 182 × 182 × 182 | 327 | free | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- |
+| `table_tennis_ball` | 40 × 40 × 40 | 3 | free | — | [STIGA Three-Star Table Tennis Ball](https://www.dickssportinggoods.com/p/stiga-three-star-table-tennis-balls-24-pack-24sgau24pk3strtblstg/24sgau24pk3strtblstg) |
+| `tennis_ball` | 67 × 67 × 67 | 58 | free | — | — |
+| `squash_ball` | 41 × 41 × 41 | 24 | free | — | — |
+| `racquetball` | 57 × 57 × 57 | 40 | free | — | — |
+| `golf_ball` | 43 × 43 × 43 | 46 | free | — | [Maxfli Softfli Matte Golf Ball](https://www.dickssportinggoods.com/p/maxfli-softfli-matte-golf-balls-25maxusftflmttgrngbl/25maxusftflmttgrngbl) |
+| `billiard_ball` | 58 × 58 × 58 | 168 | free | — | — |
+| `foam_ball` | 94 × 94 × 94 | 78 | free | — | [SweetSpot Foam Ball](https://www.dickssportinggoods.com/p/sweetspot-foam-ball-4-pack-24psdufmbll4pkxxxstg/24psdufmbll4pkxxxstg) |
+| `rubber_ball` | 81 × 81 × 81 | 146 | free | — | — |
+| `practice_ball` | 115 × 115 × 115 | 230 | free | — | — |
+| `play_ball` | 182 × 182 × 182 | 327 | free | — | — |
 
 ## mixing_bowls
 
@@ -2358,7 +2358,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `toast_tongs` | 55 × 204 × 14 | 67 | free | — | kitchen | grasp | — | — |
 | `cheese_plane` | 76 × 267 × 23 | 116 | free | — | kitchen | slide | — | [Franmara Cheese Slicer](https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html) |
 | `pie_server` | 66 × 268 × 11 | 83 | free | — | kitchen | lift | — | [Choice Pie Server](https://www.webstaurantstore.com/choice-6-pie-server-with-black-nylon-handle/4076PSBK.html) |
-| `butter_spreader` | 24 × 202 × 14 | 63 | free | — | kitchen | slide | — | — |
+| `butter_spreader` | 24 × 202 × 14 | 63 | free | — | kitchen | slide | — | [Choice Stainless Steel Butter Spreader](https://www.webstaurantstore.com/choice-stainless-steel-butter-spreader/176CBS13.html) |
 | `salad_paddle` | 74 × 282 × 20 | 94 | free | — | kitchen | scoop | — | — |
 
 ## food_prep
@@ -2368,11 +2368,11 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `box_grater` | 112 × 84 × 218 | 302 | free | — | kitchen | grasp | — | [Choice Four-Sided Box Grater](https://www.webstaurantstore.com/choice-9-4-sided-stainless-steel-box-grater/4074SDGTR.html) |
-| `rolling_pin` | 413 × 54 × 54 | 563 | free | — | kitchen | push | — | — |
+| `rolling_pin` | 413 × 54 × 54 | 563 | free | — | kitchen | push | — | [OXO Non-Stick Rolling Pin](https://www.webstaurantstore.com/oxo-11249400-12-non-stick-rolling-pin/29773981.html) |
 | `kitchen_sieve` | 152 × 280 × 29 | 194 | free | — | kitchen | strain | — | — |
 | `garlic_masher` | 81 × 70 × 175 | 178 | free | — | kitchen | press | — | — |
 | `lemon_zester` | 32 × 194 × 16 | 78 | free | — | kitchen | slide | — | — |
-| `pizza_peel` | 288 × 600 × 25 | 649 | free | — | kitchen | transfer | — | — |
+| `pizza_peel` | 288 × 600 × 25 | 649 | free | — | kitchen | transfer | — | [Choice Wooden Tapered Pizza Peel](https://www.webstaurantstore.com/choice-12-x-14-wooden-tapered-pizza-peel-with-22-handle/407PPW121436.html) |
 | `pastry_blender` | 135 × 51 × 110 | 224 | free | — | kitchen | press | — | [Choice Stainless Steel Pastry Blender](https://catalog.webstaurantstore.com/choice-stainless-steel-pastry-blender-with-5-blades-and-black-non-slip-handle/407TPRPBLEND.html) |
 | `herb_stripper` | 179 × 56 × 10 | 55 | free | — | kitchen | strip | — | — |
 
@@ -2382,10 +2382,10 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `gravy_boat` | 206 × 81 × 61 | 410 | free | — | kitchen | tilt | — | — |
+| `gravy_boat` | 206 × 81 × 61 | 410 | free | — | kitchen | tilt | — | [American Metalcraft Stainless Steel Gravy Boat](https://www.webstaurantstore.com/american-metalcraft-16-oz-stainless-steel-gravy-boat/124GB1600.html) |
 | `tea_strainer` | 163 × 74 × 32 | 61 | free | — | kitchen | carry | — | — |
 | `saucepan` | 350 × 164 × 94 | 832 | free | — | kitchen | carry, fill | — | — |
-| `casserole` | 303 × 170 × 77 | 1240 | free | — | kitchen | carry, fill | — | — |
+| `casserole` | 303 × 170 × 77 | 1240 | free | — | kitchen | carry, fill | — | [Lodge Enameled Cast Iron Casserole](https://catalog.webstaurantstore.com/lodge-ec3cc33-3-6-qt-caribbean-blue-color-enamel-casserole/530EC3CC33.html) |
 | `serving_cloche` | 236 × 180 × 135 | 496 | free | — | kitchen | cover | — | — |
 | `condiment_caddy` | 190 × 103 × 169 | 342 | free | — | kitchen | carry, sort | — | [TableCraft CJS12R Condiment Caddy](https://www.webstaurantstore.com/tablecraft-cjs12r-black-powder-coated-condiment-caddy/808CJS12R.html) |
 | `toast_rack` | 186 × 92 × 61 | 204 | free | — | kitchen | sort | — | — |
@@ -2446,7 +2446,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `try_square` | 284 × 216 × 23 | 186 | free | — | workshop | align | — | — |
 | `carpenter_square` | 310 × 224 × 6 | 243 | free | — | workshop | align | — | [Empire Steel Carpenter Square](https://www.homedepot.com/p/100148335) |
 | `marking_gauge` | 126 × 221 × 64 | 223 | free | — | workshop | align | — | [WEN Offset Marking Gauge](https://www.homedepot.com/p/337796329) |
-| `caliper` | 221 × 97 × 17 | 161 | free | — | workshop | align | — | — |
+| `caliper` | 221 × 97 × 17 | 161 | free | — | workshop | align | — | [Empire 2784 Vernier Caliper](https://www.homedepot.com/p/203811775) |
 | `depth_gauge` | 114 × 197 × 31 | 127 | free | — | workshop | align | — | — |
 | `tape_measure` | 77 × 170 × 38 | 212 | free | — | workshop | hook | — | [Stanley LeverLock Tape Measure](https://www.homedepot.com/p/204675408) |
 | `mitre_box` | 312 × 112 × 93 | 776 | free | — | workshop | guide | — | — |
@@ -2487,8 +2487,8 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `clipboard` | 230 × 313 × 27 | 273 | free | — | office | carry | — | — |
-| `binder_clip` | 51 × 111 × 24 | 29 | free | — | office | grip | — | — |
+| `clipboard` | 230 × 313 × 27 | 273 | free | — | office | carry | — | [Poppin Plastic Clipboard 100149](https://www.staples.com/poppin-plastic-clipboard-white-100149/product_570150) |
+| `binder_clip` | 51 × 111 × 24 | 29 | free | — | office | grip | — | [Staples Small Binder Clip](https://www.staples.com/staples-binder-clips-small-black-12-pack-15350/product_103523) |
 | `letter_opener` | 45 × 224 × 13 | 78 | free | — | office | insert | — | [Westcott KleenEarth Letter Opener](https://www.staples.com/westcott-kleenearth-9-handle-letter-opener-black-14821/product_792774) |
 | `tape_dispenser` | 68 × 145 × 83 | 398 | free | — | office | carry | — | — |
 | `index_card_box` | 136 × 89 × 100 | 283 | free | — | office | sort | — | [Pendaflex Index Card File Box](https://www.staples.com/globe-weis-index-card-file-box-black-agate-1000-card-capacity-glw-93-bla/product_194399) |
@@ -2571,7 +2571,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `pallet_fork` | 287 × 376 × 205 | 3700 | free | — | warehouse | lift | — | — |
 | `corner_guard` | 117 × 116 × 193 | 317 | free | — | warehouse | protect | — | [Uline Rubber Corner Guard H-5175](https://www.uline.com/Product/Detail/H-5175/Parking-Lot-Safety/Rubber-Corner-Guard) |
 | `strap_buckle` | 81 × 49 × 12 | 117 | free | — | warehouse | thread | — | — |
-| `packing_dispenser` | 57 × 192 × 124 | 461 | free | — | warehouse | grip | — | — |
+| `packing_dispenser` | 57 × 192 × 124 | 461 | free | — | warehouse | grip | — | [Staples Heavy-Duty Packing Tape Dispenser](https://www.staples.com/staples-2-packing-tape-dispenser-gray-cw56464/product_523621) |
 | `slip_sheet_grip` | 214 × 109 × 26 | 638 | free | — | warehouse | grip | — | — |
 | `stacking_corner` | 106 × 96 × 114 | 310 | free | — | warehouse | stack | — | — |
 
@@ -2581,10 +2581,10 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `bedpan` | 287 × 265 × 72 | 512 | free | — | healthcare | carry | — | — |
+| `bedpan` | 287 × 265 × 72 | 512 | free | — | healthcare | carry | — | [Medline Stack-A-Pan Bedpan](https://athome.medline.com/en/medline-stack-a-pan-stackable-bedpans-shop-all-pf06117) |
 | `medicine_organizer` | 183 × 59 × 30 | 108 | free | — | healthcare | sort | — | — |
 | `tongue_depressor` | 19 × 157 × 3 | 8 | free | — | healthcare | press | — | [Sklar Tobold Tongue Depressor](https://www.medline.com/product/Tobold-Tongue-Depressors/Z05-PF295263) |
-| `instrument_tray` | 236 × 168 × 40 | 397 | free | — | healthcare | carry | — | — |
+| `instrument_tray` | 236 × 168 × 40 | 397 | free | — | healthcare | carry | — | [Key Surgical Instrument Tray](https://www.medline.com/product/Key-Surgical-Instrument-Tray/Z05-PF198107) |
 | `walking_frame` | 515 × 368 × 812 | 2280 | free | — | healthcare | support | — | — |
 | `crutch` | 212 × 54 × 1233 | 621 | free | — | healthcare | support | — | — |
 | `forearm_splint` | 107 × 286 × 44 | 212 | free | — | healthcare | support | — | [DJO Padded Aluminum Forearm Splint](https://www.medline.com/product/DJO-Padded-Aluminum-Forearm-Splints/Z05-PF68570) |
@@ -2616,7 +2616,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `cash_tray` | 297 × 228 × 52 | 453 | free | — | retail | sort | — | [PointPlus Cash Tray](https://catalog.webstaurantstore.com/point-plus-cash-box-with-tiered-coin-tray/911CB100.html) |
 | `receipt_printer` | 131 × 164 × 129 | 1064 | free | — | retail | grasp | — | — |
 | `shopping_divider` | 334 × 41 × 38 | 139 | free | — | retail | separate | — | — |
-| `display_hook` | 51 × 198 × 57 | 117 | free | — | retail | hang | — | — |
+| `display_hook` | 51 × 198 × 57 | 117 | free | — | retail | hang | — | [Grid & Go Steel Peg Hook](https://www.webstaurantstore.com/6-black-steel-peg-hook-for-grid-go-displays/8912201B.html) |
 | `locking_till` | 416 × 446 × 138 | — | articulated | release, door | retail | press, release, pull, sort | latched | [APG Vasario VPK-14B-4-BX Locking Till](https://catalog.webstaurantstore.com/apg-vpk-14b-4-bx-vasario-locking-till-for-1616-and-1618-series/558VPK14B4BX.html) |
 | `checkout_lane` | 832 × 443 × 119 | — | articulated | divider | retail | separate, slide | — | — |
 | `bagging_station` | 543 × 412 × 476 | — | articulated | left, right | retail | hang, spread | paired | — |
@@ -2627,11 +2627,11 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `xylophone` | 322 × 161 × 36 | 963 | free | — | music | strike | — | — |
+| `xylophone` | 322 × 161 × 36 | 963 | free | — | music | strike | — | [Rhythm Band RBXYLA Orff Alto Xylophone](https://www.sweetwater.com/store/detail/RBXYLA--rhythm-band-rbxyla-rbi-orff-alto-xylophone) |
 | `tuning_fork` | 47 × 202 × 11 | 89 | free | — | music | strike | — | [K&M 168 Tuning Fork](https://www.sweetwater.com/store/detail/KM16800--k-and-m-16800-tuning-fork-3.6mm-diameter) |
 | `hand_bell` | 77 × 71 × 137 | 192 | free | — | music | shake | — | — |
 | `wood_block` | 152 × 63 × 47 | 226 | free | — | music | strike | — | [Timber Drum Company TBP1 Wood Block](https://www.sweetwater.com/store/detail/TBP1--timber-drum-company-tbp1-wood-block-set-medium-and-large) |
-| `tambourine` | 180 × 205 × 33 | 243 | free | — | music | shake | — | — |
+| `tambourine` | 180 × 205 × 33 | 243 | free | — | music | shake | — | [Pearl PTM50BHR Ultra Grip Tambourine](https://www.sweetwater.com/store/detail/PTM50BHR--pearl-ultra-grip-tambourine) |
 | `harmonica` | 107 × 28 × 22 | 126 | free | — | music | grip | — | — |
 | `thumb_piano` | 129 × 174 × 49 | 322 | free | — | music | press | — | — |
 
@@ -2747,7 +2747,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `divided_bento` | 198 × 132 × 62 | 215 | free | — | kitchen | fill, insert, grasp, lift | — | — |
 | `bento_cup` | 66 × 116 × 49 | 54 | free | — | kitchen | grasp, lift, fill | — | — |
 | `bento_lid` | 226 × 136 × 25 | 116 | free | — | kitchen | grasp, lift, cover | — | — |
-| `steamer_pan` | 300 × 170 × 90 | 920 | free | — | kitchen | grasp, lift, fill | — | — |
+| `steamer_pan` | 300 × 170 × 90 | 920 | free | — | kitchen | grasp, lift, fill | — | [Town 34612 Aluminum Steamer Water Pan](https://www.webstaurantstore.com/town-34612-10-qt-aluminum-steamer-water-pan/88534612.html) |
 | `steamer_basket` | 220 × 170 × 70 | 420 | free | — | kitchen | grasp, lift, place, stack | — | [Monix 013227 Steamer Basket](https://www.webstaurantstore.com/monix-013227-stainless-steel-steamer-basket/980013227.html) |
 | `steamer_lid` | 224 × 174 × 52 | 310 | free | — | kitchen | grasp, lift, cover | — | — |
 
@@ -2924,15 +2924,15 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![recording_equipment](catalog/recording_equipment.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `rack_amplifier` | 478 × 328 × 84 | 7800 | free | — | music | move, install | — |
-| `valve_preamp` | 478 × 330 × 84 | 2900 | free | — | music | move, install | — |
-| `audio_patchbay` | 478 × 315 × 84 | 2100 | free | — | music | connect, install | — |
-| `condenser_microphone` | 342 × 399 × 1396 | 6500 | free | — | music | record, position | — |
-| `studio_rack` | 562 × 430 × 797 | — | fixed | — | music | support, install | — |
-| `stereo_compressor` | 478 × 335 × 84 | — | articulated | threshold, output | music | turn, adjust | — |
-| `graphic_equalizer` | 478 × 324 × 84 | — | articulated | band_31, band_63, band_125, band_250, band_500, band_1000, band_2000, band_4000, band_8000, band_16000 | music | tune, slide | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `rack_amplifier` | 478 × 328 × 84 | 7800 | free | — | music | move, install | — | — |
+| `valve_preamp` | 478 × 330 × 84 | 2900 | free | — | music | move, install | — | — |
+| `audio_patchbay` | 478 × 315 × 84 | 2100 | free | — | music | connect, install | — | — |
+| `condenser_microphone` | 342 × 399 × 1396 | 6500 | free | — | music | record, position | — | [MXL 990 Condenser Microphone](https://www.sweetwater.com/store/detail/MXL990--mxl-990-large-diaphragm-condenser-microphone) |
+| `studio_rack` | 562 × 430 × 797 | — | fixed | — | music | support, install | — | — |
+| `stereo_compressor` | 478 × 335 × 84 | — | articulated | threshold, output | music | turn, adjust | — | — |
+| `graphic_equalizer` | 478 × 324 × 84 | — | articulated | band_31, band_63, band_125, band_250, band_500, band_1000, band_2000, band_4000, band_8000, band_16000 | music | tune, slide | — | — |
 
 ## grasp_equipment
 
@@ -3029,13 +3029,13 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![ward_equipment](catalog/ward_equipment.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `overbed_table` | 902 × 535 × 1095 | 9700 | free | — | clinic | move, support | — |
-| `privacy_screen` | 1572 × 516 × 1876 | 18600 | free | — | clinic | move, partition | — |
-| `manual_wheelchair` | 718 × 952 × 857 | 18400 | free | — | clinic | transport, park | — |
-| `monitor_trolley` | 530 × 462 × 1576 | 19200 | free | — | clinic | move, read | — |
-| `adjustable_care_bed` | 1072 × 2289 × 1032 | — | articulated | backrest | clinic | raise, lower, position | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `overbed_table` | 902 × 535 × 1095 | 9700 | free | — | clinic | move, support | — | [Medline Fold-Flat Overbed Table](https://www.medline.com/product/FoldFlat-Overbed-Table/Z05-PF139299) |
+| `privacy_screen` | 1572 × 516 × 1876 | 18600 | free | — | clinic | move, partition | — | [Medline Three-Panel Vinyl Privacy Screen](https://www.medline.com/product/Medline-ThreePanel-Vinyl-Privacy-Screens/Z05-PF08311) |
+| `manual_wheelchair` | 718 × 952 × 857 | 18400 | free | — | clinic | transport, park | — | — |
+| `monitor_trolley` | 530 × 462 × 1576 | 19200 | free | — | clinic | move, read | — | — |
+| `adjustable_care_bed` | 1072 × 2289 × 1032 | — | articulated | backrest | clinic | raise, lower, position | — | — |
 
 ## entryway
 
@@ -3135,11 +3135,11 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `feeding_mat` | 430 × 212 × 9 | 255 | free | — | utility_room | grasp, lift, place | — | [PAW5 Wooly Snuffle Mat](https://www.chewy.com/paw5-wooly-snuffle-dog-feeding-mat/dp/187882) |
-| `slow_feeder` | 162 × 162 × 43 | 199 | free | — | utility_room | grasp, lift, fill | — | — |
+| `slow_feeder` | 162 × 162 × 43 | 199 | free | — | utility_room | grasp, lift, fill | — | [Outward Hound Fun Feeder Slow Feeder Dog Bowl](https://www.chewy.com/outward-hound-fun-feeder-slow-feeder/dp/217251) |
 | `water_dish` | 148 × 148 × 67 | 425 | free | — | utility_room | grasp, lift, fill | — | — |
 | `kibble_bin` | 190 × 227 × 274 | 640 | free | — | utility_room | grasp, lift, fill | — | — |
 | `kibble_scoop` | 82 × 230 × 42 | 76 | free | — | utility_room | grasp, lift, scoop | — | — |
-| `chew_bone` | 213 × 64 × 36 | 156 | free | — | utility_room | grasp, lift | — | — |
+| `chew_bone` | 213 × 64 × 36 | 156 | free | — | utility_room | grasp, lift | — | [Tikaton Nylon Bone Chew](https://www.chewy.com/tikaton-peanut-butter-flavored-dog/dp/950302) |
 
 ## passenger_vehicles
 
@@ -3192,16 +3192,16 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![depot_vehicles](catalog/depot_vehicles.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `warehouse_forklift` | 3425 × 1186 × 2222 | 3340000 | free | — | depot | grasp, lift | — |
-| `yard_forklift` | 4565 × 1666 × 3114 | 5900000 | free | — | depot | grasp, lift | — |
-| `reach_truck` | 3075 × 1306 × 2484 | 2820000 | free | — | depot | grasp, lift | — |
-| `pallet_stacker` | 2535 × 996 × 2004 | 1180000 | free | — | depot | grasp, lift | — |
-| `airport_tug` | 2300 × 1386 × 1444 | 2210000 | free | — | depot | grasp, lift | — |
-| `utility_cart` | 3195 × 1606 × 2133 | 830000 | free | — | depot | grasp, lift | — |
-| `baggage_dolly` | 3490 × 1516 × 1218 | 610000 | free | — | depot | grasp, lift | — |
-| `platform_cart` | 3300 × 1676 × 1296 | 912000 | free | — | depot | grasp, lift | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `warehouse_forklift` | 3425 × 1186 × 2222 | 3340000 | free | — | depot | grasp, lift | — | — |
+| `yard_forklift` | 4565 × 1666 × 3114 | 5900000 | free | — | depot | grasp, lift | — | — |
+| `reach_truck` | 3075 × 1306 × 2484 | 2820000 | free | — | depot | grasp, lift | — | — |
+| `pallet_stacker` | 2535 × 996 × 2004 | 1180000 | free | — | depot | grasp, lift | — | [Tora-Max 2TSB26 Electric Pallet Stacker](https://shop.toyotaforklift.com/en/categories/equipment/electric-pallet-stackers/tora-max-electric-pallet-stacker/p/2tsb26) |
+| `airport_tug` | 2300 × 1386 × 1444 | 2210000 | free | — | depot | grasp, lift | — | — |
+| `utility_cart` | 3195 × 1606 × 2133 | 830000 | free | — | depot | grasp, lift | — | [Regency Chrome Two Basket Utility Cart](https://www.webstaurantstore.com/regency-chrome-two-basket-and-one-shelf-utility-cart-18-x-48-x-39/460BSCRT1848.html) |
+| `baggage_dolly` | 3490 × 1516 × 1218 | 610000 | free | — | depot | grasp, lift | — | — |
+| `platform_cart` | 3300 × 1676 × 1296 | 912000 | free | — | depot | grasp, lift | — | — |
 
 ## public_transport
 
@@ -3241,15 +3241,15 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `corn_flakes` | 198 × 69 × 299 | 450 | free | — | supermarket | grasp, lift, scan | — | [Kellogg's Original Corn Flakes](https://www.target.com/p/-/A-94967114) |
 | `bran_clusters` | 183 × 76 × 270 | 515 | free | — | supermarket | grasp, lift, scan | — | — |
-| `basmati_rice` | 153 × 94 × 220 | 1030 | free | — | supermarket | grasp, lift, scan | — | — |
+| `basmati_rice` | 153 × 94 × 220 | 1030 | free | — | supermarket | grasp, lift, scan | — | [Royal Basmati Rice](https://www.target.com/p/-/A-91755495) |
 | `brown_sugar` | 100 × 74 × 180 | 520 | free | — | supermarket | grasp, lift, scan | — | [Good & Gather Dark Brown Sugar](https://www.target.com/p/-/A-78494767) |
 | `cake_flour` | 136 × 84 × 211 | 1020 | free | — | supermarket | grasp, lift, scan | — | [Swans Down Cake Flour](https://www.target.com/p/-/A-14778284) |
-| `penne` | 128 × 67 × 211 | 465 | free | — | supermarket | grasp, lift, scan | — | — |
+| `penne` | 128 × 67 × 211 | 465 | free | — | supermarket | grasp, lift, scan | — | [3 Farm Daughters High Fiber Penne Pasta](https://www.target.com/p/-/A-94691422) |
 | `spaghetti` | 310 × 54 × 74 | 520 | free | — | supermarket | grasp, lift, scan | — | — |
 | `baking_soda` | 74 × 51 × 138 | 246 | free | — | supermarket | grasp, lift, scan | — | [Arm & Hammer Pure Baking Soda](https://www.target.com/p/-/A-15133726) |
 | `table_salt` | 91 × 67 × 205 | 650 | free | — | supermarket | grasp, lift, scan | — | — |
 | `instant_yeast` | 73 × 30 × 126 | 74 | free | — | supermarket | grasp, lift, scan | — | [Hanna's Gourmet Instant Dry Yeast](https://www.target.com/p/-/A-1004616453) |
-| `espresso_beans` | 128 × 81 × 196 | 351 | free | — | supermarket | grasp, lift, scan | — | — |
+| `espresso_beans` | 128 × 81 × 196 | 351 | free | — | supermarket | grasp, lift, scan | — | [Intelligentsia Black Cat Analog Espresso](https://www.target.com/p/-/A-91285022) |
 | `breakfast_tea` | 150 × 85 × 118 | 140 | free | — | supermarket | grasp, lift, scan | — | — |
 
 ## chilled_groceries
@@ -3260,7 +3260,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `almond_drink` | 75 × 74 × 245 | 1030 | free | — | supermarket | grasp, lift, scan | — | — |
 | `pineapple_juice` | 86 × 80 × 224 | 1020 | free | — | supermarket | grasp, lift, scan | — | [Simply Pineapple Juice Drink](https://www.target.com/p/-/A-87395786) |
-| `kefir` | 73 × 72 × 195 | 530 | free | — | supermarket | grasp, lift, scan | — | — |
+| `kefir` | 73 × 72 × 195 | 530 | free | — | supermarket | grasp, lift, scan | — | [Lifeway Raspberry Lowfat Kefir](https://www.target.com/p/-/A-46774664) |
 | `heavy_cream` | 69 × 66 × 138 | 255 | free | — | supermarket | grasp, lift, scan | — | [DairyPure Heavy Whipping Cream](https://www.target.com/p/-/A-15407888) |
 | `cheddar_block` | 173 × 89 × 65 | 482 | free | — | supermarket | grasp, lift, scan | — | [Kerrygold Sharp Cheddar](https://www.target.com/p/-/A-95106236) |
 | `tofu_pack` | 149 × 117 × 75 | 413 | free | — | supermarket | grasp, lift, scan | — | — |
@@ -3284,7 +3284,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `ginger_ale` | 213 × 132 × 282 | 2755 | free | — | supermarket | grasp, lift, scan | — | [Canada Dry Ginger Ale](https://www.target.com/p/-/A-14938367) |
 | `root_beer` | 164 × 148 × 307 | 2665 | free | — | supermarket | grasp, lift, scan | — | [A&W Root Beer](https://www.target.com/p/-/A-12989423) |
 | `spring_water_pack` | 346 × 166 × 342 | 7935 | free | — | supermarket | grasp, lift, scan | — | — |
-| `apple_cider` | 285 × 91 × 366 | 3877 | free | — | supermarket | grasp, lift, scan | — | — |
+| `apple_cider` | 285 × 91 × 366 | 3877 | free | — | supermarket | grasp, lift, scan | — | [Good & Gather Original Apple Cider](https://www.target.com/p/-/A-82690887) |
 | `fruit_seltzer` | 139 × 71 × 165 | 853 | free | — | supermarket | grasp, lift, scan | — | — |
 | `energy_drink` | 221 × 112 × 174 | 2225 | free | — | supermarket | grasp, lift, scan | — | [Update Pineapple Energy Drink](https://www.target.com/p/-/A-1011018245) |
 
@@ -3364,18 +3364,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![meal_service](catalog/meal_service.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `cafeteria_tray` | 438 × 328 × 23 | 402 | free | — | restaurant | grasp, lift, store | — |
-| `tea_service_tray` | 529 × 282 × 46 | 792 | free | — | restaurant | grasp, lift, store | — |
-| `sauce_flight` | 254 × 98 × 45 | 381 | free | — | restaurant | grasp, lift, store | — |
-| `snack_platter` | 373 × 210 × 39 | 562 | free | — | restaurant | grasp, lift, store | — |
-| `cutlery_bus_bin` | 480 × 325 × 141 | 1400 | free | — | restaurant | grasp, lift, store | — |
-| `buffet_half_pan` | 331 × 271 × 100 | 950 | free | — | restaurant | grasp, lift, store | — |
-| `tasting_flight` | 506 × 121 × 28 | 501 | free | — | restaurant | grasp, lift, store | — |
-| `table_condiment_basket` | 220 × 158 × 174 | 415 | free | — | restaurant | grasp, lift, store | — |
-| `pastry_display_tray` | 525 × 351 × 48 | 750 | free | — | restaurant | grasp, lift, store | — |
-| `sushi_boat_tray` | 381 × 166 × 51 | 580 | free | — | restaurant | grasp, lift, store | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cafeteria_tray` | 438 × 328 × 23 | 402 | free | — | restaurant | grasp, lift, store | — | — |
+| `tea_service_tray` | 529 × 282 × 46 | 792 | free | — | restaurant | grasp, lift, store | — | — |
+| `sauce_flight` | 254 × 98 × 45 | 381 | free | — | restaurant | grasp, lift, store | — | — |
+| `snack_platter` | 373 × 210 × 39 | 562 | free | — | restaurant | grasp, lift, store | — | — |
+| `cutlery_bus_bin` | 480 × 325 × 141 | 1400 | free | — | restaurant | grasp, lift, store | — | — |
+| `buffet_half_pan` | 331 × 271 × 100 | 950 | free | — | restaurant | grasp, lift, store | — | — |
+| `tasting_flight` | 506 × 121 × 28 | 501 | free | — | restaurant | grasp, lift, store | — | — |
+| `table_condiment_basket` | 220 × 158 × 174 | 415 | free | — | restaurant | grasp, lift, store | — | — |
+| `pastry_display_tray` | 525 × 351 × 48 | 750 | free | — | restaurant | grasp, lift, store | — | [WMF Pure Exclusiv Pastry Display Tray](https://www.webstaurantstore.com/wmf-pure-exclusiv-6-x-2-1-2-stainless-steel-pastry-display-tray/56755012216042.html) |
+| `sushi_boat_tray` | 381 × 166 × 51 | 580 | free | — | restaurant | grasp, lift, store | — | — |
 
 ## plant_propagation
 
@@ -3576,10 +3576,10 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `pulse_monitor` | 74 × 135 × 30 | 145 | free | — | clinic | grasp, lift, read | — | [Nellcor Portable SpO2 Monitor](https://www.medline.com/product/Medtronic-Nellcor-Portable-SpO2-Pulse-Oximeter-Monitor/Z05-PF106839) |
 | `portable_ecg` | 104 × 175 × 36 | 297 | free | — | clinic | grasp, lift, read | — | — |
-| `forehead_thermometer` | 54 × 135 × 36 | 116 | free | — | clinic | grasp, lift, read | — | — |
+| `forehead_thermometer` | 54 × 135 × 36 | 116 | free | — | clinic | grasp, lift, read | — | [Microdot Contactless Infrared Forehead Thermometer](https://www.medline.com/product/Microdot-Contactless-Infrared-Reading-Forehead-Thermometer/Z05-PF273317) |
 | `hearing_screening_unit` | 91 × 162 × 42 | 346 | free | — | clinic | grasp, lift, read | — | — |
 | `patient_pager` | 66 × 165 × 27 | 89 | free | — | clinic | grasp, lift, read | — | — |
-| `skin_scanner` | 79 × 173 × 45 | 280 | free | — | clinic | grasp, lift, read | — | — |
+| `skin_scanner` | 79 × 173 × 45 | 280 | free | — | clinic | grasp, lift, read | — | [DermaTemp Infrared Skin Scanner](https://www.medline.com/product/DermaTemp-Infrared-Surface-Temperature-Skin-Scanner/Z05-PF04393) |
 | `handheld_spirometer` | 94 × 192 × 43 | 365 | free | — | clinic | grasp, lift, read | — | — |
 | `therapy_controller` | 80 × 154 × 47 | 235 | free | — | clinic | grasp, lift, read | — | — |
 | `portable_vitals_display` | 122 × 263 × 48 | 637 | free | — | clinic | grasp, lift, read | — | — |
@@ -3691,18 +3691,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![free_weights](catalog/free_weights.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `therapy_dumbbell` | 170 × 69 × 69 | 500 | free | — | gym | grasp, lift | — |
-| `aerobic_dumbbell` | 213 × 79 × 79 | 1000 | free | — | gym | grasp, lift | — |
-| `training_dumbbell` | 229 × 102 × 102 | 2500 | free | — | gym | grasp, lift | — |
-| `rubber_dumbbell` | 280 × 135 × 135 | 5000 | free | — | gym | grasp, lift | — |
-| `steel_dumbbell` | 294 × 144 × 144 | 7500 | free | — | gym | grasp, lift | — |
-| `adjustable_dumbbell` | 357 × 164 × 164 | 10000 | free | — | gym | grasp, lift | — |
-| `studio_barbell` | 1075 × 173 × 173 | 8000 | free | — | gym | grasp, lift | — |
-| `junior_barbell` | 1188 × 217 × 217 | 12000 | free | — | gym | grasp, lift | — |
-| `training_barbell` | 1400 × 310 × 310 | 20000 | free | — | gym | grasp, lift | — |
-| `power_barbell` | 1718 × 449 × 449 | 60000 | free | — | gym | grasp, lift | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `therapy_dumbbell` | 170 × 69 × 69 | 500 | free | — | gym | grasp, lift | — | — |
+| `aerobic_dumbbell` | 213 × 79 × 79 | 1000 | free | — | gym | grasp, lift | — | — |
+| `training_dumbbell` | 229 × 102 × 102 | 2500 | free | — | gym | grasp, lift | — | — |
+| `rubber_dumbbell` | 280 × 135 × 135 | 5000 | free | — | gym | grasp, lift | — | [Rogue Rubber Hex Dumbbell](https://www.roguefitness.com/rogue-dumbbells) |
+| `steel_dumbbell` | 294 × 144 × 144 | 7500 | free | — | gym | grasp, lift | — | — |
+| `adjustable_dumbbell` | 357 × 164 × 164 | 10000 | free | — | gym | grasp, lift | — | [XTERRA ADB25 Adjustable Dumbbell](https://www.dickssportinggoods.com/p/xterra-adb25-adjustable-dumbbell-single-22nvjuxtrrdb25djsslc/22nvjuxtrrdb25djsslc) |
+| `studio_barbell` | 1075 × 173 × 173 | 8000 | free | — | gym | grasp, lift | — | — |
+| `junior_barbell` | 1188 × 217 × 217 | 12000 | free | — | gym | grasp, lift | — | — |
+| `training_barbell` | 1400 × 310 × 310 | 20000 | free | — | gym | grasp, lift | — | — |
+| `power_barbell` | 1718 × 449 × 449 | 60000 | free | — | gym | grasp, lift | — | — |
 
 ## travel_luggage
 
@@ -3734,28 +3734,28 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `braided_loaf` | 234 × 89 × 87 | 430 | free | — | bakery | grasp, lift | — | — |
 | `chocolate_eclair` | 157 × 46 × 53 | 105 | free | — | bakery | grasp, lift | — | — |
 | `iced_cupcake` | 70 × 70 × 91 | 90 | free | — | bakery | grasp, lift | — | [Tastykake Buttercreme Iced Cupcake](https://www.target.com/p/-/A-14986852) |
-| `berry_tart` | 132 × 132 × 42 | 202 | free | — | bakery | grasp, lift | — | — |
+| `berry_tart` | 132 × 132 × 42 | 202 | free | — | bakery | grasp, lift | — | [Favorite Day Triple Berry Tart](https://www.target.com/p/-/A-94442113) |
 | `raspberry_mousse` | 84 × 84 × 66 | 133 | free | — | bakery | grasp, lift | — | — |
 | `marble_pound_cake` | 205 × 100 × 72 | 512 | free | — | bakery | grasp, lift | — | — |
 | `breadstick_bundle` | 84 × 216 × 30 | 150 | free | — | bakery | grasp, lift | — | — |
-| `layer_cake` | 236 × 236 × 100 | 1250 | free | — | bakery | grasp, lift | — | — |
+| `layer_cake` | 236 × 236 × 100 | 1250 | free | — | bakery | grasp, lift | — | [Favorite Day Two Layer Vanilla Cake](https://www.target.com/p/-/A-95202555) |
 
 ## deli_counter
 
 ![deli_counter](catalog/deli_counter.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `cheeseburger` | 123 × 123 × 80 | 240 | free | — | cafe | grasp, lift | — |
-| `tofu_rice_stack` | 96 × 58 × 48 | 179 | free | — | cafe | grasp, lift | — |
-| `sushi_roll` | 42 × 42 × 39 | 38 | free | — | cafe | grasp, lift | — |
-| `salmon_nigiri` | 76 × 35 × 34 | 44 | free | — | cafe | grasp, lift | — |
-| `fries_carton` | 89 × 46 × 131 | 147 | free | — | cafe | grasp, lift | — |
-| `hot_dog` | 188 × 73 × 74 | 174 | free | — | cafe | grasp, lift | — |
-| `burrito_wrap` | 276 × 60 × 60 | 253 | free | — | cafe | grasp, lift | — |
-| `pancake_stack` | 121 × 121 × 67 | 277 | free | — | cafe | grasp, lift | — |
-| `pepperoni_pizza` | 291 × 291 × 26 | 572 | free | — | cafe | grasp, lift | — |
-| `avocado_toast` | 129 × 93 × 33 | 126 | free | — | cafe | grasp, lift | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cheeseburger` | 123 × 123 × 80 | 240 | free | — | cafe | grasp, lift | — | — |
+| `tofu_rice_stack` | 96 × 58 × 48 | 179 | free | — | cafe | grasp, lift | — | — |
+| `sushi_roll` | 42 × 42 × 39 | 38 | free | — | cafe | grasp, lift | — | — |
+| `salmon_nigiri` | 76 × 35 × 34 | 44 | free | — | cafe | grasp, lift | — | — |
+| `fries_carton` | 89 × 46 × 131 | 147 | free | — | cafe | grasp, lift | — | — |
+| `hot_dog` | 188 × 73 × 74 | 174 | free | — | cafe | grasp, lift | — | — |
+| `burrito_wrap` | 276 × 60 × 60 | 253 | free | — | cafe | grasp, lift | — | — |
+| `pancake_stack` | 121 × 121 × 67 | 277 | free | — | cafe | grasp, lift | — | — |
+| `pepperoni_pizza` | 291 × 291 × 26 | 572 | free | — | cafe | grasp, lift | — | [Red Baron Pepperoni Classic Crust Pizza](https://www.target.com/p/-/A-13376389) |
+| `avocado_toast` | 129 × 93 × 33 | 126 | free | — | cafe | grasp, lift | — | — |
 
 ## cosmetics
 
@@ -3763,13 +3763,13 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `lipstick` | 21 × 21 × 106 | 31 | free | — | beauty_salon | grasp, lift, align | — | — |
+| `lipstick` | 21 × 21 × 106 | 31 | free | — | beauty_salon | grasp, lift, align | — | [Ulta Beauty Collection Luxe Satin Lipstick](https://www.ulta.com/p/luxe-satin-lipstick-pimprod2046768) |
 | `mascara_tube` | 19 × 19 × 147 | 35 | free | — | beauty_salon | grasp, lift, align | — | [L'Oréal Double Extend Mascara](https://www.ulta.com/p/double-extend-beauty-tubes-lengthening-mascara-xlsImpprod930589) |
 | `perfume_flacon` | 61 × 61 × 118 | 226 | free | — | beauty_salon | grasp, lift, align | — | — |
-| `nail_polish` | 34 × 34 × 88 | 64 | free | — | beauty_salon | grasp, lift, align | — | — |
+| `nail_polish` | 34 × 34 × 88 | 64 | free | — | beauty_salon | grasp, lift, align | — | [Le Mini Macaron Cassis Gel Nail Polish](https://www.target.com/p/-/A-83927156) |
 | `cream_foundation` | 46 × 43 × 158 | 161 | free | — | beauty_salon | grasp, lift, align | — | — |
 | `eye_serum` | 32 × 32 × 115 | 83 | free | — | beauty_salon | grasp, lift, align | — | [StriVectin Peptight 360 Eye Serum](https://www.ulta.com/p/peptight-360-tightening-eye-serum-pimprod2017665) |
-| `concealer` | 17 × 17 × 111 | 27 | free | — | beauty_salon | grasp, lift, align | — | — |
+| `concealer` | 17 × 17 × 111 | 27 | free | — | beauty_salon | grasp, lift, align | — | [IT Cosmetics Bye Bye Under Eye Concealer](https://www.ulta.com/p/bye-bye-under-eye-full-coverage-anti-aging-water-resistant-concealer-xlsImpprod5770259) |
 | `roll_on_deodorant` | 44 × 44 × 115 | 110 | free | — | beauty_salon | grasp, lift, align | — | [LOMA Roll-on Deodorant](https://www.ulta.com/p/roll-on-deodorant-mkt77012787) |
 | `hand_sanitizer` | 49 × 49 × 147 | 161 | free | — | beauty_salon | grasp, lift, align | — | [Touchland Frosted Mint Power Mist](https://www.ulta.com/p/power-mist-hydrating-hand-sanitizer-pimprod2028310) |
 | `facial_mist` | 41 × 41 × 158 | 138 | free | — | beauty_salon | grasp, lift, align | — | — |
@@ -3785,7 +3785,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `tea_sachet` | 81 × 78 × 8 | 7 | free | — | retail | grasp, lift | — | — |
 | `instant_coffee` | 45 × 137 × 11 | 12 | free | — | retail | grasp, lift | — | [Folgers Classic Roast Instant Coffee](https://www.target.com/p/-/A-13478923) |
 | `truffle_box` | 181 × 111 × 75 | 272 | free | — | retail | grasp, lift | — | [Lindt Gourmet Truffles](https://www.target.com/p/-/A-82099472) |
-| `cake_box` | 287 × 287 × 179 | 760 | free | — | retail | grasp, lift | — | — |
+| `cake_box` | 287 × 287 × 179 | 760 | free | — | retail | grasp, lift | — | [MT Products White Cake Box](https://www.target.com/p/-/A-1011589156) |
 | `juice_pouch` | 103 × 45 × 180 | 219 | free | — | retail | grasp, lift | — | — |
 | `refill_pouch` | 137 × 63 × 235 | 587 | free | — | retail | grasp, lift | — | — |
 | `breakfast_takeout` | 200 × 158 × 66 | 401 | free | — | retail | grasp, lift | — | — |
@@ -3797,11 +3797,11 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `fan_brush` | 54 × 246 × 11 | 22 | free | — | art_studio | grasp, lift | — | — |
+| `fan_brush` | 54 × 246 × 11 | 22 | free | — | art_studio | grasp, lift | — | [Soft-Grip Fan Brush Size 6](https://www.michaels.com/product/softgrip-fan-brush-10329412) |
 | `flat_wash_brush` | 44 × 229 × 18 | 38 | free | — | art_studio | grasp, lift | — | [Simply Simmons Flat Wash Brush](https://www.michaels.com/product/simply-simmons-short-handle-flat-wash-brush-10472890) |
 | `calligraphy_brush` | 15 × 269 × 15 | 27 | free | — | art_studio | grasp, lift | — | [Yasutomo Bamboo Calligraphy Brush](https://www.michaels.com/product/yasutomo-bamboo-calligraphy-brush-size-1-174161644240470020) |
 | `detail_liner` | 8 × 175 × 8 | 8 | free | — | art_studio | grasp, lift | — | — |
-| `stencil_brush` | 23 × 144 × 23 | 24 | free | — | art_studio | grasp, lift | — | — |
+| `stencil_brush` | 23 × 144 × 23 | 24 | free | — | art_studio | grasp, lift | — | [R1111 Series White Bristle Stencil Brush](https://www.michaels.com/product/r1111-series-white-bristle-stencil-brush-488259471595192331) |
 | `paint_spatula` | 38 × 216 × 21 | 41 | free | — | art_studio | grasp, lift | — | — |
 | `clay_shaper` | 19 × 193 × 13 | 19 | free | — | art_studio | grasp, lift | — | [Armadillo Taper Point Clay Shaper](https://www.michaels.com/product/armadillo-clay-shaper-taper-point-2-168880520596717586) |
 | `canvas_roller` | 98 × 163 × 31 | 78 | free | — | art_studio | grasp, lift | — | — |
@@ -3838,7 +3838,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `spindle_motor` | 329 × 119 × 133 | 7640 | free | — | factory | grasp, lift, align | — | — |
 | `pump_motor` | 384 × 224 × 254 | 22800 | free | — | factory | grasp, lift, align | — | [Dayton Electric Pump Motor](https://www.grainger.com/product/DAYTON-Electric-Drum-Pump-Motor-Corded-1DLK6) |
 | `winch_motor` | 358 × 163 × 178 | 14800 | free | — | factory | grasp, lift, align | — | — |
-| `fan_motor` | 114 × 88 × 124 | 925 | free | — | factory | grasp, lift, align | — | — |
+| `fan_motor` | 114 × 88 × 124 | 925 | free | — | factory | grasp, lift, align | — | [Dayton 6K403 Pedestal Fan Motor](https://www.grainger.com/product/DAYTON-Pedestal-Fan-Motor-Single-6K403) |
 | `conveyor_drive` | 296 × 197 × 212 | 11800 | free | — | factory | grasp, lift, align | — | — |
 | `compressor_motor` | 420 × 244 × 276 | 34200 | free | — | factory | grasp, lift, align | — | — |
 
@@ -3886,7 +3886,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `partition_block` | 405 × 112 × 201 | 9800 | free | — | construction | grasp, lift | — | — |
 | `clay_air_brick` | 215 × 103 × 65 | 1860 | free | — | construction | grasp, lift | — | — |
 | `ventilation_block` | 295 × 295 × 98 | 7400 | free | — | construction | grasp, lift | — | — |
-| `pier_block` | 340 × 340 × 177 | 18200 | free | — | construction | grasp, lift | — | — |
+| `pier_block` | 340 × 340 × 177 | 18200 | free | — | construction | grasp, lift | — | [Headwaters Concrete Patio Pier Block](https://www.homedepot.com/p/204230166) |
 | `chimney_liner` | 260 × 205 × 299 | 9250 | free | — | construction | grasp, lift | — | — |
 | `grass_paver` | 596 × 396 × 82 | 22600 | free | — | construction | grasp, lift | — | [Tileco Grass Paver](https://www.homedepot.com/p/202522899) |
 | `thermal_brick` | 271 × 138 × 94 | 2700 | free | — | construction | grasp, lift | — | — |
@@ -3905,7 +3905,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `library_cart` | 833 × 397 × 1176 | 23300 | free | — | facilities | grasp, lift, load | — | — |
 | `tool_dolly` | 478 × 325 × 108 | 5800 | free | — | facilities | grasp, lift, load | — | — |
 | `supply_cart` | 698 × 513 × 1150 | 12900 | free | — | facilities | grasp, lift, load | — | [Omnimed Three-Shelf Mobile Supply Cart](https://www.webstaurantstore.com/omnimed-3-shelf-steel-mobile-supply-cart-264651/292264651.html) |
-| `instrument_cart` | 602 × 456 × 943 | 15500 | free | — | facilities | grasp, lift, load | — | — |
+| `instrument_cart` | 602 × 456 × 943 | 15500 | free | — | facilities | grasp, lift, load | — | [Rubbermaid Xtra FG409400GRAY Instrument Cart](https://www.webstaurantstore.com/rubbermaid-fg409400gray-xtra-gray-300-lb-instrument-cart-with-lockable-doors-and-sliding-drawers/690FG4094GY.html) |
 | `tea_trolley` | 711 × 427 × 960 | 14300 | free | — | facilities | grasp, lift, load | — | — |
 | `bakery_cart` | 652 × 485 × 1274 | 23900 | free | — | facilities | grasp, lift, load | — | — |
 | `parcel_trolley` | 921 × 604 × 840 | 19600 | free | — | facilities | grasp, lift, load | — | — |
@@ -3914,18 +3914,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![site_barriers](catalog/site_barriers.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `crowd_barrier` | 1923 × 445 × 1050 | 23100 | free | — | construction | grasp, lift, view | — |
-| `lane_divider` | 1263 × 381 × 720 | 13500 | free | — | construction | grasp, lift, view | — |
-| `pedestrian_fence` | 1703 × 409 × 981 | 18200 | free | — | construction | grasp, lift, view | — |
-| `queue_rail` | 1523 × 352 × 948 | 10800 | free | — | construction | grasp, lift, view | — |
-| `garden_gate_panel` | 1063 × 336 × 829 | 7900 | free | — | construction | grasp, lift, view | — |
-| `scaffold_guard` | 1853 × 426 × 1120 | 24500 | free | — | construction | grasp, lift, view | — |
-| `platform_guard` | 1068 × 348 × 1040 | 13900 | free | — | construction | grasp, lift, view | — |
-| `low_parking_rail` | 1823 × 496 × 480 | 17300 | free | — | construction | grasp, lift, view | — |
-| `display_fence` | 953 × 233 × 595 | 4800 | free | — | construction | grasp, lift, view | — |
-| `market_partition` | 1458 × 544 × 1190 | 16800 | free | — | construction | grasp, lift, view | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `crowd_barrier` | 1923 × 445 × 1050 | 23100 | free | — | construction | grasp, lift, view | — | — |
+| `lane_divider` | 1263 × 381 × 720 | 13500 | free | — | construction | grasp, lift, view | — | — |
+| `pedestrian_fence` | 1703 × 409 × 981 | 18200 | free | — | construction | grasp, lift, view | — | — |
+| `queue_rail` | 1523 × 352 × 948 | 10800 | free | — | construction | grasp, lift, view | — | — |
+| `garden_gate_panel` | 1063 × 336 × 829 | 7900 | free | — | construction | grasp, lift, view | — | — |
+| `scaffold_guard` | 1853 × 426 × 1120 | 24500 | free | — | construction | grasp, lift, view | — | [Uline H-3798 Rolling Scaffold Guard Rail Kit](https://www.uline.com/Product/Detail/H-3798/Ladders/Guard-Rail-Kit-for-6-Rolling-Scaffold) |
+| `platform_guard` | 1068 × 348 × 1040 | 13900 | free | — | construction | grasp, lift, view | — | — |
+| `low_parking_rail` | 1823 × 496 × 480 | 17300 | free | — | construction | grasp, lift, view | — | — |
+| `display_fence` | 953 × 233 × 595 | 4800 | free | — | construction | grasp, lift, view | — | — |
+| `market_partition` | 1458 × 544 × 1190 | 16800 | free | — | construction | grasp, lift, view | — | — |
 
 ## drive_shafts
 
@@ -3987,7 +3987,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `full_hotel_pan` | 530 × 325 × 99 | 937 | free | — | kitchen | grasp, lift, fill | — | [Vigor Full Size Hotel Pan](https://www.webstaurantstore.com/vigor-full-size-anti-jam-stainless-steel-steam-table-hotel-pan-6-deep/24711622.html) |
-| `full_pan_cover` | 530 × 325 × 38 | 581 | free | — | kitchen | grasp, lift | — | — |
+| `full_pan_cover` | 530 × 325 × 38 | 581 | free | — | kitchen | grasp, lift | — | [Vigor Full Size Food Pan Cover](https://catalog.webstaurantstore.com/vigor-full-size-secure-sealing-polyethylene-food-pan-lid/247FP11LS.html) |
 | `half_hotel_pan` | 265 × 325 × 99 | 555 | free | — | kitchen | grasp, lift, fill | — | — |
 | `half_pan_cover` | 265 × 325 × 38 | 323 | free | — | kitchen | grasp, lift | — | — |
 | `third_hotel_pan` | 176 × 325 × 99 | 426 | free | — | kitchen | grasp, lift, fill | — | — |
@@ -4030,10 +4030,10 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `soda_fountain` | 620 × 469 × 650 | 31031 | free | — | kitchen | grasp, lift, drain | — | — |
 | `hot_water_tower` | 230 × 334 × 550 | 8096 | free | — | kitchen | grasp, lift, drain | — | — |
 | `panini_grill` | 380 × 399 × 210 | 9177 | free | — | kitchen | grasp, lift | — | — |
-| `double_contact_grill` | 700 × 449 × 250 | 19355 | free | — | kitchen | grasp, lift | — | — |
+| `double_contact_grill` | 700 × 449 × 250 | 19355 | free | — | kitchen | grasp, lift | — | [Hatco MCG20G Double Panini Grill](https://www.webstaurantstore.com/hatco-mcg20g-multi-contact-double-panini-sandwich-grill-with-grooved-cast-iron-plates-20-x-10-1-4-cooking-surface-240v-3760w/413MCG20GM.html) |
 | `waffle_station` | 565 × 428 × 205 | 14435 | free | — | kitchen | grasp, lift | — | — |
 | `crepe_plate` | 420 × 478 × 147 | 13524 | free | — | kitchen | grasp, lift | — | — |
-| `hot_dog_roller` | 580 × 443 × 196 | 17255 | free | — | kitchen | grasp, lift | — | — |
+| `hot_dog_roller` | 580 × 443 × 196 | 17255 | free | — | kitchen | grasp, lift | — | [Carnival King HDRG18 Hot Dog Roller Grill](https://www.webstaurantstore.com/carnival-king-hdrg18-18-hot-dog-roller-grill-with-7-rollers-120v-910w/382HDRG18.html) |
 
 ## bedding
 
@@ -4056,42 +4056,42 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![sofa_sections](catalog/sofa_sections.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `armless_seat` | 720 × 880 × 835 | 17740 | free | — | living_room | grasp, lift, sit | — |
-| `left_chaise` | 900 × 1510 × 835 | 38052 | free | — | living_room | grasp, lift, sit | — |
-| `right_chaise` | 900 × 1510 × 835 | 38052 | free | — | living_room | grasp, lift, sit | — |
-| `corner_seat` | 880 × 880 × 835 | 21683 | free | — | living_room | grasp, lift, sit | — |
-| `foot_section` | 720 × 610 × 435 | 12297 | free | — | living_room | grasp, lift, sit | — |
-| `loveseat` | 1520 × 900 × 835 | 38304 | free | — | living_room | grasp, lift, sit | — |
-| `club_settee` | 1980 × 940 × 835 | 52113 | free | — | living_room | grasp, lift, sit | — |
-| `backless_settee` | 1690 × 620 × 625 | 29338 | free | — | living_room | grasp, lift, sit | — |
-| `window_seat` | 1350 × 560 × 435 | 21168 | free | — | living_room | grasp, lift, sit | — |
-| `cinema_sofa` | 2120 × 980 × 1003 | 58172 | free | — | living_room | grasp, lift, sit | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `armless_seat` | 720 × 880 × 835 | 17740 | free | — | living_room | grasp, lift, sit | — | — |
+| `left_chaise` | 900 × 1510 × 835 | 38052 | free | — | living_room | grasp, lift, sit | — | — |
+| `right_chaise` | 900 × 1510 × 835 | 38052 | free | — | living_room | grasp, lift, sit | — | [IKEA JÄTTEBO Right Chaise Module](https://www.ikea.com/us/en/p/jaettebo-chaise-module-right-with-armrest-tonerud-gray-s89494593/) |
+| `corner_seat` | 880 × 880 × 835 | 21683 | free | — | living_room | grasp, lift, sit | — | — |
+| `foot_section` | 720 × 610 × 435 | 12297 | free | — | living_room | grasp, lift, sit | — | — |
+| `loveseat` | 1520 × 900 × 835 | 38304 | free | — | living_room | grasp, lift, sit | — | [IKEA GLOSTAD Loveseat](https://www.ikea.com/us/en/p/glostad-loveseat-knisa-dark-gray-70489011/) |
+| `club_settee` | 1980 × 940 × 835 | 52113 | free | — | living_room | grasp, lift, sit | — | — |
+| `backless_settee` | 1690 × 620 × 625 | 29338 | free | — | living_room | grasp, lift, sit | — | — |
+| `window_seat` | 1350 × 560 × 435 | 21168 | free | — | living_room | grasp, lift, sit | — | — |
+| `cinema_sofa` | 2120 × 980 × 1003 | 58172 | free | — | living_room | grasp, lift, sit | — | — |
 
 ## fixtures
 
 ![fixtures](catalog/fixtures.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- |
-| `cabinet` | 600 × 634 × 900 | — | articulated | door |
-| `drawers` | 600 × 631 × 900 | — | articulated | drawer_0, drawer_1, drawer_2 |
-| `refrigerator` | 600 × 634 × 1960 | — | articulated | door |
-| `table` | 1350 × 720 × 760 | — | fixed | — |
-| `organizer` | 480 × 304 × 95 | — | fixed | — |
-| `rack` | 960 × 425 × 1440 | — | fixed | — |
-| `sideboard` | 1080 × 634 × 900 | — | articulated | drawer, left_door, right_door |
-| `oven` | 600 × 673 × 900 | — | articulated | door |
-| `microwave` | 522 × 448 × 315 | — | articulated | door |
-| `dishwasher` | 600 × 673 × 900 | — | articulated | door |
-| `sink` | 660 × 600 × 1186 | — | articulated | spout |
-| `desk` | 1600 × 770 × 750 | — | articulated | slide |
-| `lamp` | 186 × 342 × 440 | — | articulated | arm |
-| `chair` | 474 × 478 × 867 | — | fixed | — |
-| `monitor` | 544 × 205 × 457 | — | articulated | swivel |
-| `laptop` | 334 × 228 × 26 | — | articulated | lid |
-| `chest` | 390 × 273 × 166 | — | articulated | lid |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- |
+| `cabinet` | 600 × 634 × 900 | — | articulated | door | — |
+| `drawers` | 600 × 631 × 900 | — | articulated | drawer_0, drawer_1, drawer_2 | — |
+| `refrigerator` | 600 × 634 × 1960 | — | articulated | door | — |
+| `table` | 1350 × 720 × 760 | — | fixed | — | — |
+| `organizer` | 480 × 304 × 95 | — | fixed | — | — |
+| `rack` | 960 × 425 × 1440 | — | fixed | — | — |
+| `sideboard` | 1080 × 634 × 900 | — | articulated | drawer, left_door, right_door | [IKEA SKRUVBY Sideboard](https://www.ikea.com/us/en/p/skruvby-sideboard-white-60568725/) |
+| `oven` | 600 × 673 × 900 | — | articulated | door | — |
+| `microwave` | 522 × 448 × 315 | — | articulated | door | [IKEA TILLREDA Microwave Oven](https://www.ikea.com/us/en/p/tillreda-microwave-oven-white-40493420/) |
+| `dishwasher` | 600 × 673 × 900 | — | articulated | door | — |
+| `sink` | 660 × 600 × 1186 | — | articulated | spout | — |
+| `desk` | 1600 × 770 × 750 | — | articulated | slide | — |
+| `lamp` | 186 × 342 × 440 | — | articulated | arm | — |
+| `chair` | 474 × 478 × 867 | — | fixed | — | — |
+| `monitor` | 544 × 205 × 457 | — | articulated | swivel | — |
+| `laptop` | 334 × 228 × 26 | — | articulated | lid | — |
+| `chest` | 390 × 273 × 166 | — | articulated | lid | — |
 
 ## sorting
 
@@ -4148,18 +4148,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![cubbies](catalog/cubbies.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- |
-| `entry_cubby` | 816 × 385 × 472 | — | fixed | — |
-| `shoe_cubby` | 987 × 382 × 738 | — | fixed | — |
-| `reading_shelf` | 865 × 354 × 1152 | — | fixed | — |
-| `record_shelf` | 750 × 397 × 831 | — | fixed | — |
-| `mail_slots` | 941 × 364 × 1090 | — | fixed | — |
-| `linen_shelf` | 1065 × 469 × 1590 | — | fixed | — |
-| `box_shelf` | 1420 × 430 × 1490 | — | fixed | — |
-| `toy_cubby` | 1200 × 363 × 823 | — | fixed | — |
-| `library_shelf` | 1530 × 355 × 2034 | — | fixed | — |
-| `display_grid` | 1900 × 380 × 1820 | — | fixed | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- |
+| `entry_cubby` | 816 × 385 × 472 | — | fixed | — | — |
+| `shoe_cubby` | 987 × 382 × 738 | — | fixed | — | — |
+| `reading_shelf` | 865 × 354 × 1152 | — | fixed | — | — |
+| `record_shelf` | 750 × 397 × 831 | — | fixed | — | — |
+| `mail_slots` | 941 × 364 × 1090 | — | fixed | — | — |
+| `linen_shelf` | 1065 × 469 × 1590 | — | fixed | — | — |
+| `box_shelf` | 1420 × 430 × 1490 | — | fixed | — | [IKEA IVAR Shelving Unit with Box Shelf](https://www.ikea.com/us/en/p/ivar-shelving-unit-with-box-shelf-pine-s49590577/) |
+| `toy_cubby` | 1200 × 363 × 823 | — | fixed | — | — |
+| `library_shelf` | 1530 × 355 × 2034 | — | fixed | — | — |
+| `display_grid` | 1900 × 380 × 1820 | — | fixed | — | — |
 
 ## tables
 
@@ -4182,18 +4182,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![drawer_banks](catalog/drawer_banks.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- |
-| `bedside_drawers` | 435 × 438 × 521 | — | articulated | drawer_0, drawer_1 |
-| `dresser` | 1032 × 533 × 907 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3 |
-| `filing_unit` | 482 × 679 × 720 | — | articulated | drawer_0, drawer_1, drawer_2 |
-| `tool_drawers` | 781 × 554 × 976 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5 |
-| `parts_drawers` | 575 × 516 × 1194 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5, drawer_6, drawer_7 |
-| `map_drawers` | 1192 × 905 × 890 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4 |
-| `cash_drawer` | 415 × 473 × 407 | — | articulated | drawer_0 |
-| `desk_pedestal` | 390 × 602 × 623 | — | articulated | drawer_0, drawer_1, drawer_2 |
-| `linen_drawers` | 878 × 570 × 1262 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4 |
-| `pantry_drawers` | 531 × 591 × 1443 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5, drawer_6 |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- |
+| `bedside_drawers` | 435 × 438 × 521 | — | articulated | drawer_0, drawer_1 | — |
+| `dresser` | 1032 × 533 × 907 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3 | [IKEA TONSTAD Six-Drawer Dresser](https://www.ikea.com/us/en/p/tonstad-6-drawer-dresser-oak-veneer-00614626/) |
+| `filing_unit` | 482 × 679 × 720 | — | articulated | drawer_0, drawer_1, drawer_2 | — |
+| `tool_drawers` | 781 × 554 × 976 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5 | — |
+| `parts_drawers` | 575 × 516 × 1194 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5, drawer_6, drawer_7 | — |
+| `map_drawers` | 1192 × 905 × 890 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4 | — |
+| `cash_drawer` | 415 × 473 × 407 | — | articulated | drawer_0 | — |
+| `desk_pedestal` | 390 × 602 × 623 | — | articulated | drawer_0, drawer_1, drawer_2 | — |
+| `linen_drawers` | 878 × 570 × 1262 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4 | — |
+| `pantry_drawers` | 531 × 591 × 1443 | — | articulated | drawer_0, drawer_1, drawer_2, drawer_3, drawer_4, drawer_5, drawer_6 | — |
 
 ## cupboards
 
@@ -4623,14 +4623,14 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![lounge](catalog/lounge.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `sectional_sofa` | 2020 × 1449 × 818 | — | fixed | — | living_room | support | — |
-| `reading_armchair` | 804 × 752 × 993 | — | fixed | — | living_room | support | — |
-| `ottoman` | 552 × 528 × 454 | — | fixed | — | living_room | support | — |
-| `daybed` | 1921 × 776 × 776 | — | fixed | — | living_room | support | — |
-| `tv_stand` | 1340 × 448 × 1130 | — | fixed | — | living_room | support | — |
-| `reading_nook` | 1280 × 635 × 1754 | — | fixed | — | living_room | support | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sectional_sofa` | 2020 × 1449 × 818 | — | fixed | — | living_room | support | — | — |
+| `reading_armchair` | 804 × 752 × 993 | — | fixed | — | living_room | support | — | — |
+| `ottoman` | 552 × 528 × 454 | — | fixed | — | living_room | support | — | [IKEA KIVIK Ottoman with Storage](https://www.ikea.com/us/en/p/kivik-ottoman-with-storage-gunnared-beige-s99499670/) |
+| `daybed` | 1921 × 776 × 776 | — | fixed | — | living_room | support | — | [IKEA HEMNES Daybed Frame](https://www.ikea.com/us/en/p/hemnes-daybed-frame-with-3-drawers-white-30349329/) |
+| `tv_stand` | 1340 × 448 × 1130 | — | fixed | — | living_room | support | — | — |
+| `reading_nook` | 1280 × 635 × 1754 | — | fixed | — | living_room | support | — | — |
 
 ## sleeping
 
@@ -4640,7 +4640,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `double_bed` | 1580 × 2109 × 1010 | — | fixed | — | bedroom | support | — | [IKEA IDANÄS Double Bed Frame](https://www.ikea.com/us/en/p/idanaes-bed-frame-white-10458908/) |
 | `bunk_bed` | 1030 × 2077 × 1730 | — | fixed | — | bedroom | support | — | [IKEA MYDAL Bunk Bed](https://www.ikea.com/us/en/p/mydal-bunk-bed-frame-pine-00531891/) |
-| `crib` | 747 × 1296 × 1052 | — | fixed | — | bedroom | support | — | — |
+| `crib` | 747 × 1296 × 1052 | — | fixed | — | bedroom | support | — | [IKEA GONATT Crib](https://www.ikea.com/us/en/p/gonatt-crib-with-drawer-white-30467087/) |
 | `vanity_table` | 1110 × 487 × 1598 | — | fixed | — | bedroom | support | — | — |
 | `wardrobe_rail` | 1084 × 522 × 1633 | — | fixed | — | bedroom | hang | — | — |
 | `valet_stand` | 452 × 331 × 1230 | — | fixed | — | bedroom | hang | — | — |
@@ -4651,12 +4651,12 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `wash_basin` | 631 × 492 × 988 | — | fixed | — | bathroom | contain | — | — |
-| `shower_pan` | 896 × 915 × 125 | — | fixed | — | bathroom | contain | — | — |
+| `wash_basin` | 631 × 492 × 988 | — | fixed | — | bathroom | contain | — | [Homary Oval Stone Resin Wash Basin](https://www.homedepot.com/p/343670472) |
+| `shower_pan` | 896 × 915 × 125 | — | fixed | — | bathroom | contain | — | [KPUY Single Threshold Alcove Shower Pan](https://www.homedepot.com/p/334793905) |
 | `bath_tub` | 1640 × 763 × 598 | — | fixed | — | bathroom | contain | — | — |
-| `toilet` | 411 × 620 × 886 | — | fixed | — | bathroom | support | — | — |
+| `toilet` | 411 × 620 × 886 | — | fixed | — | bathroom | support | — | [Convenient Height Extra Tall Two-Piece Toilet](https://www.homedepot.com/p/307532449) |
 | `towel_tree` | 543 × 335 × 1191 | — | fixed | — | bathroom | hang | — | [Poolmaster 52505 Towel Tree](https://www.homedepot.com/p/304506517) |
-| `shower_bench` | 551 × 366 × 457 | — | fixed | — | bathroom | support | — | — |
+| `shower_bench` | 551 × 366 × 457 | — | fixed | — | bathroom | support | — | [SVOPES Poly Lumber Shower Bench](https://www.homedepot.com/p/334247706) |
 
 ## workplace
 
@@ -4665,7 +4665,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `printer_station` | 761 × 619 × 1045 | — | fixed | — | office | support | — | — |
-| `mail_sorter` | 795 × 364 × 765 | — | fixed | — | office | sort | — | — |
+| `mail_sorter` | 795 × 364 × 765 | — | fixed | — | office | sort | — | [Uline H-4468BL Steel Mail Sorter](https://www.uline.com/Product/Detail/H-4468BL/Mailroom/Mail-Sorter-Steel-30-Compartment-Black) |
 | `standing_lectern` | 632 × 477 × 1159 | — | fixed | — | office | support | — | — |
 | `filing_trolley` | 644 × 476 × 869 | — | fixed | — | office | sort | — | — |
 | `conference_table` | 2251 × 987 × 774 | — | fixed | — | office | support | — | [IKEA MITTZON Conference Table](https://www.ikea.com/us/en/p/mittzon-conference-table-white-s29530546/) |
@@ -4678,7 +4678,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `bus_shelter` | 2670 × 1522 × 2372 | — | fixed | — | street | shelter | — | — |
-| `bollard` | 217 × 217 × 950 | — | fixed | — | street | block | — | — |
+| `bollard` | 217 × 217 × 950 | — | fixed | — | street | block | — | [Uline H-7685 Pour-in-Place Safety Bollard](https://www.uline.com/Product/Detail/H-7685/Safety-Guards-Barriers/Pour-In-Place-Safety-Bollard-55-x-36) |
 | `parcel_drop` | 509 × 460 × 1181 | — | fixed | — | street | insert | — | — |
 | `bike_stand` | 700 × 491 × 873 | — | fixed | — | street | insert | — | — |
 | `street_kiosk` | 604 × 589 × 1824 | — | fixed | — | street | support | — | — |
@@ -4704,12 +4704,12 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![workholding](catalog/workholding.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `parallel_gripper` | 163 × 66 × 112 | — | articulated | left, right | assembly | grip, release | paired |
-| `pcb_holder` | 232 × 147 × 65 | — | articulated | left, right | assembly | align, clamp | paired |
-| `centering_jig` | 184 × 232 × 52 | — | articulated | front, back | assembly | center, clamp | paired |
-| `expanding_mandrel` | 118 × 111 × 94 | — | articulated | left, right | assembly | expand, grip | paired |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `parallel_gripper` | 163 × 66 × 112 | — | articulated | left, right | assembly | grip, release | paired | [ServoCity Servo-Driven Parallel Gripper Kit](https://www.robotshop.com/products/servocity-servo-driven-parallel-gripper-kit-servo-included) |
+| `pcb_holder` | 232 × 147 × 65 | — | articulated | left, right | assembly | align, clamp | paired | — |
+| `centering_jig` | 184 × 232 × 52 | — | articulated | front, back | assembly | center, clamp | paired | — |
+| `expanding_mandrel` | 118 × 111 × 94 | — | articulated | left, right | assembly | expand, grip | paired | — |
 
 ## presses
 
@@ -4765,13 +4765,13 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![access](catalog/access.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `safety_gate` | 904 × 111 × 868 | — | articulated | release, door | entryway | release, swing | latched |
-| `pet_flap` | 364 × 81 × 489 | — | articulated | flap | entryway | swing | — |
-| `swing_barrier` | 1424 × 532 × 894 | — | articulated | boom | entryway | lift | — |
-| `pocket_door` | 1208 × 227 × 2003 | — | articulated | panel | entryway | slide | — |
-| `saloon_doors` | 1030 × 119 × 1476 | — | articulated | left, right | entryway | swing | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `safety_gate` | 904 × 111 × 868 | — | articulated | release, door | entryway | release, swing | latched | — |
+| `pet_flap` | 364 × 81 × 489 | — | articulated | flap | entryway | swing | — | [Ideal Pet Products Cat Flap](https://www.homedepot.com/p/100404349) |
+| `swing_barrier` | 1424 × 532 × 894 | — | articulated | boom | entryway | lift | — | — |
+| `pocket_door` | 1208 × 227 × 2003 | — | articulated | panel | entryway | slide | — | — |
+| `saloon_doors` | 1030 × 119 × 1476 | — | articulated | left, right | entryway | swing | — | [Helhom Pine Wood Saloon Door](https://www.homedepot.com/p/343781193) |
 
 ## windows
 
@@ -4788,13 +4788,13 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![lifting](catalog/lifting.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `forklift_mast` | 812 × 926 × 1605 | — | articulated | carriage | warehouse | lift, support | — |
-| `lift_table` | 595 × 439 × 324 | — | articulated | deck | warehouse | lift, support | — |
-| `loading_ramp` | 784 × 1078 × 226 | — | articulated | deck | warehouse | tilt, support | — |
-| `sorting_pusher` | 674 × 379 × 217 | — | articulated | pusher | warehouse | push, sort | — |
-| `pallet_stop` | 324 × 146 × 217 | — | articulated | stop | warehouse | lift, block | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `forklift_mast` | 812 × 926 × 1605 | — | articulated | carriage | warehouse | lift, support | — | — |
+| `lift_table` | 595 × 439 × 324 | — | articulated | deck | warehouse | lift, support | — | [Southworth Scissor Lift Table](https://www.grainger.com/product/SOUTHWORTH-Scissor-Lift-Table-Not-Powered-4YZ95) |
+| `loading_ramp` | 784 × 1078 × 226 | — | articulated | deck | warehouse | tilt, support | — | [PIG Loading Ramp](https://www.grainger.com/product/PIG-Loading-Ramp-38-in-x-29-1-2AE666) |
+| `sorting_pusher` | 674 × 379 × 217 | — | articulated | pusher | warehouse | push, sort | — | — |
+| `pallet_stop` | 324 × 146 × 217 | — | articulated | stop | warehouse | lift, block | — | — |
 
 ## latching
 
@@ -4983,18 +4983,18 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![machine_tools](catalog/machine_tools.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `cnc_mill` | 1550 × 1137 × 1755 | — | articulated | feed | machine_shop | position, slide | — |
-| `edm_station` | 1220 × 1017 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
-| `surface_grinder` | 1320 × 907 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
-| `pillar_drill` | 670 × 827 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
-| `cnc_router` | 1980 × 1347 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
-| `gantry_inspector` | 1250 × 967 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
-| `fiber_marker` | 840 × 707 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
-| `broach_station` | 895 × 917 × 1700 | — | articulated | feed | machine_shop | position, slide | — |
-| `pcb_router` | 960 × 797 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
-| `gantry_dispenser` | 1470 × 1047 × 1615 | — | articulated | carriage | machine_shop | position, slide | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cnc_mill` | 1550 × 1137 × 1755 | — | articulated | feed | machine_shop | position, slide | — | — |
+| `edm_station` | 1220 × 1017 × 1700 | — | articulated | feed | machine_shop | position, slide | — | — |
+| `surface_grinder` | 1320 × 907 × 1700 | — | articulated | feed | machine_shop | position, slide | — | — |
+| `pillar_drill` | 670 × 827 × 1700 | — | articulated | feed | machine_shop | position, slide | — | — |
+| `cnc_router` | 1980 × 1347 × 1615 | — | articulated | carriage | machine_shop | position, slide | — | [Haas SR Series CNC Sheet Router](https://www.haascnc.com/machines/vertical-mills/sheet-routers.html) |
+| `gantry_inspector` | 1250 × 967 × 1615 | — | articulated | carriage | machine_shop | position, slide | — | — |
+| `fiber_marker` | 840 × 707 × 1700 | — | articulated | feed | machine_shop | position, slide | — | — |
+| `broach_station` | 895 × 917 × 1700 | — | articulated | feed | machine_shop | position, slide | — | — |
+| `pcb_router` | 960 × 797 × 1615 | — | articulated | carriage | machine_shop | position, slide | — | — |
+| `gantry_dispenser` | 1470 × 1047 × 1615 | — | articulated | carriage | machine_shop | position, slide | — | — |
 
 ## kitchen_line
 
@@ -5155,13 +5155,13 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![plant_equipment](catalog/plant_equipment.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `centrifugal_pump` | 1526 × 684 × 860 | — | fixed | — | infrastructure | inspect, service | — |
-| `discharge_header` | 396 × 1470 × 857 | — | fixed | — | infrastructure | connect, inspect | — |
-| `valve_manifold` | 1789 × 589 × 1706 | — | articulated | handwheel | infrastructure | read, turn | — |
-| `level_tank` | 835 × 931 × 2386 | — | fixed | — | infrastructure | read, inspect | — |
-| `pump_control_cabinet` | 946 × 586 × 1914 | — | fixed | — | infrastructure | read, stop | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `centrifugal_pump` | 1526 × 684 × 860 | — | fixed | — | infrastructure | inspect, service | — | — |
+| `discharge_header` | 396 × 1470 × 857 | — | fixed | — | infrastructure | connect, inspect | — | — |
+| `valve_manifold` | 1789 × 589 × 1706 | — | articulated | handwheel | infrastructure | read, turn | — | [Stone Valve Manifold](https://www.grainger.com/product/STONE-Valve-Manifold-For-1-Circuits-600AH6) |
+| `level_tank` | 835 × 931 × 2386 | — | fixed | — | infrastructure | read, inspect | — | — |
+| `pump_control_cabinet` | 946 × 586 × 1914 | — | fixed | — | infrastructure | read, stop | — | — |
 
 ## rooftop_equipment
 
@@ -5206,7 +5206,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `electric_griddle` | 576 × 330 × 83 | — | articulated | control, dial | kitchen | press, switch, heat, turn | powered | [Globe PG36E Electric Griddle](https://www.webstaurantstore.com/globe-pg36e-36-electric-countertop-griddle-5400w/377PG36E.html) |
 | `milk_frother` | 149 × 176 × 296 | — | articulated | control, shaft | kitchen | press, switch, rotate | powered | [Tenzo Handheld Milk Frother](https://www.webstaurantstore.com/tenzo-9-white-handheld-milk-frother-matcha-mixer-11015/40711015.html) |
 | `sandwich_press` | 276 × 250 × 149 | — | articulated | control, lid | kitchen | press, switch, heat | powered | — |
-| `soup_warmer` | 316 × 264 × 270 | — | articulated | control, lid, dial | kitchen | press, switch, heat, turn | powered | — |
+| `soup_warmer` | 316 × 264 × 270 | — | articulated | control, lid, dial | kitchen | press, switch, heat, turn | powered | [Avantco S30CP Copper Soup Kettle Warmer](https://catalog.webstaurantstore.com/avantco-s30cp-11-qt-round-copper-countertop-food-soup-kettle-warmer-120v-400w/177S30CP.html) |
 
 ## powered_electronics
 
@@ -5216,11 +5216,11 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `desk_lantern` | 134 × 158 × 219 | — | articulated | control | workplace | press, switch, illuminate | powered | — |
 | `signal_beacon` | 126 × 142 × 220 | — | articulated | control | workplace | press, switch, illuminate | powered | — |
-| `pocket_radio` | 165 × 67 × 249 | — | articulated | control, tuner | workplace | press, switch, tune, turn | powered | — |
+| `pocket_radio` | 165 × 67 × 249 | — | articulated | control, tuner | workplace | press, switch, tune, turn | powered | [RadioShack Traditional Pocket AM/FM Radio](https://www.target.com/p/-/A-1007348817) |
 | `solder_station` | 252 × 180 × 157 | — | articulated | control | workplace | press, switch, heat | powered | — |
 | `battery_tester` | 130 × 118 × 57 | — | articulated | control | workplace | press, switch, measure | powered | — |
 | `motorized_slider` | 326 × 142 × 77 | — | articulated | control, carriage | workplace | press, switch, slide | powered | — |
-| `turntable_player` | 443 × 364 × 95 | — | articulated | control, shaft | workplace | press, switch, rotate | powered | — |
+| `turntable_player` | 443 × 364 × 95 | — | articulated | control, shaft | workplace | press, switch, rotate | powered | [Electrohome Montrose Wireless Record Player](https://www.target.com/p/-/A-88168974) |
 | `morse_key` | 122 × 124 × 88 | — | articulated | control | workplace | press, switch, signal | powered | — |
 | `air_purifier` | 211 × 212 × 394 | — | articulated | control, shaft | workplace | press, switch, rotate, cool | powered | [Honeywell Allergen Plus HEPA Air Purifier](https://www.target.com/p/-/A-94577173) |
 | `rotary_dimmer` | 198 × 183 × 202 | — | articulated | control, dial | workplace | press, switch, illuminate, turn | powered | — |
@@ -8658,20 +8658,20 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![soft_food](catalog/soft_food.jpg)
 
-| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `glazed_doughnut` | 106 × 106 × 32 | 71 | free | — | kitchen | grasp, compress | — |
-| `custard_flan` | 76 × 76 × 37 | 131 | free | — | kitchen | grasp, compress | — |
-| `macaron` | 44 × 44 × 25 | 18 | free | — | kitchen | grasp, compress | — |
-| `button_mushroom` | 52 × 52 × 42 | 26 | free | — | kitchen | grasp, compress | — |
-| `strawberry` | 37 × 37 × 46 | 21 | free | — | kitchen | grasp, compress | — |
-| `steamed_bun` | 84 × 84 × 51 | 79 | free | — | kitchen | grasp, compress | — |
-| `cupcake` | 68 × 68 × 76 | 82 | free | — | kitchen | grasp, compress | — |
-| `rice_ball` | 70 × 70 × 56 | 108 | free | — | kitchen | grasp, compress | — |
-| `tofu_block` | 92 × 74 × 40 | 271 | free | — | kitchen | grasp, compress | — |
-| `club_sandwich` | 104 × 98 × 56 | 188 | free | — | kitchen | grasp, compress | — |
-| `sponge_cake` | 96 × 48 × 46 | 88 | free | — | kitchen | grasp, compress | — |
-| `salmon_fillet` | 145 × 56 × 20 | 159 | free | — | kitchen | grasp, compress | — |
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `glazed_doughnut` | 106 × 106 × 32 | 71 | free | — | kitchen | grasp, compress | — | — |
+| `custard_flan` | 76 × 76 × 37 | 131 | free | — | kitchen | grasp, compress | — | — |
+| `macaron` | 44 × 44 × 25 | 18 | free | — | kitchen | grasp, compress | — | [Favorite Day Macarons](https://www.target.com/p/-/A-81647303) |
+| `button_mushroom` | 52 × 52 × 42 | 26 | free | — | kitchen | grasp, compress | — | — |
+| `strawberry` | 37 × 37 × 46 | 21 | free | — | kitchen | grasp, compress | — | — |
+| `steamed_bun` | 84 × 84 × 51 | 79 | free | — | kitchen | grasp, compress | — | — |
+| `cupcake` | 68 × 68 × 76 | 82 | free | — | kitchen | grasp, compress | — | [Tastykake Buttercreme Iced Cupcakes](https://www.target.com/p/-/A-14986852) |
+| `rice_ball` | 70 × 70 × 56 | 108 | free | — | kitchen | grasp, compress | — | — |
+| `tofu_block` | 92 × 74 × 40 | 271 | free | — | kitchen | grasp, compress | — | — |
+| `club_sandwich` | 104 × 98 × 56 | 188 | free | — | kitchen | grasp, compress | — | — |
+| `sponge_cake` | 96 × 48 × 46 | 88 | free | — | kitchen | grasp, compress | — | — |
+| `salmon_fillet` | 145 × 56 × 20 | 159 | free | — | kitchen | grasp, compress | — | [C. Wirthy & Co. Atlantic Salmon Fillet](https://www.target.com/p/-/A-54398237) |
 
 ## clothing
 
@@ -8682,7 +8682,7 @@ Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a s
 | `striped_tee` | 820 × 660 × 3 | 170 | free | — | home | pinch, fold, drape | — | [Anna-Kaci Striped Tee](https://www.target.com/p/-/A-1002115179) |
 | `long_sleeve_tee` | 1540 × 704 × 4 | 282 | free | — | home | pinch, fold, drape | — | — |
 | `tank_top` | 420 × 584 × 2 | 89 | free | — | home | pinch, fold, drape | — | [A New Day Tank Top](https://www.target.com/p/-/A-95101553) |
-| `zip_jacket` | 1490 × 700 × 7 | 515 | free | — | home | pinch, fold, drape | — | — |
+| `zip_jacket` | 1490 × 700 × 7 | 515 | free | — | home | pinch, fold, drape | — | [All In Motion Airy Sleek Full Zip Jacket](https://www.target.com/p/-/A-1011257692) |
 | `work_apron` | 1080 × 834 × 5 | 333 | free | — | home | pinch, fold, drape | — | [Alilang Denim Kitchen Apron](https://www.target.com/p/-/A-1010700019) |
 | `leggings` | 450 × 956 × 3 | 215 | free | — | home | pinch, fold, drape | — | — |
 | `running_shorts` | 512 × 365 × 3 | 124 | free | — | home | pinch, fold, drape | — | — |
