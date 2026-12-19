@@ -20,6 +20,7 @@ export function catalogState(version) {
       "browser",
       "robots",
       "visuals",
+      "retail",
       "sizes",
       "catalog",
       "studio-previews",

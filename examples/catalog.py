@@ -186,6 +186,7 @@ def main():
         tiles = []
         entries = [e for e in ra.search(family=family) if e.name in designs]
         adjustable = any(designs[e.name].widths_mm for e in entries)
+        tasks_visible = any(e.environment for e in entries)
         for e in entries:
             model = ra.load(e.name)
             if (
@@ -219,8 +220,10 @@ def main():
                 choices = ", ".join(map(str, designs[e.name].widths_mm)) or "—"
                 row += f" {choices} |"
             row += f" {size} | {mass} | {e.motion} | {joints} |"
-            if e.environment:
-                row += f" {e.environment} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
+            if tasks_visible:
+                row += (
+                    f" {e.environment or '—'} | {', '.join(e.interactions)} | {e.behavior or '—'} |"
+                )
             rows.append(row)
         if draw:
             if family in ra.DISPLAYS:
@@ -236,7 +239,7 @@ def main():
         header = "| Default ID | Width presets (mm) |" if adjustable else "| Asset |"
         header += " X × Y × Z (mm) | Mass (g) | Motion | Joints |"
         rule = "| --- | --- | --- | --- | --- |" + (" --- |" if adjustable else "")
-        if entries[0].environment:
+        if tasks_visible:
             header += " Environment | Task tags | L2 behavior |"
             rule += " --- | --- | --- |"
         lines.extend(

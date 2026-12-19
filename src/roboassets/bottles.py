@@ -26,14 +26,103 @@ def _label(spec, band, color, bottom, top, radius):
     )
 
 
+def _squeeze(spec, color, band, turn):
+    """Closed squeeze pack with a recessed waist and a tapered twist tip."""
+    neck = spec.feature / spec.size[0]
+    cap = {"sriracha_squeeze_bottle": TEAL, "glue_squeeze_bottle": BRASS}.get(spec.product, color)
+    turn(
+        "body",
+        color,
+        (0, 0),
+        (0.85, 0),
+        (0.965, 0.011),
+        (1, 0.04),
+        (1, 0.115),
+        (0.951, 0.225),
+        (0.906, 0.347),
+        (0.914, 0.406),
+        (0.975, 0.498),
+        (0.975, 0.691),
+        (0.952, 0.733),
+        (0.874, 0.779),
+        (neck + 0.071, 0.822),
+        (neck, 0.844),
+        (neck, 0.891),
+        (0, 0.891),
+    )
+    band("label", 0.986, 0.507, 0.685, color, 0.015)
+    band("ring", neck + 0.051, 0.841, 0.859, IVORY)
+    band("cap", neck + 0.083, 0.859, 0.915, cap, 0.092)
+    turn(
+        "nozzle",
+        cap,
+        (0, 0.912),
+        (neck * 0.741, 0.912),
+        (neck * 0.679, 0.927),
+        (neck * 0.376, 0.982),
+        (neck * 0.376, 0.999),
+        (neck * 0.305, 1),
+        (0, 1),
+    )
+    title = spec.product.removesuffix("_squeeze_bottle").upper()
+    return Marking("product", "label", title, size=(0.87, 0.85), style="badge", language="en")
+
+
+def _cleaner(spec, color, band, turn):
+    neck = spec.feature / spec.size[0]
+    turn(
+        "body",
+        color,
+        (0, 0),
+        (0.875, 0),
+        (0.975, 0.012),
+        (1, 0.06),
+        (0.966, 0.15),
+        (0.968, 0.592),
+        (0.94, 0.676),
+        (0.83, 0.751),
+        (neck + 0.07, 0.841),
+        (neck, 0.865),
+        (neck, 0.92),
+        (0, 0.92),
+    )
+    band("label", 0.982, 0.17, 0.583, color, 0.012)
+    band("seal", neck + 0.052, 0.88, 0.899, TEAL)
+    band("cap", neck + 0.074, 0.899, 0.984, IVORY)
+    band("plug", neck * 0.846, 0.977, 1, TEAL)
+    text = spec.product.removesuffix("_bottle").replace("_", "\n").upper()
+    return Marking("product", "label", text, size=(0.85, 0.63), style="badge", language="en")
+
+
 def bottle(spec, parts, color, band, turn):
     name = spec.product
     neck = spec.feature / spec.size[0]
     r, h = spec.size[0] / 2000, spec.size[1] / 1000
+    if name.endswith("_squeeze_bottle"):
+        return _squeeze(spec, color, band, turn)
+    if name in (
+        "cleaner_bottle",
+        "dishwashing_liquid_bottle",
+        "laundry_detergent_bottle",
+        "fabric_softener_bottle",
+        "bleach_bottle",
+        "rubbing_alcohol_bottle",
+        "contact_solution_bottle",
+        "baby_powder_bottle",
+        "vitamin_bottle",
+    ):
+        return _cleaner(spec, color, band, turn)
     oil = name in ("olive_oil", "sesame_oil", "chili_oil", "vinegar")
-    water = name in ("mineral_water", "sparkling_water")
+    water = name in (
+        "mineral_water",
+        "sparkling_water",
+        "cola_bottle",
+        "ginger_ale_bottle",
+        "sports_drink_bottle",
+    )
     gravy = name in ("soy_sauce", "hot_sauce", "teriyaki_sauce", "vanilla_extract", "maple_syrup")
     flip = name in (
+        "sunscreen_bottle",
         "dish_soap",
         "shampoo_bottle",
         "conditioner_bottle",

@@ -13,6 +13,7 @@ export interface Model extends Base {
   kind: "model";
   family: string;
   line?: string;
+  collection?: string;
   motion: "free" | "fixed" | "articulated";
   environment: string | null;
   materials: string[];
@@ -35,6 +36,7 @@ export type Pack = {
     | "browser"
     | "robots"
     | "visuals"
+    | "retail"
     | "sizes"
     | "catalog"
     | "environments"
@@ -482,6 +484,7 @@ function terms(item: Item) {
     item.kind === "model"
       ? [
           categories[category(item)],
+          item.collection,
           item.family,
           item.motion,
           motionLabels[item.motion],

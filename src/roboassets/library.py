@@ -8,6 +8,7 @@ from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
 from .modules import MODULES, build_module
+from .presets import RETAIL
 from .series import OPEN, RECIPES
 
 
@@ -86,6 +87,11 @@ def _entries():
             continue
         if name in DESIGNS:
             yield _task(name, DESIGNS[name])
+            continue
+        if name in RETAIL and RETAIL[name].family != "pantry_boxes":
+            family = RETAIL[name].family
+            material = {"bottles": "polymer", "tins": "steel", "jars": "glass"}[family]
+            yield Entry(name, family, "free", "retail", ("grasp", "place"), (material,))
             continue
         if name in RECIPES.aliases:
             family = RECIPES.aliases[name][0].family

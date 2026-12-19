@@ -103,6 +103,24 @@ function expand(library) {
       });
 }
 
+export function retail(files, version) {
+  const index = JSON.parse(Buffer.from(files["index.json"]));
+  assert.equal(index.version, version);
+  assert.equal(index.units, "mm");
+  return index.models.map((row) => {
+    const stem = row.family + "/" + row.name;
+    return {
+      ...row,
+      kind: "Models",
+      collection: "retail expansion",
+      codes: [],
+      joints: [],
+      file: deflateSync(files[stem + ".glb"]).toString("base64"),
+      native: Buffer.from(files[stem + ".ggg"]).toString("base64"),
+    };
+  });
+}
+
 export function release(version = releaseVersion()) {
   const archive = readFileSync(`../docs/browser-${version}.zip`);
   const files = unzipSync(archive);
@@ -127,6 +145,15 @@ export function release(version = releaseVersion()) {
   const robots = unzipSync(robotArchive);
   const robotIndex = addWristTools(entries, robots);
   assert.equal(robotIndex.version, version);
+  const products = unzipSync(readFileSync(`../docs/retail-${version}.zip`));
+  const extra = retail(products, version);
+  const retailPreviews = Object.fromEntries(
+    extra.map(({ name }) => [
+      name + ".webp",
+      products["previews/" + name + ".webp"],
+    ]),
+  );
+  entries.push(...extra);
   addPatterns(entries);
   const hash = createHash("sha256").update(archive);
   if (robotIndex.mounts) hash.update(robotArchive);
@@ -135,6 +162,7 @@ export function release(version = releaseVersion()) {
     entries,
     robots,
     robotIndex,
+    retailPreviews,
     revised: new Set(revised.map((row) => row.name)),
     meshDigest: createHash("sha256").update(meshes).digest("hex"),
     digest: hash.digest("hex"),

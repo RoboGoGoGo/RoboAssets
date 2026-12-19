@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10352);
+  assert.equal(models.length, 10422);
   assert.equal(catalog.filters.family.length, 414);
-  assert.equal(catalog.designs.length, 5712);
+  assert.equal(catalog.designs.length, 5782);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 41);
@@ -51,7 +51,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 7);
+  assert.equal(catalog.downloads.length, 8);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -655,4 +655,29 @@ test("Studio refuses thumbnail-size or damaged previews", () => {
   thumb.writeUIntLE(144 - 1, 24, 3);
   thumb.writeUIntLE(112 - 1, 27, 3);
   assert.throws(() => checkPreview(thumb, "model", "thumbnail"), /resolution/);
+});
+
+test("retail search and downloads include the new packaging", () => {
+  const pack = catalog.downloads.find(({ id }) => id === "retail");
+  const files = unzipSync(read(pack.file));
+  const { models } = JSON.parse(Buffer.from(files["index.json"]));
+  assert.equal(models.length, 70);
+  assert.deepEqual(
+    ids({ q: "retail expansion" }).sort(),
+    models.map((m) => m.name).sort(),
+  );
+  const mustard = ids({ q: "mustard squeeze bottle" });
+  assert(mustard.includes("mustard_squeeze_bottle"));
+  assert(mustard.includes("oval_mustard_squeeze_bottle"));
+  assert(mustard.every((name) => byName.get(name).family === "bottles"));
+  for (const { name, family } of models) {
+    assert.deepEqual(
+      read(name + ".webp"),
+      Buffer.from(files["previews/" + name + ".webp"]),
+    );
+    assert.deepEqual(
+      Buffer.from(packet(name).native, "base64"),
+      Buffer.from(files[family + "/" + name + ".ggg"]),
+    );
+  }
 });

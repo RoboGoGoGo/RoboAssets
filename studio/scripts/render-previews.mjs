@@ -2,14 +2,32 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
-import { zipSync } from "fflate";
+import { unzipSync, zipSync } from "fflate";
 import ts from "typescript";
 import { launchBrowser } from "./chromium.mjs";
 
-import { release, types, checkPreview } from "./release.mjs";
-const { version, entries, revised, meshDigest, digest: hash } = release();
+import {
+  release,
+  retail,
+  releaseVersion,
+  types,
+  checkPreview,
+} from "./release.mjs";
+const staged =
+  process.argv[2] === "--retail"
+    ? unzipSync(readFileSync("generated/retail.zip"))
+    : null;
+const {
+  version,
+  entries,
+  revised,
+  meshDigest,
+  digest: hash,
+} = staged
+  ? { version: releaseVersion(), entries: retail(staged, releaseVersion()) }
+  : release();
 const meshesOnly = process.argv[2] === "--meshes";
-const args = meshesOnly ? [...revised] : process.argv.slice(2);
+const args = staged ? [] : meshesOnly ? [...revised] : process.argv.slice(2);
 // Version render logic separately from each model. Adding a room should not
 // invalidate previews for thousands of unchanged meshes.
 const inputs = createHash("sha256");
@@ -106,7 +124,15 @@ try {
     checkPreview(previews[`${name}.webp`], kind, name);
     if (++count % 200 === 0 || args.length) console.log(count, name, target);
   }
-  if (!args.length || meshesOnly) {
+  if (staged) {
+    for (const [name, data] of Object.entries(previews))
+      staged["previews/" + name] = data;
+    writeFileSync(
+      `../docs/retail-${version}.zip`,
+      zipSync(staged, { level: 6, mtime: new Date(2020, 0, 1) }),
+    );
+    console.log("Packed", count, "retail models and previews");
+  } else if (!args.length || meshesOnly) {
     previews["meshes.sha256"] = Buffer.from(meshDigest);
     previews["source.sha256"] = Buffer.from(hash + "\n");
     previews["LICENSE-CONTENT"] = readFileSync("../LICENSE-CONTENT");

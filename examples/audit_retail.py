@@ -1,0 +1,70 @@
+"""Find missing products and packaging in a list of object labels."""
+
+import argparse
+import re
+from pathlib import Path
+
+import roboassets as ra
+
+FAMILIES = {
+    "bottles": "bottle",
+    "pump_bottles": "pump bottle",
+    "jars": "jar",
+    "tins": "tin",
+    "pantry_boxes": "box",
+    "cartons": "carton",
+}
+PACKAGING = set(
+    "bottle squeeze oval flip cap pump trigger spray jar tin box carton pouch bag tube".split()
+)
+ALIASES = {"can": "tin", "crackers": "cracker", "sprayer": "spray"}
+
+
+def words(text):
+    text = text.casefold().replace("_", " ").replace("cleaning liquid", "cleaner")
+    return {ALIASES.get(w, w) for w in re.findall(r"[a-z0-9]+", text)} - {"of", "a", "the"}
+
+
+def inventory():
+    for design in ra.designs():
+        if design.family not in FAMILIES:
+            continue
+        name = design.default_id
+        tags = words(name) | words(FAMILIES[design.family])
+        if design.family == "bottles" and any(p.name == "trigger" for p in ra.load(name).parts):
+            tags.update(("spray", "trigger"))
+        yield name, tags
+
+
+def audit(labels):
+    products = dict(inventory())
+    for label in labels:
+        required = words(label)
+        product = required - PACKAGING
+        if not product:
+            raise ValueError(f"Include the product name in {label!r}")
+        related = [name for name, tags in products.items() if product <= tags]
+        matches = [name for name in related if required <= products[name]]
+        status = "candidate" if matches else "missing package" if related else "missing product"
+        yield label, status, matches or related
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("labels", nargs="*")
+    parser.add_argument("--file", type=Path, help="One label per line")
+    args = parser.parse_args()
+    labels = args.labels
+    if args.file:
+        labels.extend(s.strip() for s in args.file.read_text().splitlines() if s.strip())
+    if not labels:
+        parser.error("Supply labels or --file")
+    try:
+        for label, status, names in audit(dict.fromkeys(labels)):
+            print(status, label, ", ".join(names), sep="\t")
+    except ValueError as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

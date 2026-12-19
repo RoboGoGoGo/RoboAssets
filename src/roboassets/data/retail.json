@@ -1,0 +1,86 @@
+[
+  {
+    "family": "bottles",
+    "detail": "Neck diameter in mm. The first ten have tapered dispensing nozzles.",
+    "rows": [
+      ["mustard_squeeze_bottle", 55, 181, 287, "gold", 28],
+      ["ketchup_squeeze_bottle", 62, 204, 406, "red", 33],
+      ["mayonnaise_squeeze_bottle", 74, 191, 476, "ivory", 40],
+      ["honey_squeeze_bottle", 65, 173, 513, "brass", 31],
+      ["sriracha_squeeze_bottle", 71, 244, 688, "red", 32],
+      ["barbecue_squeeze_bottle", 68, 209, 553, "clay", 38],
+      ["chocolate_squeeze_bottle", 78, 215, 663, "plum", 36],
+      ["caramel_squeeze_bottle", 53, 196, 356, "kraft", 25],
+      ["glue_squeeze_bottle", 47, 148, 166, "ivory", 24],
+      ["paint_squeeze_bottle", 51, 162, 225, "blue", 29],
+      ["cleaner_bottle", 80, 235, 775, "ivory", 35],
+      ["dishwashing_liquid_bottle", 63, 219, 527, "mint", 30],
+      ["laundry_detergent_bottle", 98, 266, 1460, "blue", 51],
+      ["fabric_softener_bottle", 89, 274, 1268, "pink", 49],
+      ["bleach_bottle", 91, 249, 1210, "ivory", 34],
+      ["rubbing_alcohol_bottle", 61, 157, 343, "ivory", 26],
+      ["contact_solution_bottle", 56, 179, 342, "blue", 25],
+      ["sunscreen_bottle", 49, 151, 211, "citrus", 29],
+      ["baby_powder_bottle", 69, 174, 244, "pink", 39],
+      ["vitamin_bottle", 64, 106, 132, "clay", 46],
+      ["lemon_juice_bottle", 57, 164, 321, "gold", 26],
+      ["lime_juice_bottle", 53, 167, 306, "leaf", 26],
+      ["orange_juice_bottle", 86, 226, 975, "citrus", 42],
+      ["iced_tea_bottle", 68, 213, 535, "clay", 32],
+      ["kombucha_bottle", 67, 224, 608, "teal", 31],
+      ["cola_bottle", 70, 229, 596, "plum", 28],
+      ["ginger_ale_bottle", 61, 198, 417, "leaf", 27],
+      ["smoothie_bottle", 73, 159, 468, "pink", 44],
+      ["protein_shake_bottle", 75, 187, 489, "kraft", 47],
+      ["sports_drink_bottle", 77, 222, 761, "blue", 37]
+    ]
+  },
+  {
+    "family": "tins",
+    "detail": "Number of rolled ribs.",
+    "rows": [
+      ["tomato_soup_tin", 66, 101, 349, "red", 2],
+      ["chicken_soup_tin", 74, 112, 451, "gold", 3],
+      ["green_peas_tin", 75, 105, 418, "leaf", 4],
+      ["pineapple_tin", 87, 114, 588, "gold", 1],
+      ["black_beans_tin", 73, 109, 448, "ink", 3],
+      ["olives_tin", 65, 144, 410, "teal", 2],
+      ["lentil_soup_tin", 83, 116, 561, "clay", 4],
+      ["evaporated_milk_tin", 74, 91, 412, "blue", 1],
+      ["coffee_can", 102, 139, 414, "plum", 0],
+      ["dog_food_tin", 76, 119, 462, "mint", 3]
+    ]
+  },
+  {
+    "family": "jars",
+    "detail": "Lid diameter as a percentage of body width.",
+    "rows": [
+      ["peanut_butter_jar", 82, 124, 533, "kraft", 93],
+      ["strawberry_jam_jar", 78, 97, 466, "red", 82],
+      ["hazelnut_spread_jar", 86, 113, 519, "plum", 91],
+      ["pickled_onions_jar", 85, 153, 692, "ivory", 80],
+      ["green_olives_jar", 61, 157, 463, "leaf", 76],
+      ["baby_food_jar", 58, 67, 173, "citrus", 88],
+      ["cinnamon_jar", 45, 107, 118, "clay", 92],
+      ["pepper_jar", 49, 115, 148, "ink", 89],
+      ["curry_paste_jar", 63, 84, 265, "red", 84],
+      ["instant_coffee_jar", 91, 176, 518, "kraft", 81]
+    ]
+  },
+  {
+    "family": "pantry_boxes",
+    "detail": "Printed panel width as a percentage of the front.",
+    "rows": [
+      ["sugar_box", 90, 38, 176, 514, "gold", 86],
+      ["cracker_box", 159, 60, 210, 411, "red", 83],
+      ["pudding_mix_box", 110, 35, 89, 187, "plum", 87],
+      ["gelatin_box", 85, 28, 73, 97, "red", 78],
+      ["jelly_box", 70, 26, 84, 103, "citrus", 84],
+      ["macaroni_box", 104, 43, 183, 246, "blue", 78],
+      ["pancake_mix_box", 153, 81, 235, 946, "gold", 72],
+      ["baking_soda_box", 89, 53, 122, 474, "citrus", 77],
+      ["salt_box", 94, 61, 155, 781, "teal", 69],
+      ["lasagna_box", 101, 52, 274, 506, "kraft", 74]
+    ]
+  }
+]

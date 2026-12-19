@@ -1,6 +1,6 @@
 # Asset catalog
 
-5,712 designs across 414 families. Each design appears once at its default size. Previews are scaled separately.
+5,782 designs across 414 families. Each design appears once at its default size. Previews are scaled separately.
 
 Load the listed ID with `ra.load(name)`. Dimensions include trim and handles at rest. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
@@ -8,7 +8,7 @@ Adjustable designs accept any whole millimetre from the first to the last listed
 
 Try `ra.designs(width_mm=191)` and `ra.create("toy_castles/sandstone_citadel", width_mm=191)` when building a scene.
 
-Use `ra.search()` for all 10,352 preset IDs or `ra.search(width_mm=203)` for a stocked width.
+Use `ra.search()` for all 10,422 preset IDs or `ra.search(width_mm=203)` for a stocked width.
 
 [household](#household) · [drinkware](#drinkware) · [turned_parts](#turned_parts) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [tea_cups](#tea_cups) · [tumblers](#tumblers) · [dessert_stems](#dessert_stems) · [dipping_dishes](#dipping_dishes) · [flower_vases](#flower_vases) · [storage_crocks](#storage_crocks) · [carafes](#carafes) · [mortars](#mortars) · [catchalls](#catchalls) · [cachepots](#cachepots) · [sauce_pans](#sauce_pans) · [griddle_plates](#griddle_plates) · [box_graters](#box_graters) · [straining_baskets](#straining_baskets) · [carving_forks](#carving_forks) · [pasta_cutters](#pasta_cutters) · [pastry_stamps](#pastry_stamps) · [ice_molds](#ice_molds) · [bottle_carriers](#bottle_carriers) · [pepper_mills](#pepper_mills) · [soap_dishes](#soap_dishes) · [bath_caddies](#bath_caddies) · [pill_sorters](#pill_sorters) · [ointment_tubes](#ointment_tubes) · [pump_bottles](#pump_bottles) · [pocket_combs](#pocket_combs) · [shaving_brushes](#shaving_brushes) · [roller_massagers](#roller_massagers) · [reflex_hammers](#reflex_hammers) · [specimen_racks](#specimen_racks) · [ring_binders](#ring_binders) · [clipboards](#clipboards) · [file_sorters](#file_sorters) · [desktop_punches](#desktop_punches) · [tape_dispensers](#tape_dispensers) · [stamp_pads](#stamp_pads) · [drafting_templates](#drafting_templates) · [counting_frames](#counting_frames) · [page_flags](#page_flags) · [pencil_cups](#pencil_cups) · [xylophones](#xylophones) · [thumb_pianos](#thumb_pianos) · [jingle_sticks](#jingle_sticks) · [toy_castles](#toy_castles) · [brick_plates](#brick_plates) · [stacking_pyramids](#stacking_pyramids) · [domino_tiles](#domino_tiles) · [skateboards](#skateboards) · [table_paddles](#table_paddles) · [hand_grippers](#hand_grippers) · [usb_hubs](#usb_hubs) · [power_strips](#power_strips) · [midi_controllers](#midi_controllers) · [graphics_tablets](#graphics_tablets) · [led_worklights](#led_worklights) · [memory_modules](#memory_modules) · [battery_chargers](#battery_chargers) · [portable_projectors](#portable_projectors) · [rack_switches](#rack_switches) · [desktop_calculators](#desktop_calculators) · [pipe_wrenches](#pipe_wrenches) · [hand_planes](#hand_planes) · [wood_rasps](#wood_rasps) · [socket_rails](#socket_rails) · [feeler_gauges](#feeler_gauges) · [tap_handles](#tap_handles) · [putty_knives](#putty_knives) · [notched_trowels](#notched_trowels) · [pin_vises](#pin_vises) · [sanding_blocks](#sanding_blocks) · [dowel_arrays](#dowel_arrays) · [dowel_sockets](#dowel_sockets) · [keyway_plugs](#keyway_plugs) · [keyway_beds](#keyway_beds) · [slotted_shims](#slotted_shims) · [roller_guides](#roller_guides) · [heat_sinks](#heat_sinks) · [cable_combs](#cable_combs) · [pallet_collars](#pallet_collars) · [transit_trays](#transit_trays) · [motor_coaches](#motor_coaches) · [double_deckers](#double_deckers) · [street_trams](#street_trams) · [freight_wagons](#freight_wagons) · [tank_wagons](#tank_wagons) · [rail_locomotives](#rail_locomotives) · [container_ships](#container_ships) · [harbor_tugs](#harbor_tugs) · [deck_barges](#deck_barges) · [survey_rovers](#survey_rovers) · [chocolate_slabs](#chocolate_slabs) · [egg_cartons](#egg_cartons) · [produce_punnets](#produce_punnets) · [sushi_trays](#sushi_trays) · [bakery_loaves](#bakery_loaves) · [seed_trays](#seed_trays) · [garden_forks](#garden_forks) · [plant_labels](#plant_labels) · [watering_cans](#watering_cans) · [bird_feeders](#bird_feeders) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [room_decor](#room_decor) · [robot_hands](#robot_hands) · [marine_robots](#marine_robots) · [tracked_robots](#tracked_robots) · [aerial_robots](#aerial_robots) · [legged_robots](#legged_robots) · [humanoid_robots](#humanoid_robots) · [mobile_manipulators](#mobile_manipulators) · [warehouse_robots](#warehouse_robots) · [cleaning_robots](#cleaning_robots) · [service_robots](#service_robots) · [delivery_robots](#delivery_robots) · [robot_accessories](#robot_accessories) · [automation_parts](#automation_parts) · [dock_equipment](#dock_equipment) · [toolroom_equipment](#toolroom_equipment) · [recording_equipment](#recording_equipment) · [grasp_equipment](#grasp_equipment) · [greenhouse_equipment](#greenhouse_equipment) · [coffee_equipment](#coffee_equipment) · [marine_equipment](#marine_equipment) · [flight_equipment](#flight_equipment) · [stock_handling](#stock_handling) · [ward_equipment](#ward_equipment) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [passenger_vehicles](#passenger_vehicles) · [truck_chassis](#truck_chassis) · [truck_bodies](#truck_bodies) · [depot_vehicles](#depot_vehicles) · [public_transport](#public_transport) · [shopping_equipment](#shopping_equipment) · [dry_groceries](#dry_groceries) · [chilled_groceries](#chilled_groceries) · [beverage_packs](#beverage_packs) · [fixture_plates](#fixture_plates) · [fixture_studs](#fixture_studs) · [fixture_hardware](#fixture_hardware) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [console_tables](#console_tables) · [nightstands](#nightstands) · [record_consoles](#record_consoles) · [potting_benches](#potting_benches) · [work_islands](#work_islands) · [display_counters](#display_counters) · [shoe_benches](#shoe_benches) · [raised_walkways](#raised_walkways) · [instrument_carts](#instrument_carts) · [packing_stations](#packing_stations) · [bench_vises](#bench_vises) · [linear_shuttles](#linear_shuttles) · [ticket_presses](#ticket_presses) · [slide_bolts](#slide_bolts) · [lift_stages](#lift_stages) · [indexing_dials](#indexing_dials) · [hand_capstans](#hand_capstans) · [barrier_arms](#barrier_arms) · [swing_diverters](#swing_diverters) · [hinged_cases](#hinged_cases) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [store_bays](#store_bays) · [retail_counters](#retail_counters) · [wall_sections](#wall_sections) · [window_bays](#window_bays) · [swing_doors](#swing_doors) · [sliding_doors](#sliding_doors) · [positioning_stages](#positioning_stages) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [room_floors](#room_floors) · [robot_arms](#robot_arms) · [robot_docks](#robot_docks) · [transit_stops](#transit_stops) · [turning_equipment](#turning_equipment) · [stage_equipment](#stage_equipment) · [terrain_equipment](#terrain_equipment) · [plant_equipment](#plant_equipment) · [rooftop_equipment](#rooftop_equipment) · [cell_equipment](#cell_equipment) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [cabover_fleet](#cabover_fleet) · [bonnet_fleet](#bonnet_fleet) · [tandem_fleet](#tandem_fleet) · [crew_cab_fleet](#crew_cab_fleet) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
 
@@ -55,16 +55,16 @@ Use `ra.search()` for all 10,352 preset IDs or `ra.search(width_mm=203)` for a s
 | `latte_bowl` | 120 × 120 × 68 | 295 | free | — | cafe | grasp, fill, pour | — |
 | `matcha_chawan` | 130 × 130 × 76 | 392 | free | — | cafe | grasp, fill, pour | — |
 | `cold_brew_glass` | 75 × 75 × 152 | 282 | free | — | cafe | grasp, fill, pour | — |
-| `espresso_cup` | 61 × 61 × 58 | 99 | free | — |
-| `tea_cup` | 88 × 88 × 72 | 146 | free | — |
-| `juice_cup` | 73 × 73 × 107 | 129 | free | — |
-| `coffee_beaker` | 89 × 89 × 121 | 246 | free | — |
-| `latte_cup` | 99 × 99 × 108 | 292 | free | — |
-| `water_goblet` | 82 × 82 × 149 | 221 | free | — |
-| `camp_cup` | 90 × 90 × 85 | 94 | free | — |
-| `soda_cup` | 98 × 98 × 165 | 121 | free | — |
-| `smoothie_cup` | 104 × 104 × 178 | 153 | free | — |
-| `sample_cup` | 52 × 52 × 61 | 31 | free | — |
+| `espresso_cup` | 61 × 61 × 58 | 99 | free | — | — |  | — |
+| `tea_cup` | 88 × 88 × 72 | 146 | free | — | — |  | — |
+| `juice_cup` | 73 × 73 × 107 | 129 | free | — | — |  | — |
+| `coffee_beaker` | 89 × 89 × 121 | 246 | free | — | — |  | — |
+| `latte_cup` | 99 × 99 × 108 | 292 | free | — | — |  | — |
+| `water_goblet` | 82 × 82 × 149 | 221 | free | — | — |  | — |
+| `camp_cup` | 90 × 90 × 85 | 94 | free | — | — |  | — |
+| `soda_cup` | 98 × 98 × 165 | 121 | free | — | — |  | — |
+| `smoothie_cup` | 104 × 104 × 178 | 153 | free | — | — |  | — |
+| `sample_cup` | 52 × 52 × 61 | 31 | free | — | — |  | — |
 
 ## turned_parts
 
@@ -98,82 +98,142 @@ Use `ra.search()` for all 10,352 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![bottles](catalog/bottles.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- | --- |
-| `olive_oil` | — | 78 × 78 × 301 | 920 | free | — |
-| `vinegar` | — | 66 × 66 × 247 | 630 | free | — |
-| `soy_sauce` | — | 58 × 58 × 186 | 328 | free | — |
-| `mineral_water` | — | 83 × 83 × 284 | 1050 | free | — |
-| `juice_bottle` | — | 92 × 92 × 235 | 962 | free | — |
-| `ketchup` | — | 71 × 71 × 221 | 530 | free | — |
-| `maple_syrup` | — | 89 × 89 × 190 | 675 | free | — |
-| `milk_bottle` | — | 86 × 86 × 256 | 1100 | free | — |
-| `hot_sauce` | — | 44 × 44 × 174 | 190 | free | — |
-| `travel_flask` | — | 73 × 73 × 212 | 320 | free | — |
-| `sesame_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 222 | 632 | free | — |
-| `chili_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 191 | 498 | free | — |
-| `grape_juice_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 236 | 721 | free | — |
-| `sparkling_water_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 262 | 811 | free | — |
-| `salad_dressing_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 186 | 423 | free | — |
-| `teriyaki_sauce_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 201 | 569 | free | — |
-| `dish_soap_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 218 | 604 | free | — |
-| `shampoo_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 184 | 413 | free | — |
-| `conditioner_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 179 | 402 | free | — |
-| `vanilla_extract_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 154 | 358 | free | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `olive_oil` | — | 78 × 78 × 301 | 920 | free | — | — |  | — |
+| `vinegar` | — | 66 × 66 × 247 | 630 | free | — | — |  | — |
+| `soy_sauce` | — | 58 × 58 × 186 | 328 | free | — | — |  | — |
+| `mineral_water` | — | 83 × 83 × 284 | 1050 | free | — | — |  | — |
+| `juice_bottle` | — | 92 × 92 × 235 | 962 | free | — | — |  | — |
+| `ketchup` | — | 71 × 71 × 221 | 530 | free | — | — |  | — |
+| `maple_syrup` | — | 89 × 89 × 190 | 675 | free | — | — |  | — |
+| `milk_bottle` | — | 86 × 86 × 256 | 1100 | free | — | — |  | — |
+| `hot_sauce` | — | 44 × 44 × 174 | 190 | free | — | — |  | — |
+| `travel_flask` | — | 73 × 73 × 212 | 320 | free | — | — |  | — |
+| `mustard_squeeze_bottle` | — | 55 × 55 × 181 | 287 | free | — | retail | grasp, place | — |
+| `ketchup_squeeze_bottle` | — | 62 × 62 × 204 | 406 | free | — | retail | grasp, place | — |
+| `mayonnaise_squeeze_bottle` | — | 74 × 74 × 191 | 476 | free | — | retail | grasp, place | — |
+| `honey_squeeze_bottle` | — | 65 × 65 × 173 | 513 | free | — | retail | grasp, place | — |
+| `sriracha_squeeze_bottle` | — | 71 × 71 × 244 | 688 | free | — | retail | grasp, place | — |
+| `barbecue_squeeze_bottle` | — | 68 × 68 × 209 | 553 | free | — | retail | grasp, place | — |
+| `chocolate_squeeze_bottle` | — | 78 × 78 × 215 | 663 | free | — | retail | grasp, place | — |
+| `caramel_squeeze_bottle` | — | 53 × 53 × 196 | 356 | free | — | retail | grasp, place | — |
+| `glue_squeeze_bottle` | — | 47 × 47 × 148 | 166 | free | — | retail | grasp, place | — |
+| `paint_squeeze_bottle` | — | 51 × 51 × 162 | 225 | free | — | retail | grasp, place | — |
+| `cleaner_bottle` | — | 80 × 80 × 235 | 775 | free | — | retail | grasp, place | — |
+| `dishwashing_liquid_bottle` | — | 63 × 63 × 219 | 527 | free | — | retail | grasp, place | — |
+| `laundry_detergent_bottle` | — | 98 × 98 × 266 | 1460 | free | — | retail | grasp, place | — |
+| `fabric_softener_bottle` | — | 89 × 89 × 274 | 1268 | free | — | retail | grasp, place | — |
+| `bleach_bottle` | — | 91 × 91 × 249 | 1210 | free | — | retail | grasp, place | — |
+| `rubbing_alcohol_bottle` | — | 61 × 61 × 157 | 343 | free | — | retail | grasp, place | — |
+| `contact_solution_bottle` | — | 56 × 56 × 179 | 342 | free | — | retail | grasp, place | — |
+| `sunscreen_bottle` | — | 49 × 49 × 151 | 211 | free | — | retail | grasp, place | — |
+| `baby_powder_bottle` | — | 69 × 69 × 174 | 244 | free | — | retail | grasp, place | — |
+| `vitamin_bottle` | — | 64 × 64 × 106 | 132 | free | — | retail | grasp, place | — |
+| `lemon_juice_bottle` | — | 57 × 57 × 164 | 321 | free | — | retail | grasp, place | — |
+| `lime_juice_bottle` | — | 53 × 53 × 167 | 306 | free | — | retail | grasp, place | — |
+| `orange_juice_bottle` | — | 86 × 86 × 226 | 975 | free | — | retail | grasp, place | — |
+| `iced_tea_bottle` | — | 68 × 68 × 213 | 535 | free | — | retail | grasp, place | — |
+| `kombucha_bottle` | — | 67 × 67 × 224 | 608 | free | — | retail | grasp, place | — |
+| `cola_bottle` | — | 70 × 70 × 229 | 596 | free | — | retail | grasp, place | — |
+| `ginger_ale_bottle` | — | 61 × 61 × 198 | 417 | free | — | retail | grasp, place | — |
+| `smoothie_bottle` | — | 73 × 73 × 159 | 468 | free | — | retail | grasp, place | — |
+| `protein_shake_bottle` | — | 75 × 75 × 187 | 489 | free | — | retail | grasp, place | — |
+| `sports_drink_bottle` | — | 77 × 77 × 222 | 761 | free | — | retail | grasp, place | — |
+| `sesame_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 222 | 632 | free | — | — |  | — |
+| `chili_oil_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 191 | 498 | free | — | — |  | — |
+| `grape_juice_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 236 | 721 | free | — | — |  | — |
+| `sparkling_water_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 262 | 811 | free | — | — |  | — |
+| `salad_dressing_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 186 | 423 | free | — | — |  | — |
+| `teriyaki_sauce_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 201 | 569 | free | — | — |  | — |
+| `dish_soap_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 218 | 604 | free | — | — |  | — |
+| `shampoo_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 184 | 413 | free | — | — |  | — |
+| `conditioner_bottle_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 179 | 402 | free | — | — |  | — |
+| `vanilla_extract_70mm` | 50, 60, 70, 80, 90 | 70 × 70 × 154 | 358 | free | — | — |  | — |
+| `oval_mustard_squeeze_bottle` | — | 86 × 53 × 190 | 505 | free | — | retail | grasp, place | — |
+| `oval_ketchup_squeeze_bottle` | — | 82 × 57 × 224 | 620 | free | — | retail | grasp, place | — |
+| `oval_mayonnaise_squeeze_bottle` | — | 91 × 62 × 198 | 565 | free | — | retail | grasp, place | — |
+| `mustard_flip_cap_bottle` | — | 76 × 49 × 158 | 321 | free | — | retail | grasp, place | — |
+| `surface_cleaner_bottle` | — | 92 × 54 × 241 | 708 | free | — | household | grasp, place | — |
+| `window_cleaner_bottle` | — | 120 × 59 × 267 | 809 | free | — | household | grasp, place | — |
+| `stain_remover_bottle` | — | 101 × 61 × 254 | 790 | free | — | household | grasp, place | — |
+| `oval_shampoo_bottle` | — | 78 × 44 × 201 | 437 | free | — | retail | grasp, place | — |
+| `oval_hand_lotion_bottle` | — | 75 × 46 × 184 | 365 | free | — | retail | grasp, place | — |
+| `squeeze_glue_bottle` | — | 68 × 33 × 146 | 165 | free | — | retail | grasp, place | — |
 
 ## tins
 
 ![tins](catalog/tins.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- | --- |
-| `soup_tin` | — | 76 × 76 × 111 | 452 | free | — |
-| `corn_tin` | — | 74 × 74 × 88 | 357 | free | — |
-| `tuna_tin` | — | 86 × 86 × 41 | 197 | free | — |
-| `beans_tin` | — | 72 × 72 × 114 | 454 | free | — |
-| `tomato_paste` | — | 53 × 53 × 80 | 183 | free | — |
-| `tea_tin` | — | 94 × 94 × 145 | 290 | free | — |
-| `coffee_tin` | — | 128 × 128 × 155 | 613 | free | — |
-| `biscuit_tin` | — | 191 × 191 × 68 | 660 | free | — |
-| `cocoa_tin` | — | 92 × 92 × 117 | 321 | free | — |
-| `pet_food_tin` | — | 69 × 69 × 61 | 205 | free | — |
-| `peach_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 119 | 583 | free | — |
-| `chickpea_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 124 | 601 | free | — |
-| `sardine_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 44 | 163 | free | — |
-| `salmon_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 69 | 298 | free | — |
-| `chili_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 132 | 656 | free | — |
-| `coconut_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 127 | 628 | free | — |
-| `mint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 32 | 91 | free | — |
-| `fruit_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 153 | 763 | free | — |
-| `matcha_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 96 | 169 | free | — |
-| `paint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 107 | 581 | free | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `soup_tin` | — | 76 × 76 × 111 | 452 | free | — | — |  | — |
+| `corn_tin` | — | 74 × 74 × 88 | 357 | free | — | — |  | — |
+| `tuna_tin` | — | 86 × 86 × 41 | 197 | free | — | — |  | — |
+| `beans_tin` | — | 72 × 72 × 114 | 454 | free | — | — |  | — |
+| `tomato_paste` | — | 53 × 53 × 80 | 183 | free | — | — |  | — |
+| `tea_tin` | — | 94 × 94 × 145 | 290 | free | — | — |  | — |
+| `coffee_tin` | — | 128 × 128 × 155 | 613 | free | — | — |  | — |
+| `biscuit_tin` | — | 191 × 191 × 68 | 660 | free | — | — |  | — |
+| `cocoa_tin` | — | 92 × 92 × 117 | 321 | free | — | — |  | — |
+| `pet_food_tin` | — | 69 × 69 × 61 | 205 | free | — | — |  | — |
+| `tomato_soup_tin` | — | 66 × 66 × 101 | 349 | free | — | retail | grasp, place | — |
+| `chicken_soup_tin` | — | 74 × 74 × 112 | 451 | free | — | retail | grasp, place | — |
+| `green_peas_tin` | — | 75 × 75 × 105 | 418 | free | — | retail | grasp, place | — |
+| `pineapple_tin` | — | 87 × 87 × 114 | 588 | free | — | retail | grasp, place | — |
+| `black_beans_tin` | — | 73 × 73 × 109 | 448 | free | — | retail | grasp, place | — |
+| `olives_tin` | — | 65 × 65 × 144 | 410 | free | — | retail | grasp, place | — |
+| `lentil_soup_tin` | — | 83 × 83 × 116 | 561 | free | — | retail | grasp, place | — |
+| `evaporated_milk_tin` | — | 74 × 74 × 91 | 412 | free | — | retail | grasp, place | — |
+| `coffee_can` | — | 102 × 102 × 139 | 414 | free | — | retail | grasp, place | — |
+| `dog_food_tin` | — | 76 × 76 × 119 | 462 | free | — | retail | grasp, place | — |
+| `peach_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 119 | 583 | free | — | — |  | — |
+| `chickpea_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 124 | 601 | free | — | — |  | — |
+| `sardine_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 44 | 163 | free | — | — |  | — |
+| `salmon_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 69 | 298 | free | — | — |  | — |
+| `chili_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 132 | 656 | free | — | — |  | — |
+| `coconut_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 127 | 628 | free | — | — |  | — |
+| `mint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 32 | 91 | free | — | — |  | — |
+| `fruit_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 153 | 763 | free | — | — |  | — |
+| `matcha_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 96 | 169 | free | — | — |  | — |
+| `paint_tin_88mm` | 64, 76, 88, 100, 112 | 88 × 88 × 107 | 581 | free | — | — |  | — |
 
 ## jars
 
 ![jars](catalog/jars.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- | --- |
-| `honey_jar` | — | 84 × 84 × 114 | 563 | free | — |
-| `jam_jar` | — | 77 × 77 × 98 | 422 | free | — |
-| `pickle_jar` | — | 94 × 94 × 168 | 811 | free | — |
-| `pasta_sauce` | — | 82 × 82 × 157 | 672 | free | — |
-| `nut_butter` | — | 91 × 91 × 129 | 563 | free | — |
-| `salt_jar` | — | 65 × 65 × 112 | 251 | free | — |
-| `spice_jar` | — | 46 × 46 × 103 | 126 | free | — |
-| `flour_jar` | — | 132 × 132 × 204 | 1210 | free | — |
-| `rice_jar` | — | 143 × 143 × 249 | 1880 | free | — |
-| `sugar_jar` | — | 112 × 112 × 163 | 844 | free | — |
-| `relish_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 116 | 569 | free | — |
-| `marmalade_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 101 | 499 | free | — |
-| `pesto_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 94 | 408 | free | — |
-| `salsa_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 134 | 669 | free | — |
-| `mustard_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 98 | 478 | free | — |
-| `coffee_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 168 | 418 | free | — |
-| `lentil_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 181 | 883 | free | — |
-| `cookie_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 156 | 551 | free | — |
-| `bath_salt_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 127 | 693 | free | — |
-| `cream_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 67 | 262 | free | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `honey_jar` | — | 84 × 84 × 114 | 563 | free | — | — |  | — |
+| `jam_jar` | — | 77 × 77 × 98 | 422 | free | — | — |  | — |
+| `pickle_jar` | — | 94 × 94 × 168 | 811 | free | — | — |  | — |
+| `pasta_sauce` | — | 82 × 82 × 157 | 672 | free | — | — |  | — |
+| `nut_butter` | — | 91 × 91 × 129 | 563 | free | — | — |  | — |
+| `salt_jar` | — | 65 × 65 × 112 | 251 | free | — | — |  | — |
+| `spice_jar` | — | 46 × 46 × 103 | 126 | free | — | — |  | — |
+| `flour_jar` | — | 132 × 132 × 204 | 1210 | free | — | — |  | — |
+| `rice_jar` | — | 143 × 143 × 249 | 1880 | free | — | — |  | — |
+| `sugar_jar` | — | 112 × 112 × 163 | 844 | free | — | — |  | — |
+| `peanut_butter_jar` | — | 82 × 82 × 124 | 533 | free | — | retail | grasp, place | — |
+| `strawberry_jam_jar` | — | 78 × 78 × 97 | 466 | free | — | retail | grasp, place | — |
+| `hazelnut_spread_jar` | — | 86 × 86 × 113 | 519 | free | — | retail | grasp, place | — |
+| `pickled_onions_jar` | — | 85 × 85 × 153 | 692 | free | — | retail | grasp, place | — |
+| `green_olives_jar` | — | 61 × 61 × 157 | 463 | free | — | retail | grasp, place | — |
+| `baby_food_jar` | — | 58 × 58 × 67 | 173 | free | — | retail | grasp, place | — |
+| `cinnamon_jar` | — | 45 × 45 × 107 | 118 | free | — | retail | grasp, place | — |
+| `pepper_jar` | — | 49 × 49 × 115 | 148 | free | — | retail | grasp, place | — |
+| `curry_paste_jar` | — | 63 × 63 × 84 | 265 | free | — | retail | grasp, place | — |
+| `instant_coffee_jar` | — | 91 × 91 × 176 | 518 | free | — | retail | grasp, place | — |
+| `relish_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 116 | 569 | free | — | — |  | — |
+| `marmalade_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 101 | 499 | free | — | — |  | — |
+| `pesto_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 94 | 408 | free | — | — |  | — |
+| `salsa_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 134 | 669 | free | — | — |  | — |
+| `mustard_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 98 | 478 | free | — | — |  | — |
+| `coffee_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 168 | 418 | free | — | — |  | — |
+| `lentil_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 181 | 883 | free | — | — |  | — |
+| `cookie_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 156 | 551 | free | — | — |  | — |
+| `bath_salt_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 127 | 693 | free | — | — |  | — |
+| `cream_jar_90mm` | 62, 76, 90, 104, 118 | 90 × 90 × 67 | 262 | free | — | — |  | — |
 
 ## pantry_boxes
 
@@ -191,6 +251,16 @@ Use `ra.search()` for all 10,352 preset IDs or `ra.search(width_mm=203)` for a s
 | `baking_mix` | — | 138 × 52 × 179 | 474 | free | — | kitchen | grasp, place | — |
 | `cocoa_box` | — | 104 × 58 × 138 | 311 | free | — | kitchen | grasp, place | — |
 | `cornstarch` | — | 96 × 62 × 151 | 425 | free | — | kitchen | grasp, place | — |
+| `sugar_box` | — | 90 × 38 × 176 | 514 | free | — | kitchen | grasp, place | — |
+| `cracker_box` | — | 159 × 60 × 210 | 411 | free | — | kitchen | grasp, place | — |
+| `pudding_mix_box` | — | 110 × 35 × 89 | 187 | free | — | kitchen | grasp, place | — |
+| `gelatin_box` | — | 85 × 28 × 73 | 97 | free | — | kitchen | grasp, place | — |
+| `jelly_box` | — | 70 × 26 × 84 | 103 | free | — | kitchen | grasp, place | — |
+| `macaroni_box` | — | 104 × 43 × 183 | 246 | free | — | kitchen | grasp, place | — |
+| `pancake_mix_box` | — | 153 × 81 × 235 | 946 | free | — | kitchen | grasp, place | — |
+| `baking_soda_box` | — | 89 × 53 × 122 | 474 | free | — | kitchen | grasp, place | — |
+| `salt_box` | — | 94 × 61 × 155 | 781 | free | — | kitchen | grasp, place | — |
+| `lasagna_box` | — | 101 × 52 × 274 | 506 | free | — | kitchen | grasp, place | — |
 | `granola_box_125mm` | 85, 105, 125, 145, 165 | 125 × 63 × 218 | 384 | free | — | kitchen | grasp, place | — |
 | `rice_cereal_125mm` | 85, 105, 125, 145, 165 | 125 × 71 × 259 | 429 | free | — | kitchen | grasp, place | — |
 | `noodle_box_125mm` | 85, 105, 125, 145, 165 | 125 × 56 × 191 | 333 | free | — | kitchen | grasp, place | — |

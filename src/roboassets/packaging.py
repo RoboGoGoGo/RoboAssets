@@ -217,6 +217,7 @@ def tin(product, spec, parts, color, band, turn):
     # A seamed food can, a slip lid and a paint tin have different rim profiles.
     seam = min(0.057, 0.0025 / h)
     slip = product in {
+        "coffee_can",
         "coffee_tin",
         "biscuit_tin",
         "cocoa_tin",
@@ -225,6 +226,9 @@ def tin(product, spec, parts, color, band, turn):
         "mint_tin",
     }
     pull = product in {
+        "tomato_soup_tin",
+        "chicken_soup_tin",
+        "dog_food_tin",
         "tuna_tin",
         "sardine_tin",
         "salmon_tin",

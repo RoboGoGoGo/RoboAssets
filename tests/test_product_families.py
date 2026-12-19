@@ -72,7 +72,7 @@ def test_distinct_designs_and_action_tags():
                 assert set(entry.mechanisms) == {
                     "hinge" if j.pivot else "slide" for j in model.joints
                 }
-    assert count == 930
+    assert count == 940
 
 
 def test_castle_arch_clearance():

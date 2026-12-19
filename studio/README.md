@@ -2,7 +2,7 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
-The model library has **5,712 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
+The model library has **5,782 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
 
 For an intermediate width, search for [Sandstone citadel 191 mm](http://127.0.0.1:3019/?q=sandstone+citadel+191+mm) and open the result. **Use in Python** sets `width_mm=191` in the copied example. Edit this value to build the model at any whole millimetre between 134 and 226. The preview, measurements and downloads stay at the selected preset.
 
@@ -69,7 +69,7 @@ The viewer, comparison view and preview generator share one shadow-casting light
 
 ## Interpret the files
 
-GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes the seven release archives, sizes and SHA-256 checksums. **All designs** includes a single GLB per design. **Additional widths** includes the other 4,640 presets.
+GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes eight archives, sizes and SHA-256 checksums. **Base designs** includes one GLB for each of the original 5,712 designs. The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) provides the other 70 designs with GLB, GGG, dimensions and previews. **Additional widths** includes the other 4,640 presets.
 
 For articulated robots and hands, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 
@@ -99,6 +99,8 @@ To deploy, serve the contents of `out/` at the root of a static HTTP origin. The
 `npm run prepare:catalog` reads the release version in `../pyproject.toml` and extracts the embedded records from the matching [offline browser export](../examples/export_browser.py). It validates GLB nodes and placement references, derives mechanism filters from real joints, and writes a compressed search index, per-entry data and previews, archive downloads and license notices under the ignored `public/catalog/` directory. Development reuses the prepared catalog while the inputs and generated file list match. A first launch or changed release prepares it automatically. Tests, production builds and an explicit `npm run prepare:catalog` always check the full catalog. Keep release archives in `../docs/` synchronized with the Python sources.
 
 The checked-in `studio-previews-<version>.zip` contains 480 × 360 WebP model renders, 864 × 576 room and set renders, and a digest covering the browser and robot archives. The small thumbnails embedded in the standalone HTML stay in that viewer. Studio checks that the entire preview archive matches the release and the expected image sizes before replacing the public catalog.
+
+To refresh the retail supplement, run `python examples/export_retail.py` from the RoboAssets root with the exchange extra installed. From `studio/`, run `npm run previews -- --retail` and `npm run prepare:catalog`. The first command packs the staged models and their previews in `docs/retail-0.21.0.zip`. This keeps the original offline browser and its previews unchanged. When folding these models into a new base release, remove the separate retail supplement from Studio preparation to avoid duplicate IDs.
 
 To refresh the road vehicles and furniture, run `python examples/export_studio_meshes.py` from the RoboAssets root with the exchange extra installed. From `studio/`, run `npm run previews -- --meshes` and `npm run prepare:catalog`. The two small supplemental files in `docs/` share a checksum so the gallery and viewer stay in sync. The development server needs neither Python nor Chromium to use the packaged data.
 

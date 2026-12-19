@@ -26,6 +26,7 @@ from .grasp_lab import GRASP_EQUIPMENT
 from .handling import HANDLING
 from .horticulture import HORTICULTURE
 from .marine import MARINE_EQUIPMENT
+from .molded import MOLDED
 from .music import STAGE
 from .plant import PLANT
 from .recording import RECORDING
@@ -139,6 +140,7 @@ COLLECTIONS["rooftop_equipment"] = ROOFTOP
 COLLECTIONS["stock_handling"] = HANDLING
 COLLECTIONS["ward_equipment"] = WARD
 COLLECTIONS["cell_equipment"] = CELL_EQUIPMENT
+COLLECTIONS["molded_bottles"] = MOLDED
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):
     if group.family in COLLECTIONS:
         raise ValueError(f"Duplicate collection {group.family}")

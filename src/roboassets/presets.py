@@ -66,9 +66,9 @@ def facets(group):
     }
 
 
-def _items():
+def _items(collection):
     recipes, tags = {}, {}
-    for name, group, values, finish, feature in records("items"):
+    for name, group, values, finish, feature in records(collection):
         family = group["family"]
         recipes[name] = Recipe(family, values[:-1], values[-1], finish, feature, name)
         if "facets" in group and family not in tags:
@@ -76,4 +76,8 @@ def _items():
     return recipes, tags
 
 
-RECIPES, FACETS = _items()
+RECIPES, FACETS = _items("items")
+RETAIL, _ = _items("retail")
+if RETAIL.keys() & RECIPES.keys():
+    raise ValueError("Duplicate retail ID")
+RECIPES.update(RETAIL)

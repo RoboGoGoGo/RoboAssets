@@ -23,10 +23,11 @@ def model_files():
     with (
         ZipFile(DOCS / f"visuals-{release}.zip") as designs,
         ZipFile(DOCS / f"sizes-{release}.zip") as alternates,
+        ZipFile(DOCS / f"retail-{release}.zip") as retail,
     ):
         yield {
             name: archive
-            for archive in (designs, alternates)
+            for archive in (designs, alternates, retail)
             for name in archive.namelist()
             if name.endswith(".glb")
         }
@@ -114,6 +115,17 @@ def test_watertight_parts_and_connected_links(model_files, family):
         for link, names in links.items():
             detached = _connected(scene, names)
             assert not detached, (entry.name, link, detached)
+
+
+def test_retail_grasps_and_shells(model_files):
+    for path, archive in model_files.items():
+        if Path(archive.filename).name.startswith("retail-"):
+            model = ra.load(Path(path).stem)
+            scene = trimesh.load_scene(
+                io.BytesIO(archive.read(path)), file_type="glb", process=False
+            )
+            _check_grasps(scene, model)
+            assert not _connected(scene, [p.name for p in model.parts if p.visible]), model.name
 
 
 def test_revised_studio_shells_stay_connected():

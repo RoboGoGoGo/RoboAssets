@@ -36,8 +36,15 @@ if (!existsSync(thumbnails)) {
   );
   process.exit(1);
 }
-const { entries, robots, robotIndex, digest, revised, meshDigest } =
-  release(version);
+const {
+  entries,
+  robots,
+  robotIndex,
+  digest,
+  retailPreviews,
+  revised,
+  meshDigest,
+} = release(version);
 const previews = unzipSync(readFileSync(thumbnails));
 assert.equal(
   Buffer.from(previews["source.sha256"]).toString().trim(),
@@ -57,6 +64,7 @@ assert.equal(
   meshDigest,
   "Refresh the revised Studio previews with npm run previews -- --meshes",
 );
+Object.assign(previews, retailPreviews);
 // Check the complete preview pack before replacing any files served by Next.
 for (const { name, kind } of entries) {
   checkPreview(previews[`${name}.webp`], types[kind], name);
@@ -209,6 +217,7 @@ const downloads = [
   "browser",
   "robots",
   "visuals",
+  "retail",
   "sizes",
   "environments",
   "everyday",

@@ -4,8 +4,9 @@ from math import sqrt
 
 from .bottles import bottle, dispenser
 from .finishes import BRASS, INK, IVORY, OAK, STEEL, TEAL
-from .model import Asset, Part
+from .model import Asset, Part, Site
 from .packaging import jar, tin
+from .presets import RETAIL
 from .products import rectangular, round_goods
 from .series import RECIPES
 from .spindles import spindle
@@ -186,4 +187,11 @@ def build_item(name, finish=None, *, spec=None):
         round_goods(spec, parts, color, band, turn)
     else:
         rectangular(spec, parts, color, box)
-    return Asset(name, parts, markings=markings)
+    sites = ()
+    if name in RETAIL:
+        grip = "wrap" if family == "tins" else "label"
+        sites = (
+            Site("grasp_left", grip, ("grasp",), (-1, 0, 0)),
+            Site("grasp_right", grip, ("grasp",), (1, 0, 0)),
+        )
+    return Asset(name, parts, markings=markings, sites=sites)

@@ -2,7 +2,7 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**5,712 designs in 414 families** · 1,160 with adjustable width · 10,352 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
+**5,782 designs in 414 families** · 1,160 with adjustable width · 10,422 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
 
 **New in 0.21** · [120 product families](#choose-the-right-size) add 720 designs with five stock widths each. Try a matched dowel pair, a vise with moving jaws, an open drinking vessel or a spring-return ticket press.
 
@@ -24,6 +24,28 @@ Studio shows one card per design. Try the [six toy castles](http://127.0.0.1:301
 
 Studio and Python share detailed [road vehicles and upholstered furniture](studio/README.md#surface-detail). Use **Download GLB** on a Studio model or export it from Python to get the current visual geometry. The versioned 0.21.0 archives below retain the earlier meshes.
 
+## Match retail packaging
+
+The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) adds 40 bottles, 10 jars, 10 tins and 10 pantry boxes. Compare the [round mustard bottle](http://127.0.0.1:3019/?id=mustard_squeeze_bottle), [oval bottle](http://127.0.0.1:3019/?id=oval_mustard_squeeze_bottle) and [flip cap](http://127.0.0.1:3019/?id=mustard_flip_cap_bottle). The models have rigid collision geometry and opposing grasp sites. Masses and dimensions are estimates. Caps and triggers are fixed, and the models do not simulate liquid flow or deformation.
+
+```python
+import roboassets as ra
+
+bottle = ra.load("mustard_squeeze_bottle")
+candidates = ra.search("mustard bottle", family="bottles")
+```
+
+To find gaps in a label list, run the following from a checkout with the local package installed.
+
+```sh
+python examples/audit_retail.py "mustard squeeze bottle" "mustard jar" "mustard pouch" "can of meat"
+python examples/audit_retail.py --file labels.txt
+```
+
+The [audit](examples/audit_retail.py) checks product words and packaging separately in the bottle, pump bottle, jar, tin, pantry box and carton families. It accepts one label per line. A jar cannot satisfy a bottle request. Results are name-based candidates, so check geometry against the capture before using a match.
+
+With RoboVision and the local YCB recordings available, run `python examples/check_retail_matches.py ../robovision/build/ycb14` against this checkout. The [recording check](examples/check_retail_matches.py) requests library matching for eight tracks and checks the returned IDs. The two bottle tracks receive a family hint only. It runs independently of RoboVision’s example gallery, which explicitly selects block reconstruction for those two tracks.
+
 ## Downloads
 
 | Package | Contents |
@@ -32,11 +54,12 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 34 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 46 URDFs with companion joint data, GLBs, native GGG files and reference notices |
 | [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 41 GLB scenes with 1,731 placements of 537 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
-| [All designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,594 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
+| [Retail expansion](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/retail-0.21.0.zip) | 70 products with individual GLB and native GGG files, WebP previews and a JSON index with dimensions in millimetres |
+| [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,594 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
 | [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
 | [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 10,352 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.21.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
-Together the two GLB archives cover every preset once. Extract them into separate directories to keep both inventories. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
+Base designs, Additional widths and Retail expansion together cover every preset once. Extract them into separate directories to keep the inventories. The original offline browser and offline catalog cover the base release. Use Studio or this Python checkout for the expansion. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
 ## Browse offline
 
@@ -300,7 +323,7 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **5,712** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **5,782** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |

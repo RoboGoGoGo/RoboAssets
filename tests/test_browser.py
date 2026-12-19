@@ -5,6 +5,7 @@ import io
 import json
 import zlib
 from base64 import b64decode
+from dataclasses import asdict
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
@@ -13,6 +14,10 @@ from zipfile import ZipFile
 import numpy as np
 
 import roboassets as ra
+from roboassets.molded import MOLDED
+from roboassets.presets import RETAIL
+
+SUPPLEMENT = RETAIL.keys() | MOLDED.keys()
 
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -31,7 +36,7 @@ def test_studio_previews_match_release():
         assert previews.read("source.sha256").decode().strip() == digest.hexdigest()
         names = [name for name in previews.namelist() if name.endswith(".webp")]
         assert len(names) == len(set(names))
-        assert set(names) == {f"{name}.webp" for name in models | layouts}
+        assert set(names) == {f"{name}.webp" for name in (models - SUPPLEMENT) | layouts}
         for name in names:
             image = previews.read(name)
             assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", name
@@ -99,11 +104,11 @@ def _check_views(glb, views, poses):
 def test_offline_downloads():
     items, buffers, robots = _library()
     assert robots.keys() == ra.robots.RIGS.keys()
-    entries = ra.search()
+    entries = [e for e in ra.search() if e.name not in SUPPLEMENT]
     assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS)
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
-    defaults = {t.default_id for t in ra.designs()}
+    defaults = {t.default_id for t in ra.designs() if t.default_id not in SUPPLEMENT}
     with (
         ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,
         ZipFile(DOCS / f"sizes-{VERSION}.zip") as sizes,
@@ -112,7 +117,9 @@ def test_offline_downloads():
         size_ids = {p for p in sizes.namelist() if p.endswith(".glb")}
         assert base_ids.isdisjoint(size_ids)
         assert base_ids | size_ids == {f"{e.family}/{e.name}.glb" for e in entries}
-        assert base_ids == {f"{t.family}/{t.default_id}.glb" for t in ra.designs()}
+        assert base_ids == {
+            f"{t.family}/{t.default_id}.glb" for t in ra.designs() if t.default_id not in SUPPLEMENT
+        }
         assert len(size_ids) == sum(len(t.widths_mm) - 1 for t in ra.designs() if t.widths_mm)
         for archive, files in ((visuals, base_ids), (sizes, size_ids)):
             table = list(csv.DictReader(io.StringIO(archive.read("index.csv").decode())))
@@ -180,3 +187,35 @@ def test_offline_downloads():
                 assert json.loads(b64decode(row["native"]))["instances"] == layouts[key]
                 assert row["parts"] == [p.get("asset", p["name"]) for p in layouts[key]]
                 assert all(index[name]["kind"] == "Models" for name in row["parts"])
+
+
+def test_retail_downloads():
+    entries = {e.name: e for e in ra.search() if e.name in SUPPLEMENT}
+    with ZipFile(DOCS / f"retail-{VERSION}.zip") as archive:
+        index = json.loads(archive.read("index.json"))
+        assert index["version"] == VERSION and index["units"] == "mm"
+        assert len(index["models"]) == len(SUPPLEMENT) == 70
+        assert {row["name"] for row in index["models"]} == entries.keys() == SUPPLEMENT
+        expected = {"README.txt", "LICENSE", "LICENSE-CONTENT", "index.json"}
+        for row in index["models"]:
+            name = row["name"]
+            model = ra.load(name)
+            assert ra.create(name) == model
+            assert ra.load(name, fidelity="L1").movable
+            size = np.round(np.ptp(model.bounds, axis=0) * 1000, 1).tolist()
+            assert row == dict(**json.loads(json.dumps(asdict(entries[name]))), size=size)
+            path = f"{row['family']}/{name}"
+            preview = f"previews/{name}.webp"
+            expected.update((path + ".ggg", path + ".glb", preview))
+            assert ra.ggg.loads(archive.read(path + ".ggg")) == model
+            glb = archive.read(path + ".glb")
+            assert glb[:4] == b"glTF" and int.from_bytes(glb[8:12], "little") == len(glb)
+            end = 20 + int.from_bytes(glb[12:16], "little")
+            nodes = {node["name"] for node in json.loads(glb[20:end])["nodes"]}
+            assert nodes == {p.name for p in model.parts if p.visible} | {
+                f"print.{mark.name}" for mark in model.markings
+            }, name
+            image = archive.read(preview)
+            assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", name
+            assert int.from_bytes(image[4:8], "little") + 8 == len(image), name
+        assert sorted(archive.namelist()) == sorted(expected)

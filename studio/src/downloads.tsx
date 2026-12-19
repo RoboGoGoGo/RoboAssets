@@ -17,15 +17,20 @@ export function Downloads() {
       "rg_mobile_duo",
       "GLB and native models for robots, hands, docks and accessories. Articulated models include URDF files, joint limits and pose presets. Includes the original RG Mobile Duo reference.",
     ],
+    retail: [
+      "Retail expansion",
+      "mustard_squeeze_bottle",
+      "70 bottles, jars, tins and cartons with their GLB and GGG files, previews and dimensions.",
+    ],
     visuals: [
-      "All designs",
+      "Base designs",
       "cabover_drop_side",
-      `One GLB per design, with adjustable models at their default width. Includes ${format(catalog.designs.length)} models and a CSV inventory.`,
+      `One GLB per design, with adjustable models at their default width. Includes ${format(catalog.designs.filter((m) => !m.collection).length)} models and a CSV inventory.`,
     ],
     sizes: [
       "Additional widths",
       "jack_hand_plane_67mm",
-      `${format(catalog.models.length - catalog.designs.length)} extra GLBs for ${format(catalog.designs.filter((model) => model.line).length)} adjustable designs. The default width is in All designs.`,
+      `${format(catalog.models.length - catalog.designs.length)} extra GLBs for ${format(catalog.designs.filter((model) => model.line).length)} adjustable designs. The default width is in Base designs.`,
     ],
     environments: [
       "Furnished environments",
