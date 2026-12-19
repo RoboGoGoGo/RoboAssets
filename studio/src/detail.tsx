@@ -227,19 +227,68 @@ export function Detail({ item }: { item: Item }) {
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
             </div>
-            {item.kind === "model" && item.product && (
-              <p className="room-summary">
-                Approximate model. Packaging and dimensions may differ from the{" "}
-                <a
-                  className="link-text"
-                  href={item.product.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  reference product
-                </a>
-                .
-              </p>
+            {item.kind === "model" && item.quality && (
+              <div className="room-summary">
+                <p>
+                  <Link to={{ q: item.quality.grade }}>
+                    {item.quality.grade}
+                  </Link>
+                  {" · "}
+                  {item.product ? (
+                    <>
+                      {item.collection ? "" : item.product.name + " · "}
+                      <a
+                        className="link-text"
+                        href={item.product.source}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        reference product
+                      </a>
+                    </>
+                  ) : (
+                    "No direct product match"
+                  )}
+                </p>
+                {!item.product &&
+                  item.quality.references.map((ref) => (
+                    <p key={ref.scope}>
+                      {label(ref.scope)} comparison ·{" "}
+                      <a
+                        className="link-text"
+                        href={ref.source}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {ref.name}
+                      </a>
+                    </p>
+                  ))}
+                <p>
+                  Estimated dimensions
+                  {item.quality.mass !== null && (
+                    <> · {format(item.quality.mass)} g moving mass</>
+                  )}
+                </p>
+                <details>
+                  <summary>Model details</summary>
+                  <p>
+                    {item.quality.colliders} collision shapes ·{" "}
+                    {item.quality.sites} interaction points
+                  </p>
+                  {item.quality.annotation && (
+                    <p>
+                      Points from{" "}
+                      <code>ra.reference("{item.quality.annotation}")</code>
+                    </p>
+                  )}
+                  <p>Catalog group · {item.quality.group}</p>
+                  <p>
+                    Geometry, materials and behavior have no physical
+                    validation.
+                  </p>
+                </details>
+              </div>
             )}
             {item.kind === "environment" && item.description && (
               <div className="room-summary">

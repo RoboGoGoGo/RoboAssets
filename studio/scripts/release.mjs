@@ -73,7 +73,9 @@ function addPatterns(entries) {
       .filter(
         (part) =>
           part.visible &&
-          ["oak", "oak_cross", "stone"].includes(part.finish.pattern),
+          ["oak", "oak_cross", "stone", "brushed"].includes(
+            part.finish.pattern,
+          ),
       )
       .map((part) => [part.name, part.finish.pattern]);
     if (patterns.length) row.patterns = Object.fromEntries(patterns);

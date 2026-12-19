@@ -110,7 +110,8 @@ export async function createViewer(
     renderer.shadowMap.needsUpdate = true;
     fit(hero);
   }
-  let last = 0;
+  let last = 0,
+    detailTimer = 0;
   const unit = new T.Vector3();
   function draw(time: number) {
     frame = 0;
@@ -135,6 +136,25 @@ export async function createViewer(
     shadow.plane.visible =
       above && current.mode === "solid" && !current.isolate && !current.explode;
     grid.visible = (current.grid || !!current.driving) && above;
+    if (assembly.metalDetail) {
+      window.clearTimeout(detailTimer);
+      assembly.metalDetail(false);
+      delete canvas.dataset.refining;
+      if (
+        !current.driving &&
+        !controls.autoRotate &&
+        current.mode === "solid"
+      ) {
+        // A final still frame adds tool marks once input and joint motion stop.
+        canvas.dataset.refining = "true";
+        detailTimer = window.setTimeout(() => {
+          if (disposed || frame) return;
+          assembly.metalDetail?.(true);
+          renderer.render(scene, camera);
+          delete canvas.dataset.refining;
+        }, 180);
+      }
+    }
     renderer.render(scene, camera);
     if (current.points && !current.isolate && current.mode !== "collision") {
       // Offset coincident labels in screen space. A leader line still
@@ -444,6 +464,8 @@ export async function createViewer(
   function dispose() {
     disposed = true;
     observer.disconnect();
+    window.clearTimeout(detailTimer);
+    delete canvas.dataset.refining;
     cancelAnimationFrame(frame);
     controls.dispose();
     drive?.dispose();

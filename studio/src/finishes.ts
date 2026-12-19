@@ -1,6 +1,6 @@
 import * as T from "three";
 
-export type Pattern = "oak" | "oak_cross" | "stone";
+export type Pattern = "oak" | "oak_cross" | "stone" | "brushed";
 type Tile = Exclude<Pattern, "oak_cross">;
 const size = 256;
 const pixels = new Map<Tile, Uint8Array>();
@@ -26,6 +26,10 @@ function noise(u: number, v: number, w: number, h: number) {
 }
 
 function intensity(tile: Tile, u: number, v: number) {
+  // Fine tool marks vary the width of reflected highlights across the grain.
+  // A lower-frequency pass breaks up the long strokes at grazing angles.
+  if (tile === "brushed")
+    return 0.8 + 0.29 * noise(u, v, 4, 256) + 0.12 * noise(u, v, 16, 64);
   if (tile === "stone")
     return (
       0.83 +
@@ -84,7 +88,12 @@ function coordinates(
     pattern === "oak_cross" ? 0 : z > Math.max(x, y) ? 2 : y > x ? 1 : 0;
   const across = (along + 1) % 3,
     depth = (along + 2) % 3;
-  const [length, width] = pattern === "stone" ? [0.38, 0.38] : [0.86, 0.32];
+  const [length, width] =
+    pattern === "brushed"
+      ? [0.21, 0.085]
+      : pattern === "stone"
+        ? [0.38, 0.38]
+        : [0.86, 0.32];
   // Offset repeated boards and tiles deterministically by placement and part.
   let seed = 0;
   for (const ch of name) seed = Math.imul(seed, 31) + ch.charCodeAt(0);
@@ -105,6 +114,7 @@ export function applyFinishes(
   patterns: Record<string, Pattern>,
 ) {
   const maps = new Map<Tile, T.DataTexture>();
+  const metals: { material: T.MeshStandardMaterial; roughness: number }[] = [];
   const variants = new Map<string, T.MeshStandardMaterial>();
   root.traverse((node) => {
     if (!(node instanceof T.Mesh)) return;
@@ -125,12 +135,32 @@ export function applyFinishes(
     let material = variants.get(key);
     if (!material) {
       material = source.clone();
-      material.map = maps.get(tile)!;
-      // The map modulates the linear base color around its authored mean.
-      material.color.multiplyScalar(1 / (tile === "oak" ? 0.78 : 0.83));
+      if (tile === "brushed") {
+        material.roughnessMap = maps.get(tile)!;
+        metals.push({ material, roughness: source.roughness });
+        material.roughness /= 0.8;
+      } else {
+        material.map = maps.get(tile)!;
+        // The map modulates the linear base color around its authored mean.
+        material.color.multiplyScalar(1 / (tile === "oak" ? 0.78 : 0.83));
+      }
       variants.set(key, material);
     }
     node.material = material;
     coordinates(node.geometry, pattern, name);
   });
+
+  // Only sample the brushed finish on still frames. Preserve original PBR
+  // roughness during motion, including extended drive and automatic rotation.
+  if (!metals.length) return;
+  let detailed = true;
+  return (enabled: boolean) => {
+    if (enabled === detailed) return;
+    detailed = enabled;
+    for (const { material, roughness } of metals) {
+      material.roughnessMap = enabled ? maps.get("brushed")! : null;
+      material.roughness = enabled ? roughness / 0.8 : roughness;
+      material.needsUpdate = true;
+    }
+  };
 }

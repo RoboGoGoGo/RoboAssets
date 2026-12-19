@@ -51,7 +51,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 8);
+  assert.equal(catalog.downloads.length, 9);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -288,7 +288,7 @@ test("decode every packet and reconcile native parts, markings, hinges and place
     const nodes = new Set(json.nodes.map((n) => n.name));
     for (const [key, pattern] of Object.entries(data.patterns ?? {})) {
       assert(nodes.has(key), name + " " + key);
-      assert(["oak", "oak_cross", "stone"].includes(pattern));
+      assert(["oak", "oak_cross", "stone", "brushed"].includes(pattern));
     }
     const preview = read(name + ".webp");
     checkPreview(preview, item.kind, name);
@@ -297,7 +297,8 @@ test("decode every packet and reconcile native parts, markings, hinges and place
       for (const part of model.parts) {
         const pattern = part.finish.pattern;
         const textured =
-          part.visible && ["oak", "oak_cross", "stone"].includes(pattern);
+          part.visible &&
+          ["oak", "oak_cross", "stone", "brushed"].includes(pattern);
         assert.equal(
           data.patterns?.[part.name],
           textured ? pattern : undefined,
@@ -685,4 +686,22 @@ test("retail search and downloads include the new packaging", () => {
       Buffer.from(files[family + "/" + name + ".ggg"]),
     );
   }
+});
+
+test("Every preset reports the scope of its evidence and model estimates", () => {
+  const pack = catalog.downloads.find(({ id }) => id === "quality");
+  const audit = JSON.parse(
+    new TextDecoder().decode(unzipSync(read(pack.file))["quality.json"]),
+  );
+  assert.equal(Object.keys(audit.items).length, models.length);
+  for (const model of models) {
+    assert.deepEqual(model.quality, audit.items[model.name]);
+    assert.equal(model.quality.grade, model.product ? "Q1" : "Q0");
+  }
+  assert(ids({ q: "Q1 Maille" }).includes("mustard_jar_90mm"));
+  assert(ids({ q: "Q0" }).includes("cabover_drop_side"));
+  assert.equal(
+    byName.get("mustard_jar_62mm").quality.references[0].scope,
+    "default size",
+  );
 });

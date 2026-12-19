@@ -424,3 +424,25 @@ test("grouped controls cover both mounted hands, steerable wheels and every note
       );
   }
 });
+
+test("brushed metal uses one still-frame roughness texture and releases it during motion", async () => {
+  const { assembly } = await instantiate("espresso_tamper");
+  const metal = assembly.group.getObjectByName("body_0").material;
+  const grain = metal.roughnessMap;
+  assert(grain.isDataTexture);
+  assert.equal(metal.map, null);
+  const value = metal.roughness;
+  let disposed = 0;
+  grain.addEventListener("dispose", () => disposed++);
+  for (let i = 0; i < 3; i++) {
+    assembly.metalDetail(false);
+    assert.equal(metal.roughnessMap, null);
+    near(metal.roughness, value * 0.8);
+    assembly.metalDetail(true);
+    assert.equal(metal.roughnessMap, grain);
+    near(metal.roughness, value);
+  }
+  assembly.metalDetail(false);
+  assembly.dispose();
+  assert.equal(disposed, 1);
+});

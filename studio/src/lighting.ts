@@ -7,7 +7,7 @@ export function stageObject(
   object: T.Object3D,
   patterns?: Record<string, Pattern>,
 ) {
-  if (patterns) applyFinishes(object, patterns);
+  const metalDetail = patterns && applyFinishes(object, patterns);
   const box = new T.Box3().setFromObject(object, true);
   const center = box.getCenter(new T.Vector3());
   const extent = box.getSize(new T.Vector3());
@@ -21,7 +21,14 @@ export function stageObject(
       node.castShadow = node.receiveShadow = true;
     }
   });
-  return { group, scale, center, extent, base: (-extent.y * scale) / 2 };
+  return {
+    group,
+    scale,
+    center,
+    extent,
+    metalDetail,
+    base: (-extent.y * scale) / 2,
+  };
 }
 
 export function studioLight(

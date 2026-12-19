@@ -17,6 +17,11 @@ export function Downloads() {
       "rg_mobile_duo",
       "GLB and native models for robots, hands, docks and accessories. Articulated models include URDF files, joint limits and pose presets. Includes the original RG Mobile Duo reference.",
     ],
+    quality: [
+      "Catalog audit",
+      "family_sedan",
+      "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
+    ],
     retail: [
       "Retail expansion",
       "mustard_squeeze_bottle",

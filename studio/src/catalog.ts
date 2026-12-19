@@ -14,6 +14,17 @@ export interface Model extends Base {
   family: string;
   line?: string;
   collection?: string;
+  quality?: {
+    grade: "Q0" | "Q1";
+    kind: string;
+    group: string;
+    definition: string;
+    mass: number | null;
+    colliders: number;
+    sites: number;
+    annotation: string | null;
+    references: { scope: string; name: string; source: string }[];
+  };
   product?: { name: string; source: string } | null;
   motion: "free" | "fixed" | "articulated";
   environment: string | null;
@@ -38,6 +49,7 @@ export type Pack = {
     | "robots"
     | "visuals"
     | "retail"
+    | "quality"
     | "sizes"
     | "catalog"
     | "environments"
@@ -75,12 +87,13 @@ export function label(id: string) {
     .replace(/(\d+)mm\b/g, "$1 mm");
 }
 export function itemTitle(item: Item) {
-  return item.kind === "model" && item.product
+  return item.kind === "model" && item.collection && item.product
     ? item.product.name
     : label(item.name);
 }
 export function subtitle(item: Item) {
-  if (item.kind === "model" && item.product) return label(item.name);
+  if (item.kind === "model" && item.product)
+    return item.collection ? label(item.name) : item.product.name;
   return item.kind === "model"
     ? label(item.family)
     : `${format(item.parts.length)} objects`;
@@ -578,7 +591,11 @@ export function createCatalog(manifest: Manifest) {
     const sharedFilters = armShortcut ? { ...route, family: undefined } : route;
     const found = (item: Item) =>
       !exclude?.has(item.name) &&
-      words.every((term) => text.get(item)!.includes(term));
+      words.every((term) =>
+        /^q[01]$/.test(term)
+          ? item.kind === "model" && item.quality?.grade.toLowerCase() === term
+          : text.get(item)!.includes(term),
+      );
     const accepts = (model: Model) =>
       found(model) && matches(model, sharedFilters);
     // Saved is a collection of explicit IDs. Two saved widths must remain

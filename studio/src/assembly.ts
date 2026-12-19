@@ -53,7 +53,7 @@ type Piece = {
   key: string;
 };
 export function createAssembly(asset: Asset, root: T.Object3D) {
-  const { group, base, scale, center, extent } = stageObject(
+  const { group, base, scale, center, extent, metalDetail } = stageObject(
     root,
     asset.patterns,
   );
@@ -261,7 +261,10 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
     names,
     markers,
     apply,
+    metalDetail,
     dispose() {
+      // Reattach any suspended roughness map so releaseObject disposes it.
+      metalDetail?.(true);
       releaseObject(group);
     },
   };

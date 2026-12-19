@@ -89,6 +89,10 @@ async function frame() {
         requestAnimationFrame(() => requestAnimationFrame(() => done())),
       ),
   );
+  // Compare settled frames so the initial pose and reset have the same finish.
+  await page
+    .locator(".stage canvas[data-refining]")
+    .waitFor({ state: "detached" });
   return sha256(await page.locator(".stage canvas").screenshot());
 }
 async function download(name, filename, p = page) {

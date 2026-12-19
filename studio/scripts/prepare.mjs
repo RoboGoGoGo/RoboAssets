@@ -75,6 +75,20 @@ const models = new Set(
 );
 const names = new Set();
 const index = [];
+const audit = JSON.parse(
+  Buffer.from(
+    unzipSync(readFileSync(`../docs/quality-${version}.zip`), {
+      filter: ({ name }) => name === "quality.json",
+    })["quality.json"],
+  ),
+);
+assert.equal(audit.version, version);
+const products = JSON.parse(read("../src/roboassets/data/product_names.json"));
+assert.deepEqual(
+  Object.keys(audit.items).sort(),
+  [...models].filter((name) => !robotIndex.configurations?.[name]).sort(),
+);
+assert(Object.keys(products).every((name) => models.has(name)));
 const layouts = unzipSync(readFileSync("../docs/environments.zip"), {
   filter: ({ name }) => name === "index.json" || name.endsWith(".ggg"),
 });
@@ -204,6 +218,23 @@ for (const row of entries) {
       `Missing instance in ${name}`,
     );
   }
+  if (kind === "Models" && !robotIndex.configurations?.[name]) {
+    const quality = audit.items[name];
+    const product = products[name];
+    if (fields.product) assert.deepEqual(product, fields.product, name);
+    assert.equal(quality.grade, product ? "Q1" : "Q0", name);
+    for (const ref of quality.references)
+      assert.equal(new URL(ref.source).protocol, "https:", name);
+    if (product) {
+      assert.deepEqual(
+        quality.references,
+        [{ scope: "product", ...product }],
+        name,
+      );
+      fields.product = product;
+    }
+    fields.quality = quality;
+  }
   // Keep the exact bytes of both download formats, separate from the search data.
   writeChanged(`${path}.json`, JSON.stringify(packet));
   writeChanged(`${path}.webp`, preview);
@@ -218,6 +249,7 @@ const downloads = [
   "robots",
   "visuals",
   "retail",
+  "quality",
   "sizes",
   "environments",
   "everyday",
