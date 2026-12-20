@@ -30,7 +30,7 @@ Open [Robot hands](http://127.0.0.1:3019/?category=hands) to inspect nine indepe
 
 ## Run locally
 
-Use Node.js 22.13 or later and npm. Run `make run` in RoboAssets or `make roboassets/run` from the micro-repo root. Make installs the locked dependencies on the first run. You can change ports with `PORT=3020`. Stop the foreground server with Ctrl+C. Use `make help` or `make roboassets/help` for the full command list.
+Use Node.js 22.13 or later and npm. Run `make run` in RoboAssets or `make roboassets/run` from the micro-repo root. Make installs the locked dependencies on the first run. The command returns once Studio is ready. Stop the background server with `make stop` or `make roboassets/stop` from the micro-repo root. If you set `PORT=3020`, use it for both commands. For live logs, use `make foreground` or `make dev` and stop with Ctrl+C. Use `make help` or `make roboassets/help` for the full command list.
 
 To run without Make, start in the RoboAssets checkout and use
 

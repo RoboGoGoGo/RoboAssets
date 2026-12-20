@@ -3,11 +3,13 @@
 PORT ?= 3019
 NPM := npm --prefix studio
 
-.PHONY: help setup run dev build preview check test browser-test
+.PHONY: help setup run foreground stop dev build preview check test browser-test
 
 help:
 	@printf '%s\n' \
-	  'make run [PORT=3019]      Start RoboAssets Studio locally (Ctrl+C to stop)' \
+	  'make run [PORT=3019]      Start or reuse Studio in the background' \
+	  'make stop [PORT=3019]     Stop the managed background server' \
+	  'make foreground           Serve in this terminal (Ctrl+C to stop)' \
 	  'make setup                Install the locked Studio dependencies' \
 	  'make build                Export the static site to studio/out/' \
 	  'make preview [PORT=3019]  Build and serve the static site locally' \
@@ -20,8 +22,14 @@ setup: studio/node_modules/.package-lock.json
 studio/node_modules/.package-lock.json: studio/package-lock.json
 	$(NPM) ci --no-audit --no-fund
 
-run dev: setup
-	@node studio/scripts/running.mjs "$(PORT)" || PORT="$(PORT)" $(NPM) --silent run dev
+run: setup
+	@node studio/scripts/running.mjs "$(PORT)"
+
+stop:
+	@node studio/scripts/running.mjs "$(PORT)" --stop
+
+foreground dev: setup
+	@PORT="$(PORT)" $(NPM) --silent run dev
 
 build: setup
 	$(NPM) run build
