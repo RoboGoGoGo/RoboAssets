@@ -44,3 +44,31 @@ def test_rigid_and_articulated_origins():
         view.set_robot("arm", arm, q)
         live, local = view._members[("arm", "hand")][0]
         np.testing.assert_allclose(live, base.root @ arm.transforms(q)["wrist"] @ local)
+
+
+def test_independent_sensor_inventory_and_forward_axis():
+    from roboassets.sensors import LidarMount, sensor_mounts
+
+    for name, expected in {
+        "scara_pick_robot": ["wrist"],
+        "tray_service_robot": ["tray", "lidar"],
+        "vacuum_robot": ["lidar"],
+        "clinic_courier_robot": ["lidar"],
+        "parcel_delivery_robot": ["left", "right", "lidar"],
+        "robot_dog": ["front", "lidar"],
+        "survey_hexapod": ["front", "lidar"],
+        "telepresence_robot": ["front"],
+        "table": [],
+    }.items():
+        asset = ra.load(name)
+        sensors = sensor_mounts(asset)
+        assert [s.name for s in sensors] == expected
+        for sensor in sensors:
+            if isinstance(sensor, LidarMount):
+                t = sensor.site_frame(asset)
+                np.testing.assert_allclose(t[:3, 0], [0, -1, 0], atol=1e-12)
+                np.testing.assert_allclose(
+                    t[:3, 3], next(p.center for p in asset.parts if p.name == sensor.part)
+                )
+    with pytest.raises(ValueError):
+        LidarMount("scanner", min_range_m=50)

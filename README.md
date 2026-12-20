@@ -1495,3 +1495,14 @@ in metres, up direction, vertical field of view and image dimensions.
 Use `mount.site_frame(asset, robot=rig, positions=q)` for a moving site,
 or `mount.site_frame(asset)` at rest. Multiply by the placement root once.
 `Visuals.set_robot(placement_name, rig, q)` poses the same robot geometry.
+
+Use `roboassets.sensors.sensor_mounts(asset)` for the combined inventory.
+The telepresence robot, survey hexapod and robot dog also have front views.
+A recognized laser housing adds a planar LiDAR independently of any RGB-D
+view. Its origin is the housing center, with forward along local −Y at rest.
+The synthetic 360-beam profile spans 0.05 to 20 m. Optical code readers
+do not count as rangefinders. Assets without sensors return no mounts.
+
+The parcel delivery, floor scrubber, street sweeper and tow robots carry
+left and right views on their stereo bars. For these profiles `on_part`
+selects the named part center as the local parent in place of an action site.
