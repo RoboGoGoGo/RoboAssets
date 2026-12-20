@@ -4,6 +4,7 @@ import json
 import re
 import struct
 import zlib
+from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
 
@@ -127,6 +128,11 @@ def _resolve(doc):
     else:
         model = _generate(kind, doc[kind], doc.get("params", {}))
     if "sha256" in doc and doc["sha256"] != _digest(model).hex():
+        # A pinned pre-v7 recipe describes the assembly without instruments.
+        if kind != "inline" and model.sensors:
+            legacy = replace(model, sensors=())
+            if doc["sha256"] == _digest(legacy).hex():
+                return legacy
         raise ValueError("GGG model checksum mismatch. Check the catalog and parameters.")
     return model
 
@@ -288,7 +294,7 @@ def dumps(model, *, inline=False):
     if not isinstance(model, Asset):
         raise TypeError("Expected an Asset")
     digest = _digest(model)
-    if not inline:
+    if not inline and not model.sensors:
         key = reference_id(model.name)
         if (
             key is not None

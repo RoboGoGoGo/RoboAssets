@@ -72,3 +72,36 @@ def test_independent_sensor_inventory_and_forward_axis():
                 )
     with pytest.raises(ValueError):
         LidarMount("scanner", min_range_m=50)
+
+
+def test_portable_sensor_inventory():
+    from roboassets.sensors import ForceMount, ImuMount, LidarMount, TactileMount, sensor_mounts
+
+    robot = load_robot("scara_pick_robot")
+    custom = replace(
+        robot.asset,
+        name="custom_station",
+        sensors=(
+            replace(robot.asset.sensors[0], site="quill", on_link=True, outputs=("rgb",)),
+            ImuMount("hand"),
+            LidarMount("hand", elevations_deg=(-15, 0, 15)),
+            ForceMount("left_pad"),
+            TactileMount("right_pad"),
+        ),
+    )
+    loaded = ra.ggg.loads(ra.ggg.dumps(custom))
+    assert loaded == custom == ra.Asset.loads(custom.dumps())
+    assert sensor_mounts(replace(loaded, name="other_station")) == custom.sensors
+    assert not sensor_mounts(replace(robot.asset, sensors=()))
+    assert not sensor_mounts(ra.Asset.loads(replace(robot.asset, sensors=()).dumps()))
+    mount = loaded.sensors[0]
+    rig = replace(robot, asset=loaded)
+    a = mount.site_frame(loaded, robot=rig)
+    b = mount.site_frame(loaded, robot=rig, positions={"quill": 0.1})
+    np.testing.assert_allclose((b - a)[:3, 3], (0, 0, -0.1), atol=1e-10)
+    with pytest.raises(ValueError, match="Duplicate"):
+        replace(loaded, sensors=(mount, mount))
+    with pytest.raises(ValueError, match="Missing"):
+        replace(loaded, sensors=(ImuMount("absent"),))
+    with pytest.raises(ValueError):
+        LidarMount("hand", elevations_deg=(1, 1))

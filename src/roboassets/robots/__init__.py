@@ -1,5 +1,7 @@
 """Robot models and kinematic placement helpers."""
 
+from dataclasses import replace
+
 from .aerial import AERIAL
 from .arms import ARMS
 from .assistant import assistant
@@ -16,6 +18,7 @@ from .grippers import gripper_positions
 from .harvester import tomato_harvester
 from .hexapod import survey_hexapod
 from .humanoids import HUMANOIDS as BIPEDS
+from .instruments import INSTALLED
 from .kinematics import Robot
 from .logistics import WAREHOUSE
 from .mobile_duo import MOBILE_MANIPULATORS as DUO
@@ -110,3 +113,9 @@ ROBOT_MODELS = {
     **DOCKS,
 }
 ROBOT_IDS = frozenset(ROBOT_MODELS).difference(DOCKS, ACCESSORIES, HANDS)
+
+for _name, _sensors in INSTALLED.items():
+    _design = replace(ROBOT_MODELS[_name], sensors=_sensors)
+    ROBOT_MODELS[_name] = _design
+    if _name in RIGS:
+        RIGS[_name] = replace(RIGS[_name], design=_design)

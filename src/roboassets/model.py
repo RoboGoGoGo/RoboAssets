@@ -336,6 +336,7 @@ class Asset:
     sites: tuple = ()
     attachments: tuple = ()
     drive: Drive | None = None
+    sensors: tuple = ()
 
     def __post_init__(self):
         _name(self.name)
@@ -357,6 +358,11 @@ class Asset:
                 ) != len(items):
                     raise ValueError(f"Invalid {field} or duplicate names")
             object.__setattr__(self, field, items)
+        object.__setattr__(self, "sensors", tuple(self.sensors))
+        if self.sensors:
+            from .sensors import validate_mounts
+
+            validate_mounts(self)
         used = {p.link for p in self.parts}
         if "body" in used:
             if used != {"body"} or links or sum(p.collision for p in self.parts) != 1:
@@ -558,6 +564,13 @@ class Asset:
                 del row["spring"]
             else:
                 version = "roboassets/6"
+        if self.sensors:
+            from .sensors import mount_record
+
+            version = "roboassets/7"
+            spec["sensors"] = [mount_record(m) for m in self.sensors]
+        else:
+            del spec["sensors"]
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
@@ -570,12 +583,21 @@ class Asset:
             "roboassets/4",
             "roboassets/5",
             "roboassets/6",
+            "roboassets/7",
         ):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
         version = int(doc["schema"][-1])
         dynamics = "drive" in spec or any("spring" in j for j in spec["joints"])
-        if dynamics != (version == 6):
+        if ("sensors" in spec) != (version == 7):
+            raise ValueError("Sensor declarations require roboassets/7")
+        if version == 7:
+            from .sensors import parse_mount
+
+            if not isinstance(spec["sensors"], list) or not spec["sensors"]:
+                raise ValueError("Expected installed sensors")
+            spec["sensors"] = tuple(parse_mount(m) for m in spec["sensors"])
+        if version < 7 and dynamics != (version == 6):
             raise ValueError("Drive ratings and springs require roboassets/6")
         if "drive" in spec:
             spec["drive"] = Drive(**spec["drive"])
@@ -599,7 +621,7 @@ class Asset:
         if "behavior" in spec and version < 3:
             raise ValueError("Behavior requires roboassets/3")
         if "radial" in spec:
-            if version not in (3, 5, 6):
+            if version not in (3, 5, 6, 7):
                 raise ValueError("Radial shapes require roboassets/3")
             spec["radial"] = Radial(**spec["radial"])
         parts = []

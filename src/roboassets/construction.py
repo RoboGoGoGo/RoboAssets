@@ -110,6 +110,7 @@ class Design:
     behavior: str | None
     sites: tuple = ()
     markings: tuple = ()
+    sensors: tuple = ()
 
     @property
     def motion(self):
@@ -219,7 +220,9 @@ class Design:
                     resistance=drive.resistance,
                 )
             )
-        return Asset(name, parts, joints, sites=self.sites, markings=self.markings)
+        return Asset(
+            name, parts, joints, sites=self.sites, markings=self.markings, sensors=self.sensors
+        )
 
 
 def register(index, environment, family):
