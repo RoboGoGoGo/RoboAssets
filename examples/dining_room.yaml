@@ -1,0 +1,41 @@
+schema: roboassets/assembly/1
+title: Reading and dining room
+room:
+  dimensions: [6, 5, 2.9]
+  floor: oak
+  walls:
+    left: "e3ddce"
+    back: "788d83"
+    right: "e3ddce"
+camera:
+  pixels: [960, 640]
+  focal_px: 720
+  eye: [-0.6, -3.85, 2.05]
+  heading_deg: 5
+  pitch_deg: -16
+objects:
+  chair:
+    type: spindle chair
+    color: "8a5132"
+    count: 4
+    placement: {around: table, gap: 0.09}
+  cup:
+    asset: camp_cup
+    placement: {on: table, surface: top, offset: [-0.5, 0.18]}
+  novel:
+    asset: book
+    placement: {on: table, offset: [0.48, -0.1], yaw: 20}
+  table:
+    type: dining table
+    xy: [-0.5, 0]
+    yaw: 12
+  shelves:
+    asset: library_bookcase
+    placement: {against: back_wall, gap: 0.09}
+  armchair:
+    asset: reading_armchair
+    xy: [2, 1.35]
+    facing: table
+  lamp:
+    asset: floor_reading_lamp
+    placement: {beside: shelves, side: right, gap: 0.28}

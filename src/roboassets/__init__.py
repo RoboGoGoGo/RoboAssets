@@ -1,6 +1,6 @@
 """Metric assets for simulation and rendering."""
 
-from . import elements, ggg, robots
+from . import assembler, elements, ggg, robots
 from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .calibration import calibrate, calibrate_joint, verify_calibration
@@ -28,6 +28,7 @@ from .vehicles import ROAD_IDS, Vehicle
 from .workspace import chair, chest, desk, lamp, laptop, monitor
 
 __all__ = [
+    "assembler",
     "robots",
     "SETS",
     "ENVIRONMENTS",

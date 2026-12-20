@@ -34,6 +34,19 @@ The browser uses Rapier with the asset’s estimated mass, friction and primitiv
 
 Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 2,393 hinges and slides on 1,569 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
+### Assemble a custom room
+
+[Describe objects and their relationships](docs/assembler.md) in Python, JSON or YAML.
+The [dining room](examples/dining_room.yaml) places four independent chairs around a
+rotated table and a cup on its surface. Install the `yaml` and `exchange` extras for this example.
+
+```python
+import roboassets as ra
+
+scene = ra.assembler.build("examples/dining_room.yaml", strict=True)
+scene.export("dining.glb")
+```
+
 ### Carry physics into RoboScenario
 
 Use `ra.simulation_asset(id)` to select a catalog model for simulation. It selects L2 for functional fixtures, L1 for free bodies with detailed collision geometry, and L0 otherwise. Mass, friction and collision geometry belong to the parts. Joints carry travel, resistance, damping and optional springs. Powered devices carry their drive ratings. RoboPhysics creates fresh state for each placement.
