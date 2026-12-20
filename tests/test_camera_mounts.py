@@ -105,3 +105,23 @@ def test_portable_sensor_inventory():
         replace(loaded, sensors=(ImuMount("absent"),))
     with pytest.raises(ValueError):
         LidarMount("hand", elevations_deg=(1, 1))
+
+
+def test_unregistered_joint_tree_and_instruments():
+    import json
+
+    from roboassets.robots import Robot
+    from roboassets.sensors import ImuMount
+
+    rig = load_robot("six_axis_robot")
+    model = replace(rig.asset, name="lab_arm", sensors=(ImuMount("elbow", on_link=True),))
+    custom = replace(rig, asset=model)
+    doc = json.loads(json.dumps(custom.description()))
+    restored = Robot.from_description(ra.ggg.loads(ra.ggg.dumps(model)), doc)
+    assert restored == custom
+    assert restored.urdf() == custom.urdf()
+    doc["sites"]["flange"]["link"] = "base"
+    with pytest.raises(ValueError, match="differs"):
+        Robot.from_description(model, doc)
+    with pytest.raises(ValueError, match="Missing sensor link"):
+        replace(rig, asset=replace(model, sensors=(ImuMount("missing", on_link=True),)))

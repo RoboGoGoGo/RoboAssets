@@ -118,6 +118,9 @@ class Robot:
                 remaining.remove(name)
         if bool(remaining) != bool(self.base_mass):
             raise ValueError("Only a massless world root may omit base geometry")
+        for m in self.asset.sensors:
+            if getattr(m, "on_link", False):
+                m.site_frame(self.asset, robot=self)
         for values in self.poses.values():
             self.transforms(values)
 
@@ -178,6 +181,42 @@ class Robot:
         """Transform the asset's action sites through all upstream joints."""
         return {name: pose[:3, 3] for name, pose in self.site_frames(positions).items()}
 
+    @classmethod
+    def from_description(cls, asset, description):
+        """Bind a saved robot/1 joint tree to its neutral native assembly."""
+        if (
+            not isinstance(description, dict)
+            or description.get("schema") != "roboassets/robot/1"
+            or description.get("name") != asset.name
+            or asset.joints
+        ):
+            raise ValueError("Expected a matching robot description and neutral asset")
+        joints = []
+        for record in description["joints"]:
+            fields = dict(record)
+            for key in ("axis", "origin", "members"):
+                fields[key] = tuple(fields[key])
+            inertia = fields.get("inertial")
+            if inertia is not None:
+                fields["inertial"] = Inertial(
+                    tuple(inertia["center"]), tuple(tuple(row) for row in inertia["tensor"])
+                )
+            joints.append(Axis(**fields))
+        robot = cls(
+            asset,
+            description["base_mass"],
+            tuple(joints),
+            description["poses"],
+            description.get("controller"),
+        )
+        # Site ownership and coordinate units must agree with the supplied assembly.
+        import json
+
+        expected = json.loads(json.dumps(robot.description(), allow_nan=False))
+        if json.loads(json.dumps(description, allow_nan=False)) != expected:
+            raise ValueError("Robot description differs from the supplied joint tree or sites")
+        return robot
+
     def description(self):
         """Serializable companion to the neutral GLB, keyed by visible node names."""
         owners = {p: j.name for j in self.joints for p in j.members}
@@ -220,7 +259,8 @@ class Robot:
         from . import robot_design
         from .bodywork import skin
 
-        panels = {b.name: b for b in robot_design(self.asset.name).members}
+        design = robot_design(self.asset.name)
+        panels = {b.name: b for b in design.members} if design is not None else {}
 
         root = ET.Element("robot", name=self.asset.name)
         if self.controller and self.controller["kind"] == "delta":
