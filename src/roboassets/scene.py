@@ -243,6 +243,7 @@ class Visuals:
         self.labels = {}
         self.markings = {}
         self._groups = {}
+        self._members = {}
         self._places = _unique(places)
         skins = {} if skins is None else skins
         if set(skins) - {p.name for p in self._places}:
@@ -317,6 +318,7 @@ class Visuals:
                     instance=ident,
                 )
                 self._groups.setdefault(key, []).append((live, local))
+                self._members[(p.name, part.name)] = [(live, local)]
 
             if label_resolution and p.asset.markings and p.name not in background:
                 from .printing import mesh
@@ -337,6 +339,7 @@ class Visuals:
                         instance=ident,
                     )
                     self._groups[key].append((live, local))
+                    self._members[(p.name, part.name)].append((live, local))
 
     def annotations(self, frame):
         """Visible label rectangles [left, top, right, bottom), clipped by actual occlusion."""
@@ -359,6 +362,24 @@ class Visuals:
     def _move(self, key, matrix):
         for live, local in self._groups[key]:
             np.matmul(matrix, local, out=live)
+
+    def set_robot(self, placement, robot, positions):
+        """Pose native visual parts from joint displacements after any world update."""
+        place = next((p for p in self._places if p.name == placement), None)
+        if place is None or place.asset != robot.asset:
+            raise ValueError("Expected a matching robot placement")
+        transforms = robot.transforms(positions)
+        owners = {name: j.name for j in robot.joints for name in j.members}
+        root = place.root
+        for part in place.asset.parts:
+            if not part.visible:
+                continue
+            pieces = self._members.get((placement, part.name))
+            if not pieces:
+                raise ValueError("Articulated rendering requires native robot parts")
+            matrix = root @ transforms[owners.get(part.name, "base")]
+            for live, local in pieces:
+                np.matmul(matrix, local, out=live)
 
     def set_vehicle(self, vehicle):
         """Display a driven native vehicle. A world update restores the rigid pose."""

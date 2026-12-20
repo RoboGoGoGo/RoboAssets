@@ -1,0 +1,46 @@
+from dataclasses import asdict, replace
+
+import numpy as np
+import pytest
+
+import roboassets as ra
+from roboassets.cameras import CameraMount, camera_mounts
+from roboassets.robots import load_robot
+
+
+def test_discover_and_move():
+    arm = load_robot("scara_pick_robot")
+    (cam,) = camera_mounts(arm.asset)
+    assert CameraMount(**asdict(cam)) == cam
+    assert [m.name for m in camera_mounts(load_robot("shelf_picker_robot").asset)] == [
+        "front",
+        "wrist",
+    ]
+    assert not camera_mounts(ra.load("table"))
+    assert np.allclose(cam.site_frame(arm.asset), arm.site_frames()["flange"])
+    assert np.allclose(
+        cam.site_frame(arm.asset, robot=arm, positions={"quill": 0.1})[2, 3],
+        cam.site_frame(arm.asset)[2, 3] - 0.1,
+    )
+    with pytest.raises(ValueError, match="Missing"):
+        camera_mounts(replace(arm.asset, sites=()))
+    with pytest.raises(ValueError):
+        replace(cam, up=(0, 0, 0))
+    with pytest.raises(ValueError):
+        replace(cam, width=-1)
+
+
+def test_rigid_and_articulated_origins():
+    tray = ra.Place("tray", ra.load("tray_service_robot"), (1, 2, 0), yaw=1)
+    (cam,) = camera_mounts(tray.asset)
+    np.testing.assert_allclose(
+        (tray.root @ cam.site_frame(tray.asset))[:3, 3], tray.interaction_points()["upper_tray"]
+    )
+    pytest.importorskip("robographics")
+    arm = load_robot("scara_pick_robot")
+    base = ra.Place("arm", arm.asset, (0.2, 0.3, 1), yaw=-0.25)
+    view = ra.Visuals([base], label_resolution=0)
+    for q in ({"wrist": 0.2, "quill": 0.1}, {}):
+        view.set_robot("arm", arm, q)
+        live, local = view._members[("arm", "hand")][0]
+        np.testing.assert_allclose(live, base.root @ arm.transforms(q)["wrist"] @ local)

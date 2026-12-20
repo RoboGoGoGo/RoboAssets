@@ -1483,3 +1483,15 @@ Original software is available under [Apache-2.0](LICENSE); original
 documentation and media are available under [CC BY 4.0](LICENSE-CONTENT).
 See [LICENSING.md](LICENSING.md) for scope, existing licenses and third-party
 exceptions.
+
+### Camera mounts for simulated robots
+
+Use `roboassets.cameras.camera_mounts(asset)` to discover virtual RGB-D sensors.
+The relay SCARA has a wrist view, the tray service robot has a tray view,
+and the shelf picker has front and wrist views. These profiles are simulation
+choices, with no claim of measured hardware calibration. Other assets return
+an empty tuple. Each CameraMount specifies a named site, local eye and target
+in metres, up direction, vertical field of view and image dimensions.
+Use `mount.site_frame(asset, robot=rig, positions=q)` for a moving site,
+or `mount.site_frame(asset)` at rest. Multiply by the placement root once.
+`Visuals.set_robot(placement_name, rig, q)` poses the same robot geometry.
