@@ -25,7 +25,7 @@ export function Downloads() {
     retail: [
       "Retail expansion",
       "mustard_squeeze_bottle",
-      `${format(catalog.models.filter((m) => m.supplement === "retail expansion").length)} products including lab bottles, jars, tins and cartons with GLB and GGG files, previews and dimensions.`,
+      `${format(catalog.models.filter((m) => m.supplement === "retail expansion").length)} products including electronics, tools, groceries and lab bottles with GLB and GGG files, previews and dimensions.`,
     ],
     visuals: [
       "Base designs",

@@ -7,6 +7,7 @@ from functools import lru_cache
 from importlib.resources import files
 
 from . import library as lib
+from .consumer import CONSUMER
 from .library import Product, product
 from .variants import design_for, designs
 
@@ -60,6 +61,8 @@ def _definition(t):
     name = t.default_id
     if t.family == "lab_bottles":
         return "data/lab_bottles.json"
+    if name in CONSUMER:
+        return "data/consumer.json"
     if name in lib.RETAIL:
         return "data/retail.json"
     if name in lib.KITS:

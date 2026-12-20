@@ -8,6 +8,7 @@ import robographics as rg
 from PIL import Image, ImageDraw, ImageFont
 
 import roboassets as ra
+from roboassets.consumer import CONSUMER
 from roboassets.series import MODULES, RECIPES
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -230,7 +231,12 @@ def main():
                 row += f" {reference} |"
             rows.append(row)
         if draw:
-            if family in ra.DISPLAYS:
+            if tiles[0][0] in CONSUMER:
+                columns = min(
+                    len(tiles), 4 if len(tiles) % 4 == 0 else 3 if len(tiles) % 3 == 0 else 5
+                )
+                sheet(tiles, columns=columns).save(GALLERY / f"{family}.jpg", quality=92)
+            elif family in ra.DISPLAYS:
                 sheet(tiles, columns=5 if len(tiles) == 10 else 4).save(
                     GALLERY / f"{family}.jpg", quality=94
                 )

@@ -5,6 +5,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from .consumer import BORES, VESSELS, tape_contact
 from .drinkware import DRINKWARE
 from .machined import TURNINGS
 from .model import Part, Radial
@@ -33,6 +34,10 @@ def detailed(asset, *, recipe=None):
     if len(proxy.size) != 2:
         raise ValueError("Expected a cylindrical envelope or a box assembly")
     r, h = proxy.size
+    if asset.name in VESSELS:
+        return replace(asset, radial=vessel(VESSELS[asset.name][2]))
+    if asset.name in BORES:
+        return replace(asset, radial=tape_contact(asset.name, r, h))
     spec = _VESSELS.get(asset.name, Radial(r, ((h, r, 0),)))
     recipe = recipe or RECIPES.get(asset.name)
     if recipe and recipe.family in OPEN:

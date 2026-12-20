@@ -20,6 +20,7 @@ from .automation import AUTOMATION_PARTS
 from .barista import BARISTA
 from .cell_equipment import CELL_EQUIPMENT
 from .construction import Block, Motion, Stock, register, rod, row
+from .consumer import PRODUCTS
 from .flight_kit import FLIGHT_KIT
 from .flooring import FLOORS
 from .grasp_lab import GRASP_EQUIPMENT
@@ -141,6 +142,7 @@ COLLECTIONS["stock_handling"] = HANDLING
 COLLECTIONS["ward_equipment"] = WARD
 COLLECTIONS["cell_equipment"] = CELL_EQUIPMENT
 COLLECTIONS["molded_bottles"] = MOLDED
+COLLECTIONS["consumer"] = PRODUCTS
 for group in (*everyday.COLLECTIONS, *ranges.GROUPS):
     if group.family in COLLECTIONS:
         raise ValueError(f"Duplicate collection {group.family}")

@@ -1,6 +1,6 @@
 # Asset catalog
 
-5,810 designs across 415 families. Each design appears once at its default size. Previews are scaled separately.
+6,028 designs across 443 families. Each design appears once at its default size. Previews are scaled separately.
 
 Load the listed ID with `ra.load(name)`. Dimensions include trim and handles at rest. Mass is an estimate for free objects. See the [usage guide](../README.md).
 
@@ -8,9 +8,9 @@ Adjustable designs accept any whole millimetre from the first to the last listed
 
 Try `ra.designs(width_mm=191)` and `ra.create("toy_castles/sandstone_citadel", width_mm=191)` when building a scene.
 
-Use `ra.search()` for all 10,450 preset IDs or `ra.search(width_mm=203)` for a stocked width.
+Use `ra.search()` for all 10,668 preset IDs or `ra.search(width_mm=203)` for a stocked width.
 
-[household](#household) · [drinkware](#drinkware) · [turned_parts](#turned_parts) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [lab_bottles](#lab_bottles) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [tea_cups](#tea_cups) · [tumblers](#tumblers) · [dessert_stems](#dessert_stems) · [dipping_dishes](#dipping_dishes) · [flower_vases](#flower_vases) · [storage_crocks](#storage_crocks) · [carafes](#carafes) · [mortars](#mortars) · [catchalls](#catchalls) · [cachepots](#cachepots) · [sauce_pans](#sauce_pans) · [griddle_plates](#griddle_plates) · [box_graters](#box_graters) · [straining_baskets](#straining_baskets) · [carving_forks](#carving_forks) · [pasta_cutters](#pasta_cutters) · [pastry_stamps](#pastry_stamps) · [ice_molds](#ice_molds) · [bottle_carriers](#bottle_carriers) · [pepper_mills](#pepper_mills) · [soap_dishes](#soap_dishes) · [bath_caddies](#bath_caddies) · [pill_sorters](#pill_sorters) · [ointment_tubes](#ointment_tubes) · [pump_bottles](#pump_bottles) · [pocket_combs](#pocket_combs) · [shaving_brushes](#shaving_brushes) · [roller_massagers](#roller_massagers) · [reflex_hammers](#reflex_hammers) · [specimen_racks](#specimen_racks) · [ring_binders](#ring_binders) · [clipboards](#clipboards) · [file_sorters](#file_sorters) · [desktop_punches](#desktop_punches) · [tape_dispensers](#tape_dispensers) · [stamp_pads](#stamp_pads) · [drafting_templates](#drafting_templates) · [counting_frames](#counting_frames) · [page_flags](#page_flags) · [pencil_cups](#pencil_cups) · [xylophones](#xylophones) · [thumb_pianos](#thumb_pianos) · [jingle_sticks](#jingle_sticks) · [toy_castles](#toy_castles) · [brick_plates](#brick_plates) · [stacking_pyramids](#stacking_pyramids) · [domino_tiles](#domino_tiles) · [skateboards](#skateboards) · [table_paddles](#table_paddles) · [hand_grippers](#hand_grippers) · [usb_hubs](#usb_hubs) · [power_strips](#power_strips) · [midi_controllers](#midi_controllers) · [graphics_tablets](#graphics_tablets) · [led_worklights](#led_worklights) · [memory_modules](#memory_modules) · [battery_chargers](#battery_chargers) · [portable_projectors](#portable_projectors) · [rack_switches](#rack_switches) · [desktop_calculators](#desktop_calculators) · [pipe_wrenches](#pipe_wrenches) · [hand_planes](#hand_planes) · [wood_rasps](#wood_rasps) · [socket_rails](#socket_rails) · [feeler_gauges](#feeler_gauges) · [tap_handles](#tap_handles) · [putty_knives](#putty_knives) · [notched_trowels](#notched_trowels) · [pin_vises](#pin_vises) · [sanding_blocks](#sanding_blocks) · [dowel_arrays](#dowel_arrays) · [dowel_sockets](#dowel_sockets) · [keyway_plugs](#keyway_plugs) · [keyway_beds](#keyway_beds) · [slotted_shims](#slotted_shims) · [roller_guides](#roller_guides) · [heat_sinks](#heat_sinks) · [cable_combs](#cable_combs) · [pallet_collars](#pallet_collars) · [transit_trays](#transit_trays) · [motor_coaches](#motor_coaches) · [double_deckers](#double_deckers) · [street_trams](#street_trams) · [freight_wagons](#freight_wagons) · [tank_wagons](#tank_wagons) · [rail_locomotives](#rail_locomotives) · [container_ships](#container_ships) · [harbor_tugs](#harbor_tugs) · [deck_barges](#deck_barges) · [survey_rovers](#survey_rovers) · [chocolate_slabs](#chocolate_slabs) · [egg_cartons](#egg_cartons) · [produce_punnets](#produce_punnets) · [sushi_trays](#sushi_trays) · [bakery_loaves](#bakery_loaves) · [seed_trays](#seed_trays) · [garden_forks](#garden_forks) · [plant_labels](#plant_labels) · [watering_cans](#watering_cans) · [bird_feeders](#bird_feeders) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [room_decor](#room_decor) · [robot_hands](#robot_hands) · [marine_robots](#marine_robots) · [tracked_robots](#tracked_robots) · [aerial_robots](#aerial_robots) · [legged_robots](#legged_robots) · [humanoid_robots](#humanoid_robots) · [mobile_manipulators](#mobile_manipulators) · [warehouse_robots](#warehouse_robots) · [cleaning_robots](#cleaning_robots) · [service_robots](#service_robots) · [delivery_robots](#delivery_robots) · [robot_accessories](#robot_accessories) · [automation_parts](#automation_parts) · [dock_equipment](#dock_equipment) · [toolroom_equipment](#toolroom_equipment) · [recording_equipment](#recording_equipment) · [grasp_equipment](#grasp_equipment) · [greenhouse_equipment](#greenhouse_equipment) · [coffee_equipment](#coffee_equipment) · [marine_equipment](#marine_equipment) · [flight_equipment](#flight_equipment) · [stock_handling](#stock_handling) · [ward_equipment](#ward_equipment) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [passenger_vehicles](#passenger_vehicles) · [truck_chassis](#truck_chassis) · [truck_bodies](#truck_bodies) · [depot_vehicles](#depot_vehicles) · [public_transport](#public_transport) · [shopping_equipment](#shopping_equipment) · [dry_groceries](#dry_groceries) · [chilled_groceries](#chilled_groceries) · [beverage_packs](#beverage_packs) · [fixture_plates](#fixture_plates) · [fixture_studs](#fixture_studs) · [fixture_hardware](#fixture_hardware) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [console_tables](#console_tables) · [nightstands](#nightstands) · [record_consoles](#record_consoles) · [potting_benches](#potting_benches) · [work_islands](#work_islands) · [display_counters](#display_counters) · [shoe_benches](#shoe_benches) · [raised_walkways](#raised_walkways) · [instrument_carts](#instrument_carts) · [packing_stations](#packing_stations) · [bench_vises](#bench_vises) · [linear_shuttles](#linear_shuttles) · [ticket_presses](#ticket_presses) · [slide_bolts](#slide_bolts) · [lift_stages](#lift_stages) · [indexing_dials](#indexing_dials) · [hand_capstans](#hand_capstans) · [barrier_arms](#barrier_arms) · [swing_diverters](#swing_diverters) · [hinged_cases](#hinged_cases) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [store_bays](#store_bays) · [retail_counters](#retail_counters) · [wall_sections](#wall_sections) · [window_bays](#window_bays) · [swing_doors](#swing_doors) · [sliding_doors](#sliding_doors) · [positioning_stages](#positioning_stages) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [room_floors](#room_floors) · [robot_arms](#robot_arms) · [robot_docks](#robot_docks) · [transit_stops](#transit_stops) · [turning_equipment](#turning_equipment) · [stage_equipment](#stage_equipment) · [terrain_equipment](#terrain_equipment) · [plant_equipment](#plant_equipment) · [rooftop_equipment](#rooftop_equipment) · [cell_equipment](#cell_equipment) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [cabover_fleet](#cabover_fleet) · [bonnet_fleet](#bonnet_fleet) · [tandem_fleet](#tandem_fleet) · [crew_cab_fleet](#crew_cab_fleet) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
+[household](#household) · [drinkware](#drinkware) · [table_glassware](#table_glassware) · [indoor_planters](#indoor_planters) · [turned_parts](#turned_parts) · [produce](#produce) · [bottles](#bottles) · [tins](#tins) · [jars](#jars) · [pantry_boxes](#pantry_boxes) · [cartons](#cartons) · [dispensers](#dispensers) · [dishes](#dishes) · [ceramics](#ceramics) · [linens](#linens) · [stationery](#stationery) · [electronics](#electronics) · [cases](#cases) · [spools](#spools) · [candles](#candles) · [shipping](#shipping) · [balls](#balls) · [lab_bottles](#lab_bottles) · [mixing_bowls](#mixing_bowls) · [ramekins](#ramekins) · [planters](#planters) · [beakers](#beakers) · [drums](#drums) · [filters](#filters) · [lenses](#lenses) · [knobs](#knobs) · [castors](#castors) · [flasks](#flasks) · [mallets](#mallets) · [brushes](#brushes) · [scrapers](#scrapers) · [chisels](#chisels) · [rules](#rules) · [levels](#levels) · [bar_clamps](#bar_clamps) · [floats](#floats) · [pliers](#pliers) · [squeegees](#squeegees) · [boards](#boards) · [baking_trays](#baking_trays) · [crates](#crates) · [toolboxes](#toolboxes) · [baskets](#baskets) · [cameras](#cameras) · [speakers](#speakers) · [radios](#radios) · [scales](#scales) · [keypads](#keypads) · [tea_cups](#tea_cups) · [tumblers](#tumblers) · [dessert_stems](#dessert_stems) · [dipping_dishes](#dipping_dishes) · [flower_vases](#flower_vases) · [storage_crocks](#storage_crocks) · [carafes](#carafes) · [mortars](#mortars) · [catchalls](#catchalls) · [cachepots](#cachepots) · [sauce_pans](#sauce_pans) · [griddle_plates](#griddle_plates) · [box_graters](#box_graters) · [straining_baskets](#straining_baskets) · [carving_forks](#carving_forks) · [pasta_cutters](#pasta_cutters) · [pastry_stamps](#pastry_stamps) · [ice_molds](#ice_molds) · [bottle_carriers](#bottle_carriers) · [pepper_mills](#pepper_mills) · [soap_dishes](#soap_dishes) · [bath_caddies](#bath_caddies) · [pill_sorters](#pill_sorters) · [ointment_tubes](#ointment_tubes) · [pump_bottles](#pump_bottles) · [pocket_combs](#pocket_combs) · [shaving_brushes](#shaving_brushes) · [roller_massagers](#roller_massagers) · [reflex_hammers](#reflex_hammers) · [specimen_racks](#specimen_racks) · [ring_binders](#ring_binders) · [clipboards](#clipboards) · [file_sorters](#file_sorters) · [desktop_punches](#desktop_punches) · [tape_dispensers](#tape_dispensers) · [stamp_pads](#stamp_pads) · [drafting_templates](#drafting_templates) · [counting_frames](#counting_frames) · [page_flags](#page_flags) · [pencil_cups](#pencil_cups) · [xylophones](#xylophones) · [thumb_pianos](#thumb_pianos) · [jingle_sticks](#jingle_sticks) · [toy_castles](#toy_castles) · [brick_plates](#brick_plates) · [stacking_pyramids](#stacking_pyramids) · [domino_tiles](#domino_tiles) · [skateboards](#skateboards) · [table_paddles](#table_paddles) · [hand_grippers](#hand_grippers) · [usb_hubs](#usb_hubs) · [power_strips](#power_strips) · [midi_controllers](#midi_controllers) · [graphics_tablets](#graphics_tablets) · [led_worklights](#led_worklights) · [memory_modules](#memory_modules) · [battery_chargers](#battery_chargers) · [portable_projectors](#portable_projectors) · [rack_switches](#rack_switches) · [desktop_calculators](#desktop_calculators) · [pipe_wrenches](#pipe_wrenches) · [hand_planes](#hand_planes) · [wood_rasps](#wood_rasps) · [socket_rails](#socket_rails) · [feeler_gauges](#feeler_gauges) · [tap_handles](#tap_handles) · [putty_knives](#putty_knives) · [notched_trowels](#notched_trowels) · [pin_vises](#pin_vises) · [sanding_blocks](#sanding_blocks) · [dowel_arrays](#dowel_arrays) · [dowel_sockets](#dowel_sockets) · [keyway_plugs](#keyway_plugs) · [keyway_beds](#keyway_beds) · [slotted_shims](#slotted_shims) · [roller_guides](#roller_guides) · [heat_sinks](#heat_sinks) · [cable_combs](#cable_combs) · [pallet_collars](#pallet_collars) · [transit_trays](#transit_trays) · [motor_coaches](#motor_coaches) · [double_deckers](#double_deckers) · [street_trams](#street_trams) · [freight_wagons](#freight_wagons) · [tank_wagons](#tank_wagons) · [rail_locomotives](#rail_locomotives) · [container_ships](#container_ships) · [harbor_tugs](#harbor_tugs) · [deck_barges](#deck_barges) · [survey_rovers](#survey_rovers) · [chocolate_slabs](#chocolate_slabs) · [egg_cartons](#egg_cartons) · [produce_punnets](#produce_punnets) · [sushi_trays](#sushi_trays) · [bakery_loaves](#bakery_loaves) · [seed_trays](#seed_trays) · [garden_forks](#garden_forks) · [plant_labels](#plant_labels) · [watering_cans](#watering_cans) · [bird_feeders](#bird_feeders) · [cutlery](#cutlery) · [food_prep](#food_prep) · [serving](#serving) · [grooming](#grooming) · [garment_care](#garment_care) · [hand_tools](#hand_tools) · [layout_tools](#layout_tools) · [groundskeeping](#groundskeeping) · [cleaning](#cleaning) · [desk_supplies](#desk_supplies) · [connections](#connections) · [components](#components) · [alignment](#alignment) · [mounting](#mounting) · [load_handling](#load_handling) · [patient_care](#patient_care) · [lab_supplies](#lab_supplies) · [checkout](#checkout) · [instruments](#instruments) · [toys](#toys) · [camping](#camping) · [automotive](#automotive) · [optics](#optics) · [audio](#audio) · [equipment](#equipment) · [table_games](#table_games) · [food_storage](#food_storage) · [room_decor](#room_decor) · [robot_hands](#robot_hands) · [marine_robots](#marine_robots) · [tracked_robots](#tracked_robots) · [aerial_robots](#aerial_robots) · [legged_robots](#legged_robots) · [humanoid_robots](#humanoid_robots) · [mobile_manipulators](#mobile_manipulators) · [warehouse_robots](#warehouse_robots) · [cleaning_robots](#cleaning_robots) · [service_robots](#service_robots) · [delivery_robots](#delivery_robots) · [robot_accessories](#robot_accessories) · [automation_parts](#automation_parts) · [dock_equipment](#dock_equipment) · [toolroom_equipment](#toolroom_equipment) · [recording_equipment](#recording_equipment) · [grasp_equipment](#grasp_equipment) · [greenhouse_equipment](#greenhouse_equipment) · [coffee_equipment](#coffee_equipment) · [marine_equipment](#marine_equipment) · [flight_equipment](#flight_equipment) · [stock_handling](#stock_handling) · [ward_equipment](#ward_equipment) · [cookware](#cookware) · [bakeware](#bakeware) · [lidded_bins](#lidded_bins) · [office_filing](#office_filing) · [desktop_accessories](#desktop_accessories) · [office_electronics](#office_electronics) · [flashlights](#flashlights) · [mobile_devices](#mobile_devices) · [repair_tools](#repair_tools) · [screwdrivers](#screwdrivers) · [padlocks](#padlocks) · [adhesive_tapes](#adhesive_tapes) · [measuring_tapes](#measuring_tapes) · [gardening_tools](#gardening_tools) · [hair_care](#hair_care) · [skin_care](#skin_care) · [deodorants](#deodorants) · [dental_care](#dental_care) · [prep_utensils](#prep_utensils) · [sports_gear](#sports_gear) · [games_and_music](#games_and_music) · [breakfast_cereals](#breakfast_cereals) · [boxed_foods](#boxed_foods) · [canned_foods](#canned_foods) · [snack_tubes](#snack_tubes) · [batteries](#batteries) · [entryway](#entryway) · [home_media](#home_media) · [oral_care](#oral_care) · [writing_supplies](#writing_supplies) · [cordless_tools](#cordless_tools) · [laundry_day](#laundry_day) · [wooden_railway](#wooden_railway) · [pet_supplies](#pet_supplies) · [passenger_vehicles](#passenger_vehicles) · [truck_chassis](#truck_chassis) · [truck_bodies](#truck_bodies) · [depot_vehicles](#depot_vehicles) · [public_transport](#public_transport) · [shopping_equipment](#shopping_equipment) · [dry_groceries](#dry_groceries) · [chilled_groceries](#chilled_groceries) · [beverage_packs](#beverage_packs) · [fixture_plates](#fixture_plates) · [fixture_studs](#fixture_studs) · [fixture_hardware](#fixture_hardware) · [order_picking](#order_picking) · [meal_service](#meal_service) · [plant_propagation](#plant_propagation) · [field_cases](#field_cases) · [freight_platforms](#freight_platforms) · [roll_stock](#roll_stock) · [model_trucks](#model_trucks) · [model_road](#model_road) · [model_trailers](#model_trailers) · [network_hardware](#network_hardware) · [bench_instruments](#bench_instruments) · [studio_audio](#studio_audio) · [field_meters](#field_meters) · [patient_monitors](#patient_monitors) · [sound_systems](#sound_systems) · [seating](#seating) · [open_shelving](#open_shelving) · [portable_lighting](#portable_lighting) · [tabletop_displays](#tabletop_displays) · [cleaning_heads](#cleaning_heads) · [free_weights](#free_weights) · [travel_luggage](#travel_luggage) · [bakery_counter](#bakery_counter) · [deli_counter](#deli_counter) · [cosmetics](#cosmetics) · [counter_packages](#counter_packages) · [artists_tools](#artists_tools) · [stationery_shop](#stationery_shop) · [electric_motors](#electric_motors) · [controller_boards](#controller_boards) · [terminal_blocks](#terminal_blocks) · [masonry_units](#masonry_units) · [service_carts](#service_carts) · [site_barriers](#site_barriers) · [drive_shafts](#drive_shafts) · [square_drive_hubs](#square_drive_hubs) · [line_handling](#line_handling) · [buffet_pans](#buffet_pans) · [buffet_service](#buffet_service) · [countertop_machines](#countertop_machines) · [bedding](#bedding) · [sofa_sections](#sofa_sections) · [fixtures](#fixtures) · [sorting](#sorting) · [pallets](#pallets) · [racks](#racks) · [cubbies](#cubbies) · [tables](#tables) · [drawer_banks](#drawer_banks) · [cupboards](#cupboards) · [lockers](#lockers) · [workbenches](#workbenches) · [desks](#desks) · [pedestals](#pedestals) · [platforms](#platforms) · [benches](#benches) · [tiered_stands](#tiered_stands) · [sliding_panels](#sliding_panels) · [lift_lids](#lift_lids) · [press_buttons](#press_buttons) · [pull_trays](#pull_trays) · [console_tables](#console_tables) · [nightstands](#nightstands) · [record_consoles](#record_consoles) · [potting_benches](#potting_benches) · [work_islands](#work_islands) · [display_counters](#display_counters) · [shoe_benches](#shoe_benches) · [raised_walkways](#raised_walkways) · [instrument_carts](#instrument_carts) · [packing_stations](#packing_stations) · [bench_vises](#bench_vises) · [linear_shuttles](#linear_shuttles) · [ticket_presses](#ticket_presses) · [slide_bolts](#slide_bolts) · [lift_stages](#lift_stages) · [indexing_dials](#indexing_dials) · [hand_capstans](#hand_capstans) · [barrier_arms](#barrier_arms) · [swing_diverters](#swing_diverters) · [hinged_cases](#hinged_cases) · [lounge](#lounge) · [sleeping](#sleeping) · [sanitary](#sanitary) · [workplace](#workplace) · [streetscape](#streetscape) · [insertion](#insertion) · [workholding](#workholding) · [presses](#presses) · [switches](#switches) · [accessibility](#accessibility) · [flow_controls](#flow_controls) · [access](#access) · [windows](#windows) · [lifting](#lifting) · [latching](#latching) · [rotary_stages](#rotary_stages) · [routing](#routing) · [locks](#locks) · [controls](#controls) · [store_bays](#store_bays) · [retail_counters](#retail_counters) · [wall_sections](#wall_sections) · [window_bays](#window_bays) · [swing_doors](#swing_doors) · [sliding_doors](#sliding_doors) · [positioning_stages](#positioning_stages) · [transfer_line](#transfer_line) · [machine_tools](#machine_tools) · [kitchen_line](#kitchen_line) · [bed_frames](#bed_frames) · [bedroom_storage](#bedroom_storage) · [room_floors](#room_floors) · [robot_arms](#robot_arms) · [robot_docks](#robot_docks) · [transit_stops](#transit_stops) · [turning_equipment](#turning_equipment) · [stage_equipment](#stage_equipment) · [terrain_equipment](#terrain_equipment) · [plant_equipment](#plant_equipment) · [rooftop_equipment](#rooftop_equipment) · [cell_equipment](#cell_equipment) · [appliances](#appliances) · [powered_electronics](#powered_electronics) · [cook_heads](#cook_heads) · [baking_heads](#baking_heads) · [garnish_heads](#garnish_heads) · [garden_heads](#garden_heads) · [wash_heads](#wash_heads) · [care_heads](#care_heads) · [decorating_heads](#decorating_heads) · [masonry_heads](#masonry_heads) · [service_heads](#service_heads) · [board_heads](#board_heads) · [fabric_heads](#fabric_heads) · [craft_heads](#craft_heads) · [workshop_heads](#workshop_heads) · [field_heads](#field_heads) · [packing_heads](#packing_heads) · [appliance_heads](#appliance_heads) · [oblong_mounts](#oblong_mounts) · [girder_mounts](#girder_mounts) · [diamond_mounts](#diamond_mounts) · [waist_mounts](#waist_mounts) · [crossbar_mounts](#crossbar_mounts) · [double_rib_mounts](#double_rib_mounts) · [spindle_mounts](#spindle_mounts) · [trident_mounts](#trident_mounts) · [dogleg_mounts](#dogleg_mounts) · [stair_mounts](#stair_mounts) · [crank_mounts](#crank_mounts) · [zigzag_mounts](#zigzag_mounts) · [flat_way_slides](#flat_way_slides) · [twin_way_slides](#twin_way_slides) · [triple_way_slides](#triple_way_slides) · [quad_way_slides](#quad_way_slides) · [center_way_slides](#center_way_slides) · [edge_way_slides](#edge_way_slides) · [cabover_fleet](#cabover_fleet) · [bonnet_fleet](#bonnet_fleet) · [tandem_fleet](#tandem_fleet) · [crew_cab_fleet](#crew_cab_fleet) · [kitchen_cases](#kitchen_cases) · [food_cases](#food_cases) · [textiles_cases](#textiles_cases) · [bathroom_cases](#bathroom_cases) · [tools_cases](#tools_cases) · [industrial_cases](#industrial_cases) · [electronics_cases](#electronics_cases) · [office_cases](#office_cases) · [warehouse_cases](#warehouse_cases) · [anvil_adapters](#anvil_adapters) · [bridge_adapters](#bridge_adapters) · [cross_adapters](#cross_adapters) · [dart_adapters](#dart_adapters) · [elbow_adapters](#elbow_adapters) · [fan_adapters](#fan_adapters) · [gate_adapters](#gate_adapters) · [hook_adapters](#hook_adapters) · [iris_adapters](#iris_adapters) · [jack_adapters](#jack_adapters) · [kite_adapters](#kite_adapters) · [lance_adapters](#lance_adapters) · [mesa_adapters](#mesa_adapters) · [north_adapters](#north_adapters) · [orbit_adapters](#orbit_adapters) · [peak_adapters](#peak_adapters) · [quay_adapters](#quay_adapters) · [ridge_adapters](#ridge_adapters) · [star_adapters](#star_adapters) · [tower_adapters](#tower_adapters) · [soft_food](#soft_food) · [clothing](#clothing)
 
 ## household
 
@@ -65,6 +65,38 @@ Use `ra.search()` for all 10,450 preset IDs or `ra.search(width_mm=203)` for a s
 | `soda_cup` | 98 × 98 × 165 | 121 | free | — | — |  | — | [Choice 16 oz. Red Plastic Cup](https://www.webstaurantstore.com/choice-16-oz-red-plastic-cup-pack/999CC16R.html) |
 | `smoothie_cup` | 104 × 104 × 178 | 153 | free | — | — |  | — | — |
 | `sample_cup` | 52 × 52 × 61 | 31 | free | — | — |  | — | [Choice 2 oz. Clear Plastic Portion Cup](https://www.webstaurantstore.com/choice-2-oz-clear-plastic-souffle-cup-portion-cup-pack/999P2C.html) |
+
+## table_glassware
+
+![table_glassware](catalog/table_glassware.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `picardie_675` | 81 × 81 × 84 | 170 | free | — | kitchen | grasp, fill, place | — | [Duralex Picardie 6.75 oz. Stackable Glass Tumbler](https://www.webstaurantstore.com/duralex-1026ab06-picardie-7-75-oz-glass-tumbler-case/3921026AB06.html) |
+| `picardie_1038` | 90 × 90 × 94 | 225 | free | — | kitchen | grasp, fill, place | — | [Duralex Picardie 10.38 oz. Stackable Glass Tumbler](https://www.webstaurantstore.com/duralex-1028ab06-picardie-10-875-oz-glass-tumbler-case/3921028AB06.html) |
+| `picardie_highball` | 94 × 94 × 145 | 370 | free | — | kitchen | grasp, fill, place | — | [Duralex Picardie 16.88 oz. Stackable Fully Tempered Highball Glass](https://catalog.webstaurantstore.com/duralex-1030ab06-picardie-17-625-oz-glass-tumbler-case/3921030AB06.html) |
+| `picardie_gray` | 87 × 87 × 90 | 214 | free | — | kitchen | grasp, fill, place | — | [Duralex Picardie 8.38 oz. Stackable Gray Glass Tumbler](https://www.webstaurantstore.com/duralex-1027hb06-picardie-gris-8-75-oz-stackable-gray-glass-tumbler-case/3921027HB06.html) |
+| `picardie_438` | 70 × 70 × 72 | 138 | free | — | kitchen | grasp, fill, place | — | [Duralex Picardie 4.38 oz. Stackable Glass Tumbler](https://www.webstaurantstore.com/duralex-1024ab06-picardie-4-625-oz-glass-tumbler-pack/9991024AB06.html) |
+| `picardie_3` | 65 × 65 × 67 | 108 | free | — | kitchen | grasp, fill, place | — | [Duralex Picardie 3 oz. Stackable Glass Tumbler](https://catalog.webstaurantstore.com/duralex-1023ab06-picardie-3-125-oz-glass-tumbler-case/3921023AB06.html) |
+| `berakna_small` | 82 × 82 × 152 | 284 | free | — | home | grasp, fill, place | — | [IKEA BERÄKNA vase, clear glass, 6"](https://www.ikea.com/us/en/p/beraekna-vase-clear-glass-80457774/) |
+| `parlglada` | 143 × 143 × 241 | 687 | free | — | home | grasp, fill, place | — | [IKEA PÄRLGLADA vase, clear glass, 9 ½"](https://www.ikea.com/us/en/p/paerlglada-vase-clear-glass-10635181/) |
+| `berakna_tall` | 168 × 168 × 298 | 1050 | free | — | home | grasp, fill, place | — | [IKEA BERÄKNA vase, clear glass, 11 ¾"](https://www.ikea.com/us/en/p/beraekna-vase-clear-glass-20406297/) |
+| `konstfull` | 158 × 158 × 260 | 1250 | free | — | home | grasp, fill, place | — | [IKEA KONSTFULL vase, clear glass/patterned, 10 ¼"](https://www.ikea.com/us/en/p/konstfull-vase-clear-glass-patterned-20511953/) |
+| `grasparv` | 65 × 65 × 102 | 169 | free | — | home | grasp, fill, place | — | [IKEA GRÅSPARV vase, clear glass, 4"](https://www.ikea.com/us/en/p/grasparv-vase-clear-glass-20639782/) |
+| `padrag` | 123 × 123 × 171 | 468 | free | — | home | grasp, fill, place | — | [IKEA PÅDRAG vase, clear glass, 6 ¾"](https://www.ikea.com/us/en/p/padrag-vase-clear-glass-10470991/) |
+
+## indoor_planters
+
+![indoor_planters](catalog/indoor_planters.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sojabona` | 122 × 122 × 110 | 430 | free | — | home | grasp, fill, place | — | [IKEA SOJABÖNA plant pot, white, 4 ¼"](https://www.ikea.com/us/en/p/sojaboena-plant-pot-white-10533578/) |
+| `forenlig` | 140 × 140 × 121 | 145 | free | — | home | grasp, fill, place | — | [IKEA FÖRENLIG plant pot, indoor/outdoor white, 4 ¾"](https://www.ikea.com/us/en/p/foerenlig-plant-pot-indoor-outdoor-white-00454821/) |
+| `hangsalg` | 175 × 175 × 155 | 760 | free | — | home | grasp, fill, place | — | [IKEA HÄNGSÄLG plant pot, off-white, 6"](https://www.ikea.com/us/en/p/haengsaelg-plant-pot-off-white-50615077/) |
+| `daksjus` | 148 × 148 × 135 | 591 | free | — | home | grasp, fill, place | — | [IKEA DAKSJUS plant pot, dark green, 5"](https://www.ikea.com/us/en/p/daksjus-plant-pot-dark-green-60609231/) |
+| `persillade` | 265 × 265 × 245 | 1910 | free | — | home | grasp, fill, place | — | [IKEA PERSILLADE plant pot, dark gray, 9 ½"](https://www.ikea.com/us/en/p/persillade-plant-pot-dark-gray-10346765/) |
+| `glaciarbjorn` | 139 × 139 × 131 | 540 | free | — | home | grasp, fill, place | — | [IKEA GLACIÄRBJÖRN plant pot, white, 4 ¾"](https://www.ikea.com/us/en/p/glaciaerbjoern-plant-pot-white-70632815/) |
 
 ## turned_parts
 
@@ -3071,6 +3103,388 @@ Use `ra.search()` for all 10,450 preset IDs or `ra.search(width_mm=203)` for a s
 | `manual_wheelchair` | 718 × 952 × 857 | 18400 | free | — | clinic | transport, park | — | — |
 | `monitor_trolley` | 530 × 462 × 1576 | 19200 | free | — | clinic | move, read | — | — |
 | `adjustable_care_bed` | 1072 × 2289 × 1032 | — | articulated | backrest | clinic | raise, lower, position | — | — |
+
+## cookware
+
+![cookware](catalog/cookware.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `vollrath_3800` | 142 × 285 × 98 | 610 | free | — | kitchen | grasp, place, lift | — | [Vollrath 3800 Optio 1 Qt. Stainless Steel Sauce Pan / Butter Warmer with Cover](https://www.webstaurantstore.com/vollrath-3800-optio-1-qt-sauce-pan-with-cover/9223800.html) |
+| `vigor_ss1_45qt` | 215 × 420 × 176 | 1760 | free | — | kitchen | grasp, place, lift | — | [Vigor SS1 Series 4.5 Qt. Stainless Steel Sauce Pan with Cover](https://www.webstaurantstore.com/vigor-4-qt-stainless-steel-aluminum-clad-straight-sided-sauce-pan/473SSAUCP4.html) |
+| `vigor_ss1_2qt` | 170 × 354 × 121 | 955 | free | — | kitchen | grasp, place, lift | — | [Vigor SS1 Series 2 Qt. Stainless Steel Sauce Pan with Cover](https://www.webstaurantstore.com/vigor-2-qt-stainless-steel-aluminum-clad-straight-sided-sauce-pan/473SSAUCP2.html) |
+| `vollrath_3802` | 183 × 365 × 144 | 1150 | free | — | kitchen | grasp, place, lift | — | [Vollrath 3802 Optio 2.75 Qt. Stainless Steel Sauce Pan with Cover](https://catalog.webstaurantstore.com/vollrath-3802-optio-2-75-qt-sauce-pan-with-cover/9223802.html) |
+| `vigor_ss1_76qt` | 265 × 517 × 207 | 2300 | free | — | kitchen | grasp, place, lift | — | [Vigor SS1 Series 7.6 Qt. Stainless Steel Sauce Pan with Cover](https://catalog.webstaurantstore.com/vigor-7-6-qt-stainless-steel-aluminum-clad-straight-sided-sauce-pan/473SSAUCP7.html) |
+| `choice_soft_grater` | 109 × 84 × 229 | 235 | free | — | kitchen | grasp, place | — | [Choice 9" 4-Sided Stainless Steel Box Grater with Soft Grip](https://www.webstaurantstore.com/choice-9-4-sided-heavy-duty-stainless-steel-box-grater/176BGTR4.html) |
+| `tablecraft_sg203bh` | 78 × 58 × 152 | 117 | free | — | kitchen | grasp, place | — | [TableCraft SG203BH 6" 4-Sided Stainless Steel Box Grater with Soft Grip](https://www.webstaurantstore.com/tablecraft-sg203bh-6-4-sided-heavy-duty-stainless-steel-box-grater/808SG203BH.html) |
+| `tablecraft_sg205bh` | 110 × 82 × 229 | 249 | free | — | kitchen | grasp, place | — | [TableCraft SG205BH 9" 4-Sided Stainless Steel Box Grater with Soft Grip](https://www.webstaurantstore.com/tablecraft-sg205bh-9-4-sided-heavy-duty-stainless-steel-box-grater/808SG205BH.html) |
+| `oxo_box_grater` | 113 × 79 × 285 | 340 | free | — | kitchen | grasp, place | — | [OXO Good Grips 4-Sided Box Grater with Non-Slip Handle](https://www.webstaurantstore.com/oxo-1057961-good-grips-11-13-16-4-sided-stainless-steel-box-grater-with-non-slip-handle/2971057961.html) |
+| `mercer_m35420` | 101 × 76 × 229 | 243 | free | — | kitchen | grasp, place | — | [Mercer Culinary M35420 MercerGrates 9" 4-Sided Stainless Steel Box Grater with Black Handle](https://www.webstaurantstore.com/mercer-culinary-m35420-mercergrates-9-4-sided-stainless-steel-box-grater-with-black-handle/470M35420.html) |
+| `federal_walnut_mill` | 62 × 62 × 203 | 265 | free | — | kitchen | grasp, place, twist | — | [Fletchers' Mill FED08PM12-14 Federal 8" Walnut Stain Wooden Pepper Mill](https://www.webstaurantstore.com/fletchers-mill-fed08pm12-14-federal-8-walnut-stain-wooden-pepper-mill/361FED08PM14.html) |
+| `tablecraft_pm1912` | 71 × 71 × 318 | 445 | free | — | kitchen | grasp, place, twist | — | [TableCraft PM1912 12 1/2" Wood Pepper Mill with Mahogany Finish](https://www.webstaurantstore.com/tablecraft-pm1912-12-1-2-wood-pepper-mill-with-mahogany-finish/808PM1912.html) |
+| `tablecraft_pm1908` | 59 × 59 × 222 | 291 | free | — | kitchen | grasp, place, twist | — | [TableCraft PM1908 8 3/4" Wood Pepper Mill with Mahogany Finish](https://www.webstaurantstore.com/tablecraft-pm1908-8-3-4-wood-pepper-mill-with-mahogany-finish/808PM1908.html) |
+| `tronco_black_mill` | 65 × 65 × 254 | 319 | free | — | kitchen | grasp, place, twist | — | [Fletchers' Mill TRO10PM21 Tronco 10" Black Pepper Mill](https://www.webstaurantstore.com/fletchers-mill-tro10pm21-tronco-10-black-pepper-mill/361TRO10PM21.html) |
+| `acopa_natural_mill_12` | 70 × 70 × 305 | 390 | free | — | kitchen | grasp, place, twist | — | [Acopa 12" Matte Natural Wooden Salt / Pepper Mill](https://catalog.webstaurantstore.com/choice-12-natural-wooden-salt-pepper-mill/176PM12NAT.html) |
+| `acopa_natural_mill_10` | 66 × 66 × 254 | 330 | free | — | kitchen | grasp, place, twist | — | [Acopa 10" Matte Natural Wooden Salt / Pepper Mill](https://www.webstaurantstore.com/choice-10-natural-wooden-salt-pepper-mill/176PM10NAT.html) |
+
+## bakeware
+
+![bakeware](catalog/bakeware.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `bakers_eighth_wire` | 241 × 165 × 24 | 210 | free | — | kitchen | grasp, place | — | [Baker's Lane Heavy-Duty Eighth Size 16 Gauge 6 1/2" x 9 1/2" Wire in Rim Aluminum Bun / Sheet Pan](https://www.webstaurantstore.com/bakers-lane-heavyduty-eighth-size-16-gauge-6-12-x-9-12-wire-in-rim-aluminum-bun-sheet-pan/176BUNEGT16.html) |
+| `bakers_quarter_open` | 330 × 229 × 26 | 360 | free | — | kitchen | grasp, place | — | [Baker's Lane Heavy-Duty Quarter Size 16 Gauge 9" x 13" Open Bead Rim Aluminum Bun / Sheet Pan](https://catalog.webstaurantstore.com/bakers-lane-heavyduty-quarter-size-16-gauge-9-x-13-open-bead-rim-aluminum-bun-sheet-pan/176BUNQTR16O.html) |
+| `bakers_half_wire` | 457 × 330 × 25 | 710 | free | — | kitchen | grasp, place | — | [Baker's Lane Half Size 18 Gauge 13" x 18" Wire in Rim Aluminum Bun / Sheet Pan](https://www.webstaurantstore.com/bakers-lane-half-size-18-gauge-13-x-18-wire-in-rim-aluminum-bun-sheet-pan/176BUNHALF18.html) |
+| `chicago_40850` | 451 × 327 × 27 | 680 | free | — | kitchen | grasp, place | — | [Chicago Metallic Half Size 18 Gauge 12 7/8" x 17 3/4" Wire in Rim Aluminum Sheet Pan 40850](https://www.webstaurantstore.com/chicago-metallic-40850-half-size-18-gauge-aluminum-sheet-pan-wire-in-rim-13-x-18/32640850.html) |
+| `bakers_eighth_nonstick` | 241 × 165 × 25 | 190 | free | — | kitchen | grasp, place | — | [Baker's Lane Non-Stick Eighth Size 19 Gauge White Sheet Pan](https://www.webstaurantstore.com/bakers-lane-eighth-size-19-gauge-nonstick-6-12-x-9-12-white-wire-in-rim-aluminum-bun-sheet-pan-tray/407BUNEGHTWH.html) |
+| `tablecraft_4103w` | 152 × 98 × 19 | 156 | free | — | kitchen | grasp, place | — | [Tablecraft 4103W Dough Scraper - 6" x 3"](https://catalog.webstaurantstore.com/tablecraft-4103w-6-x-4-1-2-stainless-steel-dough-cutter-scraper-with-white-handle/694S196.html) |
+| `dexter_17303` | 152 × 117 × 23 | 181 | free | — | kitchen | grasp, place | — | [Dexter-Russell 17303 Sani-Safe Dough Scraper](https://www.webstaurantstore.com/dexter-russell-17303-sani-safe-6-x-3-dough-cutter-scraper/21017303.html) |
+| `choice_bench_scraper` | 133 × 114 × 22 | 147 | free | — | kitchen | grasp, place | — | [Choice 5 1/4" x 4 1/2" Stainless Steel Dough Cutter / Bench Scraper](https://catalog.webstaurantstore.com/choice-5-1-4-x-4-1-2-stainless-steel-dough-cutter-bench-scraper/407DS54SS.html) |
+| `oxo_dough_cutter` | 158 × 115 × 29 | 184 | free | — | kitchen | grasp, place | — | [OXO Good Grips Stainless Steel Dough Cutter & Scraper](https://catalog.webstaurantstore.com/oxo-73281-good-grips-6-x-4-stainless-steel-dough-cutter-scraper-with-black-handle/29773281.html) |
+| `choice_black_scraper` | 149 × 108 × 21 | 153 | free | — | kitchen | grasp, place | — | [Choice 5 7/8" x 4 1/4" Stainless Steel Dough Cutter / Bench Scraper with Black Plastic Handle](https://www.webstaurantstore.com/choice-5-7-8-x-4-1-4-stainless-steel-dough-cutter-bench-scraper-with-black-plastic-handle/407DS64BK.html) |
+
+## lidded_bins
+
+![lidded_bins](catalog/lidded_bins.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `samla_17gal` | 572 × 387 × 422 | 2180 | free | — | storage | grasp, place | — | [IKEA SAMLA box with lid, clear, 22 ½x15 ¼x16 ½"/17 gallon](https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s99440774/) |
+| `samla_3gal` | 387 × 279 × 143 | 610 | free | — | storage | grasp, place | — | [IKEA SAMLA box with lid, clear, 15 ¼x11x5 ½"/3 gallon](https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s69440836/) |
+| `samla_clip_12gal` | 576 × 387 × 295 | 1790 | free | — | storage | grasp, place | — | [IKEA SAMLA box with lid/clip lock, clear/black, 22 ½x15 ¼x11 ½"/12 gallon](https://www.ikea.com/us/en/p/samla-box-with-lid-clip-lock-clear-black-s49619651/) |
+| `kuggis_box` | 260 × 349 × 154 | 985 | free | — | storage | grasp, place | — | [IKEA KUGGIS box with lid, white, 10 ¼x13 ¾x6"](https://www.ikea.com/us/en/p/kuggis-box-with-lid-white-s59561188/) |
+| `samla_12gal` | 572 × 387 × 282 | 1630 | free | — | storage | grasp, place | — | [IKEA SAMLA box with lid, clear, 22 ½x15 ¼x11"/12 gallon](https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s69440761/) |
+
+## office_filing
+
+![office_filing](catalog/office_filing.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `staples_23722` | 272 × 295 × 70 | 555 | free | — | office | grasp, place | — | [Staples 2" 3-Ring View Binder, Black (ST23722-CC)](https://www.staples.com/staples-2-3-ring-view-binder-black-st23722-cc/product_374810) |
+| `staples_26338` | 260 × 295 × 43 | 386 | free | — | office | grasp, place | — | [Staples 1" 3-Ring View Binder, Black (26338-CC)](https://www.staples.com/staples-1-3-ring-view-binder-black-26338-cc/product_976173) |
+| `davis_8714` | 294 × 296 × 95 | 693 | free | — | office | grasp, place | — | [Davis Group 8714-00 White 3-inch View Binder](https://www.staples.com/stride-3-3-ring-view-binders-white-8714-00/product_1148394) |
+| `staples_23743` | 285 × 295 × 94 | 735 | free | — | office | grasp, place | — | [Staples 3" 3-Ring View Binder, White (ST23743-CC)](https://www.staples.com/staples-3-3-ring-view-binder-white-st23743-cc/product_374819) |
+| `staples_26354` | 291 × 296 × 90 | 752 | free | — | office | grasp, place | — | [Staples 3" 3-Ring View Binder, D-Ring, Green (55428/26354)](https://www.staples.com/staples-standard-3-3-ring-view-binder/product_SS147016423) |
+| `officemate_83016` | 228 × 317 × 16 | 241 | free | — | office | grasp, place, clip | — | [Officemate Plastic Clipboard Letter Size, Clear (83016)](https://www.staples.com/officemate-1-2-capacity-plastic-clipboard-clear/product_309964) |
+| `davis_4833` | 232 × 315 × 17 | 226 | free | — | office | grasp, place, clip | — | [Davis Group 4833-99 Letter Clipboard](https://www.staples.com/davis-group-plastic-clipboard-letter-size-assorted-colors-6-pack-4833-99-06/product_24791611) |
+| `cli_89770` | 226 × 318 × 20 | 263 | free | — | office | grasp, place, clip | — | [CLI 89770 Plastic Letter Clipboard](https://www.staples.com/cli-plastic-clipboard-letter-size-assorted-colors-pack-of-6-chl89770-6/product_24496381) |
+| `saunders_22601` | 229 × 320 × 15 | 269 | free | — | office | grasp, place, clip | — | [Saunders 22601 Recycled Plastic Clipboard](https://www.staples.com/saunders-plastic-clipboards-letter-size-red-black-blue-3-pack-22601/product_24411029) |
+| `trured_57555` | 264 × 171 × 167 | 655 | free | — | office | grasp, place | — | [TRU RED TR57555 Five-Compartment Wire Mesh File Organizer](https://www.staples.com/tru-red-5-compartment-wire-mesh-file-organizer-silver-tr57555/product_24402450) |
+| `safco_3128bl` | 285 × 195 × 215 | 990 | free | — | office | grasp, place | — | [Safco 6-Compartments Steel File Organizer, Black (3128BL)](https://www.staples.com/safco-6-compartments-steel-file-organizer-black-3128bl/product_147941) |
+| `staples_10853` | 242 × 264 × 201 | 680 | free | — | office | grasp, place | — | [Staples 10853 Eight-Compartment Incline File Organizer](https://www.staples.com/staples-metal-incline-sorter-chrome-10853/product_120188) |
+| `trured_54284` | 257 × 167 × 152 | 428 | free | — | office | grasp, place | — | [TRU RED 5-Compartment Plastic Incline Sorter, Black (TR54284)](https://www.staples.com/tru-red-5-compartment-plastic-incline-sorter-black-tr54284/product_24373462) |
+| `fivestar_200` | 231 × 279 × 28 | 853 | free | — | office | grasp, place | — | [Five Star 5-Subject College Ruled Notebook 200 Sheets](https://www.staples.com/five-star-5-subject-notebook-8-5-x-11-college-ruled-200-sheets-black-72081/product_958110) |
+| `mead_6622` | 215 × 279 × 15 | 425 | free | — | office | grasp, place | — | [Mead 6622 College Ruled Notebook 100 Sheets](https://www.staples.com/mead-1-subject-notebooks-8-x-11-college-ruled-100-sheets-each-6622/product_563837) |
+| `staples_58554` | 211 × 267 × 11 | 307 | free | — | office | grasp, place | — | [Staples 58554 College Ruled Notebook 70 Sheets](https://www.staples.com/pep-rally-1-subject-notebooks-8-x-10-5-college-ruled-70-sheets-assorted-colors-58554m/product_24428251) |
+| `staples_college_100` | 228 × 279 × 16 | 464 | free | — | office | grasp, place | — | [Staples Letter College Ruled Notebook 100 Sheets](https://www.staples.com/pep-rally-1-subject-notebooks-8-5-x-11-100-sheets/product_SS276830080) |
+| `mead_06900` | 153 × 241 × 20 | 401 | free | — | office | grasp, place | — | [Mead 06900 Three-Subject Spiral Notebook 150 Sheets](https://www.staples.com/mead-spiral-3-subject-notebooks-5-5-x-9-5-college-ruled-150-sheets-each-06900/product_394766) |
+
+## desktop_accessories
+
+![desktop_accessories](catalog/desktop_accessories.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `scotch_c60` | 67 × 166 × 78 | 476 | free | — | office | grasp, place | — | [Scotch C60-BK Desktop Tape Dispenser](https://www.staples.com/scotch-desktop-tape-dispenser-black-two-tone-c60-bk/product_567884) |
+| `scotch_c40` | 76 × 213 × 90 | 825 | free | — | office | grasp, place | — | [Scotch C40-BK Deluxe Tape Dispenser](https://www.staples.com/scotch-deluxe-desktop-tape-dispenser-black-c40/product_129684) |
+| `scotch_c38` | 64 × 158 × 75 | 430 | free | — | office | grasp, place | — | [Scotch C38 Black Desktop Tape Dispenser](https://www.staples.com/scotch-desktop-tape-dispenser-black-mmmc38bk/product_817196) |
+| `skilcraft_2402411` | 68 × 177 × 81 | 541 | free | — | office | grasp, place | — | [SKILCRAFT 2402411 Desktop Tape Dispenser](https://www.staples.com/skilcraft-rubber-feet-tape-dispenser-black-1-core/product_NSN2402411) |
+| `cosco_090407` | 135 × 90 × 17 | 99 | free | — | office | grasp, place | — | [Cosco No.2 Felt Stamp Pads, Black Ink (090407)](https://www.staples.com/2000-plus-no-2-stamp-pad-black-ink-090407/product_819371) |
+| `cosco_090406` | 115 × 74 × 14 | 65 | free | — | office | grasp, place | — | [Cosco No.1 Felt Stamp Pads, Black Ink (090406)](https://www.staples.com/2000-plus-no-1-stamp-pad-black-ink-090406/product_652160) |
+| `carters_21281` | 116 × 76 × 17 | 75 | free | — | office | grasp, place | — | [Carter's Micropore Gel Stamp Pads, Black Ink (AVE21281)](https://www.staples.com/avery-micropore-stamp-pad-size-1-black-2-3-4-x-4-1-4/product_813804) |
+| `cosco_090468` | 169 × 42 × 15 | 71 | free | — | office | grasp, place | — | [Cosco Felt Stamp Pads, 1 1/4" x 6 1/4", Black and Red Ink (090468)](https://www.staples.com/cosco-two-color-felt-stamp-pads-red-black-2-x-4-090468/product_520151) |
+| `tot_mini_stapler` | 72 × 31 × 40 | 61 | free | — | office | grasp, place | — | [Swingline Tot Mini Stapler True Blue](https://www.swingline.com/p/staplers/desktop-staplers/mini-staplers/tot-stapler-built-in-staple-remover-12-sheets-true-blue-s7079172a/) |
+| `mars_plastic_eraser` | 65 × 23 × 13 | 24 | free | — | office | grasp, place | — | [Staedtler Mars Plastic Eraser 526 50](https://www.staedtler.com/intl/en/products/pencils-and-accessories/erasers/mars-plastic-526-50-eraser-in-premium-quality-526-50/) |
+| `metal_sharpener` | 27 × 16 × 13 | 9 | free | — | office | grasp, place | — | [Staedtler 510 10 Metal Pencil Sharpener](https://www.staedtler.com/intl/en/products/pencils-and-accessories/sharpeners/staedtler-510-10-metal-sharpener-510-10-pr2/) |
+| `purple_glue_stick` | 20 × 20 × 81 | 18 | free | — | office | grasp, place | — | [Elmer's Disappearing Purple School Glue Stick Small](https://www.elmers.com/glue/glue-sticks/elmers-disappearing-purple-school-glue-sticks-small/SAP_E543.html) |
+
+## office_electronics
+
+![office_electronics](catalog/office_electronics.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `casio_dh12` | 151 × 159 × 29 | 180 | free | — | office | grasp, place, press | — | [Casio DH-12 Desktop Calculator](https://www.casio.com/intl/basic-calculators/product.DH-12/) |
+| `casio_dm1200` | 155 × 209 × 37 | 265 | free | — | office | grasp, place, press | — | [Casio DM-1200BM Desktop Calculator](https://www.casio.com/us/basic-calculators/product.DM-1200BM/) |
+| `casio_dx120` | 129 × 176 × 34 | 165 | free | — | office | grasp, place, press | — | [Casio DX-120B Desktop Calculator](https://www.casio.com/intl/basic-calculators/product.DX-120B/) |
+| `casio_gx120` | 159 × 208 × 35 | 260 | free | — | office | grasp, place, press | — | [Casio GX-120B Desktop Calculator](https://www.casio.com/intl/basic-calculators/product.GX-120B/) |
+| `casio_dm1600` | 150 × 206 × 35 | 250 | free | — | office | grasp, place, press | — | [Casio DM-1600F Desktop Calculator](https://www.casio.com/intl/basic-calculators/product.DM-1600F/) |
+| `startech_hb30a4aib` | 120 × 44 × 21 | 108 | free | — | office | grasp, place, plug | — | [StarTech HB30A4AIB Switched Four-Port USB Hub](https://www.startech.com/en-us/products/hb30a4aib) |
+| `startech_st7202usbgb` | 145 × 38 × 23 | 117 | free | — | office | grasp, place, plug | — | [StarTech ST7202USBGB Seven-Port USB 2.0 Hub](https://media.startech.com/cms/pdfs/st7202usbgb_datasheet.pdf#page=1) |
+| `startech_st73007ua` | 165 × 41 × 18 | 134 | free | — | office | grasp, place, plug | — | [StarTech ST73007UA Seven-Port USB 3.0 Hub](https://www.startech.com/en-us/products/st73007ua) |
+| `startech_st4300mini` | 85 × 36 × 16 | 49 | free | — | office | grasp, place, plug | — | [StarTech ST4300MINI Four-Port USB 3.0 Hub](https://media.startech.com/cms/pdfs/st4300mini_datasheet.pdf#page=1) |
+
+## flashlights
+
+![flashlights](catalog/flashlights.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `maglite_ml25lt_2c` | 168 × 43 × 43 | 318 | free | — | camping | grasp, place | — | [Maglite ML25LT LED 2C Flashlight Portable](https://maglite.com/products/ml25lt-2c-led-flashlight) |
+| `maglite_classic_3d` | 313 × 57 × 57 | 855 | free | — | camping | grasp, place | — | [Maglite Classic 3D Flashlight Aluminum Body](https://maglite.com/products/maglite-classic-3d-flashlight) |
+| `maglite_ml50l_3c` | 258 × 50 × 50 | 454 | free | — | camping | grasp, place | — | [Maglite ML50L LED 3C Handheld Flashlight](https://maglite.com/products/ml50l-led-3-cell-c) |
+| `maglite_classic_2d` | 254 × 57 × 57 | 675 | free | — | camping | grasp, place | — | [Maglite Classic 2D Flashlight Xenon Beam](https://maglite.com/products/maglite-classic-2d-flashlight-limited-time-colors) |
+| `mini_maglite_pro` | 167 × 25 × 25 | 118 | free | — | camping | grasp, place | — | [Maglite Mini Pro LED Flashlight Compact Beam](https://maglite.com/products/mini-maglite-pro-led-pocket-purse-flashlight-1) |
+| `maglite_solitaire` | 81 × 13 × 13 | 24 | free | — | camping | grasp, place | — | [Maglite Solitaire LED Flashlight Compact Keychain](https://maglite.com/products/solitaire-led-flashlight) |
+
+## mobile_devices
+
+![mobile_devices](catalog/mobile_devices.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `iphone_16` | 72 × 148 × 11 | 170 | free | — | home | grasp, place | — | [Apple iPhone 16](https://support.apple.com/en-euro/121029) |
+| `iphone_15` | 72 × 148 × 11 | 171 | free | — | home | grasp, place | — | [Apple iPhone 15](https://support.apple.com/en-mide/111831) |
+| `iphone_15_plus` | 78 × 161 × 11 | 201 | free | — | home | grasp, place | — | [Apple iPhone 15 Plus](https://support.apple.com/en-us/111830) |
+| `iphone_16_plus` | 78 × 161 × 11 | 199 | free | — | home | grasp, place | — | [Apple iPhone 16 Plus](https://support.apple.com/en-us/121030) |
+| `ipad_a16` | 180 × 249 × 11 | 477 | free | — | home | grasp, place | — | [Apple iPad A16 Wi-Fi](https://support.apple.com/en-gb/122240) |
+| `airtag_tracker` | 32 × 32 × 8 | 11 | free | — | home | grasp, place | — | [Apple AirTag 2021](https://support.apple.com/en-gb/111847) |
+| `samsung_t7_ssd` | 85 × 57 × 8 | 58 | free | — | office | grasp, place | — | [Samsung T7 Portable SSD 1 TB Blue](https://www.samsung.com/uk/memory-storage/portable-ssd/portable-ssd-t7-1tb-blue-mu-pc1t0h-ww/) |
+| `exodia_usb_drive` | 68 × 22 × 12 | 10 | free | — | office | grasp, place | — | [Kingston DataTraveler Exodia M 64GB USB Flash Drive](https://www.kingston.com/en/usb-flash-drives/datatraveler-exodia-m-moving-usb-3-2-usb-flash-drive) |
+| `roku_voice_remote` | 42 × 140 × 20 | 85 | free | — | home | grasp, place | — | [Roku Voice Remote Pro 2nd Edition](https://www.roku.com/products/accessories/roku-voice-remote-pro-2nd-edition) |
+
+## repair_tools
+
+![repair_tools](catalog/repair_tools.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `urrea_1366` | 259 × 85 × 49 | 321 | free | — | workshop | grasp, place | — | [URREA 8 oz. Rubber Mallet with Oak Handle 1366](https://www.homedepot.com/p/202797847) |
+| `stanley_stht56144` | 322 × 104 × 62 | 584 | free | — | workshop | grasp, place | — | [Stanley 16 oz. Rubber Mallet STHT56144](https://www.homedepot.com/p/311335459) |
+| `stanley_57522` | 344 × 112 × 67 | 647 | free | — | workshop | grasp, place | — | [Stanley 18 oz. 13.5 in. Rubber Mallet with Wood Handle 57-522](https://www.homedepot.com/p/100084361) |
+| `vaughan_rm2b` | 331 × 118 × 69 | 710 | free | — | workshop | grasp, place | — | [Vaughan 20 oz. Black Rubber Mallet with 13 in. Hardwood Handle RM2B](https://www.homedepot.com/p/305237796) |
+| `gearwrench_gwhwrm16` | 308 × 108 × 63 | 599 | free | — | workshop | grasp, place | — | [GEARWRENCH 16 oz. Rubber Mallet with Hickory Handle GWHWRM16](https://www.homedepot.com/p/340821193) |
+| `husky_dsx2f` | 51 × 205 × 22 | 130 | free | — | workshop | grasp, place, spread | — | [Husky 2 in. Flexible Putty Knife DSX2F](https://www.homedepot.com/p/202038687) |
+| `husky_91411` | 38 × 195 × 21 | 101 | free | — | workshop | grasp, place, spread | — | [Husky SS Flex Putty Knife 1.5 in. 91411](https://www.homedepot.com/p/330803479) |
+| `husky_90977` | 38 × 204 × 20 | 111 | free | — | workshop | grasp, place, spread | — | [Husky 1.5 in. Putty Knife with Stainless Steel Blade 90977](https://www.homedepot.com/p/326173962) |
+| `husky_90981` | 152 × 233 × 23 | 245 | free | — | workshop | grasp, place, spread | — | [Husky 6 in. Putty Knife with Stainless Steel Blade 90981](https://www.homedepot.com/p/326174206) |
+| `stanley_16316` | 32 × 248 × 32 | 240 | free | — | workshop | grasp, place | — | [Stanley 16-316 1-inch Wood Chisel](https://www.stanleytools.com/en-us/product/16-316/1-wood-chisel) |
+| `stanley_16324` | 38 × 255 × 34 | 337 | free | — | workshop | grasp, place | — | [Stanley 16-324 1.5-inch Wood Chisel](https://www.stanleytools.com/product/16-324/1-12-wood-chisel) |
+| `stanley_16308` | 30 × 235 × 30 | 160 | free | — | workshop | grasp, place | — | [Stanley 16-308 Half-inch Wood Chisel](https://www.stanleytools.com/en-us/product/16-308/12-wood-chisel) |
+| `stanley_16312` | 31 × 241 × 31 | 202 | free | — | workshop | grasp, place | — | [Stanley 16-312 Three-quarter-inch Wood Chisel](https://www.stanleytools.com/en-us/product/16-312/34-wood-chisel) |
+| `fatmax_quarter_chisel` | 33 × 257 × 33 | 179 | free | — | workshop | grasp, place | — | [Stanley FATMAX Quarter-inch Thru-Tang Wood Chisel](https://www.stanleytools.com/product/16-973/14-stanley-fatmax-thru-tang-wood-chisel) |
+| `flat_brush_1827_3` | 76 × 225 × 22 | 119 | free | — | workshop | grasp, place | — | [Good 1827-3 Flat Polyester Paint Brush 3 inch](https://www.homedepot.com/p/100561900) |
+| `trylon_flat_brush` | 64 × 239 × 20 | 125 | free | — | workshop | grasp, place | — | [Premium Trylon Flat Cut Paint Brush 2.5 inch](https://www.homedepot.com/p/205871725) |
+| `flat_brush_1827_4` | 102 × 251 × 27 | 190 | free | — | workshop | grasp, place | — | [Good 1827-4 Flat Polyester Paint Brush 4 inch](https://www.homedepot.com/p/100539956) |
+| `stanley_99e` | 152 × 33 × 23 | 145 | free | — | workshop | grasp, place | — | [Stanley 99E Retractable Utility Knife](https://www.stanleytools.com/en-us/product/10-099/99e-classic-retractable-blade-utility-knife) |
+
+## screwdrivers
+
+![screwdrivers](catalog/screwdrivers.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `klein_604_3` | 158 × 18 × 18 | 35 | free | — | workshop | grasp, place | — | [Klein Tools 604-3 Mini Phillips Screwdriver](https://www.kleintools.com/catalog/fixed-blade-screwdrivers/0-phillips-mini-screwdriver-3-inch-round-shank) |
+| `klein_603_10` | 366 × 32 × 32 | 172 | free | — | workshop | grasp, place | — | [Klein Tools 603-10 Phillips Screwdriver](https://www.kleintools.com/catalog/fixed-blade-screwdrivers/2-phillips-screwdriver-10-inch-round-shank) |
+| `klein_603_7` | 288 × 32 × 32 | 136 | free | — | workshop | grasp, place | — | [Klein Tools 603-7 Phillips Screwdriver](https://www.kleintools.com/catalog/fixed-blade-screwdrivers/2-phillips-screwdriver-7-inch-round-shank) |
+| `klein_603_6` | 277 × 36 × 36 | 196 | free | — | workshop | grasp, place | — | [Klein Tools 603-6 Phillips Screwdriver](https://www.kleintools.com/catalog/fixed-blade-screwdrivers/3-phillips-screwdriver-6-inch-round-shank) |
+| `klein_603_4` | 211 × 32 × 32 | 113 | free | — | workshop | grasp, place | — | [Klein Tools 603-4 Phillips Screwdriver](https://www.kleintools.com/catalog/fixed-blade-screwdrivers/2-phillips-screwdriver-4-inch-round-shank) |
+| `stubby_screwdriver` | 87 × 30 × 30 | 45 | free | — | workshop | grasp, place | — | [Klein Tools 603-1 Stubby Phillips Screwdriver](https://www.kleintools.com/catalog/fixed-blade-screwdrivers/stubby-screwdriver-2-phillips-1-12-inch-round-shank) |
+
+## padlocks
+
+![padlocks](catalog/padlocks.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `brass_padlock` | 40 × 19 × 62 | 126 | free | — | workshop | grasp, place | — | [Master Lock 140D Solid Brass Padlock](https://store.masterlock.com/products/140d) |
+| `master_lock_130d` | 30 × 14 × 49 | 75 | free | — | workshop | grasp, place | — | [Master Lock 130D Solid Brass Padlock](https://www.masterlock.com/products/product/130D) |
+| `master_lock_120d` | 19 × 10 × 34 | 31 | free | — | workshop | grasp, place | — | [Master Lock 120D Solid Brass Padlock](https://www.masterlock.com/products/product/120D) |
+| `american_lock_a20` | 44 × 21 × 75 | 230 | free | — | workshop | grasp, place | — | [American Lock A20 Brass Padlock](https://www.masterlock.com/products/product/A20) |
+| `master_lock_140dlh` | 40 × 19 × 91 | 154 | free | — | workshop | grasp, place | — | [Master Lock 140DLH Long Shackle Padlock](https://www.masterlock.com/products/product/140DLH) |
+
+## adhesive_tapes
+
+![adhesive_tapes](catalog/adhesive_tapes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `electrical_tape` | 69 × 69 × 19 | 85 | free | — | workshop | grasp, place | — | [Scotch Super 33+ Vinyl Electrical Tape 19 mm x 20 m](https://www.3m.com/3M/en_US/p/dc/v000264614/) |
+| `scotch_super88` | 121 × 121 × 38 | 340 | free | — | workshop | grasp, place | — | [Scotch Super 88 Vinyl Electrical Tape 1.5 inch x 36 yd](https://www.3m.com/3M/en_US/p/dc/v000076579/) |
+| `scotch_66r` | 118 × 118 × 25 | 213 | free | — | workshop | grasp, place | — | [Scotch 66R Vinyl Electrical Tape 1 inch x 36 yd](https://www.3m.com/3M/en_US/p/dc/v000437862/) |
+| `scotchblue_painters_tape` | 121 × 121 × 36 | 214 | free | — | workshop | grasp, place | — | [ScotchBlue Original Multi-Surface Painter's Tape 1.41 inch](https://www.homedepot.com/p/318314341) |
+
+## measuring_tapes
+
+![measuring_tapes](catalog/measuring_tapes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `stanley_powerlock_25` | 80 × 44 × 82 | 438 | free | — | workshop | grasp, place | — | [Stanley 33-425 PowerLock 25 ft Tape Measure](https://www.stanleytools.com/en-us/product/33-425/25-ft-powerlock-tape-measure) |
+| `stanley_fatmax_40` | 102 × 60 × 103 | 735 | free | — | workshop | grasp, place | — | [Stanley FATMAX Classic 40 ft Tape Measure](https://www.stanleytools.com/en-us/product/33-740/fatmax-40-ft-classic-tape-measure) |
+| `stanley_powerlock_16` | 70 × 37 × 74 | 286 | free | — | workshop | grasp, place | — | [Stanley 33-116 PowerLock 16 ft Tape Measure](https://www.stanleytools.com/product/33-116/16-ft-powerlock-tape-measure) |
+| `stanley_fatmax_16` | 77 × 53 × 83 | 387 | free | — | workshop | grasp, place | — | [Stanley FATMAX Premium 16 ft Tape Measure](https://www.stanleytools.com/en-us/product/fmht38316s/fatmax-16-ft-x-1-14-premium-tape-measure) |
+| `stanley_fatmax_25` | 86 × 55 × 90 | 540 | free | — | workshop | grasp, place | — | [Stanley FATMAX Classic 25 ft Tape Measure](https://www.stanleytools.com/product/33-725/stanley-fatmax-25-ft-classic-tape-measure) |
+
+## gardening_tools
+
+![gardening_tools](catalog/gardening_tools.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `workforce_hand_cultivator` | 96 × 379 × 82 | 344 | free | — | garden | grasp, place | — | [Workforce 15 in. 3-Tine Forged Handle Hand Cultivator 1666-1](https://www.homedepot.com/p/322185230) |
+| `ames_hand_cultivator` | 86 × 289 × 65 | 260 | free | — | garden | grasp, place | — | [Ames 5.3 in. 3-Tine Wood Handle Hand Cultivator 2446300](https://www.homedepot.com/p/300429647) |
+| `husky_hand_cultivator` | 91 × 309 × 68 | 287 | free | — | garden | grasp, place | — | [Husky Stainless Steel Three-Tine Hand Cultivator](https://www.homedepot.com/p/331046049) |
+
+## hair_care
+
+![hair_care](catalog/hair_care.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `kent_r7t` | 130 × 30 × 5 | 16 | free | — | bathroom | grasp, place | — | [Kent R7T Thick and Fine Pocket Comb](https://kentbrushes.com/collections/bestsellers/products/handmade-130mm-pocket-comb-thick-fine-hair-a-r7t) |
+| `kent_fot` | 112 × 26 × 4 | 11 | free | — | bathroom | grasp, place | — | [Kent FOT Fine Pocket Comb](https://kentbrushes.com/collections/baby-child/products/handmade-112mm-pocket-comb-fine-hair-a-fot) |
+| `kent_2t` | 154 × 35 × 6 | 23 | free | — | bathroom | grasp, place | — | [Kent 2T Thick and Fine Pocket Comb](https://kentbrushes.com/products/handmade-154mm-pocket-comb-thick-fine-hair-a-2t) |
+| `kent_slim_jim` | 119 × 22 × 4 | 10 | free | — | bathroom | grasp, place | — | [Kent Slim Jim Fine Pocket Comb](https://kentbrushes.com/collections/combs/products/handmade-119mm-mens-pocket-comb-fine-hair-a-slim-jim) |
+| `kent_7t` | 136 × 33 × 5 | 18 | free | — | bathroom | grasp, place | — | [Kent 7T Fine Pocket Comb](https://kentbrushes.com/products/handmade-136mm-pocket-comb-fine-hair-a-7t) |
+
+## skin_care
+
+![skin_care](catalog/skin_care.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `eucerin_hand_cream` | 54 × 145 × 33 | 92 | free | — | bathroom | grasp, place | — | [Eucerin Advanced Repair Hand Cream Unscented - 2.7oz/1ct](https://www.target.com/p/-/A-14791670) |
+| `udderly_smooth_cream` | 62 × 160 × 41 | 129 | free | — | bathroom | grasp, place | — | [Udderly Smooth Lightly Scented Hand Cream 4 oz](https://www.target.com/p/-/A-1001196940) |
+| `neutrogena_hand_cream` | 53 × 124 × 32 | 71 | free | — | bathroom | grasp, place | — | [Neutrogena Norwegian Formula Fragrance-Free Hand Cream](https://www.target.com/p/-/A-12921123) |
+| `burts_wild_rose_cream` | 38 × 102 × 24 | 35 | free | — | bathroom | grasp, place | — | [Burt's Bees Wild Rose and Berry Hand Cream](https://www.target.com/p/-/A-1005448878) |
+| `eucerin_daily_lotion` | 86 × 89 × 236 | 557 | free | — | bathroom | grasp, place, press | — | [Eucerin Daily Hydration Body Lotion 16.9 fl oz](https://www.target.com/p/-/A-11005180) |
+| `native_sea_salt_lotion` | 75 × 83 × 251 | 541 | free | — | bathroom | grasp, place, press | — | [Native Body Lotion Pump - Sea Salt & Cedar - 16.5 fl oz](https://www.target.com/p/-/A-89164424) |
+| `lavender_body_lotion` | 84 × 93 × 244 | 590 | free | — | bathroom | grasp, place, press | — | [up&up Stress Relief Lavender Lotion 18 oz](https://www.target.com/p/-/A-94711217) |
+| `palmers_body_lotion` | 80 × 84 × 213 | 457 | free | — | bathroom | grasp, place, press | — | [Palmer's Cocoa Butter Formula Body Lotion 13.5 fl oz](https://www.target.com/p/-/A-82041004) |
+| `beeswax_lip_balm` | 15 × 15 × 68 | 10 | free | — | bathroom | grasp, place | — | [Burt's Bees Original Beeswax Lip Balm](https://www.burtsbees.com/product/beeswax-lip-balm/11099-00-1.html) |
+| `aquaphor_lip_repair` | 17 × 17 × 71 | 13 | free | — | bathroom | grasp, place | — | [Aquaphor Lip Repair Stick Aloe Vera](https://www.target.com/p/-/A-91190910) |
+| `blistex_moisture` | 16 × 16 × 69 | 11 | free | — | bathroom | grasp, place | — | [Blistex Complete Moisture Lip Balm Stick](https://www.target.com/p/-/A-1005012437) |
+| `baby_lips_cherry` | 19 × 19 × 74 | 16 | free | — | bathroom | grasp, place | — | [Maybelline Baby Lips Cherry Me Lip Balm](https://www.target.com/p/-/A-94504999) |
+| `complexion_sponge` | 41 × 41 × 61 | 8 | free | — | bathroom | grasp, place | — | [Real Techniques Miracle Complexion Sponge](https://realtechniques.com/products/miracle-complexion-sponge) |
+
+## deodorants
+
+![deodorants](catalog/deodorants.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `old_spice_pure_sport` | 68 × 36 × 146 | 150 | free | — | bathroom | grasp, place | — | [Old Spice High Endurance Pure Sport Antiperspirant 3.3 oz](https://oldspice.com/shop-at-retailers/old-spice-high-endurance-anti-perspirant-deodorant-for-men-pure-sport-scent-3-3-oz/) |
+| `dove_men_stick` | 65 × 35 × 135 | 138 | free | — | bathroom | grasp, place | — | [Dove Men+Care Solid Deodorant Stick - 3oz](https://www.target.com/p/-/A-13313270) |
+| `harrys_redwood` | 61 × 33 × 125 | 115 | free | — | bathroom | grasp, place | — | [Harry's Redwood Extra-Strength Solid Antiperspirant Stick for Men - 2.5oz](https://www.target.com/p/-/A-80132065) |
+| `native_honey` | 63 × 34 × 132 | 127 | free | — | bathroom | grasp, place | — | [Native Honey and White Oak Solid Deodorant](https://www.target.com/p/-/A-87085332) |
+| `dove_powder` | 62 × 36 × 139 | 124 | free | — | bathroom | grasp, place | — | [Dove Powder Invisible Solid Antiperspirant 2.6 oz](https://www.target.com/p/-/A-1001671063) |
+
+## dental_care
+
+![dental_care](catalog/dental_care.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `glide_mint_floss` | 46 × 18 × 49 | 23 | free | — | bathroom | grasp, place | — | [Oral-B Glide Pro-Health Deep Clean Mint Floss](https://oralb.com/en-us/products/more-products/floss/glide-pro-health-deep-clean-mint-floss/) |
+| `dealworthy_mint_floss` | 43 × 17 × 47 | 20 | free | — | bathroom | grasp, place | — | [Dealworthy Mint Dental Floss](https://www.target.com/p/-/A-89240078) |
+| `oral_b_satin_floss` | 49 × 19 × 52 | 22 | free | — | bathroom | grasp, place | — | [Oral-B Complete Satin Floss Mint](https://www.target.com/p/-/A-13958218) |
+| `reach_waxed_floss` | 61 × 26 × 66 | 54 | free | — | bathroom | grasp, place | — | [Reach Waxed Dental Floss Mint, 200 yd](https://www.target.com/p/-/A-1000558989) |
+
+## prep_utensils
+
+![prep_utensils](catalog/prep_utensils.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `honey_dipper` | 165 × 27 × 27 | 22 | free | — | kitchen | grasp, place | — | [Choice 6.5 inch Wood Honey Dipper](https://www.webstaurantstore.com/choice-6-1-2-wood-honey-dipper/176951535.html) |
+| `pizza_wheel` | 102 × 242 × 34 | 207 | free | — | kitchen | grasp, place | — | [OXO Good Grips 4 inch Pizza Wheel](https://www.oxo.com/4-in-pizza-wheel.html) |
+| `steel_meat_tenderizer` | 254 × 76 × 30 | 368 | free | — | kitchen | grasp, place | — | [OXO Steel Meat Tenderizer](https://www.oxo.com/shop/kitchenware/tools-gadgets/meat-seafood-tools/steel-meat-tenderizer.html) |
+| `oxo_y_peeler` | 76 × 152 × 25 | 72 | free | — | kitchen | grasp, place | — | [OXO Good Grips Y Peeler](https://www.oxo.com/y-peeler.html) |
+| `mercer_m35112` | 51 × 254 × 16 | 88 | free | — | kitchen | grasp, place | — | [Mercer Culinary M35112 Hell's Tools 10" High Temperature Silicone Spatula](https://www.webstaurantstore.com/mercer-culinary-m35112-hells-tools-10-high-temperature-silicone-spatula/470M35112.html) |
+| `vollrath_52023` | 68 × 343 × 21 | 138 | free | — | kitchen | grasp, place | — | [Vollrath 52023 13 1/2" High Heat Silicone Spatula](https://www.webstaurantstore.com/vollrath-52023-13-1-2-high-temperature-silicone-spatula/92252023.html) |
+| `rubbermaid_fg1962` | 49 × 241 × 17 | 76 | free | — | kitchen | grasp, place | — | [Rubbermaid FG1962000000 9 1/2" Red High Temperature Silicone Spatula](https://www.webstaurantstore.com/rubbermaid-fg1962000000-color-coded-9-1-2-red-high-temperature-silicone-spatula/690FG19620RD.html) |
+| `oxo_11281100` | 68 × 381 × 24 | 171 | free | — | kitchen | grasp, place | — | [OXO Good Grips 15" High Heat Beige Silicone Spatula 11281100](https://www.webstaurantstore.com/oxo-good-grips-15-high-heat-beige-silicone-spatula-11281100/29711281100.html) |
+| `oxo_11280100` | 57 × 318 × 21 | 124 | free | — | kitchen | grasp, place | — | [OXO Good Grips 12 1/2" High Heat Beige Silicone Spatula 11280100](https://catalog.webstaurantstore.com/oxo-good-grips-12-1-2-high-heat-beige-silicone-spatula-11280100/29711280100.html) |
+
+## sports_gear
+
+![sports_gear](catalog/sports_gear.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `addoy_2000` | 152 × 257 × 26 | 167 | free | — | leisure | grasp, place | — | [Butterfly Addoy 2000 Table Tennis Racket](https://shop.butterflyonline.com/addoy-2000-racket) |
+| `addoy_1000` | 149 × 253 × 25 | 160 | free | — | leisure | grasp, place | — | [Butterfly Addoy 1000 Table Tennis Racket](https://beta.butterflyonline.com/addoy-1000-racket) |
+| `wakaba_1000` | 151 × 259 × 28 | 178 | free | — | leisure | grasp, place | — | [Butterfly Wakaba 1000 Table Tennis Racket](https://shop.butterflyonline.com/wakaba-1000-racket) |
+| `hockey_puck` | 76 × 76 × 25 | 170 | free | — | leisure | grasp, place | — | [Inglasco Official Slovakian 6 oz Hockey Puck](https://inglasco.com/products/hockey-pucks-bulk-pucks-510an005323) |
+
+## games_and_music
+
+![games_and_music](catalog/games_and_music.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `imperial_yo_yo` | 57 × 57 × 34 | 52 | free | — | leisure | grasp, place | — | [Duncan Imperial Yo-Yo Red](https://duncantoys.com/products/imperial) |
+| `special_20_harmonica` | 102 × 30 × 20 | 63 | free | — | leisure | grasp, place | — | [Hohner Special 20 Harmonica](https://hohner.de/en/instruments/harmonicas/diatonic/progressive/special-20) |
+| `bicycle_playing_cards` | 64 × 90 × 18 | 98 | free | — | leisure | grasp, place | — | [Bicycle Standard Playing Cards](https://www.target.com/p/-/A-13331335) |
+| `uno_card_tin` | 95 × 147 × 32 | 215 | free | — | leisure | grasp, place | — | [Mattel UNO Family Card Game in Tin](https://www.target.com/p/-/A-88875190) |
+
+## breakfast_cereals
+
+![breakfast_cereals](catalog/breakfast_cereals.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cheerios_box` | 189 × 54 × 279 | 301 | free | — | pantry | grasp, place | — | [General Mills Cheerios Cereal 8.9 oz](https://www.target.com/p/-/A-39602815) |
+| `honey_ohs_box` | 202 × 73 × 305 | 630 | free | — | pantry | grasp, place | — | [Post Honey Oh's Cereal 20 oz](https://www.target.com/p/-/A-92781991) |
+| `total_cereal_box` | 194 × 70 × 310 | 515 | free | — | pantry | grasp, place | — | [General Mills Total Whole Grain Cereal 16 oz](https://www.target.com/p/-/A-14765648) |
+| `honeycomb_box` | 214 × 78 × 312 | 607 | free | — | pantry | grasp, place | — | [Post Honeycomb Cereal 19 oz](https://www.target.com/p/-/A-87251392) |
+| `rice_chex_box` | 193 × 64 × 295 | 402 | free | — | pantry | grasp, place | — | [General Mills Rice Chex Cereal 12 oz](https://www.target.com/p/-/A-14767098) |
+| `quaker_life_box` | 243 × 88 × 340 | 1010 | free | — | pantry | grasp, place | — | [Quaker Life Original Mega Size Cereal 32.5 oz](https://www.target.com/p/-/A-94967474) |
+| `grape_nuts_box` | 181 × 59 × 251 | 628 | free | — | pantry | grasp, place | — | [Post Grape-Nuts Cereal 20.5 oz](https://www.target.com/p/-/A-13187424) |
+
+## boxed_foods
+
+![boxed_foods](catalog/boxed_foods.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `club_crackers` | 155 × 79 × 204 | 410 | free | — | pantry | grasp, place | — | [Club Original Snack Stacks 12.5 oz](https://www.target.com/p/-/A-51002480) |
+| `ritz_crackers` | 185 × 72 × 193 | 432 | free | — | pantry | grasp, place | — | [Ritz Original Crackers 13.7 oz](https://www.target.com/p/-/A-12958804) |
+| `wheat_thins` | 164 × 53 × 216 | 282 | free | — | pantry | grasp, place | — | [Wheat Thins Original Crackers 8.5 oz](https://www.target.com/p/-/A-12945728) |
+| `cheez_it_box` | 171 × 61 × 231 | 406 | free | — | pantry | grasp, place | — | [Cheez-It Original Crackers 12.4 oz](https://www.target.com/p/-/A-13009781) |
+| `premium_saltines` | 148 × 145 × 217 | 510 | free | — | pantry | grasp, place | — | [Premium Original Saltine Crackers 16 oz](https://www.target.com/p/-/A-12958799) |
+| `barilla_rigatoni` | 188 × 83 × 143 | 498 | free | — | pantry | grasp, place | — | [Barilla Rigatoni Pasta](https://www.barilla.com/en-us/products/pasta/classic-blue-box/rigatoni) |
+| `barilla_penne` | 187 × 71 × 138 | 495 | free | — | pantry | grasp, place | — | [Barilla Penne Pasta](https://www.barilla.com/en-us/products/pasta/classic-blue-box/penne) |
+| `barilla_spaghetti` | 267 × 38 × 70 | 483 | free | — | pantry | grasp, place | — | [Barilla Spaghetti Pasta](https://www.barilla.com/en-us/products/pasta/classic-blue-box/spaghetti) |
+| `barilla_cellentani` | 190 × 76 × 140 | 497 | free | — | pantry | grasp, place | — | [Barilla Cellentani Pasta](https://www.barilla.com/en-US/Products/Pasta/Classic-Blue-Box/Cellentani) |
+| `chicken_rice_box` | 101 × 39 × 158 | 216 | free | — | pantry | grasp, place | — | [Rice-A-Roni Chicken Rice Mix 6.9 oz](https://www.target.com/p/-/A-13349542) |
+| `pilaf_box` | 103 × 40 × 160 | 226 | free | — | pantry | grasp, place | — | [Rice-A-Roni Rice Pilaf 7.2 oz](https://www.target.com/p/-/A-13349436) |
+
+## canned_foods
+
+![canned_foods](catalog/canned_foods.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tomato_soup_can` | 66 × 66 × 100 | 354 | free | — | pantry | grasp, place | — | [Campbell's Condensed Tomato Soup 10.75 oz](https://www.target.com/p/-/A-14735602) |
+| `beef_barley_can` | 83 × 83 × 116 | 604 | free | — | pantry | grasp, place | — | [Campbell's Chunky Hearty Beef Barley Soup 18.8 oz](https://www.target.com/p/-/A-48515241) |
+| `mushroom_soup_can` | 86 × 86 × 132 | 718 | free | — | pantry | grasp, place | — | [Campbell's Family Size Cream of Mushroom Soup 22.6 oz](https://www.target.com/p/-/A-14767607) |
+
+## snack_tubes
+
+![snack_tubes](catalog/snack_tubes.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `pringles_cheddar` | 76 × 76 × 257 | 212 | free | — | pantry | grasp, place | — | [Pringles Cheddar Cheese Crisps 5.5 oz](https://www.target.com/p/-/A-13053889) |
+| `pringles_original` | 75 × 75 × 126 | 96 | free | — | pantry | grasp, place | — | [Pringles Grab and Go Original Crisps 2.3 oz](https://www.target.com/p/-/A-14728628) |
+
+## batteries
+
+![batteries](catalog/batteries.jpg)
+
+| Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `energizer_aa` | 14 × 14 × 50 | 23 | free | — | electronics | grasp, place | — | [Energizer Industrial EN91 AA Battery](https://data.energizer.com/pdfs/EN91_Industrial_NA.pdf#page=1) |
+| `energizer_aaa` | 10 × 10 × 44 | 12 | free | — | electronics | grasp, place | — | [Energizer Industrial EN92 AAA Battery](https://data.energizer.com/pdfs/EN92_Industrial_AP.pdf#page=1) |
+| `energizer_a23` | 10 × 10 × 28 | 8 | free | — | electronics | grasp, place | — | [Energizer A23 Battery](https://data.energizer.com/pdfs/a23.pdf#page=1) |
+| `energizer_a544` | 13 × 13 × 25 | 11 | free | — | electronics | grasp, place | — | [Energizer A544 Battery](https://data.energizer.com/pdfs/a544.pdf#page=1) |
+| `energizer_cr2032` | 20 × 20 × 3 | 3 | free | — | electronics | grasp, place | — | [Energizer CR2032 Lithium Coin Cell](https://www.data.energizer.com/pdfs/ultimatecr2032EU0920.pdf#page=1) |
+| `energizer_cr2025` | 20 × 20 × 2 | 2 | free | — | electronics | grasp, place | — | [Energizer CR2025 Lithium Coin Cell](https://data.energizer.com/pdfs/ultimatecr2025EU0920.pdf#page=1) |
+| `energizer_cr2016` | 20 × 20 × 2 | 2 | free | — | electronics | grasp, place | — | [Energizer CR2016 Lithium Coin Cell](https://data.energizer.com/pdfs/ultimatecr2016eu0920.pdf#page=1) |
 
 ## entryway
 

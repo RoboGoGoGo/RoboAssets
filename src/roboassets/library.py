@@ -155,6 +155,12 @@ def _entries():
                 (catalog.TURNINGS[name].material,),
             )
             continue
+        if name in catalog.VESSELS:
+            family, environment, _, stock = catalog.VESSELS[name]
+            yield Entry(
+                name, family, "free", environment, ("grasp", "fill", "place"), (stock.material,)
+            )
+            continue
         if name in catalog.DRINKWARE:
             spec = catalog.DRINKWARE[name]
             yield Entry(
@@ -281,6 +287,7 @@ def load(name, *, fidelity="L0"):
     if fidelity == "L3":
         if (
             name in catalog.DRINKWARE
+            or name in catalog.VESSELS
             or name in ("cup", "bowl", "tumbler")
             or (name in RECIPES and RECIPES[name].family in OPEN)
         ):

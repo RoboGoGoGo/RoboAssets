@@ -1,0 +1,640 @@
+[
+  {
+    "family": "cookware",
+    "environment": "kitchen",
+    "shape": "sauce_pans",
+    "rows": [
+      ["vollrath_3800", "steel", 610, 142, 285, 98, 3],
+      ["vigor_ss1_45qt", "steel", 1760, 215, 420, 176, 6],
+      ["vigor_ss1_2qt", "steel", 955, 170, 354, 121, 4],
+      ["vollrath_3802", "steel", 1150, 183, 365, 144, 5],
+      ["vigor_ss1_76qt", "steel", 2300, 265, 517, 207, 7]
+    ]
+  },
+  {
+    "family": "cookware",
+    "environment": "kitchen",
+    "shape": "box_graters",
+    "rows": [
+      ["choice_soft_grater", "rubber", 235, 109, 84, 229, 8],
+      ["tablecraft_sg203bh", "rubber", 117, 78, 58, 152, 5],
+      ["tablecraft_sg205bh", "rubber", 249, 110, 82, 229, 7],
+      ["oxo_box_grater", "rubber", 340, 113, 79, 285, 9],
+      ["mercer_m35420", "rubber", 243, 101, 76, 229, 6]
+    ]
+  },
+  {
+    "family": "cookware",
+    "environment": "kitchen",
+    "shape": "pepper_mills",
+    "rows": [
+      ["federal_walnut_mill", "wood", 265, 62, 62, 203, 4],
+      ["tablecraft_pm1912", "wood", 445, 71, 71, 318, 6],
+      ["tablecraft_pm1908", "wood", 291, 59, 59, 222, 3],
+      ["tronco_black_mill", "black", 319, 65, 65, 254, 2],
+      ["acopa_natural_mill_12", "wood", 390, 70, 70, 305, 5],
+      ["acopa_natural_mill_10", "wood", 330, 66, 66, 254, 7]
+    ]
+  },
+  {
+    "family": "bakeware",
+    "environment": "kitchen",
+    "shape": "sheet_pan",
+    "rows": [
+      ["bakers_eighth_wire", "aluminum", 210, 241, 165, 24, 4],
+      ["bakers_quarter_open", "aluminum", 360, 330, 229, 26, 3],
+      ["bakers_half_wire", "aluminum", 710, 457, 330, 25, 4],
+      ["chicago_40850", "aluminum", 680, 451, 327, 27, 5],
+      ["bakers_eighth_nonstick", "white", 190, 241, 165, 25, 3]
+    ]
+  },
+  {
+    "family": "table_glassware",
+    "environment": "kitchen",
+    "shape": "tumblers",
+    "rows": [
+      ["picardie_675", "glass", 170, 81, 84, 76],
+      ["picardie_1038", "glass", 225, 90, 94, 74],
+      ["picardie_highball", "glass", 370, 94, 145, 70],
+      ["picardie_gray", "glass", 214, 87, 90, 73],
+      ["picardie_438", "glass", 138, 70, 72, 81],
+      ["picardie_3", "glass", 108, 65, 67, 75]
+    ]
+  },
+  {
+    "family": "indoor_planters",
+    "environment": "home",
+    "shape": "cachepots",
+    "rows": [
+      ["sojabona", "white", 430, 122, 110, 74],
+      ["forenlig", "white", 145, 140, 121, 69],
+      ["hangsalg", "ivory", 760, 175, 155, 80],
+      ["daksjus", "green", 591, 148, 135, 68],
+      ["persillade", "charcoal", 1910, 265, 245, 73],
+      ["glaciarbjorn", "white", 540, 139, 131, 78]
+    ]
+  },
+  {
+    "family": "table_glassware",
+    "environment": "home",
+    "shape": "flower_vases",
+    "rows": [
+      ["berakna_small", "glass", 284, 82, 152, 53],
+      ["parlglada", "glass", 687, 143, 241, 59],
+      ["berakna_tall", "glass", 1050, 168, 298, 57],
+      ["konstfull", "glass", 1250, 158, 260, 54],
+      ["grasparv", "glass", 169, 65, 102, 48],
+      ["padrag", "glass", 468, 123, 171, 51]
+    ]
+  },
+  {
+    "family": "lidded_bins",
+    "environment": "storage",
+    "shape": "bin",
+    "rows": [
+      ["samla_17gal", "clear", 2180, 572, 387, 419, 4],
+      ["samla_3gal", "clear", 610, 387, 279, 140, 3],
+      ["samla_clip_12gal", "clear", 1790, 572, 387, 292, 5],
+      ["kuggis_box", "white", 985, 260, 349, 152, 0],
+      ["samla_12gal", "clear", 1630, 572, 387, 279, 4]
+    ]
+  },
+  {
+    "family": "office_filing",
+    "environment": "office",
+    "shape": "ring_binders",
+    "rows": [
+      ["staples_23722", "black", 555, 272, 295, 70, 3],
+      ["staples_26338", "black", 386, 260, 295, 43, 3],
+      ["davis_8714", "white", 693, 294, 296, 95, 3],
+      ["staples_23743", "white", 735, 285, 295, 94, 3],
+      ["staples_26354", "green", 752, 291, 296, 90, 3]
+    ]
+  },
+  {
+    "family": "office_filing",
+    "environment": "office",
+    "shape": "clipboards",
+    "rows": [
+      ["officemate_83016", "clear", 241, 228, 317, 16, 5],
+      ["davis_4833", "mint", 226, 232, 315, 17, 7],
+      ["cli_89770", "blue", 263, 226, 318, 20, 3],
+      ["saunders_22601", "red", 269, 229, 320, 15, 6]
+    ]
+  },
+  {
+    "family": "office_filing",
+    "environment": "office",
+    "shape": "file_sorters",
+    "rows": [
+      ["trured_57555", "steel", 655, 264, 171, 167, 5],
+      ["safco_3128bl", "black", 990, 285, 195, 215, 6],
+      ["staples_10853", "steel", 680, 242, 264, 201, 8],
+      ["trured_54284", "black", 428, 257, 167, 152, 5]
+    ]
+  },
+  {
+    "family": "desktop_accessories",
+    "environment": "office",
+    "shape": "tape_dispensers",
+    "rows": [
+      ["scotch_c60", "black", 476, 67, 166, 78, 8],
+      ["scotch_c40", "black", 825, 76, 213, 90, 10],
+      ["scotch_c38", "black", 430, 64, 158, 75, 7],
+      ["skilcraft_2402411", "black", 541, 68, 177, 81, 6]
+    ]
+  },
+  {
+    "family": "desktop_accessories",
+    "environment": "office",
+    "shape": "stamp_pads",
+    "rows": [
+      ["cosco_090407", "black", 99, 135, 90, 17, 1],
+      ["cosco_090406", "black", 65, 115, 74, 14, 1],
+      ["carters_21281", "blue", 75, 116, 76, 17, 1],
+      ["cosco_090468", "black", 71, 169, 42, 15, 2]
+    ]
+  },
+  {
+    "family": "office_filing",
+    "environment": "office",
+    "shape": "notebook",
+    "rows": [
+      ["fivestar_200", "black", 853, 231, 279, 28, 5],
+      ["mead_6622", "red", 425, 215, 279, 15, 1],
+      ["staples_58554", "blue", 307, 211, 267, 11, 1],
+      ["staples_college_100", "green", 464, 228, 279, 16, 1],
+      ["mead_06900", "purple", 401, 153, 241, 20, 3]
+    ]
+  },
+  {
+    "family": "office_electronics",
+    "environment": "office",
+    "shape": "desktop_calculators",
+    "rows": [
+      ["casio_dh12", "charcoal", 180, 151, 159, 28.5, 6],
+      ["casio_dm1200", "steel", 265, 155, 209, 36.3, 7],
+      ["casio_dx120", "charcoal", 165, 129, 175.5, 33.2, 5],
+      ["casio_gx120", "black", 260, 159, 207.5, 34.3, 8],
+      ["casio_dm1600", "black", 250, 149.5, 205.5, 35.1, 9]
+    ]
+  },
+  {
+    "family": "office_electronics",
+    "environment": "office",
+    "shape": "usb_hubs",
+    "rows": [
+      ["startech_hb30a4aib", "black", 108, 120, 44, 21, 4],
+      ["startech_st7202usbgb", "black", 117, 145, 38, 23, 7],
+      ["startech_st73007ua", "aluminum", 134, 165, 41, 18, 7],
+      ["startech_st4300mini", "black", 49, 85, 36, 16, 4]
+    ]
+  },
+  {
+    "family": "flashlights",
+    "environment": "camping",
+    "shape": "flashlight",
+    "rows": [
+      ["maglite_ml25lt_2c", "charcoal", 318, 168.45, 43.18, 30.48, 3],
+      ["maglite_classic_3d", "black", 855, 313, 57, 39.67, 5],
+      ["maglite_ml50l_3c", "charcoal", 454, 257.9, 50.22, 30.48, 4],
+      ["maglite_classic_2d", "blue", 675, 254, 57, 39.67, 5],
+      ["mini_maglite_pro", "red", 118, 167, 25.4, 18, 3],
+      ["maglite_solitaire", "steel", 24, 81, 12.7, 12, 2]
+    ]
+  },
+  {
+    "family": "mobile_devices",
+    "environment": "home",
+    "shape": "phone",
+    "rows": [
+      ["iphone_16", "teal", 170, 71.6, 147.6, 7.8, 16],
+      ["iphone_15", "pink", 171, 71.6, 147.6, 7.8, 15],
+      ["iphone_15_plus", "blue", 201, 77.8, 160.9, 7.8, 15],
+      ["iphone_16_plus", "white", 199, 77.8, 160.9, 7.8, 16],
+      ["ipad_a16", "steel", 477, 179.5, 248.6, 7, 1]
+    ]
+  },
+  {
+    "family": "mobile_devices",
+    "environment": "home",
+    "shape": "tracker",
+    "rows": [
+      ["airtag_tracker", "white", 11, 31.9, 8]
+    ]
+  },
+  {
+    "family": "mobile_devices",
+    "environment": "office",
+    "shape": "ssd",
+    "rows": [
+      ["samsung_t7_ssd", "blue", 58, 85, 57, 8]
+    ]
+  },
+  {
+    "family": "mobile_devices",
+    "environment": "office",
+    "shape": "flash_drive",
+    "rows": [
+      ["exodia_usb_drive", "black", 10, 67.4, 21.8, 11.6]
+    ]
+  },
+  {
+    "family": "mobile_devices",
+    "environment": "home",
+    "shape": "remote",
+    "rows": [
+      ["roku_voice_remote", "black", 85, 42, 140, 20]
+    ]
+  },
+  {
+    "family": "repair_tools",
+    "environment": "workshop",
+    "shape": "mallet",
+    "rows": [
+      ["urrea_1366", "wood", 321, 258, 85, 47],
+      ["stanley_stht56144", "wood", 584, 321, 104, 60],
+      ["stanley_57522", "wood", 647, 343, 112, 64],
+      ["vaughan_rm2b", "wood", 710, 330, 118, 66],
+      ["gearwrench_gwhwrm16", "wood", 599, 307, 108, 61]
+    ]
+  },
+  {
+    "family": "repair_tools",
+    "environment": "workshop",
+    "shape": "putty_knives",
+    "rows": [
+      ["husky_dsx2f", "black", 130, 51, 205, 22, 4],
+      ["husky_91411", "red", 101, 38, 195, 21, 5],
+      ["husky_90977", "black", 111, 38, 204, 20, 3],
+      ["husky_90981", "black", 245, 152, 233, 23, 7]
+    ]
+  },
+  {
+    "family": "repair_tools",
+    "environment": "workshop",
+    "shape": "chisel",
+    "rows": [
+      ["stanley_16316", "yellow", 240, 25.4, 248, 32],
+      ["stanley_16324", "yellow", 337, 38, 255, 34],
+      ["stanley_16308", "yellow", 160, 12.7, 235, 30],
+      ["stanley_16312", "yellow", 202, 19, 241, 31],
+      ["fatmax_quarter_chisel", "black", 179, 6.35, 257, 33]
+    ]
+  },
+  {
+    "family": "repair_tools",
+    "environment": "workshop",
+    "shape": "brush",
+    "rows": [
+      ["flat_brush_1827_3", "wood", 119, 76, 225, 21],
+      ["trylon_flat_brush", "wood", 125, 63.5, 239, 19],
+      ["flat_brush_1827_4", "wood", 190, 102, 251, 26]
+    ]
+  },
+  {
+    "family": "screwdrivers",
+    "environment": "workshop",
+    "shape": "driver",
+    "rows": [
+      ["klein_604_3", "rubber", 35, 158, 76, 18, 0],
+      ["klein_603_10", "rubber", 172, 365, 254, 32, 2],
+      ["klein_603_7", "rubber", 136, 287, 178, 32, 2],
+      ["klein_603_6", "rubber", 196, 276, 152, 36, 3],
+      ["klein_603_4", "rubber", 113, 210, 102, 32, 2],
+      ["stubby_screwdriver", "rubber", 45, 87, 38, 30, 2]
+    ]
+  },
+  {
+    "family": "padlocks",
+    "environment": "workshop",
+    "shape": "lock",
+    "rows": [
+      ["brass_padlock", "brass", 126, 40, 15, 34, 21, 22, 6],
+      ["master_lock_130d", "brass", 75, 30, 12, 28, 14, 16, 5],
+      ["master_lock_120d", "brass", 31, 19, 10, 19, 10, 11, 4],
+      ["american_lock_a20", "brass", 230, 44, 20, 38, 19, 29, 8],
+      ["master_lock_140dlh", "brass", 154, 40, 15, 34, 21, 51, 6]
+    ]
+  },
+  {
+    "family": "adhesive_tapes",
+    "environment": "workshop",
+    "shape": "tape_roll",
+    "rows": [
+      ["electrical_tape", "black", 85, 69, 19, 38],
+      ["scotch_super88", "black", 340, 121, 38, 76],
+      ["scotch_66r", "black", 213, 118, 25.4, 76],
+      ["scotchblue_painters_tape", "blue", 214, 121, 35.8, 76]
+    ]
+  },
+  {
+    "family": "measuring_tapes",
+    "environment": "workshop",
+    "shape": "measure",
+    "rows": [
+      ["stanley_powerlock_25", "steel", 438, 79, 42, 76, 25],
+      ["stanley_fatmax_40", "yellow", 735, 101, 58, 97, 40],
+      ["stanley_powerlock_16", "steel", 286, 69, 35, 68, 16],
+      ["stanley_fatmax_16", "yellow", 387, 76, 51, 77, 16],
+      ["stanley_fatmax_25", "yellow", 540, 85, 53, 84, 25]
+    ]
+  },
+  {
+    "family": "repair_tools",
+    "environment": "workshop",
+    "shape": "knife",
+    "rows": [
+      ["stanley_99e", "steel", 145, 152, 33, 19]
+    ]
+  },
+  {
+    "family": "gardening_tools",
+    "environment": "garden",
+    "shape": "fork",
+    "rows": [
+      ["workforce_hand_cultivator", "charcoal", 344, 96, 381, 82],
+      ["ames_hand_cultivator", "wood", 260, 86, 291, 65],
+      ["husky_hand_cultivator", "black", 287, 91, 311, 68]
+    ]
+  },
+  {
+    "family": "hair_care",
+    "environment": "bathroom",
+    "shape": "pocket_combs",
+    "rows": [
+      ["kent_r7t", "amber", 16, 130, 30, 5, 31],
+      ["kent_fot", "amber", 11, 112, 26, 4, 16],
+      ["kent_2t", "amber", 23, 154, 35, 6, 36],
+      ["kent_slim_jim", "amber", 10, 119, 22, 4, 15],
+      ["kent_7t", "amber", 18, 136, 33, 5, 18]
+    ]
+  },
+  {
+    "family": "skin_care",
+    "environment": "bathroom",
+    "shape": "ointment_tubes",
+    "rows": [
+      ["eucerin_hand_cream", "white", 92, 54, 145, 33, 3],
+      ["udderly_smooth_cream", "white", 129, 62, 160, 41, 6],
+      ["neutrogena_hand_cream", "white", 71, 53, 124, 32, 3],
+      ["burts_wild_rose_cream", "pink", 35, 38, 102, 24, 7]
+    ]
+  },
+  {
+    "family": "skin_care",
+    "environment": "bathroom",
+    "shape": "pump_bottles",
+    "rows": [
+      ["eucerin_daily_lotion", "white", 557, 86, 89, 236, 2],
+      ["native_sea_salt_lotion", "white", 541, 75, 83, 251, 2],
+      ["lavender_body_lotion", "purple", 590, 84, 93, 244, 2],
+      ["palmers_body_lotion", "white", 457, 80, 84, 213, 2]
+    ]
+  },
+  {
+    "family": "deodorants",
+    "environment": "bathroom",
+    "shape": "stick",
+    "rows": [
+      ["old_spice_pure_sport", "red", 150, 68, 36, 146],
+      ["dove_men_stick", "charcoal", 138, 65, 35, 135],
+      ["harrys_redwood", "blue", 115, 61, 33, 125],
+      ["native_honey", "white", 127, 63, 34, 132],
+      ["dove_powder", "white", 124, 62, 36, 139]
+    ]
+  },
+  {
+    "family": "dental_care",
+    "environment": "bathroom",
+    "shape": "floss",
+    "rows": [
+      ["glide_mint_floss", "teal", 23, 46, 18, 49],
+      ["dealworthy_mint_floss", "white", 20, 43, 17, 47],
+      ["oral_b_satin_floss", "blue", 22, 49, 19, 52],
+      ["reach_waxed_floss", "white", 54, 61, 26, 66]
+    ]
+  },
+  {
+    "family": "skin_care",
+    "environment": "bathroom",
+    "shape": "balm",
+    "rows": [
+      ["beeswax_lip_balm", "yellow", 10, 15, 68],
+      ["aquaphor_lip_repair", "white", 13, 17, 71],
+      ["blistex_moisture", "blue", 11, 16, 69],
+      ["baby_lips_cherry", "pink", 16, 19, 74]
+    ]
+  },
+  {
+    "family": "skin_care",
+    "environment": "bathroom",
+    "shape": "sponge",
+    "rows": [
+      ["complexion_sponge", "orange", 8, 41, 61]
+    ]
+  },
+  {
+    "family": "desktop_accessories",
+    "environment": "office",
+    "shape": "stapler",
+    "rows": [
+      ["tot_mini_stapler", "blue", 61, 72, 31, 40]
+    ]
+  },
+  {
+    "family": "desktop_accessories",
+    "environment": "office",
+    "shape": "eraser",
+    "rows": [
+      ["mars_plastic_eraser", "white", 24, 65, 23, 13]
+    ]
+  },
+  {
+    "family": "desktop_accessories",
+    "environment": "office",
+    "shape": "sharpener",
+    "rows": [
+      ["metal_sharpener", "aluminum", 9, 27, 16, 12]
+    ]
+  },
+  {
+    "family": "desktop_accessories",
+    "environment": "office",
+    "shape": "glue",
+    "rows": [
+      ["purple_glue_stick", "white", 18, 20, 81]
+    ]
+  },
+  {
+    "family": "prep_utensils",
+    "environment": "kitchen",
+    "shape": "honey",
+    "rows": [
+      ["honey_dipper", "wood", 22, 165, 27]
+    ]
+  },
+  {
+    "family": "prep_utensils",
+    "environment": "kitchen",
+    "shape": "wheel",
+    "rows": [
+      ["pizza_wheel", "rubber", 207, 101.6, 242, 34]
+    ]
+  },
+  {
+    "family": "prep_utensils",
+    "environment": "kitchen",
+    "shape": "tenderizer",
+    "rows": [
+      ["steel_meat_tenderizer", "steel", 368, 254, 76, 30]
+    ]
+  },
+  {
+    "family": "prep_utensils",
+    "environment": "kitchen",
+    "shape": "peeler",
+    "rows": [
+      ["oxo_y_peeler", "rubber", 72, 76, 152, 25]
+    ]
+  },
+  {
+    "family": "prep_utensils",
+    "environment": "kitchen",
+    "shape": "spatula",
+    "rows": [
+      ["mercer_m35112", "red", 88, 51, 254, 16],
+      ["vollrath_52023", "red", 138, 68, 343, 21],
+      ["rubbermaid_fg1962", "red", 76, 49, 241, 17],
+      ["oxo_11281100", "ivory", 171, 68, 381, 24],
+      ["oxo_11280100", "ivory", 124, 57, 318, 21]
+    ]
+  },
+  {
+    "family": "bakeware",
+    "environment": "kitchen",
+    "shape": "scraper",
+    "rows": [
+      ["tablecraft_4103w", "white", 156, 152, 98, 19],
+      ["dexter_17303", "white", 181, 152, 117, 23],
+      ["choice_bench_scraper", "steel", 147, 133, 114, 22],
+      ["oxo_dough_cutter", "rubber", 184, 158, 115, 29],
+      ["choice_black_scraper", "black", 153, 149, 108, 21]
+    ]
+  },
+  {
+    "family": "sports_gear",
+    "environment": "leisure",
+    "shape": "table_paddles",
+    "rows": [
+      ["addoy_2000", "red", 167, 152, 257, 26, 4],
+      ["addoy_1000", "red", 160, 149, 253, 25, 3],
+      ["wakaba_1000", "red", 178, 151, 259, 28, 5]
+    ]
+  },
+  {
+    "family": "games_and_music",
+    "environment": "leisure",
+    "shape": "yo_yo",
+    "rows": [
+      ["imperial_yo_yo", "red", 51.7, 57, 34]
+    ]
+  },
+  {
+    "family": "games_and_music",
+    "environment": "leisure",
+    "shape": "harmonica",
+    "rows": [
+      ["special_20_harmonica", "steel", 63, 102, 29, 19]
+    ]
+  },
+  {
+    "family": "sports_gear",
+    "environment": "leisure",
+    "shape": "puck",
+    "rows": [
+      ["hockey_puck", "rubber", 170, 76.2, 25.4]
+    ]
+  },
+  {
+    "family": "games_and_music",
+    "environment": "leisure",
+    "shape": "deck",
+    "rows": [
+      ["bicycle_playing_cards", "red", 98, 64, 90, 18],
+      ["uno_card_tin", "red", 215, 95, 147, 32]
+    ]
+  },
+  {
+    "family": "breakfast_cereals",
+    "environment": "pantry",
+    "shape": "box",
+    "rows": [
+      ["cheerios_box", "yellow", 301, 189, 54, 279, 67, "CHEERIOS"],
+      ["honey_ohs_box", "blue", 630, 202, 73, 305, 80, "HONEY OHS"],
+      ["total_cereal_box", "blue", 515, 194, 70, 310, 69, "TOTAL CEREAL"],
+      ["honeycomb_box", "yellow", 607, 214, 78, 312, 81, "HONEYCOMB"],
+      ["rice_chex_box", "blue", 402, 193, 64, 295, 66, "RICE CHEX"],
+      ["quaker_life_box", "red", 1010, 243, 88, 340, 68, "QUAKER LIFE"],
+      ["grape_nuts_box", "purple", 628, 181, 59, 251, 72, "GRAPE NUTS"]
+    ]
+  },
+  {
+    "family": "boxed_foods",
+    "environment": "pantry",
+    "shape": "box",
+    "rows": [
+      ["club_crackers", "green", 410, 155, 79, 204, 71, "CLUB CRACKERS"],
+      ["ritz_crackers", "red", 432, 185, 72, 193, 60, "RITZ CRACKERS"],
+      ["wheat_thins", "yellow", 282, 164, 53, 216, 62, "WHEAT THINS"],
+      ["cheez_it_box", "red", 406, 171, 61, 231, 73, "CHEEZ IT"],
+      ["premium_saltines", "white", 510, 148, 145, 217, 63, "PREMIUM SALTINES"],
+      ["barilla_rigatoni", "blue", 498, 188, 83, 143, 75, "BARILLA RIGATONI"],
+      ["barilla_penne", "blue", 495, 187, 71, 138, 77, "BARILLA PENNE"],
+      ["barilla_spaghetti", "blue", 483, 267, 38, 70, 70, "BARILLA SPAGHETTI"],
+      ["barilla_cellentani", "blue", 497, 190, 76, 140, 78, "BARILLA CELLENTANI"],
+      ["chicken_rice_box", "red", 216, 101, 39, 158, 65, "CHICKEN RICE"],
+      ["pilaf_box", "yellow", 226, 103, 40, 160, 74, "PILAF"]
+    ]
+  },
+  {
+    "family": "canned_foods",
+    "environment": "pantry",
+    "shape": "can",
+    "rows": [
+      ["tomato_soup_can", "red", 354, 66, 100, 2, "TOMATO SOUP"],
+      ["beef_barley_can", "charcoal", 604, 83, 116, 3, "BEEF BARLEY"],
+      ["mushroom_soup_can", "red", 718, 86, 132, 4, "MUSHROOM SOUP"]
+    ]
+  },
+  {
+    "family": "snack_tubes",
+    "environment": "pantry",
+    "shape": "crisp",
+    "rows": [
+      ["pringles_cheddar", "orange", 212, 76, 257, 3, "PRINGLES CHEDDAR"],
+      ["pringles_original", "red", 96, 75, 126, 2, "PRINGLES ORIGINAL"]
+    ]
+  },
+  {
+    "family": "batteries",
+    "environment": "electronics",
+    "shape": "cell",
+    "rows": [
+      ["energizer_aa", "black", 23, 14.5, 50.5, 5.5],
+      ["energizer_aaa", "black", 11.5, 10.5, 44.5, 3.8],
+      ["energizer_a23", "steel", 8, 10.3, 28.5, 4],
+      ["energizer_a544", "steel", 11, 13, 25.2, 5]
+    ]
+  },
+  {
+    "family": "batteries",
+    "environment": "electronics",
+    "shape": "coin",
+    "rows": [
+      ["energizer_cr2032", "steel", 3, 20, 3.2],
+      ["energizer_cr2025", "steel", 2.5, 20, 2.5],
+      ["energizer_cr2016", "steel", 1.9, 20, 1.6]
+    ]
+  }
+]

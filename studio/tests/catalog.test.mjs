@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10450);
-  assert.equal(catalog.filters.family.length, 415);
-  assert.equal(catalog.designs.length, 5810);
+  assert.equal(models.length, 10668);
+  assert.equal(catalog.filters.family.length, 443);
+  assert.equal(catalog.designs.length, 6028);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 41);
@@ -662,7 +662,7 @@ test("retail search and downloads include the new packaging", () => {
   const pack = catalog.downloads.find(({ id }) => id === "retail");
   const files = unzipSync(read(pack.file));
   const { models } = JSON.parse(Buffer.from(files["index.json"]));
-  assert.equal(models.length, 98);
+  assert.equal(models.length, 316);
   assert.deepEqual(
     ids({ q: "retail expansion" }).sort(),
     models.map((m) => m.name).sort(),
@@ -713,7 +713,7 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 582);
+  assert.equal(products.length, 800);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,
@@ -780,6 +780,23 @@ test("collections partition presets while preserving exact ID access and package
         (m) =>
           m.quality.specification.capacity_ml === 500 && category(m) === "care",
       ),
+    );
+  }
+});
+
+test("consumer products appear by name and category", () => {
+  const added = search({ collection: "products", q: "everyday products" });
+  assert.equal(added.length, 218);
+  assert.equal(new Set(added.map((item) => item.family)).size, 28);
+  for (const [q, section, name] of [
+    ["Exodia", "electronics", "exodia_usb_drive"],
+    ["Duncan Imperial", "leisure", "imperial_yo_yo"],
+    ["140DLH", "hardware", "master_lock_140dlh"],
+    ["Cheerios", "groceries", "cheerios_box"],
+    ["OXO pizza", "kitchen", "pizza_wheel"],
+  ]) {
+    assert(
+      ids({ q, collection: "products", category: section }).includes(name),
     );
   }
 });

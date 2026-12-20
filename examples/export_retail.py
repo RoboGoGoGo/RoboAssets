@@ -9,6 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import numpy as np
 
 import roboassets as ra
+from roboassets.consumer import CONSUMER
 from roboassets.exchange import _glb
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
@@ -20,7 +21,7 @@ def build():
     dest = ROOT / "studio/generated/retail.zip"
     dest.parent.mkdir(exist_ok=True)
     rows = []
-    names = RETAIL.keys() | MOLDED.keys()
+    names = RETAIL.keys() | MOLDED.keys() | CONSUMER
     with ZipFile(dest, "w") as archive:
 
         def write(path, data):

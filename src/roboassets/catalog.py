@@ -2,6 +2,7 @@
 
 from . import elements, softgoods
 from .assembly import assemble
+from .consumer import VESSELS
 from .drinkware import DRINKWARE
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
@@ -44,6 +45,7 @@ ITEM_KINDS = (
     "plate",
     *GOODS,
     *DRINKWARE,
+    *VESSELS,
     *TURNINGS,
     *RECIPES,
     *(k for k, d in DESIGNS.items() if d.grams),
@@ -129,6 +131,13 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in VESSELS:
+        from dataclasses import replace
+
+        from .stock.vessels import build
+
+        _, _, spec, stock = VESSELS[kind]
+        return build(kind, spec, replace(stock, finish=finish) if finish else stock)
     if kind in TURNINGS:
         return TURNINGS[kind].build(kind, finish)
     if kind in DRINKWARE:

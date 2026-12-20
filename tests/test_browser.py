@@ -14,10 +14,11 @@ from zipfile import ZipFile
 import numpy as np
 
 import roboassets as ra
+from roboassets.consumer import CONSUMER
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
 
-SUPPLEMENT = RETAIL.keys() | MOLDED.keys()
+SUPPLEMENT = RETAIL.keys() | MOLDED.keys() | CONSUMER
 
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -194,7 +195,7 @@ def test_retail_downloads():
     with ZipFile(DOCS / f"retail-{VERSION}.zip") as archive:
         index = json.loads(archive.read("index.json"))
         assert index["version"] == VERSION and index["units"] == "mm"
-        assert len(index["models"]) == len(SUPPLEMENT) == 98
+        assert len(index["models"]) == len(SUPPLEMENT) == 316
         assert {row["name"] for row in index["models"]} == entries.keys() == SUPPLEMENT
         expected = {"README.txt", "LICENSE", "LICENSE-CONTENT", "index.json"}
         for row in index["models"]:
@@ -211,7 +212,7 @@ def test_retail_downloads():
             glb = archive.read(path + ".glb")
             assert glb[:4] == b"glTF" and int.from_bytes(glb[8:12], "little") == len(glb)
             end = 20 + int.from_bytes(glb[12:16], "little")
-            nodes = {node["name"] for node in json.loads(glb[20:end])["nodes"]}
+            nodes = {node["name"] for node in json.loads(glb[20:end])["nodes"] if "mesh" in node}
             assert nodes == {p.name for p in model.parts if p.visible} | {
                 f"print.{mark.name}" for mark in model.markings
             }, name
