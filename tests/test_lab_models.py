@@ -69,3 +69,41 @@ class LaboratoryModels(unittest.TestCase):
         self.assertEqual(set(result), set(lab_models.names()))
         for name, count in result.items():
             self.assertEqual(count > 0, "model" in lab_models.load(name), name)
+
+    @unittest.skipUnless(shutil.which("node"), "Run with Node to check procedural geometry")
+    def test_link_fittings(self):
+        rigs = {}
+        for scene in lab_models.names():
+            if scene in {"servo", "team_push", "panda_reach", "scara_transfer"}:
+                continue  # Dedicated servo geometry and catalog robot meshes.
+            rig = lab_models.load(scene)
+            if "model" in rig:
+                rigs[scene] = None
+                continue
+            rigs[scene] = {
+                part["name"]: (np.ptp(part["xyz"], axis=0) * 500).tolist()
+                for part in rig["parts"] if "xyz" in part
+            }
+        check = """
+        const assert = require("node:assert/strict");
+        for (const [scene, dimensions] of Object.entries(rigs)) {
+          const parts = [];
+          if (dimensions === null) fitWorld(scene, parts);
+          else for (const [name, half] of Object.entries(dimensions)) {
+            fitInstrument(scene, name, half, parts);
+          }
+          assert.ok(parts.length > 0, scene);
+          for (const p of parts) {
+            if (p.hose) {
+              const vertices = sweepHose(p.hose, p.radius);
+              assert.ok(vertices.length && vertices.every(Number.isFinite), scene);
+            } else {
+              assert.ok(p.position.every(Number.isFinite), scene);
+              assert.ok(p.size.every(v => v > 0 && Number.isFinite(v)), scene);
+            }
+          }
+        }
+        """
+        source = lab_models.resources()["viewer_data/models.js"].decode()
+        subprocess.run(["node", "-"], input=source + "\nconst rigs = " + json.dumps(rigs) + ";\n" + check,
+                       text=True, check=True)

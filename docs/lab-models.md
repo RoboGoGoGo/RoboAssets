@@ -37,6 +37,15 @@ Each call returns a fresh copy. Sensor IDs follow part order. Keep the
 names, link frames and ordering fixed when revising display geometry.
 The [hardware definitions](../src/roboassets/data/instruments.js) use
 millimetres for machine dimensions and attach to recorded link frames.
+The [fitted assemblies](../src/roboassets/data/lab_hardware.js) add the
+column drives and pad brackets on the lift, the winding and shaft fittings
+on the motor, and the frame and clamps on the tank. The stirrer crank
+rotates about the drive center. The plunge rod changes length as the probe
+moves. These parts illustrate the mechanism and have no mass or contact
+response. The cloth weave follows the deforming grid. Six small water
+samples use a blue tint in the path-traced views to make their motion
+visible through the tank.
+
 Material colors, metal content and roughness come from the shared finishes
 in RoboAssets. Studio uses a GPU approximation. The offline renderer uses
 Cycles, procedural surface texture and area lights.

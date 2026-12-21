@@ -9,7 +9,37 @@ import numpy as np
 from mathutils import Vector
 
 
-def finish(spec):
+def weave(nodes, link, uv, base, shader):
+    """Thread stripes and a double hem in the moving cloth's grid coordinates."""
+    def math(op, x, y):
+        node = nodes.new("ShaderNodeMath")
+        node.operation = op
+        for socket, value in zip(node.inputs, (x, y)):
+            if isinstance(value, (float, int)):
+                socket.default_value = value
+            else:
+                link(value, socket)
+        return node.outputs[0]
+
+    split = nodes.new("ShaderNodeSeparateXYZ")
+    link(uv, split.inputs[0])
+    stripes, edges = [], []
+    for axis, length in zip(split.outputs, (16, 12)):
+        edge = math("MINIMUM", axis, math("SUBTRACT", length, axis))
+        edges.append(edge)
+        stripe = math("PINGPONG", axis, 1.0)
+        stripes.append(math("LESS_THAN", stripe, .075))
+    seam = math("MINIMUM", *edges)
+    hem = math("LESS_THAN", math("ABSOLUTE", math("SUBTRACT", seam, .29), 0), .07)
+    pattern = math("MAXIMUM", hem, math("MULTIPLY", .54, math("MAXIMUM", *stripes)))
+    mix = nodes.new("ShaderNodeMixRGB")
+    link(pattern, mix.inputs[0])
+    link(base, mix.inputs[1])
+    mix.inputs[2].default_value = (.84, .78, .63, 1)
+    link(mix.outputs[0], shader.inputs["Base Color"])
+
+
+def finish(spec, *, tracer=False):
     color, metal, rough, pattern, water, fabric = spec
     mat = bpy.data.materials.new("RoboAssets finish")
     mat.use_nodes = True
@@ -25,20 +55,24 @@ def finish(spec):
         shader.inputs["Base Color"].default_value = (.94, .99, 1, 1)
         return mat
     if water:
-        shader.inputs["Transmission Weight"].default_value = 0.86
+        shader.inputs["Transmission Weight"].default_value = 0.67 if tracer else 0.86
         shader.inputs["IOR"].default_value = 1.333
         shader.inputs["Roughness"].default_value = 0.045
-        shader.inputs["Base Color"].default_value = (0.48, 0.84, 0.99, 1)
+        # A blue tracer makes the small free jets visible through the tank.
+        tint = (.085, .54, .93) if tracer else (.48, .84, .99)
+        shader.inputs["Base Color"].default_value = (*tint, 1)
         return mat
     if fabric:
-        shader.inputs["Sheen Weight"].default_value = 0.38
+        shader.inputs["Sheen Weight"].default_value = .24
+        shader.inputs["Roughness"].default_value = .81
+        shader.inputs["Metallic"].default_value = 0
     elif metal < 0.3 and pattern != 5:
         shader.inputs["Coat Weight"].default_value = 0.18
     coord = nodes.new("ShaderNodeTexCoord")
     mapping = nodes.new("ShaderNodeMapping")
-    link(coord.outputs["Object"], mapping.inputs["Vector"])
+    link(coord.outputs["UV" if fabric else "Object"], mapping.inputs["Vector"])
     scale = {2: (1, 20, 40), 3: (30, 1, 16), 4: (1, 40, 32)}.get(pattern, (1, 1, 1))
-    mapping.inputs["Scale"].default_value = scale
+    mapping.inputs["Scale"].default_value = (.02, .02, .02) if fabric else scale
     noise = nodes.new("ShaderNodeTexNoise")
     link(mapping.outputs["Vector"], noise.inputs["Vector"])
     noise.inputs["Scale"].default_value = {2: 28, 3: 28, 4: 87}.get(pattern, 1750)
@@ -49,7 +83,10 @@ def finish(spec):
         stop.position = 0.5 + direction * 0.24
         stop.color = (*np.minimum(1, base * (1 + contrast * direction)), 1)
     link(noise.outputs["Fac"], ramp.inputs["Fac"])
-    link(ramp.outputs["Color"], shader.inputs["Base Color"])
+    if fabric:
+        weave(nodes, link, coord.outputs["UV"], ramp.outputs["Color"], shader)
+    else:
+        link(ramp.outputs["Color"], shader.inputs["Base Color"])
     bump = nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.18
     bump.inputs["Distance"].default_value = 0.00012 if fabric or pattern == 5 else 0.000035
@@ -58,8 +95,8 @@ def finish(spec):
     return mat
 
 
-def geometry(group):
-    mat = finish(group["finish"])
+def geometry(group, tracer):
+    mat = finish(group["finish"], tracer=tracer)
     xyz = np.asarray(group["xyz"])
     if len(xyz):
         coords = xyz.reshape(-1, 3, 3)
@@ -71,6 +108,16 @@ def geometry(group):
         mesh = bpy.data.meshes.new("Surface")
         mesh.from_pydata(xyz.tolist(), [], faces.tolist())
         mesh.update()
+        if group["finish"][5]:
+            # Studio splits each of the 16 by 12 quads in recorded order.
+            # Index through faces after any winding corrections.
+            corners = np.array([(0, 0), (1, 0), (0, 1), (0, 1), (1, 0), (1, 1)])
+            cells = np.indices((16, 12)).reshape(2, -1).T
+            uv = (cells[:, None, :] + corners).reshape(-1, 2)
+            if len(uv) != len(xyz):
+                raise ValueError("Expected the recorded Studio fabric grid")
+            layer = mesh.uv_layers.new(name="Weave")
+            layer.data.foreach_set("uv", uv[faces].astype("f").ravel())
         mesh.shade_smooth()
         mesh.normals_split_custom_set_from_vertices(group["normals"])
         mesh.materials.append(mat)
@@ -138,8 +185,9 @@ def render(source, target, gallery=False):
     scene.world = bpy.data.worlds.new("Soft daylight")
     scene.world.color = (0.15, 0.17, 0.21)
     scene.view_settings.look = "AgX - Medium High Contrast"
+    tracer = data["example"] in {"touchjet", "twistflow", "liftfilm", "jetspin", "shield", "waterbrake"}
     for group in data["groups"]:
-        geometry(group)
+        geometry(group, tracer)
     bpy.context.view_layer.update()
     corners = np.array(
         [obj.matrix_world @ Vector(p) for obj in scene.objects for p in obj.bound_box]

@@ -19,8 +19,8 @@ const instruments = {
   sieve: ["Vibrating sieve", "Granular", -1.32, 0.39],
   absorber: ["Tuned mass absorber", "Vibrations", -1.34, 0.92],
   pulley: ["Cable pulley", "Cables", -1.24, 0.28],
-  airclamp: ["Soft pad air clamp", "Pneumatics", -1.26, 0.24],
-  touchjet: ["Water impact sensor", "Liquid", -1.12, 0.4],
+  airclamp: ["Soft pad air clamp", "Pneumatics", -1.31, 0.33],
+  touchjet: ["Water impact sensor", "Liquid", -1.14, 0.56],
   heatprobe: ["Thermal touch", "Thermal", -1.2, 0.5],
   forcehold: ["Force feedback grip", "Viscoelasticity", -1.25, 0.27],
   wetbeam: ["Wet and dry beams", "Liquid", -1.05, 0.64],
@@ -33,24 +33,24 @@ const instruments = {
   insulation: ["Insulating coat", "Thermal", -1.3, 0.38],
   fin: ["Cooling fins", "Thermal", -1.1, 0.42],
   rebound: ["Rebound loss", "Viscoelasticity", -1.38, 0.28],
-  softscale: ["Weighing falling water", "Liquid", -1.22, 0.21],
+  softscale: ["Weighing falling water", "Liquid", -1.15, 0.32],
   deflector: ["Rubber deflector", "Liquid", -1.18, 0.33],
-  twistflow: ["Water-driven torsion", "Liquid", -1.01, 0.91],
+  twistflow: ["Water-driven torsion", "Liquid", -2.15, 0.7],
   hammer: ["Water hammer", "Liquid", -1.26, 0.37],
   splashpad: ["Splash launcher", "Liquid", -1.11, 0.42],
   wetpaddle: ["Flexible paddle", "Liquid", -1.15, 0.37],
-  jetspin: ["Opposing water jets", "Liquid", -1.25, 1.12],
+  jetspin: ["Opposing water jets", "Liquid", -1.02, 0.78],
   tandem: ["Linked pistons", "Pneumatics", -1.36, 0.26],
-  airlift: ["Pneumatic lift", "Pneumatics", -1.28, 0.22],
+  airlift: ["Pneumatic lift", "Pneumatics", -1.07, 0.33],
   meterout: ["Exhaust control", "Pneumatics", -1.29, 0.38],
-  vacuum: ["Vacuum lifter", "Pneumatics", -1.29, 0.23],
+  vacuum: ["Vacuum lifter", "Pneumatics", -1.17, 0.32],
   airspring: ["Air spring cooling", "Pneumatics", -1.35, 0.25],
   compressor: ["Check-valve pump", "Pneumatics", -1.27, 0.24],
-  cushion: ["Air cushion", "Pneumatics", -1.29, 0.22],
-  squeeze: ["Sliding vs bonded", "Elastic solids", -1.31, 0.38],
+  cushion: ["Air cushion", "Pneumatics", -1.93, 0.34],
+  squeeze: ["Sliding vs bonded", "Elastic solids", -1.22, 0.43],
   hopper: ["Hopper dosing", "Granular", -1.27, 0.35],
   relax: ["Stress relaxation", "Viscoelasticity", -1.22, 0.34],
-  creep: ["Creep under load", "Viscoelasticity", -1.04, 0.12],
+  creep: ["Creep under load", "Viscoelasticity", -1.02, 0.34],
   recovery: ["Indentation recovery", "Viscoelasticity", -1.15, 0.28],
   hysteresis: ["Cyclic shear", "Viscoelasticity", -1.37, 0.24],
   twistrate: ["Fast and slow torsion", "Viscoelasticity", -1.34, 0.48],
@@ -73,9 +73,9 @@ const instruments = {
   entry: ["Water entry", "Liquid", -1.35, 0.47],
   raft: ["Float stability", "Liquid", -1.14, 0.55],
   oar: ["Water resistance", "Liquid", -1.29, 0.38],
-  liftfilm: ["Water lifting a film", "Liquid", -1.12, 0.37],
-  shield: ["Splash curtain", "Liquid", -1.88, 0.34],
-  waterbrake: ["Water brake", "Liquid", -1.32, 0.38],
+  liftfilm: ["Water lifting a film", "Liquid", -1.21, 0.49],
+  shield: ["Splash curtain", "Liquid", -1.97, 0.48],
+  waterbrake: ["Water brake", "Liquid", -1.1, 0.52],
   sag: ["Suspended load", "Cables", -1.28, 0.36],
   tow: ["Elastic towline", "Cables", -1.34, 0.9],
   pluck: ["String vibration", "Cables", -1.3, 0.32],
@@ -84,11 +84,11 @@ const instruments = {
   route: ["Route around a post", "Cables", -1.4, 1.08],
   indent: ["Foam indentation", "Elastic solids", -1.16, 0.47],
   flexure: ["Three-point bending", "Elastic solids", -1.35, 0.31],
-  stiffening: ["Matched stiffness", "Elastic solids", -1.29, 0.42],
+  stiffening: ["Matched stiffness", "Elastic solids", -1.97, 0.33],
   shear: ["Shear and slip", "Elastic solids", -1.27, 0.29],
   strike: ["Elastic impact", "Elastic solids", -1.26, 0.43],
   mixer: ["Counter-moving rakes", "Granular", -1.33, 1.15],
-  pins: ["Pegboard", "Granular", -1.46, 0.2],
+  pins: ["Pegboard", "Granular", -1.69, 0.29],
   plow: ["Grain plow", "Granular", -1.26, 0.68],
   penetration: ["Bed resistance", "Granular", -1.15, 0.59],
   avalanche: ["Granular collapse", "Granular", -1.34, 0.32],
@@ -749,6 +749,7 @@ function housing(example) {
       }
     }
   }
+  if (parts.length) fitWorld(example, parts);
   return parts;
 }
 
@@ -1500,6 +1501,7 @@ function fittings(scene, mesh, half, water, poseOf) {
       box(steel, i*pitch, -b-.01, 0, Math.min(.22,pitch*.07), .04, c*(i%5 ? .33 : .82));
     }
   }
+  fitInstrument(scene, name, [a, b, c], parts);
   return { parts, replace };
 }
 
