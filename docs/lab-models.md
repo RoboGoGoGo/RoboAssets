@@ -1,9 +1,9 @@
 # Laboratory models for RoboPhysics
 
-The 137 instruments form a separate library from the retail and robot catalogs.
+The 140 laboratory models include three rigs built from catalog robots.
 The [model file](../src/roboassets/data/instruments.json) contains 33 world
-models and 104 experimental rigs. Geometry is local to each link, in metres.
-The rigs have 879 rigid parts sharing 301 unique meshes. At each step
+models and 107 experimental rigs. Geometry is local to each link, in metres.
+The rigs have 1,085 rigid parts sharing 427 unique meshes. At each step
 RoboPhysics supplies the current vertices for the 83 deforming surfaces
 and the positions of 34 particle groups.
 
@@ -33,6 +33,18 @@ millimetres for machine dimensions and attach to recorded link frames.
 Material colors, metal content and roughness come from the shared finishes
 in RoboAssets. Studio uses a GPU approximation. The offline renderer uses
 Cycles, procedural surface texture and area lights.
+
+## Catalog robots
+
+The [robot lab builder](../src/roboassets/robot_labs.py) exports the moving links and dynamics from the robot catalog. The rendering surfaces are grouped by link and finish. A link can carry several colors. Arm trials use joint dynamics without external contacts.
+
+| Rig | Catalog model | What moves |
+| --- | --- | --- |
+| team_push | robot_dog, twice | Two free bases and 24 actuated joints push one 3 kg box. Three spheres guard each robot's front. |
+| panda_reach | panda_arm | The unloaded seven-axis arm moves from the lift pose toward carry. |
+| scara_transfer | scara_pick_robot | The empty quill retracts before the arm swings from pick toward transfer. |
+
+The [push equipment](../src/roboassets/data/push_equipment.json) includes the crate casing, brass bands, direction marks, bumper locations and marked test lane. The stripes are visual only. The dynamics use a single rectangular box. Rebuild both JSON resources with `PYTHONPATH=src python tools/export_robot_labs.py`. Run the RoboPhysics sync script below and copy push_equipment.json to python/robographics/data in RoboGraphics.
 
 ## Export and render
 

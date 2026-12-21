@@ -11,7 +11,7 @@ from roboassets import lab_models
 
 class LaboratoryModels(unittest.TestCase):
     def test_assemblies_and_sensor_meshes(self):
-        self.assertEqual(len(set(lab_models.names())), 137)
+        self.assertEqual(len(set(lab_models.names())), 140)
         worlds = rigid = live = 0
         for name in lab_models.names():
             row = lab_models.load(name)
@@ -34,11 +34,23 @@ class LaboratoryModels(unittest.TestCase):
                     self.assertTrue(np.isfinite(xyz).all())
                     self.assertTrue(faces.min() >= 0 and faces.max() < len(xyz))
                     rigid += 1
-        self.assertEqual((worlds, rigid, live), (33, 879, 117))
+        self.assertEqual((worlds, rigid, live), (33, 1085, 117))
         meshes = json.loads(lab_models.resources()["instruments.json"])["meshes"]
         for key, mesh in meshes.items():
             raw = json.dumps(mesh, separators=(",", ":")).encode()
             self.assertEqual(key, hashlib.sha256(raw).hexdigest()[:16])
+
+    def test_catalog_robots(self):
+        from roboassets.robot_labs import ROBOTS, build, push_equipment
+
+        catalog = json.loads(lab_models.resources()["instruments.json"])
+        for key in ROBOTS:
+            meshes = {}
+            expected = build(key, meshes)
+            self.assertEqual(catalog["models"][key], expected)
+            for digest, mesh in meshes.items():
+                self.assertEqual(catalog["meshes"][digest], mesh)
+        self.assertEqual(lab_models.load("team_push")["equipment"], push_equipment())
 
     def test_independent_models(self):
         lab_models.load("team_lift")["model"].clear()
