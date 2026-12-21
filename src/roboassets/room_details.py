@@ -5,6 +5,7 @@ from math import cos, pi, radians, sin
 from . import construction as c
 from .construction import Block as B
 from .construction import rod, row
+from .finishes import STONE, TEAL
 from .model import Finish
 from .robots.bodywork import casing, panel
 from .robots.hardware import amber, cyan, indigo, shell, slate, turquoise, visor
@@ -168,4 +169,21 @@ def _designs():
     return out
 
 
+def _spacers():
+    out = {}
+    # Fill hinge clearances between 900 mm kitchen counters.
+    spacer = c.register(out, "kitchen", "fixtures")
+    for width in (60, 70):
+        spacer(
+            f"worktop_spacer_{width}mm",
+            0,
+            "support",
+            B(c.iron, width, 515, 76, y=16, name="plinth"),
+            B(c.Stock("wood", TEAL, 0.55), width, 544, 792, y=18, z=76, name="panel"),
+            B(c.Stock("stone", STONE, 0.55), width, 580, 32, z=868, name="cap"),
+        )
+    return out
+
+
 ROOM_DETAILS = _designs()
+WORKTOP_SPACERS = _spacers()

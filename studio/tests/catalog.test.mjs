@@ -36,12 +36,12 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10668);
+  assert.equal(models.length, 10671);
   assert.equal(catalog.filters.family.length, 443);
-  assert.equal(catalog.designs.length, 6028);
+  assert.equal(catalog.designs.length, 6031);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
-  assert.equal(search({ section: "environments" }).length, 41);
+  assert.equal(search({ section: "environments" }).length, 44);
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
   for (const name of featured) assert(byName.has(name), name);
@@ -511,17 +511,23 @@ test("arm and wrist selections preserve hand poses without duplicating the inven
 test("robot discovery includes families, arm aliases and the deployed units in each room", () => {
   const rooms = search({ section: "environments" });
   const robots = search({ category: "robots" });
-  assert.equal(robots.length, 34);
+  assert.equal(robots.length, 35);
   assert.deepEqual(ids({ q: "robodog" }), ["robot_dog"]);
   assert.deepEqual(ids({ q: "six legged" }), ["survey_hexapod"]);
   assert.deepEqual(ids({ q: "submersible" }), ["inspection_rov"]);
   const onWheels = ids({ q: "robot on wheels" });
-  assert.equal(onWheels.length, 17);
+  assert.equal(onWheels.length, 18);
   assert.deepEqual(onWheels.slice(0, 2), [
     "rg_mobile_duo",
     "shelf_picker_robot",
   ]);
   assert(onWheels.includes("clinic_courier_robot"));
+  assert(onWheels.includes("mobile_panda"));
+  assert.deepEqual(ids({ section: "environments", q: "mobile panda" }).sort(), [
+    "corner_kitchen",
+    "galley_kitchen",
+    "home_kitchen",
+  ]);
   assert.deepEqual(ids({ q: "humanoid on wheels" }), ["wheeled_humanoid"]);
   assert.deepEqual(ids({ q: "biped" }), ["humanoid_robot"]);
   assert.deepEqual(ids({ section: "environments", q: "pianist" }), [
@@ -719,7 +725,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 1816);
+  assert.equal(ids({ collection: "simulation" }).length, 1819);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const collection of ["products", "parametric", "simulation"]) {
     const route = { collection, q: "search", page: 2 };

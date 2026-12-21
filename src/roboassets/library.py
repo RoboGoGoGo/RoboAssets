@@ -328,10 +328,6 @@ def load(name, *, fidelity="L0"):
     if name not in _INDEX:
         from .robots.equipment import CONFIGURATIONS, equipped
 
-        if name == "mobile_panda":
-            from .robots.mobile_panda import platform
-
-            return platform().design.build(name)
         if name in CONFIGURATIONS:
             return equipped(name).design.build(name)
         raise KeyError(f"Unknown asset {name!r}")

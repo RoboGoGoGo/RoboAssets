@@ -384,11 +384,6 @@ export function Library() {
     >
       <div className="library-head">
         <h1>{titles[section]}</h1>
-        {section === "environments" && (
-          <a className="btn primary" href="/kitchen/">
-            Home kitchen
-          </a>
-        )}
         <SearchBox />
         {models && (
           <button

@@ -8,6 +8,7 @@ These are visual snapshots. A physics world still starts at the layout pose.
 import numpy as np
 
 from .environments import place_environment
+from .kitchens import KITCHENS
 from .model import frame
 from .robot_rooms import APPROACHES
 from .robots import ROBOT_IDS, dock_robot, drive, load_robot, wheel_angles
@@ -186,6 +187,16 @@ def _quadruped_stance(robot, q):
     raise ValueError("This stance cannot be supported by all four paws")
 
 
+def _members(robot, machine, q):
+    links = robot.transforms(q)
+    result = {}
+    for j in robot.joints:
+        if not np.allclose(links[j.name], np.eye(4), atol=1e-10):
+            for part in j.members:
+                result[f"{machine.name}.{part}"] = links[j.name]
+    return result
+
+
 def _rigged(name, machine):
     robot = load_robot(machine.asset.name)
     carried = _HANDLING.get(name)
@@ -198,12 +209,7 @@ def _rigged(name, machine):
     holding = False
     for title, key in poses:
         q = robot.poses[key]
-        links = robot.transforms(q)
-        result = {}
-        for j in robot.joints:
-            if not np.allclose(links[j.name], np.eye(4), atol=1e-10):
-                for part in j.members:
-                    result[f"{machine.name}.{part}"] = links[j.name]
+        result = _members(robot, machine, q)
         if name == "studio_lounge":
             result[machine.name] = _quadruped_stance(robot, q)
         if name == "rooftop_inspection":
@@ -228,6 +234,32 @@ def _stroke(changes, instance, joint):
             changes[f"{instance.name}.{part.name}"] = joint.transform(joint.travel)
 
 
+def _mug_approach(unit):
+    """Inspection poses, ending at the two catalog sites on the mug.
+
+    Each step gives the placement and the displacements of all robot axes.
+    This is an asset clearance check. No object is moved with the fingers.
+    """
+    robot = load_robot(unit.asset.name)
+    left, right = wheel_angles(unit.asset, 0.42)
+    at_counter = drive(unit, left, right)
+    wheels = {"left_wheel": left, "right_wheel": right}
+    raised = {**wheels, "torso": 0.188}
+    grasp = robot.poses["grasp"]
+
+    def opened(pose):
+        return {**wheels, **pose, "finger_joint1": 0.0, "finger_joint2": 0.0}
+
+    return {
+        "Parked": (unit, {}),
+        "At counter": (at_counter, wheels),
+        "Raised": (at_counter, raised),
+        "Above mug": (at_counter, opened(robot.poses["lift"])),
+        "Aligned": (at_counter, opened(grasp)),
+        "Grasp pose": (at_counter, {**wheels, **grasp}),
+    }
+
+
 def _snapshots(name, places):
     if name in APPROACHES:
         changes = {}
@@ -243,7 +275,15 @@ def _snapshots(name, places):
         return
 
     (machine,) = (p for p in places.values() if p.asset.name in ROBOT_IDS)
-    if name in _TRAVEL:
+    if name in KITCHENS:
+        robot = load_robot(machine.asset.name)
+        for title, (base, q) in _mug_approach(machine).items():
+            if base is machine:
+                continue
+            changes = _members(robot, machine, q)
+            changes[machine.name] = frame(np.subtract(base.center, machine.center))
+            yield title, changes
+    elif name in _TRAVEL:
         title, distance, payload = _TRAVEL[name]
         yield title, _drive_snapshot(machine, distance, payload.split())
     elif name == "turning_cell":

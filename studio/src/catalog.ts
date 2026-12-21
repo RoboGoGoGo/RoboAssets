@@ -93,6 +93,7 @@ export function dimensions(r: Item) {
 }
 export function label(id: string) {
   if (id === "rg_mobile_duo") return "RG Mobile Duo";
+  if (id === "mobile_panda") return "Mobile Panda";
   if (/^tripod_[ab]$/.test(id)) return "Tripod " + id.at(-1)!.toUpperCase();
   return id
     .replaceAll("_", " ")
@@ -223,6 +224,7 @@ export const featured = [
   "heritage_tram_55mm",
   "delta_picker_robot",
   "shelf_picker_robot",
+  "mobile_panda",
   "wheeled_humanoid",
   "inspection_crawler",
   "inspection_rov",
@@ -500,6 +502,8 @@ const modelAliases: Record<string, string> = {
   independent_lathe_chuck: "four jaw metal lathe chuck",
   cylindrical_robot:
     "cylindrical rpp rotary column parallel gripper end tooling",
+  mobile_panda:
+    "franka emika single arm 7 axis 7dof parallel gripper differential drive lift",
   panda_arm: "franka emika 7 axis 7dof collaborative cobot parallel gripper",
   tomato_harvester: "agricultural robot greenhouse fruit picking",
   seven_axis_cobot: "collaborative 7 axis 7dof three finger gripper",

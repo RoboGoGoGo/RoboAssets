@@ -1,46 +1,34 @@
 """Check the independent room bodies, fixture travel and Panda mounting frames."""
 
-import json
-from itertools import combinations, pairwise
-from pathlib import Path
+from itertools import pairwise
 from xml.etree import ElementTree
-from zipfile import ZipFile
 
 import numpy as np
 import pytest
-from test_robot_rooms import _boxes, _overlap
+from test_robot_rooms import _boxes
 
 import roboassets as ra
+from roboassets.kitchens import KITCHENS
 from roboassets.robots.mobile_panda import MOUNT
+from roboassets.room_poses import _mug_approach
 
 
-def test_room_support_and_drive():
-    places = ra.home_kitchen()
-    floor, *rest = places
-    assert len({p.name for p in places}) == len(places)
-    (robot,) = [p for p in places if "left_axle" in p.interaction_points()]
-    assert robot.asset.name == "mobile_panda"
-    assert ra.load("mobile_panda") == robot.asset
-    supported = {floor.name}
-    boxes = {p.name: _boxes(p) for p in places}
-    for p in rest:
-        assert (p.bounds[0] >= floor.bounds[0] - 1e-9).all()
-        assert (p.bounds[1, :2] <= floor.bounds[1, :2] + 1e-9).all()
-    for a, b in combinations(boxes, 2):
-        overlap = _overlap(boxes[a], boxes[b])
-        assert not (overlap > 1e-8).all(axis=2).any(), (a, b)
-        contact = (overlap[:, :, :2] > 1e-8).all(2) & (abs(overlap[:, :, 2]) <= 1e-8)
-        left = boxes[a][0][:, None, 2]
-        right = boxes[b][0][:, 2]
-        if (contact & (left > right)).any():
-            supported.add(a)
-        if (contact & (right > left)).any():
-            supported.add(b)
-    assert supported == boxes.keys()
-    dock, q = ra.mug_approach()["At counter"]
-    moved = ra.robots.drive(robot, q["left_wheel"], q["right_wheel"])
+@pytest.fixture(params=KITCHENS)
+def places(request):
+    name = request.param
+    assert name in ra.ENVIRONMENTS
+    assert ra.environment_info(name)["robots"] == ["mobile_panda"]
+    return ra.place_environment(name)
+
+
+def test_catalog_and_drive(places):
+    unit = next(p for p in places if p.name == "mobile_panda")
+    assert ra.load("mobile_panda", fidelity="L1") == unit.asset
+    assert {p.asset.name for p in places} <= {e.name for e in ra.search()}
+    dock, q = _mug_approach(unit)["At counter"]
+    moved = ra.robots.drive(unit, q["left_wheel"], q["right_wheel"])
     np.testing.assert_allclose(moved.root, dock.root)
-    np.testing.assert_allclose(np.subtract(dock.center, robot.center), [0, 0.42, 0], atol=1e-12)
+    np.testing.assert_allclose(dock.center, (unit.root @ [0, -0.42, 0, 1])[:3])
 
 
 def _obstacles(places, exclude):
@@ -66,8 +54,7 @@ def _hits(obstacles, rotation, center, half):
     return set(names[near][contacts])
 
 
-def test_individual_fixture_sweeps():
-    places = ra.home_kitchen()
+def test_individual_fixture_sweeps(places):
     for p in places:
         if not p.asset.joints:
             continue
@@ -82,8 +69,7 @@ def test_individual_fixture_sweeps():
                     assert not hits, (p.name, j.name, hits)
 
 
-def test_approach_and_contacts():
-    places = ra.home_kitchen()
+def test_approach_and_contacts(places):
     model = ra.robots.load_robot("mobile_panda")
     fixed = ra.robots.load_robot("panda_arm")
     for axis, ref in zip(model.joints[3:], fixed.joints, strict=True):
@@ -98,7 +84,7 @@ def test_approach_and_contacts():
         shift = np.array(MOUNT) + [0, model.interaction_points()["left_axle"][1], 0]
         np.testing.assert_allclose(axis.origin, ref.origin + shift)
         np.testing.assert_allclose(axis.inertial.center, ref.inertial.center + shift)
-    steps = ra.mug_approach()
+    steps = _mug_approach(next(p for p in places if p.name == model.asset.name))
     obstacles = _obstacles(places, model.asset.name)
     for (p0, q0), (p1, q1) in pairwise(steps.values()):
         for t in np.linspace(0, 1, 30):
@@ -120,39 +106,10 @@ def test_approach_and_contacts():
         np.testing.assert_allclose(xyz[:3], mug.interaction_points()[side + "_side"], atol=1e-9)
 
 
-def test_kitchen_package():
-    path = Path(__file__).resolve().parents[1] / "studio/public/home_kitchen.zip"
-    with ZipFile(path) as z:
-        assert z.testzip() is None
-        rows = json.loads(z.read("index.json"))["sets"]["home_kitchen"]
-        for p, row in zip(ra.home_kitchen(), rows, strict=True):
-            assert row["name"] == p.name and row["asset"] == p.asset.name
-            assert p.asset == ra.ggg.loads(z.read("objects/" + p.asset.name + ".ggg"))
-            assert list(p.center) == row["center"] and row["yaw"] == p.yaw
-        rig = ra.robots.load_robot("mobile_panda")
-        assert rig == ra.robots.Robot.from_description(
-            rig.asset, json.loads(z.read("robot/mobile_panda.json"))
-        )
-        assert z.read("robot/mobile_panda.urdf") == rig.urdf()
-        assert len(ElementTree.fromstring(rig.urdf()).findall("joint")) == 12
-        assert z.read("sets/home_kitchen.glb").startswith(b"glTF")
-
-
-def test_kitchen_settles():
-    pytest.importorskip("robophysics")
-    places = ra.home_kitchen()
-    world = ra.make_world(places, dt=0.002)
-    start = world.observe()
-    final = world.step(steps=120)
-    for p in places:
-        if p.asset.movable:
-            k = world.key(p.name + ".body", "position")
-            np.testing.assert_allclose(final[k], start[k], atol=0.0005, err_msg=p.name)
-
-
 def test_urdf_clearance():
     mj = pytest.importorskip("mujoco")
     robot = ra.robots.load_robot("mobile_panda")
+    assert len(ElementTree.fromstring(robot.urdf()).findall("joint")) == 12
     model = mj.MjModel.from_xml_string(robot.urdf().decode())
     data = mj.MjData(model)
 
@@ -165,6 +122,6 @@ def test_urdf_clearance():
 
     for height in np.linspace(0, 0.34, 35):
         check({"torso": height})
-    for (_, q0), (_, q1) in pairwise(ra.mug_approach().values()):
+    for (_, q0), (_, q1) in pairwise(_mug_approach(ra.Place("mobile_panda", robot.asset)).values()):
         for t in np.linspace(0, 1, 41):
             check({k: (1 - t) * q0.get(k, 0) + t * q1.get(k, 0) for k in q0.keys() | q1.keys()})

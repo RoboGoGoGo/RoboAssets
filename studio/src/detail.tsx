@@ -447,7 +447,7 @@ export function Detail({ item }: { item: Item }) {
                 {adjustable && usage}
                 {!layout && ready && (
                   <JointPanel
-                    key={asset.name}
+                    key={`joints:${asset.name}`}
                     onInspect={() => viewer?.focusSample()}
                     model={item}
                     asset={asset}

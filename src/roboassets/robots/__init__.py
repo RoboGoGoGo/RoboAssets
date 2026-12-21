@@ -22,6 +22,7 @@ from .instruments import INSTALLED
 from .kinematics import Robot
 from .logistics import WAREHOUSE
 from .mobile_duo import MOBILE_MANIPULATORS as DUO
+from .mobile_panda import platform as panda_platform
 from .motion import drive, wheel_angles
 from .quadrupeds import LEGGED as QUADRUPEDS
 from .reach import shelf_picker
@@ -76,25 +77,18 @@ def load_robot(name, *, hand=None):
         if hand not in MOUNTS[name]:
             raise ValueError(f"Unsupported hand {hand!r} on {name!r}")
         name = MOUNTS[name][hand]
-    if name == "mobile_panda":
-        from .mobile_panda import platform
-
-        return platform().build(name)
     blueprint = equipped(name) if name in CONFIGURATIONS else RIGS[name]
     return blueprint.build(name)
 
 
 def robot_design(name):
-    if name == "mobile_panda":
-        from .mobile_panda import platform
-
-        return platform().design
     return equipped(name).design if name in CONFIGURATIONS else ROBOT_MODELS.get(name)
 
 
 HUMANOIDS = {**BIPEDS, "wheeled_humanoid": assistant()}
 MOBILE_MANIPULATORS = {
     **DUO,
+    "mobile_panda": panda_platform(),
     "tomato_harvester": tomato_harvester(),
     "shelf_picker_robot": shelf_picker(),
 }

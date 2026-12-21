@@ -7,6 +7,7 @@ import numpy as np
 from . import furnished
 from .dynamics import bind_dynamics, simulation_asset
 from .flooring import THICKNESS
+from .kitchens import KITCHENS
 from .library import load, search
 from .model import frame
 from .robot_rooms import ROOMS
@@ -346,6 +347,7 @@ furnished.restaurants(_LAYOUTS)
 furnished.markets(_LAYOUTS)
 furnished.production(_LAYOUTS)
 furnished.transport(_LAYOUTS)
+_LAYOUTS.update(KITCHENS)
 _LAYOUTS.update(ROOMS)
 _LAYOUTS.update(STATIONS)
 ENVIRONMENTS = tuple(_LAYOUTS)

@@ -2,7 +2,7 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**6,028 designs in 443 families** · 1,160 with adjustable width · 10,668 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
+**6,031 designs in 443 families** · 1,160 with adjustable width · 10,671 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
 
 **New** · [218 everyday products](http://127.0.0.1:3019/?collection=products&q=everyday+products) across 28 families. [Download the models](docs/retail-0.21.0.zip) or [try a mixed scene](#everyday-products).
 
@@ -10,21 +10,9 @@
 
 [![A hand plane, fruit tray, tram, selector dial, binder and ten more adjustable designs](docs/product-lines.jpg)](#choose-the-right-size)
 
-[Nine wrist tools](#fit-a-hand-to-an-arm), [34 robots](#work-with-robots) and [41 furnished environments](#place-a-furnished-layout). Fit a dexterous hand to an arm, inspect a 1 mm pin between tweezers or follow a bushing into the lathe. Every room has one robot except the delivery warehouse, which has a courier and a floor scrubber. [Install](#install)
+[Nine wrist tools](#fit-a-hand-to-an-arm), [35 robots](#work-with-robots) and [44 furnished environments](#place-a-furnished-layout). Fit a dexterous hand to an arm, inspect a 1 mm pin between tweezers or follow a bushing into the lathe. Every room has one robot except the delivery warehouse, which has a courier and a floor scrubber. [Install](#install)
 
 [![Furnished interiors, mechanical assemblies, supermarket aisles, vehicles and freight facilities](docs/environments.jpg)](#place-a-furnished-layout)
-
-## Inspect the home kitchen
-
-Start [Home kitchen](http://127.0.0.1:3019/kitchen/) with `make kitchen`
-or run `make roboassets/kitchen` at the parent repository root. Choose
-**Robot** and move the slider from **Parked** to **Grasp pose**. Use
-**Mug** for a close view of the finger pads. Under **Inspect a fixture**,
-choose a door or drawer, focus the camera and adjust its travel.
-
-[Download the layout, scene GLB and robot URDF](studio/public/home_kitchen.zip)
-or [inspect dimensions, joint frames and validation](docs/home-kitchen.md).
-This assembly ships separately from the 0.21 catalog.
 
 ## Browse in RoboAssets Studio
 
@@ -101,7 +89,7 @@ assert state[world.key("right.load", "current")] == 0
 | --- | --- | ---: | --- |
 | [Real Products](http://127.0.0.1:3019/?collection=products) | `products` | 804 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 800 product cards. |
 | [Parametric Assets](http://127.0.0.1:3019/?collection=parametric) | `parametric` | 8,048 | Adjustable widths, interchangeable grips, storage cases and configurable trucks without a direct product identity. |
-| [Simulation Components](http://127.0.0.1:3019/?collection=simulation) | `simulation` | 1,816 | Custom mechanical fixtures, robots, scene props and other standalone models without a direct product identity. |
+| [Simulation Components](http://127.0.0.1:3019/?collection=simulation) | `simulation` | 1,819 | Custom mechanical fixtures, robots, scene props and other standalone models without a direct product identity. |
 
 ```python
 import roboassets as ra
@@ -154,7 +142,7 @@ Every new preset needs a real product name and a direct manufacturer or retailer
 
 ### Check the evidence for a model
 
-The [catalog audit](docs/quality-0.21.0.zip) covers all 10,668 presets across 6,028 designs and 443 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
+The [catalog audit](docs/quality-0.21.0.zip) covers all 10,671 presets across 6,031 designs and 443 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |
@@ -172,7 +160,7 @@ print(ra.configurations("mustard_jar_90mm"))
 print(ra.reference("espresso_tamper").sites)
 ```
 
-Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 3,296 groups combine a width series or assemblies with a common first component. Each ID keeps its geometry and behavior.
+Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 3,299 groups combine a width series or assemblies with a common first component. Each ID keeps its geometry and behavior.
 
 The audit distinguishes supplier dimensions from estimates. All moving masses are estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
 
@@ -210,14 +198,14 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | Package | Contents |
 | --- | --- |
 | [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
-| [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 34 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 46 URDFs with companion joint data, GLBs, native GGG files and reference notices |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 41 GLB scenes with 1,731 placements of 537 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 35 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 47 URDFs with companion joint data, GLBs, native GGG files and reference notices |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 1,879 placements of 559 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
 | [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
 | [Retail expansion](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/retail-0.21.0.zip) | 316 products with individual GLB and native GGG files, WebP previews and a JSON index with dimensions in millimetres |
-| [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,594 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
+| [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,597 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
 | [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 10,352 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.21.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 10,671 preset recipes and 261 reference recipes with a searchable GGG index. Install RoboAssets 0.21.0 and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 Base designs, Additional widths and Retail expansion together cover every preset once. Extract them into separate directories to keep the inventories. The original offline browser and offline catalog cover the base release. Use Studio or this Python checkout for the expansion. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
@@ -231,7 +219,7 @@ The robot appears first in each room’s object list. Try the preview buttons in
 
 ## Work with robots
 
-Open [Robots](http://127.0.0.1:3019/?category=robots) in Studio. The [arm family](http://127.0.0.1:3019/?family=robot_arms) includes 11 manipulators, from a small teaching arm to an industrial palletizer. The Panda uses the RoboPhysics HOME pose and joint parameters. [See the source notice](src/roboassets/data/panda.NOTICE.txt). The [mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) include the wheeled RG Mobile Duo, a tomato harvester and a telescoping shelf picker.
+Open [Robots](http://127.0.0.1:3019/?category=robots) in Studio. The [arm family](http://127.0.0.1:3019/?family=robot_arms) includes 11 manipulators, from a small teaching arm to an industrial palletizer. The Panda uses the RoboPhysics HOME pose and joint parameters. [See the source notice](src/roboassets/data/panda.NOTICE.txt). The [mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) include the [single-arm mobile Panda](http://127.0.0.1:3019/?id=mobile_panda), the wheeled RG Mobile Duo, a tomato harvester and a telescoping shelf picker.
 
 | Explore | What to try |
 | --- | --- |
@@ -246,7 +234,7 @@ Open [Robots](http://127.0.0.1:3019/?category=robots) in Studio. The [arm family
 | [ROV launch bay](http://127.0.0.1:3019/?id=rov_launch_bay) | Extend the sampler and close it around the 32 mm test weight grip. |
 | [Rooftop inspection](http://127.0.0.1:3019/?id=rooftop_inspection) | Compare the drone’s landing, survey and inspection poses. |
 
-Use `ra.robots.ROBOT_IDS` to list robots without accessories. Use `ra.robots.RIGS` for the 21 articulated robots and nine standalone hands. Each tree includes link masses, axis limits, poses and named interaction points. The remaining 13 wheeled robots support planar motion through `wheel_angles` and `drive`.
+Use `ra.robots.ROBOT_IDS` to list robots without accessories. Use `ra.robots.RIGS` for the 22 articulated robots and nine standalone hands. Each tree includes link masses, axis limits, poses and named interaction points. The remaining 13 wheeled robots support planar motion through `wheel_angles` and `drive`.
 
 ```python
 from pathlib import Path
@@ -323,6 +311,7 @@ world.step(steps=120)
 | Layout IDs | Included families and capabilities |
 | --- | --- |
 | `guest_suite`, `studio_lounge` | [Bed frames](docs/catalog.md#bed_frames), [separate mattresses, quilts and pillows](docs/catalog.md#bedding), [sliding drawers](docs/catalog.md#bedroom_storage), [sectional seats](docs/catalog.md#sofa_sections) |
+| `home_kitchen`, `galley_kitchen`, `corner_kitchen` | [Three kitchen floor plans](docs/home-kitchen.md) with one [mobile Panda](docs/catalog.md#mobile_manipulators), a movable mug and functional appliances |
 | `breakfast_buffet`, `restaurant_kitchen` | [Kitchen line](docs/catalog.md#kitchen_line), [removable pans and lids](docs/catalog.md#buffet_pans), [buffet accessories](docs/catalog.md#buffet_service), [countertop machines](docs/catalog.md#countertop_machines) |
 | `inspection_line`, `machine_shop` | [Transfer decks](docs/catalog.md#transfer_line), [machine tools](docs/catalog.md#machine_tools), [work trays and pallets](docs/catalog.md#line_handling). The pusher, shuttle and tool feeds have independent linear joints |
 | `slide_assembly`, `drive_assembly` | [Linear guides](docs/catalog.md#twin_way_slides), [shafts and arbors](docs/catalog.md#drive_shafts), [open square hubs](docs/catalog.md#square_drive_hubs) |
@@ -483,11 +472,11 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **6,028** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **6,031** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 1,910 | 1,910 |
+| Standalone | Stock objects, fixtures and task models | 1,913 | 1,913 |
 | Product lines | Five catalog sizes per line | 1,160 | 5,800 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |
@@ -943,7 +932,7 @@ The same fork pin drops **52 mm** into its receiver when aligned and stops at th
 
 ### Create variations without copying models
 
-Browse one row per definition with `ra.designs()`. The catalog combines **1,160 adjustable product lines** with **1,910 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
+Browse one row per definition with `ra.designs()`. The catalog combines **1,160 adjustable product lines** with **1,913 standalone definitions** and modular assemblies. Filter on `template.components` to separate them. Some standalone designs have counterparts in a product line. Each preset ID still works with `ra.load` and `ra.search`. A generated instance lives in memory and never adds a catalog entry.
 
 For example, the five downloadable widths of Sandstone Citadel share one design. Pick the width when building a scene, or sample it per episode with a seed.
 

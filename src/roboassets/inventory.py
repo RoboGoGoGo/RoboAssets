@@ -33,7 +33,7 @@ from .plant import PLANT
 from .recording import RECORDING
 from .robots import ROBOT_MODELS
 from .rooftop import ROOFTOP
-from .room_details import ROOM_DETAILS
+from .room_details import ROOM_DETAILS, WORKTOP_SPACERS
 from .site_equipment import SITE_EQUIPMENT
 from .terrain import TERRAIN
 from .toolroom import TOOLROOM
@@ -123,6 +123,7 @@ COLLECTIONS["catering"] = catering.FIXTURES
 COLLECTIONS["suites"] = suites.FIXTURES
 COLLECTIONS["room_floors"] = FLOORS
 COLLECTIONS["room_decor"] = ROOM_DETAILS
+COLLECTIONS["worktop_spacers"] = WORKTOP_SPACERS
 COLLECTIONS["robots"] = ROBOT_MODELS
 COLLECTIONS["automation_parts"] = AUTOMATION_PARTS
 COLLECTIONS["site_equipment"] = SITE_EQUIPMENT
