@@ -72,3 +72,13 @@ def test_all_free_grasp_tags_resolve_to_points():
         ref = items[e.name]["annotation"]
         asset = ra.reference(ref) if ref else ra.load(e.name)
         assert any("grasp" in s.actions for s in asset.sites), e.name
+
+
+def test_free_grasp_sites_are_discoverable():
+    tagged = {e.name for e in ra.search(motion="free", interaction="grasp")}
+    missing = [
+        e.name
+        for e in ra.search(motion="free")
+        if e.name not in tagged and "grasp" in ra.load(e.name).affordances()
+    ]
+    assert not missing

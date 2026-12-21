@@ -194,6 +194,9 @@ def _entries():
             family = RECIPES.aliases[name][0].family
         else:
             family = RECIPES[name].family if name in RECIPES else "household"
+        if name in ("egg", "salad_tomato"):
+            yield Entry(name, family, "free", interactions=("grasp",))
+            continue
         yield Entry(name, family, "free", **RECIPES.facets.get(family, {}))
     for name in _BASE:
         fixed = name in ("table", "organizer", "rack", "chair")
