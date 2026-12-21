@@ -7,6 +7,13 @@ The rigs have 1,085 rigid parts sharing 427 unique meshes. At each step
 RoboPhysics supplies the current vertices for the 83 deforming surfaces
 and the positions of 34 particle groups.
 
+![Split steel arm with a brass tip mass over a graduated dial](lab-servo.png)
+
+The flexible servo arm at step 21 has a 159 mm lever. The yellow drive index
+follows the motor angle. The split output arm follows the load angle. The
+compliance is in the coupling between them. The engraved outer dial stays
+fixed while the circular target marks the commanded angle.
+
 | Two independently driven columns lift a shared crate | A wave transfers motion between two floats |
 | --- | --- |
 | ![Opposed pads lifting a wooden crate](lab-lift.png) | ![Two floats and a wave inside a tank](lab-relay.png) |
@@ -67,7 +74,11 @@ blender -b --factory-startup --python-exit-code 1 \
 
 Append `comparison` to the Node command to select the paired control.
 Export a fresh path for every frame. The renderer fits a presentation camera
-to the selected frame and adds a shadow-receiving floor. These images have
+to the selected frame and adds a brushed optical table. Pass
+`--gallery` with a .jpg target for a 640 × 400 library card, or use the
+default 1440 × 960 PNG for a close view. The acrylic panels in the water
+experiments transmit light in Cycles. Studio draws them after the water
+surface with angle-dependent transparency. These images have
 no calibration for policy training.
 
 ## Origin

@@ -19,6 +19,11 @@ def finish(spec):
     shader.inputs["Base Color"].default_value = (*base, 1)
     shader.inputs["Metallic"].default_value = metal
     shader.inputs["Roughness"].default_value = rough
+    if pattern == 6:
+        shader.inputs["Transmission Weight"].default_value = 1
+        shader.inputs["IOR"].default_value = 1.49
+        shader.inputs["Base Color"].default_value = (.94, .99, 1, 1)
+        return mat
     if water:
         shader.inputs["Transmission Weight"].default_value = 0.86
         shader.inputs["IOR"].default_value = 1.333
@@ -84,20 +89,55 @@ def geometry(group):
         obj.scale = (radius,) * 3
 
 
-def render(source, target):
+def workbench(center, width, level):
+    """Brushed optical table. The sockets are entirely below the rig."""
+    bpy.ops.mesh.primitive_plane_add(size=width * 100, location=(*center.xy, level))
+    table = bpy.context.object
+    table.data.materials.append(finish([[.56, .57, .57], .52, .48, 4, False, False]))
+    # Machine the counterbores as a single mesh. Limit the patterned area to
+    # the camera footprint, and use a coarser pitch on full-sized installations.
+    pitch = .05 if width <= .85 else .10 if width <= 1.7 else .20
+    r = pitch * .058
+    n = min(32, int(np.ceil(1.9 * width / pitch)))
+    vertices, faces = [], []
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            k = len(vertices)
+            for a in range(16):
+                x, y = np.cos(a * np.pi / 8), np.sin(a * np.pi / 8)
+                for f, z in [(1.24, .015), (1, .11), (.86, .01)]:
+                    vertices.append((pitch * i + f * r * x, pitch * j + f * r * y, r * z))
+                u, v = k + 3 * a, k + 3 * ((a + 1) % 16)
+                for d in (0, 1):
+                    faces.append((u + d, v + d, v + d + 1, u + d + 1))
+            faces.append(tuple(range(k + 2, k + 48, 3)))
+    mesh = bpy.data.meshes.new("Socket rims and dark inserts")
+    mesh.from_pydata(vertices, [], faces)
+    for grey in (.66, .22, .085):
+        mesh.materials.append(finish([[grey] * 3, .65, .39, 0, False, False]))
+    mesh.polygons.foreach_set("material_index", np.tile([0, 1] * 16 + [2], (2 * n + 1)**2).astype("i"))
+    sockets = bpy.data.objects.new("Bench sockets", mesh)
+    bpy.context.collection.objects.link(sockets)
+    sockets.location = table.location
+
+
+def render(source, target, gallery=False):
     if target.exists():
         raise FileExistsError(target)
     data = json.loads(source.read_bytes())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 24
+    scene.cycles.samples = 10 if gallery else 32
     scene.cycles.use_denoising = True
-    scene.render.resolution_x, scene.render.resolution_y = 1200, 800
+    scene.cycles.transmission_bounces = 12
+    scene.cycles.max_bounces = 16
+    scene.render.resolution_x, scene.render.resolution_y = (640, 400) if gallery else (1440, 960)
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.world = bpy.data.worlds.new("Soft daylight")
-    scene.world.color = (0.37, 0.41, 0.48)
+    scene.world.color = (0.15, 0.17, 0.21)
+    scene.view_settings.look = "AgX - Medium High Contrast"
     for group in data["groups"]:
         geometry(group)
     bpy.context.view_layer.update()
@@ -106,26 +146,42 @@ def render(source, target):
     )
     center = Vector((corners.max(axis=0) + corners.min(axis=0)) / 2)
     width = float(np.linalg.norm(np.ptp(corners, axis=0)))
-    bpy.ops.mesh.primitive_plane_add(
-        size=width * 100, location=(*center.xy, min(corners[:, 2]) - width * 0.001)
-    )
-    bpy.context.object.data.materials.append(
-        finish([[0.73, 0.74, 0.76], 0.12, 0.58, 0, False, False])
-    )
+    workbench(center, width, min(corners[:, 2]) - width * .001)
     bpy.ops.object.camera_add(location=center + Vector(data["eye"]) * (2.3 * width))
     camera = scene.camera = bpy.context.object
     camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.clip_start = width / 100
     camera.data.clip_end = width * 200
     bpy.context.view_layer.update()
+    camera.data.dof.use_dof = True
+    camera.data.dof.focus_distance = (camera.location - center).length
+    camera.data.dof.aperture_fstop = max(1.4, 11 / width)
     from bpy_extras.object_utils import world_to_camera_view
 
     uv = np.array([world_to_camera_view(scene, camera, Vector(p)) for p in corners])
+    if data["example"] == "servo":
+        # Bounding boxes include empty corners around both circular scales.
+        # Fit the actual projected vertices to keep the graduations legible.
+        points = np.concatenate([np.asarray(g["xyz"]) for g in data["groups"]])
+        local = (points - np.array(camera.location)) @ np.array(camera.matrix_world)[:3, :3]
+        proj = camera.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),
+                                         x=scene.render.resolution_x, y=scene.render.resolution_y)
+        uv = .5 - .5 * np.diag(proj)[:2] * local[:, :2] / local[:, 2:]
+        offset = (uv[:, 1].min() + uv[:, 1].max()) * .5 - .5
+        uv[:, 1] -= offset
+        camera.data.shift_y = (offset * .432 / np.max(np.abs(uv - .5))
+                               * scene.render.resolution_y / scene.render.resolution_x)
     camera.data.lens *= 0.432 / np.max(np.abs(uv[:, :2] - 0.5))
+    if gallery and data.get("focus"):
+        # A closer camera includes both the axle and the goal on the large grid.
+        focus = np.asarray(data["focus"])
+        span = float(np.linalg.norm(np.ptp(focus, axis=0)))
+        camera.location += Vector(focus.mean(axis=0)) - center
+        camera.data.lens *= min(2.6, .55 * width / (.22 + span))
     for direction, power, size, tint in [
-        ((-1.0, -1.1, 1.65), 78, 1.4, (1, 0.91, 0.82)),
-        ((1.3, -0.25, 0.7), 24, 0.65, (0.75, 0.87, 1)),
-        ((0.3, 1.3, 1.2), 64, 0.55, (1, 1, 1)),
+        ((-1.0, -1.1, 1.65), 90, 1.05, (1, 0.91, 0.82)),
+        ((1.3, -0.25, 0.7), 19, 0.47, (0.75, 0.87, 1)),
+        ((0.3, 1.3, 1.2), 85, 0.32, (1, 1, 1)),
     ]:
         bpy.ops.object.light_add(type="AREA", location=center + Vector(direction) * width)
         lamp = bpy.context.object
@@ -133,11 +189,23 @@ def render(source, target):
         lamp.data.shape = "RECTANGLE"
         lamp.data.size = width * size
         lamp.data.size_y = width * 1.3
+        # Keep the rear strip light out of the brushed plate reflections.
+        if data["example"] in {"servo", "gears", "gantry", "heatprobe", "impact"} and direction[1] > 0:
+            power *= .24
         lamp.data.energy = power * width**2
         lamp.data.color = tint
+    if gallery:
+        scene.render.image_settings.file_format = "JPEG"
+        scene.render.image_settings.quality = 95
     scene.render.filepath = str(target.resolve())
     bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__":
-    render(*map(Path, sys.argv[sys.argv.index("--") + 1 :]))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--gallery", action="store_true", help="Render a 640 x 400 JPEG")
+    render(**vars(parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])))
