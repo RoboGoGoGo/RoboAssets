@@ -14,6 +14,8 @@
 
 [![Furnished interiors, mechanical assemblies, supermarket aisles, vehicles and freight facilities](docs/environments.jpg)](#place-a-furnished-layout)
 
+**[137 laboratory models for RoboPhysics](docs/lab-models.md)** include cooperative lifting, flexible grippers, electric drives, cloth, grains and water. Inspect the link geometry in Python or render a recorded frame with Blender.
+
 ## Browse in RoboAssets Studio
 
 [![RoboAssets Studio gallery with models, categories and motion filters](docs/studio-library.png)](studio/README.md)

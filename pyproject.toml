@@ -22,7 +22,7 @@ labels=["Pillow>=10.1","qrcode>=7.4","python-barcode>=0.15"]
 where=["src"]
 
 [tool.setuptools.package-data]
-roboassets = ["data/*.json", "data/*.urdf", "data/*.txt"]
+roboassets = ["data/*.json", "data/*.js", "data/*.urdf", "data/*.txt"]
 
 [tool.ruff]
 line-length=100
