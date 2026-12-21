@@ -190,7 +190,12 @@ def build_item(name, finish=None, *, spec=None):
     else:
         rectangular(spec, parts, color, box)
     sites = ()
-    if family == "lab_bottles":
+    if name == "salad_tomato":
+        sites = (
+            Site("left_side", "skin", ("grasp",), (-1, 0, 2 * 0.39 / 0.926 - 1)),
+            Site("right_side", "skin", ("grasp",), (1, 0, 2 * 0.39 / 0.926 - 1)),
+        )
+    elif family == "lab_bottles":
         sites = (
             Site("grasp_left", "body", ("grasp",), (-1, 0, -0.16)),
             Site("grasp_right", "body", ("grasp",), (1, 0, -0.16)),

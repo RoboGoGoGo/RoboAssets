@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10671);
+  assert.equal(models.length, 10673);
   assert.equal(catalog.filters.family.length, 443);
-  assert.equal(catalog.designs.length, 6031);
+  assert.equal(catalog.designs.length, 6033);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -672,7 +672,7 @@ test("retail search and downloads include the new packaging", () => {
   const pack = catalog.downloads.find(({ id }) => id === "retail");
   const files = unzipSync(read(pack.file));
   const { models } = JSON.parse(Buffer.from(files["index.json"]));
-  assert.equal(models.length, 316);
+  assert.equal(models.length, 318);
   assert.deepEqual(
     ids({ q: "retail expansion" }).sort(),
     models.map((m) => m.name).sort(),
@@ -723,7 +723,7 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 800);
+  assert.equal(products.length, 802);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,

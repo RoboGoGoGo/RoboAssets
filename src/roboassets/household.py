@@ -1,11 +1,12 @@
 """Loose household goods. Design measurements below are millimetres, masses are kg."""
 
 from .finishes import BRASS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
-from .model import Asset, Finish, Part
+from .model import Asset, Finish, Part, Site
 
 # Each free object has one enclosing collision shape. Visual contours, latches,
 # buttons and labels do not add contacts to the solver.
 GOODS = {
+    "egg": ((22, 58), 0.058),
     "bowl": ((88, 72), 0.31),
     "vase": ((62, 205), 0.63),
     "planter": ((85, 142), 0.78),
@@ -86,6 +87,35 @@ def household(kind, finish):
     def turn(name, material, *points):
         parts.append(Part.revolved(name, [_metres(row) for row in points], material, "body"))
 
+    if kind == "egg":
+        # Loose, upright egg. The rigid contact envelope does not model shell fracture.
+        turn(
+            "shell",
+            Finish((244, 213, 171), 0.55),
+            (0, 0),
+            (5, 0),
+            (10, 1.7),
+            (15, 5.4),
+            (19, 11),
+            (21.4, 18),
+            (22, 24),
+            (21.6, 29),
+            (20.3, 35),
+            (18, 42),
+            (15, 48),
+            (11, 53),
+            (7, 56.3),
+            (3, 57.7),
+            (0, 58),
+        )
+        return Asset(
+            kind,
+            parts,
+            sites=(
+                Site("left_side", "shell", ("grasp",), (-1, 0, -5 / 29)),
+                Site("right_side", "shell", ("grasp",), (1, 0, -5 / 29)),
+            ),
+        )
     if kind == "bowl":
         turn(
             "glaze",

@@ -21,7 +21,7 @@ def build():
     dest = ROOT / "studio/generated/retail.zip"
     dest.parent.mkdir(exist_ok=True)
     rows = []
-    names = RETAIL.keys() | MOLDED.keys() | CONSUMER
+    names = RETAIL.keys() | MOLDED.keys() | CONSUMER | {"egg", "salad_tomato"}
     with ZipFile(dest, "w") as archive:
 
         def write(path, data):

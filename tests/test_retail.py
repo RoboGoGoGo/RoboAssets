@@ -50,7 +50,7 @@ def test_product_coverage():
     for pack in ("visuals", "sizes"):
         with ZipFile(docs / f"{pack}-0.21.0.zip") as archive:
             legacy.update(Path(f).stem for f in archive.namelist() if f.endswith(".glb"))
-    assert len(legacy) == 10352
+    assert len(legacy) == 10355
     names = {e.name for e in ra.search()}
     assert _PRODUCTS.keys() <= names
     missing = names - legacy - _PRODUCTS.keys()

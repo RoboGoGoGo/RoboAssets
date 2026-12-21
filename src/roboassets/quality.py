@@ -59,6 +59,10 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name == "egg":
+        return "household.py"
+    if name == "salad_tomato":
+        return "data/items.json"
     if t.family == "lab_bottles":
         return "data/lab_bottles.json"
     if name in CONSUMER:

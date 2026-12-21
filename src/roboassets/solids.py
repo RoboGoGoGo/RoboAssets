@@ -8,7 +8,7 @@ import numpy as np
 from .consumer import BORES, VESSELS, tape_contact
 from .drinkware import DRINKWARE
 from .machined import TURNINGS
-from .model import Part, Radial
+from .model import Part, Radial, Site
 from .products import vessel
 from .series import OPEN, RECIPES
 from .spindles import spindle
@@ -38,6 +38,15 @@ def detailed(asset, *, recipe=None):
         return replace(asset, radial=vessel(VESSELS[asset.name][2]))
     if asset.name in BORES:
         return replace(asset, radial=tape_contact(asset.name, r, h))
+    if asset.name in ("lime", "plum"):
+        # Add side grasp annotations at the widest point of the stock profile.
+        asset = replace(
+            asset,
+            sites=(
+                Site("left_side", "skin", ("grasp",), (-1, 0, 2 * 0.39 / 0.926 - 1)),
+                Site("right_side", "skin", ("grasp",), (1, 0, 2 * 0.39 / 0.926 - 1)),
+            ),
+        )
     spec = _VESSELS.get(asset.name, Radial(r, ((h, r, 0),)))
     recipe = recipe or RECIPES.get(asset.name)
     if recipe and recipe.family in OPEN:

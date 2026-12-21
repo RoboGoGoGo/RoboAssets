@@ -3214,5 +3214,13 @@
   "energizer_cr2016": {
     "name": "Energizer CR2016 Lithium Coin Cell",
     "source": "https://data.energizer.com/pdfs/ultimatecr2016eu0920.pdf#page=1"
+  },
+  "egg": {
+    "name": "Fluffett’s Farm Free Range Chicken Egg (one from six)",
+    "source": "https://southwestcoast.co.uk/products/fluffett-s-farm-free-range-eggs-x-6"
+  },
+  "salad_tomato": {
+    "name": "The Yorkshire Greengrocer Salad Tomato (one from pack)",
+    "source": "https://thegreengrocer.co.uk/product/salad-tomato-pack/"
   }
 }

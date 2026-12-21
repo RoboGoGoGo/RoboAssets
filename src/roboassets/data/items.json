@@ -10,6 +10,7 @@
       ["plum", 59, 66, 82, "plum", 89],
       ["peach", 76, 77, 155, "pink", 94],
       ["tomato", 79, 70, 164, "red", 92],
+      ["salad_tomato", 60, 54, 85, "red", 94],
       ["eggplant", 81, 184, 303, "plum", 61],
       ["persimmon", 84, 68, 175, "citrus", 97],
       ["avocado", 76, 109, 193, "teal", 68]

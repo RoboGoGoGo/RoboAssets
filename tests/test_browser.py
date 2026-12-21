@@ -18,7 +18,7 @@ from roboassets.consumer import CONSUMER
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
 
-SUPPLEMENT = RETAIL.keys() | MOLDED.keys() | CONSUMER
+SUPPLEMENT = RETAIL.keys() | MOLDED.keys() | CONSUMER | {"egg", "salad_tomato"}
 
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -195,7 +195,7 @@ def test_retail_downloads():
     with ZipFile(DOCS / f"retail-{VERSION}.zip") as archive:
         index = json.loads(archive.read("index.json"))
         assert index["version"] == VERSION and index["units"] == "mm"
-        assert len(index["models"]) == len(SUPPLEMENT) == 316
+        assert len(index["models"]) == len(SUPPLEMENT) == 318
         assert {row["name"] for row in index["models"]} == entries.keys() == SUPPLEMENT
         expected = {"README.txt", "LICENSE", "LICENSE-CONTENT", "index.json"}
         for row in index["models"]:
