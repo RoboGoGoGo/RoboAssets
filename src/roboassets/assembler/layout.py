@@ -61,11 +61,40 @@ class Instance:
 
     def placement(self):
         """Keep original joints and body definitions for native layouts."""
-        if {"mass", "friction", "collider", "decor"} & self.row.keys():
+        if {"attached_to", "friction", "collider", "decor"} & self.row.keys():
             raise ValueError(f"{self.name}: native placements require catalog physical properties")
         if not np.allclose(self.scale, 1) or "include" in self.row or "exclude" in self.row:
             raise ValueError(f"{self.name}: resized or partial asset requires GLB export")
-        return Place(self.name, self.asset, self.center - self.rotation @ self.origin, self.yaw)
+        asset = self.asset
+        if "mass" in self.row:
+            mass = float(self.row["mass"])
+            if (
+                asset.movable
+                or mass <= 0
+                or asset.joints
+                or asset.behavior
+                or len(asset.parts) < 2
+                or not all(p.visible and len(p.size) == 3 for p in asset.parts)
+            ):
+                raise ValueError(f"{self.name}: custom native mass requires fixed box furniture")
+            # A native free asset carries mass on one invisible envelope. Compound
+            # contact preserves the gaps between the real legs and tabletop.
+            proxy = Part(
+                "assembly_proxy",
+                tuple(self.origin),
+                tuple(self.size),
+                asset.parts[0].finish,
+                link="body",
+                mass=mass,
+                material=asset.parts[0].material,
+                friction=asset.parts[0].friction,
+                visible=False,
+            )
+            pieces = tuple(
+                replace(p, link="body", collision=False, material=None) for p in asset.parts
+            )
+            asset = replace(asset, parts=(proxy, *pieces), compound=True)
+        return Place(self.name, asset, self.center - self.rotation @ self.origin, self.yaw)
 
 
 def geometry(row, cache):

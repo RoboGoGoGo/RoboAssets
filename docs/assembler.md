@@ -89,5 +89,19 @@ surfaces or guarantee clear joint motion. Inspect the final scene in simulation.
   The default contact boxes enclose individual visible parts. Use
   `collider: bounds` for one envelope or `decor: true` for fixed trim without contact.
 - `scene.places` and ZIP export retain native catalog mechanisms and physical
-  properties for RoboScenario. They require upright, complete, unscaled assets
-  without rigid-body overrides. ZIP export requires a new filename.
+  properties for RoboScenario. They require upright, complete, unscaled assets.
+  For fixed furniture made of visible boxes, supplying a positive mass
+  creates a movable compound body. The dining table and armchair use this
+  option. The proxy takes its friction from the first part. Other physical
+  overrides and attached trim require the rigid-body viewer. ZIP export
+  requires a new filename.
+
+### Attach trim or place a separate object
+
+Use `on` to position a separate body, such as a book on a table. Set
+`attached_to: table` for a rigid cover that moves with the table. The
+viewer uses the cover's initial transform relative to its parent. Specify
+the combined mass on the parent. The cover keeps its mesh and its boxes
+are merged into the parent collider. Their axes must agree up to quarter
+turns. For an angled, purely visual detail use `decor: true` as well.
+Each attachment must refer directly to a root object.

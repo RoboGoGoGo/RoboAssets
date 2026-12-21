@@ -22,6 +22,7 @@ _FIELDS = _PLACEMENT | {
     "glow",
     "grain",
     "decor",
+    "attached_to",
     "cutaway",
     "mass",
     "friction",
@@ -197,6 +198,14 @@ def rows(plan):
             if not (0 <= mass < np.inf and 0 <= friction < np.inf) or (mass and row.get("decor")):
                 raise ValueError(f"{name}: invalid mass or friction")
             result[name] = row
+    for name, row in result.items():
+        if "attached_to" not in row:
+            continue
+        parent = row["attached_to"]
+        if not isinstance(parent, str) or parent not in result or "attached_to" in result[parent]:
+            raise ValueError(f"{name}: attach directly to an existing root object")
+        if float(row.get("mass", 0)):
+            raise ValueError(f"{name}: include the attached mass in {parent}")
     return result
 
 

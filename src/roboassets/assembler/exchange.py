@@ -18,6 +18,8 @@ def physics(scene):
         default_mass = 0.0
         if scene.plan.get("schema") != "robovision/assembly/1" and obj.asset.movable:
             default_mass = sum(p.mass for p in obj.asset.parts)
+        if "attached_to" in row:
+            default_mass = 0
         mass = float(row.get("mass", default_mass))
         if mass and row.get("decor"):
             raise ValueError(f"Dynamic decoration {obj.name} cannot omit contacts")
@@ -39,6 +41,28 @@ def physics(scene):
                 ],
             }
         )
+    # Keep every render node, but give attached geometry only one physical owner.
+    by_name = {b["name"]: b for b in bodies}
+    for obj in scene.objects.values():
+        if "attached_to" not in obj.row:
+            continue
+        parent = scene.objects[obj.row["attached_to"]]
+        child = by_name[obj.name]
+        child["attached_to"] = parent.name
+        if child["decor"]:
+            continue
+        axes = parent.rotation.T @ obj.rotation
+        if not np.allclose(axes, np.rint(axes), atol=1e-7, rtol=0):
+            raise ValueError(f"{obj.name}: collision boxes must align with {parent.name}")
+        offset = parent.rotation.T @ (obj.center - parent.center)
+        for center, size in obj.boxes:
+            by_name[parent.name]["boxes"].append(
+                {
+                    "center": (GLTF @ (offset + axes @ center)).tolist(),
+                    "size": (abs(GLTF @ axes) @ size).tolist(),
+                }
+            )
+        child["decor"] = True
     spec = {
         "schema": "robovision/segmented-physics/1",
         "units": "metres",

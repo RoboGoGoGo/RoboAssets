@@ -164,3 +164,43 @@ def test_missing_surface_and_outside():
         build({"objects": objects})
     scene = build({"room": {"dimensions": [1, 1, 1]}, "objects": {"table": objects["table"]}})
     assert any(issue.kind == "outside_room" for issue in scene.validate())
+
+
+def test_furniture_motion_and_attached_cover():
+    plan = {
+        "objects": {
+            "table": {"asset": "dining_table", "mass": 32, "xy": [0.5, 0.5], "yaw": 90},
+            "cover": {
+                "panel": "cloth",
+                "color": "efbcac",
+                "size": [0.8, 1.6, 0.01],
+                "on": "table",
+                "attached_to": "table",
+            },
+            "book": {"asset": "book", "on": "cover"},
+        }
+    }
+    layout = build(plan, strict=True)
+    table, cover, book = layout.physics()["bodies"]
+    assert table["role"] == book["role"] == "dynamic"
+    assert cover["attached_to"] == "table" and cover["decor"]
+    assert len(table["boxes"]) == len(ra.load("dining_table").parts) + 1
+    np.testing.assert_allclose(table["boxes"][-1]["center"], [0, 0.388, 0], atol=1e-8)
+    np.testing.assert_allclose(table["boxes"][-1]["size"], [1.6, 0.01, 0.8])
+    assert "attached_to" not in book
+    assert build(layout.resolved()).physics()["bodies"][1]["attached_to"] == "table"
+    plan["objects"]["cover"]["attached_to"] = "missing"
+    with pytest.raises(ValueError, match="existing root"):
+        build(plan)
+
+
+def test_dining_room_has_native_movable_furniture():
+    pytest.importorskip("yaml")
+    layout = build(EXAMPLE, strict=True)
+    places = {p.name: p for p in layout.places}
+    for key, kg in (("armchair", 24), ("table", 32)):
+        model = places[key].asset
+        assert model.movable and model.compound
+        assert sum(p.mass for p in model.parts) == kg
+        assert not ra.load(model.name).movable
+        assert ra.ggg.loads(ra.ggg.dumps(model, inline=True)) == model
