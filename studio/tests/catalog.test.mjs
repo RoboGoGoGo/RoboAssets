@@ -512,17 +512,21 @@ test("robot discovery includes families, arm aliases and the deployed units in e
   const rooms = search({ section: "environments" });
   const robots = search({ category: "robots" });
   assert.equal(robots.length, 35);
+  assert.deepEqual(
+    robots.slice(0, 2).map((item) => item.name),
+    ["rg_mobile_duo", "mobile_panda"],
+  );
   assert.deepEqual(ids({ q: "robodog" }), ["robot_dog"]);
   assert.deepEqual(ids({ q: "six legged" }), ["survey_hexapod"]);
   assert.deepEqual(ids({ q: "submersible" }), ["inspection_rov"]);
   const onWheels = ids({ q: "robot on wheels" });
   assert.equal(onWheels.length, 18);
-  assert.deepEqual(onWheels.slice(0, 2), [
+  assert.deepEqual(onWheels.slice(0, 3), [
     "rg_mobile_duo",
+    "mobile_panda",
     "shelf_picker_robot",
   ]);
   assert(onWheels.includes("clinic_courier_robot"));
-  assert(onWheels.includes("mobile_panda"));
   assert.deepEqual(ids({ section: "environments", q: "mobile panda" }).sort(), [
     "corner_kitchen",
     "galley_kitchen",

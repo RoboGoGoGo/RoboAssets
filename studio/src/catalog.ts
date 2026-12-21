@@ -205,6 +205,7 @@ export function category(model: Model): Category {
 
 export const featured = [
   "rg_mobile_duo",
+  "mobile_panda",
   "humanoid_robot",
   "six_axis_robot",
   "seven_axis_cobot",
@@ -224,7 +225,6 @@ export const featured = [
   "heritage_tram_55mm",
   "delta_picker_robot",
   "shelf_picker_robot",
-  "mobile_panda",
   "wheeled_humanoid",
   "inspection_crawler",
   "inspection_rov",
