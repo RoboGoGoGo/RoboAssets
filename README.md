@@ -14,6 +14,18 @@
 
 [![Furnished interiors, mechanical assemblies, supermarket aisles, vehicles and freight facilities](docs/environments.jpg)](#place-a-furnished-layout)
 
+## Inspect the home kitchen
+
+Start [Home kitchen](http://127.0.0.1:3019/kitchen/) with `make kitchen`
+or run `make roboassets/kitchen` at the parent repository root. Choose
+**Robot** and move the slider from **Parked** to **Grasp pose**. Use
+**Mug** for a close view of the finger pads. Under **Inspect a fixture**,
+choose a door or drawer, focus the camera and adjust its travel.
+
+[Download the layout, scene GLB and robot URDF](studio/public/home_kitchen.zip)
+or [inspect dimensions, joint frames and validation](docs/home-kitchen.md).
+This assembly ships separately from the 0.21 catalog.
+
 ## Browse in RoboAssets Studio
 
 [![RoboAssets Studio gallery with models, categories and motion filters](docs/studio-library.png)](studio/README.md)

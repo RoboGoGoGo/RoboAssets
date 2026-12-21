@@ -76,11 +76,19 @@ def load_robot(name, *, hand=None):
         if hand not in MOUNTS[name]:
             raise ValueError(f"Unsupported hand {hand!r} on {name!r}")
         name = MOUNTS[name][hand]
+    if name == "mobile_panda":
+        from .mobile_panda import platform
+
+        return platform().build(name)
     blueprint = equipped(name) if name in CONFIGURATIONS else RIGS[name]
     return blueprint.build(name)
 
 
 def robot_design(name):
+    if name == "mobile_panda":
+        from .mobile_panda import platform
+
+        return platform().design
     return equipped(name).design if name in CONFIGURATIONS else ROBOT_MODELS.get(name)
 
 

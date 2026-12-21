@@ -13,6 +13,7 @@ from .environments import ENVIRONMENTS, environment_info, place_environment, pla
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .ggg import save_layout
+from .home_kitchen import home_kitchen, mug_approach
 from .kits import dock
 from .library import COLLECTIONS, Entry, Product, load, product, product_variants, search
 from .materials import Material, Reading, apply_material, fit_slip
@@ -33,6 +34,8 @@ __all__ = [
     "SETS",
     "ENVIRONMENTS",
     "place_environment",
+    "home_kitchen",
+    "mug_approach",
     "environment_info",
     "room_poses",
     "place_truck",
