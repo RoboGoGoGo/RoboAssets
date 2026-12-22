@@ -3222,5 +3222,69 @@
   "salad_tomato": {
     "name": "The Yorkshire Greengrocer Salad Tomato (one from pack)",
     "source": "https://thegreengrocer.co.uk/product/salad-tomato-pack/"
+  },
+  "satsuma": {
+    "name": "The Yorkshire Greengrocer Satsumas",
+    "source": "https://thegreengrocer.co.uk/product/satsumas/"
+  },
+  "kiwi": {
+    "name": "The Yorkshire Greengrocer Kiwi Fruit",
+    "source": "https://thegreengrocer.co.uk/product/kiwi-fruit/"
+  },
+  "fig": {
+    "name": "The Yorkshire Greengrocer Fresh Figs",
+    "source": "https://thegreengrocer.co.uk/product/fresh-figs/"
+  },
+  "white_grapefruit": {
+    "name": "The Yorkshire Greengrocer White Grapefruit",
+    "source": "https://thegreengrocer.co.uk/product/white-grapefruit/"
+  },
+  "juicing_orange": {
+    "name": "The Yorkshire Greengrocer Juicing Oranges",
+    "source": "https://thegreengrocer.co.uk/product/juicing-oranges/"
+  },
+  "pomegranate": {
+    "name": "The Yorkshire Greengrocer Pomegranate",
+    "source": "https://thegreengrocer.co.uk/product/pomegranate/"
+  },
+  "passion_fruit": {
+    "name": "The Yorkshire Greengrocer Passion Fruit",
+    "source": "https://thegreengrocer.co.uk/product/passion-fruit/"
+  },
+  "apricot": {
+    "name": "The Yorkshire Greengrocer Apricots",
+    "source": "https://thegreengrocer.co.uk/product/apricots/"
+  },
+  "shallot": {
+    "name": "The Yorkshire Greengrocer Shallot Net (one from net)",
+    "source": "https://thegreengrocer.co.uk/product/shallot-net/"
+  },
+  "radish": {
+    "name": "The Yorkshire Greengrocer Radish",
+    "source": "https://thegreengrocer.co.uk/product/radish/"
+  },
+  "red_onion": {
+    "name": "The Yorkshire Greengrocer Red Onions",
+    "source": "https://thegreengrocer.co.uk/product/red-onions/"
+  },
+  "garlic": {
+    "name": "The Yorkshire Greengrocer White Garlic Bulb",
+    "source": "https://thegreengrocer.co.uk/product/white-garlic-bulb/"
+  },
+  "chestnut_mushroom": {
+    "name": "The Yorkshire Greengrocer Chestnut Mushrooms",
+    "source": "https://thegreengrocer.co.uk/product/chestnut-mushrooms/"
+  },
+  "butternut_squash": {
+    "name": "The Yorkshire Greengrocer Butternut Squash",
+    "source": "https://thegreengrocer.co.uk/product/butternut-squash/"
+  },
+  "beetroot": {
+    "name": "The Yorkshire Greengrocer Beetroot Bunch (one trimmed root)",
+    "source": "https://thegreengrocer.co.uk/product/beetroot-bunch/"
+  },
+  "kohlrabi": {
+    "name": "The Yorkshire Greengrocer Kohlrabi",
+    "source": "https://thegreengrocer.co.uk/product/kohlrabi/"
   }
 }

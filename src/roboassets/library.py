@@ -145,6 +145,9 @@ def _entries():
     for name in catalog.ITEM_KINDS:
         if name in KITS or name in softgoods.SOFT:
             continue
+        if name in catalog.PRODUCE:
+            yield Entry(name, "produce", "free", "kitchen", ("grasp", "place", "sort"))
+            continue
         if name in catalog.TURNINGS:
             yield Entry(
                 name,

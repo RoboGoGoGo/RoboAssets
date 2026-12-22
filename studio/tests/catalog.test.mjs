@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10673);
+  assert.equal(models.length, 10689);
   assert.equal(catalog.filters.family.length, 443);
-  assert.equal(catalog.designs.length, 6033);
+  assert.equal(catalog.designs.length, 6049);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -672,7 +672,7 @@ test("retail search and downloads include the new packaging", () => {
   const pack = catalog.downloads.find(({ id }) => id === "retail");
   const files = unzipSync(read(pack.file));
   const { models } = JSON.parse(Buffer.from(files["index.json"]));
-  assert.equal(models.length, 318);
+  assert.equal(models.length, 334);
   assert.deepEqual(
     ids({ q: "retail expansion" }).sort(),
     models.map((m) => m.name).sort(),
@@ -723,7 +723,7 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 802);
+  assert.equal(products.length, 818);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,
@@ -808,5 +808,23 @@ test("consumer products appear by name and category", () => {
     assert(
       ids({ q, collection: "products", category: section }).includes(name),
     );
+  }
+});
+
+test("produce for sorting has two opposing grasps in the Studio download", () => {
+  const produce = search({
+    collection: "products",
+    family: "produce",
+    action: "sort",
+  });
+  assert.equal(produce.length, 16);
+  for (const item of produce) {
+    assert.equal(category(item), "groceries");
+    const { model } = decodeAsset(packet(item.name), item);
+    const [left, right] = interactionPoints(model);
+    assert.deepEqual(left.actions, ["grasp"]);
+    assert.deepEqual(right.actions, ["grasp"]);
+    const span = right.position[0] - left.position[0];
+    assert(Math.abs(1000 * span - item.size[0]) < 1e-6, item.name);
   }
 });

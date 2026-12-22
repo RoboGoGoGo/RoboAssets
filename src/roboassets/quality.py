@@ -59,6 +59,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.catalog.PRODUCE:
+        return "produce.py"
     if name == "egg":
         return "household.py"
     if name == "salad_tomato":
