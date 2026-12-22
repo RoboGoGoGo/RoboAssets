@@ -59,6 +59,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.catalog.TEXTURED:
+        return "textured_goods.py"
     if name in lib.catalog.PRODUCE:
         return "produce.py"
     if name == "egg":
@@ -113,7 +115,7 @@ def quality(name):
         if row:
             add(scope, Product(**row))
 
-    if t.family in {"produce", "soft_food"} or name == "fruit":
+    if t.family in {"produce", "fresh_produce", "soft_food"} or name == "fruit":
         kind = "specimen"
     elif t.components:
         kind = "assembly"

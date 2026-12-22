@@ -14,6 +14,7 @@ from .objects import build_item
 from .produce import PRODUCE
 from .scene import Place
 from .series import RECIPES
+from .textured_goods import GOODS as TEXTURED
 
 __all__ = [
     "BRASS",
@@ -50,6 +51,7 @@ ITEM_KINDS = (
     *TURNINGS,
     *RECIPES,
     *PRODUCE,
+    *TEXTURED,
     *(k for k, d in DESIGNS.items() if d.grams),
     *(k for k, d in KITS.items() if d.motion == "free"),
     *softgoods.SOFT,
@@ -133,6 +135,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in TEXTURED:
+        return TEXTURED[kind].build(kind, finish)
     if kind in PRODUCE:
         return PRODUCE[kind].build(kind, finish)
     if kind in VESSELS:

@@ -12,6 +12,7 @@ from .model import Part, Radial, Site
 from .products import vessel
 from .series import OPEN, RECIPES
 from .spindles import spindle
+from .textured_goods import GOODS as TEXTURED
 
 # Base radius at the underside and wall sections (height, outside, inside).
 _VESSELS = {
@@ -34,6 +35,8 @@ def detailed(asset, *, recipe=None):
     if len(proxy.size) != 2:
         raise ValueError("Expected a cylindrical envelope or a box assembly")
     r, h = proxy.size
+    if asset.name in TEXTURED:
+        return replace(asset, radial=TEXTURED[asset.name].contact(r, h))
     if asset.name in VESSELS:
         return replace(asset, radial=vessel(VESSELS[asset.name][2]))
     if asset.name in BORES:

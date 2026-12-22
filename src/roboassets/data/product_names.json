@@ -3286,5 +3286,85 @@
   "kohlrabi": {
     "name": "The Yorkshire Greengrocer Kohlrabi",
     "source": "https://thegreengrocer.co.uk/product/kohlrabi/"
+  },
+  "granny_smith": {
+    "name": "The Yorkshire Greengrocer Granny Smith Apple",
+    "source": "https://thegreengrocer.co.uk/product/granny-smith-apple/"
+  },
+  "conference_pear": {
+    "name": "The Yorkshire Greengrocer Conference Pear",
+    "source": "https://thegreengrocer.co.uk/product/conference-pear/"
+  },
+  "hass_avocado": {
+    "name": "The Yorkshire Greengrocer Hass Avocado",
+    "source": "https://thegreengrocer.co.uk/product/hass-avocado/"
+  },
+  "cantaloupe": {
+    "name": "The Yorkshire Greengrocer Cantaloupe Melon",
+    "source": "https://thegreengrocer.co.uk/product/cantaloupe-melon/"
+  },
+  "watermelon": {
+    "name": "The Yorkshire Greengrocer Watermelon",
+    "source": "https://thegreengrocer.co.uk/product/watermelon/"
+  },
+  "yellow_courgette": {
+    "name": "The Yorkshire Greengrocer Yellow Courgette",
+    "source": "https://thegreengrocer.co.uk/product/yellow-courgette/"
+  },
+  "blanda_bamboo": {
+    "name": "IKEA BLANDA MATT serving bowl, bamboo, 11\"",
+    "source": "https://www.ikea.com/us/en/p/blanda-matt-serving-bowl-bamboo-60214343/"
+  },
+  "daggaster_bowl": {
+    "name": "IKEA DAGGASTER bowl, dotted/gray, 5 ½\"",
+    "source": "https://www.ikea.com/us/en/p/daggaster-bowl-dotted-gray-90623546/"
+  },
+  "heat_trivet": {
+    "name": "IKEA HEAT cork trivet (one from pack)",
+    "source": "https://www.ikea.com/us/en/p/heat-trivet-cork-87077700/"
+  },
+  "intressant_mill": {
+    "name": "IKEA INTRESSANT acacia spice mill",
+    "source": "https://www.ikea.com/us/en/p/intressant-spice-mill-acacia-70578192/"
+  },
+  "copper_stop_coupling": {
+    "name": "Everbilt 3/4 in. copper coupling W 01034EB",
+    "source": "https://www.homedepot.com/p/320899528"
+  },
+  "brass_pipe_nipple": {
+    "name": "Everbilt brass nipple 803139",
+    "source": "https://www.homedepot.com/p/300177194"
+  },
+  "alumina_wheel": {
+    "name": "POWERTEC 15519 alumina grinding wheel",
+    "source": "https://www.homedepot.com/p/315421254"
+  },
+  "jute_twine": {
+    "name": "Everbilt 14089 natural jute twine",
+    "source": "https://www.homedepot.com/p/202079598"
+  },
+  "alseda_stool": {
+    "name": "IKEA ALSEDA stool, banana fibre",
+    "source": "https://www.ikea.com/at/en/p/alseda-stool-banana-fibre-20033919/"
+  },
+  "sandared_pouf": {
+    "name": "IKEA SANDARED beige pouf",
+    "source": "https://www.ikea.com/fr/fr/p/sandared-pouf-beige-00385314/"
+  },
+  "muskotblomma": {
+    "name": "IKEA MUSKOTBLOMMA terracotta pot with saucer",
+    "source": "https://www.ikea.com/us/en/p/muskotblomma-plant-pot-with-saucer-indoor-outdoor-terracotta-30454891/"
+  },
+  "pelarbjork_vase": {
+    "name": "IKEA PELARBJÖRK vase, gray-green, 7 ¾\"",
+    "source": "https://www.ikea.com/us/en/p/pelarbjoerk-vase-gray-green-00607310/"
+  },
+  "iron_plate_5lb": {
+    "name": "Rogue Olympic 5 lb cast iron plate (one from pair)",
+    "source": "https://www.roguefitness.com/rogue-olympic-plates"
+  },
+  "cork_yoga_wheel": {
+    "name": "Myga Cork Yoga Wheel",
+    "source": "https://www.decathlon.co.uk/p/mp/myga-cork-yoga-wheel/f368a80b-f702-498b-9e1f-dda7784ee282/c27"
   }
 }

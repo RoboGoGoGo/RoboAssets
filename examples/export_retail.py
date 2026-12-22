@@ -14,6 +14,7 @@ from roboassets.exchange import _glb
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
+from roboassets.textured_goods import GOODS as TEXTURED
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,7 +23,14 @@ def build():
     dest = ROOT / "studio/generated/retail.zip"
     dest.parent.mkdir(exist_ok=True)
     rows = []
-    names = RETAIL.keys() | MOLDED.keys() | CONSUMER | PRODUCE.keys() | {"egg", "salad_tomato"}
+    names = (
+        RETAIL.keys()
+        | MOLDED.keys()
+        | CONSUMER
+        | PRODUCE.keys()
+        | TEXTURED.keys()
+        | {"egg", "salad_tomato"}
+    )
     with ZipFile(dest, "w") as archive:
 
         def write(path, data):

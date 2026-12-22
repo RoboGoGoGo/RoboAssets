@@ -255,6 +255,7 @@ def _glb(model):
     from .robots import robot_design
     from .robots.bodywork import casings, rotation, skin
     from .surfaces import golf_ball, housing, loft, loop_segment, revolved
+    from .textured_goods import GOODS as TEXTURED
     from .trim import shells
 
     details = shells(model)
@@ -285,6 +286,19 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
+        if (
+            model.name in TEXTURED
+            and p.profile
+            and (
+                p.name == TEXTURED[model.name].shell.name
+                or p.name in {"acacia_head", "clay_saucer", "stem", "scar"}
+            )
+        ):
+            from .surface_maps import textured_mesh
+
+            add_mesh, material, uv = textured_mesh(p)
+            add(add_mesh, p, p.name, material, uv)
+            continue
         if p.name in details:
             vertices, faces, normals, f = details[p.name]
             mesh = surface_mesh(vertices, faces, normals)
