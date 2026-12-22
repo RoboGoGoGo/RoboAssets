@@ -282,16 +282,6 @@ group_first_number,group_size,number,pack,form,id,product
 71,11,81,appliances160,oven,pbr_chefman_exactemp_oven_air_fryer,Chefman ExacTemp Oven + Air Fryer
 71,11,82,appliances160,oven,pbr_cosori_30_liter_smart_air_fryer_toaster_oven,Cosori 30 Liter Smart Air Fryer Toaster Oven
 71,11,83,appliances160,oven,pbr_dash_everyday_23l_air_fryer_oven,Dash Everyday 23L Air Fryer Oven
-180,10,180,electronics160,mouse,pbr_satechi_slim_ex_wireless_mouse,Satechi Slim EX Wireless Mouse
-180,10,181,electronics160,mouse,pbr_satechi_onthego_bluetooth_mouse,Satechi OntheGo Bluetooth Mouse
-180,10,182,electronics160,mouse,pbr_satechi_m1_bluetooth_mouse,Satechi M1 Bluetooth Mouse
-180,10,183,electronics160,mouse,pbr_satechi_c1_usb_c_wired_mouse,Satechi C1 USB-C Wired Mouse
-180,10,184,electronics160,mouse,pbr_jlab_midnight_wireless_gaming_mouse_black,JLab Midnight Wireless Gaming Mouse Black
-180,10,185,electronics160,mouse,pbr_jlab_nightfall_wireless_gaming_mouse_black,JLab Nightfall Wireless Gaming Mouse Black
-180,10,186,electronics160,mouse,pbr_keychron_m8_he_8k_wireless_mouse,Keychron M8 HE 8K Wireless Mouse
-180,10,187,electronics160,mouse,pbr_keychron_bm27_wireless_ergonomic_mouse,Keychron BM27 Wireless Ergonomic Mouse
-180,10,188,electronics160,mouse,pbr_ugreen_dikey_kablosuz_mouse_2_4g_siyah,UGREEN Dikey Kablosuz Mouse 2.4G (Siyah)
-180,10,189,electronics160,mouse,pbr_ugreen_ergonomik_kablosuz_mouse_2_4g,UGREEN Ergonomik Kablosuz Mouse 2.4G
 269,10,269,electronics160,interface,pbr_presonus_studio_1810,PreSonus Studio 1810
 269,10,270,electronics160,interface,pbr_presonus_quantum_2,PreSonus Quantum 2
 269,10,271,electronics160,interface,pbr_presonus_revelator_io24,PreSonus Revelator io24
@@ -811,8 +801,6 @@ group_first_number,group_size,number,pack,form,id,product
 230,2,231,electronics160,speaker,pbr_jlab_jbuds_party_portable_bluetooth_speaker_navy,JLab JBuds Party Portable Bluetooth Speaker Navy
 265,2,265,electronics160,mixer,pbr_presonus_studiolive_series_iii_16_digital_console_mi,PreSonus StudioLive Series III 16 Digital Console Mixer
 265,2,268,electronics160,mixer,pbr_presonus_studiolive_se_16_digital_console_mixer,PreSonus StudioLive SE 16 Digital Console Mixer
-295,2,295,electronics160,remote,pbr_edifier_remote_rc20f_remote_for_s2000pro,Edifier Remote - RC20F remote for S2000Pro
-295,2,296,electronics160,remote,pbr_edifier_remote_rc13d_remote_control_for_r1380db,Edifier Remote - RC13D Remote Control for R1380DB
 521,2,521,tools160,driver,pbr_wiha_softfinish_torxplus_screwdriver_ip9,Wiha SoftFinish TorxPlus Screwdriver IP9
 521,2,534,tools160,driver,pbr_wiha_microfinish_xheavy_duty_phillips_screwdriver_1,Wiha MicroFinish XHeavy Duty Phillips Screwdriver #1 x 80mm
 537,2,537,tools160,plier,pbr_wiha_classic_grip_crimping_pliers_7_0,"Wiha Classic Grip Crimping Pliers 7.0"""
@@ -891,6 +879,16 @@ group_first_number,group_size,number,pack,form,id,product
 177,1,177,electronics160,plug,pbr_ugreen_nexode_air_usb_c_charger_45w_gan_foldable_plu,"UGREEN Nexode Air USB-C Charger (45W, GaN, Foldable Plug)"
 178,1,178,electronics160,plug,pbr_ugreen_nexode_65w_3_port_charger_edisi_pop_mart_haci,UGREEN Nexode 65W 3-Port Charger Edisi POP MART HACIPUPU
 179,1,179,electronics160,webcam,pbr_ugreen_4k_webcam_for_pc_ultra_hd_1080p_60fps_web_cam,UGREEN 4K Webcam for PC Ultra HD 1080P 60FPS Web Camera
+180,1,180,electronics160,mouse,pbr_satechi_slim_ex_wireless_mouse,Satechi Slim EX Wireless Mouse
+181,1,181,electronics160,mouse,pbr_satechi_onthego_bluetooth_mouse,Satechi OntheGo Bluetooth Mouse
+182,1,182,electronics160,mouse,pbr_satechi_m1_bluetooth_mouse,Satechi M1 Bluetooth Mouse
+183,1,183,electronics160,mouse,pbr_satechi_c1_usb_c_wired_mouse,Satechi C1 USB-C Wired Mouse
+184,1,184,electronics160,mouse,pbr_jlab_midnight_wireless_gaming_mouse_black,JLab Midnight Wireless Gaming Mouse Black
+185,1,185,electronics160,mouse,pbr_jlab_nightfall_wireless_gaming_mouse_black,JLab Nightfall Wireless Gaming Mouse Black
+186,1,186,electronics160,mouse,pbr_keychron_m8_he_8k_wireless_mouse,Keychron M8 HE 8K Wireless Mouse
+187,1,187,electronics160,vertical_mouse,pbr_keychron_bm27_wireless_ergonomic_mouse,Keychron BM27 Wireless Ergonomic Mouse
+188,1,188,electronics160,vertical_mouse,pbr_ugreen_dikey_kablosuz_mouse_2_4g_siyah,UGREEN Dikey Kablosuz Mouse 2.4G (Siyah)
+189,1,189,electronics160,mouse,pbr_ugreen_ergonomik_kablosuz_mouse_2_4g,UGREEN Ergonomik Kablosuz Mouse 2.4G
 190,1,190,electronics160,puck,pbr_satechi_aluminum_dock_for_magsafe_charger,Satechi Aluminum Dock for MagSafe Charger
 191,1,191,electronics160,puck,pbr_satechi_usb_c_magnetic_charging_dock_for_apple_watch,Satechi USB-C Magnetic Charging Dock for Apple Watch
 192,1,192,electronics160,puck,pbr_ugreen_magflow_pro_qi2_25w_magnetic_charger_with_coo,UGREEN MagFlow Pro Qi2 25W Magnetic Charger with Cooling
@@ -942,6 +940,8 @@ group_first_number,group_size,number,pack,form,id,product
 266,1,266,electronics160,mixer,pbr_presonus_monitor_station,PreSonus Monitor Station
 267,1,267,electronics160,mixer,pbr_presonus_studiolive_se_24_digital_console_mixer,PreSonus StudioLive SE 24 Digital Console Mixer
 286,1,286,electronics160,game,pbr_8bitdo_arcade_stick_purple,8BitDo Arcade Stick - Purple
+295,1,295,electronics160,remote,pbr_edifier_remote_rc20f_remote_for_s2000pro,Edifier Remote - RC20F remote for S2000Pro
+296,1,296,electronics160,remote,pbr_edifier_remote_rc13d_remote_control_for_r1380db,Edifier Remote - RC13D Remote Control for R1380DB
 524,1,524,tools160,driver,pbr_wiha_insulated_softfinish_xeno_slotted_phillips_driv,Wiha Insulated SoftFinish Xeno Slotted/Phillips Driver #1 x 80mm
 525,1,525,tools160,driver,pbr_wiha_insulated_softfinish_xeno_slotted_phillips_driv_693696,Wiha Insulated SoftFinish Xeno Slotted/Phillips Driver #2 x 100mm
 526,1,526,tools160,driver,pbr_wiha_heavy_duty_softfinish_slotted_screwdrivers,Wiha Heavy Duty SoftFinish Slotted Screwdrivers

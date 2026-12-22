@@ -80,21 +80,18 @@ def build(m, v):
         cy(c, 0, 0, 310, 26, 23)
         cy(metal, 0, 0, 324, 5, 9)
     elif k == "webcam":
-        b(dark, 0, 20, 6, 77, 52, 12, 5)
-        b(dark, 0, 26, 27, 30, 20, 44, 8)
-        b(c, 0, 0, 51, 124, 45, 55, 19)
-        b(ink, 0, -22, 51, 110, 6, 44)
-        camera(0, -26, 51, 21)
+        _webcam(m, v)
+    elif k == "remote":
+        _remote(m, v)
     elif k in ("b0_max", "extended_pad", "slim_pad"):
         from .keypads import build_keypad
 
         build_keypad(m, v)
-    elif k in ("keyboard", "remote", "mixer"):
+    elif k in ("keyboard", "mixer"):
         mixer = k == "mixer"
         n = {
             "keyboard": 18 if "TKL" not in v.label else 15,
             "mixer": 14 if "24" in v.label else 11,
-            "remote": 3,
         }[k]
         rows = 6 if k == "keyboard" else 10
         w, d = n * 18 + 12, rows * 18 + 9
@@ -132,14 +129,10 @@ def build(m, v):
                     b(key, x, y, 17, 106 if space else 16, 16, 8, 3)
                     if not space:
                         b("a2a6aa", x - 2, y + 2, 21, 4, 1.4, 0.6)
-    elif k == "mouse":
-        b(dark, 0, 0, 8, 61, 102, 16, 7)
-        o(c, 0, 0, 18, 73, 124, 45)
-        for x in (-15, 15):
-            o(c, x, 26, 26, 29, 59, 22)
-        cy("rubber", 0, 32, 36, 8, 9, "x")
-        b(dark, 0, 42, 35, 1, 27, 2)
-        cy(v.accent, 0, 9, 40, 3, 3)
+    elif k in ("mouse", "vertical_mouse"):
+        from . import mice
+
+        mice.build(m, v)
     elif k in ("headset", "phones"):
         m.tube(c, 9, *[(84 * cos(i * pi / 24), 0, 92 + 89 * sin(i * pi / 24)) for i in range(25)])
         for x in (-84, 84):
@@ -207,3 +200,76 @@ def build(m, v):
         cy(dark, 0, 0, 8, 21, 16)
     else:
         raise ValueError(k)
+
+
+def _remote(m, v):
+    from .charge_stands import Face
+
+    long = v.variant == "rc20"
+    w, d, h = v.width, v.depth, v.height
+    face = Face((0, 0, h - 3), 90)
+    face.plate(m, v.coat, w, d, h - 3, 2 if long else 7, z=-(h - 3) / 2)
+    face.plate(m, "121214", w - 1, d - 1, 1.5, 2 if long else 6, z=0.2)
+    y = 0 if long else 28
+
+    def label(x, y, z, w, h, word, color="28282a"):
+        m.printed(color, (x, y, z), (w, h, 0.65), word)
+
+    if long:
+        face.plate(m, "343539", w - 2, 24, 1.1, 1, y=67, z=1)
+        label(0, 67, h - 1.5, 22, 7, "EDIFIER", "343539")
+        for side, keys in (
+            (-1, ("Power", "OPT", "PC", "MONITOR", "CLASSIC")),
+            (1, ("MUTE", "COX", "AUX", "DYNAMIC", "VOCAL")),
+        ):
+            x = side * 11.5
+            for row, word in enumerate(keys):
+                pos = (49, 39, 32, 22, 15)[row]
+                m.box("313135", x, pos, h - 1, 12, 5, 2.7, 1)
+                label(x, pos, h + 0.35, 11, 4, word, "313135")
+        m.box("38383d", 0, 39, h - 1, 8, 5, 2.5, 1)
+    else:
+        face.disc(m, "29292b", 5.7, 2.3, y=55, z=2)
+        m.ring("df493a", 0, 55, h + 0.2, 3.1, 0.7, 2.55)
+        m.box("df493a", 0, 58, h + 0.45, 0.68, 3, 0.5)
+        for i, word in enumerate(("LINE 1", "LINE 2", "COAX", "OPT", "BT", "Mute")):
+            x = 10.5 if i % 2 else -10.5
+            pos = -(i // 2) * 16
+            face.disc(m, "0a0b0d", 8, 1.9, x=x, y=pos, z=1.3)
+            face.disc(m, "262628", 7.3, 1.9, x=x, y=pos, z=2.4)
+            label(x, pos, h + 0.34, 11, 6, word, "262628")
+        label(0, -54, h - 2, 24, 8, "EDIFIER", "121214")
+    r = 15 if long else 19
+    face.disc(m, "18181a", r, 2, y=y, z=1.6)
+    face.disc(m, "353538" if long else "222224", r - 0.55, 1.9, y=y, z=2.1)
+    face.disc(m, "151517", r * 0.48, 1.6, y=y, z=2.5)
+    for dx, dy, word in [(0, 1, "+"), (0, -1, "-"), (-1, 0, "<<"), (1, 0, ">>"), (0, 0, ">||")]:
+        label(
+            dx * r * 0.7, y + dy * r * 0.7, h + 0.3, 6, 4, word, "28282a" if dx or dy else "151517"
+        )
+
+
+def _webcam(m, v):
+    from .charge_stands import Face
+
+    back = Face((0, 16, 15), -21)
+    back.plate(m, "292931", 49, 31, 5, 4)
+    back.plate(m, "rubber", 43, 27, 1.6, 3, z=2.6)
+    m.box("34343b", 0, 4, 30, 51, 36, 5, 2)
+    m.badge(v.accent, (0, -14, 28), (51, 5, 10), "UGREEN", 2)
+    m.cylinder("iron", 0, 0, 34, 10, 8)
+    front = Face((0, -10, 50), 0)
+    front.plate(m, "3e414c", 104, 32, 22, 14, z=-11)
+    front.plate(m, v.accent, 103, 31, 3, 14)
+    front.plate(m, v.coat, 98, 28, 2, 13, z=1.4)
+    for i in (-1, 1):
+        front.disc(m, "101014", 1.1, 1, x=i * 34, z=2.5)
+    for i, (r, mat) in enumerate(
+        ((15, "blackmetal"), (13, "iron"), (11, "101114"), (8, "282b49"), (5, "44548e"))
+    ):
+        front.disc(m, mat, r, 4, z=2 + i * 1.8)
+    front.disc(m, "9aa6cf", 1.6, 1, x=2, y=2, z=11)
+    m.cylinder("black", 0, -10, 66, 3, 13, "x")
+    lid = Face((0, -15, 79), -24)
+    lid.disc(m, "19191e", 15, 3)
+    lid.disc(m, "323236", 13, 1.5, z=1.4, bore=11)

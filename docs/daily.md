@@ -13,6 +13,29 @@ Choose a category to enlarge its numbered gallery. Match the number to the CSV f
 | 681–840 | [Bathroom products](catalog/bathroom_products.jpg) | 160 | 146 | [bath160.zip](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/bath160-0.21.0.zip) |
 | 841–1000 | [Everyday household objects](catalog/household_goods.jpg) | 160 | 159 | [household160.zip](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/household160-0.21.0.zip) |
 
+## Visual review of the six packs
+
+[Open the review list](daily-review.csv) to compare each flagged product page with its model in local Studio. The review paired all 1,000 product thumbnails with the corresponding release previews. It flagged 601 products for another look at shape (409), controls (53), color (58) or surface detail (81). Each row has one primary concern. Products with similar issues share a note about what to inspect.
+
+The counts below describe the remaining review queue after the mouse, remote and webcam revisions. Some substitutions are clear from one view. Others need more photos to distinguish different finishes, accessories, package sizes and viewing angles. Products without flags have not been certified as faithful reproductions.
+
+| Pack | Flagged | Examples to inspect first |
+| --- | ---: | --- |
+| Countertop appliances | 97 | 5 and 8 show box ovens in place of hinged pizza makers. The citrus juicers at 85 and 87 have blender jugs. |
+| Electronics | 70 | 289 lacks the opening for a phone. The soundbar at 291 has the same short cabinet as the tabletop speakers. |
+| Groceries | 132 | 374–376 need squeeze bottle profiles. The tall spray container at 498 appears as a short can. |
+| Tools | 118 | 628 lacks the curved pruning blade. The triangular square at 674 appears as an L-square. |
+| Bathroom products | 73 | 696–698 lose their pastel finishes. The soap dish at 810 has the same slats as an organizer. |
+| Household objects | 111 | The monitor stand at 894 lacks its drawer. The open clock at 978 has a solid face. |
+
+## Mice, remotes and webcam
+
+[Compare all 13 revisions](mouse-review.jpg). Each pair shows the previous preview on the left and the rebuilt model on the right. The final four images show rebuilt mice from behind.
+
+The [Satechi M1](http://localhost:3019/?sort=latest&id=pbr_satechi_m1_bluetooth_mouse) uses the [published 57.2 × 111 × 31.8 mm body size](https://satechi.com/products/m1-wireless-mouse). The black inset follows the gray shell. The wheel has textured ridges, with a cyan indicator behind it and a charging port at the front. The [C1](https://satechi.com/products/c1-usb-c-wired-mouse) shares this body shape. Its 152 mm modeled length includes a short cable segment. The full cord is omitted. The [Slim EX](https://satechi.com/products/slim-ex-wireless-mouse) has a white panel with rounded corners. The [OntheGo](https://satechi.com/products/onthego-bluetooth-mouse) has a dark shell and separate round button.
+
+The two vertical mice have a raised ridge, a concave thumb rest and inclined scroll wheels. The Edifier remotes use circular navigation controls and individual input buttons. The webcam includes an open privacy lid and monitor clamp. Controls are fixed. Finishes, small graphics, underside details and unpublished dimensions are approximate.
+
 ## Charging products and stands
 
 [Compare all 39 models before and after the rebuild](charging-review.jpg). Each pair shows the old preview on the left and the new one on the right. Look up its number in the [inventory](daily.csv) for the manufacturer's product page and the estimated dimensions. The gallery uses separate scales for each object.
@@ -52,9 +75,9 @@ The footprints use published sizes. The B0 Max body tapers from 11 mm to 5 mm ab
 
 ## What the counts mean
 
-The six packs cover 1,000 product listings with 1,000 different GLB files. The [layout report](daily-layouts.csv) groups them into **272 layouts** after scaling each axis to unit length. For each visible part the audit compares its primitive type, profile, relative center and half extents to five decimal places. It ignores colors, label artwork and absolute dimensions. A match can reflect a common package, a scaled template or differences in surface detail that the part bounds cannot capture. Review the models against their source photos to tell these cases apart. Run `python examples/audit_daily.py` to rebuild the report.
+The six packs cover 1,000 product listings with 1,000 different GLB files. The [layout report](daily-layouts.csv) groups them into **282 layouts** after scaling each axis to unit length. For each visible part the audit compares its primitive type, profile, relative center and half extents to five decimal places. It ignores colors, label artwork and absolute dimensions. A match can reflect a common package, a scaled template or differences in surface detail that the part bounds cannot capture. Review the models against their source photos to tell these cases apart. Run `python examples/audit_daily.py` to rebuild the report.
 
-Counting absolute sizes, centers and profiles gives 923 layouts. The CSV field `shared_layout_with` identifies the first match for each of the 77 repeats. For example, different flavors of the same packaged food can have the same shape. The 156 combinations of pack and form identify the procedural model families. Gallery items are scaled individually.
+Counting absolute sizes, centers and profiles gives 923 layouts. The CSV field `shared_layout_with` identifies the first match for each of the 77 repeats. For example, different flavors of the same packaged food can have the same shape. The 157 combinations of pack and form identify the procedural model families. Gallery items are scaled individually.
 
 These are original approximations with estimated dimensions, colors, mass and simplified label artwork. The product references establish identity only. They do not establish dimensional accuracy or photographic fidelity. Each listing contributes one rigid object, including one representative item for a multipack. The `possible_set` flag identifies packaging clues in titles and may miss some sets. Each model has grasp and placement annotations and one simplified collision shape. Open containers can appear solid to the simulator. Switches, lids and drawers are fixed.
 
@@ -70,9 +93,9 @@ SHA-256 `87df2ec17ccda52c35855fc53a05acf39e8c8fd223517e9fdb5ec00488ea008b`
 
 ## Electronics
 
-[Open in local Studio](http://127.0.0.1:3019/?q=electronics160&sort=latest) · [Download ZIP](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/electronics160-0.21.0.zip) · 41.6 MB
+[Open in local Studio](http://127.0.0.1:3019/?q=electronics160&sort=latest) · [Download ZIP](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/electronics160-0.21.0.zip) · 43.1 MB
 
-SHA-256 `897e9d9d49d952de73963b25dca4077213f0727b3b8047e6b119551015a202a0`
+SHA-256 `88f83d1a7015817c33edb5ec281f5b76b7fbab63141ec3f97b05693a660232b1`
 
 ![Electronics, items 161–320](catalog/personal_electronics.jpg)
 

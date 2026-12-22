@@ -6,7 +6,7 @@
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
-**[1,000 everyday products](docs/daily.md)** · [Charging comparison](docs/charging-review.jpg) · [Dock comparison](docs/dock-review.jpg) · [Product inventory](docs/daily.csv) · Six downloads covering appliances, electronics, groceries, tools, bathroom products and household objects. The 1,000 textured models have 923 layouts when size counts and [272 layouts after normalizing dimensions](docs/daily-layouts.csv).
+**[1,000 everyday products](docs/daily.md)** · [Visual review list](docs/daily-review.csv) · [Mouse comparison](docs/mouse-review.jpg) · [Charging comparison](docs/charging-review.jpg) · [Dock comparison](docs/dock-review.jpg) · [Product inventory](docs/daily.csv) · Six downloads covering appliances, electronics, groceries, tools, bathroom products and household objects. The 1,000 textured models have 923 layouts when size counts and [282 layouts after normalizing dimensions](docs/daily-layouts.csv).
 
 **[IKEA assortment](docs/ikea.md)** · [2,390 product IDs](docs/ikea.csv) in twelve downloads, with 400 interactive fixtures and 1,227 joints. These approximate models use 867 base recipes. [Inspect the 386 revisions](docs/ikea-review.csv). The inventory flags shared geometry, estimated dimensions and possible sets.
 
@@ -234,11 +234,11 @@ print(ra.configurations("mustard_jar_90mm"))
 print(ra.reference("espresso_tamper").sites)
 ```
 
-Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 5,033 groups combine width series, IKEA and everyday product variants and assemblies with a common first component. Each ID keeps its geometry and behavior.
+Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 5,034 groups combine width series, IKEA and everyday product variants and assemblies with a common first component. Each ID keeps its geometry and behavior.
 
 The audit distinguishes supplier dimensions from estimates. All moving masses are estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
 
-Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 16,172 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
+Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 16,126 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
 
 For a render check, run `python examples/benchmark_catalog.py before.csv` and then `python examples/benchmark_catalog.py after.csv --baseline before.csv` under the same driver and load. The script checks for empty or clipped frames and compares the median and 90th percentile across all presets. Its default tolerance is 5%. It times RoboGraphics at 320 × 240, independently of Studio’s WebGL viewer.
 

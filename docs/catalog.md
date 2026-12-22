@@ -4217,17 +4217,17 @@ Use `ra.search()` for all 15,309 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_aukey_aivyo_swift_45w_gan_wall_charger_with_tft_smar` | 38 × 66 × 44 | 76 | free | — | [AUKEY Aivyo Swift 45W GaN Wall Charger with TFT Smart Display and AI assistant PA-B13](https://www.aukey.com/products/aukey-aivyo-swift-45w-gan-wall-charger-with-tft-smart-display-and-ai-assistant-pa-b13) |
 | `pbr_ugreen_nexode_air_usb_c_charger_45w_gan_foldable_plu` | 42 × 76 × 34 | 76 | free | — | [UGREEN Nexode Air USB-C Charger (45W, GaN, Foldable Plug)](https://www.ugreen.com/products/id-95692b) |
 | `pbr_ugreen_nexode_65w_3_port_charger_edisi_pop_mart_haci` | 38 × 94 × 44 | 102 | free | — | [UGREEN Nexode 65W 3-Port Charger Edisi POP MART HACIPUPU](https://www.ugreen.com/products/id-10335hc) |
-| `pbr_ugreen_4k_webcam_for_pc_ultra_hd_1080p_60fps_web_cam` | 86.4 × 57.9 × 73.5 | 132 | free | — | [UGREEN 4K Webcam for PC Ultra HD 1080P 60FPS Web Camera](https://www.ugreen.com/products/au-65381) |
-| `pbr_satechi_slim_ex_wireless_mouse` | 65.4 × 117 × 39.7 | 90 | free | — | [Satechi Slim EX Wireless Mouse](https://www.satechi.net/products/slim-ex-wireless-mouse) |
-| `pbr_satechi_onthego_bluetooth_mouse` | 64.4 × 115 × 39.1 | 84 | free | — | [Satechi OntheGo Bluetooth Mouse](https://www.satechi.net/products/onthego-bluetooth-mouse) |
-| `pbr_satechi_m1_bluetooth_mouse` | 77.2 × 137.6 × 46.8 | 172 | free | — | [Satechi M1 Bluetooth Mouse](https://www.satechi.net/products/m1-wireless-mouse) |
-| `pbr_satechi_c1_usb_c_wired_mouse` | 76.1 × 136.8 × 46.4 | 168 | free | — | [Satechi C1 USB-C Wired Mouse](https://www.satechi.net/products/c1-usb-c-wired-mouse) |
-| `pbr_jlab_midnight_wireless_gaming_mouse_black` | 78.9 × 139.3 × 47.6 | 181 | free | — | [JLab Midnight Wireless Gaming Mouse Black](https://www.jlab.com/products/midnight-wireless-gaming-mouse-black) |
-| `pbr_jlab_nightfall_wireless_gaming_mouse_black` | 76.2 × 139.3 × 46.9 | 181 | free | — | [JLab Nightfall Wireless Gaming Mouse Black](https://www.jlab.com/products/nightfall-wireless-gaming-mouse-black) |
-| `pbr_keychron_m8_he_8k_wireless_mouse` | 72.4 × 115 × 41 | 84 | free | — | [Keychron M8 HE 8K Wireless Mouse](https://www.keychron.com/products/keychron-m8-he-8k-wireless-mouse) |
-| `pbr_keychron_bm27_wireless_ergonomic_mouse` | 71.1 × 115 × 40.7 | 84 | free | — | [Keychron BM27 Wireless Ergonomic Mouse](https://www.keychron.com/products/keychron-bm27-wireless-ergonomic-mouse) |
-| `pbr_ugreen_dikey_kablosuz_mouse_2_4g_siyah` | 71.6 × 115 × 40.8 | 84 | free | — | [UGREEN Dikey Kablosuz Mouse 2.4G (Siyah)](https://www.ugreen.com/products/tr-25444) |
-| `pbr_ugreen_ergonomik_kablosuz_mouse_2_4g` | 64.7 × 115 × 39.2 | 84 | free | — | [UGREEN Ergonomik Kablosuz Mouse 2.4G](https://www.ugreen.com/products/tr-90545) |
+| `pbr_ugreen_4k_webcam_for_pc_ultra_hd_1080p_60fps_web_cam` | 105 × 54 × 78 | 132 | free | — | [UGREEN 4K Webcam for PC Ultra HD 1080P 60FPS Web Camera](https://www.ugreen.com/products/au-65381) |
+| `pbr_satechi_slim_ex_wireless_mouse` | 61.2 × 110.3 × 28.5 | 90 | free | — | [Satechi Slim EX Wireless Mouse](https://www.satechi.net/products/slim-ex-wireless-mouse) |
+| `pbr_satechi_onthego_bluetooth_mouse` | 61 × 109.2 × 31 | 81 | free | — | [Satechi OntheGo Bluetooth Mouse](https://www.satechi.net/products/onthego-bluetooth-mouse) |
+| `pbr_satechi_m1_bluetooth_mouse` | 57.2 × 111 × 31.8 | 176 | free | — | [Satechi M1 Bluetooth Mouse](https://www.satechi.net/products/m1-wireless-mouse) |
+| `pbr_satechi_c1_usb_c_wired_mouse` | 57.2 × 152 × 31.8 | 102 | free | — | [Satechi C1 USB-C Wired Mouse](https://www.satechi.net/products/c1-usb-c-wired-mouse) |
+| `pbr_jlab_midnight_wireless_gaming_mouse_black` | 76.5 × 124.2 × 43.2 | 115 | free | — | [JLab Midnight Wireless Gaming Mouse Black](https://www.jlab.com/products/midnight-wireless-gaming-mouse-black) |
+| `pbr_jlab_nightfall_wireless_gaming_mouse_black` | 63.5 × 126 × 38.1 | 55 | free | — | [JLab Nightfall Wireless Gaming Mouse Black](https://www.jlab.com/products/nightfall-wireless-gaming-mouse-black) |
+| `pbr_keychron_m8_he_8k_wireless_mouse` | 66 × 117 × 41 | 55 | free | — | [Keychron M8 HE 8K Wireless Mouse](https://www.keychron.com/products/keychron-m8-he-8k-wireless-mouse) |
+| `pbr_keychron_bm27_wireless_ergonomic_mouse` | 76 × 106 × 71 | 84 | free | — | [Keychron BM27 Wireless Ergonomic Mouse](https://www.keychron.com/products/keychron-bm27-wireless-ergonomic-mouse) |
+| `pbr_ugreen_dikey_kablosuz_mouse_2_4g_siyah` | 80 × 113 × 74 | 84 | free | — | [UGREEN Dikey Kablosuz Mouse 2.4G (Siyah)](https://www.ugreen.com/products/tr-25444) |
+| `pbr_ugreen_ergonomik_kablosuz_mouse_2_4g` | 74 × 113 × 42 | 84 | free | — | [UGREEN Ergonomik Kablosuz Mouse 2.4G](https://www.ugreen.com/products/tr-90545) |
 | `pbr_satechi_aluminum_dock_for_magsafe_charger` | 81.3 × 81.3 × 5.1 | 64 | free | — | [Satechi Aluminum Dock for MagSafe Charger](https://www.satechi.net/products/aluminum-dock-for-magsafe-charger) |
 | `pbr_satechi_usb_c_magnetic_charging_dock_for_apple_watch` | 44 × 50.8 × 11.4 | 31 | free | — | [Satechi USB-C Magnetic Charging Dock for Apple Watch](https://www.satechi.net/products/usb-c-magnetic-charging-dock) |
 | `pbr_ugreen_magflow_pro_qi2_25w_magnetic_charger_with_coo` | 64 × 90 × 24 | 74 | free | — | [UGREEN MagFlow Pro Qi2 25W Magnetic Charger with Cooling](https://www.ugreen.com/products/usa-75247) |
@@ -4333,8 +4333,8 @@ Use `ra.search()` for all 15,309 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_edifier_es300_tabletop_wireless_speaker` | 362.4 × 196.7 × 211.5 | 4940 | free | — | [Edifier ES300 Tabletop Wireless Speaker](https://www.edifier-online.com/products/es300-tabletop-wireless-speaker) |
 | `pbr_edifier_es20_portable_bluetooth_speaker` | 183.3 × 106.5 × 133.3 | 500 | free | — | [Edifier ES20 Portable Bluetooth Speaker](https://www.edifier-online.com/products/es20-portable-bluetooth-speaker) |
 | `pbr_edifier_au4_compact_bluetooth_speaker` | 335.7 × 191.5 × 229.9 | 5000 | free | — | [Edifier AU4 Compact Bluetooth Speaker](https://www.edifier-online.com/products/airpulse-au4) |
-| `pbr_edifier_remote_rc20f_remote_for_s2000pro` | 44.4 × 167 × 19.9 | 80 | free | — | [Edifier Remote - RC20F remote for S2000Pro](https://www.edifier-online.com/products/edifier-s2000pro-remote) |
-| `pbr_edifier_remote_rc13d_remote_control_for_r1380db` | 61.7 × 176.6 × 23.5 | 100 | free | — | [Edifier Remote - RC13D Remote Control for R1380DB](https://www.edifier-online.com/products/remote-rc13d-remote-control-for-r1380db) |
+| `pbr_edifier_remote_rc20f_remote_for_s2000pro` | 39 × 160 × 13 | 80 | free | — | [Edifier Remote - RC20F remote for S2000Pro](https://www.edifier-online.com/products/edifier-s2000pro-remote) |
+| `pbr_edifier_remote_rc13d_remote_control_for_r1380db` | 48 × 135 × 14 | 100 | free | — | [Edifier Remote - RC13D Remote Control for R1380DB](https://www.edifier-online.com/products/remote-rc13d-remote-control-for-r1380db) |
 | `pbr_viltrox_af_40mm_f1_2_pro_aps_c_lens_for_fujifilm_x_m` | 72.9 × 72.9 × 91.6 | 412 | free | — | [Viltrox AF 40mm F1.2 Pro APS-C Lens for Fujifilm X-Mount](https://www.viltrox.com/products/af-40mm-f1-2-xf) |
 | `pbr_viltrox_af_35mm_f1_4_pro_full_frame_lens_for_sony_e` | 82.8 × 82.8 × 109.5 | 760 | free | — | [Viltrox AF 35mm F1.4 Pro Full- Frame Lens for Sony E-Mount](https://www.viltrox.com/products/af-35mm-f1-4-fe) |
 | `pbr_viltrox_af_50mm_f2_0_air_full_frame_lens_for_leica_l` | 75.1 × 75.1 × 88.9 | 412 | free | — | [Viltrox AF 50mm F2.0 Air Full-Frame Lens for Leica L-Mount](https://www.viltrox.com/products/af-50mm-f2-0-l) |

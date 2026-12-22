@@ -101,7 +101,7 @@ def test_normalized_layout_report(monkeypatch):
     assert rows.encode() == (DOCS / "daily-layouts.csv").read_bytes()
     groups = {row["id"]: row["group_first_number"] for row in csv.DictReader(rows.splitlines())}
     assert groups.keys() == daily.MODELS.keys()
-    assert len(set(groups.values())) == 272
+    assert len(set(groups.values())) == 282
 
 
 @pytest.mark.parametrize(
@@ -209,3 +209,39 @@ def test_docks_and_storage():
     drawers = [s for s in docks["raid"] if s.material == "24242c"]
     assert len({s.center[2] for s in drawers}) == 5
     assert all(s.size[0] > 3 * s.size[2] for s in drawers)
+
+
+def test_mouse_shells_and_controls():
+    mice = {v.variant: n for n, v in daily.MODELS.items() if v.form in {"mouse", "vertical_mouse"}}
+    with (DOCS / "daily-layouts.csv").open(encoding="utf-8") as stream:
+        groups = {
+            r["group_first_number"] for r in csv.DictReader(stream) if r["id"] in mice.values()
+        }
+    assert len(groups) == len(mice) == 10
+    m1 = daily.recipe(mice["m1"]).shapes
+    assert np.ptp(ra.load(mice["m1"]).bounds, axis=0) * 1000 == pytest.approx((57.2, 111, 31.8))
+    (shell,) = [s for s in m1 if s.material == "606066"]
+    (panel,) = [s for s in m1 if s.material == "222225"]
+    (wheel,) = [s for s in m1 if s.material == "747477"]
+    assert shell.kind == panel.kind == wheel.kind == "sculpt"
+    assert 0.75 < panel.size[0] / shell.size[0] < 0.9
+    assert 0.5 < panel.size[1] / shell.size[1] < 0.6
+    assert wheel.center[1] < panel.center[1] < shell.center[1]
+    # Only the wired C1 has a lead extending past the front of the housing.
+    for variant in ("m1", "c1"):
+        parts = daily.recipe(mice[variant]).shapes
+        assert any(s.kind == "tube" and s.center[1] < -55 for s in parts) == (variant == "c1")
+    for variant in ("vertical", "bm27"):
+        size = np.ptp(ra.load(mice[variant]).bounds, axis=0)
+        assert size[2] > 0.9 * size[0]
+
+
+def test_remote_layouts():
+    for n, v in daily.MODELS.items():
+        if v.form != "remote":
+            continue
+        parts = daily.recipe(n).shapes
+        labels = {s.data[1] for s in parts if s.kind == "box" and len(s.data) > 1}
+        assert {"EDIFIER", "+", "-", ">||", "<<", ">>"} <= labels
+        assert ("DYNAMIC" in labels) == (v.variant == "rc20")
+        assert ("LINE 2" in labels) == (v.variant == "rc13")
