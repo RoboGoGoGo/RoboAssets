@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock3,
   LayoutGrid,
   List,
   Search,
@@ -358,7 +359,7 @@ function Empty() {
 }
 
 export function Library() {
-  const { catalog, route, saved } = useStudio();
+  const { catalog, route, saved, go } = useStudio();
   const [filtering, setFiltering] = useState(false);
   const section = route.section ?? "models";
   const models = section === "models";
@@ -384,6 +385,27 @@ export function Library() {
     >
       <div className="library-head">
         <h1>{titles[section]}</h1>
+        {models && (
+          <button
+            type="button"
+            className="btn latest-btn"
+            aria-pressed={route.added === "latest"}
+            title="Show only the most recently added models"
+            onClick={() =>
+              go(
+                {
+                  ...route,
+                  added: route.added === "latest" ? undefined : "latest",
+                  page: undefined,
+                },
+                "replace",
+              )
+            }
+          >
+            <Clock3 size={17} />
+            Latest
+          </button>
+        )}
         <SearchBox />
         {models && (
           <button

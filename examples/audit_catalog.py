@@ -69,7 +69,22 @@ def sheet(fields):
     return stream, writer
 
 
-def audit():
+def latest_presets(designs, previous):
+    """Keep a batch until a new design appears, including every width of each design."""
+    added, retained = set(), set()
+    for design in designs:
+        ids = design.preset_ids
+        if not any(name in previous for name in ids):
+            added.update(ids)
+        elif any(previous.get(name, {}).get("latest") for name in ids):
+            retained.update(ids)
+    return added or retained
+
+
+def audit(previous=ARCHIVE):
+    with ZipFile(previous) as archive:
+        prior = json.loads(archive.read("quality.json"))["items"]
+    latest = latest_presets(ra.designs(), prior)
     inventory, rows = sheet(
         (
             "id",
@@ -196,6 +211,7 @@ def audit():
         )
         items[name] = {
             **asdict(quality),
+            **({"latest": True} if name in latest else {}),
             **({"specification": asdict(LAB_BOTTLES[name])} if name in LAB_BOTTLES else {}),
             "mass": grams,
             "colliders": collision,
@@ -225,6 +241,7 @@ def audit():
         ),
         "README.txt": """RoboAssets catalog audit. Moving masses are model estimates.
 The lab_bottles series uses supplier diameter, height with cap, nominal closure size and bore.
+In quality.json, latest marks all widths of the most recently added designs.
 Other dimensions are estimates. Collection identifies the individual ID. A product line may
 include several different packages or representations, identified in product_variants.
 Fixed hardware has no simulated mass. Moving mass on articulated models covers moving links only.
@@ -246,8 +263,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--output", type=Path, default=ARCHIVE)
+    parser.add_argument(
+        "--previous", type=Path, help="Prior published audit when starting a new release"
+    )
     args = parser.parse_args()
-    files = audit()
+    previous = args.previous or (args.output if args.output.exists() else ARCHIVE)
+    files = audit(previous)
     print(files["summary.json"])
     if args.check:
         with ZipFile(args.output) as archive:

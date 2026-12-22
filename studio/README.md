@@ -4,6 +4,8 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 The model library has **6,049 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
 
+Select [Latest](http://127.0.0.1:3019/?added=latest) beside the search box to see the newest batch of designs. You can narrow it by collection, category, search or any other filter. Select **Latest** again to keep your other filters. The link follows the newest batch as the catalog grows.
+
 Compare the [16 loose ingredients for sorting](http://127.0.0.1:3019/?collection=products&family=produce&action=sort). Select the fig and chestnut mushroom to compare their grasp heights at the same 48 mm width.
 
 Browse the [218 everyday products](http://127.0.0.1:3019/?collection=products&q=everyday+products) added across 28 families. Try `Exodia`, `Klein Tools`, `Cheerios` or `Duncan Imperial` to find individual models.
@@ -135,6 +137,8 @@ To deploy, serve the contents of `out/` at the root of a static HTTP origin. The
 `npm run prepare:catalog` reads the release version in `../pyproject.toml` and extracts the embedded records from the matching [offline browser export](../examples/export_browser.py). It validates GLB nodes and placement references, derives mechanism filters from real joints, and writes a compressed search index, per-entry data and previews, archive downloads and license notices under the ignored `public/catalog/` directory. Development reuses the prepared catalog while the inputs and generated file list match. A first launch or changed release prepares it automatically. Tests, production builds and an explicit `npm run prepare:catalog` always check the full catalog. Keep release archives in `../docs/` synchronized with the Python sources.
 
 The checked-in `studio-previews-<version>.zip` contains 480 × 360 WebP model renders, 864 × 576 room and set renders, and a digest covering the browser and robot archives. The small thumbnails embedded in the standalone HTML stay in that viewer. Studio checks that the entire preview archive matches the release and the expected image sizes before replacing the public catalog.
+
+When publishing models, run `python examples/audit_catalog.py` from the RoboAssets root before preparing Studio. The audit compares preset IDs with the existing quality archive. A design joins the new batch when none of its preset IDs appeared previously. All widths of that design appear together. Rebuilding without new designs keeps the current selection. When changing release versions, pass `--previous docs/quality-<old-version>.zip` on the first run.
 
 To refresh the retail supplement, run `python examples/export_retail.py` from the RoboAssets root with the exchange extra installed. From `studio/`, run `npm run previews -- --retail` and `npm run prepare:catalog`. The first command packs the staged models and their previews in `docs/retail-0.21.0.zip`. This keeps the original offline browser and its previews unchanged. When folding these models into a new base release, remove the separate retail supplement from Studio preparation to avoid duplicate IDs.
 

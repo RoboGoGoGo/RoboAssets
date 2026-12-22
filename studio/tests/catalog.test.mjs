@@ -828,3 +828,32 @@ test("produce for sorting has two opposing grasps in the Studio download", () =>
     assert(Math.abs(1000 * span - item.size[0]) < 1e-6, item.name);
   }
 });
+
+test("latest filters designs before counts, search, and sorting", () => {
+  const latest = { added: "latest" };
+  const expected = catalog.designs.filter((model) => model.quality.latest);
+  assert(expected.length > 0 && expected.length < catalog.designs.length);
+  const { result, counts, total } = catalog.search(latest, new Set());
+  assert.equal(total, expected.length);
+  assert.equal(
+    Object.values(counts).reduce((a, b) => a + b, 0),
+    total,
+  );
+  assert.deepEqual(new Set(result), new Set(expected));
+  const model = expected[0];
+  const route = {
+    ...latest,
+    q: model.name,
+    family: model.family,
+    category: category(model),
+    motion: model.motion,
+    sort: "name",
+  };
+  assert.deepEqual(readRoute(href(route).slice(1)), route);
+  assert(ids(route).includes(model.name));
+  assert.equal(search({ ...latest, min: "999999" }).length, 0);
+  assert.deepEqual(readRoute("?added=unknown"), {});
+  assert.deepEqual(readRoute("?section=sets&added=latest"), {
+    section: "sets",
+  });
+});

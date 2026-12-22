@@ -62,8 +62,10 @@ const names: Record<Filter, string> = {
   min: "Min. width (mm)",
   max: "Max. width (mm)",
   feature: "Feature",
+  added: "Added",
 };
 function optionName(filter: Filter, id: string) {
+  if (filter === "added") return "Latest models";
   if (filter === "feature" && Object.hasOwn(features, id))
     return features[id as keyof typeof features];
   if (filter === "motion" && Object.hasOwn(motionLabels, id))
@@ -201,7 +203,9 @@ export function AppliedFilters() {
           onClick={() =>
             go({ ...route, page: undefined, [key]: undefined }, "replace")
           }
-          aria-label={"Remove " + names[key]}
+          aria-label={
+            "Remove " + (key === "added" ? "Latest models" : names[key])
+          }
         >
           {optionName(key, route[key]!)}
           <X size={13} />
@@ -227,6 +231,7 @@ export function FilterDialog({ close }: { close: () => void }) {
     ...catalog.filters,
     motion: Object.keys(motionLabels),
     feature: Object.keys(features),
+    added: ["latest"],
     mechanism: ["slide", "hinge"],
   };
   const next = { ...clearFilters(route), ...values };

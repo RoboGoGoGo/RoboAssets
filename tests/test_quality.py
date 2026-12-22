@@ -82,3 +82,19 @@ def test_free_grasp_sites_are_discoverable():
         if e.name not in tagged and "grasp" in ra.load(e.name).affordances()
     ]
     assert not missing
+
+
+def test_latest_batch_tracks_designs_across_rebuilds():
+    import runpy
+
+    latest = runpy.run_path(str(ROOT / "examples/audit_catalog.py"))["latest_presets"]
+    cup = ra.design_for("cup")
+    line = ra.design_for("sandstone_citadel_203mm")
+    previous = {"cup": {"latest": True}}
+    assert latest([cup], previous) == {"cup"}
+    assert latest([cup, line], previous) == set(line.preset_ids)
+    # An existing design gaining stock widths does not displace the current batch.
+    previous[line.default_id] = {}
+    assert latest([cup, line], previous) == {"cup"}
+    previous = {line.default_id: {"latest": True}}
+    assert latest([line], previous) == set(line.preset_ids)

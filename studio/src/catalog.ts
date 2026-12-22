@@ -23,6 +23,7 @@ export interface Model extends Base {
   supplement?: string;
   quality?: {
     grade: "Q0" | "Q1";
+    latest?: boolean;
     kind: string;
     group: string;
     definition: string;
@@ -334,6 +335,7 @@ export const modelFilters = [
   "action",
   "environment",
   "feature",
+  "added",
   "min",
   "max",
 ] as const;
@@ -377,6 +379,7 @@ export function readRoute(query: string): Route {
     const val = p.get(key);
     if (val) route[key] = val;
   }
+  if (route.added !== "latest" || route.section) delete route.added;
   if (route.category && !Object.hasOwn(categories, route.category))
     delete route.category;
   for (const key of ["min", "max"] as const) {
@@ -424,6 +427,7 @@ export const features = {
 function matches(item: Model, r: Route) {
   if (
     (r.collection && item.quality?.collection !== r.collection) ||
+    (r.added === "latest" && !item.quality?.latest) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
     (r.environment && item.environment !== r.environment)
