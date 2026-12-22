@@ -3366,5 +3366,13 @@
   "cork_yoga_wheel": {
     "name": "Myga Cork Yoga Wheel",
     "source": "https://www.decathlon.co.uk/p/mp/myga-cork-yoga-wheel/f368a80b-f702-498b-9e1f-dda7784ee282/c27"
+  },
+  "classic_chef_knife": {
+    "name": "WÜSTHOF Classic 8\" Chef's Knife",
+    "source": "https://wusthof.com/products/wusthof-classic-8-cooks-knife-1040100120"
+  },
+  "classic_bread_knife": {
+    "name": "WÜSTHOF Classic 8\" Bread Knife",
+    "source": "https://wusthof.com/products/wusthof-classic-8-bread-knife-1040101020"
   }
 }

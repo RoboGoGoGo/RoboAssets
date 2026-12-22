@@ -11,6 +11,7 @@ import numpy as np
 import roboassets as ra
 from roboassets.consumer import CONSUMER
 from roboassets.exchange import _glb
+from roboassets.kitchen_knives import KNIVES
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
@@ -29,6 +30,7 @@ def build():
         | CONSUMER
         | PRODUCE.keys()
         | TEXTURED.keys()
+        | KNIVES.keys()
         | {"egg", "salad_tomato"}
     )
     with ZipFile(dest, "w") as archive:

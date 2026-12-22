@@ -251,6 +251,7 @@ def _glb(model):
     import trimesh as tm
 
     from .drinkware import loop
+    from .kitchen_knives import KNIVES
     from .printing import surface, texture
     from .robots import robot_design
     from .robots.bodywork import casings, rotation, skin
@@ -286,6 +287,12 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
+        if model.name in KNIVES and p.name in {"blade", "tang", "bolster", "upper", "lower"}:
+            from .kitchen_knives import knife_mesh
+
+            mesh, material, uv = knife_mesh(model.name, p)
+            add(mesh, p, p.name, material, uv)
+            continue
         if (
             model.name in TEXTURED
             and p.profile

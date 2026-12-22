@@ -542,7 +542,8 @@ function terms(item: Item) {
           item.quality?.definition === "data/consumer.json"
             ? "everyday products"
             : "",
-          item.quality?.definition === "textured_goods.py"
+          item.quality?.definition === "textured_goods.py" ||
+          item.quality?.definition === "kitchen_knives.py"
             ? "textured pbr"
             : "",
           item.product?.name,

@@ -15,6 +15,7 @@ import numpy as np
 
 import roboassets as ra
 from roboassets.consumer import CONSUMER
+from roboassets.kitchen_knives import KNIVES
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
@@ -26,6 +27,7 @@ SUPPLEMENT = (
     | CONSUMER
     | PRODUCE.keys()
     | TEXTURED.keys()
+    | KNIVES.keys()
     | {"egg", "salad_tomato"}
 )
 
@@ -204,7 +206,7 @@ def test_retail_downloads():
     with ZipFile(DOCS / f"retail-{VERSION}.zip") as archive:
         index = json.loads(archive.read("index.json"))
         assert index["version"] == VERSION and index["units"] == "mm"
-        assert len(index["models"]) == len(SUPPLEMENT) == 354
+        assert len(index["models"]) == len(SUPPLEMENT) == 356
         assert {row["name"] for row in index["models"]} == entries.keys() == SUPPLEMENT
         expected = {"README.txt", "LICENSE", "LICENSE-CONTENT", "index.json"}
         for row in index["models"]:

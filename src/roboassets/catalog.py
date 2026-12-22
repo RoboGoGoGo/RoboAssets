@@ -7,6 +7,7 @@ from .drinkware import DRINKWARE
 from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
 from .inventory import DESIGNS
+from .kitchen_knives import KNIVES
 from .kits import KITS
 from .machined import TURNINGS
 from .model import Asset, Finish, Part
@@ -52,6 +53,7 @@ ITEM_KINDS = (
     *RECIPES,
     *PRODUCE,
     *TEXTURED,
+    *KNIVES,
     *(k for k, d in DESIGNS.items() if d.grams),
     *(k for k, d in KITS.items() if d.motion == "free"),
     *softgoods.SOFT,
@@ -135,6 +137,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in KNIVES:
+        return KNIVES[kind].build(kind, finish)
     if kind in TEXTURED:
         return TEXTURED[kind].build(kind, finish)
     if kind in PRODUCE:
