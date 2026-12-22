@@ -69,22 +69,24 @@ def sheet(fields):
     return stream, writer
 
 
-def latest_presets(designs, previous):
-    """Keep a batch until a new design appears, including every width of each design."""
-    added, retained = set(), set()
+def design_batches(designs, previous):
+    """All widths of a design inherit the batch of its first published preset."""
+    next_batch = max((row["added_batch"] for row in previous.values()), default=0) + 1
+    batches = {}
     for design in designs:
         ids = design.preset_ids
-        if not any(name in previous for name in ids):
-            added.update(ids)
-        elif any(previous.get(name, {}).get("latest") for name in ids):
-            retained.update(ids)
-    return added or retained
+        batch = min(
+            (previous[name]["added_batch"] for name in ids if name in previous),
+            default=next_batch,
+        )
+        batches.update(dict.fromkeys(ids, batch))
+    return batches
 
 
 def audit(previous=ARCHIVE):
     with ZipFile(previous) as archive:
         prior = json.loads(archive.read("quality.json"))["items"]
-    latest = latest_presets(ra.designs(), prior)
+    batches = design_batches(ra.designs(), prior)
     inventory, rows = sheet(
         (
             "id",
@@ -211,7 +213,7 @@ def audit(previous=ARCHIVE):
         )
         items[name] = {
             **asdict(quality),
-            **({"latest": True} if name in latest else {}),
+            "added_batch": batches[name],
             **({"specification": asdict(LAB_BOTTLES[name])} if name in LAB_BOTTLES else {}),
             "mass": grams,
             "colliders": collision,
@@ -241,13 +243,13 @@ def audit(previous=ARCHIVE):
         ),
         "README.txt": """RoboAssets catalog audit. Moving masses are model estimates.
 The lab_bottles series uses supplier diameter, height with cap, nominal closure size and bore.
-In quality.json, latest marks all widths of the most recently added designs.
 Other dimensions are estimates. Collection identifies the individual ID. A product line may
 include several different packages or representations, identified in product_variants.
 Fixed hardware has no simulated mass. Moving mass on articulated models covers moving links only.
 Q0 has no direct product identity. Component, family, size and candidate references are comparisons only.
 Q1 identifies a real reference product. Measurements, appearance and operation remain unverified.
 Use ra.reference(annotation) for sites supplied by an annotated configuration.
+In quality.json, added_batch orders designs by first catalog appearance, newest last.
 Definition paths are relative to src/roboassets. Use ra.load(id) for the base shape.
 Groups retain all preset IDs. They share a width series or the first module in an assembly.
 Similar pairs share primitive types and profiles with normalized positions and half extents

@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock3,
   LayoutGrid,
   List,
   Search,
@@ -245,11 +244,16 @@ function Tools({ selected }: { selected: Item[] }) {
             )
           }
         >
-          {Object.entries(sorts).map(([id, title]) => (
-            <option key={id} value={id}>
-              {title}
-            </option>
-          ))}
+          {Object.entries(sorts)
+            .filter(
+              ([id]) =>
+                id !== "latest" || !route.section || route.section === "models",
+            )
+            .map(([id, title]) => (
+              <option key={id} value={id}>
+                {title}
+              </option>
+            ))}
         </select>
       </label>
       <div className="view-switch">
@@ -359,7 +363,7 @@ function Empty() {
 }
 
 export function Library() {
-  const { catalog, route, saved, go } = useStudio();
+  const { catalog, route, saved } = useStudio();
   const [filtering, setFiltering] = useState(false);
   const section = route.section ?? "models";
   const models = section === "models";
@@ -385,27 +389,6 @@ export function Library() {
     >
       <div className="library-head">
         <h1>{titles[section]}</h1>
-        {models && (
-          <button
-            type="button"
-            className="btn latest-btn"
-            aria-pressed={route.added === "latest"}
-            title="Show only the most recently added models"
-            onClick={() =>
-              go(
-                {
-                  ...route,
-                  added: route.added === "latest" ? undefined : "latest",
-                  page: undefined,
-                },
-                "replace",
-              )
-            }
-          >
-            <Clock3 size={17} />
-            Latest
-          </button>
-        )}
         <SearchBox />
         {models && (
           <button

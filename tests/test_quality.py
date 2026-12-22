@@ -84,17 +84,17 @@ def test_free_grasp_sites_are_discoverable():
     assert not missing
 
 
-def test_latest_batch_tracks_designs_across_rebuilds():
+def test_creation_order_survives_rebuilds_and_new_widths():
     import runpy
 
-    latest = runpy.run_path(str(ROOT / "examples/audit_catalog.py"))["latest_presets"]
+    batches = runpy.run_path(str(ROOT / "examples/audit_catalog.py"))["design_batches"]
     cup = ra.design_for("cup")
     line = ra.design_for("sandstone_citadel_203mm")
-    previous = {"cup": {"latest": True}}
-    assert latest([cup], previous) == {"cup"}
-    assert latest([cup, line], previous) == set(line.preset_ids)
-    # An existing design gaining stock widths does not displace the current batch.
-    previous[line.default_id] = {}
-    assert latest([cup, line], previous) == {"cup"}
-    previous = {line.default_id: {"latest": True}}
-    assert latest([line], previous) == set(line.preset_ids)
+    previous = {"cup": {"added_batch": 2}, line.default_id: {"added_batch": 1}}
+    designs = [cup, line, ra.design_for("egg"), ra.design_for("radish")]
+    order = batches(designs, previous)
+    assert order["cup"] == 2
+    assert {order[name] for name in line.preset_ids} == {1}
+    assert order["egg"] == order["radish"] == 3
+    published = {name: {"added_batch": n} for name, n in order.items()}
+    assert batches(reversed(designs), published) == order

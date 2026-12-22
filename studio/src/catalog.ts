@@ -23,7 +23,7 @@ export interface Model extends Base {
   supplement?: string;
   quality?: {
     grade: "Q0" | "Q1";
-    latest?: boolean;
+    added_batch: number;
     kind: string;
     group: string;
     definition: string;
@@ -320,6 +320,7 @@ export function normalize(text: string) {
 }
 export const sorts = {
   featured: "Featured",
+  latest: "Latest",
   name: "Name A–Z",
   small: "Narrowest first",
   large: "Widest first",
@@ -335,7 +336,6 @@ export const modelFilters = [
   "action",
   "environment",
   "feature",
-  "added",
   "min",
   "max",
 ] as const;
@@ -379,7 +379,6 @@ export function readRoute(query: string): Route {
     const val = p.get(key);
     if (val) route[key] = val;
   }
-  if (route.added !== "latest" || route.section) delete route.added;
   if (route.category && !Object.hasOwn(categories, route.category))
     delete route.category;
   for (const key of ["min", "max"] as const) {
@@ -389,7 +388,10 @@ export function readRoute(query: string): Route {
   const page = Number(p.get("page"));
   if (Number.isSafeInteger(page) && page > 1) route.page = page;
   const sort = p.get("sort") as Sort;
-  if (Object.hasOwn(sorts, sort) && sort !== "featured") route.sort = sort;
+  if (sort === "latest" || (!sort && p.get("added") === "latest")) {
+    if (!route.section) route.sort = "latest";
+  } else if (Object.hasOwn(sorts, sort) && sort !== "featured")
+    route.sort = sort;
   if (p.get("view") === "list") route.view = "list";
   return route;
 }
@@ -427,7 +429,6 @@ export const features = {
 function matches(item: Model, r: Route) {
   if (
     (r.collection && item.quality?.collection !== r.collection) ||
-    (r.added === "latest" && !item.quality?.latest) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
     (r.environment && item.environment !== r.environment)
@@ -696,7 +697,11 @@ export function createCatalog(manifest: Manifest) {
       if (route.category && route.category !== key) continue;
       result.push(item);
     }
-    if (sort === "name")
+    if (sort === "latest") {
+      const batch = (item: Item) =>
+        item.kind === "model" ? (item.quality?.added_batch ?? 0) : 0;
+      result.sort((a, b) => batch(b) - batch(a));
+    } else if (sort === "name")
       result.sort((a, b) =>
         collator.compare(
           products && a.kind === "model" ? a.product!.name : itemTitle(a),

@@ -829,31 +829,37 @@ test("produce for sorting has two opposing grasps in the Studio download", () =>
   }
 });
 
-test("latest filters designs before counts, search, and sorting", () => {
-  const latest = { added: "latest" };
-  const expected = catalog.designs.filter((model) => model.quality.latest);
-  assert(expected.length > 0 && expected.length < catalog.designs.length);
-  const { result, counts, total } = catalog.search(latest, new Set());
-  assert.equal(total, expected.length);
-  assert.equal(
-    Object.values(counts).reduce((a, b) => a + b, 0),
-    total,
-  );
-  assert.deepEqual(new Set(result), new Set(expected));
-  const model = expected[0];
-  const route = {
-    ...latest,
-    q: model.name,
-    family: model.family,
-    category: category(model),
-    motion: model.motion,
-    sort: "name",
-  };
-  assert.deepEqual(readRoute(href(route).slice(1)), route);
-  assert(ids(route).includes(model.name));
-  assert.equal(search({ ...latest, min: "999999" }).length, 0);
-  assert.deepEqual(readRoute("?added=unknown"), {});
-  assert.deepEqual(readRoute("?section=sets&added=latest"), {
-    section: "sets",
-  });
+test("Latest orders every matching design by publication batch", () => {
+  for (const filters of [
+    {},
+    { collection: "products" },
+    { motion: "free", q: "bottle" },
+    { family: "produce", max: "60" },
+  ]) {
+    const route = { ...filters, sort: "latest" };
+    assert.deepEqual(readRoute(href(route).slice(1)), route);
+    const featured = catalog.search(filters, new Set());
+    const latest = catalog.search(route, new Set());
+    assert.equal(latest.total, featured.total);
+    assert.deepEqual(latest.counts, featured.counts);
+    assert.deepEqual(new Set(latest.result), new Set(featured.result));
+    const batches = latest.result.map((item) => item.quality.added_batch);
+    assert(batches.every(Number.isInteger));
+    assert.deepEqual(
+      batches,
+      [...batches].sort((a, b) => b - a),
+    );
+  }
+  const ordered = ids({ sort: "latest" });
+  for (const [recent, earlier] of [
+    ["radish", "egg"],
+    ["egg", "mobile_panda"],
+    ["mobile_panda", "cheerios_box"],
+    ["cheerios_box", "cup"],
+  ]) {
+    assert(ordered.includes(recent) && ordered.includes(earlier));
+    assert(ordered.indexOf(recent) < ordered.indexOf(earlier));
+  }
+  assert.deepEqual(readRoute("?added=latest"), { sort: "latest" });
+  assert.deepEqual(readRoute("?section=sets&sort=latest"), { section: "sets" });
 });
