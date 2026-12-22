@@ -13,10 +13,10 @@ import {
   types,
   checkPreview,
 } from "./release.mjs";
-const staged =
-  process.argv[2] === "--retail"
-    ? unzipSync(readFileSync("generated/retail.zip"))
-    : null;
+const pack = process.argv[2]?.slice(2);
+const staged = ["retail", "studio200"].includes(pack)
+  ? unzipSync(readFileSync(`generated/${pack}.zip`))
+  : null;
 const {
   version,
   entries,
@@ -128,10 +128,10 @@ try {
     for (const [name, data] of Object.entries(previews))
       staged["previews/" + name] = data;
     writeFileSync(
-      `../docs/retail-${version}.zip`,
+      `../docs/${pack}-${version}.zip`,
       zipSync(staged, { level: 6, mtime: new Date(2020, 0, 1) }),
     );
-    console.log("Packed", count, "retail models and previews");
+    console.log("Packed", count, pack, "models and previews");
   } else if (!args.length || meshesOnly) {
     previews["meshes.sha256"] = Buffer.from(meshDigest);
     previews["source.sha256"] = Buffer.from(hash + "\n");

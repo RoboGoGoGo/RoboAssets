@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10711);
-  assert.equal(catalog.filters.family.length, 449);
-  assert.equal(catalog.designs.length, 6071);
+  assert.equal(models.length, 10909);
+  assert.equal(catalog.filters.family.length, 456);
+  assert.equal(catalog.designs.length, 6269);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -51,7 +51,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 9);
+  assert.equal(catalog.downloads.length, 10);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -723,7 +723,7 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 840);
+  assert.equal(products.length, 1038);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,
@@ -867,8 +867,8 @@ test("Latest orders every matching design by publication batch", () => {
 
 test("textured models carry their material maps in the Studio GLB", () => {
   const goods = search({ q: "textured pbr", collection: "products" });
-  assert.equal(goods.length, 22);
-  assert.equal(new Set(goods.map(category)).size, 6);
+  assert.equal(goods.length, 220);
+  assert.equal(new Set(goods.map(category)).size, 8);
   for (const item of goods) {
     const { glb } = decodeAsset(packet(item.name), item);
     const bytes = Buffer.from(glb);
@@ -883,6 +883,40 @@ test("textured models carry their material maps in the Studio GLB", () => {
           m.pbrMetallicRoughness.metallicRoughnessTexture,
       ),
       item.name,
+    );
+  }
+});
+
+test("Studio 200 contains eight categories of 25 distinct download pairs", () => {
+  const pack = catalog.downloads.find(({ id }) => id === "studio200");
+  const files = unzipSync(read(pack.file));
+  const { models } = JSON.parse(Buffer.from(files["index.json"]));
+  assert.equal(models.length, 200);
+  const found = search({ q: "studio200", collection: "products" });
+  assert.deepEqual(
+    found.map((item) => item.name).sort(),
+    models.map((item) => item.name).sort(),
+  );
+  const groups = new Set(found.map(category));
+  assert.equal(groups.size, 8);
+  for (const group of groups)
+    assert.equal(
+      found.filter((item) => category(item) === group).length,
+      25,
+      group,
+    );
+  for (const { name, family } of models) {
+    const { glb } = decodeAsset(packet(name), byName.get(name));
+    assert(Buffer.from(glb).equals(files[family + "/" + name + ".glb"]), name);
+    assert(
+      Buffer.from(packet(name).native, "base64").equals(
+        files[family + "/" + name + ".ggg"],
+      ),
+      name,
+    );
+    assert(
+      read(name + ".webp").equals(files["previews/" + name + ".webp"]),
+      name,
     );
   }
 });

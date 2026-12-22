@@ -14,6 +14,7 @@ from zipfile import ZipFile
 import numpy as np
 
 import roboassets as ra
+from roboassets.collection import DESIGNS as STUDIO
 from roboassets.consumer import CONSUMER
 from roboassets.kitchen_knives import KNIVES
 from roboassets.molded import MOLDED
@@ -21,7 +22,7 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.textured_goods import GOODS as TEXTURED
 
-SUPPLEMENT = (
+RETAIL_NAMES = (
     RETAIL.keys()
     | MOLDED.keys()
     | CONSUMER
@@ -31,6 +32,7 @@ SUPPLEMENT = (
     | {"egg", "salad_tomato"}
 )
 
+SUPPLEMENT = RETAIL_NAMES | STUDIO.keys()
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
@@ -202,12 +204,12 @@ def test_offline_downloads():
 
 
 def test_retail_downloads():
-    entries = {e.name: e for e in ra.search() if e.name in SUPPLEMENT}
+    entries = {e.name: e for e in ra.search() if e.name in RETAIL_NAMES}
     with ZipFile(DOCS / f"retail-{VERSION}.zip") as archive:
         index = json.loads(archive.read("index.json"))
         assert index["version"] == VERSION and index["units"] == "mm"
-        assert len(index["models"]) == len(SUPPLEMENT) == 356
-        assert {row["name"] for row in index["models"]} == entries.keys() == SUPPLEMENT
+        assert len(index["models"]) == len(RETAIL_NAMES) == 356
+        assert {row["name"] for row in index["models"]} == entries.keys() == RETAIL_NAMES
         expected = {"README.txt", "LICENSE", "LICENSE-CONTENT", "index.json"}
         for row in index["models"]:
             name = row["name"]

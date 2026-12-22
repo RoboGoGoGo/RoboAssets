@@ -1,5 +1,8 @@
 """Stage the retail supplement for Studio. Finish with npm run previews -- --retail."""
 
+import argparse
+import csv
+import io
 import json
 from dataclasses import asdict
 from importlib.metadata import version
@@ -9,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import numpy as np
 
 import roboassets as ra
+from roboassets import collection
 from roboassets.consumer import CONSUMER
 from roboassets.exchange import _glb
 from roboassets.kitchen_knives import KNIVES
@@ -20,8 +24,9 @@ from roboassets.textured_goods import GOODS as TEXTURED
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build():
-    dest = ROOT / "studio/generated/retail.zip"
+def build(*, studio200=False):
+    pack = "studio200" if studio200 else "retail"
+    dest = ROOT / f"studio/generated/{pack}.zip"
     dest.parent.mkdir(exist_ok=True)
     rows = []
     names = (
@@ -33,6 +38,10 @@ def build():
         | KNIVES.keys()
         | {"egg", "salad_tomato"}
     )
+    if studio200:
+        names = collection.DESIGNS.keys() | KNIVES.keys()
+        if len(names) != 200:
+            raise ValueError("Studio 200 requires 200 unique IDs")
     with ZipFile(dest, "w") as archive:
 
         def write(path, data):
@@ -59,16 +68,57 @@ def build():
             )
         if names != {r["name"] for r in rows}:
             raise ValueError("Missing retail models")
+        if studio200:
+            output = io.StringIO()
+            writer = csv.writer(output)
+            writer.writerow(
+                (
+                    "number",
+                    "category",
+                    "id",
+                    "product",
+                    "source",
+                    "x_mm",
+                    "y_mm",
+                    "z_mm",
+                    "estimated_g",
+                    "glb",
+                    "ggg",
+                    "preview",
+                )
+            )
+            for number, row in enumerate(rows, 1):
+                label = row["name"]
+                family = row["family"]
+                stem = f"{family}/{label}"
+                grams = round(1000 * sum(p.mass for p in ra.load(label).parts), 2)
+                writer.writerow(
+                    (
+                        number,
+                        family,
+                        label,
+                        row["product"]["name"],
+                        row["product"]["source"],
+                        *row["size"],
+                        grams,
+                        stem + ".glb",
+                        stem + ".ggg",
+                        "previews/" + label + ".webp",
+                    )
+                )
+            write("inventory.csv", output.getvalue().encode())
         write(
             "index.json",
             json.dumps({"version": version("roboassets"), "units": "mm", "models": rows}, indent=2),
         )
         write(
             "README.txt",
-            "RoboAssets retail supplement by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. All containers are rigid.\n",
+            f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates.\n",
         )
     print(f"Staged {len(rows)} products in {dest}")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--studio200", action="store_true")
+    build(**vars(parser.parse_args()))

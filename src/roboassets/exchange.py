@@ -250,6 +250,7 @@ def portable_shapes(model, parts):
 def _glb(model):
     import trimesh as tm
 
+    from . import collection
     from .drinkware import loop
     from .kitchen_knives import KNIVES
     from .printing import surface, texture
@@ -287,6 +288,13 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
+        if model.name in collection.DESIGNS:
+            from .collection.visual import visual
+
+            shape = collection.recipe(model.name).shapes[int(p.name.rsplit("_", 1)[1])]
+            mesh, material, uv = visual(shape, p)
+            add(mesh, p, p.name, material, uv)
+            continue
         if model.name in KNIVES and p.name in {"blade", "tang", "bolster", "upper", "lower"}:
             from .kitchen_knives import knife_mesh
 

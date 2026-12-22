@@ -3374,5 +3374,797 @@
   "classic_bread_knife": {
     "name": "WÜSTHOF Classic 8\" Bread Knife",
     "source": "https://wusthof.com/products/wusthof-classic-8-bread-knife-1040101020"
+  },
+  "pbr_kitchen_shears": {
+    "name": "OXO Good Grips Kitchen and Herb Scissors",
+    "source": "https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html"
+  },
+  "pbr_swivel_peeler": {
+    "name": "OXO Good Grips Swivel Peeler",
+    "source": "https://www.oxo.com/swivel-peeler-349.html"
+  },
+  "pbr_garlic_press": {
+    "name": "OXO Garlic Press",
+    "source": "https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html"
+  },
+  "pbr_balloon_whisk": {
+    "name": "OXO 11-inch Balloon Whisk",
+    "source": "https://www.oxo.com/11-in-balloon-whisk.html"
+  },
+  "pbr_soup_ladle": {
+    "name": "OXO Stainless Steel Ladle",
+    "source": "https://www.oxo.com/stainless-steel-ladle.html"
+  },
+  "pbr_silicone_spatula": {
+    "name": "OXO Silicone Everyday Spatula, Jam",
+    "source": "https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html"
+  },
+  "pbr_serving_tongs": {
+    "name": "OXO 9-inch Tongs",
+    "source": "https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html"
+  },
+  "pbr_measuring_spoons": {
+    "name": "OXO Stainless Steel Measuring Spoon Set",
+    "source": "https://www.oxo.com/stainless-steel-measuring-spoons.html"
+  },
+  "pbr_cast_iron_skillet": {
+    "name": "Lodge Classic Cast Iron Skillet",
+    "source": "https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet"
+  },
+  "pbr_steel_wok": {
+    "name": "IKEA 365+ Wok",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/"
+  },
+  "pbr_enameled_dutch_oven": {
+    "name": "Le Creuset Round Dutch Oven",
+    "source": "https://www.lecreuset.com/signature-round-dutch-oven-4-1-2-qt-thyme/21177024173051.html"
+  },
+  "pbr_frying_pan": {
+    "name": "IKEA 365+ Frying Pan",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-frying-pan-stainless-steel-non-stick-coating-60580708/"
+  },
+  "pbr_pressure_cooker": {
+    "name": "Presto 6-Quart Stainless Steel Pressure Cooker",
+    "source": "https://www.gopresto.com/product/6-quart-stainless-steel-pressure-cooker-01365"
+  },
+  "pbr_electric_kettle": {
+    "name": "Hamilton Beach 41065 Electric Kettle",
+    "source": "https://hamiltonbeach.com/1-liter-electric-kettle-gray-and-stainless-41065"
+  },
+  "pbr_french_press": {
+    "name": "BODUM CHAMBORD French Press",
+    "source": "https://www.bodum.com/pt/pt/1928-16tr-10-chambord"
+  },
+  "pbr_moka_pot": {
+    "name": "Bialetti Moka Express 3 Cup",
+    "source": "https://www.bialetti.com/au_en/moka-express-3-cup.html"
+  },
+  "pbr_ceramic_teapot": {
+    "name": "IKEA LYSRÄKA Teapot",
+    "source": "https://www.ikea.com/us/en/p/lysraeka-teapot-white-50621912/"
+  },
+  "pbr_milk_pitcher": {
+    "name": "IKEA MÅTTLIG Milk-frothing Jug",
+    "source": "https://www.ikea.com/us/en/p/mattlig-milk-frothing-jug-stainless-steel-50149843/"
+  },
+  "pbr_colander": {
+    "name": "IKEA KLOCKREN Colander",
+    "source": "https://www.ikea.com/us/en/p/klockren-colander-stainless-steel-20633761/"
+  },
+  "pbr_citrus_juicer": {
+    "name": "OXO Wooden Reamer",
+    "source": "https://www.oxo.com/wooden-reamer.html"
+  },
+  "pbr_chopping_block": {
+    "name": "IKEA APTITLIG Butcher Block",
+    "source": "https://www.ikea.com/us/en/p/aptitlig-butcher-block-bamboo-00233429/"
+  },
+  "pbr_measuring_jug": {
+    "name": "Pyrex 2-Cup Measuring Cup",
+    "source": "https://pyrexhome.com/products/pyrex-2-cup-measuring-cup"
+  },
+  "pbr_ceramic_mug": {
+    "name": "IKEA FÄRGRIK Mug",
+    "source": "https://www.ikea.com/us/en/p/faergrik-mug-stoneware-white-60143992/"
+  },
+  "pbr_banana": {
+    "name": "Yorkshire Greengrocer Banana",
+    "source": "https://thegreengrocer.co.uk/product/bananas/"
+  },
+  "pbr_pineapple": {
+    "name": "Yorkshire Greengrocer Pineapple",
+    "source": "https://thegreengrocer.co.uk/product/pineapple/"
+  },
+  "pbr_mango": {
+    "name": "Yorkshire Greengrocer Mango",
+    "source": "https://thegreengrocer.co.uk/product/mango/"
+  },
+  "pbr_coconut": {
+    "name": "Walmart Fresh Coconut",
+    "source": "https://business.walmart.com/ip/Fresh-Coconut-Each-1-Count/51259381"
+  },
+  "pbr_dragon_fruit": {
+    "name": "Walmart Fresh Dragon Fruit",
+    "source": "https://business.walmart.com/ip/Fresh-Dragon-Fruit-Each/638705858"
+  },
+  "pbr_broccoli": {
+    "name": "Yorkshire Greengrocer Broccoli",
+    "source": "https://thegreengrocer.co.uk/product/calabrese-broccoli/"
+  },
+  "pbr_cauliflower": {
+    "name": "Yorkshire Greengrocer Cauliflower",
+    "source": "https://thegreengrocer.co.uk/product/cauliflower/"
+  },
+  "pbr_carrot": {
+    "name": "Yorkshire Greengrocer Carrot (one from pack)",
+    "source": "https://thegreengrocer.co.uk/product/carrot-pack/"
+  },
+  "pbr_bell_pepper": {
+    "name": "Yorkshire Greengrocer Red Pepper",
+    "source": "https://thegreengrocer.co.uk/product/red-pepper/"
+  },
+  "pbr_cucumber": {
+    "name": "Yorkshire Greengrocer Cucumber",
+    "source": "https://thegreengrocer.co.uk/product/cucumber/"
+  },
+  "pbr_sweet_corn": {
+    "name": "Walmart Fresh Sweet Corn (one cob)",
+    "source": "https://www.walmart.com/ip/51259410"
+  },
+  "pbr_potato": {
+    "name": "Yorkshire Greengrocer Washed White Potato",
+    "source": "https://thegreengrocer.co.uk/product/washed-white-potatoes/"
+  },
+  "pbr_sweet_potato": {
+    "name": "Walmart Whole Sweet Potato",
+    "source": "https://www.walmart.com/ip/44390964"
+  },
+  "pbr_pumpkin": {
+    "name": "Walmart Fresh Carving Pumpkin",
+    "source": "https://www.walmart.com/ip/47428850"
+  },
+  "pbr_ginger": {
+    "name": "Yorkshire Greengrocer Ginger",
+    "source": "https://thegreengrocer.co.uk/product/ginger/"
+  },
+  "pbr_croissant": {
+    "name": "Tesco All Butter Croissant (one from pack)",
+    "source": "https://www.tesco.com/shop/en-GB/products/286519456"
+  },
+  "pbr_baguette": {
+    "name": "Tesco Homebake Baguette (one from pack)",
+    "source": "https://www.tesco.com/shop/en-GB/products/254682966"
+  },
+  "pbr_bagel": {
+    "name": "Tesco Original Plain Bagel (one from pack)",
+    "source": "https://www.tesco.com/shop/en-GB/products/257519598"
+  },
+  "pbr_pretzel": {
+    "name": "ALDI Bavarian Soft Pretzel Twist",
+    "source": "https://www.aldi.us/store/aldi/products/131336953-aldi-bavarian-pretzels-twist-or-stick-twists"
+  },
+  "pbr_cinnamon_roll": {
+    "name": "Cinnabon Classic Roll",
+    "source": "https://www.cinnabon.com/menu/cinnamon-rolls/classic-roll"
+  },
+  "pbr_cheese_wedge": {
+    "name": "Président Plain Brie Wedge",
+    "source": "https://presidentcheese.com/products/brie-cheese/president-cut-wrap-brie-wedge-plain/"
+  },
+  "pbr_butter_stick": {
+    "name": "Land O’Lakes Salted Butter (one stick)",
+    "source": "https://www.landolakes.com/products/butter-spreads/salted-butter/"
+  },
+  "pbr_beef_steak": {
+    "name": "Walmart Choice Angus Ribeye Steak",
+    "source": "https://www.walmart.com/ip/5001801215"
+  },
+  "pbr_whole_chicken": {
+    "name": "Tyson Whole Chicken",
+    "source": "https://business.walmart.com/ip/Tyson-All-Natural-Fresh-Premium-Young-Whole-Chicken-5-0-6-5-lb/19400244"
+  },
+  "pbr_whole_fish": {
+    "name": "Great Value Fresh Whole Tilapia",
+    "source": "https://www.walmart.com/ip/743729207"
+  },
+  "pbr_adjustable_wrench": {
+    "name": "Crescent 8-inch Adjustable Wrench",
+    "source": "https://www.crescenttool.com/all-tools/wrenches-pliers-drivers/adjustable-wrenches/ac28bk-8-adjustable-wrench-bagged"
+  },
+  "pbr_ratchet_wrench": {
+    "name": "GEARWRENCH 3/8-inch Drive 90-Tooth Ratchet",
+    "source": "https://www.gearwrench.com/all-tools/ratchets-sockets/ratchets-drive-tools/81211t-38-drive-90-tooth-teardrop-ratchet-8"
+  },
+  "pbr_torque_wrench": {
+    "name": "TEKTON 1/2-inch Micrometer Torque Wrench",
+    "source": "https://www.tekton.com/1-2-inch-drive-dual-direction-micrometer-torque-wrench-trq52402"
+  },
+  "pbr_combination_wrench": {
+    "name": "TEKTON 17 mm Stubby Combination Wrench",
+    "source": "https://www.tekton.com/17-mm-stubby-combination-wrench-18073"
+  },
+  "pbr_pipe_cutter": {
+    "name": "RIDGID Screw Feed Tubing Cutter",
+    "source": "https://www.ridgid.com/us/en/screw-feed-tubing-cutters"
+  },
+  "pbr_needle_nose_pliers": {
+    "name": "Klein Tools Standard Needle Nose Pliers",
+    "source": "https://www.kleintools.com/catalog/standard-needle-nose-pliers/pliers-standard-needle-nose-pliers-spring-loaded-6-inch"
+  },
+  "pbr_locking_pliers": {
+    "name": "IRWIN Original Curved Jaw Locking Pliers",
+    "source": "https://www.irwintools.com/product/502l3/original-curved-jaw-locking-pliers-wire-cutter"
+  },
+  "pbr_wire_stripper": {
+    "name": "Klein Tools 11055 Wire Stripper",
+    "source": "https://www.kleintools.com/catalog/combination-cutting-tools/solid-and-stranded-copper-wire-stripper-and-cutter"
+  },
+  "pbr_diagonal_cutters": {
+    "name": "Klein Tools D2000-48 Diagonal Cutting Pliers",
+    "source": "https://www.kleintools.com/catalog/diagonal-cutting-pliers/diagonal-cutting-pliers-angled-head-8-inch"
+  },
+  "pbr_crimping_tool": {
+    "name": "Klein Tools Crimping and Cutting Tool",
+    "source": "https://www.kleintools.com/catalog/combination-cutting-tools/crimping-and-cutting-tool-connectors"
+  },
+  "pbr_ball_peen_hammer": {
+    "name": "Vaughan 16 oz Ball-Peen Hammer",
+    "source": "https://www.homedepot.com/p/100188711"
+  },
+  "pbr_rubber_mallet": {
+    "name": "HDX 16 oz Rubber Mallet",
+    "source": "https://www.homedepot.com/p/100550897"
+  },
+  "pbr_hand_saw": {
+    "name": "STANLEY 20-inch TradeCut Hand Saw",
+    "source": "https://www.stanleytools.com/en-us/product/stht20350/20-500mm-8-tpi-tradecut-hand-saw"
+  },
+  "pbr_hacksaw": {
+    "name": "STANLEY 12-inch D-Shape Hacksaw",
+    "source": "https://www.stanleytools.com/en-us/product/stht20138/12-d-shape-hacksaw"
+  },
+  "pbr_utility_knife": {
+    "name": "STANLEY 10-175 Retractable Utility Knife",
+    "source": "https://www.stanleytools.com/en-us/product/10-175/retractable-utility-knife"
+  },
+  "pbr_cordless_drill": {
+    "name": "DEWALT 20V MAX Brushless Drill/Driver",
+    "source": "https://www.dewalt.com/en-us/product/dcd793d1/20v-max-brushless-12-drilldriver-kit"
+  },
+  "pbr_impact_driver": {
+    "name": "DEWALT 20V MAX XR Impact Driver",
+    "source": "https://www.dewalt.com/en-us/product/dcf845p2/20v-max-xr-3-speed-14-impact-driver-kit"
+  },
+  "pbr_angle_grinder": {
+    "name": "DEWALT 4-1/2-inch Small Angle Grinder",
+    "source": "https://www.dewalt.com/en-us/product/dwe402k/4-12-in-115mm-small-angle-grinder-kit"
+  },
+  "pbr_orbital_sander": {
+    "name": "DEWALT 5-inch Random Orbit Sander",
+    "source": "https://www.dewalt.com/en-us/product/dwe6423/5-in-variable-speed-random-orbit-sander"
+  },
+  "pbr_jigsaw": {
+    "name": "DEWALT DW331K Jig Saw",
+    "source": "https://www.dewalt.com/en-us/product/dw331k/65-amp-jig-saw-kit"
+  },
+  "pbr_soldering_iron": {
+    "name": "Weller WPS18MP Soldering Iron",
+    "source": "https://www.homedepot.com/p/202077464"
+  },
+  "pbr_hot_glue_gun": {
+    "name": "AdTech Hot Glue Gun",
+    "source": "https://www.homedepot.com/p/320174403"
+  },
+  "pbr_caulking_gun": {
+    "name": "Husky 10 oz Drip Free Caulk Gun",
+    "source": "https://www.homedepot.com/p/314993814"
+  },
+  "pbr_staple_gun": {
+    "name": "Arrow T50 Staple Gun",
+    "source": "https://www.homedepot.com/p/100021099"
+  },
+  "pbr_digital_multimeter": {
+    "name": "Fluke 117 Digital Multimeter",
+    "source": "https://www.fluke.com/en-gb/product/electrical-testing/digital-multimeters/fluke-117"
+  },
+  "pbr_hex_bolt": {
+    "name": "Everbilt Zinc Plated Hex Bolt",
+    "source": "https://www.homedepot.com/p/204281608"
+  },
+  "pbr_socket_screw": {
+    "name": "Everbilt Plain Socket Head Cap Screw",
+    "source": "https://www.homedepot.com/p/204284293"
+  },
+  "pbr_wing_nut": {
+    "name": "Everbilt Zinc Plated Wing Nut",
+    "source": "https://www.homedepot.com/p/317479000"
+  },
+  "pbr_locknut": {
+    "name": "MYWISH Stainless Steel Nylon Insert Lock Nut",
+    "source": "https://www.homedepot.com/p/340376925"
+  },
+  "pbr_spring_washer": {
+    "name": "Hillman Split Lock Washer",
+    "source": "https://www.homedepot.com/p/204775146"
+  },
+  "pbr_ball_bearing": {
+    "name": "SKF 6205 Deep Groove Ball Bearing",
+    "source": "https://www.skf.com/us/productinfo/productid-6205"
+  },
+  "pbr_tapered_bearing": {
+    "name": "SKF 30205 J2/Q Tapered Roller Bearing",
+    "source": "https://www.skf.com/group/products/rolling-bearings/roller-bearings/tapered-roller-bearings/single-row-tapered-roller-bearings/productid-30205%20J2%2FQ"
+  },
+  "pbr_flange_bearing": {
+    "name": "SKF FY 25 TF Flanged Bearing Unit",
+    "source": "https://www.skf.com/productcatalogue"
+  },
+  "pbr_shaft_collar": {
+    "name": "Hillman Shaft Collar",
+    "source": "https://www.homedepot.com/p/204726465"
+  },
+  "pbr_flexible_coupling": {
+    "name": "Ruland MIC30-11-9-A Single Beam Coupling",
+    "source": "https://www.ruland.com/mic30-11-9-a.html"
+  },
+  "pbr_spur_gear": {
+    "name": "SDP/SI KSS1-20A Steel Spur Gear",
+    "source": "https://shop.sdp-si.com/kss1-20a.html"
+  },
+  "pbr_bevel_gear": {
+    "name": "AndyMark 20 Tooth Steel Bevel Gear",
+    "source": "https://andymark.com/products/20-tooth-1-25-module-8-mm-round-bore-steel-bevel-gear"
+  },
+  "pbr_worm_gear": {
+    "name": "SDP/SI KAG1-60R1 Bronze Worm Wheel",
+    "source": "https://shop.sdp-si.com/kag1-60r1.html"
+  },
+  "pbr_timing_pulley": {
+    "name": "SDP/SI 15-Groove MXL Timing Pulley",
+    "source": "https://shop.sdp-si.com/a-6n16-015df1206.html"
+  },
+  "pbr_chain_sprocket": {
+    "name": "Surplus Center 19 Tooth Roller Chain Sprocket",
+    "source": "https://surpluscenter.com/19t-3-4-bore-60p-sprocket/"
+  },
+  "pbr_compression_spring": {
+    "name": "Everbilt 2-inch Compression Spring",
+    "source": "https://www.homedepot.com/p/204889711"
+  },
+  "pbr_extension_spring": {
+    "name": "Everbilt Extension Spring",
+    "source": "https://www.homedepot.com/p/202088374"
+  },
+  "pbr_torsion_spring": {
+    "name": "Everbilt Torsion Spring",
+    "source": "https://www.homedepot.com/p/204889713"
+  },
+  "pbr_retaining_ring": {
+    "name": "Everbilt Steel External Retaining Ring",
+    "source": "https://www.homedepot.com/p/202210080"
+  },
+  "pbr_cotter_pin": {
+    "name": "Everbilt Zinc Plated Cotter Pin",
+    "source": "https://www.homedepot.com/p/202209591"
+  },
+  "pbr_door_hinge": {
+    "name": "Everbilt Satin Nickel Door Hinge",
+    "source": "https://www.homedepot.com/p/314151594"
+  },
+  "pbr_swivel_caster": {
+    "name": "Everbilt 4-inch Rubber Swivel Plate Caster",
+    "source": "https://www.homedepot.com/p/203661087"
+  },
+  "pbr_ball_valve": {
+    "name": "Everbilt Lever Handle Brass Ball Valve",
+    "source": "https://www.homedepot.com/p/205812181"
+  },
+  "pbr_pipe_elbow": {
+    "name": "NIBCO Copper 90-Degree Elbow",
+    "source": "https://www.homedepot.com/p/204583145"
+  },
+  "pbr_quick_connect": {
+    "name": "Husky Solid Brass Quick Coupler",
+    "source": "https://www.homedepot.com/p/317854608"
+  },
+  "pbr_mesh_office_chair": {
+    "name": "IKEA MARKUS Office Chair",
+    "source": "https://www.ikea.com/us/en/p/markus-office-chair-vissle-light-gray-30521862/"
+  },
+  "pbr_folding_chair": {
+    "name": "IKEA VIHALS Folding Chair",
+    "source": "https://www.ikea.com/us/en/p/vihals-folding-chair-black-90651742/"
+  },
+  "pbr_rocking_chair": {
+    "name": "IKEA POÄNG Rocking Chair",
+    "source": "https://www.ikea.com/us/en/p/poaeng-rocking-chair-birch-veneer-gunnared-beige-s49502038/"
+  },
+  "pbr_bar_stool": {
+    "name": "IKEA STIG Bar Stool",
+    "source": "https://www.ikea.com/us/en/p/stig-bar-stool-with-backrest-counter-height-white-white-80652431/"
+  },
+  "pbr_upholstered_chair": {
+    "name": "IKEA BERGMUND Dining Chair",
+    "source": "https://www.ikea.com/gb/en/p/bergmund-chair-white-hallarp-beige-s99388078/"
+  },
+  "pbr_glass_coffee_table": {
+    "name": "IKEA VITTSJÖ Coffee Table",
+    "source": "https://www.ikea.com/us/en/p/vittsjoe-coffee-table-black-brown-glass-80213309/"
+  },
+  "pbr_round_dining_table": {
+    "name": "IKEA DOCKSTA Table",
+    "source": "https://www.ikea.com/us/en/p/docksta-table-white-white-s19324995/"
+  },
+  "pbr_standing_desk": {
+    "name": "IKEA RELATERA Sit/Stand Desk",
+    "source": "https://www.ikea.com/us/en/p/relatera-desk-sit-stand-white-s99552865/"
+  },
+  "pbr_folding_table": {
+    "name": "IKEA SUNDSÖ Outdoor Table",
+    "source": "https://www.ikea.com/us/en/p/sundsoe-table-off-white-outdoor-80575560/"
+  },
+  "pbr_marble_side_table": {
+    "name": "Threshold Marble and Wood Side Table",
+    "source": "https://www.target.com/p/-/A-89207288"
+  },
+  "pbr_leather_sofa": {
+    "name": "IKEA MORABO Sofa",
+    "source": "https://www.ikea.com/us/en/p/morabo-sofa-grann-bomstad-golden-brown-metal-s49317757/"
+  },
+  "pbr_fabric_loveseat": {
+    "name": "IKEA GLOSTAD Loveseat",
+    "source": "https://www.ikea.com/us/en/p/glostad-loveseat-knisa-dark-gray-70489011/"
+  },
+  "pbr_recliner": {
+    "name": "IKEA SKULNÄS Recliner",
+    "source": "https://www.ikea.com/us/en/p/skulnaes-recliner-rocker-and-swivel-armchair-hakebo-beige-70613911/"
+  },
+  "pbr_beanbag_chair": {
+    "name": "Big Joe Milano Bean Bag Chair",
+    "source": "https://www.target.com/p/-/A-92498821"
+  },
+  "pbr_chaise_longue": {
+    "name": "IKEA SÖDERHAMN Chaise",
+    "source": "https://www.ikea.com/us/en/p/soederhamn-chaise-hillared-beige-s59499747/"
+  },
+  "pbr_bookshelf": {
+    "name": "IKEA BILLY Bookcase",
+    "source": "https://www.ikea.com/us/en/p/billy-bookcase-white-90522043/"
+  },
+  "pbr_filing_cabinet": {
+    "name": "IKEA GALANT File Cabinet",
+    "source": "https://www.ikea.com/us/en/p/galant-file-cabinet-white-80365185/"
+  },
+  "pbr_wardrobe": {
+    "name": "IKEA BRIMNES Two-Door Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/brimnes-wardrobe-with-2-doors-white-30574799/"
+  },
+  "pbr_drawer_chest": {
+    "name": "IKEA BRIMNES Three-Drawer Dresser",
+    "source": "https://www.ikea.com/us/en/p/brimnes-3-drawer-dresser-white-40572832/"
+  },
+  "pbr_shoe_cabinet": {
+    "name": "IKEA BISSA Shoe Cabinet",
+    "source": "https://www.ikea.com/us/en/p/bissa-shoe-cabinet-with-2-compartments-white-70530256/"
+  },
+  "pbr_bunk_bed": {
+    "name": "IKEA MYDAL Bunk Bed",
+    "source": "https://www.ikea.com/us/en/p/mydal-bunk-bed-frame-pine-00531891/"
+  },
+  "pbr_upholstered_bed": {
+    "name": "IKEA SLATTUM Upholstered Bed",
+    "source": "https://www.ikea.com/us/en/p/slattum-upholstered-bed-frame-vissle-dark-gray-40571253/"
+  },
+  "pbr_vanity_table": {
+    "name": "IKEA SYVDE Dressing Table",
+    "source": "https://www.ikea.com/us/en/p/syvde-dressing-table-white-80430746/"
+  },
+  "pbr_kitchen_trolley": {
+    "name": "IKEA RÅSKOG Utility Cart",
+    "source": "https://www.ikea.com/us/en/p/raskog-utility-cart-white-30586783/"
+  },
+  "pbr_coat_rack": {
+    "name": "IKEA NIPÅSEN Coat Stand",
+    "source": "https://www.ikea.com/us/en/p/nipasen-hat-and-coat-stand-black-50586150/"
+  },
+  "pbr_steam_iron": {
+    "name": "BLACK+DECKER The Classic Steam Iron",
+    "source": "https://blackanddeckerappliances.com/products/classic-traditional-steam-iron"
+  },
+  "pbr_hair_dryer": {
+    "name": "Conair Mid-Size Hair Dryer",
+    "source": "https://www.conair.com/mid-size-hair-dryer/303XN.html"
+  },
+  "pbr_electric_shaver": {
+    "name": "Philips Dry Electric Shaver",
+    "source": "https://www.documents.philips.com/assets/20220601/da090845a5be47189fe8aea701847e24.pdf#page=1"
+  },
+  "pbr_electric_toothbrush": {
+    "name": "Oral-B Pro 1000 Toothbrush",
+    "source": "https://oralb.com/en-us/products/electric-toothbrushes/pro-1000-delta-dental-rechargeable-electric-toothbrush-white/"
+  },
+  "pbr_hairbrush": {
+    "name": "Conair Velvet Touch Paddle Brush",
+    "source": "https://www.target.com/p/-/A-11446023"
+  },
+  "pbr_spray_cleaner": {
+    "name": "Method All-Purpose Cleaner",
+    "source": "https://methodproducts.com/products/all-purpose-cleaner-eucalyptus-rosemary-28-fl-oz"
+  },
+  "pbr_detergent_jug": {
+    "name": "Tide Original Liquid Laundry Detergent",
+    "source": "https://prod-ca-en.tide.com/en-ca/shop/type/liquid/tide-original-liquid"
+  },
+  "pbr_toilet_brush": {
+    "name": "IKEA BOLMEN Toilet Brush and Holder",
+    "source": "https://www.ikea.com/us/en/p/bolmen-toilet-brush-holder-black-90574433/"
+  },
+  "pbr_dustpan": {
+    "name": "Rubbermaid Commercial Dust Pan",
+    "source": "https://www.homedepot.com/p/204643195"
+  },
+  "pbr_floor_mop": {
+    "name": "O-Cedar Microfiber Cloth Mop",
+    "source": "https://www.ocedar.com/p/mops/microfiber-mops/microfiber-cloth-mop/"
+  },
+  "pbr_laundry_basket": {
+    "name": "IKEA SLIBB Laundry Basket",
+    "source": "https://www.ikea.com/us/en/p/slibb-flexible-laundry-basket-green-20567723/"
+  },
+  "pbr_clothes_hanger": {
+    "name": "IKEA BUMERANG Hanger",
+    "source": "https://www.ikea.com/us/en/p/bumerang-hanger-natural-30238543/"
+  },
+  "pbr_folded_towel": {
+    "name": "IKEA BROKGLIM Bath Towel",
+    "source": "https://www.ikea.com/us/en/p/brokglim-bath-towel-dark-blue-80612044/"
+  },
+  "pbr_toilet_paper": {
+    "name": "Angel Soft Toilet Paper (one roll)",
+    "source": "https://www.walmart.com/ip/303519145"
+  },
+  "pbr_tissue_box": {
+    "name": "Kleenex Ultra Soft Cube Box",
+    "source": "https://www.kleenex.com/en-us/products/ultra-soft-facial-tissues-cube-box"
+  },
+  "pbr_wall_clock": {
+    "name": "IKEA BONDIS Wall Clock",
+    "source": "https://www.ikea.com/us/en/p/bondis-wall-clock-black-10543092/"
+  },
+  "pbr_alarm_clock": {
+    "name": "IKEA DEKAD Alarm Clock",
+    "source": "https://www.ikea.com/us/en/p/dekad-alarm-clock-black-30540479/"
+  },
+  "pbr_picture_frame": {
+    "name": "IKEA RÖDALM Picture Frame",
+    "source": "https://www.ikea.com/us/en/p/roedalm-frame-black-50548889/"
+  },
+  "pbr_tabletop_mirror": {
+    "name": "IKEA TRENSUM Mirror",
+    "source": "https://www.ikea.com/us/en/p/trensum-mirror-stainless-steel-24524485/"
+  },
+  "pbr_scented_candle": {
+    "name": "IKEA LOTSFÅGEL Scented Candle",
+    "source": "https://www.ikea.com/us/en/p/lotsfagel-scented-candle-in-glass-fresh-linen-white-20608436/"
+  },
+  "pbr_backpack": {
+    "name": "JanSport SuperBreak Plus Backpack",
+    "source": "https://www.jansport.com/en-us/products/superbreak-plus-js0a4que"
+  },
+  "pbr_baseball_cap": {
+    "name": "Nike Club Unstructured Cap",
+    "source": "https://www.nike.com/t/club-unstructured-cap-LgVpnf/FZ5698-104"
+  },
+  "pbr_running_shoe": {
+    "name": "Nike Pegasus 42 (one shoe)",
+    "source": "https://www.nike.com/t/pegasus-42-mens-road-running-shoes-S1bYkOza/IB1873-020"
+  },
+  "pbr_umbrella": {
+    "name": "IKEA KNALLA Umbrella",
+    "source": "https://www.ikea.com/us/en/p/knalla-umbrella-black-60282332/"
+  },
+  "pbr_sunglasses": {
+    "name": "Ray-Ban Original Wayfarer Classic Sunglasses",
+    "source": "https://www.ray-ban.com/usa/sunglasses/RB2140%20MALE%20072-original%20wayfarer%20classic-black/805289126577"
+  },
+  "pbr_basketball": {
+    "name": "Wilson NBA Official Game Basketball",
+    "source": "https://www.wilson.com/en-us/products/nba-official-game-basketball-wz10025"
+  },
+  "pbr_soccer_ball": {
+    "name": "Wilson City Soccer Ball",
+    "source": "https://www.wilson.com/en-us/products/city-soccer-ball-ws20005"
+  },
+  "pbr_baseball": {
+    "name": "Rawlings MLB Official Baseball",
+    "source": "https://www.rawlings.com/product/EA-ROMLB.html"
+  },
+  "pbr_tennis_ball": {
+    "name": "Wilson US Open Regular Duty Tennis Ball",
+    "source": "https://www.wilson.com/en-us/products/us-open-regular-duty-3-ball-can-24-pack-t107300"
+  },
+  "pbr_rugby_ball": {
+    "name": "Gilbert Barbarian 2.0 Match Ball",
+    "source": "https://www.gilbertrugby.com/en-eu/collections/rugby-balls/products/barbarian-2-0-match-ball"
+  },
+  "pbr_tennis_racket": {
+    "name": "Wilson Blade 98 V10 Tennis Racket",
+    "source": "https://www.wilson.com/en-us/products/blade-98-16x19-v10-tennis-racket-wr20780"
+  },
+  "pbr_badminton_racket": {
+    "name": "Yonex Astrox 01 Clear Badminton Racquet",
+    "source": "https://www.yonex.com/products/astrox-01-clear"
+  },
+  "pbr_baseball_bat": {
+    "name": "Louisville Slugger Genuine Mix Baseball Bat",
+    "source": "https://www.slugger.com/en-us/products/genuine-mix-unfinished-natural-baseball-bat-wbl2689"
+  },
+  "pbr_golf_club": {
+    "name": "TaylorMade Qi4D Driver",
+    "source": "https://www.taylormadegolf.com/Qi4D-Driver/DW-TC441.html"
+  },
+  "pbr_hockey_stick": {
+    "name": "Bauer ADV One Senior Hockey Stick",
+    "source": "https://uk.bauer.com/products/bauer-adv-one-hockey-stick-senior"
+  },
+  "pbr_kettlebell": {
+    "name": "Rogue Kettlebell",
+    "source": "https://www.roguefitness.com/gb/rogue-kettlebells-eu"
+  },
+  "pbr_medicine_ball": {
+    "name": "Rogue Medicine Ball",
+    "source": "https://www.roguefitness.com/rogue-medicine-balls"
+  },
+  "pbr_foam_roller": {
+    "name": "Rogue High Density Foam Roller",
+    "source": "https://www.roguefitness.com/rogue-high-density-foam-roller"
+  },
+  "pbr_yoga_block": {
+    "name": "Gaiam Yoga Essentials Block",
+    "source": "https://www.gaiam.com/products/95-1407"
+  },
+  "pbr_ab_roller": {
+    "name": "Rogue Ab Wheel",
+    "source": "https://www.roguefitness.com/rogue-ab-wheel"
+  },
+  "pbr_bicycle_helmet": {
+    "name": "Giro Register II Helmet",
+    "source": "https://www.giro.com/product/register-ii-helmet/100000000200000174.html"
+  },
+  "pbr_boxing_glove": {
+    "name": "Everlast Classic Boxing Glove (one from pair)",
+    "source": "https://www.everlast.com/products/classic-boxing-gloves"
+  },
+  "pbr_swim_goggles": {
+    "name": "Speedo Hydrosity Mirrored Goggles",
+    "source": "https://us.speedo.com/hydrosity-mirrored-goggles-gray/13236118.html"
+  },
+  "pbr_roller_skate": {
+    "name": "Impala Quad Skate White Ice (one skate)",
+    "source": "https://impalarollerskates.com/products/impala-quad-skate-white-ice"
+  },
+  "pbr_carabiner": {
+    "name": "Black Diamond RockLock Twistlock Carabiner",
+    "source": "https://eu.blackdiamondequipment.com/products/rocklock-twistlock-carabiner"
+  },
+  "pbr_camping_mug": {
+    "name": "GSI Outdoors Enamelware Camp Cup",
+    "source": "https://gsioutdoors.com/products/4-fl-oz-cup"
+  },
+  "pbr_hiking_boot": {
+    "name": "Merrell Moab 3 Mid GTX (one boot)",
+    "source": "https://www.merrell.com/US/en/moab-3-mid-gore-tex/52469M.html"
+  },
+  "pbr_trekking_pole": {
+    "name": "Black Diamond Explorer 2 Trekking Pole (one from pair)",
+    "source": "https://blackdiamondequipment.com/products/explorer-2-trekking-poles"
+  },
+  "pbr_binoculars": {
+    "name": "Nikon PROSTAFF P3 10x42 Binoculars",
+    "source": "https://www.nikonusa.com/p/prostaff-p3-10x42/16777"
+  },
+  "pbr_gas_canister": {
+    "name": "MSR IsoPro Fuel Canister",
+    "source": "https://www.rei.com/product/651555/msr-isopro-fuel-canister-8-oz-227-g"
+  },
+  "pbr_laptop": {
+    "name": "Apple MacBook Air",
+    "source": "https://www.apple.com/macbook-air/specs/"
+  },
+  "pbr_mechanical_keyboard": {
+    "name": "Logitech G PRO Mechanical Gaming Keyboard",
+    "source": "https://www.logitechg.com/en-us/shop/p/pro-mechanical-gaming-keyboard"
+  },
+  "pbr_ergonomic_mouse": {
+    "name": "Logitech Lift Vertical Mouse",
+    "source": "https://www.logitech.com/en-us/shop/p/lift-vertical-ergonomic-mouse.910-006467"
+  },
+  "pbr_monitor": {
+    "name": "Dell SE2726H Monitor",
+    "source": "https://www.dell.com/en-us/shop/monitors/apd/dell-27-monitor-se2726h/se2726h/1jvr9"
+  },
+  "pbr_webcam": {
+    "name": "Logitech C920 PRO HD Webcam",
+    "source": "https://www.logitech.com/en-eu/shop/p/c920-pro-hd-webcam"
+  },
+  "pbr_headphones": {
+    "name": "Sony WH-1000XM5 Headphones",
+    "source": "https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm5/specifications"
+  },
+  "pbr_wireless_earbuds": {
+    "name": "Apple AirPods Pro 2 Earbuds",
+    "source": "https://support.apple.com/en-us/111834"
+  },
+  "pbr_bluetooth_speaker": {
+    "name": "JBL Flip 6 Speaker",
+    "source": "https://www.jbl.com/FLIP-6-.html"
+  },
+  "pbr_game_controller": {
+    "name": "Xbox Wireless Controller Pulse Red",
+    "source": "https://news.xbox.com/en-us/2021/01/11/introducing-new-xbox-wireless-controller-pulse-red/"
+  },
+  "pbr_vr_headset": {
+    "name": "Meta Quest 3 Headset",
+    "source": "https://www.meta.com/quest/quest-3/buy-now/"
+  },
+  "pbr_dslr_camera": {
+    "name": "Nikon D850 DSLR",
+    "source": "https://www.nikonusa.com/p/d850/1585"
+  },
+  "pbr_camera_lens": {
+    "name": "Nikon AF-S NIKKOR 50mm f/1.8G",
+    "source": "https://www.nikonusa.com/p/af-s-nikkor-50mm-f18g/2199"
+  },
+  "pbr_action_camera": {
+    "name": "GoPro HERO13 Black",
+    "source": "https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html"
+  },
+  "pbr_tripod": {
+    "name": "Manfrotto Compact Advanced Aluminium Tripod",
+    "source": "https://www.manfrotto.com/global-en/compact-advanced-aluminium-tripod-with-ball-head-black-mkcompactadvbh/"
+  },
+  "pbr_camera_flash": {
+    "name": "Nikon SB-700 Speedlight",
+    "source": "https://www.nikonusa.com/p/sb-700-af-speedlight/4808/overview"
+  },
+  "pbr_wireless_router": {
+    "name": "TP-Link Archer AX55 Router",
+    "source": "https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/"
+  },
+  "pbr_external_drive": {
+    "name": "Seagate Expansion Desktop External Drive",
+    "source": "https://www.seagate.com/products/personal-storage-devices/expansion-desktop-external-hard-drive/"
+  },
+  "pbr_usb_charger": {
+    "name": "Apple 20W USB-C Power Adapter",
+    "source": "https://www.apple.com/shop/product/mwvv3am/a/20w-usb-c-power-adapter"
+  },
+  "pbr_charging_pad": {
+    "name": "Belkin BoostCharge Pro Qi2 Charging Pad",
+    "source": "https://www.belkin.com/p/magnetic-wireless-charging-pad-with-qi2-15w/WIA011fqWH.html"
+  },
+  "pbr_smartwatch": {
+    "name": "Apple Watch Series 12",
+    "source": "https://www.apple.com/apple-watch-series-12/specs/"
+  },
+  "pbr_desk_fan": {
+    "name": "Vornado PEBL Desk Fan",
+    "source": "https://vornado.com/products/vornado-pebl-portable-desk-fan-gray"
+  },
+  "pbr_laser_printer": {
+    "name": "Brother MFC7340 Laser Printer",
+    "source": "https://www.brother-usa.com/p/laser-printers/MFC7340"
+  },
+  "pbr_barcode_scanner": {
+    "name": "Zebra DS2208 Scanner",
+    "source": "https://www.zebra.com/us/en/products/scanners/general-purpose-handheld-scanners/ds2200-series/ds2208.html"
+  },
+  "pbr_label_maker": {
+    "name": "DYMO LabelManager 160",
+    "source": "https://www.dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SAP_2175086.html"
+  },
+  "pbr_desk_microphone": {
+    "name": "Logitech Yeti USB Microphone",
+    "source": "https://www.logitechg.com/en-us/shop/p/yeti-premium-usb-microphone.988-000100"
   }
 }

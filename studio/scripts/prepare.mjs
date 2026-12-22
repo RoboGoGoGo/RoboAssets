@@ -263,6 +263,7 @@ const downloads = [
   "robots",
   "visuals",
   "retail",
+  "studio200",
   "quality",
   "sizes",
   "environments",

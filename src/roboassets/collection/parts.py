@@ -1,0 +1,196 @@
+"""Dimensions and positions are in mm. A recipe supplies visuals and matching part envelopes."""
+
+from dataclasses import dataclass
+from math import cos, pi, sin
+
+import numpy as np
+
+from ..model import Asset, Finish, Part, Site
+
+# sRGB, roughness, metallic factor, surface grain and repeat length in mm.
+STOCK = {
+    "football": ("f2f2ef", 0.48, 0, "leather", 42),
+    "steel": ("ced2d5", 0.31, 1, "brush", 55),
+    "chrome": ("e9e9e7", 0.19, 1, "brush", 65),
+    "iron": ("45484b", 0.56, 0.88, "cast", 42),
+    "blackmetal": ("282930", 0.32, 0.78, "brush", 38),
+    "gold": ("dba657", 0.3, 0.98, "brush", 36),
+    "copper": ("da875c", 0.32, 0.98, "brush", 35),
+    "wood": ("c49157", 0.44, 0, "wood", 240),
+    "maple": ("edd09d", 0.42, 0, "wood", 230),
+    "walnut": ("75452c", 0.38, 0, "wood", 320),
+    "oak": ("b58355", 0.46, 0, "wood", 600),
+    "leather": ("834327", 0.48, 0, "leather", 94),
+    "hide": ("252426", 0.45, 0, "leather", 75),
+    "fabric": ("898984", 0.92, 0, "weave", 70),
+    "canvas": ("d8cbb3", 0.94, 0, "weave", 92),
+    "navy": ("23395a", 0.89, 0, "weave", 80),
+    "mesh": ("343332", 0.8, 0, "mesh", 100),
+    "stone": ("ebe9e5", 0.34, 0, "marble", 440),
+    "rubber": ("222327", 0.77, 0, "cast", 32),
+    "bread": ("ce792b", 0.71, 0, "bread", 98),
+    "crust": ("ac501b", 0.63, 0, "bread", 89),
+    "pastry": ("eca454", 0.61, 0, "bread", 86),
+    "flesh": ("ffe5be", 0.8, 0, "bread", 66),
+    "bark": ("745036", 0.92, 0, "wood", 52),
+    "leaf": ("519535", 0.61, 0, "veins", 55),
+    "green": ("407b32", 0.6, 0, "skin", 78),
+    "rind": ("748239", 0.68, 0, "skin", 80),
+    "redskin": ("bd2820", 0.37, 0, "skin", 124),
+    "yellow": ("f5ca38", 0.48, 0, "skin", 80),
+    "orange": ("ed7016", 0.51, 0, "skin", 90),
+    "tuber": ("bf925d", 0.84, 0, "skin", 78),
+    "meat": ("ac3033", 0.45, 0, "marble", 38),
+    "fish": ("9b9f9b", 0.31, 0.4, "scales", 78),
+    "black": ("23252a", 0.36, 0, "satin", 52),
+    "white": ("eeefeb", 0.34, 0, "satin", 45),
+    "ceramic": ("f5efe3", 0.2, 0, "glaze", 80),
+    "enamel": ("ba3520", 0.22, 0.06, "glaze", 96),
+    "glass": ("8db1b6", 0.12, 0.34, "satin", 120),
+    "screen": ("151d29", 0.14, 0.28, "satin", 85),
+    "mirror": ("d3dce0", 0.07, 1, "brush", 140),
+    "brass": ("b88940", 0.34, 0.92, "brush", 38),
+}
+
+
+def stock(mat):
+    return STOCK.get(mat, (mat, 0.42, 0, "satin", 45))
+
+
+def finish(mat):
+    color, rough, metal, *_ = stock(mat)
+    return Finish(tuple(bytes.fromhex(color)), rough, metal)
+
+
+@dataclass(frozen=True)
+class Shape:
+    material: str
+    center: tuple
+    size: tuple
+    kind: str
+    data: tuple
+
+
+def orbit(count, radius, phase=0):
+    for i in range(count):
+        a = phase + 2 * pi * i / count
+        yield radius * cos(a), radius * sin(a)
+
+
+def plane(v, axis):
+    return np.roll(v, {"z": 0, "x": 1, "y": 2}[axis], axis=-1)
+
+
+class Model:
+    def __init__(self):
+        self.shapes = []
+        self.grip = None
+        self.mass = 0
+
+    def add(self, mat, center, size, kind, *data):
+        if min(size) <= 0:
+            raise ValueError((kind, size))
+        self.shapes.append(Shape(mat, tuple(center), tuple(size), kind, data))
+        return len(self.shapes) - 1
+
+    def box(self, mat, x, y, z, w, d, h, r=None):
+        corner = min(w, d, h) * 0.12 if r is None else min(r, 0.499 * min(w, d, h))
+        return self.add(mat, (x, y, z), (w, d, h), "box", corner)
+
+    def oval(self, mat, x, y, z, w, d, h, flutes=0, depth=0, tilt=0):
+        return self.add(mat, (x, y, z), (w, d, h), "oval", flutes, depth, tilt)
+
+    def cylinder(self, mat, x, y, z, r, h, axis="z", sides=40):
+        return self.add(mat, (x, y, z), plane((2 * r, 2 * r, h), axis), "cylinder", axis, sides)
+
+    def turn(self, mat, x, y, z, profile, axis="z", sides=48, teeth=0):
+        # Origin at the bottom face. Profiles go up the outside, then down the inside.
+        rr, zz = zip(*profile, strict=True)
+        mid = (min(zz) + max(zz)) / 2
+        center = np.array([x, y, z]) + plane((0, 0, mid), axis)
+        return self.add(
+            mat,
+            center,
+            plane((2 * max(rr), 2 * max(rr), max(zz) - min(zz)), axis),
+            "turn",
+            tuple(profile),
+            axis,
+            sides,
+            teeth,
+        )
+
+    def ring(self, mat, x, y, z, r, h, bore, axis="z", sides=48, teeth=0):
+        e = min(h * 0.13, (r - bore) * 0.22, r * 0.035)
+        offset = np.array([x, y, z]) - plane((0, 0, h / 2), axis)
+        return self.turn(
+            mat,
+            *offset,
+            [
+                (bore + e, 0),
+                (r - e, 0),
+                (r, e),
+                (r, h - e),
+                (r - e, h),
+                (bore + e, h),
+                (bore, h - e),
+                (bore, e),
+                (bore + e, 0),
+            ],
+            axis,
+            sides,
+            teeth,
+        )
+
+    def tube(self, mat, r, *points, closed=False, sides=12):
+        pts = np.array(points, dtype=float)
+        radii = np.broadcast_to(r, (len(pts),))
+        lo = (pts - radii[:, None]).min(axis=0)
+        hi = (pts + radii[:, None]).max(axis=0)
+        return self.add(mat, (lo + hi) / 2, hi - lo, "tube", pts, radii, closed, sides)
+
+    def loop(self, mat, x, y, z, w, d, r, axis="z", n=36):
+        p = plane([(a * w / 2, b * d / 2, 0) for a, b in orbit(n, 1)], axis)
+        return self.tube(mat, r, *(p + [x, y, z]), closed=True)
+
+    def grasp(self, index, axis="x"):
+        self.grip = (index, "xyz".index(axis))
+
+    def asset(self, name, finish_override=None):
+        parts = []
+        shapes = self.shapes
+        index, axis = self.grip or (int(np.argmax([np.prod(s.size) for s in shapes])), 0)
+        lo = np.min([np.array(s.center) - np.array(s.size) / 2 for s in shapes], axis=0)
+        hi = np.max([np.array(s.center) + np.array(s.size) / 2 for s in shapes], axis=0)
+        base = (lo + hi) / 2
+        base[2] = lo[2]
+        for i, s in enumerate(shapes):
+            bevel = s.data[0] if s.kind == "box" else min(s.size) * 0.21
+            axis_name = s.data[0] if s.kind == "cylinder" else None
+            coat = finish_override if i == index and finish_override else finish(s.material)
+            parts.append(
+                Part(
+                    f"{s.kind}_{i}",
+                    (s.center - base) / 1000,
+                    np.array(s.size) / 1000,
+                    coat,
+                    "body",
+                    collision=False,
+                    bevel=bevel / 1000,
+                    round_axis=axis_name,
+                )
+            )
+        size = (hi - lo) / 1000
+        proxy = Part(
+            "proxy",
+            (0, 0, size[2] / 2),
+            size,
+            parts[index].finish,
+            "body",
+            self.mass / 1000,
+            visible=False,
+        )
+        sites = tuple(
+            Site(side + "_side", parts[index].name, ("grasp",), np.eye(3)[axis] * sign)
+            for side, sign in (("left", -1), ("right", 1))
+        )
+        return Asset(name, [proxy, *parts], sites=sites)

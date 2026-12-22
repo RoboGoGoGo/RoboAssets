@@ -22,6 +22,11 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    studio200: [
+      "Studio 200",
+      "pbr_balloon_whisk",
+      "200 textured designs across eight categories, with GLB files, native GGG models, product references, dimensions and previews. Includes both knives from Retail expansion.",
+    ],
     retail: [
       "Retail expansion",
       "mustard_squeeze_bottle",

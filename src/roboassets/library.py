@@ -145,6 +145,10 @@ def _entries():
     for name in catalog.ITEM_KINDS:
         if name in KITS or name in softgoods.SOFT:
             continue
+        if name in catalog.collection.DESIGNS:
+            family, setting, _, _ = catalog.collection.DESIGNS[name]
+            yield Entry(name, family, "free", setting, ("grasp", "place"))
+            continue
         if name in catalog.KNIVES:
             yield Entry(name, "kitchen_essentials", "free", "kitchen", ("grasp", "place"))
             continue

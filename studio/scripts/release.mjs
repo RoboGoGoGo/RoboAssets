@@ -160,6 +160,22 @@ export function release(version = releaseVersion()) {
       products["previews/" + name + ".webp"],
     ]),
   );
+  // The two knives ship in both packs. Keep their original catalog positions.
+  const batch = unzipSync(readFileSync(`../docs/studio200-${version}.zip`));
+  const studio = retail(batch, version);
+  const previous = new Map(extra.map((entry) => [entry.name, entry]));
+  assert.equal(studio.length, 200);
+  for (const entry of studio) {
+    const original = previous.get(entry.name);
+    if (original) {
+      assert.equal(entry.file, original.file, entry.name);
+      assert.equal(entry.native, original.native, entry.name);
+    } else {
+      extra.push({ ...entry, supplement: "studio200" });
+      retailPreviews[entry.name + ".webp"] =
+        batch["previews/" + entry.name + ".webp"];
+    }
+  }
   entries.push(...extra);
   addPatterns(entries);
   const hash = createHash("sha256").update(archive);
