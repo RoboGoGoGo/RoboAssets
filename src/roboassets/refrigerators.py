@@ -10,8 +10,8 @@ from functools import lru_cache
 from . import elements
 from .model import Asset, Finish, Joint, Part, Site
 
-STEEL = Finish((182, 187, 192), 0.32, 0.79, "brushed")
-GRAPHITE = Finish((77, 83, 88), 0.31, 0.72, "brushed")
+STEEL = Finish((197, 201, 205), 0.255, 0.73, "brushed")
+GRAPHITE = Finish((94, 99, 104), 0.27, 0.64, "brushed")
 CHAMPAGNE = Finish((191, 169, 140), 0.36, 0.72, "brushed")
 PEARL = Finish((240, 238, 228), 0.24, 0.08)
 SAGE = Finish((127, 166, 151), 0.21, 0.12)
@@ -46,22 +46,24 @@ class Design:
 
 DESIGNS = {
     "refrigerator_column": Design(0.600, 0.580, 1.960, STEEL),
-    "refrigerator_top_freezer": Design(0.705, 0.685, 1.720, PEARL, upper=0.461, right=True),
-    "refrigerator_bottom_freezer": Design(0.750, 0.692, 1.890, GRAPHITE, lower=0.585, drawers=1),
+    "refrigerator_top_freezer": Design(0.705, 0.685, 1.955, PEARL, upper=0.366, right=True),
+    "refrigerator_bottom_freezer": Design(
+        0.708, 0.692, 1.890, GRAPHITE, lower=0.585, drawers=1, right=True
+    ),
     "refrigerator_french_door": Design(
-        0.912, 0.705, 1.810, STEEL, lower=0.566, split=0.5, drawers=1, dispenser=True
+        0.912, 0.690, 1.810, STEEL, lower=0.566, split=0.5, drawers=1, dispenser=True
     ),
     "refrigerator_four_door": Design(
-        0.905, 0.721, 1.865, CHAMPAGNE, lower=0.715, split=0.5, inset=True
+        0.905, 0.690, 1.865, CHAMPAGNE, lower=0.715, split=0.5, inset=True
     ),
-    "refrigerator_side_by_side": Design(0.898, 0.682, 1.785, GRAPHITE, split=0.405, dispenser=True),
-    "refrigerator_retro": Design(0.595, 0.635, 1.532, SAGE, upper=0.338),
+    "refrigerator_side_by_side": Design(0.898, 0.682, 1.785, GRAPHITE, split=0.5, dispenser=True),
+    "refrigerator_retro": Design(0.595, 0.635, 1.865, SAGE, upper=0.302, right=True),
     "refrigerator_panel_ready": Design(
-        0.762, 0.602, 2.126, OAK, lower=0.623, drawers=1, grille=0.155
+        0.700, 0.602, 2.126, OAK, lower=0.623, drawers=1, grille=0.155
     ),
-    "refrigerator_undercounter": Design(0.550, 0.548, 0.842, BLUE, grille=0.074, right=True),
+    "refrigerator_undercounter": Design(0.550, 0.548, 0.842, BLUE, grille=0, right=True),
     "refrigerator_multi_zone": Design(
-        0.820, 0.685, 1.905, PEARL, lower=0.765, split=0.56, drawers=2, inset=True
+        0.820, 0.685, 1.905, PEARL, lower=0.722, split=0.56, drawers=2, inset=True
     ),
 }
 
@@ -308,6 +310,19 @@ def build(name):
         def trim(key, x, y, z, w, d, h, f, **kw):
             part(link + "_" + key, x, y, z, w, d, h, f, link, **kw)
 
+        # The inner frame and door guards travel with the insulated door.
+        for i, side in enumerate((-1, 1)):
+            trim(
+                "channel_" + str(i),
+                x + side * (width / 2 - 0.031),
+                face + 0.035,
+                z,
+                0.016,
+                0.007,
+                height - 0.074,
+                LINER,
+                edge=0.003,
+            )
         # A narrow dark gasket follows the moving panel around all four edges.
         trim("liner", x, face + 0.024, z, width - 0.022, 0.004, height - 0.023, LINER)
         trim("seal", x, face + 0.027, z, width - 0.012, 0.002, height - 0.012, SEAL)
@@ -316,6 +331,29 @@ def build(name):
             for i, dz in enumerate((-0.32, 0.29)):
                 base = z + dz * height
                 trim(f"rack_{i}", x, face + 0.041, base, width - 0.10, 0.018, 0.01, LINER)
+                trim(
+                    f"guard_cap_{i}",
+                    x,
+                    face + 0.05,
+                    base + 0.056,
+                    width - 0.096,
+                    0.006,
+                    0.006,
+                    NICKEL,
+                    edge=0.002,
+                )
+                for k, side in enumerate((-1, 1)):
+                    trim(
+                        f"guard_end_{i}_{k}",
+                        x + side * (width / 2 - 0.05),
+                        face + 0.041,
+                        base + 0.028,
+                        0.008,
+                        0.022,
+                        0.062,
+                        LINER,
+                        edge=0.003,
+                    )
                 trim(f"rail_{i}", x, face + 0.05, base + 0.028, width - 0.10, 0.004, 0.055, GLASS)
         if oak:
             for k, sign in enumerate((-1, 1)):
@@ -422,8 +460,16 @@ def build(name):
         height = hi - lo
         z = (hi + lo) / 2
         y = front + 0.019
-        side = sign * (width / 2 - 0.060)
-        handle = (x + side, front - 0.044, z)
+        side = sign * (width / 2 - max(0.096 if spec.split else 0.060, width - 0.574))
+        length = min(
+            height * 0.55, 0.27 if retro else 0.685 if oak else 0.47 if spec.split else 0.52
+        )
+        # Place grips near waist height on tall fronts, toward the dividing
+        # seam on short fresh-food doors. Keep both mounts on the panel.
+        grip = z
+        if link.startswith("door") and not column:
+            grip = min(hi - length / 2 - 0.046, max(lo + length / 2 + 0.046, 1.085))
+        handle = (x + side, front - (0.061 if oak else 0.050), grip)
         if column:
             from .catalog import storage
 
@@ -464,14 +510,11 @@ def build(name):
                 mass=round(width * height * 13, 3),
                 edge=0.009 if retro else 0.004,
             )
-            length = min(
-                height * 0.55, 0.225 if retro else 0.685 if oak else 0.385 if spec.split else 0.52
-            )
             part(
                 link + "_pull",
                 *handle,
-                0.022,
-                0.022,
+                0.020,
+                0.020,
                 length,
                 metal,
                 link,
@@ -480,13 +523,50 @@ def build(name):
                 edge=0.002,
             )
             for i, k in enumerate((-1, 1)):
+                collar_z = grip + k * (length / 2 - 0.018)
+                part(
+                    f"{link}_socket_{i}",
+                    handle[0],
+                    front + 0.003,
+                    collar_z,
+                    0.027,
+                    0.013,
+                    0.027,
+                    TRIM,
+                    link,
+                    axis="y",
+                )
+                part(
+                    f"{link}_ferrule_{i}",
+                    handle[0],
+                    front - 0.004,
+                    collar_z,
+                    0.024,
+                    0.006,
+                    0.024,
+                    metal,
+                    link,
+                    axis="y",
+                )
+                part(
+                    f"{link}_cap_{i}",
+                    handle[0],
+                    handle[1],
+                    grip + k * (length / 2),
+                    0.018,
+                    0.018,
+                    0.003,
+                    TRIM if not retro else metal,
+                    link,
+                    axis="z",
+                )
                 part(
                     link + f"_mount_{i}",
                     handle[0],
-                    front - 0.015,
-                    z + k * (length / 2 - 0.018),
+                    front - (0.023 if oak else 0.018),
+                    grip + k * (length / 2 - 0.018),
                     0.017,
-                    0.047,
+                    0.064 if oak else 0.053,
                     0.017,
                     metal,
                     link,
@@ -615,7 +695,7 @@ def finish_mesh(mesh, part):
     surface = tm.Trimesh(
         vertices, np.arange(len(vertices)).reshape(-1, 3), vertex_normals=normals, process=False
     )
-    return surface, _material(f), uv / (0.52, 0.79)
+    return surface, _material(f), uv / ((0.62, 0.19) if f.pattern == "brushed" else (0.52, 0.79))
 
 
 @lru_cache(maxsize=16)
@@ -639,7 +719,7 @@ def _material(f):
         contrast, relief = 0.135, 5
     elif f.pattern == "brushed":
         grain = 0.67 * noise(5, 256) + 0.25 * noise(16, 85) + 0.12 * noise(128, 256)
-        contrast, relief = 0.047, 2
+        contrast, relief = 0.021, 1.2
     else:
         grain = noise(170, 170)
         contrast, relief = 0.009, 1

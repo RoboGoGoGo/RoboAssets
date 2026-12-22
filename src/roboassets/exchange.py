@@ -357,6 +357,21 @@ def _glb(model):
             mesh, material, uv = refrigerators.finish_mesh(mesh, p)
             add(mesh, p, p.name, material, uv)
             continue
+        if model.name in refrigerators.DESIGNS and f == refrigerators.GLASS:
+            # The cut edges have their own opaque trim and collision support.
+            add(
+                mesh,
+                p,
+                p.name,
+                tm.visual.material.PBRMaterial(
+                    baseColorFactor=[119, 174, 183, 112],
+                    alphaMode="BLEND",
+                    doubleSided=True,
+                    metallicFactor=0.05,
+                    roughnessFactor=0.14,
+                ),
+            )
+            continue
         color = np.rint((np.array(f.rgb) / 255) ** 2.2 * 255).astype(np.uint8)
         add(
             mesh,
@@ -382,6 +397,10 @@ def _glb(model):
             ),
             uv,
         )
+    if model.name in collection.DESIGNS:
+        from .collection.visual import optical_materials
+
+        return scene.export(file_type="glb", tree_postprocessor=optical_materials)
     return scene.export(file_type="glb")
 
 

@@ -82,3 +82,41 @@ def test_refrigerator_downloads():
                     == {p.name for p in model.parts if p.link == j.name and p.visible}
                     <= nodes
                 )
+
+
+def test_front_handedness_and_clear_openings():
+    left = set()
+    right = set()
+    paired = set()
+    for name in DESIGNS:
+        model = ra.load(name)
+        doors = [j for j in model.joints if j.name.startswith("door")]
+        if len(doors) == 2:
+            paired.add(name)
+            assert doors[0].axis[2] == -doors[1].axis[2]
+        else:
+            (left if doors[0].handle[0] < 0 else right).add(name)
+        for j in model.joints:
+            if j.pivot is None:
+                continue
+            assert (j.handle[0] - j.pivot[0]) * j.axis[2] < 0
+            unit = ra.Place("unit", model)
+            assert unit.handle(j.name, 0.05)[1] < j.handle[1]
+    assert left == {
+        "refrigerator_" + suffix
+        for suffix in ("retro", "top_freezer", "bottom_freezer", "undercounter")
+    }
+    assert len(right) == 2 and len(paired) == 4
+
+
+def test_crowned_panel_normals():
+    from roboassets.trim import shells
+
+    a = ra.load("refrigerator_retro")
+    p = next(part for part in a.parts if part.name == "door_panel")
+    v, faces, normals, _ = shells(a)[p.name]
+    assert (abs(v) <= p.half + 1e-9).all()
+    np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0)
+    assert len(faces) > 1000
+    front = v[normals[:, 1] < -0.98]
+    assert np.ptp(front[:, 1]) > 0.003

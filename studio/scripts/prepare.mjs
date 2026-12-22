@@ -134,6 +134,13 @@ for (const row of entries) {
     fields.mechanisms = [
       ...new Set(joints.map((j) => (j.pivot ? "hinge" : "slide"))),
     ];
+    if (fields.family === "refrigerators") {
+      fields.handle = joints.some((j) => j.name === "door_right")
+        ? "Paired handles"
+        : joints[0].axis[2] === 1
+          ? "Left handle"
+          : "Right handle";
+    }
     const placed = layouts[`objects/${name}.ggg`];
     if (placed && !Buffer.from(placed).equals(source))
       packet.placed = Buffer.from(placed).toString("base64");

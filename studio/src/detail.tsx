@@ -221,6 +221,7 @@ export function Detail({ item }: { item: Item }) {
               ) : (
                 <Link to={{ family: item.family }}>{label(item.family)}</Link>
               )}
+              {!layout && item.handle && <span>{item.handle}</span>}
               {!layout && item.codes.map((c) => <code key={c}>{c}</code>)}
             </div>
             <h1>

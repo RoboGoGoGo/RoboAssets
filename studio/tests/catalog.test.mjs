@@ -928,6 +928,9 @@ test("all ten refrigerators have animated kitchen models and searchable controls
     q: "fridge",
   });
   assert.equal(cold.length, 10);
+  assert.equal(ids({ family: "refrigerators", q: "left handle" }).length, 4);
+  assert.equal(ids({ family: "refrigerators", q: "right handle" }).length, 2);
+  assert.equal(ids({ family: "refrigerators", q: "paired handles" }).length, 4);
   assert(cold.includes("refrigerator_column"));
   for (const id of cold) assert(packet(id).joints.length);
   assert.deepEqual(

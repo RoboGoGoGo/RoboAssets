@@ -4855,15 +4855,15 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `refrigerator_column` | 600 × 634 × 1960 | — | articulated | door | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_top_freezer` | 705 × 740 × 1720 | — | articulated | door, freezer | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_bottom_freezer` | 750 × 748 × 1890 | — | articulated | door, drawer_0 | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_french_door` | 912 × 761 × 1810 | — | articulated | door, door_right, drawer_0 | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_four_door` | 905 × 776 × 1865 | — | articulated | door, door_right, freezer, freezer_right | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_side_by_side` | 898 × 737 × 1785 | — | articulated | door, door_right | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_retro` | 595 × 690 × 1532 | — | articulated | door, freezer | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_panel_ready` | 762 × 658 × 2126 | — | articulated | door, drawer_0 | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_undercounter` | 550 × 603 × 842 | — | articulated | door | kitchen | open, close, pull, place | refrigerator |
-| `refrigerator_multi_zone` | 820 × 741 × 1905 | — | articulated | door, door_right, drawer_0, drawer_1 | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_top_freezer` | 705 × 745 × 1955 | — | articulated | door, freezer | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_bottom_freezer` | 708 × 752 × 1890 | — | articulated | door, drawer_0 | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_french_door` | 912 × 750 × 1810 | — | articulated | door, door_right, drawer_0 | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_four_door` | 905 × 750 × 1865 | — | articulated | door, door_right, freezer, freezer_right | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_side_by_side` | 898 × 742 × 1785 | — | articulated | door, door_right | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_retro` | 595 × 695 × 1865 | — | articulated | door, freezer | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_panel_ready` | 700 × 673 × 2126 | — | articulated | door, drawer_0 | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_undercounter` | 550 × 608 × 842 | — | articulated | door | kitchen | open, close, pull, place | refrigerator |
+| `refrigerator_multi_zone` | 820 × 745 × 1905 | — | articulated | door, door_right, drawer_0, drawer_1 | kitchen | open, close, pull, place | refrigerator |
 
 ## fixtures
 

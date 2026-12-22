@@ -59,13 +59,16 @@ def revolved(profile, sides=48):
 
 
 @lru_cache(maxsize=256)
-def _box(size, edge, steps):
+def _box(size, edge, steps, *, subdivisions=1):
     # Six patches with planar centers. Weld boundaries before exporting normals.
     half = np.asarray(size) / 2
     core = half - edge
     sample = np.linspace(0, edge, steps + 1)
-    n = 2 * len(sample)
-    coords = [np.r_[-v - sample[::-1], v + sample] for v in core]
+    n = 2 * len(sample) + subdivisions - 1
+    coords = [
+        np.r_[-v - sample[::-1], np.linspace(-v, v, subdivisions + 1)[1:-1], v + sample]
+        for v in core
+    ]
     points, triangles = [], []
     grid = np.arange(n * n).reshape(n, n)
     a, b, c, d = grid[:-1, :-1], grid[1:, :-1], grid[1:, 1:], grid[:-1, 1:]

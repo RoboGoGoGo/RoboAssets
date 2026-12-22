@@ -311,9 +311,36 @@ def _cushion(size):
     return _axis(mesh, (1, 2, 0)) if upright else mesh
 
 
+@lru_cache(maxsize=48)
+def _pressed_front(size, retro):
+    """Rounded sheet-metal returns with a gentle crown across the door."""
+    w, d, h = size
+    # Form a rounded blank, flatten the return and transform normals by
+    # the inverse transpose so reflected light rolls over the shoulder.
+    radius = 0.039 if retro else 0.012
+    v, faces, n = _box((w, 2 * radius + 0.004, h), radius, 5, subdivisions=12)
+    scale = np.array([1.0, d / (2 * radius + 0.004), 1.0])
+    v = v * scale
+    n = n / scale
+    x = v[:, 0] / (w / 2)
+    front = (d / 2 - v[:, 1]) / d
+    sag = 0.007 if retro else 0.0028
+    v[:, 1] += sag * x**2 * front
+    n[:, 1] /= 1 - sag * x**2 / d
+    n[:, 0] -= n[:, 1] * 4 * sag * x * front / w
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    return v, faces, n
+
+
 def shells(asset):
     from .vehicles import ROAD_IDS
 
+    if asset.name.startswith("refrigerator_") and asset.name != "refrigerator_panel_ready":
+        return {
+            p.name: (*_pressed_front(p.size, asset.name == "refrigerator_retro"), p.finish)
+            for p in asset.parts
+            if p.visible and p.name.endswith("_panel") and p.link != "fixed"
+        }
     if asset.name in ROAD_IDS and any(p.name == "roof" and p.visible for p in asset.parts):
         return _road(asset.name, tuple(p for p in asset.parts if p.visible))
     if asset.name in UPHOLSTERY:

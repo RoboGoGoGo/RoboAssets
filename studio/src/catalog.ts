@@ -21,6 +21,7 @@ export interface Model extends Base {
   family: string;
   line?: string;
   supplement?: string;
+  handle?: string;
   quality?: {
     grade: "Q0" | "Q1";
     added_batch: number;
@@ -108,11 +109,16 @@ export function label(id: string) {
     .replace(/(\d+)mm\b/g, "$1 mm");
 }
 export function itemTitle(item: Item) {
+  if (item.kind === "model" && item.family === "refrigerators") {
+    const style = item.name.replace(/^refrigerator_/, "").replaceAll("_", "-");
+    return label(style) + " refrigerator";
+  }
   return item.kind === "model" && item.supplement && item.product
     ? item.product.name
     : label(item.name);
 }
 export function subtitle(item: Item) {
+  if (item.kind === "model" && item.handle) return item.handle;
   if (item.kind === "model" && item.product)
     return item.supplement ? label(item.name) : item.product.name;
   return item.kind === "model"
@@ -541,6 +547,7 @@ function terms(item: Item) {
       ? [
           categories[category(item)],
           item.supplement,
+          item.handle,
           item.family === "refrigerators"
             ? "fridge refrigerator cold storage textured pbr"
             : "",
