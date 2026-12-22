@@ -1,5 +1,6 @@
 """Check the surfaces shipped in the visual archive, including every stock width."""
 
+import csv
 import io
 from collections import defaultdict
 from importlib.metadata import version
@@ -170,3 +171,27 @@ def test_motion_links_stay_connected(pack):
             for link, members in links.items():
                 detached = _connected(scene, members)
                 assert not detached, (name, link, detached)
+
+
+def test_ikea_revisions_stay_connected():
+    with (DOCS / "ikea-review.csv").open(encoding="utf-8") as stream:
+        reviewed = {r["id"] for r in csv.DictReader(stream)}
+    packs = defaultdict(list)
+    with (DOCS / "ikea.csv").open(encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            if row["id"] in reviewed:
+                packs[row["archive"]].append(row)
+    for pack, rows in packs.items():
+        with ZipFile(DOCS / pack) as archive:
+            for row in rows:
+                name = row["id"]
+                scene = trimesh.load_scene(
+                    io.BytesIO(archive.read(row["glb"])), file_type="glb", process=False
+                )
+                links = defaultdict(list)
+                for part in ra.load(name).parts:
+                    if part.visible:
+                        links[part.link].append(part.name)
+                for link, members in links.items():
+                    detached = _connected(scene, members)
+                    assert not detached, (name, link, detached)

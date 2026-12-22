@@ -253,7 +253,12 @@ class Access(Cabinet):
             bottom = start + 37
             board(self, c, x, y, (bottom + h - 25) / 2, 51, 63, h - 25 - bottom, 5)
             board(self, c, x, d / 2, h - 38, 80, d - 75, 29, 6)
-        board(self, spec.finish, 0, d / 2, h - 13, w, d + 24, 26, 9 if single else 5)
+        if s == "underframe":
+            for yp in (20, d - 20):
+                board(self, c, 0, yp, h - 13, w, 64, 26, 4)
+            board(self, c, 0, y, h - 19, w - 144, 72, 38, 4)
+        else:
+            board(self, spec.finish, 0, d / 2, h - 13, w, d + 24, 26, 9 if single else 5)
         if s in ("electric", "monitor", "gamer"):
             board(self, c, 0, d - 38, h - 51, w - 245, 55, 52, 7)
             for k in (-1, 1):

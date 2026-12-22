@@ -397,6 +397,8 @@ class Cabinet(Model):
 
     def pull(self, x, y, z, w, vertical=False):
         mode = self.spec.hardware
+        if mode == "touch":
+            return x, y - 11, z
         coat = {
             "silver": "chrome",
             "wood": "maple",

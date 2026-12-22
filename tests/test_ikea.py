@@ -21,7 +21,13 @@ def test_ikea_release():
     assert len({row["sku"] for row in inventory}) == 2390
     assert len({row["source"] for row in inventory}) == 2390
     assert len({row["listing_category"] for row in inventory}) == 251
-    assert len({row["basis"] for row in inventory}) == 660
+    assert len({row["basis"] for row in inventory}) == 867
+    with (DOCS / "ikea-review.csv").open(encoding="utf-8") as stream:
+        review = {r["id"]: r for r in csv.DictReader(stream)}
+    assert len(review) == 386
+    assert sum(bool(r["previous_duplicate_of"]) for r in review.values()) == 146
+    assert sum(not r["previous_listing_axes"] for r in review.values()) == 275
+    assert sum(r["estimated_axes"] == "xyz" for r in review.values()) == 195
     earlier = {
         entry.product.source.rstrip("/").split("-")[-1]
         for entry in ra.search()
@@ -76,6 +82,16 @@ def test_ikea_release():
                 data = archive.read(row["glb"])
                 digest = sha256(data).digest()
                 assert ref["same_glb_as"] == meshes.get(digest, "")
+                if name in review:
+                    record = review.pop(name)
+                    for field in ("basis", "finish", "x_mm", "y_mm", "z_mm", "source"):
+                        assert record[field] == ref[field]
+                    assert record["sha256"] == digest.hex() != record["previous_sha256"]
+                    assert record["previous_duplicate_of"] or not record["previous_listing_axes"]
+                    assert bool(record["drawing_axes"]) == bool(record["drawing"])
+                    axes = record["listing_axes"] + record["drawing_axes"]
+                    assert sorted(axes + record["estimated_axes"]) == list("xyz")
+                    assert sorted(axes) == [a for a in "xyz" if ref[f"listing_{a}_mm"]]
                 meshes.setdefault(digest, name)
                 assert data[:4] == b"glTF" and len(data) == int.from_bytes(data[8:12], "little")
                 gltf = json.loads(data[20 : 20 + int.from_bytes(data[12:16], "little")])
@@ -89,6 +105,7 @@ def test_ikea_release():
                     and "baseColorTexture" in mat["pbrMetallicRoughness"]
                     for mat in gltf["materials"]
                 )
-    assert (count, fixtures, joints) == (2390, 400, 1228)
-    assert len(layouts) == 1973
-    assert len(meshes) == 2244
+    assert not review
+    assert (count, fixtures, joints) == (2390, 400, 1227)
+    assert len(layouts) == 2206
+    assert len(meshes) == 2390

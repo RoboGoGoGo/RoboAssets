@@ -42,6 +42,10 @@ def inventory(rigid, fixtures):
         if v.basis in fixtures:
             family, room, design = fixtures[v.basis]
             spec = replace(design, width=v.width, depth=v.depth, height=v.height, finish=v.finish)
+            if name == "ikea_40497376":  # RODULF is sold without the desktop.
+                spec = replace(spec, style="underframe", stroke=470)
+            if name in ("ikea_60574590", "ikea_00574588"):  # EKET
+                spec = replace(spec, style="flat", hardware="touch")
             fixtures[name] = family, room, spec
         else:
             rigid[name] = v.family, v.setting, "ikea", name
@@ -51,7 +55,12 @@ def fit(v, base):
     """Resize both mesh envelopes and contact geometry, preserving trim materials."""
     if base is None:
         m = Model()
-        assortment.build(m, v.basis, v.finish)
+        if v.basis.startswith("detail_"):
+            from . import details
+
+            details.build(m, v.basis.removeprefix("detail_"), v.finish)
+        else:
+            assortment.build(m, v.basis, v.finish)
         primary = None
     else:
         m = copy(base)
@@ -76,3 +85,21 @@ def fit(v, base):
     m.shapes = [resize(s) for s in m.shapes]
     m.mass = v.grams
     return m
+
+
+def fixture(name, cls, spec):
+    """Add stationary accessories outside the standard cabinet footprint."""
+    from .housewares import board
+
+    model = cls(spec)
+    if name == "ikea_s79548233":  # GRILLSKÄR back panel above the worktop
+        for side in (-1, 1):
+            board(model, spec.finish, side * 402, model.d - 24, 1337, 42, 42, 844)
+        for i in range(6):
+            board(model, spec.finish, 0, model.d - 48, 1002 + i * 138, 851, 21, 121)
+    if name == "ikea_s69582543":  # Stationary representation of the corner carousel
+        model.cylinder("steel", 0, 300, 438, 14, 851)
+        for z in (97, 521):
+            model.cylinder("white", 0, 300, z, 270, 17)
+            model.cylinder("steel", 0, 300, z + 11, 43, 14)
+    return model

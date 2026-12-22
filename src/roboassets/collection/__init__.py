@@ -136,7 +136,7 @@ def recipe(name):
             from .casework import Cabinet
 
             cls = Access if variant.basis in ACCESS200 else Cabinet
-            return cls(ARTICULATED[name][2])
+            return ikea.fixture(name, cls, ARTICULATED[name][2])
         return ikea.fit(variant, recipe(variant.basis) if variant.basis in DESIGNS else None)
     if name in ACCESS200:
         from .access import Access

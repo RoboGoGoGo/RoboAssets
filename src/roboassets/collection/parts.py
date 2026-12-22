@@ -25,6 +25,8 @@ STOCK = {
     "espresso": ("443129", 0.41, 0, "wood", 310),
     "tea": ("ab7657", 0.1, 0, "satin", 62),
     "oliveglass": ("68916a", 0.12, 0, "satin", 61),
+    "aqua_glass": ("c2e5df", 0.09, 0, "satin", 86),
+    "red_fabric": ("d92338", 0.91, 0, "weave", 51),
     "azure": ("45748b", 0.3, 0, "speckle", 86),
     "bisque": ("e7ceae", 0.58, 0, "speckle", 84),
     "celadon": ("abcabc", 0.36, 0, "speckle", 95),
