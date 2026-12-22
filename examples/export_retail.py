@@ -42,7 +42,9 @@ def build(*, pack="retail"):
         | KNIVES.keys()
         | {"egg", "salad_tomato"}
     )
-    if pack != "retail":
+    if pack in collection.ikea.PACKS:
+        names = set(collection.ikea.PACKS[pack])
+    elif pack != "retail":
         names = {
             "home200": collection.HOME200.keys(),
             "studio200": collection.STUDIO200.keys() | KNIVES.keys(),
@@ -60,14 +62,16 @@ def build(*, pack="retail"):
 
         for filename in ("LICENSE", "LICENSE-CONTENT"):
             write(filename, (ROOT / filename).read_bytes())
-        for entry in ra.search():
+        entries = {entry.name: entry for entry in ra.search()}
+        for key in collection.ikea.PACKS.get(pack, entries):
+            entry = entries[key]
             if entry.name not in names:
                 continue
             if not entry.product:
                 raise ValueError(f"Missing real product name and source for {entry.name}")
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
-            articulated = pack in ("motion200", "access200")
+            articulated = entry.motion == "articulated"
             if (
                 model.movable == articulated
                 or bool(model.joints) != articulated
@@ -134,6 +138,8 @@ def build(*, pack="retail"):
             if pack in ("motion200", "access200")
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )
+        if pack in collection.ikea.PACKS:
+            note = "Approximate family models. Sets may show a representative piece. Dimensions and finishes are fitted or estimated. Use GGG for motion where joints are listed. Mass for fixtures covers moving links only."
         write(
             "README.txt",
             f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. {note}\n",
@@ -144,7 +150,15 @@ def build(*, pack="retail"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for pack in ("studio200", "home200", "spaces200", "objects200", "motion200", "access200"):
+    for pack in (
+        "studio200",
+        "home200",
+        "spaces200",
+        "objects200",
+        "motion200",
+        "access200",
+        *collection.ikea.PACKS,
+    ):
         group.add_argument(
             "--" + pack, action="store_const", dest="pack", const=pack, default="retail"
         )

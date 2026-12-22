@@ -1,3 +1,4 @@
+import { ikeaPacks } from "./release.mjs";
 // Optional maintainer step. All rendering is local. No listener or URL fetches.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -17,6 +18,7 @@ const pack = process.argv[2]?.slice(2);
 const staged = [
   "retail",
   "studio200",
+  ...ikeaPacks,
   "access200",
   "motion200",
   "objects200",

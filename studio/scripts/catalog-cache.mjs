@@ -1,3 +1,4 @@
+import { ikeaPacks } from "./release.mjs";
 // A warm dev launch only stats the inputs and lists the output directory.
 // Builds, tests and explicit preparation still verify every file.
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -22,6 +23,7 @@ export function catalogState(version) {
       "robots",
       "visuals",
       "retail",
+      ...ikeaPacks,
       "access200",
       "motion200",
       "objects200",

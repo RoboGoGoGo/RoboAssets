@@ -2,9 +2,11 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**7,279 designs in 497 families** · 1,160 with adjustable width · 11,919 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
+**9,669 catalog entries in 497 families** · 1,160 with adjustable width · 14,309 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md)
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
+
+**[IKEA assortment](docs/ikea.md)** · [2,390 product IDs](docs/ikea.csv) in twelve downloads, with 400 interactive fixtures and 1,228 joints. These approximate models use 660 base recipes. The inventory flags shared geometry, estimated dimensions and possible sets.
 
 **[Access 200](docs/access200.md)** · Raise a desk, slide out a basket or reach into a pantry. These 200 interactive models add 726 joints. [Download all 200](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/access200-0.21.0.zip) · [View the inventory](docs/access200.csv) · [Browse in Studio](http://127.0.0.1:3019/?q=access200&sort=latest)
 
@@ -64,9 +66,9 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Studio and choose **Drop test**. Compare an upright release with a 25° tilt at the same height. Pause and drag the timeline to inspect the first contact. The [Studio guide](studio/README.md#drop-an-object) covers the controls and limits.
 
-The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 9,263 free-body presets, including road vehicles with their wheels held fixed.
+The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 11,253 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 3,714 hinges and slides on 1,979 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 4,942 hinges and slides on 2,379 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 
@@ -121,7 +123,7 @@ assert state[world.key("right.load", "current")] == 0
 
 | Studio collection | Python key | Presets | Contents |
 | --- | --- | ---: | --- |
-| [Real Products](http://127.0.0.1:3019/?collection=products) | `products` | 2,042 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 2,038 product cards. |
+| [Real Products](http://127.0.0.1:3019/?collection=products) | `products` | 4,432 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 4,428 product cards. |
 | [Parametric Assets](http://127.0.0.1:3019/?collection=parametric) | `parametric` | 8,048 | Adjustable widths, interchangeable grips, storage cases and configurable trucks without a direct product identity. |
 | [Simulation Components](http://127.0.0.1:3019/?collection=simulation) | `simulation` | 1,829 | Custom mechanical fixtures, robots, scene props and other standalone models without a direct product identity. |
 
@@ -208,15 +210,15 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.
 
-2,042 designs have direct product examples, including all 356 models from the retail supplement. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
+4,432 designs have direct product examples, including all 356 models from the retail supplement. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
 
 ### Check the evidence for a model
 
-The [catalog audit](docs/quality-0.21.0.zip) covers all 11,919 presets across 7,279 designs and 497 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
+The [catalog audit](docs/quality-0.21.0.zip) covers all 14,309 presets across 9,669 designs and 497 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |
-| Q1 · Direct product example | 2,042 | 2,042 |
+| Q1 · Direct product example | 4,432 | 4,432 |
 | Q0 · Related example only | 3,486 | 8,126 |
 | Q0 · No external source | 1,751 | 1,751 |
 
@@ -230,11 +232,11 @@ print(ra.configurations("mustard_jar_90mm"))
 print(ra.reference("espresso_tamper").sites)
 ```
 
-Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 4,547 groups combine a width series or assemblies with a common first component. Each ID keeps its geometry and behavior.
+Run `python -m roboassets quality family_sedan` for a JSON record with evidence scope, source links and the recipe location. The 4,647 groups combine width series, IKEA recipe variants and assemblies with a common first component. Each ID keeps its geometry and behavior.
 
 The audit distinguishes supplier dimensions from estimates. All moving masses are estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
 
-Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 489 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
+Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 12,918 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
 
 For a render check, run `python examples/benchmark_catalog.py before.csv` and then `python examples/benchmark_catalog.py after.csv --baseline before.csv` under the same driver and load. The script checks for empty or clipped frames and compares the median and 90th percentile across all presets. Its default tolerance is 5%. It times RoboGraphics at 320 × 240, independently of Studio’s WebGL viewer.
 
@@ -272,6 +274,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 1,879 placements of 559 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
 | [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
+| [IKEA assortment](docs/ikea.md#downloads) | 12 archives of 190–200 SKUs each with textured GLBs, native GGG, previews, joint definitions and references. |
 | [Access 200](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/access200-0.21.0.zip) | 200 interactive desks and storage systems, textured GLBs, native GGG files and previews. |
 | [Motion 200](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/motion200-0.21.0.zip) | 200 interactive furniture and appliance models with 572 joints, textured GLBs, native GGG files and previews. |
 | [Objects 200](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/objects200-0.21.0.zip) | 200 textured models of household objects and toys with GLB, GGG, previews and a numbered inventory. |
@@ -281,7 +284,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | [Retail expansion](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/retail-0.21.0.zip) | 356 products with individual GLB and native GGG files, WebP previews and a JSON index with dimensions in millimetres |
 | [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,597 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
 | [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 11,919 preset recipes and 271 reference recipes with a searchable GGG index. Install RoboAssets from this checkout and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 14,309 preset recipes and 271 reference recipes with a searchable GGG index. Install RoboAssets from this checkout and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 Base designs, Additional widths and Retail expansion together cover every preset once. Extract them into separate directories to keep the inventories. The original offline browser and offline catalog cover the base release. Use Studio or this Python checkout for the expansion. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
@@ -548,7 +551,7 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **7,279** rows before any size or finish variations. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **9,669** catalog rows, including separately listed IKEA SKUs. Each adjustable series occupies a single row. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |

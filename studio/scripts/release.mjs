@@ -1,3 +1,7 @@
+export const ikeaPacks = Array.from(
+  { length: 12 },
+  (_, i) => "ikea" + String(i + 1).padStart(2, "0"),
+);
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -193,10 +197,11 @@ export function release(version = releaseVersion()) {
     "objects200",
     "motion200",
     "access200",
+    ...ikeaPacks,
   ]) {
     const files = unzipSync(readFileSync(`../docs/${pack}-${version}.zip`));
     const additions = supplement(files, version, pack);
-    assert.equal(additions.length, 200);
+    assert.equal(additions.length, pack === "ikea12" ? 190 : 200);
     for (const entry of additions) {
       assert(!names.has(entry.name), entry.name);
       names.add(entry.name);

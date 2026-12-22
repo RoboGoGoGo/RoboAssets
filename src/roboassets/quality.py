@@ -36,6 +36,11 @@ class Quality:
 
 
 def _group(template):
+    variant = lib.catalog.collection.ikea.MODELS.get(template.default_id)
+    if variant:
+        if variant.basis in lib.catalog.collection.VISUALS:
+            return design_for(variant.basis).key
+        return "ikea/" + variant.basis
     if template.components:
         # Handles, supports, payloads and interfaces can be exchanged without
         # changing the head, insert, chassis or first mating profile.
@@ -59,6 +64,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.catalog.collection.ikea.MODELS:
+        return "data/ikea.json"
     if name in lib.catalog.collection.ACCESS200:
         return "collection/access200.py"
     if name in lib.catalog.collection.MOTION200:

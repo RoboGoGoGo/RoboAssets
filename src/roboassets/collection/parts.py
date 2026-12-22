@@ -281,6 +281,11 @@ class Model:
         for i, s in enumerate(shapes):
             bevel = s.data[0] if s.kind == "box" else min(s.size) * 0.21
             axis_name = s.data[0] if s.kind == "cylinder" else None
+            if axis_name is not None:
+                # A fitted oval cylinder needs a box envelope in the native format.
+                axis_index = "xyz".index(axis_name)
+                if s.size[(axis_index + 1) % 3] != s.size[(axis_index + 2) % 3]:
+                    axis_name = None
             coat = finish_override if i == index and finish_override else finish(s.material)
             parts.append(
                 Part(

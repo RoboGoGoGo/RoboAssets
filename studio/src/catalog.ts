@@ -70,6 +70,7 @@ export type Pack = {
     | "retail"
     | "studio200"
     | "home200"
+    | `ikea${string}`
     | "access200"
     | "motion200"
     | "objects200"
@@ -549,6 +550,8 @@ export function isRoadVehicle(item: Item) {
 function materialTags(item: Model) {
   const definition = item.quality?.definition;
   if (definition === "textured_goods.py") return "textured pbr";
+  if (item.supplement?.startsWith("ikea"))
+    return "textured pbr ikea assortment";
   if (item.supplement === "access200") return "textured pbr access 200";
   if (item.supplement === "motion200") return "textured pbr motion 200";
   if (item.supplement === "objects200") return "textured pbr objects 200";

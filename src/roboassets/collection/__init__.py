@@ -3,6 +3,7 @@
 from functools import lru_cache
 from importlib import import_module
 
+from . import ikea
 from .access200 import ACCESS200
 from .home200 import HOME200, MASS
 from .motion200 import MOTION200
@@ -122,11 +123,21 @@ DESIGNS = {**STUDIO200, **HOME200, **SPACES200, **OBJECTS200}
 
 
 ARTICULATED = {**MOTION200, **ACCESS200}
+ikea.inventory(DESIGNS, ARTICULATED)
 VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 
 @lru_cache(maxsize=1000)
 def recipe(name):
+    if name in ikea.MODELS:
+        variant = ikea.MODELS[name]
+        if name in ARTICULATED:
+            from .access import Access
+            from .casework import Cabinet
+
+            cls = Access if variant.basis in ACCESS200 else Cabinet
+            return cls(ARTICULATED[name][2])
+        return ikea.fit(variant, recipe(variant.basis) if variant.basis in DESIGNS else None)
     if name in ACCESS200:
         from .access import Access
 

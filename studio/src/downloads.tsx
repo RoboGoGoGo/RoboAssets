@@ -22,6 +22,66 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    ikea01: [
+      "IKEA 01 · Lighting, seating, tables and cups",
+      "ikea_90525150",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea02: [
+      "IKEA 02 · Glassware, cookware and planters",
+      "ikea_30015123",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea03: [
+      "IKEA 03 · Bath, organizers and racks",
+      "ikea_40632015",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea04: [
+      "IKEA 04 · Decor, candles and workstations",
+      "ikea_60515789",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea05: [
+      "IKEA 05 · Shelves, cabinets and beds",
+      "ikea_s89581509",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea06: [
+      "IKEA 06 · Outdoor furniture and kitchen equipment",
+      "ikea_s29627826",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea07: [
+      "IKEA 07 · Electronics, fittings and containers",
+      "ikea_s69621554",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea08: [
+      "IKEA 08 · Food storage, dishes and baking",
+      "ikea_40605489",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea09: [
+      "IKEA 09 · Utensils, laundry and toys",
+      "ikea_40618694",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea10: [
+      "IKEA 10 · Children’s furniture, wardrobes and sinks",
+      "ikea_60621327",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea11: [
+      "IKEA 11 · Vanities, media units and cabinetry",
+      "ikea_s79629700",
+      "200 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
+    ikea12: [
+      "IKEA 12 · Appliances, storage systems and desks",
+      "ikea_20471160",
+      "190 product approximations with textured GLBs, native GGG models, previews and SKU references. Sets may show a representative piece.",
+    ],
     access200: [
       "Access 200",
       "pbr_travsport_shelf",
