@@ -9,6 +9,12 @@ from ..model import Asset, Finish, Part, Site
 
 # sRGB, roughness, metallic factor, surface grain and repeat length in mm.
 STOCK = {
+    # Wider, lengthwise cuts for the full-size furniture panels.
+    "white_oak": ("d4ad78", 0.46, 0, "veneer", 723),
+    "acacia": ("b27d50", 0.43, 0, "veneer", 552),
+    "pine_board": ("ddbd91", 0.43, 0, "softwood", 640),
+    "black_walnut": ("75462f", 0.39, 0, "heartwood", 714),
+    "stained_wood": ("443129", 0.42, 0, "heartwood", 610),
     "opal": ("fff7e7", 0.28, 0, "glaze", 88),
     "flax": ("ded1bc", 0.89, 0, "weave", 74),
     "cotton": ("fffcef", 0.88, 0, "weave", 56),

@@ -13,19 +13,20 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import HOME200, STUDIO200
+from roboassets.collection import HOME200, SPACES200, STUDIO200
 from roboassets.kitchen_knives import KNIVES
 
 PACK = Path(__file__).parents[1] / "docs" / f"studio200-{version('roboassets')}.zip"
 IDS = (*KNIVES, *STUDIO200)
 HOME_PACK = PACK.with_name(f"home200-{version('roboassets')}.zip")
-PACKS = (PACK, HOME_PACK)
+SPACES_PACK = PACK.with_name(f"spaces200-{version('roboassets')}.zip")
+PACKS = {PACK: IDS, HOME_PACK: tuple(HOME200), SPACES_PACK: tuple(SPACES200)}
 
 
 @pytest.mark.parametrize("pack", PACKS)
 def test_archive(pack):
-    ids = IDS if pack == PACK else tuple(HOME200)
-    assert not set(IDS).intersection(HOME200)
+    ids = PACKS[pack]
+    assert len(set().union(*PACKS.values())) == 600
     with ZipFile(pack) as archive:
         assert archive.testzip() is None
         inventory = list(csv.DictReader(io.StringIO(archive.read("inventory.csv").decode())))
@@ -63,10 +64,11 @@ def test_archive(pack):
         assert len(unique) == 200
 
 
-def test_home_product_references():
+@pytest.mark.parametrize("pack", [HOME_PACK, SPACES_PACK])
+def test_product_references(pack):
     catalog = (PACK.parent / "catalog.md").read_text()
     sources = set()
-    for name in HOME200:
+    for name in PACKS[pack]:
         product = ra.product(name)
         assert product.source.startswith("https://")
         assert product.source not in sources
@@ -74,10 +76,10 @@ def test_home_product_references():
         assert f"[{product.name}]({product.source})" in catalog
         assert name in {entry.name for entry in ra.search(product.name)}
         assert name in {entry.default_id for entry in ra.designs(product.name)}
-    with ZipFile(HOME_PACK) as archive:
+    with ZipFile(pack) as archive:
         assert (
             archive.read("inventory.csv").decode().splitlines()
-            == (PACK.parent / "home200.csv").read_text().splitlines()
+            == (pack.parent / (pack.name.split("-")[0] + ".csv")).read_text().splitlines()
         )
 
 
@@ -92,7 +94,7 @@ def test_exported_surfaces(pack):
             raw = archive.read(f"{row['family']}/{name}.glb")
             scene = tm.load_scene(io.BytesIO(raw), file_type="glb", process=False)
             model = ra.load(name)
-            if pack == HOME_PACK:
+            if pack != PACK:
                 # Compare positions without material, scale, order or UV seam duplicates.
                 vertices = scene.to_geometry().vertices
                 normalized = (vertices - vertices.min(axis=0)) / np.ptp(vertices, axis=0)
@@ -109,7 +111,7 @@ def test_exported_surfaces(pack):
                 assert mesh.is_volume and mesh.area_faces.min() > 0, name
 
 
-@pytest.mark.parametrize("name", (*IDS, *HOME200))
+@pytest.mark.parametrize("name", (*IDS, *HOME200, *SPACES200))
 def test_contact_and_reset(name):
     pytest.importorskip("robophysics")
     model = ra.simulation_asset(name)

@@ -270,6 +270,7 @@ const downloads = [
   "robots",
   "visuals",
   "retail",
+  "spaces200",
   "home200",
   "studio200",
   "refrigerators",

@@ -212,6 +212,18 @@ def tiles(kind):
         grain = noise(5, 137)
         shade = 0.063 * grain + 0.065 * cloud - 0.11 * np.maximum(0, np.sin(veins)) ** 8
         height = 0.055 * grain
+    elif kind in ("veneer", "softwood", "heartwood"):
+        # Gently bend the annual rings along the cut, then layer finer fibers
+        # across them. Periodic fields keep adjacent UV tiles continuous.
+        warp = 0.55 * noise(3, 6) + 0.41 * np.sin(x + y * 3)
+        growth = y * 31 + 2.2 * warp + 0.42 * noise(4, 31)
+        ring = np.maximum(0, np.sin(growth)) ** 6
+        fibers = noise(9, 182)
+        fleck = noise(54, 170)
+        band = noise(3, 21)
+        density = {"veneer": 0.084, "softwood": 0.13, "heartwood": 0.1}[kind]
+        shade = 0.03 + 0.04 * band + 0.014 * cloud + 0.052 * fibers + 0.024 * fleck - density * ring
+        height = 0.043 * fibers + 0.024 * fleck - 0.042 * ring
     elif kind == "brush":
         grain = noise(5, 233)
         shade = 0.012 * grain + 0.005 * fine
@@ -364,12 +376,15 @@ def visual(shape, part):
     ids, axis = keys.T
     p = mesh.vertices[ids]
     uv = np.take_along_axis(p, np.array(((1, 2), (0, 2), (0, 1)))[axis], axis=1)
-    if kind == "wood":
+    if kind in ("wood", "veneer", "softwood", "heartwood"):
         # Run the grain down the long axis of rails, legs and handles.
         axes = np.array(((1, 2), (0, 2), (0, 1)))[axis]
         along = np.argmax(shape.size)
         flip = axes[:, 1] == along
         uv[flip] = uv[flip, ::-1]
+        if kind != "wood":
+            # Long rails and panel faces cover different regions of one log.
+            uv[:, 0] *= 0.31
     # Neighbouring boards and cushions should not repeat the same patch.
     offset = np.dot(part.center, (1.13, 2.41, 3.37))
     uv = uv * 1000 / pitch + 0.5 + np.array([offset, 0.73 * offset])

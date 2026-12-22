@@ -22,6 +22,11 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    spaces200: [
+      "Spaces 200",
+      "pbr_varptross_linear_pendant",
+      "200 new designs for workspaces, bedrooms, kitchens and patios. Includes textured GLBs, native GGG models, previews and a numbered inventory with product sources.",
+    ],
     home200: [
       "Home 200",
       "pbr_arstid_pleated_lamp",

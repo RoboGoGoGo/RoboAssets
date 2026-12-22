@@ -4966,5 +4966,805 @@
   "pbr_ivar_bottle_shelf": {
     "name": "IKEA IVAR Shelving unit with bottle racks",
     "source": "https://www.ikea.com/us/en/p/ivar-shelving-unit-with-bottle-racks-pine-gray-s89403814/"
+  },
+  "pbr_gullsudare_paper_orb": {
+    "name": "IKEA GULLSUDARE / HAVSDJUP Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/gullsudare-havsdjup-pendant-lamp-white-s39617860/"
+  },
+  "pbr_sinnerlig_cane_pendant": {
+    "name": "IKEA SINNERLIG Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/sinnerlig-pendant-lamp-bamboo-handmade-70315030/"
+  },
+  "pbr_stockholm_2025_pleat_pendant": {
+    "name": "IKEA STOCKHOLM 2025 Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-pendant-lamp-white-textile-brass-plated-20585996/"
+  },
+  "pbr_mudderverk_dome_pendant": {
+    "name": "IKEA MUDDERVERK Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/mudderverk-pendant-lamp-brass-opal-glass-80577700/"
+  },
+  "pbr_rodflik_bell_pendant": {
+    "name": "IKEA RÖDFLIK Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/roedflik-pendant-lamp-gray-green-80582749/"
+  },
+  "pbr_narrkolv_basket_pendant": {
+    "name": "IKEA NARRKOLV Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/narrkolv-pendant-lamp-rattan-10595868/"
+  },
+  "pbr_skurup_enamel_pendant": {
+    "name": "IKEA SKURUP Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/skurup-pendant-lamp-black-70407124/"
+  },
+  "pbr_misterhult_lattice_pendant": {
+    "name": "IKEA MISTERHULT Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/misterhult-pendant-lamp-bamboo-handmade-40441025/"
+  },
+  "pbr_dykarklocka_stepped_pendant": {
+    "name": "IKEA DYKARKLOCKA / HAVSDJUP Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/dykarklocka-havsdjup-pendant-lamp-white-stained-oak-veneer-white-s79618198/"
+  },
+  "pbr_solklint_ribbed_pendant": {
+    "name": "IKEA SOLKLINT Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/solklint-pendant-lamp-brass-gray-clear-glass-30464098/"
+  },
+  "pbr_varptross_linear_pendant": {
+    "name": "IKEA VARPTROSS Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/varptross-pendant-lamp-bamboo-20610793/"
+  },
+  "pbr_ranarp_brass_pendant": {
+    "name": "IKEA RANARP Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/ranarp-pendant-lamp-black-10390956/"
+  },
+  "pbr_hogvind_cluster_pendant": {
+    "name": "IKEA HÖGVIND Pendant lamp with 3 lamps",
+    "source": "https://www.ikea.com/us/en/p/hoegvind-pendant-lamp-with-3-lamps-nickel-plated-gray-glass-50499266/"
+  },
+  "pbr_risbyn_rice_pendant": {
+    "name": "IKEA RISBYN / HAVSDJUP Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/risbyn-havsdjup-pendant-lamp-onion-shape-white-s49618208/"
+  },
+  "pbr_bunkeflo_collar_pendant": {
+    "name": "IKEA BUNKEFLO Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/bunkeflo-pendant-lamp-white-birch-10488397/"
+  },
+  "pbr_melodi_cone_lamp": {
+    "name": "IKEA MELODI Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/melodi-pendant-lamp-white-60386532/"
+  },
+  "pbr_zebrasav_cone_pendant": {
+    "name": "IKEA ZEBRASÄV Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/zebrasaev-pendant-lamp-white-plastic-10580070/"
+  },
+  "pbr_blasverk_twin_pendant": {
+    "name": "IKEA BLÅSVERK Pendant lamp",
+    "source": "https://www.ikea.com/us/en/p/blasverk-pendant-lamp-beige-30520909/"
+  },
+  "pbr_solklint_flush_lamp": {
+    "name": "IKEA SOLKLINT Ceiling lamp",
+    "source": "https://www.ikea.com/us/en/p/solklint-ceiling-lamp-brass-gray-clear-glass-90472038/"
+  },
+  "pbr_nosund_spiral_lamp": {
+    "name": "IKEA NÖSUND Ceiling lamp",
+    "source": "https://www.ikea.com/us/en/p/noesund-ceiling-lamp-birch-50513738/"
+  },
+  "pbr_trubbrufse_drum_lamp": {
+    "name": "IKEA TRUBBRUFSE Ceiling lamp",
+    "source": "https://www.ikea.com/us/en/p/trubbrufse-ceiling-lamp-sedge-10601586/"
+  },
+  "pbr_kranbalk_globe_ceiling": {
+    "name": "IKEA KRANBALK Ceiling lamp",
+    "source": "https://www.ikea.com/us/en/p/kranbalk-ceiling-lamp-beige-10592515/"
+  },
+  "pbr_kattarp_framed_ceiling": {
+    "name": "IKEA KATTARP Ceiling lamp",
+    "source": "https://www.ikea.com/us/en/p/kattarp-ceiling-lamp-glass-black-10466866/"
+  },
+  "pbr_barometer_brass_track": {
+    "name": "IKEA BAROMETER Ceiling track",
+    "source": "https://www.ikea.com/us/en/p/barometer-ceiling-track-5-spots-brass-color-70364638/"
+  },
+  "pbr_skurup_triple_spot": {
+    "name": "IKEA SKURUP Ceiling track",
+    "source": "https://www.ikea.com/us/en/p/skurup-ceiling-track-3-spotlights-black-10395930/"
+  },
+  "pbr_finsmak_ribbed_tealight": {
+    "name": "IKEA FINSMAK Tealight holder",
+    "source": "https://www.ikea.com/us/en/p/finsmak-tealight-holder-clear-glass-00470982/"
+  },
+  "pbr_silverparon_double_taper": {
+    "name": "IKEA SILVERPÄRON Candlestick for 2 candles",
+    "source": "https://www.ikea.com/us/en/p/silverpaeron-candlestick-for-2-candles-silver-color-40574987/"
+  },
+  "pbr_godtagbar_chamberstick": {
+    "name": "IKEA GODTAGBAR Candlestick",
+    "source": "https://www.ikea.com/us/en/p/godtagbar-candlestick-ceramic-white-70445673/"
+  },
+  "pbr_turturduva_lace_holder": {
+    "name": "IKEA TURTURDUVA Candlestick",
+    "source": "https://www.ikea.com/us/en/p/turturduva-candlestick-off-white-40609086/"
+  },
+  "pbr_bladfagel_petal_holder": {
+    "name": "IKEA BLADFÅGEL Tealight holder",
+    "source": "https://www.ikea.com/us/en/p/bladfagel-tealight-holder-pink-00607032/"
+  },
+  "pbr_kungstarna_champagne_holder": {
+    "name": "IKEA KUNGSTÄRNA Candlestick",
+    "source": "https://www.ikea.com/us/en/p/kungstaerna-candlestick-clear-glass-gold-70623745/"
+  },
+  "pbr_snoduva_arch_holder": {
+    "name": "IKEA SNÖDUVA Candlestick",
+    "source": "https://www.ikea.com/us/en/p/snoeduva-candlestick-for-2-candles-silver-color-30623747/"
+  },
+  "pbr_smanackros_flower_holder": {
+    "name": "IKEA SMÅNÄCKROS Tealight holder",
+    "source": "https://www.ikea.com/us/en/p/smanaeckros-tealight-holder-white-50638149/"
+  },
+  "pbr_finsmak_fluted_stick": {
+    "name": "IKEA FINSMAK Candlestick",
+    "source": "https://www.ikea.com/us/en/p/finsmak-candlestick-assorted-colors-40651834/"
+  },
+  "pbr_blomster_rose_stick": {
+    "name": "IKEA BLOMSTER Candle holder",
+    "source": "https://www.ikea.com/us/en/p/blomster-candle-holder-pink-50636428/"
+  },
+  "pbr_vinterfint_candelabra": {
+    "name": "IKEA VINTERFINT Candlestick",
+    "source": "https://www.ikea.com/us/en/p/vinterfint-candlestick-for-3-candles-red-70634268/"
+  },
+  "pbr_bladfagel_scalloped_dish": {
+    "name": "IKEA BLADFÅGEL Candle dish",
+    "source": "https://www.ikea.com/us/en/p/bladfagel-candle-dish-clear-glass-10607041/"
+  },
+  "pbr_raffelbjork_prism_holder": {
+    "name": "IKEA RÄFFELBJÖRK Candle holder",
+    "source": "https://www.ikea.com/us/en/p/raeffelbjoerk-candle-holder-mother-of-pearl-color-30608501/"
+  },
+  "pbr_parlband_frame_holder": {
+    "name": "IKEA PÄRLBAND Tealight holder",
+    "source": "https://www.ikea.com/us/en/p/paerlband-tealight-holder-black-00464368/"
+  },
+  "pbr_hostagille_tower_lantern": {
+    "name": "IKEA HÖSTAGILLE Lantern for pillar candle",
+    "source": "https://www.ikea.com/us/en/p/hoestagille-lantern-for-pillar-candle-in-out-copper-color-00630438/"
+  },
+  "pbr_borrby_square_lantern": {
+    "name": "IKEA BORRBY Lantern for block candle",
+    "source": "https://www.ikea.com/us/en/p/borrby-lantern-for-block-candle-indoor-outdoor-black-70156111/"
+  },
+  "pbr_kungstarna_fluted_lantern": {
+    "name": "IKEA KUNGSTÄRNA Lantern for tealight",
+    "source": "https://www.ikea.com/us/en/p/kungstaerna-lantern-for-tealight-clear-glass-gold-50634453/"
+  },
+  "pbr_pavefink_wicker_lantern": {
+    "name": "IKEA PÅVEFINK Lantern for pillar candle",
+    "source": "https://www.ikea.com/us/en/p/pavefink-lantern-for-pillar-candle-bamboo-60609976/"
+  },
+  "pbr_vinterfint_red_lantern": {
+    "name": "IKEA VINTERFINT Lantern f/tealight",
+    "source": "https://www.ikea.com/us/en/p/vinterfint-lantern-f-tealight-indoor-outdoor-red-70633848/"
+  },
+  "pbr_tofsand_yellow_lantern": {
+    "name": "IKEA TOFSAND Lantern f/tealight",
+    "source": "https://www.ikea.com/us/en/p/tofsand-lantern-f-tealight-indoor-outdoor-yellow-50619631/"
+  },
+  "pbr_flodsvala_round_lantern": {
+    "name": "IKEA FLODSVALA Lantern f/tealight",
+    "source": "https://www.ikea.com/us/en/p/flodsvala-lantern-f-tealight-indoor-outdoor-pale-pink-90605905/"
+  },
+  "pbr_silverand_wire_lantern": {
+    "name": "IKEA SILVERAND Lantern for pillar candle",
+    "source": "https://www.ikea.com/us/en/p/silverand-lantern-for-pillar-candle-indoor-outdoor-deep-green-80638256/"
+  },
+  "pbr_snorptrad_hurricane": {
+    "name": "IKEA SNÖRPTRÅD LED table decoration",
+    "source": "https://www.ikea.com/us/en/p/snoerptrad-led-table-decoration-battery-operated-brass-color-80621939/"
+  },
+  "pbr_knoltang_chimney_lamp": {
+    "name": "IKEA KNÖLTÅNG LED table decoration",
+    "source": "https://www.ikea.com/us/en/p/knoeltang-led-table-decoration-battery-operated-white-00621636/"
+  },
+  "pbr_snosiska_house_lamp": {
+    "name": "IKEA SNÖSISKA LED table decoration",
+    "source": "https://www.ikea.com/us/en/p/snoesiska-led-table-decoration-battery-operated-house-ceramic-white-00637133/"
+  },
+  "pbr_lagkapten_pedestal_desk": {
+    "name": "IKEA LAGKAPTEN / ALEX Desk",
+    "source": "https://www.ikea.com/us/en/p/lagkapten-alex-desk-white-s69416817/"
+  },
+  "pbr_kallax_cube_desk": {
+    "name": "IKEA KALLAX Desk",
+    "source": "https://www.ikea.com/us/en/p/kallax-desk-white-30582445/"
+  },
+  "pbr_micke_writing_desk": {
+    "name": "IKEA MICKE Desk",
+    "source": "https://www.ikea.com/us/en/p/micke-desk-white-90214308/"
+  },
+  "pbr_brytning_green_desk": {
+    "name": "IKEA BRYTNING Desk",
+    "source": "https://www.ikea.com/us/en/p/brytning-desk-green-50609750/"
+  },
+  "pbr_tonstad_oak_desk": {
+    "name": "IKEA TONSTAD Desk",
+    "source": "https://www.ikea.com/us/en/p/tonstad-desk-off-white-70538200/"
+  },
+  "pbr_kallax_bookcase_desk": {
+    "name": "IKEA KALLAX / LAGKAPTEN Workstation",
+    "source": "https://www.ikea.com/us/en/p/kallax-lagkapten-workstation-white-s49614385/"
+  },
+  "pbr_alex_twin_desk": {
+    "name": "IKEA ALEX Desk",
+    "source": "https://www.ikea.com/us/en/p/alex-desk-white-10473555/"
+  },
+  "pbr_lagkapten_corner_desk": {
+    "name": "IKEA LAGKAPTEN / LINNMON L-shaped desk",
+    "source": "https://www.ikea.com/us/en/p/lagkapten-linnmon-l-shaped-desk-white-s39627977/"
+  },
+  "pbr_beteshast_pine_desk": {
+    "name": "IKEA BETESHÄST Desk",
+    "source": "https://www.ikea.com/us/en/p/beteshaest-desk-light-bamboo-80619804/"
+  },
+  "pbr_mullsjo_gaming_station": {
+    "name": "IKEA MULLSJÖ Desk",
+    "source": "https://www.ikea.com/us/en/p/mullsjoe-desk-oak-veneer-30553240/"
+  },
+  "pbr_langdhopp_extension_desk": {
+    "name": "IKEA LÄNGDHOPP Pull-out desk",
+    "source": "https://www.ikea.com/us/en/p/laengdhopp-pull-out-desk-white-30587080/"
+  },
+  "pbr_brytning_hutch_desk": {
+    "name": "IKEA BRYTNING Desk with add-on unit",
+    "source": "https://www.ikea.com/us/en/p/brytning-desk-with-add-on-unit-green-s09620883/"
+  },
+  "pbr_fjallbo_mesh_desk": {
+    "name": "IKEA FJÄLLBO Desk",
+    "source": "https://www.ikea.com/us/en/p/fjaellbo-desk-black-90587690/"
+  },
+  "pbr_trotten_trestle_desk": {
+    "name": "IKEA TROTTEN Desk",
+    "source": "https://www.ikea.com/us/en/p/trotten-desk-ash-effect-white-s39621923/"
+  },
+  "pbr_mittzon_lift_desk": {
+    "name": "IKEA MITTZON Desk",
+    "source": "https://www.ikea.com/us/en/p/mittzon-desk-walnut-veneer-black-s49513956/"
+  },
+  "pbr_idasen_split_leg_desk": {
+    "name": "IKEA IDÅSEN Desk",
+    "source": "https://www.ikea.com/us/en/p/idasen-desk-black-dark-gray-s59281036/"
+  },
+  "pbr_utespelare_gaming_desk": {
+    "name": "IKEA UTESPELARE Gaming desk",
+    "source": "https://www.ikea.com/us/en/p/utespelare-gaming-desk-black-80507627/"
+  },
+  "pbr_utvisning_shelf_desk": {
+    "name": "IKEA UTVISNING Gaming desk with shelf",
+    "source": "https://www.ikea.com/us/en/p/utvisning-gaming-desk-with-shelf-black-40586400/"
+  },
+  "pbr_froskelas_pegboard_desk": {
+    "name": "IKEA FRÖSKELÅS Gaming desk",
+    "source": "https://www.ikea.com/us/en/p/froeskelas-gaming-desk-black-00619681/"
+  },
+  "pbr_huvudspelare_red_frame_desk": {
+    "name": "IKEA HUVUDSPELARE Gaming desk",
+    "source": "https://www.ikea.com/us/en/p/huvudspelare-gaming-desk-black-90539166/"
+  },
+  "pbr_flisat_craft_desk": {
+    "name": "IKEA FLISAT Children's desk",
+    "source": "https://www.ikea.com/us/en/p/flisat-childrens-desk-height-adjustable-green-30609181/"
+  },
+  "pbr_pahl_school_desk": {
+    "name": "IKEA PÅHL Desk with add-on unit",
+    "source": "https://www.ikea.com/us/en/p/pahl-desk-with-add-on-unit-height-adjustable-white-light-green-s29617813/"
+  },
+  "pbr_ovning_school_cart": {
+    "name": "IKEA ÖVNING Utility cart",
+    "source": "https://www.ikea.com/us/en/p/oevning-utility-cart-white-gray-green-50517005/"
+  },
+  "pbr_smagora_junior_desk": {
+    "name": "IKEA SMÅGÖRA Desk",
+    "source": "https://www.ikea.com/us/en/p/smagoera-desk-white-90489883/"
+  },
+  "pbr_segrare_laptop_table": {
+    "name": "IKEA SEGRARE Desk sit/stand",
+    "source": "https://www.ikea.com/us/en/p/segrare-desk-sit-stand-dark-gray-40534703/"
+  },
+  "pbr_vilto_towel_ladder": {
+    "name": "IKEA VILTO Towel stand",
+    "source": "https://www.ikea.com/us/en/p/vilto-towel-stand-black-00358754/"
+  },
+  "pbr_hemnes_painted_shelf": {
+    "name": "IKEA HEMNES Bookcase",
+    "source": "https://www.ikea.com/us/en/p/hemnes-bookcase-gray-green-light-brown-stained-40596159/"
+  },
+  "pbr_brimnes_drawer_shelf": {
+    "name": "IKEA BRIMNES Bookcase",
+    "source": "https://www.ikea.com/us/en/p/brimnes-bookcase-white-90301225/"
+  },
+  "pbr_laiva_ladder_shelf": {
+    "name": "IKEA LAIVA Bookcase",
+    "source": "https://www.ikea.com/us/en/p/laiva-bookcase-black-brown-40178591/"
+  },
+  "pbr_skruvby_navy_shelf": {
+    "name": "IKEA SKRUVBY Bookcase",
+    "source": "https://www.ikea.com/us/en/p/skruvby-bookcase-black-blue-20520354/"
+  },
+  "pbr_kallax_cubby_shelf": {
+    "name": "IKEA KALLAX Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/kallax-shelf-unit-brown-walnut-effect-90653326/"
+  },
+  "pbr_ekenabben_aspen_shelf": {
+    "name": "IKEA EKENABBEN Open shelf unit",
+    "source": "https://www.ikea.com/us/en/p/ekenabben-open-shelf-unit-aspen-white-80487813/"
+  },
+  "pbr_lack_tower_shelf": {
+    "name": "IKEA LACK Wall shelf unit",
+    "source": "https://www.ikea.com/us/en/p/lack-wall-shelf-unit-white-60282186/"
+  },
+  "pbr_fjallbo_curved_shelf": {
+    "name": "IKEA FJÄLLBO Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/fjaellbo-shelf-unit-black-70339291/"
+  },
+  "pbr_baggebo_wire_shelf": {
+    "name": "IKEA BAGGEBO Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/baggebo-shelf-unit-metal-white-50481172/"
+  },
+  "pbr_jonaxel_white_shelf": {
+    "name": "IKEA JONAXEL Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/jonaxel-shelf-unit-white-50419972/"
+  },
+  "pbr_kallax_drawer_cubes": {
+    "name": "IKEA KALLAX Shelving unit",
+    "source": "https://www.ikea.com/us/en/p/kallax-shelving-unit-with-2-doors-4-drawers-white-stained-oak-effect-s29619218/"
+  },
+  "pbr_vittsjo_glass_shelf": {
+    "name": "IKEA VITTSJÖ Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/vittsjoe-shelf-unit-black-brown-glass-20213312/"
+  },
+  "pbr_ivar_pine_shelf": {
+    "name": "IKEA IVAR Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/ivar-shelf-unit-pine-s39407070/"
+  },
+  "pbr_kronikor_red_shelf": {
+    "name": "IKEA KRÖNIKÖR Open storage",
+    "source": "https://www.ikea.com/us/en/p/kroenikoer-open-storage-red-30574596/"
+  },
+  "pbr_ikea_ps_2026_twin_bay": {
+    "name": "IKEA PS 2026 Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/ikea-ps-2026-shelf-unit-pine-50616816/"
+  },
+  "pbr_sagmastare_steel_shelf": {
+    "name": "IKEA SÅGMÄSTARE Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/sagmaestare-shelf-unit-light-gray-blue-30570249/"
+  },
+  "pbr_kallax_raised_cubes": {
+    "name": "IKEA KALLAX Shelving unit with underframe",
+    "source": "https://www.ikea.com/us/en/p/kallax-shelving-unit-with-underframe-brown-walnut-effect-black-s49634982/"
+  },
+  "pbr_hyllis_galvanized_shelf": {
+    "name": "IKEA HYLLIS Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/hyllis-shelf-unit-indoor-outdoor-30428326/"
+  },
+  "pbr_bror_workbench": {
+    "name": "IKEA BROR Work bench",
+    "source": "https://www.ikea.com/us/en/p/bror-work-bench-black-pine-plywood-30333286/"
+  },
+  "pbr_hejne_brace_shelf": {
+    "name": "IKEA HEJNE Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/hejne-shelf-unit-softwood-s79031414/"
+  },
+  "pbr_kolbjorn_utility_shelf": {
+    "name": "IKEA KOLBJÖRN Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/kolbjoern-shelf-unit-indoor-outdoor-beige-60409294/"
+  },
+  "pbr_omar_chrome_shelf": {
+    "name": "IKEA OMAR 1 section shelving unit",
+    "source": "https://www.ikea.com/us/en/p/omar-1-section-shelving-unit-s69829083/"
+  },
+  "pbr_frosjon_bridge_shelf": {
+    "name": "IKEA FRÖSJÖN Over-the-toilet shelf",
+    "source": "https://www.ikea.com/us/en/p/froesjoen-over-the-toilet-shelf-black-60574905/"
+  },
+  "pbr_storedamm_slat_shelf": {
+    "name": "IKEA STOREDAMM Shelf unit",
+    "source": "https://www.ikea.com/us/en/p/storedamm-shelf-unit-acacia-30576166/"
+  },
+  "pbr_brimnes_double_cabinet": {
+    "name": "IKEA BRIMNES Cabinet with doors",
+    "source": "https://www.ikea.com/us/en/p/brimnes-cabinet-with-doors-white-40300662/"
+  },
+  "pbr_lommarp_china_cabinet": {
+    "name": "IKEA LOMMARP Cabinet with glass doors",
+    "source": "https://www.ikea.com/us/en/p/lommarp-cabinet-with-glass-doors-dark-blue-green-40383737/"
+  },
+  "pbr_havsta_shaker_cabinet": {
+    "name": "IKEA HAVSTA Cabinet with base",
+    "source": "https://www.ikea.com/us/en/p/havsta-cabinet-with-base-white-00529242/"
+  },
+  "pbr_hauga_hutch": {
+    "name": "IKEA HAUGA High cabinet with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/hauga-high-cabinet-with-2-doors-gray-60415054/"
+  },
+  "pbr_skruvby_navy_cabinet": {
+    "name": "IKEA SKRUVBY Cabinet with doors",
+    "source": "https://www.ikea.com/us/en/p/skruvby-cabinet-with-doors-black-blue-30520358/"
+  },
+  "pbr_lommarp_bureau": {
+    "name": "IKEA LOMMARP Cabinet",
+    "source": "https://www.ikea.com/us/en/p/lommarp-cabinet-dark-blue-green-90483027/"
+  },
+  "pbr_skruvby_glass_cabinet": {
+    "name": "IKEA SKRUVBY Cabinet with glass doors",
+    "source": "https://www.ikea.com/us/en/p/skruvby-cabinet-with-glass-doors-black-blue-70520361/"
+  },
+  "pbr_fryksas_cane_cabinet": {
+    "name": "IKEA FRYKSÅS Cabinet",
+    "source": "https://www.ikea.com/us/en/p/fryksas-cabinet-rattan-40574096/"
+  },
+  "pbr_ivar_pine_cabinet": {
+    "name": "IKEA IVAR Cabinet",
+    "source": "https://www.ikea.com/us/en/p/ivar-cabinet-pine-40033763/"
+  },
+  "pbr_milsbo_display_case": {
+    "name": "IKEA MILSBO Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/milsbo-glass-door-cabinet-anthracite-30396448/"
+  },
+  "pbr_rudsta_dark_case": {
+    "name": "IKEA RUDSTA Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/rudsta-glass-door-cabinet-anthracite-50450137/"
+  },
+  "pbr_fabrikor_golden_case": {
+    "name": "IKEA FABRIKÖR Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/fabrikoer-glass-door-cabinet-dark-yellow-50601424/"
+  },
+  "pbr_hemnes_glass_hutch": {
+    "name": "IKEA HEMNES Glass-door cabinet with 3 drawers",
+    "source": "https://www.ikea.com/us/en/p/hemnes-glass-door-cabinet-with-3-drawers-white-stain-light-brown-50413507/"
+  },
+  "pbr_stockholm_2025_showcase": {
+    "name": "IKEA STOCKHOLM 2025 Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-glass-door-cabinet-oak-veneer-60586692/"
+  },
+  "pbr_brimnes_tall_case": {
+    "name": "IKEA BRIMNES Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/brimnes-glass-door-cabinet-white-90409872/"
+  },
+  "pbr_farjkarl_glass_console": {
+    "name": "IKEA FÄRJKARL Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/faerjkarl-glass-door-cabinet-off-white-40597644/"
+  },
+  "pbr_stockholm_2025_oak_sideboard": {
+    "name": "IKEA STOCKHOLM 2025 Sideboard",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-sideboard-oak-veneer-10586604/"
+  },
+  "pbr_idanas_buffet": {
+    "name": "IKEA IDANÄS Sideboard",
+    "source": "https://www.ikea.com/us/en/p/idanaes-sideboard-white-60509627/"
+  },
+  "pbr_radmanso_walnut_cabinet": {
+    "name": "IKEA RÅDMANSÖ Cabinet",
+    "source": "https://www.ikea.com/us/en/p/radmansoe-cabinet-brown-walnut-effect-80597755/"
+  },
+  "pbr_forsaljare_sliding_buffet": {
+    "name": "IKEA FÖRSÄLJARE Sideboard",
+    "source": "https://www.ikea.com/us/en/p/foersaeljare-sideboard-dark-beige-wood-light-beige-90595888/"
+  },
+  "pbr_fjallbo_mesh_cabinet": {
+    "name": "IKEA FJÄLLBO Sideboard",
+    "source": "https://www.ikea.com/us/en/p/fjaellbo-sideboard-black-00502799/"
+  },
+  "pbr_hemnes_eight_drawers": {
+    "name": "IKEA HEMNES 8-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/hemnes-8-drawer-dresser-white-stain-10576191/"
+  },
+  "pbr_storemolla_gray_dresser": {
+    "name": "IKEA STOREMOLLA 8-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/storemolla-8-drawer-dresser-light-grey-beige-stained-80522393/"
+  },
+  "pbr_radmanso_walnut_dresser": {
+    "name": "IKEA RÅDMANSÖ 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/radmansoe-6-drawer-dresser-brown-walnut-effect-40593839/"
+  },
+  "pbr_brimnes_black_chest": {
+    "name": "IKEA BRIMNES 4-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/brimnes-4-drawer-dresser-black-70574245/"
+  },
+  "pbr_tarva_slatted_bed": {
+    "name": "IKEA TARVA Bed frame",
+    "source": "https://www.ikea.com/us/en/p/tarva-bed-frame-pine-luroey-s29007794/"
+  },
+  "pbr_malm_platform_bed": {
+    "name": "IKEA MALM Bed frame",
+    "source": "https://www.ikea.com/us/en/p/malm-bed-frame-white-luroey-s29009482/"
+  },
+  "pbr_brimnes_drawer_bed": {
+    "name": "IKEA BRIMNES Bed frame with storage & headboard",
+    "source": "https://www.ikea.com/us/en/p/brimnes-bed-frame-with-storage-headboard-black-luroey-s79129608/"
+  },
+  "pbr_stjarno_iron_bed": {
+    "name": "IKEA STJÄRNÖ Bed frame",
+    "source": "https://www.ikea.com/us/en/p/stjaernoe-bed-frame-anthracite-40570183/"
+  },
+  "pbr_radmanso_walnut_bed": {
+    "name": "IKEA RÅDMANSÖ Bed frame",
+    "source": "https://www.ikea.com/us/en/p/radmansoe-bed-frame-brown-walnut-effect-20601053/"
+  },
+  "pbr_ramnefjall_arch_bed": {
+    "name": "IKEA RAMNEFJÄLL Upholstered bed frame",
+    "source": "https://www.ikea.com/us/en/p/ramnefjaell-upholstered-bed-frame-idekulla-beige-luroey-s29627261/"
+  },
+  "pbr_tonstad_oak_bed": {
+    "name": "IKEA TONSTAD Bed frame",
+    "source": "https://www.ikea.com/us/en/p/tonstad-bed-frame-oak-veneer-20603622/"
+  },
+  "pbr_mellgrund_scroll_bed": {
+    "name": "IKEA MELLGRUND Bed frame",
+    "source": "https://www.ikea.com/us/en/p/mellgrund-bed-frame-off-white-50603767/"
+  },
+  "pbr_slattum_fabric_bed": {
+    "name": "IKEA SLATTUM Upholstered bed frame",
+    "source": "https://www.ikea.com/us/en/p/slattum-upholstered-bed-frame-vissle-dark-gray-70571256/"
+  },
+  "pbr_gullaberg_panel_bed": {
+    "name": "IKEA GULLABERG Bed frame",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-bed-frame-white-luroey-s69614515/"
+  },
+  "pbr_neiden_pine_bed": {
+    "name": "IKEA NEIDEN Bed frame",
+    "source": "https://www.ikea.com/us/en/p/neiden-bed-frame-pine-80395248/"
+  },
+  "pbr_idanas_spindle_bed": {
+    "name": "IKEA IDANÄS Bed frame",
+    "source": "https://www.ikea.com/us/en/p/idanaes-bed-frame-dark-brown-stained-50458911/"
+  },
+  "pbr_tarnkullen_skirt_bed": {
+    "name": "IKEA TÄRNKULLEN Upholstered bed frame",
+    "source": "https://www.ikea.com/us/en/p/taernkullen-upholstered-bed-frame-vissle-beige-luroey-s59564375/"
+  },
+  "pbr_idanas_tufted_bed": {
+    "name": "IKEA IDANÄS Upholstered storage bed",
+    "source": "https://www.ikea.com/us/en/p/idanaes-upholstered-storage-bed-naggen-beige-20588103/"
+  },
+  "pbr_utaker_stack_bed": {
+    "name": "IKEA UTÅKER Stackable bed",
+    "source": "https://www.ikea.com/us/en/p/utaker-stackable-bed-pine-30360487/"
+  },
+  "pbr_slakt_storage_bed": {
+    "name": "IKEA SLÄKT Bed frame w/storage+slatted bedbase",
+    "source": "https://www.ikea.com/us/en/p/slaekt-bed-frame-w-storage-slatted-bedbase-white-s99291991/"
+  },
+  "pbr_kura_reversible_bed": {
+    "name": "IKEA KURA Reversible bed",
+    "source": "https://www.ikea.com/us/en/p/kura-reversible-bed-white-pine-80253814/"
+  },
+  "pbr_hemnes_daybed": {
+    "name": "IKEA HEMNES Daybed with 3 drawers/2 mattresses",
+    "source": "https://www.ikea.com/us/en/p/hemnes-daybed-with-3-drawers-2-mattresses-white-asvang-medium-firm-s49428109/"
+  },
+  "pbr_fyresdal_steel_daybed": {
+    "name": "IKEA FYRESDAL Daybed frame",
+    "source": "https://www.ikea.com/us/en/p/fyresdal-daybed-frame-white-40613088/"
+  },
+  "pbr_flekke_corner_daybed": {
+    "name": "IKEA FLEKKE Daybed frame with 2 drawers",
+    "source": "https://www.ikea.com/us/en/p/flekke-daybed-frame-with-2-drawers-black-brown-70320135/"
+  },
+  "pbr_tuffing_metal_bunk": {
+    "name": "IKEA TUFFING Bunk bed frame",
+    "source": "https://www.ikea.com/us/en/p/tuffing-bunk-bed-frame-dark-gray-70299285/"
+  },
+  "pbr_mydal_pine_bunk": {
+    "name": "IKEA MYDAL Bunk bed frame",
+    "source": "https://www.ikea.com/us/en/p/mydal-bunk-bed-frame-white-70448313/"
+  },
+  "pbr_stora_loft_bed": {
+    "name": "IKEA STORÅ Loft bed frame",
+    "source": "https://www.ikea.com/us/en/p/stora-loft-bed-frame-black-80160867/"
+  },
+  "pbr_smastad_study_loft": {
+    "name": "IKEA SMÅSTAD Loft bed frame",
+    "source": "https://www.ikea.com/us/en/p/smastad-loft-bed-frame-desk-and-storage-white-50454041/"
+  },
+  "pbr_minnen_scroll_daybed": {
+    "name": "IKEA MINNEN Ext bed frame with slatted bed base",
+    "source": "https://www.ikea.com/us/en/p/minnen-ext-bed-frame-with-slatted-bed-base-light-pink-s89418815/"
+  },
+  "pbr_vasman_sled_table": {
+    "name": "IKEA VÄSMAN Extendable table",
+    "source": "https://www.ikea.com/us/en/p/vaesman-extendable-table-outdoor-light-brown-stained-30469034/"
+  },
+  "pbr_nammaro_garden_table": {
+    "name": "IKEA NÄMMARÖ Table",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-table-outdoor-light-brown-stained-30510298/"
+  },
+  "pbr_norrmanso_trestle_table": {
+    "name": "IKEA NORRMANSÖ Table",
+    "source": "https://www.ikea.com/us/en/p/norrmansoe-table-outdoor-acacia-30500794/"
+  },
+  "pbr_lacko_bistro_table": {
+    "name": "IKEA LÄCKÖ Table",
+    "source": "https://www.ikea.com/us/en/p/laeckoe-table-outdoor-gray-40151841/"
+  },
+  "pbr_tarno_folding_table": {
+    "name": "IKEA TÄRNÖ Table",
+    "source": "https://www.ikea.com/us/en/p/taernoe-table-outdoor-black-light-brown-stained-70095429/"
+  },
+  "pbr_varmanso_rail_table": {
+    "name": "IKEA VÄRMANSÖ Table",
+    "source": "https://www.ikea.com/us/en/p/vaermansoe-table-outdoor-dark-gray-10515683/"
+  },
+  "pbr_askholmen_canopy_table": {
+    "name": "IKEA ASKHOLMEN / HELGEÖ Table with decorating rod",
+    "source": "https://www.ikea.com/us/en/p/askholmen-helgeoe-table-with-decorating-rod-outdoor-dark-brown-black-s79545338/"
+  },
+  "pbr_nammaro_counter_table": {
+    "name": "IKEA NÄMMARÖ Bar table",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-bar-table-outdoor-light-brown-stained-10510303/"
+  },
+  "pbr_askholmen_gateleg_table": {
+    "name": "IKEA ASKHOLMEN Gateleg table",
+    "source": "https://www.ikea.com/us/en/p/askholmen-gateleg-table-outdoor-dark-brown-10557526/"
+  },
+  "pbr_torparo_white_table": {
+    "name": "IKEA TORPARÖ Table",
+    "source": "https://www.ikea.com/us/en/p/torparoe-table-outdoor-white-foldable-60595724/"
+  },
+  "pbr_visingso_pedestal_table": {
+    "name": "IKEA VISINGSÖ Table",
+    "source": "https://www.ikea.com/us/en/p/visingsoe-table-outdoor-deep-green-40569467/"
+  },
+  "pbr_nammaro_patio_chair": {
+    "name": "IKEA NÄMMARÖ Armchair",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-armchair-outdoor-light-brown-stained-90511105/"
+  },
+  "pbr_nammaro_folding_seat": {
+    "name": "IKEA NÄMMARÖ Chair",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-chair-outdoor-foldable-light-brown-stained-50503353/"
+  },
+  "pbr_tarno_folding_chair": {
+    "name": "IKEA TÄRNÖ Chair",
+    "source": "https://www.ikea.com/us/en/p/taernoe-chair-outdoor-foldable-black-light-brown-stained-90095428/"
+  },
+  "pbr_nammaro_recliner": {
+    "name": "IKEA NÄMMARÖ Reclining chair",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-reclining-chair-outdoor-foldable-light-brown-stained-50510301/"
+  },
+  "pbr_segeron_cord_chair": {
+    "name": "IKEA SEGERÖN Armchair",
+    "source": "https://www.ikea.com/us/en/p/segeroen-armchair-outdoor-white-beige-froesoen-duvholmen-beige-s19500818/"
+  },
+  "pbr_lacko_wire_chair": {
+    "name": "IKEA LÄCKÖ Chair",
+    "source": "https://www.ikea.com/us/en/p/laeckoe-chair-outdoor-gray-60151840/"
+  },
+  "pbr_nammaro_folding_stool": {
+    "name": "IKEA NÄMMARÖ Stool",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-stool-outdoor-foldable-light-brown-stained-70510300/"
+  },
+  "pbr_bondholmen_cross_chair": {
+    "name": "IKEA BONDHOLMEN Armchair",
+    "source": "https://www.ikea.com/us/en/p/bondholmen-armchair-outdoor-brown-00558159/"
+  },
+  "pbr_nammaro_lounge_seat": {
+    "name": "IKEA NÄMMARÖ Lounge chair",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-lounge-chair-outdoor-light-brown-stained-froesoen-duvholmen-beige-s89609023/"
+  },
+  "pbr_nammaro_long_bench": {
+    "name": "IKEA NÄMMARÖ Bench",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-bench-outdoor-light-brown-stained-60510310/"
+  },
+  "pbr_paronholmen_red_bench": {
+    "name": "IKEA PÄRONHOLMEN Bench with backrest",
+    "source": "https://www.ikea.com/us/en/p/paeronholmen-bench-with-backrest-outdoor-red-90503799/"
+  },
+  "pbr_nammaro_deck_box": {
+    "name": "IKEA NÄMMARÖ Storage box",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-storage-box-light-brown-stained-indoor-outdoor-40532742/"
+  },
+  "pbr_tarno_folding_bench": {
+    "name": "IKEA TÄRNÖ Bench",
+    "source": "https://www.ikea.com/us/en/p/taernoe-bench-outdoor-foldable-black-light-brown-stained-00534903/"
+  },
+  "pbr_nammaro_chaise": {
+    "name": "IKEA NÄMMARÖ Chaise",
+    "source": "https://www.ikea.com/us/en/p/naemmaroe-chaise-outdoor-light-brown-stained-30503354/"
+  },
+  "pbr_tornviken_prep_island": {
+    "name": "IKEA TORNVIKEN Kitchen island",
+    "source": "https://www.ikea.com/us/en/p/tornviken-kitchen-island-off-white-oak-40391657/"
+  },
+  "pbr_vadholma_black_island": {
+    "name": "IKEA VADHOLMA Kitchen island",
+    "source": "https://www.ikea.com/us/en/p/vadholma-kitchen-island-black-oak-20359154/"
+  },
+  "pbr_raskog_lid_cart": {
+    "name": "IKEA RÅSKOG / NORRÅVA Trolley with lid",
+    "source": "https://www.ikea.com/us/en/p/raskog-norrava-trolley-with-lid-gray-green-s69580761/"
+  },
+  "pbr_forhoja_chef_cart": {
+    "name": "IKEA FÖRHÖJA Kitchen cart",
+    "source": "https://www.ikea.com/us/en/p/foerhoeja-kitchen-cart-birch-white-80486724/"
+  },
+  "pbr_rimforsa_steel_island": {
+    "name": "IKEA RIMFORSA Work bench",
+    "source": "https://www.ikea.com/us/en/p/rimforsa-work-bench-stainless-steel-bamboo-60399412/"
+  },
+  "pbr_vesken_narrow_cart": {
+    "name": "IKEA VESKEN Cart",
+    "source": "https://www.ikea.com/us/en/p/vesken-cart-white-00471222/"
+  },
+  "pbr_nissafors_utility_cart": {
+    "name": "IKEA NISSAFORS Utility cart",
+    "source": "https://www.ikea.com/us/en/p/nissafors-utility-cart-black-20399777/"
+  },
+  "pbr_bekvam_pine_cart": {
+    "name": "IKEA BEKVÄM Kitchen cart",
+    "source": "https://www.ikea.com/us/en/p/bekvaem-kitchen-cart-beech-70240351/"
+  },
+  "pbr_raskog_tub_cart": {
+    "name": "IKEA RÅSKOG Utility cart",
+    "source": "https://www.ikea.com/us/en/p/raskog-utility-cart-pink-20629716/"
+  },
+  "pbr_resaro_drop_cart": {
+    "name": "IKEA RESARÖ Mobile drop-leaf table w storage",
+    "source": "https://www.ikea.com/us/en/p/resaroe-mobile-drop-leaf-table-w-storage-pine-20533337/"
+  },
+  "pbr_vadholma_hanging_island": {
+    "name": "IKEA VADHOLMA Kitchen island with rack",
+    "source": "https://www.ikea.com/us/en/p/vadholma-kitchen-island-with-rack-black-oak-s59276228/"
+  },
+  "pbr_juttersbo_round_cart": {
+    "name": "IKEA JUTTERSBO Utility cart",
+    "source": "https://www.ikea.com/us/en/p/juttersbo-utility-cart-gray-green-40498941/"
+  },
+  "pbr_kungsfors_steel_cart": {
+    "name": "IKEA KUNGSFORS Kitchen cart",
+    "source": "https://www.ikea.com/us/en/p/kungsfors-kitchen-cart-stainless-steel-80334924/"
+  },
+  "pbr_hornavan_wire_cart": {
+    "name": "IKEA HORNAVAN Cart",
+    "source": "https://www.ikea.com/us/en/p/hornavan-cart-white-70243873/"
+  },
+  "pbr_kvot_folding_rack": {
+    "name": "IKEA KVOT Dish drainer",
+    "source": "https://www.ikea.com/us/en/p/kvot-dish-drainer-black-10605315/"
+  },
+  "pbr_ordning_tall_drainer": {
+    "name": "IKEA ORDNING Dish drainer",
+    "source": "https://www.ikea.com/us/en/p/ordning-dish-drainer-stainless-steel-10018194/"
+  },
+  "pbr_ostbit_peg_rack": {
+    "name": "IKEA OSTBIT Plate holder",
+    "source": "https://www.ikea.com/us/en/p/ostbit-plate-holder-bamboo-90322360/"
+  },
+  "pbr_kungsfors_steel_rack": {
+    "name": "IKEA KUNGSFORS Dish drainer",
+    "source": "https://www.ikea.com/us/en/p/kungsfors-dish-drainer-40371225/"
+  },
+  "pbr_rinnig_plate_stand": {
+    "name": "IKEA RINNIG Plate holder",
+    "source": "https://www.ikea.com/us/en/p/rinnig-plate-holder-70387258/"
+  },
+  "pbr_valvardad_bail_rack": {
+    "name": "IKEA VÄLVÅRDAD Dish drying rack",
+    "source": "https://www.ikea.com/us/en/p/vaelvardad-dish-drying-rack-stainless-steel-60473713/"
+  },
+  "pbr_aptitlig_bamboo_board": {
+    "name": "IKEA APTITLIG Cutting board",
+    "source": "https://www.ikea.com/us/en/p/aptitlig-cutting-board-bamboo-80233430/"
+  },
+  "pbr_stolthet_elevated_board": {
+    "name": "IKEA STOLTHET Cutting board",
+    "source": "https://www.ikea.com/us/en/p/stolthet-cutting-board-bamboo-30512810/"
+  },
+  "pbr_artistisk_paddle_board": {
+    "name": "IKEA ARTISTISK Cutting board",
+    "source": "https://www.ikea.com/us/en/p/artistisk-cutting-board-oak-80511083/"
+  },
+  "pbr_resgods_lap_tray": {
+    "name": "IKEA RESGODS Bed tray",
+    "source": "https://www.ikea.com/us/en/p/resgods-bed-tray-bamboo-30444468/"
+  },
+  "pbr_uppdatera_cutlery_tray": {
+    "name": "IKEA UPPDATERA Flatware tray",
+    "source": "https://www.ikea.com/us/en/p/uppdatera-flatware-tray-light-bamboo-20491356/"
   }
 }

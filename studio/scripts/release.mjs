@@ -186,16 +186,18 @@ export function release(version = releaseVersion()) {
     retailPreviews[entry.name + ".webp"] =
       cold["previews/" + entry.name + ".webp"];
   }
-  const home = unzipSync(readFileSync(`../docs/home200-${version}.zip`));
-  const additions = supplement(home, version, "home200");
-  assert.equal(additions.length, 200);
   const names = new Set([...entries, ...extra].map((row) => row.name));
-  for (const entry of additions) {
-    assert(!names.has(entry.name), entry.name);
-    names.add(entry.name);
-    extra.push(entry);
-    retailPreviews[entry.name + ".webp"] =
-      home["previews/" + entry.name + ".webp"];
+  for (const pack of ["home200", "spaces200"]) {
+    const files = unzipSync(readFileSync(`../docs/${pack}-${version}.zip`));
+    const additions = supplement(files, version, pack);
+    assert.equal(additions.length, 200);
+    for (const entry of additions) {
+      assert(!names.has(entry.name), entry.name);
+      names.add(entry.name);
+      extra.push(entry);
+      retailPreviews[entry.name + ".webp"] =
+        files["previews/" + entry.name + ".webp"];
+    }
   }
   entries.push(...extra);
   addPatterns(entries);
