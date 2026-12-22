@@ -155,15 +155,18 @@ def build(m, v):
         else:
             m.badge(ink, (0, -26, 51), (53, 3, 28), "100%")
             ports(4, 23, 53)
-    elif k in ("pad", "keyboard", "remote", "mixer"):
+    elif k in ("b0_max", "extended_pad", "slim_pad"):
+        from .keypads import build_keypad
+
+        build_keypad(m, v)
+    elif k in ("keyboard", "remote", "mixer"):
         mixer = k == "mixer"
         n = {
             "keyboard": 18 if "TKL" not in v.label else 15,
-            "pad": 4,
             "mixer": 14 if "24" in v.label else 11,
             "remote": 3,
         }[k]
-        rows = 6 if k == "keyboard" else 5 if k == "pad" else 10
+        rows = 6 if k == "keyboard" else 10
         w, d = n * 18 + 12, rows * 18 + 9
         b(c, 0, 0, 7, w, d, 14, 6)
         key = "white" if sum(bytes.fromhex(c)) > 565 else "iron"

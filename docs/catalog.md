@@ -4199,9 +4199,9 @@ Use `ra.search()` for all 15,309 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- |
-| `pbr_satechi_slim_wireless_keypad` | 110.9 × 139 × 22.5 | 155 | free | — | [Satechi Slim Wireless Keypad](https://www.satechi.net/products/slim-wireless-keypad) |
-| `pbr_satechi_bluetooth_extended_keypad` | 114.6 × 148.1 × 23.7 | 200 | free | — | [Satechi Bluetooth Extended Keypad](https://www.satechi.net/products/bluetooth-extended-keypad) |
-| `pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with` | 126.6 × 171.6 × 27 | 360 | free | — | [Keychron B0 Max Ultra-Slim Wireless Number Pad with Knob](https://www.keychron.com/products/keychron-b0-max-ultra-slim-wireless-number-pad-with-knob) |
+| `pbr_satechi_slim_wireless_keypad` | 79.4 × 114.3 × 7.9 | 99 | free | — | [Satechi Slim Wireless Keypad](https://www.satechi.net/products/slim-wireless-keypad) |
+| `pbr_satechi_bluetooth_extended_keypad` | 147.3 × 114.3 × 10.2 | 125 | free | — | [Satechi Bluetooth Extended Keypad](https://www.satechi.net/products/bluetooth-extended-keypad) |
+| `pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with` | 106 × 128 × 23 | 310 | free | — | [Keychron B0 Max Ultra-Slim Wireless Number Pad with Knob](https://www.keychron.com/products/keychron-b0-max-ultra-slim-wireless-number-pad-with-knob) |
 | `pbr_satechi_findall_magnetic_wallet_stand` | 90.3 × 95.1 × 126.1 | 236 | free | — | [Satechi FindAll Magnetic Wallet Stand](https://www.satechi.net/products/findall-magnetic-wallet-stand) |
 | `pbr_satechi_duo_wireless_charger_power_stand` | 92 × 102.2 × 152.5 | 358 | free | — | [Satechi Duo Wireless Charger Power Stand](https://www.satechi.net/products/duo-wireless-charger-power-stand) |
 | `pbr_satechi_dual_vertical_laptop_stand` | 104.4 × 109.5 × 143.3 | 408 | free | — | [Satechi Dual Vertical Laptop Stand](https://www.satechi.net/products/satechi-dual-vertical-laptop-stand) |

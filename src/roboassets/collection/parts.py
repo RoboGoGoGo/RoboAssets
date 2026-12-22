@@ -45,6 +45,7 @@ STOCK = {
     "foam": ("7c558e", 0.87, 0, "cast", 33),
     "felt": ("cada2a", 0.94, 0, "weave", 45),
     "football": ("f2f2ef", 0.48, 0, "leather", 42),
+    "space_gray": ("8c8c92", 0.44, 0.64, "brush", 70),
     "steel": ("ced2d5", 0.31, 1, "brush", 55),
     "chrome": ("e9e9e7", 0.19, 1, "brush", 65),
     "iron": ("45484b", 0.56, 0.88, "cast", 42),
@@ -109,6 +110,7 @@ class Shape:
     size: tuple
     kind: str
     data: tuple
+    legend: tuple[str, str] | None = None
 
 
 def orbit(count, radius, phase=0):
@@ -151,11 +153,14 @@ class Model:
             mat, pos, size, "plate", points, thickness, min(edge, thickness * 0.42), side
         )
 
-    def sculpt(self, mat, builder, *args):
+    def sculpt(self, mat, builder, *args, legend=None):
         """Derive an envelope from an authored, closed surface in world millimetres."""
         points, _ = builder(*args)
         lo, hi = points.min(axis=0), points.max(axis=0)
-        return self.add(mat, (lo + hi) / 2, hi - lo, "sculpt", builder, args)
+        index = self.add(mat, (lo + hi) / 2, hi - lo, "sculpt", builder, args)
+        if legend is not None:
+            self.shapes[index] = replace(self.shapes[index], legend=legend)
+        return index
 
     def hose(self, mat, r, *points, steps=3, sides=12):
         """Round intermediate control points, keeping endpoints fixed."""

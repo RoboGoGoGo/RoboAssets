@@ -9,13 +9,13 @@ def printed(shape, mesh, part):
     import trimesh as tm
     from PIL import Image, ImageDraw, ImageFont
 
-    text = shape.data[1]
+    text = shape.legend[1] if shape.legend is not None else shape.data[1]
     front = shape.data[-1] == "front"
     w, d, h = shape.size
     if front:
         d = h
     panel = text == "meter"
-    h = 1530 if panel else 128
+    h = round(9 * d) if shape.legend is not None else 1530 if panel else 128
     width = round(h * w / d)
     image = Image.new("RGB", (width, h), tuple(map(round, part.finish.rgb)))
     draw = ImageDraw.Draw(image)
@@ -23,7 +23,11 @@ def printed(shape, mesh, part):
     def label(x, y, word, size, color="#f4f3ec"):
         draw.text((x, y), word, anchor="mm", fill=color, font=ImageFont.load_default(size))
 
-    if panel:
+    if shape.legend is not None:
+        from .keypads import draw_legend
+
+        draw_legend(draw, label, *shape.legend, width, h)
+    elif panel:
         for i, word in enumerate(["OFF", "V~", "V", "mV", "Ohm", "Hz", "uA", "mA", "A"]):
             a = pi * (1.18 - i * 0.17)
             dx, dy = cos(a), -sin(a)
@@ -71,7 +75,7 @@ def printed(shape, mesh, part):
         tm.visual.material.PBRMaterial(
             name="print_" + text,
             baseColorTexture=image,
-            metallicFactor=0,
+            metallicFactor=part.finish.metal if shape.legend is not None else 0,
             roughnessFactor=part.finish.roughness,
         ),
         uv,

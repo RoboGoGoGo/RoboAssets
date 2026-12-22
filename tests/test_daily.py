@@ -89,3 +89,59 @@ def test_daily_products():
                 glbs.add(digest)
     assert len(layouts) == 923
     assert len(glbs) == len(previews) == 1000
+
+
+def test_normalized_layout_report(monkeypatch):
+    # The three keypads previously had different envelope sizes but identical grids.
+    monkeypatch.syspath_prepend(str(DOCS.parent / "examples"))
+    from audit_daily import report
+
+    rows = report()
+    assert rows.encode() == (DOCS / "daily-layouts.csv").read_bytes()
+    groups = {row["id"]: row["group_first_number"] for row in csv.DictReader(rows.splitlines())}
+    assert groups.keys() == daily.MODELS.keys()
+    assert len(set(groups.values())) == 226
+
+
+@pytest.mark.parametrize(
+    "name,count,footprint",
+    [
+        ("pbr_satechi_slim_wireless_keypad", 18, (79.4, 114.3)),
+        ("pbr_satechi_bluetooth_extended_keypad", 34, (147.3, 114.3)),
+        ("pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with", 26, (106, 128)),
+    ],
+)
+def test_keypad_geometry(name, count, footprint):
+    model = daily.recipe(name)
+    keys = {s.legend[1]: s for s in model.shapes if s.legend and s.legend[1] != "SATECHI"}
+    assert len(keys) == count
+    assert np.ptp(ra.load(name).bounds, axis=0)[:2] * 1000 == pytest.approx(footprint)
+    assert keys["0"].size[0] > 2 * keys["1"].size[0]
+    assert keys["enter"].size[1] > 2 * keys["1"].size[1]
+    assert keys["7"].center[1] > keys["1"].center[1] > keys["0"].center[1]
+    if count == 18:
+        assert "backspace" in keys and keys["+"].size[1] == pytest.approx(keys["6"].size[1])
+    elif count == 34:
+        assert {"F13", "F14", "F15", "page_up", "page_down", "home", "end"} <= keys.keys()
+        assert (
+            keys["left"].center[0]
+            < keys["down"].center[0]
+            < keys["right"].center[0]
+            < keys["0"].center[0]
+        )
+        assert keys["up"].center[1] > keys["down"].center[1]
+    else:
+        (dial,) = [s for s in model.shapes if s.kind == "turn"]
+        assert dial.center[0] == pytest.approx(keys["M1"].center[0])
+        assert dial.center[1] > keys["M1"].center[1] and dial.size[2] > 8
+        assert all(keys[f"M{i}"].center[0] < keys["1"].center[0] for i in range(1, 5))
+
+    with ZipFile(DOCS / f"electronics160-{version('roboassets')}.zip") as archive:
+        data = archive.read(f"personal_electronics/{name}.glb")
+    gltf = json.loads(data[20 : 20 + int.from_bytes(data[12:16], "little")])
+    printed = {
+        m["name"].removeprefix("print_")
+        for m in gltf["materials"]
+        if m["name"].startswith("print_")
+    }
+    assert printed - {"SATECHI"} == keys.keys()

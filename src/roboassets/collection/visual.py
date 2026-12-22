@@ -367,7 +367,7 @@ def visual(shape, part):
         from .legends import sleeve
 
         return sleeve(shape, mesh)
-    if shape.kind == "box" and len(shape.data) > 1:
+    if shape.legend is not None or (shape.kind == "box" and len(shape.data) > 1):
         from .legends import printed
 
         return printed(shape, mesh, part)
