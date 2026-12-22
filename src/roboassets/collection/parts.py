@@ -27,6 +27,8 @@ STOCK = {
     "oliveglass": ("68916a", 0.12, 0, "satin", 61),
     "aqua_glass": ("c2e5df", 0.09, 0, "satin", 86),
     "red_fabric": ("d92338", 0.91, 0, "weave", 51),
+    "fjord": ("244954", 0.22, 0, "speckle", 48),
+    "clay_brown": ("634537", 0.28, 0, "speckle", 46),
     "azure": ("45748b", 0.3, 0, "speckle", 86),
     "bisque": ("e7ceae", 0.58, 0, "speckle", 84),
     "celadon": ("abcabc", 0.36, 0, "speckle", 95),

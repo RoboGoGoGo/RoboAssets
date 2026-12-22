@@ -180,6 +180,8 @@ def test_motion_links_stay_connected(pack):
 def test_ikea_revisions_stay_connected():
     with (DOCS / "ikea-review.csv").open(encoding="utf-8") as stream:
         reviewed = {r["id"] for r in csv.DictReader(stream)}
+    with (DOCS / "reviews/ikea-149.csv").open(encoding="utf-8") as stream:
+        reviewed.update(r["id"] for r in csv.DictReader(stream))
     packs = defaultdict(list)
     with (DOCS / "ikea.csv").open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream):

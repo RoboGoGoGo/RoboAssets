@@ -46,3 +46,27 @@ def test_compare(tmp_path, monkeypatch):
     assert compare(red, red) == ("measured", 1, 1, 0)
     assert compare(red, sample("blue", 40)) == ("measured", 1, 2, 360.6)
     assert compare(red, sample("white", 20)) == ("uncertain foreground", "", "", "")
+
+
+def test_ikea_repair_coverage():
+    folder = ROOT / "docs/reviews"
+
+    def read_report(filename):
+        with ZipFile(folder / filename) as report:
+            return {
+                r["id"]: r
+                for r in csv.DictReader(report.read("coverage.csv").decode().splitlines())
+            }
+
+    before = read_report("cc843ff.zip")
+    after = read_report("after-ikea-149.zip")
+    assert before.keys() == after.keys()
+    assert all(r["foreground"] == "detected" for r in after.values())
+    assert sum(int(r["identical_previews"]) for r in after.values()) == 30
+    with (folder / "ikea-149.csv").open(encoding="utf8") as stream:
+        for change in csv.DictReader(stream):
+            name = change["id"]
+            assert change["previous_sha256"] != change["sha256"]
+            assert before[name]["preview_sha256"] != after[name]["preview_sha256"]
+            assert after[name]["comparison"] == "measured"
+            assert after[name]["sources"] == change["source"]

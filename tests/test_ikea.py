@@ -21,9 +21,12 @@ def test_ikea_release():
     assert len({row["sku"] for row in inventory}) == 2390
     assert len({row["source"] for row in inventory}) == 2390
     assert len({row["listing_category"] for row in inventory}) == 251
-    assert len({row["basis"] for row in inventory}) == 867
+    assert len({row["basis"] for row in inventory}) == 943
     with (DOCS / "ikea-review.csv").open(encoding="utf-8") as stream:
         review = {r["id"]: r for r in csv.DictReader(stream)}
+    with (DOCS / "reviews/ikea-149.csv").open(encoding="utf-8") as stream:
+        revisions = {r["id"]: r for r in csv.DictReader(stream)}
+    assert len(revisions) == 149
     assert len(review) == 386
     assert sum(bool(r["previous_duplicate_of"]) for r in review.values()) == 146
     assert sum(not r["previous_listing_axes"] for r in review.values()) == 275
@@ -82,6 +85,11 @@ def test_ikea_release():
                 data = archive.read(row["glb"])
                 digest = sha256(data).digest()
                 assert ref["same_glb_as"] == meshes.get(digest, "")
+                if name in revisions:
+                    current = revisions.pop(name)
+                    for field in ("basis", "finish", "x_mm", "y_mm", "z_mm", "source", "joints"):
+                        assert current[field] == ref[field]
+                    assert current["sha256"] == digest.hex()
                 if name in review:
                     record = review.pop(name)
                     for field in ("basis", "finish", "x_mm", "y_mm", "z_mm", "source"):
@@ -106,6 +114,26 @@ def test_ikea_release():
                     for mat in gltf["materials"]
                 )
     assert not review
-    assert (count, fixtures, joints) == (2390, 400, 1227)
-    assert len(layouts) == 2206
+    assert not revisions
+    assert (count, fixtures, joints) == (2390, 400, 1235)
+    assert len(layouts) == 2212
     assert len(meshes) == 2390
+
+
+def test_reference_specific_assemblies():
+    def layout(name):
+        return [(p.profile, p.size, p.center) for p in ra.load("ikea_" + name).parts if p.visible]
+
+    # The remote and water sensor have the same envelope but different controls.
+    assert len({tuple(layout(sku)) for sku in ("80617876", "50617769", "70617457")}) == 3
+    assert ikea.MODELS["ikea_50601240"].height == 254
+    assert ikea.MODELS["ikea_40611367"].height == 610
+    assert ikea.MODELS["ikea_50612781"][3:5] == (51, 203)
+    for sku, kind, count in (
+        ("s59417619", "drawer", 10),
+        ("s19297138", "basket", 7),
+        ("s29629463", "drawer", 4),
+    ):
+        joints = ra.load("ikea_" + sku).joints
+        assert len(joints) == count
+        assert all(j.name.startswith(kind) for j in joints)

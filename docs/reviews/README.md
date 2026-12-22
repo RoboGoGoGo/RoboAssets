@@ -23,3 +23,15 @@ Install the project, NumPy and Pillow and prepare Studio. Supply a private JSON 
 npm --prefix studio run prepare:catalog
 python examples/audit_visuals.py --photos photos.json --output visual-coverage.zip
 ```
+
+## IKEA revisions
+
+[Download the follow-up audit](after-ikea-149.zip) · [Inspect all 149 revisions](ikea-149.csv) · [See limitations](../ikea.md)
+
+The sheets show the previous render on the left and the replacement on the right. Each preview has its own framing. Use the CSV for scale, source links and before and after GLB hashes. All 149 revised designs were compared to their product images. The merchant photographs stay outside the release.
+
+[1–24](ikea-149-1.jpg) · [25–48](ikea-149-2.jpg) · [49–72](ikea-149-3.jpg) · [73–96](ikea-149-4.jpg) · [97–120](ikea-149-5.jpg) · [121–144](ikea-149-6.jpg) · [145–149](ikea-149-7.jpg)
+
+The rebuild changed 149 GLBs and 149 native models. Four more previews changed during rendering without a model change. The new scan finds 15 pairs of identical previews, down from 19. Distinct previews alone do not resolve the outstanding visual review. The 601 findings in the everyday collection remain open.
+
+![First 24 IKEA render comparisons](ikea-149-1.jpg)
