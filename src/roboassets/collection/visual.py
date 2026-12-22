@@ -127,7 +127,7 @@ def _geometry(shape):
         normals = None
     else:
         if shape.kind == "cylinder":
-            axis, sides = shape.data
+            axis, sides = shape.data[:2]
             h, r = size["xyz".index(axis)], size[("xyz".index(axis) + 1) % 3] / 2
             e = min(r * 0.075, h * 0.14)
             profile = (
@@ -359,6 +359,14 @@ def visual(shape, part):
 
         return skin_mesh(shape, part)
     mesh = _geometry(shape)
+    if (
+        shape.kind in ("box", "cylinder")
+        and isinstance(shape.data[-1], tuple)
+        and shape.data[-1][0] == "sleeve"
+    ):
+        from .legends import sleeve
+
+        return sleeve(shape, mesh)
     if shape.kind == "box" and len(shape.data) > 1:
         from .legends import printed
 

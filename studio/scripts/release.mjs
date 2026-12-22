@@ -1,3 +1,11 @@
+export const dailyPacks = [
+  "appliances160",
+  "electronics160",
+  "groceries200",
+  "tools160",
+  "bath160",
+  "household160",
+];
 export const ikeaPacks = Array.from(
   { length: 12 },
   (_, i) => "ikea" + String(i + 1).padStart(2, "0"),
@@ -198,10 +206,18 @@ export function release(version = releaseVersion()) {
     "motion200",
     "access200",
     ...ikeaPacks,
+    ...dailyPacks,
   ]) {
     const files = unzipSync(readFileSync(`../docs/${pack}-${version}.zip`));
     const additions = supplement(files, version, pack);
-    assert.equal(additions.length, pack === "ikea12" ? 190 : 200);
+    assert.equal(
+      additions.length,
+      pack === "ikea12"
+        ? 190
+        : dailyPacks.includes(pack) && pack !== "groceries200"
+          ? 160
+          : 200,
+    );
     for (const entry of additions) {
       assert(!names.has(entry.name), entry.name);
       names.add(entry.name);

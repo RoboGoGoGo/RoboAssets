@@ -15,6 +15,19 @@ audit = runpy.run_path(str(Path(__file__).resolve().parents[1] / "examples/audit
 ]
 
 
+FRENCH_BOTTLES = {
+    "mustard_squeeze_bottle",
+    "pbr_french_s_classic_yellow_mustard_table_top_squeeze_bo",
+    "pbr_french_s_classic_yellow_mustard_squeeze_bottle_30_0",
+}
+FRENCH_MUSTARD = FRENCH_BOTTLES | {
+    "pbr_french_s_dijon_mustard_32_0_oz",
+    "pbr_french_s_stone_ground_dijon_mustard_32_0_oz",
+    "pbr_french_s_classic_yellow_mustard_105_0_oz",
+}
+KETCHUP = "pbr_french_s_tomato_ketchup_squeeze_bottle_20_0_oz"
+
+
 def test_product_and_packaging_search():
     labels = [
         "mustard squeeze bottle",
@@ -26,8 +39,13 @@ def test_product_and_packaging_search():
         "unlisted_product bottle",
     ]
     result = {label: (status, ids) for label, status, ids in audit(labels)}
-    assert set(result[labels[0]][1]) == {"mustard_squeeze_bottle", "oval_mustard_squeeze_bottle"}
-    assert result[labels[1]][1] == ["mustard_jar_90mm"]
+    assert set(result[labels[0]][1]) == FRENCH_BOTTLES | {"oval_mustard_squeeze_bottle"}
+    assert set(result[labels[1]][1]) == {
+        "mustard_jar_90mm",
+        "pbr_french_s_dijon_mustard_32_0_oz",
+        "pbr_french_s_stone_ground_dijon_mustard_32_0_oz",
+        "pbr_zatarain_s_creole_mustard_8_0_lb",
+    }
     assert result[labels[2]][0] == "missing package"
     assert "tuna_tin" in result[labels[3]][1]
     assert "cleaner_bottle" in result[labels[4]][1]
@@ -36,8 +54,7 @@ def test_product_and_packaging_search():
     assert result[labels[6]] == ("missing product", [])
     with pytest.raises(ValueError, match="product name"):
         list(audit(["squeeze bottle"]))
-    assert {e.name for e in ra.search("mustard bottle")} == {
-        "mustard_squeeze_bottle",
+    assert {e.name for e in ra.search("mustard bottle")} == FRENCH_BOTTLES | {
         "oval_mustard_squeeze_bottle",
         "mustard_flip_cap_bottle",
     }
@@ -71,13 +88,16 @@ def test_product_coverage():
 
 def test_product_names_are_searchable_alongside_stable_ids():
     assert ra.product("mustard_squeeze_bottle").name == "French's Classic Yellow Mustard"
-    for query in ("French's", "frenchs", "French’s mustard", "French's squeeze bottle"):
-        assert [e.name for e in ra.search(query)] == ["mustard_squeeze_bottle"]
+    for query in ("French's", "frenchs"):
+        assert {e.name for e in ra.search(query)} == FRENCH_MUSTARD | {KETCHUP}
+    assert {e.name for e in ra.search("French’s mustard")} == FRENCH_MUSTARD
+    assert {e.name for e in ra.search("French's squeeze bottle")} == FRENCH_BOTTLES | {KETCHUP}
     assert ra.designs("Cafe Bustelo")[0].default_id == "coffee_can"
     assert ra.product("mustard_jar_90mm").name == "Maille Dijon Original Mustard"
     assert ra.product("mustard_jar_62mm") is None
     with pytest.raises(KeyError):
         ra.product("invalid_preset")
     result = list(audit(["French's mustard squeeze bottle", "Heinz mustard jar"]))
-    assert result[0][1:] == ("candidate", ["mustard_squeeze_bottle"])
+    assert result[0][1] == "candidate"
+    assert set(result[0][2]) == FRENCH_BOTTLES
     assert result[1][1] == "missing package"

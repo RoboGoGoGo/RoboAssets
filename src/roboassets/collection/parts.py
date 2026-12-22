@@ -1,6 +1,6 @@
 """Dimensions and positions are in mm. A recipe supplies visuals and matching part envelopes."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import cos, pi, sin
 
 import numpy as np
@@ -316,3 +316,25 @@ class Model:
             for side, sign in (("left", -1), ("right", 1))
         )
         return Asset(name, [proxy, *parts], sites=sites)
+
+
+def fit_model(m, dimensions, grams, primary=None, finish=None):
+    """Scale a fresh model to its measured or estimated envelope in millimetres."""
+    centers = np.array([s.center for s in m.shapes])
+    half = np.array([s.size for s in m.shapes]) / 2
+    extent = (centers + half).max(axis=0) - (centers - half).min(axis=0)
+    scale = np.array(dimensions) / extent
+
+    def resize(shape):
+        data = shape.data
+        size = tuple(shape.size * scale)
+        if shape.kind == "box":
+            data = (min(data[0] * min(scale), 0.499 * min(size)), *data[1:])
+        mat = finish if shape.material == primary else shape.material
+        return replace(
+            shape, size=size, center=tuple(shape.center * scale), material=mat, data=data
+        )
+
+    m.shapes = [resize(s) for s in m.shapes]
+    m.mass = grams
+    return m

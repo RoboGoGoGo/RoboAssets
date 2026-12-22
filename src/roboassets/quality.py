@@ -36,6 +36,9 @@ class Quality:
 
 
 def _group(template):
+    daily = lib.catalog.collection.daily.MODELS.get(template.default_id)
+    if daily:
+        return daily.pack + "/" + daily.form
     variant = lib.catalog.collection.ikea.MODELS.get(template.default_id)
     if variant:
         if variant.basis in lib.catalog.collection.VISUALS:
@@ -64,6 +67,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.catalog.collection.daily.MODELS:
+        return "data/daily.json"
     if name in lib.catalog.collection.ikea.MODELS:
         return "data/ikea.json"
     if name in lib.catalog.collection.ACCESS200:

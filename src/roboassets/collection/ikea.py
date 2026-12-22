@@ -13,7 +13,7 @@ from typing import NamedTuple
 import numpy as np
 
 from . import assortment
-from .parts import Model
+from .parts import Model, fit_model
 
 
 class Variant(NamedTuple):
@@ -67,24 +67,7 @@ def fit(v, base):
         primary = max(m.shapes, key=lambda s: np.prod(s.size)).material
         if primary in ("mirror", "screen", "glass", "leaf", "opal"):
             primary = None
-    centers = np.array([s.center for s in m.shapes])
-    half = np.array([s.size for s in m.shapes]) / 2
-    extent = (centers + half).max(axis=0) - (centers - half).min(axis=0)
-    scale = np.array([v.width, v.depth, v.height]) / extent
-
-    def resize(shape):
-        data = shape.data
-        size = tuple(shape.size * scale)
-        if shape.kind == "box":
-            data = (min(data[0] * min(scale), 0.499 * min(size)), *data[1:])
-        mat = v.finish if shape.material == primary else shape.material
-        return replace(
-            shape, size=size, center=tuple(shape.center * scale), material=mat, data=data
-        )
-
-    m.shapes = [resize(s) for s in m.shapes]
-    m.mass = v.grams
-    return m
+    return fit_model(m, v[3:6], v.grams, primary, v.finish)
 
 
 def fixture(name, cls, spec):

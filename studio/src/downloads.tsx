@@ -22,6 +22,36 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    appliances160: [
+      "Countertop appliances",
+      "pbr_dash_rapid_egg_cooker",
+      "160 models of coffee makers, kettles, toasters and cookers. Includes textured GLBs, native GGG files and previews. Sizes and masses are estimated.",
+    ],
+    electronics160: [
+      "Personal electronics",
+      "pbr_satechi_slim_wireless_keypad",
+      "160 models of keyboards, chargers, audio equipment and accessories. Includes textured GLBs, native GGG files and previews. Sizes and masses are estimated.",
+    ],
+    groceries200: [
+      "Packaged groceries",
+      "pbr_lawry_s_hot_seasoned_salt_3_5_oz",
+      "200 models of seasonings, sauces, snacks and drinks. Includes textured GLBs, native GGG files and previews. Sizes and masses are estimated.",
+    ],
+    tools160: [
+      "Hand tools",
+      "pbr_wiha_softfinish_torxplus_screwdriver_ip9",
+      "160 models of screwdrivers, pliers, hammers and cutting tools. Includes textured GLBs, native GGG files and previews. Sizes and masses are estimated.",
+    ],
+    bath160: [
+      "Bathroom products",
+      "pbr_dr_bronners_tea_tree_organic_shaving_soaps",
+      "160 models of toiletries, mirrors, soap dispensers and shower storage. Includes textured GLBs, native GGG files and previews. Sizes and masses are estimated.",
+    ],
+    household160: [
+      "Everyday household objects",
+      "pbr_yamazaki_wall_mounted_magnet_board_steel",
+      "160 models of organizers, cleaning tools, trays and bins. Includes textured GLBs, native GGG files and previews. Sizes and masses are estimated.",
+    ],
     ikea01: [
       "IKEA 01 · Lighting, seating, tables and cups",
       "ikea_90525150",

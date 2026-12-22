@@ -11,6 +11,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
+from roboassets.collection import daily
 from roboassets.series import MODULES, RECIPES
 
 trimesh = pytest.importorskip("trimesh")
@@ -140,11 +141,14 @@ def test_revised_studio_shells_stay_connected():
         assert not detached, (name, detached)
 
 
-@pytest.mark.parametrize("pack", ["home200", "spaces200", "objects200"])
+@pytest.mark.parametrize("pack", ["home200", "spaces200", "objects200", *daily.PACKS])
 def test_assemblies_stay_connected(pack):
     from roboassets.collection import HOME200, OBJECTS200, SPACES200
 
-    designs = {"home200": HOME200, "spaces200": SPACES200, "objects200": OBJECTS200}[pack]
+    if pack in daily.PACKS:
+        designs = {name: daily.DESIGNS[name] for name in daily.PACKS[pack]}
+    else:
+        designs = {"home200": HOME200, "spaces200": SPACES200, "objects200": OBJECTS200}[pack]
     with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
         for name, (family, *_) in designs.items():
             scene = trimesh.load_scene(

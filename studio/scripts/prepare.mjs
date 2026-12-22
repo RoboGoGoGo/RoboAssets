@@ -1,4 +1,4 @@
-import { ikeaPacks } from "./release.mjs";
+import { dailyPacks, ikeaPacks } from "./release.mjs";
 // Materialize the released browser archive, keeping the build independent of
 // sibling Python packages, GPU drivers, remote APIs and the maintainer's build/.
 import { strict as assert } from "node:assert";
@@ -272,6 +272,7 @@ const downloads = [
   "visuals",
   "retail",
   ...ikeaPacks,
+  ...dailyPacks,
   "access200",
   "motion200",
   "objects200",

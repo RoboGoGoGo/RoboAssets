@@ -21,7 +21,7 @@ import {
   roomTarget,
 } from "../src/assets.ts";
 import { collect } from "../src/pack.ts";
-import { checkPreview } from "../scripts/release.mjs";
+import { checkPreview, dailyPacks } from "../scripts/release.mjs";
 
 const catalog = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 14309);
-  assert.equal(catalog.filters.family.length, 497);
-  assert.equal(catalog.designs.length, 9669);
+  assert.equal(models.length, 15309);
+  assert.equal(catalog.filters.family.length, 503);
+  assert.equal(catalog.designs.length, 10669);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -51,7 +51,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 28);
+  assert.equal(catalog.downloads.length, 34);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -684,8 +684,18 @@ test("retail search and downloads include the new packaging", () => {
   const mustard = ids({ q: "mustard squeeze bottle" });
   assert(mustard.includes("mustard_squeeze_bottle"));
   assert(mustard.includes("oval_mustard_squeeze_bottle"));
-  assert(mustard.every((name) => byName.get(name).family === "bottles"));
-  assert.deepEqual(ids({ q: "frenchs mustard" }), ["mustard_squeeze_bottle"]);
+  assert.equal(mustard.length, 4);
+  assert(
+    mustard.every((name) =>
+      ["bottles", "packaged_groceries"].includes(byName.get(name).family),
+    ),
+  );
+  const french = ids({ q: "frenchs mustard" });
+  assert.equal(french.length, 6);
+  assert(french.includes("mustard_squeeze_bottle"));
+  assert(
+    french.every((name) => /mustard/i.test(byName.get(name).product.name)),
+  );
   assert.deepEqual(ids({ q: "Cafe Bustelo" }), ["coffee_can"]);
   for (const { name, family, product } of models) {
     assert.deepEqual(byName.get(name).product, product);
@@ -727,7 +737,7 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 4428);
+  assert.equal(products.length, 5428);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,
@@ -770,6 +780,7 @@ test("collections partition presets while preserving exact ID access and package
   assert.deepEqual(ids({ collection: "products", q: "ketchup" }), [
     "ketchup",
     "oval_ketchup_squeeze_bottle",
+    "pbr_french_s_tomato_ketchup_squeeze_bottle_20_0_oz",
   ]);
   assert(
     ids({ collection: "parametric", q: "cabover" }).includes(
@@ -799,7 +810,12 @@ test("collections partition presets while preserving exact ID access and package
 });
 
 test("consumer products appear by name and category", () => {
-  const added = search({ collection: "products", q: "everyday products" });
+  const matches = ids({ collection: "products", q: "everyday products" });
+  assert(
+    matches.includes("pbr_alaffia_everyday_coconut_body_wash_purely_coconut"),
+  );
+  const added = search({ collection: "products", q: "consumer218" });
+  assert(added.every((item) => matches.includes(item.name)));
   assert.equal(added.length, 218);
   assert.equal(new Set(added.map((item) => item.family)).size, 28);
   for (const [q, section, name] of [
@@ -869,38 +885,47 @@ test("Latest orders every matching design by publication batch", () => {
   assert.deepEqual(readRoute("?section=sets&sort=latest"), { section: "sets" });
 });
 
-test("the latest batch resolves every IKEA SKU and archive", () => {
-  const latest = ids({ sort: "latest" }).slice(0, 2390);
-  assert.deepEqual(new Set(latest), new Set(ids({ q: "ikea assortment" })));
-  const names = new Set();
-  for (const pack of catalog.downloads.filter((p) => p.id.startsWith("ikea"))) {
-    const files = unzipSync(read(pack.file));
-    const { models } = JSON.parse(Buffer.from(files["index.json"]));
-    assert.equal(models.length, pack.id === "ikea12" ? 190 : 200);
-    for (const { name, family } of models) {
-      const item = byName.get(name);
-      assert.equal(item.supplement, pack.id);
-      assert(!names.has(name));
-      names.add(name);
-      assert(
-        Buffer.from(decodeAsset(packet(name), item).glb).equals(
-          files[family + "/" + name + ".glb"],
-        ),
+for (const [batch, offset, count, includes] of [
+  ["daily 1000", 0, 1000, (id) => dailyPacks.includes(id)],
+  ["ikea assortment", 1000, 2390, (id) => id.startsWith("ikea")],
+])
+  test(`${batch} resolves every SKU and archive in Latest order`, () => {
+    const latest = ids({ sort: "latest" }).slice(offset, offset + count);
+    assert.deepEqual(new Set(latest), new Set(ids({ q: batch })));
+    const names = new Set();
+    for (const pack of catalog.downloads.filter((p) => includes(p.id))) {
+      const files = unzipSync(read(pack.file));
+      const { models } = JSON.parse(Buffer.from(files["index.json"]));
+      assert.equal(
+        models.length,
+        pack.id === "ikea12" ? 190 : pack.id.endsWith("160") ? 160 : 200,
       );
-      assert(
-        Buffer.from(packet(name).native, "base64").equals(
-          files[family + "/" + name + ".ggg"],
-        ),
-      );
-      assert(read(name + ".webp").equals(files["previews/" + name + ".webp"]));
+      for (const { name, family } of models) {
+        const item = byName.get(name);
+        assert.equal(item.supplement, pack.id);
+        assert(!names.has(name));
+        names.add(name);
+        assert(
+          Buffer.from(decodeAsset(packet(name), item).glb).equals(
+            files[family + "/" + name + ".glb"],
+          ),
+        );
+        assert(
+          Buffer.from(packet(name).native, "base64").equals(
+            files[family + "/" + name + ".ggg"],
+          ),
+        );
+        assert(
+          read(name + ".webp").equals(files["previews/" + name + ".webp"]),
+        );
+      }
     }
-  }
-  assert.deepEqual(names, new Set(latest));
-});
+    assert.deepEqual(names, new Set(latest));
+  });
 
 test("textured models carry their material maps in the Studio GLB", () => {
   const goods = search({ q: "textured pbr", collection: "products" });
-  assert.equal(goods.length, 3610);
+  assert.equal(goods.length, 4610);
   assert.equal(new Set(goods.map(category)).size, 9);
   for (const item of goods) {
     const { glb } = decodeAsset(packet(item.name), item);
@@ -940,7 +965,7 @@ for (const id of [
     );
     if (id !== "studio200") {
       const start =
-        2390 +
+        3390 +
         200 *
           [
             "access200",

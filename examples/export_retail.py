@@ -21,6 +21,7 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.textured_goods import GOODS as TEXTURED
 
+PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -42,8 +43,8 @@ def build(*, pack="retail"):
         | KNIVES.keys()
         | {"egg", "salad_tomato"}
     )
-    if pack in collection.ikea.PACKS:
-        names = set(collection.ikea.PACKS[pack])
+    if pack in PACKS:
+        names = set(PACKS[pack])
     elif pack != "retail":
         names = {
             "home200": collection.HOME200.keys(),
@@ -63,7 +64,7 @@ def build(*, pack="retail"):
         for filename in ("LICENSE", "LICENSE-CONTENT"):
             write(filename, (ROOT / filename).read_bytes())
         entries = {entry.name: entry for entry in ra.search()}
-        for key in collection.ikea.PACKS.get(pack, entries):
+        for key in PACKS.get(pack, entries):
             entry = entries[key]
             if entry.name not in names:
                 continue
@@ -140,6 +141,8 @@ def build(*, pack="retail"):
         )
         if pack in collection.ikea.PACKS:
             note = "Approximate family models. Sets may show a representative piece. Dimensions and finishes are fitted or estimated. Use GGG for motion where joints are listed. Mass for fixtures covers moving links only."
+        if pack in collection.daily.PACKS:
+            note = "Original procedural approximations. Product links are references. Labels, dimensions, masses and finishes are estimates. Sets may show a single item. One rigid collision proxy per item."
         write(
             "README.txt",
             f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. {note}\n",
@@ -157,7 +160,7 @@ if __name__ == "__main__":
         "objects200",
         "motion200",
         "access200",
-        *collection.ikea.PACKS,
+        *PACKS,
     ):
         group.add_argument(
             "--" + pack, action="store_const", dest="pack", const=pack, default="retail"

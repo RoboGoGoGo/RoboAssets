@@ -6,6 +6,7 @@ import unicodedata
 from pathlib import Path
 
 import roboassets as ra
+from roboassets.collection import daily
 
 FAMILIES = {
     "bottles": "bottle",
@@ -29,8 +30,33 @@ def words(text):
     return {ALIASES.get(w, w) for w in re.findall(r"[a-z0-9]+", text)} - {"of", "a", "the"}
 
 
+DAILY_PACKAGING = {
+    "squeeze": "squeeze bottle",
+    "sauce": "bottle",
+    "soda": "tin",
+    "can": "tin",
+    "oil": "bottle",
+    "tub": "jar",
+    "dropper": "bottle",
+    "pump": "pump bottle",
+    "spray": "spray bottle",
+    "sachet": "pouch",
+    "bar": "box",
+    "pizza": "box",
+    "tea": "box",
+    "capsule": "box",
+    "soap": "box",
+}
+
+
 def inventory():
     for design in ra.designs():
+        spec = daily.MODELS.get(design.default_id)
+        if spec and spec.pack in ("groceries200", "bath160"):
+            package = DAILY_PACKAGING.get(spec.form, spec.form)
+            if set(package.split()) & PACKAGING:
+                yield design.default_id, words(package) | (words(design.product.name) - PACKAGING)
+            continue
         if design.family not in FAMILIES:
             continue
         name = design.default_id

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import ikea
+from roboassets.collection import daily, ikea
 
 
 def test_lookup():
@@ -32,7 +32,11 @@ def test_all_geometry_is_distinct():
         # Keep the original uniqueness invariant across all other catalog IDs.
         if key in seen:
             other = seen[key]
-            assert a.name in ikea.MODELS or other in ikea.MODELS, (other, a.name)
+            assert (
+                a.name in ikea.MODELS
+                or other in ikea.MODELS
+                or (a.name in daily.MODELS and other in daily.MODELS)
+            ), (other, a.name)
             assert ra.quality(other).group == ra.quality(a.name).group, (other, a.name)
         if key not in seen or a.name not in ikea.MODELS:
             seen[key] = a.name
