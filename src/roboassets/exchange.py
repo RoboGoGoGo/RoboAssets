@@ -291,7 +291,7 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
-        if model.name in collection.DESIGNS:
+        if model.name in collection.VISUALS:
             from .collection.visual import visual
 
             shape = collection.recipe(model.name).shapes[int(p.name.rsplit("_", 1)[1])]
@@ -400,7 +400,7 @@ def _glb(model):
             ),
             uv,
         )
-    if model.name in collection.DESIGNS:
+    if model.name in collection.VISUALS:
         from .collection.visual import optical_materials
 
         return scene.export(file_type="glb", tree_postprocessor=optical_materials)

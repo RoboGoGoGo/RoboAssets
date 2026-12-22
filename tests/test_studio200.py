@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import HOME200, OBJECTS200, SPACES200, STUDIO200
+from roboassets.collection import HOME200, MOTION200, OBJECTS200, SPACES200, STUDIO200
 from roboassets.kitchen_knives import KNIVES
 
 PACK = Path(__file__).parents[1] / "docs" / f"studio200-{version('roboassets')}.zip"
@@ -21,18 +21,20 @@ IDS = (*KNIVES, *STUDIO200)
 HOME_PACK = PACK.with_name(f"home200-{version('roboassets')}.zip")
 SPACES_PACK = PACK.with_name(f"spaces200-{version('roboassets')}.zip")
 OBJECTS_PACK = PACK.with_name(f"objects200-{version('roboassets')}.zip")
+MOTION_PACK = PACK.with_name(f"motion200-{version('roboassets')}.zip")
 PACKS = {
     PACK: IDS,
     HOME_PACK: tuple(HOME200),
     SPACES_PACK: tuple(SPACES200),
     OBJECTS_PACK: tuple(OBJECTS200),
+    MOTION_PACK: tuple(MOTION200),
 }
 
 
 @pytest.mark.parametrize("pack", PACKS)
 def test_archive(pack):
     ids = PACKS[pack]
-    assert len(set().union(*PACKS.values())) == 800
+    assert len(set().union(*PACKS.values())) == 1000
     with ZipFile(pack) as archive:
         assert archive.testzip() is None
         inventory = list(csv.DictReader(io.StringIO(archive.read("inventory.csv").decode())))
@@ -70,7 +72,7 @@ def test_archive(pack):
         assert len(unique) == 200
 
 
-@pytest.mark.parametrize("pack", [HOME_PACK, SPACES_PACK, OBJECTS_PACK])
+@pytest.mark.parametrize("pack", [HOME_PACK, SPACES_PACK, OBJECTS_PACK, MOTION_PACK])
 def test_product_references(pack):
     catalog = (PACK.parent / "catalog.md").read_text()
     sources = set()

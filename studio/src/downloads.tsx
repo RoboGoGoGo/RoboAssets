@@ -22,6 +22,11 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    motion200: [
+      "Motion 200",
+      "pbr_orminge_gas",
+      "200 interactive cabinets, appliances and storage units. Includes textured GLBs at rest, GGG fixtures with working hinges and slides, previews and product references.",
+    ],
     objects200: [
       "Objects 200",
       "pbr_uppsta_fox_tower",

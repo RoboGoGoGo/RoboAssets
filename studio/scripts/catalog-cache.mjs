@@ -22,6 +22,7 @@ export function catalogState(version) {
       "robots",
       "visuals",
       "retail",
+      "motion200",
       "objects200",
       "spaces200",
       "home200",

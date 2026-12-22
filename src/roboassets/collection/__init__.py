@@ -1,9 +1,10 @@
-"""Original, dimensioned recipes for the Studio 200, Home 200, Spaces 200 and Objects 200 collections."""
+"""Original dimensioned recipes for movable objects and interactive fixtures."""
 
 from functools import lru_cache
 from importlib import import_module
 
 from .home200 import HOME200, MASS
+from .motion200 import MOTION200
 from .objects200 import MASS as OBJECT_MASS
 from .objects200 import OBJECTS200
 from .parts import Model
@@ -119,8 +120,15 @@ STUDIO200 = {
 DESIGNS = {**STUDIO200, **HOME200, **SPACES200, **OBJECTS200}
 
 
-@lru_cache(maxsize=800)
+VISUALS = DESIGNS.keys() | MOTION200.keys()
+
+
+@lru_cache(maxsize=1000)
 def recipe(name):
+    if name in MOTION200:
+        from .casework import Cabinet
+
+        return Cabinet(MOTION200[name][2])
     _, _, module, key = DESIGNS[name]
     model = Model()
     import_module(f".{module}", __name__).build(model, key)

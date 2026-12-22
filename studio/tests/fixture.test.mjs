@@ -59,5 +59,5 @@ test("every non-rig joint responds to its suggested effort and stays within its 
       }
     }
   }
-  assert.equal(count, 2416);
+  assert.equal(count, 2988);
 });

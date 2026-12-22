@@ -151,3 +151,21 @@ def test_assemblies_stay_connected(pack):
             )
             detached = _connected(scene, scene.graph.nodes_geometry)
             assert not detached, (name, detached)
+
+
+def test_motion_links_stay_connected():
+    """Moving fronts have intentional clearance. Test each link as its own assembly."""
+    from roboassets.collection import MOTION200
+
+    with ZipFile(DOCS / f"motion200-{version('roboassets')}.zip") as archive:
+        for name, (family, *_) in MOTION200.items():
+            scene = trimesh.load_scene(
+                io.BytesIO(archive.read(f"{family}/{name}.glb")), file_type="glb", process=False
+            )
+            links = defaultdict(list)
+            for part in ra.load(name).parts:
+                if part.visible:
+                    links[part.link].append(part.name)
+            for link, members in links.items():
+                detached = _connected(scene, members)
+                assert not detached, (name, link, detached)

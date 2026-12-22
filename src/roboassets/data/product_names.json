@@ -6566,5 +6566,805 @@
   "pbr_forsiktig_toddler_step": {
     "name": "IKEA FÖRSIKTIG Children's stool",
     "source": "https://www.ikea.com/us/en/p/foersiktig-childrens-stool-white-turquoise-10591318/"
+  },
+  "pbr_brimnes_mirror_trio": {
+    "name": "IKEA BRIMNES Wardrobe with 3 doors",
+    "source": "https://www.ikea.com/us/en/p/brimnes-wardrobe-with-3-doors-white-90574800/"
+  },
+  "pbr_kleppstad_triple": {
+    "name": "IKEA KLEPPSTAD Wardrobe with 3 doors",
+    "source": "https://www.ikea.com/us/en/p/kleppstad-wardrobe-with-3-doors-white-20441757/"
+  },
+  "pbr_ankarudden_slider": {
+    "name": "IKEA ANKARUDDEN Wardrobe with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/ankarudden-wardrobe-with-sliding-doors-oak-effect-00627153/"
+  },
+  "pbr_radmanso_wardrobe": {
+    "name": "IKEA RÅDMANSÖ Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/radmansoe-wardrobe-brown-walnut-effect-00593841/"
+  },
+  "pbr_gursken_robe": {
+    "name": "IKEA GURSKEN Wardrobe with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/gursken-wardrobe-with-2-doors-light-beige-60586809/"
+  },
+  "pbr_rakkestad_twin": {
+    "name": "IKEA RAKKESTAD Wardrobe with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/rakkestad-wardrobe-with-2-doors-black-brown-40586805/"
+  },
+  "pbr_rakkestad_triple": {
+    "name": "IKEA RAKKESTAD Wardrobe with 3 doors",
+    "source": "https://www.ikea.com/us/en/p/rakkestad-wardrobe-with-3-doors-black-brown-00453765/"
+  },
+  "pbr_idanas_four_panel": {
+    "name": "IKEA IDANÄS Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/idanaes-wardrobe-white-20458837/"
+  },
+  "pbr_fagelfjallet_robe": {
+    "name": "IKEA FÅGELFJÄLLET Wardrobe with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/fagelfjaellet-wardrobe-with-2-doors-off-white-20627996/"
+  },
+  "pbr_hauga_slider": {
+    "name": "IKEA HAUGA Wardrobe with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/hauga-wardrobe-with-sliding-doors-white-60456916/"
+  },
+  "pbr_kleppstad_bypass": {
+    "name": "IKEA KLEPPSTAD Wardrobe with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/kleppstad-wardrobe-with-sliding-doors-white-90437238/"
+  },
+  "pbr_gullaberg_robe": {
+    "name": "IKEA GULLABERG Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-wardrobe-white-70573953/"
+  },
+  "pbr_nordkisa_bamboo": {
+    "name": "IKEA NORDKISA Open wardrobe with sliding door",
+    "source": "https://www.ikea.com/us/en/p/nordkisa-open-wardrobe-with-sliding-door-bamboo-00439468/"
+  },
+  "pbr_rakkestad_bypass": {
+    "name": "IKEA RAKKESTAD Wardrobe with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/rakkestad-wardrobe-with-sliding-doors-black-brown-60453767/"
+  },
+  "pbr_vihals_mirrored": {
+    "name": "IKEA VIHALS Wardrobe with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/vihals-wardrobe-with-2-doors-white-20483257/"
+  },
+  "pbr_idanas_low_robe": {
+    "name": "IKEA IDANÄS Cabinet with bi-folding doors",
+    "source": "https://www.ikea.com/us/en/p/idanaes-cabinet-with-bi-folding-doors-white-60584259/"
+  },
+  "pbr_pax_bergsbo": {
+    "name": "IKEA PAX / BERGSBO Wardrobe combination",
+    "source": "https://www.ikea.com/us/en/p/pax-bergsbo-wardrobe-combination-white-white-s19559069/"
+  },
+  "pbr_pax_storklinta": {
+    "name": "IKEA PAX / STORKLINTA Wardrobe combination",
+    "source": "https://www.ikea.com/us/en/p/pax-storklinta-wardrobe-combination-dark-gray-dark-brown-stained-oak-effect-s39562607/"
+  },
+  "pbr_pax_mehamn_auli": {
+    "name": "IKEA PAX / MEHAMN/AULI Wardrobe with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/pax-mehamn-auli-wardrobe-with-sliding-doors-white-double-sided-white-stained-oak-effect-mirror-glass-s29561279/"
+  },
+  "pbr_smastad_junior": {
+    "name": "IKEA SMÅSTAD / UPPFÖRA Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/smastad-uppfoera-wardrobe-white-white-with-3-shelves-s69555889/"
+  },
+  "pbr_pax_lundbrasma": {
+    "name": "IKEA PAX / LUNDBRÄSMA Wardrobe with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/pax-lundbraesma-wardrobe-with-sliding-doors-dark-gray-black-checkered-glass-s69618467/"
+  },
+  "pbr_godishus_robe": {
+    "name": "IKEA GODISHUS Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/godishus-wardrobe-white-80576512/"
+  },
+  "pbr_sundvik_nursery": {
+    "name": "IKEA SUNDVIK Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/sundvik-wardrobe-white-90576700/"
+  },
+  "pbr_smagora_robe": {
+    "name": "IKEA SMÅGÖRA Wardrobe",
+    "source": "https://www.ikea.com/us/en/p/smagoera-wardrobe-white-70576701/"
+  },
+  "pbr_smastad_combo": {
+    "name": "IKEA SMÅSTAD / UPPFÖRA Wardrobe white white/with 4 drawers",
+    "source": "https://www.ikea.com/us/en/p/smastad-uppfoera-wardrobe-white-white-with-4-drawers-s29555886/"
+  },
+  "pbr_storklinta_wide_six": {
+    "name": "IKEA STORKLINTA 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/storklinta-6-drawer-dresser-white-anchor-unlock-function-60561248/"
+  },
+  "pbr_storklinta_tall_six": {
+    "name": "IKEA STORKLINTA 6-drawer dresser dark-brown/oak effect anchor/unlock function",
+    "source": "https://www.ikea.com/us/en/p/storklinta-6-drawer-dresser-dark-brown-oak-effect-anchor-unlock-function-70559278/"
+  },
+  "pbr_lillberget_wide_six": {
+    "name": "IKEA LILLBERGET 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/lillberget-6-drawer-dresser-white-30639852/"
+  },
+  "pbr_storklinta_three": {
+    "name": "IKEA STORKLINTA 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/storklinta-3-drawer-dresser-white-anchor-unlock-function-00559291/"
+  },
+  "pbr_fagelfjallet_eight": {
+    "name": "IKEA FÅGELFJÄLLET 8-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/fagelfjaellet-8-drawer-dresser-off-white-40627995/"
+  },
+  "pbr_fagelfjallet_six": {
+    "name": "IKEA FÅGELFJÄLLET 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/fagelfjaellet-6-drawer-dresser-off-white-70627994/"
+  },
+  "pbr_hemnes_tall_six": {
+    "name": "IKEA HEMNES 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/hemnes-6-drawer-dresser-white-stain-00576196/"
+  },
+  "pbr_lillberget_three": {
+    "name": "IKEA LILLBERGET 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/lillberget-3-drawer-dresser-white-50639851/"
+  },
+  "pbr_rast_double": {
+    "name": "IKEA RAST 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/rast-6-drawer-dresser-pine-00582164/"
+  },
+  "pbr_fagelfjallet_three": {
+    "name": "IKEA FÅGELFJÄLLET 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/fagelfjaellet-3-drawer-dresser-off-white-30627991/"
+  },
+  "pbr_storklinta_narrow": {
+    "name": "IKEA STORKLINTA 5-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/storklinta-5-drawer-dresser-white-anchor-unlock-function-20559285/"
+  },
+  "pbr_hauga_six": {
+    "name": "IKEA HAUGA 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/hauga-6-drawer-dresser-white-60581538/"
+  },
+  "pbr_ankarudden_six": {
+    "name": "IKEA ANKARUDDEN 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/ankarudden-6-drawer-dresser-with-2-inner-drawers-oak-effect-80598057/"
+  },
+  "pbr_hemnes_triple": {
+    "name": "IKEA HEMNES 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/hemnes-3-drawer-dresser-white-stain-70576193/"
+  },
+  "pbr_rast_compact": {
+    "name": "IKEA RAST 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/rast-3-drawer-dresser-pine-70582165/"
+  },
+  "pbr_ankarudden_four": {
+    "name": "IKEA ANKARUDDEN 4-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/ankarudden-4-drawer-dresser-oak-effect-40627146/"
+  },
+  "pbr_gullaberg_chest": {
+    "name": "IKEA GULLABERG 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-3-drawer-dresser-white-anchor-unlock-function-10561769/"
+  },
+  "pbr_gullaberg_wide": {
+    "name": "IKEA GULLABERG 8-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-8-drawer-dresser-white-anchor-unlock-function-30640445/"
+  },
+  "pbr_godishus_chest": {
+    "name": "IKEA GODISHUS 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/godishus-3-drawer-dresser-white-40598097/"
+  },
+  "pbr_smastad_six": {
+    "name": "IKEA SMÅSTAD / UPPFÖRA 6-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/smastad-uppfoera-6-drawer-dresser-white-white-s69555865/"
+  },
+  "pbr_smastad_three": {
+    "name": "IKEA SMÅSTAD / UPPFÖRA 3-drawer dresser",
+    "source": "https://www.ikea.com/us/en/p/smastad-uppfoera-3-drawer-dresser-white-white-s59555861/"
+  },
+  "pbr_vitbjorn_bin": {
+    "name": "IKEA VITBJÖRN Storage unit with drawer",
+    "source": "https://www.ikea.com/us/en/p/vitbjoern-storage-unit-with-drawer-white-red-40537179/"
+  },
+  "pbr_alex_five": {
+    "name": "IKEA ALEX Drawer unit",
+    "source": "https://www.ikea.com/us/en/p/alex-drawer-unit-white-00473546/"
+  },
+  "pbr_alex_rolling_six": {
+    "name": "IKEA ALEX Drawer unit on casters",
+    "source": "https://www.ikea.com/us/en/p/alex-drawer-unit-on-casters-white-80485423/"
+  },
+  "pbr_alex_nine": {
+    "name": "IKEA ALEX Drawer unit with 9 drawers",
+    "source": "https://www.ikea.com/us/en/p/alex-drawer-unit-with-9-drawers-white-90486139/"
+  },
+  "pbr_angsjon_orrsjon": {
+    "name": "IKEA ÄNGSJÖN / ORRSJÖN Bathroom vanity w/ drawers and sink",
+    "source": "https://www.ikea.com/us/en/p/aengsjoen-orrsjoen-bathroom-vanity-w-drawers-and-sink-oak-effect-s59629664/"
+  },
+  "pbr_hemnes_vanity": {
+    "name": "IKEA HEMNES Bathroom vanity with drawers",
+    "source": "https://www.ikea.com/us/en/p/hemnes-bathroom-vanity-with-drawers-white-20605310/"
+  },
+  "pbr_enhet_tvallen": {
+    "name": "IKEA ENHET / TVÄLLEN Bathroom vanity with doors and sink",
+    "source": "https://www.ikea.com/us/en/p/enhet-tvaellen-bathroom-vanity-with-doors-and-sink-white-s49613442/"
+  },
+  "pbr_hemnes_rutsjon": {
+    "name": "IKEA HEMNES / RUTSJÖN Bathroom vanity w/ drawers and sink",
+    "source": "https://www.ikea.com/us/en/p/hemnes-rutsjoen-bathroom-vanity-w-drawers-and-sink-blue-s49649375/"
+  },
+  "pbr_angsjon_offset": {
+    "name": "IKEA ÄNGSJÖN / BACKSJÖN Bathroom vanity with sink",
+    "source": "https://www.ikea.com/us/en/p/aengsjoen-backsjoen-bathroom-vanity-with-sink-oak-effect-white-marble-effect-s79629781/"
+  },
+  "pbr_hemnes_slat_vanity": {
+    "name": "IKEA HEMNES Bathroom vanity with 2 drawers",
+    "source": "https://www.ikea.com/us/en/p/hemnes-bathroom-vanity-with-2-drawers-white-60562323/"
+  },
+  "pbr_tannforsen_orrsjon": {
+    "name": "IKEA TÄNNFORSEN / ORRSJÖN Bathroom vanity w/ drawers and sink",
+    "source": "https://www.ikea.com/us/en/p/taennforsen-orrsjoen-bathroom-vanity-w-drawers-and-sink-light-gray-s99634164/"
+  },
+  "pbr_byasjon_sink_base": {
+    "name": "IKEA BYASJÖN Sink base cabinet",
+    "source": "https://www.ikea.com/us/en/p/byasjoen-sink-base-cabinet-with-doors-oak-effect-80595412/"
+  },
+  "pbr_hemnes_double_basin": {
+    "name": "IKEA HEMNES / ORRSJÖN Bathroom vanity w/ drawers and sink",
+    "source": "https://www.ikea.com/us/en/p/hemnes-orrsjoen-bathroom-vanity-w-drawers-and-sink-white-s89649364/"
+  },
+  "pbr_angsjon_lersjon": {
+    "name": "IKEA ÄNGSJÖN / LERSJÖN Bathroom vanity w/ drawers and sink",
+    "source": "https://www.ikea.com/us/en/p/aengsjoen-lersjoen-bathroom-vanity-w-drawers-and-sink-brown-oak-effect-white-marble-effect-s19629604/"
+  },
+  "pbr_enhet_compact": {
+    "name": "IKEA ENHET Bathroom vanity with 2 drawers",
+    "source": "https://www.ikea.com/us/en/p/enhet-bathroom-vanity-with-2-drawers-white-10515305/"
+  },
+  "pbr_tannforsen_rutsjon": {
+    "name": "IKEA TÄNNFORSEN / RUTSJÖN Bathroom vanity with doors and sink",
+    "source": "https://www.ikea.com/us/en/p/taennforsen-rutsjoen-bathroom-vanity-with-doors-and-sink-white-s89634452/"
+  },
+  "pbr_tannforsen_wide": {
+    "name": "IKEA TÄNNFORSEN Bathroom vanity with drawers",
+    "source": "https://www.ikea.com/us/en/p/taennforsen-bathroom-vanity-with-drawers-white-80535456/"
+  },
+  "pbr_nysjon_bjorkan": {
+    "name": "IKEA NYSJÖN / BJÖRKÅN Bathroom vanity w door/sink/faucet",
+    "source": "https://www.ikea.com/us/en/p/nysjoen-bjoerkan-bathroom-vanity-w-door-sink-faucet-white-s49556291/"
+  },
+  "pbr_faxalven_twin": {
+    "name": "IKEA FAXÄLVEN Mirror cabinet w built-in lighting",
+    "source": "https://www.ikea.com/us/en/p/faxaelven-mirror-cabinet-w-built-in-lighting-oak-effect-s39516823/"
+  },
+  "pbr_nysjon_mirror": {
+    "name": "IKEA NYSJÖN Mirror cabinet",
+    "source": "https://www.ikea.com/us/en/p/nysjoen-mirror-cabinet-white-10470830/"
+  },
+  "pbr_ivosjon_round": {
+    "name": "IKEA IVÖSJÖN Mirror cabinet with 1 door",
+    "source": "https://www.ikea.com/us/en/p/ivoesjoen-mirror-cabinet-with-1-door-green-10569096/"
+  },
+  "pbr_hemnes_mirror_trio": {
+    "name": "IKEA HEMNES Mirror cabinet with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/hemnes-mirror-cabinet-with-2-doors-gray-20348995/"
+  },
+  "pbr_hemnes_single_mirror": {
+    "name": "IKEA HEMNES Mirror cabinet with 1 door",
+    "source": "https://www.ikea.com/us/en/p/hemnes-mirror-cabinet-with-1-door-gray-60348984/"
+  },
+  "pbr_hemnes_full_mirror": {
+    "name": "IKEA HEMNES High cabinet with mirror door",
+    "source": "https://www.ikea.com/us/en/p/hemnes-high-cabinet-with-mirror-door-white-70217685/"
+  },
+  "pbr_mossjon_display": {
+    "name": "IKEA MOSSJÖN Wall cabinet w shelves/glass door",
+    "source": "https://www.ikea.com/us/en/p/mossjoen-wall-cabinet-w-shelves-glass-door-anthracite-60567778/"
+  },
+  "pbr_husbyan_locker": {
+    "name": "IKEA HUSBYÅN Wall cabinet",
+    "source": "https://www.ikea.com/us/en/p/husbyan-wall-cabinet-dark-green-60601640/"
+  },
+  "pbr_mossjon_reeded": {
+    "name": "IKEA MOSSJÖN Wall cabinet with glass door",
+    "source": "https://www.ikea.com/us/en/p/mossjoen-wall-cabinet-with-glass-door-anthracite-20621640/"
+  },
+  "pbr_angsjon_tower": {
+    "name": "IKEA ÄNGSJÖN High cabinet with doors",
+    "source": "https://www.ikea.com/us/en/p/aengsjoen-high-cabinet-with-doors-brown-oak-effect-20535322/"
+  },
+  "pbr_nysjon_laundry": {
+    "name": "IKEA NYSJÖN Laundry cabinet",
+    "source": "https://www.ikea.com/us/en/p/nysjoen-laundry-cabinet-white-40496471/"
+  },
+  "pbr_brimnes_media": {
+    "name": "IKEA BRIMNES TV unit",
+    "source": "https://www.ikea.com/us/en/p/brimnes-tv-unit-black-40569486/"
+  },
+  "pbr_stockholm_2025_media": {
+    "name": "IKEA STOCKHOLM 2025 TV unit with sliding doors",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-tv-unit-with-sliding-doors-oak-veneer-90586638/"
+  },
+  "pbr_fjallbo_long": {
+    "name": "IKEA FJÄLLBO TV unit",
+    "source": "https://www.ikea.com/us/en/p/fjaellbo-tv-unit-black-00579034/"
+  },
+  "pbr_hemnes_media": {
+    "name": "IKEA HEMNES TV unit",
+    "source": "https://www.ikea.com/us/en/p/hemnes-tv-unit-black-brown-50566048/"
+  },
+  "pbr_hauga_sideboard": {
+    "name": "IKEA HAUGA Sideboard",
+    "source": "https://www.ikea.com/us/en/p/hauga-sideboard-white-50596559/"
+  },
+  "pbr_byas_console": {
+    "name": "IKEA BYÅS TV unit",
+    "source": "https://www.ikea.com/us/en/p/byas-tv-unit-high-gloss-white-00565782/"
+  },
+  "pbr_eket_media": {
+    "name": "IKEA EKET Media storage combination",
+    "source": "https://www.ikea.com/us/en/p/eket-media-storage-combination-brown-walnut-effect-s69580983/"
+  },
+  "pbr_besta_open_top": {
+    "name": "IKEA BESTÅ TV bench with doors",
+    "source": "https://www.ikea.com/us/en/p/besta-tv-bench-with-doors-black-brown-lappviken-stubbarp-black-brown-s79567976/"
+  },
+  "pbr_tonstad_media": {
+    "name": "IKEA TONSTAD TV unit",
+    "source": "https://www.ikea.com/us/en/p/tonstad-tv-unit-brown-stained-oak-veneer-50562026/"
+  },
+  "pbr_besta_twin_rail": {
+    "name": "IKEA BESTÅ TV bench with drawers",
+    "source": "https://www.ikea.com/us/en/p/besta-tv-bench-with-drawers-white-stained-oak-effect-lappviken-stubbarp-white-stained-oak-effect-s79566585/"
+  },
+  "pbr_havsta_low": {
+    "name": "IKEA HAVSTA TV unit with base",
+    "source": "https://www.ikea.com/us/en/p/havsta-tv-unit-with-base-black-30542690/"
+  },
+  "pbr_besta_center_glass": {
+    "name": "IKEA BESTÅ TV bench",
+    "source": "https://www.ikea.com/us/en/p/besta-tv-bench-black-brown-lappviken-black-brown-s39622927/"
+  },
+  "pbr_kallax_media": {
+    "name": "IKEA KALLAX TV storage combination",
+    "source": "https://www.ikea.com/us/en/p/kallax-tv-storage-combination-black-brown-s49569444/"
+  },
+  "pbr_hauga_media_wall": {
+    "name": "IKEA HAUGA TV/storage combination",
+    "source": "https://www.ikea.com/us/en/p/hauga-tv-storage-combination-white-s29603335/"
+  },
+  "pbr_brimnes_media_tower": {
+    "name": "IKEA BRIMNES TV storage combination",
+    "source": "https://www.ikea.com/us/en/p/brimnes-tv-storage-combination-black-s69572737/"
+  },
+  "pbr_kallax_oak_wall": {
+    "name": "IKEA KALLAX TV storage combination white stained oak effect",
+    "source": "https://www.ikea.com/us/en/p/kallax-tv-storage-combination-white-stained-oak-effect-s49663535/"
+  },
+  "pbr_brimnes_media_pair": {
+    "name": "IKEA BRIMNES TV storage combination/glass doors",
+    "source": "https://www.ikea.com/us/en/p/brimnes-tv-storage-combination-glass-doors-black-s69602471/"
+  },
+  "pbr_tonstad_wall": {
+    "name": "IKEA TONSTAD TV storage combination",
+    "source": "https://www.ikea.com/us/en/p/tonstad-tv-storage-combination-oak-veneer-clear-glass-s39570283/"
+  },
+  "pbr_fjallbo_corner": {
+    "name": "IKEA FJÄLLBO TV storage combination",
+    "source": "https://www.ikea.com/us/en/p/fjaellbo-tv-storage-combination-black-s99572868/"
+  },
+  "pbr_havsta_media_pair": {
+    "name": "IKEA HAVSTA TV storage combination",
+    "source": "https://www.ikea.com/us/en/p/havsta-tv-storage-combination-black-s09570576/"
+  },
+  "pbr_besta_two_level": {
+    "name": "IKEA BESTÅ Storage combination w doors/drawers",
+    "source": "https://www.ikea.com/us/en/p/besta-storage-combination-w-doors-drawers-black-brown-lappviken-stubbarp-brown-walnut-effect-s69612352/"
+  },
+  "pbr_besta_vitrine": {
+    "name": "IKEA BESTÅ Storage combination with doors",
+    "source": "https://www.ikea.com/us/en/p/besta-storage-combination-with-doors-black-brown-lappviken-brown-walnut-effect-s89612233/"
+  },
+  "pbr_lixhult_hi_low": {
+    "name": "IKEA LIXHULT Storage combination",
+    "source": "https://www.ikea.com/us/en/p/lixhult-storage-combination-gray-s19279177/"
+  },
+  "pbr_boastad_sideboard": {
+    "name": "IKEA BOASTAD Sideboard",
+    "source": "https://www.ikea.com/us/en/p/boastad-sideboard-black-oak-veneer-30507012/"
+  },
+  "pbr_tonstad_four": {
+    "name": "IKEA TONSTAD Storage combination",
+    "source": "https://www.ikea.com/us/en/p/tonstad-storage-combination-brown-stained-oak-veneer-s59570277/"
+  },
+  "pbr_sektion_aspudden_three": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet with 3 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-with-3-drawers-white-aspudden-matte-white-s99624075/"
+  },
+  "pbr_sektion_double_base": {
+    "name": "IKEA SEKTION Base cabinet with shelves/2 doors",
+    "source": "https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-2-doors-white-aspudden-matte-white-s69624086/"
+  },
+  "pbr_sektion_vallstena_narrow": {
+    "name": "IKEA SEKTION Base cabinet w door/2 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-base-cabinet-w-door-2-drawers-white-vallstena-white-s89506529/"
+  },
+  "pbr_sektion_deep_pair": {
+    "name": "IKEA SEKTION / MAXIMERA Base cab with 2 fronts/3 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cab-with-2-fronts-3-drawers-white-vallstena-white-s59506413/"
+  },
+  "pbr_sektion_pullout": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet with pull-out storage",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-with-pull-out-storage-white-vallstena-white-s69506436/"
+  },
+  "pbr_sektion_split_top": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet w 2 doors/2 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-w-2-doors-2-drawers-white-aspudden-matte-white-s09623829/"
+  },
+  "pbr_sektion_four": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet with 4 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-with-4-drawers-white-aspudden-matte-white-s79624062/"
+  },
+  "pbr_sektion_cutlery": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet 6 fronts/6 low drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-6-fronts-6-low-drawers-white-aspudden-matte-white-s49623813/"
+  },
+  "pbr_sektion_sink_sorter": {
+    "name": "IKEA SEKTION / MAXIMERA Base cab f sink/waste sort/3 fronts",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cab-f-sink-waste-sort-3-fronts-white-axstad-gray-green-s79516185/"
+  },
+  "pbr_sektion_enkoping_glass": {
+    "name": "IKEA SEKTION Wall cabinet with 2 glass doors",
+    "source": "https://www.ikea.com/us/en/p/sektion-wall-cabinet-with-2-glass-doors-white-enkoeping-white-wood-effect-s79472474/"
+  },
+  "pbr_sektion_short_lift": {
+    "name": "IKEA SEKTION Wall cabinet horizontal",
+    "source": "https://www.ikea.com/us/en/p/sektion-wall-cabinet-horizontal-white-vallstena-white-s49506362/"
+  },
+  "pbr_sektion_double_lift": {
+    "name": "IKEA SEKTION Wall cabinet horizontal w 2 doors",
+    "source": "https://www.ikea.com/us/en/p/sektion-wall-cabinet-horizontal-w-2-doors-white-vallstena-white-s59506366/"
+  },
+  "pbr_sektion_wall_drawers": {
+    "name": "IKEA SEKTION Wall cabinet w 2 doors/2 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-wall-cabinet-w-2-doors-2-drawers-white-vallstena-white-s09506378/"
+  },
+  "pbr_sektion_hejsta": {
+    "name": "IKEA SEKTION Wall cab horizontal w 2 glass doors",
+    "source": "https://www.ikea.com/us/en/p/sektion-wall-cab-horizontal-w-2-glass-doors-white-hejsta-white-clear-glass-s39490502/"
+  },
+  "pbr_sektion_lerhyttan": {
+    "name": "IKEA SEKTION Corner wall cab w carousel/glass dr",
+    "source": "https://www.ikea.com/us/en/p/sektion-corner-wall-cab-w-carousel-glass-dr-white-lerhyttan-blue-s29601020/"
+  },
+  "pbr_sektion_enkoping_pantry": {
+    "name": "IKEA SEKTION / MAXIMERA High cab w 2 drs/3 fronts/5 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-high-cab-w-2-drs-3-fronts-5-drawers-white-enkoeping-white-wood-effect-s39472536/"
+  },
+  "pbr_sektion_tall_pull": {
+    "name": "IKEA SEKTION High cabinet/pull-out int fittings",
+    "source": "https://www.ikea.com/us/en/p/sektion-high-cabinet-pull-out-int-fittings-white-aspudden-matte-white-s79624000/"
+  },
+  "pbr_sektion_sinarp": {
+    "name": "IKEA SEKTION High cabinet w door/wire baskets",
+    "source": "https://www.ikea.com/us/en/p/sektion-high-cabinet-w-door-wire-baskets-white-sinarp-brown-s89464322/"
+  },
+  "pbr_sektion_glass_pantry": {
+    "name": "IKEA SEKTION / MAXIMERA High cb w 2 glass drs/3 drawers",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-high-cb-w-2-glass-drs-3-drawers-white-enkoeping-white-wood-effect-s59472682/"
+  },
+  "pbr_sektion_oven_bay": {
+    "name": "IKEA SEKTION / MAXIMERA High cab f oven w 3 drawers/2 doors",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-high-cab-f-oven-w-3-drawers-2-doors-white-vallstena-white-s29572112/"
+  },
+  "pbr_sektion_havsen": {
+    "name": "IKEA SEKTION / MAXIMERA Base cb f HAVSEN snk/recyc/2 fr",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cb-f-havsen-snk-recyc-2-fr-white-sinarp-oak-veneer-s69601099/"
+  },
+  "pbr_sektion_bodbyn": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet f/sink & waste sorting",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-f-sink-waste-sorting-white-bodbyn-off-white-s69040777/"
+  },
+  "pbr_knoxhult_counter": {
+    "name": "IKEA KNOXHULT Base cabinet with doors and drawer",
+    "source": "https://www.ikea.com/us/en/p/knoxhult-base-cabinet-with-doors-and-drawer-white-00372260/"
+  },
+  "pbr_knoxhult_drawers": {
+    "name": "IKEA KNOXHULT Base cabinet with drawers",
+    "source": "https://www.ikea.com/us/en/p/knoxhult-base-cabinet-with-drawers-white-40372263/"
+  },
+  "pbr_sektion_tistorp": {
+    "name": "IKEA SEKTION / MAXIMERA Base cabinet with 4 drawers white/Tistorp brown walnut effect",
+    "source": "https://www.ikea.com/us/en/p/sektion-maximera-base-cabinet-with-4-drawers-white-tistorp-brown-walnut-effect-s79519805/"
+  },
+  "pbr_vaskarbo_wall_oven": {
+    "name": "IKEA VASKARBO True Convection Wall Oven Selfclean",
+    "source": "https://www.ikea.com/us/en/p/vaskarbo-true-convection-wall-oven-selfclean-stainless-steel-40587616/"
+  },
+  "pbr_hjalteby_wall_oven": {
+    "name": "IKEA HJÄLTEBY True Convection Wall Oven Selfclean",
+    "source": "https://www.ikea.com/us/en/p/hjaelteby-true-convection-wall-oven-selfclean-stainless-steel-60540543/"
+  },
+  "pbr_orminge_induction": {
+    "name": "IKEA ÖRMINGE Range with induction cooktop",
+    "source": "https://www.ikea.com/us/en/p/oerminge-range-with-induction-cooktop-stainless-steel-00591093/"
+  },
+  "pbr_orminge_gas": {
+    "name": "IKEA ÖRMINGE Range with gas cooktop",
+    "source": "https://www.ikea.com/us/en/p/oerminge-range-with-gas-cooktop-stainless-steel-30591020/"
+  },
+  "pbr_orminge_ceramic": {
+    "name": "IKEA ÖRMINGE Range with glass ceramic cooktop",
+    "source": "https://www.ikea.com/us/en/p/oerminge-range-with-glass-ceramic-cooktop-stainless-steel-90591022/"
+  },
+  "pbr_snesslinge_ceramic": {
+    "name": "IKEA SNESSLINGE Range with glass ceramic cooktop",
+    "source": "https://www.ikea.com/us/en/p/snesslinge-range-with-glass-ceramic-cooktop-stainless-steel-00591069/"
+  },
+  "pbr_snesslinge_gas": {
+    "name": "IKEA SNESSLINGE Range with gas cooktop",
+    "source": "https://www.ikea.com/us/en/p/snesslinge-range-with-gas-cooktop-stainless-steel-40591072/"
+  },
+  "pbr_gatebo_air_fryer": {
+    "name": "IKEA GÅTEBO Microwave oven",
+    "source": "https://www.ikea.com/us/en/p/gatebo-microwave-oven-with-air-fryer-function-ikea-500-black-70603506/"
+  },
+  "pbr_skallebo_microwave": {
+    "name": "IKEA SKALLEBO Over-the-range microwave",
+    "source": "https://www.ikea.com/us/en/p/skallebo-over-the-range-microwave-stainless-steel-00587618/"
+  },
+  "pbr_askebo_built_in": {
+    "name": "IKEA ÄSKEBO Built-in microwave",
+    "source": "https://www.ikea.com/us/en/p/aeskebo-built-in-microwave-stainless-steel-60587615/"
+  },
+  "pbr_solnebo_microwave": {
+    "name": "IKEA SOLNEBO Over-the-range microwave",
+    "source": "https://www.ikea.com/us/en/p/solnebo-over-the-range-microwave-stainless-steel-20587622/"
+  },
+  "pbr_tillreda_microwave": {
+    "name": "IKEA TILLREDA Microwave oven",
+    "source": "https://www.ikea.com/us/en/p/tillreda-microwave-oven-black-90546478/"
+  },
+  "pbr_ygsbo_convection": {
+    "name": "IKEA YGSBO Over-the-range convection microwave",
+    "source": "https://www.ikea.com/us/en/p/ygsbo-over-the-range-convection-microwave-stainless-steel-40587621/"
+  },
+  "pbr_ransberg_narrow": {
+    "name": "IKEA RANSBERG Built-in dishwasher",
+    "source": "https://www.ikea.com/us/en/p/ransberg-built-in-dishwasher-panel-ready-10591158/"
+  },
+  "pbr_fornaboda_integrated": {
+    "name": "IKEA FORNABODA Built-in dishwasher",
+    "source": "https://www.ikea.com/us/en/p/fornaboda-built-in-dishwasher-panel-ready-90591017/"
+  },
+  "pbr_lagan_dishwasher": {
+    "name": "IKEA LAGAN Built-in dishwasher",
+    "source": "https://www.ikea.com/us/en/p/lagan-built-in-dishwasher-white-00587623/"
+  },
+  "pbr_vintrosa_dishwasher": {
+    "name": "IKEA VINTROSA Built-in dishwasher",
+    "source": "https://www.ikea.com/us/en/p/vintrosa-built-in-dishwasher-stainless-steel-70591018/"
+  },
+  "pbr_superkall_integrated": {
+    "name": "IKEA SUPERKALL Built-in",
+    "source": "https://www.ikea.com/us/en/p/superkall-built-in-panel-ready-refrigerator-panel-ready-10462156/"
+  },
+  "pbr_bergsnas_freezer": {
+    "name": "IKEA BERGSNÄS Bottom-freezer refrigerator",
+    "source": "https://www.ikea.com/us/en/p/bergsnaes-bottom-freezer-refrigerator-stainless-steel-60607883/"
+  },
+  "pbr_overskadlig_french": {
+    "name": "IKEA ÖVERSKÅDLIG French door refrigerator",
+    "source": "https://www.ikea.com/us/en/p/oeverskadlig-french-door-refrigerator-4-door-stainless-steel-60462154/"
+  },
+  "pbr_lagan_compact": {
+    "name": "IKEA LAGAN Fridge with freezer compartment",
+    "source": "https://www.ikea.com/us/en/p/lagan-fridge-with-freezer-compartment-compact-white-50490119/"
+  },
+  "pbr_lagan_top_freezer": {
+    "name": "IKEA LAGAN Top-freezer refrigerator",
+    "source": "https://www.ikea.com/us/en/p/lagan-top-freezer-refrigerator-white-30587626/"
+  },
+  "pbr_olofsfors_top_freezer": {
+    "name": "IKEA OLOFSFORS Top-freezer refrigerator",
+    "source": "https://www.ikea.com/us/en/p/olofsfors-top-freezer-refrigerator-stainless-steel-10587608/"
+  },
+  "pbr_numrerad_wine": {
+    "name": "IKEA NUMRERAD 52-bottle wine cooler",
+    "source": "https://www.ikea.com/us/en/p/numrerad-52-bottle-wine-cooler-stainless-steel-40462150/"
+  },
+  "pbr_tillreda_mini": {
+    "name": "IKEA TILLREDA Refrigerator",
+    "source": "https://www.ikea.com/us/en/p/tillreda-refrigerator-freestanding-white-20497023/"
+  },
+  "pbr_storklinta_night": {
+    "name": "IKEA STORKLINTA 2-drawer chest",
+    "source": "https://www.ikea.com/us/en/p/storklinta-2-drawer-chest-dark-brown-oak-effect-70559297/"
+  },
+  "pbr_hemnes_bedside": {
+    "name": "IKEA HEMNES 2-drawer chest",
+    "source": "https://www.ikea.com/us/en/p/hemnes-2-drawer-chest-black-brown-50242619/"
+  },
+  "pbr_storklinta_bedside": {
+    "name": "IKEA STORKLINTA Nightstand",
+    "source": "https://www.ikea.com/us/en/p/storklinta-nightstand-white-with-1-drawer-30561155/"
+  },
+  "pbr_tonstad_bedside": {
+    "name": "IKEA TONSTAD Nightstand",
+    "source": "https://www.ikea.com/us/en/p/tonstad-nightstand-oak-veneer-80489322/"
+  },
+  "pbr_brimnes_bedside": {
+    "name": "IKEA BRIMNES Nightstand",
+    "source": "https://www.ikea.com/us/en/p/brimnes-nightstand-black-80340454/"
+  },
+  "pbr_radmanso_bedside": {
+    "name": "IKEA RÅDMANSÖ Nightstand",
+    "source": "https://www.ikea.com/us/en/p/radmansoe-nightstand-brown-walnut-effect-80593597/"
+  },
+  "pbr_lillberget_bedside": {
+    "name": "IKEA LILLBERGET Nightstand",
+    "source": "https://www.ikea.com/us/en/p/lillberget-nightstand-white-10567568/"
+  },
+  "pbr_tarva_bedside": {
+    "name": "IKEA TARVA Nightstand",
+    "source": "https://www.ikea.com/us/en/p/tarva-nightstand-pine-50219609/"
+  },
+  "pbr_hemnes_end_table": {
+    "name": "IKEA HEMNES Nightstand",
+    "source": "https://www.ikea.com/us/en/p/hemnes-nightstand-white-stain-20200456/"
+  },
+  "pbr_vikhammer_bedside": {
+    "name": "IKEA VIKHAMMER Nightstand",
+    "source": "https://www.ikea.com/us/en/p/vikhammer-nightstand-black-90388978/"
+  },
+  "pbr_blastasen_bedside": {
+    "name": "IKEA BLÄSTÅSEN Nightstand",
+    "source": "https://www.ikea.com/us/en/p/blaestasen-nightstand-white-50617571/"
+  },
+  "pbr_hauga_bedside": {
+    "name": "IKEA HAUGA Nightstand",
+    "source": "https://www.ikea.com/us/en/p/hauga-nightstand-white-00488963/"
+  },
+  "pbr_kronoren_bedside": {
+    "name": "IKEA KRONÖREN Nightstand",
+    "source": "https://www.ikea.com/us/en/p/kronoeren-nightstand-pine-60637074/"
+  },
+  "pbr_ikea_ps_flip_down": {
+    "name": "IKEA PS 2026 Nightstand",
+    "source": "https://www.ikea.com/us/en/p/ikea-ps-2026-nightstand-pine-with-flip-down-door-60619942/"
+  },
+  "pbr_stall_four_shoe": {
+    "name": "IKEA STÄLL Shoe cabinet with 4 compartments",
+    "source": "https://www.ikea.com/us/en/p/staell-shoe-cabinet-with-4-compartments-white-60530266/"
+  },
+  "pbr_brusali_shoe": {
+    "name": "IKEA BRUSALI Shoe cabinet with 3 compartments",
+    "source": "https://www.ikea.com/us/en/p/brusali-shoe-cabinet-with-3-compartments-white-80480393/"
+  },
+  "pbr_gullaberg_shoe": {
+    "name": "IKEA GULLABERG Shoe cabinet with 2 compartments",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-shoe-cabinet-with-2-compartments-white-50587692/"
+  },
+  "pbr_stall_tall_shoe": {
+    "name": "IKEA STÄLL Shoe cabinet with 3 compartments",
+    "source": "https://www.ikea.com/us/en/p/staell-shoe-cabinet-with-3-compartments-white-50530262/"
+  },
+  "pbr_bissa_three_shoe": {
+    "name": "IKEA BISSA Shoe cabinet with 3 compartments",
+    "source": "https://www.ikea.com/us/en/p/bissa-shoe-cabinet-with-3-compartments-white-10530259/"
+  },
+  "pbr_trones_shoe": {
+    "name": "IKEA TRONES Shoe/storage cabinet",
+    "source": "https://www.ikea.com/us/en/p/trones-shoe-storage-cabinet-black-80397313/"
+  },
+  "pbr_mackapar_shoe": {
+    "name": "IKEA MACKAPÄR Shoe/storage cabinet",
+    "source": "https://www.ikea.com/us/en/p/mackapaer-shoe-storage-cabinet-white-50334751/"
+  },
+  "pbr_valtorp_bench": {
+    "name": "IKEA VALTORP Bench",
+    "source": "https://www.ikea.com/us/en/p/valtorp-bench-with-storage-samsala-dark-yellow-green-10572782/"
+  },
+  "pbr_gullaberg_bench": {
+    "name": "IKEA GULLABERG Storage bench",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-storage-bench-white-80573957/"
+  },
+  "pbr_inndyr_bench": {
+    "name": "IKEA INNDYR Storage bench",
+    "source": "https://www.ikea.com/us/en/p/inndyr-storage-bench-nordvalla-beige-black-60461215/"
+  },
+  "pbr_kallax_drawer_shelf": {
+    "name": "IKEA KALLAX Shelf unit with 2 inserts",
+    "source": "https://www.ikea.com/us/en/p/kallax-shelf-unit-with-2-inserts-with-4-drawers-white-stained-oak-effect-s19614396/"
+  },
+  "pbr_havsta_glazed": {
+    "name": "IKEA HAVSTA Storage combination w/glass doors",
+    "source": "https://www.ikea.com/us/en/p/havsta-storage-combination-w-glass-doors-white-s79534735/"
+  },
+  "pbr_billy_oxberg_display": {
+    "name": "IKEA BILLY / OXBERG Bookcase with doors",
+    "source": "https://www.ikea.com/us/en/p/billy-oxberg-bookcase-with-doors-white-s39581494/"
+  },
+  "pbr_havsta_covered": {
+    "name": "IKEA HAVSTA Storage combination with doors",
+    "source": "https://www.ikea.com/us/en/p/havsta-storage-combination-with-doors-gray-beige-s09534753/"
+  },
+  "pbr_skruvby_combination": {
+    "name": "IKEA SKRUVBY Storage combination",
+    "source": "https://www.ikea.com/us/en/p/skruvby-storage-combination-black-blue-s69525604/"
+  },
+  "pbr_hauga_wall": {
+    "name": "IKEA HAUGA Cabinet with 2 doors",
+    "source": "https://www.ikea.com/us/en/p/hauga-cabinet-with-2-doors-gray-50519636/"
+  },
+  "pbr_havsta_double_slide": {
+    "name": "IKEA HAVSTA Storage with sliding glass doors",
+    "source": "https://www.ikea.com/us/en/p/havsta-storage-with-sliding-glass-doors-gray-beige-s59534760/"
+  },
+  "pbr_blaliden_tower": {
+    "name": "IKEA BLÅLIDEN Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/blaliden-glass-door-cabinet-black-00520519/"
+  },
+  "pbr_baggebo_vitrine": {
+    "name": "IKEA BAGGEBO Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/baggebo-glass-door-cabinet-metal-white-80502998/"
+  },
+  "pbr_idasen_steel": {
+    "name": "IKEA IDÅSEN Cabinet with doors and drawers",
+    "source": "https://www.ikea.com/us/en/p/idasen-cabinet-with-doors-and-drawers-dark-green-90496398/"
+  },
+  "pbr_trotten_green": {
+    "name": "IKEA TROTTEN Cabinet with doors",
+    "source": "https://www.ikea.com/us/en/p/trotten-cabinet-with-doors-light-green-80623962/"
+  },
+  "pbr_ikea_ps_pink_case": {
+    "name": "IKEA PS 2026 Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/ikea-ps-2026-glass-door-cabinet-light-pink-80616952/"
+  },
+  "pbr_billy_navy_glass": {
+    "name": "IKEA BILLY Bookcase with glass doors",
+    "source": "https://www.ikea.com/us/en/p/billy-bookcase-with-glass-doors-dark-blue-20323805/"
+  },
+  "pbr_idanas_glass": {
+    "name": "IKEA IDANÄS Cabinet with bi-fold glass doors",
+    "source": "https://www.ikea.com/us/en/p/idanaes-cabinet-with-bi-fold-glass-doors-white-70509622/"
+  },
+  "pbr_hauga_display": {
+    "name": "IKEA HAUGA Glass-door cabinet",
+    "source": "https://www.ikea.com/us/en/p/hauga-glass-door-cabinet-white-30415055/"
+  },
+  "pbr_alex_file": {
+    "name": "IKEA ALEX Drawer unit/drop file storage",
+    "source": "https://www.ikea.com/us/en/p/alex-drawer-unit-drop-file-storage-white-50508176/"
+  },
+  "pbr_galant_file_pair": {
+    "name": "IKEA GALANT Drawer unit/drop file storage",
+    "source": "https://www.ikea.com/us/en/p/galant-drawer-unit-drop-file-storage-white-00365165/"
+  },
+  "pbr_galant_double_bank": {
+    "name": "IKEA GALANT Storage combination with filing",
+    "source": "https://www.ikea.com/us/en/p/galant-storage-combination-with-filing-white-s99304093/"
+  },
+  "pbr_galant_file_tower": {
+    "name": "IKEA GALANT File cabinet",
+    "source": "https://www.ikea.com/us/en/p/galant-file-cabinet-black-stained-ash-veneer-30365183/"
+  },
+  "pbr_trotten_mobile": {
+    "name": "IKEA TROTTEN Drawer unit w 2 drawers on casters",
+    "source": "https://www.ikea.com/us/en/p/trotten-drawer-unit-w-2-drawers-on-casters-white-20467813/"
+  },
+  "pbr_mittzon_mobile": {
+    "name": "IKEA MITTZON Drawer unit with castors",
+    "source": "https://www.ikea.com/us/en/p/mittzon-drawer-unit-with-castors-black-60604083/"
+  },
+  "pbr_mittzon_wall_combo": {
+    "name": "IKEA MITTZON Storage comb w wall cab w flip-up f",
+    "source": "https://www.ikea.com/us/en/p/mittzon-storage-comb-w-wall-cab-w-flip-up-f-white-s69634071/"
+  },
+  "pbr_bror_locker": {
+    "name": "IKEA BROR Cabinet with doors",
+    "source": "https://www.ikea.com/us/en/p/bror-cabinet-with-doors-black-50494297/"
+  },
+  "pbr_bror_workstation": {
+    "name": "IKEA BROR Storage combo w/cabinets+workbench",
+    "source": "https://www.ikea.com/us/en/p/bror-storage-combo-w-cabinets-workbench-black-pine-plywood-s49436883/"
+  },
+  "pbr_bror_bench": {
+    "name": "IKEA BROR Work bench with drawers",
+    "source": "https://www.ikea.com/us/en/p/bror-work-bench-with-drawers-black-pine-plywood-70494300/"
+  },
+  "pbr_billy_oxberg_split": {
+    "name": "IKEA BILLY / OXBERG Bookcase with panel/glass doors",
+    "source": "https://www.ikea.com/us/en/p/billy-oxberg-bookcase-with-panel-glass-doors-white-s99581486/"
   }
 }

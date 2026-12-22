@@ -25,6 +25,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def build(*, pack="retail"):
+    if __package__:
+        from .export_browser import joint
+    else:
+        from export_browser import joint
+
     dest = ROOT / f"studio/generated/{pack}.zip"
     dest.parent.mkdir(exist_ok=True)
     rows = []
@@ -43,6 +48,7 @@ def build(*, pack="retail"):
             "studio200": collection.STUDIO200.keys() | KNIVES.keys(),
             "spaces200": collection.SPACES200.keys(),
             "objects200": collection.OBJECTS200.keys(),
+            "motion200": collection.MOTION200.keys(),
         }[pack]
         if len(names) != 200:
             raise ValueError(f"{pack} requires 200 unique IDs")
@@ -60,14 +66,21 @@ def build(*, pack="retail"):
                 raise ValueError(f"Missing real product name and source for {entry.name}")
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
-            if not model.movable or model.joints or ra.ggg.loads(native) != model:
+            articulated = pack == "motion200"
+            if (
+                model.movable == articulated
+                or bool(model.joints) != articulated
+                or ra.ggg.loads(native) != model
+            ):
                 raise ValueError(entry.name)
             stem = f"{entry.family}/{entry.name}"
             write(stem + ".glb", _glb(model))
             write(stem + ".ggg", native)
             rows.append(
                 dict(
-                    **asdict(entry), size=np.round(np.ptp(model.bounds, axis=0) * 1000, 1).tolist()
+                    **asdict(entry),
+                    **({"joints": [joint(model, j) for j in model.joints]} if articulated else {}),
+                    size=np.round(np.ptp(model.bounds, axis=0) * 1000, 1).tolist(),
                 )
             )
         if names != {r["name"] for r in rows}:
@@ -115,9 +128,14 @@ def build(*, pack="retail"):
             "index.json",
             json.dumps({"version": version("roboassets"), "units": "mm", "models": rows}, indent=2),
         )
+        note = (
+            "These fixtures have anchored frames and passive joints. Use GGG or the index joint definitions to move the GLB nodes. GLBs alone are at rest. Mass values cover moving links only. Appliance functions are visual."
+            if pack == "motion200"
+            else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
+        )
         write(
             "README.txt",
-            f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates.\n",
+            f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. {note}\n",
         )
     print(f"Staged {len(rows)} products in {dest}")
 
@@ -125,7 +143,7 @@ def build(*, pack="retail"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for pack in ("studio200", "home200", "spaces200", "objects200"):
+    for pack in ("studio200", "home200", "spaces200", "objects200", "motion200"):
         group.add_argument(
             "--" + pack, action="store_const", dest="pack", const=pack, default="retail"
         )

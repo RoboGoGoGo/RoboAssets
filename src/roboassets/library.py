@@ -212,6 +212,15 @@ def _entries():
             yield Entry(name, family, "free", interactions=("grasp",))
             continue
         yield Entry(name, family, "free", **RECIPES.facets.get(family, {}))
+    for name, (family, room, design) in catalog.collection.MOTION200.items():
+        yield Entry(
+            name,
+            family,
+            "articulated",
+            room,
+            ("open", "close", "pull", "place"),
+            mechanisms=design.mechanisms,
+        )
     for name, recipe in refrigerators.DESIGNS.items():
         yield Entry(
             name,
@@ -377,6 +386,8 @@ def load(name, *, fidelity="L0"):
         return build_module(name)
     if name in FIXTURES:
         return replace(build_fixture(name), name=name)
+    if name in catalog.collection.MOTION200:
+        return catalog.collection.recipe(name).asset(name)
     if name in refrigerators.DESIGNS:
         return refrigerators.build(name)
     if name in _BASE:
