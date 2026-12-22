@@ -13,20 +13,25 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import DESIGNS
+from roboassets.collection import HOME200, STUDIO200
 from roboassets.kitchen_knives import KNIVES
 
 PACK = Path(__file__).parents[1] / "docs" / f"studio200-{version('roboassets')}.zip"
-IDS = (*KNIVES, *DESIGNS)
+IDS = (*KNIVES, *STUDIO200)
+HOME_PACK = PACK.with_name(f"home200-{version('roboassets')}.zip")
+PACKS = (PACK, HOME_PACK)
 
 
-def test_archive():
-    with ZipFile(PACK) as archive:
+@pytest.mark.parametrize("pack", PACKS)
+def test_archive(pack):
+    ids = IDS if pack == PACK else tuple(HOME200)
+    assert not set(IDS).intersection(HOME200)
+    with ZipFile(pack) as archive:
         assert archive.testzip() is None
         inventory = list(csv.DictReader(io.StringIO(archive.read("inventory.csv").decode())))
         index = json.loads(archive.read("index.json"))["models"]
-        assert tuple(r["id"] for r in inventory) == tuple(e["name"] for e in index) == IDS
-        assert len(set(IDS)) == len(IDS) == 200
+        assert tuple(r["id"] for r in inventory) == tuple(e["name"] for e in index) == ids
+        assert len(set(ids)) == len(ids) == 200
         assert sorted(Counter(r["category"] for r in inventory).values()) == [25] * 8
         files = archive.namelist()
         assert len(files) == len(set(files))
@@ -58,15 +63,43 @@ def test_archive():
         assert len(unique) == 200
 
 
-def test_exported_surfaces():
+def test_home_product_references():
+    catalog = (PACK.parent / "catalog.md").read_text()
+    sources = set()
+    for name in HOME200:
+        product = ra.product(name)
+        assert product.source.startswith("https://")
+        assert product.source not in sources
+        sources.add(product.source)
+        assert f"[{product.name}]({product.source})" in catalog
+        assert name in {entry.name for entry in ra.search(product.name)}
+        assert name in {entry.default_id for entry in ra.designs(product.name)}
+    with ZipFile(HOME_PACK) as archive:
+        assert (
+            archive.read("inventory.csv").decode().splitlines()
+            == (PACK.parent / "home200.csv").read_text().splitlines()
+        )
+
+
+@pytest.mark.parametrize("pack", PACKS)
+def test_exported_surfaces(pack):
     tm = pytest.importorskip("trimesh")
     pytest.importorskip("PIL")
-    with ZipFile(PACK) as archive:
+    shapes = {}
+    with ZipFile(pack) as archive:
         for row in json.loads(archive.read("index.json"))["models"]:
             name = row["name"]
             raw = archive.read(f"{row['family']}/{name}.glb")
             scene = tm.load_scene(io.BytesIO(raw), file_type="glb", process=False)
             model = ra.load(name)
+            if pack == HOME_PACK:
+                # Compare positions without material, scale, order or UV seam duplicates.
+                vertices = scene.to_geometry().vertices
+                normalized = (vertices - vertices.min(axis=0)) / np.ptp(vertices, axis=0)
+                points = np.unique(np.rint(normalized * 10000).astype("i4"), axis=0)
+                digest = sha256(points.tobytes()).digest()
+                assert digest not in shapes, (name, shapes.get(digest))
+                shapes[digest] = name
             expected = model.bounds[:, [0, 2, 1]].copy()
             expected[:, 2] = -expected[::-1, 2]
             np.testing.assert_allclose(scene.bounds, expected, atol=2e-7, err_msg=name)
@@ -76,7 +109,7 @@ def test_exported_surfaces():
                 assert mesh.is_volume and mesh.area_faces.min() > 0, name
 
 
-@pytest.mark.parametrize("name", IDS)
+@pytest.mark.parametrize("name", (*IDS, *HOME200))
 def test_contact_and_reset(name):
     pytest.importorskip("robophysics")
     model = ra.simulation_asset(name)
@@ -113,7 +146,7 @@ def test_exported_openings():
     }
     with ZipFile(PACK) as archive:
         for name, (kind, counts) in expected.items():
-            raw = archive.read(f"{DESIGNS[name][0]}/{name}.glb")
+            raw = archive.read(f"{STUDIO200[name][0]}/{name}.glb")
             scene = tm.load_scene(io.BytesIO(raw), file_type="glb", process=False)
             openings = []
             for label, mesh in scene.geometry.items():
@@ -144,7 +177,7 @@ def test_transmission_and_ink():
             "laser_printer",
         ):
             asset = "pbr_" + name
-            raw = archive.read(f"{DESIGNS[asset][0]}/{asset}.glb")
+            raw = archive.read(f"{STUDIO200[asset][0]}/{asset}.glb")
             data = json.loads(raw[20 : 20 + int.from_bytes(raw[12:16], "little")])
             key = "KHR_materials_transmission"
             has_glass = name not in ("camera_flash", "laser_printer")

@@ -14,7 +14,9 @@ import {
   checkPreview,
 } from "./release.mjs";
 const pack = process.argv[2]?.slice(2);
-const staged = ["retail", "studio200", "refrigerators"].includes(pack)
+const staged = ["retail", "studio200", "home200", "refrigerators"].includes(
+  pack,
+)
   ? unzipSync(readFileSync(`generated/${pack}.zip`))
   : null;
 const {

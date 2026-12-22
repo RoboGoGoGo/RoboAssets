@@ -241,6 +241,10 @@ def tiles(kind):
         if kind == "bread":
             shade += 0.08 * noise(40, 40) - 0.16 * (fine < -1.65)
             height += 0.15 * fine
+    elif kind == "speckle":
+        fleck = (grit > 1.95) | (fine > 2.32)
+        shade = 0.053 * cloud + 0.031 * noise(26, 20) - 0.44 * fleck
+        height = 0.018 * grit - 0.053 * fleck
     elif kind == "veins":
         lines = np.sin(y * 14 + 4 * np.abs(np.sin(x))) ** 16
         shade = 0.15 * lines + 0.10 * cloud
@@ -392,6 +396,32 @@ def visual(shape, part):
         material.baseColorFactor = (
             [237, 250, 250, 255] if shape.material == "glass" else [26, 46, 38, 255]
         )
+    if shape.material in ("tea", "oliveglass"):
+        material.doubleSided = True
+    if shape.material == "dotware":
+        from PIL import Image, ImageDraw
+
+        image = Image.new("RGB", (1024, 256), "#f8f5ec")
+        draw = ImageDraw.Draw(image)
+        for j in range(10):
+            for v in (107, 174):
+                x = round((j + 0.5) * 102.4)
+                draw.ellipse((x - 26, v - 26, x + 26, v + 26), fill="#23262a")
+        material.baseColorTexture = image
+        x, y, z = p.T
+        uv = np.column_stack((np.arctan2(y, x) / (2 * np.pi) + 0.5, z / 0.128 + 0.5))
+        # Duplicate only the vertices shared across the cylindrical seam.
+        u = uv[mesh.faces, 0]
+        wrap = (np.ptp(u, axis=1) > 0.5)[:, None] & (u < 0.5)
+        ids, faces = np.unique(mesh.faces + len(p) * wrap, return_inverse=True)
+        uv = uv[ids % len(p)]
+        uv[:, 0] += ids // len(p)
+        mesh = tm.Trimesh(
+            vertices=p[ids % len(p)],
+            faces=faces.reshape(-1, 3),
+            vertex_normals=mesh.vertex_normals[ids % len(p)],
+            process=False,
+        )
     return mesh, material, uv
 
 
@@ -399,7 +429,9 @@ def optical_materials(tree):
     """Transmit light through the glass while leaving LCDs and prints opaque."""
     for material in tree.get("materials", []):
         name = material.get("name")
-        if name not in ("glass", "smoke"):
+        if name == "opal":
+            material["emissiveFactor"] = [0.16, 0.13, 0.09]
+        if name not in ("glass", "smoke", "tea", "oliveglass"):
             continue
         key = "KHR_materials_transmission"
         material.setdefault("extensions", {})[key] = {

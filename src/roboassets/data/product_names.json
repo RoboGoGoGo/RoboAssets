@@ -4166,5 +4166,805 @@
   "pbr_desk_microphone": {
     "name": "Logitech Yeti USB Microphone",
     "source": "https://www.logitechg.com/en-us/shop/p/yeti-premium-usb-microphone.988-000100"
+  },
+  "pbr_fado_globe": {
+    "name": "IKEA FADO Table lamp",
+    "source": "https://www.ikea.com/us/en/p/fado-table-lamp-white-70096377/"
+  },
+  "pbr_arstid_pleated_lamp": {
+    "name": "IKEA ÅRSTID Table lamp",
+    "source": "https://www.ikea.com/us/en/p/arstid-table-lamp-brass-white-80321380/"
+  },
+  "pbr_dejsa_opal_lamp": {
+    "name": "IKEA DEJSA Table lamp",
+    "source": "https://www.ikea.com/us/en/p/dejsa-table-lamp-beige-opal-glass-00404987/"
+  },
+  "pbr_tokabo_mushroom": {
+    "name": "IKEA TOKABO Table lamp",
+    "source": "https://www.ikea.com/us/en/p/tokabo-table-lamp-glass-opal-80358019/"
+  },
+  "pbr_storsegel_tripod_lamp": {
+    "name": "IKEA STORSEGEL Table lamp",
+    "source": "https://www.ikea.com/us/en/p/storsegel-table-lamp-ash-white-60573576/"
+  },
+  "pbr_halgatt_ceramic_lamp": {
+    "name": "IKEA HALGATT Table lamp",
+    "source": "https://www.ikea.com/us/en/p/halgatt-table-lamp-dimmable-beige-brown-ceramic-70601258/"
+  },
+  "pbr_spetsboj_tube_lamp": {
+    "name": "IKEA SPETSBOJ Table lamp",
+    "source": "https://www.ikea.com/us/en/p/spetsboj-table-lamp-dimmable-orange-20643326/"
+  },
+  "pbr_akterspring_fluted_lamp": {
+    "name": "IKEA AKTERSPRING Table lamp",
+    "source": "https://www.ikea.com/us/en/p/akterspring-table-lamp-opal-glass-brass-plated-60591655/"
+  },
+  "pbr_hogvind_glass_lamp": {
+    "name": "IKEA HÖGVIND Table lamp",
+    "source": "https://www.ikea.com/us/en/p/hoegvind-table-lamp-nickel-plated-gray-glass-80568220/"
+  },
+  "pbr_stockholm_textile_lamp": {
+    "name": "IKEA STOCKHOLM 2025 Table lamp",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-table-lamp-yellow-textile-30586226/"
+  },
+  "pbr_grono_box_lamp": {
+    "name": "IKEA GRÖNÖ Table lamp",
+    "source": "https://www.ikea.com/us/en/p/groenoe-table-lamp-frosted-glass-white-10373221/"
+  },
+  "pbr_tvarfot_bedside_lamp": {
+    "name": "IKEA TVÄRFOT Table lamp",
+    "source": "https://www.ikea.com/us/en/p/tvaerfot-table-lamp-black-white-00467526/"
+  },
+  "pbr_evedal_marble_lamp": {
+    "name": "IKEA EVEDAL Table lamp",
+    "source": "https://www.ikea.com/us/en/p/evedal-table-lamp-marble-gray-10405745/"
+  },
+  "pbr_tertial_spring_lamp": {
+    "name": "IKEA TERTIAL Work lamp",
+    "source": "https://www.ikea.com/us/en/p/tertial-work-lamp-dark-gray-20355434/"
+  },
+  "pbr_rodflik_arch_lamp": {
+    "name": "IKEA RÖDFLIK Desk lamp",
+    "source": "https://www.ikea.com/us/en/p/roedflik-desk-lamp-gray-green-70582716/"
+  },
+  "pbr_navlinge_flex_lamp": {
+    "name": "IKEA NÄVLINGE LED work lamp",
+    "source": "https://www.ikea.com/us/en/p/naevlinge-led-work-lamp-black-40404914/"
+  },
+  "pbr_nymane_charging_lamp": {
+    "name": "IKEA NYMÅNE Work lamp with wireless charging",
+    "source": "https://www.ikea.com/us/en/p/nymane-work-lamp-with-wireless-charging-white-40448611/"
+  },
+  "pbr_svallet_work_lamp": {
+    "name": "IKEA SVALLET Work lamp",
+    "source": "https://www.ikea.com/us/en/p/svallet-work-lamp-dark-gray-white-80358496/"
+  },
+  "pbr_brunbage_organizer_lamp": {
+    "name": "IKEA BRUNBÅGE LED work lamp",
+    "source": "https://www.ikea.com/us/en/p/brunbage-led-work-lamp-with-storage-dimmable-turquoise-30540196/"
+  },
+  "pbr_lanespelare_ring_light": {
+    "name": "IKEA LÅNESPELARE Ring lamp with phone holder",
+    "source": "https://www.ikea.com/us/en/p/lanespelare-ring-lamp-with-phone-holder-30514357/"
+  },
+  "pbr_simrishamn_globe_tree": {
+    "name": "IKEA SIMRISHAMN Floor lamp",
+    "source": "https://www.ikea.com/us/en/p/simrishamn-floor-lamp-chrome-plated-opal-glass-50437773/"
+  },
+  "pbr_lauters_floor_lamp": {
+    "name": "IKEA LAUTERS Floor lamp",
+    "source": "https://www.ikea.com/us/en/p/lauters-floor-lamp-ash-white-00405048/"
+  },
+  "pbr_varptross_bamboo_lamp": {
+    "name": "IKEA VARPTROSS Floor lamp",
+    "source": "https://www.ikea.com/us/en/p/varptross-floor-lamp-bamboo-60601225/"
+  },
+  "pbr_ranarp_reading_lamp": {
+    "name": "IKEA RANARP Floor/reading lamp",
+    "source": "https://www.ikea.com/us/en/p/ranarp-floor-reading-lamp-black-00331383/"
+  },
+  "pbr_ps_portable_lamp": {
+    "name": "IKEA PS 2026 LED portable lamp",
+    "source": "https://www.ikea.com/us/en/p/ikea-ps-2026-led-portable-lamp-battery-operated-dimmable-green-light-pink-70608561/"
+  },
+  "pbr_skogsta_spindle_chair": {
+    "name": "IKEA SKOGSTA Chair",
+    "source": "https://www.ikea.com/us/en/p/skogsta-chair-acacia-70544866/"
+  },
+  "pbr_pinntorp_pine_chair": {
+    "name": "IKEA PINNTORP Chair",
+    "source": "https://www.ikea.com/us/en/p/pinntorp-chair-white-stained-pine-90635177/"
+  },
+  "pbr_nasinge_slat_chair": {
+    "name": "IKEA NÄSINGE Chair",
+    "source": "https://www.ikea.com/us/en/p/naesinge-chair-dark-brown-stained-kilanda-light-beige-00587581/"
+  },
+  "pbr_vihals_chair": {
+    "name": "IKEA VIHALS Chair",
+    "source": "https://www.ikea.com/us/en/p/vihals-chair-green-tibbleby-gray-green-90595124/"
+  },
+  "pbr_bergmund_dining_chair": {
+    "name": "IKEA BERGMUND Chair",
+    "source": "https://www.ikea.com/us/en/p/bergmund-chair-oak-effect-orrsta-light-gray-s79471709/"
+  },
+  "pbr_krylbo_wrap_chair": {
+    "name": "IKEA KRYLBO Chair",
+    "source": "https://www.ikea.com/us/en/p/krylbo-chair-tonerud-dark-beige-20566752/"
+  },
+  "pbr_hagernas_pine_chair": {
+    "name": "IKEA HÄGERNÄS Chair",
+    "source": "https://www.ikea.com/us/en/p/haegernaes-chair-black-stained-pine-00606626/"
+  },
+  "pbr_stockholm_cane_chair": {
+    "name": "IKEA STOCKHOLM 2025 Chair",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-chair-oak-rattan-70593786/"
+  },
+  "pbr_groton_chair": {
+    "name": "IKEA GRÖTÅN Chair",
+    "source": "https://www.ikea.com/us/en/p/groetan-chair-tibbleby-dark-beige-00617564/"
+  },
+  "pbr_stockholm_armchair": {
+    "name": "IKEA STOCKHOLM Armchair",
+    "source": "https://www.ikea.com/us/en/p/stockholm-armchair-dark-brown-ash-veneer-tresund-beige-60621214/"
+  },
+  "pbr_domsten_tubular_stool": {
+    "name": "IKEA DOMSTEN Stool",
+    "source": "https://www.ikea.com/us/en/p/domsten-stool-lilac-pine-60554380/"
+  },
+  "pbr_gultarp_padded_stool": {
+    "name": "IKEA GULTARP Stool",
+    "source": "https://www.ikea.com/us/en/p/gultarp-stool-green-tibbleby-green-90652435/"
+  },
+  "pbr_hagernas_stool": {
+    "name": "IKEA HÄGERNÄS Stool",
+    "source": "https://www.ikea.com/us/en/p/haegernaes-stool-antique-stain-pine-40606629/"
+  },
+  "pbr_ibbarbo_stool": {
+    "name": "IKEA IBBARBO Stool",
+    "source": "https://www.ikea.com/us/en/p/ibbarbo-stool-dark-gray-40571535/"
+  },
+  "pbr_stackholmen_sling_stool": {
+    "name": "IKEA STACKHOLMEN Stool",
+    "source": "https://www.ikea.com/us/en/p/stackholmen-stool-outdoor-light-brown-stained-20411425/"
+  },
+  "pbr_rudstorp_screw_stool": {
+    "name": "IKEA RUDSTORP Stool",
+    "source": "https://www.ikea.com/us/en/p/rudstorp-stool-black-60610102/"
+  },
+  "pbr_muskan_storage_stool": {
+    "name": "IKEA MUSKAN Storage stool",
+    "source": "https://www.ikea.com/us/en/p/muskan-storage-stool-white-00360587/"
+  },
+  "pbr_skogsta_counter_stool": {
+    "name": "IKEA SKOGSTA Bar stool with backrest",
+    "source": "https://www.ikea.com/us/en/p/skogsta-bar-stool-with-backrest-counter-height-acacia-50620677/"
+  },
+  "pbr_dalfred_bar_stool": {
+    "name": "IKEA DALFRED Bar stool",
+    "source": "https://www.ikea.com/us/en/p/dalfred-bar-stool-black-60155602/"
+  },
+  "pbr_yngvar_bar_stool": {
+    "name": "IKEA YNGVAR Bar stool",
+    "source": "https://www.ikea.com/us/en/p/yngvar-bar-stool-anthracite-60400745/"
+  },
+  "pbr_stockholm_barrel_chair": {
+    "name": "IKEA STOCKHOLM 2025 Armchair",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-armchair-djurmo-gray-white-40594754/"
+  },
+  "pbr_morabo_armchair": {
+    "name": "IKEA MORABO Armchair",
+    "source": "https://www.ikea.com/us/en/p/morabo-armchair-gunnared-light-green-wood-s59318327/"
+  },
+  "pbr_poang_rocker": {
+    "name": "IKEA POÄNG Rocking chair",
+    "source": "https://www.ikea.com/us/en/p/poaeng-rocking-chair-walnut-effect-gunnared-dark-green-s69642325/"
+  },
+  "pbr_stegesund_bench": {
+    "name": "IKEA STEGESUND Bench",
+    "source": "https://www.ikea.com/us/en/p/stegesund-bench-light-bamboo-60632019/"
+  },
+  "pbr_skogsta_storage_bench": {
+    "name": "IKEA SKOGSTA Bench with storage",
+    "source": "https://www.ikea.com/us/en/p/skogsta-bench-with-storage-acacia-20611882/"
+  },
+  "pbr_lack_coffee_table": {
+    "name": "IKEA LACK Coffee table",
+    "source": "https://www.ikea.com/us/en/p/lack-coffee-table-black-brown-40104294/"
+  },
+  "pbr_ugglerum_table": {
+    "name": "IKEA UGGLERUM Coffee table",
+    "source": "https://www.ikea.com/us/en/p/ugglerum-coffee-table-walnut-veneer-60627980/"
+  },
+  "pbr_ortrask_oval_table": {
+    "name": "IKEA ÖRTRÄSK Coffee table",
+    "source": "https://www.ikea.com/us/en/p/oertraesk-coffee-table-brown-ash-veneer-10635845/"
+  },
+  "pbr_tranered_tray_table": {
+    "name": "IKEA TRANERED Coffee table",
+    "source": "https://www.ikea.com/us/en/p/tranered-coffee-table-dark-brown-10608998/"
+  },
+  "pbr_stockholm_glass_table": {
+    "name": "IKEA STOCKHOLM 2025 Coffee table",
+    "source": "https://www.ikea.com/us/en/p/stockholm-2025-coffee-table-oak-veneer-glass-20586552/"
+  },
+  "pbr_gladom_tray_table": {
+    "name": "IKEA GLADOM Tray table",
+    "source": "https://www.ikea.com/us/en/p/gladom-tray-table-black-50411990/"
+  },
+  "pbr_jattesta_coffee_table": {
+    "name": "IKEA JÄTTESTA Coffee table",
+    "source": "https://www.ikea.com/us/en/p/jaettesta-coffee-table-white-light-bamboo-30538792/"
+  },
+  "pbr_valnas_cross_table": {
+    "name": "IKEA VALNÄS Coffee table",
+    "source": "https://www.ikea.com/us/en/p/valnaes-coffee-table-oak-veneer-20628038/"
+  },
+  "pbr_holmerud_side_table": {
+    "name": "IKEA HOLMERUD Side table",
+    "source": "https://www.ikea.com/us/en/p/holmerud-side-table-oak-effect-40541421/"
+  },
+  "pbr_valnas_round_table": {
+    "name": "IKEA VALNÄS Side table",
+    "source": "https://www.ikea.com/us/en/p/valnaes-side-table-oak-veneer-80628035/"
+  },
+  "pbr_baggboda_side_table": {
+    "name": "IKEA BAGGBODA Side table",
+    "source": "https://www.ikea.com/us/en/p/baggboda-side-table-white-20556507/"
+  },
+  "pbr_torsjo_glass_table": {
+    "name": "IKEA TORSJÖ Side table",
+    "source": "https://www.ikea.com/us/en/p/torsjoe-side-table-gold-effect-glass-60590415/"
+  },
+  "pbr_lack_console": {
+    "name": "IKEA LACK Console table",
+    "source": "https://www.ikea.com/us/en/p/lack-console-table-white-stained-oak-30574351/"
+  },
+  "pbr_fagelfjallet_nightstand": {
+    "name": "IKEA FÅGELFJÄLLET Nightstand",
+    "source": "https://www.ikea.com/us/en/p/fagelfjaellet-nightstand-dark-gray-blue-60633537/"
+  },
+  "pbr_gullaberg_nightstand": {
+    "name": "IKEA GULLABERG Nightstand",
+    "source": "https://www.ikea.com/us/en/p/gullaberg-nightstand-with-1-drawer-with-shelf-white-20561740/"
+  },
+  "pbr_hauga_bedside_chest": {
+    "name": "IKEA HAUGA 2-drawer chest",
+    "source": "https://www.ikea.com/us/en/p/hauga-2-drawer-chest-white-10572824/"
+  },
+  "pbr_storemolla_nightstand": {
+    "name": "IKEA STOREMOLLA Nightstand",
+    "source": "https://www.ikea.com/us/en/p/storemolla-nightstand-light-grey-beige-stained-40590925/"
+  },
+  "pbr_grafjallet_nightstand": {
+    "name": "IKEA GRÅFJÄLLET Nightstand",
+    "source": "https://www.ikea.com/us/en/p/grafjaellet-nightstand-anthracite-20570221/"
+  },
+  "pbr_nordkisa_nightstand": {
+    "name": "IKEA NORDKISA Nightstand",
+    "source": "https://www.ikea.com/us/en/p/nordkisa-nightstand-bamboo-60447677/"
+  },
+  "pbr_skogsta_trestle_table": {
+    "name": "IKEA SKOGSTA Dining table",
+    "source": "https://www.ikea.com/us/en/p/skogsta-dining-table-acacia-black-70419264/"
+  },
+  "pbr_morbylanga_dining_table": {
+    "name": "IKEA MÖRBYLÅNGA Table",
+    "source": "https://www.ikea.com/us/en/p/moerbylanga-table-oak-veneer-brown-stained-20293766/"
+  },
+  "pbr_skansnas_round_table": {
+    "name": "IKEA SKANSNÄS Extendable table",
+    "source": "https://www.ikea.com/us/en/p/skansnaes-extendable-table-brown-beech-veneer-70563237/"
+  },
+  "pbr_nordviken_drop_leaf": {
+    "name": "IKEA NORDVIKEN Drop-leaf table",
+    "source": "https://www.ikea.com/us/en/p/nordviken-drop-leaf-table-black-70368716/"
+  },
+  "pbr_tanebro_side_table": {
+    "name": "IKEA TÅNEBRO Side table",
+    "source": "https://www.ikea.com/us/en/p/tanebro-side-table-indoor-outdoor-light-pink-60638182/"
+  },
+  "pbr_falskar_wire_table": {
+    "name": "IKEA FÅLSKÄR Coffee table",
+    "source": "https://www.ikea.com/us/en/p/falskaer-coffee-table-outdoor-brown-50533736/"
+  },
+  "pbr_pokal_tumbler": {
+    "name": "IKEA POKAL Glass",
+    "source": "https://www.ikea.com/us/en/p/pokal-glass-clear-glass-10270478/"
+  },
+  "pbr_olivtrast_glass": {
+    "name": "IKEA OLIVTRAST Glass",
+    "source": "https://www.ikea.com/us/en/p/olivtrast-glass-light-brown-00614297/"
+  },
+  "pbr_klipplax_twist_glass": {
+    "name": "IKEA KLIPPLAX Glass",
+    "source": "https://www.ikea.com/us/en/p/klipplax-glass-clear-glass-50596719/"
+  },
+  "pbr_vitabborre_tall_cup": {
+    "name": "IKEA VITABBORRE Glass",
+    "source": "https://www.ikea.com/us/en/p/vitabborre-glass-green-40637720/"
+  },
+  "pbr_dyrgrip_red_wine": {
+    "name": "IKEA DYRGRIP Wine glass",
+    "source": "https://www.ikea.com/us/en/p/dyrgrip-wine-glass-clear-glass-20309300/"
+  },
+  "pbr_ankeblomster_stemware": {
+    "name": "IKEA ÄNKEBLOMSTER Wine glass",
+    "source": "https://www.ikea.com/us/en/p/aenkeblomster-wine-glass-clear-glass-60591839/"
+  },
+  "pbr_dyrgrip_flute": {
+    "name": "IKEA DYRGRIP Champagne flute",
+    "source": "https://www.ikea.com/us/en/p/dyrgrip-champagne-flute-clear-glass-80309298/"
+  },
+  "pbr_fruktduva_coupe": {
+    "name": "IKEA FRUKTDUVA Champagne coupe",
+    "source": "https://www.ikea.com/us/en/p/fruktduva-champagne-coupe-clear-glass-30625421/"
+  },
+  "pbr_gladelig_blue_mug": {
+    "name": "IKEA GLADELIG Mug",
+    "source": "https://www.ikea.com/us/en/p/gladelig-mug-blue-40503626/"
+  },
+  "pbr_fargklar_mug": {
+    "name": "IKEA FÄRGKLAR Mug",
+    "source": "https://www.ikea.com/us/en/p/faergklar-mug-light-pink-50604880/"
+  },
+  "pbr_stelna_glass_mug": {
+    "name": "IKEA STELNA Mug",
+    "source": "https://www.ikea.com/us/en/p/stelna-mug-clear-glass-70258911/"
+  },
+  "pbr_dinera_mug": {
+    "name": "IKEA DINERA Mug",
+    "source": "https://www.ikea.com/us/en/p/dinera-mug-dark-gray-30362820/"
+  },
+  "pbr_ofantligt_ribbed_mug": {
+    "name": "IKEA OFANTLIGT Mug",
+    "source": "https://www.ikea.com/us/en/p/ofantligt-mug-white-00319022/"
+  },
+  "pbr_blomvecklare_cup": {
+    "name": "IKEA BLOMVECKLARE Mug",
+    "source": "https://www.ikea.com/us/en/p/blomvecklare-mug-light-pink-00615094/"
+  },
+  "pbr_espresso_cup_saucer": {
+    "name": "IKEA 365+ Espresso cup and saucer",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-espresso-cup-and-saucer-white-10283409/"
+  },
+  "pbr_batikbotia_mug": {
+    "name": "IKEA BATIKBOTIA Mug",
+    "source": "https://www.ikea.com/us/en/p/batikbotia-mug-yellow-40594184/"
+  },
+  "pbr_skuggstubb_mug": {
+    "name": "IKEA SKUGGSTUBB Mug",
+    "source": "https://www.ikea.com/us/en/p/skuggstubb-mug-mixed-colors-brown-green-30594716/"
+  },
+  "pbr_cork_carafe": {
+    "name": "IKEA 365+ Carafe with stopper",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-carafe-with-stopper-clear-glass-cork-90279719/"
+  },
+  "pbr_cork_lid_pitcher": {
+    "name": "IKEA 365+ Pitcher with lid",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-pitcher-with-lid-clear-glass-cork-50279721/"
+  },
+  "pbr_vinterfint_clasp_bottle": {
+    "name": "IKEA VINTERFINT Bottle with stopper",
+    "source": "https://www.ikea.com/us/en/p/vinterfint-bottle-with-stopper-glass-green-10633728/"
+  },
+  "pbr_gladelig_blue_pitcher": {
+    "name": "IKEA GLADELIG Pitcher",
+    "source": "https://www.ikea.com/us/en/p/gladelig-pitcher-blue-90592408/"
+  },
+  "pbr_storsint_decanter": {
+    "name": "IKEA STORSINT Carafe",
+    "source": "https://www.ikea.com/us/en/p/storsint-carafe-clear-glass-00396384/"
+  },
+  "pbr_storsint_martini": {
+    "name": "IKEA STORSINT Martini glass",
+    "source": "https://www.ikea.com/us/en/p/storsint-martini-glass-clear-glass-00469304/"
+  },
+  "pbr_lodrat_beer_glass": {
+    "name": "IKEA LODRÄT Beer glass",
+    "source": "https://www.ikea.com/us/en/p/lodraet-beer-glass-clear-glass-50209337/"
+  },
+  "pbr_envaldig_flask": {
+    "name": "IKEA ENVÄLDIG Insulated steel flask",
+    "source": "https://www.ikea.com/us/en/p/envaeldig-insulated-steel-flask-stainless-steel-black-80511525/"
+  },
+  "pbr_cork_base_coffee_press": {
+    "name": "IKEA 365+ French press coffee maker",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-french-press-coffee-maker-clear-glass-stainless-steel-20532724/"
+  },
+  "pbr_produkt_frother": {
+    "name": "IKEA PRODUKT Milk-frother",
+    "source": "https://www.ikea.com/us/en/p/produkt-milk-frother-black-30301167/"
+  },
+  "pbr_mavinn_sauce_bowl": {
+    "name": "IKEA MÄVINN Sauce bowl with spout",
+    "source": "https://www.ikea.com/us/en/p/maevinn-sauce-bowl-with-spout-brown-off-white-10643647/"
+  },
+  "pbr_skedstor_bail_teapot": {
+    "name": "IKEA SKEDSTÖR Teapot",
+    "source": "https://www.ikea.com/us/en/p/skedstoer-teapot-mixed-colors-00613113/"
+  },
+  "pbr_skalryta_glass_teapot": {
+    "name": "IKEA SKÄLRYTA Teapot",
+    "source": "https://www.ikea.com/us/en/p/skaelryta-teapot-clear-glass-40609185/"
+  },
+  "pbr_gladelig_teapot": {
+    "name": "IKEA GLADELIG Teapot",
+    "source": "https://www.ikea.com/us/en/p/gladelig-teapot-gray-00537548/"
+  },
+  "pbr_guldfisk_spice_jar": {
+    "name": "IKEA GULDFISK Spice jar",
+    "source": "https://www.ikea.com/us/en/p/guldfisk-spice-jar-clear-glass-stainless-steel-80578356/"
+  },
+  "pbr_citronhaj_spice_mill": {
+    "name": "IKEA CITRONHAJ Spice mill",
+    "source": "https://www.ikea.com/us/en/p/citronhaj-spice-mill-clear-glass-stainless-steel-50578348/"
+  },
+  "pbr_brugdhaj_oil_cruet": {
+    "name": "IKEA BRUGDHAJ Oil/vinegar bottle",
+    "source": "https://www.ikea.com/us/en/p/brugdhaj-oil-vinegar-bottle-beige-30596174/"
+  },
+  "pbr_aptitlig_turntable": {
+    "name": "IKEA APTITLIG Lazy Susan",
+    "source": "https://www.ikea.com/us/en/p/aptitlig-lazy-susan-organizer-bamboo-60562498/"
+  },
+  "pbr_stainless_stockpot": {
+    "name": "IKEA 365+ Pot with lid",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-pot-with-lid-stainless-steel-30577910/"
+  },
+  "pbr_vardagen_casserole": {
+    "name": "IKEA VARDAGEN Pot with lid",
+    "source": "https://www.ikea.com/us/en/p/vardagen-pot-with-lid-enamelled-cast-iron-light-pink-50645319/"
+  },
+  "pbr_annons_lidded_pot": {
+    "name": "IKEA ANNONS Pot with lid",
+    "source": "https://www.ikea.com/us/en/p/annons-pot-with-lid-glass-stainless-steel-00577855/"
+  },
+  "pbr_middagsmat_steel_saucepan": {
+    "name": "IKEA MIDDAGSMAT Saucepan with lid",
+    "source": "https://www.ikea.com/us/en/p/middagsmat-saucepan-with-lid-non-stick-coating-clear-glass-stainless-steel-30580597/"
+  },
+  "pbr_hemlagad_saucepan": {
+    "name": "IKEA HEMLAGAD Saucepan with lid",
+    "source": "https://www.ikea.com/us/en/p/hemlagad-saucepan-with-lid-non-stick-coating-black-50580916/"
+  },
+  "pbr_klippfisk_frying_pan": {
+    "name": "IKEA KLIPPFISK Frying pan",
+    "source": "https://www.ikea.com/us/en/p/klippfisk-frying-pan-non-stick-coating-wood-dark-gray-blue-30602504/"
+  },
+  "pbr_guldoring_helper_pan": {
+    "name": "IKEA GULDÖRING Frying pan",
+    "source": "https://www.ikea.com/us/en/p/guldoering-frying-pan-non-stick-coating-stainless-steel-black-gray-40609487/"
+  },
+  "pbr_aftonhaj_steel_bowl": {
+    "name": "IKEA AFTONHAJ Serving bowl",
+    "source": "https://www.ikea.com/us/en/p/aftonhaj-serving-bowl-stainless-steel-60624024/"
+  },
+  "pbr_gladelig_baking_dish": {
+    "name": "IKEA GLADELIG Baking dish",
+    "source": "https://www.ikea.com/us/en/p/gladelig-baking-dish-blue-30531069/"
+  },
+  "pbr_blomvecklare_pedestal_bowl": {
+    "name": "IKEA BLOMVECKLARE Serving bowl",
+    "source": "https://www.ikea.com/us/en/p/blomvecklare-serving-bowl-red-brown-60615166/"
+  },
+  "pbr_mavinn_fluted_bowl": {
+    "name": "IKEA MÄVINN Bowl",
+    "source": "https://www.ikea.com/us/en/p/maevinn-bowl-green-20615125/"
+  },
+  "pbr_vardagen_mixing_bowl": {
+    "name": "IKEA VARDAGEN Mixing bowl",
+    "source": "https://www.ikea.com/us/en/p/vardagen-mixing-bowl-stainless-steel-80640990/"
+  },
+  "pbr_arv_cake_dome": {
+    "name": "IKEA ARV BRÖLLOP Cake stand with lid",
+    "source": "https://www.ikea.com/us/en/p/arv-broellop-cake-stand-with-lid-clear-glass-40125550/"
+  },
+  "pbr_fullspackad_tiered_tray": {
+    "name": "IKEA FULLSPÄCKAD Serving tray",
+    "source": "https://www.ikea.com/us/en/p/fullspaeckad-serving-tray-bamboo-black-20430141/"
+  },
+  "pbr_halvnabb_trivet": {
+    "name": "IKEA HALVNÄBB Trivet",
+    "source": "https://www.ikea.com/us/en/p/halvnaebb-trivet-extendable-bright-red-pine-70602173/"
+  },
+  "pbr_stilren_ribbed_vase": {
+    "name": "IKEA STILREN Vase",
+    "source": "https://www.ikea.com/us/en/p/stilren-vase-white-10592365/"
+  },
+  "pbr_konstfull_vase": {
+    "name": "IKEA KONSTFULL Vase",
+    "source": "https://www.ikea.com/us/en/p/konstfull-vase-green-brown-10511963/"
+  },
+  "pbr_pomp_vase": {
+    "name": "IKEA POMP Vase/candle holder",
+    "source": "https://www.ikea.com/us/en/p/pomp-vase-candle-holder-clear-glass-80326537/"
+  },
+  "pbr_berakna_vase": {
+    "name": "IKEA BERÄKNA Vase",
+    "source": "https://www.ikea.com/us/en/p/beraekna-vase-clear-glass-20327945/"
+  },
+  "pbr_raffelbjork_u_vase": {
+    "name": "IKEA RÄFFELBJÖRK Vase",
+    "source": "https://www.ikea.com/us/en/p/raeffelbjoerk-vase-mother-of-pearl-color-10537656/"
+  },
+  "pbr_pelarbjork_bulb_vase": {
+    "name": "IKEA PELARBJÖRK Vase",
+    "source": "https://www.ikea.com/us/en/p/pelarbjoerk-vase-white-80607311/"
+  },
+  "pbr_blodbjork_vase": {
+    "name": "IKEA BLODBJÖRK Vase",
+    "source": "https://www.ikea.com/us/en/p/blodbjoerk-vase-beige-90607297/"
+  },
+  "pbr_kornsparv_swirl_vase": {
+    "name": "IKEA KORNSPARV Vase",
+    "source": "https://www.ikea.com/us/en/p/kornsparv-vase-green-20637740/"
+  },
+  "pbr_kapkastanj_bottle_vase": {
+    "name": "IKEA KAPKASTANJ Vase",
+    "source": "https://www.ikea.com/us/en/p/kapkastanj-vase-off-white-70607316/"
+  },
+  "pbr_honungspalm_pot": {
+    "name": "IKEA HONUNGSPALM Plant pot",
+    "source": "https://www.ikea.com/us/en/p/honungspalm-plant-pot-indoor-outdoor-green-40641345/"
+  },
+  "pbr_sandkorsbar_pot": {
+    "name": "IKEA SANDKÖRSBÄR Plant pot",
+    "source": "https://www.ikea.com/us/en/p/sandkoersbaer-plant-pot-indoor-outdoor-beige-10644901/"
+  },
+  "pbr_hasselbukett_pot": {
+    "name": "IKEA HASSELBUKETT Plant pot",
+    "source": "https://www.ikea.com/us/en/p/hasselbukett-plant-pot-indoor-outdoor-brown-yellow-80621821/"
+  },
+  "pbr_fridfull_woven_pot": {
+    "name": "IKEA FRIDFULL Plant pot",
+    "source": "https://www.ikea.com/us/en/p/fridfull-plant-pot-water-hyacinth-90155870/"
+  },
+  "pbr_fjarilsbuske_pot": {
+    "name": "IKEA FJÄRILSBUSKE Plant pot",
+    "source": "https://www.ikea.com/us/en/p/fjaerilsbuske-plant-pot-indoor-outdoor-blue-90586657/"
+  },
+  "pbr_gradvis_cachepot": {
+    "name": "IKEA GRADVIS Plant pot",
+    "source": "https://www.ikea.com/us/en/p/gradvis-plant-pot-gray-40414079/"
+  },
+  "pbr_sammetssyren_pot": {
+    "name": "IKEA SAMMETSSYREN Plant pot",
+    "source": "https://www.ikea.com/us/en/p/sammetssyren-plant-pot-indoor-outdoor-light-green-70642579/"
+  },
+  "pbr_muskotblomma_planter": {
+    "name": "IKEA MUSKOTBLOMMA Plant pot with saucer",
+    "source": "https://www.ikea.com/us/en/p/muskotblomma-plant-pot-with-saucer-indoor-outdoor-terracotta-00454883/"
+  },
+  "pbr_askholmen_flower_box": {
+    "name": "IKEA ASKHOLMEN Flower box",
+    "source": "https://www.ikea.com/us/en/p/askholmen-flower-box-dark-brown-90557508/"
+  },
+  "pbr_mabarsbuske_pot": {
+    "name": "IKEA MÅBÄRSBUSKE Plant pot",
+    "source": "https://www.ikea.com/us/en/p/mabaersbuske-plant-pot-outdoor-dark-beige-60630416/"
+  },
+  "pbr_sjoelefant_window_box": {
+    "name": "IKEA SJÖELEFANT Flower box",
+    "source": "https://www.ikea.com/us/en/p/sjoeelefant-flower-box-hanging-outdoor-acacia-light-brown-80638082/"
+  },
+  "pbr_vattenkrasse_can": {
+    "name": "IKEA VATTENKRASSE Watering can",
+    "source": "https://www.ikea.com/us/en/p/vattenkrasse-watering-can-ivory-gold-40394118/"
+  },
+  "pbr_doftrips_can": {
+    "name": "IKEA DOFTRIPS Watering can",
+    "source": "https://www.ikea.com/us/en/p/doftrips-watering-can-red-orange-10638434/"
+  },
+  "pbr_korkgran_sprinkler_can": {
+    "name": "IKEA KORKGRAN Watering can",
+    "source": "https://www.ikea.com/us/en/p/korkgran-watering-can-indoor-outdoor-galvanized-20638037/"
+  },
+  "pbr_olivblad_plant_stand": {
+    "name": "IKEA OLIVBLAD Plant stand",
+    "source": "https://www.ikea.com/us/en/p/olivblad-plant-stand-indoor-outdoor-black-10486647/"
+  },
+  "pbr_daksjus_plant_stand": {
+    "name": "IKEA DAKSJUS Plant stand",
+    "source": "https://www.ikea.com/us/en/p/daksjus-plant-stand-bamboo-70624354/"
+  },
+  "pbr_tvalsjon_wash_set": {
+    "name": "IKEA TVÅLSJÖN 3-piece bathroom set",
+    "source": "https://www.ikea.com/us/en/p/tvalsjoen-3-piece-bathroom-set-blue-90637609/"
+  },
+  "pbr_ekoln_pump": {
+    "name": "IKEA EKOLN Soap dispenser",
+    "source": "https://www.ikea.com/us/en/p/ekoln-soap-dispenser-beige-60493004/"
+  },
+  "pbr_grossjon_wash_set": {
+    "name": "IKEA GROSSJÖN 3-piece bathroom set",
+    "source": "https://www.ikea.com/us/en/p/grossjoen-3-piece-bathroom-set-green-40591859/"
+  },
+  "pbr_humlesjon_dispenser": {
+    "name": "IKEA HUMLESJÖN Soap dispenser",
+    "source": "https://www.ikea.com/us/en/p/humlesjoen-soap-dispenser-light-green-10600964/"
+  },
+  "pbr_tisken_soap_dish": {
+    "name": "IKEA TISKEN Soap dish with suction cup",
+    "source": "https://www.ikea.com/us/en/p/tisken-soap-dish-with-suction-cup-white-90381284/"
+  },
+  "pbr_stegesund_dispenser": {
+    "name": "IKEA STEGESUND Soap dispenser",
+    "source": "https://www.ikea.com/us/en/p/stegesund-soap-dispenser-light-bamboo-60631996/"
+  },
+  "pbr_gansjon_soap_tray": {
+    "name": "IKEA GANSJÖN Soap dish",
+    "source": "https://www.ikea.com/us/en/p/gansjoen-soap-dish-light-blue-00646420/"
+  },
+  "pbr_dragan_brush_holder": {
+    "name": "IKEA DRAGAN Toothbrush holder",
+    "source": "https://www.ikea.com/us/en/p/dragan-toothbrush-holder-bamboo-30271491/"
+  },
+  "pbr_gansjon_tumbler": {
+    "name": "IKEA GANSJÖN Toothbrush holder",
+    "source": "https://www.ikea.com/us/en/p/gansjoen-toothbrush-holder-light-blue-80646421/"
+  },
+  "pbr_taksjon_basin_tap": {
+    "name": "IKEA TAKSJÖN Single-handle bathroom faucet",
+    "source": "https://www.ikea.com/us/en/p/taksjoen-single-handle-bathroom-faucet-brushed-nickel-00623824/"
+  },
+  "pbr_majsjon_basin_tap": {
+    "name": "IKEA MAJSJÖN Single-handle bathroom faucet",
+    "source": "https://www.ikea.com/us/en/p/majsjoen-single-handle-bathroom-faucet-chrome-plated-20610665/"
+  },
+  "pbr_dalskar_basin_tap": {
+    "name": "IKEA DALSKÄR Bath faucet",
+    "source": "https://www.ikea.com/us/en/p/dalskaer-bath-faucet-chrome-plated-90532527/"
+  },
+  "pbr_tanesjon_basin_tap": {
+    "name": "IKEA TANESJÖN Single-handle bathroom faucet",
+    "source": "https://www.ikea.com/us/en/p/tanesjoen-single-handle-bathroom-faucet-chrome-plated-20610707/"
+  },
+  "pbr_vastersjon_basin": {
+    "name": "IKEA VÄSTERSJÖN Countertop sink w water trap",
+    "source": "https://www.ikea.com/us/en/p/vaestersjoen-countertop-sink-w-water-trap-white-s19574593/"
+  },
+  "pbr_brogrund_touch_bin": {
+    "name": "IKEA BROGRUND Touch top trash can",
+    "source": "https://www.ikea.com/us/en/p/brogrund-touch-top-trash-can-stainless-steel-70433364/"
+  },
+  "pbr_parlslinke_pedal_bin": {
+    "name": "IKEA PÄRLSLINKE Trash can",
+    "source": "https://www.ikea.com/us/en/p/paerlslinke-trash-can-white-80621425/"
+  },
+  "pbr_ekfonn_table_mirror": {
+    "name": "IKEA EKFÄNN Table mirror w integrated lighting",
+    "source": "https://www.ikea.com/us/en/p/ekfaenn-table-mirror-w-integrated-lighting-dimmable-black-40602711/"
+  },
+  "pbr_ekfonn_wall_mirror": {
+    "name": "IKEA EKFÄNN Mirror with built-in light",
+    "source": "https://www.ikea.com/us/en/p/ekfaenn-mirror-with-built-in-light-dimmable-wall-mounted-black-10602703/"
+  },
+  "pbr_krokfjorden_wire_caddy": {
+    "name": "IKEA KROKFJORDEN Basket with suction cup",
+    "source": "https://www.ikea.com/us/en/p/krokfjorden-basket-with-suction-cup-zinc-plated-90454001/"
+  },
+  "pbr_gansjon_brush": {
+    "name": "IKEA GANSJÖN Toilet brush",
+    "source": "https://www.ikea.com/us/en/p/gansjoen-toilet-brush-light-green-40605535/"
+  },
+  "pbr_krokfjorden_roll_stand": {
+    "name": "IKEA KROKFJORDEN Toilet roll stand",
+    "source": "https://www.ikea.com/us/en/p/krokfjorden-toilet-roll-stand-zinc-plated-60454026/"
+  },
+  "pbr_brogrund_roll_holder": {
+    "name": "IKEA BROGRUND Toilet roll holder",
+    "source": "https://www.ikea.com/us/en/p/brogrund-toilet-roll-holder-stainless-steel-00328540/"
+  },
+  "pbr_majsjon_spray_tap": {
+    "name": "IKEA MAJSJÖN Pull down kitchen faucet with spray",
+    "source": "https://www.ikea.com/us/en/p/majsjoen-pull-down-kitchen-faucet-with-spray-stainless-steel-90610619/"
+  },
+  "pbr_tanesjon_brass_mixer": {
+    "name": "IKEA TANESJÖN Kitchen mixer tap single side lever",
+    "source": "https://www.ikea.com/us/en/p/tanesjoen-kitchen-mixer-tap-single-side-lever-brass-color-80610648/"
+  },
+  "pbr_edsvik_dual_tap": {
+    "name": "IKEA EDSVIK Dual control kitchen faucet",
+    "source": "https://www.ikea.com/us/en/p/edsvik-dual-control-kitchen-faucet-chrome-plated-30495523/"
+  },
+  "pbr_elloven_monitor_stand": {
+    "name": "IKEA ELLOVEN Monitor stand with drawer",
+    "source": "https://www.ikea.com/us/en/p/elloven-monitor-stand-with-drawer-white-50474770/"
+  },
+  "pbr_forsasong_cable_tray": {
+    "name": "IKEA FÖRSÄSONG Cable management tray",
+    "source": "https://www.ikea.com/us/en/p/foersaesong-cable-management-tray-red-00636416/"
+  },
+  "pbr_lanespelare_riser": {
+    "name": "IKEA LÅNESPELARE Monitor stand",
+    "source": "https://www.ikea.com/us/en/p/lanespelare-monitor-stand-black-00588873/"
+  },
+  "pbr_bergenes_phone_dock": {
+    "name": "IKEA BERGENES Holder for mobile phone/tablet",
+    "source": "https://www.ikea.com/us/en/p/bergenes-holder-for-mobile-phone-tablet-bamboo-10457999/"
+  },
+  "pbr_mojlighet_headset_stand": {
+    "name": "IKEA MÖJLIGHET Headset and tablet stand",
+    "source": "https://www.ikea.com/us/en/p/moejlighet-headset-and-tablet-stand-orange-00601431/"
+  },
+  "pbr_gardesgard_box": {
+    "name": "IKEA GÄRDESGÅRD Storage box with lid",
+    "source": "https://www.ikea.com/us/en/p/gaerdesgard-storage-box-with-lid-natural-70596935/"
+  },
+  "pbr_gardesgard_magazine_file": {
+    "name": "IKEA GÄRDESGÅRD Magazine file",
+    "source": "https://www.ikea.com/us/en/p/gaerdesgard-magazine-file-natural-40596932/"
+  },
+  "pbr_gardesgard_drawers": {
+    "name": "IKEA GÄRDESGÅRD Mini chest with 2 drawers",
+    "source": "https://www.ikea.com/us/en/p/gaerdesgard-mini-chest-with-2-drawers-natural-60596931/"
+  },
+  "pbr_branas_rattan_cube": {
+    "name": "IKEA BRANÄS Basket",
+    "source": "https://www.ikea.com/us/en/p/branaes-basket-rattan-00138432/"
+  },
+  "pbr_risatorp_basket": {
+    "name": "IKEA RISATORP Wire basket",
+    "source": "https://www.ikea.com/us/en/p/risatorp-wire-basket-white-90281618/"
+  },
+  "pbr_rosjon_basket": {
+    "name": "IKEA RÖSJÖN Basket",
+    "source": "https://www.ikea.com/us/en/p/roesjoen-basket-80642611/"
+  },
+  "pbr_dry_food_canister": {
+    "name": "IKEA 365+ Dry food storage with lid",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-dry-food-storage-with-lid-clear-white-00578181/"
+  },
+  "pbr_betthaj_ribbed_tin": {
+    "name": "IKEA BETTHAJ Tin with lid",
+    "source": "https://www.ikea.com/us/en/p/betthaj-tin-with-lid-for-coffee-tea-silver-color-90605689/"
+  },
+  "pbr_vinterfint_clamp_jar": {
+    "name": "IKEA VINTERFINT Jar with lid",
+    "source": "https://www.ikea.com/us/en/p/vinterfint-jar-with-lid-glass-green-40631450/"
+  },
+  "pbr_tjusig_shoe_rack": {
+    "name": "IKEA TJUSIG Shoe rack",
+    "source": "https://www.ikea.com/us/en/p/tjusig-shoe-rack-black-10152639/"
+  },
+  "pbr_mackapar_coat_rack": {
+    "name": "IKEA MACKAPÄR Coat rack with shoe storage unit",
+    "source": "https://www.ikea.com/us/en/p/mackapaer-coat-rack-with-shoe-storage-unit-white-50530988/"
+  },
+  "pbr_turbo_garment_rail": {
+    "name": "IKEA TURBO Clothes rack",
+    "source": "https://www.ikea.com/us/en/p/turbo-clothes-rack-indoor-outdoor-black-40177233/"
+  },
+  "pbr_tjusig_tree_hook": {
+    "name": "IKEA TJUSIG Hanger",
+    "source": "https://www.ikea.com/us/en/p/tjusig-hanger-black-80291707/"
+  },
+  "pbr_alganas_coat_stand": {
+    "name": "IKEA ÄLGANÄS Hat and coat stand",
+    "source": "https://www.ikea.com/us/en/p/aelganaes-hat-and-coat-stand-black-90585894/"
+  },
+  "pbr_tjusig_door_rail": {
+    "name": "IKEA TJUSIG Wall/door rack with knobs",
+    "source": "https://www.ikea.com/us/en/p/tjusig-wall-door-rack-with-knobs-black-40242653/"
+  },
+  "pbr_haddarp_step_stool": {
+    "name": "IKEA HADDARP Step stool",
+    "source": "https://www.ikea.com/us/en/p/haddarp-step-stool-black-gray-70596723/"
+  },
+  "pbr_stegesund_cart": {
+    "name": "IKEA STEGESUND Utility cart",
+    "source": "https://www.ikea.com/us/en/p/stegesund-utility-cart-light-bamboo-90632013/"
+  },
+  "pbr_knockla_pedal_bin": {
+    "name": "IKEA KNÖCKLA Step trash can",
+    "source": "https://www.ikea.com/us/en/p/knoeckla-step-trash-can-dark-gray-70514100/"
+  },
+  "pbr_hutten_wine_rack": {
+    "name": "IKEA HUTTEN 9-bottle wine rack",
+    "source": "https://www.ikea.com/us/en/p/hutten-9-bottle-wine-rack-solid-wood-70032451/"
+  },
+  "pbr_ivar_bottle_shelf": {
+    "name": "IKEA IVAR Shelving unit with bottle racks",
+    "source": "https://www.ikea.com/us/en/p/ivar-shelving-unit-with-bottle-racks-pine-gray-s89403814/"
   }
 }

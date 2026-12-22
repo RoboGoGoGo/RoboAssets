@@ -22,6 +22,11 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    home200: [
+      "Home 200",
+      "pbr_arstid_pleated_lamp",
+      "200 textured household models from lamps and seating to cookware and storage. Includes GLB and GGG files, product sources, measurements and previews.",
+    ],
     studio200: [
       "Studio 200",
       "pbr_balloon_whisk",

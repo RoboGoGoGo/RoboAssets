@@ -137,3 +137,15 @@ def test_revised_studio_shells_stay_connected():
         scene = trimesh.load_scene(io.BytesIO(_glb(asset)), file_type="glb", process=False)
         detached = _connected(scene, [part.name for part in asset.parts if part.visible])
         assert not detached, (name, detached)
+
+
+def test_home200_assemblies_stay_connected():
+    from roboassets.collection import HOME200
+
+    with ZipFile(DOCS / f"home200-{version('roboassets')}.zip") as archive:
+        for name, (family, *_) in HOME200.items():
+            scene = trimesh.load_scene(
+                io.BytesIO(archive.read(f"{family}/{name}.glb")), file_type="glb", process=False
+            )
+            detached = _connected(scene, scene.graph.nodes_geometry)
+            assert not detached, (name, detached)

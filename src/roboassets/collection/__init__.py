@@ -1,8 +1,9 @@
-"""Original, dimensioned recipes for the 200-model collection, including the two Classic knives."""
+"""Original, dimensioned recipes for the Studio 200 and Home 200 collections."""
 
 from functools import lru_cache
 from importlib import import_module
 
+from .home200 import HOME200, MASS
 from .parts import Model
 
 # Family, environment, source module, designs in publication order.
@@ -104,16 +105,21 @@ GROUPS = (
     """.split(),
     ),
 )
-DESIGNS = {
+STUDIO200 = {
     "pbr_" + key: (family, setting, module, key)
     for family, setting, module, keys in GROUPS
     for key in keys
 }
 
 
-@lru_cache(maxsize=224)
+DESIGNS = {**STUDIO200, **HOME200}
+
+
+@lru_cache(maxsize=400)
 def recipe(name):
     _, _, module, key = DESIGNS[name]
     model = Model()
     import_module(f".{module}", __name__).build(model, key)
+    if name in HOME200:
+        model.mass = MASS[key]
     return model

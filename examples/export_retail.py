@@ -24,8 +24,8 @@ from roboassets.textured_goods import GOODS as TEXTURED
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(*, studio200=False):
-    pack = "studio200" if studio200 else "retail"
+def build(*, studio200=False, home200=False):
+    pack = "home200" if home200 else "studio200" if studio200 else "retail"
     dest = ROOT / f"studio/generated/{pack}.zip"
     dest.parent.mkdir(exist_ok=True)
     rows = []
@@ -38,10 +38,10 @@ def build(*, studio200=False):
         | KNIVES.keys()
         | {"egg", "salad_tomato"}
     )
-    if studio200:
-        names = collection.DESIGNS.keys() | KNIVES.keys()
+    if studio200 or home200:
+        names = set(collection.HOME200) if home200 else collection.STUDIO200.keys() | KNIVES.keys()
         if len(names) != 200:
-            raise ValueError("Studio 200 requires 200 unique IDs")
+            raise ValueError(f"{pack} requires 200 unique IDs")
     with ZipFile(dest, "w") as archive:
 
         def write(path, data):
@@ -68,7 +68,7 @@ def build(*, studio200=False):
             )
         if names != {r["name"] for r in rows}:
             raise ValueError("Missing retail models")
-        if studio200:
+        if studio200 or home200:
             output = io.StringIO()
             writer = csv.writer(output)
             writer.writerow(
@@ -120,5 +120,7 @@ def build(*, studio200=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--studio200", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--studio200", action="store_true")
+    group.add_argument("--home200", action="store_true")
     build(**vars(parser.parse_args()))

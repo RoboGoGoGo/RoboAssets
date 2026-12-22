@@ -123,7 +123,7 @@ export function supplement(files, version, pack = "retail") {
     return {
       ...row,
       kind: "Models",
-      supplement: pack === "refrigerators" ? pack : "retail expansion",
+      supplement: pack === "retail" ? "retail expansion" : pack,
       codes: [],
       joints: row.joints ?? [],
       file: deflateSync(files[stem + ".glb"]).toString("base64"),
@@ -185,6 +185,17 @@ export function release(version = releaseVersion()) {
     extra.push(entry);
     retailPreviews[entry.name + ".webp"] =
       cold["previews/" + entry.name + ".webp"];
+  }
+  const home = unzipSync(readFileSync(`../docs/home200-${version}.zip`));
+  const additions = supplement(home, version, "home200");
+  assert.equal(additions.length, 200);
+  const names = new Set([...entries, ...extra].map((row) => row.name));
+  for (const entry of additions) {
+    assert(!names.has(entry.name), entry.name);
+    names.add(entry.name);
+    extra.push(entry);
+    retailPreviews[entry.name + ".webp"] =
+      home["previews/" + entry.name + ".webp"];
   }
   entries.push(...extra);
   addPatterns(entries);
