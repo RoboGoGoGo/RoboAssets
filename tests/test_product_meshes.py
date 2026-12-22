@@ -139,11 +139,11 @@ def test_revised_studio_shells_stay_connected():
         assert not detached, (name, detached)
 
 
-@pytest.mark.parametrize("pack", ["home200", "spaces200"])
+@pytest.mark.parametrize("pack", ["home200", "spaces200", "objects200"])
 def test_assemblies_stay_connected(pack):
-    from roboassets.collection import HOME200, SPACES200
+    from roboassets.collection import HOME200, OBJECTS200, SPACES200
 
-    designs = HOME200 if pack == "home200" else SPACES200
+    designs = {"home200": HOME200, "spaces200": SPACES200, "objects200": OBJECTS200}[pack]
     with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
         for name, (family, *_) in designs.items():
             scene = trimesh.load_scene(

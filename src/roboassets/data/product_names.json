@@ -5766,5 +5766,805 @@
   "pbr_uppdatera_cutlery_tray": {
     "name": "IKEA UPPDATERA Flatware tray",
     "source": "https://www.ikea.com/us/en/p/uppdatera-flatware-tray-light-bamboo-20491356/"
+  },
+  "pbr_rodstrafse_pill_clock": {
+    "name": "IKEA RÖDSTRÄFSE Alarm clock with hygro-/thermometer",
+    "source": "https://www.ikea.com/us/en/p/roedstraefse-alarm-clock-with-hygro-thermometer-beige-50620470/"
+  },
+  "pbr_tjinga_dial_alarm": {
+    "name": "IKEA TJINGA Alarm clock",
+    "source": "https://www.ikea.com/us/en/p/tjinga-alarm-clock-pale-yellow-40592123/"
+  },
+  "pbr_rodbena_weather_clock": {
+    "name": "IKEA RÖDBENA Alarm clock with hygro-/thermometer",
+    "source": "https://www.ikea.com/us/en/p/roedbena-alarm-clock-with-hygro-thermometer-50620465/"
+  },
+  "pbr_klockis_cube_clock": {
+    "name": "IKEA KLOCKIS Clock/thermometer/alarm/timer",
+    "source": "https://www.ikea.com/us/en/p/klockis-clock-thermometer-alarm-timer-white-70590453/"
+  },
+  "pbr_kupong_bridge_clock": {
+    "name": "IKEA KUPONG Alarm clock",
+    "source": "https://www.ikea.com/us/en/p/kupong-alarm-clock-black-90621811/"
+  },
+  "pbr_ljungpipare_speech_clock": {
+    "name": "IKEA LJUNGPIPARE Clock/timer",
+    "source": "https://www.ikea.com/us/en/p/ljungpipare-clock-timer-green-40620461/"
+  },
+  "pbr_flodkrafta_ribbon_clock": {
+    "name": "IKEA FLODKRÄFTA Clock",
+    "source": "https://www.ikea.com/us/en/p/flodkraefta-clock-green-pink-70620445/"
+  },
+  "pbr_tallsparv_numeral_clock": {
+    "name": "IKEA TALLSPARV Wall clock",
+    "source": "https://www.ikea.com/us/en/p/tallsparv-wall-clock-black-beige-40617086/"
+  },
+  "pbr_pugg_chrome_clock": {
+    "name": "IKEA PUGG Wall clock",
+    "source": "https://www.ikea.com/us/en/p/pugg-wall-clock-stainless-steel-90540853/"
+  },
+  "pbr_skogssvala_oak_clock": {
+    "name": "IKEA SKOGSSVALA Wall clock",
+    "source": "https://www.ikea.com/us/en/p/skogssvala-wall-clock-oak-veneer-60615350/"
+  },
+  "pbr_skarig_midnight_clock": {
+    "name": "IKEA SKÄRIG Wall clock",
+    "source": "https://www.ikea.com/us/en/p/skaerig-wall-clock-blue-00540857/"
+  },
+  "pbr_kuttersmycke_pendant_clock": {
+    "name": "IKEA KUTTERSMYCKE Wall clock",
+    "source": "https://www.ikea.com/us/en/p/kuttersmycke-wall-clock-black-10520514/"
+  },
+  "pbr_bravur_railway_clock": {
+    "name": "IKEA BRAVUR Wall clock",
+    "source": "https://www.ikea.com/us/en/p/bravur-wall-clock-black-60540473/"
+  },
+  "pbr_ikea_ps_1995_keyhole_clock": {
+    "name": "IKEA PS 1995 Clock",
+    "source": "https://www.ikea.com/us/en/p/ikea-ps-1995-clock-orange-00636124/"
+  },
+  "pbr_svartgok_cork_clock": {
+    "name": "IKEA SVARTGÖK Wall clock",
+    "source": "https://www.ikea.com/us/en/p/svartgoek-wall-clock-cork-40615346/"
+  },
+  "pbr_ikea_ps_2026_pipe_clock": {
+    "name": "IKEA PS 2026 Table clock",
+    "source": "https://www.ikea.com/us/en/p/ikea-ps-2026-table-clock-red-80622788/"
+  },
+  "pbr_rotblota_wire_clock": {
+    "name": "IKEA ROTBLÖTA Wall clock",
+    "source": "https://www.ikea.com/us/en/p/rotbloeta-wall-clock-ash-veneer-light-gray-40540855/"
+  },
+  "pbr_blomprakt_horn_speaker": {
+    "name": "IKEA BLOMPRAKT Bluetooth speaker lamp",
+    "source": "https://www.ikea.com/us/en/p/blomprakt-bluetooth-speaker-lamp-red-brown-30645117/"
+  },
+  "pbr_kulglass_lamp_speaker": {
+    "name": "IKEA KULGLASS Bluetooth speaker lamp",
+    "source": "https://www.ikea.com/us/en/p/kulglass-bluetooth-speaker-lamp-red-brown-pink-80605294/"
+  },
+  "pbr_kallsup_cube_speaker": {
+    "name": "IKEA KALLSUP Portable Bluetooth speaker",
+    "source": "https://www.ikea.com/us/en/p/kallsup-portable-bluetooth-speaker-white-40605106/"
+  },
+  "pbr_nattbad_speaker": {
+    "name": "IKEA NATTBAD Bluetooth speaker",
+    "source": "https://www.ikea.com/us/en/p/nattbad-bluetooth-speaker-yellow-70601611/"
+  },
+  "pbr_vappeby_shower_speaker": {
+    "name": "IKEA VAPPEBY Portable bluetooth speaker",
+    "source": "https://www.ikea.com/us/en/p/vappeby-portable-bluetooth-speaker-waterproof-pink-20592614/"
+  },
+  "pbr_vappeby_lantern_speaker": {
+    "name": "IKEA VAPPEBY Bluetooth speaker lamp",
+    "source": "https://www.ikea.com/us/en/p/vappeby-bluetooth-speaker-lamp-outdoor-gray-40515281/"
+  },
+  "pbr_vastmarke_charging_stand": {
+    "name": "IKEA VÄSTMÄRKE Wireless charging stand",
+    "source": "https://www.ikea.com/us/en/p/vaestmaerke-wireless-charging-stand-50618429/"
+  },
+  "pbr_starkvind_purifier": {
+    "name": "IKEA STARKVIND Air purifier",
+    "source": "https://www.ikea.com/us/en/p/starkvind-air-purifier-black-smart-40501967/"
+  },
+  "pbr_eneryda_button_pull": {
+    "name": "IKEA ENERYDA Knob",
+    "source": "https://www.ikea.com/us/en/p/eneryda-knob-brass-color-50610862/"
+  },
+  "pbr_gribbol_brass_bar": {
+    "name": "IKEA GRIBBOL Handle",
+    "source": "https://www.ikea.com/us/en/p/gribbol-handle-brass-color-40496305/"
+  },
+  "pbr_kalerum_disc_knob": {
+    "name": "IKEA KALERUM Knob",
+    "source": "https://www.ikea.com/us/en/p/kalerum-knob-brass-color-60596554/"
+  },
+  "pbr_kalerum_strap_handle": {
+    "name": "IKEA KALERUM Handle",
+    "source": "https://www.ikea.com/us/en/p/kalerum-handle-stainless-steel-60553644/"
+  },
+  "pbr_eneryda_bow_pull": {
+    "name": "IKEA ENERYDA Handle",
+    "source": "https://www.ikea.com/us/en/p/eneryda-handle-brass-color-30610858/"
+  },
+  "pbr_borghamn_black_handle": {
+    "name": "IKEA BORGHAMN Handle",
+    "source": "https://www.ikea.com/us/en/p/borghamn-handle-20316046/"
+  },
+  "pbr_eneryda_cup_pull": {
+    "name": "IKEA ENERYDA Cup cabinet pull",
+    "source": "https://www.ikea.com/us/en/p/eneryda-cup-cabinet-pull-brass-color-70610837/"
+  },
+  "pbr_gribbol_square_knob": {
+    "name": "IKEA GRIBBOL Knob",
+    "source": "https://www.ikea.com/us/en/p/gribbol-knob-black-70496323/"
+  },
+  "pbr_bagganas_towel_pull": {
+    "name": "IKEA BAGGANÄS Handle",
+    "source": "https://www.ikea.com/us/en/p/bagganaes-handle-stainless-steel-70338418/"
+  },
+  "pbr_bagganas_steel_knob": {
+    "name": "IKEA BAGGANÄS Knob",
+    "source": "https://www.ikea.com/us/en/p/bagganaes-knob-black-90338417/"
+  },
+  "pbr_hamphult_oak_handle": {
+    "name": "IKEA HAMPHULT Handle",
+    "source": "https://www.ikea.com/us/en/p/hamphult-handle-oak-40614243/"
+  },
+  "pbr_begripa_half_pull": {
+    "name": "IKEA BEGRIPA Handle",
+    "source": "https://www.ikea.com/us/en/p/begripa-handle-yellow-half-round-50572600/"
+  },
+  "pbr_nydala_bronze_bar": {
+    "name": "IKEA NYDALA Handle",
+    "source": "https://www.ikea.com/us/en/p/nydala-handle-bronze-color-80641485/"
+  },
+  "pbr_hamphult_oak_knob": {
+    "name": "IKEA HAMPHULT Knob",
+    "source": "https://www.ikea.com/us/en/p/hamphult-knob-oak-00614240/"
+  },
+  "pbr_hovolm_peg_rail": {
+    "name": "IKEA HÖVOLM Rack with 6 knobs",
+    "source": "https://www.ikea.com/us/en/p/hoevolm-rack-with-6-knobs-oak-10500059/"
+  },
+  "pbr_jordmanen_wire_hooks": {
+    "name": "IKEA JORDMÅNEN Hook",
+    "source": "https://www.ikea.com/us/en/p/jordmanen-hook-dark-gray-green-30579023/"
+  },
+  "pbr_enudden_door_hooks": {
+    "name": "IKEA ENUDDEN Hanger for door",
+    "source": "https://www.ikea.com/us/en/p/enudden-hanger-for-door-white-60251665/"
+  },
+  "pbr_ploga_coat_tree": {
+    "name": "IKEA PLOGA Vertical hook rack",
+    "source": "https://www.ikea.com/us/en/p/ploga-vertical-hook-rack-00528346/"
+  },
+  "pbr_arsjon_twin_hook": {
+    "name": "IKEA ÅRSJÖN Double hook",
+    "source": "https://www.ikea.com/us/en/p/arsjoen-double-hook-black-90626700/"
+  },
+  "pbr_hogaffel_hanging_hook": {
+    "name": "IKEA HÖGAFFEL Wall hook",
+    "source": "https://www.ikea.com/us/en/p/hoegaffel-wall-hook-70532062/"
+  },
+  "pbr_flisat_peg_board": {
+    "name": "IKEA FLISAT Knob rack with 4 knobs",
+    "source": "https://www.ikea.com/us/en/p/flisat-knob-rack-with-4-knobs-40614568/"
+  },
+  "pbr_bumerang_wood_hanger": {
+    "name": "IKEA BUMERANG Coat hanger",
+    "source": "https://www.ikea.com/us/en/p/bumerang-coat-hanger-natural-90444267/"
+  },
+  "pbr_lappmes_bead_handle": {
+    "name": "IKEA LAPPMES Handle",
+    "source": "https://www.ikea.com/us/en/p/lappmes-handle-birch-40446122/"
+  },
+  "pbr_obonas_ledge": {
+    "name": "IKEA ÖBONÄS Wall shelf with suction cup",
+    "source": "https://www.ikea.com/us/en/p/oebonaes-wall-shelf-with-suction-cup-gray-beige-40606101/"
+  },
+  "pbr_flisat_book_ledge": {
+    "name": "IKEA FLISAT Wall storage",
+    "source": "https://www.ikea.com/us/en/p/flisat-wall-storage-light-white-stained-pine-00290778/"
+  },
+  "pbr_ikea_365_steel_box": {
+    "name": "IKEA 365+ Food container",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-food-container-square-stainless-steel-20580324/"
+  },
+  "pbr_havstobis_lunch_box": {
+    "name": "IKEA HAVSTOBIS Bento lunch box",
+    "source": "https://www.ikea.com/us/en/p/havstobis-bento-lunch-box-clear-light-green-20619406/"
+  },
+  "pbr_kaptensfisk_snack_pod": {
+    "name": "IKEA KAPTENSFISK Bento lunch box",
+    "source": "https://www.ikea.com/us/en/p/kaptensfisk-bento-lunch-box-yellow-30616898/"
+  },
+  "pbr_ikea_365_bamboo_box": {
+    "name": "IKEA 365+ Food storage basket with lid",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-food-storage-basket-with-lid-rectangular-metal-light-gray-brown-bamboo-s99614260/"
+  },
+  "pbr_splitterny_snack_cup": {
+    "name": "IKEA SPLITTERNY Snack container",
+    "source": "https://www.ikea.com/us/en/p/splitterny-snack-container-clear-light-gray-brown-30586293/"
+  },
+  "pbr_korallvippa_pantry_box": {
+    "name": "IKEA KORALLVIPPA Dry food storage with lid",
+    "source": "https://www.ikea.com/us/en/p/korallvippa-dry-food-storage-with-lid-clear-10648621/"
+  },
+  "pbr_klippkaktus_fridge_bin": {
+    "name": "IKEA KLIPPKAKTUS Storage basket for fridge",
+    "source": "https://www.ikea.com/us/en/p/klippkaktus-storage-basket-for-fridge-clear-90611001/"
+  },
+  "pbr_eklatant_bamboo_jar": {
+    "name": "IKEA EKLATANT Jar with lid",
+    "source": "https://www.ikea.com/us/en/p/eklatant-jar-with-lid-clear-glass-bamboo-30608756/"
+  },
+  "pbr_blomning_coffee_tin": {
+    "name": "IKEA BLOMNING Tin with lid",
+    "source": "https://www.ikea.com/us/en/p/blomning-tin-with-lid-off-white-for-coffee-tea-80609027/"
+  },
+  "pbr_vardagen_candy_jar": {
+    "name": "IKEA VARDAGEN Jar with lid",
+    "source": "https://www.ikea.com/us/en/p/vardagen-jar-with-lid-clear-glass-70584211/"
+  },
+  "pbr_brugdhaj_salt_jar": {
+    "name": "IKEA BRUGDHAJ Jar with lid",
+    "source": "https://www.ikea.com/us/en/p/brugdhaj-jar-with-lid-beige-20638589/"
+  },
+  "pbr_aftonhaj_swing_tin": {
+    "name": "IKEA AFTONHAJ Jar with lid",
+    "source": "https://www.ikea.com/us/en/p/aftonhaj-jar-with-lid-stainless-steel-60623736/"
+  },
+  "pbr_eklatera_black_jar": {
+    "name": "IKEA EKLATERA Jar with lid",
+    "source": "https://www.ikea.com/us/en/p/eklatera-jar-with-lid-black-30333125/"
+  },
+  "pbr_citronhaj_spice_jar": {
+    "name": "IKEA CITRONHAJ Spice jar",
+    "source": "https://www.ikea.com/us/en/p/citronhaj-spice-jar-clear-glass-stainless-steel-70578347/"
+  },
+  "pbr_citronhaj_spice_bottle": {
+    "name": "IKEA CITRONHAJ Salt and pepper shakers",
+    "source": "https://www.ikea.com/us/en/p/citronhaj-salt-and-pepper-shakers-clear-glass-stainless-steel-10578345/"
+  },
+  "pbr_citronhaj_oil_pourer": {
+    "name": "IKEA CITRONHAJ Oil/vinegar bottle",
+    "source": "https://www.ikea.com/us/en/p/citronhaj-oil-vinegar-bottle-clear-glass-stainless-steel-60578343/"
+  },
+  "pbr_ikea_365_ihardig_pepper_mill": {
+    "name": "IKEA 365+ IHÄRDIG Spice mill",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-ihaerdig-spice-mill-black-60578183/"
+  },
+  "pbr_nalblecka_spice_rack": {
+    "name": "IKEA NÅLBLECKA Kitchen countertop organizer",
+    "source": "https://www.ikea.com/us/en/p/nalblecka-kitchen-countertop-organizer-metal-bamboo-10564616/"
+  },
+  "pbr_aftonhaj_shaker": {
+    "name": "IKEA AFTONHAJ Salt & pepper shaker",
+    "source": "https://www.ikea.com/us/en/p/aftonhaj-salt-pepper-shaker-set-of-2-stainless-steel-beech-walnut-00623744/"
+  },
+  "pbr_plats_steel_shaker": {
+    "name": "IKEA PLATS Salt & pepper shaker",
+    "source": "https://www.ikea.com/us/en/p/plats-salt-pepper-shaker-set-of-2-stainless-steel-00578218/"
+  },
+  "pbr_citronhaj_sugar_pourer": {
+    "name": "IKEA CITRONHAJ Sugar shaker",
+    "source": "https://www.ikea.com/us/en/p/citronhaj-sugar-shaker-clear-glass-stainless-steel-30578349/"
+  },
+  "pbr_halvtom_vinegar_bottle": {
+    "name": "IKEA HALVTOM Bottle with pour spout",
+    "source": "https://www.ikea.com/us/en/p/halvtom-bottle-with-pour-spout-glass-brown-30578165/"
+  },
+  "pbr_nalblecka_bread_bin": {
+    "name": "IKEA NÅLBLECKA Bread box",
+    "source": "https://www.ikea.com/us/en/p/nalblecka-bread-box-with-cutting-board-and-shelf-bamboo-10627435/"
+  },
+  "pbr_efterfragad_food_jar": {
+    "name": "IKEA EFTERFRÅGAD Vacuum food container",
+    "source": "https://www.ikea.com/us/en/p/efterfragad-vacuum-food-container-stainless-steel-40288354/"
+  },
+  "pbr_enkelsparig_vacuum_bottle": {
+    "name": "IKEA ENKELSPÅRIG Water bottle",
+    "source": "https://www.ikea.com/us/en/p/enkelsparig-water-bottle-stainless-steel-beige-00497222/"
+  },
+  "pbr_ikea_365_cereal_bowl": {
+    "name": "IKEA 365+ Bowl",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-bowl-rounded-sides-white-20278351/"
+  },
+  "pbr_fargklar_slate_bowl": {
+    "name": "IKEA FÄRGKLAR Bowl",
+    "source": "https://www.ikea.com/us/en/p/faergklar-bowl-lilac-30600425/"
+  },
+  "pbr_havsgadda_ribbed_bowl": {
+    "name": "IKEA HAVSGÄDDA Bowl",
+    "source": "https://www.ikea.com/us/en/p/havsgaedda-bowl-stripe-pattern-pink-20607408/"
+  },
+  "pbr_pelarkaktus_green_bowl": {
+    "name": "IKEA PELARKAKTUS Bowl",
+    "source": "https://www.ikea.com/us/en/p/pelarkaktus-bowl-green-50608944/"
+  },
+  "pbr_daggaster_soup_bowl": {
+    "name": "IKEA DAGGASTER Bowl",
+    "source": "https://www.ikea.com/us/en/p/daggaster-bowl-dotted-light-beige-70623547/"
+  },
+  "pbr_forelltetra_blue_bowl": {
+    "name": "IKEA FORELLTETRA Bowl",
+    "source": "https://www.ikea.com/us/en/p/forelltetra-bowl-turquoise-gray-90622636/"
+  },
+  "pbr_mossmal_sage_bowl": {
+    "name": "IKEA MOSSMAL Bowl",
+    "source": "https://www.ikea.com/us/en/p/mossmal-bowl-dot-pattern-light-green-90582777/"
+  },
+  "pbr_gladelig_grey_plate": {
+    "name": "IKEA GLADELIG Plate",
+    "source": "https://www.ikea.com/us/en/p/gladelig-plate-gray-10600756/"
+  },
+  "pbr_fargklar_side_plate": {
+    "name": "IKEA FÄRGKLAR Plate",
+    "source": "https://www.ikea.com/us/en/p/faergklar-plate-lilac-90600432/"
+  },
+  "pbr_pelarkaktus_green_plate": {
+    "name": "IKEA PELARKAKTUS Plate",
+    "source": "https://www.ikea.com/us/en/p/pelarkaktus-plate-green-00608946/"
+  },
+  "pbr_gladelig_blue_dish": {
+    "name": "IKEA GLADELIG Deep plate/bowl",
+    "source": "https://www.ikea.com/us/en/p/gladelig-deep-plate-bowl-blue-00600714/"
+  },
+  "pbr_ikea_365_platter": {
+    "name": "IKEA 365+ Serving plate",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-serving-plate-white-90607363/"
+  },
+  "pbr_tuvhatta_steel_tray": {
+    "name": "IKEA TUVHÄTTA Serving plate",
+    "source": "https://www.ikea.com/us/en/p/tuvhaetta-serving-plate-stainless-steel-30637259/"
+  },
+  "pbr_mixtur_glass_dish": {
+    "name": "IKEA MIXTUR Baking/serving dish",
+    "source": "https://www.ikea.com/us/en/p/mixtur-baking-serving-dish-clear-glass-80058761/"
+  },
+  "pbr_tofsand_serving_stand": {
+    "name": "IKEA TOFSAND Plate stand",
+    "source": "https://www.ikea.com/us/en/p/tofsand-plate-stand-white-00619600/"
+  },
+  "pbr_snudda_lazy_susan": {
+    "name": "IKEA SNUDDA Lazy Susan",
+    "source": "https://www.ikea.com/us/en/p/snudda-lazy-susan-rubberwood-80543263/"
+  },
+  "pbr_fascinera_oval_board": {
+    "name": "IKEA FASCINERA Cutting board",
+    "source": "https://www.ikea.com/us/en/p/fascinera-cutting-board-acacia-00503360/"
+  },
+  "pbr_blanda_blank_steel_bowl": {
+    "name": "IKEA BLANDA BLANK Serving bowl",
+    "source": "https://www.ikea.com/us/en/p/blanda-blank-serving-bowl-stainless-steel-00637265/"
+  },
+  "pbr_blanda_clear_bowl": {
+    "name": "IKEA BLANDA Serving bowl",
+    "source": "https://www.ikea.com/us/en/p/blanda-serving-bowl-clear-glass-90057252/"
+  },
+  "pbr_gronsaker_wood_bowl": {
+    "name": "IKEA GRÖNSAKER Serving bowl",
+    "source": "https://www.ikea.com/us/en/p/groensaker-serving-bowl-bamboo-20485727/"
+  },
+  "pbr_tillstallning_napkin_fan": {
+    "name": "IKEA TILLSTÄLLNING Napkin holder",
+    "source": "https://www.ikea.com/us/en/p/tillstaellning-napkin-holder-brass-color-30350110/"
+  },
+  "pbr_skogsror_napkin_holder": {
+    "name": "IKEA SKOGSRÖR Napkin holder",
+    "source": "https://www.ikea.com/us/en/p/skogsroer-napkin-holder-light-gray-brown-50575156/"
+  },
+  "pbr_ostbit_bamboo_tray": {
+    "name": "IKEA OSTBIT Tray",
+    "source": "https://www.ikea.com/us/en/p/ostbit-tray-bamboo-10376724/"
+  },
+  "pbr_fruktskal_handle_tray": {
+    "name": "IKEA FRUKTSKAL Tray",
+    "source": "https://www.ikea.com/us/en/p/fruktskal-tray-bamboo-50376722/"
+  },
+  "pbr_ombonad_walnut_tray": {
+    "name": "IKEA OMBONAD Tray",
+    "source": "https://www.ikea.com/us/en/p/ombonad-tray-walnut-50504734/"
+  },
+  "pbr_lattbakad_cooling_rack": {
+    "name": "IKEA LÄTTBAKAD Cooling rack",
+    "source": "https://www.ikea.com/us/en/p/laettbakad-cooling-rack-20480145/"
+  },
+  "pbr_lattbakad_scraper": {
+    "name": "IKEA LÄTTBAKAD Bowl scraper",
+    "source": "https://www.ikea.com/us/en/p/laettbakad-bowl-scraper-silicone-light-blue-40578155/"
+  },
+  "pbr_vinterrocka_springform": {
+    "name": "IKEA VINTERROCKA Springform pan",
+    "source": "https://www.ikea.com/us/en/p/vinterrocka-springform-pan-stainless-steel-30606125/"
+  },
+  "pbr_baktider_rolling_pin": {
+    "name": "IKEA BAKTIDER Rolling pin",
+    "source": "https://www.ikea.com/us/en/p/baktider-rolling-pin-acacia-60629644/"
+  },
+  "pbr_lattbakad_dough_cutter": {
+    "name": "IKEA LÄTTBAKAD Dough cutter",
+    "source": "https://www.ikea.com/us/en/p/laettbakad-dough-cutter-60578135/"
+  },
+  "pbr_idealisk_sifter": {
+    "name": "IKEA IDEALISK Flour sifter",
+    "source": "https://www.ikea.com/us/en/p/idealisk-flour-sifter-stainless-steel-30578132/"
+  },
+  "pbr_baktider_muffin_pan": {
+    "name": "IKEA BAKTIDER Muffin mold",
+    "source": "https://www.ikea.com/us/en/p/baktider-muffin-mold-light-beige-10633078/"
+  },
+  "pbr_svartabborre_tray_stand": {
+    "name": "IKEA SVARTABBORRE Baking sheet rack",
+    "source": "https://www.ikea.com/us/en/p/svartabborre-baking-sheet-rack-foldable-black-70599482/"
+  },
+  "pbr_vardagen_dough_whisk": {
+    "name": "IKEA VARDAGEN Dough whisk",
+    "source": "https://www.ikea.com/us/en/p/vardagen-dough-whisk-stainless-steel-beech-40601165/"
+  },
+  "pbr_koncis_whisk": {
+    "name": "IKEA KONCIS Whisk",
+    "source": "https://www.ikea.com/us/en/p/koncis-whisk-stainless-steel-50578193/"
+  },
+  "pbr_bandslatting_proofing_basket": {
+    "name": "IKEA BANDSLÄTTING Bread basket",
+    "source": "https://www.ikea.com/us/en/p/bandslaetting-bread-basket-rattan-60603489/"
+  },
+  "pbr_lyckad_loaf_dish": {
+    "name": "IKEA LYCKAD Baking/serving dish",
+    "source": "https://www.ikea.com/us/en/p/lyckad-baking-serving-dish-set-of-2-light-beige-red-brown-10607951/"
+  },
+  "pbr_koncis_roaster": {
+    "name": "IKEA KONCIS Roasting pan with grill rack",
+    "source": "https://www.ikea.com/us/en/p/koncis-roasting-pan-with-grill-rack-stainless-steel-10578133/"
+  },
+  "pbr_lattviktig_gratin": {
+    "name": "IKEA LÄTTVIKTIG Baking dish",
+    "source": "https://www.ikea.com/us/en/p/laettviktig-baking-dish-white-80452106/"
+  },
+  "pbr_poetisk_fluted_baker": {
+    "name": "IKEA POETISK Baking dish",
+    "source": "https://www.ikea.com/us/en/p/poetisk-baking-dish-off-white-10513863/"
+  },
+  "pbr_baktider_oven_pan": {
+    "name": "IKEA BAKTIDER Roasting pan with grill rack",
+    "source": "https://www.ikea.com/us/en/p/baktider-roasting-pan-with-grill-rack-stainless-steel-30629650/"
+  },
+  "pbr_fisktarna_pie_dish": {
+    "name": "IKEA FISKTÄRNA Baking dish",
+    "source": "https://www.ikea.com/us/en/p/fisktaerna-baking-dish-white-70631948/"
+  },
+  "pbr_havstulpan_pizza_pan": {
+    "name": "IKEA HAVSTULPAN Pizza pan",
+    "source": "https://www.ikea.com/us/en/p/havstulpan-pizza-pan-cast-iron-70619022/"
+  },
+  "pbr_krispig_cake_carrier": {
+    "name": "IKEA KRISPIG Cake carrier",
+    "source": "https://www.ikea.com/us/en/p/krispig-cake-carrier-20336407/"
+  },
+  "pbr_lattbakad_brush": {
+    "name": "IKEA LÄTTBAKAD Pastry brush",
+    "source": "https://www.ikea.com/us/en/p/laettbakad-pastry-brush-beige-60578159/"
+  },
+  "pbr_idealisk_box_grater": {
+    "name": "IKEA IDEALISK Grater",
+    "source": "https://www.ikea.com/us/en/p/idealisk-grater-stainless-steel-10578171/"
+  },
+  "pbr_vardagen_rasp": {
+    "name": "IKEA VARDAGEN Zester with handle",
+    "source": "https://www.ikea.com/us/en/p/vardagen-zester-with-handle-stainless-steel-beech-70581477/"
+  },
+  "pbr_idealisk_potato_press": {
+    "name": "IKEA IDEALISK Potato press",
+    "source": "https://www.ikea.com/us/en/p/idealisk-potato-press-stainless-steel-90578172/"
+  },
+  "pbr_koncis_cheese_plane": {
+    "name": "IKEA KONCIS Cheese slicer",
+    "source": "https://www.ikea.com/us/en/p/koncis-cheese-slicer-stainless-steel-50596494/"
+  },
+  "pbr_adelsten_mortar": {
+    "name": "IKEA ÄDELSTEN Mortar and pestel",
+    "source": "https://www.ikea.com/us/en/p/aedelsten-mortar-and-pestel-marble-black-60201251/"
+  },
+  "pbr_knorrhane_turner": {
+    "name": "IKEA KNORRHANE Spatula",
+    "source": "https://www.ikea.com/us/en/p/knorrhane-spatula-light-beige-anthracite-60599675/"
+  },
+  "pbr_knorrhane_spoon": {
+    "name": "IKEA KNORRHANE Deep spoon for cooking",
+    "source": "https://www.ikea.com/us/en/p/knorrhane-deep-spoon-for-cooking-dark-gray-brown-red-brown-30599672/"
+  },
+  "pbr_koncis_steel_turner": {
+    "name": "IKEA KONCIS Angled turner",
+    "source": "https://www.ikea.com/us/en/p/koncis-angled-turner-stainless-steel-dark-gray-90641003/"
+  },
+  "pbr_huldhet_walnut_turner": {
+    "name": "IKEA HULDHET Spatula",
+    "source": "https://www.ikea.com/us/en/p/huldhet-spatula-walnut-20522065/"
+  },
+  "pbr_knorrhane_cooking_spoon": {
+    "name": "IKEA KNORRHANE Spoon for cooking",
+    "source": "https://www.ikea.com/us/en/p/knorrhane-spoon-for-cooking-light-orange-dark-red-90599674/"
+  },
+  "pbr_ikea_365_hjalte_soup_ladle": {
+    "name": "IKEA 365+ HJÄLTE Soup ladle",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-hjaelte-soup-ladle-stainless-steel-black-40580974/"
+  },
+  "pbr_finmat_spatula": {
+    "name": "IKEA FINMAT Spatula",
+    "source": "https://www.ikea.com/us/en/p/finmat-spatula-stainless-steel-00578384/"
+  },
+  "pbr_vardagen_tongs": {
+    "name": "IKEA VARDAGEN Tongs",
+    "source": "https://www.ikea.com/us/en/p/vardagen-tongs-stainless-steel-beech-90581508/"
+  },
+  "pbr_tillampad_grill_tongs": {
+    "name": "IKEA TILLÄMPAD Tongs",
+    "source": "https://www.ikea.com/us/en/p/tillaempad-tongs-stainless-steel-90578209/"
+  },
+  "pbr_prickig_microwave_lid": {
+    "name": "IKEA PRICKIG Microwave lid",
+    "source": "https://www.ikea.com/us/en/p/prickig-microwave-lid-gray-70186090/"
+  },
+  "pbr_lamplig_pot_stand": {
+    "name": "IKEA LÄMPLIG Trivet",
+    "source": "https://www.ikea.com/us/en/p/laemplig-trivet-stainless-steel-30111087/"
+  },
+  "pbr_klockren_disc_lid": {
+    "name": "IKEA KLOCKREN Universal lid",
+    "source": "https://www.ikea.com/us/en/p/klockren-universal-lid-set-of-3-silicone-10578128/"
+  },
+  "pbr_heat_trivet": {
+    "name": "IKEA HEAT Trivet",
+    "source": "https://www.ikea.com/us/en/p/heat-trivet-dark-brown-20602726/"
+  },
+  "pbr_klockren_glass_lid": {
+    "name": "IKEA KLOCKREN Lid",
+    "source": "https://www.ikea.com/us/en/p/klockren-lid-glass-dark-gray-70635512/"
+  },
+  "pbr_havstulpan_pizza_cutter": {
+    "name": "IKEA HAVSTULPAN Pizza cutter",
+    "source": "https://www.ikea.com/us/en/p/havstulpan-pizza-cutter-stainless-steel-beech-30619019/"
+  },
+  "pbr_ikea_365_knife_block": {
+    "name": "IKEA 365+ Knife block",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-knife-block-10286399/"
+  },
+  "pbr_riklig_tea_pot": {
+    "name": "IKEA RIKLIG Teapot",
+    "source": "https://www.ikea.com/us/en/p/riklig-teapot-glass-90150071/"
+  },
+  "pbr_vattentat_kettle": {
+    "name": "IKEA VATTENTÄT Kettle",
+    "source": "https://www.ikea.com/us/en/p/vattentaet-kettle-stainless-steel-black-10612504/"
+  },
+  "pbr_upphetta_coffee_press": {
+    "name": "IKEA UPPHETTA French press coffee maker",
+    "source": "https://www.ikea.com/us/en/p/upphetta-french-press-coffee-maker-glass-stainless-steel-60241389/"
+  },
+  "pbr_grilla_grill_pan": {
+    "name": "IKEA GRILLA Grill pan",
+    "source": "https://www.ikea.com/us/en/p/grilla-grill-pan-non-stick-coating-70590943/"
+  },
+  "pbr_middagsmat_wok": {
+    "name": "IKEA MIDDAGSMAT Wok",
+    "source": "https://www.ikea.com/us/en/p/middagsmat-wok-non-stick-coating-stainless-steel-90580599/"
+  },
+  "pbr_vardagen_lidded_wok": {
+    "name": "IKEA VARDAGEN Wok with lid",
+    "source": "https://www.ikea.com/us/en/p/vardagen-wok-with-lid-glass-carbon-steel-beech-50604842/"
+  },
+  "pbr_klippfisk_saute_pan": {
+    "name": "IKEA KLIPPFISK Sauté pan with lid",
+    "source": "https://www.ikea.com/us/en/p/klippfisk-saute-pan-with-lid-non-stick-coating-glass-wood-gray-turquoise-70602502/"
+  },
+  "pbr_ikea_365_saucepan": {
+    "name": "IKEA 365+ Saucepan with lid",
+    "source": "https://www.ikea.com/us/en/p/ikea-365-saucepan-with-lid-stainless-steel-20577915/"
+  },
+  "pbr_klippfisk_saucepan": {
+    "name": "IKEA KLIPPFISK Saucepan with lid",
+    "source": "https://www.ikea.com/us/en/p/klippfisk-saucepan-with-lid-non-stick-coating-glass-wood-black-blue-40602508/"
+  },
+  "pbr_lillnaggen_squeegee": {
+    "name": "IKEA LILLNAGGEN Shower squeegee",
+    "source": "https://www.ikea.com/us/en/p/lillnaggen-shower-squeegee-40243596/"
+  },
+  "pbr_vindsikt_broom": {
+    "name": "IKEA VINDSIKT Dustpan and broom",
+    "source": "https://www.ikea.com/us/en/p/vindsikt-dustpan-and-broom-bamboo-gray-green-40608063/"
+  },
+  "pbr_svampig_sponge": {
+    "name": "IKEA SVAMPIG Sponge",
+    "source": "https://www.ikea.com/us/en/p/svampig-sponge-gray-green-10595439/"
+  },
+  "pbr_bastis_lint_roller": {
+    "name": "IKEA BÄSTIS Lint roller",
+    "source": "https://www.ikea.com/us/en/p/baestis-lint-roller-gray-90425626/"
+  },
+  "pbr_pepprig_bucket": {
+    "name": "IKEA PEPPRIG Cleaning bucket and caddy",
+    "source": "https://www.ikea.com/us/en/p/pepprig-cleaning-bucket-and-caddy-green-20567619/"
+  },
+  "pbr_pepprig_pail": {
+    "name": "IKEA PEPPRIG 3-piece bucket set with lid",
+    "source": "https://www.ikea.com/us/en/p/pepprig-3-piece-bucket-set-with-lid-gray-blue-50567613/"
+  },
+  "pbr_pepprig_spray_bottle": {
+    "name": "IKEA PEPPRIG Spray bottle",
+    "source": "https://www.ikea.com/us/en/p/pepprig-spray-bottle-30499535/"
+  },
+  "pbr_fruktplockare_lint_brush": {
+    "name": "IKEA FRUKTPLOCKARE Lint brush",
+    "source": "https://www.ikea.com/us/en/p/fruktplockare-lint-brush-black-light-grey-20528388/"
+  },
+  "pbr_lillhavet_dish_drain": {
+    "name": "IKEA LILLHAVET Multifunctional dish rack",
+    "source": "https://www.ikea.com/us/en/p/lillhavet-multifunctional-dish-rack-anthracite-80461276/"
+  },
+  "pbr_rinnig_dish_brush": {
+    "name": "IKEA RINNIG Dish brush",
+    "source": "https://www.ikea.com/us/en/p/rinnig-dish-brush-gray-30407814/"
+  },
+  "pbr_rinnig_cutlery_holder": {
+    "name": "IKEA RINNIG Sink container",
+    "source": "https://www.ikea.com/us/en/p/rinnig-sink-container-black-80595445/"
+  },
+  "pbr_rinnig_drying_mat": {
+    "name": "IKEA RINNIG Dish drying mat",
+    "source": "https://www.ikea.com/us/en/p/rinnig-dish-drying-mat-beige-50595442/"
+  },
+  "pbr_medelvag_bottle_brush": {
+    "name": "IKEA MEDELVÅG Bottle brush",
+    "source": "https://www.ikea.com/us/en/p/medelvag-bottle-brush-white-40385067/"
+  },
+  "pbr_stamling_dish_rack": {
+    "name": "IKEA STÄMLING Dish drainer",
+    "source": "https://www.ikea.com/us/en/p/staemling-dish-drainer-off-white-70565948/"
+  },
+  "pbr_valvardad_palm_brush": {
+    "name": "IKEA VÄLVÅRDAD Dish-washing brush refills",
+    "source": "https://www.ikea.com/us/en/p/vaelvardad-dish-washing-brush-refills-agave-leaf-fiber-10490526/"
+  },
+  "pbr_torkis_laundry_tub": {
+    "name": "IKEA TORKIS Flexible laundry basket",
+    "source": "https://www.ikea.com/us/en/p/torkis-flexible-laundry-basket-in-outdoor-green-20579165/"
+  },
+  "pbr_enudden_brush_holder": {
+    "name": "IKEA ENUDDEN Toilet brush",
+    "source": "https://www.ikea.com/us/en/p/enudden-toilet-brush-white-30197260/"
+  },
+  "pbr_ekoln_steel_brush": {
+    "name": "IKEA EKOLN Toilet brush",
+    "source": "https://www.ikea.com/us/en/p/ekoln-toilet-brush-beige-90493007/"
+  },
+  "pbr_ekoln_pedal_bin": {
+    "name": "IKEA EKOLN Trash can",
+    "source": "https://www.ikea.com/us/en/p/ekoln-trash-can-beige-10623475/"
+  },
+  "pbr_fniss_waste_bin": {
+    "name": "IKEA FNISS Trash can",
+    "source": "https://www.ikea.com/us/en/p/fniss-trash-can-white-40295439/"
+  },
+  "pbr_knodd_lidded_bin": {
+    "name": "IKEA KNODD Bin with lid",
+    "source": "https://www.ikea.com/us/en/p/knodd-bin-with-lid-gray-90315312/"
+  },
+  "pbr_sortera_sorting_bin": {
+    "name": "IKEA SORTERA Sorting bin with lid",
+    "source": "https://www.ikea.com/us/en/p/sortera-sorting-bin-with-lid-beige-00602096/"
+  },
+  "pbr_tomat_sprayer": {
+    "name": "IKEA TOMAT Spray bottle",
+    "source": "https://www.ikea.com/us/en/p/tomat-spray-bottle-light-green-00638062/"
+  },
+  "pbr_sesamfron_mister": {
+    "name": "IKEA SESAMFRÖN Plant mister",
+    "source": "https://www.ikea.com/us/en/p/sesamfroen-plant-mister-clear-glass-20488189/"
+  },
+  "pbr_tackan_dispenser": {
+    "name": "IKEA TACKAN Soap dispenser",
+    "source": "https://www.ikea.com/us/en/p/tackan-soap-dispenser-white-90322303/"
+  },
+  "pbr_lillabo_train": {
+    "name": "IKEA LILLABO Battery-operated locomotive",
+    "source": "https://www.ikea.com/us/en/p/lillabo-battery-operated-locomotive-10433423/"
+  },
+  "pbr_lillabo_locomotive": {
+    "name": "IKEA LILLABO 3-piece train set",
+    "source": "https://www.ikea.com/us/en/p/lillabo-3-piece-train-set-60320094/"
+  },
+  "pbr_lillabo_garage": {
+    "name": "IKEA LILLABO Garage with car and helicopter",
+    "source": "https://www.ikea.com/us/en/p/lillabo-garage-with-car-and-helicopter-multicolor-80589350/"
+  },
+  "pbr_underhalla_abacus": {
+    "name": "IKEA UNDERHÅLLA Abacus",
+    "source": "https://www.ikea.com/us/en/p/underhalla-abacus-multicolor-60506676/"
+  },
+  "pbr_duktig_doll_bed": {
+    "name": "IKEA DUKTIG Doll bed with bedlinen set",
+    "source": "https://www.ikea.com/us/en/p/duktig-doll-bed-with-bedlinen-set-pine-multicolor-70589223/"
+  },
+  "pbr_duktig_register": {
+    "name": "IKEA DUKTIG Toy cash register",
+    "source": "https://www.ikea.com/us/en/p/duktig-toy-cash-register-90572033/"
+  },
+  "pbr_blomfluga_toolbox": {
+    "name": "IKEA BLOMFLUGA 13-piece toy tool set",
+    "source": "https://www.ikea.com/us/en/p/blomfluga-13-piece-toy-tool-set-00539627/"
+  },
+  "pbr_duktig_toy_kitchen": {
+    "name": "IKEA DUKTIG Play kitchen",
+    "source": "https://www.ikea.com/us/en/p/duktig-play-kitchen-birch-60319972/"
+  },
+  "pbr_fjallvrak_block_tower": {
+    "name": "IKEA FJÄLLVRÅK Stacking game",
+    "source": "https://www.ikea.com/us/en/p/fjaellvrak-stacking-game-30582351/"
+  },
+  "pbr_fjallvrak_tangram": {
+    "name": "IKEA FJÄLLVRÅK Puzzle",
+    "source": "https://www.ikea.com/us/en/p/fjaellvrak-puzzle-70582354/"
+  },
+  "pbr_falthare_ride_on": {
+    "name": "IKEA FÄLTHARE Ride-on toy car",
+    "source": "https://www.ikea.com/us/en/p/faelthare-ride-on-toy-car-red-40602358/"
+  },
+  "pbr_silltrut_kitchenette": {
+    "name": "IKEA SILLTRUT Kitchen for children",
+    "source": "https://www.ikea.com/us/en/p/silltrut-kitchen-for-children-gray-20544492/"
+  },
+  "pbr_duktig_pizza": {
+    "name": "IKEA DUKTIG 24-piece pizza set",
+    "source": "https://www.ikea.com/us/en/p/duktig-24-piece-pizza-set-pizza-multicolor-80427819/"
+  },
+  "pbr_grejsimojs_stacker": {
+    "name": "IKEA GREJSIMOJS Floor cushion",
+    "source": "https://www.ikea.com/us/en/p/grejsimojs-floor-cushion-set-of-3-stackable-multicolor-00602015/"
+  },
+  "pbr_grejsimojs_rocker": {
+    "name": "IKEA GREJSIMOJS Balance board for children",
+    "source": "https://www.ikea.com/us/en/p/grejsimojs-balance-board-for-children-wood-50611927/"
+  },
+  "pbr_majbagge_monocular": {
+    "name": "IKEA MAJBAGGE Monocular",
+    "source": "https://www.ikea.com/us/en/p/majbagge-monocular-green-orange-70580166/"
+  },
+  "pbr_uppsta_bead_maze": {
+    "name": "IKEA UPPSTÅ Bead maze",
+    "source": "https://www.ikea.com/us/en/p/uppsta-bead-maze-multicolor-10562491/"
+  },
+  "pbr_uppsta_pound_bench": {
+    "name": "IKEA UPPSTÅ Toy hammering block",
+    "source": "https://www.ikea.com/us/en/p/uppsta-toy-hammering-block-multicolor-60513889/"
+  },
+  "pbr_uppsta_fox_tower": {
+    "name": "IKEA UPPSTÅ Stacking rings",
+    "source": "https://www.ikea.com/us/en/p/uppsta-stacking-rings-multicolor-00513892/"
+  },
+  "pbr_uppsta_hedgehog": {
+    "name": "IKEA UPPSTÅ Pull toy",
+    "source": "https://www.ikea.com/us/en/p/uppsta-pull-toy-hedgehog-multicolor-90504666/"
+  },
+  "pbr_uppsta_walker": {
+    "name": "IKEA UPPSTÅ Toddler walker",
+    "source": "https://www.ikea.com/us/en/p/uppsta-toddler-walker-green-10513896/"
+  },
+  "pbr_flisat_pine_stool": {
+    "name": "IKEA FLISAT Children's stool",
+    "source": "https://www.ikea.com/us/en/p/flisat-childrens-stool-pine-30596536/"
+  },
+  "pbr_bolmen_step_stool": {
+    "name": "IKEA BOLMEN Step stool",
+    "source": "https://www.ikea.com/us/en/p/bolmen-step-stool-white-30574431/"
+  },
+  "pbr_grejsimojs_round_stool": {
+    "name": "IKEA GREJSIMOJS Children's stool",
+    "source": "https://www.ikea.com/us/en/p/grejsimojs-childrens-stool-wood-orange-60598973/"
+  },
+  "pbr_forsiktig_toddler_step": {
+    "name": "IKEA FÖRSIKTIG Children's stool",
+    "source": "https://www.ikea.com/us/en/p/foersiktig-childrens-stool-white-turquoise-10591318/"
   }
 }

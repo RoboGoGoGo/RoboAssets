@@ -1,9 +1,11 @@
-"""Original, dimensioned recipes for the Studio 200, Home 200 and Spaces 200 collections."""
+"""Original, dimensioned recipes for the Studio 200, Home 200, Spaces 200 and Objects 200 collections."""
 
 from functools import lru_cache
 from importlib import import_module
 
 from .home200 import HOME200, MASS
+from .objects200 import MASS as OBJECT_MASS
+from .objects200 import OBJECTS200
 from .parts import Model
 from .spaces200 import MASS as SPACE_MASS
 from .spaces200 import SPACES200
@@ -114,10 +116,10 @@ STUDIO200 = {
 }
 
 
-DESIGNS = {**STUDIO200, **HOME200, **SPACES200}
+DESIGNS = {**STUDIO200, **HOME200, **SPACES200, **OBJECTS200}
 
 
-@lru_cache(maxsize=600)
+@lru_cache(maxsize=800)
 def recipe(name):
     _, _, module, key = DESIGNS[name]
     model = Model()
@@ -126,4 +128,6 @@ def recipe(name):
         model.mass = MASS[key]
     if name in SPACES200:
         model.mass = SPACE_MASS[key]
+    if name in OBJECTS200:
+        model.mass = OBJECT_MASS[key]
     return model

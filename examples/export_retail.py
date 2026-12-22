@@ -42,6 +42,7 @@ def build(*, pack="retail"):
             "home200": collection.HOME200.keys(),
             "studio200": collection.STUDIO200.keys() | KNIVES.keys(),
             "spaces200": collection.SPACES200.keys(),
+            "objects200": collection.OBJECTS200.keys(),
         }[pack]
         if len(names) != 200:
             raise ValueError(f"{pack} requires 200 unique IDs")
@@ -124,7 +125,7 @@ def build(*, pack="retail"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for pack in ("studio200", "home200", "spaces200"):
+    for pack in ("studio200", "home200", "spaces200", "objects200"):
         group.add_argument(
             "--" + pack, action="store_const", dest="pack", const=pack, default="retail"
         )

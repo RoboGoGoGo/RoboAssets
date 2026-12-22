@@ -22,6 +22,11 @@ export function Downloads() {
       "family_sedan",
       "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    objects200: [
+      "Objects 200",
+      "pbr_uppsta_fox_tower",
+      "200 textured models of clocks, audio equipment, hardware, kitchenware, cleaning supplies and toys. Includes GLB and GGG files, product references, measurements and previews.",
+    ],
     spaces200: [
       "Spaces 200",
       "pbr_varptross_linear_pendant",
