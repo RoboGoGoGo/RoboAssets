@@ -2456,27 +2456,27 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | `intressant_mill` | 70 × 70 × 272 | 414 | free | — | kitchen | grasp, place | — | [IKEA INTRESSANT acacia spice mill](https://www.ikea.com/us/en/p/intressant-spice-mill-acacia-70578192/) |
 | `classic_chef_knife` | 318 × 48 × 18 | 245 | free | — | kitchen | grasp, place | — | [WÜSTHOF Classic 8" Chef's Knife](https://wusthof.com/products/wusthof-classic-8-cooks-knife-1040100120) |
 | `classic_bread_knife` | 312 × 25 × 18 | 166 | free | — | kitchen | grasp, place | — | [WÜSTHOF Classic 8" Bread Knife](https://wusthof.com/products/wusthof-classic-8-bread-knife-1040101020) |
-| `pbr_kitchen_shears` | 97 × 205 × 20 | 154 | free | — | kitchen | grasp, place | — | [OXO Good Grips Kitchen and Herb Scissors](https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html) |
+| `pbr_kitchen_shears` | 97 × 204 × 14 | 154 | free | — | kitchen | grasp, place | — | [OXO Good Grips Kitchen and Herb Scissors](https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html) |
 | `pbr_swivel_peeler` | 29 × 220 × 29 | 82 | free | — | kitchen | grasp, place | — | [OXO Good Grips Swivel Peeler](https://www.oxo.com/swivel-peeler-349.html) |
 | `pbr_garlic_press` | 42 × 186 × 72 | 285 | free | — | kitchen | grasp, place | — | [OXO Garlic Press](https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html) |
-| `pbr_balloon_whisk` | 67 × 297 × 67 | 110 | free | — | kitchen | grasp, place | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
+| `pbr_balloon_whisk` | 69 × 296 × 69 | 110 | free | — | kitchen | grasp, place | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
 | `pbr_soup_ladle` | 96 × 407 × 94 | 214 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Ladle](https://www.oxo.com/stainless-steel-ladle.html) |
-| `pbr_silicone_spatula` | 57 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |
-| `pbr_serving_tongs` | 80 × 250 × 33 | 151 | free | — | kitchen | grasp, place | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
+| `pbr_silicone_spatula` | 56 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |
+| `pbr_serving_tongs` | 78 × 251 × 34 | 151 | free | — | kitchen | grasp, place | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
 | `pbr_measuring_spoons` | 150 × 138 × 21 | 102 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Measuring Spoon Set](https://www.oxo.com/stainless-steel-measuring-spoons.html) |
-| `pbr_cast_iron_skillet` | 473 × 264 × 90 | 2450 | free | — | kitchen | grasp, place | — | [Lodge Classic Cast Iron Skillet](https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet) |
-| `pbr_steel_wok` | 523 × 314 × 132 | 1380 | free | — | kitchen | grasp, place | — | [IKEA 365+ Wok](https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/) |
-| `pbr_enameled_dutch_oven` | 358 × 272 × 163 | 5340 | free | — | kitchen | grasp, place | — | [Le Creuset Round Dutch Oven](https://www.lecreuset.com/signature-round-dutch-oven-4-1-2-qt-thyme/21177024173051.html) |
-| `pbr_frying_pan` | 463 × 288 × 86 | 860 | free | — | kitchen | grasp, place | — | [IKEA 365+ Frying Pan](https://www.ikea.com/us/en/p/ikea-365-frying-pan-stainless-steel-non-stick-coating-60580708/) |
-| `pbr_pressure_cooker` | 412 × 233 × 205 | 3080 | free | — | kitchen | grasp, place | — | [Presto 6-Quart Stainless Steel Pressure Cooker](https://www.gopresto.com/product/6-quart-stainless-steel-pressure-cooker-01365) |
+| `pbr_cast_iron_skillet` | 472 × 264 × 90 | 2450 | free | — | kitchen | grasp, place | — | [Lodge Classic Cast Iron Skillet](https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet) |
+| `pbr_steel_wok` | 522 × 314 × 132 | 1380 | free | — | kitchen | grasp, place | — | [IKEA 365+ Wok](https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/) |
+| `pbr_enameled_dutch_oven` | 364 × 272 × 163 | 5340 | free | — | kitchen | grasp, place | — | [Le Creuset Round Dutch Oven](https://www.lecreuset.com/signature-round-dutch-oven-4-1-2-qt-thyme/21177024173051.html) |
+| `pbr_frying_pan` | 462 × 288 × 86 | 860 | free | — | kitchen | grasp, place | — | [IKEA 365+ Frying Pan](https://www.ikea.com/us/en/p/ikea-365-frying-pan-stainless-steel-non-stick-coating-60580708/) |
+| `pbr_pressure_cooker` | 415 × 234 × 208 | 3080 | free | — | kitchen | grasp, place | — | [Presto 6-Quart Stainless Steel Pressure Cooker](https://www.gopresto.com/product/6-quart-stainless-steel-pressure-cooker-01365) |
 | `pbr_electric_kettle` | 286 × 180 × 248 | 1090 | free | — | kitchen | grasp, place | — | [Hamilton Beach 41065 Electric Kettle](https://hamiltonbeach.com/1-liter-electric-kettle-gray-and-stainless-41065) |
 | `pbr_french_press` | 157 × 100 × 262 | 530 | free | — | kitchen | grasp, place | — | [BODUM CHAMBORD French Press](https://www.bodum.com/pt/pt/1928-16tr-10-chambord) |
-| `pbr_moka_pot` | 172 × 110 × 186 | 500 | free | — | kitchen | grasp, place | — | [Bialetti Moka Express 3 Cup](https://www.bialetti.com/au_en/moka-express-3-cup.html) |
+| `pbr_moka_pot` | 167 × 112 × 186 | 500 | free | — | kitchen | grasp, place | — | [Bialetti Moka Express 3 Cup](https://www.bialetti.com/au_en/moka-express-3-cup.html) |
 | `pbr_ceramic_teapot` | 286 × 180 × 161 | 855 | free | — | kitchen | grasp, place | — | [IKEA LYSRÄKA Teapot](https://www.ikea.com/us/en/p/lysraeka-teapot-white-50621912/) |
 | `pbr_milk_pitcher` | 142 × 86 × 115 | 237 | free | — | kitchen | grasp, place | — | [IKEA MÅTTLIG Milk-frothing Jug](https://www.ikea.com/us/en/p/mattlig-milk-frothing-jug-stainless-steel-50149843/) |
 | `pbr_colander` | 313 × 238 × 113 | 390 | free | — | kitchen | grasp, place | — | [IKEA KLOCKREN Colander](https://www.ikea.com/us/en/p/klockren-colander-stainless-steel-20633761/) |
 | `pbr_citrus_juicer` | 54 × 54 × 145 | 81 | free | — | kitchen | grasp, place | — | [OXO Wooden Reamer](https://www.oxo.com/wooden-reamer.html) |
-| `pbr_chopping_block` | 420 × 288 × 40 | 2850 | free | — | kitchen | grasp, place | — | [IKEA APTITLIG Butcher Block](https://www.ikea.com/us/en/p/aptitlig-butcher-block-bamboo-00233429/) |
+| `pbr_chopping_block` | 420 × 288 × 41 | 2850 | free | — | kitchen | grasp, place | — | [IKEA APTITLIG Butcher Block](https://www.ikea.com/us/en/p/aptitlig-butcher-block-bamboo-00233429/) |
 | `pbr_measuring_jug` | 179 × 124 × 118 | 567 | free | — | kitchen | grasp, place | — | [Pyrex 2-Cup Measuring Cup](https://pyrexhome.com/products/pyrex-2-cup-measuring-cup) |
 | `pbr_ceramic_mug` | 128 × 88 × 98 | 325 | free | — | kitchen | grasp, place | — | [IKEA FÄRGRIK Mug](https://www.ikea.com/us/en/p/faergrik-mug-stoneware-white-60143992/) |
 
@@ -2527,8 +2527,8 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_banana` | 209 × 47 × 92 | 172 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Banana](https://thegreengrocer.co.uk/product/bananas/) |
 | `pbr_pineapple` | 125 × 125 × 276 | 1410 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Pineapple](https://thegreengrocer.co.uk/product/pineapple/) |
 | `pbr_mango` | 89 × 76 × 130 | 348 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Mango](https://thegreengrocer.co.uk/product/mango/) |
-| `pbr_coconut` | 122 × 119 × 141 | 749 | free | — | kitchen | grasp, place | — | [Walmart Fresh Coconut](https://business.walmart.com/ip/Fresh-Coconut-Each-1-Count/51259381) |
-| `pbr_dragon_fruit` | 104 × 100 × 138 | 360 | free | — | kitchen | grasp, place | — | [Walmart Fresh Dragon Fruit](https://business.walmart.com/ip/Fresh-Dragon-Fruit-Each/638705858) |
+| `pbr_coconut` | 122 × 119 × 142 | 749 | free | — | kitchen | grasp, place | — | [Walmart Fresh Coconut](https://business.walmart.com/ip/Fresh-Coconut-Each-1-Count/51259381) |
+| `pbr_dragon_fruit` | 123 × 122 × 153 | 360 | free | — | kitchen | grasp, place | — | [Walmart Fresh Dragon Fruit](https://business.walmart.com/ip/Fresh-Dragon-Fruit-Each/638705858) |
 | `pbr_broccoli` | 148 × 145 × 147 | 316 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Broccoli](https://thegreengrocer.co.uk/product/calabrese-broccoli/) |
 | `pbr_cauliflower` | 165 × 163 × 165 | 780 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Cauliflower](https://thegreengrocer.co.uk/product/cauliflower/) |
 | `pbr_carrot` | 209 × 42 × 38 | 95 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Carrot (one from pack)](https://thegreengrocer.co.uk/product/carrot-pack/) |
@@ -2541,14 +2541,14 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_ginger` | 137 × 92 × 38 | 96 | free | — | kitchen | grasp, place | — | [Yorkshire Greengrocer Ginger](https://thegreengrocer.co.uk/product/ginger/) |
 | `pbr_croissant` | 176 × 107 × 54 | 78 | free | — | kitchen | grasp, place | — | [Tesco All Butter Croissant (one from pack)](https://www.tesco.com/shop/en-GB/products/286519456) |
 | `pbr_baguette` | 530 × 78 × 77 | 320 | free | — | kitchen | grasp, place | — | [Tesco Homebake Baguette (one from pack)](https://www.tesco.com/shop/en-GB/products/254682966) |
-| `pbr_bagel` | 114 × 114 × 44 | 115 | free | — | kitchen | grasp, place | — | [Tesco Original Plain Bagel (one from pack)](https://www.tesco.com/shop/en-GB/products/257519598) |
-| `pbr_pretzel` | 174 × 109 × 38 | 133 | free | — | kitchen | grasp, place | — | [ALDI Bavarian Soft Pretzel Twist](https://www.aldi.us/store/aldi/products/131336953-aldi-bavarian-pretzels-twist-or-stick-twists) |
-| `pbr_cinnamon_roll` | 122 × 125 × 52 | 212 | free | — | kitchen | grasp, place | — | [Cinnabon Classic Roll](https://www.cinnabon.com/menu/cinnamon-rolls/classic-roll) |
-| `pbr_cheese_wedge` | 132 × 78 × 39 | 228 | free | — | kitchen | grasp, place | — | [Président Plain Brie Wedge](https://presidentcheese.com/products/brie-cheese/president-cut-wrap-brie-wedge-plain/) |
-| `pbr_butter_stick` | 123 × 34 × 33 | 113 | free | — | kitchen | grasp, place | — | [Land O’Lakes Salted Butter (one stick)](https://www.landolakes.com/products/butter-spreads/salted-butter/) |
+| `pbr_bagel` | 116 × 115 × 43 | 115 | free | — | kitchen | grasp, place | — | [Tesco Original Plain Bagel (one from pack)](https://www.tesco.com/shop/en-GB/products/257519598) |
+| `pbr_pretzel` | 171 × 109 × 36 | 133 | free | — | kitchen | grasp, place | — | [ALDI Bavarian Soft Pretzel Twist](https://www.aldi.us/store/aldi/products/131336953-aldi-bavarian-pretzels-twist-or-stick-twists) |
+| `pbr_cinnamon_roll` | 115 × 119 × 52 | 212 | free | — | kitchen | grasp, place | — | [Cinnabon Classic Roll](https://www.cinnabon.com/menu/cinnamon-rolls/classic-roll) |
+| `pbr_cheese_wedge` | 133 × 79 × 40 | 228 | free | — | kitchen | grasp, place | — | [Président Plain Brie Wedge](https://presidentcheese.com/products/brie-cheese/president-cut-wrap-brie-wedge-plain/) |
+| `pbr_butter_stick` | 150 × 54 × 33 | 113 | free | — | kitchen | grasp, place | — | [Land O’Lakes Salted Butter (one stick)](https://www.landolakes.com/products/butter-spreads/salted-butter/) |
 | `pbr_beef_steak` | 175 × 113 × 34 | 347 | free | — | kitchen | grasp, place | — | [Walmart Choice Angus Ribeye Steak](https://www.walmart.com/ip/5001801215) |
-| `pbr_whole_chicken` | 224 × 260 × 153 | 1580 | free | — | kitchen | grasp, place | — | [Tyson Whole Chicken](https://business.walmart.com/ip/Tyson-All-Natural-Fresh-Premium-Young-Whole-Chicken-5-0-6-5-lb/19400244) |
-| `pbr_whole_fish` | 305 × 126 × 51 | 534 | free | — | kitchen | grasp, place | — | [Great Value Fresh Whole Tilapia](https://www.walmart.com/ip/743729207) |
+| `pbr_whole_chicken` | 223 × 261 × 151 | 1580 | free | — | kitchen | grasp, place | — | [Tyson Whole Chicken](https://business.walmart.com/ip/Tyson-All-Natural-Fresh-Premium-Young-Whole-Chicken-5-0-6-5-lb/19400244) |
+| `pbr_whole_fish` | 303 × 145 × 54 | 534 | free | — | kitchen | grasp, place | — | [Great Value Fresh Whole Tilapia](https://www.walmart.com/ip/743729207) |
 
 ## workshop_tools
 
@@ -2556,30 +2556,30 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `pbr_adjustable_wrench` | 60 × 203 × 20 | 277 | free | — | workshop | grasp, place | — | [Crescent 8-inch Adjustable Wrench](https://www.crescenttool.com/all-tools/wrenches-pliers-drivers/adjustable-wrenches/ac28bk-8-adjustable-wrench-bagged) |
+| `pbr_adjustable_wrench` | 54 × 203 × 20 | 277 | free | — | workshop | grasp, place | — | [Crescent 8-inch Adjustable Wrench](https://www.crescenttool.com/all-tools/wrenches-pliers-drivers/adjustable-wrenches/ac28bk-8-adjustable-wrench-bagged) |
 | `pbr_ratchet_wrench` | 40 × 214 × 38 | 306 | free | — | workshop | grasp, place | — | [GEARWRENCH 3/8-inch Drive 90-Tooth Ratchet](https://www.gearwrench.com/all-tools/ratchets-sockets/ratchets-drive-tools/81211t-38-drive-90-tooth-teardrop-ratchet-8) |
-| `pbr_torque_wrench` | 40 × 505 × 42 | 1630 | free | — | workshop | grasp, place | — | [TEKTON 1/2-inch Micrometer Torque Wrench](https://www.tekton.com/1-2-inch-drive-dual-direction-micrometer-torque-wrench-trq52402) |
+| `pbr_torque_wrench` | 40 × 518 × 42 | 1630 | free | — | workshop | grasp, place | — | [TEKTON 1/2-inch Micrometer Torque Wrench](https://www.tekton.com/1-2-inch-drive-dual-direction-micrometer-torque-wrench-trq52402) |
 | `pbr_combination_wrench` | 37 × 142 × 10 | 146 | free | — | workshop | grasp, place | — | [TEKTON 17 mm Stubby Combination Wrench](https://www.tekton.com/17-mm-stubby-combination-wrench-18073) |
-| `pbr_pipe_cutter` | 83 × 146 × 40 | 432 | free | — | workshop | grasp, place | — | [RIDGID Screw Feed Tubing Cutter](https://www.ridgid.com/us/en/screw-feed-tubing-cutters) |
-| `pbr_needle_nose_pliers` | 78 × 204 × 22 | 190 | free | — | workshop | grasp, place | — | [Klein Tools Standard Needle Nose Pliers](https://www.kleintools.com/catalog/standard-needle-nose-pliers/pliers-standard-needle-nose-pliers-spring-loaded-6-inch) |
-| `pbr_locking_pliers` | 78 × 258 × 22 | 450 | free | — | workshop | grasp, place | — | [IRWIN Original Curved Jaw Locking Pliers](https://www.irwintools.com/product/502l3/original-curved-jaw-locking-pliers-wire-cutter) |
-| `pbr_wire_stripper` | 78 × 173 × 22 | 170 | free | — | workshop | grasp, place | — | [Klein Tools 11055 Wire Stripper](https://www.kleintools.com/catalog/combination-cutting-tools/solid-and-stranded-copper-wire-stripper-and-cutter) |
-| `pbr_diagonal_cutters` | 78 × 196 × 22 | 285 | free | — | workshop | grasp, place | — | [Klein Tools D2000-48 Diagonal Cutting Pliers](https://www.kleintools.com/catalog/diagonal-cutting-pliers/diagonal-cutting-pliers-angled-head-8-inch) |
-| `pbr_crimping_tool` | 78 × 245 × 22 | 370 | free | — | workshop | grasp, place | — | [Klein Tools Crimping and Cutting Tool](https://www.kleintools.com/catalog/combination-cutting-tools/crimping-and-cutting-tool-connectors) |
-| `pbr_ball_peen_hammer` | 119 × 344 × 38 | 614 | free | — | workshop | grasp, place | — | [Vaughan 16 oz Ball-Peen Hammer](https://www.homedepot.com/p/100188711) |
-| `pbr_rubber_mallet` | 109 × 356 × 70 | 665 | free | — | workshop | grasp, place | — | [HDX 16 oz Rubber Mallet](https://www.homedepot.com/p/100550897) |
-| `pbr_hand_saw` | 590 × 128 × 32 | 575 | free | — | workshop | grasp, place | — | [STANLEY 20-inch TradeCut Hand Saw](https://www.stanleytools.com/en-us/product/stht20350/20-500mm-8-tpi-tradecut-hand-saw) |
-| `pbr_hacksaw` | 391 × 128 × 32 | 608 | free | — | workshop | grasp, place | — | [STANLEY 12-inch D-Shape Hacksaw](https://www.stanleytools.com/en-us/product/stht20138/12-d-shape-hacksaw) |
-| `pbr_utility_knife` | 170 × 37 × 26 | 170 | free | — | workshop | grasp, place | — | [STANLEY 10-175 Retractable Utility Knife](https://www.stanleytools.com/en-us/product/10-175/retractable-utility-knife) |
-| `pbr_cordless_drill` | 214 × 77 × 192 | 1410 | free | — | workshop | grasp, place | — | [DEWALT 20V MAX Brushless Drill/Driver](https://www.dewalt.com/en-us/product/dcd793d1/20v-max-brushless-12-drilldriver-kit) |
-| `pbr_impact_driver` | 188 × 77 × 192 | 1130 | free | — | workshop | grasp, place | — | [DEWALT 20V MAX XR Impact Driver](https://www.dewalt.com/en-us/product/dcf845p2/20v-max-xr-3-speed-14-impact-driver-kit) |
-| `pbr_angle_grinder` | 266 × 195 × 102 | 1860 | free | — | workshop | grasp, place | — | [DEWALT 4-1/2-inch Small Angle Grinder](https://www.dewalt.com/en-us/product/dwe402k/4-12-in-115mm-small-angle-grinder-kit) |
-| `pbr_orbital_sander` | 128 × 252 × 115 | 1270 | free | — | workshop | grasp, place | — | [DEWALT 5-inch Random Orbit Sander](https://www.dewalt.com/en-us/product/dwe6423/5-in-variable-speed-random-orbit-sander) |
-| `pbr_jigsaw` | 210 × 85 × 254 | 2540 | free | — | workshop | grasp, place | — | [DEWALT DW331K Jig Saw](https://www.dewalt.com/en-us/product/dw331k/65-amp-jig-saw-kit) |
-| `pbr_soldering_iron` | 104 × 304 × 38 | 164 | free | — | workshop | grasp, place | — | [Weller WPS18MP Soldering Iron](https://www.homedepot.com/p/202077464) |
-| `pbr_hot_glue_gun` | 254 × 66 × 176 | 267 | free | — | workshop | grasp, place | — | [AdTech Hot Glue Gun](https://www.homedepot.com/p/320174403) |
-| `pbr_caulking_gun` | 373 × 62 × 163 | 712 | free | — | workshop | grasp, place | — | [Husky 10 oz Drip Free Caulk Gun](https://www.homedepot.com/p/314993814) |
-| `pbr_staple_gun` | 167 × 39 × 118 | 730 | free | — | workshop | grasp, place | — | [Arrow T50 Staple Gun](https://www.homedepot.com/p/100021099) |
+| `pbr_pipe_cutter` | 69 × 142 × 40 | 432 | free | — | workshop | grasp, place | — | [RIDGID Screw Feed Tubing Cutter](https://www.ridgid.com/us/en/screw-feed-tubing-cutters) |
+| `pbr_needle_nose_pliers` | 76 × 200 × 23 | 190 | free | — | workshop | grasp, place | — | [Klein Tools Standard Needle Nose Pliers](https://www.kleintools.com/catalog/standard-needle-nose-pliers/pliers-standard-needle-nose-pliers-spring-loaded-6-inch) |
+| `pbr_locking_pliers` | 73 × 253 × 20 | 450 | free | — | workshop | grasp, place | — | [IRWIN Original Curved Jaw Locking Pliers](https://www.irwintools.com/product/502l3/original-curved-jaw-locking-pliers-wire-cutter) |
+| `pbr_wire_stripper` | 76 × 170 × 23 | 170 | free | — | workshop | grasp, place | — | [Klein Tools 11055 Wire Stripper](https://www.kleintools.com/catalog/combination-cutting-tools/solid-and-stranded-copper-wire-stripper-and-cutter) |
+| `pbr_diagonal_cutters` | 76 × 194 × 23 | 285 | free | — | workshop | grasp, place | — | [Klein Tools D2000-48 Diagonal Cutting Pliers](https://www.kleintools.com/catalog/diagonal-cutting-pliers/diagonal-cutting-pliers-angled-head-8-inch) |
+| `pbr_crimping_tool` | 76 × 242 × 23 | 370 | free | — | workshop | grasp, place | — | [Klein Tools Crimping and Cutting Tool](https://www.kleintools.com/catalog/combination-cutting-tools/crimping-and-cutting-tool-connectors) |
+| `pbr_ball_peen_hammer` | 119 × 343 × 38 | 614 | free | — | workshop | grasp, place | — | [Vaughan 16 oz Ball-Peen Hammer](https://www.homedepot.com/p/100188711) |
+| `pbr_rubber_mallet` | 110 × 354 × 70 | 665 | free | — | workshop | grasp, place | — | [HDX 16 oz Rubber Mallet](https://www.homedepot.com/p/100550897) |
+| `pbr_hand_saw` | 585 × 120 × 31 | 575 | free | — | workshop | grasp, place | — | [STANLEY 20-inch TradeCut Hand Saw](https://www.stanleytools.com/en-us/product/stht20350/20-500mm-8-tpi-tradecut-hand-saw) |
+| `pbr_hacksaw` | 385 × 126 × 31 | 608 | free | — | workshop | grasp, place | — | [STANLEY 12-inch D-Shape Hacksaw](https://www.stanleytools.com/en-us/product/stht20138/12-d-shape-hacksaw) |
+| `pbr_utility_knife` | 181 × 38 × 26 | 170 | free | — | workshop | grasp, place | — | [STANLEY 10-175 Retractable Utility Knife](https://www.stanleytools.com/en-us/product/10-175/retractable-utility-knife) |
+| `pbr_cordless_drill` | 214 × 78 × 200 | 1410 | free | — | workshop | grasp, place | — | [DEWALT 20V MAX Brushless Drill/Driver](https://www.dewalt.com/en-us/product/dcd793d1/20v-max-brushless-12-drilldriver-kit) |
+| `pbr_impact_driver` | 158 × 78 × 200 | 1130 | free | — | workshop | grasp, place | — | [DEWALT 20V MAX XR Impact Driver](https://www.dewalt.com/en-us/product/dcf845p2/20v-max-xr-3-speed-14-impact-driver-kit) |
+| `pbr_angle_grinder` | 266 × 200 × 102 | 1860 | free | — | workshop | grasp, place | — | [DEWALT 4-1/2-inch Small Angle Grinder](https://www.dewalt.com/en-us/product/dwe402k/4-12-in-115mm-small-angle-grinder-kit) |
+| `pbr_orbital_sander` | 129 × 259 × 117 | 1270 | free | — | workshop | grasp, place | — | [DEWALT 5-inch Random Orbit Sander](https://www.dewalt.com/en-us/product/dwe6423/5-in-variable-speed-random-orbit-sander) |
+| `pbr_jigsaw` | 210 × 85 × 228 | 2540 | free | — | workshop | grasp, place | — | [DEWALT DW331K Jig Saw](https://www.dewalt.com/en-us/product/dw331k/65-amp-jig-saw-kit) |
+| `pbr_soldering_iron` | 142 × 303 × 38 | 164 | free | — | workshop | grasp, place | — | [Weller WPS18MP Soldering Iron](https://www.homedepot.com/p/202077464) |
+| `pbr_hot_glue_gun` | 261 × 63 × 197 | 267 | free | — | workshop | grasp, place | — | [AdTech Hot Glue Gun](https://www.homedepot.com/p/320174403) |
+| `pbr_caulking_gun` | 400 × 62 × 163 | 712 | free | — | workshop | grasp, place | — | [Husky 10 oz Drip Free Caulk Gun](https://www.homedepot.com/p/314993814) |
+| `pbr_staple_gun` | 176 × 43 × 113 | 730 | free | — | workshop | grasp, place | — | [Arrow T50 Staple Gun](https://www.homedepot.com/p/100021099) |
 | `pbr_digital_multimeter` | 89 × 168 × 69 | 550 | free | — | workshop | grasp, place | — | [Fluke 117 Digital Multimeter](https://www.fluke.com/en-gb/product/electrical-testing/digital-multimeters/fluke-117) |
 
 ## mechanical_hardware
@@ -2590,29 +2590,29 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `pbr_hex_bolt` | 27 × 27 × 98 | 170 | free | — | assembly | grasp, place | — | [Everbilt Zinc Plated Hex Bolt](https://www.homedepot.com/p/204281608) |
 | `pbr_socket_screw` | 6 × 6 × 14 | 2 | free | — | assembly | grasp, place | — | [Everbilt Plain Socket Head Cap Screw](https://www.homedepot.com/p/204284293) |
-| `pbr_wing_nut` | 34 × 12 × 18 | 9 | free | — | assembly | grasp, place | — | [Everbilt Zinc Plated Wing Nut](https://www.homedepot.com/p/317479000) |
+| `pbr_wing_nut` | 32 × 12 × 17 | 9 | free | — | assembly | grasp, place | — | [Everbilt Zinc Plated Wing Nut](https://www.homedepot.com/p/317479000) |
 | `pbr_locknut` | 17 × 17 × 9 | 13 | free | — | assembly | grasp, place | — | [MYWISH Stainless Steel Nylon Insert Lock Nut](https://www.homedepot.com/p/340376925) |
 | `pbr_spring_washer` | 23 × 23 × 6 | 6 | free | — | assembly | grasp, place | — | [Hillman Split Lock Washer](https://www.homedepot.com/p/204775146) |
 | `pbr_ball_bearing` | 52 × 52 × 16 | 128 | free | — | assembly | grasp, place | — | [SKF 6205 Deep Groove Ball Bearing](https://www.skf.com/us/productinfo/productid-6205) |
 | `pbr_tapered_bearing` | 52 × 52 × 17 | 154 | free | — | assembly | grasp, place | — | [SKF 30205 J2/Q Tapered Roller Bearing](https://www.skf.com/group/products/rolling-bearings/roller-bearings/tapered-roller-bearings/single-row-tapered-roller-bearings/productid-30205%20J2%2FQ) |
 | `pbr_flange_bearing` | 98 × 98 × 38 | 1560 | free | — | assembly | grasp, place | — | [SKF FY 25 TF Flanged Bearing Unit](https://www.skf.com/productcatalogue) |
-| `pbr_shaft_collar` | 26 × 28 × 13 | 40 | free | — | assembly | grasp, place | — | [Hillman Shaft Collar](https://www.homedepot.com/p/204726465) |
+| `pbr_shaft_collar` | 26 × 27 × 13 | 40 | free | — | assembly | grasp, place | — | [Hillman Shaft Collar](https://www.homedepot.com/p/204726465) |
 | `pbr_flexible_coupling` | 30 × 31 × 40 | 59 | free | — | assembly | grasp, place | — | [Ruland MIC30-11-9-A Single Beam Coupling](https://www.ruland.com/mic30-11-9-a.html) |
 | `pbr_spur_gear` | 44 × 44 × 14 | 72 | free | — | assembly | grasp, place | — | [SDP/SI KSS1-20A Steel Spur Gear](https://shop.sdp-si.com/kss1-20a.html) |
-| `pbr_bevel_gear` | 27 × 27 × 10 | 34 | free | — | assembly | grasp, place | — | [AndyMark 20 Tooth Steel Bevel Gear](https://andymark.com/products/20-tooth-1-25-module-8-mm-round-bore-steel-bevel-gear) |
+| `pbr_bevel_gear` | 26 × 26 × 11 | 34 | free | — | assembly | grasp, place | — | [AndyMark 20 Tooth Steel Bevel Gear](https://andymark.com/products/20-tooth-1-25-module-8-mm-round-bore-steel-bevel-gear) |
 | `pbr_worm_gear` | 62 × 62 × 23 | 283 | free | — | assembly | grasp, place | — | [SDP/SI KAG1-60R1 Bronze Worm Wheel](https://shop.sdp-si.com/kag1-60r1.html) |
 | `pbr_timing_pulley` | 12 × 12 × 18 | 6 | free | — | assembly | grasp, place | — | [SDP/SI 15-Groove MXL Timing Pulley](https://shop.sdp-si.com/a-6n16-015df1206.html) |
-| `pbr_chain_sprocket` | 124 × 124 × 19 | 740 | free | — | assembly | grasp, place | — | [Surplus Center 19 Tooth Roller Chain Sprocket](https://surpluscenter.com/19t-3-4-bore-60p-sprocket/) |
+| `pbr_chain_sprocket` | 123 × 124 × 20 | 740 | free | — | assembly | grasp, place | — | [Surplus Center 19 Tooth Roller Chain Sprocket](https://surpluscenter.com/19t-3-4-bore-60p-sprocket/) |
 | `pbr_compression_spring` | 11 × 11 × 51 | 12 | free | — | assembly | grasp, place | — | [Everbilt 2-inch Compression Spring](https://www.homedepot.com/p/204889711) |
-| `pbr_extension_spring` | 40 × 28 × 233 | 510 | free | — | assembly | grasp, place | — | [Everbilt Extension Spring](https://www.homedepot.com/p/202088374) |
-| `pbr_torsion_spring` | 14 × 65 × 30 | 18 | free | — | assembly | grasp, place | — | [Everbilt Torsion Spring](https://www.homedepot.com/p/204889713) |
+| `pbr_extension_spring` | 28 × 28 × 250 | 510 | free | — | assembly | grasp, place | — | [Everbilt Extension Spring](https://www.homedepot.com/p/202088374) |
+| `pbr_torsion_spring` | 14 × 68 × 30 | 18 | free | — | assembly | grasp, place | — | [Everbilt Torsion Spring](https://www.homedepot.com/p/204889713) |
 | `pbr_retaining_ring` | 19 × 18 × 2 | 2 | free | — | assembly | grasp, place | — | [Everbilt Steel External Retaining Ring](https://www.homedepot.com/p/202210080) |
-| `pbr_cotter_pin` | 11 × 41 × 3 | 9 | free | — | assembly | grasp, place | — | [Everbilt Zinc Plated Cotter Pin](https://www.homedepot.com/p/202209591) |
+| `pbr_cotter_pin` | 11 × 39 × 3 | 9 | free | — | assembly | grasp, place | — | [Everbilt Zinc Plated Cotter Pin](https://www.homedepot.com/p/202209591) |
 | `pbr_door_hinge` | 82 × 92 × 10 | 188 | free | — | assembly | grasp, place | — | [Everbilt Satin Nickel Door Hinge](https://www.homedepot.com/p/314151594) |
 | `pbr_swivel_caster` | 122 × 68 × 128 | 860 | free | — | assembly | grasp, place | — | [Everbilt 4-inch Rubber Swivel Plate Caster](https://www.homedepot.com/p/203661087) |
-| `pbr_ball_valve` | 138 × 32 × 56 | 264 | free | — | assembly | grasp, place | — | [Everbilt Lever Handle Brass Ball Valve](https://www.homedepot.com/p/205812181) |
+| `pbr_ball_valve` | 139 × 33 × 57 | 264 | free | — | assembly | grasp, place | — | [Everbilt Lever Handle Brass Ball Valve](https://www.homedepot.com/p/205812181) |
 | `pbr_pipe_elbow` | 53 × 19 × 53 | 54 | free | — | assembly | grasp, place | — | [NIBCO Copper 90-Degree Elbow](https://www.homedepot.com/p/204583145) |
-| `pbr_quick_connect` | 25 × 25 × 50 | 105 | free | — | assembly | grasp, place | — | [Husky Solid Brass Quick Coupler](https://www.homedepot.com/p/317854608) |
+| `pbr_quick_connect` | 26 × 26 × 50 | 105 | free | — | assembly | grasp, place | — | [Husky Solid Brass Quick Coupler](https://www.homedepot.com/p/317854608) |
 
 ## interior_furniture
 
@@ -2626,25 +2626,25 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_bar_stool` | 485 × 470 × 1082 | 4100 | free | — | home | grasp, place | — | [IKEA STIG Bar Stool](https://www.ikea.com/us/en/p/stig-bar-stool-with-backrest-counter-height-white-white-80652431/) |
 | `pbr_upholstered_chair` | 485 × 488 × 878 | 7500 | free | — | home | grasp, place | — | [IKEA BERGMUND Dining Chair](https://www.ikea.com/gb/en/p/bergmund-chair-white-hallarp-beige-s99388078/) |
 | `pbr_glass_coffee_table` | 756 × 756 × 460 | 13900 | free | — | home | grasp, place | — | [IKEA VITTSJÖ Coffee Table](https://www.ikea.com/us/en/p/vittsjoe-coffee-table-black-brown-glass-80213309/) |
-| `pbr_round_dining_table` | 1032 × 1032 × 758 | 26300 | free | — | home | grasp, place | — | [IKEA DOCKSTA Table](https://www.ikea.com/us/en/p/docksta-table-white-white-s19324995/) |
-| `pbr_standing_desk` | 1180 × 606 × 940 | 27500 | free | — | home | grasp, place | — | [IKEA RELATERA Sit/Stand Desk](https://www.ikea.com/us/en/p/relatera-desk-sit-stand-white-s99552865/) |
+| `pbr_round_dining_table` | 1032 × 1032 × 761 | 26300 | free | — | home | grasp, place | — | [IKEA DOCKSTA Table](https://www.ikea.com/us/en/p/docksta-table-white-white-s19324995/) |
+| `pbr_standing_desk` | 1180 × 606 × 946 | 27500 | free | — | home | grasp, place | — | [IKEA RELATERA Sit/Stand Desk](https://www.ikea.com/us/en/p/relatera-desk-sit-stand-white-s99552865/) |
 | `pbr_folding_table` | 600 × 600 × 736 | 7700 | free | — | home | grasp, place | — | [IKEA SUNDSÖ Outdoor Table](https://www.ikea.com/us/en/p/sundsoe-table-off-white-outdoor-80575560/) |
-| `pbr_marble_side_table` | 420 × 420 × 471 | 7400 | free | — | home | grasp, place | — | [Threshold Marble and Wood Side Table](https://www.target.com/p/-/A-89207288) |
+| `pbr_marble_side_table` | 420 × 420 × 473 | 7400 | free | — | home | grasp, place | — | [Threshold Marble and Wood Side Table](https://www.target.com/p/-/A-89207288) |
 | `pbr_leather_sofa` | 2050 × 903 × 932 | 59000 | free | — | home | grasp, place | — | [IKEA MORABO Sofa](https://www.ikea.com/us/en/p/morabo-sofa-grann-bomstad-golden-brown-metal-s49317757/) |
 | `pbr_fabric_loveseat` | 1200 × 766 × 932 | 24600 | free | — | home | grasp, place | — | [IKEA GLOSTAD Loveseat](https://www.ikea.com/us/en/p/glostad-loveseat-knisa-dark-gray-70489011/) |
 | `pbr_recliner` | 892 × 1014 × 1038 | 32100 | free | — | home | grasp, place | — | [IKEA SKULNÄS Recliner](https://www.ikea.com/us/en/p/skulnaes-recliner-rocker-and-swivel-armchair-hakebo-beige-70613911/) |
-| `pbr_beanbag_chair` | 828 × 905 × 708 | 4200 | free | — | home | grasp, place | — | [Big Joe Milano Bean Bag Chair](https://www.target.com/p/-/A-92498821) |
+| `pbr_beanbag_chair` | 798 × 882 × 657 | 4200 | free | — | home | grasp, place | — | [Big Joe Milano Bean Bag Chair](https://www.target.com/p/-/A-92498821) |
 | `pbr_chaise_longue` | 914 × 1493 × 932 | 29200 | free | — | home | grasp, place | — | [IKEA SÖDERHAMN Chaise](https://www.ikea.com/us/en/p/soederhamn-chaise-hillared-beige-s59499747/) |
-| `pbr_bookshelf` | 800 × 280 × 1050 | 21000 | free | — | home | grasp, place | — | [IKEA BILLY Bookcase](https://www.ikea.com/us/en/p/billy-bookcase-white-90522043/) |
-| `pbr_filing_cabinet` | 510 × 484 × 1190 | 42200 | free | — | home | grasp, place | — | [IKEA GALANT File Cabinet](https://www.ikea.com/us/en/p/galant-file-cabinet-white-80365185/) |
-| `pbr_wardrobe` | 780 × 536 × 1890 | 69000 | free | — | home | grasp, place | — | [IKEA BRIMNES Two-Door Wardrobe](https://www.ikea.com/us/en/p/brimnes-wardrobe-with-2-doors-white-30574799/) |
-| `pbr_drawer_chest` | 780 × 494 × 940 | 37000 | free | — | home | grasp, place | — | [IKEA BRIMNES Three-Drawer Dresser](https://www.ikea.com/us/en/p/brimnes-3-drawer-dresser-white-40572832/) |
-| `pbr_shoe_cabinet` | 490 × 314 × 920 | 17000 | free | — | home | grasp, place | — | [IKEA BISSA Shoe Cabinet](https://www.ikea.com/us/en/p/bissa-shoe-cabinet-with-2-compartments-white-70530256/) |
+| `pbr_bookshelf` | 800 × 280 × 1056 | 21000 | free | — | home | grasp, place | — | [IKEA BILLY Bookcase](https://www.ikea.com/us/en/p/billy-bookcase-white-90522043/) |
+| `pbr_filing_cabinet` | 510 × 513 × 1196 | 42200 | free | — | home | grasp, place | — | [IKEA GALANT File Cabinet](https://www.ikea.com/us/en/p/galant-file-cabinet-white-80365185/) |
+| `pbr_wardrobe` | 780 × 564 × 1896 | 69000 | free | — | home | grasp, place | — | [IKEA BRIMNES Two-Door Wardrobe](https://www.ikea.com/us/en/p/brimnes-wardrobe-with-2-doors-white-30574799/) |
+| `pbr_drawer_chest` | 780 × 509 × 946 | 37000 | free | — | home | grasp, place | — | [IKEA BRIMNES Three-Drawer Dresser](https://www.ikea.com/us/en/p/brimnes-3-drawer-dresser-white-40572832/) |
+| `pbr_shoe_cabinet` | 490 × 336 × 926 | 17000 | free | — | home | grasp, place | — | [IKEA BISSA Shoe Cabinet](https://www.ikea.com/us/en/p/bissa-shoe-cabinet-with-2-compartments-white-70530256/) |
 | `pbr_bunk_bed` | 1982 × 1085 × 1580 | 61700 | free | — | home | grasp, place | — | [IKEA MYDAL Bunk Bed](https://www.ikea.com/us/en/p/mydal-bunk-bed-frame-pine-00531891/) |
 | `pbr_upholstered_bed` | 1620 × 2058 × 1059 | 41400 | free | — | home | grasp, place | — | [IKEA SLATTUM Upholstered Bed](https://www.ikea.com/us/en/p/slattum-upholstered-bed-frame-vissle-dark-gray-40571253/) |
-| `pbr_vanity_table` | 1000 × 514 × 770 | 28000 | free | — | home | grasp, place | — | [IKEA SYVDE Dressing Table](https://www.ikea.com/us/en/p/syvde-dressing-table-white-80430746/) |
-| `pbr_kitchen_trolley` | 337 × 441 × 801 | 7150 | free | — | home | grasp, place | — | [IKEA RÅSKOG Utility Cart](https://www.ikea.com/us/en/p/raskog-utility-cart-white-30586783/) |
-| `pbr_coat_rack` | 556 × 556 × 1822 | 4920 | free | — | home | grasp, place | — | [IKEA NIPÅSEN Coat Stand](https://www.ikea.com/us/en/p/nipasen-hat-and-coat-stand-black-50586150/) |
+| `pbr_vanity_table` | 1000 × 543 × 1322 | 28000 | free | — | home | grasp, place | — | [IKEA SYVDE Dressing Table](https://www.ikea.com/us/en/p/syvde-dressing-table-white-80430746/) |
+| `pbr_kitchen_trolley` | 353 × 441 × 806 | 7150 | free | — | home | grasp, place | — | [IKEA RÅSKOG Utility Cart](https://www.ikea.com/us/en/p/raskog-utility-cart-white-30586783/) |
+| `pbr_coat_rack` | 566 × 566 × 1822 | 4920 | free | — | home | grasp, place | — | [IKEA NIPÅSEN Coat Stand](https://www.ikea.com/us/en/p/nipasen-hat-and-coat-stand-black-50586150/) |
 
 ## home_accessories
 
@@ -2652,30 +2652,30 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `pbr_steam_iron` | 260 × 116 × 211 | 1520 | free | — | home | grasp, place | — | [BLACK+DECKER The Classic Steam Iron](https://blackanddeckerappliances.com/products/classic-traditional-steam-iron) |
-| `pbr_hair_dryer` | 187 × 96 × 231 | 510 | free | — | home | grasp, place | — | [Conair Mid-Size Hair Dryer](https://www.conair.com/mid-size-hair-dryer/303XN.html) |
+| `pbr_steam_iron` | 240 × 116 × 154 | 1520 | free | — | home | grasp, place | — | [BLACK+DECKER The Classic Steam Iron](https://blackanddeckerappliances.com/products/classic-traditional-steam-iron) |
+| `pbr_hair_dryer` | 314 × 96 × 232 | 510 | free | — | home | grasp, place | — | [Conair Mid-Size Hair Dryer](https://www.conair.com/mid-size-hair-dryer/303XN.html) |
 | `pbr_electric_shaver` | 71 × 69 × 180 | 184 | free | — | home | grasp, place | — | [Philips Dry Electric Shaver](https://www.documents.philips.com/assets/20220601/da090845a5be47189fe8aea701847e24.pdf#page=1) |
 | `pbr_electric_toothbrush` | 30 × 30 × 218 | 121 | free | — | home | grasp, place | — | [Oral-B Pro 1000 Toothbrush](https://oralb.com/en-us/products/electric-toothbrushes/pro-1000-delta-dental-rechargeable-electric-toothbrush-white/) |
-| `pbr_hairbrush` | 81 × 241 × 54 | 151 | free | — | home | grasp, place | — | [Conair Velvet Touch Paddle Brush](https://www.target.com/p/-/A-11446023) |
-| `pbr_spray_cleaner` | 114 × 92 × 252 | 873 | free | — | home | grasp, place | — | [Method All-Purpose Cleaner](https://methodproducts.com/products/all-purpose-cleaner-eucalyptus-rosemary-28-fl-oz) |
-| `pbr_detergent_jug` | 220 × 136 × 293 | 2620 | free | — | home | grasp, place | — | [Tide Original Liquid Laundry Detergent](https://prod-ca-en.tide.com/en-ca/shop/type/liquid/tide-original-liquid) |
-| `pbr_toilet_brush` | 112 × 112 × 392 | 246 | free | — | home | grasp, place | — | [IKEA BOLMEN Toilet Brush and Holder](https://www.ikea.com/us/en/p/bolmen-toilet-brush-holder-black-90574433/) |
-| `pbr_dustpan` | 314 × 392 × 92 | 314 | free | — | home | grasp, place | — | [Rubbermaid Commercial Dust Pan](https://www.homedepot.com/p/204643195) |
-| `pbr_floor_mop` | 246 × 244 × 1406 | 710 | free | — | home | grasp, place | — | [O-Cedar Microfiber Cloth Mop](https://www.ocedar.com/p/mops/microfiber-mops/microfiber-cloth-mop/) |
-| `pbr_laundry_basket` | 452 × 332 × 330 | 794 | free | — | home | grasp, place | — | [IKEA SLIBB Laundry Basket](https://www.ikea.com/us/en/p/slibb-flexible-laundry-basket-green-20567723/) |
-| `pbr_clothes_hanger` | 428 × 32 × 178 | 116 | free | — | home | grasp, place | — | [IKEA BUMERANG Hanger](https://www.ikea.com/us/en/p/bumerang-hanger-natural-30238543/) |
+| `pbr_hairbrush` | 83 × 243 × 54 | 151 | free | — | home | grasp, place | — | [Conair Velvet Touch Paddle Brush](https://www.target.com/p/-/A-11446023) |
+| `pbr_spray_cleaner` | 117 × 92 × 252 | 873 | free | — | home | grasp, place | — | [Method All-Purpose Cleaner](https://methodproducts.com/products/all-purpose-cleaner-eucalyptus-rosemary-28-fl-oz) |
+| `pbr_detergent_jug` | 216 × 137 × 293 | 2620 | free | — | home | grasp, place | — | [Tide Original Liquid Laundry Detergent](https://prod-ca-en.tide.com/en-ca/shop/type/liquid/tide-original-liquid) |
+| `pbr_toilet_brush` | 114 × 114 × 392 | 246 | free | — | home | grasp, place | — | [IKEA BOLMEN Toilet Brush and Holder](https://www.ikea.com/us/en/p/bolmen-toilet-brush-holder-black-90574433/) |
+| `pbr_dustpan` | 314 × 392 × 91 | 314 | free | — | home | grasp, place | — | [Rubbermaid Commercial Dust Pan](https://www.homedepot.com/p/204643195) |
+| `pbr_floor_mop` | 267 × 240 × 1406 | 710 | free | — | home | grasp, place | — | [O-Cedar Microfiber Cloth Mop](https://www.ocedar.com/p/mops/microfiber-mops/microfiber-cloth-mop/) |
+| `pbr_laundry_basket` | 454 × 332 × 330 | 794 | free | — | home | grasp, place | — | [IKEA SLIBB Laundry Basket](https://www.ikea.com/us/en/p/slibb-flexible-laundry-basket-green-20567723/) |
+| `pbr_clothes_hanger` | 418 × 26 × 184 | 116 | free | — | home | grasp, place | — | [IKEA BUMERANG Hanger](https://www.ikea.com/us/en/p/bumerang-hanger-natural-30238543/) |
 | `pbr_folded_towel` | 352 × 277 × 82 | 464 | free | — | home | grasp, place | — | [IKEA BROKGLIM Bath Towel](https://www.ikea.com/us/en/p/brokglim-bath-towel-dark-blue-80612044/) |
-| `pbr_toilet_paper` | 124 × 156 × 102 | 195 | free | — | home | grasp, place | — | [Angel Soft Toilet Paper (one roll)](https://www.walmart.com/ip/303519145) |
-| `pbr_tissue_box` | 119 × 119 × 196 | 210 | free | — | home | grasp, place | — | [Kleenex Ultra Soft Cube Box](https://www.kleenex.com/en-us/products/ultra-soft-facial-tissues-cube-box) |
+| `pbr_toilet_paper` | 141 × 152 × 103 | 195 | free | — | home | grasp, place | — | [Angel Soft Toilet Paper (one roll)](https://www.walmart.com/ip/303519145) |
+| `pbr_tissue_box` | 124 × 120 × 223 | 210 | free | — | home | grasp, place | — | [Kleenex Ultra Soft Cube Box](https://www.kleenex.com/en-us/products/ultra-soft-facial-tissues-cube-box) |
 | `pbr_wall_clock` | 380 × 56 × 380 | 1150 | free | — | home | grasp, place | — | [IKEA BONDIS Wall Clock](https://www.ikea.com/us/en/p/bondis-wall-clock-black-10543092/) |
 | `pbr_alarm_clock` | 108 × 56 × 157 | 289 | free | — | home | grasp, place | — | [IKEA DEKAD Alarm Clock](https://www.ikea.com/us/en/p/dekad-alarm-clock-black-30540479/) |
-| `pbr_picture_frame` | 231 × 34 × 284 | 511 | free | — | home | grasp, place | — | [IKEA RÖDALM Picture Frame](https://www.ikea.com/us/en/p/roedalm-frame-black-50548889/) |
-| `pbr_tabletop_mirror` | 218 × 134 × 332 | 530 | free | — | home | grasp, place | — | [IKEA TRENSUM Mirror](https://www.ikea.com/us/en/p/trensum-mirror-stainless-steel-24524485/) |
+| `pbr_picture_frame` | 231 × 42 × 284 | 511 | free | — | home | grasp, place | — | [IKEA RÖDALM Picture Frame](https://www.ikea.com/us/en/p/roedalm-frame-black-50548889/) |
+| `pbr_tabletop_mirror` | 237 × 134 × 332 | 530 | free | — | home | grasp, place | — | [IKEA TRENSUM Mirror](https://www.ikea.com/us/en/p/trensum-mirror-stainless-steel-24524485/) |
 | `pbr_scented_candle` | 76 × 76 × 80 | 275 | free | — | home | grasp, place | — | [IKEA LOTSFÅGEL Scented Candle](https://www.ikea.com/us/en/p/lotsfagel-scented-candle-in-glass-fresh-linen-white-20608436/) |
-| `pbr_backpack` | 313 × 322 × 476 | 520 | free | — | home | grasp, place | — | [JanSport SuperBreak Plus Backpack](https://www.jansport.com/en-us/products/superbreak-plus-js0a4que) |
-| `pbr_baseball_cap` | 191 × 282 × 130 | 104 | free | — | home | grasp, place | — | [Nike Club Unstructured Cap](https://www.nike.com/t/club-unstructured-cap-LgVpnf/FZ5698-104) |
-| `pbr_running_shoe` | 294 × 109 × 124 | 278 | free | — | home | grasp, place | — | [Nike Pegasus 42 (one shoe)](https://www.nike.com/t/pegasus-42-mens-road-running-shoes-S1bYkOza/IB1873-020) |
-| `pbr_umbrella` | 115 × 94 × 774 | 447 | free | — | home | grasp, place | — | [IKEA KNALLA Umbrella](https://www.ikea.com/us/en/p/knalla-umbrella-black-60282332/) |
+| `pbr_backpack` | 313 × 314 × 476 | 520 | free | — | home | grasp, place | — | [JanSport SuperBreak Plus Backpack](https://www.jansport.com/en-us/products/superbreak-plus-js0a4que) |
+| `pbr_baseball_cap` | 189 × 281 × 119 | 104 | free | — | home | grasp, place | — | [Nike Club Unstructured Cap](https://www.nike.com/t/club-unstructured-cap-LgVpnf/FZ5698-104) |
+| `pbr_running_shoe` | 293 × 108 × 130 | 278 | free | — | home | grasp, place | — | [Nike Pegasus 42 (one shoe)](https://www.nike.com/t/pegasus-42-mens-road-running-shoes-S1bYkOza/IB1873-020) |
+| `pbr_umbrella` | 122 × 104 × 774 | 447 | free | — | home | grasp, place | — | [IKEA KNALLA Umbrella](https://www.ikea.com/us/en/p/knalla-umbrella-black-60282332/) |
 | `pbr_sunglasses` | 143 × 144 × 46 | 39 | free | — | home | grasp, place | — | [Ray-Ban Original Wayfarer Classic Sunglasses](https://www.ray-ban.com/usa/sunglasses/RB2140%20MALE%20072-original%20wayfarer%20classic-black/805289126577) |
 
 ## sports_outdoors
@@ -2688,27 +2688,27 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_soccer_ball` | 220 × 220 × 220 | 430 | free | — | recreation | grasp, place | — | [Wilson City Soccer Ball](https://www.wilson.com/en-us/products/city-soccer-ball-ws20005) |
 | `pbr_baseball` | 74 × 74 × 73 | 145 | free | — | recreation | grasp, place | — | [Rawlings MLB Official Baseball](https://www.rawlings.com/product/EA-ROMLB.html) |
 | `pbr_tennis_ball` | 66 × 66 × 66 | 58 | free | — | recreation | grasp, place | — | [Wilson US Open Regular Duty Tennis Ball](https://www.wilson.com/en-us/products/us-open-regular-duty-3-ball-can-24-pack-t107300) |
-| `pbr_rugby_ball` | 299 × 193 × 193 | 440 | free | — | recreation | grasp, place | — | [Gilbert Barbarian 2.0 Match Ball](https://www.gilbertrugby.com/en-eu/collections/rugby-balls/products/barbarian-2-0-match-ball) |
+| `pbr_rugby_ball` | 299 × 193 × 195 | 440 | free | — | recreation | grasp, place | — | [Gilbert Barbarian 2.0 Match Ball](https://www.gilbertrugby.com/en-eu/collections/rugby-balls/products/barbarian-2-0-match-ball) |
 | `pbr_tennis_racket` | 298 × 606 × 38 | 305 | free | — | recreation | grasp, place | — | [Wilson Blade 98 V10 Tennis Racket](https://www.wilson.com/en-us/products/blade-98-16x19-v10-tennis-racket-wr20780) |
 | `pbr_badminton_racket` | 208 × 626 × 28 | 85 | free | — | recreation | grasp, place | — | [Yonex Astrox 01 Clear Badminton Racquet](https://www.yonex.com/products/astrox-01-clear) |
 | `pbr_baseball_bat` | 68 × 68 × 838 | 890 | free | — | recreation | grasp, place | — | [Louisville Slugger Genuine Mix Baseball Bat](https://www.slugger.com/en-us/products/genuine-mix-unfinished-natural-baseball-bat-wbl2689) |
-| `pbr_golf_club` | 266 × 114 × 1160 | 330 | free | — | recreation | grasp, place | — | [TaylorMade Qi4D Driver](https://www.taylormadegolf.com/Qi4D-Driver/DW-TC441.html) |
-| `pbr_hockey_stick` | 465 × 36 × 1616 | 385 | free | — | recreation | grasp, place | — | [Bauer ADV One Senior Hockey Stick](https://uk.bauer.com/products/bauer-adv-one-hockey-stick-senior) |
-| `pbr_kettlebell` | 214 × 165 × 268 | 16000 | free | — | recreation | grasp, place | — | [Rogue Kettlebell](https://www.roguefitness.com/gb/rogue-kettlebells-eu) |
-| `pbr_medicine_ball` | 362 × 363 × 363 | 6360 | free | — | recreation | grasp, place | — | [Rogue Medicine Ball](https://www.roguefitness.com/rogue-medicine-balls) |
-| `pbr_foam_roller` | 462 × 152 × 152 | 530 | free | — | recreation | grasp, place | — | [Rogue High Density Foam Roller](https://www.roguefitness.com/rogue-high-density-foam-roller) |
+| `pbr_golf_club` | 266 × 110 × 1160 | 330 | free | — | recreation | grasp, place | — | [TaylorMade Qi4D Driver](https://www.taylormadegolf.com/Qi4D-Driver/DW-TC441.html) |
+| `pbr_hockey_stick` | 464 × 36 × 1616 | 385 | free | — | recreation | grasp, place | — | [Bauer ADV One Senior Hockey Stick](https://uk.bauer.com/products/bauer-adv-one-hockey-stick-senior) |
+| `pbr_kettlebell` | 212 × 166 × 268 | 16000 | free | — | recreation | grasp, place | — | [Rogue Kettlebell](https://www.roguefitness.com/gb/rogue-kettlebells-eu) |
+| `pbr_medicine_ball` | 362 × 364 × 363 | 6360 | free | — | recreation | grasp, place | — | [Rogue Medicine Ball](https://www.roguefitness.com/rogue-medicine-balls) |
+| `pbr_foam_roller` | 462 × 158 × 158 | 530 | free | — | recreation | grasp, place | — | [Rogue High Density Foam Roller](https://www.roguefitness.com/rogue-high-density-foam-roller) |
 | `pbr_yoga_block` | 228 × 152 × 102 | 196 | free | — | recreation | grasp, place | — | [Gaiam Yoga Essentials Block](https://www.gaiam.com/products/95-1407) |
-| `pbr_ab_roller` | 314 × 182 × 182 | 608 | free | — | recreation | grasp, place | — | [Rogue Ab Wheel](https://www.roguefitness.com/rogue-ab-wheel) |
-| `pbr_bicycle_helmet` | 223 × 288 × 228 | 266 | free | — | recreation | grasp, place | — | [Giro Register II Helmet](https://www.giro.com/product/register-ii-helmet/100000000200000174.html) |
-| `pbr_boxing_glove` | 162 × 246 × 121 | 397 | free | — | recreation | grasp, place | — | [Everlast Classic Boxing Glove (one from pair)](https://www.everlast.com/products/classic-boxing-gloves) |
-| `pbr_swim_goggles` | 168 × 49 × 188 | 47 | free | — | recreation | grasp, place | — | [Speedo Hydrosity Mirrored Goggles](https://us.speedo.com/hydrosity-mirrored-goggles-gray/13236118.html) |
-| `pbr_roller_skate` | 270 × 149 × 272 | 1340 | free | — | recreation | grasp, place | — | [Impala Quad Skate White Ice (one skate)](https://impalarollerskates.com/products/impala-quad-skate-white-ice) |
-| `pbr_carabiner` | 74 × 22 × 103 | 94 | free | — | recreation | grasp, place | — | [Black Diamond RockLock Twistlock Carabiner](https://eu.blackdiamondequipment.com/products/rocklock-twistlock-carabiner) |
-| `pbr_camping_mug` | 90 × 67 × 58 | 90 | free | — | recreation | grasp, place | — | [GSI Outdoors Enamelware Camp Cup](https://gsioutdoors.com/products/4-fl-oz-cup) |
-| `pbr_hiking_boot` | 294 × 109 × 156 | 496 | free | — | recreation | grasp, place | — | [Merrell Moab 3 Mid GTX (one boot)](https://www.merrell.com/US/en/moab-3-mid-gore-tex/52469M.html) |
-| `pbr_trekking_pole` | 97 × 56 × 1256 | 246 | free | — | recreation | grasp, place | — | [Black Diamond Explorer 2 Trekking Pole (one from pair)](https://blackdiamondequipment.com/products/explorer-2-trekking-poles) |
-| `pbr_binoculars` | 130 × 158 × 58 | 585 | free | — | recreation | grasp, place | — | [Nikon PROSTAFF P3 10x42 Binoculars](https://www.nikonusa.com/p/prostaff-p3-10x42/16777) |
-| `pbr_gas_canister` | 114 × 114 × 98 | 375 | free | — | recreation | grasp, place | — | [MSR IsoPro Fuel Canister](https://www.rei.com/product/651555/msr-isopro-fuel-canister-8-oz-227-g) |
+| `pbr_ab_roller` | 314 × 186 × 186 | 608 | free | — | recreation | grasp, place | — | [Rogue Ab Wheel](https://www.roguefitness.com/rogue-ab-wheel) |
+| `pbr_bicycle_helmet` | 223 × 288 × 233 | 266 | free | — | recreation | grasp, place | — | [Giro Register II Helmet](https://www.giro.com/product/register-ii-helmet/100000000200000174.html) |
+| `pbr_boxing_glove` | 162 × 244 × 121 | 397 | free | — | recreation | grasp, place | — | [Everlast Classic Boxing Glove (one from pair)](https://www.everlast.com/products/classic-boxing-gloves) |
+| `pbr_swim_goggles` | 158 × 49 × 181 | 47 | free | — | recreation | grasp, place | — | [Speedo Hydrosity Mirrored Goggles](https://us.speedo.com/hydrosity-mirrored-goggles-gray/13236118.html) |
+| `pbr_roller_skate` | 293 × 152 × 274 | 1340 | free | — | recreation | grasp, place | — | [Impala Quad Skate White Ice (one skate)](https://impalarollerskates.com/products/impala-quad-skate-white-ice) |
+| `pbr_carabiner` | 74 × 21 × 105 | 94 | free | — | recreation | grasp, place | — | [Black Diamond RockLock Twistlock Carabiner](https://eu.blackdiamondequipment.com/products/rocklock-twistlock-carabiner) |
+| `pbr_camping_mug` | 99 × 67 × 59 | 90 | free | — | recreation | grasp, place | — | [GSI Outdoors Enamelware Camp Cup](https://gsioutdoors.com/products/4-fl-oz-cup) |
+| `pbr_hiking_boot` | 293 × 108 × 172 | 496 | free | — | recreation | grasp, place | — | [Merrell Moab 3 Mid GTX (one boot)](https://www.merrell.com/US/en/moab-3-mid-gore-tex/52469M.html) |
+| `pbr_trekking_pole` | 134 × 56 × 1260 | 246 | free | — | recreation | grasp, place | — | [Black Diamond Explorer 2 Trekking Pole (one from pair)](https://blackdiamondequipment.com/products/explorer-2-trekking-poles) |
+| `pbr_binoculars` | 130 × 173 × 58 | 585 | free | — | recreation | grasp, place | — | [Nikon PROSTAFF P3 10x42 Binoculars](https://www.nikonusa.com/p/prostaff-p3-10x42/16777) |
+| `pbr_gas_canister` | 114 × 114 × 100 | 375 | free | — | recreation | grasp, place | — | [MSR IsoPro Fuel Canister](https://www.rei.com/product/651555/msr-isopro-fuel-canister-8-oz-227-g) |
 
 ## office_devices
 
@@ -2718,29 +2718,29 @@ Use `ra.search()` for all 10,919 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `pbr_laptop` | 305 × 215 × 210 | 1250 | free | — | office | grasp, place | — | [Apple MacBook Air](https://www.apple.com/macbook-air/specs/) |
 | `pbr_mechanical_keyboard` | 361 × 153 × 39 | 980 | free | — | office | grasp, place | — | [Logitech G PRO Mechanical Gaming Keyboard](https://www.logitechg.com/en-us/shop/p/pro-mechanical-gaming-keyboard) |
-| `pbr_ergonomic_mouse` | 76 × 108 × 84 | 126 | free | — | office | grasp, place | — | [Logitech Lift Vertical Mouse](https://www.logitech.com/en-us/shop/p/lift-vertical-ergonomic-mouse.910-006467) |
+| `pbr_ergonomic_mouse` | 76 × 108 × 79 | 126 | free | — | office | grasp, place | — | [Logitech Lift Vertical Mouse](https://www.logitech.com/en-us/shop/p/lift-vertical-ergonomic-mouse.910-006467) |
 | `pbr_monitor` | 609 × 186 × 454 | 4180 | free | — | office | grasp, place | — | [Dell SE2726H Monitor](https://www.dell.com/en-us/shop/monitors/apd/dell-27-monitor-se2726h/se2726h/1jvr9) |
-| `pbr_webcam` | 95 × 80 × 60 | 158 | free | — | office | grasp, place | — | [Logitech C920 PRO HD Webcam](https://www.logitech.com/en-eu/shop/p/c920-pro-hd-webcam) |
+| `pbr_webcam` | 95 × 80 × 63 | 158 | free | — | office | grasp, place | — | [Logitech C920 PRO HD Webcam](https://www.logitech.com/en-eu/shop/p/c920-pro-hd-webcam) |
 | `pbr_headphones` | 239 × 95 × 249 | 251 | free | — | office | grasp, place | — | [Sony WH-1000XM5 Headphones](https://www.sony.com/electronics/support/wireless-bluetooth-headphones/wh-1000xm5/specifications) |
 | `pbr_wireless_earbuds` | 55 × 21 × 36 | 11 | free | — | office | grasp, place | — | [Apple AirPods Pro 2 Earbuds](https://support.apple.com/en-us/111834) |
-| `pbr_bluetooth_speaker` | 200 × 72 × 70 | 550 | free | — | office | grasp, place | — | [JBL Flip 6 Speaker](https://www.jbl.com/FLIP-6-.html) |
-| `pbr_game_controller` | 172 × 126 × 64 | 289 | free | — | office | grasp, place | — | [Xbox Wireless Controller Pulse Red](https://news.xbox.com/en-us/2021/01/11/introducing-new-xbox-wireless-controller-pulse-red/) |
-| `pbr_vr_headset` | 228 × 275 × 170 | 515 | free | — | office | grasp, place | — | [Meta Quest 3 Headset](https://www.meta.com/quest/quest-3/buy-now/) |
-| `pbr_dslr_camera` | 148 × 94 × 116 | 1005 | free | — | office | grasp, place | — | [Nikon D850 DSLR](https://www.nikonusa.com/p/d850/1585) |
-| `pbr_camera_lens` | 76 × 73 × 75 | 185 | free | — | office | grasp, place | — | [Nikon AF-S NIKKOR 50mm f/1.8G](https://www.nikonusa.com/p/af-s-nikkor-50mm-f18g/2199) |
-| `pbr_action_camera` | 72 × 54 × 64 | 159 | free | — | office | grasp, place | — | [GoPro HERO13 Black](https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html) |
-| `pbr_tripod` | 704 × 807 × 1435 | 1450 | free | — | office | grasp, place | — | [Manfrotto Compact Advanced Aluminium Tripod](https://www.manfrotto.com/global-en/compact-advanced-aluminium-tripod-with-ball-head-black-mkcompactadvbh/) |
-| `pbr_camera_flash` | 75 × 100 × 172 | 360 | free | — | office | grasp, place | — | [Nikon SB-700 Speedlight](https://www.nikonusa.com/p/sb-700-af-speedlight/4808/overview) |
+| `pbr_bluetooth_speaker` | 202 × 72 × 70 | 550 | free | — | office | grasp, place | — | [JBL Flip 6 Speaker](https://www.jbl.com/FLIP-6-.html) |
+| `pbr_game_controller` | 166 × 128 × 68 | 289 | free | — | office | grasp, place | — | [Xbox Wireless Controller Pulse Red](https://news.xbox.com/en-us/2021/01/11/introducing-new-xbox-wireless-controller-pulse-red/) |
+| `pbr_vr_headset` | 219 × 275 × 166 | 515 | free | — | office | grasp, place | — | [Meta Quest 3 Headset](https://www.meta.com/quest/quest-3/buy-now/) |
+| `pbr_dslr_camera` | 148 × 100 × 116 | 1005 | free | — | office | grasp, place | — | [Nikon D850 DSLR](https://www.nikonusa.com/p/d850/1585) |
+| `pbr_camera_lens` | 76 × 76 × 76 | 185 | free | — | office | grasp, place | — | [Nikon AF-S NIKKOR 50mm f/1.8G](https://www.nikonusa.com/p/af-s-nikkor-50mm-f18g/2199) |
+| `pbr_action_camera` | 72 × 58 × 68 | 159 | free | — | office | grasp, place | — | [GoPro HERO13 Black](https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html) |
+| `pbr_tripod` | 704 × 807 × 1446 | 1450 | free | — | office | grasp, place | — | [Manfrotto Compact Advanced Aluminium Tripod](https://www.manfrotto.com/global-en/compact-advanced-aluminium-tripod-with-ball-head-black-mkcompactadvbh/) |
+| `pbr_camera_flash` | 76 × 100 × 172 | 360 | free | — | office | grasp, place | — | [Nikon SB-700 Speedlight](https://www.nikonusa.com/p/sb-700-af-speedlight/4808/overview) |
 | `pbr_wireless_router` | 280 × 182 × 228 | 632 | free | — | office | grasp, place | — | [TP-Link Archer AX55 Router](https://www.tp-link.com/us/home-networking/wifi-router/archer-ax55/) |
-| `pbr_external_drive` | 179 × 46 × 130 | 1120 | free | — | office | grasp, place | — | [Seagate Expansion Desktop External Drive](https://www.seagate.com/products/personal-storage-devices/expansion-desktop-external-hard-drive/) |
+| `pbr_external_drive` | 179 × 50 × 130 | 1120 | free | — | office | grasp, place | — | [Seagate Expansion Desktop External Drive](https://www.seagate.com/products/personal-storage-devices/expansion-desktop-external-hard-drive/) |
 | `pbr_usb_charger` | 42 × 28 × 60 | 61 | free | — | office | grasp, place | — | [Apple 20W USB-C Power Adapter](https://www.apple.com/shop/product/mwvv3am/a/20w-usb-c-power-adapter) |
-| `pbr_charging_pad` | 142 × 220 × 12 | 136 | free | — | office | grasp, place | — | [Belkin BoostCharge Pro Qi2 Charging Pad](https://www.belkin.com/p/magnetic-wireless-charging-pad-with-qi2-15w/WIA011fqWH.html) |
-| `pbr_smartwatch` | 42 × 235 × 14 | 52 | free | — | office | grasp, place | — | [Apple Watch Series 12](https://www.apple.com/apple-watch-series-12/specs/) |
+| `pbr_charging_pad` | 142 × 221 × 12 | 136 | free | — | office | grasp, place | — | [Belkin BoostCharge Pro Qi2 Charging Pad](https://www.belkin.com/p/magnetic-wireless-charging-pad-with-qi2-15w/WIA011fqWH.html) |
+| `pbr_smartwatch` | 42 × 232 × 18 | 52 | free | — | office | grasp, place | — | [Apple Watch Series 12](https://www.apple.com/apple-watch-series-12/specs/) |
 | `pbr_desk_fan` | 180 × 96 × 233 | 721 | free | — | office | grasp, place | — | [Vornado PEBL Desk Fan](https://vornado.com/products/vornado-pebl-portable-desk-fan-gray) |
 | `pbr_laser_printer` | 435 × 444 × 342 | 10400 | free | — | office | grasp, place | — | [Brother MFC7340 Laser Printer](https://www.brother-usa.com/p/laser-printers/MFC7340) |
-| `pbr_barcode_scanner` | 68 × 106 × 196 | 166 | free | — | office | grasp, place | — | [Zebra DS2208 Scanner](https://www.zebra.com/us/en/products/scanners/general-purpose-handheld-scanners/ds2200-series/ds2208.html) |
+| `pbr_barcode_scanner` | 68 × 110 × 196 | 166 | free | — | office | grasp, place | — | [Zebra DS2208 Scanner](https://www.zebra.com/us/en/products/scanners/general-purpose-handheld-scanners/ds2200-series/ds2208.html) |
 | `pbr_label_maker` | 117 × 219 × 56 | 350 | free | — | office | grasp, place | — | [DYMO LabelManager 160](https://www.dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SAP_2175086.html) |
-| `pbr_desk_microphone` | 138 × 138 × 292 | 1530 | free | — | office | grasp, place | — | [Logitech Yeti USB Microphone](https://www.logitechg.com/en-us/shop/p/yeti-premium-usb-microphone.988-000100) |
+| `pbr_desk_microphone` | 148 × 138 × 292 | 1530 | free | — | office | grasp, place | — | [Logitech Yeti USB Microphone](https://www.logitechg.com/en-us/shop/p/yeti-premium-usb-microphone.988-000100) |
 
 ## cutlery
 

@@ -1,6 +1,6 @@
 # Studio 200 photorealism audit
 
-This audit applies to the [original archive](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200-0.21.0.zip). See the [revised gallery](studio200.md) and [54 visual comparisons](studio200-comparison.pdf) for the subsequent changes.
+This audit applies to the [original archive](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200-0.21.0.zip). See the [revised gallery](studio200.md) and [198 visual comparisons](studio200-comparison.pdf) for the subsequent changes.
 
 **195 of 200 models need visible changes.** Five are ready for comparison with photographs. I would approve none of the 200 as photorealistic on the available evidence.
 

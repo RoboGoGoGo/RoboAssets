@@ -2,18 +2,28 @@
 
 [Download all 200 designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-0.21.0.zip) · [Numbered inventory](studio200.csv) · [Open in local Studio](http://127.0.0.1:3019/?q=studio200&sort=latest)
 
-[Compare 54 models before and after the revision](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-comparison.pdf) · [Read the original photorealism audit](studio200-audit.md)
+[Compare all 198 revised models](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-comparison.pdf) · [Read the original photorealism audit](studio200-audit.md)
 
-## Visual revision
+## Visual revisions
 
-The revised pack keeps the original 200 IDs and inventory order. **54 models received targeted changes** including 53 updated native recipes and a revised soccer ball surface. The remaining 144 procedural models received shared shading, material or mapping changes. Both Classic knives are unchanged. All 198 changed GLBs have new Studio previews. The original audit describes the earlier files. Photographic fidelity remains unverified.
+Both revisions preserve all 200 IDs and the inventory order. **198 models received individual visual changes** across eight categories. The two Classic knives remain unchanged. The [35-page comparison](studio200-comparison.pdf) pairs the original preview on the left with the latest Studio render on the right. Pages 34 and 35 add Blender renders from behind or below for twelve models. These renders show differences between revisions. Photographic fidelity remains unverified.
 
-- **Kitchen and hardware** · The colander has 360 through-holes. The hinge has countersunk holes in each leaf. The combination wrench has shaped jaws and a clear twelve-point ring. The pipe elbow now has a continuous bore.
-- **Food and soft goods** · Fifteen groceries have continuous skins with 1024 × 512 color and normal maps. The towel is a single folded strip. The upholstery uses curved, seamed covers.
-- **Optics** · The French press, jug, coffee table, candle and sunglasses use `KHR_materials_transmission`. A viewer without support for that glTF extension can display opaque surfaces.
-- **Controls and sports** · The laptop, keyboard, label maker and multimeter have printed legends. Screen contents are illustrative. The baseball has paired stitches, and basketball channels and the tennis ball seam follow the spherical surface.
+The [first revision](https://github.com/RoboGoGoGo/RoboAssets/blob/b427f9d4795e1ee5995aa76ea97d472ffd025e9b/docs/studio200.md) targeted 54 models and updated shared shading. The second changed both the GLB and the native GGG definition for **147 models**, including 144 more designs and further work on the adjustable wrench, flash and printer.
 
-The [comparison PDF](studio200-comparison.pdf) shows the original at left and the revised export at right. The [original download](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200-0.21.0.zip) remains available for reproducibility.
+| Category | Changed in the second revision | Selected changes |
+| --- | ---: | --- |
+| Kitchenware | 15 | Overlapping shear blades, formed utensils, fluted reamer and fitted cookware handles |
+| Groceries | 10 | Coconut fibres, layered fruit bracts, rolled dough, tapered fish body and fins |
+| Tools | 23 | Shaped plier jaws, toothed blades, chuck jaws and a recessed driver socket |
+| Machine elements | 20 | Profiled threads, open bearing cages, split collars and gear teeth |
+| Furniture | 14 | Contoured fabric seat, tabletop bevels, cabinet pulls and caster forks |
+| Household items | 22 | Pleated paper, a hollow cap, laced running shoe and shaped iron soleplate |
+| Sports and outdoor gear | 21 | Racket string beds, open helmet, curved glove cuff, skate and boot |
+| Office and electronics | 22 | Lens contacts, rear controls, watch strap holes, fan blades and paper path |
+
+The [original archive](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200-0.21.0.zip) and [first comparison PDF](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/b427f9d4795e1ee5995aa76ea97d472ffd025e9b/docs/studio200-comparison.pdf) remain available. The original audit grades apply only to the first release.
+
+Glass and tinted lenses on the French press, jug, coffee table, candle, sunglasses and swimming goggles use `KHR_materials_transmission`. Viewers without this glTF extension can show opaque surfaces. Printed labels, measurements, weights and display readings are illustrative.
 
 ## Package and limitations
 
@@ -23,7 +33,7 @@ The gallery shows the exported geometry in Studio. Each design is framed indepen
 
 The [local checks](../tests/test_studio200.py) verify counts, unique exports, scale, closed parts, material maps, native definitions, simulation steps and reset. Studio also compares the served geometry, native files and previews with the archive.
 
-The SHA-256 digest of this archive is `e50699ce0cc93a814310782e4037fa3c618ac4680ab036fdc941928e1f950dd0`.
+The SHA-256 digest of this archive is `5dbe0f47f384b68eeb38960b076df030da6ff8fd4ceafa914af79cea1295e29c`.
 
 ## 1–25 · Kitchenware
 

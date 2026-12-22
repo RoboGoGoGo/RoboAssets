@@ -4,7 +4,64 @@ from math import cos, sin
 
 import numpy as np
 
+from .forms import _join, _strip
 from .parts import orbit
+
+
+def _bagel():
+    b = np.arange(36) * np.pi / 18
+    rings = []
+    for a in np.arange(96) * np.pi / 48:
+        w = 22 + 1.65 * sin(3 * a) + 0.61 * sin(7 * a)
+        r = 34 + 1.7 * cos(4 * a) + w * np.cos(b)
+        z = w * np.sin(b) + 0.6 * np.sin(11 * a + b)
+        rings.append(np.c_[r * cos(a), r * sin(a), np.maximum(z, 0.19 * z - 13)])
+    return _join([_strip(np.asarray(rings + [rings[0]])[:, ::-1])])
+
+
+def _roll():
+    rings = []
+    for a in np.linspace(0, 6.4 * np.pi, 180):
+        r = 6 + a * 2.51
+        h = 44 + 1.6 * sin(2 * a) - 0.28 * a
+        rings.append(
+            [
+                ((r + w) * cos(a), (r + w) * sin(a), z)
+                for w, z in [
+                    (-7, 2),
+                    (-8, 6),
+                    (-8, h - 3),
+                    (-6, h + 2),
+                    (0, h + 4),
+                    (6, h + 2),
+                    (8, h - 3),
+                    (8, 6),
+                    (6, 1),
+                    (1, 0),
+                ]
+            ]
+        )
+    return _strip(rings, ends=True)
+
+
+def _bract(x, y, z, length, width):
+    dx, dy = np.array([x, y]) / np.hypot(x, y)
+    rings = []
+    for q in np.linspace(0, 1, 12):
+        w = width * (1 - 0.98 * q**1.65)
+        d = -8 + q * 18 + q**5 * 6
+        rings.append(
+            [
+                (
+                    x + dx * (d + t - 3 * u * u) - dy * w * u,
+                    y + dy * (d + t - 3 * u * u) + dx * w * u,
+                    z + length * q,
+                )
+                for t in (1, -1)
+                for u in np.linspace(-t, t, 9)
+            ]
+        )
+    return _strip(rings, ends=True)
 
 
 def build(m, key):
@@ -37,23 +94,23 @@ def build(m, key):
         m.oval("bark", 4, 4, 63, 11, 10, 6)
     elif key == "coconut":
         m.mass = 749
-        m.oval("bark", 0, 0, 0, 122, 119, 141, 3, 0.065)
+        m.add("bark", (0, 0, 0), (122, 119, 141), "produce", key)
         for x, y in orbit(3, 14):
-            m.oval("iron", x, y, 66, 10, 10, 6)
+            m.oval("38211b", x, y, 69, 11, 12, 4)
+            m.loop("bark", x, y, 69, 12, 13, 1.2)
     elif key == "dragon_fruit":
         m.mass = 360
-        m.oval("ca2862", 0, 0, 0, 91, 86, 121, 6, 0.052)
-        for j in range(4):
-            for x, y in orbit(6, 42 - j * 2, j * 0.48):
-                z = -44 + 26 * j
+        m.add("ca2862", (0, 0, 0), (91, 86, 121), "produce", key)
+        for j, (z, r) in enumerate([(-48, 31), (-31, 39), (-12, 43), (11, 41), (32, 31), (47, 18)]):
+            for i, (x, y) in enumerate(orbit(7, r, j * 0.47)):
+                length = 30 + 4 * sin(i * 8) + j
+                m.sculpt("de305f", _bract, x, y, z, length, 15 - j)
                 m.tube(
-                    "ca2862",
-                    [6, 10, 1],
-                    (0.68 * x, 0.68 * y, z),
-                    (x, y, z + 10),
-                    (1.18 * x, 1.18 * y, z + 40),
+                    "rind",
+                    [2.1, 0.4],
+                    (x * (1 + 11 / r), y * (1 + 11 / r), z + 0.93 * length),
+                    (x * (1 + 19 / r), y * (1 + 19 / r), z + length + 6),
                 )
-                m.tube("rind", [4, 0.7], (1.1 * x, 1.1 * y, z + 31), (1.2 * x, 1.2 * y, z + 43))
     elif key in ("broccoli", "cauliflower"):
         green = key == "broccoli"
         m.mass = 316 if green else 780
@@ -119,7 +176,13 @@ def build(m, key):
         )
         for x, a in [(-35, 1), (-6, -1), (33, 1)]:
             m.tube("tuber", [13, 11, 8], (x, 0, 0), (x + 3, 25 * a, 2), (x + 14, 38 * a, 6))
+            m.oval("tuber", x + 4, 24 * a, 2, 25, 24, 22, 5, 0.04)
             m.oval("flesh", x + 14, 39 * a, 6, 10, 9, 10)
+            m.oval("tuber", x - 4, 20 * a, 11, 11, 12, 10)
+            for i in range(3):
+                m.loop("a57647", x + 1, 12 * a + i * 3 * a, 1, 23.5, 22, 0.52, "y")
+        for x in (-59, 58):
+            m.cylinder("flesh", x, 0 if x < 0 else -6, 0, 8, 3, "x")
     elif key == "croissant":
         m.mass = 78
         m.add("pastry", (0, 0, 0), (176, 107, 54), "produce", key)
@@ -128,11 +191,23 @@ def build(m, key):
         m.add("bread", (0, 0, 0), (530, 78, 77), "produce", key)
     elif key == "bagel":
         m.mass = 115
-        m.loop("bread", 0, 0, 0, 70, 70, 22, n=48)
-        for j in range(27):
+        m.sculpt("bread", _bagel)
+        for j in range(58):
             a = j * 2.4
-            r = 35 + sin(14 * j) * 11
-            m.oval("flesh", cos(a) * r, sin(a) * r, 21 - (r - 35) ** 2 / 43, 4, 2, 2)
+            w = 22 + 1.65 * sin(3 * a) + 0.61 * sin(7 * a)
+            b = 1.56 + 0.69 * sin(14 * j)
+            r = 34 + 1.7 * cos(4 * a) + w * cos(b)
+            z = w * sin(b) + 0.6 * sin(11 * a + b)
+            dx, dy = 1.96 * cos(j), 1.96 * sin(j)
+            x, y = r * cos(a), r * sin(a)
+            m.tube(
+                "flesh",
+                [0.28, 1, 0.32],
+                (x - dx, y - dy, z),
+                (x, y, z + 0.38),
+                (x + dx, y + dy, z),
+                sides=7,
+            )
     elif key == "pretzel":
         m.mass = 133
         path = [
@@ -160,46 +235,128 @@ def build(m, key):
                 for a, b in zip(path, path[1:], strict=False)
                 for f in (0.75, 0.25)
             ]
-        m.tube("crust", 12, *path)
-        for x, y, z in path[::3]:
-            m.oval("white", x, y, z + 11.5, 3, 4, 3)
+        widths = [
+            12 + 1.25 * sin(i * 0.27) - 2 * np.exp(-((x / 24) ** 2))
+            for i, (x, y, z) in enumerate(path)
+        ]
+        m.tube("crust", widths, *path, sides=24)
+        for j, (x, y, z) in enumerate(path):
+            if j % 3 != 1:
+                m.cylinder(
+                    "white",
+                    x + 5 * sin(j),
+                    y + 5 * cos(j * 5),
+                    z + widths[j] - 1,
+                    1.2 + 0.52 * sin(j * 14),
+                    2,
+                    sides=5,
+                )
     elif key == "cinnamon_roll":
         m.mass = 212
-        m.cylinder("pastry", 0, 0, 21, 61, 42)
-        for r, mat, z in [(9, "bread", 42), (3, "flesh", 49)]:
+        m.sculpt("pastry", _roll)
+        for w, z, mat, r in [(7, 43, "crust", 1.3), (-2, 48, "flesh", 2.1)]:
             m.tube(
                 mat,
-                r,
-                *(
-                    (i * 0.42 * cos(i * 0.155), i * 0.42 * sin(i * 0.155), z - i * 0.03)
-                    for i in range(6, 138)
-                ),
+                [r * (1 + 0.25 * sin(i * 0.38)) for i in range(160)],
+                *[
+                    (
+                        (6 + a * 2.51 + w) * cos(a),
+                        (6 + a * 2.51 + w) * sin(a),
+                        z + 1.6 * sin(2 * a) - 0.28 * a,
+                    )
+                    for a in np.linspace(0, 6.4 * np.pi, 160)
+                ],
             )
     elif key == "cheese_wedge":
         m.mass = 228
         m.add("flesh", (0, 0, 0), (132, 78, 38), "wedge")
-        m.add("ceramic", (0, 0, 19), (132, 78, 2), "wedge")
+        for sign in (-1, 1):
+            m.add("f4ebce", (0, 0, sign * 19), (132, 78, 2), "wedge")
+        arc = np.linspace(-0.3, 0.3, 25)
+        m.plate(
+            "f4ebce",
+            [
+                (r * cos(a) - 66, r * sin(a))
+                for r in (133, 130)
+                for a in (arc if r == 133 else arc[::-1])
+            ],
+            0,
+            39,
+            edge=0.34,
+        )
     elif key == "butter_stick":
         m.mass = 113
-        m.box("efd877", 0, 0, 0, 123, 34, 33, 2)
-        for x in range(-45, 56, 15):
-            m.box("e7c661", x, 0, 16.4, 0.6, 30, 0.5)
+        for i in range(8):
+            m.box("f5df86", (i - 3.5) * 15.375, 0, 0, 15.375, 34, 33, 0.77)
+        m.plate(
+            "f5eedf",
+            [(-76, -26), (68, -27), (74, -14), (73, 21), (-67, 27), (-75, 19)],
+            -16.6,
+            0.42,
+        )
+        for x in range(-46, 50, 15):
+            m.box("b25c46", x, -22, -16.35, 0.55, 7, 0.1)
     elif key == "beef_steak":
         m.mass = 347
         m.add("meat", (0, 0, 0), (175, 113, 34), "produce", key)
     elif key == "whole_chicken":
         m.mass = 1580
-        m.oval("flesh", 0, 0, 0, 158, 203, 153, 3, 0.025)
+        m.oval("poultry", 0, 3, 0, 158, 204, 151, 2, 0.075)
+        m.oval("955344", 0, -93, -7, 67, 25, 49)
+        m.loop("poultry", 0, -96, -7, 68, 50, 7, "y")
         for a in (-1, 1):
-            m.oval("flesh", 72 * a, -38, 0, 80, 106, 83)
-            m.tube("flesh", [32, 23, 14], (74 * a, -48, 0), (51 * a, -114, 21), (26 * a, -144, 38))
-            m.oval("flesh", 72 * a, 42, -15, 37, 99, 55)
+            m.oval("poultry", 70 * a, -36, 0, 83, 109, 87)
+            m.tube(
+                "poultry",
+                [28, 31, 30, 22, 15, 13, 14],
+                *[
+                    (a * x, y, z)
+                    for x, y, z in [
+                        (72, -44, 3),
+                        (70, -65, 5),
+                        (62, -84, 10),
+                        (49, -108, 18),
+                        (35, -126, 26),
+                        (29, -138, 29),
+                        (27, -142, 30),
+                    ]
+                ],
+                sides=28,
+            )
+            m.oval("flesh", 26 * a, -141, 30, 31, 23, 29)
+            m.oval("poultry", 72 * a, 42, -15, 41, 99, 56)
+            m.hose("poultry", 12, (74 * a, 70, -20), (97 * a, 60, -3), (84 * a, 11, 6))
     elif key == "whole_fish":
         m.mass = 534
-        m.oval("fish", 0, 0, 0, 231, 109, 51, 2, 0.04)
-        m.oval("fish", -102, 0, 0, 76, 86, 44)
+        m.add("fish", (-7, 0, 0), (264, 109, 51), "produce", key)
+        m.plate(
+            "fish",
+            [(88, 0), (121, 23), (163, 44), (145, 6), (145, -6), (158, -40), (117, -20)],
+            0,
+            5,
+            edge=1.1,
+        )
+        m.plate("fish", [(-55, 34), (-22, 77), (6, 62), (57, 43), (72, 28), (49, 20)], 0, 3)
+        m.plate("fish", [(14, -26), (41, -62), (47, -53), (76, -32), (80, -16)], 0, 3)
+        m.plate("fish", [(-48, -20), (-17, -68), (-12, -53), (-5, -23)], 0, 3)
         for a in (-1, 1):
-            m.tube("fish", [9, 14, 3], (90, 0, 0), (129, 18 * a, 0), (162, 38 * a, 1))
-            m.oval("gold", -116, 14, a * 19, 16, 16, 7)
-            m.oval("screen", -116, 14, a * 22, 10, 10, 4)
-        m.tube("fish", [4, 9, 1], (-44, 42, 0), (-8, 62, 0), (71, 42, 0))
+            m.oval("gold", -108, 11, a * 19, 16, 16, 7)
+            m.oval("screen", -108, 11, a * 22, 10, 10, 4)
+            m.hose(
+                "fish",
+                1.5,
+                (-77, 36, 14 * a),
+                (-65, 16, 26 * a),
+                (-66, -16, 25 * a),
+                (-82, -42, 11 * a),
+            )
+            m.plate("fish", [(-67, 2), (-48, 4), (-11, -15), (-39, -16)], 24 * a, 2)
+        m.hose(
+            "screen",
+            1.2,
+            (-117, -12, 15),
+            (-136, -7, 7),
+            (-140, -6, 0),
+            (-136, -7, -7),
+            (-117, -12, -15),
+        )

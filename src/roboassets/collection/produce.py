@@ -33,7 +33,16 @@ def _eyes(u, a):
 def _surface(key, u, a):
     arc = (1 - u * u).clip(0)
     x, y, z = u, 0, 0
-    if key == "sweet_corn":
+    if key == "coconut":
+        r = (0.016 + arc**0.44) * (
+            1 + 0.053 * cos(3 * a + 0.14 * u) + 0.012 * cos(13 * a + 2 * u) - 0.06 * u
+        )
+    elif key == "dragon_fruit":
+        r = (0.025 + arc**0.53) * (1 - 0.08 * u + 0.033 * cos(7 * a - u))
+    elif key == "whole_fish":
+        r = 0.014 + arc**0.51 * (1 - 0.34 * u - 0.44 * np.exp(-(((u - 0.84) / 0.17) ** 2)))
+        y = 0.055 * sin(4 * u)
+    elif key == "sweet_corn":
         r = (1 - 0.11 * u - 0.17 * abs(u) ** 6) * (0.845 + 0.155 * _kernels(u, a))
         r *= 1 - 0.65 * np.maximum(0, u - 0.95) * 18
     elif key == "pineapple":
@@ -102,6 +111,8 @@ def _surface(key, u, a):
     if key in ("croissant", "baguette"):
         z = np.where(z < -0.72, -0.72 + 0.27 * (z + 0.72), z)
     if key in (
+        "coconut",
+        "dragon_fruit",
         "mango",
         "bell_pepper",
         "pumpkin",
@@ -142,7 +153,19 @@ def _skin(key):
 
     tint = 0.11 * cloud + 0.07 * rough + 0.06 * pore
     relief = 0.07 * pore + 0.035 * fine
-    if key == "pineapple":
+    if key == "coconut":
+        fibres = noise(14, 370)
+        color = mix([49, 24, 14], [199, 143, 89], 0.4 + tint + 0.2 * fibres + 0.09 * cos(3 * a))
+        relief += 0.4 * fibres
+    elif key == "dragon_fruit":
+        color = mix([142, 6, 47], [255, 70, 131], 0.58 + tint + 0.2 * cos(7 * a - u))
+    elif key == "whole_fish":
+        scales = np.cos(131 * u + 2 * sin(26 * a)) + 0.62 * cos(52 * a)
+        color = mix(
+            [40, 58, 64], [242, 236, 221], 0.64 - 0.48 * cos(a) + 0.08 * scales + 0.45 * tint
+        )
+        relief += 0.15 * scales * np.clip((u + 0.69) * 20, 0, 1)
+    elif key == "pineapple":
         eye = _eyes(u, a)
         color = mix([66, 75, 29], [236, 158, 42], 0.2 + 0.82 * eye**0.34 - 0.3 * u + 0.18 * rough)
         color = mix([70, 55, 19], color, 1 - np.clip((eye - 0.64) * 4 + rough * 0.17, 0, 1))

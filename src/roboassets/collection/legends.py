@@ -1,4 +1,4 @@
-"""Apply screen graphics and pad printing only to the top face of a housing."""
+"""Apply screen graphics and pad printing to the top or front face of a housing."""
 
 from math import cos, pi, sin
 
@@ -10,7 +10,10 @@ def printed(shape, mesh, part):
     from PIL import Image, ImageDraw, ImageFont
 
     text = shape.data[1]
-    w, d, _ = shape.size
+    front = shape.data[-1] == "front"
+    w, d, h = shape.size
+    if front:
+        d = h
     panel = text == "meter"
     h = 1530 if panel else 128
     width = round(h * w / d)
@@ -41,15 +44,21 @@ def printed(shape, mesh, part):
     elif text == "preview":
         label(width * 0.5, h * 0.5, "RoboAssets", 32, "#25352d")
     else:
-        label(width * 0.5, h * 0.5, text, min(43, max(14, int(width * 0.95 / len(text)))))
+        label(
+            width * 0.5,
+            h * 0.5,
+            text,
+            min(43, max(14, int(width * 0.95 / len(text)))),
+            "#4b5055" if sum(part.finish.rgb) > 545 else "#f4f3ec",
+        )
     # The back and edges sample an unprinted texel. Split vertices where
     # adjacent faces have different projections.
-    top = mesh.face_normals[:, 2] > 0.86
+    top = -mesh.face_normals[:, 1] > 0.86 if front else mesh.face_normals[:, 2] > 0.86
     pairs, indices = np.unique(
         np.c_[mesh.faces.ravel(), np.repeat(top, 3)], axis=0, return_inverse=True
     )
     ids = pairs[:, 0]
-    uv = mesh.vertices[ids, :2] * 1000 / [w, d] + 0.5
+    uv = mesh.vertices[ids][:, [0, 2 if front else 1]] * 1000 / [w, d] + 0.5
     uv[pairs[:, 1] == 0] = 0.01
     result = tm.Trimesh(
         vertices=mesh.vertices[ids],

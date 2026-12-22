@@ -11,6 +11,7 @@ from ..model import Asset, Finish, Part, Site
 STOCK = {
     "basketball": ("b75526", 0.53, 0, "leather", 55),
     "baseball": ("efeade", 0.62, 0, "leather", 60),
+    "foam": ("7c558e", 0.87, 0, "cast", 33),
     "felt": ("cada2a", 0.94, 0, "weave", 45),
     "football": ("f2f2ef", 0.48, 0, "leather", 42),
     "steel": ("ced2d5", 0.31, 1, "brush", 55),
@@ -24,6 +25,7 @@ STOCK = {
     "walnut": ("75452c", 0.38, 0, "wood", 320),
     "oak": ("b58355", 0.46, 0, "wood", 600),
     "leather": ("834327", 0.48, 0, "leather", 94),
+    "glove": ("b7261c", 0.43, 0, "leather", 74),
     "hide": ("252426", 0.45, 0, "leather", 75),
     "fabric": ("898984", 0.92, 0, "weave", 70),
     "canvas": ("d8cbb3", 0.94, 0, "weave", 92),
@@ -43,6 +45,7 @@ STOCK = {
     "yellow": ("f5ca38", 0.48, 0, "skin", 80),
     "orange": ("ed7016", 0.51, 0, "skin", 90),
     "tuber": ("bf925d", 0.84, 0, "skin", 78),
+    "poultry": ("ebc4a5", 0.47, 0, "skin", 48),
     "meat": ("ac3033", 0.45, 0, "marble", 38),
     "fish": ("9b9f9b", 0.31, 0.4, "scales", 78),
     "black": ("23252a", 0.36, 0, "satin", 52),
@@ -101,6 +104,44 @@ class Model:
     def box(self, mat, x, y, z, w, d, h, r=None):
         corner = min(w, d, h) * 0.12 if r is None else min(r, 0.499 * min(w, d, h))
         return self.add(mat, (x, y, z), (w, d, h), "box", corner)
+
+    def plate(self, mat, outline, center, thickness, *, edge=0.25, side=False):
+        """Extrude an XY or XZ outline about the specified Z or Y coordinate."""
+        points = np.asarray(outline, dtype=float)
+        lo, hi = points.min(axis=0), points.max(axis=0)
+        mid = (lo + hi) / 2
+        pos = [*mid, center]
+        size = [*(hi - lo), thickness]
+        if side:
+            pos[1], pos[2] = pos[2], pos[1]
+            size[1], size[2] = size[2], size[1]
+        return self.add(
+            mat, pos, size, "plate", points, thickness, min(edge, thickness * 0.42), side
+        )
+
+    def sculpt(self, mat, builder, *args):
+        """Derive an envelope from an authored, closed surface in world millimetres."""
+        points, _ = builder(*args)
+        lo, hi = points.min(axis=0), points.max(axis=0)
+        return self.add(mat, (lo + hi) / 2, hi - lo, "sculpt", builder, args)
+
+    def hose(self, mat, r, *points, steps=3, sides=12):
+        """Round intermediate control points, keeping endpoints fixed."""
+        curve = np.asarray(points, dtype=float)
+        for _ in range(steps):
+            a, b = curve[:-1], curve[1:]
+            inner = np.stack([0.75 * a + 0.25 * b, 0.25 * a + 0.75 * b], axis=1)
+            curve = np.vstack([curve[0], inner.reshape(-1, 3), curve[-1]])
+        tangent = np.gradient(curve, axis=0)
+        tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
+        extent = r * np.sqrt(np.maximum(0, 1 - tangent**2))
+        lo, hi = (curve - extent).min(axis=0), (curve + extent).max(axis=0)
+        return self.add(
+            mat, (lo + hi) / 2, hi - lo, "tube", curve, np.full(len(curve), r), False, sides
+        )
+
+    def badge(self, mat, center, size, text, r=1):
+        return self.add(mat, center, size, "box", min(r, min(size) * 0.49), text, "front")
 
     def printed(self, mat, center, size, legend, r=1):
         return self.add(mat, center, size, "box", min(r, min(size) * 0.49), legend)

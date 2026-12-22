@@ -100,6 +100,11 @@ def test_exported_openings():
     expected = {
         "pbr_garlic_press": ("drilled", [25]),
         "pbr_colander": ("strainer", [360]),
+        "pbr_bagel": ("sculpt", [1]),
+        "pbr_baseball_cap": ("sculpt", [1, 0]),
+        "pbr_smartwatch": ("drilled", [8]),
+        "pbr_spur_gear": ("sculpt", [1]),
+        "pbr_shaft_collar": ("sculpt", [0]),
         "pbr_door_hinge": ("drilled", [3, 3]),
         "pbr_swivel_caster": ("drilled", [4]),
         "pbr_pipe_elbow": ("elbow", [1]),

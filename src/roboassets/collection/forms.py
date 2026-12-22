@@ -282,6 +282,20 @@ def washer():
     return _strip(np.asarray(rings)[:, ::-1], ends=True)
 
 
+def plate(points, thickness, edge, side):
+    x, y = points.T
+    if x @ np.roll(y, -1) < y @ np.roll(x, -1):
+        points = points[::-1]
+    vertices, triangles = _forging(points, thickness, edge)
+    if side:
+        vertices = vertices[:, [0, 2, 1]] * [1, -1, 1]
+    return vertices, triangles
+
+
+def _sculpt(builder, args):
+    return builder(*args)
+
+
 def geometry(shape):
     builders = {
         "strainer": strainer,
@@ -293,6 +307,8 @@ def geometry(shape):
         "cushion": cushion,
         "towel": towel,
         "blade": blade,
+        "plate": plate,
+        "sculpt": _sculpt,
         "eyewear": eyewear,
     }
     vertices, faces = builders[shape.kind](*shape.data)
@@ -431,6 +447,31 @@ def blade(x, y, width, length):
                     (-1, -0.18),
                     (-1, 0.18),
                     (-0.5, 0.5),
+                ]
+            ]
+        )
+    return _strip(rings, ends=True)
+
+
+def saw(length, teeth, height, end_height, depth, gauge):
+    """One continuous blade with alternating ground bevels along the toothed edge."""
+    rings = []
+    for i in range(teeth * 2 + 1):
+        t = i / (teeth * 2)
+        top = height * (1 - t) + end_height * t
+        tip = -depth * (i % 2)
+        half = gauge / 2
+        set_angle = (0.48 if i % 4 == 1 else -0.48) if i % 2 else 0
+        rings.append(
+            [
+                (t * length, level, z * half)
+                for level, z in [
+                    (tip, -0.22 + set_angle),
+                    (tip + depth * 0.66, -1),
+                    (top, -1),
+                    (top, 1),
+                    (tip + depth * 0.66, 1),
+                    (tip, 0.22 + set_angle),
                 ]
             ]
         )
