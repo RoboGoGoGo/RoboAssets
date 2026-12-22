@@ -153,12 +153,13 @@ def test_assemblies_stay_connected(pack):
             assert not detached, (name, detached)
 
 
-def test_motion_links_stay_connected():
+@pytest.mark.parametrize("pack", ["access200", "motion200"])
+def test_motion_links_stay_connected(pack):
     """Moving fronts have intentional clearance. Test each link as its own assembly."""
-    from roboassets.collection import MOTION200
+    from roboassets.collection import ACCESS200, MOTION200
 
-    with ZipFile(DOCS / f"motion200-{version('roboassets')}.zip") as archive:
-        for name, (family, *_) in MOTION200.items():
+    with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
+        for name, (family, *_) in (MOTION200 if pack == "motion200" else ACCESS200).items():
             scene = trimesh.load_scene(
                 io.BytesIO(archive.read(f"{family}/{name}.glb")), file_type="glb", process=False
             )

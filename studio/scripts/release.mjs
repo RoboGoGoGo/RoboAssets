@@ -187,7 +187,13 @@ export function release(version = releaseVersion()) {
       cold["previews/" + entry.name + ".webp"];
   }
   const names = new Set([...entries, ...extra].map((row) => row.name));
-  for (const pack of ["home200", "spaces200", "objects200", "motion200"]) {
+  for (const pack of [
+    "home200",
+    "spaces200",
+    "objects200",
+    "motion200",
+    "access200",
+  ]) {
     const files = unzipSync(readFileSync(`../docs/${pack}-${version}.zip`));
     const additions = supplement(files, version, pack);
     assert.equal(additions.length, 200);

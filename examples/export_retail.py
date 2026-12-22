@@ -48,6 +48,7 @@ def build(*, pack="retail"):
             "studio200": collection.STUDIO200.keys() | KNIVES.keys(),
             "spaces200": collection.SPACES200.keys(),
             "objects200": collection.OBJECTS200.keys(),
+            "access200": collection.ACCESS200.keys(),
             "motion200": collection.MOTION200.keys(),
         }[pack]
         if len(names) != 200:
@@ -66,7 +67,7 @@ def build(*, pack="retail"):
                 raise ValueError(f"Missing real product name and source for {entry.name}")
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
-            articulated = pack == "motion200"
+            articulated = pack in ("motion200", "access200")
             if (
                 model.movable == articulated
                 or bool(model.joints) != articulated
@@ -130,7 +131,7 @@ def build(*, pack="retail"):
         )
         note = (
             "These fixtures have anchored frames and passive joints. Use GGG or the index joint definitions to move the GLB nodes. GLBs alone are at rest. Mass values cover moving links only. Appliance functions are visual."
-            if pack == "motion200"
+            if pack in ("motion200", "access200")
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )
         write(
@@ -143,7 +144,7 @@ def build(*, pack="retail"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    for pack in ("studio200", "home200", "spaces200", "objects200", "motion200"):
+    for pack in ("studio200", "home200", "spaces200", "objects200", "motion200", "access200"):
         group.add_argument(
             "--" + pack, action="store_const", dest="pack", const=pack, default="retail"
         )

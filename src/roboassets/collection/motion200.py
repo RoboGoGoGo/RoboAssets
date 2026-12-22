@@ -2,6 +2,9 @@
 
 from dataclasses import dataclass
 
+BASKETS = frozenset({"wire", "mesh", "crate", "blue", "lilac", "bin"})
+SLIDES = BASKETS | {"drawer", "split", "pullout", "bypass"}
+
 
 @dataclass(frozen=True)
 class Bay:
@@ -26,10 +29,10 @@ class Design:
         return tuple(
             sorted(
                 {
-                    "slide" if kind in ("drawer", "split", "pullout", "bypass") else "hinge"
+                    "slide" if kind in SLIDES else "hinge"
                     for bay in self.bays
                     for kind, _ in bay.tiers
-                    if kind not in ("open", "fascia")
+                    if kind not in ("open", "fascia", "empty", "rail")
                 }
             )
         )

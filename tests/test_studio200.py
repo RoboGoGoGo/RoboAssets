@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import HOME200, MOTION200, OBJECTS200, SPACES200, STUDIO200
+from roboassets.collection import ACCESS200, HOME200, MOTION200, OBJECTS200, SPACES200, STUDIO200
 from roboassets.kitchen_knives import KNIVES
 
 PACK = Path(__file__).parents[1] / "docs" / f"studio200-{version('roboassets')}.zip"
@@ -22,7 +22,9 @@ HOME_PACK = PACK.with_name(f"home200-{version('roboassets')}.zip")
 SPACES_PACK = PACK.with_name(f"spaces200-{version('roboassets')}.zip")
 OBJECTS_PACK = PACK.with_name(f"objects200-{version('roboassets')}.zip")
 MOTION_PACK = PACK.with_name(f"motion200-{version('roboassets')}.zip")
+ACCESS_PACK = PACK.with_name(f"access200-{version('roboassets')}.zip")
 PACKS = {
+    ACCESS_PACK: tuple(ACCESS200),
     PACK: IDS,
     HOME_PACK: tuple(HOME200),
     SPACES_PACK: tuple(SPACES200),
@@ -34,7 +36,7 @@ PACKS = {
 @pytest.mark.parametrize("pack", PACKS)
 def test_archive(pack):
     ids = PACKS[pack]
-    assert len(set().union(*PACKS.values())) == 1000
+    assert len(set().union(*PACKS.values())) == 1200
     with ZipFile(pack) as archive:
         assert archive.testzip() is None
         inventory = list(csv.DictReader(io.StringIO(archive.read("inventory.csv").decode())))
@@ -51,6 +53,21 @@ def test_archive(pack):
             name = row["id"]
             assert int(row["number"]) == number
             model = ra.load(name)
+            if pack in (MOTION_PACK, ACCESS_PACK):
+                # The GLB is at rest. Clients need the correct node groups
+                # and native transforms to move the same links as GGG.
+                assert index[number - 1]["joints"] == [
+                    {
+                        "name": joint.name,
+                        "axis": list(joint.axis),
+                        "pivot": None if joint.pivot is None else list(joint.pivot),
+                        "travel": joint.travel,
+                        "members": [
+                            p.name for p in model.parts if p.visible and p.link == joint.name
+                        ],
+                    }
+                    for joint in model.joints
+                ], name
             assert row["source"] == model.product.source
             assert row["product"] == model.product.name
             assert ra.ggg.loads(archive.read(row["ggg"])) == model
@@ -72,7 +89,7 @@ def test_archive(pack):
         assert len(unique) == 200
 
 
-@pytest.mark.parametrize("pack", [HOME_PACK, SPACES_PACK, OBJECTS_PACK, MOTION_PACK])
+@pytest.mark.parametrize("pack", [HOME_PACK, SPACES_PACK, OBJECTS_PACK, MOTION_PACK, ACCESS_PACK])
 def test_product_references(pack):
     catalog = (PACK.parent / "catalog.md").read_text()
     sources = set()

@@ -59,6 +59,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.catalog.collection.ACCESS200:
+        return "collection/access200.py"
     if name in lib.catalog.collection.MOTION200:
         return "collection/motion200.py"
     if name in lib.catalog.collection.DESIGNS:

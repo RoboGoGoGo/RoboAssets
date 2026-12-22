@@ -17,6 +17,7 @@ const pack = process.argv[2]?.slice(2);
 const staged = [
   "retail",
   "studio200",
+  "access200",
   "motion200",
   "objects200",
   "spaces200",

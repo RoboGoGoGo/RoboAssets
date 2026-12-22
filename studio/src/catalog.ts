@@ -70,6 +70,7 @@ export type Pack = {
     | "retail"
     | "studio200"
     | "home200"
+    | "access200"
     | "motion200"
     | "objects200"
     | "spaces200"
@@ -168,11 +169,11 @@ const groups: Record<Category, string> = {
   vehicles:
     "passenger_vehicles truck_chassis truck_bodies depot_vehicles public_transport automotive motor_coaches double_deckers street_trams freight_wagons tank_wagons rail_locomotives container_ships harbor_tugs deck_barges survey_rovers",
   furniture:
-    "wardrobe_systems bedroom_drawers media_consoles bedside_and_entry display_and_office writing_desks case_furniture sleep_furniture terrace_furniture home_tables home_seating interior_furniture woven_seating seating open_shelving sofa_sections bedding racks cubbies tables drawer_banks cupboards lockers workbenches desks pedestals benches tiered_stands sliding_panels lift_lids pull_trays lounge sleeping bed_frames bedroom_storage fixtures console_tables nightstands record_consoles potting_benches work_islands display_counters shoe_benches instrument_carts packing_stations",
+    "sorting_bins closet_inserts adjustable_and_storage_desks office_pedestals modular_wall_storage display_systems wardrobe_systems bedroom_drawers media_consoles bedside_and_entry display_and_office writing_desks case_furniture sleep_furniture terrace_furniture home_tables home_seating interior_furniture woven_seating seating open_shelving sofa_sections bedding racks cubbies tables drawer_banks cupboards lockers workbenches desks pedestals benches tiered_stands sliding_panels lift_lids pull_trays lounge sleeping bed_frames bedroom_storage fixtures console_tables nightstands record_consoles potting_benches work_islands display_counters shoe_benches instrument_carts packing_stations",
   electronics:
     "clocks_and_audio ceiling_fixtures room_lighting office_devices mobile_devices office_electronics batteries flashlights recording_equipment flight_equipment electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics usb_hubs power_strips midi_controllers graphics_tablets led_worklights memory_modules battery_chargers portable_projectors rack_switches desktop_calculators",
   kitchen:
-    "fitted_cabinets major_appliances bake_and_prep food_keepers dining_service cooking_tools kitchen_stations cafe_vessels cook_and_serve refrigerators kitchen_essentials cookware bakeware table_glassware prep_utensils coffee_equipment dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads tea_cups tumblers dessert_stems dipping_dishes storage_crocks carafes mortars sauce_pans griddle_plates box_graters straining_baskets carving_forks pasta_cutters pastry_stamps ice_molds pepper_mills",
+    "pantry_and_utility fitted_cabinets major_appliances bake_and_prep food_keepers dining_service cooking_tools kitchen_stations cafe_vessels cook_and_serve refrigerators kitchen_essentials cookware bakeware table_glassware prep_utensils coffee_equipment dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads tea_cups tumblers dessert_stems dipping_dishes storage_crocks carafes mortars sauce_pans griddle_plates box_graters straining_baskets carving_forks pasta_cutters pastry_stamps ice_molds pepper_mills",
   groceries:
     "market_food fresh_produce breakfast_cereals boxed_foods canned_foods snack_tubes produce bottles tins jars pantry_boxes cartons checkout shopping_equipment dry_groceries chilled_groceries beverage_packs bakery_counter deli_counter counter_packages store_bays retail_counters soft_food chocolate_slabs egg_cartons produce_punnets sushi_trays bakery_loaves",
   tools:
@@ -186,7 +187,7 @@ const groups: Record<Category, string> = {
   architecture:
     "rooftop_equipment transit_stops room_floors masonry_units site_barriers sanitary streetscape access windows wall_sections window_bays swing_doors sliding_doors raised_walkways barrier_arms",
   household:
-    "vanities_and_mirrors cleaning_equipment candle_lighting washroom_fittings plant_and_flower home_accessories decorative_pottery indoor_planters office_filing desktop_accessories hair_care skin_care dental_care deodorants room_decor household dispensers ceramics linens stationery spools candles planters grooming garment_care desk_supplies entryway oral_care writing_supplies laundry_day pet_supplies plant_propagation tabletop_displays cosmetics stationery_shop workplace clothing flower_vases catchalls cachepots soap_dishes bath_caddies ring_binders clipboards file_sorters desktop_punches tape_dispensers stamp_pads drafting_templates page_flags pencil_cups seed_trays plant_labels watering_cans bird_feeders",
+    "washroom_storage vanities_and_mirrors cleaning_equipment candle_lighting washroom_fittings plant_and_flower home_accessories decorative_pottery indoor_planters office_filing desktop_accessories hair_care skin_care dental_care deodorants room_decor household dispensers ceramics linens stationery spools candles planters grooming garment_care desk_supplies entryway oral_care writing_supplies laundry_day pet_supplies plant_propagation tabletop_displays cosmetics stationery_shop workplace clothing flower_vases catchalls cachepots soap_dishes bath_caddies ring_binders clipboards file_sorters desktop_punches tape_dispensers stamp_pads drafting_templates page_flags pencil_cups seed_trays plant_labels watering_cans bird_feeders",
   leisure:
     "toys_and_games sports_outdoors fitness_accessories sports_gear games_and_music stage_equipment balls instruments toys camping equipment table_games wooden_railway model_trucks model_road model_trailers free_weights counting_frames xylophones thumb_pianos jingle_sticks toy_castles brick_plates stacking_pyramids domino_tiles skateboards table_paddles hand_grippers",
   care: "ward_equipment lab_bottles beakers patient_care lab_supplies patient_monitors accessibility pill_sorters ointment_tubes pump_bottles pocket_combs shaving_brushes roller_massagers reflex_hammers specimen_racks",
@@ -548,6 +549,7 @@ export function isRoadVehicle(item: Item) {
 function materialTags(item: Model) {
   const definition = item.quality?.definition;
   if (definition === "textured_goods.py") return "textured pbr";
+  if (item.supplement === "access200") return "textured pbr access 200";
   if (item.supplement === "motion200") return "textured pbr motion 200";
   if (item.supplement === "objects200") return "textured pbr objects 200";
   if (item.supplement === "spaces200") return "textured pbr spaces 200";

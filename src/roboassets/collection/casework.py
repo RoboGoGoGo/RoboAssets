@@ -175,7 +175,11 @@ class Cabinet(Model):
         board(self, c, x, d / 2, z + 9, w, d, 18)
         if top:
             cap = "white_oak" if s in ("counter", "mesh") else c
-            if len(self.spec.bays) == 1 or any(b.height for b in self.spec.bays):
+            if (
+                not isinstance(self.spec, Design)
+                or len(self.spec.bays) == 1
+                or any(b.height for b in self.spec.bays)
+            ):
                 board(self, cap, x, d / 2 - 8, h - top / 2, w, d + 18, top, 3)
             elif abs(x - w / 2 + self.spec.width / 2) < 0.001:
                 board(self, cap, 0, d / 2 - 8, h - top / 2, self.spec.width, d + 18, top, 3)
@@ -452,11 +456,11 @@ class Cabinet(Model):
         )
         return (x, y - 40, z)
 
-    def sink(self, w, h):
+    def sink(self, w, h, centers=None, countertop="ceramic"):
         d = self.d
         raised = self.style == "vessel"
-        board(self, "ceramic", 0, d / 2 - 7, h + 9, w + 10, d + 39, 22, 6)
-        xs = (
+        board(self, countertop, 0, d / 2 - 7, h + 9, w + 10, d + 39, 22, 6)
+        xs = centers or (
             [-w * 0.17]
             if len(self.spec.bays) > 1 and self.spec.bays[0].share == 2
             else [-w * 0.25, w * 0.25]

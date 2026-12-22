@@ -3,6 +3,7 @@
 from functools import lru_cache
 from importlib import import_module
 
+from .access200 import ACCESS200
 from .home200 import HOME200, MASS
 from .motion200 import MOTION200
 from .objects200 import MASS as OBJECT_MASS
@@ -120,11 +121,16 @@ STUDIO200 = {
 DESIGNS = {**STUDIO200, **HOME200, **SPACES200, **OBJECTS200}
 
 
-VISUALS = DESIGNS.keys() | MOTION200.keys()
+ARTICULATED = {**MOTION200, **ACCESS200}
+VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 
 @lru_cache(maxsize=1000)
 def recipe(name):
+    if name in ACCESS200:
+        from .access import Access
+
+        return Access(ACCESS200[name][2])
     if name in MOTION200:
         from .casework import Cabinet
 
