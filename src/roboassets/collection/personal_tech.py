@@ -24,7 +24,20 @@ def build(m, v):
             cy(col, x, y - i * 1.6, z, a, 5, "y")
         o("7293ad", x + r * 0.2, y - 8, z + r * 0.17, r * 0.24, 2, r * 0.14)
 
-    if k in ("hub", "corded", "plug", "bank", "tower", "nas", "interface"):
+    if k in ("stand", "puck", "charger", "laptop_stand", "wallet") or v.variant in (
+        "fusion",
+        "fusion_plus",
+    ):
+        from . import charge_stands
+
+        charge_stands.build(m, v)
+        return
+
+    if k in ("plug", "bank", "tower", "chargeview", "carport"):
+        from . import power
+
+        return power.build(m, v)
+    if k in ("hub", "corded", "nas", "interface"):
         if k == "nas":
             b(dark, 0, 0, 80, 181, 161, 160, 7)
             n = 5 if "5 BAY" in v.label else 2 if "2 BAY" in v.label else 4
@@ -35,25 +48,6 @@ def build(m, v):
                 cy("mint", x, -85, 36, 2, 3, "y")
             for j in range(13):
                 b("iron", 90, -61 + 10 * j, 85, 3, 4, 112)
-        elif k in ("tower", "bank", "plug"):
-            plug = k == "plug"
-            h = 63 if plug else 137
-            d = 62 if k != "bank" else 31
-            b(c, 0, 0, h / 2, 72, d, h, 11)
-            b(dark, 0, -d / 2, h / 2, 66, 5, h - 7, 2)
-            n = 2 if plug else 4
-            if "3-PORT" in v.label:
-                n = 3
-            for i in range(n):
-                z = h * 0.75 - i * h * 0.55 / n
-                b(metal, 0, -d / 2 - 3, z, 22, 3, 9, 1)
-                b(ink, 0, -d / 2 - 4, z, 18, 4, 5)
-                b(v.accent, 0, -d / 2 - 6, z, 13, 2, 2)
-            if plug:
-                for x in (-13, 13):
-                    b(metal, x, d / 2 + 13, 27, 4, 29, 12)
-            else:
-                m.badge(ink, (0, -d / 2 - 3, 18), (37, 3, 17), "88%")
         else:
             w = 195 if k == "interface" else 131
             h = 41 if k == "interface" else 22
@@ -83,19 +77,8 @@ def build(m, v):
                     )
                     b(c, -43, -17, 11, 23, 24, 12, 4)
                     b(metal, -43, -34, 11, 12, 15, 5)
-    elif k in ("puck", "carport", "speaker", "lens"):
-        if k == "carport":
-            cy(metal, 0, 0, 23, 9, 46)
-            cy(dark, 0, 0, 53, 16, 26)
-            b("iron", 0, 0, 66, 15, 6, 2)
-            for x in (-9, 9):
-                o(metal, x, 0, 17, 6, 5, 19)
-        elif k == "puck":
-            slab(m, c, 8, 46, 16)
-            cy("white", 0, 0, 16, 39, 2)
-            m.ring("d4d4d4", 0, 0, 17, 33, 1, 32)
-            b(dark, 0, -46, 8, 11, 2, 4)
-        elif k == "speaker":
+    elif k in ("speaker", "lens"):
+        if k == "speaker":
             cy("mesh", 0, 0, 87, 44, 163)
             for z in (6, 166):
                 slab(m, c, z, 46, 12, 4)
@@ -119,42 +102,21 @@ def build(m, v):
             m.ring(dark, 0, 0, 103, 44, 6, 36)
             o("smoke", 0, 0, 102, 72, 72, 9)
             m.badge(dark, (0, -42, 73), (44, 3, 12), v.label[:10])
-    elif k in ("stand", "charger", "tripod"):
-        if k == "tripod":
-            cy(dark, 0, 0, 221, 12, 183)
-            for a in (0, 2 * pi / 3, -2 * pi / 3):
-                x, y = cos(a), sin(a)
-                rail(m, dark, 7, (0, 0, 209), (146 * x, 146 * y, 6))
-                rail(m, "iron", 3, (0, 0, 155), (94 * x, 94 * y, 78))
-                o("rubber", 146 * x, 146 * y, 6, 19, 19, 14)
-            cy(c, 0, 0, 310, 26, 23)
-            cy(metal, 0, 0, 324, 5, 9)
-        else:
-            slab(m, c, 7, 58, 14, 4, aspect=0.86, power=0.49)
-            cy(metal, 0, 21, 63, 8, 113)
-            if k == "charger":
-                cy(dark, 0, 11, 117, 39, 16, "y")
-                cy(c, 0, 2, 117, 34, 4, "y")
-                cy("iron", 0, -17, 15, 24, 4)
-                if "3-IN" in v.label:
-                    b(c, 36, 21, 93, 69, 23, 8, 3)
-                    cy(dark, 69, 21, 98, 18, 7)
-            else:
-                b(c, 0, 9, 96, 82, 14, 109, 6)
-                b("rubber", 0, 2, 103, 67, 4, 72)
-                for x in (-31, 31):
-                    b(c, x, -8, 45, 19, 37, 9)
-                    b(c, x, -26, 50, 19, 7, 15)
-    elif k in ("chargeview", "webcam"):
+    elif k == "tripod":
+        cy(dark, 0, 0, 221, 12, 183)
+        for a in (0, 2 * pi / 3, -2 * pi / 3):
+            x, y = cos(a), sin(a)
+            rail(m, dark, 7, (0, 0, 209), (146 * x, 146 * y, 6))
+            rail(m, "iron", 3, (0, 0, 155), (94 * x, 94 * y, 78))
+            o("rubber", 146 * x, 146 * y, 6, 19, 19, 14)
+        cy(c, 0, 0, 310, 26, 23)
+        cy(metal, 0, 0, 324, 5, 9)
+    elif k == "webcam":
         b(dark, 0, 20, 6, 77, 52, 12, 5)
         b(dark, 0, 26, 27, 30, 20, 44, 8)
         b(c, 0, 0, 51, 124, 45, 55, 19)
         b(ink, 0, -22, 51, 110, 6, 44)
-        if k == "webcam":
-            camera(0, -26, 51, 21)
-        else:
-            m.badge(ink, (0, -26, 51), (53, 3, 28), "100%")
-            ports(4, 23, 53)
+        camera(0, -26, 51, 21)
     elif k in ("b0_max", "extended_pad", "slim_pad"):
         from .keypads import build_keypad
 

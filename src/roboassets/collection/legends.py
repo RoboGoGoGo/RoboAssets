@@ -10,7 +10,8 @@ def printed(shape, mesh, part):
     from PIL import Image, ImageDraw, ImageFont
 
     text = shape.legend[1] if shape.legend is not None else shape.data[1]
-    front = shape.data[-1] == "front"
+    display = shape.legend is not None and shape.legend[0] == "display"
+    front = display or shape.data[-1] == "front"
     w, d, h = shape.size
     if front:
         d = h
@@ -23,7 +24,9 @@ def printed(shape, mesh, part):
     def label(x, y, word, size, color="#f4f3ec"):
         draw.text((x, y), word, anchor="mm", fill=color, font=ImageFont.load_default(size))
 
-    if shape.legend is not None:
+    if display:
+        label(width / 2, h / 2, text, round(0.7 * h))
+    elif shape.legend is not None:
         from .keypads import draw_legend
 
         draw_legend(draw, label, *shape.legend, width, h)

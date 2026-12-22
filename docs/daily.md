@@ -13,6 +13,19 @@ Choose a category to enlarge its numbered gallery. Match the number to the CSV f
 | 681–840 | [Bathroom products](catalog/bathroom_products.jpg) | 160 | 146 | [bath160.zip](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/bath160-0.21.0.zip) |
 | 841–1000 | [Everyday household objects](catalog/household_goods.jpg) | 160 | 159 | [household160.zip](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/household160-0.21.0.zip) |
 
+## Charging products and stands
+
+[Compare all 39 models before and after the rebuild](charging-review.jpg). Each pair shows the old preview on the left and the new one on the right. Look up its number in the [inventory](daily.csv) for the manufacturer's product page and the estimated dimensions. The gallery uses separate scales for each object.
+
+| Product | Features to check in Studio |
+| --- | --- |
+| [Satechi Qi2 Trio](https://satechi.com/products/qi2-trio-wireless-charging-pad) | [244](http://localhost:3019/?sort=latest&id=pbr_satechi_qi2_trio_wireless_charging_pad) has a long dark base with two openings beneath the raised pads. |
+| [Satechi Dock5](https://satechi.com/products/dock5-multi-device-charging-station) | [245](http://localhost:3019/?sort=latest&id=pbr_satechi_dock5_multi_device_charging_station) has five rounded dividers, four device slots and a separate charging area. |
+| UGREEN MagFlow | Compare the pale blue panels on [170](http://localhost:3019/?sort=latest&id=pbr_ugreen_magflow_2_in_1_magnetic_wireless_charger_25w) and [171](http://localhost:3019/?sort=latest&id=pbr_ugreen_magflow_3_in_1_magnetic_wireless_charger_25w). Only the latter has a raised watch pad behind the phone. |
+| Satechi ChargeView | The [240 W](http://localhost:3019/?sort=latest&id=pbr_satechi_chargeview_240w_desktop_charger) and [140 W](http://localhost:3019/?sort=latest&id=pbr_satechi_chargeview_140w_desktop_charger) versions have six and four USB-C sockets respectively. |
+
+The review compared product photos with front and rear renders. Foldable products use a fixed open pose. Angles, dimensions in use, finishes and details hidden in the photos are estimates. Displays are static, and small markings, graphics and cables are simplified or omitted.
+
 ## Keypad comparison
 
 The top row shows the original shared grid. The lower row shows the replacement models. From left to right, open the [Keychron B0 Max](http://localhost:3019/?sort=latest&id=pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with), [Satechi Bluetooth Extended](http://localhost:3019/?sort=latest&id=pbr_satechi_bluetooth_extended_keypad) and [Satechi Slim Wireless](http://localhost:3019/?sort=latest&id=pbr_satechi_slim_wireless_keypad) in local Studio.
@@ -29,9 +42,9 @@ The footprints use published sizes. The B0 Max body tapers from 11 mm to 5 mm ab
 
 ## What the counts mean
 
-The six packs cover 1,000 product listings with 1,000 different GLB files. The [layout report](daily-layouts.csv) groups them into **226 layouts** after scaling each axis to unit length. For each visible part the audit compares its primitive type, profile, relative center and half extents to five decimal places. It ignores colors, label artwork and absolute dimensions. A match can reflect a common package, a scaled template or differences in surface detail that the part bounds cannot capture. Review the models against their source photos to tell these cases apart. Run `python examples/audit_daily.py` to rebuild the report.
+The six packs cover 1,000 product listings with 1,000 different GLB files. The [layout report](daily-layouts.csv) groups them into **255 layouts** after scaling each axis to unit length. For each visible part the audit compares its primitive type, profile, relative center and half extents to five decimal places. It ignores colors, label artwork and absolute dimensions. A match can reflect a common package, a scaled template or differences in surface detail that the part bounds cannot capture. Review the models against their source photos to tell these cases apart. Run `python examples/audit_daily.py` to rebuild the report.
 
-Counting absolute sizes, centers and profiles gives 923 layouts. The CSV field `shared_layout_with` identifies the first match for each of the 77 repeats. For example, different flavors of the same packaged food can have the same shape. The 153 combinations of pack and form identify the procedural model families. Gallery items are scaled individually.
+Counting absolute sizes, centers and profiles gives 923 layouts. The CSV field `shared_layout_with` identifies the first match for each of the 77 repeats. For example, different flavors of the same packaged food can have the same shape. The 155 combinations of pack and form identify the procedural model families. Gallery items are scaled individually.
 
 These are original approximations with estimated dimensions, colors, mass and simplified label artwork. The product references establish identity only. They do not establish dimensional accuracy or photographic fidelity. Each listing contributes one rigid object, including one representative item for a multipack. The `possible_set` flag identifies packaging clues in titles and may miss some sets. Each model has grasp and placement annotations and one simplified collision shape. Open containers can appear solid to the simulator. Switches, lids and drawers are fixed.
 
@@ -47,9 +60,9 @@ SHA-256 `87df2ec17ccda52c35855fc53a05acf39e8c8fd223517e9fdb5ec00488ea008b`
 
 ## Electronics
 
-[Open in local Studio](http://127.0.0.1:3019/?q=electronics160&sort=latest) · [Download ZIP](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/electronics160-0.21.0.zip) · 34.3 MB
+[Open in local Studio](http://127.0.0.1:3019/?q=electronics160&sort=latest) · [Download ZIP](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/electronics160-0.21.0.zip) · 38.8 MB
 
-SHA-256 `a20196a882d6f75c5b1304cb953a1b7299eb6efc26430bc2162b65adfa954178`
+SHA-256 `15e5db03de81e77b57495775974891226224766b30ad2c69cd22a242676d8ca8`
 
 ![Electronics, items 161–320](catalog/personal_electronics.jpg)
 

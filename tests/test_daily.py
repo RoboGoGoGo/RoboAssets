@@ -100,7 +100,7 @@ def test_normalized_layout_report(monkeypatch):
     assert rows.encode() == (DOCS / "daily-layouts.csv").read_bytes()
     groups = {row["id"]: row["group_first_number"] for row in csv.DictReader(rows.splitlines())}
     assert groups.keys() == daily.MODELS.keys()
-    assert len(set(groups.values())) == 226
+    assert len(set(groups.values())) == 255
 
 
 @pytest.mark.parametrize(
@@ -145,3 +145,45 @@ def test_keypad_geometry(name, count, footprint):
         if m["name"].startswith("print_")
     }
     assert printed - {"SATECHI"} == keys.keys()
+
+
+def test_charging_layouts_and_finishes():
+    with (DOCS / "daily-layouts.csv").open(encoding="utf-8") as f:
+        rows = [
+            row
+            for row in csv.DictReader(f)
+            if int(row["number"])
+            in (
+                *range(164, 179),
+                190,
+                191,
+                192,
+                202,
+                218,
+                219,
+                220,
+                *range(232, 239),
+                *range(243, 253),
+            )
+        ]
+    assert len(rows) == 39
+    assert all(row["group_size"] == "1" for row in rows)
+    models = {daily.MODELS[r["id"]].variant: daily.recipe(r["id"]).shapes for r in rows}
+    # The two pale blue MagFlow folding panels differ by a rear watch cradle.
+    for variant in ("flow2", "flow3"):
+        parts = models[variant]
+        panels = [s for s in parts if s.material == "b3cbea"]
+        assert len(panels) == 2
+        base, panel = sorted(panels, key=lambda s: s.size[2])
+        assert panel.size[2] > 6 * base.size[2]
+        assert panel.size[1] < 0.5 * base.size[1]
+        watch = [s for s in parts if s.material == "opal"]
+        assert len(watch) == int(variant == "flow3")
+        if watch:
+            assert watch[0].center[1] > panel.center[1]
+    blades = [s for s in models["dock5"] if s.material == "rubber" and s.size[2] > 40]
+    assert len({s.center[0] for s in blades}) == 5
+    for variant, watts, count in (("charge240", 240, 6), ("charge140", 140, 4)):
+        parts = models[variant]
+        assert len({s.center[0] for s in parts if s.material == "090a0c"}) == count
+        assert [s.legend for s in parts if s.legend] == [("display", f"{watts} W")]

@@ -18,6 +18,7 @@ class Product(NamedTuple):
     accent: str
     brand: str
     label: str
+    variant: str = ""
 
 
 GROUPS = {

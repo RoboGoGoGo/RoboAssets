@@ -234,19 +234,6 @@ group_first_number,group_size,number,pack,form,id,product
 876,15,891,household160,caddy,pbr_yamazaki_skincare_organizer,Yamazaki Skincare Organizer
 876,15,892,household160,caddy,pbr_yamazaki_magnetic_storage_caddy_steel,Yamazaki Magnetic Storage Caddy - Steel
 876,15,893,household160,caddy,pbr_umbra_flex_adhesive_bin,Umbra Flex Adhesive Bin
-193,13,193,electronics160,hub,pbr_satechi_usb_c_snap_hub,Satechi USB-C Snap Hub
-193,13,194,electronics160,hub,pbr_satechi_thunderbolt_5_cubedock_with_ssd_enclosure,Satechi Thunderbolt 5 CubeDock with SSD Enclosure
-193,13,195,electronics160,hub,pbr_satechi_mac_mini_m6_m5_pro_m4_stand_hub_with_ssd_enc,Satechi Mac Mini M6/M5 Pro/M4 Stand & Hub with SSD Enclosure
-193,13,196,electronics160,hub,pbr_satechi_usb_c_monitor_stand_hub_xl,Satechi USB-C Monitor Stand Hub XL
-193,13,197,electronics160,hub,pbr_satechi_thunderbolt_4_docking_station_with_displayli,Satechi Thunderbolt 4 Docking Station with DisplayLink
-193,13,198,electronics160,hub,pbr_satechi_dual_usb_c_hub_for_surface_pro,Satechi Dual USB-C Hub For Surface Pro
-193,13,199,electronics160,hub,pbr_satechi_thunderbolt_4_multimedia_pro_dock,Satechi Thunderbolt 4 Multimedia Pro Dock
-193,13,200,electronics160,hub,pbr_satechi_pro_hub_slim,Satechi Pro Hub Slim
-193,13,201,electronics160,hub,pbr_satechi_aluminum_type_c_clamp_hub_pro,Satechi Aluminum Type-C Clamp Hub Pro
-193,13,202,electronics160,hub,pbr_aukey_comet_slim_67w_pd_wall_charger_with_gan_techno,AUKEY Comet Slim 67W PD Wall Charger with GaN Technology PA-C4
-193,13,203,electronics160,hub,pbr_ugreen_16_in_1_docking_station_for_4_monitors,UGREEN 16-in-1 Docking Station for 4 Monitors
-193,13,204,electronics160,hub,pbr_ugreen_revodok_maxidok_10_in_1_thunderbolt_5_docking,UGREEN Revodok Maxidok 10-in-1 Thunderbolt 5 Docking Station with Gigabit Ethernet – Dual 6K/8K Display for Mac & Windows
-193,13,205,electronics160,hub,pbr_ugreen_revodok_maxidok_17_in_1_thunderbolt_5_docking,"UGREEN Revodok Maxidok 17-in-1 Thunderbolt 5 Docking Station – 8TB, Dual 6K/8K Display for Mac & Windows"
 324,13,324,groceries200,sauce,pbr_cholula_cochinita_pibil_cooking_sauce,Cholula Cochinita Pibil Cooking Sauce
 324,13,325,groceries200,sauce,pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz,"Cholula Mild Guajillo Hot Sauce, 5.0 fl oz"
 324,13,326,groceries200,sauce,pbr_cholula_original_hot_sauce_12_0_fl_oz,"Cholula Original Hot Sauce, 12.0 fl oz"
@@ -284,6 +271,18 @@ group_first_number,group_size,number,pack,form,id,product
 139,12,148,appliances160,espresso,pbr_whole_latte_love_profitec_go_2_0_espresso_machine,Whole Latte Love Profitec GO 2.0 Espresso Machine
 139,12,149,appliances160,espresso,pbr_whole_latte_love_jura_e10_espresso_machine,Whole Latte Love JURA E10 Espresso Machine
 139,12,150,appliances160,espresso,pbr_chefman_autoshot_automatic_espresso_machine_with_gri,Chefman AutoShot Automatic Espresso Machine with Grinder & Milk Frother
+193,12,193,electronics160,hub,pbr_satechi_usb_c_snap_hub,Satechi USB-C Snap Hub
+193,12,194,electronics160,hub,pbr_satechi_thunderbolt_5_cubedock_with_ssd_enclosure,Satechi Thunderbolt 5 CubeDock with SSD Enclosure
+193,12,195,electronics160,hub,pbr_satechi_mac_mini_m6_m5_pro_m4_stand_hub_with_ssd_enc,Satechi Mac Mini M6/M5 Pro/M4 Stand & Hub with SSD Enclosure
+193,12,196,electronics160,hub,pbr_satechi_usb_c_monitor_stand_hub_xl,Satechi USB-C Monitor Stand Hub XL
+193,12,197,electronics160,hub,pbr_satechi_thunderbolt_4_docking_station_with_displayli,Satechi Thunderbolt 4 Docking Station with DisplayLink
+193,12,198,electronics160,hub,pbr_satechi_dual_usb_c_hub_for_surface_pro,Satechi Dual USB-C Hub For Surface Pro
+193,12,199,electronics160,hub,pbr_satechi_thunderbolt_4_multimedia_pro_dock,Satechi Thunderbolt 4 Multimedia Pro Dock
+193,12,200,electronics160,hub,pbr_satechi_pro_hub_slim,Satechi Pro Hub Slim
+193,12,201,electronics160,hub,pbr_satechi_aluminum_type_c_clamp_hub_pro,Satechi Aluminum Type-C Clamp Hub Pro
+193,12,203,electronics160,hub,pbr_ugreen_16_in_1_docking_station_for_4_monitors,UGREEN 16-in-1 Docking Station for 4 Monitors
+193,12,204,electronics160,hub,pbr_ugreen_revodok_maxidok_10_in_1_thunderbolt_5_docking,UGREEN Revodok Maxidok 10-in-1 Thunderbolt 5 Docking Station with Gigabit Ethernet – Dual 6K/8K Display for Mac & Windows
+193,12,205,electronics160,hub,pbr_ugreen_revodok_maxidok_17_in_1_thunderbolt_5_docking,"UGREEN Revodok Maxidok 17-in-1 Thunderbolt 5 Docking Station – 8TB, Dual 6K/8K Display for Mac & Windows"
 71,11,71,appliances160,oven,pbr_dash_everyday_23l_air_fryer_oven_with_rotisserie,Dash Everyday 23L Air Fryer Oven With Rotisserie
 71,11,72,appliances160,oven,pbr_dash_mini_toaster_oven,Dash Mini Toaster Oven
 71,11,73,appliances160,oven,pbr_instant_pot_4_slice_instantheat_mini_air_fryer_toast,"Instant Pot 4-Slice InstantHeat Mini Air Fryer Toaster Oven, Truffle"
@@ -425,15 +424,6 @@ group_first_number,group_size,number,pack,form,id,product
 947,10,960,household160,brush,pbr_full_circle_skillet_strong_cast_iron_brush,Full Circle Skillet-Strong Cast Iron Brush
 947,10,961,household160,brush,pbr_full_circle_the_every_crevice_detail_brush,Full Circle The Every Crevice Detail Brush
 947,10,962,household160,brush,pbr_full_circle_grunge_buster_grout_tile_brush,Full Circle Grunge Buster Grout & Tile Brush
-164,9,164,electronics160,stand,pbr_satechi_findall_magnetic_wallet_stand,Satechi FindAll Magnetic Wallet Stand
-164,9,165,electronics160,stand,pbr_satechi_duo_wireless_charger_power_stand,Satechi Duo Wireless Charger Power Stand
-164,9,166,electronics160,stand,pbr_satechi_dual_vertical_laptop_stand,Satechi Dual Vertical Laptop Stand
-164,9,167,electronics160,stand,pbr_aukey_magfusion_vista_10000plus_qi2_2_magnetic_wirel,AUKEY MagFusion Vista 10000Plus Qi2.2 Magnetic Wireless Charging Power Bank PB-MS18
-164,9,168,electronics160,stand,pbr_aukey_qi2_2_magfusion_1x_magnetic_wireless_charger_l,AUKEY Qi2.2 MagFusion 1X Magnetic Wireless Charger LC-MC111 (Wall Charger Not Included)
-164,9,169,electronics160,stand,pbr_aukey_magfusion_l_qi2_2_in_1_foldable_magnetic_fast,AUKEY MagFusion L Qi2 2-in-1 Foldable Magnetic Fast Wireless Charging Station LC-MC211
-164,9,170,electronics160,stand,pbr_ugreen_magflow_2_in_1_magnetic_wireless_charger_25w,UGREEN MagFlow 2-in-1 Magnetic Wireless Charger 25W (MagSafe compatible)
-164,9,171,electronics160,stand,pbr_ugreen_magflow_3_in_1_magnetic_wireless_charger_25w,UGREEN MagFlow 3-in-1 Magnetic Wireless Charger 25W
-164,9,172,electronics160,stand,pbr_ugreen_magflow_pro_qi2_25w_2_in_1_wireless_charger_w,UGREEN MagFlow Pro Qi2 25W 2-in-1 Wireless Charger with Cooling
 253,9,253,electronics160,studio,pbr_presonus_r80_v2_studio_monitor,PreSonus R80 V2 Studio Monitor
 253,9,254,electronics160,studio,pbr_presonus_eris_e66_studio_monitor,PreSonus Eris E66 Studio Monitor
 253,9,256,electronics160,studio,pbr_presonus_r80_studio_monitor,PreSonus R80 Studio Monitor
@@ -547,13 +537,6 @@ group_first_number,group_size,number,pack,form,id,product
 126,7,130,appliances160,ice,pbr_chefman_pebble_countertop_ice_maker_by_iceman,Chefman Pebble Countertop Ice Maker by Iceman
 126,7,131,appliances160,ice,pbr_chefman_iceman_trio_ice_cream_maker,Chefman Iceman Trio Ice Cream Maker
 126,7,152,appliances160,bread,pbr_dash_everyday_1_5_lb_bread_maker,Dash Everyday 1.5 LB Bread Maker
-232,7,232,electronics160,bank,pbr_aukey_spark_vista_10000_fast_charging_power_bank_wit,AUKEY Spark Vista 10000 Fast Charging Power Bank with Smart Display PB-Y98
-232,7,233,electronics160,bank,pbr_aukey_swivel_det_duo_20000_fast_charging_power_bank,AUKEY Swivel Det-Duo 20000 Fast Charging Power Bank PB-Y66
-232,7,234,electronics160,bank,pbr_aukey_spark_reel_10000_hue_fast_charging_power_bank,AUKEY Spark Reel 10000 HUE Fast Charging Power Bank PB-Y89
-232,7,235,electronics160,bank,pbr_aukey_magfusion_10000_30w_magnetic_wireless_charging,AUKEY MagFusion 10000 30W Magnetic Wireless Charging Power Bank PB-MS06
-232,7,236,electronics160,bank,pbr_aukey_sprint_x_27_6k_140w_ultra_fast_charging_power,AUKEY Sprint X 27.6K 140W Ultra-Fast Charging Power Bank with Smart Digital Display PB-Y45
-232,7,237,electronics160,bank,pbr_aukey_pb_n83s_20w_10000mah_mini_power_bank,AUKEY PB-N83S 20W 10000mAh Mini Power Bank
-232,7,238,electronics160,bank,pbr_aukey_magfusion_10000_10000mah_30w_magnetic_wireless,AUKEY MagFusion 10000 10000mAh 30W Magnetic Wireless Charging Power Bank USB C-C Included Gray PB-MS02
 394,7,394,groceries200,bar,pbr_raaka_maple_date_oat,Raaka Maple Date Oat
 394,7,395,groceries200,bar,pbr_raaka_double_chocolate_chip,Raaka Double Chocolate Chip
 394,7,396,groceries200,bar,pbr_raaka_apple_chai,Raaka Apple Chai
@@ -677,11 +660,6 @@ group_first_number,group_size,number,pack,form,id,product
 111,5,113,appliances160,pod,pbr_instant_pot_solo_single_serve_coffee_maker_maroon,"Instant Pot Solo Single Serve Coffee Maker, Maroon"
 111,5,114,appliances160,pod,pbr_instant_pot_dual_pod_plus_coffee_maker,Instant Pot Dual Pod Plus Coffee Maker
 111,5,115,appliances160,pod,pbr_whole_latte_love_nespresso_citiz_milk_espresso_machi,Whole Latte Love Nespresso CitiZ & Milk Espresso Machine
-173,5,173,electronics160,plug,pbr_satechi_onthego_45w_charger_with_60w_max,Satechi OntheGo 45W Charger with 60W Max
-173,5,174,electronics160,plug,pbr_satechi_100w_usb_c_pd_wall_charger,Satechi 100W USB-C PD Wall Charger
-173,5,175,electronics160,plug,pbr_aukey_swift_45w_pd_wall_charger_pa_f9t,AUKEY Swift 45W PD Wall Charger PA-F9T
-173,5,176,electronics160,plug,pbr_aukey_aivyo_swift_45w_gan_wall_charger_with_tft_smar,AUKEY Aivyo Swift 45W GaN Wall Charger with TFT Smart Display and AI assistant PA-B13
-173,5,177,electronics160,plug,pbr_ugreen_nexode_air_usb_c_charger_45w_gan_foldable_plu,"UGREEN Nexode Air USB-C Charger (45W, GaN, Foldable Plug)"
 221,5,221,electronics160,headset,pbr_jlab_go_work_wireless_on_ear_headset_gen_3_2027_blac,JLab GO Work Wireless On-Ear Headset Gen 3 2027 Black
 221,5,222,electronics160,headset,pbr_jlab_jbuds_lux_anc_birmingham_bowl_limited_edition_h,JLab JBuds Lux ANC Birmingham Bowl Limited Edition Headphones
 221,5,223,electronics160,headset,pbr_jlab_midnight_wireless_gaming_headset_black,JLab Midnight Wireless Gaming Headset Black
@@ -741,10 +719,6 @@ group_first_number,group_size,number,pack,form,id,product
 226,4,227,electronics160,phones,pbr_jlab_star_spangled_jbuds_lux_anc_headphones,JLab Star Spangled JBuds Lux ANC Headphones
 226,4,228,electronics160,phones,pbr_jlab_jbuds_lux_anc_headphones_navy,JLab JBuds Lux ANC Headphones Navy
 226,4,229,electronics160,phones,pbr_jlab_studio_2_wireless_on_ear_headphones_black,JLab Studio 2 Wireless On-Ear Headphones Black
-244,4,244,electronics160,charger,pbr_satechi_qi2_trio_wireless_charging_pad,Satechi Qi2 Trio Wireless Charging Pad
-244,4,245,electronics160,charger,pbr_satechi_dock5_multi_device_charging_station,Satechi Dock5 Multi-Device Charging Station
-244,4,247,electronics160,charger,pbr_aukey_magfusion_l_plus_foldable_2_in_1_magnetic_wire,AUKEY MagFusion L Plus Foldable 2-in-1 Magnetic Wireless Charger LC-MC211P
-244,4,248,electronics160,charger,pbr_ugreen_magflow_2_in_1_magnetic_wireless_charger_25w_024027,UGREEN MagFlow 2-in-1 Magnetic Wireless Charger 25W
 279,4,279,electronics160,mic,pbr_presonus_px_1_large_diaphragm_cardioid_condenser_mic,PreSonus PX-1 Large Diaphragm Cardioid Condenser Microphone
 279,4,280,electronics160,mic,pbr_hyperx_solocast_usb_microphone,HyperX SoloCast – USB Microphone
 279,4,281,electronics160,mic,pbr_hyperx_quadcast_s_usb_microphone_rgb_lighting,HyperX QuadCast S – USB Microphone – RGB Lighting
@@ -775,12 +749,6 @@ group_first_number,group_size,number,pack,form,id,product
 136,3,136,appliances160,gooseneck,pbr_chefman_0_8l_electric_gooseneck_kettle,Chefman 0.8L Electric Gooseneck Kettle
 136,3,137,appliances160,gooseneck,pbr_chefman_true_temp_gooseneck_kettle,Chefman True Temp Gooseneck Kettle
 136,3,138,appliances160,gooseneck,pbr_cosori_original_electric_gooseneck_kettle,Cosori Original Electric Gooseneck Kettle
-190,3,190,electronics160,puck,pbr_satechi_aluminum_dock_for_magsafe_charger,Satechi Aluminum Dock for MagSafe Charger
-190,3,191,electronics160,puck,pbr_satechi_usb_c_magnetic_charging_dock_for_apple_watch,Satechi USB-C Magnetic Charging Dock for Apple Watch
-190,3,192,electronics160,puck,pbr_ugreen_magflow_pro_qi2_25w_magnetic_charger_with_coo,UGREEN MagFlow Pro Qi2 25W Magnetic Charger with Cooling
-218,3,218,electronics160,tower,pbr_satechi_200w_usb_c_6_port_gan_charger,Satechi 200W USB-C 6-Port GaN Charger
-218,3,219,electronics160,tower,pbr_satechi_100w_usb_c_pd_compact_gan_charger,Satechi 100W USB-C PD Compact GaN Charger
-218,3,220,electronics160,tower,pbr_ugreen_300w_48000mah_power_bank_with_smart_digital_d,UGREEN 300W 48000mAh Power Bank with Smart Digital Display
 255,3,255,electronics160,studio,pbr_presonus_eris_sub8_studio_subwoofer,PreSonus Eris Sub8 Studio Subwoofer
 255,3,257,electronics160,studio,pbr_presonus_air_xd_sub_15_1_x_15_active_extended_defini,"PreSonus AIR XD Sub 15 1 x 15"" Active Extended Definition Subwoofer"
 255,3,258,electronics160,studio,pbr_presonus_eris_sub_8bt,PreSonus Eris Sub 8BT
@@ -861,12 +829,6 @@ group_first_number,group_size,number,pack,form,id,product
 230,2,231,electronics160,speaker,pbr_jlab_jbuds_party_portable_bluetooth_speaker_navy,JLab JBuds Party Portable Bluetooth Speaker Navy
 240,2,240,electronics160,nas,pbr_ugreen_80gbps_thunderbolt_5_m_2_nvme_ssd_enclosure,UGREEN 80Gbps Thunderbolt 5 M.2 NVMe SSD Enclosure
 240,2,242,electronics160,nas,pbr_ugreen_nasync_dxp2800_gt,UGREEN NASync DXP2800 GT
-243,2,243,electronics160,charger,pbr_satechi_3_in_1_foldable_wireless_charging_stand_with,Satechi 3-in-1 Foldable Wireless Charging Stand with Qi2 25W
-243,2,246,electronics160,charger,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,AUKEY MagFusion 3-in-1 Pro Plus Magnetic Wireless Charger with Active Cooling System LC-MC311AP
-249,2,249,electronics160,chargeview,pbr_satechi_chargeview_240w_desktop_charger,Satechi ChargeView 240W Desktop Charger
-249,2,250,electronics160,chargeview,pbr_satechi_chargeview_140w_desktop_charger,Satechi ChargeView 140W Desktop Charger
-251,2,251,electronics160,carport,pbr_satechi_72w_type_c_pd_car_charger_adapter,Satechi 72W Type-C PD Car Charger Adapter
-251,2,252,electronics160,carport,pbr_aukey_cc_p4_pathfinder_mix_3_165w_fast_charging_car,AUKEY CC-P4 Pathfinder Mix 3 165W Fast Charging Car Charger
 265,2,265,electronics160,mixer,pbr_presonus_studiolive_series_iii_16_digital_console_mi,PreSonus StudioLive Series III 16 Digital Console Mixer
 265,2,268,electronics160,mixer,pbr_presonus_studiolive_se_16_digital_console_mixer,PreSonus StudioLive SE 16 Digital Console Mixer
 295,2,295,electronics160,remote,pbr_edifier_remote_rc20f_remote_for_s2000pro,Edifier Remote - RC20F remote for S2000Pro
@@ -933,12 +895,50 @@ group_first_number,group_size,number,pack,form,id,product
 161,1,161,electronics160,slim_pad,pbr_satechi_slim_wireless_keypad,Satechi Slim Wireless Keypad
 162,1,162,electronics160,extended_pad,pbr_satechi_bluetooth_extended_keypad,Satechi Bluetooth Extended Keypad
 163,1,163,electronics160,b0_max,pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with,Keychron B0 Max Ultra-Slim Wireless Number Pad with Knob
+164,1,164,electronics160,wallet,pbr_satechi_findall_magnetic_wallet_stand,Satechi FindAll Magnetic Wallet Stand
+165,1,165,electronics160,stand,pbr_satechi_duo_wireless_charger_power_stand,Satechi Duo Wireless Charger Power Stand
+166,1,166,electronics160,laptop_stand,pbr_satechi_dual_vertical_laptop_stand,Satechi Dual Vertical Laptop Stand
+167,1,167,electronics160,stand,pbr_aukey_magfusion_vista_10000plus_qi2_2_magnetic_wirel,AUKEY MagFusion Vista 10000Plus Qi2.2 Magnetic Wireless Charging Power Bank PB-MS18
+168,1,168,electronics160,stand,pbr_aukey_qi2_2_magfusion_1x_magnetic_wireless_charger_l,AUKEY Qi2.2 MagFusion 1X Magnetic Wireless Charger LC-MC111 (Wall Charger Not Included)
+169,1,169,electronics160,stand,pbr_aukey_magfusion_l_qi2_2_in_1_foldable_magnetic_fast,AUKEY MagFusion L Qi2 2-in-1 Foldable Magnetic Fast Wireless Charging Station LC-MC211
+170,1,170,electronics160,stand,pbr_ugreen_magflow_2_in_1_magnetic_wireless_charger_25w,UGREEN MagFlow 2-in-1 Magnetic Wireless Charger 25W (MagSafe compatible)
+171,1,171,electronics160,stand,pbr_ugreen_magflow_3_in_1_magnetic_wireless_charger_25w,UGREEN MagFlow 3-in-1 Magnetic Wireless Charger 25W
+172,1,172,electronics160,stand,pbr_ugreen_magflow_pro_qi2_25w_2_in_1_wireless_charger_w,UGREEN MagFlow Pro Qi2 25W 2-in-1 Wireless Charger with Cooling
+173,1,173,electronics160,plug,pbr_satechi_onthego_45w_charger_with_60w_max,Satechi OntheGo 45W Charger with 60W Max
+174,1,174,electronics160,plug,pbr_satechi_100w_usb_c_pd_wall_charger,Satechi 100W USB-C PD Wall Charger
+175,1,175,electronics160,plug,pbr_aukey_swift_45w_pd_wall_charger_pa_f9t,AUKEY Swift 45W PD Wall Charger PA-F9T
+176,1,176,electronics160,plug,pbr_aukey_aivyo_swift_45w_gan_wall_charger_with_tft_smar,AUKEY Aivyo Swift 45W GaN Wall Charger with TFT Smart Display and AI assistant PA-B13
+177,1,177,electronics160,plug,pbr_ugreen_nexode_air_usb_c_charger_45w_gan_foldable_plu,"UGREEN Nexode Air USB-C Charger (45W, GaN, Foldable Plug)"
 178,1,178,electronics160,plug,pbr_ugreen_nexode_65w_3_port_charger_edisi_pop_mart_haci,UGREEN Nexode 65W 3-Port Charger Edisi POP MART HACIPUPU
 179,1,179,electronics160,webcam,pbr_ugreen_4k_webcam_for_pc_ultra_hd_1080p_60fps_web_cam,UGREEN 4K Webcam for PC Ultra HD 1080P 60FPS Web Camera
+190,1,190,electronics160,puck,pbr_satechi_aluminum_dock_for_magsafe_charger,Satechi Aluminum Dock for MagSafe Charger
+191,1,191,electronics160,puck,pbr_satechi_usb_c_magnetic_charging_dock_for_apple_watch,Satechi USB-C Magnetic Charging Dock for Apple Watch
+192,1,192,electronics160,puck,pbr_ugreen_magflow_pro_qi2_25w_magnetic_charger_with_coo,UGREEN MagFlow Pro Qi2 25W Magnetic Charger with Cooling
+202,1,202,electronics160,plug,pbr_aukey_comet_slim_67w_pd_wall_charger_with_gan_techno,AUKEY Comet Slim 67W PD Wall Charger with GaN Technology PA-C4
 207,1,207,electronics160,corded,pbr_satechi_4_port_usb_c_hub_with_power_delivery,Satechi 4-Port USB-C Hub with Power Delivery
 216,1,216,electronics160,keyboard,pbr_jlab_midnight_tkl_wired_mechanical_gaming_keyboard_b,JLab Midnight TKL Wired Mechanical Gaming Keyboard Black
+218,1,218,electronics160,tower,pbr_satechi_200w_usb_c_6_port_gan_charger,Satechi 200W USB-C 6-Port GaN Charger
+219,1,219,electronics160,tower,pbr_satechi_100w_usb_c_pd_compact_gan_charger,Satechi 100W USB-C PD Compact GaN Charger
+220,1,220,electronics160,tower,pbr_ugreen_300w_48000mah_power_bank_with_smart_digital_d,UGREEN 300W 48000mAh Power Bank with Smart Digital Display
+232,1,232,electronics160,bank,pbr_aukey_spark_vista_10000_fast_charging_power_bank_wit,AUKEY Spark Vista 10000 Fast Charging Power Bank with Smart Display PB-Y98
+233,1,233,electronics160,bank,pbr_aukey_swivel_det_duo_20000_fast_charging_power_bank,AUKEY Swivel Det-Duo 20000 Fast Charging Power Bank PB-Y66
+234,1,234,electronics160,bank,pbr_aukey_spark_reel_10000_hue_fast_charging_power_bank,AUKEY Spark Reel 10000 HUE Fast Charging Power Bank PB-Y89
+235,1,235,electronics160,bank,pbr_aukey_magfusion_10000_30w_magnetic_wireless_charging,AUKEY MagFusion 10000 30W Magnetic Wireless Charging Power Bank PB-MS06
+236,1,236,electronics160,bank,pbr_aukey_sprint_x_27_6k_140w_ultra_fast_charging_power,AUKEY Sprint X 27.6K 140W Ultra-Fast Charging Power Bank with Smart Digital Display PB-Y45
+237,1,237,electronics160,bank,pbr_aukey_pb_n83s_20w_10000mah_mini_power_bank,AUKEY PB-N83S 20W 10000mAh Mini Power Bank
+238,1,238,electronics160,bank,pbr_aukey_magfusion_10000_10000mah_30w_magnetic_wireless,AUKEY MagFusion 10000 10000mAh 30W Magnetic Wireless Charging Power Bank USB C-C Included Gray PB-MS02
 239,1,239,electronics160,nas,pbr_ugreen_5_bay_usb_c_raid_hard_drive_enclosure_100tb,UGREEN 5 Bay USB C RAID Hard Drive Enclosure 100TB
 241,1,241,electronics160,nas,pbr_ugreen_nasync_dxp4800_gt,UGREEN NASync DXP4800 GT
+243,1,243,electronics160,charger,pbr_satechi_3_in_1_foldable_wireless_charging_stand_with,Satechi 3-in-1 Foldable Wireless Charging Stand with Qi2 25W
+244,1,244,electronics160,charger,pbr_satechi_qi2_trio_wireless_charging_pad,Satechi Qi2 Trio Wireless Charging Pad
+245,1,245,electronics160,charger,pbr_satechi_dock5_multi_device_charging_station,Satechi Dock5 Multi-Device Charging Station
+246,1,246,electronics160,charger,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,AUKEY MagFusion 3-in-1 Pro Plus Magnetic Wireless Charger with Active Cooling System LC-MC311AP
+247,1,247,electronics160,charger,pbr_aukey_magfusion_l_plus_foldable_2_in_1_magnetic_wire,AUKEY MagFusion L Plus Foldable 2-in-1 Magnetic Wireless Charger LC-MC211P
+248,1,248,electronics160,charger,pbr_ugreen_magflow_2_in_1_magnetic_wireless_charger_25w_024027,UGREEN MagFlow 2-in-1 Magnetic Wireless Charger 25W
+249,1,249,electronics160,chargeview,pbr_satechi_chargeview_240w_desktop_charger,Satechi ChargeView 240W Desktop Charger
+250,1,250,electronics160,chargeview,pbr_satechi_chargeview_140w_desktop_charger,Satechi ChargeView 140W Desktop Charger
+251,1,251,electronics160,carport,pbr_satechi_72w_type_c_pd_car_charger_adapter,Satechi 72W Type-C PD Car Charger Adapter
+252,1,252,electronics160,carport,pbr_aukey_cc_p4_pathfinder_mix_3_165w_fast_charging_car,AUKEY CC-P4 Pathfinder Mix 3 165W Fast Charging Car Charger
 266,1,266,electronics160,mixer,pbr_presonus_monitor_station,PreSonus Monitor Station
 267,1,267,electronics160,mixer,pbr_presonus_studiolive_se_24_digital_console_mixer,PreSonus StudioLive SE 24 Digital Console Mixer
 286,1,286,electronics160,game,pbr_8bitdo_arcade_stick_purple,8BitDo Arcade Stick - Purple
