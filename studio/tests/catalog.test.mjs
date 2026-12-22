@@ -551,6 +551,10 @@ test("robot discovery includes families, arm aliases and the deployed units in e
   const arms = search({ family: "robot_arms" }).map((i) => i.name);
   assert(arms.length >= 11);
   assert.deepEqual(ids({ q: "rrp" }), ["polar_loading_robot"]);
+  assert.deepEqual(
+    new Set(ids({ q: "purrpingla" })),
+    new Set(["ikea_40609406", "ikea_20614239"]),
+  );
   assert(ids({ category: "machinery" }).includes("independent_lathe_chuck"));
   assert(ids({ category: "tools" }).includes("toolholder_rack"));
   for (const q of ["roboarm", "roboarms", "robot arm", "arm"]) {

@@ -672,7 +672,8 @@ export function createCatalog(manifest: Manifest) {
       if (related && !(evidence?.grade === "Q0" && evidence.references.length))
         return false;
       return words.every((term) => {
-        if (/^\d+ml$/.test(term))
+        // The polar arm code also occurs inside the PURRPINGLA product name.
+        if (term === "rrp" || /^\d+ml$/.test(term))
           return text.get(item)!.split(" ").includes(term);
         if (term === "related") return true;
         if (term === "unsourced") return evidence?.references.length === 0;
