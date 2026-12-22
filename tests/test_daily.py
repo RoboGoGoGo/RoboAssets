@@ -73,7 +73,8 @@ def test_daily_products():
                 )
                 size = np.ptp(asset.bounds, axis=0) * 1000
                 assert size == pytest.approx([float(row[f"estimated_{a}_mm"]) for a in "xyz"])
-                assert size == pytest.approx(entry["size"])
+                # The ZIP index uses tenths of a millimetre. The CSV above keeps full precision.
+                assert np.round(size, 1).tolist() == entry["size"]
                 key = tuple(sorted((p.size, p.center, p.profile) for p in asset.parts if p.visible))
                 assert row["shared_layout_with"] == layouts.get(key, "")
                 layouts.setdefault(key, n)
@@ -100,7 +101,7 @@ def test_normalized_layout_report(monkeypatch):
     assert rows.encode() == (DOCS / "daily-layouts.csv").read_bytes()
     groups = {row["id"]: row["group_first_number"] for row in csv.DictReader(rows.splitlines())}
     assert groups.keys() == daily.MODELS.keys()
-    assert len(set(groups.values())) == 255
+    assert len(set(groups.values())) == 272
 
 
 @pytest.mark.parametrize(
@@ -187,3 +188,24 @@ def test_charging_layouts_and_finishes():
         parts = models[variant]
         assert len({s.center[0] for s in parts if s.material == "090a0c"}) == count
         assert [s.legend for s in parts if s.legend] == [("display", f"{watts} W")]
+
+
+def test_docks_and_storage():
+    docks = {
+        v.variant: daily.recipe(n).shapes
+        for n, v in daily.MODELS.items()
+        if v.pack == "electronics160" and v.form in {"hub", "corded", "nas", "ssd"}
+    }
+    assert len(docks) == 23
+    # The monitor riser is one folded sheet over an open space.
+    sheet, *rest = docks["riser"]
+    assert sheet.kind == "plate"
+    assert sheet.size[:2] == pytest.approx((393.7, 209.55))
+    assert 40 < sheet.size[2] < 41.4
+    assert sum(p.material == "rubber" for p in rest) == 2
+    for variant, count in (("dxp2800", 2), ("dxp4800", 4)):
+        labels = [s.data[1] for s in docks[variant] if s.kind == "box" and len(s.data) > 1]
+        assert labels == [f"{i + 1:02d}" for i in range(count)]
+    drawers = [s for s in docks["raid"] if s.material == "24242c"]
+    assert len({s.center[2] for s in drawers}) == 5
+    assert all(s.size[0] > 3 * s.size[2] for s in drawers)

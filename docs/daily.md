@@ -26,6 +26,16 @@ Choose a category to enlarge its numbered gallery. Match the number to the CSV f
 
 The review compared product photos with front and rear renders. Foldable products use a fixed open pose. Angles, dimensions in use, finishes and details hidden in the photos are estimates. Displays are static, and small markings, graphics and cables are simplified or omitted.
 
+## Hubs, stands and storage
+
+[Compare 23 rebuilt models with their earlier previews](dock-review.jpg). The hub and enclosure models are shown without computers, monitors or drives that appear in some product photos. The ports and trays are fixed. Socket interiors, vent patterns, cable lengths and finishes are approximate.
+
+| Product | Dimensions used in Studio | Features to check |
+| --- | --- | --- |
+| [Satechi CubeDock](https://satechi.com/products/thunderbolt-5-cubedock-with-ssd-enclosure) | 127 × 127 × 52 mm | [194](http://localhost:3019/?sort=latest&id=pbr_satechi_thunderbolt_5_cubedock_with_ssd_enclosure) has a vented silver housing and stacked card slots. |
+| [Satechi Mac mini Stand & Hub](https://satechi.com/products/mac-mini-m4-stand-hub-with-ssd-enclosure) | 127 × 127 × 20.6 mm | [195](http://localhost:3019/?sort=latest&id=pbr_satechi_mac_mini_m6_m5_pro_m4_stand_hub_with_ssd_enc) has a circular seat, an SD slot and three USB-A ports. |
+| [Satechi Monitor Stand Hub XL](https://satechi.com/products/usb-c-monitor-stand-hub-xl) | 393.7 × 209.55 × 41.4 mm | [196](http://localhost:3019/?sort=latest&id=pbr_satechi_usb_c_monitor_stand_hub_xl) has a folded platform and a smaller hub mounted under the front edge. |
+
 ## Keypad comparison
 
 The top row shows the original shared grid. The lower row shows the replacement models. From left to right, open the [Keychron B0 Max](http://localhost:3019/?sort=latest&id=pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with), [Satechi Bluetooth Extended](http://localhost:3019/?sort=latest&id=pbr_satechi_bluetooth_extended_keypad) and [Satechi Slim Wireless](http://localhost:3019/?sort=latest&id=pbr_satechi_slim_wireless_keypad) in local Studio.
@@ -42,9 +52,9 @@ The footprints use published sizes. The B0 Max body tapers from 11 mm to 5 mm ab
 
 ## What the counts mean
 
-The six packs cover 1,000 product listings with 1,000 different GLB files. The [layout report](daily-layouts.csv) groups them into **255 layouts** after scaling each axis to unit length. For each visible part the audit compares its primitive type, profile, relative center and half extents to five decimal places. It ignores colors, label artwork and absolute dimensions. A match can reflect a common package, a scaled template or differences in surface detail that the part bounds cannot capture. Review the models against their source photos to tell these cases apart. Run `python examples/audit_daily.py` to rebuild the report.
+The six packs cover 1,000 product listings with 1,000 different GLB files. The [layout report](daily-layouts.csv) groups them into **272 layouts** after scaling each axis to unit length. For each visible part the audit compares its primitive type, profile, relative center and half extents to five decimal places. It ignores colors, label artwork and absolute dimensions. A match can reflect a common package, a scaled template or differences in surface detail that the part bounds cannot capture. Review the models against their source photos to tell these cases apart. Run `python examples/audit_daily.py` to rebuild the report.
 
-Counting absolute sizes, centers and profiles gives 923 layouts. The CSV field `shared_layout_with` identifies the first match for each of the 77 repeats. For example, different flavors of the same packaged food can have the same shape. The 155 combinations of pack and form identify the procedural model families. Gallery items are scaled individually.
+Counting absolute sizes, centers and profiles gives 923 layouts. The CSV field `shared_layout_with` identifies the first match for each of the 77 repeats. For example, different flavors of the same packaged food can have the same shape. The 156 combinations of pack and form identify the procedural model families. Gallery items are scaled individually.
 
 These are original approximations with estimated dimensions, colors, mass and simplified label artwork. The product references establish identity only. They do not establish dimensional accuracy or photographic fidelity. Each listing contributes one rigid object, including one representative item for a multipack. The `possible_set` flag identifies packaging clues in titles and may miss some sets. Each model has grasp and placement annotations and one simplified collision shape. Open containers can appear solid to the simulator. Switches, lids and drawers are fixed.
 
@@ -60,9 +70,9 @@ SHA-256 `87df2ec17ccda52c35855fc53a05acf39e8c8fd223517e9fdb5ec00488ea008b`
 
 ## Electronics
 
-[Open in local Studio](http://127.0.0.1:3019/?q=electronics160&sort=latest) · [Download ZIP](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/electronics160-0.21.0.zip) · 38.8 MB
+[Open in local Studio](http://127.0.0.1:3019/?q=electronics160&sort=latest) · [Download ZIP](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/electronics160-0.21.0.zip) · 41.6 MB
 
-SHA-256 `15e5db03de81e77b57495775974891226224766b30ad2c69cd22a242676d8ca8`
+SHA-256 `897e9d9d49d952de73963b25dca4077213f0727b3b8047e6b119551015a202a0`
 
 ![Electronics, items 161–320](catalog/personal_electronics.jpg)
 

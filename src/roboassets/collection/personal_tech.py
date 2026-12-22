@@ -10,13 +10,6 @@ def build(m, v):
     k, c = v.form, v.coat
     dark, metal, ink = "blackmetal", "steel", "screen"
 
-    def ports(n, y, z, p=17):
-        for i in range(n):
-            x = (i - (n - 1) / 2) * p
-            b(metal, x, y, z, 13, 4, 6, 2)
-            b(ink, x, y - 2, z, 11, 3, 4, 1)
-            b("3579af", x, y - 3, z, 8, 2, 1)
-
     def camera(x, y, z, r):
         for i, (a, col) in enumerate(
             ((r, dark), (r * 0.82, metal), (r * 0.76, ink), (r * 0.52, "smoke"))
@@ -37,46 +30,21 @@ def build(m, v):
         from . import power
 
         return power.build(m, v)
-    if k in ("hub", "corded", "nas", "interface"):
-        if k == "nas":
-            b(dark, 0, 0, 80, 181, 161, 160, 7)
-            n = 5 if "5 BAY" in v.label else 2 if "2 BAY" in v.label else 4
-            for i in range(n):
-                x = (i - (n - 1) * 0.5) * 156 / n
-                b(c, x, -81, 83, 153 / n - 2, 8, 135, 3)
-                b("iron", x, -86, 128, 116 / n, 4, 13)
-                cy("mint", x, -85, 36, 2, 3, "y")
-            for j in range(13):
-                b("iron", 90, -61 + 10 * j, 85, 3, 4, 112)
-        else:
-            w = 195 if k == "interface" else 131
-            h = 41 if k == "interface" else 22
-            b(c, 0, 0, h / 2, w, 72, h, 6)
-            b(dark, 0, -36, h / 2, w - 4, 4, h - 4)
-            if k == "interface":
-                for x in (-72, -39):
-                    camera(x, -38, h / 2, 14)
-                for x in (0, 28, 65):
-                    cy(metal, x, -41, 20, 13 if x == 65 else 9, 13, "y")
-                    b(dark, x, -48, 25, 2, 2, 7)
-                for j in range(5):
-                    b("mint", 44, -38, 11 + j * 4, 5, 2, 2)
-            else:
-                ports(4 if "4-" in v.label else 5, -38, 11, 22)
-                m.printed(c, (0, 0, 22), (54, 14, 1), v.brand)
-                if k == "corded":
-                    rail(
-                        m,
-                        "rubber",
-                        (3.5),
-                        (42, 34, 11),
-                        (41, 91, 11),
-                        (-42, 91, 11),
-                        (-43, 32, 11),
-                        (-43, -12, 11),
-                    )
-                    b(c, -43, -17, 11, 23, 24, 12, 4)
-                    b(metal, -43, -34, 11, 12, 15, 5)
+    if k in ("hub", "corded", "nas", "ssd"):
+        from . import docks
+
+        return docks.build(m, v)
+    if k == "interface":
+        w, h = 195, 41
+        b(c, 0, 0, h / 2, w, 72, h, 6)
+        b(dark, 0, -36, h / 2, w - 4, 4, h - 4)
+        for x in (-72, -39):
+            camera(x, -38, h / 2, 14)
+        for x in (0, 28, 65):
+            cy(metal, x, -41, 20, 13 if x == 65 else 9, 13, "y")
+            b(dark, x, -48, 25, 2, 2, 7)
+        for j in range(5):
+            b("mint", 44, -38, 11 + j * 4, 5, 2, 2)
     elif k in ("speaker", "lens"):
         if k == "speaker":
             cy("mesh", 0, 0, 87, 44, 163)

@@ -271,18 +271,6 @@ group_first_number,group_size,number,pack,form,id,product
 139,12,148,appliances160,espresso,pbr_whole_latte_love_profitec_go_2_0_espresso_machine,Whole Latte Love Profitec GO 2.0 Espresso Machine
 139,12,149,appliances160,espresso,pbr_whole_latte_love_jura_e10_espresso_machine,Whole Latte Love JURA E10 Espresso Machine
 139,12,150,appliances160,espresso,pbr_chefman_autoshot_automatic_espresso_machine_with_gri,Chefman AutoShot Automatic Espresso Machine with Grinder & Milk Frother
-193,12,193,electronics160,hub,pbr_satechi_usb_c_snap_hub,Satechi USB-C Snap Hub
-193,12,194,electronics160,hub,pbr_satechi_thunderbolt_5_cubedock_with_ssd_enclosure,Satechi Thunderbolt 5 CubeDock with SSD Enclosure
-193,12,195,electronics160,hub,pbr_satechi_mac_mini_m6_m5_pro_m4_stand_hub_with_ssd_enc,Satechi Mac Mini M6/M5 Pro/M4 Stand & Hub with SSD Enclosure
-193,12,196,electronics160,hub,pbr_satechi_usb_c_monitor_stand_hub_xl,Satechi USB-C Monitor Stand Hub XL
-193,12,197,electronics160,hub,pbr_satechi_thunderbolt_4_docking_station_with_displayli,Satechi Thunderbolt 4 Docking Station with DisplayLink
-193,12,198,electronics160,hub,pbr_satechi_dual_usb_c_hub_for_surface_pro,Satechi Dual USB-C Hub For Surface Pro
-193,12,199,electronics160,hub,pbr_satechi_thunderbolt_4_multimedia_pro_dock,Satechi Thunderbolt 4 Multimedia Pro Dock
-193,12,200,electronics160,hub,pbr_satechi_pro_hub_slim,Satechi Pro Hub Slim
-193,12,201,electronics160,hub,pbr_satechi_aluminum_type_c_clamp_hub_pro,Satechi Aluminum Type-C Clamp Hub Pro
-193,12,203,electronics160,hub,pbr_ugreen_16_in_1_docking_station_for_4_monitors,UGREEN 16-in-1 Docking Station for 4 Monitors
-193,12,204,electronics160,hub,pbr_ugreen_revodok_maxidok_10_in_1_thunderbolt_5_docking,UGREEN Revodok Maxidok 10-in-1 Thunderbolt 5 Docking Station with Gigabit Ethernet – Dual 6K/8K Display for Mac & Windows
-193,12,205,electronics160,hub,pbr_ugreen_revodok_maxidok_17_in_1_thunderbolt_5_docking,"UGREEN Revodok Maxidok 17-in-1 Thunderbolt 5 Docking Station – 8TB, Dual 6K/8K Display for Mac & Windows"
 71,11,71,appliances160,oven,pbr_dash_everyday_23l_air_fryer_oven_with_rotisserie,Dash Everyday 23L Air Fryer Oven With Rotisserie
 71,11,72,appliances160,oven,pbr_dash_mini_toaster_oven,Dash Mini Toaster Oven
 71,11,73,appliances160,oven,pbr_instant_pot_4_slice_instantheat_mini_air_fryer_toast,"Instant Pot 4-Slice InstantHeat Mini Air Fryer Toaster Oven, Truffle"
@@ -569,12 +557,6 @@ group_first_number,group_size,number,pack,form,id,product
 65,6,68,appliances160,dual,pbr_chefman_9_qt_turbofry_dual_basket_air_fryer,Chefman 9 Qt. TurboFry Dual Basket Air Fryer
 65,6,69,appliances160,dual,pbr_cosori_9_0_quart_dual_basket_air_fryer,Cosori 9.0-Quart Dual Basket Air Fryer
 65,6,70,appliances160,dual,pbr_cosori_twinfry_9_quart_double_air_fryer,COSORI TWINFRY 9-Quart Double Air Fryer
-206,6,206,electronics160,corded,pbr_satechi_extendview_usb4_dual_hdmi_multiport_adapter,Satechi ExtendView USB4 Dual HDMI Multiport Adapter
-206,6,208,electronics160,corded,pbr_satechi_usb_c_multimedia_adapter_m1,Satechi USB-C Multimedia Adapter M1
-206,6,209,electronics160,corded,pbr_satechi_usb_c_combo_hub_for_desktop,Satechi USB-C Combo Hub for Desktop
-206,6,210,electronics160,corded,pbr_satechi_type_c_2_in_1_usb_hub_with_ethernet,Satechi Type-C 2-in-1 USB Hub with Ethernet
-206,6,211,electronics160,corded,pbr_aukey_uh_cuh06_officedok_5_in_1_usb_hub_adapter,AUKEY UH-CUH06 OfficeDok 5-in-1 USB Hub Adapter
-206,6,212,electronics160,corded,pbr_ugreen_revodok_7_in_1_usb_c_hub_4k_hdmi_100w_chargin,UGREEN Revodok 7-in-1 USB-C Hub – 4K HDMI & 100W Charging
 283,6,283,electronics160,game,pbr_8bitdo_ultimate_3c_bluetooth_controller,8BitDo Ultimate 3C Bluetooth Controller
 283,6,284,electronics160,game,pbr_8bitdo_sn30_pro_2_4g_wireless_gamepad,8BitDo SN30 Pro 2.4G Wireless Gamepad
 283,6,285,electronics160,game,pbr_8bitdo_gc_bluetooth_gamepad,8BitDo GC Bluetooth Gamepad
@@ -827,8 +809,6 @@ group_first_number,group_size,number,pack,form,id,product
 125,2,151,appliances160,fryer,pbr_chefman_fry_guy_pro_3_quart_deep_fryer,Chefman Fry Guy Pro 3 Quart Deep Fryer
 230,2,230,electronics160,speaker,pbr_jlab_go_party_portable_bluetooth_speaker_black_2_pac,JLab Go Party Portable Bluetooth Speaker Black 2 Pack
 230,2,231,electronics160,speaker,pbr_jlab_jbuds_party_portable_bluetooth_speaker_navy,JLab JBuds Party Portable Bluetooth Speaker Navy
-240,2,240,electronics160,nas,pbr_ugreen_80gbps_thunderbolt_5_m_2_nvme_ssd_enclosure,UGREEN 80Gbps Thunderbolt 5 M.2 NVMe SSD Enclosure
-240,2,242,electronics160,nas,pbr_ugreen_nasync_dxp2800_gt,UGREEN NASync DXP2800 GT
 265,2,265,electronics160,mixer,pbr_presonus_studiolive_series_iii_16_digital_console_mi,PreSonus StudioLive Series III 16 Digital Console Mixer
 265,2,268,electronics160,mixer,pbr_presonus_studiolive_se_16_digital_console_mixer,PreSonus StudioLive SE 16 Digital Console Mixer
 295,2,295,electronics160,remote,pbr_edifier_remote_rc20f_remote_for_s2000pro,Edifier Remote - RC20F remote for S2000Pro
@@ -914,8 +894,26 @@ group_first_number,group_size,number,pack,form,id,product
 190,1,190,electronics160,puck,pbr_satechi_aluminum_dock_for_magsafe_charger,Satechi Aluminum Dock for MagSafe Charger
 191,1,191,electronics160,puck,pbr_satechi_usb_c_magnetic_charging_dock_for_apple_watch,Satechi USB-C Magnetic Charging Dock for Apple Watch
 192,1,192,electronics160,puck,pbr_ugreen_magflow_pro_qi2_25w_magnetic_charger_with_coo,UGREEN MagFlow Pro Qi2 25W Magnetic Charger with Cooling
+193,1,193,electronics160,hub,pbr_satechi_usb_c_snap_hub,Satechi USB-C Snap Hub
+194,1,194,electronics160,hub,pbr_satechi_thunderbolt_5_cubedock_with_ssd_enclosure,Satechi Thunderbolt 5 CubeDock with SSD Enclosure
+195,1,195,electronics160,hub,pbr_satechi_mac_mini_m6_m5_pro_m4_stand_hub_with_ssd_enc,Satechi Mac Mini M6/M5 Pro/M4 Stand & Hub with SSD Enclosure
+196,1,196,electronics160,hub,pbr_satechi_usb_c_monitor_stand_hub_xl,Satechi USB-C Monitor Stand Hub XL
+197,1,197,electronics160,hub,pbr_satechi_thunderbolt_4_docking_station_with_displayli,Satechi Thunderbolt 4 Docking Station with DisplayLink
+198,1,198,electronics160,hub,pbr_satechi_dual_usb_c_hub_for_surface_pro,Satechi Dual USB-C Hub For Surface Pro
+199,1,199,electronics160,hub,pbr_satechi_thunderbolt_4_multimedia_pro_dock,Satechi Thunderbolt 4 Multimedia Pro Dock
+200,1,200,electronics160,hub,pbr_satechi_pro_hub_slim,Satechi Pro Hub Slim
+201,1,201,electronics160,hub,pbr_satechi_aluminum_type_c_clamp_hub_pro,Satechi Aluminum Type-C Clamp Hub Pro
 202,1,202,electronics160,plug,pbr_aukey_comet_slim_67w_pd_wall_charger_with_gan_techno,AUKEY Comet Slim 67W PD Wall Charger with GaN Technology PA-C4
+203,1,203,electronics160,hub,pbr_ugreen_16_in_1_docking_station_for_4_monitors,UGREEN 16-in-1 Docking Station for 4 Monitors
+204,1,204,electronics160,hub,pbr_ugreen_revodok_maxidok_10_in_1_thunderbolt_5_docking,UGREEN Revodok Maxidok 10-in-1 Thunderbolt 5 Docking Station with Gigabit Ethernet – Dual 6K/8K Display for Mac & Windows
+205,1,205,electronics160,hub,pbr_ugreen_revodok_maxidok_17_in_1_thunderbolt_5_docking,"UGREEN Revodok Maxidok 17-in-1 Thunderbolt 5 Docking Station – 8TB, Dual 6K/8K Display for Mac & Windows"
+206,1,206,electronics160,corded,pbr_satechi_extendview_usb4_dual_hdmi_multiport_adapter,Satechi ExtendView USB4 Dual HDMI Multiport Adapter
 207,1,207,electronics160,corded,pbr_satechi_4_port_usb_c_hub_with_power_delivery,Satechi 4-Port USB-C Hub with Power Delivery
+208,1,208,electronics160,corded,pbr_satechi_usb_c_multimedia_adapter_m1,Satechi USB-C Multimedia Adapter M1
+209,1,209,electronics160,corded,pbr_satechi_usb_c_combo_hub_for_desktop,Satechi USB-C Combo Hub for Desktop
+210,1,210,electronics160,corded,pbr_satechi_type_c_2_in_1_usb_hub_with_ethernet,Satechi Type-C 2-in-1 USB Hub with Ethernet
+211,1,211,electronics160,corded,pbr_aukey_uh_cuh06_officedok_5_in_1_usb_hub_adapter,AUKEY UH-CUH06 OfficeDok 5-in-1 USB Hub Adapter
+212,1,212,electronics160,corded,pbr_ugreen_revodok_7_in_1_usb_c_hub_4k_hdmi_100w_chargin,UGREEN Revodok 7-in-1 USB-C Hub – 4K HDMI & 100W Charging
 216,1,216,electronics160,keyboard,pbr_jlab_midnight_tkl_wired_mechanical_gaming_keyboard_b,JLab Midnight TKL Wired Mechanical Gaming Keyboard Black
 218,1,218,electronics160,tower,pbr_satechi_200w_usb_c_6_port_gan_charger,Satechi 200W USB-C 6-Port GaN Charger
 219,1,219,electronics160,tower,pbr_satechi_100w_usb_c_pd_compact_gan_charger,Satechi 100W USB-C PD Compact GaN Charger
@@ -928,7 +926,9 @@ group_first_number,group_size,number,pack,form,id,product
 237,1,237,electronics160,bank,pbr_aukey_pb_n83s_20w_10000mah_mini_power_bank,AUKEY PB-N83S 20W 10000mAh Mini Power Bank
 238,1,238,electronics160,bank,pbr_aukey_magfusion_10000_10000mah_30w_magnetic_wireless,AUKEY MagFusion 10000 10000mAh 30W Magnetic Wireless Charging Power Bank USB C-C Included Gray PB-MS02
 239,1,239,electronics160,nas,pbr_ugreen_5_bay_usb_c_raid_hard_drive_enclosure_100tb,UGREEN 5 Bay USB C RAID Hard Drive Enclosure 100TB
+240,1,240,electronics160,ssd,pbr_ugreen_80gbps_thunderbolt_5_m_2_nvme_ssd_enclosure,UGREEN 80Gbps Thunderbolt 5 M.2 NVMe SSD Enclosure
 241,1,241,electronics160,nas,pbr_ugreen_nasync_dxp4800_gt,UGREEN NASync DXP4800 GT
+242,1,242,electronics160,nas,pbr_ugreen_nasync_dxp2800_gt,UGREEN NASync DXP2800 GT
 243,1,243,electronics160,charger,pbr_satechi_3_in_1_foldable_wireless_charging_stand_with,Satechi 3-in-1 Foldable Wireless Charging Stand with Qi2 25W
 244,1,244,electronics160,charger,pbr_satechi_qi2_trio_wireless_charging_pad,Satechi Qi2 Trio Wireless Charging Pad
 245,1,245,electronics160,charger,pbr_satechi_dock5_multi_device_charging_station,Satechi Dock5 Multi-Device Charging Station
