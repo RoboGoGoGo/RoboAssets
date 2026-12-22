@@ -45,13 +45,7 @@ def build(m, key):
         thread(4.76, 0.7, 1.58, 4)
     elif key == "spring_washer":
         m.mass = 6
-        for rad in (8.1, 9.9):
-            m.tube(
-                s,
-                1.5,
-                *((rad * cos(i * 0.1), rad * sin(i * 0.1), i * 0.045) for i in range(61)),
-                sides=8,
-            )
+        m.add(s, (0, 0, 0), (22.7, 22.7, 6.42), "washer")
     elif key in ("ball_bearing", "tapered_bearing", "flange_bearing"):
         taper = key == "tapered_bearing"
         flange = key == "flange_bearing"
@@ -118,9 +112,14 @@ def build(m, key):
     elif key in ("compression_spring", "extension_spring", "torsion_spring"):
         if key == "compression_spring":
             m.mass = 12
-            helix(s, 4.85, 0.7, 0, 5, 10)
-            for z in (0, 50):
-                m.loop(s, 0, 0, z, 9.7, 9.7, 0.7)
+
+            def coil(j):
+                u = j / 48
+                # Close the pitch at each seat without crossing the previous turn.
+                z = 1.48 * u + 4.4 * max(0, min(u - 1, 8))
+                return 4.85 * cos(2 * pi * u), 4.85 * sin(2 * pi * u), z
+
+            m.tube(s, 0.7, *(coil(j) for j in range(481)), sides=16)
         elif key == "extension_spring":
             m.mass = 510
             helix(d, 12, 1.9, 0, 4, 46)
@@ -144,14 +143,16 @@ def build(m, key):
     elif key == "door_hinge":
         m.mass = 188
         for a in (-1, 1):
-            m.box(s, 22 * a, 0, 0, 38, 89, 3.2, 1.5)
-            for j in (-1, 0, 1):
-                x = (26 if j else 16) * a
-                m.cylinder(d, x, j * 29, 1.62, 4.8, 0.35)
-                m.ring("chrome", x, j * 29, 1.7, 5.6, 0.45, 3.8)
+            size = (38, 89, 3.2)
+            holes = [(4 * a, -29), (-6 * a, 0), (4 * a, 29)]
+            m.add(s, (22 * a, 0, 0), size, "drilled", size, 1, 3, holes, 2.65, 2.45)
         for i in range(5):
-            m.cylinder(s, 0, i * 18 - 36, 3, 5, 17.7, "y")
-        m.cylinder("chrome", 0, 0, 3, 3.7, 95, "y")
+            y = i * 17.8 - 35.6
+            m.ring(s, 0, y, 3.45, 5.08, 17.5, 2.9, "y", 64)
+            m.box(s, 3 * (-1) ** i, y, 0, 6, 17.5, 3.2, 0.23)
+        m.cylinder("chrome", 0, 0, 3.45, 2.8, 90, "y")
+        for end in (-1, 1):
+            m.cylinder("chrome", 0, 45.25 * end, 3.45, 5.22, 1.7, "y")
     elif key == "swivel_caster":
         m.mass = 860
         m.cylinder("rubber", 26, 0, 51, 51, 32, "y")
@@ -160,10 +161,9 @@ def build(m, key):
         for sign in (-1, 1):
             m.tube(s, 7, (26, 25 * sign, 51), (1, 25 * sign, 106), (0, 9 * sign, 112))
         m.cylinder(s, 0, 0, 116, 34, 16)
-        m.box(s, 0, 0, 126, 91, 65, 5)
-        for x in (-35, 35):
-            for y in (-24, 24):
-                m.cylinder(d, x, y, 128.5, 4, 0.5)
+        size = (91, 65, 5)
+        holes = [(x, y) for y in (-23, 23) for x in (-35, 35)]
+        m.add(s, (0, 0, 126), size, "drilled", size, 2, 2, holes, 4.2, 0.35)
     elif key == "ball_valve":
         m.mass = 264
         m.ring(g, 0, 0, 0, 16, 48, 7, "x")
@@ -175,14 +175,28 @@ def build(m, key):
         m.cylinder(s, 0, 0, 36, 6, 8, sides=6)
     elif key == "pipe_elbow":
         m.mass = 54
-        m.tube(
-            "copper",
-            8,
-            *((26 * cos(i * pi / 32), 0, 26 * sin(i * pi / 32)) for i in range(17)),
-            sides=24,
-        )
-        m.ring("copper", 26, 0, -12, 9.4, 11, 7.6)
-        m.ring("copper", -12, 0, 26, 9.4, 11, 7.6, "x")
+        m.add("copper", (13.5, 0, 13.5), (41, 16, 41), "elbow")
+        for axis, x, z in (("z", 26, -18), ("x", -18, 26)):
+            m.turn(
+                "copper",
+                x,
+                0,
+                z,
+                [
+                    (8, 0),
+                    (9.2, 0),
+                    (9.4, 0.24),
+                    (9.4, 11),
+                    (9.2, 12),
+                    (8.2, 13.5),
+                    (7.8, 13.5),
+                    (7.8, 11),
+                    (8, 10.8),
+                    (8, 0),
+                ],
+                axis,
+                72,
+            )
     elif key == "quick_connect":
         m.mass = 105
         m.ring(g, 0, 0, 0, 11, 21, 5.7, sides=6)

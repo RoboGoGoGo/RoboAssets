@@ -91,3 +91,89 @@ def test_contact_and_reset(name):
     for key, point in start.items():
         assert np.isfinite(after[key]).all()
         np.testing.assert_allclose(point, obj.interaction_points(world)[key], atol=1e-9)
+
+
+def test_exported_openings():
+    """Count actual tunnels after welding UV and normal seams on each closed part."""
+    tm = pytest.importorskip("trimesh")
+    pytest.importorskip("PIL")
+    expected = {
+        "pbr_garlic_press": ("drilled", [25]),
+        "pbr_colander": ("strainer", [360]),
+        "pbr_door_hinge": ("drilled", [3, 3]),
+        "pbr_swivel_caster": ("drilled", [4]),
+        "pbr_pipe_elbow": ("elbow", [1]),
+        "pbr_combination_wrench": ("box_end", [1]),
+        "pbr_folded_towel": ("towel", [0]),
+    }
+    with ZipFile(PACK) as archive:
+        for name, (kind, counts) in expected.items():
+            raw = archive.read(f"{DESIGNS[name][0]}/{name}.glb")
+            scene = tm.load_scene(io.BytesIO(raw), file_type="glb", process=False)
+            openings = []
+            for label, mesh in scene.geometry.items():
+                if not label.startswith(kind + "_"):
+                    continue
+                mesh.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=8)
+                assert mesh.is_volume and mesh.body_count == 1
+                openings.append((2 - mesh.euler_number) // 2)
+            assert openings == counts, name
+            if name == "pbr_combination_wrench":
+                # Keep the handle and its trim outside the cutout on the ring end.
+                parts = [p for p in ra.load(name).parts if p.visible]
+                ring = next(p for p in parts if p.name.startswith("box_end_"))
+                for part in parts:
+                    if part is not ring:
+                        assert part.center[1] - part.half[1] > ring.center[1] + 0.010
+
+
+def test_transmission_and_ink():
+    with ZipFile(PACK) as archive:
+        for name in (
+            "french_press",
+            "measuring_jug",
+            "glass_coffee_table",
+            "scented_candle",
+            "sunglasses",
+            "camera_flash",
+            "laser_printer",
+        ):
+            asset = "pbr_" + name
+            raw = archive.read(f"{DESIGNS[asset][0]}/{asset}.glb")
+            data = json.loads(raw[20 : 20 + int.from_bytes(raw[12:16], "little")])
+            key = "KHR_materials_transmission"
+            has_glass = name not in ("camera_flash", "laser_printer")
+            assert (key in data.get("extensionsUsed", [])) == has_glass
+            transmitting = [m for m in data["materials"] if key in m.get("extensions", {})]
+            assert bool(transmitting) == has_glass
+            for material in transmitting:
+                assert material["name"] in ("smoke", "glass")
+                assert material["pbrMetallicRoughness"].get("metallicFactor", 1) == 0
+                assert material["extensions"][key]["transmissionFactor"] >= 0.75
+            if name == "measuring_jug":
+                ink = next(m for m in data["materials"] if m["name"] == "graduations")
+                assert ink["alphaMode"] == "MASK"
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "pbr_banana",
+        "pbr_tennis_ball",
+        "pbr_spring_washer",
+        "pbr_compression_spring",
+        "pbr_folded_towel",
+    ],
+)
+def test_continuous_surfaces_keep_compound_contact(name):
+    from roboassets.collection.contact import contact_parts
+
+    model = ra.simulation_asset(name)
+    (surface,) = [p for p in model.parts if p.visible]
+    pieces = contact_parts(name, surface)
+    assert len(pieces) > 1
+    lo = np.array([p.center - p.half for p in pieces])
+    hi = np.array([p.center + p.half for p in pieces])
+    np.testing.assert_allclose([lo.min(axis=0), hi.max(axis=0)], model.bounds, atol=1e-9)
+    if name in ("pbr_spring_washer", "pbr_compression_spring"):
+        assert not np.any(np.all((lo[:, :2] < 0) & (hi[:, :2] > 0), axis=1))

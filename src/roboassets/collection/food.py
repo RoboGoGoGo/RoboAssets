@@ -2,6 +2,8 @@
 
 from math import cos, sin
 
+import numpy as np
+
 from .parts import orbit
 
 
@@ -11,47 +13,28 @@ def build(m, key):
     def stem(z, h, r):
         m.tube("bark", [r, r * 0.64, r * 0.55], (0, 0, z), (3, 0, z + 0.6 * h), (1, 2, z + h))
 
+    def leaves(z, reach, width, length, count, phase):
+        from .forms import blade
+
+        for j, (x, y) in enumerate(orbit(count, reach, phase)):
+            mat = ("437634", "597735", "718943")[j % 3]
+            args = (x, y, width, length * (1 + 0.11 * sin(j * 7)))
+            vertices, _ = blade(*args)
+            center = 0.5 * (vertices.min(axis=0) + vertices.max(axis=0))
+            m.add(mat, center + [0, 0, z], np.ptp(vertices, axis=0), "blade", *args)
+
     if key == "banana":
         m.mass = 172
-        m.tube(
-            "yellow",
-            [6, 14, 18, 20, 20, 19, 16, 9, 6],
-            (-99, 0, 40),
-            (-90, 1, 29),
-            (-73, 1, 14),
-            (-47, 0, 4),
-            (-14, 0, 0),
-            (21, 0, 6),
-            (52, 1, 22),
-            (75, 1, 45),
-            (93, 1, 69),
-            sides=20,
-        )
-        m.oval("bark", -99, 0, 41, 12, 14, 12)
-        m.tube("rind", [7, 5, 6], (83, 0, 55), (92, 1, 68), (98, 3, 79))
-        m.oval("bark", 98, 3, 80, 11, 10, 6)
+        m.add("yellow", (0, 0, 30), (209, 47, 92), "produce", key)
     elif key == "pineapple":
         m.mass = 1410
-        m.oval("rind", 0, 0, 82, 112, 112, 163, 7, 0.027)
-        for j in range(9):
-            z = 20 + 15.5 * j
-            radius = 51 * (1 - ((z - 83) / 87) ** 2) ** 0.5
-            for x, y in orbit(12, radius, j * 0.26):
-                m.oval("b19537", x, y, z, 20, 20, 23, 4, 0.06)
-                m.oval("bark", x * (1 + 9.4 / radius), y * (1 + 9.4 / radius), z, 6, 6, 6)
-        for j in range(3):
-            for x, y in orbit(7, 56 - 18 * j, j):
-                m.tube(
-                    leaf,
-                    [6, 11, 1],
-                    (0, 0, 146),
-                    (x * 0.53, y * 0.53, 170 + 15 * j),
-                    (x, y, 192 + 41 * j),
-                )
+        m.add("rind", (0, 0, 82), (125, 125, 164), "produce", key)
+        for j in range(4):
+            leaves(145, 61 - 16 * j, 17 - 2 * j, 52 + 22 * j, 9 - j, j * 0.47)
     elif key == "mango":
         m.mass = 348
-        m.oval("yellow", 0, 0, 0, 89, 76, 128, 2, 0.075, 0.28)
-        m.oval("bark", 16, 0, 63, 11, 10, 6)
+        m.add("yellow", (0, 0, 0), (89, 76, 128), "produce", key)
+        m.oval("bark", 4, 4, 63, 11, 10, 6)
     elif key == "coconut":
         m.mass = 749
         m.oval("bark", 0, 0, 0, 122, 119, 141, 3, 0.065)
@@ -74,66 +57,55 @@ def build(m, key):
     elif key in ("broccoli", "cauliflower"):
         green = key == "broccoli"
         m.mass = 316 if green else 780
-        m.tube("rind", [24, 23, 29], (0, 0, 0), (1, 0, 35), (0, 0, 67))
-        for x, y in orbit(8, 50):
-            m.tube(leaf, [10, 12, 9], (0, 0, 27), (x * 0.7, y * 0.7, 58), (x, y, 86))
-            if not green:
-                m.tube(
-                    leaf,
-                    [16, 15, 1],
-                    (0.5 * x, 0.5 * y, 34),
-                    (x * 1.48, y * 1.48, 58),
-                    (x * 1.68, y * 1.68, 107),
-                )
-        for j, (r, z) in enumerate(((49, 87), (30, 112), (5, 121))):
-            for x, y in orbit(9 - 3 * j, r, j):
-                mat = "green" if green else "flesh"
-                m.oval(mat, x, y, z, 47, 45, 43, 7, 0.13)
-                for a, d in orbit(5, 17, j):
-                    m.oval(mat, x + a, y + d, z + 12, 21, 21, 24, 4, 0.09)
-    elif key in ("carrot", "cucumber", "sweet_potato"):
-        r, w, mat, m.mass = {
-            "carrot": (19, 188, "orange", 95),
-            "cucumber": (22, 271, "green", 314),
-            "sweet_potato": (39, 158, "tuber", 328),
-        }[key]
-        m.tube(
-            mat,
-            [3, 0.47 * r, 0.7 * r, 0.86 * r, r, 0.94 * r, 0.83 * r, 8]
-            if key == "carrot"
-            else [5, 0.71 * r, 0.96 * r, r, 0.97 * r, 0.88 * r, 0.7 * r, 7],
-            *((i * w / 7, sin(i * 0.63) * 9, 2 * cos(i * 0.8)) for i in range(8)),
-            sides=24,
+        mat = "green" if green else "flesh"
+        base = 0 if green else -18
+        m.turn(
+            "8caa58", 0, 0, base, [(0, 0), (20, 0), (21, 1), (18, 22), (17, 35), (12, 67), (0, 72)]
         )
-        m.oval("bark", w + 6, -8, 2, 9, 14, 13)
+        m.cylinder("c1d687", 0, 0, base, 17, 1)
+        for j, (radius, z, count) in enumerate([(49, 85, 9), (28, 109, 6), (3, 119, 1)]):
+            for i, (x, y) in enumerate(orbit(count, radius, j * 0.61)):
+                z0 = z + 5 * sin(i * 8.1 + j)
+                m.tube(
+                    "8caa58",
+                    [10, 8, 6],
+                    (0, 0, base + 25 + j * 10),
+                    (0.63 * x, 0.63 * y, z0 - 33),
+                    (x, y, z0),
+                )
+                width = 47 + 6 * cos(3 * i + j)
+                m.add(mat, (x, y, z0), (width, 48, 46 + 5 * sin(i * 4)), "produce", key)
+        if not green:
+            leaves(14, 83, 31, 94, 9, 0.17)
+    elif key in ("carrot", "cucumber", "sweet_potato"):
+        size, mat, m.mass = {
+            "carrot": ((195, 42, 38), "orange", 95),
+            "cucumber": ((286, 51, 45), "green", 314),
+            "sweet_potato": ((174, 82, 78), "tuber", 328),
+        }[key]
+        m.add(mat, (0, 0, 0), size, "produce", key)
         if key == "carrot":
+            m.oval("rind", 97, -3, 0, 5, 13, 12)
             for i in range(5):
-                m.tube(leaf, [2, 0.8], (w, -8, 0), (w + 9 + 2 * i, -14 + 3 * i, 4))
+                m.tube(leaf, [2, 0.8], (97, -3, 0), (103 + i * 2, -9 + 3 * i, 4))
+        elif key == "cucumber":
+            m.oval("rind", 143, -9, 0, 6, 9, 8)
     elif key == "bell_pepper":
         m.mass = 176
-        m.oval("redskin", 0, 0, 0, 83, 85, 93, 4, 0.13)
-        for x, y in orbit(4, 21):
-            m.oval("redskin", x, y, 3, 42, 44, 92)
-        m.tube(leaf, [12, 6, 4], (0, 0, 41), (3, 0, 56), (11, 0, 63))
+        m.add("redskin", (0, 0, 0), (84, 86, 93), "produce", key)
+        m.tube(leaf, [12, 9, 6, 5, 4], (0, 0, 36), (0, 0, 41), (1, 0, 49), (5, 0, 56), (11, 0, 63))
     elif key == "sweet_corn":
         m.mass = 240
-        m.cylinder("flesh", 0, 0, 92, 20, 184)
-        for i in range(12):
-            x, y = list(orbit(12, 19))[i]
-            m.tube("yellow", 4, *((x, y, 5 + j * 6) for j in range(30)), sides=8)
-        for j in range(27):
-            m.loop("yellow", 0, 0, 4 + j * 6.7, 41, 41, 3.1, n=18)
+        m.add("yellow", (0, 0, 92), (49, 49, 184), "produce", key)
         m.cylinder("rind", 0, 0, -6, 12, 17)
+        m.cylinder("flesh", 0, 0, -14.5, 9, 1)
     elif key == "potato":
         m.mass = 285
-        m.oval("tuber", 0, 0, 0, 114, 78, 69, 3, 0.06, 0.14)
-        m.oval("bark", 7, 0, 34, 4, 3, 2.5)
+        m.add("tuber", (0, 0, 0), (114, 78, 69), "produce", key)
     elif key == "pumpkin":
         m.mass = 2850
-        m.oval("orange", 0, 0, 0, 208, 208, 162, 11, 0.044)
-        for x, y in orbit(11, 64):
-            m.oval("orange", x, y, 1, 80, 80, 161)
-        stem(72, 52, 17)
+        m.add("orange", (0, 0, 0), (208, 208, 162), "produce", key)
+        stem(64, 56, 17)
     elif key == "ginger":
         m.mass = 96
         m.tube(
@@ -150,30 +122,10 @@ def build(m, key):
             m.oval("flesh", x + 14, 39 * a, 6, 10, 9, 10)
     elif key == "croissant":
         m.mass = 78
-        for i in range(-6, 7):
-            r = 33 - 3.9 * abs(i)
-            x = i * 12
-            y = -i * i * 1.55
-            m.oval("pastry" if i % 2 else "bread", x, y, 0, 32, 2 * r + 7, r * 1.56, 3, 0.04)
-            m.loop("crust", x, y, 0, 2 * r + 5, r * 1.54, 1.6, "x")
+        m.add("pastry", (0, 0, 0), (176, 107, 54), "produce", key)
     elif key == "baguette":
         m.mass = 320
-        m.tube(
-            "bread",
-            [6, 28, 38, 39, 38, 30, 6],
-            (-250, 0, 0),
-            (-237, 0, 0),
-            (-185, 0, 0),
-            (0, 0, 0),
-            (185, 0, 0),
-            (235, 0, 0),
-            (250, 0, 0),
-            sides=32,
-        )
-        for i in range(-3, 4):
-            m.tube(
-                "pastry", [1, 9, 2], (60 * i - 23, -23, 27), (60 * i, 0, 36), (60 * i + 23, 19, 31)
-            )
+        m.add("bread", (0, 0, 0), (530, 78, 77), "produce", key)
     elif key == "bagel":
         m.mass = 115
         m.loop("bread", 0, 0, 0, 70, 70, 22, n=48)
@@ -234,10 +186,7 @@ def build(m, key):
             m.box("e7c661", x, 0, 16.4, 0.6, 30, 0.5)
     elif key == "beef_steak":
         m.mass = 347
-        m.oval("meat", 0, 0, 0, 167, 108, 36, 3, 0.16)
-        m.oval("meat", -48, -18, 1, 87, 82, 34, 5, 0.07)
-        m.tube("flesh", [5, 8, 6, 3], (-75, -41, 6), (-34, -56, 6), (12, -42, 7), (66, -28, 8))
-        m.tube("flesh", [3, 4, 2], (-32, -38, 15), (-15, -5, 17), (-23, 23, 13))
+        m.add("meat", (0, 0, 0), (175, 113, 34), "produce", key)
     elif key == "whole_chicken":
         m.mass = 1580
         m.oval("flesh", 0, 0, 0, 158, 203, 153, 3, 0.025)

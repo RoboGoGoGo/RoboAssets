@@ -1,10 +1,12 @@
 # Studio 200 photorealism audit
 
+This audit applies to the [original archive](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200-0.21.0.zip). See the [revised gallery](studio200.md) and [54 visual comparisons](studio200-comparison.pdf) for the subsequent changes.
+
 **195 of 200 models need visible changes.** Five are ready for comparison with photographs. I would approve none of the 200 as photorealistic on the available evidence.
 
-[Download the illustrated audit · 41 pages](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-audit.pdf) · [Filter the findings and fixes by model](studio200-audit.csv) · [View the original gallery](studio200.md)
+[Download the illustrated audit · 41 pages](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-audit.pdf) · [Filter the findings and fixes by model](studio200-audit.csv) · [View the original gallery](https://github.com/RoboGoGoGo/RoboAssets/blob/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200.md)
 
-Each row of the PDF shows the published Studio preview and two additional views of the exported GLB. The numbers match the [original inventory](studio200.csv). The audit covers the 0.21.0 archive as released on 22 December 2026. It changes no models.
+Each row of the PDF shows the published Studio preview and two additional views of the exported GLB. The numbers match the [original inventory](https://github.com/RoboGoGoGo/RoboAssets/blob/202ac7d578340f78038260de1bb62d587940a3e4/docs/studio200.csv). The audit covers the 0.21.0 archive as released on 22 December 2026. It changes no models.
 
 ## Decisions
 
@@ -37,7 +39,7 @@ The visual judgments cover silhouette, visible construction, material response a
 
 The material inspection found **17 distinct base-color images** across the pack. **196 models** use only images that occur in other models. **197 models** have a largest base-color image of 256 × 256. The two knives and soccer ball use larger images. **All 200** use only opaque materials without the glTF transmission extension.
 
-For the CSV, image identity is the SHA-256 digest of decoded RGB pixels before material tinting. `max_base_map_use_count` counts distinct models, including the current one, using its most widely shared base-color image. The most common image appears in 124 models. Shared maps can work well for uniform materials. The [procedural material code](../src/roboassets/collection/visual.py) also varies tint and surface treatment. Image counts and dimensions alone do not determine any decision.
+For the CSV, image identity is the SHA-256 digest of decoded RGB pixels before material tinting. `max_base_map_use_count` counts distinct models, including the current one, using its most widely shared base-color image. The most common image appears in 124 models. Shared maps can work well for uniform materials. The [procedural material code](https://github.com/RoboGoGoGo/RoboAssets/blob/202ac7d578340f78038260de1bb62d587940a3e4/src/roboassets/collection/visual.py) also varies tint and surface treatment. Image counts and dimensions alone do not determine any decision.
 
 The [package tests](../tests/test_studio200.py) cover technical properties. This review makes no claim about physical interaction or exact product fidelity. The CSV carries forward the inventory’s product references. A subsequent review should match camera angle, scale and lighting to photographs of the intended object, compare front, rear and close views, and check the actual exported file under a second lighting setup.
 

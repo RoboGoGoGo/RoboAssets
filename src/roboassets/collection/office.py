@@ -13,19 +13,28 @@ def build(m, key):
         m.box(screen, x, y - 8, z, W - 12, 2, H - 14)
         m.cylinder(g, x, y - 7, z + H / 2 - 4, 1.6, 6, "y")
 
-    def keyboard(width, depth, z, color, rows):
-        dx = width / 15
-        dy = depth / rows
-        for j in range(rows):
-            for i in range(15):
-                if j == 0 and 4 < i < 10:
-                    continue
-                space = j == 0 and i == 4
-                x = (i - 7 + 2.5 * space) * dx
-                y = (j - (rows - 1) / 2) * dy
-                m.box(color, x, y, z, dx * (6 if space else 1) - 1.6, dy - 1.7, 5, 1.4)
-                if not space:
-                    m.box("canvas", x - 2, y + 1, z + 2.5, 3, 1, 0.25)
+    def keyboard(width, depth, y0, z, h):
+        rows = [
+            "Ctrl:1.4 Fn Alt Cmd:1.3 _:5.9 Alt Ctrl < ^ v >",
+            "Shift:2.2 Z X C V B N M , . / Shift:2.8",
+            "Caps:1.8 A S D F G H J K L ; ' Enter:2.2",
+            "Tab:1.5 Q W E R T Y U I O P [ ] |:1.5",
+            "` 1 2 3 4 5 6 7 8 9 0 - = Back:2",
+            "Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Del",
+        ]
+        for j, line in enumerate(rows):
+            keys = [(s.partition(":")[0], float(s.partition(":")[2] or 1)) for s in line.split()]
+            pitch = width / sum(units for _, units in keys)
+            x = -width / 2
+            for text, units in keys:
+                span = pitch * units
+                center = (x + span / 2, y0 + (j - 2.5) * depth / 6, z)
+                size = (span - 1.65, depth / 6 - 1.8, h)
+                if text == "_":
+                    m.box(k, *center, *size, 1.2)
+                else:
+                    m.printed(k, center, size, text, 1.2)
+                x += span
 
     def lens(x, y, z, radius, length):
         m.cylinder("hide", x, y, z, radius, length, "y")
@@ -43,16 +52,17 @@ def build(m, key):
             m.box(s, 0, 0, 5, 304, 214, 10, 4)
             m.box("9fa3a4", 0, -63, 10, 126, 77, 1)
             m.box(k, 0, 43, 10, 279, 107, 3)
-            for i in range(14):
-                for j in range(6):
-                    m.box(k, (i - 6.5) * 19.7, j * 17 + 1, 12, 18, 15, 3)
+            keyboard(278, 101, 43, 12, 3)
+            for y in (37, 61):
+                m.box("iron", -151.9, y, 5, 1, 12, 4, 1.5)
+                m.box(k, -152.4, y, 5, 1, 9, 2.5, 0.7)
             display(0, 100, 108, 304, 205, s)
             m.cylinder("iron", 0, 99, 12, 7, 246, "x")
         else:
             m.mass = 980
             m.box(k, 0, 0, 13, 361, 153, 26, 9)
             m.box("25407d", 0, 0, 27, 350, 125, 4)
-            keyboard(347, 118, 31, k, 6)
+            keyboard(347, 118, 0, 32, 8)
             for x in (-158, 157):
                 m.box(g, x, 52, 0, 26, 20, 5)
     elif key == "ergonomic_mouse":
@@ -203,7 +213,7 @@ def build(m, key):
             m.box("canvas", 0, -52, z, 61, 1, 1)
         m.cylinder(g, 0, 0, 14, 22, 11)
         m.box(s, 0, 0, 4, 21, 26, 9)
-        m.box("glass", 0, 23, 71, 56, 4, 37)
+        m.box("screen", 0, 23, 71, 56, 4, 37)
     elif key == "wireless_router":
         m.mass = 632
         m.box(k, 0, 0, 19, 261, 135, 38, 10)
@@ -268,7 +278,7 @@ def build(m, key):
         m.box("iron", 0, 0, 316, 428, 395, 13)
         m.box(w, 0, 0, 337, 428, 395, 31)
         m.box(k, 0, -211, 270, 372, 41, 45)
-        m.box("glass", -47, -233, 271, 114, 5, 24)
+        m.box("screen", -47, -233, 271, 114, 5, 24)
         for x in range(46, 151, 22):
             m.cylinder(g, x, -234, 273, 8, 8, "y")
     elif key == "barcode_scanner":
@@ -282,12 +292,14 @@ def build(m, key):
         m.mass = 350
         m.box(k, 0, 0, 0, 117, 203, 48, 23)
         m.box("iron", 0, 0, 20, 107, 190, 13, 6)
-        m.box("a5b69a", 0, 55, 27, 81, 47, 4)
+        m.printed("a5b69a", (0, 55, 27), (81, 47, 4), "preview")
         for i in range(9):
             for j in range(5):
-                m.box(g, i * 11 - 44, -76 + j * 14, 29, 9, 11, 7, 3)
+                text = ["-.:/0<>+=", "ZXCVBNM?!", "ASDFGHJKL", "QWERTYUIO", "123456789"][j][i]
+                m.printed(g, (i * 11 - 44, -76 + j * 14, 29), (9, 11, 7), text, 2)
         m.cylinder("ea661a", 33, 11, 29, 11, 7)
-        m.box(w, 0, 106, 1, 48, 22, 2)
+        m.box(k, 0, 101, 1, 54, 4, 6)
+        m.box(w, 0, 106, 1, 48, 22, 0.55)
     elif key == "desk_microphone":
         m.mass = 1530
         m.cylinder(k, 0, 0, 8, 69, 16)

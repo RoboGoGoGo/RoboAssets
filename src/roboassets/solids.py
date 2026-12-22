@@ -125,7 +125,16 @@ def body_frame(asset):
 
     proxy = next(p for p in asset.parts if p.collision)
     if asset.compound:
-        solid = _box_union(tuple((p.center, p.size) for p in asset.parts if p.visible))
+        from .collection.contact import contact_parts
+
+        solid = _box_union(
+            tuple(
+                (piece.center, piece.size)
+                for p in asset.parts
+                if p.visible
+                for piece in contact_parts(asset.name, p)
+            )
+        )
     elif asset.radial is not None:
         solid = _solid(
             asset.radial,

@@ -9,6 +9,9 @@ from ..model import Asset, Finish, Part, Site
 
 # sRGB, roughness, metallic factor, surface grain and repeat length in mm.
 STOCK = {
+    "basketball": ("b75526", 0.53, 0, "leather", 55),
+    "baseball": ("efeade", 0.62, 0, "leather", 60),
+    "felt": ("cada2a", 0.94, 0, "weave", 45),
     "football": ("f2f2ef", 0.48, 0, "leather", 42),
     "steel": ("ced2d5", 0.31, 1, "brush", 55),
     "chrome": ("e9e9e7", 0.19, 1, "brush", 65),
@@ -46,7 +49,9 @@ STOCK = {
     "white": ("eeefeb", 0.34, 0, "satin", 45),
     "ceramic": ("f5efe3", 0.2, 0, "glaze", 80),
     "enamel": ("ba3520", 0.22, 0.06, "glaze", 96),
-    "glass": ("8db1b6", 0.12, 0.34, "satin", 120),
+    "glass": ("e5f5f5", 0.068, 0, "satin", 120),
+    "smoke": ("253f37", 0.09, 0, "satin", 80),
+    "graduations": ("b41e22", 0.41, 0, "satin", 50),
     "screen": ("151d29", 0.14, 0.28, "satin", 85),
     "mirror": ("d3dce0", 0.07, 1, "brush", 140),
     "brass": ("b88940", 0.34, 0.92, "brush", 38),
@@ -97,6 +102,9 @@ class Model:
         corner = min(w, d, h) * 0.12 if r is None else min(r, 0.499 * min(w, d, h))
         return self.add(mat, (x, y, z), (w, d, h), "box", corner)
 
+    def printed(self, mat, center, size, legend, r=1):
+        return self.add(mat, center, size, "box", min(r, min(size) * 0.49), legend)
+
     def oval(self, mat, x, y, z, w, d, h, flutes=0, depth=0, tilt=0):
         return self.add(mat, (x, y, z), (w, d, h), "oval", flutes, depth, tilt)
 
@@ -117,6 +125,42 @@ class Model:
             axis,
             sides,
             teeth,
+        )
+
+    def pour(self, mat, r, h, base, wall):
+        profile = [
+            (0, 0),
+            (base - 4, 0),
+            (base - 2, 0.5),
+            (base - 1, 1.6),
+            (base, 4),
+            (r - 2, h * 0.78),
+            (r - 1.4, h * 0.86),
+            (r - 0.8, h * 0.92),
+            (r - 0.3, h * 0.97),
+            (r, h - 1),
+            (r - 0.45, h - 0.25),
+            (r - 1.2, h),
+            (r - wall + 0.5, h - 0.3),
+            (r - wall, h - 1),
+            (r - wall - 0.3, h * 0.97),
+            (r - wall - 0.8, h * 0.92),
+            (r - wall - 1.4, h * 0.86),
+            (r - wall - 2, h * 0.78),
+            (base - wall, 8),
+            (base - wall - 1, 6),
+            (base - wall - 4, 5),
+            (0, 5),
+        ]
+        return self.add(
+            mat,
+            (-8, 0, (h + 3) / 2),
+            (2 * r + 16, 2 * r, h + 3),
+            "pour",
+            tuple(profile),
+            "z",
+            128,
+            0,
         )
 
     def ring(self, mat, x, y, z, r, h, bore, axis="z", sides=48, teeth=0):

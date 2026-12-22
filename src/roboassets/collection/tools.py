@@ -17,20 +17,24 @@ def build(m, key):
         for sign in (-1, 1):
             m.tube(steel, [9, 9, 6], (x, 0, z), (x + sign * a, 12, z), (x + sign * (a + 4), 36, z))
 
-    if key in ("adjustable_wrench", "combination_wrench"):
-        adjustable = key == "adjustable_wrench"
-        m.mass = 277 if adjustable else 146
-        length = 146 if adjustable else 100
-        m.grasp(m.box(steel, 0, -length / 2, 0, 22, length, 9, 4))
-        m.box("iron", 0, -length / 2, 4.5, 12, length - 31, 1)
-        m.ring(steel, 0, -length, 0, 15, 10, 6 if adjustable else 9, teeth=0)
-        jaws(0, 0, 20 if adjustable else 13)
-        if adjustable:
-            m.box(steel, 0, 7, 0, 49, 28, 14, 6)
-            m.cylinder("iron", 0, 2, 0, 9, 24, "x")
-            for x in range(-9, 12, 4):
-                m.cylinder(steel, x, 2, 0, 10, 2, "x")
-            m.box(steel, 16, 27, 0, 15, 24, 12)
+    if key == "combination_wrench":
+        m.mass = 146
+        m.grasp(m.box(steel, 0, -52, 0, 16.2, 86, 6.4, 2.8))
+        m.add("chrome", (0, 2.3, 0), (37, 36.6, 7.5), "wrench_head")
+        m.add("chrome", (0, -107, 0), (28, 28, 10), "box_end")
+        for a in (-1, 1):
+            m.box("chrome", 0, -53, a * 3.1, 10.4, 70, 0.36, 0.17)
+    elif key == "adjustable_wrench":
+        m.mass = 277
+        m.grasp(m.box(steel, 0, -67, 0, 22, 140, 9, 4))
+        m.box("iron", 0, -68, 4.5, 12, 113, 1)
+        m.ring(steel, 0, -146, 0, 15, 10, 6)
+        jaws(0, 0, 20)
+        m.box(steel, 0, 7, 0, 49, 28, 14, 6)
+        m.cylinder("iron", 0, 2, 0, 9, 24, "x")
+        for x in range(-9, 12, 4):
+            m.cylinder(steel, x, 2, 0, 10, 2, "x")
+        m.box(steel, 16, 27, 0, 15, 24, 12)
     elif key in ("ratchet_wrench", "torque_wrench"):
         torque = key == "torque_wrench"
         m.mass = 1630 if torque else 306
@@ -254,12 +258,12 @@ def build(m, key):
     elif key == "digital_multimeter":
         m.mass = 550
         m.box(y, 0, 0, 0, 89, 168, 46, 12)
-        m.box("iron", 0, 0, 22, 75, 153, 10, 4)
-        m.box("94a58f", 0, 47, 27, 64, 43, 4)
+        m.printed("32373b", (0, 0, 22), (75, 153, 10), "meter", 4)
+        m.printed("a0af97", (0, 47, 27), (64, 43, 4), "reading")
         m.cylinder(k, 0, -18, 31, 23, 14)
         m.box(r, 0, -18, 41, 11, 41, 9)
-        for x, d in orbit(13, 28):
-            m.cylinder("white", x, d - 18, 28, 1, 2)
+        m.box("white", 0, -1, 45.5, 2, 6, 0.4)
         for x in (-23, 0, 23):
             m.ring("b92421" if x else k, x, -63, 28, 9, 5, 5)
+            m.cylinder("0f1012", x, -63, 27.1, 5.1, 0.5)
             m.box(k, x, 15, 29, 14, 8, 7)

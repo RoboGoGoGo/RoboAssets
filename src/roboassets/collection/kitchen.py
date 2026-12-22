@@ -16,20 +16,13 @@ def build(m, key):
             m.cylinder(k, 0, -16 - i * 4, 0, r + 0.35, 1.5, "y")
 
     def handle(r, h, mat, thick):
-        m.grasp(
-            m.tube(
-                mat,
-                thick,
-                (r * 0.88, 0, h * 0.87),
-                (r + 15, 0, h * 0.88),
-                (r + 27, 0, h * 0.79),
-                (r + 29, 0, h * 0.6),
-                (r + 23, 0, h * 0.36),
-                (r + 10, 0, h * 0.23),
-                (r * 0.83, 0, h * 0.2),
-            ),
-            "y",
-        )
+        points = []
+        for i in range(41):
+            u = i * pi / 40
+            points.append(
+                (r * 0.95 + 36 * sin(u) ** 0.78, 0, h * (0.54 + 0.34 * cos(u)) + 3 * sin(2 * u))
+            )
+        m.grasp(m.tube(mat, thick, *points, sides=24), "y")
 
     def vessel(mat, r, h, foot, wall):
         return m.turn(
@@ -99,10 +92,13 @@ def build(m, key):
                 )
             )
             m.tube(s, 8, (0, -47, sign * 14), (0, -12, sign * 16), (0, 14, 0))
-        m.box(s, 0, -8, -4, 35, 40, 21, 6)
-        for i in range(-2, 3):
-            for j in range(-2, 3):
-                m.cylinder("iron", i * 5, j * 5 - 8, -14.5, 1.45, 1)
+        size = (30, 30, 2)
+        holes = [(i * 6, j * 6) for j in range(-2, 3) for i in range(-2, 3)]
+        m.add(s, (0, -8, -14), size, "drilled", size, 5, 5, holes, 1.45, 0.26)
+        for a in (-1, 1):
+            m.box(s, a * 16, -8, -4, 3, 36, 22, 0.8)
+            m.box(s, 0, -8 + a * 16, -4, 31, 3, 22, 0.8)
+        m.box(s, 0, -8, 5, 28, 28, 4, 1)
         m.cylinder(s, 0, 14, 0, 7, 42, "x")
     elif key == "balloon_whisk":
         m.mass = 110
@@ -235,13 +231,24 @@ def build(m, key):
             "french_press": (189, 49, "glass", 530),
         }[key]
         if coffee:
-            vessel(mat, r, h, r, 3)
-            for x, y in orbit(4, r):
-                m.cylinder(s, x, y, h / 2, 2.7, h)
-            for z in (12, 140):
-                m.ring(s, 0, 0, z, r + 2, 15, r - 1)
-            m.cylinder(s, 0, 0, 124, 3, 242)
-            m.oval(k, 0, 0, 249, 27, 27, 27)
+            m.pour(mat, r, h, 47, 2.5)
+            for x, y in orbit(4, 48.9, pi / 4):
+                m.cylinder("chrome", x, y, 78, 2.3, 161)
+                m.cylinder("chrome", x, y, -2, 3.4, 5)
+            for z in (12, 150):
+                m.ring("chrome", 0, 0, z, 50, 12, 47.1, sides=80)
+            m.cylinder(s, 0, 0, 139, 2.45, 206)
+            m.oval(k, 0, 0, 244, 28, 28, 26)
+            m.cylinder("chrome", 0, 0, 205, 6, 9)
+            m.cylinder("mesh", 0, 0, 38, 43.7, 1.6)
+            for z in (36, 40):
+                m.ring("chrome", 0, 0, z, 44, 1.8, 39.5)
+                m.cylinder(s, 0, 0, z, 8, 4)
+            for x, y in orbit(8, 42):
+                m.tube(s, 1.2, (0, 0, 41), (x, y, 41))
+            m.loop("chrome", 0, 0, 38, 88, 88, 1.6, n=96)
+            for z in (39, 163):
+                m.box(k, 50, 0, z, 14, 18, 14, 3)
         else:
             m.turn(
                 mat,
@@ -291,29 +298,42 @@ def build(m, key):
         m.cylinder("brass", 0, -48, 49, 6, 15, "y")
     elif key == "colander":
         m.mass = 390
+        m.add(s, (0, 0, 50), (233, 233, 100), "strainer")
+        m.loop("chrome", 0, 0, 100, 234, 234, 2.1, n=128)
         m.turn(
             s,
             0,
             0,
-            0,
+            -11,
             [
-                (0, 0),
-                (62, 0),
-                (80, 16),
-                (104, 56),
-                (119, 99),
-                (116, 99),
-                (102, 56),
-                (79, 18),
-                (60, 3),
-                (0, 3),
+                (66, 0),
+                (68, 0),
+                (68, 1.4),
+                (67, 2.4),
+                (61, 10),
+                (59, 12),
+                (57.5, 12),
+                (57.5, 10),
+                (66, 0),
             ],
+            sides=96,
         )
         for a in (-1, 1):
-            m.loop(s, a * 121, 0, 93, 52, 68, 5)
-        for z, r in [(36, 92), (61, 106), (83, 114)]:
-            for x, y in orbit(20, r, z):
-                m.oval("iron", x, y, z, 7, 7, 8)
+            m.tube(
+                "chrome",
+                3.4,
+                *[
+                    (
+                        a * (112 + 41 * sin(i * pi / 32)),
+                        30 * cos(i * pi / 32),
+                        89 + 10 * sin(i * pi / 32),
+                    )
+                    for i in range(33)
+                ],
+                sides=20,
+            )
+            for y in (-30, 30):
+                m.cylinder(s, 112 * a, y, 89, 6, 4, "x")
     elif key == "citrus_juicer":
         m.mass = 81
         m.turn(
@@ -352,13 +372,20 @@ def build(m, key):
             "measuring_jug": ("glass", 62, 115, 567),
             "ceramic_mug": ("ceramic", 44, 96, 325),
         }[key]
-        vessel(mat, r, h, r - 9, 3)
+        if key == "ceramic_mug":
+            vessel(mat, r, h, r - 9, 3)
+        else:
+            m.pour(mat, r, h, r - 9, 3)
         handle(r, h, mat, 6)
-        m.loop(mat, 0, 0, h, 2 * r - 2, 2 * r - 2, 1.7)
-        if key != "ceramic_mug":
-            m.tube(mat, 3, (-r + 3, -16, h), (-r - 13, 0, h + 3), (-r + 3, 16, h))
         if key == "measuring_jug":
-            for i in range(1, 11):
-                m.box("b32729", 0, -r + 9 - i * 0.95, i * 10, 18 if i % 2 else 31, 5, 2)
+            # Thin curved ink layer follows the tapered wall from z=4 to 89.7.
+            m.turn(
+                "graduations",
+                0,
+                0,
+                0,
+                [(53.26, 4), (59.26, 89.7), (59.12, 89.7), (53.12, 4), (53.26, 4)],
+                sides=128,
+            )
         if key == "ceramic_mug":
             m.cylinder("ceramic", 0, 0, 0, 30, 5)

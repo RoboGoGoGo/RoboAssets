@@ -17,10 +17,10 @@ def build(m, key):
         "medicine_ball",
     ):
         rad, mat, m.mass = {
-            "basketball": (120, "leather", 620),
+            "basketball": (120, "basketball", 620),
             "soccer_ball": (110, "football", 430),
-            "baseball": (36.5, "ceramic", 145),
-            "tennis_ball": (33, "c2d434", 58),
+            "baseball": (36.5, "baseball", 145),
+            "tennis_ball": (33, "felt", 58),
             "rugby_ball": (95, w, 440),
             "medicine_ball": (178, "hide", 6360),
         }[key]
@@ -30,23 +30,26 @@ def build(m, key):
             # Each face of the football follows the great-circle seams.
             # The small valve is an independent part.
             m.cylinder("black", 0, 0, -109, 4, 3)
-        elif key in ("tennis_ball", "baseball"):
-            path = []
-            for j in range(120):
-                u = 2 * pi * j / 120
-                phi = 0.91 * sin(2 * u)
-                x, y, z = rad * cos(phi) * cos(u), rad * cos(phi) * sin(u), rad * sin(phi)
-                path.append((x, y, z))
-                if key == "baseball" and j % 2 == 0:
-                    m.oval("aa2a28", x, y, z, 2.9, 2.3, 2.7)
-            m.tube(
-                "b23121" if key == "baseball" else w,
-                0.6 if key == "baseball" else 1.4,
-                *path,
-                closed=True,
-                sides=7,
-            )
-        else:
+        elif key == "basketball":
+            m.cylinder("rubber", 0, -119.6, 0, 3, 1.3, "y")
+        elif key == "baseball":
+            # Each pair of threads crosses from punctures on adjacent leather panels.
+            def stitch(u, offset):
+                phi = 0.91 * sin(2 * u) + offset / rad
+                return (rad * cos(phi) * cos(u), rad * cos(phi) * sin(u), rad * sin(phi))
+
+            for j in range(108):
+                u = j * pi / 54
+                for side in (-1, 1):
+                    m.tube(
+                        "b3272f",
+                        0.39,
+                        stitch(u, 2.05 * side),
+                        stitch(u + 0.022, 0.97 * side),
+                        stitch(u + 0.026, 0),
+                        sides=7,
+                    )
+        elif key != "tennis_ball":
             band = "0b365c" if key == "rugby_ball" else g
             for axis in ("z", "y"):
                 m.loop(
@@ -60,16 +63,6 @@ def build(m, key):
                     axis,
                     n=64,
                 )
-            if key == "basketball":
-                for a in (-1, 1):
-                    path = []
-                    for i in range(80):
-                        u = i * pi / 40
-                        phi = a * (0.47 + 0.23 * cos(2 * u))
-                        path.append(
-                            (rad * sin(phi), rad * cos(phi) * cos(u), rad * cos(phi) * sin(u))
-                        )
-                    m.tube(g, 2.1, *path, closed=True, sides=8)
             if key == "medicine_ball":
                 m.loop("mesh", 0, 0, 0, 355, 355, 4, "x")
                 m.oval("canvas", 0, -176, 0, 81, 11, 51)

@@ -188,11 +188,7 @@ def build(m, key):
         )
     elif key == "folded_towel":
         m.mass = 464
-        for j in range(4):
-            m.box("navy", j % 2 * 6, 0, 12 + j * 21, 352, 277, 24, 11)
-            m.box("mesh", 139, 0, 24 + j * 21, 24, 271, 2)
-            for x in (118, 162):
-                m.box("fabric", x, 0, 24 + j * 21, 4, 267, 2)
+        m.add("navy", (0, 0, 41), (352, 277, 82), "towel")
     elif key == "toilet_paper":
         m.mass = 195
         m.ring("canvas", 0, 0, 51, 22, 102, 19)
@@ -282,8 +278,9 @@ def build(m, key):
     elif key == "sunglasses":
         m.mass = 39
         for a in (-1, 1):
-            m.loop(k, 34 * a, 0, 0, 41, 57, 3.8, "y")
-            m.oval("192d27", 34 * a, 0, 0, 56, 5, 41)
+            m.add(k, (33 * a, 0, 0), (60, 8, 46), "eyewear", a, False)
+            m.add("smoke", (33 * a, 0, 0), (52.5, 4, 40.5), "eyewear", a, True)
+            m.cylinder(s, 62 * a, 3, 13, 2.1, 9)
             m.tube(k, 3.6, (62 * a, 0, 14), (68 * a, 5, 13), (68 * a, 102, 8), (62 * a, 136, -7))
             m.oval(s, a * 59, -3, 9, 6, 3, 3)
-        m.tube(k, 3.5, (-9, 0, 7), (0, 0, 11), (9, 0, 7))
+        m.tube(k, 3.8, *[(x, 0, 12 - 0.046 * x * x) for x in range(-10, 11, 2)], sides=20)

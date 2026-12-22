@@ -237,7 +237,10 @@ def portable_shapes(model, parts):
         if not detailed and p.collision:
             yield p, True, primitive(p, True), None
         elif (model.compound and p.visible) or p.name in model.attachments:
-            yield replace(p, friction=proxy.friction), True, primitive(p, True), None
+            from .collection.contact import contact_parts
+
+            for piece in contact_parts(model.name, p) if model.compound else (p,):
+                yield replace(piece, friction=proxy.friction), True, primitive(piece, True), None
     if model.radial:
         finish = shell.finish if shell else proxy.finish
         for piece, angles in _shell(model, proxy, finish):

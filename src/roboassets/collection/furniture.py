@@ -17,10 +17,14 @@ def build(m, key):
                 )
 
     def cushion(mat, x, y, z, W, D, H):
-        i = m.box(mat, x, y, z, W, D, H, min(W, D, H) * 0.32)
-        for sign in (-1, 1):
-            m.box(mat, x, y + sign * (D / 2 - 2), z, W * 0.91, 8, 8, 3)
-        return i
+        return m.add(
+            mat,
+            (x, y, z),
+            (W, D, H),
+            "cushion",
+            (W, D, H).index(min(W, D, H)),
+            0.013 * x + 0.017 * z,
+        )
 
     if key == "mesh_office_chair":
         m.mass = 19900
@@ -87,10 +91,12 @@ def build(m, key):
                 m.oval(f, x, 165, 680, 19, 10, 19)
     elif key == "glass_coffee_table":
         m.mass = 13900
-        m.cylinder("glass", 0, 0, 451, 371, 11)
+        m.cylinder("glass", 0, 0, 455, 370, 11, sides=128)
+        for x, y in orbit(4, 365):
+            m.cylinder("rubber", x, y, 448.5, 6, 3)
+        m.ring(k, 0, 0, 443, 378, 10, 355, sides=128)
         m.cylinder("walnut", 0, 0, 88, 358, 16)
-        for z in (447, 90):
-            m.ring(k, 0, 0, z, 378, 21, 356)
+        m.ring(k, 0, 0, 90, 378, 21, 356, sides=128)
         for x, y in orbit(4, 367):
             m.box(k, x, y, 224, 20, 20, 448)
     elif key in ("round_dining_table", "marble_side_table"):

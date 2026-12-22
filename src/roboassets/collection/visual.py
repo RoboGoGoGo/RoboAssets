@@ -39,12 +39,45 @@ def _tube(points, radii, closed, sides):
     normals = normals.reshape(-1, 3)
     if not closed:
         for i, sign in ((0, -1), (-1, 1)):
-            ids = grid[i]
+            # Split the two end discs from the curved sides. Interpolating the
+            # side normals over a flat cap made the cut ends look hollow.
+            ids = np.arange(sides) + len(vertices)
+            vertices = np.vstack((vertices, vertices[grid[i]]))
+            normals = np.vstack((normals, np.tile(sign * tangent[i], (sides, 1))))
             cap = np.column_stack((ids, np.roll(ids, -1), np.full(sides, len(vertices))))
             faces = np.vstack((faces, cap if sign == 1 else cap[:, ::-1]))
             vertices = np.vstack((vertices, points[i]))
             normals = np.vstack((normals, sign * tangent[i]))
     return vertices, faces, normals
+
+
+def _crease_normals(mesh):
+    # Split shading across sharp cuts without splitting a broad flat face into
+    # triangular highlights. Weight each incident face by its angle at the corner.
+    import trimesh as tm
+
+    vertices = mesh.faces.ravel()
+    order = np.argsort(vertices)
+    counts = np.bincount(vertices)
+    offset = np.cumsum(counts) - counts
+    faces = np.repeat(mesh.face_normals, 3, axis=0)
+    weights = mesh.face_angles.ravel()
+    normals = np.zeros_like(faces)
+    for i in range(counts.max()):
+        active = np.flatnonzero(counts[vertices] > i)
+        other = order[offset[vertices[active]] + i]
+        smooth = np.einsum("ij,ij->i", faces[active], faces[other]) > 0.84
+        normals[active[smooth]] += faces[other[smooth]] * weights[other[smooth], None]
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    keys, index, inverse = np.unique(
+        np.c_[vertices, normals.round(6)], axis=0, return_index=True, return_inverse=True
+    )
+    return tm.Trimesh(
+        vertices=mesh.vertices[vertices[index]],
+        faces=inverse.reshape(-1, 3),
+        vertex_normals=normals[index],
+        process=False,
+    )
 
 
 def _geometry(shape):
@@ -53,7 +86,12 @@ def _geometry(shape):
     size = np.array(shape.size)
     if shape.kind == "box":
         return housing("box", tuple(size / 1000), "z", shape.data[0] / 1000, compact=True)
-    if shape.kind == "wedge":
+    formed = shape.kind not in ("wedge", "tube", "oval", "cylinder", "turn", "pour")
+    if formed:
+        from .forms import geometry
+
+        vertices, faces, normals = geometry(shape)
+    elif shape.kind == "wedge":
         # Rounded outer rind and triangular sides.
         angles = np.linspace(-0.3, 0.3, 25)
         rim = np.array([[0, 0], *[(np.cos(a), np.sin(a)) for a in angles]])
@@ -73,7 +111,10 @@ def _geometry(shape):
         vertices, faces, normals = _tube(*shape.data)
     elif shape.kind == "oval":
         lobes, depth, tilt = shape.data
-        mesh = tm.creation.icosphere(subdivisions=3 if max(size) > 30 or lobes else 2)
+        level = 3 if max(size) > 30 or lobes else 2
+        if shape.material in ("football", "basketball", "baseball", "felt"):
+            level = 5
+        mesh = tm.creation.icosphere(subdivisions=level)
         vertices = mesh.vertices.copy()
         x, y, z = vertices.T
         if lobes:
@@ -109,6 +150,13 @@ def _geometry(shape):
             external = np.hypot(vertices[:, 0], vertices[:, 1]) > max(r for r, z in path) * 0.93
             shift = np.clip(0.5 + np.sin(teeth * theta), 0, 1)
             vertices[external, :2] *= (1 - shift[external] * min(0.14, 2 / teeth))[:, None]
+        if shape.kind == "pour":
+            # Draw out both faces of the pouring lip, including the rolled edge.
+            theta = np.arctan2(vertices[:, 1], -vertices[:, 0])
+            height = vertices[:, 2] / max(z for r, z in path)
+            lip = np.exp(-((theta / 0.245) ** 2)) * np.clip((height - 0.78) / 0.22, 0, 1) ** 2
+            vertices[:, 0] -= 0.016 * lip
+            vertices[:, 2] += 0.003 * lip
         vertices = plane(vertices, axis)
         normals = plane(normals, axis) if sides > 12 and not teeth else None
     # Fit every local visual to its native envelope, including the two tube caps.
@@ -118,6 +166,20 @@ def _geometry(shape):
         normals = normals / stretch
         normals /= np.linalg.norm(normals, axis=1, keepdims=True)
     result = tm.Trimesh(vertices=vertices, faces=faces, vertex_normals=normals, process=False)
+    if shape.kind == "cushion":
+        # Use finite differences around each continuous row of the cover.
+        grid = vertices[:-2].reshape(-1, 64, 3)
+        du = np.roll(grid, -1, axis=1) - np.roll(grid, 1, axis=1)
+        dv = np.gradient(grid, axis=0)
+        normals = np.cross(du, dv).reshape(-1, 3)
+        cap = np.eye(3)[shape.data[0]]
+        normals = np.vstack([normals, -cap, cap])
+        result.vertex_normals = normals / np.linalg.norm(normals, axis=1, keepdims=True)
+        return result
+    if shape.kind == "towel":
+        return result
+    if formed or shape.kind == "pour":
+        return _crease_normals(result)
     if shape.kind in ("turn", "cylinder") and sides <= 12:
         result.unmerge_vertices()
         result.vertex_normals = np.repeat(result.face_normals, 3, axis=0)
@@ -128,7 +190,7 @@ def _geometry(shape):
 def tiles(kind):
     from PIL import Image
 
-    rng = np.random.default_rng(2026)
+    rng = np.random.default_rng(2026 + sum((i + 1) * ord(c) for i, c in enumerate(kind)))
     n = 256
     y, x = np.mgrid[0:n, 0:n] * 2 * np.pi / n
 
@@ -148,12 +210,12 @@ def tiles(kind):
     if kind == "wood":
         veins = y * 17 + 1.5 * noise(4, 8) + 0.6 * np.sin(x * 2)
         grain = noise(5, 137)
-        shade = 0.13 * grain + 0.09 * cloud - 0.17 * np.maximum(0, np.sin(veins)) ** 8
-        height = 0.17 * grain
+        shade = 0.063 * grain + 0.065 * cloud - 0.11 * np.maximum(0, np.sin(veins)) ** 8
+        height = 0.055 * grain
     elif kind == "brush":
         grain = noise(5, 233)
-        shade = 0.03 * grain + 0.012 * fine
-        height = 0.024 * grain
+        shade = 0.012 * grain + 0.005 * fine
+        height = 0.009 * grain
     elif kind in ("weave", "mesh"):
         warp = np.sin(x * 32) * np.cos(y * 32)
         height = 0.28 * warp + 0.16 * np.sin(x * 64) + 0.12 * np.cos(64 * y) + 0.06 * fine
@@ -165,9 +227,14 @@ def tiles(kind):
     elif kind in ("bread", "skin", "leather", "cast", "glaze"):
         shade = 0.1 * cloud + 0.055 * noise(27, 24) + 0.05 * grit - 0.36 * (grit > 1.8)
         height = 0.18 * grit + 0.05 * fine - 0.18 * (grit > 1.9)
-        if kind in ("leather", "cast"):
-            shade *= 0.42
-            height *= 0.72
+        if kind == "leather":
+            # Fine pits along grain boundaries, with wider worn patches.
+            pebble = np.clip(0.54 + grit, 0.05, 1)
+            height = 0.135 * pebble + 0.032 * fine
+            shade = 0.055 * pebble + 0.033 * cloud + 0.012 * fine - 0.053
+        if kind == "cast":
+            shade = 0.024 * cloud + 0.023 * grit + 0.014 * fine
+            height = 0.066 * grit + 0.032 * fine
         if kind == "glaze":
             shade = 0.02 * cloud - 0.33 * (grit > 2.6)
             height *= 0.1
@@ -211,8 +278,8 @@ def tiles(kind):
     return base, normal, rough
 
 
-def _ball_material(mesh):
-    """Partition a unit sphere at the faces of a truncated icosahedron."""
+def _ball_material(mesh, kind):
+    """Register the material, channels and grain on a common spherical atlas."""
     import trimesh as tm
     from PIL import Image
 
@@ -234,6 +301,8 @@ def _ball_material(mesh):
         vertex_normals=unit[ids],
         process=False,
     )
+    if kind != "football":
+        return result, _court_ball(kind), uv
     ico = tm.creation.icosphere(subdivisions=0)
     # Truncating each edge at one third gives the two supporting plane distances.
     vertex, adjacent = ico.vertices[ico.edges[0]]
@@ -251,6 +320,7 @@ def _ball_material(mesh):
         gap = edges[:, :, -1] - edges[:, :, -2]
         image[row : row + 32] = color * (0.5 + 0.5 * np.clip(gap / 0.008, 0, 1))
     _, normal, rough = tiles("leather")
+    normal = Image.fromarray(np.tile(np.asarray(normal), (2, 4, 1)))
     return (
         result,
         tm.visual.material.PBRMaterial(
@@ -268,9 +338,19 @@ def _ball_material(mesh):
 def visual(shape, part):
     import trimesh as tm
 
+    if shape.kind == "produce":
+        from .produce import skin_mesh
+
+        return skin_mesh(shape, part)
     mesh = _geometry(shape)
-    if shape.material == "football":
-        return _ball_material(mesh)
+    if shape.kind == "box" and len(shape.data) > 1:
+        from .legends import printed
+
+        return printed(shape, mesh, part)
+    if shape.material == "graduations":
+        return _graduations(mesh)
+    if shape.material in ("football", "felt", "baseball", "basketball"):
+        return _ball_material(mesh, shape.material)
     kind, pitch = stock(shape.material)[3:]
     base, normal, rough = tiles(kind)
     # Split only the projection seams, retaining smooth shading on curved surfaces.
@@ -280,7 +360,15 @@ def visual(shape, part):
     ids, axis = keys.T
     p = mesh.vertices[ids]
     uv = np.take_along_axis(p, np.array(((1, 2), (0, 2), (0, 1)))[axis], axis=1)
-    uv = uv * 1000 / pitch + 0.5
+    if kind == "wood":
+        # Run the grain down the long axis of rails, legs and handles.
+        axes = np.array(((1, 2), (0, 2), (0, 1)))[axis]
+        along = np.argmax(shape.size)
+        flip = axes[:, 1] == along
+        uv[flip] = uv[flip, ::-1]
+    # Neighbouring boards and cushions should not repeat the same patch.
+    offset = np.dot(part.center, (1.13, 2.41, 3.37))
+    uv = uv * 1000 / pitch + 0.5 + np.array([offset, 0.73 * offset])
     mesh = tm.Trimesh(
         vertices=p,
         faces=indices.reshape(-1, 3),
@@ -297,4 +385,122 @@ def visual(shape, part):
         metallicFactor=f.metal,
         roughnessFactor=min(1, f.roughness / 0.81),
     )
+    if shape.material in ("glass", "smoke"):
+        # Keep the clear coating neutral under multiple overlapping glass walls.
+        material.baseColorTexture = base.point(lambda v: 242 + v // 20)
+        material.doubleSided = True
+        material.baseColorFactor = (
+            [237, 250, 250, 255] if shape.material == "glass" else [26, 46, 38, 255]
+        )
     return mesh, material, uv
+
+
+def optical_materials(tree):
+    """Transmit light through the glass while leaving LCDs and prints opaque."""
+    for material in tree.get("materials", []):
+        name = material.get("name")
+        if name not in ("glass", "smoke"):
+            continue
+        key = "KHR_materials_transmission"
+        material.setdefault("extensions", {})[key] = {
+            "transmissionFactor": 0.96 if name == "glass" else 0.78
+        }
+        used = tree.setdefault("extensionsUsed", [])
+        if key not in used:
+            used.append(key)
+
+
+def _graduations(mesh):
+    import trimesh as tm
+    from PIL import Image, ImageDraw, ImageFont
+
+    image = Image.new("RGBA", (2048, 512), (174, 17, 24, 0))
+    draw = ImageDraw.Draw(image)
+    ink = (177, 21, 26, 255)
+    font = ImageFont.load_default(37)
+    # Volume of the tapered interior, measured up from the glass floor.
+    z = np.linspace(5, 89.7, 900)
+    radii = np.interp(z, [5, 6, 8, 89.7], [46, 49, 50, 56])
+    volume = np.cumsum(np.pi * radii**2 * (z[1] - z[0])) * 0.001
+    for center, step, n, unit in [(580, 50, 10, "mL"), (1604, 29.57353, 16, "fl oz")]:
+        for j in range(1, n + 1):
+            y = 512 * (89.7 - np.interp(j * step, volume, z)) / 85.7
+            long = j % 2 == 0
+            draw.rectangle((center - (91 if long else 46), y - 3, center + 91, y + 3), fill=ink)
+            if long:
+                draw.text(
+                    (center - 108, y),
+                    str(round(j * step) if unit == "mL" else j),
+                    fill=ink,
+                    font=font,
+                    anchor="rm",
+                )
+        draw.text((center, 52), unit, fill=ink, font=font, anchor="mm")
+    x, y, z = mesh.vertices.T
+    uv = np.column_stack((np.arctan2(y, x) / (2 * np.pi) + 0.5, z / 0.0857 + 0.5))
+    # Keep the wrap on the unprinted side, including triangles across the cut.
+    corners = uv[mesh.faces]
+    wrap = (np.ptp(corners[:, :, 0], axis=1) > 0.5)[:, None] & (corners[:, :, 0] < 0.5)
+    verts = mesh.faces.ravel()
+    uv = uv[verts]
+    uv[:, 0] += wrap.ravel()
+    mesh.unmerge_vertices()
+    return (
+        mesh,
+        tm.visual.material.PBRMaterial(
+            name="graduations",
+            baseColorTexture=image,
+            alphaMode="MASK",
+            alphaCutoff=0.45,
+            metallicFactor=0,
+            roughnessFactor=0.38,
+        ),
+        uv,
+    )
+
+
+def _court_ball(kind):
+    import trimesh as tm
+    from PIL import Image
+
+    v, u = np.mgrid[:512, :1024]
+    a = (u + 0.5) * np.pi / 512 - np.pi
+    b = np.pi / 2 - (v + 0.5) * np.pi / 512
+    x, y, z = np.cos(a) * np.cos(b), np.sin(a) * np.cos(b), np.sin(b)
+    rng = np.random.default_rng(247)
+    noise = rng.standard_normal(v.shape)
+    if kind == "basketball":
+        angle = np.arctan2(z, y)
+        curve = abs(abs(np.arcsin(x)) - 0.47 - 0.23 * np.cos(2 * angle))
+        dist = np.minimum(curve, np.minimum(abs(z), abs(y)))
+        width = 0.016
+        ink = [28, 24, 18]
+        pebble = np.sin(1.36 * u + 0.31 * noise + 1.5 * np.cos(v * 1.35)) + np.cos(v * 1.35)
+        texture = 0.19 * pebble
+    else:
+        dist = abs(b - 0.91 * np.sin(2 * a)) / np.sqrt(
+            1 + (1.82 * np.cos(2 * a) / np.maximum(0.58, np.cos(b))) ** 2
+        )
+        width = 0.044 if kind == "felt" else 0.014
+        ink = [235, 234, 209] if kind == "felt" else [114, 70, 50]
+        texture = noise * (0.17 if kind == "felt" else 0.055)
+    seam = np.clip((width - dist) * 350 + 0.5, 0, 1)
+    pigment = stock(kind)[0]
+    base = np.array(tuple(bytes.fromhex(pigment)))
+    image = base + (ink - base) * seam[:, :, None] + (3 * noise + texture * 22)[:, :, None]
+    depth = texture * (1 - seam) - 0.52 * np.exp(-((dist / width) ** 2))
+    dy, dx = np.gradient(depth)
+    normals = np.stack([-dx, dy, np.ones_like(x)], axis=2)
+    normals /= np.linalg.norm(normals, axis=2, keepdims=True)
+
+    def pixels(arr):
+        return Image.fromarray(np.clip(8 * np.round(arr / 8), 0, 255).astype("uint8"))
+
+    return tm.visual.material.PBRMaterial(
+        name=kind,
+        baseColorTexture=pixels(image),
+        normalTexture=pixels(127.5 + 127.5 * normals),
+        metallicRoughnessTexture=tiles("leather")[2],
+        metallicFactor=0,
+        roughnessFactor=min(1, stock(kind)[1] * 1.2),
+    )

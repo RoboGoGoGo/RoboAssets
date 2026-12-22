@@ -514,6 +514,10 @@ class Asset:
             from .drinkware import DRINKWARE
 
             return self.name in DRINKWARE
+        if len(visible) == 1 and len(proxy.size) == 3 and len(visible[0].size) == 3:
+            from .collection.contact import sectioned
+
+            return sectioned(self.name, visible[0])
         return len(proxy.size) == 3 and len(visible) >= 2 and all(len(p.size) == 3 for p in visible)
 
     @property
