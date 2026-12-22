@@ -68,16 +68,22 @@ def components(place, aliases):
     door = aliases[f"{place.name}.door"]
     cooling = kind == "refrigerator"
     node = bind("inside", ThermalMass(2400 if cooling else 6000, 285.15 if cooling else 293.15))
-    vent = Vent(door, node, 293.15, 1.2 if cooling else 5, 45)
     if cooling:
         thermostat = bind("thermostat", Trigger(node, 279.15, 276.15))
         switch = bind("switch", Switch("+", "in", 0.01, trigger=thermostat))
         load = bind("load", Resistor("in", "-", 120**2 / watts))
+        # A common thermal volume exchanges air through every moving front.
+        # Divide standby leakage across openings, keeping the original total.
+        vents = [
+            Vent(aliases[f"{place.name}.{j.name}"], node, 293.15, 1.2 / len(place.asset.joints), 45)
+            for j in place.asset.joints
+        ]
         return [
-            vent,
+            *vents,
             Circuit(supply, switch, load),
             bind("cooler", HeatPump(load, node, 293.15, 2)),
         ]
+    vent = Vent(door, node, 293.15, 5, 45)
     switch = bind("switch", Switch("+", "enable", 0.01))
     if kind == "oven":
         sensor = bind("thermostat", Trigger(node, 473.15, 463.15))

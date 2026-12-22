@@ -250,7 +250,7 @@ def portable_shapes(model, parts):
 def _glb(model):
     import trimesh as tm
 
-    from . import collection
+    from . import collection, refrigerators
     from .drinkware import loop
     from .kitchen_knives import KNIVES
     from .printing import surface, texture
@@ -347,6 +347,16 @@ def _glb(model):
             orient = np.eye(4)
             orient[:3, :3] = np.roll(np.eye(3), "xyz".index(axis) + 1, axis=0)
             mesh.apply_transform(orient)
+        if model.name in refrigerators.DESIGNS and (
+            p.name.endswith(("_panel", "_wall"))
+            or p.name in {"left", "right", "cap"}
+            or f.pattern in ("oak", "oak_cross")
+            or f.pattern == "brushed"
+            and max(p.size) > 0.45
+        ):
+            mesh, material, uv = refrigerators.finish_mesh(mesh, p)
+            add(mesh, p, p.name, material, uv)
+            continue
         color = np.rint((np.array(f.rgb) / 255) ** 2.2 * 255).astype(np.uint8)
         add(
             mesh,

@@ -68,6 +68,7 @@ export type Pack = {
     | "visuals"
     | "retail"
     | "studio200"
+    | "refrigerators"
     | "quality"
     | "sizes"
     | "catalog"
@@ -161,7 +162,7 @@ const groups: Record<Category, string> = {
   electronics:
     "office_devices mobile_devices office_electronics batteries flashlights recording_equipment flight_equipment electronics lenses knobs cameras speakers radios scales keypads connections components optics audio home_media network_hardware bench_instruments studio_audio field_meters sound_systems portable_lighting controller_boards terminal_blocks powered_electronics usb_hubs power_strips midi_controllers graphics_tablets led_worklights memory_modules battery_chargers portable_projectors rack_switches desktop_calculators",
   kitchen:
-    "kitchen_essentials cookware bakeware table_glassware prep_utensils coffee_equipment dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads tea_cups tumblers dessert_stems dipping_dishes storage_crocks carafes mortars sauce_pans griddle_plates box_graters straining_baskets carving_forks pasta_cutters pastry_stamps ice_molds pepper_mills",
+    "refrigerators kitchen_essentials cookware bakeware table_glassware prep_utensils coffee_equipment dishes drinkware mixing_bowls ramekins flasks boards baking_trays cutlery food_prep serving food_storage meal_service buffet_pans buffet_service countertop_machines kitchen_line appliances cook_heads baking_heads garnish_heads tea_cups tumblers dessert_stems dipping_dishes storage_crocks carafes mortars sauce_pans griddle_plates box_graters straining_baskets carving_forks pasta_cutters pastry_stamps ice_molds pepper_mills",
   groceries:
     "market_food fresh_produce breakfast_cereals boxed_foods canned_foods snack_tubes produce bottles tins jars pantry_boxes cartons checkout shopping_equipment dry_groceries chilled_groceries beverage_packs bakery_counter deli_counter counter_packages store_bays retail_counters soft_food chocolate_slabs egg_cartons produce_punnets sushi_trays bakery_loaves",
   tools:
@@ -540,6 +541,9 @@ function terms(item: Item) {
       ? [
           categories[category(item)],
           item.supplement,
+          item.family === "refrigerators"
+            ? "fridge refrigerator cold storage textured pbr"
+            : "",
           item.quality?.definition === "data/consumer.json"
             ? "everyday products"
             : "",

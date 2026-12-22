@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache, partial
 from importlib.resources import files
 
-from . import appliances, catalog, powered, softgoods, workspace
+from . import appliances, catalog, powered, refrigerators, softgoods, workspace
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -212,6 +212,19 @@ def _entries():
             yield Entry(name, family, "free", interactions=("grasp",))
             continue
         yield Entry(name, family, "free", **RECIPES.facets.get(family, {}))
+    for name, recipe in refrigerators.DESIGNS.items():
+        yield Entry(
+            name,
+            "refrigerators",
+            "articulated",
+            "kitchen",
+            ("open", "close", "pull", "place"),
+            ("steel", "polymer", "glass", "wood")
+            if recipe.finish == refrigerators.OAK
+            else ("steel", "polymer", "glass"),
+            ("hinge", "slide") if recipe.drawers else ("hinge",),
+            "refrigerator",
+        )
     for name in _BASE:
         fixed = name in ("table", "organizer", "rack", "chair")
         yield Entry(name, "fixtures", "fixed" if fixed else "articulated")
@@ -293,7 +306,11 @@ def search(
         and (behavior is None or behavior == e.behavior)
         and e.name.endswith(suffix)
         and all(
-            term in e.name or term in e.family or _matches_product(e.name, term) for term in terms
+            term in e.name
+            or term in e.family
+            or (term in {"fridge", "fridges"} and e.family == "refrigerators")
+            or _matches_product(e.name, term)
+            for term in terms
         )
     )
 
@@ -327,6 +344,8 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
+        if name in refrigerators.DESIGNS:
+            return replace(load(name), behavior="refrigerator")
         if name in MODULES:
             return build_module(name, fidelity=fidelity)
         if name in powered.POWERED:
@@ -358,6 +377,8 @@ def load(name, *, fidelity="L0"):
         return build_module(name)
     if name in FIXTURES:
         return replace(build_fixture(name), name=name)
+    if name in refrigerators.DESIGNS:
+        return refrigerators.build(name)
     if name in _BASE:
         model = _BASE[name]()
         return model if model.name == name else replace(model, name=name)

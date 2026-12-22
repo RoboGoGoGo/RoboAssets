@@ -32,6 +32,11 @@ export function Downloads() {
       "mustard_squeeze_bottle",
       `${format(catalog.models.filter((m) => m.supplement === "retail expansion").length)} products including electronics, tools, groceries and lab bottles with GLB and GGG files, previews and dimensions.`,
     ],
+    refrigerators: [
+      "Refrigerators",
+      "refrigerator_french_door",
+      "Ten articulated refrigerators with textured GLBs, native models, joint definitions and previews.",
+    ],
     visuals: [
       "Base designs",
       "cabover_drop_side",

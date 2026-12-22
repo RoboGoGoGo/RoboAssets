@@ -36,9 +36,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 10909);
-  assert.equal(catalog.filters.family.length, 456);
-  assert.equal(catalog.designs.length, 6269);
+  assert.equal(models.length, 10919);
+  assert.equal(catalog.filters.family.length, 457);
+  assert.equal(catalog.designs.length, 6279);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -51,7 +51,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 10);
+  assert.equal(catalog.downloads.length, 11);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -729,7 +729,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 1819);
+  assert.equal(ids({ collection: "simulation" }).length, 1829);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const collection of ["products", "parametric", "simulation"]) {
     const route = { collection, q: "search", page: 2 };
@@ -919,4 +919,19 @@ test("Studio 200 contains eight categories of 25 distinct download pairs", () =>
       name,
     );
   }
+});
+
+test("all ten refrigerators have animated kitchen models and searchable controls", () => {
+  const cold = ids({
+    category: "kitchen",
+    family: "refrigerators",
+    q: "fridge",
+  });
+  assert.equal(cold.length, 10);
+  assert(cold.includes("refrigerator_column"));
+  for (const id of cold) assert(packet(id).joints.length);
+  assert.deepEqual(
+    packet("refrigerator_multi_zone").joints.map((j) => j.name),
+    ["door", "door_right", "drawer_0", "drawer_1"],
+  );
 });

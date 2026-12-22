@@ -105,23 +105,27 @@ function expand(library) {
       });
 }
 
-export function retail(files, version) {
+export function supplement(files, version, pack = "retail") {
   const index = JSON.parse(Buffer.from(files["index.json"]));
   assert.equal(index.version, version);
   assert.equal(index.units, "mm");
   return index.models.map((row) => {
-    assert(
-      row.product?.name?.trim() &&
-        new URL(row.product.source).protocol === "https:",
-      `Missing product reference for ${row.name}`,
-    );
+    if (pack === "refrigerators") {
+      assert.equal(row.family, pack);
+      assert(row.joints?.length);
+    } else
+      assert(
+        row.product?.name?.trim() &&
+          new URL(row.product.source).protocol === "https:",
+        `Missing product reference for ${row.name}`,
+      );
     const stem = row.family + "/" + row.name;
     return {
       ...row,
       kind: "Models",
-      supplement: "retail expansion",
+      supplement: pack === "refrigerators" ? pack : "retail expansion",
       codes: [],
-      joints: [],
+      joints: row.joints ?? [],
       file: deflateSync(files[stem + ".glb"]).toString("base64"),
       native: Buffer.from(files[stem + ".ggg"]).toString("base64"),
     };
@@ -153,7 +157,7 @@ export function release(version = releaseVersion()) {
   const robotIndex = addWristTools(entries, robots);
   assert.equal(robotIndex.version, version);
   const products = unzipSync(readFileSync(`../docs/retail-${version}.zip`));
-  const extra = retail(products, version);
+  const extra = supplement(products, version);
   const retailPreviews = Object.fromEntries(
     extra.map(({ name }) => [
       name + ".webp",
@@ -162,7 +166,7 @@ export function release(version = releaseVersion()) {
   );
   // The two knives ship in both packs. Keep their original catalog positions.
   const batch = unzipSync(readFileSync(`../docs/studio200-${version}.zip`));
-  const studio = retail(batch, version);
+  const studio = supplement(batch, version);
   const previous = new Map(extra.map((entry) => [entry.name, entry]));
   assert.equal(studio.length, 200);
   for (const entry of studio) {
@@ -175,6 +179,12 @@ export function release(version = releaseVersion()) {
       retailPreviews[entry.name + ".webp"] =
         batch["previews/" + entry.name + ".webp"];
     }
+  }
+  const cold = unzipSync(readFileSync(`../docs/refrigerators-${version}.zip`));
+  for (const entry of supplement(cold, version, "refrigerators")) {
+    extra.push(entry);
+    retailPreviews[entry.name + ".webp"] =
+      cold["previews/" + entry.name + ".webp"];
   }
   entries.push(...extra);
   addPatterns(entries);

@@ -23,6 +23,7 @@ export function catalogState(version) {
       "visuals",
       "retail",
       "studio200",
+      "refrigerators",
       "quality",
       "sizes",
       "catalog",

@@ -35,8 +35,11 @@ def render(renderer, floor, model, *, opened=False, device=None, fit=False):
     )
     z = 1.85 if span[2] < scale * 0.56 else 0.81
     if opened:
-        z = 3.7
+        z = 0.96 if model.name.startswith("refrigerator_") else 3.7
     direction = np.array([0.96, -2.32, z])
+    if model.name.startswith("refrigerator_"):
+        direction[0] = 0.16 if opened else 0.88
+        fit = True
     height = scale * 1.52
     if fit:
         # Show the flanks of vehicles and the working ends of long tools.
@@ -231,7 +234,20 @@ def main():
                 row += f" {reference} |"
             rows.append(row)
         if draw:
-            if tiles[0][0] in CONSUMER:
+            if family == "refrigerators":
+                pairs = []
+                for i in range(0, len(tiles), 5):
+                    group = tiles[i : i + 5]
+                    pairs.extend(group)
+                    pairs.extend(
+                        (
+                            " + ".join(j.name.replace("_", " ") for j in ra.load(key).joints),
+                            render(renderer, floor, ra.load(key), opened=True),
+                        )
+                        for key, _ in group
+                    )
+                sheet(pairs).save(GALLERY / f"{family}.jpg", quality=95)
+            elif tiles[0][0] in CONSUMER:
                 columns = min(
                     len(tiles), 4 if len(tiles) % 4 == 0 else 3 if len(tiles) % 3 == 0 else 5
                 )

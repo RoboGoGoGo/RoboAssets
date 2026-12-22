@@ -77,6 +77,8 @@ def _definition(t):
         return "data/consumer.json"
     if name in lib.RETAIL:
         return "data/retail.json"
+    if t.family == "refrigerators":
+        return "refrigerators.py"
     if name in lib.KITS:
         for suffix, path in (
             ("_fleet", "fleet.py"),

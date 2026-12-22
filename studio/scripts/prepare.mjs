@@ -264,6 +264,7 @@ const downloads = [
   "visuals",
   "retail",
   "studio200",
+  "refrigerators",
   "quality",
   "sizes",
   "environments",

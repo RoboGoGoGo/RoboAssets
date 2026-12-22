@@ -20,6 +20,7 @@ from roboassets.kitchen_knives import KNIVES
 from roboassets.molded import MOLDED
 from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
+from roboassets.refrigerators import DESIGNS as REFRIGERATORS
 from roboassets.textured_goods import GOODS as TEXTURED
 
 RETAIL_NAMES = (
@@ -32,7 +33,7 @@ RETAIL_NAMES = (
     | {"egg", "salad_tomato"}
 )
 
-SUPPLEMENT = RETAIL_NAMES | STUDIO.keys()
+SUPPLEMENT = RETAIL_NAMES | STUDIO.keys() | REFRIGERATORS.keys()
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 

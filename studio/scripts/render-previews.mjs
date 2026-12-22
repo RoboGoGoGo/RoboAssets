@@ -8,13 +8,13 @@ import { launchBrowser } from "./chromium.mjs";
 
 import {
   release,
-  retail,
+  supplement,
   releaseVersion,
   types,
   checkPreview,
 } from "./release.mjs";
 const pack = process.argv[2]?.slice(2);
-const staged = ["retail", "studio200"].includes(pack)
+const staged = ["retail", "studio200", "refrigerators"].includes(pack)
   ? unzipSync(readFileSync(`generated/${pack}.zip`))
   : null;
 const {
@@ -24,7 +24,10 @@ const {
   meshDigest,
   digest: hash,
 } = staged
-  ? { version: releaseVersion(), entries: retail(staged, releaseVersion()) }
+  ? {
+      version: releaseVersion(),
+      entries: supplement(staged, releaseVersion(), pack),
+    }
   : release();
 const meshesOnly = process.argv[2] === "--meshes";
 const args = staged ? [] : meshesOnly ? [...revised] : process.argv.slice(2);
