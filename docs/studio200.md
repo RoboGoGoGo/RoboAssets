@@ -2,6 +2,8 @@
 
 [Download all 200 designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-0.21.0.zip) · [Numbered inventory](studio200.csv) · [Open in local Studio](http://127.0.0.1:3019/?q=studio200&sort=latest)
 
+**[Photorealism audit](studio200-audit.md)** · 103 models need rebuilding, 92 need refinement and five await comparison with photographs. None has passed visual review for photorealism.
+
 The 200 designs include the two Classic knives from the retail supplement and 198 additional models. Each design has an embedded-material GLB, a rigid GGG model and a WebP preview. The archive includes a CSV inventory and a JSON index. Extract it before opening individual files. The CSV lists file paths, estimated dimensions in millimetres, estimated mass in grams and product references. GLBs use metres and Y up. GGG uses metres and Z up.
 
 The gallery shows the exported geometry in Studio. Each design is framed independently. These are original procedural approximations. Material detail and realism vary. Glass is opaque, soft goods stay rigid and mechanisms are posed. The measuring spoons form one set and both earbuds move as one object. The native contact shapes simplify curves, openings and small parts. Interaction points are estimated. No physical grasp success or photographic match has been established.
