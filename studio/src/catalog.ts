@@ -16,6 +16,22 @@ interface Base {
   name: string;
   size: Vec3;
 }
+export const originLabels = {
+  created: "Created by RoboAssets",
+  adapted: "Adapted from others",
+} as const;
+export type ModelOrigin = {
+  kind: keyof typeof originLabels;
+  creator: string;
+  license: string;
+  source: string;
+  note: string;
+};
+export function originLabel(origin: ModelOrigin) {
+  return origin.kind === "adapted"
+    ? "Adapted from " + origin.creator
+    : originLabels.created;
+}
 export interface Model extends Base {
   kind: "model";
   family: string;
@@ -23,6 +39,7 @@ export interface Model extends Base {
   supplement?: string;
   handle?: string;
   quality?: {
+    origin: ModelOrigin;
     grade: "Q0" | "Q1";
     added_batch: number;
     kind: string;
@@ -142,9 +159,7 @@ export function subtitle(item: Item) {
     item.kind === "model" &&
     item.quality?.definition === "data/captures.json"
   )
-    return item.product
-      ? "Google Research · Rigid scan"
-      : "Poly Haven · Rigid prop";
+    return item.product ? "Rigid scan" : "Rigid prop";
   if (item.kind === "model" && item.handle) return item.handle;
   if (item.kind === "model" && item.product)
     return item.supplement ? label(item.name) : item.product.name;
@@ -364,6 +379,7 @@ export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
 export const modelFilters = [
+  "origin",
   "family",
   "motion",
   "mechanism",
@@ -414,6 +430,8 @@ export function readRoute(query: string): Route {
     const val = p.get(key);
     if (val) route[key] = val;
   }
+  if (route.origin && !Object.hasOwn(originLabels, route.origin))
+    delete route.origin;
   if (route.category && !Object.hasOwn(categories, route.category))
     delete route.category;
   for (const key of ["min", "max"] as const) {
@@ -464,6 +482,7 @@ export const features = {
 function matches(item: Model, r: Route) {
   if (
     (r.collection && item.quality?.collection !== r.collection) ||
+    (r.origin && item.quality?.origin?.kind !== r.origin) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
     (r.environment && item.environment !== r.environment)
@@ -759,6 +778,8 @@ export function createCatalog(manifest: Manifest) {
       counts[key] = (counts[key] ?? 0) + 1;
       total++;
       if (armShortcut && item.family !== "robot_arms") continue;
+      if (route.origin && !Object.hasOwn(originLabels, route.origin))
+        delete route.origin;
       if (route.category && route.category !== key) continue;
       result.push(item);
     }

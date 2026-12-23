@@ -2,6 +2,10 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
+**Model origin** · [Created by RoboAssets](http://127.0.0.1:3019/?origin=created) · [Adapted from others](http://127.0.0.1:3019/?origin=adapted)
+
+Origin describes who built the 3D model. An original model can represent a reference product. Adaptations credit the source of the mesh or robot design. See `ra.quality(name).origin`, the catalog audit or the `origins` field in a saved ZIP for source, license and modification details. Panda models have original geometry and adapted engineering data.
+
 **[Object library](../docs/captures.md)** · [Browse all 1,000](http://127.0.0.1:3019/?sort=latest&q=object%20library) · [Sources and licenses](../docs/captures.csv)
 
 850 Google Research scans and 150 Poly Haven props include textured GLBs and estimated rigid box proxies. Some scans show packaged products or separate color variants.

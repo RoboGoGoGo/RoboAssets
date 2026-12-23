@@ -68,10 +68,10 @@ export async function collect(
     return [
       {
         id,
-        source: item.quality.references[0].source,
+        source: item.quality.origin.source,
         credit: item.product
           ? "© 2020 Google LLC, Scanned Objects by Google Research"
-          : "Poly Haven",
+          : "Poly Haven · " + item.quality.origin.note,
         license: item.product
           ? "https://creativecommons.org/licenses/by/4.0/"
           : "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -88,7 +88,7 @@ export async function collect(
       ["mobile_dual_arm.urdf", "mobile_dual_arm.urdf"],
     );
   }
-  if (ids.has("panda_arm")) {
+  if (ids.has("panda_arm") || ids.has("mobile_panda")) {
     sources.push(
       ["panda.NOTICE.txt", "panda.NOTICE.txt"],
       ["panda.json", "panda.json"],
@@ -113,6 +113,16 @@ export async function collect(
     coordinates: "Z up for placements and GGG. GLB files use glTF Y up.",
     selection: items.map((i) => i.name),
     objects,
+    origins: Object.fromEntries(
+      objects.map((id) => {
+        const model = catalog.byName.get(id);
+        const base =
+          model?.kind === "model" && model.mount?.arm
+            ? catalog.byName.get(model.mount.arm)
+            : model;
+        return [id, base?.kind === "model" ? base.quality?.origin : undefined];
+      }),
+    ),
     environments: Object.fromEntries(
       items.flatMap((i) =>
         i.kind === "environment"

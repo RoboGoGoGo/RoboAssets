@@ -22,6 +22,7 @@ import {
   format,
   kindLabels,
   itemTitle,
+  originLabel,
   label,
   modelFilters,
   motionLabels,
@@ -162,6 +163,11 @@ export function Card({
           />
         </div>
         <div className="card-title">
+          {item.kind === "model" && item.quality?.origin && (
+            <small className={"origin-label " + item.quality.origin.kind}>
+              {originLabel(item.quality.origin)}
+            </small>
+          )}
           <h3>
             <Link
               to={to ?? { ...route, id: item.name }}

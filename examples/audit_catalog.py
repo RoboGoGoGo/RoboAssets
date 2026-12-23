@@ -120,6 +120,11 @@ def audit(previous=ARCHIVE):
             "scope",
             "references",
             "sources",
+            "origin",
+            "creator",
+            "model_source",
+            "source_license",
+            "origin_note",
         )
     )
     review, flags = sheet(("id", "review"))
@@ -215,8 +220,14 @@ def audit(previous=ARCHIVE):
                     " | ".join(getattr(r, attr) for r in quality.references)
                     for attr in ("scope", "name", "source")
                 ),
+                quality.origin.kind,
+                quality.origin.creator,
+                quality.origin.source,
+                quality.origin.license,
+                quality.origin.note,
             )
         )
+        counts["presets_" + quality.origin.kind] += 1
         items[name] = {
             **asdict(quality),
             "added_batch": batches[name],
@@ -252,6 +263,7 @@ The lab_bottles series uses supplier diameter, height with cap, nominal closure 
 Other dimensions are estimates. Collection identifies the individual ID. A product line may
 include several different packages or representations, identified in product_variants.
 Fixed hardware has no simulated mass. Moving mass on articulated models covers moving links only.
+Origin identifies model authorship. Product links describe reference goods. For adaptations, retain upstream credits and notices.
 Q0 has no direct product identity. Component, family, size and candidate references are comparisons only.
 Q1 identifies a real reference product. Measurements, appearance and operation remain unverified.
 Use ra.reference(annotation) for sites supplied by an annotated configuration.

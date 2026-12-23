@@ -23,6 +23,53 @@ class Reference:
 
 
 @dataclass(frozen=True)
+class Origin:
+    """Authorship of the 3D model, independent of reference products and Q grades."""
+
+    kind: str
+    creator: str
+    source: str
+    license: str
+    note: str = ""
+
+
+def _origin(name):
+    if name in lib.catalog.captures.MODELS:
+        row = lib.catalog.captures.MODELS[name]
+        if name.startswith("scan_"):
+            return Origin(
+                "adapted",
+                "Google Research",
+                row["source"],
+                "CC BY 4.0",
+                "© 2020 Google LLC. Converted scan, compressed textures and added a rigid proxy.",
+            )
+        if name.startswith("prop_"):
+            return Origin(
+                "adapted",
+                "Poly Haven",
+                row["source"],
+                "CC0 1.0",
+                f"Artist credits — {row['credit']}. Repacked mesh and material maps, added a rigid proxy.",
+            )
+        raise ValueError(f"Missing upstream credit for {name}")
+    if name == "rg_mobile_duo":
+        return Origin(
+            "adapted",
+            "RoboGoGoGo",
+            "https://github.com/RoboGoGoGo/RoboGoGoGo/blob/5a5dca336cb24af9f3d6c317f37e7f6faa220224/examples/robots/mobile_dual_arm.urdf",
+            "Apache-2.0",
+            "Adapted robot design and joint coordinates. Exterior geometry by RoboAssets.",
+        )
+    note = ""
+    if name in ("panda_arm", "mobile_panda"):
+        note = "Original geometry. Joint and inertial data adapted from RoboPhysics and robosuite (MIT)."
+    return Origin(
+        "created", "RoboAssets", "https://github.com/RoboGoGoGo/RoboAssets", "CC BY 4.0", note
+    )
+
+
+@dataclass(frozen=True)
 class Quality:
     """Only a direct reference establishes Q1. A similar item never does."""
 
@@ -33,6 +80,7 @@ class Quality:
     collection: str
     product_variants: tuple[str, ...]
     references: tuple[Reference, ...]
+    origin: Origin
 
 
 def _group(template):
@@ -182,4 +230,5 @@ def quality(name):
         lib._INDEX[name].collection,
         lib.product_variants(name),
         tuple(refs),
+        _origin(name),
     )

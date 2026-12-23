@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import pytest
 
 import roboassets as ra
+from roboassets import captures
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +34,13 @@ def test_evidence_for_every_published_id():
             "supplier dimensions, estimated mass" if entry.family == "lab_bottles" else "estimated"
         )
         quality = ra.quality(n)
+        assert row["origin"] == quality.origin.kind
+        assert row["creator"] == quality.origin.creator
+        assert row["source_license"] == quality.origin.license
+        assert row["model_source"] == quality.origin.source
+        assert quality.origin.kind == (
+            "adapted" if n in captures.MODELS or n == "rg_mobile_duo" else "created"
+        )
         values = json.loads(json.dumps(asdict(quality)))
         assert all(items[n][k] == v for k, v in values.items()), n
         assert (ROOT / "src/roboassets" / quality.definition).is_file()

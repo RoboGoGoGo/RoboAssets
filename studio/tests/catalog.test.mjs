@@ -332,6 +332,21 @@ test("decode every packet and reconcile native parts, markings, hinges and place
   }
 });
 
+test("model origin filters by geometry authorship independently of product evidence", () => {
+  const created = ids({ origin: "created" });
+  const adapted = ids({ origin: "adapted" });
+  assert.equal(adapted.length, 1001);
+  assert.equal(created.length + adapted.length, catalog.designs.length);
+  assert.equal(new Set([...created, ...adapted]).size, catalog.designs.length);
+  assert(adapted.includes("rg_mobile_duo"));
+  assert(created.includes("panda_arm"));
+  assert(created.includes("ikea_30540728"));
+  assert.equal(ids({ origin: "adapted", collection: "products" }).length, 850);
+  for (const model of models) assert(model.quality.origin?.creator, model.name);
+  assert.deepEqual(readRoute("?origin=adapted"), { origin: "adapted" });
+  assert.deepEqual(readRoute("?origin=bogus"), {});
+});
+
 test("object library custom downloads preserve credit and distinguish scans from props", async (t) => {
   t.mock.method(
     globalThis,
@@ -351,6 +366,9 @@ test("object library custom downloads preserve credit and distinguish scans from
     credits.map((c) => c.source),
     selected.map((item) => item.quality.references[0].source),
   );
+  const index = JSON.parse(new TextDecoder().decode(files["index.json"]));
+  for (const item of selected)
+    assert.deepEqual(index.origins[item.name], item.quality.origin);
   assert.match(credits[0].credit, /Google LLC/);
   assert.match(credits[1].credit, /Poly Haven/);
   assert.equal(ids({ q: "google scanned objects" }).length, 850);

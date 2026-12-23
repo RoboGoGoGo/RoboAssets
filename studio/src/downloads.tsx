@@ -20,7 +20,7 @@ export function Downloads() {
     quality: [
       "Catalog audit",
       "family_sedan",
-      "Product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
+      "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
     appliances160: [
       "Countertop appliances",
@@ -190,7 +190,9 @@ export function Downloads() {
     packs[pack.id] = [
       "Object library " + pack.id.slice(-2) + " · " + families.join(", "),
       models[0].name,
-      models.length + " textured GLBs with rigid GGG box proxies. " + credit,
+      models.length +
+        " adapted models with textured GLBs and rigid GGG box proxies. " +
+        credit,
     ];
   }
   return (
@@ -237,6 +239,17 @@ export function Downloads() {
           })}
         </div>
         <aside className="guide">
+          <h2>Model origin</h2>
+          <p>
+            Created by RoboAssets means we built the geometry. A reference
+            product identifies the object we modeled. Adapted models credit
+            their original creators.
+          </p>
+          <p>
+            See the catalog audit for individual credits and licenses. Saved
+            ZIPs include origins in index.json.
+          </p>
+          <hr />
           <h2>File formats</h2>
           <h3>GLB</h3>
           <p>Visual meshes at rest. The glTF files use metres with Y up.</p>

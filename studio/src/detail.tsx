@@ -14,6 +14,7 @@ import {
   href,
   kindLabels,
   itemTitle,
+  originLabel,
   label,
   motionLabels,
   sectionFor,
@@ -237,6 +238,30 @@ export function Detail({ item }: { item: Item }) {
             </div>
             {item.kind === "model" && item.quality && (
               <div className="room-summary">
+                {item.quality.origin && (
+                  <p className="model-credit">
+                    <Link to={{ origin: item.quality.origin.kind }}>
+                      {originLabel(item.quality.origin)}
+                    </Link>
+                    {" · "}
+                    <a
+                      className="link-text"
+                      href={item.quality.origin.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Source
+                    </a>
+                    {" · "}
+                    {item.quality.origin.license}
+                    {item.quality.origin.note && (
+                      <>
+                        <br />
+                        {item.quality.origin.note}
+                      </>
+                    )}
+                  </p>
+                )}
                 <p>
                   <Link to={{ collection: item.quality.collection }}>
                     {collections[item.quality.collection]}
@@ -268,14 +293,13 @@ export function Detail({ item }: { item: Item }) {
                 </p>
                 {item.quality.definition === "data/captures.json" && (
                   <p>
-                    {item.product
-                      ? "© Google LLC · CC BY 4.0. Some scans show retail packaging."
-                      : "Poly Haven · CC0."}{" "}
+                    {item.product && "Some scans show retail packaging. "}
                     The GLB contains the textured mesh. Physics uses a rigid box
                     with estimated mass and grasp sites.
                   </p>
                 )}
                 {!item.product &&
+                  item.quality.definition !== "data/captures.json" &&
                   item.quality.references.map((ref) => (
                     <p key={ref.scope}>
                       {label(ref.scope)} comparison ·{" "}
