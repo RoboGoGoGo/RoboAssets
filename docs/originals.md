@@ -4,9 +4,17 @@
 
 RoboAssets built these models in code. All ten families combine two sets of ten structural choices. For instance, the seating collection pairs ten seat and back designs with ten bases. The storage units combine functional bays, and the hand tools combine working ends and grip shapes. Each configuration has its own geometry. The count includes closely related configurations. There are no imported meshes or claims of a match to a specific manufacturer's product.
 
-The 200 anchored cabinets have 560 hinges and 460 slides. Open a [console](http://localhost:3019/?id=record_cupboard_console) or a [tower](http://localhost:3019/?id=record_cupboard_tower) to use the motion controls. The other 800 models are movable rigid objects. Appliances, camera controls, knobs and tools are static. Mass, dimensions and grasp sites are design estimates. Rigid items use a single box for contact, so cavities and gaps in the detailed mesh are filled for physics.
+The 200 anchored cabinets have 560 hinges and 460 slides. The other 800 models are movable rigid objects. Appliances, camera controls, knobs and tools are static. Mass, dimensions and grasp sites are design estimates. Rigid items use a single box for contact, so cavities and gaps in the detailed mesh are filled for physics.
 
 Each download contains 100 textured GLBs, GGG definitions, previews and an inventory. GLBs show the rest pose with Y up. GGG uses Z up and carries the simulation properties. The CSV records moving mass for furniture and total mass for portable items. These are original works by RoboGoGoGo and contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Try the cabinets
+
+Use **Motion preview** to move individual doors and drawers. **Reset** returns them to the closed position. Both Studio views below show all controls at full travel.
+
+| [Open the console in Studio](http://localhost:3019/?id=linen_file_console) | [Open the tower in Studio](http://localhost:3019/?id=linen_file_tower) |
+| --- | --- |
+| ![Console with its hinged door open and three drawers extended](catalog/linen_file_console.png) | ![Tower with the upper door lifted, lower door open and three drawers extended](catalog/linen_file_tower.png) |
 
 ## Review
 

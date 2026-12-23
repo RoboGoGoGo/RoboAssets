@@ -8,6 +8,8 @@ from zipfile import ZipFile
 import pytest
 
 import roboassets as ra
+from roboassets import captures, refrigerators
+from roboassets.collection import originals
 from roboassets.library import _PRODUCTS
 
 audit = runpy.run_path(str(Path(__file__).resolve().parents[1] / "examples/audit_retail.py"))[
@@ -61,7 +63,7 @@ def test_product_and_packaging_search():
 
 
 def test_product_coverage():
-    # Only the original release predates the real-product naming requirement.
+    # Only named retail products should have manufacturer or SKU references.
     docs = Path(__file__).resolve().parents[1] / "docs"
     legacy = set()
     for pack in ("visuals", "sizes"):
@@ -70,8 +72,15 @@ def test_product_coverage():
     assert len(legacy) == 10355
     names = {e.name for e in ra.search()}
     assert _PRODUCTS.keys() <= names
-    missing = names - legacy - _PRODUCTS.keys()
-    assert not missing, f"Add product names and source links for {sorted(missing)}"
+    # Keep the complete set explicit so a missing product link still fails.
+    created = originals.DESIGNS.keys() | originals.FIXTURES.keys() | refrigerators.DESIGNS.keys()
+    props = {name for name in captures.MODELS if name.startswith("prop_")}
+    assert names - legacy - _PRODUCTS.keys() == created | props
+    for name in created:
+        assert ra.quality(name).origin.kind == "created"
+    for name in props:
+        origin = ra.quality(name).origin
+        assert origin.kind == "adapted" and origin.source == captures.MODELS[name]["source"]
     catalog = (docs / "catalog.md").read_text()
     for name, product in _PRODUCTS.items():
         source = urlsplit(product.source)
