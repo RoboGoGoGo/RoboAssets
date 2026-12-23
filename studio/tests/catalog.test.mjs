@@ -21,7 +21,12 @@ import {
   roomTarget,
 } from "../src/assets.ts";
 import { collect } from "../src/pack.ts";
-import { checkPreview, capturePacks, dailyPacks } from "../scripts/release.mjs";
+import {
+  checkPreview,
+  capturePacks,
+  dailyPacks,
+  originalPacks,
+} from "../scripts/release.mjs";
 
 const catalog = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
@@ -36,9 +41,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 16309);
-  assert.equal(catalog.filters.family.length, 517);
-  assert.equal(catalog.designs.length, 11669);
+  assert.equal(models.length, 17309);
+  assert.equal(catalog.filters.family.length, 527);
+  assert.equal(catalog.designs.length, 12669);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -51,7 +56,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 54);
+  assert.equal(catalog.downloads.length, 64);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -786,7 +791,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 1979);
+  assert.equal(ids({ collection: "simulation" }).length, 2979);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const collection of ["products", "parametric", "simulation"]) {
     const route = { collection, q: "search", page: 2 };
@@ -929,11 +934,12 @@ test("Latest orders every matching design by publication batch", () => {
 });
 
 for (const [batch, offset, count, includes] of [
-  ["object library", 0, 1000, (id) => capturePacks.includes(id)],
-  ["daily 1000", 1000, 1000, (id) => dailyPacks.includes(id)],
-  ["ikea assortment", 2000, 2390, (id) => id.startsWith("ikea")],
+  ["originals 1000", 0, 1000, (id) => originalPacks.includes(id)],
+  ["object library", 1000, 1000, (id) => capturePacks.includes(id)],
+  ["daily 1000", 2000, 1000, (id) => dailyPacks.includes(id)],
+  ["ikea assortment", 3000, 2390, (id) => id.startsWith("ikea")],
 ])
-  test(`${batch} resolves every SKU and archive in Latest order`, () => {
+  test(`${batch} resolves every model and archive in Latest order`, () => {
     const latest = ids({ sort: "latest" }).slice(offset, offset + count);
     assert.deepEqual(new Set(latest), new Set(ids({ q: batch })));
     const names = new Set();
@@ -942,13 +948,15 @@ for (const [batch, offset, count, includes] of [
       const { models } = JSON.parse(Buffer.from(files["index.json"]));
       assert.equal(
         models.length,
-        capturePacks.includes(pack.id)
-          ? 50
-          : pack.id === "ikea12"
-            ? 190
-            : pack.id.endsWith("160")
-              ? 160
-              : 200,
+        originalPacks.includes(pack.id)
+          ? 100
+          : capturePacks.includes(pack.id)
+            ? 50
+            : pack.id === "ikea12"
+              ? 190
+              : pack.id.endsWith("160")
+                ? 160
+                : 200,
       );
       for (const { name, family } of models) {
         const item = byName.get(name);
@@ -1015,7 +1023,7 @@ for (const id of [
     );
     if (id !== "studio200") {
       const start =
-        4390 +
+        5390 +
         200 *
           [
             "access200",

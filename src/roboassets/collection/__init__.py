@@ -3,7 +3,7 @@
 from functools import lru_cache
 from importlib import import_module
 
-from . import daily, ikea
+from . import daily, ikea, originals
 from .access200 import ACCESS200
 from .home200 import HOME200, MASS
 from .motion200 import MOTION200
@@ -124,11 +124,15 @@ DESIGNS = {**STUDIO200, **HOME200, **SPACES200, **OBJECTS200, **daily.DESIGNS}
 
 ARTICULATED = {**MOTION200, **ACCESS200}
 ikea.inventory(DESIGNS, ARTICULATED)
+DESIGNS.update(originals.DESIGNS)
+ARTICULATED.update(originals.FIXTURES)
 VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 
 @lru_cache(maxsize=1000)
 def recipe(name):
+    if name in originals.FIXTURES or name in originals.PORTABLE:
+        return originals.recipe(name)
     if name in daily.MODELS:
         return daily.recipe(name)
     if name in ikea.MODELS:

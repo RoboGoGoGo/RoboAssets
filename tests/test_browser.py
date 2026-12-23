@@ -14,6 +14,7 @@ from zipfile import ZipFile
 import numpy as np
 
 import roboassets as ra
+from roboassets import captures
 from roboassets.collection import VISUALS
 from roboassets.consumer import CONSUMER
 from roboassets.kitchen_knives import KNIVES
@@ -33,7 +34,7 @@ RETAIL_NAMES = (
     | {"egg", "salad_tomato"}
 )
 
-SUPPLEMENT = RETAIL_NAMES | VISUALS | REFRIGERATORS.keys()
+SUPPLEMENT = RETAIL_NAMES | captures.MODELS.keys() | VISUALS | REFRIGERATORS.keys()
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 

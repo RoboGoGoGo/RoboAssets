@@ -1,6 +1,12 @@
 # Catalog-wide visual audit
 
-[Current coverage](after-captures.zip) spans 16,309 presets and 11,669 design IDs. The [object library](../captures.md) contributes 1,000 new meshes, texture sets and previews, each with a distinct source and checksum. None of the new preview hashes repeats an older preview. The source views are renders, so all 1,000 are marked `no photo` in the independent comparison column. The 601 manual flags from the everyday product review remain separate.
+[Current coverage](after-originals.zip) spans 17,309 presets and 12,669 designs. All [1,000 new designs](../originals.md) have detectable foregrounds and unique preview hashes across the full catalog. The [inventory](../originals.csv) records the GLB, GGG and preview checksums. These are unbranded RoboAssets designs, so the comparison column reads `no photo`. The preview checks do not measure photorealism.
+
+The geometry screen flagged 23 pairs of pottery designs and one pair of carving mallets. See `similar.csv` in the [quality archive](../quality-0.21.0.zip). The [pottery gallery](../catalog/studio_pottery.jpg) shows changes in the necks, wall profiles and rims. The [mallets](../catalog/craft_tools.jpg) share a head and differ in their fluted and faceted grips. The 601 manual flags from the older everyday product review are unchanged.
+
+## Before the original designs
+
+[Previous coverage](after-captures.zip) spans 16,309 presets and 11,669 design IDs. The [object library](../captures.md) contributes 1,000 new meshes, texture sets and previews, each with a distinct source and checksum. None of the new preview hashes repeats an older preview. The source views are renders, so all 1,000 are marked `no photo` in the independent comparison column. The 601 manual flags from the everyday product review remain separate.
 
 [65 close shape pairs](capture-pairs.csv) overlap by at least 90% of occupied cells after normalizing each mesh to a 12 × 12 × 12 grid. The comparisons include cylindrical supplement bottles, boxes, pots and planters, including differently labeled versions of the same packaging. Check the source, size, texture and GTIN columns in the [inventory](../captures.csv) before treating similar geometry as a duplicate. Run `python examples/audit_captures.py` to regenerate the list.
 

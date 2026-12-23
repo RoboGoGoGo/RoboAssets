@@ -21,7 +21,7 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.textured_goods import GOODS as TEXTURED
 
-PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS}
+PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS, **collection.originals.PACKS}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -68,7 +68,7 @@ def build(*, pack="retail"):
             entry = entries[key]
             if entry.name not in names:
                 continue
-            if not entry.product:
+            if not entry.product and pack not in collection.originals.PACKS:
                 raise ValueError(f"Missing real product name and source for {entry.name}")
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
@@ -120,8 +120,8 @@ def build(*, pack="retail"):
                         number,
                         family,
                         label,
-                        row["product"]["name"],
-                        row["product"]["source"],
+                        row["product"]["name"] if row["product"] else "",
+                        row["product"]["source"] if row["product"] else "",
                         *row["size"],
                         grams,
                         stem + ".glb",
@@ -136,16 +136,19 @@ def build(*, pack="retail"):
         )
         note = (
             "These fixtures have anchored frames and passive joints. Use GGG or the index joint definitions to move the GLB nodes. GLBs alone are at rest. Mass values cover moving links only. Appliance functions are visual."
-            if pack in ("motion200", "access200")
+            if pack in ("motion200", "access200", "consoles100", "towers100")
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )
         if pack in collection.ikea.PACKS:
             note = "Approximate family models. Sets may show a representative piece. Dimensions and finishes are fitted or estimated. Use GGG for motion where joints are listed. Mass for fixtures covers moving links only."
         if pack in collection.daily.PACKS:
             note = "Original procedural approximations. Product links are references. Labels, dimensions, masses and finishes are estimates. Sets may show a single item. One rigid collision proxy per item."
+        origin = "index.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product."
+        if pack in collection.originals.PACKS:
+            origin = "Original RoboAssets geometry. No third-party meshes or branded product matches. Dimensions and masses are design estimates."
         write(
             "README.txt",
-            f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\nindex.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product. {note}\n",
+            f"RoboAssets {pack} by RoboGoGoGo and contributors. CC BY 4.0.\nhttps://github.com/RoboGoGoGo/RoboAssets\nGLB uses Y up. GGG uses Z up. Both use metres. Index dimensions are in mm.\n{origin} {note}\n",
         )
     print(f"Staged {len(rows)} products in {dest}")
 

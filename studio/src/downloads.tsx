@@ -22,6 +22,56 @@ export function Downloads() {
       "family_sedan",
       "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    consoles100: [
+      "Storage consoles",
+      "record_cupboard_console",
+      "100 models created by RoboAssets. Two adjoining storage bays with working drawers and doors.",
+    ],
+    towers100: [
+      "Stepped storage towers",
+      "record_cupboard_tower",
+      "100 models created by RoboAssets. Tall cabinets with stepped side units and working hinges and slides.",
+    ],
+    pottery100: [
+      "Studio pottery",
+      "scalloped_moon_jar",
+      "100 models created by RoboAssets. Hollow vessels with profiles from narrow-necked bottles to wide planters. Rigid models with static controls and estimated contacts.",
+    ],
+    lights100: [
+      "Reading lamps",
+      "capsule_bell_lamp",
+      "100 models created by RoboAssets. Sculpted shades on stands, cantilevers and tripods. Rigid models with static controls and estimated contacts.",
+    ],
+    hifi100: [
+      "Hi-fi speakers",
+      "studio_three_way_speaker",
+      "100 models created by RoboAssets. Loudspeaker cabinets with individual cones, dust caps and surrounds. Rigid models with static controls and estimated contacts.",
+    ],
+    mixers100: [
+      "Mixers and audio processors",
+      "rackmount_analog_console",
+      "100 models created by RoboAssets. Control surfaces with channel strips, patch bays and meters. Rigid models with static controls and estimated contacts.",
+    ],
+    coffee100: [
+      "Espresso machines",
+      "surround_steam_brewer",
+      "100 models created by RoboAssets. Countertop brewers with portafilters, boilers and drip trays. Rigid models with static controls and estimated contacts.",
+    ],
+    seating100: [
+      "Dining chairs",
+      "splayed_wishbone_chair",
+      "100 models created by RoboAssets. Seat and back assemblies on ten base structures. Rigid models with static controls and estimated contacts.",
+    ],
+    instruments100: [
+      "Cameras",
+      "zoom_field_camera",
+      "100 models created by RoboAssets. Camera bodies with a range of lenses, flash units and viewfinders. Rigid models with static controls and estimated contacts.",
+    ],
+    workshop100: [
+      "Craft tools",
+      "ribbed_cabinet_scraper",
+      "100 models created by RoboAssets. Hand tools with shaped handles and steel or wood working ends. Rigid models with static controls and estimated contacts.",
+    ],
     appliances160: [
       "Countertop appliances",
       "pbr_dash_rapid_egg_cooker",

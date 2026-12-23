@@ -1,3 +1,15 @@
+export const originalPacks = [
+  "consoles100",
+  "towers100",
+  "pottery100",
+  "lights100",
+  "hifi100",
+  "mixers100",
+  "coffee100",
+  "seating100",
+  "instruments100",
+  "workshop100",
+];
 export const capturePacks = Array.from(
   { length: 20 },
   (_, i) => "objects" + String(i + 1).padStart(2, "0"),
@@ -129,6 +141,12 @@ export function supplement(files, version, pack = "retail") {
     if (pack === "refrigerators") {
       assert.equal(row.family, pack);
       assert(row.joints?.length);
+    } else if (originalPacks.includes(pack)) {
+      assert.equal(row.product, null);
+      assert.equal(
+        Boolean(row.joints?.length),
+        ["towers100", "consoles100"].includes(pack),
+      );
     } else if (capturePacks.includes(pack) && row.name.startsWith("prop_")) {
       assert.equal(row.product, null);
     } else
@@ -214,18 +232,21 @@ export function release(version = releaseVersion()) {
     ...ikeaPacks,
     ...dailyPacks,
     ...capturePacks,
+    ...originalPacks,
   ]) {
     const files = unzipSync(readFileSync(`../docs/${pack}-${version}.zip`));
     const additions = supplement(files, version, pack);
     assert.equal(
       additions.length,
-      capturePacks.includes(pack)
-        ? 50
-        : pack === "ikea12"
-          ? 190
-          : dailyPacks.includes(pack) && pack !== "groceries200"
-            ? 160
-            : 200,
+      originalPacks.includes(pack)
+        ? 100
+        : capturePacks.includes(pack)
+          ? 50
+          : pack === "ikea12"
+            ? 190
+            : dailyPacks.includes(pack) && pack !== "groceries200"
+              ? 160
+              : 200,
     );
     for (const entry of additions) {
       assert(!names.has(entry.name), entry.name);
