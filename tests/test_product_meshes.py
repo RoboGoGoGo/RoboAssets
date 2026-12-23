@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import daily, originals
+from roboassets.collection import daily, living, originals
 from roboassets.series import MODULES, RECIPES
 
 trimesh = pytest.importorskip("trimesh")
@@ -158,12 +158,12 @@ def test_assemblies_stay_connected(pack):
             assert not detached, (name, detached)
 
 
-@pytest.mark.parametrize("pack", ["access200", "motion200", *originals.PACKS])
+@pytest.mark.parametrize("pack", ["access200", "motion200", *originals.PACKS, *living.PACKS])
 def test_motion_links_stay_connected(pack):
     """Moving fronts have intentional clearance. Test each link as its own assembly."""
     from roboassets.collection import ACCESS200, MOTION200
 
-    packs = {"access200": ACCESS200, "motion200": MOTION200, **originals.PACKS}
+    packs = {"access200": ACCESS200, "motion200": MOTION200, **originals.PACKS, **living.PACKS}
     with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
         for name in packs[pack]:
             family = ra.design_for(name).family

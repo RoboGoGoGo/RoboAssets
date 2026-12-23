@@ -1,4 +1,4 @@
-"""Validate the ten original packs as distributed, including the native twins."""
+"""Validate the original packs as distributed, including the native twins."""
 
 import csv
 import io
@@ -9,25 +9,34 @@ from importlib.metadata import version
 from pathlib import Path
 from zipfile import ZipFile
 
+import pytest
+
 import roboassets as ra
-from roboassets.collection import originals
+from roboassets.collection import living, originals
 
 DOCS = Path(__file__).parents[1] / "docs"
 
 
-def test_original_releases():
-    with (DOCS / "originals.csv").open(encoding="utf8") as stream:
+@pytest.mark.parametrize(
+    "collection,inventory_file,total,hinges,slides",
+    [
+        (originals, "originals.csv", 1000, 560, 460),
+        (living, "living.csv", 2000, 360, 1070),
+    ],
+)
+def test_original_releases(collection, inventory_file, total, hinges, slides):
+    with (DOCS / inventory_file).open(encoding="utf8") as stream:
         inventory = list(csv.DictReader(stream))
-    names = [n for group in originals.PACKS.values() for n in group]
+    names = [n for group in collection.PACKS.values() for n in group]
     assert [r["id"] for r in inventory] == names
-    assert len(names) == len(set(names)) == 1000
-    assert set(names) == originals.DESIGNS.keys() | originals.FIXTURES.keys()
-    assert len(originals.FIXTURES) == 200
+    assert len(names) == len(set(names)) == total
+    assert set(names) == collection.DESIGNS.keys() | collection.FIXTURES.keys()
+    assert len(collection.FIXTURES) == total // 5
     hashes = {r["id"]: r for r in inventory}
     for field in ("glb_sha256", "preview_sha256"):
-        assert len({row[field] for row in inventory}) == 1000
+        assert len({row[field] for row in inventory}) == total
     counts = Counter()
-    for pack, ids in originals.PACKS.items():
+    for pack, ids in collection.PACKS.items():
         with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as files:
             index = json.loads(files.read("index.json"))["models"]
             assert len(index) == 100
@@ -37,7 +46,11 @@ def test_original_releases():
                 assert not row["product"] and not row["source"] and not item["product"]
                 model = ra.load(n)
                 assert ra.quality(n).origin.kind == "created"
-                assert model.movable == (n in originals.DESIGNS)
+                assert not ra.quality(n).references
+                assert hashes[n]["archive"] == Path(files.filename).name
+                assert int(hashes[n]["hinges"]) == sum(j.pivot is not None for j in model.joints)
+                assert int(hashes[n]["slides"]) == sum(j.pivot is None for j in model.joints)
+                assert model.movable == (n in collection.DESIGNS)
                 assert ra.ggg.loads(files.read(row["ggg"])) == model
                 assert len(item.get("joints", [])) == len(model.joints)
                 counts.update("hinge" if j.pivot else "slide" for j in model.joints)
@@ -55,4 +68,4 @@ def test_original_releases():
                     and "metallicRoughnessTexture" in mat["pbrMetallicRoughness"]
                     for mat in doc["materials"]
                 )
-    assert counts == {"slide": 460, "hinge": 560}
+    assert counts == {"slide": slides, "hinge": hinges}

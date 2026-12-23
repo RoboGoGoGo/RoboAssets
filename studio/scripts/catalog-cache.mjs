@@ -1,5 +1,6 @@
 import {
   originalPacks,
+  livingPacks,
   capturePacks,
   dailyPacks,
   ikeaPacks,
@@ -32,6 +33,7 @@ export function catalogState(version) {
       ...dailyPacks,
       ...capturePacks,
       ...originalPacks,
+      ...livingPacks,
       "access200",
       "motion200",
       "objects200",

@@ -40,12 +40,15 @@ test("single joint positions match native pulse and release", () => {
 test("every non-rig joint responds to its suggested effort and stays within its stops", () => {
   let count = 0;
   let presets = 0;
+  let livingJoints = 0;
   let cabinetJoints = 0;
   for (const item of catalog.items) {
     if (item.motion !== "articulated") continue;
     const asset = load(item);
     if (asset.rig) continue;
     presets++;
+    if (item.quality.definition === "collection/living_cases.py")
+      livingJoints += asset.model.joints.length;
     if (item.supplement === "consoles100" || item.supplement === "towers100")
       cabinetJoints += asset.model.joints.length;
     for (const joint of asset.model.joints) {
@@ -65,6 +68,7 @@ test("every non-rig joint responds to its suggested effort and stays within its 
     }
   }
   assert.equal(cabinetJoints, 1020);
-  assert.equal(presets, 2579);
-  assert.equal(count, 5969);
+  assert.equal(livingJoints, 1430);
+  assert.equal(presets, 2979);
+  assert.equal(count, 7399);
 });

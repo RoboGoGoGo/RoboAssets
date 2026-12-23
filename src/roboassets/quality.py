@@ -121,6 +121,8 @@ def _definition(t):
         return "data/daily.json"
     if name in lib.catalog.collection.ikea.MODELS:
         return "data/ikea.json"
+    if name in lib.catalog.collection.living.FIXTURES:
+        return "collection/living_cases.py"
     if name in lib.catalog.collection.originals.FIXTURES:
         return "collection/originals.py"
     if name in lib.catalog.collection.ACCESS200:

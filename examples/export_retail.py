@@ -21,7 +21,8 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.textured_goods import GOODS as TEXTURED
 
-PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS, **collection.originals.PACKS}
+CREATED = {**collection.originals.PACKS, **collection.living.PACKS}
+PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS, **CREATED}
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -68,7 +69,7 @@ def build(*, pack="retail"):
             entry = entries[key]
             if entry.name not in names:
                 continue
-            if not entry.product and pack not in collection.originals.PACKS:
+            if not entry.product and pack not in CREATED:
                 raise ValueError(f"Missing real product name and source for {entry.name}")
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
@@ -136,7 +137,8 @@ def build(*, pack="retail"):
         )
         note = (
             "These fixtures have anchored frames and passive joints. Use GGG or the index joint definitions to move the GLB nodes. GLBs alone are at rest. Mass values cover moving links only. Appliance functions are visual."
-            if pack in ("motion200", "access200", "consoles100", "towers100")
+            if pack
+            in ("motion200", "access200", "consoles100", "towers100", *collection.living.CABINETS)
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )
         if pack in collection.ikea.PACKS:
@@ -144,7 +146,7 @@ def build(*, pack="retail"):
         if pack in collection.daily.PACKS:
             note = "Original procedural approximations. Product links are references. Labels, dimensions, masses and finishes are estimates. Sets may show a single item. One rigid collision proxy per item."
         origin = "index.json includes a real product name and source for each approximate model.\nPackaging, markings, mass and dimensions may differ from the named product."
-        if pack in collection.originals.PACKS:
+        if pack in CREATED:
             origin = "Original RoboAssets geometry. No third-party meshes or branded product matches. Dimensions and masses are design estimates."
         write(
             "README.txt",

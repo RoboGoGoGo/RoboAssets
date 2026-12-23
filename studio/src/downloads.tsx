@@ -22,6 +22,106 @@ export function Downloads() {
       "family_sedan",
       "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    desks100: [
+      "Writing desks",
+      "gallery_bin_writing_desk",
+      "100 RoboAssets designs. Storage pedestals with trestles, monitor bridges and document racks. Working doors and drawers.",
+    ],
+    washstands100: [
+      "Washstands",
+      "double_round_locker_washstand",
+      "100 RoboAssets designs. Basin cabinets with framed, round and segmented mirrors. Working doors and drawers.",
+    ],
+    benches100: [
+      "Workshop benches",
+      "parts_wall_journal_workbench",
+      "100 RoboAssets designs. Rolling tool cabinets with vises, parts bins and tool rails. Working doors and drawers.",
+    ],
+    counters100: [
+      "Caf\u00e9 counters",
+      "kiosk_bin_cafe_counter",
+      "100 RoboAssets designs. Serving bases with pastry cases, raised shelving and canopies. Working doors and drawers.",
+    ],
+    kettles100: [
+      "Stovetop kettles",
+      "cane_tea_kettle",
+      "100 RoboAssets designs. Kettle profiles with side handles and raised bails. Rigid models with static details.",
+    ],
+    blenders100: [
+      "Countertop blenders",
+      "glass_jug_smoothie_blender",
+      "100 RoboAssets designs. Motor housings and control layouts paired with pitcher designs. Rigid models with static details.",
+    ],
+    pans100: [
+      "Pans and pots",
+      "brass_knobs_braiser",
+      "100 RoboAssets designs. Cookware profiles with side lugs, long grips and lids. Rigid models with static details.",
+    ],
+    drippers100: [
+      "Pour-over stands",
+      "arch_ribbed_brewer",
+      "100 RoboAssets designs. Brewing funnels with arches, support arms and weighing platforms. Rigid models with static details.",
+    ],
+    fans100: [
+      "Table fans",
+      "tripod_classic_fan",
+      "100 RoboAssets designs. Blades and wire guards on stands, sleds and tripods. Rigid models with static details.",
+    ],
+    radios100: [
+      "Portable radios",
+      "folding_handle_transistor_radio",
+      "100 RoboAssets designs. Receiver layouts with tuning wheels, handles, antennas and docks. Rigid models with static details.",
+    ],
+    meters100: [
+      "Bench instruments",
+      "flying_leads_waveform_monitor",
+      "100 RoboAssets designs. Displays, sockets and control layouts with mounts and expansion modules. Rigid models with static details.",
+    ],
+    optics100: [
+      "Optical scopes",
+      "twin_pier_star_scope",
+      "100 RoboAssets designs. Objective housings on tripod, rail and pier mounts. Rigid models with static details.",
+    ],
+    drills100: [
+      "Power drivers",
+      "spade_bit_hammer_drill",
+      "100 RoboAssets designs. Drill bodies, chucks and interchangeable bit shapes shown assembled. Rigid models with static details.",
+    ],
+    watering100: [
+      "Watering cans",
+      "broad_spray_allotment_can",
+      "100 RoboAssets designs. Can bodies and handles with straight spouts and diffuser heads. Rigid models with static details.",
+    ],
+    carts100: [
+      "Utility carts",
+      "deep_bin_shop_cart",
+      "100 RoboAssets designs. Rolling frames and shelves with trays, bins and rails. Rigid models with static details.",
+    ],
+    cats100: [
+      "Cat furniture",
+      "tunnel_play_tree",
+      "100 RoboAssets designs. Climbing posts, scratching platforms, tunnels and perches. Rigid models with static details.",
+    ],
+    stools100: [
+      "Padded stools",
+      "hoop_channel_stool",
+      "100 RoboAssets designs. Upholstered seats with timber, pedestal and tubular bases. Rigid models with static details.",
+    ],
+    tables100: [
+      "Side tables",
+      "hairpin_chess_table",
+      "100 RoboAssets designs. Tabletops on trestles, turned bases and hairpin legs. Rigid models with static details.",
+    ],
+    trains100: [
+      "Wooden trains",
+      "timber_mountain_engine",
+      "100 RoboAssets designs. Locomotives paired with passenger, timber and freight cars. Rigid models with static details.",
+    ],
+    trucks100: [
+      "Toy trucks",
+      "mixer_expedition_truck",
+      "100 RoboAssets designs. Cab designs with cargo bodies, mixers and recovery equipment. Rigid models with static details.",
+    ],
     consoles100: [
       "Storage consoles",
       "record_cupboard_console",

@@ -9,7 +9,7 @@ import pytest
 
 import roboassets as ra
 from roboassets import captures, refrigerators
-from roboassets.collection import originals
+from roboassets.collection import living, originals
 from roboassets.library import _PRODUCTS
 
 audit = runpy.run_path(str(Path(__file__).resolve().parents[1] / "examples/audit_retail.py"))[
@@ -73,7 +73,13 @@ def test_product_coverage():
     names = {e.name for e in ra.search()}
     assert _PRODUCTS.keys() <= names
     # Keep the complete set explicit so a missing product link still fails.
-    created = originals.DESIGNS.keys() | originals.FIXTURES.keys() | refrigerators.DESIGNS.keys()
+    created = (
+        living.DESIGNS.keys()
+        | living.FIXTURES.keys()
+        | originals.DESIGNS.keys()
+        | originals.FIXTURES.keys()
+        | refrigerators.DESIGNS.keys()
+    )
     props = {name for name in captures.MODELS if name.startswith("prop_")}
     assert names - legacy - _PRODUCTS.keys() == created | props
     for name in created:
