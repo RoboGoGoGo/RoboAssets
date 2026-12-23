@@ -82,7 +82,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 14,053 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 5,961 hinges and slides on 2,579 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 5,969 hinges and slides on 2,579 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 
