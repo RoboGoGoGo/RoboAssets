@@ -1,6 +1,12 @@
 # Catalog-wide visual audit
 
-[Current coverage](after-originals.zip) spans 17,309 presets and 12,669 designs. All [1,000 new designs](../originals.md) have detectable foregrounds and unique preview hashes across the full catalog. The [inventory](../originals.csv) records the GLB, GGG and preview checksums. These are unbranded RoboAssets designs, so the comparison column reads `no photo`. The preview checks do not measure photorealism.
+[Current coverage](after-living.zip) spans 19,309 presets and 14,669 designs. Each of the [2,000 new configurations](../living.md) has a detectable foreground. None of the new GLBs or previews repeats an earlier file or another member of this batch. The normalized layout screen found no new pairs within the 1.5% coordinate tolerance. Models can still look alike because each family shares structural components.
+
+The [inventory](../living.csv) records dimensions, geometry checks and hashes. We reviewed gallery previews for all 2,000 models and opened one example per family in Studio. We also tested clearance and powered travel for all 400 fixtures. The new designs are unbranded, so the independent comparison column reads `no photo`. The 601 flags from the earlier everyday product review remain separate.
+
+## Before Living 2000
+
+[Previous coverage](after-originals.zip) spans 17,309 presets and 12,669 designs. All [1,000 new designs](../originals.md) have detectable foregrounds and unique preview hashes across the full catalog. The [inventory](../originals.csv) records the GLB, GGG and preview checksums. These are unbranded RoboAssets designs, so the comparison column reads `no photo`. The preview checks do not measure photorealism.
 
 The geometry screen flagged 23 pairs of pottery designs and one pair of carving mallets. See `similar.csv` in the [quality archive](../quality-0.21.0.zip). The [pottery gallery](../catalog/studio_pottery.jpg) shows changes in the necks, wall profiles and rims. The [mallets](../catalog/craft_tools.jpg) share a head and differ in their fluted and faceted grips. The 601 manual flags from the older everyday product review are unchanged.
 

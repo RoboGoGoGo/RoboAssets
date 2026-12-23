@@ -8,6 +8,14 @@ RoboAssets created these unbranded configurations in code. Each gallery has ten 
 
 The 400 anchored units have 360 hinges and 1,070 slides. Open a [desk](http://localhost:3019/?id=gallery_bin_writing_desk), [washstand](http://localhost:3019/?id=double_round_locker_washstand), [workbench](http://localhost:3019/?id=parts_wall_journal_workbench) or [counter](http://localhost:3019/?id=kiosk_bin_cafe_counter). Move a slider under **Motion preview** to access the storage space. **Reset** closes the unit.
 
+The Studio views below show the storage mechanisms at full travel.
+
+| Writing desk and file drawers | Washstand with both doors open |
+| --- | --- |
+| ![Extended file drawers](catalog/gallery_bin_writing_desk.png) | ![Open cabinet under the basin](catalog/double_round_locker_washstand.png) |
+| **Workbench with parts bins** | **Café counter with a canopy** |
+| ![Workbench with door and drawers open](catalog/parts_wall_journal_workbench.png) | ![Serving counter with both drawers extended](catalog/kiosk_bin_cafe_counter.png) |
+
 The other 1,600 models move as rigid objects. Wheels, toy couplings, lids, motors, tool bits, appliance controls and table drawers are static. One box approximates each rigid object's contacts, including hollow areas. Dimensions, masses, friction and grasp sites are estimates. The inventory lists moving mass for fixtures and total mass for portable objects.
 
 ## Review and downloads
