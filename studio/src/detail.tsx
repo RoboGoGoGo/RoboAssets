@@ -257,13 +257,24 @@ export function Detail({ item }: { item: Item }) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        reference product
+                        {item.quality.definition === "data/captures.json"
+                          ? "source scan"
+                          : "reference product"}
                       </a>
                     </>
                   ) : (
                     "No direct product match"
                   )}
                 </p>
+                {item.quality.definition === "data/captures.json" && (
+                  <p>
+                    {item.product
+                      ? "© Google LLC · CC BY 4.0. Some scans show retail packaging."
+                      : "Poly Haven · CC0."}{" "}
+                    The GLB contains the textured mesh. Physics uses a rigid box
+                    with estimated mass and grasp sites.
+                  </p>
+                )}
                 {!item.product &&
                   item.quality.references.map((ref) => (
                     <p key={ref.scope}>

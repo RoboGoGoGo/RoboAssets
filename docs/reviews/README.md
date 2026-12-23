@@ -1,5 +1,11 @@
 # Catalog-wide visual audit
 
+[Current coverage](after-captures.zip) spans 16,309 presets and 11,669 design IDs. The [object library](../captures.md) contributes 1,000 new meshes, texture sets and previews, each with a distinct source and checksum. None of the new preview hashes repeats an older preview. The source views are renders, so all 1,000 are marked `no photo` in the independent comparison column. The 601 manual flags from the everyday product review remain separate.
+
+[65 close shape pairs](capture-pairs.csv) overlap by at least 90% of occupied cells after normalizing each mesh to a 12 × 12 × 12 grid. The comparisons include cylindrical supplement bottles, boxes, pots and planters, including differently labeled versions of the same packaging. Check the source, size, texture and GTIN columns in the [inventory](../captures.csv) before treating similar geometry as a duplicate. Run `python examples/audit_captures.py` to regenerate the list.
+
+## Historical baseline
+
 [Download the cc843ff baseline](cc843ff.zip) for the full inventory before repairs. Extract `coverage.csv` and `summary.json`. Every preset has a preview hash, foreground check, source scope, exact preview repetition count and count of similar pairs from the geometry audit. An empty manual flag means there is no open finding recorded in the [everyday review](../daily-review.csv). It says nothing about the correctness of other designs.
 
 | Collection | Designs | Previews including variants | Local photo candidates | Measurable pairs |

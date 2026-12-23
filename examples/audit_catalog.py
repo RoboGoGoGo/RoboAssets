@@ -45,6 +45,12 @@ def geometry(asset):
         )
     if not collision or not visible:
         raise ValueError(f"Missing collider or visible surface for {asset.name}")
+    # Compare scan surfaces rather than reporting all single-box proxies as identical.
+    from roboassets import captures
+
+    if asset.name in captures.MODELS:
+        signature = bytes.fromhex(captures.MODELS[asset.name]["occupancy"])
+        return span, collision, ("capture",), np.frombuffer(signature, dtype=np.uint8).astype(float)
     visible.sort()
     layout = tuple(row[:3] for row in visible)
     values = np.round([v for row in visible for vec in row[3:] for v in vec], 5)

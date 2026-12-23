@@ -67,6 +67,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.catalog.captures.MODELS:
+        return "data/captures.json"
     if name in lib.catalog.collection.daily.MODELS:
         return "data/daily.json"
     if name in lib.catalog.collection.ikea.MODELS:
@@ -156,6 +158,9 @@ def quality(name):
 
     if direct:
         add("product", direct)
+    elif name in lib.catalog.captures.MODELS:
+        source = lib.catalog.captures.MODELS[name]
+        refs.append(Reference("asset", source["name"], source["source"]))
     elif t.default_id != name and t.product:
         add("default size", t.product)
     elif t.family.endswith("_fleet"):

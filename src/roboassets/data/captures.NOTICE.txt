@@ -1,0 +1,23 @@
+RoboAssets | Scanned objects and household props
+
+Each inventory.csv identifies the author, source, license and mesh checksum
+for each asset. Retain attribution when redistributing scans and renders.
+
+scan_* objects are adapted from Scanned Objects by Google Research.
+Copyright 2020 Google LLC. Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+https://goo.gle/scanned-objects
+RoboAssets converted OBJ geometry to metric Y-up GLB, centered it on the
+support plane, converted UV coordinates, resized and compressed textures,
+and generated previews and approximate rigid simulation proxies.
+
+prop_* objects are adapted from Poly Haven by the artists identified in
+inventory.csv. CC0 1.0 Universal. https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/
+RoboAssets embedded the 1K materials and mesh buffers, recompressed maps,
+centered the scenes and generated previews and simulation proxies.
+
+The GLB is the detailed appearance. The native GGG is a rigid proxy with
+estimated mass, friction and grasp sites. No internal articulation is supplied.
+Original RoboAssets contributions and previews are licensed under CC BY 4.0.
+RoboGoGoGo and contributors. https://github.com/RoboGoGoGo/RoboAssets

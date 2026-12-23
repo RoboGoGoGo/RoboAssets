@@ -13,6 +13,15 @@ remain under the software license. Attribute the relevant RoboGoGoGo project
 and contributors, retain the source link and license notice, and identify
 modifications.
 
+## Object library
+
+The [inventory](docs/captures.csv) lists each source, author, license and conversion checksum.
+The [notice](src/roboassets/data/captures.NOTICE.txt) describes coordinate changes,
+embedded and compressed textures, new previews and rigid physics proxies.
+
+- `scan_*` meshes and textures come from [Scanned Objects by Google Research](https://goo.gle/scanned-objects), © 2020 Google LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain attribution and identify changes when sharing adaptations.
+- `prop_*` assets from [Poly Haven](https://polyhaven.com/) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See the inventory for individual artist credits.
+
 ## RG Mobile Duo
 
 The [reference URDF](src/roboassets/data/mobile_dual_arm.urdf) comes from

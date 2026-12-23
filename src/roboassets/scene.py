@@ -254,10 +254,14 @@ class Visuals:
         self._local = {
             p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
         }
+        from . import captures
+
         shell_meshes = {}
         for p in self._places:
-            if p.name in skins and p.name not in background:
-                imported = skins[p.name]
+            imported = skins.get(p.name)
+            if p.name not in background and imported is None and p.asset.name in captures.MODELS:
+                imported = captures.skin(p.asset)
+            if imported is not None and p.name not in background:
                 if imported.asset != p.asset:
                     raise ValueError("Imported skin and proxy do not match")
                 key = f"{p.name}.{p.asset.parts[0].link}"

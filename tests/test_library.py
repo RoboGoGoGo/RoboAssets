@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
+from roboassets import captures
 from roboassets.collection import daily, ikea
 
 
@@ -64,7 +65,22 @@ def test_render_bindings():
     for e in ra.search():
         a = ra.load(e.name)
         v = ra.Visuals([ra.Place("unit", a)])
-        assert v.scene.part_count == sum(p.visible for p in a.parts) + len(a.markings)
+        if e.name in captures.MODELS:
+            # The source scene can bind multiple primitives to the one rigid proxy.
+            import json
+            import struct
+
+            data = captures.visual(e.name)
+            length = struct.unpack_from("<I", data, 12)[0]
+            gltf = json.loads(data[20 : 20 + length])
+            expected = sum(
+                len(gltf["meshes"][node["mesh"]]["primitives"])
+                for node in gltf["nodes"]
+                if "mesh" in node
+            )
+            assert v.scene.part_count == expected, e.name
+        else:
+            assert v.scene.part_count == sum(p.visible for p in a.parts) + len(a.markings)
 
 
 def test_all_free_objects_settle():

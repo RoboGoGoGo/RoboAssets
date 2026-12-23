@@ -21726,5 +21726,3405 @@
   "pbr_yamazaki_rolling_wire_basket_15_h_steel_wood": {
     "name": "Yamazaki Rolling Wire Basket (15\" H) - Steel + Wood",
     "source": "https://theyamazakihome.com/products/tosca-rolling-wire-basket-short"
+  },
+  "scan_clorox_premium_choice_gloves_sm_1_pair": {
+    "name": "Clorox Premium Choice Gloves SM 1 pair",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Clorox_Premium_Choice_Gloves_SM_1_pair"
+  },
+  "scan_digital_camo_double_decker_lunch_bag": {
+    "name": "Wildkin Digital Camo Double Decker Lunch Bag",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Digital_Camo_Double_Decker_Lunch_Bag"
+  },
+  "scan_dpc_handmade_hat_brown": {
+    "name": "DPC Handmade Hat Brown",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DPC_Handmade_Hat_Brown"
+  },
+  "scan_dpc_thinsulate_isolate_gloves_brown": {
+    "name": "DPC Thinsulate Isolate Gloves Brown",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DPC_Thinsulate_Isolate_Gloves_Brown"
+  },
+  "scan_dpc_tropical_trends_hat": {
+    "name": "DPC tropical Trends Hat",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DPC_tropical_Trends_Hat"
+  },
+  "scan_embark_lunch_cooler_blue": {
+    "name": "Embark Lunch Cooler Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Embark_Lunch_Cooler_Blue"
+  },
+  "scan_jansport_school_backpack_blue_streak": {
+    "name": "Jansport School Backpack Blue Streak",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Jansport_School_Backpack_Blue_Streak"
+  },
+  "scan_olive_kids_birdie_lunch_box": {
+    "name": "Wildkin Olive Kids Birdie Lunch Box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Birdie_Lunch_Box"
+  },
+  "scan_olive_kids_birdie_munch_n_lunch": {
+    "name": "Wildkin Olive Kids Birdie Munch n Lunch",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Birdie_Munch_n_Lunch"
+  },
+  "scan_olive_kids_birdie_pack_n_snack": {
+    "name": "Wildkin Olive Kids Birdie Pack n Snack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Birdie_Pack_n_Snack"
+  },
+  "scan_olive_kids_birdie_sidekick_backpack": {
+    "name": "Wildkin Olive Kids Birdie Sidekick Backpack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Birdie_Sidekick_Backpack"
+  },
+  "scan_olive_kids_dinosaur_land_lunch_box": {
+    "name": "Wildkin Olive Kids Dinosaur Land Lunch Box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Dinosaur_Land_Lunch_Box"
+  },
+  "scan_olive_kids_dinosaur_land_munch_n_lunch": {
+    "name": "Wildkin Olive Kids Dinosaur Land Munch n Lunch",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Dinosaur_Land_Munch_n_Lunch"
+  },
+  "scan_olive_kids_dinosaur_land_pack_n_snack": {
+    "name": "Wildkin Olive Kids Dinosaur Land Pack n Snack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Dinosaur_Land_Pack_n_Snack"
+  },
+  "scan_olive_kids_dinosaur_land_sidekick_backpack": {
+    "name": "Wildkin Olive Kids Dinosaur Land Sidekick Backpack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Dinosaur_Land_Sidekick_Backpack"
+  },
+  "scan_olive_kids_game_on_lunch_box": {
+    "name": "Wildkin Olive Kids Game On Lunch Box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Game_On_Lunch_Box"
+  },
+  "scan_olive_kids_game_on_munch_n_lunch": {
+    "name": "Wildkin Olive Kids Game On Munch n Lunch",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Game_On_Munch_n_Lunch"
+  },
+  "scan_olive_kids_game_on_pack_n_snack": {
+    "name": "Wildkin Olive Kids Game On Pack n Snack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Game_On_Pack_n_Snack"
+  },
+  "scan_olive_kids_mermaids_pack_n_snack_backpack": {
+    "name": "Wildkin Olive Kids Mermaids Pack n Snack Backpack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Mermaids_Pack_n_Snack_Backpack"
+  },
+  "scan_olive_kids_trains_planes_trucks_bogo_backpack": {
+    "name": "Wildkin Olive Kids Trains Planes Trucks Bogo Backpack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Trains_Planes_Trucks_Bogo_Backpack"
+  },
+  "scan_olive_kids_trains_planes_trucks_munch_n_lunch_bag": {
+    "name": "Wildkin Olive Kids Trains Planes Trucks Munch n Lunch Bag",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Trains_Planes_Trucks_Munch_n_Lunch_Bag"
+  },
+  "scan_paul_frank_dot_lunch_box": {
+    "name": "Wildkin Paul Frank Dot Lunch Box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Paul_Frank_Dot_Lunch_Box"
+  },
+  "scan_womens_teva_capistrano_bootie": {
+    "name": "Women\\'s Womens Teva Capistrano Bootie",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Womens_Teva_Capistrano_Bootie"
+  },
+  "scan_rexy_glove_heavy_duty_gloves_medium": {
+    "name": "Rexy Glove Heavy Duty Gloves Medium",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Rexy_Glove_Heavy_Duty_Gloves_Medium"
+  },
+  "scan_rexy_glove_heavy_duty_large": {
+    "name": "Rexy Glove Heavy Duty Large",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Rexy_Glove_Heavy_Duty_Large"
+  },
+  "scan_travel_smart_neck_rest_inflatable": {
+    "name": "Travel Smart Neck Rest Inflatable",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Travel_Smart_Neck_Rest_Inflatable"
+  },
+  "scan_tune_belt_sport_armband_for_samsung_galaxy_s3": {
+    "name": "Tune Belt Sport Armband For Samsung Galaxy S3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tune_Belt_Sport_Armband_For_Samsung_Galaxy_S3"
+  },
+  "scan_us_army_stash_lunch_bag": {
+    "name": "Wildkin US Army Stash Lunch Bag",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/US_Army_Stash_Lunch_Bag"
+  },
+  "scan_asus_80211ac_dualband_gigabit_wireless_router_rtac68r": {
+    "name": "Asus 80211ac DualBand Gigabit Wireless Router RTAC68R",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_80211ac_DualBand_Gigabit_Wireless_Router_RTAC68R"
+  },
+  "scan_asus_m5a78lmusb3_motherboard_micro_atx_socket_am3": {
+    "name": "Asus M5A78LMUSB3 Motherboard Micro ATX Socket AM3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_M5A78LMUSB3_Motherboard_Micro_ATX_Socket_AM3"
+  },
+  "scan_asus_m5a99fx_pro_r20_motherboard_atx_socket_am3": {
+    "name": "Asus M5A99FX PRO R20 Motherboard ATX Socket AM3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_M5A99FX_PRO_R20_Motherboard_ATX_Socket_AM3"
+  },
+  "scan_asus_sabertooth_990fx_20_motherboard_atx_socket_am3": {
+    "name": "Asus Sabertooth 990FX 20 Motherboard ATX Socket AM3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_Sabertooth_990FX_20_Motherboard_ATX_Socket_AM3"
+  },
+  "scan_asus_sabertooth_z97_mark_1_motherboard_atx_lga1150_socket": {
+    "name": "Asus Sabertooth Z97 MARK 1 Motherboard ATX LGA1150 Socket",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_Sabertooth_Z97_MARK_1_Motherboard_ATX_LGA1150_Socket"
+  },
+  "scan_asus_x99deluxe_motherboard_atx_lga2011v3_socket": {
+    "name": "Asus X99Deluxe Motherboard ATX LGA2011v3 Socket",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_X99Deluxe_Motherboard_ATX_LGA2011v3_Socket"
+  },
+  "scan_asus_z87pro_motherboard_atx_lga1150_socket": {
+    "name": "Asus Z87PRO Motherboard ATX LGA1150 Socket",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_Z87PRO_Motherboard_ATX_LGA1150_Socket"
+  },
+  "scan_asus_z97ar_lga_1150_intel_atx_motherboard": {
+    "name": "Asus Z97AR LGA 1150 Intel ATX Motherboard",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_Z97AR_LGA_1150_Intel_ATX_Motherboard"
+  },
+  "scan_asus_z97iplus_motherboard_mini_itx_lga1150_socket": {
+    "name": "Asus Z97IPLUS Motherboard Mini ITX LGA1150 Socket",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Asus_Z97IPLUS_Motherboard_Mini_ITX_LGA1150_Socket"
+  },
+  "scan_beetle_adventure_racing_nintendo_64": {
+    "name": "Electronic Arts Beetle Adventure Racing Nintendo 64",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Beetle_Adventure_Racing_Nintendo_64"
+  },
+  "scan_black_and_decker_pbj2000_fusionblade_blender_jars": {
+    "name": "Black and Decker PBJ2000 FusionBlade Blender Jars",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_and_Decker_PBJ2000_FusionBlade_Blender_Jars"
+  },
+  "scan_black_and_decker_tr3500sd_2slice_toaster": {
+    "name": "Black and Decker TR3500SD 2Slice Toaster",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_and_Decker_TR3500SD_2Slice_Toaster"
+  },
+  "scan_black_decker_stainless_steel_toaster_4_slice": {
+    "name": "Black Decker Stainless Steel Toaster 4 Slice",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Decker_Stainless_Steel_Toaster_4_Slice"
+  },
+  "scan_blackblack_nintendo_3dsxl": {
+    "name": "BlackBlack Nintendo 3DSXL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BlackBlack_Nintendo_3DSXL"
+  },
+  "scan_blueblack_nintendo_3dsxl": {
+    "name": "BlueBlack Nintendo 3DSXL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BlueBlack_Nintendo_3DSXL"
+  },
+  "scan_crosley_alarm_clock_vintage_metal": {
+    "name": "Crosley Alarm Clock Vintage Metal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crosley_Alarm_Clock_Vintage_Metal"
+  },
+  "scan_dell_ink_cartridge": {
+    "name": "Dell Ink Cartridge",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dell_Ink_Cartridge"
+  },
+  "scan_dell_ink_cartridge_yellow_31": {
+    "name": "Dell Ink Cartridge Yellow 31",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dell_Ink_Cartridge_Yellow_31"
+  },
+  "scan_dell_series_9_color_ink_cartridge_mk993_high_yield": {
+    "name": "Dell Series 9 Color Ink Cartridge MK993 High Yield",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dell_Series_9_Color_Ink_Cartridge_MK993_High_Yield"
+  },
+  "scan_deskstar_desk_top_hard_drive_1_tb": {
+    "name": "HGST Deskstar Desk Top Hard Drive 1 TB",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Deskstar_Desk_Top_Hard_Drive_1_TB"
+  },
+  "scan_fujifilm_instax_share_sp1_10_photos": {
+    "name": "Fujifilm instax SHARE SP1 10 photos",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Fujifilm_instax_SHARE_SP1_10_photos"
+  },
+  "scan_gigabyte_ga78lmtusb3_50_motherboard_micro_atx_socket_am3": {
+    "name": "Gigabyte GA78LMTUSB3 50 Motherboard Micro ATX Socket AM3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Gigabyte_GA78LMTUSB3_50_Motherboard_Micro_ATX_Socket_AM3"
+  },
+  "scan_gigabyte_ga970aud3p_10_motherboard_atx_socket_am3": {
+    "name": "Gigabyte GA970AUD3P 10 Motherboard ATX Socket AM3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Gigabyte_GA970AUD3P_10_Motherboard_ATX_Socket_AM3"
+  },
+  "scan_gigabyte_gaz97xsli_10_motherboard_atx_lga1150_socket_z97": {
+    "name": "Gigabyte GAZ97XSLI 10 motherboard ATX LGA1150 Socket Z97",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Gigabyte_GAZ97XSLI_10_motherboard_ATX_LGA1150_Socket_Z97"
+  },
+  "scan_google_cardboard_original_package": {
+    "name": "Google Cardboard Original package",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Google_Cardboard_Original_package"
+  },
+  "scan_gopro_hero3_composite_cable": {
+    "name": "GoPro HERO3 Composite Cable",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GoPro_HERO3_Composite_Cable"
+  },
+  "scan_hey_you_pikachu_nintendo_64": {
+    "name": "Hey You Pikachu Nintendo 64",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hey_You_Pikachu_Nintendo_64"
+  },
+  "scan_hp_1800_tablet_8gb_7": {
+    "name": "HP 1800 tablet, rear view",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HP_1800_Tablet_8GB_7"
+  },
+  "scan_hyperx_cloud_ii_headset_gun_metal": {
+    "name": "HyperX Cloud II Headset Gun Metal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HyperX_Cloud_II_Headset_Gun_Metal"
+  },
+  "scan_hyperx_cloud_ii_headset_red": {
+    "name": "HyperX Cloud II Headset Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HyperX_Cloud_II_Headset_Red"
+  },
+  "scan_jbl_charge_speaker_portable_wireless_wired_green": {
+    "name": "JBL Charge Speaker portable wireless wired Green",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JBL_Charge_Speaker_portable_wireless_wired_Green"
+  },
+  "scan_kanex_multisync_wireless_keyboard": {
+    "name": "Kanex MultiSync Wireless Keyboard",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kanex_MultiSync_Wireless_Keyboard"
+  },
+  "scan_kingston_dt4000mr_g2_management_ready_usb_64gb": {
+    "name": "Kingston DT4000MR G2 Management Ready USB 64GB",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kingston_DT4000MR_G2_Management_Ready_USB_64GB"
+  },
+  "scan_lenovo_yoga_2_11": {
+    "name": "Lenovo Yoga 2 11",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lenovo_Yoga_2_11"
+  },
+  "scan_logitech_ultimate_ears_boom_wireless_speaker_night_black": {
+    "name": "Logitech Ultimate Ears Boom Wireless Speaker Night Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Logitech_Ultimate_Ears_Boom_Wireless_Speaker_Night_Black"
+  },
+  "scan_mist_wipe_warmer": {
+    "name": "Munchkin Mist Wipe Warmer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mist_Wipe_Warmer"
+  },
+  "scan_netgear_ac1750_router_wireless_dual_band_gigabit_router": {
+    "name": "Netgear Ac1750 Router Wireless Dual Band Gigabit Router",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Netgear_Ac1750_Router_Wireless_Dual_Band_Gigabit_Router"
+  },
+  "scan_netgear_n750_wireless_dual_band_gigabit_router": {
+    "name": "Netgear N750 Wireless Dual Band Gigabit Router",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Netgear_N750_Wireless_Dual_Band_Gigabit_Router"
+  },
+  "scan_netgear_nighthawk_x6_ac3200_triband_gigabit_wireless_router": {
+    "name": "Netgear Nighthawk X6 AC3200 TriBand Gigabit Wireless Router",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Netgear_Nighthawk_X6_AC3200_TriBand_Gigabit_Wireless_Router"
+  },
+  "scan_razer_kraken_71_chroma_headset_full_size_black": {
+    "name": "Razer Kraken 71 Chroma headset Full size Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Kraken_71_Chroma_headset_Full_size_Black"
+  },
+  "scan_nintendo_2ds_crimson_red": {
+    "name": "Nintendo 2DS Crimson Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nintendo_2DS_Crimson_Red"
+  },
+  "scan_office_depot_dell_series_11_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Dell Series 11 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_dell_series_11_remanufactured_ink_cartridge_tricolor": {
+    "name": "Office Depot Dell Series 11 Remanufactured Ink Cartridge TriColor",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_11_Remanufactured_Ink_Cartridge_TriColor"
+  },
+  "scan_office_depot_dell_series_1_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Dell Series 1 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_1_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_dell_series_1_remanufactured_ink_cartridge_tricolor": {
+    "name": "Office Depot Dell Series 1 Remanufactured Ink Cartridge TriColor",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_1_Remanufactured_Ink_Cartridge_TriColor"
+  },
+  "scan_office_depot_dell_series_5_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Dell Series 5 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_5_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_dell_series_9_color_ink_ink_cartridge_mk991_mk993": {
+    "name": "Office Depot Dell Series 9 Color Ink Ink Cartridge MK991 MK993",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_9_Color_Ink_Ink_Cartridge_MK991_MK993"
+  },
+  "scan_office_depot_dell_series_9_ink_cartridge_black_mk992": {
+    "name": "Office Depot Dell Series 9 Ink Cartridge Black MK992",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Dell_Series_9_Ink_Cartridge_Black_MK992"
+  },
+  "scan_philips_60ct_warm_white_led_smooth_mini_string_lights": {
+    "name": "Philips 60ct Warm White LED Smooth Mini String Lights",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Philips_60ct_Warm_White_LED_Smooth_Mini_String_Lights"
+  },
+  "scan_philips_ecovantage_43_w_light_bulbs_natural_light_2_pack": {
+    "name": "Philips EcoVantage 43 W Light Bulbs Natural Light 2 pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Philips_EcoVantage_43_W_Light_Bulbs_Natural_Light_2_pack"
+  },
+  "scan_philips_sonicare_tooth_brush_2_count": {
+    "name": "Philips Sonicare Tooth Brush 2 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Philips_Sonicare_Tooth_Brush_2_count"
+  },
+  "scan_pok_mon_omega_ruby_alpha_sapphire_dual_pack_nintendo_3ds": {
+    "name": "Pokémon Omega Ruby Alpha Sapphire Dual Pack Nintendo 3DS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pok%C3%A9mon_Omega_Ruby_Alpha_Sapphire_Dual_Pack_Nintendo_3DS"
+  },
+  "scan_razer_abyssus_ambidextrous_gaming_mouse": {
+    "name": "Razer Abyssus Ambidextrous Gaming Mouse",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Abyssus_Ambidextrous_Gaming_Mouse"
+  },
+  "scan_razer_blackwidow_stealth_2014_keyboard": {
+    "name": "Razer BlackWidow Stealth 2014 Keyboard",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_BlackWidow_Stealth_2014_Keyboard_07VFzIVabgh"
+  },
+  "scan_razer_blackwidow_tournament_edition_keyboard": {
+    "name": "Razer Blackwidow Tournament Edition Keyboard",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Blackwidow_Tournament_Edition_Keyboard"
+  },
+  "scan_razer_blackwidow_ultimate_2014_mechanical_gaming_keyboard": {
+    "name": "Razer BlackWidow Ultimate 2014 Mechanical Gaming Keyboard",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_BlackWidow_Ultimate_2014_Mechanical_Gaming_Keyboard"
+  },
+  "scan_razer_goliathus_control_edition_small_soft_gaming_mouse_mat": {
+    "name": "Razer Goliathus Control Edition Small Soft Gaming Mouse Mat",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Goliathus_Control_Edition_Small_Soft_Gaming_Mouse_Mat"
+  },
+  "scan_razer_kraken_pro_headset_full_size_black": {
+    "name": "Razer Kraken Pro headset Full size Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Kraken_Pro_headset_Full_size_Black"
+  },
+  "scan_razer_naga_mmo_gaming_mouse": {
+    "name": "Razer Naga MMO Gaming Mouse",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Naga_MMO_Gaming_Mouse"
+  },
+  "scan_razer_taipan_black_ambidextrous_gaming_mouse": {
+    "name": "Razer Taipan Black Ambidextrous Gaming Mouse",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_Black_Ambidextrous_Gaming_Mouse"
+  },
+  "scan_razer_taipan_white_ambidextrous_gaming_mouse": {
+    "name": "Razer Taipan White Ambidextrous Gaming Mouse",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_White_Ambidextrous_Gaming_Mouse"
+  },
+  "scan_redblack_nintendo_3dsxl": {
+    "name": "RedBlack Nintendo 3DSXL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/RedBlack_Nintendo_3DSXL"
+  },
+  "scan_remington_1_12_inch_hair_straightener": {
+    "name": "Remington 1 12 inch Hair Straightener",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Remington_1_12_inch_Hair_Straightener"
+  },
+  "scan_remington_tstudio_hair_dryer": {
+    "name": "Remington TStudio Hair Dryer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Remington_TStudio_Hair_Dryer"
+  },
+  "scan_remington_tstudio_silk_ceramic_hair_straightener_2_inch_floating_plates": {
+    "name": "Remington TStudio Silk Ceramic Hair Straightener 2 Inch Floating Plates",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Remington_TStudio_Silk_Ceramic_Hair_Straightener_2_Inch_Floating_Plates"
+  },
+  "scan_sapphire_r7_260x_oc": {
+    "name": "Sapphire R7 260X Oc",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SAPPHIRE_R7_260X_OC"
+  },
+  "scan_seagate_1tb_backup_plus_portable_drive_blue": {
+    "name": "Seagate 1TB Backup Plus portable drive Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Seagate_1TB_Backup_Plus_portable_drive_Blue"
+  },
+  "scan_seagate_1tb_backup_plus_portable_drive_for_mac": {
+    "name": "Seagate 1TB Backup Plus portable drive for Mac",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Seagate_1TB_Backup_Plus_portable_drive_for_Mac"
+  },
+  "scan_seagate_1tb_backup_plus_portable_drive_silver": {
+    "name": "Seagate 1TB Backup Plus portable drive Silver",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Seagate_1TB_Backup_Plus_portable_drive_Silver"
+  },
+  "scan_seagate_1tb_wireless_plus_mobile_device_storage": {
+    "name": "Seagate 1TB Wireless Plus mobile device storage",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Seagate_1TB_Wireless_Plus_mobile_device_storage"
+  },
+  "scan_seagate_3tb_central_shared_storage": {
+    "name": "Seagate 3TB Central shared storage",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Seagate_3TB_Central_shared_storage"
+  },
+  "scan_seagate_archive_hdd_8_tb_internal_hard_drive_sata_6gbs_35_st8000as0002": {
+    "name": "Seagate Archive HDD 8 TB Internal hard drive SATA 6Gbs 35 ST8000AS0002",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Seagate_Archive_HDD_8_TB_Internal_hard_drive_SATA_6Gbs_35_ST8000AS0002"
+  },
+  "scan_shaxon_100_molded_category_6_rj45rj45_shielded_patch_cord_white": {
+    "name": "Shaxon 100 Molded Category 6 RJ45RJ45 Shielded Patch Cord White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Shaxon_100_Molded_Category_6_RJ45RJ45_Shielded_Patch_Cord_White"
+  },
+  "scan_sonicare_2_series_toothbrush_plaque_control": {
+    "name": "Sonicare 2 Series Toothbrush Plaque Control",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sonicare_2_Series_Toothbrush_Plaque_Control"
+  },
+  "scan_star_wars_rogue_squadron_nintendo_64": {
+    "name": "Lucas Arts Star Wars Rogue Squadron Nintendo 64",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Star_Wars_Rogue_Squadron_Nintendo_64"
+  },
+  "scan_travel_mate_p_series_notebook": {
+    "name": "Acer Travel Mate P series Notebook",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Travel_Mate_P_series_Notebook"
+  },
+  "scan_tristar_products_ppc_power_pressure_cooker_xl_in_black": {
+    "name": "TriStar Power Pressure Cooker XL in black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TriStar_Products_PPC_Power_Pressure_Cooker_XL_in_Black"
+  },
+  "scan_11pro_sl_trx_fg": {
+    "name": "adidas 11pro SL TRX FG",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/11pro_SL_TRX_FG"
+  },
+  "scan_adistar_boost_m": {
+    "name": "adidas adistar boost m",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/adistar_boost_m"
+  },
+  "scan_adizero_5tool_25": {
+    "name": "Adidas adizero 5Tool 25",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/adizero_5Tool_25"
+  },
+  "scan_adizero_f50_trx_fg_lea": {
+    "name": "Adidas adizero F50 TRX FG LEA",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/adizero_F50_TRX_FG_LEA"
+  },
+  "scan_adizero_slide_2_sc": {
+    "name": "adidas adiZero Slide 2 SC",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/adiZero_Slide_2_SC"
+  },
+  "scan_adrenaline_gts_13_color_drkdenimwhtbachlorbttnslvr_size_50": {
+    "name": "Brooks Running Adrenaline GTS 13 Color DrkDenimWhtBachlorBttnSlvr Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Adrenaline_GTS_13_Color_DrkDenimWhtBachlorBttnSlvr_Size_50_yfK40TNjq0V"
+  },
+  "scan_adrenaline_gts_13_color_whtobsdianblckolmpcslvr_size_70": {
+    "name": "Brooks Running Adrenaline GTS 13 Color WhtObsdianBlckOlmpcSlvr Size 70",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Adrenaline_GTS_13_Color_WhtObsdianBlckOlmpcSlvr_Size_70"
+  },
+  "scan_amberlight_up_w": {
+    "name": "Adidas Amberlight Up W",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/AMBERLIGHT_UP_W"
+  },
+  "scan_asics_gelblur33_20_gs_flash_yellowhot": {
+    "name": "ASICS GELBlur33 20 GS Flash YellowHot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_GELBlur33_20_GS_Flash_YellowHot_PunchSilver"
+  },
+  "scan_asics_gellinksmaster_whitecoffeesand": {
+    "name": "ASICS GELLinksmaster WhiteCoffeeSand",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_GELLinksmaster_WhiteCoffeeSand"
+  },
+  "scan_asics_gellinksmaster_whiterasberrygunmetal": {
+    "name": "ASICS GELLinksmaster WhiteRasberryGunmetal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_GELLinksmaster_WhiteRasberryGunmetal"
+  },
+  "scan_asics_gellinksmaster_whitesilvercarolina_blue": {
+    "name": "ASICS GELLinksmaster WhiteSilverCarolina Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_GELLinksmaster_WhiteSilverCarolina_Blue"
+  },
+  "scan_asics_gelresolution_5_flash_yellowblacksilver": {
+    "name": "ASICS GELResolution 5 Flash YellowBlackSilver",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_GELResolution_5_Flash_YellowBlackSilver"
+  },
+  "scan_asics_geltour_lyte_whiteorchidsilver": {
+    "name": "ASICS GELTour Lyte WhiteOrchidSilver",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_GELTour_Lyte_WhiteOrchidSilver"
+  },
+  "scan_asics_hyperrocketgirl_sp_5_whitemalibu_blueblack": {
+    "name": "ASICS HyperRocketgirl SP 5 WhiteMalibu BlueBlack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASICS_HyperRocketgirl_SP_5_WhiteMalibu_BlueBlack"
+  },
+  "scan_azure_snake_tieks_leather_snake_print_ballet_flats": {
+    "name": "Tieks by Gavrieli Azure Snake Tieks Leather Snake Print Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Azure_Snake_Tieks_Leather_Snake_Print_Ballet_Flats"
+  },
+  "scan_california_navy_tieks_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli California Navy Tieks Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/California_Navy_Tieks_Italian_Leather_Ballet_Flats"
+  },
+  "scan_cascadia_8_color_aquariushibscsbearingseablk_size_50": {
+    "name": "Brooks Running Cascadia 8 Color AquariusHibscsBearingSeaBlk Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cascadia_8_Color_AquariusHibscsBearingSeaBlk_Size_50"
+  },
+  "scan_chelsea_blkheelpmp": {
+    "name": "Cole Haan Chelsea BlkHeelPMP",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Chelsea_BlkHeelPMP_DwxLtZNxLZZ"
+  },
+  "scan_chelsea_lo_fl_rdheel": {
+    "name": "Cole Haan Chelsea lo fl rdheel",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Chelsea_lo_fl_rdheel_zAQrnhlEfw8"
+  },
+  "scan_climacool_aerate_2_w_wide": {
+    "name": "Adidas ClimaCool Aerate 2 W Wide",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ClimaCool_Aerate_2_W_Wide"
+  },
+  "scan_climacool_boat_breeze": {
+    "name": "adidas Climacool Boat Breeze",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CLIMACOOL_BOAT_BREEZE_IE6CyqSaDwN"
+  },
+  "scan_colton_wntr_chukka": {
+    "name": "Cole Haan Colton Wntr Chukka",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Colton_Wntr_Chukka_y4jO0I8JQFW"
+  },
+  "scan_copperhead_snake_tieks_brown_snake_print_ballet_flats": {
+    "name": "Tieks by Gavrieli Copperhead Snake Tieks Brown Snake Print Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Copperhead_Snake_Tieks_Brown_Snake_Print_Ballet_Flats"
+  },
+  "scan_court_attitude": {
+    "name": "Adidas Court Attitude",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Court_Attitude"
+  },
+  "scan_crazy_8": {
+    "name": "adidas Crazy 8",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crazy_8"
+  },
+  "scan_crazy_shadow_2": {
+    "name": "Adidas Crazy Shadow 2",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crazy_Shadow_2"
+  },
+  "scan_cream_tieks_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Cream Tieks Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cream_Tieks_Italian_Leather_Ballet_Flats"
+  },
+  "scan_d_rose_45": {
+    "name": "adidas D ROSE 45",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/D_ROSE_45"
+  },
+  "scan_d_rose_773_ii": {
+    "name": "Adidas D Rose 773 Ii",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/D_ROSE_773_II_hvInJwJ5HUD"
+  },
+  "scan_d_rose_englewood_ii": {
+    "name": "adidas D Rose Englewood Ii",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/D_ROSE_ENGLEWOOD_II"
+  },
+  "scan_dragon_w": {
+    "name": "Adidas DRAGON W",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DRAGON_W"
+  },
+  "scan_enfr_mid_enforcer": {
+    "name": "Adidas Enfr Mid Enforcer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ENFR_MID_ENFORCER"
+  },
+  "scan_f10_trx_fg": {
+    "name": "Adidas F10 TRX FG",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/F10_TRX_FG_ssscuo9tGxb"
+  },
+  "scan_f10_trx_tf": {
+    "name": "Adidas F10 TRX TF",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/F10_TRX_TF_rH7tmKCdUJq"
+  },
+  "scan_f5_trx_fg": {
+    "name": "Adidas F5 TRX FG",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/F5_TRX_FG"
+  },
+  "scan_fyw_alternation": {
+    "name": "adidas Fyw Alternation",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FYW_ALTERNATION"
+  },
+  "scan_fyw_division": {
+    "name": "adidas FYW DIVISION",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FYW_DIVISION"
+  },
+  "scan_ghost_6_color_blckwhtlavaslvrcitrus_size_80": {
+    "name": "Brooks Running Ghost 6 Color BlckWhtLavaSlvrCitrus Size 80",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ghost_6_Color_BlckWhtLavaSlvrCitrus_Size_80"
+  },
+  "scan_ghost_6_color_mdngtdenmpombrtepnkslvblk_size_50": {
+    "name": "Brooks Running Ghost 6 Color MdngtDenmPomBrtePnkSlvBlk Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ghost_6_Color_MdngtDenmPomBrtePnkSlvBlk_Size_50"
+  },
+  "scan_ghost_6_gtx_color_anthblckslvrfernsulphsprng_size_80": {
+    "name": "Brooks Running Ghost 6 GTX Color AnthBlckSlvrFernSulphSprng Size 80",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ghost_6_GTX_Color_AnthBlckSlvrFernSulphSprng_Size_80"
+  },
+  "scan_girls_deckhand": {
+    "name": "Reef Girls Deckhand",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GIRLS_DECKHAND"
+  },
+  "scan_glycerin_11_color_aqrsdrsdnblublkslvshckorng_size_50": {
+    "name": "Brooks Running Glycerin 11 Color AqrsDrsdnBluBlkSlvShckOrng Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Glycerin_11_Color_AqrsDrsdnBluBlkSlvShckOrng_Size_50"
+  },
+  "scan_glycerin_11_color_brllntbluskydvrslvrblckwht_size_80": {
+    "name": "Brooks Running Glycerin 11 Color BrllntBluSkydvrSlvrBlckWht Size 80",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Glycerin_11_Color_BrllntBluSkydvrSlvrBlckWht_Size_80"
+  },
+  "scan_grand_prix": {
+    "name": "Adidas Grand Prix",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Grand_Prix"
+  },
+  "scan_great_jones_wingtip": {
+    "name": "Cole Haan Great Jones Wingtip",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Great_Jones_Wingtip"
+  },
+  "scan_hilary": {
+    "name": "Dolce Vita Hilary",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hilary"
+  },
+  "scan_js_wings_20_black_flag": {
+    "name": "Adidas Js Wings 20 Black Flag",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JS_WINGS_20_BLACK_FLAG"
+  },
+  "scan_lavender_snake_tieks_snake_print_ballet_flats": {
+    "name": "Tieks by Gavrieli Lavender Snake Tieks Snake Print Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lavender_Snake_Tieks_Snake_Print_Ballet_Flats"
+  },
+  "scan_leucippus_adipure": {
+    "name": "Adidas Leucippus Adipure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEUCIPPUS_ADIPURE"
+  },
+  "scan_lovestruck_tieks_glittery_rose_gold_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Lovestruck Tieks Glittery Rose Gold Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lovestruck_Tieks_Glittery_Rose_Gold_Italian_Leather_Ballet_Flats"
+  },
+  "scan_martin_wedge_lace_boot": {
+    "name": "Cole Haan Martin Wedge Lace Boot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MARTIN_WEDGE_LACE_BOOT"
+  },
+  "scan_matte_black_tieks_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Matte Black Tieks Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Matte_Black_Tieks_Italian_Leather_Ballet_Flats"
+  },
+  "scan_metallic_gold_tieks_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Metallic Gold Tieks Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Metallic_Gold_Tieks_Italian_Leather_Ballet_Flats"
+  },
+  "scan_metallic_pewter_tieks_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Metallic Pewter Tieks Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Metallic_Pewter_Tieks_Italian_Leather_Ballet_Flats"
+  },
+  "scan_napa_valley_navajo_sandal": {
+    "name": "Jack Rogers Napa Valley Navajo Sandal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/NAPA_VALLEY_NAVAJO_SANDAL"
+  },
+  "scan_pheehan_run": {
+    "name": "Reebok PHEEHAN RUN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PHEEHAN_RUN"
+  },
+  "scan_predator_lz_trx_fg": {
+    "name": "Adidas Predator LZ TRX FG",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Predator_LZ_TRX_FG"
+  },
+  "scan_predito_lz_trx_fg_w": {
+    "name": "Adidas Predito LZ TRX FG W",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Predito_LZ_TRX_FG_W"
+  },
+  "scan_purecadence_2_color_hirskrednghtlfeslvrblckwht_size_70": {
+    "name": "Brooks Running PureCadence 2 Color HiRskRedNghtlfeSlvrBlckWht Size 70",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PureCadence_2_Color_HiRskRedNghtlfeSlvrBlckWht_Size_70"
+  },
+  "scan_purecadence_2_color_tleblulmepnchslvmoodindgwh_size_50": {
+    "name": "Brooks Running PureCadence 2 Color TleBluLmePnchSlvMoodIndgWh Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PureCadence_2_Color_TleBluLmePnchSlvMoodIndgWh_Size_50_EEzAfcBfHHO"
+  },
+  "scan_pureconnect_2_color_anthrcteknckoutpnkgrngecko_size_50": {
+    "name": "Brooks Running PureConnect 2 Color AnthrcteKnckoutPnkGrnGecko Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PureConnect_2_Color_AnthrcteKnckoutPnkGrnGecko_Size_50"
+  },
+  "scan_pureconnect_2_color_blckbrllntblunghtlfeanthrct_size_70": {
+    "name": "Brooks Running PureConnect 2 Color BlckBrllntBluNghtlfeAnthrct Size 70",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PureConnect_2_Color_BlckBrllntBluNghtlfeAnthrct_Size_70"
+  },
+  "scan_pureconnect_2_color_fernnightlifesilverblack_size_70": {
+    "name": "Brooks Running PureConnect 2 Color FernNightlifeSilverBlack Size 70",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PureConnect_2_Color_FernNightlifeSilverBlack_Size_70_5w0BYsiogeV"
+  },
+  "scan_pureflow_2_color_rylpurhibiscusblkslvrwht_size_50": {
+    "name": "Brooks Running PureFlow 2 Color RylPurHibiscusBlkSlvrWht Size 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PureFlow_2_Color_RylPurHibiscusBlkSlvrWht_Size_50"
+  },
+  "scan_ravenna_4_color_whtolyblublkshkorngslvrdo_size_70": {
+    "name": "Brooks Running Ravenna 4 Color WhtOlyBluBlkShkOrngSlvRdO Size 70",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ravenna_4_Color_WhtOlyBluBlkShkOrngSlvRdO_Size_70"
+  },
+  "scan_rayna_bootiewp": {
+    "name": "Cole Haan Rayna BootieWP",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Rayna_BootieWP"
+  },
+  "scan_real_deal": {
+    "name": "Adidas Real Deal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Real_Deal_1nIwCHX1MTh"
+  },
+  "scan_reef_bantu": {
+    "name": "REEF BANTU",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/REEF_BANTU"
+  },
+  "scan_reef_braided_cushion": {
+    "name": "Reef Braided Cushion",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/REEF_BRAIDED_CUSHION"
+  },
+  "scan_reef_star_cushion_flipflops_size_8_black": {
+    "name": "Reef Star Cushion Flipflops Size 8 Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Reef_Star_Cushion_Flipflops_Size_8_Black"
+  },
+  "scan_reef_zenfun": {
+    "name": "REEF ZENFUN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/REEF_ZENFUN"
+  },
+  "scan_romantic_blush_tieks_metallic_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Romantic Blush Tieks Metallic Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Romantic_Blush_Tieks_Metallic_Italian_Leather_Ballet_Flats"
+  },
+  "scan_rose_garden_tieks_leather_ballet_flats_with_floral_rosettes": {
+    "name": "Tieks by Gavrieli Rose Garden Tieks Leather Ballet Flats with Floral Rosettes",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Rose_Garden_Tieks_Leather_Ballet_Flats_with_Floral_Rosettes"
+  },
+  "scan_samba_hemp": {
+    "name": "Adidas SAMBA HEMP",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SAMBA_HEMP"
+  },
+  "scan_samoa": {
+    "name": "Adidas SAMOA",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SAMOA"
+  },
+  "scan_samoa_onepiece": {
+    "name": "Adidas Samoa onepiece",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Samoa_onepiece"
+  },
+  "scan_santa_cruz_mens": {
+    "name": "Crocs Santa Cruz Mens",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Santa_Cruz_Mens"
+  },
+  "scan_sienna_brown_croc_tieks_patent_leather_crocodile_print_ballet_flats": {
+    "name": "Tieks by Gavrieli Sienna Brown Croc Tieks Patent Leather Crocodile Print Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sienna_Brown_Croc_Tieks_Patent_Leather_Crocodile_Print_Ballet_Flats"
+  },
+  "scan_slack_cruiser": {
+    "name": "adidas Slack Cruiser",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SLACK_CRUISER"
+  },
+  "scan_sperry_topsider": {
+    "name": "Sperry TopSider",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sperry_TopSider_tNB9t6YBUf3"
+  },
+  "scan_starstruck_tieks_glittery_gold_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Starstruck Tieks Glittery Gold Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Starstruck_Tieks_Glittery_Gold_Italian_Leather_Ballet_Flats"
+  },
+  "scan_superstar_clr": {
+    "name": "Adidas Superstar Clr",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SUPERSTAR_CLR"
+  },
+  "scan_terrex_fast_r": {
+    "name": "adidas Terrex Fast R",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TERREX_FAST_R"
+  },
+  "scan_terrex_fast_x_gtx": {
+    "name": "adidas Terrex Fast X Gtx",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TERREX_FAST_X_GTX"
+  },
+  "scan_tiek_blue_patent_tieks_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Tiek Blue Patent Tieks Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tiek_Blue_Patent_Tieks_Italian_Leather_Ballet_Flats"
+  },
+  "scan_tieks_ballet_flats_diamond_white_croc": {
+    "name": "Tieks by Gavrieli Tieks Ballet Flats Diamond White Croc",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tieks_Ballet_Flats_Diamond_White_Croc"
+  },
+  "scan_tieks_ballet_flats_electric_snake": {
+    "name": "Tieks by Gavrieli Tieks Ballet Flats Electric Snake",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tieks_Ballet_Flats_Electric_Snake"
+  },
+  "scan_timberland_mens_classic_2eye_boat_shoe": {
+    "name": "Timberland Pro Timberland Mens Classic 2Eye Boat Shoe",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Classic_2Eye_Boat_Shoe"
+  },
+  "scan_timberland_mens_earthkeepers_casco_bay_canvas_oxford": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Casco Bay Canvas Oxford",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Casco_Bay_Canvas_Oxford"
+  },
+  "scan_timberland_mens_earthkeepers_casco_bay_canvas_slipon": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Casco Bay Canvas SlipOn",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Casco_Bay_Canvas_SlipOn"
+  },
+  "scan_timberland_mens_earthkeepers_casco_bay_suede_1eye": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Casco Bay Suede 1Eye",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Casco_Bay_Suede_1Eye"
+  },
+  "scan_timberland_mens_earthkeepers_heritage_2eye_boat_shoe": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Heritage 2Eye Boat Shoe",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Heritage_2Eye_Boat_Shoe"
+  },
+  "scan_timberland_mens_earthkeepers_newmarket_6inch_cupsole_boot": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Newmarket 6Inch Cupsole Boot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Newmarket_6Inch_Cupsole_Boot"
+  },
+  "scan_timberland_mens_earthkeepers_stormbuck_chukka": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Stormbuck Chukka",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Stormbuck_Chukka"
+  },
+  "scan_timberland_mens_earthkeepers_stormbuck_lite_plain_toe_oxford": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Stormbuck Lite Plain Toe Oxford",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Stormbuck_Lite_Plain_Toe_Oxford"
+  },
+  "scan_timberland_mens_earthkeepers_stormbuck_plain_toe_oxford": {
+    "name": "Timberland Pro Timberland Mens Earthkeepers Stormbuck Plain Toe Oxford",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Mens_Earthkeepers_Stormbuck_Plain_Toe_Oxford"
+  },
+  "scan_timberland_womens_classic_amherst_2eye_boat_shoe": {
+    "name": "Timberland Womens Classic Amherst 2Eye Boat Shoe",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Womens_Classic_Amherst_2Eye_Boat_Shoe"
+  },
+  "scan_timberland_womens_earthkeepers_classic_unlined_boat_shoe": {
+    "name": "Timberland Pro Timberland Womens Earthkeepers Classic Unlined Boat Shoe",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Womens_Earthkeepers_Classic_Unlined_Boat_Shoe"
+  },
+  "scan_timberland_womens_waterproof_nellie_chukka_double": {
+    "name": "Timberland Pro Timberland Womens Waterproof Nellie Chukka Double",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Timberland_Womens_Waterproof_Nellie_Chukka_Double"
+  },
+  "scan_top_ten_hi": {
+    "name": "adidas TOP TEN HI",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TOP_TEN_HI"
+  },
+  "scan_tory_burch_kaitlin_ballet_mestico_in_blackgold": {
+    "name": "Tory Burch Kaitlin Ballet Mestico in BlackGold",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tory_Burch_Kaitlin_Ballet_Mestico_in_BlackGold"
+  },
+  "scan_tory_burch_kiernan_riding_boot": {
+    "name": "Tory Burch Kiernan Riding Boot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tory_Burch_Kiernan_Riding_Boot"
+  },
+  "scan_tory_burch_reva_metal_logo_litus_snake_print_in_dark_branchgold": {
+    "name": "Tory Burch Reva Metal Logo Litus Snake Print in dark BranchGold",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tory_Burch_Reva_Metal_Logo_Litus_Snake_Print_in_dark_BranchGold"
+  },
+  "scan_tory_burch_sabe_65mm_bootie_split_suede_in_caramel": {
+    "name": "Tory Burch Sabe 65mm Bootie Split Suede in Caramel",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tory_Burch_Sabe_65mm_Bootie_Split_Suede_in_Caramel"
+  },
+  "scan_trochilus_boost": {
+    "name": "Adidas Trochilus Boost",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TROCHILUS_BOOST"
+  },
+  "scan_tzx_runner": {
+    "name": "Adidas TZX Runner",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TZX_Runner"
+  },
+  "scan_ugg_bailey_bow_womens_clogs_black_7": {
+    "name": "UGG Bailey Bow Womens Clogs Black 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Bailey_Bow_Womens_Clogs_Black_7"
+  },
+  "scan_ugg_bailey_button_triplet_womens_boots_black_7": {
+    "name": "UGG Bailey Button Triplet Womens Boots Black 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Bailey_Button_Triplet_Womens_Boots_Black_7"
+  },
+  "scan_ugg_bailey_button_womens_boots_black_7": {
+    "name": "UGG Bailey Button Womens Boots Black 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Bailey_Button_Womens_Boots_Black_7"
+  },
+  "scan_ugg_cambridge_womens_black_7": {
+    "name": "UGG Cambridge Womens Black 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Cambridge_Womens_Black_7"
+  },
+  "scan_ugg_classic_tall_womens_boots_chestnut_7": {
+    "name": "UGG Classic Tall Womens Boots Chestnut 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Classic_Tall_Womens_Boots_Chestnut_7"
+  },
+  "scan_ugg_classic_tall_womens_boots_grey_7": {
+    "name": "UGG Classic Tall Womens Boots Grey 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Classic_Tall_Womens_Boots_Grey_7"
+  },
+  "scan_ugg_jena_womens_java_7": {
+    "name": "UGG Jena Womens Java 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/UGG_Jena_Womens_Java_7"
+  },
+  "scan_unmellow_yellow_tieks_neon_patent_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Unmellow Yellow Tieks Neon Patent Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Unmellow_Yellow_Tieks_Neon_Patent_Leather_Ballet_Flats"
+  },
+  "scan_w_lou": {
+    "name": "Ugg W Lou",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/W_Lou_z0dkC78niiZ"
+  },
+  "scan_white_rose_tieks_leather_ballet_flats_with_floral_rosettes": {
+    "name": "Tieks by Gavrieli White Rose Tieks Leather Ballet Flats with Floral Rosettes",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/White_Rose_Tieks_Leather_Ballet_Flats_with_Floral_Rosettes"
+  },
+  "scan_wild_copper_tieks_metallic_italian_leather_ballet_flats": {
+    "name": "Tieks by Gavrieli Wild Copper Tieks Metallic Italian Leather Ballet Flats",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wild_Copper_Tieks_Metallic_Italian_Leather_Ballet_Flats"
+  },
+  "scan_zigkick_hoops": {
+    "name": "Reebok ZigKick Hoops",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ZigKick_Hoops"
+  },
+  "scan_central_garden_flower_pot_goo_425": {
+    "name": "Central Garden Flower Pot Goo 425",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Central_Garden_Flower_Pot_Goo_425"
+  },
+  "scan_cole_hardware_flower_pot_1025": {
+    "name": "Cole Hardware Flower Pot 1025",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Flower_Pot_1025"
+  },
+  "scan_cole_hardware_plant_saucer_brown_125": {
+    "name": "Cole Hardware Plant Saucer Brown 125",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Plant_Saucer_Brown_125"
+  },
+  "scan_cole_hardware_plant_saucer_glazed_9": {
+    "name": "Cole Hardware Plant Saucer Glazed 9",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Plant_Saucer_Glazed_9"
+  },
+  "scan_ecoforms_cup_b4_san": {
+    "name": "Ecoforms Cup B4 SAN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Cup_B4_SAN"
+  },
+  "scan_ecoforms_garden_pot_gp16aturquois": {
+    "name": "Ecoforms Garden Pot GP16ATurquois",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Garden_Pot_GP16ATurquois"
+  },
+  "scan_ecoforms_plant_bowl_atlas_low": {
+    "name": "Ecoforms Plant Bowl Atlas Low",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Bowl_Atlas_Low"
+  },
+  "scan_ecoforms_plant_bowl_turquoise_7": {
+    "name": "Ecoforms Plant Bowl Turquoise 7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Bowl_Turquoise_7"
+  },
+  "scan_ecoforms_plant_container_12_pot_nova": {
+    "name": "Ecoforms Plant Container 12 Pot Nova",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_12_Pot_Nova"
+  },
+  "scan_ecoforms_plant_container_b4_har": {
+    "name": "Ecoforms Plant Container B4 Har",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_B4_Har"
+  },
+  "scan_ecoforms_plant_container_fb6_tur": {
+    "name": "Ecoforms Plant Container FB6 Tur",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_FB6_Tur"
+  },
+  "scan_ecoforms_plant_container_gp16a_coral": {
+    "name": "Ecoforms Plant Container GP16A Coral",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_GP16A_Coral"
+  },
+  "scan_ecoforms_plant_container_gp16amocha": {
+    "name": "Ecoforms Plant Container GP16AMOCHA",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_GP16AMOCHA"
+  },
+  "scan_ecoforms_plant_container_qp6coral": {
+    "name": "Ecoforms Plant Container QP6CORAL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_QP6CORAL"
+  },
+  "scan_ecoforms_plant_container_qp6harvest": {
+    "name": "Ecoforms Plant Container QP6HARVEST",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_QP6HARVEST"
+  },
+  "scan_ecoforms_plant_container_qp_harvest": {
+    "name": "Ecoforms Plant Container QP Harvest",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_QP_Harvest"
+  },
+  "scan_ecoforms_plant_container_qp_turquoise": {
+    "name": "Ecoforms Plant Container QP Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_QP_Turquoise"
+  },
+  "scan_ecoforms_plant_container_quadra_sand_qp6": {
+    "name": "Ecoforms Plant Container Quadra Sand QP6",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_Quadra_Sand_QP6"
+  },
+  "scan_ecoforms_plant_container_quadra_turquoise_qp12": {
+    "name": "Ecoforms Plant Container Quadra Turquoise QP12",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_Quadra_Turquoise_QP12"
+  },
+  "scan_ecoforms_plant_container_s14turquoise": {
+    "name": "Ecoforms Plant Container S14Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_S14Turquoise"
+  },
+  "scan_ecoforms_plant_container_s24natural": {
+    "name": "Ecoforms Plant Container S24NATURAL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_S24NATURAL"
+  },
+  "scan_ecoforms_plant_container_s24turquoise": {
+    "name": "Ecoforms Plant Container S24Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_S24Turquoise"
+  },
+  "scan_ecoforms_plant_container_sb9turquoise": {
+    "name": "Ecoforms Plant Container SB9Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_SB9Turquoise"
+  },
+  "scan_ecoforms_plant_container_urn_55_avocado": {
+    "name": "Ecoforms Plant Container Urn 55 Avocado",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_Urn_55_Avocado"
+  },
+  "scan_ecoforms_plant_container_urn_55_mocha": {
+    "name": "Ecoforms Plant Container Urn 55 Mocha",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_Urn_55_Mocha"
+  },
+  "scan_ecoforms_plant_container_urn_nat": {
+    "name": "Ecoforms Plant Container URN NAT",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_URN_NAT"
+  },
+  "scan_ecoforms_plant_container_urn_san": {
+    "name": "Ecoforms Plant Container URN SAN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Container_URN_SAN"
+  },
+  "scan_ecoforms_plant_plate_s11turquoise": {
+    "name": "Ecoforms Plant Plate S11Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Plate_S11Turquoise"
+  },
+  "scan_ecoforms_plant_pot": {
+    "name": "Ecoforms Plant Pot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Pot_GP9AAvocado"
+  },
+  "scan_ecoforms_plant_pot_gp9_sand": {
+    "name": "Ecoforms Plant Pot GP9 SAND",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plant_Pot_GP9_SAND"
+  },
+  "scan_ecoforms_planter_bowl_cole_hardware": {
+    "name": "Ecoforms Planter Bowl Cole Hardware",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Planter_Bowl_Cole_Hardware"
+  },
+  "scan_ecoforms_planter_pot_gp12aavocado": {
+    "name": "Ecoforms Planter Pot GP12AAvocado",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Planter_Pot_GP12AAvocado"
+  },
+  "scan_ecoforms_planter_pot_qp6ebony": {
+    "name": "Ecoforms Planter Pot QP6Ebony",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Planter_Pot_QP6Ebony"
+  },
+  "scan_ecoforms_plate_s20avocado": {
+    "name": "Ecoforms Plate S20Avocado",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Plate_S20Avocado"
+  },
+  "scan_ecoforms_pot_nova_6_turquoise": {
+    "name": "Ecoforms Pot Nova 6 Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ecoforms_Pot_Nova_6_Turquoise"
+  },
+  "scan_olive_kids_butterfly_garden_munch_n_lunch_bag": {
+    "name": "Wildkin Olive Kids Butterfly Garden Munch n Lunch Bag",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Butterfly_Garden_Munch_n_Lunch_Bag"
+  },
+  "scan_pennington_electric_pot_cabana_4": {
+    "name": "Pennington Electric Pot Cabana 4",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pennington_Electric_Pot_Cabana_4"
+  },
+  "scan_sapota_threshold_4_ceramic_round_planter_red": {
+    "name": "Sapota Threshold 4 Ceramic Round Planter Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sapota_Threshold_4_Ceramic_Round_Planter_Red"
+  },
+  "scan_big_o_sponges_assorted_cellulose_12_pack": {
+    "name": "Big O Sponges Assorted Cellulose 12 pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Big_O_Sponges_Assorted_Cellulose_12_pack"
+  },
+  "scan_closetmaid_premium_fabric_cube_red": {
+    "name": "Closetmaid Premium Fabric Cube Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Closetmaid_Premium_Fabric_Cube_Red"
+  },
+  "scan_curver_storage_bin_black_small": {
+    "name": "Curver Storage Bin Black Small",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Curver_Storage_Bin_Black_Small"
+  },
+  "scan_design_ideas_drawer_store_organizer": {
+    "name": "Design Ideas Drawer Store Organizer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Design_Ideas_Drawer_Store_Organizer"
+  },
+  "scan_full_circle_happy_scraps_out_collector_gray": {
+    "name": "Full Circle Happy Scraps Out Collector Gray",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Full_Circle_Happy_Scraps_Out_Collector_Gray"
+  },
+  "scan_grreat_choice_dog_double_dish_plastic_blue": {
+    "name": "Grreat Choice Dog Double Dish Plastic Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Grreat_Choice_Dog_Double_Dish_Plastic_Blue"
+  },
+  "scan_grreatv_choice_dog_bowl_gray_bones_plastic_20_fl_oz_total": {
+    "name": "Grreat Choice Grreatv Choice Dog Bowl Gray Bones Plastic 20 fl oz total",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Grreatv_Choice_Dog_Bowl_Gray_Bones_Plastic_20_fl_oz_total"
+  },
+  "scan_hefty_waste_basket_decorative_bronze_85_liter": {
+    "name": "Hefty Waste Basket Decorative Bronze 85 liter",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hefty_Waste_Basket_Decorative_Bronze_85_liter"
+  },
+  "scan_home_fashions_washcloth_linen": {
+    "name": "Home Fashions Washcloth Linen",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Home_Fashions_Washcloth_Linen"
+  },
+  "scan_home_fashions_washcloth_olive_green": {
+    "name": "Home Fashions Washcloth Olive Green",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Home_Fashions_Washcloth_Olive_Green"
+  },
+  "scan_in_green_company_surface_saver_ring_10_terra_cotta": {
+    "name": "In Green Company Surface Saver Ring 10 Terra Cotta",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/In_Green_Company_Surface_Saver_Ring_10_Terra_Cotta"
+  },
+  "scan_interdesign_over_door": {
+    "name": "InterDesign Over Door",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/InterDesign_Over_Door"
+  },
+  "scan_neat_solutions_character_bib_2_pack": {
+    "name": "Neat Solutions Character Bib 2 pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Neat_Solutions_Character_Bib_2_pack"
+  },
+  "scan_now_designs_dish_towel_mojave_18_x_28": {
+    "name": "Now Designs Dish Towel Mojave 18 x 28",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Now_Designs_Dish_Towel_Mojave_18_x_28"
+  },
+  "scan_ocedar_snap_on_dust_pan_and_brush_1_ct": {
+    "name": "Ocedar Snap On Dust Pan And Brush 1 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ocedar_Snap_On_Dust_Pan_And_Brush_1_ct"
+  },
+  "scan_provence_bath_towel_royal_blue": {
+    "name": "Provence Bath Towel Royal Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Provence_Bath_Towel_Royal_Blue"
+  },
+  "scan_rj_rabbit_easter_basket_blue": {
+    "name": "R.J Rabbit RJ Rabbit Easter Basket Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/RJ_Rabbit_Easter_Basket_Blue"
+  },
+  "scan_room_essentials_fabric_cube_lavender": {
+    "name": "Room Essentials Fabric Cube Lavender",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Fabric_Cube_Lavender"
+  },
+  "scan_spectrum_wall_mount": {
+    "name": "Spectrum Wall Mount",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Spectrum_Wall_Mount"
+  },
+  "scan_spritz_easter_basket_plastic_teal": {
+    "name": "Spritz Easter Basket Plastic Teal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Spritz_Easter_Basket_Plastic_Teal"
+  },
+  "scan_sterilite_caddy_blue_sky_17_58_x_12_58_x_9_14": {
+    "name": "Sterilite Caddy Blue Sky 17 58 x 12 58 x 9 14",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sterilite_Caddy_Blue_Sky_17_58_x_12_58_x_9_14"
+  },
+  "scan_target_basket_medium": {
+    "name": "Target Basket Medium",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Target_Basket_Medium"
+  },
+  "scan_threshold_basket_natural_finish_fabric_liner_small": {
+    "name": "Threshold Basket Natural Finish Fabric Liner Small",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Basket_Natural_Finish_Fabric_Liner_Small"
+  },
+  "scan_threshold_hand_towel_blue_medallion_16_x_27": {
+    "name": "Threshold Hand Towel Blue Medallion 16 x 27",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Hand_Towel_Blue_Medallion_16_x_27"
+  },
+  "scan_threshold_performance_bath_sheet_sandoval_blue_33_x_63": {
+    "name": "Threshold Performance Bath Sheet Sandoval Blue 33 x 63",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Performance_Bath_Sheet_Sandoval_Blue_33_x_63"
+  },
+  "scan_top_paw_dog_bow_bone_ceramic_13_fl_oz_total": {
+    "name": "Top Paw Dog Bow Bone Ceramic 13 fl oz total",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Top_Paw_Dog_Bow_Bone_Ceramic_13_fl_oz_total"
+  },
+  "scan_top_paw_dog_bowl_blue_paw_bone_ceramic_25_fl_oz_total": {
+    "name": "Top Paw Dog Bowl Blue Paw Bone Ceramic 25 fl oz total",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Top_Paw_Dog_Bowl_Blue_Paw_Bone_Ceramic_25_fl_oz_total"
+  },
+  "scan_toys_r_us_treat_dispenser_smart_puzzle_foobler": {
+    "name": "Toys R Us Treat Dispenser Smart Puzzle Foobler",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Toys_R_Us_Treat_Dispenser_Smart_Puzzle_Foobler"
+  },
+  "scan_45oz_ramekin_asst_deep_colors": {
+    "name": "4.5oz 45oz RAMEKIN ASST DEEP COLORS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/45oz_RAMEKIN_ASST_DEEP_COLORS"
+  },
+  "scan_ace_coffee_mug_kristen_16_oz_cup": {
+    "name": "ACE Coffee Mug Kristen 16 oz cup",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ACE_Coffee_Mug_Kristen_16_oz_cup"
+  },
+  "scan_bia_cordon_bleu_white_porcelain_utensil_holder_900028": {
+    "name": "BIA Cordon Bleu White Porcelain Utensil Holder 900028",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BIA_Cordon_Bleu_White_Porcelain_Utensil_Holder_900028"
+  },
+  "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup": {
+    "name": "BIA Porcelain Ramekin With Glazed Rim 35 45 oz cup",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup"
+  },
+  "scan_black_decker_cm2035b_12cup_thermal_coffeemaker": {
+    "name": "Black Decker CM2035B 12Cup Thermal Coffeemaker",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Decker_CM2035B_12Cup_Thermal_Coffeemaker"
+  },
+  "scan_bradshaw_international_11642_7_qt_mp_plastic_bowl": {
+    "name": "Bradshaw International 11642 7 Qt MP Plastic Bowl",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Bradshaw_International_11642_7_Qt_MP_Plastic_Bowl"
+  },
+  "scan_calphalon_kitchen_essentials_12_cast_iron_fry_pan_black": {
+    "name": "Calphalon Kitchen Essentials 12 Cast Iron Fry Pan Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Calphalon_Kitchen_Essentials_12_Cast_Iron_Fry_Pan_Black"
+  },
+  "scan_chef_style_round_cake_pan_9_inch_pan": {
+    "name": "Chef Style Round Cake Pan 9 inch pan",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Chef_Style_Round_Cake_Pan_9_inch_pan"
+  },
+  "scan_chefmate_8_frypan": {
+    "name": "Chefmate 8 Frypan",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Chefmate_8_Frypan"
+  },
+  "scan_cole_hardware_bowl_scirocco_yellowblue": {
+    "name": "Cole Hardware Bowl Scirocco YellowBlue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Bowl_Scirocco_YellowBlue"
+  },
+  "scan_cole_hardware_deep_bowl_good_earth_1075": {
+    "name": "Cole Hardware Deep Bowl Good Earth 1075",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Deep_Bowl_Good_Earth_1075"
+  },
+  "scan_cole_hardware_dishtowel_blue": {
+    "name": "Cole Hardware Dishtowel Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Dishtowel_Blue"
+  },
+  "scan_cole_hardware_dishtowel_bluewhite": {
+    "name": "Cole Hardware Dishtowel BlueWhite",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Dishtowel_BlueWhite"
+  },
+  "scan_cole_hardware_dishtowel_multicolors": {
+    "name": "Cole Hardware Dishtowel Multicolors",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Dishtowel_Multicolors"
+  },
+  "scan_cole_hardware_dishtowel_red": {
+    "name": "Cole Hardware Dishtowel Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Dishtowel_Red"
+  },
+  "scan_cole_hardware_dishtowel_stripe": {
+    "name": "Cole Hardware Dishtowel Stripe",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Dishtowel_Stripe"
+  },
+  "scan_cole_hardware_electric_pot_assortment_55": {
+    "name": "Cole Hardware Electric Pot Assortment 55",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Electric_Pot_Assortment_55"
+  },
+  "scan_cole_hardware_electric_pot_cabana_55": {
+    "name": "Cole Hardware Electric Pot Cabana 55",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Electric_Pot_Cabana_55"
+  },
+  "scan_cole_hardware_mug_classic_blue": {
+    "name": "Cole Hardware Mug Classic Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Mug_Classic_Blue"
+  },
+  "scan_cole_hardware_orchid_pot_85": {
+    "name": "Cole Hardware Orchid Pot 85",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Orchid_Pot_85"
+  },
+  "scan_cole_hardware_saucer_electric": {
+    "name": "Cole Hardware Saucer Electric",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Saucer_Electric"
+  },
+  "scan_cole_hardware_saucer_glazed_6": {
+    "name": "Cole Hardware Saucer Glazed 6",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Saucer_Glazed_6"
+  },
+  "scan_corningware_cw_by_corningware_3qt_oblong_casserole_dish_blue": {
+    "name": "Corningware CW by Corningware 3qt Oblong Casserole Dish Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Corningware_CW_by_Corningware_3qt_Oblong_Casserole_Dish_Blue"
+  },
+  "scan_dixie_10_ounce_bowls_35_ct": {
+    "name": "Dixie 10 ounce Bowls 35 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dixie_10_ounce_Bowls_35_ct"
+  },
+  "scan_down_to_earth_ceramic_orchid_pot_asst_blue": {
+    "name": "Down To Earth Ceramic Orchid Pot Asst Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Down_To_Earth_Ceramic_Orchid_Pot_Asst_Blue"
+  },
+  "scan_down_to_earth_orchid_pot_ceramic_lime": {
+    "name": "Down To Earth Orchid Pot Ceramic Lime",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Down_To_Earth_Orchid_Pot_Ceramic_Lime"
+  },
+  "scan_down_to_earth_orchid_pot_ceramic_red": {
+    "name": "Down To Earth Orchid Pot Ceramic Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Down_To_Earth_Orchid_Pot_Ceramic_Red"
+  },
+  "scan_envision_home_dish_drying_mat_red_6_x_18": {
+    "name": "Envision Home Dish Drying Mat Red 6 x 18",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Envision_Home_Dish_Drying_Mat_Red_6_x_18"
+  },
+  "scan_focus_8643_lime_squeezer_10x35x188_enamelled_aluminum_light": {
+    "name": "Focus 8643 Lime Squeezer 10x35x188 Enamelled Aluminum Light",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Focus_8643_Lime_Squeezer_10x35x188_Enamelled_Aluminum_Light"
+  },
+  "scan_footed_bowl_sand": {
+    "name": "Footed Bowl Sand",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Footed_Bowl_Sand"
+  },
+  "scan_ja_henckels_international_premio_cutlery_block_set_14piece": {
+    "name": "J.A. JA Henckels International Premio Cutlery Block Set 14Piece",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JA_Henckels_International_Premio_Cutlery_Block_Set_14Piece"
+  },
+  "scan_kotobuki_saucer_dragon_fly": {
+    "name": "Kotobuki Saucer Dragon Fly",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kotobuki_Saucer_Dragon_Fly"
+  },
+  "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box": {
+    "name": "Nestlé Crunch Girl Scouts Caramel Coconut",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestl_Crunch_Girl_Scouts_Cookie_Flavors_Caramel_Coconut_78_oz_box"
+  },
+  "scan_nordic_ware_original_bundt_pan": {
+    "name": "Nordic Ware Original Bundt Pan",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nordic_Ware_Original_Bundt_Pan"
+  },
+  "scan_now_designs_bowl_akita_black": {
+    "name": "Now Designs Bowl Akita Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Now_Designs_Bowl_Akita_Black"
+  },
+  "scan_oxo_cookie_spatula": {
+    "name": "OXO Cookie Spatula",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/OXO_Cookie_Spatula"
+  },
+  "scan_oxo_soft_works_can_opener_snaplock": {
+    "name": "OXO Soft Works Can Opener SnapLock",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/OXO_Soft_Works_Can_Opener_SnapLock"
+  },
+  "scan_progressive_rubber_spatulas_3_count": {
+    "name": "Progressive Rubber Spatulas 3 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Progressive_Rubber_Spatulas_3_count"
+  },
+  "scan_room_essentials_bowl_turquiose": {
+    "name": "Room Essentials Bowl Turquiose",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Bowl_Turquiose"
+  },
+  "scan_room_essentials_dish_drainer_collapsible_white": {
+    "name": "Room Essentials Dish Drainer Collapsible White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Dish_Drainer_Collapsible_White"
+  },
+  "scan_room_essentials_kitchen_towels_16_x_26_2_count": {
+    "name": "Room Essentials Kitchen Towels 16 x 26 2 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Kitchen_Towels_16_x_26_2_count"
+  },
+  "scan_room_essentials_mug_white_yellow": {
+    "name": "Room Essentials Mug White Yellow",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Mug_White_Yellow"
+  },
+  "scan_room_essentials_salad_plate_turquoise": {
+    "name": "Room Essentials Salad Plate Turquoise",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Salad_Plate_Turquoise"
+  },
+  "scan_rubbermaid_large_drainer": {
+    "name": "Rubbermaid Large Drainer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Rubbermaid_Large_Drainer"
+  },
+  "scan_sea_to_summit_xl_bowl": {
+    "name": "Sea to Summit Xl Bowl",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sea_to_Summit_Xl_Bowl"
+  },
+  "scan_smith_hawken_woven_baskettray_organizer_with_3_compartments_95_x_9_x_13": {
+    "name": "Smith Hawken Woven BasketTray Organizer with 3 Compartments 95 x 9 x 13",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Smith_Hawken_Woven_BasketTray_Organizer_with_3_Compartments_95_x_9_x_13"
+  },
+  "scan_sushi_mat": {
+    "name": "Fun Propulsion Lab Sushi Mat",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sushi_Mat"
+  },
+  "scan_tag_dishtowel_18_x_26": {
+    "name": "Tag Dishtowel 18 x 26",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tag_Dishtowel_18_x_26"
+  },
+  "scan_tag_dishtowel_basket_weave_red_18_x_26": {
+    "name": "Tag Dishtowel Basket Weave Red 18 x 26",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tag_Dishtowel_Basket_Weave_Red_18_x_26"
+  },
+  "scan_tag_dishtowel_dobby_stripe_blue_18_x_26": {
+    "name": "Tag Dishtowel Dobby Stripe Blue 18 x 26",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tag_Dishtowel_Dobby_Stripe_Blue_18_x_26"
+  },
+  "scan_tag_dishtowel_green": {
+    "name": "Tag Dishtowel Green",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tag_Dishtowel_Green"
+  },
+  "scan_tag_dishtowel_waffle_gray_checks_18_x_26": {
+    "name": "Tag Dishtowel Waffle Gray Checks 18 x 26",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tag_Dishtowel_Waffle_Gray_Checks_18_x_26"
+  },
+  "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count": {
+    "name": "The Coffee Bean Tea Leaf KCup Packs Jasmine Green Tea 16 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count"
+  },
+  "scan_threshold_bead_cereal_bowl_white": {
+    "name": "Threshold Bead Cereal Bowl White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bead_Cereal_Bowl_White"
+  },
+  "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring": {
+    "name": "Threshold Bistro Ceramic Dinner Plate Ruby Ring",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring"
+  },
+  "scan_threshold_dinner_plate_square_rim_white_porcelain": {
+    "name": "Threshold Dinner Plate Square Rim White Porcelain",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Dinner_Plate_Square_Rim_White_Porcelain"
+  },
+  "scan_threshold_porcelain_coffee_mug_all_over_bead_white": {
+    "name": "Threshold Porcelain Coffee Mug All Over Bead White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White"
+  },
+  "scan_threshold_porcelain_pitcher_white": {
+    "name": "Threshold Porcelain Pitcher White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Pitcher_White"
+  },
+  "scan_threshold_porcelain_serving_bowl_coupe_white": {
+    "name": "Threshold Porcelain Serving Bowl Coupe White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Serving_Bowl_Coupe_White"
+  },
+  "scan_threshold_porcelain_spoon_rest_white": {
+    "name": "Threshold Porcelain Spoon Rest White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Spoon_Rest_White"
+  },
+  "scan_threshold_porcelain_teapot_white": {
+    "name": "Threshold Porcelain Teapot White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Teapot_White"
+  },
+  "scan_threshold_ramekin_white_porcelain": {
+    "name": "Threshold Ramekin White Porcelain",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Ramekin_White_Porcelain"
+  },
+  "scan_threshold_salad_plate_square_rim_porcelain": {
+    "name": "Threshold Salad Plate Square Rim Porcelain",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Salad_Plate_Square_Rim_Porcelain"
+  },
+  "scan_threshold_tray_rectangle_porcelain": {
+    "name": "Threshold Tray Rectangle Porcelain",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Tray_Rectangle_Porcelain"
+  },
+  "scan_twinlab_100_whey_protein_fuel_cookies_and_cream": {
+    "name": "Twinlab Fuel Twinlab 100 Whey Protein Fuel Cookies and Cream",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Twinlab_100_Whey_Protein_Fuel_Cookies_and_Cream"
+  },
+  "scan_utana_5_porcelain_ramekin_large": {
+    "name": "Utana 5 Porcelain Ramekin Large",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Utana_5_Porcelain_Ramekin_Large"
+  },
+  "scan_wilton_easy_layers_cake_pan_set": {
+    "name": "Wilton Easy Layers Cake Pan Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wilton_Easy_Layers_Cake_Pan_Set"
+  },
+  "scan_wilton_precut_parchment_sheets_10_x_15_24_sheets": {
+    "name": "Wilton PreCut Parchment Sheets 10 x 15 24 sheets",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wilton_PreCut_Parchment_Sheets_10_x_15_24_sheets"
+  },
+  "scan_animal_crossing_new_leaf_nintendo_3ds_game": {
+    "name": "Nintendo EAD Animal Crossing New Leaf Nintendo 3DS Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Animal_Crossing_New_Leaf_Nintendo_3DS_Game"
+  },
+  "scan_beyonc_life_is_but_a_dream_dvd": {
+    "name": "Sony Music Beyonc Life is But a Dream DVD",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Beyonc_Life_is_But_a_Dream_DVD"
+  },
+  "scan_blue_jasmine_includes_digital_copy_ultraviolet_dvd": {
+    "name": "Sony Pictures Blue Jasmine Includes Digital Copy UltraViolet DVD",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Blue_Jasmine_Includes_Digital_Copy_UltraViolet_DVD"
+  },
+  "scan_eat_to_live_the_amazing_nutrientrich_program_for_fast_and_sustained_weight_los": {
+    "name": "Little, Brown Eat to Live The Amazing NutrientRich Program for Fast and Sustained Weight Loss Revised Edition Book",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Eat_to_Live_The_Amazing_NutrientRich_Program_for_Fast_and_Sustained_Weight_Loss_Revised_Edition_Book"
+  },
+  "scan_final_fantasy_xiv_a_realm_reborn_60day_subscription": {
+    "name": "Square Enix Final Fantasy XIV A Realm Reborn 60Day Subscription",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Final_Fantasy_XIV_A_Realm_Reborn_60Day_Subscription"
+  },
+  "scan_house_of_cards_the_complete_first_season_4_discs_dvd": {
+    "name": "Sony Pictures House of Cards The Complete First Season 4 Discs DVD",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/House_of_Cards_The_Complete_First_Season_4_Discs_DVD"
+  },
+  "scan_justified_the_complete_fourth_season_3_discs_dvd": {
+    "name": "Justified The Complete Fourth Season 3 Discs DVD",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Justified_The_Complete_Fourth_Season_3_Discs_DVD"
+  },
+  "scan_kid_icarus_uprising_nintendo_3ds_game": {
+    "name": "Kid Icarus Uprising Nintendo 3DS Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kid_Icarus_Uprising_Nintendo_3DS_Game"
+  },
+  "scan_little_big_planet_3_plush_edition": {
+    "name": "Sony Little Big Planet 3 Plush Edition",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Little_Big_Planet_3_Plush_Edition"
+  },
+  "scan_little_house_on_the_prairie_season_two_5_discs_includes_digital": {
+    "name": "Little House on the Prairie Season Two 5 Discs Includes Digital",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Little_House_on_the_Prairie_Season_Two_5_Discs_Includes_Digital"
+  },
+  "scan_luigis_mansion_dark_moon_nintendo_3ds_game": {
+    "name": "Next Level Games Luigis Mansion Dark Moon Nintendo 3DS Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Luigis_Mansion_Dark_Moon_Nintendo_3DS_Game"
+  },
+  "scan_mario_luigi_dream_team_nintendo_3ds_game": {
+    "name": "AlphaDream Corporation, Ltd. Mario Luigi Dream Team Nintendo 3DS Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mario_Luigi_Dream_Team_Nintendo_3DS_Game"
+  },
+  "scan_mario_party_9_wii_game": {
+    "name": "Nd Cube Co., Ltd. Mario Party 9 Wii Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mario_Party_9_Wii_Game"
+  },
+  "scan_new_super_mario_broswii_wii_game": {
+    "name": "Nintendo EAD New Super Mario BrosWii Wii Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/New_Super_Mario_BrosWii_Wii_Game"
+  },
+  "scan_nintendo_wii_party_u_with_controller_wii_u_game": {
+    "name": "Nintendo Wii Party U with Controller Wii U Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nintendo_Wii_Party_U_with_Controller_Wii_U_Game"
+  },
+  "scan_paper_mario_sticker_star_nintendo_3ds_game": {
+    "name": "Nintendo 1001272 Paper Mario Sticker Star Nintendo 3DS Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Paper_Mario_Sticker_Star_Nintendo_3DS_Game"
+  },
+  "scan_persona_q_shadow_of_the_labyrinth_nintendo_3ds": {
+    "name": "Atlus Persona Q Shadow of the Labyrinth Nintendo 3DS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Persona_Q_Shadow_of_the_Labyrinth_Nintendo_3DS"
+  },
+  "scan_pok_mon_yellow_special_pikachu_edition_nintendo_game_boy_color": {
+    "name": "Pokémon Yellow Special Pikachu Edition Nintendo Game Boy Color",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pok%C3%A9mon_Yellow_Special_Pikachu_Edition_Nintendo_Game_Boy_Color"
+  },
+  "scan_pokmon_conquest_nintendo_ds_game": {
+    "name": "Pokémon Conquest Nintendo DS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pokmon_Conquest_Nintendo_DS_Game"
+  },
+  "scan_pokmon_x_nintendo_3ds_game": {
+    "name": "Pokémon X Nintendo 3DS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pokmon_X_Nintendo_3DS_Game"
+  },
+  "scan_pokmon_y_nintendo_3ds_game": {
+    "name": "Pokémon Y Nintendo 3DS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pokmon_Y_Nintendo_3DS_Game"
+  },
+  "scan_simon_swipe_game": {
+    "name": "Hasbro Simon Swipe Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Simon_Swipe_Game"
+  },
+  "scan_sony_acid_music_studio": {
+    "name": "Sony Acid Music Studio",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sony_Acid_Music_Studio"
+  },
+  "scan_sony_downloadable_loops": {
+    "name": "Sony Downloadable Loops",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sony_Downloadable_Loops"
+  },
+  "scan_super_mario_3d_world_deluxe_set": {
+    "name": "Nintendo Super Mario 3D World Deluxe Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Super_Mario_3D_World_Deluxe_Set"
+  },
+  "scan_super_mario_3d_world_wii_u_game": {
+    "name": "Nintendo EAD Super Mario 3D World Wii U Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Super_Mario_3D_World_Wii_U_Game"
+  },
+  "scan_super_mario_kart_super_nintendo_entertainment_system": {
+    "name": "Super Mario Kart Super Nintendo Entertainment System",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Super_Mario_Kart_Super_Nintendo_Entertainment_System"
+  },
+  "scan_ubisoft_rocksmith_real_tone_cable_xbox_360": {
+    "name": "Ubisoft RockSmith Real Tone Cable Xbox 360",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ubisoft_RockSmith_Real_Tone_Cable_Xbox_360"
+  },
+  "scan_big_dot_aqua_pencil_case": {
+    "name": "Wildkin Big Dot Aqua Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Big_Dot_Aqua_Pencil_Case"
+  },
+  "scan_big_dot_pink_pencil_case": {
+    "name": "Wildkin Big Dot Pink Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Big_Dot_Pink_Pencil_Case"
+  },
+  "scan_brother_ink_cartridge_magenta_lc75m": {
+    "name": "Brother Ink Cartridge Magenta LC75M",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Brother_Ink_Cartridge_Magenta_LC75M"
+  },
+  "scan_brother_lc_1053pks_ink_cartridge_cyanmagentayellow_1pack": {
+    "name": "Brother LC 1053PKS Ink Cartridge CyanMagentaYellow 1pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Brother_LC_1053PKS_Ink_Cartridge_CyanMagentaYellow_1pack"
+  },
+  "scan_brother_printing_cartridge_pc501": {
+    "name": "Brother Printing Cartridge PC501",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Brother_Printing_Cartridge_PC501"
+  },
+  "scan_canon_225226_ink_cartridges_blackcolor_cyan_magenta_yellow_6_count": {
+    "name": "Canon 225226 Ink Cartridges BlackColor Cyan Magenta Yellow 6 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_225226_Ink_Cartridges_BlackColor_Cyan_Magenta_Yellow_6_count"
+  },
+  "scan_canon_ink_cartridge_green_6": {
+    "name": "Canon Ink Cartridge Green 6",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Ink_Cartridge_Green_6"
+  },
+  "scan_canon_pixma_chromalife_100_magenta_8": {
+    "name": "Canon Pixma Chromalife 100 Magenta 8",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Pixma_Chromalife_100_Magenta_8"
+  },
+  "scan_canon_pixma_ink_cartridge_251_m": {
+    "name": "Canon Pixma Ink Cartridge 251 M",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Pixma_Ink_Cartridge_251_M"
+  },
+  "scan_canon_pixma_ink_cartridge_8": {
+    "name": "Canon Pixma Ink Cartridge 8",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Pixma_Ink_Cartridge_8"
+  },
+  "scan_canon_pixma_ink_cartridge_8_green": {
+    "name": "Canon Pixma Ink Cartridge 8 Green",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Pixma_Ink_Cartridge_8_Green"
+  },
+  "scan_canon_pixma_ink_cartridge_8_red": {
+    "name": "Canon Pixma Ink Cartridge 8 Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Pixma_Ink_Cartridge_8_Red"
+  },
+  "scan_canon_pixma_ink_cartridge_cyan_251": {
+    "name": "Canon Pixma Ink Cartridge Cyan 251",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Canon_Pixma_Ink_Cartridge_Cyan_251"
+  },
+  "scan_crayola_bonus_64_crayons": {
+    "name": "Crayola Bonus 64 Crayons",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Bonus_64_Crayons"
+  },
+  "scan_crayola_crayons_120_crayons": {
+    "name": "Crayola Crayons 120 crayons",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Crayons_120_crayons"
+  },
+  "scan_crayola_crayons_24_count": {
+    "name": "Crayola Crayons 24 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Crayons_24_count"
+  },
+  "scan_crayola_crayons_washable_24_crayons": {
+    "name": "Crayola Crayons Washable 24 crayons",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Crayons_Washable_24_crayons"
+  },
+  "scan_crayola_model_magic_modeling_material_single_packs_6_pack_05_oz_packs": {
+    "name": "Crayola Model Magic Modeling Material Single Packs 6 pack 05 oz packs",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Model_Magic_Modeling_Material_Single_Packs_6_pack_05_oz_packs"
+  },
+  "scan_crayola_model_magic_modeling_material_white_3_oz": {
+    "name": "Crayola Model Magic Modeling Material White 3 oz",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Model_Magic_Modeling_Material_White_3_oz"
+  },
+  "scan_crayola_washable_fingerpaint_red_blue_yellow_3_count_8_fl_oz_bottes_each": {
+    "name": "Crayola Washable Fingerpaint Red Blue Yellow 3 count 8 fl oz bottes each",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Washable_Fingerpaint_Red_Blue_Yellow_3_count_8_fl_oz_bottes_each"
+  },
+  "scan_crayola_washable_sidewalk_chalk_16_pack": {
+    "name": "Crayola Washable Sidewalk Chalk 16 pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crayola_Washable_Sidewalk_Chalk_16_pack"
+  },
+  "scan_diamond_visions_scissors_red": {
+    "name": "Diamond Visions Scissors Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Diamond_Visions_Scissors_Red"
+  },
+  "scan_epson_273xl_ink_cartridge_magenta": {
+    "name": "Epson 273XL Ink Cartridge Magenta",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_273XL_Ink_Cartridge_Magenta"
+  },
+  "scan_epson_durabrite_ultra_786_black_ink_cartridge_t786120s": {
+    "name": "Epson DURABrite Ultra 786 Black Ink Cartridge T786120S",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_DURABrite_Ultra_786_Black_Ink_Cartridge_T786120S"
+  },
+  "scan_epson_ink_cartridge_126_yellow": {
+    "name": "Epson Ink Cartridge 126 Yellow",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_Ink_Cartridge_126_Yellow"
+  },
+  "scan_epson_ink_cartridge_black_200": {
+    "name": "Epson Ink Cartridge Black 200",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_Ink_Cartridge_Black_200"
+  },
+  "scan_epson_labelworks_lc4wbn9_tape_reel_labels_047_x_295_roll_black_on_white": {
+    "name": "Epson LabelWorks LC4WBN9 Tape reel labels 047 x 295 Roll Black on White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_LabelWorks_LC4WBN9_Tape_reel_labels_047_x_295_Roll_Black_on_White"
+  },
+  "scan_epson_labelworks_lc5wbn9_tape_reel_labels_071_x_295_roll_black_on_white": {
+    "name": "Epson LabelWorks LC5WBN9 Tape reel labels 071 x 295 Roll Black on White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_LabelWorks_LC5WBN9_Tape_reel_labels_071_x_295_Roll_Black_on_White"
+  },
+  "scan_epson_t5803_ink_cartridge_magenta_1pack": {
+    "name": "Epson T5803 Ink Cartridge Magenta 1pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_T5803_Ink_Cartridge_Magenta_1pack"
+  },
+  "scan_epson_ultrachrome_t0543_ink_cartridge_magenta_1pack": {
+    "name": "Epson UltraChrome T0543 Ink Cartridge Magenta 1pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_UltraChrome_T0543_Ink_Cartridge_Magenta_1pack"
+  },
+  "scan_epson_ultrachrome_t0548_ink_cartridge_matte_black_1pack": {
+    "name": "Epson UltraChrome T0548 Ink Cartridge Matte Black 1pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Epson_UltraChrome_T0548_Ink_Cartridge_Matte_Black_1pack"
+  },
+  "scan_horse_dreams_pencil_case": {
+    "name": "Wildkin Horse Dreams Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Horse_Dreams_Pencil_Case"
+  },
+  "scan_horses_in_pink_pencil_case": {
+    "name": "Wildkin Horses in Pink Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Horses_in_Pink_Pencil_Case"
+  },
+  "scan_hp_card_invitation_kit": {
+    "name": "HP Card Invitation Kit",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HP_Card_Invitation_Kit"
+  },
+  "scan_international_paper_willamette_4_brown_bag_500count": {
+    "name": "INTERNATIONAL PAPER Willamette 4 Brown Bag 500Count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/INTERNATIONAL_PAPER_Willamette_4_Brown_Bag_500Count"
+  },
+  "scan_jawbone_up24_wireless_activity_tracker_pink_coral_l": {
+    "name": "Jawbone UP24 Wireless Activity Tracker Pink Coral L",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Jawbone_UP24_Wireless_Activity_Tracker_Pink_Coral_L"
+  },
+  "scan_kong_puppy_teething_rubber_small_pink": {
+    "name": "Kong Puppy Teething Rubber Small Pink",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kong_Puppy_Teething_Rubber_Small_Pink"
+  },
+  "scan_markings_desk_caddy": {
+    "name": "Markings Desk Caddy",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Markings_Desk_Caddy"
+  },
+  "scan_markings_letter_holder": {
+    "name": "Markings Letter Holder",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Markings_Letter_Holder"
+  },
+  "scan_office_depot_canon_cl211xl_remanufactured_ink_cartridge_tricolor": {
+    "name": "Office Depot Canon CL211XL Remanufactured Ink Cartridge TriColor",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_CL211XL_Remanufactured_Ink_Cartridge_TriColor"
+  },
+  "scan_office_depot_canon_cl_41_remanufactured_ink_cartridge_tricolor": {
+    "name": "Office Depot Canon CL 41 Remanufactured Ink Cartridge TriColor",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_CL_41_Remanufactured_Ink_Cartridge_TriColor"
+  },
+  "scan_office_depot_canon_cli36_remanufactured_ink_cartridge_tricolor": {
+    "name": "Office Depot Canon CLI36 Remanufactured Ink Cartridge TriColor",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_CLI36_Remanufactured_Ink_Cartridge_TriColor"
+  },
+  "scan_office_depot_canon_cli_221bk_ink_cartridge_black_2946b001": {
+    "name": "Office Depot Canon CLI 221BK Ink Cartridge Black 2946B001",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_CLI_221BK_Ink_Cartridge_Black_2946B001"
+  },
+  "scan_office_depot_canon_cli_8cmy_remanufactured_ink_cartridges_color_cyan_magenta_y": {
+    "name": "Office Depot Canon CLI 8CMY Remanufactured Ink Cartridges Color Cyan Magenta Yellow 3 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_CLI_8CMY_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count"
+  },
+  "scan_office_depot_canon_cli_8y_ink_cartridge_yellow_0623b002": {
+    "name": "Office Depot Canon CLI 8Y Ink Cartridge Yellow 0623B002",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_CLI_8Y_Ink_Cartridge_Yellow_0623B002"
+  },
+  "scan_office_depot_canon_pg21xl_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Canon PG21XL Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_PG21XL_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_canon_pg_240xl_ink_cartridge_black_5206b001": {
+    "name": "Office Depot Canon PG 240XL Ink Cartridge Black 5206B001",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_PG_240XL_Ink_Cartridge_Black_5206B001"
+  },
+  "scan_office_depot_canon_pgi22_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Canon PGI22 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_PGI22_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_canon_pgi35_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Canon PGI35 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_PGI35_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_canon_pgi5bk_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot Canon PGI5BK Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_Canon_PGI5BK_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_hp_2_remanufactured_ink_cartridges_color_cyan_magenta_yellow_3_co": {
+    "name": "Office Depot HP 2 Remanufactured Ink Cartridges Color Cyan Magenta Yellow 3 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_2_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count"
+  },
+  "scan_office_depot_hp_564xl_ink_cartridge_black_cn684wn": {
+    "name": "Office Depot HP 564XL Ink Cartridge Black CN684WN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_564XL_Ink_Cartridge_Black_CN684WN"
+  },
+  "scan_office_depot_hp_564xl_remanufactured_ink_cartridges_color_cyan_magenta_yellow": {
+    "name": "Office Depot HP 564XL Remanufactured Ink Cartridges Color Cyan Magenta Yellow 3 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_564XL_Remanufactured_Ink_Cartridges_Color_Cyan_Magenta_Yellow_3_count"
+  },
+  "scan_office_depot_hp_61tricolor_ink_cartridge": {
+    "name": "Office Depot HP 61Tricolor Ink Cartridge",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_61Tricolor_Ink_Cartridge"
+  },
+  "scan_office_depot_hp_71_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot HP 71 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_71_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_hp_74xl75_remanufactured_ink_cartridges_blacktricolor_2_count": {
+    "name": "Office Depot HP 74XL75 Remanufactured Ink Cartridges BlackTriColor 2 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_74XL75_Remanufactured_Ink_Cartridges_BlackTriColor_2_count"
+  },
+  "scan_office_depot_hp_75_remanufactured_ink_cartridge_tricolor": {
+    "name": "Office Depot HP 75 Remanufactured Ink Cartridge TriColor",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_75_Remanufactured_Ink_Cartridge_TriColor"
+  },
+  "scan_office_depot_hp_920xl_920_high_yield_black_and_standard_cmy_color_ink_cartridg": {
+    "name": "Office Depot HP 920XL 920 High Yield Black and Standard CMY Color Ink Cartridges",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_920XL_920_High_Yield_Black_and_Standard_CMY_Color_Ink_Cartridges"
+  },
+  "scan_office_depot_hp_932xl_ink_cartridge_black_cn053a": {
+    "name": "Office Depot HP 932XL Ink Cartridge Black CN053A",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_932XL_Ink_Cartridge_Black_CN053A"
+  },
+  "scan_office_depot_hp_950xl_ink_cartridge_black_cn045an": {
+    "name": "Office Depot HP 950XL Ink Cartridge Black CN045AN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_950XL_Ink_Cartridge_Black_CN045AN"
+  },
+  "scan_office_depot_hp_96_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot HP 96 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_96_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_office_depot_hp_98_remanufactured_ink_cartridge_black": {
+    "name": "Office Depot HP 98 Remanufactured Ink Cartridge Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Office_Depot_HP_98_Remanufactured_Ink_Cartridge_Black"
+  },
+  "scan_olive_kids_butterfly_garden_pencil_case": {
+    "name": "Wildkin Olive Kids Butterfly Garden Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Butterfly_Garden_Pencil_Case"
+  },
+  "scan_olive_kids_paisley_pencil_case": {
+    "name": "Wildkin Olive Kids Paisley Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Paisley_Pencil_Case"
+  },
+  "scan_olive_kids_robots_pencil_case": {
+    "name": "Wildkin Olive Kids Robots Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Olive_Kids_Robots_Pencil_Case"
+  },
+  "scan_paint_maker": {
+    "name": "Crayola Paint Maker",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Paint_Maker"
+  },
+  "scan_pinwheel_pencil_case": {
+    "name": "Wildkin Pinwheel Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pinwheel_Pencil_Case"
+  },
+  "scan_poppin_file_sorter_blue": {
+    "name": "Poppin File Sorter Blue",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Poppin_File_Sorter_Blue"
+  },
+  "scan_poppin_file_sorter_pink": {
+    "name": "Poppin File Sorter Pink",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Poppin_File_Sorter_Pink"
+  },
+  "scan_poppin_file_sorter_white": {
+    "name": "Poppin File Sorter White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Poppin_File_Sorter_White"
+  },
+  "scan_samsung_cltc406s_toner_cartridge_cyan_1pack": {
+    "name": "Samsung CLTC406S Toner Cartridge Cyan 1pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Samsung_CLTC406S_Toner_Cartridge_Cyan_1pack"
+  },
+  "scan_threshold_textured_damask_bath_towel_pink": {
+    "name": "Threshold Textured Damask Bath Towel Pink",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Textured_Damask_Bath_Towel_Pink"
+  },
+  "scan_victor_reversible_bookend": {
+    "name": "Victor Reversible Bookend",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Victor_Reversible_Bookend"
+  },
+  "scan_wilton_pearlized_sugar_sprinkles_525_oz_gold": {
+    "name": "Wilton Pearlized Sugar Sprinkles 525 oz Gold",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wilton_Pearlized_Sugar_Sprinkles_525_oz_Gold"
+  },
+  "scan_wishbone_pencil_case": {
+    "name": "Wildkin Wishbone Pencil Case",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wishbone_Pencil_Case"
+  },
+  "scan_5_htp": {
+    "name": "Jarrow Formulas 5 HTP",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/5_HTP"
+  },
+  "scan_allergenfree_jarrodophilus": {
+    "name": "Jarrow Formulas AllergenFree JarroDophilus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/AllergenFree_JarroDophilus"
+  },
+  "scan_aroma_stainless_steel_milk_frother_2_cup": {
+    "name": "Aroma Stainless Steel Milk Frother 2 Cup",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Aroma_Stainless_Steel_Milk_Frother_2_Cup"
+  },
+  "scan_beta_glucan": {
+    "name": "Jarrow Formulas Beta Glucan",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Beta_Glucan"
+  },
+  "scan_bifidus_balance_fos": {
+    "name": "Jarrow Formulas Bifidus Balance FOS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Bifidus_Balance_FOS"
+  },
+  "scan_black_forest_fruit_snacks_28_pack_grape": {
+    "name": "Black Forest Fruit Snacks 28 Pack Grape",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Forest_Fruit_Snacks_28_Pack_Grape"
+  },
+  "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total": {
+    "name": "Black Forest Fruit Snacks Juicy Filled Centers 10 pouches 9 oz total",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total"
+  },
+  "scan_blackcurrant_lutein": {
+    "name": "Jarrow Formulas Blackcurrant Lutein",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Blackcurrant_Lutein"
+  },
+  "scan_borage_gla240gamma_tocopherol": {
+    "name": "Jarrow Formulas Borage GLA240Gamma Tocopherol",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Borage_GLA240Gamma_Tocopherol"
+  },
+  "scan_brisk_iced_tea_lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt": {
+    "name": "Nikon Brisk Iced Tea Lemon 12 12 fl oz 355 ml cans 144 fl oz 426 lt",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt"
+  },
+  "scan_coq10": {
+    "name": "Jarrow Formulas CoQ10",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CoQ10"
+  },
+  "scan_creatine_monohydrate": {
+    "name": "Jarrow Formulas Creatine Monohydrate",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Creatine_Monohydrate"
+  },
+  "scan_crunch_girl_scouts_candy_bars_peanut_butter_creme_78_oz_box": {
+    "name": "Crunch Girl Scouts Candy Bars Peanut Butter Creme 78 oz box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Crunch_Girl_Scouts_Candy_Bars_Peanut_Butter_Creme_78_oz_box"
+  },
+  "scan_diet_pepsi_soda_cola12_pack_12_oz_cans": {
+    "name": "Diet Pepsi Soda Cola12 Pack 12 oz Cans",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Diet_Pepsi_Soda_Cola12_Pack_12_oz_Cans"
+  },
+  "scan_dim_cdg": {
+    "name": "Jarrow Formulas DIM CDG",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DIM_CDG"
+  },
+  "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g": {
+    "name": "Sony Don Franciscos Gourmet Coffee Medium Decaf 100 Colombian 12 oz 340 g",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Don_Franciscos_Gourmet_Coffee_Medium_Decaf_100_Colombian_12_oz_340_g"
+  },
+  "scan_fisherprice_make_a_match_game_thomas_friends": {
+    "name": "Fisher-Price FisherPrice Make A Match Game Thomas Friends",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FisherPrice_Make_A_Match_Game_Thomas_Friends"
+  },
+  "scan_folic_acid": {
+    "name": "Jarrow Formulas Folic Acid",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Folic_Acid"
+  },
+  "scan_fresca_peach_citrus_sparkling_flavored_soda_12_pk": {
+    "name": "Fresca Peach Citrus 12 pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Fresca_Peach_Citrus_Sparkling_Flavored_Soda_12_PK"
+  },
+  "scan_germanium_ge132": {
+    "name": "Jarrow Formulas Germanium GE132",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Germanium_GE132"
+  },
+  "scan_hyaluronic_acid": {
+    "name": "Jarrow Formulas Hyaluronic Acid",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hyaluronic_Acid"
+  },
+  "scan_inositol": {
+    "name": "Jarrow Formulas Inositol",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Inositol"
+  },
+  "scan_isorich_soy": {
+    "name": "Jarrow Formulas IsoRich Soy",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/IsoRich_Soy"
+  },
+  "scan_jarrodophilusfos_value_size": {
+    "name": "Jarrow Formulas JarroDophilusFOS Value Size",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JarroDophilusFOS_Value_Size"
+  },
+  "scan_jarrow_formulas_glucosamine_hci_mega_1000_100_ct": {
+    "name": "Jarrow Formulas Glucosamine Hci Mega 1000 100 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Jarrow_Formulas_Glucosamine_Hci_Mega_1000_100_ct"
+  },
+  "scan_jarrow_glucosamine_chondroitin_combination_120_caps": {
+    "name": "Jarrow Glucosamine Chondroitin Combination 120 Caps",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Jarrow_Glucosamine_Chondroitin_Combination_120_Caps"
+  },
+  "scan_ks_chocolate_cube_box_assortment_by_neuhaus_2010_ounces": {
+    "name": "KS Chocolate Cube Box Assortment By Neuhaus 2010 Ounces",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/KS_Chocolate_Cube_Box_Assortment_By_Neuhaus_2010_Ounces"
+  },
+  "scan_lactoferrin": {
+    "name": "Jarrow Formulas Lactoferrin",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lactoferrin"
+  },
+  "scan_little_debbie_chocolate_cupcakes_8_ct": {
+    "name": "Little Debbie Chocolate Cupcakes 8 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Little_Debbie_Chocolate_Cupcakes_8_ct"
+  },
+  "scan_little_debbie_cloud_cakes_10_ct": {
+    "name": "Little Debbie Cloud Cakes 10 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Little_Debbie_Cloud_Cakes_10_ct"
+  },
+  "scan_little_debbie_donut_sticks_6_cake_donuts_10_oz_total": {
+    "name": "Little Debbie Donut Sticks 6 cake donuts 10 oz total",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Little_Debbie_Donut_Sticks_6_cake_donuts_10_oz_total"
+  },
+  "scan_ltyrosine": {
+    "name": "Jarrow Formulas LTyrosine",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LTyrosine"
+  },
+  "scan_lutein": {
+    "name": "Jarrow Formulas Lutein",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lutein"
+  },
+  "scan_mastic_gum": {
+    "name": "Jarrow Formulas Mastic Gum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mastic_Gum"
+  },
+  "scan_mk7": {
+    "name": "Jarrow Formulas MK7",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MK7"
+  },
+  "scan_nattomax": {
+    "name": "Jarrow Formulas NattoMax",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/NattoMax"
+  },
+  "scan_nescafe_16count_dolce_gusto_cappuccino_capsules": {
+    "name": "Nescafe 16Count Dolce Gusto Cappuccino Capsules",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules"
+  },
+  "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g": {
+    "name": "Nescafe Memento Latte Caramel 8 08 oz 23 g packets 64 oz 184 g",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Memento_Latte_Caramel_8_08_oz_23_g_packets_64_oz_184_g"
+  },
+  "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct": {
+    "name": "Nescafe Momento Mocha Specialty Coffee Mix 8 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Momento_Mocha_Specialty_Coffee_Mix_8_ct"
+  },
+  "scan_nescafe_nescafe_tc_stks_decaf_6_ct": {
+    "name": "Nescafe Nescafe Tc Stks Decaf 6 Ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT"
+  },
+  "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz": {
+    "name": "Nescafe Tasters Choice Instant Coffee Decaf House Blend Light 7 oz",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz"
+  },
+  "scan_nestl_skinny_cow_heavenly_crisp_candy_bar_chocolate_raspberry_6_pack_462_oz_to": {
+    "name": "Nestlé Skinny Cow Heavenly Crisp",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestl_Skinny_Cow_Heavenly_Crisp_Candy_Bar_Chocolate_Raspberry_6_pack_462_oz_total"
+  },
+  "scan_nestle_candy_19_oz_butterfinger_singles_116567": {
+    "name": "Nestle Candy 19 oz Butterfinger Singles 116567",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Candy_19_oz_Butterfinger_Singles_116567"
+  },
+  "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz": {
+    "name": "Nestle Carnation Cinnamon Coffeecake Kit 1913OZ",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ"
+  },
+  "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister": {
+    "name": "Nestle Nesquik Chocolate Powder Flavored Milk Additive 109 Oz Canister",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister"
+  },
+  "scan_nestle_nips_hard_candy_peanut_butter": {
+    "name": "Nestle Nips Hard Candy Peanut Butter",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Nips_Hard_Candy_Peanut_Butter"
+  },
+  "scan_nestle_pure_life_exotics_sparkling_water_strawberry_dragon_fruit_8_count_12_fl": {
+    "name": "Nestle Pure Life Exotics Sparkling Water Strawberry Dragon Fruit 8 count 12 fl oz can",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Pure_Life_Exotics_Sparkling_Water_Strawberry_Dragon_Fruit_8_count_12_fl_oz_can"
+  },
+  "scan_nestle_raisinets_milk_chocolate_35_oz_992_g": {
+    "name": "Nestlé Raisinets Milk Chocolate",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Raisinets_Milk_Chocolate_35_oz_992_g"
+  },
+  "scan_nestle_skinny_cow_dreamy_clusters_candy_dark_chocolate_6_pack_1_oz_pouches": {
+    "name": "Nestle Skinny Cow Dreamy Clusters Candy Dark Chocolate 6 pack 1 oz pouches",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Skinny_Cow_Dreamy_Clusters_Candy_Dark_Chocolate_6_pack_1_oz_pouches"
+  },
+  "scan_nips_hard_candy_rich_creamy_butter_rum_4_oz_1133_g": {
+    "name": "Nestlé Nips Butter Rum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nips_Hard_Candy_Rich_Creamy_Butter_Rum_4_oz_1133_g"
+  },
+  "scan_now_designs_snack_bags_bicycle_2_count": {
+    "name": "Now Designs Snack Bags Bicycle 2 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Now_Designs_Snack_Bags_Bicycle_2_count"
+  },
+  "scan_orbit_bubblemint_mini_bottle_6_ct": {
+    "name": "Orbit Bubblemint Mini Bottle 6 ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Orbit_Bubblemint_Mini_Bottle_6_ct"
+  },
+  "scan_organic_whey_protein_unflavored": {
+    "name": "Jarrow Formulas Organic Whey Protein Unflavored",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Organic_Whey_Protein_Unflavored"
+  },
+  "scan_organic_whey_protein_vanilla": {
+    "name": "Jarrow Formulas Organic Whey Protein Vanilla",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Organic_Whey_Protein_Vanilla"
+  },
+  "scan_pepsi_caffeine_free_diet_12_ct": {
+    "name": "Pepsi Caffeine Free Diet 12 CT",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pepsi_Caffeine_Free_Diet_12_CT"
+  },
+  "scan_pepsi_cola_caffeine_free_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt": {
+    "name": "Pepsi Cola Caffeine Free 12 12 fl oz 355 ml cans 144 fl oz 426 lt",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pepsi_Cola_Caffeine_Free_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt"
+  },
+  "scan_pepsi_cola_wild_cherry_diet_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt": {
+    "name": "Pepsi Cola Wild Cherry Diet 12 12 fl oz 355 ml cans 144 fl oz 426 lt",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pepsi_Cola_Wild_Cherry_Diet_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt"
+  },
+  "scan_pepsi_max_cola_zero_calorie_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt": {
+    "name": "Pepsi Max Cola Zero Calorie 12 12 fl oz 355 ml cans 144 fl oz 426 lt",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pepsi_Max_Cola_Zero_Calorie_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt"
+  },
+  "scan_pepsi_next_cacrv": {
+    "name": "Pepsi Next Cacrv",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PEPSI_NEXT_CACRV"
+  },
+  "scan_pet_dophilus_powder": {
+    "name": "Jarrow Formulas Pet Dophilus powder",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pet_Dophilus_powder"
+  },
+  "scan_phillips_milk_of_magnesia_saline_laxative_liquid_original": {
+    "name": "Phillips Milk of Magnesia Saline Laxative Liquid Original",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Phillips_Milk_of_Magnesia_Saline_Laxative_Liquid_Original"
+  },
+  "scan_phosphomega": {
+    "name": "Jarrow Formulas PhosphOmega",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PhosphOmega"
+  },
+  "scan_polar_herring_fillets_smoked_peppered_705_oz_total": {
+    "name": "Polar Herring Fillets Smoked Peppered 705 oz total",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Polar_Herring_Fillets_Smoked_Peppered_705_oz_total"
+  },
+  "scan_prostate_optimizer": {
+    "name": "Jarrow Formulas Prostate Optimizer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Prostate_Optimizer"
+  },
+  "scan_qabsorb_coq10": {
+    "name": "Jarrow Formulas QAbsorb CoQ10",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/QAbsorb_CoQ10"
+  },
+  "scan_qhpomegranate": {
+    "name": "Jarrow Formulas QHPomegranate",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/QHPomegranate"
+  },
+  "scan_quercetin_500": {
+    "name": "Jarrow Formulas Quercetin 500",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Quercetin_500"
+  },
+  "scan_readytouse_rolled_fondant_pure_white_24_oz_box": {
+    "name": "Ready-to-Use ReadytoUse Rolled Fondant Pure White 24 oz box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ReadytoUse_Rolled_Fondant_Pure_White_24_oz_box"
+  },
+  "scan_saccharomyces_boulardii_mos_value_size": {
+    "name": "Jarrow Formulas Saccharomyces Boulardii MOS Value Size",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Saccharomyces_Boulardii_MOS_Value_Size"
+  },
+  "scan_snack_catcher_snack_dispenser": {
+    "name": "Munchkin Snack Catcher Snack Dispenser",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Snack_Catcher_Snack_Dispenser"
+  },
+  "scan_squirt_strain_fruit_basket": {
+    "name": "Munchkin Squirt Strain Fruit Basket",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Squirt_Strain_Fruit_Basket"
+  },
+  "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count": {
+    "name": "Swiss Miss Hot Cocoa KCups Milk Chocolate 12 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count"
+  },
+  "scan_theanine": {
+    "name": "Jarrow Formulas Theanine",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Theanine"
+  },
+  "scan_twinlab_100_whey_protein_fuel_chocolate": {
+    "name": "Twinlab Fuel Twinlab 100 Whey Protein Fuel Chocolate",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Twinlab_100_Whey_Protein_Fuel_Chocolate"
+  },
+  "scan_twinlab_100_whey_protein_fuel_vanilla": {
+    "name": "Twinlab Fuel Twinlab 100 Whey Protein Fuel Vanilla",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Twinlab_100_Whey_Protein_Fuel_Vanilla"
+  },
+  "scan_twinlab_nitric_fuel": {
+    "name": "Twinlab Fuel Twinlab Nitric Fuel",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Twinlab_Nitric_Fuel"
+  },
+  "scan_twinlab_premium_creatine_fuel_powder": {
+    "name": "Twinlab Fuel Twinlab Premium Creatine Fuel Powder",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Twinlab_Premium_Creatine_Fuel_Powder"
+  },
+  "scan_vans_cereal_honey_nut_crunch_11_oz_box": {
+    "name": "Van’s Honey Nut Crunch cereal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box"
+  },
+  "scan_vans_fire_roasted_veggie_crackers_gluten_free": {
+    "name": "Van’s Fire Roasted Veggie Crackers",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/VANS_FIRE_ROASTED_VEGGIE_CRACKERS_GLUTEN_FREE"
+  },
+  "scan_weston_no_22_cajun_jerky_tonic_12_fl_oz": {
+    "name": "Weston No 22 Cajun Jerky Tonic 12 fl oz",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Weston_No_22_Cajun_Jerky_Tonic_12_fl_oz_nLj64ZnGwDh"
+  },
+  "scan_weston_no_33_signature_sausage_tonic_12_fl_oz": {
+    "name": "Weston No 33 Signature Sausage Tonic 12 fl oz",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Weston_No_33_Signature_Sausage_Tonic_12_fl_oz"
+  },
+  "scan_whey_protein_3_flavor_variety_pack_12_packets": {
+    "name": "Jarrow Formulas Whey Protein 3 Flavor Variety Pack 12 Packets",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Whey_Protein_3_Flavor_Variety_Pack_12_Packets"
+  },
+  "scan_whey_protein_chocolate_12_packets": {
+    "name": "Jarrow Formulas Whey Protein Chocolate 12 Packets",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Whey_Protein_Chocolate_12_Packets"
+  },
+  "scan_whey_protein_vanilla": {
+    "name": "Jarrow Formulas Whey Protein Vanilla",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Whey_Protein_Vanilla"
+  },
+  "scan_whey_protein_vanilla_12_packets": {
+    "name": "Jarrow Formulas Whey Protein Vanilla 12 Packets",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Whey_Protein_Vanilla_12_Packets"
+  },
+  "scan_womens_multi_13": {
+    "name": "Jarrow Formulas Womens Multi 13",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Womens_Multi_13"
+  },
+  "scan_wrigley_orbit_mint_variety_18_count": {
+    "name": "Wrigley Orbit Mint Variety 18 Count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wrigley_Orbit_Mint_Variety_18_Count"
+  },
+  "scan_xyli_pure_xylitol": {
+    "name": "Jarrow Formulas Xyli Pure Xylitol",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Xyli_Pure_Xylitol"
+  },
+  "scan_black_elderberry_syrup_54_oz_gaia_herbs": {
+    "name": "Black Elderberry Syrup 54 oz Gaia Herbs",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Elderberry_Syrup_54_oz_Gaia_Herbs"
+  },
+  "scan_circo_fish_toothbrush_holder_14995988": {
+    "name": "Circo Fish Toothbrush Holder 14995988",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Circo_Fish_Toothbrush_Holder_14995988"
+  },
+  "scan_femdophilus": {
+    "name": "Jarrow Formulas FemDophilus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FemDophilus"
+  },
+  "scan_jarrosil_activated_silicon": {
+    "name": "Jarrow Formulas JarroSil Activated Silicon",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JarroSil_Activated_Silicon"
+  },
+  "scan_just_for_men_mustache_beard_brushin_hair_color_gel_kit_jet_black_m60": {
+    "name": "Just For Men Mustache Beard Brushin Hair Color Gel Kit Jet Black M60",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Just_For_Men_Mustache_Beard_Brushin_Hair_Color_Gel_Kit_Jet_Black_M60"
+  },
+  "scan_just_for_men_mustache_beard_brushin_hair_color_gel_mediumdark_brown_m40": {
+    "name": "Just For Men Mustache Beard Brushin Hair Color Gel MediumDark Brown M40",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Just_For_Men_Mustache_Beard_Brushin_Hair_Color_Gel_MediumDark_Brown_M40"
+  },
+  "scan_just_for_men_shampoo_in_haircolor_darkest_brown_50": {
+    "name": "Just For Men Shampoo In Haircolor Darkest Brown 50",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Just_For_Men_Shampoo_In_Haircolor_Darkest_Brown_50"
+  },
+  "scan_just_for_men_shampooin_haircolor_jet_black_60": {
+    "name": "Just For Men ShampooIn Haircolor Jet Black 60",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Just_For_Men_ShampooIn_Haircolor_Jet_Black_60"
+  },
+  "scan_just_for_men_shampooin_haircolor_light_brown_25": {
+    "name": "Just For Men ShampooIn Haircolor Light Brown 25",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Just_For_Men_ShampooIn_Haircolor_Light_Brown_25"
+  },
+  "scan_kotex_u_barely_there_liners_thin_60_count": {
+    "name": "Kotex U Barely There Liners Thin 60 count",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kotex_U_Barely_There_Liners_Thin_60_count"
+  },
+  "scan_kotex_u_tween_pads_16_pads": {
+    "name": "Kimberly Clark Corp. Kotex U Tween Pads 16 pads",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Kotex_U_Tween_Pads_16_pads"
+  },
+  "scan_krill_oil": {
+    "name": "Jarrow Formulas Krill Oil",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Krill_Oil"
+  },
+  "scan_marc_anthony_skip_professional_oil_of_morocco_conditioner_with_argan_oil": {
+    "name": "Marc Anthony Skip Professional Oil of Morocco Conditioner with Argan Oil",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil"
+  },
+  "scan_marc_anthony_strictly_curls_curl_envy_perfect_curl_cream_6_fl_oz_bottle": {
+    "name": "Marc Anthony Strictly Curls Curl Envy Perfect Curl Cream 6 fl oz bottle",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Marc_Anthony_Strictly_Curls_Curl_Envy_Perfect_Curl_Cream_6_fl_oz_bottle"
+  },
+  "scan_marc_anthony_true_professional_oil_of_morocco_argan_oil_treatment": {
+    "name": "Marc Anthony True Professional Oil of Morocco Argan Oil Treatment",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Marc_Anthony_True_Professional_Oil_of_Morocco_Argan_Oil_Treatment"
+  },
+  "scan_marc_anthony_true_professional_strictly_curls_curl_defining_lotion": {
+    "name": "Marc Anthony True Professional Strictly Curls Curl Defining Lotion",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Marc_Anthony_True_Professional_Strictly_Curls_Curl_Defining_Lotion"
+  },
+  "scan_perricoen_md_no_concealer_concealer": {
+    "name": "Perricone MD Perricoen MD No Concealer Concealer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricoen_MD_No_Concealer_Concealer"
+  },
+  "scan_perricone_md_acylglutathione_deep_crease_serum": {
+    "name": "Perricone MD AcylGlutathione Deep Crease Serum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_AcylGlutathione_Deep_Crease_Serum"
+  },
+  "scan_perricone_md_acylglutathione_eye_lid_serum": {
+    "name": "Perricone MD AcylGlutathione Eye Lid Serum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_AcylGlutathione_Eye_Lid_Serum"
+  },
+  "scan_perricone_md_best_of_perricone_7piece_collection": {
+    "name": "Perricone MD Best of Perricone 7Piece Collection",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Best_of_Perricone_7Piece_Collection_MEGsO6GIsyL"
+  },
+  "scan_perricone_md_blue_plasma_orbital": {
+    "name": "Perricone MD Blue Plasma Orbital",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Blue_Plasma_Orbital"
+  },
+  "scan_perricone_md_chia_serum": {
+    "name": "Perricone MD Chia Serum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Chia_Serum"
+  },
+  "scan_perricone_md_cold_plasma": {
+    "name": "Perricone MD Cold Plasma",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Cold_Plasma"
+  },
+  "scan_perricone_md_cold_plasma_body": {
+    "name": "Perricone MD Cold Plasma Body",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Cold_Plasma_Body"
+  },
+  "scan_perricone_md_face_finishing_moisturizer": {
+    "name": "Perricone MD Face Finishing Moisturizer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Face_Finishing_Moisturizer"
+  },
+  "scan_perricone_md_face_finishing_moisturizer_4_oz": {
+    "name": "Perricone MD Face Finishing Moisturizer 4 oz",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Face_Finishing_Moisturizer_4_oz"
+  },
+  "scan_perricone_md_firming_neck_therapy_treatment": {
+    "name": "Perricone MD Firming Neck Therapy Treatment",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Firming_Neck_Therapy_Treatment"
+  },
+  "scan_perricone_md_health_weight_management_supplements": {
+    "name": "Perricone MD Health Weight Management Supplements",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Health_Weight_Management_Supplements"
+  },
+  "scan_perricone_md_high_potency_evening_repair": {
+    "name": "Perricone MD High Potency Evening Repair",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_High_Potency_Evening_Repair"
+  },
+  "scan_perricone_md_hypoallergenic_firming_eye_cream_05_oz": {
+    "name": "Perricone MD Hypoallergenic Firming Eye Cream 05 oz",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Hypoallergenic_Firming_Eye_Cream_05_oz"
+  },
+  "scan_perricone_md_hypoallergenic_gentle_cleanser": {
+    "name": "Perricone MD Hypoallergenic Gentle Cleanser",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Hypoallergenic_Gentle_Cleanser"
+  },
+  "scan_perricone_md_neuropeptide_facial_conformer": {
+    "name": "Perricone MD Neuropeptide Facial Conformer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Neuropeptide_Facial_Conformer"
+  },
+  "scan_perricone_md_neuropeptide_firming_moisturizer": {
+    "name": "Perricone MD Neuropeptide Firming Moisturizer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Neuropeptide_Firming_Moisturizer"
+  },
+  "scan_perricone_md_no_bronzer_bronzer": {
+    "name": "Perricone MD No Bronzer Bronzer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_No_Bronzer_Bronzer"
+  },
+  "scan_perricone_md_no_foundation_foundation_no_1": {
+    "name": "Perricone MD No Foundation Foundation No 1",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_No_Foundation_Foundation_No_1"
+  },
+  "scan_perricone_md_no_foundation_serum": {
+    "name": "Perricone MD No Foundation Serum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_No_Foundation_Serum"
+  },
+  "scan_perricone_md_no_lipstick_lipstick": {
+    "name": "Perricone MD No Lipstick Lipstick",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_No_Lipstick_Lipstick"
+  },
+  "scan_perricone_md_no_mascara_mascara": {
+    "name": "Perricone MD No Mascara Mascara",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_No_Mascara_Mascara"
+  },
+  "scan_perricone_md_nutritive_cleanser": {
+    "name": "Perricone MD Nutritive Cleanser",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Nutritive_Cleanser"
+  },
+  "scan_perricone_md_omega_3_supplements": {
+    "name": "Perricone MD Omega 3 Supplements",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Omega_3_Supplements"
+  },
+  "scan_perricone_md_ovm": {
+    "name": "Perricone MD OVM",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_OVM"
+  },
+  "scan_perricone_md_photo_plasma": {
+    "name": "Perricone MD Photo Plasma",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Photo_Plasma"
+  },
+  "scan_perricone_md_skin_clear_supplements": {
+    "name": "Perricone MD Skin Clear Supplements",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Skin_Clear_Supplements"
+  },
+  "scan_perricone_md_skin_total_body_supplements": {
+    "name": "Perricone MD Skin Total Body Supplements",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Skin_Total_Body_Supplements"
+  },
+  "scan_perricone_md_super_berry_powder_with_acai_supplements": {
+    "name": "Perricone MD Super Berry Powder with Acai Supplements",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Super_Berry_Powder_with_Acai_Supplements"
+  },
+  "scan_perricone_md_the_cold_plasma_face_eyes_duo": {
+    "name": "Perricone MD The Cold Plasma Face Eyes Duo",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_The_Cold_Plasma_Face_Eyes_Duo"
+  },
+  "scan_perricone_md_the_crease_cure_duo": {
+    "name": "Perricone MD The Crease Cure Duo",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_The_Crease_Cure_Duo"
+  },
+  "scan_perricone_md_the_metabolic_formula_supplements": {
+    "name": "Perricone MD The Metabolic Formula Supplements",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_The_Metabolic_Formula_Supplements"
+  },
+  "scan_perricone_md_the_power_treatments": {
+    "name": "Perricone MD The Power Treatments",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_The_Power_Treatments"
+  },
+  "scan_perricone_md_vitamin_c_ester_15": {
+    "name": "Perricone MD Vitamin C Ester 15",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Vitamin_C_Ester_15"
+  },
+  "scan_perricone_md_vitamin_c_ester_serum": {
+    "name": "Perricone MD Vitamin C Ester Serum",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Perricone_MD_Vitamin_C_Ester_Serum"
+  },
+  "scan_phillips_caplets_size_24": {
+    "name": "Philips Phillips Caplets Size 24",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Phillips_Caplets_Size_24"
+  },
+  "scan_phillips_colon_health_probiotic_capsule": {
+    "name": "Phillips Colon Health Probiotic Capsule",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Phillips_Colon_Health_Probiotic_Capsule"
+  },
+  "scan_phillips_stool_softener_liquid_gels_30_liquid_gels": {
+    "name": "Philips Phillips Stool Softener Liquid Gels 30 liquid gels",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Phillips_Stool_Softener_Liquid_Gels_30_liquid_gels"
+  },
+  "scan_poise_ultimate_pads_long": {
+    "name": "Kimberly Clark Corp. Poise Ultimate Pads Long",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Poise_Ultimate_Pads_Long"
+  },
+  "scan_same_200": {
+    "name": "Jarrow Formulas SAMe 200",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SAMe_200"
+  },
+  "scan_sleep_optimizer": {
+    "name": "Jarrow Formulas Sleep Optimizer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sleep_Optimizer"
+  },
+  "scan_tena_pads_heavy_long_42_pads": {
+    "name": "Sony Ericsson Tena Pads Heavy Long 42 pads",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tena_Pads_Heavy_Long_42_pads"
+  },
+  "scan_threshold_bamboo_ceramic_soap_dish": {
+    "name": "Threshold Bamboo Ceramic Soap Dish",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bamboo_Ceramic_Soap_Dish"
+  },
+  "scan_u_by_kotex_cleanwear_heavy_flow_pads_32_ct": {
+    "name": "Kimberly Clark Corp. U By Kotex Cleanwear Heavy Flow Pads 32 Ct",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/U_By_Kotex_Cleanwear_Heavy_Flow_Pads_32_Ct"
+  },
+  "scan_u_by_kotex_sleek_regular_unscented_tampons_36_ct_box": {
+    "name": "Kimberly Clark Corp. U By Kotex Sleek Regular Unscented Tampons 36 Ct Box",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/U_By_Kotex_Sleek_Regular_Unscented_Tampons_36_Ct_Box"
+  },
+  "scan_ultra_jarrodophilus": {
+    "name": "Jarrow Formulas Ultra JarroDophilus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Ultra_JarroDophilus"
+  },
+  "scan_womens_bluefish_2eye_boat_shoe_in_white_tumbled": {
+    "name": "Sperry Top-Sider Womens Bluefish 2Eye Boat Shoe in White Tumbled",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Womens_Bluefish_2Eye_Boat_Shoe_in_White_Tumbled_YG44xIePRHw"
+  },
+  "scan_yumyum_d3_liquid": {
+    "name": "Jarrow Formulas YumYum D3 Liquid",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/YumYum_D3_Liquid"
+  },
+  "scan_3m_antislip_surfacing_light_duty_white": {
+    "name": "3M Antislip Surfacing Light Duty White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3M_Antislip_Surfacing_Light_Duty_White"
+  },
+  "scan_3m_vinyl_tape_green_1_x_36_yd": {
+    "name": "3M Vinyl Tape Green 1 x 36 yd",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3M_Vinyl_Tape_Green_1_x_36_yd"
+  },
+  "scan_arm_hammer_diaper_pail_refills_12_pack": {
+    "name": "Munchkin Arm Hammer Diaper Pail Refills 12 Pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Arm_Hammer_Diaper_Pail_Refills_12_Pack_MFWkmoweejt"
+  },
+  "scan_cole_hardware_antislip_surfacing_material_white": {
+    "name": "Cole Hardware Antislip Surfacing Material White",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Antislip_Surfacing_Material_White"
+  },
+  "scan_cole_hardware_antislip_surfacing_white_2_x_60": {
+    "name": "Cole Hardware Antislip Surfacing White 2 x 60",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Antislip_Surfacing_White_2_x_60"
+  },
+  "scan_cole_hardware_butter_dish_square_red": {
+    "name": "Cole Hardware Butter Dish Square Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Butter_Dish_Square_Red"
+  },
+  "scan_cole_hardware_hammer_black": {
+    "name": "Cole Hardware Hammer Black",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Hammer_Black"
+  },
+  "scan_cole_hardware_mini_honey_dipper": {
+    "name": "Cole Hardware Mini Honey Dipper",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Mini_Honey_Dipper"
+  },
+  "scan_cole_hardware_school_bell_solid_brass_38": {
+    "name": "Cole Hardware School Bell Solid Brass 38",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_School_Bell_Solid_Brass_38"
+  },
+  "scan_craftsman_grip_screwdriver_phillips_cushion": {
+    "name": "Craftsman Grip Screwdriver Phillips Cushion",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Craftsman_Grip_Screwdriver_Phillips_Cushion"
+  },
+  "scan_heavyduty_flashlight": {
+    "name": "Heavy-Duty HeavyDuty Flashlight",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HeavyDuty_Flashlight"
+  },
+  "scan_magnifying_glassassrt": {
+    "name": "Magnifying Glassassrt",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Magnifying_Glassassrt"
+  },
+  "scan_pony_c_clamp_1440": {
+    "name": "Pony C Clamp 1440",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pony_C_Clamp_1440"
+  },
+  "scan_shurtape_30_day_removal_uv_delct_15": {
+    "name": "Shurtape 30 Day Removal UV Delct 15",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Shurtape_30_Day_Removal_UV_Delct_15"
+  },
+  "scan_shurtape_gaffers_tape_silver_2_x_60_yd": {
+    "name": "Shurtape Gaffers Tape Silver 2 x 60 yd",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Shurtape_Gaffers_Tape_Silver_2_x_60_yd"
+  },
+  "scan_shurtape_tape_purple_cp28": {
+    "name": "Shurtape Tape Purple CP28",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Shurtape_Tape_Purple_CP28"
+  },
+  "scan_2_of_jenga_classic_game": {
+    "name": "Hasbro 2 of Jenga Classic Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/2_of_Jenga_Classic_Game"
+  },
+  "scan_30_construction_set": {
+    "name": "PlanToys 30 Construction Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/30_CONSTRUCTION_SET"
+  },
+  "scan_3d_dollhouse": {
+    "name": "3D Dollhouse",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_TablePurple"
+  },
+  "scan_3d_dollhouse_happy_brother": {
+    "name": "3D Dollhouse Happy Brother",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_Happy_Brother"
+  },
+  "scan_3d_dollhouse_lamp": {
+    "name": "3D Dollhouse Lamp",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_Lamp"
+  },
+  "scan_3d_dollhouse_refrigerator": {
+    "name": "3D Dollhouse Refrigerator",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_Refrigerator"
+  },
+  "scan_3d_dollhouse_sink": {
+    "name": "3D Dollhouse Sink",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_Sink"
+  },
+  "scan_3d_dollhouse_sofa": {
+    "name": "3D Dollhouse Sofa",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_Sofa"
+  },
+  "scan_3d_dollhouse_swing": {
+    "name": "3D Dollhouse Swing",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/3D_Dollhouse_Swing"
+  },
+  "scan_50_blocks": {
+    "name": "PlanToys 50 BLOCKS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/50_BLOCKS"
+  },
+  "scan_60_construction_set": {
+    "name": "PlanToys 60 Construction Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/60_CONSTRUCTION_SET"
+  },
+  "scan_air_hogs_wind_flyers_set_airplane_red": {
+    "name": "Air Hogs Wind Flyers Set Airplane Red",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Air_Hogs_Wind_Flyers_Set_Airplane_Red"
+  },
+  "scan_alphabet_az_gradient": {
+    "name": "PlanToys Alphabet Az Gradient",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ALPHABET_AZ_GRADIENT"
+  },
+  "scan_android_figure_chrome": {
+    "name": "Android Figure Chrome",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Android_Figure_Chrome"
+  },
+  "scan_android_figure_orange": {
+    "name": "Android Figure Orange",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Android_Figure_Orange"
+  },
+  "scan_android_figure_panda": {
+    "name": "Android Figure Panda",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Android_Figure_Panda"
+  },
+  "scan_android_lego": {
+    "name": "Android Lego",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Android_Lego"
+  },
+  "scan_animal_planet_foam_2headed_dragon": {
+    "name": "Animal Planet Foam 2Headed Dragon",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Animal_Planet_Foam_2Headed_Dragon"
+  },
+  "scan_apples_to_apples_kids_edition": {
+    "name": "Apples to Apples Kids Edition",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Apples_to_Apples_Kids_Edition"
+  },
+  "scan_assorted_vegetable_set": {
+    "name": "PlanToys Assorted Vegetable Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ASSORTED_VEGETABLE_SET"
+  },
+  "scan_avengers_gamma_green_smash_fists": {
+    "name": "Hasbro Avengers Gamma Green Smash Fists",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Avengers_Gamma_Green_Smash_Fists"
+  },
+  "scan_racoon": {
+    "name": "Racoon",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Racoon"
+  },
+  "scan_baby_car": {
+    "name": "PlanToys BABY CAR",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BABY_CAR"
+  },
+  "scan_baby_elements_stacking_cups": {
+    "name": "Toys R Us Baby Elements Stacking Cups",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Baby_Elements_Stacking_Cups"
+  },
+  "scan_bagel_with_cheese": {
+    "name": "PlanToys Bagel With Cheese",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BAGEL_WITH_CHEESE"
+  },
+  "scan_baking_utensils": {
+    "name": "PlanToys Baking Utensils",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BAKING_UTENSILS"
+  },
+  "scan_balancing_cactus": {
+    "name": "PlanToys Balancing Cactus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BALANCING_CACTUS"
+  },
+  "scan_balderdash_game": {
+    "name": "Mattel Games Balderdash Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Balderdash_Game"
+  },
+  "scan_bathroom_classic": {
+    "name": "PlanToys Bathroom Classic",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BATHROOM_CLASSIC"
+  },
+  "scan_bathroom_furniture_set_1": {
+    "name": "PlanToys Bathroom Furniture Set 1",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BATHROOM_FURNITURE_SET_1"
+  },
+  "scan_bedroom_classic": {
+    "name": "PlanToys Bedroom Classic",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BEDROOM_CLASSIC"
+  },
+  "scan_bedroom_neo": {
+    "name": "PlanToys BEDROOM NEO",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BEDROOM_NEO"
+  },
+  "scan_bird_rattle": {
+    "name": "PlanToys BIRD RATTLE",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BIRD_RATTLE"
+  },
+  "scan_braille_alphabet_az": {
+    "name": "PlanToys Braille Alphabet Az",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BRAILLE_ALPHABET_AZ"
+  },
+  "scan_breakfast_menu": {
+    "name": "PlanToys Breakfast Menu",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BREAKFAST_MENU"
+  },
+  "scan_breyer_horse_of_the_year_2015": {
+    "name": "Breyer Horse Of The Year 2015",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Breyer_Horse_Of_The_Year_2015"
+  },
+  "scan_build_a_robot": {
+    "name": "PlanToys Build A Robot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BUILD_A_ROBOT"
+  },
+  "scan_build_a_zoo": {
+    "name": "PlanToys BUILD A ZOO",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BUILD_A_ZOO"
+  },
+  "scan_bunny_racer": {
+    "name": "PlanToys BUNNY RACER",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BUNNY_RACER"
+  },
+  "scan_bunny_rattle": {
+    "name": "PlanToys BUNNY RATTLE",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BUNNY_RATTLE"
+  },
+  "scan_car_carrier_train": {
+    "name": "PlanToys Car Carrier Train",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CAR_CARRIER_TRAIN"
+  },
+  "scan_carsii": {
+    "name": "PlanToys CARSII",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CARSII"
+  },
+  "scan_castle_blocks": {
+    "name": "PlanToys Castle Blocks",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CASTLE_BLOCKS"
+  },
+  "scan_chicken_nesting": {
+    "name": "PlanToys Chicken Nesting",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CHICKEN_NESTING"
+  },
+  "scan_chicken_racer": {
+    "name": "PlanToys Chicken Racer",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CHICKEN_RACER"
+  },
+  "scan_children_bedroom_classic": {
+    "name": "PlanToys Children Bedroom Classic",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CHILDREN_BEDROOM_CLASSIC"
+  },
+  "scan_childrens_room_neo": {
+    "name": "PlanToys Childrens Room Neo",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CHILDRENS_ROOM_NEO"
+  },
+  "scan_city_taxi_police_car": {
+    "name": "PlanToys City Taxi Police Car",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CITY_TAXI_POLICE_CAR"
+  },
+  "scan_clue_board_game_classic_edition": {
+    "name": "Hasrbo Clue Board Game Classic Edition",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Clue_Board_Game_Classic_Edition"
+  },
+  "scan_coast_guard_boat": {
+    "name": "PlanToys Coast Guard Boat",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/COAST_GUARD_BOAT"
+  },
+  "scan_cone_sorting": {
+    "name": "PlanToys CONE SORTING",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CONE_SORTING"
+  },
+  "scan_connect_4_launchers": {
+    "name": "Hasbro Connect 4 Launchers",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Connect_4_Launchers"
+  },
+  "scan_cootie_game": {
+    "name": "Hasbro Cootie Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cootie_Game"
+  },
+  "scan_creative_blocks_35_mm": {
+    "name": "PlanToys Creative Blocks 35 Mm",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/CREATIVE_BLOCKS_35_MM"
+  },
+  "scan_dancing_alligator": {
+    "name": "PlanToys Dancing Alligator",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DANCING_ALLIGATOR"
+  },
+  "scan_dining_room_classic": {
+    "name": "PlanToys Dining Room Classic",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DINING_ROOM_CLASSIC"
+  },
+  "scan_dinning_room_furniture_set_1": {
+    "name": "PlanToys Dinning Room Furniture Set 1",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DINNING_ROOM_FURNITURE_SET_1"
+  },
+  "scan_dino_3": {
+    "name": "VITRUVIUS Dino 3",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dino_3"
+  },
+  "scan_dino_4": {
+    "name": "VITRUVIUS Dino 4",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dino_4"
+  },
+  "scan_dino_5": {
+    "name": "VITRUVIUS Dino 5",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dino_5"
+  },
+  "scan_dog": {
+    "name": "Dog",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Dog"
+  },
+  "scan_doll_family": {
+    "name": "PlanToys DOLL FAMILY",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/DOLL_FAMILY"
+  },
+  "scan_elephant": {
+    "name": "Elephant",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Elephant"
+  },
+  "scan_fairy_tale_blocks": {
+    "name": "PlanToys Fairy Tale Blocks",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FAIRY_TALE_BLOCKS"
+  },
+  "scan_farm_animal": {
+    "name": "PlanToys FARM ANIMAL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FARM_ANIMAL"
+  },
+  "scan_fire_engine": {
+    "name": "PlanToys FIRE ENGINE",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FIRE_ENGINE"
+  },
+  "scan_fire_truck": {
+    "name": "PlanToys FIRE TRUCK",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FIRE_TRUCK"
+  },
+  "scan_firefly_clue_board_game": {
+    "name": "Hasbro Firefly Clue Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Firefly_Clue_Board_Game"
+  },
+  "scan_fisher_price_classic_toys_buzzy_bee": {
+    "name": "Fisher price Classic Toys Buzzy Bee",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Fisher_price_Classic_Toys_Buzzy_Bee"
+  },
+  "scan_fishing_game": {
+    "name": "PlanToys FISHING GAME",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FISHING_GAME"
+  },
+  "scan_food_beverage_set": {
+    "name": "PlanToys Food Beverage Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FOOD_BEVERAGE_SET"
+  },
+  "scan_fraction_fun": {
+    "name": "PlanToys FRACTION FUN",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FRACTION_FUN_n4h4qte23QR"
+  },
+  "scan_frozen_olafs_in_trouble_popomatic_game": {
+    "name": "Hasbro Frozen Olafs In Trouble PopOMatic Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Frozen_Olafs_In_Trouble_PopOMatic_Game"
+  },
+  "scan_frozen_scrabble_jr": {
+    "name": "Hasbro Frozen Scrabble Jr",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Frozen_Scrabble_Jr"
+  },
+  "scan_fruit_veggie_domino_gradient": {
+    "name": "PlanToys Fruit Veggie Domino Gradient",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FRUIT_VEGGIE_DOMINO_GRADIENT"
+  },
+  "scan_fruit_veggie_memo_gradient": {
+    "name": "PlanToys Fruit Veggie Memo Gradient",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/FRUIT_VEGGIE_MEMO_GRADIENT"
+  },
+  "scan_fruity_friends": {
+    "name": "Munchkin Fruity Friends",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Fruity_Friends"
+  },
+  "scan_garden_swing": {
+    "name": "PlanToys GARDEN SWING",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GARDEN_SWING"
+  },
+  "scan_gears_puzzles_standard": {
+    "name": "PlanToys Gears Puzzles Standard",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GEARS_PUZZLES_STANDARD_gcYxhNHhKlI"
+  },
+  "scan_geometric_peg_board": {
+    "name": "PlanToys Geometric Peg Board",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GEOMETRIC_PEG_BOARD"
+  },
+  "scan_geometric_sorting_board": {
+    "name": "PlanToys Geometric Sorting Board",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GEOMETRIC_SORTING_BOARD"
+  },
+  "scan_grandfather_doll": {
+    "name": "PlanToys Grandfather Doll",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GRANDFATHER_DOLL"
+  },
+  "scan_grandmother": {
+    "name": "PlanToys GRANDMOTHER",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/GRANDMOTHER"
+  },
+  "scan_womens_hikerfish_boot_in_linen_leather_sparkle_suede": {
+    "name": "Sperry Top-Sider Womens Hikerfish Boot in Linen Leather Sparkle Suede",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Womens_Hikerfish_Boot_in_Linen_Leather_Sparkle_Suede_imlP8VkwqIH"
+  },
+  "scan_mens_santa_cruz_thong_in_tan": {
+    "name": "Sperry Top-Sider Mens Santa Cruz Thong in Tan",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mens_Santa_Cruz_Thong_in_Tan_r59C69daRPh"
+  },
+  "scan_guardians_of_the_galaxy_galactic_battlers_rocket_raccoon_figure": {
+    "name": "Hasbro Guardians of the Galaxy Galactic Battlers Rocket Raccoon Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Guardians_of_the_Galaxy_Galactic_Battlers_Rocket_Raccoon_Figure"
+  },
+  "scan_hammer_ball": {
+    "name": "PlanToys HAMMER BALL",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HAMMER_BALL"
+  },
+  "scan_hammer_peg": {
+    "name": "PlanToys HAMMER PEG",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HAMMER_PEG"
+  },
+  "scan_happy_engine": {
+    "name": "PlanToys HAPPY ENGINE",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HAPPY_ENGINE"
+  },
+  "scan_hasbro_cranium_performance_and_acting_game": {
+    "name": "Hasbro Cranium Performance and Acting Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hasbro_Cranium_Performance_and_Acting_Game"
+  },
+  "scan_hasbro_dont_wake_daddy_board_game": {
+    "name": "Hasbro Dont Wake Daddy Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hasbro_Dont_Wake_Daddy_Board_Game"
+  },
+  "scan_hasbro_life_board_game": {
+    "name": "Hasbro Life Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hasbro_Life_Board_Game"
+  },
+  "scan_hasbro_monopoly_hotels_game": {
+    "name": "Hasbro Monopoly Hotels Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hasbro_Monopoly_Hotels_Game"
+  },
+  "scan_hasbro_trivial_pursuit_family_edition_game": {
+    "name": "Hasbro Gaming Hasbro Trivial Pursuit Family Edition Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Hasbro_Trivial_Pursuit_Family_Edition_Game"
+  },
+  "scan_helicopter": {
+    "name": "PlanToys HELICOPTER",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/HELICOPTER"
+  },
+  "scan_imaginext_castle_ogre": {
+    "name": "Fisher-Price Imaginext Castle Ogre",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Imaginext_Castle_Ogre"
+  },
+  "scan_juicer_set": {
+    "name": "PlanToys JUICER SET",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JUICER_SET"
+  },
+  "scan_jungle_height": {
+    "name": "PlanToys Jungle Height",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/JUNGLE_HEIGHT"
+  },
+  "scan_kid_room_furniture_set_1": {
+    "name": "PlanToys Kid Room Furniture Set 1",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/KID_ROOM_FURNITURE_SET_1"
+  },
+  "scan_kitchen_furniture_set_1": {
+    "name": "PlanToys Kitchen Furniture Set 1",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/KITCHEN_FURNITURE_SET_1"
+  },
+  "scan_kitchen_set_classic": {
+    "name": "PlanToys Kitchen Set Classic",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/KITCHEN_SET_CLASSIC_40HwCHfeG0H"
+  },
+  "scan_lacing_sheep": {
+    "name": "PlanToys LACING SHEEP",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LACING_SHEEP"
+  },
+  "scan_ladybug_bead": {
+    "name": "PlanToys LADYBUG BEAD",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LADYBUG_BEAD"
+  },
+  "scan_lalaloopsy_peanut_big_top_tricycle": {
+    "name": "MGA Lalaloopsy Peanut Big Top Tricycle",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lalaloopsy_Peanut_Big_Top_Tricycle"
+  },
+  "scan_leap_frog_paint_dabber_dot_art_5_paint_bottles": {
+    "name": "Leap Frog Paint Dabber Dot Art 5 paint bottles",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Leap_Frog_Paint_Dabber_Dot_Art_5_paint_bottles"
+  },
+  "scan_lego_5887_dino_defense_hq": {
+    "name": "LEGO 5887 Dino Defense HQ",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_5887_Dino_Defense_HQ"
+  },
+  "scan_lego_bricks_more_creative_suitcase": {
+    "name": "LEGO Bricks More Creative Suitcase",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_Bricks_More_Creative_Suitcase"
+  },
+  "scan_lego_city_advent_calendar": {
+    "name": "LEGO City Advent Calendar",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_City_Advent_Calendar"
+  },
+  "scan_lego_creationary_game": {
+    "name": "LEGO Creationary Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_Creationary_Game"
+  },
+  "scan_lego_duplo_build_and_play_box_4629": {
+    "name": "LEGO Duplo Build and Play Box 4629",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_Duplo_Build_and_Play_Box_4629"
+  },
+  "scan_lego_duplo_creative_animals_10573": {
+    "name": "LEGO Duplo Creative Animals 10573",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_Duplo_Creative_Animals_10573"
+  },
+  "scan_lego_friends_advent_calendar": {
+    "name": "Lego Friends Advent Calendar",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lego_Friends_Advent_Calendar"
+  },
+  "scan_lego_friends_mia": {
+    "name": "Lego Friends Mia",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lego_Friends_Mia"
+  },
+  "scan_lego_fusion_set_town_master": {
+    "name": "LEGO Fusion Set Town Master",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_Fusion_Set_Town_Master"
+  },
+  "scan_lego_star_wars_advent_calendar": {
+    "name": "LEGO Star Wars Advent Calendar",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/LEGO_Star_Wars_Advent_Calendar"
+  },
+  "scan_lovable_huggable_cuddly_boutique_teddy_bear_beige": {
+    "name": "Wal-Mart Lovable Huggable Cuddly Boutique Teddy Bear Beige",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Lovable_Huggable_Cuddly_Boutique_Teddy_Bear_Beige"
+  },
+  "scan_mad_gab_refresh_card_game": {
+    "name": "Mattel Games Mad Gab Refresh Card Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mad_Gab_Refresh_Card_Game"
+  },
+  "scan_marvel_avengers_titan_hero_series_doctor_doom": {
+    "name": "Hasbro Marvel Avengers Titan Hero Series Doctor Doom",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Marvel_Avengers_Titan_Hero_Series_Doctor_Doom"
+  },
+  "scan_mattel_skip_bo_card_game": {
+    "name": "Mattel SKIP BO Card Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Mattel_SKIP_BO_Card_Game"
+  },
+  "scan_meat_set": {
+    "name": "PlanToys MEAT SET",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MEAT_SET"
+  },
+  "scan_melissa_doug_cart_turtle_block": {
+    "name": "Melissa Doug Cart Turtle Block",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Cart_Turtle_Block"
+  },
+  "scan_melissa_doug_chunky_puzzle_vehicles": {
+    "name": "Melissa Doug Chunky Puzzle Vehicles",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Chunky_Puzzle_Vehicles"
+  },
+  "scan_melissa_doug_felt_food_pizza_set": {
+    "name": "Melissa Doug Felt Food Pizza Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Felt_Food_Pizza_Set"
+  },
+  "scan_melissa_doug_jumbo_knob_puzzles_barnyard_animals": {
+    "name": "Melissa Doug Jumbo Knob Puzzles Barnyard Animals",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Jumbo_Knob_Puzzles_Barnyard_Animals"
+  },
+  "scan_melissa_doug_pattern_blocks_and_boards": {
+    "name": "Melissa Doug Pattern Blocks and Boards",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Pattern_Blocks_and_Boards"
+  },
+  "scan_melissa_doug_pound_and_roll": {
+    "name": "Melissa Doug Pound and Roll",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Pound_and_Roll"
+  },
+  "scan_melissa_doug_see_spell": {
+    "name": "Melissa Doug See Spell",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_See_Spell"
+  },
+  "scan_melissa_doug_shape_sorting_clock": {
+    "name": "Melissa Doug Shape Sorting Clock",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Shape_Sorting_Clock"
+  },
+  "scan_melissa_doug_traffic_signs_and_vehicles": {
+    "name": "Melissa Doug Traffic Signs and Vehicles",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Melissa_Doug_Traffic_Signs_and_Vehicles"
+  },
+  "scan_mini_excavator": {
+    "name": "PlanToys Mini Excavator",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MINI_EXCAVATOR"
+  },
+  "scan_mini_fire_engine": {
+    "name": "PlanToys Mini Fire Engine",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MINI_FIRE_ENGINE"
+  },
+  "scan_mini_roller": {
+    "name": "PlanToys MINI ROLLER",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MINI_ROLLER"
+  },
+  "scan_miracle_pounding": {
+    "name": "PlanToys Miracle Pounding",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MIRACLE_POUNDING"
+  },
+  "scan_modern_doll_family": {
+    "name": "PlanToys Modern Doll Family",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MODERN_DOLL_FAMILY"
+  },
+  "scan_monkey_bowling": {
+    "name": "PlanToys Monkey Bowling",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MONKEY_BOWLING"
+  },
+  "scan_mosaic": {
+    "name": "PlanToys MOSAIC",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MOSAIC"
+  },
+  "scan_moving_mouse_pw_6pcsset": {
+    "name": "PlanToys Moving Mouse Pw 6Pcsset",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MOVING_MOUSE_PW_6PCSSET"
+  },
+  "scan_my_first_animal_tower": {
+    "name": "Fisher Price My First Animal Tower",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/My_First_Animal_Tower"
+  },
+  "scan_my_first_rolling_lion": {
+    "name": "Fisher Price My First Rolling Lion",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/My_First_Rolling_Lion"
+  },
+  "scan_my_first_wiggle_crocodile": {
+    "name": "Fisher Price My First Wiggle Crocodile",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/My_First_Wiggle_Crocodile"
+  },
+  "scan_my_little_pony_princess_celestia": {
+    "name": "My Little Pony Princess Celestia",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/My_Little_Pony_Princess_Celestia"
+  },
+  "scan_my_monopoly_board_game": {
+    "name": "Hasbro My Monopoly Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/My_Monopoly_Board_Game"
+  },
+  "scan_my_mood_memo": {
+    "name": "PlanToys MY MOOD MEMO",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/MY_MOOD_MEMO"
+  },
+  "scan_nickelodeon_teenage_mutant_ninja_turtles_leonardo": {
+    "name": "Playmates Toys Nickelodeon Teenage Mutant Ninja Turtles Leonardo",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nickelodeon_Teenage_Mutant_Ninja_Turtles_Leonardo"
+  },
+  "scan_nickelodeon_teenage_mutant_ninja_turtles_michelangelo": {
+    "name": "Playmates Toys Nickelodeon Teenage Mutant Ninja Turtles Michelangelo",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nickelodeon_Teenage_Mutant_Ninja_Turtles_Michelangelo"
+  },
+  "scan_nickelodeon_teenage_mutant_ninja_turtles_raphael": {
+    "name": "Playmates Toys Nickelodeon Teenage Mutant Ninja Turtles Raphael",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nickelodeon_Teenage_Mutant_Ninja_Turtles_Raphael"
+  },
+  "scan_nickelodeon_the_spongebob_movie_popapart_spongebob": {
+    "name": "Just Play Nickelodeon The Spongebob Movie PopAPart Spongebob",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nickelodeon_The_Spongebob_Movie_PopAPart_Spongebob"
+  },
+  "scan_nightmare_before_christmas_collectors_edition_operation": {
+    "name": "Hasbro Nightmare Before Christmas Collectors Edition Operation",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nightmare_Before_Christmas_Collectors_Edition_Operation"
+  },
+  "scan_nintendo_mario_action_figure": {
+    "name": "Nintendo Mario Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nintendo_Mario_Action_Figure"
+  },
+  "scan_nintendo_yoshi_action_figure": {
+    "name": "Nintendo Yoshi Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nintendo_Yoshi_Action_Figure"
+  },
+  "scan_nuts_bolts": {
+    "name": "PlanToys NUTS BOLTS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/NUTS_BOLTS"
+  },
+  "scan_oval_xylophone": {
+    "name": "PlanToys Oval Xylophone",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/OVAL_XYLOPHONE"
+  },
+  "scan_owl_sorter": {
+    "name": "PlanToys OWL SORTER",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/OWL_SORTER"
+  },
+  "scan_parent_room_furniture_set_1": {
+    "name": "PlanToys Parent Room Furniture Set 1",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PARENT_ROOM_FURNITURE_SET_1"
+  },
+  "scan_pass_the_popcorn_movie_guessing_game": {
+    "name": "Mattel Games Pass The Popcorn Movie Guessing Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Pass_The_Popcorn_Movie_Guessing_Game"
+  },
+  "scan_peekaboo_roller": {
+    "name": "PlanToys Peekaboo Roller",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PEEKABOO_ROLLER"
+  },
+  "scan_pets_accessories": {
+    "name": "PlanToys Pets Accessories",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PETS_ACCESSORIES"
+  },
+  "scan_pineapple_maraca_6_pcsset": {
+    "name": "PlanToys Pineapple Maraca 6 Pcsset",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PINEAPPLE_MARACA_6_PCSSET"
+  },
+  "scan_playmates_industrial_cosplinter_teenage_mutant_ninja_turtle_action_figure": {
+    "name": "Playmates Industrial CoSplinter Teenage Mutant Ninja Turtle Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Playmates_Industrial_CoSplinter_Teenage_Mutant_Ninja_Turtle_Action_Figure"
+  },
+  "scan_playmates_nickelodeon_teenage_mutant_ninja_turtles_shredder": {
+    "name": "Playmates nickelodeon teenage mutant ninja turtles shredder",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Playmates_nickelodeon_teenage_mutant_ninja_turtles_shredder"
+  },
+  "scan_pounding_mushrooms": {
+    "name": "PlanToys Pounding Mushrooms",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/POUNDING_MUSHROOMS"
+  },
+  "scan_punch_drop": {
+    "name": "PlanToys PUNCH DROP",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/PUNCH_DROP"
+  },
+  "scan_rescue_crew": {
+    "name": "PlanToys RESCUE CREW",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/RESCUE_CREW"
+  },
+  "scan_road_construction_set": {
+    "name": "PlanToys Road Construction Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ROAD_CONSTRUCTION_SET"
+  },
+  "scan_sandwich_meal": {
+    "name": "PlanToys Sandwich Meal",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SANDWICH_MEAL"
+  },
+  "scan_schleich_african_black_rhino": {
+    "name": "Schleich African Black Rhino",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_African_Black_Rhino"
+  },
+  "scan_schleich_allosaurus": {
+    "name": "Schleich Allosaurus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_Allosaurus"
+  },
+  "scan_schleich_bald_eagle": {
+    "name": "Schleich Bald Eagle",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_Bald_Eagle"
+  },
+  "scan_schleich_hereford_bull": {
+    "name": "Schleich Hereford Bull",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_Hereford_Bull"
+  },
+  "scan_schleich_lion_action_figure": {
+    "name": "Schleich Lion Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_Lion_Action_Figure"
+  },
+  "scan_schleich_s_bayala_unicorn_70432": {
+    "name": "Schleich S Bayala Unicorn 70432",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_S_Bayala_Unicorn_70432"
+  },
+  "scan_schleich_spinosaurus_action_figure": {
+    "name": "Schleich Spinosaurus Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_Spinosaurus_Action_Figure"
+  },
+  "scan_schleich_therizinosaurus": {
+    "name": "Schleich Therizinosaurus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Schleich_Therizinosaurus_ln9cruulPqc"
+  },
+  "scan_school_bus": {
+    "name": "PlanToys SCHOOL BUS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SCHOOL_BUS"
+  },
+  "scan_shape_matching": {
+    "name": "PlanToys Shape Matching",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SHAPE_MATCHING"
+  },
+  "scan_shape_sorter": {
+    "name": "PlanToys SHAPE SORTER",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SHAPE_SORTER"
+  },
+  "scan_shark": {
+    "name": "Shark",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Shark"
+  },
+  "scan_sit_n_walk_puppy": {
+    "name": "PlanToys Sit N Walk Puppy",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SIT_N_WALK_PUPPY"
+  },
+  "scan_snail_measuring_tape": {
+    "name": "PlanToys Snail Measuring Tape",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SNAIL_MEASURING_TAPE"
+  },
+  "scan_sonny_school_bus": {
+    "name": "Mega Brands Sonny School Bus",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sonny_School_Bus"
+  },
+  "scan_sootheze_cold_therapy_elephant": {
+    "name": "Sootheze Cold Therapy Elephant",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sootheze_Cold_Therapy_Elephant"
+  },
+  "scan_sootheze_toasty_orca": {
+    "name": "Sootheze Toasty Orca",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sootheze_Toasty_Orca"
+  },
+  "scan_sorry_sliders_board_game": {
+    "name": "Parker Brothers Sorry Sliders Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Sorry_Sliders_Board_Game"
+  },
+  "scan_sorting_bus": {
+    "name": "PlanToys SORTING BUS",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SORTING_BUS"
+  },
+  "scan_sorting_train": {
+    "name": "PlanToys Sorting Train",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SORTING_TRAIN"
+  },
+  "scan_speed_boat": {
+    "name": "PlanToys SPEED BOAT",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SPEED_BOAT"
+  },
+  "scan_spiderman_titan_hero_12inch_action_figure": {
+    "name": "Hasbro SpiderMan Titan Hero 12Inch Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/SpiderMan_Titan_Hero_12Inch_Action_Figure_oo1qph4wwiW"
+  },
+  "scan_squirrel": {
+    "name": "Squirrel",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Squirrel"
+  },
+  "scan_squirtin_barnyard_friends_4pk": {
+    "name": "Munchkin Squirtin Barnyard Friends 4pk",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Squirtin_Barnyard_Friends_4pk"
+  },
+  "scan_stacking_bear": {
+    "name": "PlanToys Stacking Bear",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/STACKING_BEAR"
+  },
+  "scan_stacking_ring": {
+    "name": "PlanToys Stacking Ring",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/STACKING_RING"
+  },
+  "scan_steak_set": {
+    "name": "PlanToys STEAK SET",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/STEAK_SET"
+  },
+  "scan_superman_battle_of_smallville": {
+    "name": "LEGO Superman Battle of Smallville",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Superman_Battle_of_Smallville"
+  },
+  "scan_supernatural_ouija_board_game": {
+    "name": "Hasbro Supernatural Ouija Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Supernatural_Ouija_Board_Game"
+  },
+  "scan_tableware_set": {
+    "name": "PlanToys Tableware Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TABLEWARE_SET"
+  },
+  "scan_tea_set": {
+    "name": "PlanToys TEA SET",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TEA_SET"
+  },
+  "scan_teenage_mutant_ninja_turtles_rahzar_action_figure": {
+    "name": "Playmates Toys Teenage Mutant Ninja Turtles Rahzar Action Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Teenage_Mutant_Ninja_Turtles_Rahzar_Action_Figure"
+  },
+  "scan_tetris_link_game": {
+    "name": "Techno Source Tetris Link Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Tetris_Link_Game"
+  },
+  "scan_the_scooper_hooper": {
+    "name": "Munchkin The Scooper Hooper",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/The_Scooper_Hooper"
+  },
+  "scan_thomas_friends_woodan_railway_henry": {
+    "name": "Fisher Price Thomas Friends Woodan Railway Henry",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Thomas_Friends_Woodan_Railway_Henry"
+  },
+  "scan_thomas_friends_wooden_railway_ascending_track_riser_pack": {
+    "name": "Fisher Price Thomas Friends Wooden Railway Ascending Track Riser Pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Thomas_Friends_Wooden_Railway_Ascending_Track_Riser_Pack"
+  },
+  "scan_thomas_friends_wooden_railway_deluxe_track_accessory_pack": {
+    "name": "Fisher Price Thomas Friends Wooden Railway Deluxe Track Accessory Pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Thomas_Friends_Wooden_Railway_Deluxe_Track_Accessory_Pack"
+  },
+  "scan_thomas_friends_wooden_railway_porter": {
+    "name": "Fisher Price Thomas Friends Wooden Railway Porter",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Thomas_Friends_Wooden_Railway_Porter_5JzRhMm3a9o"
+  },
+  "scan_thomas_friends_wooden_railway_talking_thomas": {
+    "name": "Fisher Price Thomas Friends Wooden Railway Talking Thomas",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Thomas_Friends_Wooden_Railway_Talking_Thomas_z7yi7UFHJRj"
+  },
+  "scan_tool_belt": {
+    "name": "PlanToys TOOL BELT",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TOOL_BELT"
+  },
+  "scan_tower_tumbling": {
+    "name": "PlanToys Tower Tumbling",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TOWER_TUMBLING"
+  },
+  "scan_toysmith_windem_up_flippin_animals_dog": {
+    "name": "Toysmith Windem Up Flippin Animals Dog",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Toysmith_Windem_Up_Flippin_Animals_Dog"
+  },
+  "scan_transformers_age_of_extinction_mega_1step_bumblebee_figure": {
+    "name": "Hasbro Transformers Age of Extinction Mega 1Step Bumblebee Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Transformers_Age_of_Extinction_Mega_1Step_Bumblebee_Figure"
+  },
+  "scan_transformers_age_of_extinction_stomp_and_chomp_grimlock_figure": {
+    "name": "Hasbro Transformers Age of Extinction Stomp and Chomp Grimlock Figure",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Transformers_Age_of_Extinction_Stomp_and_Chomp_Grimlock_Figure"
+  },
+  "scan_turboprop_airplane_with_pilot": {
+    "name": "PlanToys Turboprop Airplane With Pilot",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TURBOPROP_AIRPLANE_WITH_PILOT"
+  },
+  "scan_twist_shape": {
+    "name": "PlanToys TWIST SHAPE",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TWIST_SHAPE"
+  },
+  "scan_twisted_puzzle": {
+    "name": "PlanToys Twisted Puzzle",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/TWISTED_PUZZLE"
+  },
+  "scan_vegetable_garden": {
+    "name": "PlanToys Vegetable Garden",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/VEGETABLE_GARDEN"
+  },
+  "scan_vtech_cruise_learn_car_25_years": {
+    "name": "Vtech Cruise Learn Car 25 Years",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Vtech_Cruise_Learn_Car_25_Years"
+  },
+  "scan_vtech_roll_learn_turtle": {
+    "name": "Vtech Roll Learn Turtle",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Vtech_Roll_Learn_Turtle"
+  },
+  "scan_vtech_stack_sing_rings_636_months": {
+    "name": "Vtech Stack Sing Rings 636 Months",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Vtech_Stack_Sing_Rings_636_Months"
+  },
+  "scan_water_landing_net": {
+    "name": "PlanToys Water Landing Net",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/WATER_LANDING_NET"
+  },
+  "scan_weisshai_great_white_shark": {
+    "name": "Schleich Weisshai Great White Shark",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Weisshai_Great_White_Shark"
+  },
+  "scan_whale_whistle_6pcs_set": {
+    "name": "PlanToys Whale Whistle 6Pcs Set",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/WHALE_WHISTLE_6PCS_SET"
+  },
+  "scan_winning_moves_1180_aggravation_board_game": {
+    "name": "Hasbro Winning Moves 1180 Aggravation Board Game",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Winning_Moves_1180_Aggravation_Board_Game"
+  },
+  "scan_wooden_abc_123_blocks_50_pack": {
+    "name": "Melissa & Doug Wooden ABC 123 Blocks 50 pack",
+    "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Wooden_ABC_123_Blocks_50_pack"
   }
 }

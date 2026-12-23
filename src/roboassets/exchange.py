@@ -251,6 +251,11 @@ def portable_shapes(model, parts):
 
 
 def _glb(model):
+    from . import captures
+
+    if model.name in captures.MODELS:
+        return captures.visual(model.name)
+
     import trimesh as tm
 
     from . import collection, refrigerators

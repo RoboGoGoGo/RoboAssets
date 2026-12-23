@@ -145,6 +145,10 @@ def _entries():
     for name in catalog.ITEM_KINDS:
         if name in KITS or name in softgoods.SOFT:
             continue
+        if name in catalog.captures.MODELS:
+            spec = catalog.captures.MODELS[name]
+            yield Entry(name, spec["family"], "free", spec["setting"], ("grasp", "place"))
+            continue
         if name in catalog.collection.DESIGNS:
             family, setting, _, _ = catalog.collection.DESIGNS[name]
             yield Entry(name, family, "free", setting, ("grasp", "place"))

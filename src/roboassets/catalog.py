@@ -1,6 +1,6 @@
 """Original parametric stock. Origins are at floor or support level, fronts face -Y."""
 
-from . import collection, elements, softgoods
+from . import captures, collection, elements, softgoods
 from .assembly import assemble
 from .consumer import VESSELS
 from .drinkware import DRINKWARE
@@ -55,6 +55,7 @@ ITEM_KINDS = (
     *TEXTURED,
     *KNIVES,
     *collection.DESIGNS,
+    *captures.MODELS,
     *(k for k, d in DESIGNS.items() if d.grams),
     *(k for k, d in KITS.items() if d.motion == "free"),
     *softgoods.SOFT,
@@ -138,6 +139,8 @@ def table(*, width=1.35, depth=0.72, height=0.76):
 
 def item(kind="can", *, finish=None):
     """Small free bodies with one deliberately simple collision envelope each."""
+    if kind in captures.MODELS:
+        return captures.asset(kind, finish)
     if kind in collection.DESIGNS:
         return collection.recipe(kind).asset(kind, finish)
     if kind in KNIVES:

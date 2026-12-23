@@ -1,5 +1,5 @@
 import { Download, ExternalLink } from "lucide-react";
-import { format, type Pack } from "./catalog";
+import { format, label, type Pack } from "./catalog";
 import { Copy, Link, repository, useStudio } from "./ui";
 
 export function Downloads() {
@@ -178,6 +178,21 @@ export function Downloads() {
       `Searchable preset and reference recipes for ra.ggg.Catalog. Install RoboAssets ${catalog.version} to resolve these recipes.`,
     ],
   };
+  for (const pack of catalog.downloads) {
+    if (!/^objects\d{2}$/.test(pack.id)) continue;
+    const models = catalog.models.filter((m) => m.supplement === pack.id);
+    const families = [
+      ...new Set(models.map((m) => label(m.family.replace(/^captured_/, "")))),
+    ];
+    const credit = models[0].product
+      ? "Scanned Objects by Google Research (© Google LLC, CC BY 4.0). Some scans show retail packaging."
+      : "Poly Haven props (CC0). Artist credits in inventory.csv.";
+    packs[pack.id] = [
+      "Object library " + pack.id.slice(-2) + " · " + families.join(", "),
+      models[0].name,
+      models.length + " textured GLBs with rigid GGG box proxies. " + credit,
+    ];
+  }
   return (
     <section className="downloads">
       <div className="library-head">
@@ -244,7 +259,9 @@ export function Downloads() {
           <h3>Attribution</h3>
           <p>
             Credit RoboGoGoGo and contributors, link to the source and CC BY
-            4.0, and indicate any changes.
+            4.0, and indicate any changes. For the object library, retain the
+            scan credits and source links in inventory.csv or
+            object-sources.json.
           </p>
           <a
             href={repository + "/blob/main/LICENSING.md"}

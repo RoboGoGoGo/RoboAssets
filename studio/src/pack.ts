@@ -58,6 +58,29 @@ export async function collect(
   }
   await Promise.all(Array.from({ length: Math.min(6, queue.length) }, worker));
   signal.throwIfAborted();
+  const captures = objects.flatMap((id) => {
+    const item = catalog.byName.get(id);
+    if (
+      item?.kind !== "model" ||
+      item.quality?.definition !== "data/captures.json"
+    )
+      return [];
+    return [
+      {
+        id,
+        source: item.quality.references[0].source,
+        credit: item.product
+          ? "© 2020 Google LLC, Scanned Objects by Google Research"
+          : "Poly Haven",
+        license: item.product
+          ? "https://creativecommons.org/licenses/by/4.0/"
+          : "https://creativecommons.org/publicdomain/zero/1.0/",
+        changes:
+          "Converted to GLB with centered geometry, compressed textures and a separate rigid box proxy.",
+      },
+    ];
+  });
+  if (captures.length) files["object-sources.json"] = encode(captures);
   const sources: [string, string][] = [];
   if (ids.has("rg_mobile_duo")) {
     sources.push(
