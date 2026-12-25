@@ -8,6 +8,14 @@ RoboAssets created these 2,000 unbranded 3D configurations in code. The rows of 
 
 The 400 storage units include 440 hinges and 1,000 slides. Try a [hall bench](http://localhost:3019/?id=mirror_twin_hall_bench), [screen console](http://localhost:3019/?id=tower_map_media_unit), [potting station](http://localhost:3019/?id=faucet_bureau_potting_station) or [laundry station](http://localhost:3019/?id=shelf_sorter_locker_laundry_unit). Drag a slider in **Motion preview** to open a door or drawer. **Reset** closes the unit.
 
+The galleries in the download table show all 400 units closed and open. These four examples show the Studio controls at full travel.
+
+| Hall bench with four doors | Media console with split drawers |
+| --- | --- |
+| ![Open shoe compartments](catalog/mirror_twin_hall_bench.png) | ![Media shelves, extended drawers and open door](catalog/tower_map_media_unit.png) |
+| **Potting station with sink** | **Laundry station with sorting shelves** |
+| ![Extended storage drawers under the sink](catalog/faucet_bureau_potting_station.png) | ![Laundry cabinet doors and drawer open](catalog/shelf_sorter_locker_laundry_unit.png) |
+
 The other 1,600 objects move as rigid bodies with a single box for collision. This fills openings and simplifies contact around feet, handles and curved surfaces. Screens, tool heads, appliance controls, wheels and musical hardware are fixed details. Dimensions, mass, friction and grasp locations are estimates. Mass in the inventory covers moving links for fixtures and the entire object for rigid models.
 
 ## Downloads and review

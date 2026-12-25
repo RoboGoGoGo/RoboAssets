@@ -1,6 +1,14 @@
 # Catalog-wide visual audit
 
-[Current coverage](after-living.zip) spans 19,309 presets and 14,669 designs. Each of the [2,000 new configurations](../living.md) has a detectable foreground. None of the new GLBs or previews repeats an earlier file or another member of this batch. The normalized layout screen found no new pairs within the 1.5% coordinate tolerance. Models can still look alike because each family shares structural components.
+[Current coverage](after-habitat.zip) includes 21,309 presets across 16,669 designs. All [2,000 Habitat configurations](../habitat.md) have detectable foregrounds. Comparing the new GLBs and previews against the full release found no repeated file hashes involving these designs. The normalized layout comparison found no new pairs within the 1.5% coordinate tolerance. Related configurations can still look alike, particularly when the attachment is partly hidden.
+
+The [inventory](../habitat.csv) records each model’s origin, dimensions, recipe, joint counts and hashes. The review covered all 2,000 gallery previews and a second view with all joints at full travel for every [hall bench](../catalog/entryway_benches_open.jpg), [screen console](../catalog/screen_consoles_open.jpg), [potting station](../catalog/garden_stations_open.jpg) and [laundry unit](../catalog/laundry_stations_open.jpg). Clearance and powered travel tests covered all 400 units. In Studio we opened one model per family, checked the four storage examples at full travel and reset them. The [download table](../habitat.md#downloads-and-review) links to both poses for each storage family.
+
+The new entries are unbranded designs. The comparison column reads `no photo` for all 2,000. This review cannot establish a match to a commercial product or certify photorealism. The earlier everyday product review still has 601 flags.
+
+## Before Habitat 2000
+
+[Previous coverage](after-living.zip) spans 19,309 presets and 14,669 designs. Each of the [2,000 new configurations](../living.md) has a detectable foreground. None of the new GLBs or previews repeats an earlier file or another member of this batch. The normalized layout screen found no new pairs within the 1.5% coordinate tolerance. Models can still look alike because each family shares structural components.
 
 The [inventory](../living.csv) records dimensions, geometry checks and hashes. We reviewed gallery previews for all 2,000 models and opened one example per family in Studio. We also tested clearance and powered travel for all 400 fixtures. The new designs are unbranded, so the independent comparison column reads `no photo`. The 601 flags from the earlier everyday product review remain separate.
 
