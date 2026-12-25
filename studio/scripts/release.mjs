@@ -1,3 +1,25 @@
+export const habitatPacks = [
+  "hall100",
+  "media100",
+  "potting100",
+  "laundry100",
+  "bakers100",
+  "cookers100",
+  "scales100",
+  "toasters100",
+  "players100",
+  "terminals100",
+  "synths100",
+  "projectors100",
+  "vices100",
+  "grinders100",
+  "reels100",
+  "feeders100",
+  "grills100",
+  "drums100",
+  "boats100",
+  "planes100",
+];
 export const livingPacks = [
   "desks100",
   "washstands100",
@@ -163,11 +185,20 @@ export function supplement(files, version, pack = "retail") {
     if (pack === "refrigerators") {
       assert.equal(row.family, pack);
       assert(row.joints?.length);
-    } else if (originalPacks.includes(pack) || livingPacks.includes(pack)) {
+    } else if (
+      originalPacks.includes(pack) ||
+      livingPacks.includes(pack) ||
+      habitatPacks.includes(pack)
+    ) {
       assert.equal(row.product, null);
       assert.equal(
         Boolean(row.joints?.length),
-        ["towers100", "consoles100", ...livingPacks.slice(0, 4)].includes(pack),
+        [
+          "towers100",
+          "consoles100",
+          ...livingPacks.slice(0, 4),
+          ...habitatPacks.slice(0, 4),
+        ].includes(pack),
       );
     } else if (capturePacks.includes(pack) && row.name.startsWith("prop_")) {
       assert.equal(row.product, null);
@@ -256,12 +287,15 @@ export function release(version = releaseVersion()) {
     ...capturePacks,
     ...originalPacks,
     ...livingPacks,
+    ...habitatPacks,
   ]) {
     const files = unzipSync(readFileSync(`../docs/${pack}-${version}.zip`));
     const additions = supplement(files, version, pack);
     assert.equal(
       additions.length,
-      originalPacks.includes(pack) || livingPacks.includes(pack)
+      originalPacks.includes(pack) ||
+        livingPacks.includes(pack) ||
+        habitatPacks.includes(pack)
         ? 100
         : capturePacks.includes(pack)
           ? 50

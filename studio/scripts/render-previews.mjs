@@ -1,6 +1,7 @@
 import {
   originalPacks,
   livingPacks,
+  habitatPacks,
   capturePacks,
   dailyPacks,
   ikeaPacks,
@@ -29,6 +30,7 @@ const staged = [
   ...capturePacks,
   ...originalPacks,
   ...livingPacks,
+  ...habitatPacks,
   "access200",
   "motion200",
   "objects200",

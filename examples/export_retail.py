@@ -21,7 +21,7 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.textured_goods import GOODS as TEXTURED
 
-CREATED = {**collection.originals.PACKS, **collection.living.PACKS}
+CREATED = {**collection.originals.PACKS, **collection.living.PACKS, **collection.habitat.PACKS}
 PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS, **CREATED}
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -138,7 +138,14 @@ def build(*, pack="retail"):
         note = (
             "These fixtures have anchored frames and passive joints. Use GGG or the index joint definitions to move the GLB nodes. GLBs alone are at rest. Mass values cover moving links only. Appliance functions are visual."
             if pack
-            in ("motion200", "access200", "consoles100", "towers100", *collection.living.CABINETS)
+            in (
+                "motion200",
+                "access200",
+                "consoles100",
+                "towers100",
+                *collection.living.CABINETS,
+                *collection.habitat.CABINETS,
+            )
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )
         if pack in collection.ikea.PACKS:

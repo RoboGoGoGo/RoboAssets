@@ -41,12 +41,15 @@ test("every non-rig joint responds to its suggested effort and stays within its 
   let count = 0;
   let presets = 0;
   let livingJoints = 0;
+  let habitatJoints = 0;
   let cabinetJoints = 0;
   for (const item of catalog.items) {
     if (item.motion !== "articulated") continue;
     const asset = load(item);
     if (asset.rig) continue;
     presets++;
+    if (item.quality.definition === "collection/habitat_cases.py")
+      habitatJoints += asset.model.joints.length;
     if (item.quality.definition === "collection/living_cases.py")
       livingJoints += asset.model.joints.length;
     if (item.supplement === "consoles100" || item.supplement === "towers100")
@@ -69,6 +72,7 @@ test("every non-rig joint responds to its suggested effort and stays within its 
   }
   assert.equal(cabinetJoints, 1020);
   assert.equal(livingJoints, 1430);
-  assert.equal(presets, 2979);
-  assert.equal(count, 7399);
+  assert.equal(habitatJoints, 1440);
+  assert.equal(presets, 3379);
+  assert.equal(count, 8839);
 });

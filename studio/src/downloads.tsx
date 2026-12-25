@@ -22,6 +22,106 @@ export function Downloads() {
       "family_sedan",
       "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    hall100: [
+      "Entryway benches",
+      "mirror_twin_hall_bench",
+      "100 RoboAssets designs. Cushioned shoe storage with hooks, mirrors and hat shelves. Working doors and drawers.",
+    ],
+    media100: [
+      "Screen consoles",
+      "tower_map_media_unit",
+      "100 RoboAssets designs. Media cabinets with screens, speaker arrays and risers. Working doors and drawers.",
+    ],
+    potting100: [
+      "Potting stations",
+      "faucet_bureau_potting_station",
+      "100 RoboAssets designs. Planting counters with propagation trays, lattice panels or sinks. Working doors and drawers.",
+    ],
+    laundry100: [
+      "Laundry stations",
+      "shelf_sorter_locker_laundry_unit",
+      "100 RoboAssets designs. Sorting cabinets with hanging bars, clothes racks and hampers. Working doors and drawers.",
+    ],
+    bakers100: [
+      "Stand mixers",
+      "spiral_retro_mixer",
+      "100 RoboAssets designs. Mixer heads with bowls, hooks, beaters and wire whisks. Rigid models with static details.",
+    ],
+    cookers100: [
+      "Electric cookers",
+      "two_tier_family_cooker",
+      "100 RoboAssets designs. Cooking vessels with lids, steam baskets and control panels. Rigid models with static details.",
+    ],
+    scales100: [
+      "Weighing stations",
+      "oval_bowl_dial_scale",
+      "100 RoboAssets designs. Analog and digital scales with pans, boards and scoops. Rigid models with static details.",
+    ],
+    toasters100: [
+      "Toasters",
+      "toast_cage_family_toaster",
+      "100 RoboAssets designs. Slot layouts with warming racks, cages and selector controls. Rigid models with static details.",
+    ],
+    players100: [
+      "Record players",
+      "lid_open_console_deck",
+      "100 RoboAssets designs. Plinths and tonearms with preamps, pitch sliders and meters. Rigid models with static details.",
+    ],
+    terminals100: [
+      "Checkout displays",
+      "receipt_self_checkout",
+      "100 RoboAssets designs. Counter terminals with pin pads, printers and customer displays. Rigid models with static details.",
+    ],
+    synths100: [
+      "Studio keyboards",
+      "dual_bank_studio_keys",
+      "100 RoboAssets designs. Key layouts with pads, faders, knobs and switches. Rigid models with static details.",
+    ],
+    projectors100: [
+      "Projectors",
+      "dual_optic_movie_projector",
+      "100 RoboAssets designs. Lens barrels with rails, handles and mounting options. Rigid models with static details.",
+    ],
+    vices100: [
+      "Bench vises",
+      "handwheel_shop_vise",
+      "100 RoboAssets designs. Fixed jaw and screw arrangements with cranks, levers and wheels. Rigid models with static details.",
+    ],
+    grinders100: [
+      "Bench grinders",
+      "lamp_arm_twin_grinder",
+      "100 RoboAssets designs. Motor assemblies with paired wheels, guards and tool rests. Rigid models with static details.",
+    ],
+    reels100: [
+      "Hose reels",
+      "feed_roller_yard_reel",
+      "100 RoboAssets designs. Tubular stands and carts with feed rollers, hoses and spray fittings. Rigid models with static details.",
+    ],
+    feeders100: [
+      "Birdhouses",
+      "porch_sparrow_house",
+      "100 RoboAssets designs. Timber nest boxes with perches, porches and feeding baskets. Rigid models with static details.",
+    ],
+    grills100: [
+      "Patio grills",
+      "twin_shelves_garden_kettle",
+      "100 RoboAssets designs. Barbecue bowls with racks, hoods, side tables and spits. Rigid models with static details.",
+    ],
+    drums100: [
+      "Floor drums",
+      "cymbal_arm_floor_tom",
+      "100 RoboAssets designs. Tensioned drum shells with stands, braces and cymbal arms. Rigid models with static details.",
+    ],
+    boats100: [
+      "Wooden boats",
+      "crane_riverboat",
+      "100 RoboAssets designs. Toy hulls with cabins, cranes, cargo and fishing rigs. Rigid models with static details.",
+    ],
+    planes100: [
+      "Wooden airplanes",
+      "biplane_stunt_plane",
+      "100 RoboAssets designs. Toy fuselages with stacked wings, pontoons and auxiliary engines. Rigid models with static details.",
+    ],
     desks100: [
       "Writing desks",
       "gallery_bin_writing_desk",

@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import pytest
 
 import roboassets as ra
-from roboassets.collection import living, originals
+from roboassets.collection import habitat, living, originals
 
 DOCS = Path(__file__).parents[1] / "docs"
 
@@ -22,6 +22,7 @@ DOCS = Path(__file__).parents[1] / "docs"
     [
         (originals, "originals.csv", 1000, 560, 460),
         (living, "living.csv", 2000, 360, 1070),
+        (habitat, "habitat.csv", 2000, 440, 1000),
     ],
 )
 def test_original_releases(collection, inventory_file, total, hinges, slides):
