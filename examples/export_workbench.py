@@ -1,5 +1,6 @@
 """Stage articulated models for npm run previews -- --workbench."""
 
+import argparse
 import json
 from dataclasses import asdict
 from importlib.metadata import version
@@ -17,17 +18,19 @@ from roboassets.workbench import DESIGNS, ORIGINALS
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build():
-    dest = ROOT / "studio/generated/workbench.zip"
+def build(draft=None):
+    if draft is not None and draft not in DESIGNS:
+        raise ValueError(f"Unknown Workbench design {draft!r}")
+    dest = ROOT / "studio/generated" / ("workbench-draft.zip" if draft else "workbench.zip")
     dest.parent.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as folder:
         staged = Path(folder) / dest.name
-        count = _write(staged)
+        count = _write(staged, draft)
         staged.replace(dest)
     print(f"Staged {count} individual designs in {dest}")
 
 
-def _write(dest):
+def _write(dest, draft=None):
     rows = []
     with ZipFile(dest, "w") as archive:
 
@@ -37,7 +40,7 @@ def _write(dest):
         for filename in ("LICENSE", "LICENSE-CONTENT"):
             write(filename, (ROOT / filename).read_bytes())
         for entry in ra.search():
-            if entry.name not in DESIGNS:
+            if entry.name not in DESIGNS or (draft and draft != entry.name):
                 continue
             model = ra.load(entry.name)
             native = ra.ggg.dumps(model, inline=True)
@@ -64,7 +67,7 @@ def _write(dest):
                     "RoboAssets workbench by RoboGoGoGo and contributors. CC BY 4.0.",
                     "https://github.com/RoboGoGoGo/RoboAssets",
                     "Original designs. GGG uses metres Z up, GLB metres Y up. Joint axes and pivots use native coordinates.",
-                    *(d.notes for d in ORIGINALS),
+                    *(d.notes for d in ORIGINALS if not draft or draft == d.name),
                     "",
                 ]
             ),
@@ -73,4 +76,6 @@ def _write(dest):
 
 
 if __name__ == "__main__":
-    build()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--draft", metavar="ID", help="Stage one design separately for inspection")
+    build(cli.parse_args().draft)

@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Thirty-seven new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Forty-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -247,6 +247,30 @@ The [slide projector](http://localhost:3019/?id=standard_slide_projector&reuse=a
 
 The [desk calendar](http://localhost:3019/?id=desk_calendar) has a fixed grid. Morrow has three open frames with projecting tabs. Select **Month**, **Date** and **Weekday** independently. Studio steps through all 50 printed positions. The native slides are continuous with 53, 21 and 90 mm between adjacent labels respectively. Setting a valid combination is up to the operator. There is no clock.
 
+## [Cinder bell kiln](http://localhost:3019/?sort=latest&id=cinder_bell_kiln)
+
+![Cinder closed](workbench/cinder_bell_kiln.webp) ![Cinder with the shelf accessible](workbench/cinder_bell_kiln-travel.webp)
+
+The [pottery wheel](http://localhost:3019/?id=pottery_wheel) has a single rotating disk. Cinder exposes a stationary shelf by lifting the refractory bell 250 mm. The two rear bushings travel together. Use **Lift / lower** to access the shelf. Lower the bell, select **Program** and press **Run / stop**. The accelerated Studio sequence shows warm, hold and cool phases. Stopping cancels the cycle. Studio locks the lift during a cycle. Native motion is independent. The open cavity uses four contact strips. There is no heat transfer or material change.
+
+## [Ibis gate timer](http://localhost:3019/?sort=latest&id=ibis_gate_timer)
+
+![Ibis at the left limit](workbench/ibis_gate_timer.webp) ![Ibis at the right limit](workbench/ibis_gate_timer-travel.webp)
+
+The [metronome](http://localhost:3019/?id=pendulum_metronome) has an upright pointer. Ibis suspends a brass bob below a cantilever. Move **Swing** off center, then use **Release / stop** to count passes between two sensors. Stop holds the current phase. **Clear** zeros the count. Studio approximates a damped pendulum with a 306 mm equivalent length. In the native gravity test the first three crossings occur near 0.28, 0.84 and 1.41 seconds from the left stop. Native motion has no beam sensor.
+
+## [Milpa tortilla press](http://localhost:3019/?sort=latest&id=milpa_tortilla_press)
+
+![Milpa closed](workbench/milpa_tortilla_press.webp) ![Milpa plate and lever open](workbench/milpa_tortilla_press-travel.webp)
+
+Compare the [sandwich press](http://localhost:3019/?id=sandwich_press). Milpa has two circular dies and opposing pivots. Raise the long lever fully with **Lift / press**. Lift the plate by its short side tab using **Open / close**. Close the plate before pressing. The steel heel meets the stop with 2 mm between the dies. Studio guards the order. The native hinges are independent. No dough deformation or lever force transmission is simulated.
+
+## [Sencha tea steeper](http://localhost:3019/?sort=latest&id=sencha_tea_steeper)
+
+![Sencha at rest](workbench/sencha_tea_steeper.webp) ![Basket lowered](workbench/sencha_tea_steeper-travel.webp) ![Cup extended](workbench/sencha_tea_steeper-serve.webp)
+
+[Vesper](http://localhost:3019/?id=vesper_coffee_press) plunges through a coffee carafe. Sencha carries an open wire infuser on a short motor arm. Slide the cup back under it, set **Minutes** from two to five and select **Start / stop**. The countdown begins after the 64 mm descent. Stopping early raises the basket. **Serve / return** moves the captive tray 92 mm once the infuser is clear. Studio guards the sequence. Native slides are independent. The infuser uses a cylindrical contact approximation. No tea, liquid or heating is simulated.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -261,7 +285,9 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All thirty-seven GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All forty-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+
+To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

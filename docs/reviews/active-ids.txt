@@ -549,6 +549,7 @@ chord_kalimba_121mm
 chord_keyboard_269mm
 chuck_crossbar_178mm
 chutney_dish_84mm
+cinder_bell_kiln
 cinema_sofa
 cinnamon_jar
 circuit_board
@@ -1451,6 +1452,7 @@ hotel_king
 hotel_nightstand_430mm
 humanoid_robot
 husky_90981
+ibis_gate_timer
 ice_cream_tub
 ice_cube_tray
 iced_coffee
@@ -4283,6 +4285,7 @@ milk_crate_380mm
 milk_frother
 milk_saucepan_184mm
 mill
+milpa_tortilla_press
 mine_locomotive_64mm
 mineral_water
 mini_cube_mold_200mm
@@ -6585,6 +6588,7 @@ seedling_marker_90mm
 seedling_watering_can_130mm
 selector_knob_36mm
 sencha_cup_82mm
+sencha_tea_steeper
 sensor_breakout
 sensor_heat_sink_72mm
 sensor_reflector

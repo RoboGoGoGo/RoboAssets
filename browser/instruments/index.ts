@@ -1,3 +1,7 @@
+import { sencha } from "./sencha.ts";
+import { milpa } from "./milpa.ts";
+import { ibis } from "./ibis.ts";
+import { cinder } from "./cinder.ts";
 import { lyra } from "./lyra.ts";
 import { puff } from "./puff.ts";
 import { plover } from "./plover.ts";
@@ -13,6 +17,10 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  sencha,
+  milpa,
+  ibis,
+  cinder,
   lyra,
   puff,
   plover,

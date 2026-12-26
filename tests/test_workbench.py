@@ -753,3 +753,81 @@ def test_morrow_frames_align_with_all_printed_tiles_and_stay_on_separate_tracks(
             assert all(
                 part.center[1] + part.half[1] < tile.center[1] - tile.half[1] for part in moving
             )
+
+
+def test_cinder_entire_vertical_sweep_clears_gantry_and_shelf():
+    m = ra.load("cinder_bell_kiln")
+    travel = m.joints[0].travel
+    for part in m.parts:
+        if part.link != "hood" or not part.collision:
+            continue
+        for wall in m.parts:
+            if wall.link != "fixed" or not wall.collision:
+                continue
+            delta = np.subtract(part.center, wall.center) + [0, 0, travel / 2]
+            assert np.any(abs(delta) >= part.half + wall.half + [0, 0, travel / 2]), (
+                part.name,
+                wall.name,
+            )
+
+
+def test_ibis_gravity_crossings_align_with_gate():
+    m = ra.load("ibis_gate_timer")
+    p = {part.name: part for part in m.parts}
+    j = m.joints[0]
+    center = (j.transform(j.travel / 2) @ [*p["bob"].center, 1])[:3]
+    assert np.allclose(center, [0, 0, p["pulse"].center[2]])
+    assert center[2] - p["bob"].half[2] > p["deck"].center[2] + p["deck"].half[2]
+    for part in m.parts:
+        if part.link == "swing":
+            assert abs(part.center[1]) + part.half[1] < 0.041
+    w = ra.make_world([ra.Place("timer", m)], dt=0.002)
+    key = w.key("timer.swing", "q")
+    path = np.array([float(w.step(steps=10)[key]) for _ in range(85)])
+    crossings = 0.02 * (1 + np.flatnonzero(np.diff(path > j.travel / 2)))
+    assert np.allclose(crossings, [0.28, 0.84, 1.41], atol=0.02)
+
+
+def test_milpa_cam_releases_and_raised_lever_clears_the_plate():
+    m = ra.load("milpa_tortilla_press")
+    p = {part.name: part for part in m.parts}
+    lever, lid = m.joints
+
+    def edge(a, name, axis, sign):
+        part = p[name]
+        row = a[axis]
+        return row @ [*part.center, 1] + sign * abs(row[:3]) @ part.half
+
+    rest = lever.transform(0)
+    assert edge(rest, "die", 2, -1) - edge(rest, "anvil", 2, 1) == pytest.approx(0.002)
+    assert edge(rest, "heel", 2, -1) == pytest.approx(edge(rest, "stop", 2, 1))
+    for q in np.linspace(0.001, lever.travel, 100):
+        assert edge(lever.transform(q), "heel", 2, -1) > edge(rest, "stop", 2, 1)
+    raised = lever.transform(lever.travel)
+    rear = max(edge(raised, a.name, 1, 1) for a in m.parts if a.link == "lever")
+    for q in np.linspace(0, lid.travel, 90):
+        for a in m.parts:
+            if a.link == "lid":
+                assert edge(lid.transform(q), a.name, 1, -1) > rear
+
+
+def test_sencha_wire_basket_clears_cup_at_both_ends_of_its_stroke():
+    from roboassets.originals.sencha import shells
+
+    m = ra.load("sencha_tea_steeper")
+    p = {part.name: part for part in m.parts}
+    down, out = m.joints[:2]
+    v, f, n, _ = shells(m)["mesh"]
+    assert np.max(np.linalg.norm(v[:, :2], axis=1)) <= 0.024001
+    a, b, c = v[f].transpose(1, 0, 2)
+    assert np.all(np.sum(np.cross(b - a, c - a) * n[f[:, 0]], axis=1) > 0)
+    rim = p["cup_body"].center[2] + p["cup_body"].half[2]
+    for part in m.parts:
+        if part.link != "basket":
+            continue
+        low = part.center[2] - part.half[2]
+        assert low > rim
+        if low - down.travel <= rim:
+            assert np.linalg.norm(part.half[:2]) < 0.042
+            assert low - down.travel > 0.077
+    assert p["rail_0"].half[1] + p["shoe_0"].half[1] - out.travel > 0.04

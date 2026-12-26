@@ -158,6 +158,41 @@ try {
     .press("End");
   assert.equal(await output.innerText(), "4 / 75%");
   await visual(["spectrum_3", "bezel", "lens", "tip", "truck"]);
+  await visit("cinder_bell_kiln&sort=latest");
+  await control("Run / stop").click();
+  await control("Lift / lower").click();
+  assert.equal(await output.innerText(), "WARM");
+  await control("Run / stop").click();
+  await control("Lift / lower").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await visual(["shelf", "jacket", "strap_0", "handle", "coil_3"]);
+  await visit("ibis_gate_timer&sort=latest");
+  await control("Release / stop").click();
+  await page.waitForFunction(
+    () =>
+      Number(document.querySelector(".device-panel output")?.innerText) >= 2,
+  );
+  await control("Release / stop").click();
+  await control("Clear").click();
+  assert.equal(await output.innerText(), "0");
+  await visual(["bob", "stem", "eye", "pulse"]);
+  await visit("milpa_tortilla_press&sort=latest");
+  await control("Lift / press").click();
+  await control("Open / close").click();
+  await control("Lift / press").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await visual(["rim", "plate", "heel", "handle", "lift", "knuckle"]);
+  await control("Open / close").click();
+  await control("Lift / press").click();
+  assert.equal(await output.innerText(), "PRESSED");
+  await visit("sencha_tea_steeper&sort=latest");
+  await control("Lift / lower").click();
+  await control("Serve / return").click();
+  assert.equal(await output.innerText(), "2:00");
+  await visual(["mesh", "arm", "grip", "cup_body"]);
+  await control("Lift / lower").click();
+  await control("Serve / return").click();
+  assert.equal(await output.innerText(), "OUT");
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

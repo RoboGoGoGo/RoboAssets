@@ -10397,6 +10397,10 @@ plover_turnstile,plover_turnstile,electronics,articulated,,3,pass,,electronics,s
 puff_pressure_trainer,puff_pressure_trainer,electronics,articulated,,3,pass,,electronics,simulation,35470,1,17,9,6,0,pressureTrainer,3,4
 lyra_slide_viewer,lyra_slide_viewer,electronics,articulated,,5,pass,,electronics,simulation,66366,1,31,13,4,0,slideViewer,4,4
 morrow_wall_calendar,morrow_wall_calendar,desk_supplies,articulated,,3,pass,,household,simulation,30438,1,59,54,3,0,,0,0
+cinder_bell_kiln,cinder_bell_kiln,electronics,articulated,,3,pass,,electronics,simulation,75736,1,16,8,4,0,kiln,3,3
+ibis_gate_timer,ibis_gate_timer,electronics,articulated,,3,pass,,electronics,simulation,12016,1,15,8,4,0,gateTimer,2,3
+milpa_tortilla_press,milpa_tortilla_press,cooking_tools,articulated,,2,pass,,kitchen,simulation,14980,1,11,6,4,0,tortillaPress,2,2
+sencha_tea_steeper,sencha_tea_steeper,countertop_appliances,articulated,,4,pass,,kitchen,simulation,73762,1,14,8,5,0,steeper,4,4
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

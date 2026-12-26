@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1016,
+    1020,
   );
-  assert.equal(models.length, 2477);
-  assert.equal(cards.length, 652);
+  assert.equal(models.length, 2481);
+  assert.equal(cards.length, 656);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -737,4 +737,85 @@ test("Puff follows partial strokes without refilling on repeated positions", () 
   for (const v of [0.3, 0.5, 0.5, 0.1]) s = move(s, "stroke", v);
   assert.equal(readout(d, s, {}), "5.8 kPa");
   assert.equal(readout(d, move(s, "stroke", 0.6), {}), "11.6 kPa");
+});
+
+test("Cinder interlocks both the handle and manual lift through all three phases", () => {
+  const d = device("cinder_bell_kiln");
+  let s = perform(d, ["Lift / lower", "Run / stop"]);
+  assert.equal(s.running, false);
+  s = perform(d, ["Program", "Run / stop"]);
+  for (const [dt, phase] of [
+    [14, "WARM"],
+    [1, "HOLD"],
+    [12, "COOL"],
+  ]) {
+    s = advance(d, s, dt, {});
+    assert.equal(readout(d, s, {}), phase);
+    for (const next of [
+      press(d, s, "Lift / lower", {}),
+      instrumentFor(d.id).move(s, "hood", 0.8),
+    ])
+      assert.equal(pose(d, next, {}).hood, 0);
+  }
+  const done = advance(d, s, 20, {});
+  assert.equal(readout(d, done, {}), "DONE");
+  assert.equal(pose(d, press(d, done, "Lift / lower", {}), {}).hood, 1);
+  assert.equal(press(d, s, "Run / stop", {}).running, false);
+});
+
+test("Ibis counts full crossings at long frame intervals and resumes at the stopped phase", () => {
+  const d = device("ibis_gate_timer");
+  const start = perform(d, ["Release / stop"]);
+  let s = advance(d, start, 4, {});
+  assert.equal(readout(d, s, {}), "7");
+  let fine = start;
+  for (let i = 0; i < 100; i++) fine = advance(d, fine, 0.04, {});
+  assert.equal(fine.channel, s.channel);
+  assert(Math.abs(fine.value - s.value) < 1e-8);
+  s = press(d, s, "Release / stop", {});
+  assert.equal(advance(d, s, 7, {}).value, s.value);
+  s = press(d, s, "Clear", {});
+  assert.equal(s.channel, 0);
+  s = advance(d, press(d, s, "Release / stop", {}), 1, {});
+  assert.equal(s.channel, 2);
+  assert.equal(advance(d, s, 200, {}).value, 0.5);
+  const vertical = instrumentFor(d.id).move(start, "swing", 0.5);
+  assert.equal(press(d, vertical, "Release / stop", {}).running, false);
+});
+
+test("Milpa requires lever clearance for the whole plate arc", () => {
+  const d = device("milpa_tortilla_press");
+  const move = instrumentFor(d.id).move;
+  const open = "Open / close",
+    arm = "Lift / press";
+  assert.equal(perform(d, [open]).memory, 0);
+  assert.equal(move(move(initial(), "lever", 0.95), "lid", 0.2).memory, 0);
+  let s = perform(d, [arm, open, arm]);
+  assert.deepEqual(pose(d, s, {}), { lever: 1, lid: 1 });
+  s = move(s, "lid", 0.1);
+  assert.equal(move(s, "lever", 0.99).value, 1);
+  assert.equal(readout(d, perform(d, [arm, open, open, arm]), {}), "PRESSED");
+});
+
+test("Sencha starts its countdown after lowering, locks the tray and raises on cancellation", () => {
+  const d = device("sencha_tea_steeper"),
+    start = "Start / stop",
+    serve = "Serve / return";
+  assert.equal(perform(d, [serve, start]).running, false);
+  let s = advance(d, perform(d, ["Minutes", start]), 0.75, {});
+  assert.equal(pose(d, s, {}).basket, 0.5);
+  assert.equal(readout(d, s, {}), "3:00");
+  assert.equal(press(d, s, serve, {}).memory, 0);
+  const early = advance(d, press(d, s, start, {}), 0.75, {});
+  assert.equal(early.running, false);
+  assert.equal(early.value, 0);
+  s = advance(d, s, 180, {});
+  assert.equal(readout(d, s, {}), "0:01");
+  assert.equal(s.value, 1);
+  s = advance(d, s, 1.5, {});
+  assert.equal(s.value, 0.5);
+  s = advance(d, s, 1, {});
+  assert.equal(s.running, false);
+  assert.equal(readout(d, s, {}), "DONE");
+  assert.equal(press(d, s, serve, {}).memory, 1);
 });

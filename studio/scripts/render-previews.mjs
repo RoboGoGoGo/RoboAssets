@@ -24,6 +24,9 @@ import {
   checkPreview,
 } from "./release.mjs";
 const pack = process.argv[2]?.slice(2);
+const draft = process.argv.includes("--draft");
+if (draft && pack !== "workbench")
+  throw Error("Draft inspection requires Workbench");
 const travel = process.argv.includes("--travel");
 const rear = process.argv.includes("--rear");
 if (rear && !travel) throw Error("Rear inspection requires --travel");
@@ -53,7 +56,7 @@ const staged = [
   "workbench",
   "refrigerators",
 ].includes(pack)
-  ? unzipSync(readFileSync(`generated/${pack}.zip`))
+  ? unzipSync(readFileSync(`generated/${pack}${draft ? "-draft" : ""}.zip`))
   : null;
 const {
   version,
@@ -82,11 +85,17 @@ for (const path of [
   "package-lock.json",
 ])
   inputs.update(readFileSync(path));
-const output = travel
+const output = draft
   ? rear
-    ? "generated/travel-rear"
-    : "generated/travel"
-  : `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
+    ? "generated/draft-rear"
+    : travel
+      ? "generated/draft-travel"
+      : "generated/draft"
+  : travel
+    ? rear
+      ? "generated/travel-rear"
+      : "generated/travel"
+    : `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
 mkdirSync(output, { recursive: true });
 const compile = (name) =>
   ts.transpileModule(readFileSync("src/" + name + ".ts", "utf8"), {
@@ -164,6 +173,8 @@ try {
         }));
     }
     // Only one hatch may be raised. Inspect the opposite side with --rear.
+    if (travel && name === "sencha_tea_steeper")
+      posed = posed.filter((j) => j.name === (rear ? "cup" : "basket"));
     if (travel && name === "mallow_pet_feeder")
       posed = posed.filter((j) => j.name === "lid");
     if (travel && name === "relay_parcel_hatch") {
@@ -182,10 +193,11 @@ try {
       )
       .digest("hex")
       .slice(0, 20);
-    const target = travel
-      ? `${output}/${name}.webp`
-      : `${output}/${name}-${digest}.webp`;
-    if (travel || args.length || !existsSync(target)) {
+    const target =
+      travel || draft
+        ? `${output}/${name}.webp`
+        : `${output}/${name}-${digest}.webp`;
+    if (draft || travel || args.length || !existsSync(target)) {
       const data = await page.evaluate(
         (params) => window.preview(...params),
         [
@@ -205,7 +217,9 @@ try {
     checkPreview(previews[`${name}.webp`], kind, name);
     if (++count % 200 === 0 || args.length) console.log(count, name, target);
   }
-  if (travel) {
+  if (draft) {
+    console.log("Draft preview in", output);
+  } else if (travel) {
     console.log(count, pack, "in motion");
   } else if (staged) {
     for (const [name, data] of Object.entries(previews))
