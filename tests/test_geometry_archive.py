@@ -50,3 +50,20 @@ def test_geometry_measurements_match_release(name):
         data = archive.read(f"{row['family']}/{name}.glb")
     for k, v in check_mesh(data, ra.simulation_asset(name)).items():
         assert str(v) == row[k]
+
+
+def test_shared_constructions_are_grouped_before_promotion():
+    from examples.geometry_groups import GROUPS, groups
+
+    variants = json.loads(GROUPS.read_text())
+    assert variants == groups()
+    seen = set()
+    for key, ids in variants.items():
+        assert len(ids) > 1 and not seen.intersection(ids)
+        seen.update(ids)
+        assert all(ra.design_for(name).default_id == name for name in ids)
+        active = [name for name in ids if ra.catalog_status(name) == "active"]
+        assert len(active) <= 1, (key, active)
+    assert len(variants) == 134
+    assert len(seen) == 1179
+    assert set(variants["stock/mallets"]) == {t.default_id for t in ra.designs(family="mallets")}

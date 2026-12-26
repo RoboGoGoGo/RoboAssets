@@ -1,4 +1,6 @@
-import type { Item, Route } from "./catalog.ts";
+import geometryGroups from "../data/geometry-groups.json" with { type: "json" };
+import { defaultWidth } from "../../browser/designs.ts";
+import type { Item, Model, Route } from "./catalog.ts";
 import { holds } from "./catalog.ts";
 
 export const reasons = {
@@ -41,4 +43,35 @@ export function archiveCounts(items: Item[]) {
       counts[status] = (counts[status] ?? 0) + 1;
   }
   return counts;
+}
+
+// Group only the filtered, ranked archive results. IDs, Saved, product
+// records and status counts must still resolve every original preset.
+const byVariant = new Map<string, string[]>();
+for (const ids of Object.values(geometryGroups))
+  for (const id of ids) byVariant.set(id, ids);
+
+export function archiveVariants(item: Item, widths: Map<string, Model[]>) {
+  if (item.kind !== "model" || item.quality?.status !== "review") return;
+  const line = widths.get(item.name);
+  return byVariant.get(line ? defaultWidth(line).name : item.name);
+}
+
+export function groupArchive(results: Item[], widths: Map<string, Model[]>) {
+  const cards: Item[] = [];
+  const counts = new Map<string, number>();
+  const first = new Map<string[], string>();
+  for (const item of results) {
+    const variants = archiveVariants(item, widths);
+    if (variants) {
+      const representative = first.get(variants);
+      if (representative) {
+        counts.set(representative, (counts.get(representative) ?? 1) + 1);
+        continue;
+      }
+      first.set(variants, item.name);
+    }
+    cards.push(item);
+  }
+  return { cards, counts };
 }

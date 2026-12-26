@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createCatalog, href, readRoute } from "../src/catalog.ts";
-import { isArchive, archiveCounts } from "../src/archive.ts";
+import {
+  isArchive,
+  archiveCounts,
+  groupArchive,
+  archiveVariants,
+} from "../src/archive.ts";
 import { defaultWidth } from "../../browser/designs.ts";
 const c = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
@@ -111,4 +116,45 @@ test("geometry checks use exact archived presets and studies stay out of the cat
     if (model.family === "mallets")
       assert(!c.byName.has("study_" + model.name));
   }
+});
+
+test("one archive card per construction after filtering, with all variants reachable", () => {
+  const raw = browse("review");
+  const { cards, counts } = groupArchive(raw, c.widths);
+  assert.equal(raw.length, 1252);
+  assert.equal(cards.length, 207);
+  assert.equal(counts.size, 134);
+  const keys = cards.flatMap((m) => archiveVariants(m, c.widths) ?? [m.name]);
+  assert.equal(keys.length, raw.length);
+  assert.deepEqual(new Set(keys), new Set(raw.map((m) => m.name)));
+  const search = (options) =>
+    groupArchive(
+      c.search({ reuse: "review", ...options }, new Set()).result,
+      c.widths,
+    );
+  const tools = search({ family: "mallets", sort: "large" });
+  assert.equal(tools.cards.length, 1);
+  assert.equal(tools.cards[0].size[0], 360);
+  assert.equal(tools.counts.get(tools.cards[0].name), 10);
+  assert.equal(
+    archiveVariants(c.byName.get("panel_hammer_240mm"), c.widths).length,
+    10,
+  );
+  const exact = "pbr_dash_pizza_griddle";
+  assert.deepEqual(
+    search({ q: exact }).cards.map((m) => m.name),
+    [exact],
+  );
+  const selected = new Set(["panel_hammer_240mm", "brass_hammer_280mm"]);
+  assert.deepEqual(
+    new Set(c.search({ section: "saved" }, selected).result.map((m) => m.name)),
+    selected,
+  );
+  assert.equal(
+    archiveVariants(
+      c.byName.get("scan_seagate_1tb_wireless_plus_mobile_device_storage"),
+      c.widths,
+    ),
+    undefined,
+  );
 });

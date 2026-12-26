@@ -4,6 +4,14 @@
 
 All **1,252 archive entries** remain archived. The starting revision was `fa56fc2`. The 1,652 presets include 400 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. The 601 specific product concerns still need individual review. All physical estimates need confirmation.
 
+## Reviewing variants together
+
+Studio shows **207 review cards** for the 1,252 entries. There are 134 groups with 1,179 entries between them, plus 73 entries shown individually. The groups help review shared constructions. They still require visual and functional assessment before deciding how many distinct designs to publish.
+
+The [grouping rules](../../examples/geometry_groups.py) follow the existing builders and named shape arguments. They also group the two GP16 finishes and three Twinlab whey flavours. A similar bounding box alone is insufficient. The external drive and lavender fabric cube remain separate despite their scan overlap. The [variant list](../../studio/data/geometry-groups.json) records the exact membership.
+
+Open a card and use **Archived variant** to switch products or head shapes. When two variants support the same saved length, switching keeps that length. The archive filters run first, so a search can bring any matching variant to the front. Saved, direct links, review notes and downloads retain individual IDs. For activation, count one adjustable construction once. Preserve material, size and outline choices as parameters. Check each retained reference against the actual product before attaching its name.
+
 ## Released models
 
 | Check | Result |
@@ -59,6 +67,7 @@ Prepare the Studio catalog, then run these commands with the exchange extras ins
 npm --prefix studio run prepare:catalog
 python examples/audit_geometry_archive.py --studio > /tmp/geometry-product.csv
 cmp /tmp/geometry-product.csv docs/reviews/geometry-product.csv
+python examples/geometry_groups.py
 python -m pytest -q tests/test_geometry_archive.py
 ```
 

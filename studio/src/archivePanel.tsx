@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { defaultWidth } from "../../browser/designs";
 import checks from "../data/geometry-checks.json";
 import records from "../data/archive-evidence.json";
-import { archiveCounts, guidance, reasons } from "./archive";
+import { archiveCounts, archiveVariants, guidance, reasons } from "./archive";
 import {
   format,
   visualReviews,
@@ -68,7 +68,9 @@ export function ArchiveBar({ result }: { result: Item[] }) {
           ? "These devices have simulated controls and promising previews. Open each design to check the remaining issue before activation."
           : current === "archive"
             ? "Choose a reason to see what needs work. Open a design for details and bookmark it to build a review list in Saved."
-            : guidance[current]}
+            : current === "review"
+              ? "Entries that share a construction appear together. Open a card to select a variant and check its individual findings."
+              : guidance[current]}
         {route.category === "electronics" && !route.feature && (
           <>
             {" "}
@@ -170,8 +172,9 @@ export function ArchiveNote({
   item: Model;
   reason: keyof typeof holds;
 }) {
-  const { catalog, route } = useStudio();
+  const { catalog, route, go } = useStudio();
   const widths = catalog.widths.get(item.name);
+  const variants = archiveVariants(item, catalog.widths);
   const note = notes[widths ? defaultWidth(widths).name : item.name];
   const peer = note?.peer && catalog.byName.get(note.peer);
   const preset = note?.preset && catalog.byName.get(note.preset);
@@ -179,6 +182,32 @@ export function ArchiveNote({
   return (
     <section className="archive-note" aria-label="Archive review">
       <h2>Archived · {reasons[reason]}</h2>
+      {variants && (
+        <label className="field">
+          Archived variant · {variants.length} entries
+          <select
+            value={widths ? defaultWidth(widths).name : item.name}
+            onChange={(event) => {
+              const id = event.target.value;
+              const sameSize =
+                widths &&
+                catalog.widths.get(id)?.find((m) => m.size[0] === item.size[0]);
+              go({ ...route, id: sameSize?.name ?? id });
+            }}
+          >
+            {variants.map((id) => {
+              const m = catalog.byName.get(id);
+              if (m?.kind !== "model") return null;
+              return (
+                <option key={id} value={id}>
+                  {m.line ? label(m.line) : (m.product?.name ?? itemTitle(m))} ·{" "}
+                  {id}
+                </option>
+              );
+            })}
+          </select>
+        </label>
+      )}
       <p>{note?.finding || holds[reason]}</p>
       {note?.recipeCount && (
         <p>{format(note.recipeCount)} models share this construction method.</p>

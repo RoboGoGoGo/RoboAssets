@@ -1,5 +1,5 @@
 import { ArchiveBar } from "./archivePanel";
-import { isArchive, reasons } from "./archive";
+import { groupArchive, isArchive, reasons } from "./archive";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { widthRequest } from "../../browser/designs.ts";
 import {
@@ -125,10 +125,12 @@ function SearchBox() {
 export function Card({
   item,
   eager = false,
+  variants,
   to,
 }: {
   item: Item;
   eager?: boolean;
+  variants?: number;
   to?: Route;
 }) {
   const { catalog, route } = useStudio();
@@ -200,7 +202,11 @@ export function Card({
                     : `${sizes[0].size[0]}–${sizes[sizes.length - 1].size[0]} mm`}
                 </span>
               )}
-              {product ? label(item.name) : subtitle(item)}
+              {variants
+                ? `${variants} matching variants`
+                : product
+                  ? label(item.name)
+                  : subtitle(item)}
             </span>
           )}
         </div>
@@ -401,9 +407,14 @@ export function Library() {
     () => catalog.search(route, saved),
     [catalog, route, saved],
   );
-  const pages = Math.ceil(result.length / pageSize);
+  const grouped = useMemo(
+    () => (archive ? groupArchive(result, catalog.widths) : undefined),
+    [archive, result, catalog.widths],
+  );
+  const cards = grouped?.cards ?? result;
+  const pages = Math.ceil(cards.length / pageSize);
   const page = Math.max(1, Math.min(route.page ?? 1, pages));
-  const shown = result.slice((page - 1) * pageSize, page * pageSize);
+  const shown = cards.slice((page - 1) * pageSize, page * pageSize);
   const filters = modelFilters.filter(
     (key) => route[key] && (!archive || key !== "reuse"),
   ).length;
@@ -469,10 +480,20 @@ export function Library() {
           <h2 className="sr-only">Results</h2>
           <div className="result-head">
             <p role="status">
-              <strong>{format(result.length)}</strong>{" "}
-              {models && !route.reuse && "active "}
-              {archive && "archived "}
-              {result.length === 1 ? noun.slice(0, -1) : noun}
+              {cards.length !== result.length ? (
+                <>
+                  <strong>{format(cards.length)}</strong>{" "}
+                  {cards.length === 1 ? "group" : "groups"} ·{" "}
+                  {format(result.length)} archived entries
+                </>
+              ) : (
+                <>
+                  <strong>{format(result.length)}</strong>{" "}
+                  {models && !route.reuse && "active "}
+                  {archive && "archived "}
+                  {result.length === 1 ? noun.slice(0, -1) : noun}
+                </>
+              )}
               {models &&
                 !route.reuse &&
                 !route.collection &&
@@ -502,7 +523,12 @@ export function Library() {
               className={route.view === "list" ? "cards rows" : "cards grid"}
             >
               {shown.map((item, index) => (
-                <Card key={item.name} item={item} eager={index < 8} />
+                <Card
+                  key={item.name}
+                  item={item}
+                  eager={index < 8}
+                  variants={grouped?.counts.get(item.name)}
+                />
               ))}
             </div>
           ) : (
