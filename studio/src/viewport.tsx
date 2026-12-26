@@ -1,5 +1,8 @@
 import { physicalChanges } from "./edits";
-import { useEffect, useRef, useState } from "react";
+import { gripTarget } from "./grip";
+import { GripPanel } from "./gripPanel";
+import { graspWarning } from "./reviewPanel";
+import { useEffect, useRef, useState, useMemo } from "react";
 import {
   Car,
   ArrowDownToLine,
@@ -63,6 +66,13 @@ export function Viewport({
   onFailure,
 }: ViewProps) {
   const { catalog } = useStudio();
+  const grip = useMemo(
+    () =>
+      asset?.model && viewer?.proxy
+        ? gripTarget(asset.model, viewer.proxy, settings.edits)
+        : undefined,
+    [asset, viewer, settings.edits],
+  );
   const stockOnly =
     physicalChanges(settings.edits) && (viewer?.proxy || viewer?.drive);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -121,6 +131,8 @@ export function Viewport({
     ? asset.model.parts.filter((p) => p.visible).length > 1
     : !!asset?.instances.length;
   const ready = !!viewer && !failed;
+  const inspecting =
+    ready && !settings.driving && !settings.dropping && !settings.gripping;
   const showPoints =
     ready &&
     settings.points &&
@@ -180,7 +192,7 @@ export function Viewport({
         {ready && settings.driving && viewer.drive && (
           <DrivePad viewer={viewer} exit={() => update({ driving: false })} />
         )}
-        {ready && !settings.driving && !settings.dropping && (
+        {inspecting && (
           <>
             <div className="stage-actions">
               <label className="view-picker glass">
@@ -375,12 +387,38 @@ export function Viewport({
         />
       </div>
       <div className="stage-foot" id="view-help">
-        {ready && settings.dropping && viewer.proxy ? (
+        {ready && settings.gripping && grip && item.kind === "model" ? (
+          <GripPanel
+            viewer={viewer}
+            target={grip}
+            warning={graspWarning(item)}
+            exit={() => update({ gripping: false })}
+          />
+        ) : ready && settings.dropping && viewer.proxy ? (
           <DropPanel viewer={viewer} exit={() => update({ dropping: false })} />
         ) : ready && settings.driving ? (
           <span>Hold W/S to drive · A/D to steer · Space to brake</span>
         ) : ready ? (
           <>
+            {grip && (
+              <button
+                className="btn grip-button"
+                onClick={() => {
+                  setAngle("overview");
+                  update({
+                    gripping: true,
+                    mode: "solid",
+                    isolate: false,
+                    selected: "",
+                    explode: 0,
+                    points: false,
+                    rotate: false,
+                  });
+                }}
+              >
+                Grip test
+              </button>
+            )}
             {stockOnly ? (
               <span className="hints">
                 Reset edits for the original {viewer.proxy ? "drop" : "drive"}{" "}

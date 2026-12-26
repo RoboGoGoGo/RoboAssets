@@ -718,6 +718,26 @@ try {
   await noOverflow();
   await button("Exit drop test").click();
   assert.equal(await frame(), beforeDrop);
+  await view("rubber_mallet_280mm");
+  await button("Grip test").click();
+  const gripTime = range("Grip test time");
+  await button("Lift").click();
+  await page
+    .locator(".grip-panel output")
+    .filter({ hasText: "Holding → Released" })
+    .waitFor();
+  await field("Per jaw").selectOption("1");
+  assert.equal(await gripTime.inputValue(), "0");
+  await gripTime.press("End");
+  await page
+    .locator(".grip-panel output")
+    .filter({ hasText: "Contact lost → Released" })
+    .waitFor();
+  await button("Reset grip test").click();
+  assert.equal(await gripTime.inputValue(), "0");
+  await noOverflow();
+  await button("Exit grip test").click();
+  await button("Drop test").waitFor();
   await page.goto(origin + "/?collection=products&q=ketchup");
   await link("Open Heinz Tomato Ketchup").click();
   await ready("ketchup");

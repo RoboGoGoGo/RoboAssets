@@ -1,0 +1,126 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync, inflateSync } from "node:zlib";
+import { dropProxy } from "../src/assets.ts";
+import { gripTarget, simulateGrip } from "../src/grip.ts";
+import { gripPads } from "../src/gripPads.ts";
+import { vector } from "../src/geometry.ts";
+import products from "../data/product-checks.json" with { type: "json" };
+
+const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
+const items = new Map(catalog.items.map((i) => [i.name, i]));
+const settings = { opening: 0.085, force: 10, padFriction: 0.8, height: 0.08 };
+function target(name, edits) {
+  const { native, rig, joints } = JSON.parse(
+    readFileSync(`public/catalog/${catalog.version}/${name}.json`),
+  );
+  const { asset: model } = JSON.parse(
+    inflateSync(Buffer.from(native, "base64").subarray(6)),
+  );
+  const proxy = dropProxy(items.get(name), {
+    model,
+    rig,
+    joints: joints ?? [],
+  });
+  return proxy && gripTarget(model, proxy, edits);
+}
+
+test("a grip uses the edited dimensions, mass and collision friction", () => {
+  const tool = target("rubber_mallet_280mm");
+  assert.ok(Math.abs(tool.span - 0.0251797458) < 1e-9);
+  const t = target("rubber_mallet_280mm", {
+    scale: 2,
+    friction: { proxy: 0 },
+    surfaces: {},
+  });
+  assert.equal(t.span, 2 * tool.span);
+  assert.equal(t.mass, tool.mass * 8);
+  assert.equal(t.friction, 0);
+  const { frames, capacity } = simulateGrip(tool, settings);
+  assert.ok(Math.abs(capacity - 20 * Math.sqrt(0.89 * 0.8)) < 1e-8);
+  assert.equal(frames[280].state, "holding");
+  assert.ok(Math.abs(frames[280].height - 0.08) < 1e-10);
+  assert.equal(frames[281].state, "released");
+  assert.equal(frames.at(-1).height, 0);
+  const weak = simulateGrip(t, settings);
+  assert.equal(weak.frames[280].state, "lost");
+  assert.ok(weak.frames.every((f) => f.height === 0));
+  assert.equal(target("olive_oil"), undefined);
+  assert.throws(() => simulateGrip(tool, { ...settings, force: NaN }));
+});
+
+test("the pads meet both sites in the viewer and open on release", () => {
+  const pads = gripPads();
+  try {
+    for (const name of [
+      "rubber_mallet_280mm",
+      "picardie_675",
+      "aftercare_tube_44mm",
+    ]) {
+      const t = target(name);
+      const { frames } = simulateGrip(t, settings);
+      for (const i of [50, 120, 280]) {
+        const f = frames[i];
+        pads.place(t, f);
+        const ends = [t.left, t.right];
+        for (const [idx, node] of pads.group.children.entries()) {
+          const actual = node.getWorldPosition(vector([0, 0, 0]));
+          const expected = vector(ends[idx]);
+          expected.y += f.height;
+          assert.ok(actual.distanceTo(expected) < 1e-8, name);
+        }
+      }
+      pads.place(t, frames.at(-1));
+      assert.equal(pads.group.children[1].position.x, settings.opening / 2);
+      pads.place(
+        t,
+        simulateGrip(t, { ...settings, opening: t.span / 2 }).frames[0],
+      );
+      assert.equal(pads.group.visible, false);
+    }
+  } finally {
+    pads.dispose();
+  }
+});
+
+test("restored products only enter guided lift with a level pair, and every release lands", () => {
+  const counts = {
+    unsupported: 0,
+    blocked: 0,
+    holding: 0,
+    lost: 0,
+    slipping: 0,
+  };
+  for (const name of Object.keys(products)) {
+    const t = target(name);
+    if (!t) {
+      counts.unsupported++;
+      continue;
+    }
+    const { frames, fits } = simulateGrip(t, settings);
+    counts[frames[280].state]++;
+    if (!fits) {
+      assert.ok(simulateGrip(t, { ...settings, opening: t.span + 0.01 }).fits);
+    }
+    assert.equal(frames.at(-1).height, 0, name);
+    assert.equal(frames.at(-1).velocity, 0, name);
+  }
+  assert.deepEqual(counts, {
+    unsupported: 16,
+    blocked: 1097,
+    holding: 700,
+    lost: 15,
+    slipping: 1,
+  });
+});
+
+test("the same static grip slips under greater lift acceleration", () => {
+  const blender = target("pbr_dash_chef_series_hand_blender");
+  const end = (height) =>
+    simulateGrip(blender, { ...settings, height }).frames[280];
+  assert.equal(end(0.02).state, "holding");
+  assert.equal(end(0.08).state, "slipping");
+  assert.ok(Math.abs(end(0.08).height - 0.078781) < 1e-6);
+  assert.equal(end(0.16).state, "lost");
+});

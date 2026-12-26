@@ -13,6 +13,7 @@ from .environments import ENVIRONMENTS, environment_info, place_environment, pla
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .ggg import save_layout
+from .grip import GripFrame, GripTrial, ParallelGrip
 from .kits import dock
 from .library import (
     COLLECTIONS,
@@ -52,6 +53,9 @@ __all__ = [
     "place_set",
     "CLOSURES",
     "ScrewCap",
+    "ParallelGrip",
+    "GripTrial",
+    "GripFrame",
     "calibrate",
     "calibrate_joint",
     "verify_calibration",

@@ -850,6 +850,10 @@ The default run collects about 47 mL. `outside` includes water in flight and any
 
 Supply a list of L3 vessel placements for other layouts. Keep the outlet and vessels inside the finite grid. `FaucetScene` runs the CPU liquid solver in substeps, with a prescribed nozzle speed, 5 kPa numerical tensile limit and 8% dilation cap for separated droplets. Inspect `tap.dilation_corrections` and `tap.liquid.corrections`. This is an approximate particle model. Only the vessels couple to the water. The tap geometry is separate. For fast metering alone use `ra.Device("faucet")`. For a custom inlet use `LiquidScene(places)` and `emit(points, velocity)` in world coordinates.
 
+### Test grip force and slip
+
+Try the [mallet in Studio](http://127.0.0.1:3019/?id=rubber_mallet_280mm) with **Grip test**. Tune jaw opening, force, pad friction and lift distance. The [parallel grip guide](docs/grip.md) shows the guided lift, contact limits and Python control with `ra.ParallelGrip`. The same grip can limit the torque and axial pull passed to `ra.ScrewCap.step`.
+
 ### Twist a cap off a bottle or jar
 
 [![A cap breaking free, turning and lifting off the neck](docs/screw-cap.jpg)](examples/screw_cap.py)

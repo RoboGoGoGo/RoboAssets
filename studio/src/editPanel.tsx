@@ -63,7 +63,9 @@ export function EditPanel({
       <summary>
         Customize size &amp; materials <ChevronDown size={17} />
       </summary>
-      <fieldset disabled={settings.dropping || settings.driving}>
+      <fieldset
+        disabled={settings.dropping || settings.driving || settings.gripping}
+      >
         <label className="joint">
           <span>Uniform size</span>
           <output>{Math.round(scale * 100)}%</output>

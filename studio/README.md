@@ -99,6 +99,10 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` from the matching checkout. The release includes this file so normal startup needs no rendering. The [release guide](#release-inputs) explains how to rebuild it locally with Chromium.
 
+## Test a grip
+
+Open the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm) and select **Grip test** below the 3D view. Compare 10 N per jaw with 1 N. The [grip guide](../docs/grip.md) explains the contact model, edited friction, slip and release. This guided test assumes that the pads can reach the marked sites.
+
 ## Drop an object
 
 Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) and choose **Drop test** below the viewer. Leave **Height** at 100 mm, set **Tilt** to 0° and press **Drop**. Repeat at 25° to see the bottle tip over. Compare the same tilted release with **Floor friction** set to zero to see how contact changes the motion.

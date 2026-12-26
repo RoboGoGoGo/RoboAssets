@@ -108,6 +108,14 @@ export function ElectronicsNote({ item }: { item: Model }) {
 
 type SurfaceCheck = { gaps?: number[]; collapsed?: number; missing?: boolean };
 const surfaces: Record<string, SurfaceCheck> = { ...checks, ...productChecks };
+export function graspWarning(item: Model) {
+  const gaps = surfaces[item.name]?.gaps ?? notes[item.name]?.gaps;
+  if (gaps?.some((x) => x > 1))
+    return `Stock grasp point is ${Math.max(...gaps)} mm from the mesh.`;
+  if (item.quality?.review === "grasp" || item.quality?.status === "grasp")
+    return "Check the flagged grasp placement.";
+  return "";
+}
 export function inspectedProduct(item: Model) {
   return Object.hasOwn(productChecks, item.name);
 }

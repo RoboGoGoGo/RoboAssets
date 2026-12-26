@@ -179,9 +179,16 @@ export function Detail({ item }: { item: Item }) {
       actions.current?.({ kind: "pose", fractions: patch.fractions });
     if ("roomView" in patch)
       actions.current?.({ kind: "view", roomView: patch.roomView ?? null });
+    const exitGrip =
+      patch.points ||
+      patch.selected !== undefined ||
+      patch.mode ||
+      patch.explode ||
+      "edits" in patch;
     setSettings((s) => ({
       ...s,
       ...(patch.points ? { driving: false, dropping: false } : {}),
+      ...(exitGrip ? { gripping: false } : {}),
       ...(patch.selected !== undefined || patch.isolate || patch.explode
         ? { follow: false }
         : {}),

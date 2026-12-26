@@ -1314,3 +1314,34 @@
 .impact-controls .btn {
   padding-inline: 10px;
 }
+
+.stage-foot:has(.grip-button) {
+  flex-wrap: wrap;
+}
+.grip-panel p {
+  margin: 0;
+  line-height: 1.4;
+}
+.grip-panel .drop-settings label {
+  min-width: 0;
+}
+.grip-panel .drop-settings {
+  align-items: end;
+}
+.grip-panel .link-text {
+  font-size: inherit;
+}
+.stage-foot:has(.grip-panel) {
+  flex: none;
+  max-height: 65%;
+  overflow: auto;
+}
+@media (max-width: 520px) {
+  .viewport:has(.grip-panel):not(.expanded) {
+    height: clamp(560px, 82svh, 720px);
+  }
+  .grip-panel .drop-settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

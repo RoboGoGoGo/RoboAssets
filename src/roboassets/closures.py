@@ -3,6 +3,7 @@
 from dataclasses import replace
 from math import copysign, hypot, isfinite, pi
 
+from .grip import ParallelGrip
 from .library import load, search
 from .model import Asset, Marking, Part, Radial, Site
 from .molded import MOLDED
@@ -91,7 +92,9 @@ class ScrewCap:
             ):
                 raise ValueError("Expected coaxial packaging with a separate cap")
         proxy = parts["proxy"]
-        self.axis = parts[closure].center[:2]
+        # Grip the threaded rim, even when the sprayer head overhangs it.
+        self.rim = parts[closure]
+        self.axis = self.rim.center[:2]
         cap = [
             replace(p, center=(p.center[0] - self.axis[0], p.center[1] - self.axis[1], p.center[2]))
             for p in model.parts
@@ -193,12 +196,26 @@ class ScrewCap:
     def rise(self):
         return self.angle * self.lead
 
-    def step(self, torque, *, axial_force=0.0, steps=1):
-        """Advance with N m and upward N. A positive torque must overcome seal friction."""
+    def step(self, torque, *, axial_force=0.0, steps=1, grip: ParallelGrip | None = None):
+        """Advance with N m and upward N. Positive torque opens the seal.
+
+        With a grip, the tangential and axial loads share the rim friction
+        budget. Without one, the specified loads act directly on the cap.
+        """
         if type(steps) is not int or steps < 1 or not all(map(isfinite, (torque, axial_force))):
             raise ValueError("Expected finite loads and positive steps")
         if self.released:
             raise ValueError("Cap released. Use world() or reset()")
+        if grip is not None:
+            if not isinstance(grip, ParallelGrip):
+                raise ValueError("Expected a ParallelGrip")
+            radius = float(self.rim.half[0])
+            available = grip.traction(2 * radius, self.rim.friction)
+            required = hypot(torque / radius, axial_force)
+            if required > available:
+                fraction = available / required
+                torque *= fraction
+                axial_force *= fraction
         drive = torque + (axial_force - self.cap_mass * 9.81) * self.lead
         for _ in range(steps):
             preload = max(0.0, 1 - self.angle / min(self.limit, 0.25))

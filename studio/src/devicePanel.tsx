@@ -364,7 +364,8 @@ export function CapturePanel({
     !!settings.explode ||
     settings.isolate ||
     settings.driving ||
-    settings.dropping;
+    settings.dropping ||
+    settings.gripping;
   const [instruction, setInstruction] = useState("");
   const [before, setBefore] = useState<{
     frame: ReturnType<typeof frame>;

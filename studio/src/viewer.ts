@@ -5,6 +5,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createAssembly, type Pose } from "./assembly";
 import { dropProxy, type Asset } from "./assets";
 import { isRoadVehicle, type Item } from "./catalog";
+import type { GripTarget, GripSettings, GripFrame } from "./grip";
+import { gripPads } from "./gripPads";
 import type { DropFrame } from "./drop";
 import { vector } from "./geometry";
 import { createDrive } from "./vehicle";
@@ -14,6 +16,7 @@ import { overview, releaseObject, studioLight } from "./lighting";
 export type Settings = Pose & {
   driving?: boolean;
   dropping?: boolean;
+  gripping?: boolean;
   grid: boolean;
   points: boolean;
   rotate: boolean;
@@ -111,6 +114,43 @@ export async function createViewer(
     : undefined;
   const proxy = dropProxy(item, asset);
   const restPosition = group.position.clone();
+  let pads: ReturnType<typeof gripPads> | undefined;
+  let sweep: T.Box3 | undefined;
+  let trial: GripSettings | undefined;
+  let gripOffset = 0;
+  function showGrip(
+    target: GripTarget,
+    frame: GripFrame,
+    settings: GripSettings,
+  ) {
+    if (!current?.gripping || disposed) return;
+    if (!pads) {
+      pads = gripPads();
+      scene.add(pads.group);
+    }
+    const k = current.edits?.scale ?? 1;
+    const origin = restPosition.clone().multiplyScalar(k);
+    origin.y += assembly.base * (1 - k);
+    group.position.copy(origin);
+    gripOffset = frame.height * scale;
+    group.position.y += gripOffset;
+    pads.place(target, frame);
+    pads.group.position.multiplyScalar(scale).add(origin);
+    pads.group.scale.setScalar(scale);
+    if (trial !== settings) {
+      trial = settings;
+      sweep = bounds.clone();
+      if (pads.group.visible) {
+        sweep.union(new T.Box3().setFromObject(pads.group));
+        sweep.max.y += settings.height * scale;
+      }
+      fit(hero);
+    }
+    grid.visible = false;
+    shadow.update(assembly.base);
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+  }
   let dropHeight = 0;
   function showDrop({ position, rotation }: DropFrame, height: number) {
     if (!proxy || !current?.dropping || disposed) return;
@@ -170,7 +210,11 @@ export async function createViewer(
     shadow.plane.visible =
       above && current.mode === "solid" && !current.isolate && !current.explode;
     grid.visible =
-      (current.grid || !!current.driving || !!current.dropping) && above;
+      (current.grid ||
+        !!current.driving ||
+        !!current.dropping ||
+        !!current.gripping) &&
+      above;
     if (assembly.metalDetail) {
       window.clearTimeout(detailTimer);
       assembly.metalDetail(false);
@@ -333,6 +377,13 @@ export async function createViewer(
           distance = Math.max(distance, point.dot(forward) + needed / tan);
         }
       });
+    if (current?.gripping && sweep) {
+      const sphere = sweep.getBoundingSphere(new T.Sphere());
+      target.copy(sphere.center);
+      distance =
+        sphere.radius /
+        Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
+    }
     if (current?.dropping && dropHeight) {
       // Keep the release and floor in view without zooming during a tumble.
       const radius = (extent.length() * scale) / 2;
@@ -369,8 +420,15 @@ export async function createViewer(
   function apply(next: Settings) {
     const prev = current;
     current = next;
-    const switchDrop = !!next.dropping !== !!prev?.dropping;
-    if (switchDrop) {
+    const switchTrial =
+      !!next.dropping !== !!prev?.dropping ||
+      !!next.gripping !== !!prev?.gripping;
+    if (switchTrial) {
+      pads?.dispose();
+      pads = undefined;
+      gripOffset = 0;
+      sweep = undefined;
+      trial = undefined;
       dropHeight = 0;
       group.position.copy(restPosition);
       group.quaternion.identity();
@@ -383,7 +441,7 @@ export async function createViewer(
       grid.position.x = grid.position.z = 0;
     }
     const poseChanged =
-      switchDrop ||
+      switchTrial ||
       switchDrive ||
       !prev ||
       next.edits !== prev.edits ||
@@ -399,11 +457,12 @@ export async function createViewer(
     if (poseChanged) {
       outline.visible = grid.visible = false;
       assembly.apply(next);
+      if (next.gripping) group.position.y += gripOffset;
       if (
         next.mode === "solid" &&
         !next.isolate &&
         !next.explode &&
-        (switchDrop ||
+        (switchTrial ||
           switchDrive ||
           !prev ||
           next.edits?.scale !== prev.edits?.scale ||
@@ -423,7 +482,7 @@ export async function createViewer(
       }
     }
     controls.autoRotate = next.rotate;
-    if (!prev || switchDrive || switchDrop)
+    if (!prev || switchDrive || switchTrial)
       fit(hero, next.follow ? "selection" : "all");
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
       fit(direction(), focused);
@@ -462,7 +521,7 @@ export async function createViewer(
         : undefined;
   }
   function up(event: PointerEvent) {
-    if (current?.driving || current?.dropping) return;
+    if (current?.driving || current?.dropping || current?.gripping) return;
     const from = start;
     start = undefined;
     if (
@@ -545,6 +604,7 @@ export async function createViewer(
     delete canvas.dataset.refining;
     cancelAnimationFrame(frame);
     controls.dispose();
+    pads?.dispose();
     drive?.dispose();
     assembly.dispose();
     outline.dispose();
@@ -608,6 +668,7 @@ export async function createViewer(
     resetDrive,
     proxy,
     showDrop,
+    showGrip,
     apply,
     zoom,
     view: (name: CameraView) => fit(views[name]),
