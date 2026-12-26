@@ -10425,6 +10425,11 @@ russet_roller_toaster,russet_roller_toaster,countertop_machines,articulated,,15,
 chirp_pickup_pager,chirp_pickup_pager,electronics,articulated,,3,pass,,electronics,simulation,14408,1,14,7,3,0,pickupPager,3,4
 dulce_syrup_station,dulce_syrup_station,countertop_machines,articulated,,3,pass,,kitchen,simulation,35750,1,17,9,4,0,syrupPump,3,3
 clover_steam_trainer,clover_steam_trainer,electronics,articulated,,2,pass,,electronics,simulation,26196,1,11,6,4,0,steamTrainer,2,3
+largo_reel_deck,largo_reel_deck,electronics,articulated,,6,pass,,electronics,simulation,57720,1,21,11,5,0,reelDeck,4,4
+linnet_conference_mic,linnet_conference_mic,electronics,articulated,,2,pass,,electronics,simulation,22682,1,12,6,3,0,conferenceMic,2,3
+estuary_monitor_router,estuary_monitor_router,electronics,articulated,,3,pass,,electronics,simulation,57832,1,15,8,2,0,monitorRoute,3,4
+bracken_reflection_shield,bracken_reflection_shield,stage_equipment,articulated,,2,pass,,leisure,simulation,23858,1,8,4,3,0,,0,0
+lagoon_record_cleaner,lagoon_record_cleaner,electronics,articulated,,4,pass,,electronics,simulation,67352,1,15,6,2,0,recordCleaner,3,4
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

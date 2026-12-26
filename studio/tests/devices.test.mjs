@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1041,
+    1045,
   );
-  assert.equal(models.length, 2502);
-  assert.equal(cards.length, 677);
+  assert.equal(models.length, 2506);
+  assert.equal(cards.length, 681);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1160,4 +1160,76 @@ test("Clover disables the valve until immersed and shuts off on lift or limit", 
   assert.equal(readout(d, s, {}), "90.0 C");
   assert(!s.running);
   assert(!press(d, s, "Turn valve", {}).running);
+});
+
+test("Largo holds its cue, reels track travel in both directions and stop at each end", () => {
+  const d = device("largo_reel_deck");
+  assert(advance(d, perform(d, ["Play"]), 0, {}).running);
+  let s = advance(d, perform(d, ["Play"]), 2, {});
+  assert.equal(readout(d, s, {}), "002");
+  assert.equal(pose(d, s, {}).feed, 0.48);
+  s = advance(d, press(d, s, "Stop", {}), 5, {});
+  assert.equal(s.elapsed, 2);
+  s = advance(d, press(d, s, "Fast forward", {}), 1, {});
+  assert.equal(s.elapsed, 8);
+  const jog = instrumentFor(d.id).move(s, "takeup", 0.2);
+  assert(!jog.running);
+  assert.equal(jog.elapsed, 5);
+  assert.equal(pose(d, s, {}).takeup, pose(d, s, {}).feed);
+  s = advance(d, s, 12, {});
+  assert(!s.running);
+  assert.equal(readout(d, s, {}), "060");
+  assert(!press(d, s, "Play", {}).running);
+  s = advance(d, press(d, s, "Rewind", {}), 9, {});
+  assert.equal(readout(d, s, {}), "006");
+  s = advance(d, s, 1, {});
+  assert(!s.running);
+  assert.equal(s.elapsed, 0);
+  assert(!press(d, s, "Rewind", {}).running);
+});
+
+test("Linnet times the speaker and closes the channel during handoff", () => {
+  const d = device("linnet_conference_mic");
+  const live = perform(d, ["Talk / mute"]);
+  assert.equal(readout(d, advance(d, live, 12, {}), {}), "ON 18");
+  assert(!advance(d, live, 30, {}).running);
+  assert(!press(d, live, "Talk / mute", {}).running);
+  const side = press(d, live, "Aim across", {});
+  assert.equal(pose(d, side, {}).aim, 1);
+  assert.equal(readout(d, side, {}), "OFF");
+  assert(!instrumentFor(d.id).move(live, "aim", 0.3).running);
+  assert.equal(pose(d, press(d, side, "Aim across", {}), {}).aim, 0);
+});
+
+test("Estuary disconnects between positions and retains trim while muted", () => {
+  const d = device("estuary_monitor_router"),
+    i = instrumentFor(d.id);
+  let s = perform(d, ["Route", "Trim", "Trim"]);
+  assert.equal(readout(d, s, {}), "B 50");
+  assert(i.illuminated(s));
+  s = i.move(s, "bus", 0.5);
+  assert.equal(readout(d, s, {}), "OPEN");
+  assert(!i.illuminated(s));
+  s = press(d, i.move(s, "bus", 1), "Mute", {});
+  assert.equal(readout(d, s, {}), "D CUT");
+  assert(!i.illuminated(s));
+  s = press(d, press(d, s, "Route", {}), "Mute", {});
+  assert.equal(readout(d, s, {}), "A 50");
+  assert.equal(pose(d, s, {}).gain, 0.5);
+});
+
+test("Lagoon only counts engaged turns, holds and cancels on release", () => {
+  const d = device("lagoon_record_cleaner");
+  assert(!perform(d, ["Run"]).running);
+  let s = advance(d, perform(d, ["Set brush", "Run"]), 5, {});
+  assert.equal(readout(d, s, {}), "31%");
+  assert.equal(pose(d, s, {}).disc, 0.25);
+  s = advance(d, press(d, s, "Stop", {}), 6, {});
+  assert.equal(readout(d, s, {}), "HOLD");
+  assert.equal(press(d, s, "Set brush", {}).turns, 0);
+  s = advance(d, press(d, s, "Run", {}), 12, {});
+  assert.equal(readout(d, s, {}), "DONE");
+  assert.equal(pose(d, s, {}).disc, 0);
+  assert(!s.running);
+  assert.equal(press(d, s, "Run", {}).turns, 0);
 });

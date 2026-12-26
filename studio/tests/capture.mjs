@@ -82,6 +82,11 @@ try {
       ["Left", "Middle", "Right"],
       ["right_cuff", "left_elbow", "middle_button", "rail"],
     ],
+    [
+      "bracken_reflection_shield",
+      ["Left", "Right"],
+      ["left_grip", "right_rubber", "fixed_wedge_3", "right_leaf_1"],
+    ],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
     ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
@@ -376,6 +381,44 @@ try {
   await page.waitForTimeout(300);
   assert.equal(await output.innerText(), cloverReading);
   await visual(["tip", "pitcher", "knob", "gland"]);
+  await visit("largo_reel_deck&sort=latest");
+  await control("Fast forward").click();
+  await page.waitForFunction(
+    () =>
+      Number(document.querySelector(".device-panel output")?.textContent) > 0,
+  );
+  await control("Stop").click();
+  assert(Number(await output.innerText()) > 0);
+  await visual(["feed_tab", "takeup_lip", "shield", "rewind_key"]);
+  await control("Rewind").click();
+  await page.waitForFunction(
+    () => document.querySelector(".device-panel output")?.textContent === "000",
+  );
+  await visit("linnet_conference_mic&sort=latest");
+  await control("Talk / mute").click();
+  assert.match(await output.innerText(), /^ON /);
+  await control("Aim across").click();
+  assert.equal(await output.innerText(), "OFF");
+  await visual(["swan", "grille_2", "cue", "paddle"]);
+  await visit("estuary_monitor_router&sort=latest");
+  await control("Route").click();
+  await control("Trim").click();
+  assert.equal(await output.innerText(), "B 25");
+  await control("Mute").click();
+  assert.equal(await output.innerText(), "B CUT");
+  await visual(["bus_ring", "gain_ring", "key", "pointer"]);
+  await visit("lagoon_record_cleaner&sort=latest");
+  await control("Run").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await control("Set brush").click();
+  await control("Run").click();
+  await page.waitForFunction(
+    () =>
+      parseInt(document.querySelector(".device-panel output")?.textContent) > 0,
+  );
+  await control("Stop").click();
+  assert.equal(await output.innerText(), "HOLD");
+  await visual(["thumb", "record", "land_2", "stripe"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

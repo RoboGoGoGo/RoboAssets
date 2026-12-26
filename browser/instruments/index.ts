@@ -1,3 +1,7 @@
+import { lagoon } from "./lagoon.ts";
+import { estuary } from "./estuary.ts";
+import { linnet } from "./linnet.ts";
+import { largo } from "./largo.ts";
 import { clover } from "./clover.ts";
 import { dulce } from "./dulce.ts";
 import { chirp } from "./chirp.ts";
@@ -38,6 +42,10 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  lagoon,
+  estuary,
+  linnet,
+  largo,
   clover,
   dulce,
   chirp,

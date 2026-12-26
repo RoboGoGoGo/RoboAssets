@@ -1345,3 +1345,119 @@ def test_clover_probe_clears_pitcher_lip_and_floor():
                 abs(np.array(wall.center[:2]) - part.center[:2]) > wall.half[:2] + part.half[:2]
             )
     assert valve.pivot[0] - p["knob"].half[0] > p["bearing"].center[0] + p["bearing"].half[0]
+
+
+def test_largo_transport_clearance_and_index():
+    m = ra.load("largo_reel_deck")
+    p = {v.name: v for v in m.parts}
+    feed, takeup, *buttons = m.joints
+    assert takeup.pivot[0] - feed.pivot[0] > p["feed_lip"].size[0]
+    for joint in (feed, takeup):
+        radius = p[joint.name + "_lip"].half[0]
+        for v in m.parts:
+            if v.link == joint.name and v.collision:
+                far = np.abs(np.array(v.center) - joint.pivot) + v.half
+                assert np.hypot(far[0], far[2]) <= radius + 1e-8
+            if v.name.startswith(("turn_", "idler_", "shoe_", "shield", "heads")):
+                gap = np.maximum(np.abs(np.array(v.center) - joint.pivot) - v.half, 0)
+                assert np.hypot(gap[0], gap[2]) > radius
+        index = p[joint.name + "_index"]
+        for a in np.linspace(0, joint.travel, 49):
+            turned = joint.transform(a) @ np.r_[index.center, 1]
+            assert np.allclose(
+                turned[[0, 2]],
+                np.array(joint.pivot)[[0, 2]] + 0.066 * np.array([-np.sin(a), np.cos(a)]),
+            )
+    for key in buttons:
+        cap = p[key.name + "_key"]
+        assert cap.center[1] + cap.half[1] + key.travel < p["apron"].center[1] - p["apron"].half[1]
+        assert key.spring.rest < 0
+
+
+def test_linnet_hand_off_above_live_button():
+    m = ra.load("linnet_conference_mic")
+    p = {v.name: v for v in m.parts}
+    aim, talk = m.joints
+    for angle in np.linspace(0, aim.travel, 41):
+        mat = aim.transform(angle)
+        for v in m.parts:
+            if v.link == "aim":
+                center = (mat @ np.r_[v.center, 1])[:3]
+                half = np.abs(mat[:3, :3]) @ v.half
+                for key in (p["stripe"], p["paddle"], p["surround"]):
+                    assert np.any(abs(center - key.center) > half + key.half)
+    assert np.allclose((mat @ np.r_[p["capsule"].center, 1])[:3], (0.159, 0.04, 0.206))
+    assert (
+        p["paddle"].center[2] - p["paddle"].half[2] - talk.travel
+        > p["deck"].center[2] + p["deck"].half[2]
+    )
+    assert talk.spring.rest < 0
+
+
+def test_estuary_rings_and_mute_clearance():
+    m = ra.load("estuary_monitor_router")
+    p = {v.name: v for v in m.parts}
+    bus, gain, mute = m.joints
+    # Radial bounds are invariant under either independent turn.
+    for v in m.parts:
+        if not v.collision or v.link == "fixed":
+            continue
+        low, high = {"gain": (0.016, 0.034), "bus": (0.036, 0.052), "mute": (0, 0.01400001)}[v.link]
+        xy = np.abs(v.center[:2])
+        assert np.linalg.norm(xy + v.half[:2]) <= high
+        assert np.linalg.norm(np.maximum(0, xy - v.half[:2])) >= low
+    assert (
+        p["key"].center[2] - p["key"].half[2] - mute.travel
+        > p["bore"].center[2] + p["bore"].half[2]
+    )
+    for i in range(4):
+        pointer = (bus.transform(i * bus.travel / 3) @ np.r_[p["pointer"].center, 1])[:2]
+        assert np.allclose(pointer / 0.045, np.array(p[f"disc_{i}"].center[:2]) / 0.071)
+    assert gain.travel == 1.5 * np.pi
+
+
+def test_bracken_wings_clear_the_center_and_linnet_at_rest():
+    m = ra.load("bracken_reflection_shield")
+    mic = ra.load("linnet_conference_mic")
+    near, far = mic.bounds + [0, -0.132, 0]
+    for v in m.parts:
+        if v.link == "fixed":
+            assert np.any((v.center + v.half < near) | (v.center - v.half > far))
+    for j, sign in zip(m.joints, (-1, 1), strict=True):
+        for angle in np.linspace(0, j.travel, 41):
+            mat = j.transform(angle)
+            for v in m.parts:
+                if v.link != j.name:
+                    continue
+                center = (mat @ np.r_[v.center, 1])[:3]
+                half = np.abs(mat[:3, :3]) @ v.half
+                if len(v.size) == 2:  # Z-axis cylinders keep their radius during yaw.
+                    half = v.half
+                # Entire swept wing stays outboard of the stationary center panel.
+                assert sign * center[0] - half[0] > 0.1315
+                assert sign * center[0] - half[0] > max(abs(near[0]), far[0])
+
+
+def test_lagoon_carriage_and_disc_clearance():
+    m = ra.load("lagoon_record_cleaner")
+    p = {v.name: v for v in m.parts}
+    disc, brush, *buttons = m.joints
+    rim = p["record"]
+    assert rim.center[2] - rim.half[2] > p["liner"].center[2] + p["liner"].half[2]
+    for key in buttons:
+        cap = p[key.name + "_cap"]
+        assert (
+            cap.center[1] + cap.half[1] + key.travel < p["side_0"].center[1] - p["side_0"].half[1]
+        )
+    for name in ("track", "velvet", "rear", "pad", "sled", "thumb"):
+        v = p[name]
+        gap = (
+            abs(v.center[1] + (brush.travel if v.link == "brush" else 0)) - v.half[1] - rim.half[1]
+        )
+        assert gap >= 0.00006999
+        if name in ("velvet", "pad"):
+            assert gap == pytest.approx(0.00007)
+            assert v.center[2] + v.half[2] < p["label"].center[2] - p["label"].half[2]
+    for angle in np.linspace(0, disc.travel, 81):
+        index = (disc.transform(angle) @ np.r_[p["index"].center, 1])[:3]
+        assert np.linalg.norm(index[[0, 2]] - np.array(disc.pivot)[[0, 2]]) == pytest.approx(0.039)

@@ -2060,7 +2060,7 @@ prop_portable_cassette_player,scan_asus_m5a99fx_pro_r20_motherboard_atx_socket_a
 prop_portable_searchlight,pbr_ugreen_nasync_dxp2800_gt,0.76647,pbr_kuttersmycke_pendant_clock,0.83992
 prop_security_camera_01,prop_security_camera_02,0.7236,prop_security_camera_02,0.78651
 prop_security_camera_02,prop_security_camera_01,0.7236,prop_security_camera_01,0.78651
-prop_security_light,monitor_speaker_120mm,0.73358,ikea_10617078,0.78634
+prop_security_light,monitor_speaker_120mm,0.73358,estuary_monitor_router,0.80177
 prop_signal_flashlight,pbr_aukey_spark_reel_10000_hue_fast_charging_power_bank,0.75721,badger_boot_cleaner,0.85993
 prop_television_01,pbr_ulanzi_l023_40w_pro_portable_led_video_light,0.905,pbr_external_drive,0.94213
 prop_television_02,recessed_subwoofer,0.84654,active_subwoofer,0.87335
@@ -2266,6 +2266,10 @@ tundra_boot_dryer,dock_field_radio,0.6957,cash_drawer_kiosk_register,0.74941
 otter_pet_passage,keypad_broadcast_radio,0.67649,pedal_board_stage_amp,0.78862
 chirp_pickup_pager,talkback_synth_module,0.68563,talkback_synth_module,0.76212
 clover_steam_trainer,bookshelf_speaker,0.73015,meridian_cell_tester,0.79197
+largo_reel_deck,ikea_80100406,0.91643,open_cones_studio_combo,0.95372
+linnet_conference_mic,industrial_gateway,0.55728,industrial_gateway,0.64184
+estuary_monitor_router,ikea_10617078,0.84868,ikea_20651019,0.90201
+lagoon_record_cleaner,meridian_cell_tester,0.74651,pbr_keychron_m8_he_8k_wireless_mouse,0.80302
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Sixty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Seventy new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -415,6 +415,38 @@ Compare the single [condiment pump](http://localhost:3019/?id=condiment_pump). D
 
 Compare the [milk frother](http://localhost:3019/?id=milk_frother). Clover has a sliding wand, fixed open bronze pitcher and a separate ribbed valve. **Move wand** lowers the lance. **Turn valve** controls an illustrative warming rate once the lance has completed 60% of its travel. In Studio, raising it closes the valve. The reading stops at 90°C. Use **Reset device** for another trial. There is no physical steam, pressure, liquid or temperature simulation.
 
+## [Largo reel deck](http://localhost:3019/?sort=latest&id=largo_reel_deck)
+
+![Reels cued](workbench/largo_reel_deck.webp) ![Reels turning](workbench/largo_reel_deck-travel.webp)
+
+Compare the [handheld cassette player](http://localhost:3019/?id=prop_cassette_player). Largo exposes two three-spoke reels above a tape path and head cover. Press **Play** to advance a silent 60-second cue, **Stop** to hold, or **Rewind** and **Fast forward** to wind at six times speed. Drag either reel to jog within the current turn. Native joints are independent. Studio synchronizes the reels at a fixed winding radius. The guides and tape path stay fixed. There is no tape deformation or audio playback.
+
+The silhouette audit paired the casing with a [digital clock](http://localhost:3019/?id=ikea_80100406) and a [speaker cabinet](http://localhost:3019/?id=open_cones_studio_combo). They share rectangular proportions. Only Largo has a pair of moving flanges, a tape path and a transport key bank.
+
+## [Linnet conference microphone](http://localhost:3019/?sort=latest&id=linnet_conference_mic)
+
+![Microphone forward](workbench/linnet_conference_mic.webp) ![Microphone across](workbench/linnet_conference_mic-travel.webp)
+
+The [desk microphone](http://localhost:3019/?id=pbr_desk_microphone) has a large upright body in a yoke. Linnet has a narrow capsule on a corrugated quarter bend. **Talk / mute** starts or ends a 30-second turn. **Aim across** swings the neck toward the next speaker and mutes the channel. The jacket stays rigid. The cue light and timer are local to Studio, with no audio capture.
+
+## [Estuary monitor router](http://localhost:3019/?sort=latest&id=estuary_monitor_router)
+
+![Router at A](workbench/estuary_monitor_router.webp) ![Router at D](workbench/estuary_monitor_router-travel.webp)
+
+Compare the [monitor controller](http://localhost:3019/?id=monitor_controller) and [channel selector](http://localhost:3019/?id=channel_selector_dial_147mm). **Route** turns the bronze ring to A through D. Move between positions to disconnect. **Trim** turns the fluted inner dial, setting a shared relative level. **Mute** presses the center key without changing either selection. The contact model approximates both rings with radial groups of pads. The four rear pairs are fixed. No signal processing is modeled.
+
+## [Bracken reflection shield](http://localhost:3019/?sort=latest&id=bracken_reflection_shield)
+
+![Shield open](workbench/bracken_reflection_shield.webp) ![Shield folded](workbench/bracken_reflection_shield-travel.webp)
+
+The [wood diffuser](http://localhost:3019/?id=wood_diffuser_screen) has a fixed relief. Bracken has two independent hinged wings and a bank of 22 tapered foam wedges. Swing **Left** or **Right** forward by up to 90 degrees. The native test checks clearance to a forward-facing Linnet placed 132 mm toward the operator from the screen origin on the same tabletop. The rails stay fixed. Each foam wedge uses a box contact. Acoustic response and compression are omitted.
+
+## [Lagoon record cleaner](http://localhost:3019/?sort=latest&id=lagoon_record_cleaner)
+
+![Brush retracted](workbench/lagoon_record_cleaner.webp) ![Brush engaged](workbench/lagoon_record_cleaner-travel.webp)
+
+Compare the [turntable](http://localhost:3019/?id=turntable_player). Lagoon carries a vertical 300 mm disc through a pair of pads. **Set brush** advances the carriage 13.8 mm. **Run** turns the disc four times at 15 rpm. **Stop** pauses the pass. Moving the pad or turning the disc by hand cancels progress. The disc stays captive. Each pad stops 0.07 mm from the raised edge. Relief bands represent groups of grooves. No fluid or dirt removal is simulated.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -435,9 +467,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Tangelo, Russet, Chirp, Dulce and Clover compared with a juice fountain, slot toaster, handheld pager, condiment pump and milk frother](workbench/cafe.png)
 
+![Largo, Linnet, Estuary, Bracken and Lagoon compared with a cassette player, desk microphone, monitor controller, diffuser screen and record player](workbench/sound.png)
+
 ## Release checks
 
-All sixty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All seventy GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 
