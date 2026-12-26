@@ -10365,6 +10365,10 @@ oriole_darkroom_safelight,oriole_darkroom_safelight,room_lighting,articulated,,2
 tandem_chess_clock,tandem_chess_clock,clocks_and_audio,articulated,,3,pass,,electronics,simulation,13708,1,11,2,0,0,chess,4,3
 cairn_split_lid_tool_chest,cairn_split_lid_tool_chest,toolboxes,articulated,,2,pass,,storage,simulation,31034,1,8,1,0,0,,0,0
 ferry_queue_dispenser,ferry_queue_dispenser,office_devices,articulated,,1,pass,,electronics,simulation,18074,1,9,1,0,0,ticket,4,2
+sora_swivel_salt_cellar,sora_swivel_salt_cellar,ramekins,articulated,,1,pass,,kitchen,simulation,10476,1,6,1,1,0,,0,0
+arden_countertop_pasta_roller,arden_countertop_pasta_roller,pasta_cutters,articulated,paired,2,pass,,kitchen,simulation,17582,1,9,5,4,0,,0,0
+finch_wire_egg_slicer,finch_wire_egg_slicer,food_prep,articulated,,1,pass,,kitchen,simulation,29568,1,5,0,0,0,,0,0
+pipit_cherry_pitter,pipit_cherry_pitter,prep_utensils,articulated,,2,pass,,kitchen,simulation,12612,1,7,0,0,0,,0,0
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

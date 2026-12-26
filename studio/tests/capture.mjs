@@ -55,6 +55,30 @@ try {
   await page.getByLabel("Electronics visual review").waitFor();
   await control("Reset device").click();
   assert.equal(await output.innerText(), "0.00");
+  for (const [id, controls, members] of [
+    ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
+    ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
+    ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
+  ]) {
+    await visit(id + "&sort=latest");
+    for (const name of controls)
+      await page.getByRole("slider", { name, exact: true }).press("End");
+    await visual(members);
+    await page.locator(".joints .reset").click();
+    for (const name of controls)
+      assert.equal(
+        await page.getByRole("slider", { name, exact: true }).inputValue(),
+        "0",
+      );
+  }
+  await visit("arden_countertop_pasta_roller&sort=latest");
+  const crank = page.getByRole("slider", { name: "Roller crank", exact: true });
+  await crank.press("PageUp");
+  const pose = unzipSync(await download("Save image and state"));
+  const rolls = JSON.parse(strFromU8(pose["observation.json"])).fractions;
+  assert(rolls.crank > 0 && rolls.crank < 1);
+  assert.equal(rolls.crank, rolls.idler);
+  await visual(["handle", "crank_drum", "idler_drum"]);
   await visit("tandem_chess_clock&sort=latest");
   await control("Left paddle").click();
   await page.waitForFunction(() =>

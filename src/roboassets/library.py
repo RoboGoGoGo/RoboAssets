@@ -289,6 +289,43 @@ def _entries():
         ("steel", "polymer", "paper"),
         ("slide",),
     )
+    yield Entry(
+        "sora_swivel_salt_cellar",
+        "ramekins",
+        "articulated",
+        "kitchen",
+        ("open", "close", "turn"),
+        ("ceramic", "brass", "wood"),
+        ("hinge",),
+    )
+    yield Entry(
+        "arden_countertop_pasta_roller",
+        "pasta_cutters",
+        "articulated",
+        "kitchen",
+        ("turn", "roll"),
+        ("steel", "rubber", "wood"),
+        ("hinge",),
+        behavior="paired",
+    )
+    yield Entry(
+        "finch_wire_egg_slicer",
+        "food_prep",
+        "articulated",
+        "kitchen",
+        ("lift", "press", "slice"),
+        ("steel", "polymer", "rubber"),
+        ("hinge",),
+    )
+    yield Entry(
+        "pipit_cherry_pitter",
+        "prep_utensils",
+        "articulated",
+        "kitchen",
+        ("press", "release", "open", "close"),
+        ("steel", "polymer", "ceramic"),
+        ("slide",),
+    )
     for name, recipe in refrigerators.DESIGNS.items():
         yield Entry(
             name,
@@ -457,6 +494,8 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
+        if name == "arden_countertop_pasta_roller":
+            return replace(load(name), behavior="paired")
         if name in refrigerators.DESIGNS:
             return replace(load(name), behavior="refrigerator")
         if name in MODULES:

@@ -75,6 +75,7 @@ archival_slide_case
 archive_binder_230mm
 archive_punch_154mm
 archive_tube_stand_168mm
+arden_countertop_pasta_roller
 area_floodlight_135mm
 arithmetic_frame_206mm
 armless_seat
@@ -1079,6 +1080,7 @@ filler_knife_185mm
 film_camera_110mm
 film_cartridge
 finch_feeder_162mm
+finch_wire_egg_slicer
 fine_box_grater_95mm
 finishing_block_107mm
 fire_grate
@@ -5912,6 +5914,7 @@ pineapple_tin
 pipe_ferrule
 pipe_level_320mm
 pipe_saddle
+pipit_cherry_pitter
 pivot_stud
 pizza_peel
 pizza_wheel
@@ -6771,6 +6774,7 @@ sojabona
 solder_station
 solder_wire_75mm
 soprano_kalimba_121mm
+sora_swivel_salt_cellar
 sorbet_bars
 sort_arm_diverter_300mm
 sorter_archive_writing_desk

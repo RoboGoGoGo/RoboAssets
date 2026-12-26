@@ -153,3 +153,89 @@ def test_ticket_channel_clearance_and_feed_overlap():
     strip = parts["paper"]
     assert strip.center[1] + strip.half[1] - ticket.travel > -0.097
     assert parts["stub"].center[1] + parts["stub"].half[1] < -0.097
+
+
+def test_sora_swivel_uncovers_well_and_clears_rim():
+    model = ra.load("sora_swivel_salt_cellar")
+    (lid,) = model.joints
+    parts = {p.name: p for p in model.parts}
+    rim = parts["crock"]
+    a = np.linspace(0, lid.travel, 181)
+    distance = 2 * lid.pivot[1] * np.sin(a / 2)
+    assert min(np.diff(distance)) > 0
+    assert distance[-1] - parts["lid"].half[0] > 0.047
+    for p in model.parts:
+        if p.link == "lid":
+            assert p.center[2] - p.half[2] > rim.center[2] + rim.half[2]
+            if p.name.startswith("lid_contact"):
+                assert np.hypot(*(np.abs(p.center[:2]) + p.half[:2])) <= 0.0595001
+
+
+def test_arden_gearing_and_nip_clearance():
+    pytest.importorskip("robophysics")
+    model = ra.load("arden_countertop_pasta_roller", fidelity="L2")
+    assert model.behavior == "paired"
+    driver, follower = model.joints
+    assert driver.travel == follower.travel == 2 * np.pi
+    assert driver.axis == tuple(-v for v in follower.axis)
+    # Every strip stays inside its drum through the complete rotation.
+    for j in model.joints:
+        for p in model.parts:
+            if p.link != j.name or not p.collision:
+                continue
+            radius = np.linalg.norm(np.abs(np.subtract(p.center[1:], j.pivot[1:])) + p.half[1:])
+            if "_contact_" in p.name:
+                assert abs(j.pivot[1]) - radius >= 0.00099999
+            else:
+                assert p.center[0] - p.half[0] > 0.114
+                assert j.pivot[2] > radius
+    w = ra.make_world([ra.Place("roller", model)], dt=0.001)
+    for torque in (0.24, 0.24, -0.4):
+        state = w.step({w.key("roller.crank", "effort"): torque}, steps=70)
+        q = state[w.key("roller.crank", "q")]
+        assert 0 < q < driver.travel
+        assert q == pytest.approx(state[w.key("roller.idler", "q")])
+
+
+def test_finch_bow_passes_between_ribs():
+    model = ra.load("finch_wire_egg_slicer")
+    (bow,) = model.joints
+    parts = {p.name: p for p in model.parts}
+    a = np.linspace(0, bow.travel, 201)
+    # Rotation about X preserves wire spacing. Check each physical wire.
+    for i in range(9):
+        wire = parts[f"wire_{i}"]
+        for j in (i, i + 1):
+            rib = parts[f"nest_{j}_2"]
+            assert abs(wire.center[0] - rib.center[0]) - wire.half[0] - rib.half[0] > 0.0006
+    for p in model.parts:
+        if p.link != "bow" or not p.collision:
+            continue
+        y, z = np.subtract(p.center[1:], bow.pivot[1:])
+        bottom = (
+            bow.pivot[2] - (y + p.half[1]) * np.sin(a) + z * np.cos(a) - p.half[2] * abs(np.cos(a))
+        )
+        assert min(bottom) >= 0.008 - 1.0e-10
+        if p.name in ("crossbar", "paddle"):
+            nearest = (
+                bow.pivot[1] + y * np.cos(a) + p.half[1] * abs(np.cos(a)) + p.half[2] * np.sin(a)
+            )
+            assert np.all((nearest < -0.0215) | (bottom > 0.029))
+
+
+def test_pipit_stroke_return_and_tray():
+    pytest.importorskip("robophysics")
+    model = ra.load("pipit_cherry_pitter")
+    punch, tray = model.joints
+    parts = {p.name: p for p in model.parts}
+    pin = parts["pin"]
+    tip = pin.center[2] - pin.half[2] - punch.travel
+    assert max(p.center[2] + p.half[2] for p in model.parts if p.link == tray.name) < tip < 0.057
+    assert pin.half[0] < 0.007
+    assert parts["button"].center[2] - parts["button"].half[2] - punch.travel > 0.169
+    assert parts["tray_end"].center[1] - tray.travel < -0.019
+    w = ra.make_world([ra.Place("press", model)], dt=0.001)
+    key = w.key("press.punch", "q")
+    force = w.key("press.punch", "effort")
+    assert w.step({force: 14}, steps=160)[key] == pytest.approx(punch.travel)
+    assert w.step({force: 0}, steps=300)[key] == pytest.approx(0, abs=1.0e-5)

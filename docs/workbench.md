@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has its own drawing in [workbench.py](../src/roboassets/workbench.py). Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Nine new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has its own drawing in [workbench.py](../src/roboassets/workbench.py). Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -45,9 +45,41 @@ The [receipt printer](http://localhost:3019/?id=receipt_printer) feeds upward th
 
 The printed strip slides as a rigid link with a contact proxy at the exposed end. The roll housing, counter and cutter are fixed. Studio models the number change and strip return. It does not simulate paper tearing or an independently graspable detached ticket.
 
+## [Sora swivel salt cellar](http://localhost:3019/?sort=latest&id=sora_swivel_salt_cellar)
+
+![Sora closed](workbench/sora_swivel_salt_cellar.webp) ![Sora open](workbench/sora_swivel_salt_cellar-travel.webp)
+
+The [salt cellar](http://localhost:3019/?id=salt_cellar_85mm) and [salt crock](http://localhost:3019/?id=salt_crock_140mm) are open vessels. Sora has a thrown profile with an exposed foot, three bands of cream slip, a glazed well and an oak lid. Move **Lid** to sweep the front pull through 180 degrees around the brass pin. The lid clears the rim by 1 mm and reveals the full 94 mm opening. The fixed bowl has an approximate stepped collision wall. Salt particles are omitted.
+
+## [Arden countertop pasta roller](http://localhost:3019/?sort=latest&id=arden_countertop_pasta_roller)
+
+![Arden at rest](workbench/arden_countertop_pasta_roller.webp) ![Arden partway through a turn](workbench/arden_countertop_pasta_roller-travel.webp)
+
+The [fettuccine](http://localhost:3019/?id=fettuccine_roller_128mm) and [pappardelle](http://localhost:3019/?id=pappardelle_roller_128mm) rollers use banks of blades on handheld frames. Arden mounts two smooth steel drums between enamel cheeks over a receiving tray. The **Roller crank** turns the front drum through one revolution and drives the rear drum in the opposite direction. Drag back to reverse. Load `ra.load("arden_countertop_pasta_roller", fidelity="L2")` for synchronized motion. The downloaded L0 model provides both independent joints.
+
+The nominal gap is 2 mm. Inscribed strips approximate the drums in the native contact solver. The crank grip turns with the arm. The mount and gap are fixed. Dough deformation and traction are outside the model.
+
+## [Finch wire egg slicer](http://localhost:3019/?sort=latest&id=finch_wire_egg_slicer)
+
+![Finch closed](workbench/finch_wire_egg_slicer.webp) ![Finch lifted](workbench/finch_wire_egg_slicer-travel.webp)
+
+Unlike a [garlic press](http://localhost:3019/?id=pbr_garlic_press) with opposing handles or the [rotary pasta cutter](http://localhost:3019/?id=tagliatelle_cutter_128mm), Finch has a fixed cradle with ten stepped ribs. Lift **Bow** at the front paddle to expose the nest. Press down to lower nine individual wires into the slots. Each wire has over 0.6 mm lateral clearance per side. The wires stay taut. This is a rigid mechanism with no egg fracture or wire flex.
+
+## [Pipit cherry pitter](http://localhost:3019/?sort=latest&id=pipit_cherry_pitter)
+
+![Pipit ready](workbench/pipit_cherry_pitter.webp) ![Pipit pressed and tray extended](workbench/pipit_cherry_pitter-travel.webp)
+
+Compare the flat platen on the [arbor press](http://localhost:3019/?id=arbor_press) and the perforated cup on the [potato press](http://localhost:3019/?id=pbr_idealisk_potato_press). Pipit has a spring-loaded punch, a ceramic seat with an open throat and an independent catch tray. Move **Punch** down 47 mm, release the spring under **Joint physics**, then pull **Tray** forward 79 mm. The tray clears the pin even with the punch down. The post and guide stay fixed. Fruit and pit separation are omitted.
+
+## Shape comparisons for the first nine designs
+
+Each row shows the top, front and side silhouettes of an original on the left and a released comparison on the right. Each GLB is scaled independently. Sora and the salt crock have nearly identical circular footprints. Their side views and the lid mechanism distinguish them.
+
+![Kestrel, Oriole, Tandem, Cairn, Ferry, Sora, Arden, Finch and Pipit compared with the Morse key, bench floodlight, kitchen timer, site toolbox, receipt printer, salt crock, fettuccine roller, tagliatelle cutter and arbor press](workbench/first-nine.png)
+
 ## Release checks
 
-All five GLBs were inspected at rest and at full travel against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All nine GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

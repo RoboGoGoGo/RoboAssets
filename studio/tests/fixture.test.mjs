@@ -17,7 +17,7 @@ function load(item) {
 
 // RoboPhysics 75cfa42. Start from rest with dt=0.002, drive the first
 // fixture for 125 steps and then apply zero effort for another 50.
-// Use L2 for the geared gripper and spring-loaded Morse key, L0 otherwise.
+// Use L2 for the gripper, roller and Morse key, L0 otherwise.
 test("single joint positions match native pulse and release", () => {
   for (const [name, force, loaded, released] of [
     ["refrigerator", 1, 0.01938285207403055, 0.032943899640800064],
@@ -25,6 +25,15 @@ test("single joint positions match native pulse and release", () => {
     ["writing_desk", 5, 0.03424704007385889, 0.049773972132808354],
     ["parallel_gripper", 1, 0.03161272489312724, 0.03679508140724322],
     ["kestrel_twin_paddle_key", 0.03, 0.028850155828472376, 0],
+    ["pipit_cherry_pitter", 14, 0.047, 0],
+    ["finch_wire_egg_slicer", 0.04, 0.4790066244400087, 0.48883754496473497],
+    [
+      "arden_countertop_pasta_roller",
+      0.32,
+      1.6632064839774547,
+      1.6939524201686431,
+    ],
+    ["sora_swivel_salt_cellar", 0.1, 1.3045797698783026, 1.4403258967123822],
     ["morse_key", 2, 0.002437783244899311, 0],
   ]) {
     const item = catalog.items.find((i) => i.name === name);
@@ -82,6 +91,6 @@ test("every non-rig joint responds to its suggested effort and stays within its 
   assert.equal(habitatJoints, 1440);
   assert.equal(craftJoints, 2460);
   assert.equal(operateJoints, 6800);
-  assert.equal(presets, 5784);
-  assert.equal(count, 18109);
+  assert.equal(presets, 5788);
+  assert.equal(count, 18115);
 });

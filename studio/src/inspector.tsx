@@ -355,7 +355,9 @@ export function JointPanel({
         {shown.map((j) => {
           const fraction = settings.fractions[j.name] ?? fractionAt(j);
           const name = paired
-            ? "Paired jaws"
+            ? model.name === "arden_countertop_pasta_roller"
+              ? "Roller crank"
+              : "Paired jaws"
             : piano
               ? noteName(j.name)
               : j.name.startsWith("supply_spool_")

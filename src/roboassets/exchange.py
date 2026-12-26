@@ -355,14 +355,25 @@ def _glb(model):
             orient = np.eye(4)
             orient[:3, :3] = np.roll(np.eye(3), "xyz".index(axis) + 1, axis=0)
             mesh.apply_transform(orient)
-        if model.name in refrigerators.DESIGNS and (
-            p.name.endswith(("_panel", "_wall"))
-            or p.name in {"left", "right", "cap"}
-            or f.pattern in ("oak", "oak_cross")
-            or f.pattern == "brushed"
-            and max(p.size) > 0.45
+        if (
+            (
+                model.name in {"sora_swivel_salt_cellar", "arden_countertop_pasta_roller"}
+                and f.pattern in ("oak", "oak_cross", "brushed")
+                and max(p.size) >= 0.02
+            )
+            or model.name in refrigerators.DESIGNS
+            and (
+                p.name.endswith(("_panel", "_wall"))
+                or p.name in {"left", "right", "cap"}
+                or f.pattern in ("oak", "oak_cross")
+                or f.pattern == "brushed"
+                and max(p.size) > 0.45
+            )
         ):
             mesh, material, uv = refrigerators.finish_mesh(mesh, p)
+            if model.name not in refrigerators.DESIGNS and f.pattern in ("oak", "oak_cross"):
+                # Finer, close-grained stock on small turned kitchen parts.
+                uv *= 4.5
             add(mesh, p, p.name, material, uv)
             continue
         if model.name in refrigerators.DESIGNS and f == refrigerators.GLASS:

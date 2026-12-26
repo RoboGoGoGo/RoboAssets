@@ -15,10 +15,10 @@ Save edits before navigating to another model or preset.
 
 ## Coverage
 
-The [audit](customization.csv) covers **7,513 active designs and 11,661 presets**. Each row represents a preset. Group by `design` to count designs.
+The [audit](customization.csv) covers **7,517 active designs and 11,665 presets**. Each row represents a preset. Group by `design` to count designs.
 
-- All 11,661 passed the Python and Studio export checks at 125% scale with a color, finish and contact friction change. Python read each Studio export, saved a binary inline GGG and reopened it. The audit checks mass scaling, joint travel and handles. The source models remain unchanged.
-- All 284,759 visible part records resolve to glTF meshes with metallic-roughness materials, including meshes nested within scan nodes. 4,731 presets have base-color textures. A base-color factor tints the image and preserves baked detail. A scan may have a single editable surface. Use the posed GLB for the edited visual. Native GGG models of scans store a physical proxy, and Python's stock scan loader retrieves the original textured skin.
+- All 11,665 passed the Python and Studio export checks at 125% scale with a color, finish and contact friction change. Python read each Studio export, saved a binary inline GGG and reopened it. The audit checks mass scaling, joint travel and handles. The source models remain unchanged.
+- All 284,940 visible part records resolve to glTF meshes with metallic-roughness materials, including meshes nested within scan nodes. 4,733 presets have base-color textures. A base-color factor tints the image and preserves baked detail. A scan may have a single editable surface. Use the posed GLB for the edited visual. Native GGG models of scans store a physical proxy, and Python's stock scan loader retrieves the original textured skin.
 - 1,037 designs have five published width presets each. Use **Configure** for available presets or `ra.create(..., width_mm=...)` for intermediate sizes within the series. Python also provides independent dimensions on `cabinet`, `drawers` and `refrigerator`. Uniform scaling preserves proportions on all designs.
 - Surface settings change appearance. Friction overrides are estimates. At constant density, mass scales with the cube of size. Angular limits stay fixed and linear travel scales with size. Motors, damping and sensor calibration are unchanged. Recheck physical behavior and clearances before using resized models in data collection.
 - These tests cover file structure and numeric edits across the active catalog. Interactive browser checks include a drawer and a textured scan. They do not establish photorealism, manufacturer color accuracy or task success for every variation.

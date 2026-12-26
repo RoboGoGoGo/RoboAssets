@@ -41,6 +41,53 @@ class Drawing:
             Part.revolved(name, [metres(pair) for pair in profile], finish, xy=metres((x, y)))
         )
 
+    def round_contact(self, link, finish, center, radius, length, axis, grams):
+        """Inscribed strips for the box-based native solver, weighted by volume."""
+        edges = [
+            radius * i
+            for i in (
+                -0.995,
+                -0.96,
+                -0.89,
+                -0.8,
+                -0.69,
+                -0.55,
+                -0.39,
+                -0.22,
+                -0.075,
+                0.075,
+                0.22,
+                0.39,
+                0.55,
+                0.69,
+                0.8,
+                0.89,
+                0.96,
+                0.995,
+            )
+        ]
+        strips = []
+        for lo, hi in zip(edges, edges[1:], strict=False):
+            half = (radius**2 - max(abs(lo), abs(hi)) ** 2) ** 0.5
+            strips.append(((lo + hi) / 2, hi - lo, 2 * half))
+        area = sum(w * h for _, w, h in strips)
+        for i, (offset, w, h) in enumerate(strips):
+            point = list(center)
+            point[(axis + 1) % 3] += offset
+            size = [length, w, h]
+            size = size[-axis:] + size[:-axis]
+            self.parts.append(
+                Part(
+                    f"{link}_contact_{i}",
+                    metres(point),
+                    metres(size),
+                    finish,
+                    link,
+                    grams * w * h / area / 1000,
+                    visible=False,
+                )
+            )
+
 
 def kestrel():
     """Two independent inward strokes close the outer contacts behind the pivots."""
@@ -504,7 +551,326 @@ def ferry():
     )
 
 
+def sora():
+    """A glazed salt cellar and an oak lid sweeping horizontally around a brass pivot."""
+    d = Drawing()
+    b = d.block
+    glaze = Finish((49, 88, 88), 0.19)
+    clay = Finish((166, 117, 79), 0.8)
+    birch = Finish((184, 128, 69), 0.42, 0, "oak_cross")
+    ivory = Finish((231, 212, 171), 0.27)
+    # Exposed foot ring and a 5 mm floor below the concave salt well.
+    d.turn("foot", clay, 0, 0, [(43, 0), (49, 0), (50, 1), (50, 4), (43, 4), (43, 0)])
+    d.turn(
+        "crock",
+        glaze,
+        0,
+        0,
+        [
+            (0, 4),
+            (49, 4),
+            (53, 5),
+            (56, 7),
+            (58, 10),
+            (59, 14),
+            (59, 45),
+            (58, 48),
+            (56, 50),
+            (53, 51),
+            (50, 51),
+            (48, 50),
+            (47, 48),
+            (47, 17),
+            (46, 14),
+            (44, 11),
+            (40, 9),
+            (0, 9),
+        ],
+    )
+    # Thin slip decoration follows the lower shoulder at the circumference.
+    for i, z in enumerate((16, 19, 42)):
+        d.turn(
+            "line_" + str(i),
+            ivory,
+            0,
+            0,
+            [
+                (58.95, z),
+                (59.22, z),
+                (59.35, z + 0.2),
+                (59.35, z + 0.8),
+                (59.22, z + 1),
+                (58.95, z + 1),
+                (58.95, z),
+            ],
+        )
+
+    def proxy(name, center, size):
+        d.parts.append(Part(name, metres(center), metres(size), glaze, visible=False))
+
+    proxy("floor", (0, 0, 4.5), (50, 9))
+    # Stair-stepped inner wall proxies leave the central 94 mm opening clear.
+    for sign, side in ((-1, "left"), (1, "right")):
+        for j, (offset, across, length, depth) in enumerate(
+            ((0, 52, 28, 10), (22, 49, 16, 9), (34, 41, 10, 8))
+        ):
+            for k, x in enumerate([0] if not offset else [-offset, offset]):
+                proxy(f"{side}_wall_{j}_{k}", (x, sign * across, 29), (length, depth, 39))
+                proxy(f"{side}_side_{j}_{k}", (sign * across, x, 29), (depth, length, 39))
+    d.turn("bushing", BRASS, 0, 54, [(0, 51), (4.5, 51), (4.5, 52), (0, 52)])
+    d.turn(
+        "pin",
+        BRASS,
+        0,
+        54,
+        [(0, 52), (2.5, 52), (2.5, 62.5), (5, 62.5), (5, 63.5), (4.5, 64.5), (3, 65), (0, 65)],
+    )
+    b("slot", BLACK, (0, 54, 65.04), (5, 0.65, 0.1))
+    b("lid", birch, (0, 0, 57), (119, 119, 10), 2.15, axis="z", link="lid")
+    d.round_contact("lid", birch, (0, 0, 57), 59.5, 10, 2, 78)
+    # A small raised finial gives fingers purchase through the entire arc.
+    b("boss", BRASS, (0, -42, 63), (18, 18, 2), 0.75, axis="z", link="lid", grams=4)
+    b("stem", BRASS, (0, -42, 68), (9, 9, 8), 0.8, axis="z", link="lid", grams=5)
+    b("pull", birch, (0, -42, 76), (24, 24, 9), 3.9, axis="z", link="lid", grams=6)
+    return Asset(
+        "sora_swivel_salt_cellar",
+        d.parts,
+        (
+            Joint(
+                "lid",
+                (0, 0, 1),
+                3.141592653589793,
+                (0, -0.042, 0.0805),
+                (0, 0.054, 0.057),
+                damping=0.012,
+                resistance=0.025,
+            ),
+        ),
+        sites=(Site("grip", "pull", ("open", "close", "turn"), (0, 0, 1)),),
+    )
+
+
+def arden():
+    """Counter-rotating kitchen sheeter. Nominal nip is two millimetres."""
+    d = Drawing()
+    b = d.block
+    enamel = Finish((37, 94, 79), 0.235, 0.34)
+    steel = Finish((200, 196, 182), 0.28, 0.86, "brushed")
+    wood = Finish((161, 84, 42), 0.35, 0, "oak_cross")
+    b("sole", RUBBER, (0, 0, 4), (217, 152, 8), 3.8, solid=True)
+    b("bed", enamel, (0, 0, 14), (224, 157, 12), 5.5, solid=True)
+    b("tray", steel, (0, -4, 21), (151, 140, 2), 0.8, solid=True)
+    joints = []
+    for i, side in enumerate((-1, 1)):
+        end = "left" if i == 0 else "right"
+        x = 92 * side
+        b(end + "_foot", enamel, (x, 0, 28), (29, 135, 16), 6, solid=True)
+        b(end + "_cheek", enamel, (x, 0, 83), (25, 108, 108), 10, solid=True)
+        b(end + "_gasket", BLACK, (105 * side, 0, 89), (2, 94, 81), 0.9)
+        b(end + "_panel", steel, (107 * side, 0, 89), (2, 91, 78), 0.9)
+        b(end + "_heel", enamel, (x, 0, 138), (24, 107, 9), 4)
+        for k, y in enumerate((-40, 40)):
+            for j, z in enumerate((58, 120)):
+                b(f"{end}_stud_{k}_{j}", NICKEL, (side * 108.6, y, z), (1.4, 6, 6), 0.5, axis="x")
+        for k, y in enumerate((-21, 21)):
+            b(f"{end}_bearing_{k}", BLACK, (side * 77.5, y, 104), (4, 35, 35), 1.2, axis="x")
+            b(f"{end}_cover_{k}", enamel, (side * 110, y, 104), (5, 31, 31), 1.6, axis="x")
+            b(f"{end}_bush_{k}", NICKEL, (side * 113, y, 104), (2, 21, 21), 0.8, axis="x")
+    for key, sign in (("crank", -1), ("idler", 1)):
+        y = 21 * sign
+        b(key + "_drum", steel, (0, y, 104), (151, 40, 40), 0.8, axis="x", link=key)
+        d.round_contact(key, steel, (0, y, 104), 20, 151, 0, 473)
+        b(key + "_shaft", NICKEL, (0, y, 104), (234, 10, 10), 1, axis="x", link=key)
+        for i, x in enumerate((-65, 65)):
+            b(f"{key}_ring_{i}", BLACK, (x, y, 104), (0.85, 40.15, 40.15), 0.2, axis="x", link=key)
+        b(key + "_index", BLACK, (-117.1, y, 104), (0.3, 2.1, 7), link=key)
+        point = (196, y, 40) if key == "crank" else (0, y, 123.94)
+        joints.append(
+            Joint(
+                key,
+                (sign, 0, 0),
+                6.283185307179586,
+                metres(point),
+                metres((0, y, 104)),
+                damping=0.014,
+                resistance=0.05,
+            )
+        )
+    b("hub", NICKEL, (122, -21, 104), (14, 26, 26), 2.3, axis="x", link="crank", grams=21)
+    b("throw", enamel, (130, -21, 72), (8, 18, 80), 3.7, link="crank", grams=40)
+    b("stud", NICKEL, (135, -21, 104), (2, 10, 10), 0.7, axis="x", link="crank")
+    b("shank", NICKEL, (145, -21, 40), (24, 9, 9), 0.9, axis="x", link="crank", grams=10)
+    b("handle", wood, (190, -21, 40), (70, 26, 26), 5, axis="x", link="crank", grams=28)
+    for i, x in enumerate((156, 222)):
+        b(f"ferrule_{i}", BRASS, (x, -21, 40), (5, 24, 24), 0.7, axis="x", link="crank")
+    b("maker", BRASS, (0, -78.7, 14), (70, 1.6, 10), 0.7)
+    return Asset(
+        "arden_countertop_pasta_roller",
+        d.parts,
+        joints,
+        markings=(Marking("logo", "maker", "ARDEN", "front", (0.83, 0.8), style="badge"),),
+        sites=(Site("grip", "handle", ("turn", "roll"), (0, 0, -1)),),
+    )
+
+
+def finch():
+    """A nine-wire egg slicer with a slotted, dished nest."""
+    d = Drawing()
+    b = d.block
+    bone = Finish((226, 219, 194), 0.34)
+    apricot = Finish((189, 62, 25), 0.28)
+    wire = Finish((124, 129, 131), 0.24, 0.91)
+    for sign in (-1, 1):
+        end = "left" if sign < 0 else "right"
+        b(end + "_skid", RUBBER, (sign * 31, 0, 1.5), (13, 75, 3), 1.4, solid=True)
+        b(end + "_ear", bone, (sign * 48, 43, 10), (7, 15, 15), 3.3, solid=True)
+        b(end + "_cap", NICKEL, (sign * 52, 43, 12), (2, 9, 9), 0.85, axis="x")
+        b(end + "_rail", apricot, (sign * 40, -3, 12), (8, 92, 7.8), 3, link="bow", grams=5)
+        b(end + "_rib", NICKEL, (sign * 40, -1, 15.95), (1.8, 75, 0.5), 0.22, link="bow")
+    b("base", bone, (0, 0, 5.5), (101, 100, 5), 2.35, solid=True)
+    b("axle", NICKEL, (0, 43, 12), (106, 5, 5), axis="x")
+    b("hinge", apricot, (0, 43, 12), (88, 7.6, 7.6), 0.8, axis="x", link="bow")
+    d.round_contact("bow", apricot, (0, 43, 12), 3.8, 88, 0, 5)
+    b("crossbar", apricot, (0, -45, 12), (79, 8, 8), 2.5, link="bow", grams=5)
+    b("paddle", apricot, (0, -55, 12), (44, 18, 8), 3.5, link="bow", grams=5)
+    for k in range(3):
+        b("grip_" + str(k), RUBBER, (0, -51 - 4 * k, 16), (31, 1.9, 1.1), 0.5, link="bow")
+    for i in range(9):
+        x = (i - 4) * 7
+        b(f"wire_{i}", wire, (x, -1, 12), (0.56, 84, 0.56), axis="y", link="bow", grams=0.16)
+        b(f"anchor_{i}", NICKEL, (x, -45, 16), (2.4, 2.4, 0.7), 0.25, axis="z", link="bow")
+    # Ten transverse ribs flank the wires. Taller steps at the ends cup the egg.
+    for i, rise in enumerate((12, 7, 3.5, 1, 0, 0, 1, 3.5, 7, 12)):
+        x = (i - 4.5) * 7
+        for k, y in enumerate((-18, -11, 0, 11, 18)):
+            h = min(21, 6 + rise + (10, 3, 0, 3, 10)[k])
+            b(
+                f"nest_{i}_{k}",
+                bone,
+                (x, y, 8 + h / 2),
+                (5.15, 15 if not y else 7, h),
+                1.5,
+                solid=True,
+            )
+    return Asset(
+        "finch_wire_egg_slicer",
+        d.parts,
+        (
+            Joint(
+                "bow",
+                (-1, 0, 0),
+                1.78,
+                (0, -0.063, 0.012),
+                (0, 0.043, 0.012),
+                damping=0.002,
+                resistance=0.021,
+            ),
+        ),
+        sites=(Site("lift", "paddle", ("lift", "press"), (0, 0, 1)),),
+    )
+
+
+def pipit():
+    """Countertop cherry pitter. A narrow punch passes through a flared ceramic seat."""
+    d = Drawing()
+    b = d.block
+    shell = Finish((156, 36, 46), 0.2, 0.17)
+    porcelain = Finish((243, 230, 196), 0.21)
+    pewter = Finish((108, 118, 117), 0.3, 0.62, "brushed")
+    b("pad", RUBBER, (0, 3, 2), (90, 122, 4), 1.8, solid=True)
+    b("base", shell, (0, 3, 7), (95, 128, 6), 2.9, solid=True)
+    for side, x in (("left", -1), ("right", 1)):
+        b(side + "_rail", shell, (x * 41, 3, 30), (11, 125, 40), 5, solid=True)
+        b(side + "_lip", pewter, (x * 42, 3, 46), (10, 126, 2), 0.95)
+        b(side + "_shoulder", shell, (x * 29.5, 2, 53), (34, 126, 8), 3.8, solid=True)
+        b(side + "_rim", pewter, (x * 32, -2, 27), (3, 104, 25), 1.4, link="tray", grams=12)
+    b("stop", shell, (0, 60, 30), (74, 12, 40), 4, solid=True)
+    b("sill", shell, (0, -46, 53), (27, 30, 8), 3, solid=True)
+    b("back", shell, (0, 29, 53), (27, 72, 8), 3, solid=True)
+    # Leave a through aperture from the ceramic seat to the open tray.
+    d.turn(
+        "seat",
+        porcelain,
+        0,
+        -19,
+        [
+            (7, 57),
+            (19, 57),
+            (22, 59),
+            (23, 62),
+            (22.5, 66),
+            (21, 68),
+            (19, 69),
+            (17, 69),
+            (14, 68),
+            (11, 66),
+            (9, 63),
+            (7, 62),
+            (7, 57),
+        ],
+    )
+    d.turn(
+        "glaze_line",
+        shell,
+        0,
+        -19,
+        [(22.8, 61.8), (23.25, 61.8), (23.2, 63), (22.8, 63), (22.8, 61.8)],
+    )
+    for i, sign in enumerate((-1, 1)):
+        for k, axis in enumerate(("x", "y")):
+            x, y, w, h = (sign * 14, -19, 12, 15) if not k else (0, -19 + sign * 14, 28, 12)
+            d.parts.append(
+                Part(
+                    f"seat_{axis}_{i}",
+                    metres((x, y, 61)),
+                    metres((w, h, 8)),
+                    porcelain,
+                    visible=False,
+                )
+            )
+    b("post", shell, (0, 44, 102), (44, 39, 96), 9, solid=True)
+    b("arch", shell, (0, 22.5, 150), (43, 83, 28), 10)
+    b("flange", pewter, (0, -19, 150), (45, 45, 34), 4, axis="z")
+    b("guide", BLACK, (0, -19, 150), (22, 22, 38), 1.6, axis="z")
+    for i, z in enumerate((141, 145, 149)):
+        b("trim_" + str(i), BRASS, (0, -19, z), (45.3, 45.3, 1.05), 0.42, axis="z")
+    b("pin", NICKEL, (0, -19, 114), (6, 6, 28), 1.2, axis="z", link="punch", grams=6)
+    b("ram", pewter, (0, -19, 174), (13, 13, 99), 1.9, axis="z", link="punch", grams=55)
+    b("button", shell, (0, -19, 230), (53, 53, 18), 7.5, axis="z", link="punch", grams=32)
+    b("thumb", RUBBER, (0, -19, 238), (35, 35, 4), 1.95, axis="z", link="punch", grams=4)
+    b("tray_floor", pewter, (0, -2, 13), (67, 104, 3), 1.35, link="tray", grams=28)
+    b("tray_end", pewter, (0, 48, 27), (62, 4, 25), 1.8, link="tray", grams=9)
+    b("face", porcelain, (0, -57, 28), (69, 6, 34), 2.75, link="tray", grams=16)
+    b("grip", shell, (0, -65, 28), (45, 12, 14), 4, link="tray", grams=9)
+    for i, x in enumerate((-15, 15)):
+        b(f"rivet_{i}", BRASS, (x, -71, 28), (4, 1.4, 4), 0.65, axis="y", link="tray")
+    return Asset(
+        "pipit_cherry_pitter",
+        d.parts,
+        (
+            Joint(
+                "punch",
+                (0, 0, -1),
+                0.047,
+                (0, -0.019, 0.240),
+                damping=1.9,
+                resistance=0.1,
+                spring=Spring(190, rest=-0.008),
+            ),
+            Joint("tray", (0, -1, 0), 0.079, (0, -0.071, 0.028), damping=1, resistance=0.55),
+        ),
+        sites=(
+            Site("press", "thumb", ("press", "release"), (0, 0, 1)),
+            Site("pull", "grip", ("open", "close"), (0, -1, 0)),
+        ),
+    )
+
+
 DESIGNS = {
+    "pipit_cherry_pitter": pipit,
+    "finch_wire_egg_slicer": finch,
+    "arden_countertop_pasta_roller": arden,
+    "sora_swivel_salt_cellar": sora,
     "ferry_queue_dispenser": ferry,
     "cairn_split_lid_tool_chest": cairn,
     "tandem_chess_clock": tandem,
