@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Seventy-six new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Eighty-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -489,6 +489,36 @@ Compare the [stamp press](http://localhost:3019/?id=time_stamp_press_164mm) and 
 
 The card stays captive. Both clock hands have independent native pivots. Studio coordinates them and shows the elapsed minutes. The travel image illustrates joint movement. There is no printing or persistent employee record.
 
+## [Whittle electric sharpener](http://localhost:3019/?sort=latest&id=whittle_pencil_sharpener)
+
+![Whittle ready](workbench/whittle_pencil_sharpener.webp) ![Whittle feed and drawer travel](workbench/whittle_pencil_sharpener-travel.webp)
+
+Compare the loose [graphite pencil](http://localhost:3019/?id=graphite_pencil). Whittle holds a pencil above a hollow steel chuck and open chip box. **Feed pencil** lowers the pencil 34 mm. Watch the yellow index rotate for three seconds. **Move drawer** interrupts the motor. Close the drawer and cycle the pencil to restart. The three native links move independently. Studio omits material removal and shavings.
+
+## [Marten rotary index](http://localhost:3019/?sort=latest&id=marten_rotary_index)
+
+![Marten first tab](workbench/marten_rotary_index.webp) ![Marten rotated](workbench/marten_rotary_index-travel.webp)
+
+Compare the [index card box](http://localhost:3019/?id=index_card_box) and [stock carousel](http://localhost:3019/?id=stock_carousel). Turn either side wheel to place one of eight numbered dividers upright. **Next card** and **Previous card** step through the drum in 45° increments. The slider also allows intermediate angles. The native model uses narrow contact strips on rigid sheets. Tabs and ruled lines are visual details. Cards stay in the drum.
+
+## [Quill thermal spine binder](http://localhost:3019/?sort=latest&id=quill_spine_binder)
+
+![Quill raised manuscript](workbench/quill_spine_binder.webp) ![Quill clamped](workbench/quill_spine_binder-travel.webp)
+
+The [book press](http://localhost:3019/?id=book_press) has a vertical screw over a flat bed. Quill guides a booklet vertically between two towers. Use **Seat or lift**, close the sliding **Clamp** and press **Bind**. The heater light stays on for six seconds before a four-second cooldown. **Stop** or release the clamp to interrupt. Open the clamp to lift the booklet. Native movement is independent. No temperature or adhesive simulation.
+
+## [Rosin transcription pedals](http://localhost:3019/?sort=latest&id=rosin_transcription_pedals)
+
+![Rosin released](workbench/rosin_transcription_pedals.webp) ![Rosin pressed](workbench/rosin_transcription_pedals-travel.webp)
+
+Compare the single [footswitch](http://localhost:3019/?id=footswitch) and [sustain pedal](http://localhost:3019/?id=sustain_pedal). Rosin has a long central tread between shorter wings, each on its own sprung hinge. Press the center to start or pause a silent 90-second timeline. Step back or forward five seconds with the left or right wing. The top display tracks minutes and seconds. Play at the end restarts the exercise. No audio file is loaded.
+
+## [Basil rotary phone](http://localhost:3019/?sort=latest&id=basil_rotary_phone)
+
+![Basil on hook](workbench/basil_rotary_phone.webp) ![Basil lifted](workbench/basil_rotary_phone-travel.webp)
+
+Compare the keypad [desk phone](http://localhost:3019/?id=desk_phone). Basil has a horizontal handset in a four-horn cradle. **Lift or hang up** raises it by 119 mm. Select one of ten holes in the brass dial to wind to the stop. Studio registers the digit after the wheel returns. Alternatively, drag the wheel one tenth per pulse and use **Release wheel**. Ten pulses enter zero. Hang up to clear the sequence. The native spring dial has discrete contacts on the webs and rings. Handset travel is vertical. Cord, audio and phone service are omitted.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -515,9 +545,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Ginkgo compared with the stamp press](workbench/office.png)
 
+![Whittle, Marten, Quill, Rosin and Basil compared with a graphite pencil, card box, book press, footswitch and desk phone](workbench/desk.png)
+
 ## Release checks
 
-All seventy-six GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All eighty-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

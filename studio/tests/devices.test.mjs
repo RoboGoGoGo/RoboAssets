@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1049,
+    1054,
   );
-  assert.equal(models.length, 2510);
-  assert.equal(cards.length, 685);
+  assert.equal(models.length, 2515);
+  assert.equal(cards.length, 690);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1292,4 +1292,86 @@ test("Ginkgo records one shift, verifies insertion and stops at twelve hours", (
   s = press(d, ins.move(s, "ticket", 1), "Clock out", {});
   assert.equal(readout(d, s, {}), "OUT 90 MIN");
   assert(!press(d, s, "Clock in", {}).running);
+});
+
+test("Whittle requires seated chip drawer and a fresh pencil stroke after interruption", () => {
+  const d = device("whittle_pencil_sharpener");
+  const live = advance(d, perform(d, ["Feed pencil"]), 0.5, {});
+  assert.equal(pose(d, live, {}).cutter, 0.75);
+  assert(!advance(d, live, 3, {}).running);
+  assert.equal(readout(d, advance(d, live, 3, {}), {}), "DONE");
+  const out = press(d, live, "Move drawer", {});
+  assert(!out.running);
+  assert.equal(readout(d, press(d, out, "Move drawer", {}), {}), "WITHDRAW");
+  assert(!perform(d, ["Move drawer", "Feed pencil"]).running);
+});
+
+test("Marten brings each numbered tab upright from either side", () => {
+  const d = device("marten_rotary_index");
+  let s = perform(d, ["Previous card"]);
+  for (let i = 0; i < 8; i++) {
+    s = press(d, s, "Next card", {});
+    assert.equal(readout(d, s, {}), "CARD " + (i + 1));
+    assert.equal(pose(d, s, {}).index, ((8 - i) % 8) / 8);
+  }
+  assert.equal(
+    readout(d, instrumentFor(d.id).move(s, "index", 0.06), {}),
+    "TURN",
+  );
+});
+
+test("Quill requires both stops, keeps the spine seated and cancels on release", () => {
+  const d = device("quill_spine_binder");
+  assert.equal(d.display, "display");
+  for (const key of ["Seat or lift", "Clamp"])
+    assert(!perform(d, [key, "Bind"]).running);
+  const s = perform(d, ["Seat or lift", "Clamp", "Bind", "Seat or lift"]);
+  assert.equal(pose(d, s, {}).booklet, 1);
+  assert.equal(readout(d, s, {}), "HEAT 6");
+  const cool = advance(d, s, 6, {});
+  assert.equal(readout(d, cool, {}), "COOL 4");
+  assert.equal(readout(d, advance(d, cool, 5, {}), {}), "DONE");
+  assert(!press(d, s, "Clamp", {}).running);
+  assert(!press(d, cool, "Stop", {}).running);
+});
+
+test("Rosin skips when paused, releases the whole tread and stops at ninety", () => {
+  const d = device("rosin_transcription_pedals");
+  assert.equal(d.display, "screen");
+  const s = perform(d, ["Back 5 s", "Forward 5 s"]);
+  assert(!s.running);
+  assert.equal(readout(d, s, {}), "00:05");
+  assert.equal(pose(d, s, {}, "play_rib_2").play, 1);
+  assert.equal(pose(d, s, {}).play, 0);
+  const started = press(d, s, "Play or pause", {});
+  const paused = press(d, advance(d, started, 58, {}), "Play or pause", {});
+  assert(!paused.running);
+  assert.equal(readout(d, paused, {}), "01:03");
+  const end = advance(d, started, 100, {});
+  assert.equal(readout(d, end, {}), "01:30");
+  assert(!end.running);
+  assert.equal(press(d, end, "Play or pause", {}).elapsed, 0);
+});
+
+test("Basil counts through zero after return, cancels on hook and accepts hand winding", () => {
+  const d = device("basil_rotary_phone");
+  assert(!perform(d, ["Dial 5"]).running);
+  let s = perform(d, ["Lift or hang up"]);
+  for (let n = 1; n <= 10; n++) {
+    const key = "Dial " + (n % 10);
+    const winding = press(d, s, key, {});
+    assert.equal(winding.text, s.text);
+    const stop = advance(d, winding, 0.06 * n, {});
+    assert(Math.abs(pose(d, stop, {}).dial - n / 10) < 1e-9);
+    assert.equal(press(d, stop, "Dial 9", {}).channel, n);
+    s = advance(d, stop, 0.1 * n + 0.001, {});
+    assert.equal(pose(d, s, {}).dial, 0);
+  }
+  assert.equal(s.text, "1234567890");
+  s = instrumentFor(d.id).move(s, "dial", 0.68);
+  s = advance(d, press(d, s, "Release wheel", {}), 1, {});
+  assert.equal(s.text, "12345678907");
+  const cleared = press(d, press(d, s, "Dial 4", {}), "Lift or hang up", {});
+  assert(!cleared.running);
+  assert.equal(cleared.text, "");
 });

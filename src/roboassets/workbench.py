@@ -6,6 +6,7 @@ from .originals import (
     aspen,
     atlas,
     badger,
+    basil,
     bower,
     bracken,
     bramble,
@@ -39,6 +40,7 @@ from .originals import (
     loam,
     lyra,
     mallow,
+    marten,
     mavis,
     meridian,
     mica,
@@ -52,11 +54,13 @@ from .originals import (
     plover,
     porter,
     puff,
+    quill,
     rainier,
     rally,
     relay,
     rill,
     rook,
+    rosin,
     rowan,
     russet,
     secant,
@@ -76,6 +80,7 @@ from .originals import (
     vellum,
     vesper,
     vireo,
+    whittle,
     wren,
 )
 
@@ -156,6 +161,11 @@ ORIGINALS = (
     nimbus.design,
     loam.design,
     ginkgo.design,
+    whittle.design,
+    marten.design,
+    quill.design,
+    rosin.design,
+    basil.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

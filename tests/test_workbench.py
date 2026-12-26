@@ -1636,3 +1636,123 @@ def test_ginkgo_card_guide_and_independent_hands():
             center = (mat @ np.r_[v.center, 1])[:3]
             far = abs(center - j.pivot) + abs(mat[:3, :3]) @ v.half
             assert np.hypot(far[0], far[2]) < 0.065
+
+
+def test_whittle_blade_bore_and_drawer():
+    m = ra.load("whittle_pencil_sharpener")
+    p = {v.name: v for v in m.parts}
+    pencil, drawer, cutter = m.joints
+    barrel = p["barrel"]
+    assert barrel.size[0] < min(r for r, _ in p["chuck"].profile)
+    assert np.isclose(p["lead"].center[2] - p["lead"].half[2] - pencil.travel, 0.083)
+    for v in m.parts:
+        if v.link == "cutter" and v.collision:
+            xy = np.abs(np.subtract(v.center[:2], cutter.pivot[:2]))
+            assert np.linalg.norm(np.maximum(xy - v.half[:2], 0)) > barrel.size[0]
+            assert np.linalg.norm(xy + v.half[:2]) < 0.022
+        if v.link == "bin":
+            assert abs(v.center[0]) + v.half[0] < 0.046
+            assert v.center[1] + v.half[1] < 0.0375
+            assert v.center[2] + v.half[2] < 0.073
+    assert p["rear"].center[1] - drawer.travel > p["base"].center[1] - p["base"].half[1]
+
+
+def test_marten_alignment_and_spoke_sweep():
+    m = ra.load("marten_rotary_index")
+    from roboassets.originals.marten import shells
+
+    p = {v.name: v for v in m.parts}
+    index = m.joints[0]
+    for i in range(8):
+        tab = p[f"folio_{i}_tab"]
+        t = index.transform((8 - i) * index.travel / 8)
+        assert np.allclose((t @ np.r_[tab.center, 1])[1:3], (0, 0.175))
+    for name, (verts, *_) in shells(m).items():
+        v = verts + p[name].center
+        assert max(abs(v[:, 0])) < 0.071
+        radius = np.linalg.norm(v[:, 1:] - index.pivot[1:], axis=1)
+        assert radius.max() < 0.080
+    for j in range(2):
+        tie = p[f"tie_{j}"]
+        assert (
+            np.linalg.norm(abs(np.subtract(tie.center[1:], index.pivot[1:])) - tie.half[1:]) > 0.080
+        )
+        assert (
+            abs(p[f"wheel_{j}"].center[0]) - p[f"wheel_{j}"].half[0]
+            > abs(p[f"boss_{j}"].center[0]) + p[f"boss_{j}"].half[0]
+        )
+
+
+def test_quill_booklet_clamp_and_heater_clearance():
+    m = ra.load("quill_spine_binder")
+    p = {v.name: v for v in m.parts}
+    book, jaw, start, stop = m.joints
+    assert start.spring and stop.spring
+    # Entire swept volumes including cover lettering and slide shoes.
+    for item in m.parts:
+        if item.link == "booklet":
+            low, high = item.center - item.half, item.center + item.half
+            low[2] -= book.travel
+            for fixed in m.parts:
+                if fixed.link not in ("jaw", "fixed"):
+                    continue
+                end = fixed.center + fixed.half
+                if fixed.link == "jaw":
+                    end[1] += jaw.travel
+                assert (low > end).any() or (high < fixed.center - fixed.half).any(), (
+                    item.name,
+                    fixed.name,
+                )
+    assert np.isclose(
+        p["binding"].center[2]
+        - p["binding"].half[2]
+        - book.travel
+        - (p["heater"].center[2] + p["heater"].half[2]),
+        0.001,
+    )
+
+
+def test_rosin_separate_pedal_sweeps():
+    m = ra.load("rosin_transcription_pedals")
+    for joint in m.joints:
+        assert joint.spring and joint.spring.rest < 0
+        for q in np.linspace(0, joint.travel, 41):
+            mat = joint.transform(q)
+            for p in m.parts:
+                if p.link != joint.name or not p.collision:
+                    continue
+                center = (mat @ [*p.center, 1])[:3]
+                half = np.abs(mat[:3, :3]) @ p.half
+                assert center[2] - half[2] > 0.020
+                assert center[1] + half[1] < 0.0465
+                assert abs(center[0] - joint.pivot[0]) + half[0] < (
+                    0.047 if joint.name == "play" else 0.03
+                )
+
+
+def test_basil_every_number_meets_one_stop_and_handset_clears():
+    m = ra.load("basil_rotary_phone")
+    receiver, dial = m.joints
+    p = {v.name: v for v in m.parts}
+    assert dial.spring and dial.spring.rest == 0
+    for i in range(10):
+        eye = p[f"eye_{i}"]
+        np.testing.assert_allclose(eye.center[:2], p[f"digit_{i}"].center[:2])
+        mat = dial.transform(dial.travel * (i + 1) / 10)
+        x, y, z, _ = mat @ [*eye.center, 1]
+        assert np.isclose(x, -y - 0.033)
+        assert np.isclose(x, 0.0465 / np.sqrt(2))
+        assert z + eye.half[2] < p["stop"].center[2] - p["stop"].half[2]
+    for item in m.parts:
+        if item.link == "receiver":
+            for fixed in m.parts:
+                if fixed.link != "fixed":
+                    continue
+                assert (
+                    item.center[2] - item.half[2] > fixed.center[2] + fixed.half[2]
+                    or (
+                        np.abs(np.subtract(item.center[:2], fixed.center[:2]))
+                        > item.half[:2] + fixed.half[:2]
+                    ).any()
+                ), (item.name, fixed.name)
+    assert np.isclose(receiver.travel, 0.119)

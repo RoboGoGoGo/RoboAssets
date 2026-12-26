@@ -143,6 +143,7 @@ barber_lather_brush_46mm
 barista_knock_box
 barn_slider
 barrel_skid
+basil_rotary_phone
 basin_soap_dish_124mm
 basket_top_art_cart
 basket_top_book_cart
@@ -4256,6 +4257,7 @@ marquee_shutter_washstand
 marquee_stationer_washstand
 marquee_valet_washstand
 mars_plastic_eraser
+marten_rotary_index
 mascara_tube
 masking_film_roll
 masonry_float_255mm
@@ -6154,6 +6156,7 @@ queen_mattress
 queen_quilt
 queue_rail
 quick_clamp_280mm
+quill_spine_binder
 rack
 rack_amplifier
 rack_archive_writing_desk
@@ -6350,6 +6353,7 @@ root_beer
 root_grater_95mm
 rooting_tray_262mm
 rosebud_vase_128mm
+rosin_transcription_pedals
 rotary_dimmer
 rov_service_cradle
 rowan_ironing_station
@@ -7520,6 +7524,7 @@ white_grapefruit
 white_toast_loaf_108mm
 whiteboard_eraser
 whiteboard_stand
+whittle_pencil_sharpener
 wide_angle_lens_64mm
 wide_candle
 wide_tallboy

@@ -10436,6 +10436,11 @@ dapple_soil_blocker,dapple_soil_blocker,plant_propagation,articulated,,2,pass,,h
 nimbus_rain_gauge,nimbus_rain_gauge,electronics,articulated,,2,pass,,electronics,simulation,22720,1,10,4,2,0,tipCounter,2,5
 loam_soil_sieve,loam_soil_sieve,plant_propagation,articulated,,2,pass,,household,simulation,34094,1,10,5,4,0,,0,0
 ginkgo_time_recorder,ginkgo_time_recorder,electronics,articulated,,5,pass,,electronics,simulation,39268,1,17,10,2,0,timeRecorder,3,4
+whittle_pencil_sharpener,whittle_pencil_sharpener,electronics,articulated,,3,pass,,electronics,simulation,33714,1,12,3,2,0,pencilMill,2,4
+marten_rotary_index,marten_rotary_index,desk_supplies,articulated,,1,pass,,household,simulation,81674,1,10,4,3,0,rotaryFile,2,4
+quill_spine_binder,quill_spine_binder,electronics,articulated,,4,pass,,electronics,simulation,16810,1,15,8,3,0,thermalBinder,4,6
+rosin_transcription_pedals,rosin_transcription_pedals,electronics,articulated,,3,pass,,electronics,simulation,22522,1,15,9,4,0,footTransport,3,30
+basil_rotary_phone,basil_rotary_phone,electronics,articulated,,2,pass,,electronics,simulation,104550,1,20,14,3,0,pulseDial,12,26
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

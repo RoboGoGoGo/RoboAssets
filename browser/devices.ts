@@ -1099,8 +1099,8 @@ export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const instrument = instrumentFor(d.id);
   if (instrument) {
     Object.assign(out, instrument.pose?.(s, q));
-    for (const { key, part } of instrument.controls)
-      if (key) out[key] = Number(part === down);
+    for (const { key, action } of instrument.controls)
+      if (key) out[key] = Number(d.bindings[down] === action);
     return out;
   }
   if (d.kind === "response") {

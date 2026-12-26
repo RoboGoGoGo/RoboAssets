@@ -1,3 +1,8 @@
+import { basil } from "./basil.ts";
+import { rosin } from "./rosin.ts";
+import { quill } from "./quill.ts";
+import { marten } from "./marten.ts";
+import { whittle } from "./whittle.ts";
 import { ginkgo } from "./ginkgo.ts";
 import { nimbus } from "./nimbus.ts";
 import { sorrel } from "./sorrel.ts";
@@ -46,6 +51,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  basil,
+  rosin,
+  quill,
+  marten,
+  whittle,
   ginkgo,
   nimbus,
   sorrel,
