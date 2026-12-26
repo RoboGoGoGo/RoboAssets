@@ -21,7 +21,12 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.textured_goods import GOODS as TEXTURED
 
-CREATED = {**collection.originals.PACKS, **collection.living.PACKS, **collection.habitat.PACKS}
+CREATED = {
+    **collection.originals.PACKS,
+    **collection.living.PACKS,
+    **collection.habitat.PACKS,
+    **collection.craft.PACKS,
+}
 PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS, **CREATED}
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -145,6 +150,7 @@ def build(*, pack="retail"):
                 "towers100",
                 *collection.living.CABINETS,
                 *collection.habitat.CABINETS,
+                *collection.craft.CABINETS,
             )
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )

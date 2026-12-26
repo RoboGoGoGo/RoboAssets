@@ -3,7 +3,7 @@
 from functools import lru_cache
 from importlib import import_module
 
-from . import daily, habitat, ikea, living, originals
+from . import craft, daily, habitat, ikea, living, originals
 from .access200 import ACCESS200
 from .home200 import HOME200, MASS
 from .motion200 import MOTION200
@@ -130,11 +130,15 @@ DESIGNS.update(living.DESIGNS)
 ARTICULATED.update(living.FIXTURES)
 DESIGNS.update(habitat.DESIGNS)
 ARTICULATED.update(habitat.FIXTURES)
+DESIGNS.update(craft.DESIGNS)
+ARTICULATED.update(craft.FIXTURES)
 VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 
 @lru_cache(maxsize=1000)
 def recipe(name):
+    if name in craft.FIXTURES or name in craft.DESIGNS:
+        return craft.recipe(name)
     if name in habitat.FIXTURES or name in habitat.DESIGNS:
         return habitat.recipe(name)
     if name in living.FIXTURES or name in living.DESIGNS:

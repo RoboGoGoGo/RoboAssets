@@ -22,6 +22,106 @@ export function Downloads() {
       "family_sedan",
       "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    sewing100: [
+      "Sewing desks",
+      "sewing_light_tool_sewing_desk",
+      "100 RoboAssets designs. Sewing machines with spool racks, quilting arms and work lights. Working doors and drawers.",
+    ],
+    musicians100: [
+      "Music production desks",
+      "twin_display_stock_music_desk",
+      "100 RoboAssets designs. Keyboards with mixing controls, displays and speaker pairs. Working doors and drawers.",
+    ],
+    florists100: [
+      "Florist counters",
+      "shelf_stand_book_floral_counter",
+      "100 RoboAssets designs. Flower arrangements on raised tiers, shelves and stands. Working doors and drawers.",
+    ],
+    baristas100: [
+      "Coffee counters",
+      "twin_mills_double_coffee_counter",
+      "100 RoboAssets designs. Espresso stations with mills, cup rails and menu boards. Working doors and drawers.",
+    ],
+    citrus100: [
+      "Citrus presses",
+      "carafe_lime_press",
+      "100 RoboAssets designs. Lever and wheel presses with pitchers, mugs and beakers. Rigid models with static details.",
+    ],
+    mills100: [
+      "Coffee mills",
+      "flywheel_cafe_mill",
+      "100 RoboAssets designs. Drawer boxes and turned bodies with side wheels and cranks. Rigid models with static details.",
+    ],
+    cutlery100: [
+      "Knife stands",
+      "utensil_pot_carving_block",
+      "100 RoboAssets designs. Storage blocks with shears, steels and utensils. Rigid models with static details.",
+    ],
+    spices100: [
+      "Spice organizers",
+      "grinder_tiered_rack",
+      "100 RoboAssets designs. Jar sets with shaker caps, dispensers and guard rails. Rigid models with static details.",
+    ],
+    tasklamps100: [
+      "Task lamps",
+      "dome_studio_lamp",
+      "100 RoboAssets designs. Shade profiles with cantilevers, arches and twin pendants. Rigid models with static details.",
+    ],
+    amps100: [
+      "Instrument amplifiers",
+      "head_unit_blues_combo",
+      "100 RoboAssets designs. Speaker arrays with pedals, carrying gear and control heads. Rigid models with static details.",
+    ],
+    stereos100: [
+      "Portable stereos",
+      "twin_tape_field_stereo",
+      "100 RoboAssets designs. Receiver cabinets with cassette decks, tuners and equalizers. Rigid models with static details.",
+    ],
+    solder100: [
+      "Soldering stations",
+      "magnifier_detail_station",
+      "100 RoboAssets designs. Control units with iron stands, magnifiers and spools. Rigid models with static details.",
+    ],
+    pillar100: [
+      "Drill presses",
+      "fence_gear_drill",
+      "100 RoboAssets designs. Pillar assemblies with tables, guards and clamps. Rigid models with static details.",
+    ],
+    barrows100: [
+      "Wheelbarrows",
+      "slat_sides_utility_barrow",
+      "100 RoboAssets designs. Tubs and undercarriages with side rails, racks and covers. Rigid models with static details.",
+    ],
+    jacks100: [
+      "Lifting jacks",
+      "twin_saddle_service_jack",
+      "100 RoboAssets designs. Hydraulic bodies with lifting pads, saddles and cradles. Rigid models with static details.",
+    ],
+    easels100: [
+      "Artist easels",
+      "brush_cup_studio_easel",
+      "100 RoboAssets designs. Floor and tabletop frames with panels, rollers and trays. Rigid models with static details.",
+    ],
+    lanterns100: [
+      "Camping lanterns",
+      "handle_guard_field_light",
+      "100 RoboAssets designs. Globes with wire cages, hooks, bails and shades. Rigid models with static details.",
+    ],
+    rockets100: [
+      "Wooden rockets",
+      "tower_launch_wooden_capsule",
+      "100 RoboAssets designs. Toy rockets with fins, side pods and launch stands. Rigid models with static details.",
+    ],
+    kennels100: [
+      "Doghouses",
+      "porch_terrier_house",
+      "100 RoboAssets designs. Timber kennels with porches, vents and feeding platforms. Rigid models with static details.",
+    ],
+    swings100: [
+      "Garden swings",
+      "canopy_garden_glider",
+      "100 RoboAssets designs. Braced frames with tire seats, benches, canopies and rings. Rigid models with static details.",
+    ],
     hall100: [
       "Entryway benches",
       "mirror_twin_hall_bench",
