@@ -264,6 +264,7 @@ bookmark_strip_98mm
 bookshelf_speaker
 bookshelf_speaker_120mm
 boot_bench_830mm
+boreal_sectional_radiator
 bottle
 bottle_carrier
 bottle_rack_module
@@ -563,6 +564,7 @@ cinder_bell_kiln
 cinema_sofa
 cinnamon_jar
 circuit_board
+cirrus_air_diffuser
 city_bus
 city_double_decker_62mm
 city_hatchback
@@ -4347,6 +4349,7 @@ mirror_parcel_hall_bench
 mirror_shoebox_hall_bench
 mirror_twin_hall_bench
 mirror_wall
+mistral_table_humidifier
 mitre_box
 mixer_knob_36mm
 mixing_beaker_68mm
@@ -6857,6 +6860,7 @@ soil_mixing_tub
 sojabona
 solder_station
 solder_wire_75mm
+solstice_room_thermostat
 soprano_kalimba_121mm
 sora_swivel_salt_cellar
 sorbet_bars
@@ -7117,6 +7121,7 @@ tail_comb_150mm
 talkback_key
 tall_beaker_68mm
 tall_pantry
+tamarack_wood_stove
 tambourine
 tandem_chassis
 tandem_chess_clock

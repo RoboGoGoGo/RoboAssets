@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-One hundred and ten new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+One hundred and fifteen new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -693,6 +693,36 @@ Compare the [whiteboard eraser](http://localhost:3019/?id=whiteboard_eraser). Ma
 
 Compare the plunger heads on the [Dulce station](http://localhost:3019/?id=dulce_syrup_station). Reef has a three-roller rotor behind a transparent guard. Set **Volume** to 5, 10 or 15 mL and press **Dose or pause**. Opening the shield pauses delivery. Close it to resume the remainder or use **Index** while open to jog a third turn and clear the count. Studio illustrates 2.5 mL per revolution. The native guard and rotor move independently. Rollers travel with the rotor. The tube remains rigid. No independent roller spin, tube compression or liquid model.
 
+## [Solstice room thermostat](http://localhost:3019/?sort=latest&id=solstice_room_thermostat)
+
+![Solstice at minimum](workbench/solstice_room_thermostat.webp) ![Solstice at maximum](workbench/solstice_room_thermostat-travel.webp)
+
+Compare the [climate meter](http://localhost:3019/?id=climate_meter). A turning ring surrounds the stationary display. Its pointer lines up with thirteen marks. Use **Warmer** and **Cooler** or drag the ring between 16 and 28 °C. **Mode** cycles through automatic, heat, cool and off. In Studio the simulated room starts at 21 °C and changes by half a degree per second until it reaches the target or the selected mode blocks further changes.
+
+## [Boreal sectional radiator](http://localhost:3019/?sort=latest&id=boreal_sectional_radiator)
+
+![Boreal off](workbench/boreal_sectional_radiator.webp) ![Boreal both banks selected](workbench/boreal_sectional_radiator-travel.webp)
+
+Compare the [Aspen towel warmer](http://localhost:3019/?id=aspen_towel_warmer). Boreal has eight pressed sections with top and bottom manifolds. **Bank A** and **Bank B** tilt independent rockers. Select 400 W, 600 W or both. **Wind** adds 15 minutes up to an hour. With both banks off the dial pauses. **Cancel** unwinds it. Studio advances one minute per second. No heat transfer.
+
+## [Cirrus air diffuser](http://localhost:3019/?sort=latest&id=cirrus_air_diffuser)
+
+![Cirrus seated](workbench/cirrus_air_diffuser.webp) ![Cirrus open](workbench/cirrus_air_diffuser-travel.webp)
+
+Compare the [Sirocco wall register](http://localhost:3019/?id=sirocco_wall_register). Pull **Cone** to move the poppet up to 41 mm and turn **Damper** to swing the butterfly inside the sleeve. The opening index combines cone travel and projected disc area. Either control can bring it to zero. The shell and cone have partial contacts. No airflow simulation.
+
+## [Mistral table humidifier](http://localhost:3019/?sort=latest&id=mistral_table_humidifier)
+
+![Mistral dry](workbench/mistral_table_humidifier.webp) ![Mistral open with float raised](workbench/mistral_table_humidifier-travel.webp)
+
+Compare the [Haze dehumidifier](http://localhost:3019/?id=haze_dehumidifier). The closest proportional electronics silhouette was the [TÄRNABY lamp](http://localhost:3019/?id=ikea_00323887). Mistral has a graduated bowl with a float and a flared base. The mist chimney lifts with the lid to expose the bowl and transducer. Raise **Hood**, press **Refill** and close the hood. Press **Mist** for low, high or off. The orange float descends over twenty seconds on low or ten on high. Opening the hood or running dry stops the cycle. The native float and hinge are independent. Partial shell contacts. No liquid or mist rendering.
+
+## [Tamarack wood stove](http://localhost:3019/?sort=latest&id=tamarack_wood_stove)
+
+![Tamarack closed](workbench/tamarack_wood_stove.webp) ![Tamarack open](workbench/tamarack_wood_stove-travel.webp)
+
+Compare the [oven](http://localhost:3019/?id=oven) and [fire grate](http://localhost:3019/?id=fire_grate). Raise the brass **Catch** fully before opening **Fire door**. Studio prevents relatching until the door closes. **Draft** uncovers the intake slots. **Ash pan** draws the tray 219 mm along its runners. The grate, liner and flue are fixed. Cold handling only. No fire, ash or heat model.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -733,9 +763,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Tide, Kelp, Shoal, Mako and Reef compared with Mallow, the irrigation cistern, ball valve, whiteboard eraser and Dulce](workbench/aquarium.png)
 
+![Solstice, Boreal, Cirrus, Mistral and Tamarack compared with the climate meter, Aspen, Sirocco, Haze and oven](workbench/climate.png)
+
 ## Release checks
 
-All one hundred and ten GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All one hundred and fifteen GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

@@ -2232,7 +2232,7 @@ ferry_queue_dispenser,pedestal_bookshelf_speaker,0.70668,prop_lightbulb_led,0.76
 rill_photo_turntable,mallow_pet_feeder,0.8484,macro_lens_64mm,0.8914
 meridian_cell_tester,dock_field_radio,0.82714,dock_field_radio,0.92256
 rook_badge_laminator,ikea_90525150,0.78702,pbr_vastmarke_charging_stand,0.80515
-porter_key_cabinet,ikea_90555651,0.83398,sirocco_wall_register,0.90027
+porter_key_cabinet,solstice_room_thermostat,0.84364,sirocco_wall_register,0.90027
 gull_hanging_scale,prop_signal_flashlight,0.68298,pbr_usb_charger,0.81299
 relay_parcel_hatch,desk_speaker_120mm,0.93153,column_speaker_120mm,0.96351
 strait_twin_throttle,cash_drawer_service_counter,0.71799,ducat_change_trainer,0.78887
@@ -2296,6 +2296,9 @@ iota_component_counter,compact_camera_110mm,0.75535,rotary_dimmer,0.77296
 tide_aquarium_feeder,corner_guards_twin_combo,0.73007,pbr_hogvind_glass_lamp,0.78571
 kelp_canister_filter,haze_dehumidifier,0.85608,tuner_broadcast_radio,0.90331
 reef_dosing_pump,studio_nearfield_monitor,0.88634,corner_guards_practice_amp,0.90904
+solstice_room_thermostat,cloth_grille_stack_amp,0.84913,mesh_base,0.90578
+boreal_sectional_radiator,scan_netgear_nighthawk_x6_ac3200_triband_gigabit_wireless_router,0.7593,porter_key_cabinet,0.79059
+mistral_table_humidifier,ikea_00323887,0.84648,ikea_10617078,0.89722
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

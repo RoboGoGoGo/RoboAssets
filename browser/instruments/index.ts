@@ -1,3 +1,8 @@
+import { tamarack } from "./tamarack.ts";
+import { mistral } from "./mistral.ts";
+import { cirrus } from "./cirrus.ts";
+import { boreal } from "./boreal.ts";
+import { solstice } from "./solstice.ts";
 import { reef } from "./reef.ts";
 import { mako } from "./mako.ts";
 import { shoal } from "./shoal.ts";
@@ -80,6 +85,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  tamarack,
+  mistral,
+  cirrus,
+  boreal,
+  solstice,
   reef,
   mako,
   shoal,

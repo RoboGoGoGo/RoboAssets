@@ -10470,6 +10470,11 @@ kelp_canister_filter,kelp_canister_filter,electronics,articulated,,5,pass,,elect
 shoal_float_valve,shoal_float_valve,flow_controls,articulated,water,1,pass,,machinery,simulation,22178,1,12,6,5,0,floatValve,3,5
 mako_magnetic_scraper,mako_magnetic_scraper,cleaning,articulated,,2,pass,,tools,simulation,19070,1,14,5,4,0,pairedScraper,4,6
 reef_dosing_pump,reef_dosing_pump,electronics,articulated,,4,pass,,electronics,simulation,23960,1,17,8,4,0,tubeDoser,4,6
+solstice_room_thermostat,solstice_room_thermostat,electronics,articulated,,2,pass,,electronics,simulation,47670,1,11,5,2,0,roomControl,3,3
+boreal_sectional_radiator,boreal_sectional_radiator,electronics,articulated,,3,pass,,electronics,simulation,38140,1,10,5,3,0,radiatorTimer,4,5
+cirrus_air_diffuser,cirrus_air_diffuser,flow_controls,articulated,,2,pass,,machinery,simulation,23426,1,10,4,3,0,ductPoppet,2,5
+mistral_table_humidifier,mistral_table_humidifier,electronics,articulated,,3,pass,,electronics,simulation,53626,1,12,3,0,0,mistChamber,3,5
+tamarack_wood_stove,tamarack_wood_stove,household,articulated,,4,pass,,household,simulation,42386,1,11,6,5,0,stoveLatch,4,8
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

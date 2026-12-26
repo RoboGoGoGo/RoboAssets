@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1083,
+    1088,
   );
-  assert.equal(models.length, 2544);
-  assert.equal(cards.length, 719);
+  assert.equal(models.length, 2549);
+  assert.equal(cards.length, 724);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1841,4 +1841,103 @@ test("Reef dispenses only the remainder after a shield interruption", () => {
   const jog = press(d, paused, "Index", {});
   assert.equal(jog.elapsed, 0);
   assert.equal(jog.turns, 0.5 + 1 / 3);
+});
+
+test("Solstice distinguishes automatic operation from one-way modes", () => {
+  const d = device("solstice_room_thermostat");
+  const heat = perform(d, ["Mode", "Mode"]);
+  assert(!heat.running);
+  const max = instrumentFor(d.id).move(heat, "dial", 1);
+  assert(max.running);
+  const warm = advance(d, max, 8, {});
+  assert.equal(readout(d, warm, {}), "HEAT 25/28");
+  const cold = press(d, warm, "Mode", {});
+  assert(!cold.running);
+  const down = instrumentFor(d.id).move(cold, "dial", 0);
+  assert.equal(readout(d, advance(d, down, 40, {}), {}), "COOL 16/16");
+  assert(!advance(d, down, 40, {}).running);
+});
+
+test("Boreal counts down only while a heater bank is enabled", () => {
+  const d = device("boreal_sectional_radiator");
+  const a = perform(d, ["Wind", "Bank A"]);
+  const b = press(d, advance(d, a, 3, {}), "Bank B", {});
+  assert.equal(readout(d, b, {}), "1000W 12m");
+  const off = press(d, press(d, b, "Bank B", {}), "Bank A", {});
+  assert.equal(pose(d, advance(d, off, 12, {}), {}).timer, 0.2);
+  const done = advance(d, press(d, off, "Bank B", {}), 12, {});
+  assert.equal(pose(d, done, {}).timer, 0);
+  assert(!done.running);
+});
+
+test("Cirrus restricts the opening at either stage", () => {
+  const d = device("cirrus_air_diffuser");
+  const a = perform(d, ["Cone", "Cone"]);
+  assert.equal(readout(d, a, {}), "OPEN 0%");
+  const b = press(d, a, "Damper", {});
+  assert.equal(readout(d, b, {}), "OPEN 15%");
+  const c = press(d, b, "Damper", {});
+  assert.equal(readout(d, c, {}), "OPEN 50%");
+  assert.equal(pose(d, c, {}).angle, 1);
+  assert.equal(readout(d, press(d, c, "Damper", {}), {}), "OPEN 0%");
+});
+
+test("Mistral dry cutoff, lid interlock and float descent", () => {
+  const d = device("mistral_table_humidifier");
+  assert(!perform(d, ["Refill", "Mist"]).running);
+  const open = perform(d, ["Hood", "Refill", "Mist"]);
+  assert(!open.running);
+  const active = press(d, press(d, open, "Hood", {}), "Mist", {});
+  const half = advance(d, active, 10, {});
+  assert.equal(pose(d, half, {}).level, 0.5);
+  assert(!press(d, half, "Hood", {}).running);
+  const fast = press(d, half, "Mist", {});
+  const dry = advance(d, fast, 5, {});
+  assert.equal(readout(d, dry, {}), "DRY 0%");
+  assert(!dry.running);
+});
+
+test("Tamarack holds the door until released and prevents relatching when open", () => {
+  const d = device("tamarack_wood_stove");
+  const shut = perform(d, ["Fire door"]);
+  assert.equal(pose(d, shut, {}).door, 0);
+  const partial = instrumentFor(d.id).move(shut, "lock", 0.8);
+  assert.equal(instrumentFor(d.id).move(partial, "door", 1).port, 0);
+  const working = perform(d, [
+    "Catch",
+    "Fire door",
+    "Draft",
+    "Ash pan",
+    "Catch",
+  ]);
+  assert.deepEqual(pose(d, working, {}), {
+    lock: 1,
+    door: 1,
+    air: 0.5,
+    ash: 1,
+  });
+  const latch = press(d, press(d, working, "Fire door", {}), "Catch", {});
+  assert.equal(readout(d, latch, {}), "LATCHED 50% PAN");
+});
+
+test("Workbench originals route the live readout to each designated display", () => {
+  for (const item of manifest.items) {
+    if (item.quality?.definition !== "workbench.py" || !operation(item))
+      continue;
+    const packet = JSON.parse(
+      readFileSync(
+        "public/catalog/" + manifest.version + "/" + item.name + ".json",
+      ),
+    );
+    const model = JSON.parse(
+      inflateSync(Buffer.from(packet.native, "base64").subarray(6)),
+    ).asset;
+    for (const mark of model.markings ?? []) {
+      if (mark.style === "display")
+        assert.equal(bindDevice(item, model).display, mark.part, item.name);
+    }
+  }
+  assert.equal(device("mistral_table_humidifier").display, "dial");
+  assert.equal(device("linnet_conference_mic").display, "window");
+  assert.equal(device("estuary_monitor_router").display, "reading");
 });

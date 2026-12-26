@@ -30,7 +30,7 @@ import {
 export type Positions = Record<string, number>;
 type Model = { name: string; family: string; quality?: { status?: string } };
 export type Hardware = {
-  markings?: { part: string; text?: string }[];
+  markings?: { part: string; text?: string; style?: string }[];
   parts: {
     name: string;
     visible: boolean;
@@ -536,7 +536,11 @@ export function bindDevice(model: Model, hardware: Hardware) {
       ? n === "lid"
       : spec.guard === "door" && /^(door|drop)(_|$)/.test(n),
   );
+  // A marked display takes priority over part names such as a microphone screen.
+  const marked =
+    instrument && hardware.markings?.find((m) => m.style === "display")?.part;
   const display = [
+    ...(marked ? [marked] : []),
     "display",
     "lcd",
     "door_display",

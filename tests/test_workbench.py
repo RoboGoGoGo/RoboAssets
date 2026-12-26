@@ -2451,3 +2451,106 @@ def test_reef_shield_clearance_and_tube_tangency():
             half = abs(mat[:3, :3]) @ v.half
             assert pos[1] + half[1] < -0.0755
             assert pos[0] + half[0] < 0.034
+
+
+def test_solstice_setpoint_scale_and_central_display_clearance():
+    m = ra.load("solstice_room_thermostat")
+    ring, mode = m.joints
+    p = {v.name: v for v in m.parts}
+    assert mode.spring
+    for i in range(13):
+        mat = ring.transform(i * ring.travel / 12)
+        position = (mat @ [*p["index"].center, 1])[:3]
+        for v, r in ((position, 0.046), (p[f"dot_{i}"].center, 0.036)):
+            assert np.linalg.norm((np.array(v) - ring.pivot)[[0, 2]]) == pytest.approx(r)
+        np.testing.assert_allclose(
+            ((position - ring.pivot) / 0.046)[[0, 2]],
+            ((np.array(p[f"dot_{i}"].center) - ring.pivot) / 0.036)[[0, 2]],
+            atol=1e-9,
+        )
+    for pad in m.parts:
+        if pad.link == "dial" and pad.collision:
+            assert (
+                np.linalg.norm((np.array(pad.center) - ring.pivot)[[0, 2]])
+                - np.linalg.norm(pad.half[[0, 2]])
+                > 0.041
+            )
+
+
+def test_boreal_rocker_recess_and_dial_clearance():
+    m = ra.load("boreal_sectional_radiator")
+    low, boost, timer = m.joints
+    p = {v.name: v for v in m.parts}
+    for j in (low, boost):
+        for q in np.linspace(0, j.travel, 60):
+            t = j.transform(q)
+            for v in m.parts:
+                if v.link != j.name:
+                    continue
+                c = (t @ [*v.center, 1])[:3]
+                h = abs(t[:3, :3]) @ v.half
+                assert c[1] + h[1] < -0.0885
+                assert c[0] + h[0] < p[j.name + "_pivot_1"].center[0] - 0.002
+                assert c[2] - h[2] > 0.306
+    assert timer.pivot[2] + p["dial"].half[2] < p["screen"].center[2] - p["screen"].half[2]
+
+
+def test_cirrus_damper_travel_and_rod_engagement():
+    m = ra.load("cirrus_air_diffuser")
+    gap, angle = m.joints
+    p = {v.name: v for v in m.parts}
+    shaft_end = p["rod"].center[1] + p["rod"].half[1]
+    assert shaft_end - gap.travel > p["guide"].center[1] - p["guide"].half[1] + 0.008
+    assert p["valve"].half[0] < p["liner_1"].center[0] - p["liner_1"].half[0]
+    for q in np.linspace(0, angle.travel, 101):
+        t = angle.transform(q)
+        h = abs(t[:3, :3]) @ p["valve"].half
+        assert shaft_end + 0.010 < angle.pivot[1] - h[1]
+        assert angle.pivot[1] + h[1] < p["duct"].center[1] + p["duct"].half[1] - 0.006
+        assert p["lever"].center[0] - p["lever"].half[0] > p["duct"].half[0]
+
+
+def test_mistral_float_stops_and_hood_sweep():
+    m = ra.load("mistral_table_humidifier")
+    cover, level, mist = m.joints
+    p = {v.name: v for v in m.parts}
+    assert mist.spring
+    assert (
+        p["bob"].center[2] + level.travel + p["bob"].half[2]
+        < p["stop"].center[2] - p["stop"].half[2]
+    )
+    assert p["bob"].center[2] - p["bob"].half[2] > p["well"].center[2] + p["well"].half[2]
+    for q in np.linspace(0, cover.travel, 81):
+        t = cover.transform(q)
+        for r, z in p["hood"].profile:
+            assert (t @ [0, r, z + p["hood"].center[2], 1])[2] > 0.191
+        assert (t @ [*p["tab"].center, 1])[2] > 0.197
+
+
+def test_tamarack_latch_door_pan_and_draft_clearances():
+    m = ra.load("tamarack_wood_stove")
+    lock, door, air, ash = m.joints
+    p = {v.name: v for v in m.parts}
+    for q in np.linspace(0, lock.travel, 91):
+        t = lock.transform(q)
+        for v in (p["catch"], p["button"]):
+            c = (t @ [*v.center, 1])[:3]
+            h = abs(t[:3, :3]) @ v.half
+            assert c[2] - h[2] > p["knob"].center[2] + p["knob"].half[2]
+            assert c[1] + h[1] < p["stile_1"].center[1] - p["stile_1"].half[1]
+    for q in np.linspace(0, door.travel, 100):
+        t = door.transform(q)
+        for v in m.parts:
+            if v.link != "door":
+                continue
+            c = (t @ [*v.center, 1])[:3]
+            h = abs(t[:3, :3]) @ v.half
+            assert c[0] + h[0] < lock.pivot[0] - 0.016
+            assert c[1] + h[1] < -0.1785
+            assert c[2] + h[2] < p["shutter"].center[2] - p["shutter"].half[2]
+            assert c[2] - h[2] > p["apron"].center[2] + p["apron"].half[2]
+    assert (
+        p["pan"].center[1] - ash.travel + p["pan"].half[1]
+        > p["runner_1"].center[1] - p["runner_1"].half[1] + 0.04
+    )
+    assert p["shutter"].center[0] + air.travel - p["shutter"].half[0] > p["draft_5"].center[0]
