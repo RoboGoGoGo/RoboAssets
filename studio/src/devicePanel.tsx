@@ -1,3 +1,5 @@
+import { hatchKeys, slideHatch } from "../../browser/parcelHatch.ts";
+import { cabinetKeys, moveDoor } from "../../browser/keyCabinet.ts";
 import { useEffect, useMemo, useState, type RefObject } from "react";
 import { zipSync, strToU8 } from "fflate";
 import {
@@ -49,6 +51,7 @@ export function useDevice(
       device.rotor ||
         device.kind === "motor" ||
         device.kind === "turntable" ||
+        device.kind === "hatch" ||
         device.kind === "laminator" ||
         device.kind === "cellTest"
         ? 50
@@ -90,6 +93,33 @@ export function useDevice(
     ) {
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
+    }
+    if (device!.kind === "hatch") {
+      for (const side of ["front", "rear"]) {
+        if (next[side] !== undefined && next[side] !== fractions[side])
+          set((s) => slideHatch(s, side, next[side]));
+      }
+      for (const [joint, action] of Object.entries(hatchKeys)) {
+        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99)
+          run(action, joint + "_cap");
+      }
+    }
+    if (device!.kind === "balance") {
+      for (const [part, action] of Object.entries(device!.bindings)) {
+        const joint = part.slice(0, -4);
+        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(action);
+      }
+    }
+    if (device!.kind === "cabinet") {
+      if (next.door !== undefined && next.door !== fractions.door)
+        set((s) => moveDoor(s, next.door));
+      if (next.release !== undefined && next.release !== fractions.release) {
+        if (next.release < 0.5 && state.hold) run("Lock");
+        if (next.release >= 0.5 && !state.hold)
+          set((s) => ({ ...s, message: "Enter 314 first" }));
+      }
+      for (const [joint, action] of Object.entries(cabinetKeys))
+        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(action);
     }
     if (device!.kind === "laminator") {
       for (const j of ["feed", "upper", "lower"]) {
@@ -161,7 +191,7 @@ export function useDevice(
     feedback: {
       text,
       down,
-      on: state.running,
+      on: device.kind === "cabinet" ? state.hold : state.running,
       value: state.value,
       brightness: state.brightness,
       tone: state.tone,
@@ -222,6 +252,15 @@ export function DevicePanel({
           : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "hatch"
+          ? "Close one shutter before raising the other. Stop holds the current position. Keep the opening clear when closing. "
+          : null}
+        {device.kind === "balance"
+          ? "Power on and pull Hook. Tare sets the current extension as zero. Hold freezes the reading while the hook moves. "
+          : null}
+        {device.kind === "cabinet"
+          ? "Use the training code 314 to retract the catch. Pull the handle or drag Door. Close the door before locking. "
           : null}
         {device.kind === "laminator"
           ? "Feed warms for two seconds before moving the badge. Reverse returns it without heating. Stop holds it in place. "

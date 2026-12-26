@@ -371,3 +371,60 @@ def test_rook_rollers_keep_the_sleeve_clear_through_the_feed():
                 <= radius + 1e-10
             )
     assert len(keys) == 3 and all(k.spring for k in keys)
+
+
+def test_porter_catch_blocks_the_closed_door_and_releases_under_load():
+    pytest.importorskip("robophysics")
+    m = ra.load("porter_key_cabinet", fidelity="L2")
+    door, release = m.joints[:2]
+    p = {part.name: part for part in m.parts}
+    catch_left = p["catch"].center[0] - p["catch"].half[0]
+    assert catch_left < p["front"].center[0] + p["front"].half[0]
+    # The farthest corner must clear the retracted catch, including over-travel past 90 degrees.
+    for part in m.parts:
+        if part.link == "door":
+            reach = np.linalg.norm(
+                abs(np.subtract(part.center[:2], door.pivot[:2])) + part.half[:2]
+            )
+            assert door.pivot[0] + reach < catch_left + release.travel
+    w = ra.make_world([ra.Place("keys", m)], dt=0.001)
+    torque = w.key("keys.door", "effort")
+    force = w.key("keys.release", "effort")
+    q = w.key("keys.door", "q")
+    for t, f, angle in [(4, 0, 0), (4, 20, door.travel), (-9, 20, 0), (-9, 0, 0), (4, 0, 0)]:
+        assert w.step({torque: t, force: f}, steps=350)[q] == pytest.approx(angle)
+
+
+def test_gull_readings_and_bail():
+    pytest.importorskip("robophysics")
+    from roboassets.originals.gull import bend
+
+    m = ra.load("gull_hanging_scale")
+    assert m.bounds[0, 2] == pytest.approx(0)
+    for p in m.parts:
+        if p.name in ("bail", "crook"):
+            v, f, n = bend(p.size, 1 if p.name == "bail" else -1)
+            np.testing.assert_allclose(np.ptp(v, axis=0), p.size)
+            a, b, c = v[f].transpose(1, 0, 2)
+            normals = np.cross(b - a, c - a)
+            assert np.all(np.sum(normals * n[f[:, 0]], axis=1) > 0)
+    w = ra.make_world([ra.Place("gull", m, (0, 0, 0.2))], dt=0.001)
+    for kg in (0, 1, 2.5, 5, 0):
+        s = w.step({w.key("gull.hook", "effort"): 9.81 * kg}, steps=350)
+        assert s[w.key("gull.hook", "q")] == pytest.approx(m.joints[0].travel * kg / 5, abs=1e-8)
+
+
+def test_relay_shutters_fit_inside_their_pockets():
+    m = ra.load("relay_parcel_hatch")
+    for j in m.joints:
+        if j.name not in ("front", "rear"):
+            assert j.spring
+            continue
+        for part in m.parts:
+            if part.link != j.name:
+                continue
+            assert abs(part.center[0] + 0.022) + part.half[0] < 0.19
+            assert abs(part.center[1]) - part.half[1] > 0.1265
+            assert abs(part.center[1]) + part.half[1] < 0.151
+            assert part.center[2] - part.half[2] >= 0.038 - 1e-10
+            assert part.center[2] + part.half[2] + j.travel < 0.567

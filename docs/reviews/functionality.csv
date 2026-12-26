@@ -10374,6 +10374,9 @@ meridian_cell_tester,meridian_cell_tester,electronics,articulated,,3,pass,,elect
 wren_rail_paper_trimmer,wren_rail_paper_trimmer,paper_trimmers,articulated,,3,pass,,tools,simulation,12998,1,16,9,2,0,,0,0
 linden_reading_stand,linden_reading_stand,workplace,articulated,,3,pass,,household,simulation,13344,1,7,3,3,0,,0,0
 rook_badge_laminator,rook_badge_laminator,office_devices,articulated,,6,pass,,electronics,simulation,21454,1,16,6,1,0,laminator,3,3
+porter_key_cabinet,porter_key_cabinet,electronics,articulated,latched,8,pass,,electronics,simulation,26932,1,28,19,5,0,cabinet,7,7
+gull_hanging_scale,gull_hanging_scale,electronics,articulated,,5,pass,,electronics,simulation,18098,1,14,8,3,0,balance,4,4
+relay_parcel_hatch,relay_parcel_hatch,electronics,articulated,,8,pass,,electronics,simulation,31784,1,21,11,4,0,hatch,5,6
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

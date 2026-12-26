@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Fourteen new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Seventeen new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -109,6 +109,24 @@ Compare the enclosed [laser printer](http://localhost:3019/?id=pbr_laser_printer
 
 The native file has six independent joints. Studio synchronizes the sleeve with both rollers using the drum circumference. The housing and guides are fixed. The printed badge and sleeve move together as one captive part. The model omits heat transfer and film bonding.
 
+## [Porter wall key cabinet](http://localhost:3019/?sort=latest&id=porter_key_cabinet)
+
+![Porter with its catch engaged](workbench/porter_key_cabinet.webp) ![Two numbered hook rails behind the door](workbench/porter_key_cabinet-travel.webp)
+
+The [key safe](http://localhost:3019/?id=key_safe) has a small opaque door. Porter has a shallow case with three viewing slots, a horizontal pull and a separate keypad beside the latch. Enter **314** to retract the catch by 18 mm. Swing the door up to 110 degrees using **Door** or use **Open / close**. Close it before choosing **Lock**. The six hooks are fixed. The training code operates in Studio. Python L2 couples the release and door, while L0 leaves the joints independent.
+
+## [Gull hanging scale](http://localhost:3019/?sort=latest&id=gull_hanging_scale)
+
+![Gull unloaded](workbench/gull_hanging_scale.webp) ![Gull at full extension](workbench/gull_hanging_scale-travel.webp)
+
+Compare the flat pan on the [shipping scale](http://localhost:3019/?id=shipping_scale_165mm). Gull hangs from a fixed bail. Its open hook pulls a sprung shaft through a lower guide. Leave at least 24 mm clear below the hook when placing the model. **Power** enables the reading. Drag **Hook** through its 24 mm stroke to simulate up to 5 kg. **Tare** sets a new zero and **Hold** freezes the reading as the load changes. **Units** changes the display. The native test applies forces at the hook. Contact around the curve uses a chain of spheres. Readings are estimates.
+
+## [Relay parcel hatch](http://localhost:3019/?sort=latest&id=relay_parcel_hatch)
+
+![Relay shut](workbench/relay_parcel_hatch.webp) ![Dispatch side raised](workbench/relay_parcel_hatch-travel.webp) ![Receiving side raised](workbench/relay_parcel_hatch-rear.webp)
+
+The [parcel drop](http://localhost:3019/?id=parcel_drop) uses a chute. Relay has a level transfer deck with two glazed shutters. Press **Raise front**, place a parcel, then **Lower front** before choosing **Raise rear**. Each 260 mm stroke takes two seconds. **Stop** pauses the moving shutter. Studio also blocks the opposite slider while one side is open. L0 exposes independent slides. There is no obstruction detection.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -123,7 +141,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All fourteen GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All seventeen GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

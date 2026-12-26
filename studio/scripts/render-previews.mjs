@@ -33,7 +33,7 @@ if (
   pack !== "sewing100" &&
   pack !== "workbench"
 )
-  throw Error("Choose an Operate pack or sewing100 for travel views");
+  throw Error("Travel views require Workbench, Operate or sewing100");
 const staged = [
   "retail",
   "studio200",
@@ -162,6 +162,11 @@ try {
               .map((mark) => "print." + mark.name),
           ),
         }));
+    }
+    // Only one hatch may be raised. Inspect the opposite side with --rear.
+    if (travel && name === "relay_parcel_hatch") {
+      const side = rear ? "rear" : "front";
+      posed = posed.filter((j) => j.name === side || j.name === side + "_up");
     }
     const digest = createHash("sha256")
       .update(model)

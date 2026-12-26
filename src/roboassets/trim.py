@@ -335,6 +335,14 @@ def _pressed_front(size, retro):
 def shells(asset):
     from .vehicles import ROAD_IDS
 
+    if asset.name == "gull_hanging_scale":
+        from .originals.gull import bend
+
+        return {
+            p.name: (*bend(p.size, 1 if p.name == "bail" else -1), p.finish)
+            for p in asset.parts
+            if p.name in ("bail", "crook") and p.visible
+        }
     if asset.name.startswith("refrigerator_") and asset.name != "refrigerator_panel_ready":
         return {
             p.name: (*_pressed_front(p.size, asset.name == "refrigerator_retro"), p.finish)

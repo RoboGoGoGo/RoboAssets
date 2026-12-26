@@ -1318,6 +1318,7 @@ guide_shim_plate_82mm
 guide_stud
 guide_wheel_75mm
 guitar_amplifier
+gull_hanging_scale
 gym_locker
 hairbrush
 hairpin_accent_table
@@ -5967,6 +5968,7 @@ portable_radio_180mm
 portable_signal_meter
 portable_speaker_120mm
 portable_vitals_display
+porter_key_cabinet
 porthole_archive_washstand
 porthole_bin_washstand
 porthole_cubicle_washstand
@@ -6233,6 +6235,7 @@ regulator_heat_sink_72mm
 reject_conveyor
 relay_base
 relay_cube
+relay_parcel_hatch
 relay_tray
 relish_dish_84mm
 remote

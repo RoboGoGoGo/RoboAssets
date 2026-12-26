@@ -367,7 +367,10 @@ def _glb(model):
         if (
             (
                 model.name in workbench.MAPPED
-                and f.pattern in ("oak", "oak_cross", "brushed")
+                and (
+                    f.pattern in ("oak", "oak_cross", "brushed")
+                    or p.name in workbench.INDEX[model.name].coated_parts
+                )
                 and max(p.size) >= 0.02
             )
             or model.name in refrigerators.DESIGNS
@@ -383,9 +386,13 @@ def _glb(model):
             if model.name not in refrigerators.DESIGNS and f.pattern in ("oak", "oak_cross"):
                 # Finer, close-grained stock on small wooden parts.
                 uv *= 4.5
+            if model.name in workbench.MAPPED and f.pattern == "plain":
+                uv *= 3
             add(mesh, p, p.name, material, uv)
             continue
-        if model.name in refrigerators.DESIGNS and f == refrigerators.GLASS:
+        if (
+            model.name in refrigerators.DESIGNS or model.name in workbench.INDEX
+        ) and f == refrigerators.GLASS:
             # The cut edges have their own opaque trim and collision support.
             add(
                 mesh,

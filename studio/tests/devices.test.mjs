@@ -33,9 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 998);
-  assert.equal(models.length, 2459);
-  assert.equal(cards.length, 634);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 1001);
+  assert.equal(models.length, 2462);
+  assert.equal(cards.length, 637);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -450,4 +450,53 @@ test("Rook keeps the rollers synchronized through warmup, reversal and a partial
   assert.equal(readout(d, end, {}), "At output");
   assert.equal(pose(d, end, {}).feed, 1);
   assert(!press(d, end, "Feed", {}).running);
+});
+
+test("Porter keeps the catch engaged until the correct sequence and refuses to lock an open door", () => {
+  const d = device("porter_key_cabinet");
+  let s = perform(d, ["3", "4", "1", "Open / close"]);
+  assert.equal(readout(d, s, {}), "LOCKED");
+  assert.equal(pose(d, s, { release: 1, door: 1 }).door, 0);
+  for (const k of ["1", "Erase", "3", "1", "4"]) s = press(d, s, k, {});
+  assert.equal(readout(d, s, {}), "READY");
+  assert.equal(pose(d, s, {}).release, 1);
+  s = press(d, s, "Open / close", {});
+  s = press(d, s, "Lock", {});
+  assert.equal(pose(d, s, {}).door, 1);
+  assert.equal(readout(d, s, {}), "OPEN");
+  s = press(d, press(d, s, "Open / close", {}), "Lock", {});
+  assert.equal(readout(d, s, {}), "LOCKED");
+  assert.equal(pose(d, s, {}).release, 0);
+});
+test("Gull holds a tared reading while the hook moves", () => {
+  const d = device("gull_hanging_scale");
+  let s = perform(d, ["Power", "Tare"], { hook: 0.2 });
+  assert.equal(readout(d, s, { hook: 0.5 }), "1.50 kg");
+  s = press(d, s, "Hold", { hook: 0.5 });
+  assert.equal(readout(d, s, { hook: 1 }), "H 1.50 kg");
+  assert.equal(pose(d, s, { hook: 1 }).hook, 1);
+  s = press(d, s, "Units", {});
+  assert.equal(readout(d, s, {}), "H 1500 g");
+  s = press(d, s, "Hold", { hook: 0 });
+  assert.equal(readout(d, s, { hook: 0 }), "-1000 g");
+  assert.equal(readout(d, press(d, s, "Power", {}), {}), "OFF");
+});
+test("Relay blocks the other side during motion and while paused", () => {
+  const d = device("relay_parcel_hatch");
+  let s = perform(d, ["Raise front", "Raise rear"]);
+  s = advance(d, s, 0, {}); // Studio checks interlocks before the first tick.
+  assert(s.running);
+  s = advance(d, s, 0.5, {});
+  assert.equal(pose(d, s, {}).front, 0.25);
+  assert.equal(pose(d, s, {}).rear, 0);
+  s = press(d, s, "Stop", {});
+  s = press(d, s, "Raise rear", {});
+  assert(!s.running);
+  assert.equal(advance(d, s, 3, {}), s);
+  s = advance(d, press(d, s, "Lower front", {}), 2, {});
+  assert.equal(readout(d, s, {}), "SHUT");
+  s = advance(d, press(d, s, "Raise rear", {}), 2, {});
+  assert.equal(readout(d, s, {}), "R OPEN");
+  assert.equal(pose(d, s, { front: 1 }).front, 0);
+  assert.equal(pose(d, s, {}).rear, 1);
 });

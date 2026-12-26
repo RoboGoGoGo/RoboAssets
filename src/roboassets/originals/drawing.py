@@ -104,3 +104,4 @@ class Original:
     behavior: str | None = None
     mapped: bool = False
     fine_turning: bool = False
+    coated_parts: tuple[str, ...] = ()

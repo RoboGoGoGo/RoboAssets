@@ -1,4 +1,17 @@
 import {
+  hatchKeys,
+  hatchPress,
+  hatchPose,
+  hatchReadout,
+  moveHatch,
+} from "./parcelHatch.ts";
+import {
+  cabinetKeys,
+  cabinetPress,
+  cabinetPose,
+  cabinetReadout,
+} from "./keyCabinet.ts";
+import {
   electronics,
   bindElectronics,
   electronicStart,
@@ -39,6 +52,9 @@ type Kind =
   | "calculator"
   | "scale"
   | "camera"
+  | "hatch"
+  | "balance"
+  | "cabinet"
   | "laminator"
   | "cellTest"
   | "turntable"
@@ -177,6 +193,9 @@ register("desk_lantern lamp rotary_dimmer", {
 register("oriole_darkroom_safelight", { kind: "light", emitter: "diffuser" });
 register("signal_beacon", { kind: "light", emitter: "lens2" });
 register("pocket_radio", { kind: "radio" });
+register("relay_parcel_hatch", { kind: "hatch", emitter: "indicator" });
+register("gull_hanging_scale", { kind: "balance" });
+register("porter_key_cabinet", { kind: "cabinet", emitter: "light" });
 register("rook_badge_laminator", {
   kind: "laminator",
   start: "Feed",
@@ -287,7 +306,19 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "laminator") {
+  if (kind === "hatch") {
+    for (const [joint, action] of Object.entries(hatchKeys))
+      add(action, joint + "_cap");
+  } else if (kind === "balance") {
+    add("Power", "power_pad");
+    add("Tare", "zero_pad");
+    add("Units", "units_pad");
+    add("Hold", "hold_pad");
+  } else if (kind === "cabinet") {
+    for (const [name, action] of Object.entries(cabinetKeys))
+      add(action, name + "_key");
+    add("Open / close", "pull");
+  } else if (kind === "laminator") {
     add("Feed", "run_cap");
     add("Reverse", "reverse_cap");
     add("Stop", "stop_cap");
@@ -630,6 +661,24 @@ const stageRPM = (s: State) => [3, 6, 12][s.channel];
 export function press(d: Device, prev: State, k: string, q: Positions): State {
   if (!d.actions.includes(k)) throw Error("Unknown action " + k);
   const s = { ...prev, last: k, message: "", count: prev.count + 1 };
+  if (d.kind === "hatch") return hatchPress(s, k);
+  if (d.kind === "balance") {
+    if (k === "Power") {
+      s.connected = !s.connected;
+      s.hold = false;
+      s.memory = 0;
+    } else if (!s.connected) s.message = "Switch on the scale first";
+    else if (k === "Tare") {
+      s.memory = q.hook ?? 0;
+      s.hold = false;
+    } else if (k === "Hold") {
+      s.hold = !s.hold;
+      s.value = q.hook ?? 0;
+      s.message = s.hold ? "Reading held" : "Live";
+    } else if (k === "Units") s.shift = !s.shift;
+    return s;
+  }
+  if (d.kind === "cabinet") return cabinetPress(s, k);
   if (d.kind === "calculator") return calculate(s, k);
   if (k === "Clear" || k === "CLR") return initial();
   if (d.kind === "turntable") {
@@ -767,6 +816,7 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
 export function advance(d: Device, prev: State, dt: number, q: Positions) {
   if (!Number.isFinite(dt) || dt < 0) throw Error("Invalid time step");
   if (!prev.running) return prev;
+  if (d.kind === "hatch") return moveHatch(prev, dt);
   const s = { ...prev };
   if (blocked(d, q))
     return { ...s, running: false, message: "Interlock stopped cycle" };
@@ -843,6 +893,18 @@ export function readout(d: Device, s: State, q: Positions): string {
   if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
+    case "hatch":
+      return hatchReadout(s);
+    case "balance": {
+      if (!s.connected) return "OFF";
+      const kg = 5 * ((s.hold ? s.value : (q.hook ?? 0)) - s.memory);
+      return (
+        (s.hold ? "H " : "") +
+        (s.shift ? (1000 * kg).toFixed(0) + " g" : kg.toFixed(2) + " kg")
+      );
+    }
+    case "cabinet":
+      return cabinetReadout(s);
     case "laminator": {
       const pos = s.count ? s.value : (q.feed ?? 0);
       if (!s.running && pos === 0) return "Ready";
@@ -942,6 +1004,12 @@ export function readout(d: Device, s: State, q: Positions): string {
 }
 export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
+  if (d.kind === "hatch") return hatchPose(s, down);
+  if (d.kind === "balance" && s.count) {
+    for (const name of ["power", "zero", "units", "hold"])
+      out[name] = Number(down === name + "_pad");
+  }
+  if (d.kind === "cabinet") return cabinetPose(s, down);
   if (d.kind === "laminator") {
     out.lower = out.upper = out.feed = s.count ? s.value : (q.feed ?? 0);
     for (const key of ["run", "reverse", "stop"])

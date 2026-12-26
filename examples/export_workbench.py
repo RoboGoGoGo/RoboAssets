@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import numpy as np
@@ -19,6 +20,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def build():
     dest = ROOT / "studio/generated/workbench.zip"
     dest.parent.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=dest.parent) as folder:
+        staged = Path(folder) / dest.name
+        count = _write(staged)
+        staged.replace(dest)
+    print(f"Staged {count} individual designs in {dest}")
+
+
+def _write(dest):
     rows = []
     with ZipFile(dest, "w") as archive:
 
@@ -60,7 +69,7 @@ def build():
                 ]
             ),
         )
-    print(f"Staged {len(rows)} individual designs in {dest}")
+    return len(rows)
 
 
 if __name__ == "__main__":
