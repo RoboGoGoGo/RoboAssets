@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-One hundred new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+One hundred and five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -633,6 +633,36 @@ Compare the [arbor press](http://localhost:3019/?id=arbor_press). Hopfen has a c
 
 Compare the [light meter](http://localhost:3019/?id=light_meter) and [moisture meter](http://localhost:3019/?id=moisture_meter). Sloe has a tapered grip and a recessed prism under a hinged shade. Open **Shade**, tap **Sample** for water, close and press **Zero**. Reopen to choose pear, grape or jam. Close and press **Read** to see the example in degrees Brix. The native shade and two sprung buttons move on a fixed case. Studio uses preset readings and omits fluids and optical simulation.
 
+## [Zinnia reflow plate](http://localhost:3019/?sort=latest&id=zinnia_reflow_plate)
+
+![Zinnia open](workbench/zinnia_reflow_plate.webp) ![Zinnia fences in](workbench/zinnia_reflow_plate-travel.webp)
+
+Compare the [PCB holder](http://localhost:3019/?id=pcb_holder) and [solder station](http://localhost:3019/?id=solder_station). Move the two fences on the guide rods above the ceramic plate. Choose **Profile** and **Run or stop** to see the preheat, soak, peak and cooling stages. In Studio the fences stay locked during a run. Stopping resets the display. Native slides, dial and spring key move independently. The posts, fins and ceramic plate are fixed. No board, solder or physical heat transfer. The display uses illustrative values.
+
+## [Lode desoldering pump](http://localhost:3019/?sort=latest&id=lode_desoldering_pump)
+
+![Lode ready](workbench/lode_desoldering_pump.webp) ![Lode compressed](workbench/lode_desoldering_pump-travel.webp)
+
+Compare the [caulking gun](http://localhost:3019/?id=pbr_caulking_gun) and [soldering iron](http://localhost:3019/?id=pbr_soldering_iron). Lode has a hollow nozzle, a turned collet, an axial spring plunger and a separate thumb release. **Cock** fully depresses the plunger. **Trigger** returns it in slow motion and counts the completed stroke. Studio supplies the latch. The native springs return independently. The tool rests in a fixed cradle. No solder or airflow.
+
+## [Joule electronic load](http://localhost:3019/?sort=latest&id=joule_electronic_load)
+
+![Joule ready](workbench/joule_electronic_load.webp) ![Joule current adjustment and rotor](workbench/joule_electronic_load-travel.webp)
+
+Compare the enclosed [two-channel supply](http://localhost:3019/?id=dual_channel_supply). Joule places the controls beside a finned sink and seven curved fan blades. Select **Source** at a terminal, choose **Current** and press **Load**. The calculated power changes with the setting and drives the fan speed. A source change stops the fan. Native links control the fan, dial and button independently. The grille and terminals stay fixed. No external wiring, airflow or heat simulation.
+
+## [Spar lead former](http://localhost:3019/?sort=latest&id=spar_lead_former)
+
+![Spar flat](workbench/spar_lead_former.webp) ![Spar folded](workbench/spar_lead_former-travel.webp)
+
+Compare the [crimping pliers](http://localhost:3019/?id=crimping_pliers_170mm). Spar has a central resistor nest and two folding wings with grooved dies. Close the **Keeper** and raise one or both grips to form the leads. Two right angles leave the tips 26 mm apart. Open the keeper for inspection. Studio blocks further bending until it closes. Native hinges move independently. The sample stays captive and the wires bend as rigid segments. No plastic deformation.
+
+## [Iota component counter](http://localhost:3019/?sort=latest&id=iota_component_counter)
+
+![Iota home](workbench/iota_component_counter.webp) ![Iota advanced](workbench/iota_component_counter-travel.webp)
+
+Compare the pivoting sample on the [Turner scanner](http://localhost:3019/?id=turner_counter_scanner). Iota moves a carrier strip past a fixed overhead reader. **Step** advances one pitch and **Run or pause** scans two pitches per second. Three of the twelve pockets are empty. The display tracks components and total pockets passed, including when the slider reverses. **Home** rewinds. Native contacts approximate the strip as one piece with end stops. Studio uses known positions. No loose parts or optical sensing.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -669,9 +699,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Calyx, Sorbet, Hopfen and Sloe compared with the rice cooker, stand mixer, arbor press and light meter](workbench/preserve.png)
 
+![Zinnia, Lode, Joule, Spar and Iota compared with the PCB holder, caulking gun, dual supply, crimping pliers and Turner scanner](workbench/board.png)
+
 ## Release checks
 
-All one hundred GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All one hundred and five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

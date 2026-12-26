@@ -10460,6 +10460,11 @@ calyx_food_dehydrator,calyx_food_dehydrator,electronics,articulated,,4,pass,,ele
 sorbet_gelato_freezer,sorbet_gelato_freezer,electronics,articulated,,4,pass,,electronics,simulation,32288,1,14,8,4,0,gelatoFreezer,4,5
 hopfen_crown_capper,hopfen_crown_capper,presses,articulated,,3,pass,,machinery,simulation,36316,1,14,7,5,0,bottleCapper,3,7
 sloe_fruit_refractometer,sloe_fruit_refractometer,electronics,articulated,,3,pass,,electronics,simulation,18406,1,14,8,3,0,refractometer,4,6
+zinnia_reflow_plate,zinnia_reflow_plate,electronics,articulated,,4,pass,,electronics,simulation,28280,1,17,8,4,0,reflowTable,4,5
+lode_desoldering_pump,lode_desoldering_pump,repair_tools,articulated,,2,pass,,tools,simulation,26474,1,9,2,1,0,suctionStroke,2,7
+joule_electronic_load,joule_electronic_load,electronics,articulated,,3,pass,,electronics,simulation,29586,1,14,7,4,0,currentSink,3,7
+spar_lead_former,spar_lead_former,repair_tools,articulated,,3,pass,,tools,simulation,22074,1,16,6,5,0,leadFormer,3,6
+iota_component_counter,iota_component_counter,electronics,articulated,,4,pass,,electronics,simulation,29074,1,17,9,4,0,stripCounter,3,3
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

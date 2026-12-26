@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1073,
+    1078,
   );
-  assert.equal(models.length, 2534);
-  assert.equal(cards.length, 709);
+  assert.equal(models.length, 2539);
+  assert.equal(cards.length, 714);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1693,4 +1693,67 @@ test("Sloe calibrates only with covered water and blocks exposed readings", () =
     ),
     "62.8",
   );
+});
+
+test("Zinnia locks its fences and follows the selected temperature profile", () => {
+  const d = device("zinnia_reflow_plate");
+  const s = perform(d, ["Profile", "Right fence", "Run or stop"]);
+  assert.equal(pose(d, press(d, s, "Right fence", {}), {}).right, 1);
+  assert.equal(readout(d, advance(d, s, 6, {}), {}), "SOAK 115");
+  assert.equal(readout(d, advance(d, s, 11, {}), {}), "PEAK 168");
+  assert.equal(readout(d, advance(d, s, 13, {}), {}), "COOL 205");
+  assert.equal(readout(d, advance(d, s, 23, {}), {}), "DONE");
+  assert.equal(readout(d, press(d, s, "Run or stop", {}), {}), "B 22");
+});
+
+test("Lode releases a latched plunger once and rejects short strokes", () => {
+  const d = device("lode_desoldering_pump");
+  const h = instrumentFor(d.id);
+  const short = h.move(perform(d, ["Cock"]), "plunger", 0.999);
+  assert(!press(d, short, "Trigger", {}).running);
+  const fired = perform(d, ["Cock", "Trigger", "Trigger"]);
+  assert.equal(pose(d, advance(d, fired, 0, {}), {}).plunger, 1);
+  const mid = advance(d, fired, 0.4, {});
+  assert(Math.abs(pose(d, mid, {}).plunger - 0.5) < 1e-9);
+  const end = advance(d, mid, 0.21, {});
+  assert.equal(readout(d, end, {}), "STROKES 1");
+  assert(!press(d, end, "Trigger", {}).running);
+  assert.equal(advance(d, end, 0.5, {}).memory, 1);
+});
+
+test("Joule updates fan speed with current and disconnects on a source change", () => {
+  const d = device("joule_electronic_load");
+  assert(!perform(d, ["Load"]).running);
+  const s = perform(d, ["Source", "Source", "Source", "Current", "Load"]);
+  assert.equal(readout(d, s, {}), "12.0 W");
+  assert.equal(pose(d, advance(d, s, 0.25, {}), {}).fan, 0.25);
+  const high = instrumentFor(d.id).move(s, "current", 1);
+  assert.equal(readout(d, high, {}), "24.0 W");
+  const off = press(d, advance(d, high, 0.25, {}), "Source", {});
+  assert(!off.running);
+  assert.equal(pose(d, advance(d, off, 1, {}), {}).fan, 0.4375);
+});
+
+test("Spar keeps each bend when the keeper opens", () => {
+  const d = device("spar_lead_former");
+  const blocked = perform(d, ["Left bend", "Keeper", "Right bend"]);
+  assert.deepEqual(pose(d, blocked, {}), { west: 1, east: 0, clamp: 1 });
+  const pair = perform(d, ["Right bend", "Left bend"]);
+  assert.equal(readout(d, pair, {}), "26 mm");
+  const half = instrumentFor(d.id).move(pair, "west", 0.5);
+  assert.equal(readout(d, half, {}), "45° / 90°");
+});
+
+test("Iota counts parts separately from pitch holes, even when reversing", () => {
+  const d = device("iota_component_counter");
+  const steps = perform(d, ["Step", "Step", "Step"]);
+  assert.equal(readout(d, steps, {}), "2 / 3");
+  const partial = advance(d, press(d, steps, "Run or pause", {}), 2, {});
+  assert.equal(readout(d, partial, {}), "5 / 7");
+  const end = advance(d, partial, 5, {});
+  assert(!end.running);
+  assert.equal(readout(d, end, {}), "9 / 12");
+  const h = instrumentFor(d.id);
+  assert.equal(readout(d, h.move(end, "feed", 0.499), {}), "5 / 6");
+  assert.equal(readout(d, press(d, end, "Home", {}), {}), "0 / 0");
 });

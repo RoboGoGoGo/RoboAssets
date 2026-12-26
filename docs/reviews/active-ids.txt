@@ -3930,6 +3930,7 @@ internal_bore_gripper
 intressant_mill
 inventory_clipboard_208mm
 inventory_scan_robot
+iota_component_counter
 ipad_a16
 iphone_15
 iphone_15_plus
@@ -3957,6 +3958,7 @@ joiners_clamp_vise_212mm
 joinery_clamp_280mm
 joinery_rasp_31mm
 jointer_plane_67mm
+joule_electronic_load
 journal_binder_230mm
 juice_bottle
 juice_bottle_carrier_224mm
@@ -4182,6 +4184,7 @@ lobby_console_1060mm
 locating_stud
 locker_room_bench_830mm
 locking_till
+lode_desoldering_pump
 loft_bedside_unit_430mm
 logic_probe_station
 long_nose_pliers_170mm
@@ -6881,6 +6884,7 @@ spa_bottle_caddy_230mm
 spa_candle
 spacer_sleeve
 spaghetti
+spar_lead_former
 spark_gap_set_27mm
 spark_plug
 sparkling_water
@@ -7605,4 +7609,5 @@ yellow_courgette
 yoga_block
 yogurt_four_pack
 yunomi_cup_82mm
+zinnia_reflow_plate
 zip_jacket

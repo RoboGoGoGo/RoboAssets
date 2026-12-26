@@ -10460,6 +10460,11 @@ calyx_food_dehydrator,calyx_food_dehydrator,0,pass,,pass
 sorbet_gelato_freezer,sorbet_gelato_freezer,0,pass,,pass
 hopfen_crown_capper,hopfen_crown_capper,0,pass,,pass
 sloe_fruit_refractometer,sloe_fruit_refractometer,0,pass,,pass
+zinnia_reflow_plate,zinnia_reflow_plate,0,pass,,pass
+lode_desoldering_pump,lode_desoldering_pump,0,pass,,pass
+joule_electronic_load,joule_electronic_load,0,pass,,pass
+spar_lead_former,spar_lead_former,0,pass,,pass
+iota_component_counter,iota_component_counter,0,pass,,pass
 refrigerator_column,refrigerator_column,0,pass,,pass
 refrigerator_top_freezer,refrigerator_top_freezer,0,pass,,pass
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,0,pass,,pass

@@ -1,3 +1,8 @@
+import { iota } from "./iota.ts";
+import { spar } from "./spar.ts";
+import { joule } from "./joule.ts";
+import { lode } from "./lode.ts";
+import { zinnia } from "./zinnia.ts";
 import { sloe } from "./sloe.ts";
 import { hopfen } from "./hopfen.ts";
 import { sorbet } from "./sorbet.ts";
@@ -70,6 +75,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  iota,
+  spar,
+  joule,
+  lode,
+  zinnia,
   sloe,
   hopfen,
   sorbet,

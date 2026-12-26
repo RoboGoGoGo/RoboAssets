@@ -41,6 +41,8 @@ from .originals import (
     haze,
     hopfen,
     ibis,
+    iota,
+    joule,
     keel,
     kestrel,
     kite,
@@ -51,6 +53,7 @@ from .originals import (
     linden,
     linnet,
     loam,
+    lode,
     lupin,
     lyra,
     mallow,
@@ -88,6 +91,7 @@ from .originals import (
     sora,
     sorbet,
     sorrel,
+    spar,
     strait,
     swift,
     tandem,
@@ -101,6 +105,7 @@ from .originals import (
     vireo,
     whittle,
     wren,
+    zinnia,
 )
 
 ORIGINALS = (
@@ -204,6 +209,11 @@ ORIGINALS = (
     sorbet.design,
     hopfen.design,
     sloe.design,
+    zinnia.design,
+    lode.design,
+    joule.design,
+    spar.design,
+    iota.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

@@ -2235,3 +2235,107 @@ def test_sloe_prism_and_hinge_clearance():
         mat = cover.transform(q)
         for part in (shutter, p["seal"], p["thumb"]):
             assert (mat @ [*part.center, 1])[2] - abs(mat[2, :3]) @ part.half > 0.045
+
+
+def test_zinnia_bearing_and_fence_clearances():
+    m = ra.load("zinnia_reflow_plate")
+    left, right, dial, key = m.joints
+    assert key.spring
+    for j in (left, right):
+        for p in m.parts:
+            if p.link != j.name:
+                continue
+            assert abs(p.center[0]) - p.half[0] > j.travel
+            assert abs(p.center[0]) + p.half[0] < 0.0665
+            if "bearing" in p.name or "spacer" in p.name:
+                assert abs(p.center[1]) - p.half[1] > 0.056
+            else:
+                assert p.center[2] - p.half[2] > 0.0933
+    for q in np.linspace(0, dial.travel, 60):
+        for p in m.parts:
+            if p.link == "dial":
+                assert (dial.transform(q) @ [*p.center, 1])[1] + p.half[1] < -0.0865
+
+
+def test_lode_rod_and_stop_clear_the_guide():
+    m = ra.load("lode_desoldering_pump")
+    pump, trigger = m.joints
+    p = {part.name: part for part in m.parts}
+    assert trigger.spring and pump.spring
+    for q in np.linspace(0, pump.travel, 30):
+        rear = (pump.transform(q) @ [*p["stop"].center, 1])[0] - p["stop"].half[0]
+        assert rear > p["gland"].center[0] + p["gland"].half[0]
+        shaft = (pump.transform(q) @ [*p["shaft"].center, 1])[0]
+        assert shaft - p["shaft"].half[0] > -0.05
+        assert shaft + p["shaft"].half[0] > 0.041
+    assert p["shaft"].half[1] < 0.005
+    assert (
+        p["release"].center[2] - p["release"].half[2] - trigger.travel
+        > p["shaft"].center[2] + p["shaft"].half[2]
+    )
+
+
+def test_joule_impeller_envelope_under_the_guard():
+    from roboassets.originals.joule import shells
+
+    m = ra.load("joule_electronic_load")
+    fan, current, key = m.joints
+    assert key.spring
+    np.testing.assert_allclose(fan.transform(fan.travel), np.eye(4), atol=1e-12)
+    mesh = shells(m)
+    assert len(mesh) == 7
+    for v, f, n, _ in mesh.values():
+        assert np.max(np.linalg.norm(v[:, :2], axis=1)) < 0.043
+        assert np.max(abs(v[:, 2])) < 0.007
+        np.testing.assert_allclose(np.linalg.norm(n, axis=1), 1)
+        x, y, z = v[f].transpose(1, 0, 2)
+        assert np.sum(x * np.cross(y - x, z - x)) > 0
+    for p in m.parts:
+        if p.link == "fan":
+            assert p.center[2] + p.half[2] < 0.0925
+            assert p.center[2] - p.half[2] > 0.067
+        if p.name.startswith("lug_"):
+            assert np.linalg.norm(abs(p.center[:2] - np.array(fan.pivot[:2])) - p.half[:2]) > 0.041
+    assert current.travel > np.pi
+
+
+def test_spar_bend_roots_and_keeper():
+    m = ra.load("spar_lead_former")
+    west, east, keeper = m.joints
+    p = {v.name: v for v in m.parts}
+    tips = []
+    for j, s in ((west, -1), (east, 1)):
+        wire = p[j.name + "_wire"]
+        for q in np.linspace(0, j.travel, 61):
+            t = j.transform(q)
+            np.testing.assert_allclose(
+                (t @ [wire.center[0] - s * wire.half[0], 0, 0.056, 1])[:3], j.pivot, atol=1e-10
+            )
+            grip = p[j.name + "_grip"]
+            v = (t @ [*grip.center, 1])[:3]
+            h = abs(t[:3, :3]) @ grip.half
+            assert s * v[0] - h[0] > 0.013
+            assert s * v[0] - h[0] > 0.018 or v[2] - h[2] > 0.06
+        tips.append((t @ [wire.center[0] + s * wire.half[0], 0, 0.056, 1])[:3])
+    np.testing.assert_allclose(tips[1] - tips[0], [0.026, 0, 0], atol=1e-10)
+    assert p["pivot"].half[0] < p["support_1"].center[0] - p["support_1"].half[0]
+    for q in np.linspace(0, keeper.travel, 36):
+        t = keeper.transform(q)
+        assert (t @ [*p["pad"].center, 1])[2] - (abs(t[:3, :3]) @ p["pad"].half)[2] > 0.0594
+
+
+def test_iota_strip_reaches_every_pocket_and_clears_the_head():
+    m = ra.load("iota_component_counter")
+    feed, *keys = m.joints
+    assert all(j.spring for j in keys)
+    p = {v.name: v for v in m.parts}
+    assert sum(name.startswith("package_") for name in p) == 9
+    for i in range(12):
+        pos = feed.transform((i + 0.5) * feed.travel / 12) @ [*p["nest_" + str(i)].center, 1]
+        assert abs(pos[0]) < 1e-10
+        assert ("vacant_" + str(i) in p) == (i in (2, 6, 9))
+    for v in m.parts:
+        if v.link == "feed":
+            assert abs(v.center[1] + 0.013) + v.half[1] < 0.016
+            assert v.center[2] - v.half[2] > 0.0405
+            assert v.center[2] + v.half[2] < 0.057
