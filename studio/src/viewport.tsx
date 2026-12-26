@@ -1,3 +1,4 @@
+import { physicalChanges } from "./edits";
 import { useEffect, useRef, useState } from "react";
 import {
   Car,
@@ -62,6 +63,8 @@ export function Viewport({
   onFailure,
 }: ViewProps) {
   const { catalog } = useStudio();
+  const stockOnly =
+    physicalChanges(settings.edits) && (viewer?.proxy || viewer?.drive);
   const canvas = useRef<HTMLCanvasElement>(null);
   const markers = useRef<HTMLDivElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
@@ -378,7 +381,12 @@ export function Viewport({
           <span>Hold W/S to drive · A/D to steer · Space to brake</span>
         ) : ready ? (
           <>
-            {viewer.proxy ? (
+            {stockOnly ? (
+              <span className="hints">
+                Reset edits for the original {viewer.proxy ? "drop" : "drive"}{" "}
+                test
+              </span>
+            ) : viewer.proxy ? (
               <button
                 className="btn primary"
                 onClick={() => {
@@ -397,7 +405,7 @@ export function Viewport({
                 <ArrowDownToLine size={17} /> Drop test
               </button>
             ) : null}
-            {viewer.drive ? (
+            {stockOnly ? null : viewer.drive ? (
               <button
                 className="btn primary"
                 onClick={() => {

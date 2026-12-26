@@ -1,3 +1,4 @@
+import { EditPanel } from "./editPanel";
 import { useFurniture } from "./useFurniture";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -163,6 +164,8 @@ export function Detail({ item }: { item: Item }) {
         : "Asset library";
   const actions = useRef<((action: object) => void) | undefined>(undefined);
   function update(patch: Partial<Settings>) {
+    if ("edits" in patch)
+      actions.current?.({ kind: "customize", edits: patch.edits ?? null });
     if (patch.fractions)
       actions.current?.({ kind: "pose", fractions: patch.fractions });
     if ("roomView" in patch)
@@ -507,7 +510,7 @@ export function Detail({ item }: { item: Item }) {
                 <div key={n}>
                   <dt>{n}</dt>
                   <dd>
-                    {format(item.size[i])}
+                    {format(item.size[i] * (settings.edits?.scale ?? 1))}
                     <span> mm</span>
                   </dd>
                 </div>
@@ -532,6 +535,14 @@ export function Detail({ item }: { item: Item }) {
           ) : (
             asset && (
               <>
+                {!layout && (
+                  <EditPanel
+                    asset={asset}
+                    settings={settings}
+                    update={update}
+                    ready={ready}
+                  />
+                )}
                 {session && ready && (
                   <DevicePanel
                     session={session}

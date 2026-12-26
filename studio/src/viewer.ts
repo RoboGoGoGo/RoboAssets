@@ -386,6 +386,7 @@ export async function createViewer(
       switchDrop ||
       switchDrive ||
       !prev ||
+      next.edits !== prev.edits ||
       next.follow !== prev.follow ||
       next.roomView !== prev.roomView ||
       next.hideSample !== prev.hideSample ||
@@ -405,6 +406,7 @@ export async function createViewer(
         (switchDrop ||
           switchDrive ||
           !prev ||
+          next.edits?.scale !== prev.edits?.scale ||
           prev.mode !== "solid" ||
           prev.isolate ||
           prev.explode ||
@@ -423,6 +425,8 @@ export async function createViewer(
     controls.autoRotate = next.rotate;
     if (!prev || switchDrive || switchDrop)
       fit(hero, next.follow ? "selection" : "all");
+    else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
+      fit(direction(), focused);
     else if (
       (next.follow && (!prev.follow || next.roomView !== prev.roomView)) ||
       (prev.follow && !next.follow && !next.selected)
@@ -566,7 +570,10 @@ export async function createViewer(
       assembly.metalDetail?.(true);
       // Export the visual tree in its original metre frame. The parent holds
       // Studio's normalization, selection boxes and invisible contact shapes.
-      const result = await new GLTFExporter().parseAsync(root.clone(), {
+      const visual = new T.Group();
+      visual.scale.setScalar(current.edits?.scale ?? 1);
+      visual.add(root.clone());
+      const result = await new GLTFExporter().parseAsync(visual, {
         binary: true,
         onlyVisible: true,
       });

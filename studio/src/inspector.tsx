@@ -1,3 +1,4 @@
+import { physicalChanges } from "./edits";
 import type { useFurniture } from "./useFurniture";
 import { motionLabel } from "./furniture";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -97,6 +98,18 @@ export function JointPanel({
   const paired = model.behavior === "paired";
   const controller = asset.rig?.controller;
   const fields = controls(asset);
+  const lengthFactor = settings.edits?.scale ?? 1;
+  const measure = (j: Control, f: number) =>
+    amount(
+      j.pivot
+        ? j
+        : {
+            ...j,
+            travel: j.travel * lengthFactor,
+            lower: (j.lower ?? 0) * lengthFactor,
+          },
+      f,
+    );
   const groups = controlGroups(model.name, fields);
   const selected = groups.find((g) => g.id === group);
   const shown = paired ? fields.slice(0, 1) : (selected?.fields ?? fields);
@@ -201,7 +214,11 @@ export function JointPanel({
             {sample.size.length < 3 && "Ø"}
             {sample.size
               .map((v, i) =>
-                format(v * (sample.size.length < 3 && i === 0 ? 2000 : 1000)),
+                format(
+                  v *
+                    lengthFactor *
+                    (sample.size.length < 3 && i === 0 ? 2000 : 1000),
+                ),
               )
               .join(" × ")}{" "}
             mm
@@ -257,7 +274,9 @@ export function JointPanel({
                 {format(
                   Math.hypot(
                     ...thumb.position.map((x, i) => x - index.position[i]),
-                  ) * 1000,
+                  ) *
+                    lengthFactor *
+                    1000,
                 )}{" "}
                 mm
               </output>
@@ -317,14 +336,16 @@ export function JointPanel({
           )}
         </>
       )}
-      {!asset.rig && !!asset.model?.joints.length && (
-        <JointTest
-          asset={asset}
-          behavior={model.behavior}
-          fractions={settings.fractions}
-          move={(fractions) => update({ fractions })}
-        />
-      )}
+      {!physicalChanges(settings.edits) &&
+        !asset.rig &&
+        !!asset.model?.joints.length && (
+          <JointTest
+            asset={asset}
+            behavior={model.behavior}
+            fractions={settings.fractions}
+            move={(fractions) => update({ fractions })}
+          />
+        )}
       <div className="sliders" key={group}>
         {shown.map((j) => {
           const fraction = settings.fractions[j.name] ?? fractionAt(j);
@@ -348,10 +369,10 @@ export function JointPanel({
                 </small>
               </span>
               <output>
-                {amount(j, fraction)}
+                {measure(j, fraction)}
                 <span>
-                  {asset.rig ? " · " + amount(j, 0) + " to " : " / "}
-                  {amount(j, 1)}
+                  {asset.rig ? " · " + measure(j, 0) + " to " : " / "}
+                  {measure(j, 1)}
                 </span>
               </output>
               <input
@@ -361,7 +382,7 @@ export function JointPanel({
                 step={asset.rig ? 0.1 : 1}
                 value={asset.rig ? fraction * 100 : Math.round(fraction * 100)}
                 aria-label={name}
-                aria-valuetext={amount(j, fraction)}
+                aria-valuetext={measure(j, fraction)}
                 onChange={(event) => {
                   const q = Number(event.target.value) / 100;
                   const fractions = { ...settings.fractions, [j.name]: q };
@@ -561,9 +582,15 @@ export function ModelInfo({
   ready,
 }: { model: Model; ready: boolean } & Panel) {
   const native = asset.model!;
-  const mass = asset.rig
-    ? asset.rig.joints.reduce((total, j) => total + j.mass, asset.rig.base_mass)
-    : native.parts.reduce((total, part) => total + part.mass, 0);
+  const massFactor = (settings.edits?.scale ?? 1) ** 3;
+  const mass =
+    massFactor *
+    (asset.rig
+      ? asset.rig.joints.reduce(
+          (total, j) => total + j.mass,
+          asset.rig.base_mass,
+        )
+      : native.parts.reduce((total, part) => total + part.mass, 0));
   const selected = native.parts.find((p) => p.name === settings.selected);
   const points = posedPoints(asset, settings.fractions);
   const pointMode =
@@ -585,9 +612,12 @@ export function ModelInfo({
             {selected.collision && (
               <p>
                 {selected.material ? label(selected.material.name) + " · " : ""}
-                Friction {format(selected.friction)}
+                Friction{" "}
+                {format(
+                  settings.edits?.friction[selected.name] ?? selected.friction,
+                )}
                 {selected.mass > 0 &&
-                  " · " + format(selected.mass * 1000) + " g"}
+                  " · " + format(selected.mass * massFactor * 1000) + " g"}
               </p>
             )}
             <p>
@@ -707,7 +737,9 @@ export function ModelInfo({
                 {i + 1}. {label(point.name)} · {point.actions.join(", ")}
               </span>
               <code>
-                {point.position.map((n) => format(n * 1000)).join(" / ")}
+                {point.position
+                  .map((n) => format(n * (settings.edits?.scale ?? 1) * 1000))
+                  .join(" / ")}
               </code>
             </div>
           ))}

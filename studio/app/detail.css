@@ -1226,3 +1226,27 @@
   flex-basis: 46%;
   white-space: normal;
 }
+
+.edit-panel fieldset {
+  border: 0;
+  margin: 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.edit-panel .section-head label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.edit-panel input[type="color"] {
+  width: 36px;
+  height: 30px;
+  cursor: pointer;
+}
+.edit-panel details .field {
+  margin: 12px 0;
+}

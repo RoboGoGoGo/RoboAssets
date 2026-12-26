@@ -1,3 +1,5 @@
+import { editableSurfaces } from "./surfaces.ts";
+import type { Edits } from "./edits.ts";
 import { applianceDetails } from "./applianceDetails.ts";
 import type { Device } from "../../browser/devices.ts";
 import { instrument, type Feedback } from "./instrument.ts";
@@ -39,6 +41,7 @@ function testPiece(sample: Sample) {
 }
 
 export type Pose = {
+  edits?: Edits;
   feedback?: Feedback;
   roomView?: string;
   hideSample?: boolean;
@@ -74,6 +77,7 @@ export function createAssembly(
   const pieces: Piece[] = [];
   const offsets = new Map<string, T.Vector3>();
   const wireframes = new Set<T.MeshStandardMaterial>();
+  const surfaces = editableSurfaces(wireframes);
   const materials = new Map<string, T.MeshStandardMaterial>();
   const points = native ? interactionPoints(native) : [];
   const markers = points.map(() => new T.Vector3());
@@ -113,8 +117,11 @@ export function createAssembly(
     // graphs separate and attach colliders to the same moving links.
     for (const part of native.parts) {
       const offset = vector(part.center).sub(center);
-      if (part.visible)
-        bind(part.name, nodes.get(part.name)!, part.link, offset);
+      if (part.visible) {
+        const mesh = nodes.get(part.name)!;
+        bind(part.name, mesh, part.link, offset);
+        surfaces.add(part.name, mesh);
+      }
       if (part.collision) {
         if (!materials.has(part.link)) {
           const color =
@@ -216,7 +223,15 @@ export function createAssembly(
   const bounds = new T.Box3(),
     selectedBounds = new T.Box3();
   function apply(pose: Pose) {
-    group.position.y = restingHeight;
+    const k = pose.edits?.scale ?? 1;
+    group.scale.setScalar(scale * k);
+    group.position.set(
+      -center.x * scale * k,
+      base + (restingHeight - base) * k,
+      -center.z * scale * k,
+    );
+    if (pose.edits) metalDetail?.(true);
+    surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
     panel?.apply(pose.feedback);
     const detailed = pose.mode === "solid" && !pose.isolate && !pose.explode;
@@ -360,6 +375,7 @@ export function createAssembly(
     dispose() {
       // Reattach any suspended roughness map so releaseObject disposes it.
       metalDetail?.(true);
+      surfaces.apply();
       releaseObject(group);
     },
   };

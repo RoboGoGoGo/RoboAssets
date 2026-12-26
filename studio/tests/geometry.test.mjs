@@ -446,3 +446,43 @@ test("brushed metal uses one still-frame roughness texture and releases it durin
   assembly.dispose();
   assert.equal(disposed, 1);
 });
+
+test("part finishes, floor contact and handle travel survive scaling and reset", async () => {
+  const { assembly, asset } = await instantiate("dresser");
+  const mesh = (name) => assembly.group.getObjectByName(name);
+  const panel = mesh("drawer_3_panel"),
+    other = mesh("drawer_2_panel");
+  const m = panel.material,
+    neighbor = other.material;
+  const size = assembly.bounds.getSize(new T.Vector3());
+  const floor = assembly.bounds.min.y;
+  const edits = {
+    scale: 1.25,
+    surfaces: { drawer_3_panel: { finish: "metal", color: "#4a859a" } },
+    friction: {},
+  };
+  assembly.apply({ ...rest, edits });
+  near(assembly.bounds.min.y, floor);
+  near(
+    assembly.bounds
+      .getSize(new T.Vector3())
+      .distanceTo(size.multiplyScalar(1.25)),
+    0,
+  );
+  assert.notEqual(panel.material, m);
+  assert.equal(panel.material.color.getHexString(), "4a859a");
+  assert.equal(other.material, neighbor);
+  assert.equal(panel.material.map, m.map);
+  const origin = panel.getWorldPosition(new T.Vector3());
+  const j = asset.joints.find((j) => j.name === "drawer_3");
+  assembly.apply({ ...rest, edits, fractions: { drawer_3: 1 } });
+  near(
+    panel.getWorldPosition(new T.Vector3()).distanceTo(origin),
+    j.travel * 1.25 * assembly.scale,
+  );
+  assembly.apply(rest);
+  assert.equal(panel.material, m);
+  near(assembly.group.scale.x, assembly.scale);
+  near(assembly.bounds.min.y, floor);
+  assembly.dispose();
+});

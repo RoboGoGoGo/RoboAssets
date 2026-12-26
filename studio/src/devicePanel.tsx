@@ -204,6 +204,7 @@ export function CapturePanel({
       state: session?.state,
       feedback: settings.feedback,
       fractions: settings.fractions,
+      edits: settings.edits,
       roomView: settings.roomView,
       camera,
     };

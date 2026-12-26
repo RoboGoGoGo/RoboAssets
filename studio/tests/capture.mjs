@@ -128,9 +128,81 @@ try {
   assert.equal(await drawer.inputValue(), stopped);
   await page.locator(".joints .reset").click();
   await endpoint("0");
+  await page.locator(".edit-panel > summary").click();
+  const scale = page.getByRole("slider", { name: "Uniform size" });
+  await scale.focus();
+  await scale.press("End");
+  await page.getByLabel("Apply appearance to").selectOption("drawer_3_panel");
+  await page.getByLabel("Surface finish").selectOption("metal");
+  await page.locator('.edit-panel input[type="color"]').fill("#4a859a");
+  await page.getByText("Contact friction", { exact: true }).click();
+  await page
+    .getByRole("slider", { name: "Friction", exact: true })
+    .press("Home");
+  const edited = JSON.parse(await download("Save edited GGG")).inline.asset;
+  const face = edited.parts.find((p) => p.name === "drawer_3_panel");
+  assert.deepEqual(face.finish.rgb, [74, 133, 154]);
+  assert.equal(face.finish.metal, 0.93);
+  assert.notDeepEqual(
+    edited.parts.find((p) => p.name === "drawer_2_panel").finish.rgb,
+    face.finish.rgb,
+  );
+  assert.equal(edited.parts.find((p) => p.collision).friction, 0);
+  assert(Math.abs(edited.joints[3].travel - 0.34704 * 1.5) < 1e-7);
+  await button("Open Drawer 3").click();
+  await endpoint("100");
+  const changed = await visual(["drawer_3_panel"]);
+  const panelNode = changed.nodes.find((n) => n.name === "drawer_3_panel");
+  const mat =
+    changed.materials[changed.meshes[panelNode.mesh].primitives[0].material]
+      .pbrMetallicRoughness;
+  assert(Math.abs(mat.metallicFactor - 0.93) < 1e-6);
+  assert(Math.abs(mat.baseColorFactor[0] - 0.06848) < 0.001);
+  assert(
+    changed.nodes.some(
+      (n) => Math.abs(n.matrix?.[0] - 1.5) < 1e-6 || n.scale?.[0] === 1.5,
+    ),
+  );
+  const editedShot = unzipSync(await download("Save image and state"));
+  const observation = JSON.parse(strFromU8(editedShot["observation.json"]));
+  assert.equal(observation.edits.scale, 1.5);
+  assert.equal(observation.fractions.drawer_3, 1);
+  await button("Reset edits").click();
+  assert.equal(await scale.inputValue(), "100");
+  assert.equal(await drawer.inputValue(), "100");
+  assert(await button("Save edited GGG").isDisabled());
+  await visit("prop_medical_tape");
+  await page.locator(".edit-panel > summary").click();
+  await page.getByLabel("Surface finish").selectOption("matte");
+  await page.locator('.edit-panel input[type="color"]').fill("#4a859a");
+  const scan = await visual(["scan", "medical_tape"]);
+  const material = scan.materials[0].pbrMetallicRoughness;
+  assert(material.baseColorTexture);
+  assert(scan.materials[0].normalTexture);
+  assert(Math.abs(material.roughnessFactor - 0.85) < 1e-6);
+  assert(Math.abs(material.baseColorFactor[0] - 0.06848) < 0.001);
   await visit("can");
   assert.equal(await panel.count(), 0);
   await visual([]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".edit-panel > summary").click();
+  await page.getByLabel("Surface finish").selectOption("gloss");
+  assert(await button("Drop test").isVisible());
+  assert(
+    await page
+      .locator(".edit-panel")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  );
+  const mobileScale = page.getByRole("slider", { name: "Uniform size" });
+  await mobileScale.press("Home");
+  assert.equal(await button("Drop test").count(), 0);
+  const mobileCopy = JSON.parse(await download("Save edited GGG")).inline.asset;
+  assert.equal(mobileCopy.name, "can");
+  assert(
+    mobileCopy.parts
+      .filter((p) => p.visible)
+      .every((p) => p.finish.roughness === 0.12),
+  );
   assert.deepEqual(errors, []);
   console.log(
     "Mesh input, transition data, interlock, key layouts and posed GLB exports passed.",

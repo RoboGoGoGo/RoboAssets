@@ -6,6 +6,8 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 Choose **Filters → Catalog status** to inspect held entries. Direct links, Saved and historical downloads still include archived models.
 
+[Customize size, colors, finishes and contact friction](../docs/reviews/customization.md) · [Results for all 10,687 active presets](../docs/reviews/customization.csv)
+
 <details>
 <summary>Archived template packs and interaction examples</summary>
 
