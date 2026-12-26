@@ -162,9 +162,9 @@ Each preset belongs to one collection. The counts below include the archive. [Al
 
 | Studio collection | Python key | Presets | Contents |
 | --- | --- | ---: | --- |
-| [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,282 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 6,278 product cards. |
-| [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,048 | Adjustable widths, interchangeable grips, storage cases and configurable trucks without a direct product identity. |
-| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 10,979 | Custom mechanical fixtures, robots, scene props and other standalone models without a direct product identity. |
+| [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 6,173 product cards. |
+| [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,088 | Adjustable widths, interchangeable grips, storage cases and configurable trucks. |
+| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 11,044 | Custom mechanical fixtures, robots, scene props and other standalone models. |
 
 ```python
 import roboassets as ra
@@ -175,7 +175,7 @@ print(ra.product_variants("ketchup"))
 print(ra.quality("anvil_to_tower").collection)
 ```
 
-Use `python -m roboassets list --collection products` for stocked IDs. The `designs` command and `ra.designs(collection=...)` classify designs by their default preset. Studio and `ra.search()` filter the individual presets. A sourced size appears in Real Products while other widths in its series remain in Parametric Assets. Studio picks a matching width for the card. All sizes remain selectable from the detail page.
+Use `python -m roboassets list --collection products` for stocked IDs. The `designs` command and `ra.designs(collection=...)` classify designs by their default preset. Studio and `ra.search()` filter the individual presets. All widths of a design stay in Parametric Assets. Generic instruments and functional test fixtures belong to Simulation Components. Both collections retain individual product references and Q grades. Studio picks a matching width for the card. All sizes remain selectable from the detail page.
 
 ### Textured models
 

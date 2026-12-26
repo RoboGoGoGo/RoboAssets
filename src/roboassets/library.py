@@ -96,14 +96,29 @@ class Entry:
 
     @property
     def collection(self):
-        """One collection per stocked ID. Comparisons never supply product identity."""
-        if self.product:
-            return "products"
+        """Group by construction and use. Keep retail references independently."""
+        # Stock widths stay with the same design even at a referenced size.
         if self.name in RECIPES.aliases or self.name in MODULES.aliases:
             return "parametric"
         if self.components and not self.family.endswith(("_adapters", "_mounts", "_slides")):
             return "parametric"
-        return "simulation"
+        # Functional training fixtures and generic instrument models are examples
+        # of the mechanism. A comparison SKU does not make them retail replicas.
+        if (
+            self.behavior
+            or self.name in {"keyboard", "mouse", "microwave", "oven", "sink", "lamp"}
+            or self.family in _INSTRUMENT_FAMILIES and self.name in DESIGNS
+            or self.family == "electronics" and self.name in RECIPES
+        ):
+            return "simulation"
+        return "products" if self.product else "simulation"
+
+
+_INSTRUMENT_FAMILIES = frozenset(
+    "bench_instruments studio_audio field_meters portable_lighting controller_boards "
+    "network_hardware components audio recording_equipment optics home_media "
+    "coffee_equipment countertop_machines kitchen_line".split()
+)
 
 
 def _task(name, spec):

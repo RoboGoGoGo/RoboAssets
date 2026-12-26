@@ -792,14 +792,24 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 6278);
+  assert.equal(products.length, 6173);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 10979);
+  assert.equal(ids({ collection: "simulation" }).length, 11044);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
+  for (const [id, collection] of [
+    ["mustard_jar_90mm", "parametric"],
+    ["microwave", "simulation"],
+    ["bench_blender", "simulation"],
+  ]) {
+    const item = byName.get(id);
+    assert(item.product);
+    assert.equal(item.quality.collection, collection);
+    assert(ids({ collection, q: id }).includes(id));
+  }
   for (const collection of ["products", "parametric", "simulation"]) {
     const route = { collection, q: "search", page: 2 };
     assert.deepEqual(readRoute(href(route).slice(1)), route);

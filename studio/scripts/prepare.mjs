@@ -279,7 +279,7 @@ for (const row of entries) {
       ["products", "parametric", "simulation"].includes(quality.collection),
       name,
     );
-    assert.equal(quality.collection === "products", Boolean(product), name);
+    if (quality.collection === "products") assert(product, name);
     if (product) {
       assert(quality.product_variants.includes(name), name);
       for (const id of quality.product_variants)

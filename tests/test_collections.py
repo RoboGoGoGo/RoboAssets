@@ -19,7 +19,9 @@ def test_published_ids_are_partitioned_without_relabeling_variants():
         for n in group:
             q = ra.quality(n)
             assert q.collection == key
-            assert (key == "products") == bool(ra.product(n)) == bool(q.product_variants)
+            assert bool(ra.product(n)) == bool(q.product_variants)
+            if key == "products":
+                assert ra.product(n)
             if q.product_variants:
                 assert n in q.product_variants
                 for other in q.product_variants:
@@ -29,7 +31,10 @@ def test_published_ids_are_partitioned_without_relabeling_variants():
     assert ra.product_variants("ketchup") == ("ketchup_squeeze_bottle", "ketchup")
     assert ra.quality("anvil_to_tower").collection == "simulation"
     assert ra.quality("cabover_drop_side").collection == "parametric"
-    assert ra.quality("mustard_jar_90mm").collection == "products"
+    assert ra.quality("mustard_jar_90mm").collection == "parametric"
+    for name in ("keyboard", "microwave", "bench_blender", "twin_brewer"):
+        assert ra.quality(name).collection == "simulation"
+        assert ra.product(name)
     assert ra.quality("mustard_jar_62mm").collection == "parametric"
     for lookup in (ra.search, ra.designs):
         with pytest.raises(ValueError, match="collection"):
