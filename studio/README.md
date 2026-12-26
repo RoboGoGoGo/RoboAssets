@@ -4,7 +4,7 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 **[6,547 active entries](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
 
-Choose **Filters → Catalog status** to inspect held entries. Direct links, Saved and historical downloads still include archived models.
+Choose **Archive** in the top navigation to browse held designs. Select a reason to narrow the results, then search or filter by category. Bookmark designs to build a review list in **Saved**. Open [a product comparison](http://localhost:3019/?reuse=review&id=pbr_dash_pizza_griddle) or [a measured grasp issue](http://localhost:3019/?reuse=grasp&id=pbr_serving_tongs) to see the evidence. **Models** returns to the active catalog. Direct links, Saved and historical downloads still include archived models.
 
 [Customize size, colors, finishes and contact friction](../docs/reviews/customization.md) · [Results for all 10,687 active presets](../docs/reviews/customization.csv)
 

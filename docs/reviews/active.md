@@ -21,7 +21,11 @@ Active means an entry appears in the default library. It does not guarantee phot
 
 ## How to select models
 
-Studio uses the active library for ordinary searches, categories, comparisons and Latest. Under **Filters → Catalog status**, choose an archive reason or include all entries. A search with no results also offers **Search archive**. Removing the filter restores the active library. Direct links and Saved retain archived IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include archived models.
+Studio uses the active library for ordinary searches, categories, comparisons and Latest. Choose **Archive** in the main navigation to see the 14,122 held designs. The reason counts follow the search, collection and category filters. Choose **Models** to return to the active library, or **Filters → Catalog status** to include both groups. A search with no results also offers **Search archive**. Direct links and Saved retain archived IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include archived models.
+
+Open any archived design for the reason and a suggested check. The 2,182 individual reviews show recorded product issues, shared construction methods, a comparison pair or measured left and right grasp gaps. When several comparisons exist, Studio shows the closest recorded layout or the highest overlap after dismissals. Width variants link to the measured preset. Inspect a pair before deciding whether it is a duplicate. The other 11,940 entries show family-level guidance for consolidating combinations. Use **Save** to keep a local shortlist.
+
+After regenerating catalog statuses, run `python examples/archive_evidence.py` to update the Studio notes from the published audits.
 
 The command line uses the active library for `list` and `designs`. Add `--scope archive` or `--scope all` to change it. Python keeps full-release lookup by default for compatibility with existing experiments and exporters. Use an explicit scope for new selections.
 

@@ -1,0 +1,146 @@
+import { useMemo } from "react";
+import { defaultWidth } from "../../browser/designs";
+import records from "../data/archive-evidence.json";
+import { archiveCounts, guidance, reasons } from "./archive";
+import {
+  format,
+  holds,
+  itemTitle,
+  label,
+  type Item,
+  type Model,
+} from "./catalog";
+import { Link, useStudio } from "./ui";
+
+type Note = {
+  preset?: string;
+  peer?: string;
+  delta?: number;
+  iou?: number;
+  gaps?: number[];
+  recipeCount?: number;
+  finding?: string;
+};
+const notes: Record<string, Note> = records;
+
+export function ArchiveBar({ result }: { result: Item[] }) {
+  const { catalog, route, saved } = useStudio();
+  const counts = useMemo(
+    () =>
+      archiveCounts(
+        route.reuse === "archive"
+          ? result
+          : catalog.search(
+              { ...route, reuse: "archive", sort: "featured" },
+              saved,
+            ).result,
+      ),
+    [catalog, route, result, saved],
+  );
+  const current = route.reuse as keyof typeof reasons | "archive";
+  return (
+    <section className="archive-bar" aria-label="Archive review">
+      <nav aria-label="Archive reason">
+        {(
+          ["archive", ...Object.keys(reasons)] as (
+            keyof typeof reasons | "archive"
+          )[]
+        ).map((k) => {
+          if (k !== "archive" && !counts[k] && current !== k) return null;
+          return (
+            <Link
+              key={k}
+              aria-current={current === k ? "page" : undefined}
+              to={{ ...route, reuse: k, page: undefined }}
+            >
+              {k === "archive" ? "All archived" : reasons[k]}{" "}
+              <b>{format(counts[k] ?? 0)}</b>
+            </Link>
+          );
+        })}
+      </nav>
+      <p>
+        {current === "archive"
+          ? "Choose a reason to see what needs work. Open a design for details and bookmark it to build a review list in Saved."
+          : guidance[current]}
+      </p>
+    </section>
+  );
+}
+
+export function ArchiveNote({
+  item,
+  reason,
+}: {
+  item: Model;
+  reason: keyof typeof holds;
+}) {
+  const { catalog, route } = useStudio();
+  const widths = catalog.widths.get(item.name);
+  const note = notes[widths ? defaultWidth(widths).name : item.name];
+  const peer = note?.peer && catalog.byName.get(note.peer);
+  const preset = note?.preset && catalog.byName.get(note.preset);
+  const family = { reuse: reason, family: item.family };
+  return (
+    <section className="archive-note" aria-label="Archive review">
+      <h2>Archived · {reasons[reason]}</h2>
+      <p>{note?.finding || holds[reason]}</p>
+      {note?.recipeCount && (
+        <p>{format(note.recipeCount)} models share this construction method.</p>
+      )}
+      {note?.gaps && (
+        <p>
+          Gap to mesh · Left {note.gaps[0]} mm · Right {note.gaps[1]} mm
+        </p>
+      )}
+      {reason === "modular" && item.components.length > 0 && (
+        <p>Components · {item.components.map(label).join(" · ")}</p>
+      )}
+      {preset && preset.name !== item.name && (
+        <p>
+          Finding recorded on{" "}
+          <Link className="link-text" to={{ ...route, id: preset.name }}>
+            {itemTitle(preset)}
+          </Link>
+          .
+        </p>
+      )}
+      {peer && preset && (
+        <>
+          <p>
+            {note.iou !== undefined
+              ? (reason === "preview" ? "Preview silhouette" : "Scan surface") +
+                " overlap " +
+                format(note.iou * 100) +
+                "%"
+              : note.delta === 0
+                ? "The parts have the same layout after resizing both models to the same dimensions."
+                : "Largest difference in part layout after resizing both models to the same dimensions · " +
+                  (note.delta! < 0.00005
+                    ? "<0.005"
+                    : format(note.delta! * 100)) +
+                  "%"}
+          </p>
+          <div className="archive-pair">
+            {[preset, peer].map((model) => (
+              <Link key={model.name} to={{ ...route, id: model.name }}>
+                <img src={catalog.base + model.name + ".webp"} alt="" />
+                {itemTitle(model)}
+              </Link>
+            ))}
+          </div>
+          <Link
+            className="link-text"
+            to={{ ...route, compare: preset.name + "," + peer.name }}
+          >
+            Compare dimensions
+          </Link>
+        </>
+      )}
+      <p>{guidance[reason]}</p>
+      <Link className="link-text" to={family}>
+        Review {label(item.family)} in Archive
+      </Link>
+    </section>
+  );
+}

@@ -1250,3 +1250,41 @@
 .edit-panel details .field {
   margin: 12px 0;
 }
+
+.archive-note {
+  padding: 14px;
+  background: #fff8ed;
+  border: 1px solid #ecdbc0;
+  border-radius: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.archive-note h2 {
+  color: #834c0d;
+  font-size: 15px;
+  margin: 0;
+}
+.room-summary .archive-note p {
+  color: var(--ink);
+  margin: 8px 0;
+}
+.archive-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.archive-pair a:hover {
+  color: var(--accent);
+}
+.archive-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: var(--poster);
+  border-radius: 7px;
+  margin-bottom: 4px;
+}

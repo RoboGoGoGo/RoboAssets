@@ -557,3 +557,17 @@ footer span:last-child {
     scrollbar-gutter: auto;
   }
 }
+
+@media (min-width: 781px) and (max-width: 930px) {
+  .topbar {
+    gap: 18px;
+  }
+  .topbar nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .topbar nav a {
+    font-size: 11.5px;
+  }
+}

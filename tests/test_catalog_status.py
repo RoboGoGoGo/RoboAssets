@@ -75,3 +75,12 @@ def test_unresolved_product_findings_remain_recorded():
 def test_preview_dismissal_does_not_clear_unrelated_flags():
     assert ra.catalog_status("refrigerator_four_door") == "active"
     assert ra.catalog_status("cloth_grille_monitor_amp") == "grid"
+
+
+def test_archive_review_notes_match_the_published_audits():
+    from examples.archive_evidence import build
+
+    notes = json.loads((ROOT / "studio/data/archive-evidence.json").read_text())
+    assert notes == build()
+    assert notes["pbr_serving_tongs"]["gaps"] == [15.639, 0.839]
+    assert "front-opening oven" in notes["pbr_dash_pizza_griddle"]["finding"]

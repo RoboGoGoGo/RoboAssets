@@ -1,3 +1,5 @@
+import { ArchiveBar } from "./archivePanel";
+import { isArchive, reasons } from "./archive";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { widthRequest } from "../../browser/designs.ts";
 import {
@@ -165,7 +167,11 @@ export function Card({
         <div className="card-title">
           {item.kind === "model" && item.quality?.origin && (
             <small className={"origin-label " + item.quality.origin.kind}>
-              {item.quality.status !== "active" ? "Archived · " : ""}
+              {item.quality.status !== "active"
+                ? (isArchive(route)
+                    ? reasons[item.quality.status]
+                    : "Archived · " + reasons[item.quality.status]) + " · "
+                : ""}
               {originLabel(item.quality.origin)}
             </small>
           )}
@@ -346,7 +352,15 @@ function Empty() {
       </p>
       <Link
         className="btn"
-        to={favorites ? {} : { section: route.section, view: route.view }}
+        to={
+          favorites
+            ? {}
+            : {
+                section: route.section,
+                view: route.view,
+                reuse: isArchive(route) ? "archive" : undefined,
+              }
+        }
       >
         {favorites ? "Browse models" : "Clear search and filters"}
       </Link>
@@ -382,6 +396,7 @@ export function Library() {
   const [filtering, setFiltering] = useState(false);
   const section = route.section ?? "models";
   const models = section === "models";
+  const archive = isArchive(route);
   const { result, counts, total, armCount } = useMemo(
     () => catalog.search(route, saved),
     [catalog, route, saved],
@@ -389,7 +404,9 @@ export function Library() {
   const pages = Math.ceil(result.length / pageSize);
   const page = Math.max(1, Math.min(route.page ?? 1, pages));
   const shown = result.slice((page - 1) * pageSize, page * pageSize);
-  const filters = modelFilters.filter((key) => route[key]).length;
+  const filters = modelFilters.filter(
+    (key) => route[key] && (!archive || key !== "reuse"),
+  ).length;
   const noun =
     route.collection === "products"
       ? "products"
@@ -403,7 +420,7 @@ export function Library() {
       className={"library " + (section === "saved" ? "library-saved" : section)}
     >
       <div className="library-head">
-        <h1>{titles[section]}</h1>
+        <h1>{archive ? "Archive" : titles[section]}</h1>
         <SearchBox />
         {models && (
           <button
@@ -443,6 +460,7 @@ export function Library() {
           ))}
         </nav>
       )}
+      {archive && <ArchiveBar result={result} />}
       <div className="browse">
         {models && (
           <Categories counts={counts} total={total} armCount={armCount} />
@@ -453,8 +471,10 @@ export function Library() {
             <p role="status">
               <strong>{format(result.length)}</strong>{" "}
               {models && !route.reuse && "active "}
+              {archive && "archived "}
               {result.length === 1 ? noun.slice(0, -1) : noun}
               {models &&
+                !route.reuse &&
                 !route.collection &&
                 !filters &&
                 !route.q &&

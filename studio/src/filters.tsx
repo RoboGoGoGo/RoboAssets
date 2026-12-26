@@ -1,3 +1,4 @@
+import { isArchive } from "./archive";
 import { useMemo, useState } from "react";
 import {
   Armchair,
@@ -188,6 +189,7 @@ export function Categories({
 export function clearFilters(route: Route): Route {
   return {
     section: route.section,
+    reuse: isArchive(route) ? route.reuse : undefined,
     collection: route.collection,
     view: route.view,
     sort: route.sort,
@@ -198,7 +200,9 @@ export function clearFilters(route: Route): Route {
 
 export function AppliedFilters() {
   const { route, go } = useStudio();
-  const active = modelFilters.filter((key) => route[key]);
+  const active = modelFilters.filter(
+    (key) => route[key] && !(key === "reuse" && isArchive(route)),
+  );
   if (!active.length) return null;
   return (
     <div className="applied">
@@ -308,7 +312,9 @@ export function FilterDialog({ close }: { close: () => void }) {
           <button
             type="button"
             className="link-text"
-            onClick={() => setValues({})}
+            onClick={() =>
+              setValues(isArchive(route) ? { reuse: route.reuse } : {})
+            }
           >
             Reset filters
           </button>

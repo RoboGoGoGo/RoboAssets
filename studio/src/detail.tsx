@@ -1,3 +1,5 @@
+import { ArchiveNote } from "./archivePanel";
+import { isArchive } from "./archive";
 import { EditPanel } from "./editPanel";
 import { useFurniture } from "./useFurniture";
 import { useEffect, useState, useRef } from "react";
@@ -151,6 +153,7 @@ export function Detail({ item }: { item: Item }) {
   };
   const share = href({
     id: item.name,
+    reuse: isArchive(route) ? route.reuse : undefined,
     instance: layout && settings.selected ? settings.selected : undefined,
   });
   const subtitle = parent
@@ -161,7 +164,9 @@ export function Detail({ item }: { item: Item }) {
         ? item.kind === "set"
           ? "Sets"
           : "Environments"
-        : "Asset library";
+        : isArchive(route)
+          ? "Archive"
+          : "Asset library";
   const actions = useRef<((action: object) => void) | undefined>(undefined);
   function update(patch: Partial<Settings>) {
     if ("edits" in patch)
@@ -260,7 +265,9 @@ export function Detail({ item }: { item: Item }) {
                   to={{
                     family: item.family,
                     reuse:
-                      item.quality?.status !== "active" ? "all" : route.reuse,
+                      item.quality?.status !== "active" && !isArchive(route)
+                        ? "all"
+                        : route.reuse,
                   }}
                 >
                   {label(item.family)}
@@ -283,9 +290,7 @@ export function Detail({ item }: { item: Item }) {
             {item.kind === "model" && item.quality && (
               <div className="room-summary">
                 {item.quality.status && item.quality.status !== "active" && (
-                  <p className="archive-notice">
-                    <strong>Archived</strong> · {holds[item.quality.status]}
-                  </p>
+                  <ArchiveNote item={item} reason={item.quality.status} />
                 )}
                 {item.quality.review && (
                   <p className="archive-notice">

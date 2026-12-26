@@ -13,6 +13,7 @@ import {
   type Section,
 } from "../src/catalog";
 import { loadManifest } from "../src/assets";
+import { isArchive } from "../src/archive";
 import { Library } from "../src/library";
 import { Detail } from "../src/detail";
 import { Compare } from "../src/compare";
@@ -36,8 +37,9 @@ const storageKey = "roboassets.saved";
 function Header() {
   const { catalog, route, saved } = useStudio();
   const item = route.id ? catalog.byName.get(route.id) : null;
-  const active =
-    route.section === "saved"
+  const active = isArchive(route)
+    ? "archive"
+    : route.section === "saved"
       ? "saved"
       : item
         ? sectionFor(item)
@@ -61,6 +63,12 @@ function Header() {
               </Link>
             ),
           )}
+          <Link
+            to={{ reuse: "archive" }}
+            aria-current={active === "archive" ? "page" : undefined}
+          >
+            Archive
+          </Link>
         </nav>
         <div className="utility">
           <Link
@@ -146,8 +154,10 @@ function Studio({ catalog }: { catalog: Catalog }) {
         ? "Compare sizes"
         : item
           ? label(item.name)
-          : sections[route.section ?? "models"]) + " · RoboAssets";
-  }, [item, route.compare, route.section]);
+          : isArchive(route)
+            ? "Archive"
+            : sections[route.section ?? "models"]) + " · RoboAssets";
+  }, [item, route]);
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(() => notify(""), 2800);
