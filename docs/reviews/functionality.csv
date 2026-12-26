@@ -10441,6 +10441,11 @@ marten_rotary_index,marten_rotary_index,desk_supplies,articulated,,1,pass,,house
 quill_spine_binder,quill_spine_binder,electronics,articulated,,4,pass,,electronics,simulation,16810,1,15,8,3,0,thermalBinder,4,6
 rosin_transcription_pedals,rosin_transcription_pedals,electronics,articulated,,3,pass,,electronics,simulation,22522,1,15,9,4,0,footTransport,3,30
 basil_rotary_phone,basil_rotary_phone,electronics,articulated,,2,pass,,electronics,simulation,104550,1,20,14,3,0,pulseDial,12,26
+ember_clamp_meter,ember_clamp_meter,electronics,articulated,,3,pass,,electronics,simulation,21448,1,15,8,2,0,splitCore,3,7
+barlow_thickness_gauge,barlow_thickness_gauge,layout_tools,articulated,,2,pass,,tools,simulation,57088,1,18,10,2,0,thicknessGauge,2,4
+cobalt_logic_trainer,cobalt_logic_trainer,electronics,articulated,,4,pass,,electronics,simulation,33302,1,19,8,3,0,logicSocket,4,6
+elver_bench_extractor,elver_bench_extractor,electronics,articulated,,4,pass,,electronics,simulation,35672,1,12,7,3,0,crossFlow,3,5
+keel_board_carrier,keel_board_carrier,workshop_tools,articulated,,2,pass,,tools,simulation,48186,1,12,6,3,0,boardTurner,2,5
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

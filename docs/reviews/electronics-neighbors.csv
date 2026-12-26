@@ -2248,7 +2248,7 @@ mica_jewelry_cleaner,desktop_waveform_monitor,0.93167,ikea_90555651,0.94433
 badger_boot_cleaner,ikea_s49419647,0.85616,flight_battery,0.91893
 plover_turnstile,scan_star_wars_rogue_squadron_nintendo_64,0.43311,pbr_hyperx_omen_oled_34_inch_wqhd_360hz_gaming_monitor_o,0.36445
 puff_pressure_trainer,twin_aerial_field_radio,0.69458,telescoping_handle_cassette_unit,0.75235
-lyra_slide_viewer,peripheral_hub_110mm,0.80143,built_in_speakers_club_deck,0.83977
+lyra_slide_viewer,peripheral_hub_110mm,0.80143,elver_bench_extractor,0.84077
 cinder_bell_kiln,pa_cabinet,0.72617,basil_rotary_phone,0.76873
 ibis_gate_timer,cylinder_desk_light,0.65423,cylinder_desk_light,0.68207
 flicker_timecode_slate,pbr_external_drive,0.76552,keypad_stereo_radio,0.80745
@@ -2278,6 +2278,9 @@ whittle_pencil_sharpener,pbr_solklint_ribbed_pendant,0.77094,pbr_8bitdo_arcade_s
 quill_spine_binder,meridian_cell_tester,0.77379,keypad_pocket_radio,0.81451
 rosin_transcription_pedals,rack_lan_switch_238mm,0.87554,keyboard,0.911
 basil_rotary_phone,meter_bridge_field_recorder,0.80288,light_meter,0.7867
+ember_clamp_meter,optical_tachometer,0.72716,illuminance_meter,0.80045
+cobalt_logic_trainer,talkback_drum_machine,0.61317,talkback_drum_machine,0.66383
+elver_bench_extractor,handle_top_center_channel,0.89323,carry_bar_gig_amp,0.92012
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

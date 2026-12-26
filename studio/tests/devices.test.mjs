@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1054,
+    1059,
   );
-  assert.equal(models.length, 2515);
-  assert.equal(cards.length, 690);
+  assert.equal(models.length, 2520);
+  assert.equal(cards.length, 695);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1374,4 +1374,87 @@ test("Basil counts through zero after return, cancels on hook and accepts hand w
   const cleared = press(d, press(d, s, "Dial 4", {}), "Lift or hang up", {});
   assert(!cleared.running);
   assert.equal(cleared.text, "");
+});
+
+test("Ember ignores an open core unless a closed reading was latched", () => {
+  const d = device("ember_clamp_meter");
+  const s = perform(d, ["Range", "Open or close", "Hold"]);
+  assert.equal(readout(d, s, {}), "OPEN");
+  assert(!s.hold);
+  const frozen = perform(d, ["Range", "Hold", "Open or close"]);
+  assert.equal(readout(d, frozen, {}), "H 2.18 A");
+  const fresh = press(d, frozen, "Range", {});
+  assert.equal(readout(d, fresh, {}), "OPEN");
+  const closed = press(d, fresh, "Open or close", {});
+  assert.equal(readout(d, closed, {}), "60 Hz");
+  assert.equal(readout(d, press(d, closed, "Range", {}), {}), "OFF");
+  assert.equal(
+    readout(d, instrumentFor(d.id).move(closed, "dial", 0.34), {}),
+    "SET",
+  );
+});
+
+test("Barlow pointer shows the probe gap through release and partial travel", () => {
+  const d = device("barlow_thickness_gauge");
+  const opened = perform(d, ["Lift"]);
+  assert.equal(readout(d, opened, {}), "20.00 mm");
+  const falling = advance(d, press(d, opened, "Release", {}), 0.2, {});
+  const q = pose(d, falling, {});
+  assert.equal(q.needle, q.probe);
+  assert(q.probe > 0 && q.probe < 1);
+  assert.equal(readout(d, advance(d, falling, 2, {}), {}), "0.00 mm");
+  const stopped = instrumentFor(d.id).move(falling, "needle", 0.3125);
+  assert.equal(readout(d, stopped, {}), "6.25 mm");
+  assert(!stopped.running);
+});
+
+test("Cobalt interlocks the socket and evaluates all four switch positions", () => {
+  const d = device("cobalt_logic_trainer");
+  const logic = instrumentFor(d.id);
+  assert.equal(perform(d, ["Lock or release"]).value, 0);
+  for (let i = 0; i <= 1; i++)
+    for (let j = 0; j <= 1; j++) {
+      const s = perform(d, [
+        "Seat or lift",
+        "Lock or release",
+        ...(i ? ["Input A"] : []),
+        ...(j ? ["Input B"] : []),
+      ]);
+      assert.equal(readout(d, s, {}), i + "&" + j + "=" + i * j);
+      assert.equal(logic.illuminated(s), Boolean(i * j));
+      assert.equal(logic.move(s, "module", 0).memory, 1);
+      assert(!logic.illuminated(logic.move(s, "cam", 0.8)));
+      assert.equal(readout(d, logic.move(s, "left", 0.65), {}), "SET");
+    }
+});
+
+test("Elver seats the cassette without restarting at any speed", () => {
+  const d = device("elver_bench_extractor");
+  for (let i = 0; i < 3; i++) {
+    const s = advance(
+      d,
+      perform(d, ["Run or stop", ...Array(i).fill("Speed")]),
+      0.25,
+      {},
+    );
+    assert.equal(pose(d, s, {}).drum, 0.125 * (i + 1));
+    const loose = instrumentFor(d.id).move(s, "filter", 0.01);
+    assert(!loose.running);
+    assert(!press(d, loose, "Run or stop", {}).running);
+    const seated = press(d, loose, "Lift filter", {});
+    assert(!seated.running);
+    assert(press(d, seated, "Run or stop", {}).running);
+  }
+});
+
+test("Keel brake holds the shaft at an intermediate position and either face", () => {
+  const d = device("keel_board_carrier");
+  const carrier = instrumentFor(d.id);
+  for (const x of [0, 0.25, 1]) {
+    const locked = press(d, carrier.move(initial(), "turn", x), "Brake", {});
+    assert.equal(pose(d, press(d, locked, "Flip", {}), {}).turn, x);
+    assert.equal(carrier.move(locked, "turn", 0.7).value, x);
+    const released = press(d, locked, "Brake", {});
+    assert.notEqual(press(d, released, "Flip", {}).value, x);
+  }
 });

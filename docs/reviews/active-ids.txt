@@ -141,6 +141,7 @@ bar_showcase_tower
 barbecue_squeeze_bottle
 barber_lather_brush_46mm
 barista_knock_box
+barlow_thickness_gauge
 barn_slider
 barrel_skid
 basil_rotary_phone
@@ -603,6 +604,7 @@ coarse_comb_150mm
 coarse_wood_file_31mm
 coastal_feeder_73mm
 coating_gauge
+cobalt_logic_trainer
 cocktail_cube_mold_200mm
 cocoa_tin
 coconut_tin_88mm
@@ -1007,8 +1009,10 @@ electrical_tape
 electronic_load
 electronics_bench
 electronics_showcase_1160mm
+elver_bench_extractor
 embedded_computer
 embedded_memory_112mm
+ember_clamp_meter
 embroidery_thread_75mm
 emergency_stop
 end_rail_art_cart
@@ -3963,6 +3967,7 @@ junior_barbell
 junior_paddle_149mm
 junior_xylophone_270mm
 jute_twine
+keel_board_carrier
 kefir
 kent_2t
 kent_7t

@@ -1756,3 +1756,142 @@ def test_basil_every_number_meets_one_stop_and_handset_clears():
                     ).any()
                 ), (item.name, fixed.name)
     assert np.isclose(receiver.travel, 0.119)
+
+
+def test_ember_ring_clearance_and_selector_marks():
+    from roboassets.originals.ember import shells
+
+    m = ra.load("ember_clamp_meter")
+    gate, dial, hold = m.joints
+    assert gate.spring and hold.spring
+    p = {v.name: v for v in m.parts}
+    arc = shells(m)["moving"][0] + p["moving"].center
+    for q in np.linspace(0, gate.travel, 61):
+        mat = gate.transform(q)
+        pts = arc @ mat[:3, :3].T + mat[:3, 3]
+        assert pts[:, 0].max() < 0
+        assert pts[:, 1].min() > 0.026
+        for v in m.parts:
+            if v.link != "gate" or not v.collision:
+                continue
+            low = (mat @ [*v.center, 1])[:3] - np.abs(mat[:3, :3]) @ v.half
+            assert low[1] > 0.026 or low[0] + 2 * (np.abs(mat[:3, :3]) @ v.half)[0] < -0.033
+    assert pts[pts[:, 1] > 0.09, 0].max() < -0.025
+    for j, q in enumerate((0, 0.5, 1)):
+        tip = (dial.transform(q * dial.travel) @ [*p["pointer"].center, 1])[:2] - dial.pivot[:2]
+        mark = np.subtract(p[f"setting_{j}"].center[:2], dial.pivot[:2])
+        np.testing.assert_allclose(
+            tip / np.linalg.norm(tip), mark / np.linalg.norm(mark), atol=1e-9
+        )
+
+
+def test_barlow_zero_stop_and_quarter_millimeter_pointer_alignment():
+    m = ra.load("barlow_thickness_gauge")
+    probe, needle = m.joints
+    assert probe.spring and probe.spring.rest == 0
+    p = {v.name: v for v in m.parts}
+    stem = p["stem"]
+    assert stem.size[0] < min(r for r, z in p["guide"].profile)
+    datum = p["seat"].center[2] + p["seat"].half[2]
+    for k in range(81):
+        q = k / 80
+        height = p["tip"].center[2] - p["tip"].half[2] + q * probe.travel
+        assert np.isclose(height - datum, k * 0.00025)
+        v = needle.transform(q * needle.travel) @ [*p["pointer"].center, 1]
+        tick = np.subtract(p[f"dot_{k}"].center, needle.pivot)[[0, 2]]
+        pointer = (v[:3] - needle.pivot)[[0, 2]]
+        np.testing.assert_allclose(pointer / 0.013, tick / 0.0375, atol=1e-9)
+    for v in m.parts:
+        if v.link != "probe" or not v.collision:
+            continue
+        for f in m.parts:
+            if f.link != "fixed" or not f.collision:
+                continue
+            lo = v.center - v.half
+            hi = v.center + v.half + [0, 0, probe.travel]
+            assert (lo + 1e-9 >= f.center + f.half).any() or (
+                hi - 1e-9 <= f.center - f.half
+            ).any(), (v.name, f.name)
+
+
+def test_cobalt_pin_engagement_and_cam_sweep():
+    m = ra.load("cobalt_logic_trainer")
+    p = {v.name: v for v in m.parts}
+    module, cam, left, right = m.joints
+    for i in range(2):
+        for j in range(4):
+            pin, contact = (p[f"{k}_{i}_{j}"] for k in ("pin", "contact"))
+            assert pin.center[:2] == contact.center[:2]
+            assert np.isclose(
+                pin.center[2] - pin.half[2] - module.travel, contact.center[2] + contact.half[2]
+            )
+            for t in range(5):
+                tooth = p[f"tooth_{i}_{t}"]
+                assert abs(pin.center[1] - tooth.center[1]) > pin.half[1] + tooth.half[1]
+    for q in np.linspace(0, cam.travel, 91):
+        mat = cam.transform(q)
+        for key in ("arm", "knob", "plug"):
+            v = p[key]
+            x = (mat @ [*v.center, 1])[:3]
+            h = np.abs(mat[:3, :3]) @ v.half
+            for f in m.parts:
+                if f.link == "cam":
+                    continue
+                lo = f.center - f.half
+                hi = f.center + f.half
+                if f.link == "module":
+                    lo[2] -= module.travel
+                if f.link in ("left", "right"):
+                    hi[1] += right.travel
+                assert (x + h < lo).any() or (x - h > hi).any(), (q, key, f.name)
+
+
+def test_elver_filter_and_intake_allow_full_rotation():
+    from roboassets.originals.elver import shells
+
+    m = ra.load("elver_bench_extractor")
+    cassette, drum, run, rate = m.joints
+    assert run.spring and rate.spring
+    meshes = shells(m)
+    assert len(meshes) == 18
+    for v in m.parts:
+        if v.link == "drum" and v.name != "arbor":
+            assert abs(v.center[0] + 0.038) + v.half[0] < 0.096
+            if v.name.startswith("disc_"):
+                assert v.half[1] <= 0.05
+            elif v.name in meshes:
+                axis = (meshes[v.name][0] + v.center - drum.pivot)[:, 1:]
+                assert np.linalg.norm(axis, axis=1).max() < 0.050
+            else:
+                r = np.abs(np.subtract(v.center[1:], drum.pivot[1:])) + v.half[1:]
+                assert np.linalg.norm(r) < 0.05
+        if v.link == "filter":
+            x, y, z = v.center - v.half
+            assert x > -0.134 and v.center[0] + v.half[0] < 0.058
+            assert y > 0.0505 and z >= 0.0245 - 1e-9
+        if v.name.startswith(("bar_", "guard_")):
+            assert v.center[1] + v.half[1] < drum.pivot[1] - 0.05
+    assert cassette.travel < 0.131
+
+
+def test_keel_brake_at_the_rim_and_both_board_faces():
+    m = ra.load("keel_board_carrier")
+    turn, brake = m.joints
+    p = {v.name: v for v in m.parts}
+    edge = p["rotor"].center[0] + p["rotor"].half[0]
+    assert np.isclose(p["heel"].center[0] - p["heel"].half[0] - brake.travel, edge)
+    assert np.linalg.norm(np.subtract(p["heel"].center[1:], turn.pivot[1:])) < p["rotor"].half[1]
+    # Apart from the shafts in their bearings, every rotating contact is
+    # between the posts, or entirely outboard on the left wheel.
+    for v in m.parts:
+        if v.link == "turn" and v.collision:
+            x = v.center[0]
+            assert x + v.half[0] < -0.1405 or (
+                x - v.half[0] > -0.1175 and x + v.half[0] <= edge + 1e-9
+            )
+            far = np.abs(np.subtract(v.center[1:], turn.pivot[1:])) + v.half[1:]
+            assert turn.pivot[2] - np.linalg.norm(far) > 0.023
+    for key, above in (("chip_0", True), ("bead_0_0_0", False)):
+        v = p[key]
+        assert (v.center[2] > 0.113) == above
+        assert ((turn.transform(turn.travel) @ [*v.center, 1])[2] < 0.113) == above

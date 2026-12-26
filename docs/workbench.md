@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Eighty-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Eighty-six new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -519,6 +519,36 @@ Compare the single [footswitch](http://localhost:3019/?id=footswitch) and [susta
 
 Compare the keypad [desk phone](http://localhost:3019/?id=desk_phone). Basil has a horizontal handset in a four-horn cradle. **Lift or hang up** raises it by 119 mm. Select one of ten holes in the brass dial to wind to the stop. Studio registers the digit after the wheel returns. Alternatively, drag the wheel one tenth per pulse and use **Release wheel**. Ten pulses enter zero. Hang up to clear the sequence. The native spring dial has discrete contacts on the webs and rings. Handset travel is vertical. Cord, audio and phone service are omitted.
 
+## [Ember clamp meter](http://localhost:3019/?sort=latest&id=ember_clamp_meter)
+
+![Ember closed](workbench/ember_clamp_meter.webp) ![Ember open](workbench/ember_clamp_meter-travel.webp)
+
+Compare the [handheld multimeter](http://localhost:3019/?id=handheld_multimeter). Ember has a split orange core with one sprung jaw. Select current or frequency with **Range**, then use **Open or close** to work the jaw. **Hold** freezes a closed reading through the next opening. Choose a new range to clear it. Contacts approximate the rounded core with segments. Values are fixed practice samples, with no wire, electrical circuit or calibration.
+
+## [Barlow thickness gauge](http://localhost:3019/?sort=latest&id=barlow_thickness_gauge)
+
+![Barlow zero](workbench/barlow_thickness_gauge.webp) ![Barlow fully raised](workbench/barlow_thickness_gauge-travel.webp)
+
+Compare the sliding [depth gauge](http://localhost:3019/?id=depth_gauge) and [caliper](http://localhost:3019/?id=caliper). Barlow holds a spring probe over a circular anvil. **Lift** opens a 20 mm gap. **Release** returns the probe to zero. The Studio sliders synchronize the pointer and spindle. Each small division measures a quarter millimeter of travel. The native spring and needle are independent. Studio shows a slowed return without workpiece detection.
+
+## [Cobalt logic trainer](http://localhost:3019/?sort=latest&id=cobalt_logic_trainer)
+
+![Cobalt unlocked](workbench/cobalt_logic_trainer.webp) ![Cobalt module seated](workbench/cobalt_logic_trainer-travel.webp)
+
+Compare the enclosed [logic probe station](http://localhost:3019/?id=logic_probe_station) and the [circuit board](http://localhost:3019/?id=circuit_board). Use **Seat or lift** to lower the enlarged module into eight sockets. **Lock or release** lowers the orange lever. The lamp lights only when both sliders are fully forward with the module locked. The lever must return upright before withdrawal. The native links are independent. Wiring is illustrative and Studio evaluates a Boolean expression.
+
+## [Elver bench extractor](http://localhost:3019/?sort=latest&id=elver_bench_extractor)
+
+![Elver ready](workbench/elver_bench_extractor.webp) ![Elver filter raised](workbench/elver_bench_extractor-travel.webp)
+
+The [cooling fan](http://localhost:3019/?id=cooling_fan) has a four-blade axial rotor. Elver uses an 18-vane horizontal drum behind a crossed intake guard. **Run or stop** toggles the drum. **Speed** selects an illustrative 30, 60 or 90 rpm. The gold vane makes the rotation visible. **Lift filter** slides the pleated cassette up by 96 mm and stops motion. Seat it before starting again. The native contact strips approximate the vanes. No airflow or particle capture is simulated.
+
+## [Keel board carrier](http://localhost:3019/?sort=latest&id=keel_board_carrier)
+
+![Keel component face](workbench/keel_board_carrier.webp) ![Keel solder face](workbench/keel_board_carrier-travel.webp)
+
+The [PCB holder](http://localhost:3019/?id=pcb_holder) adjusts the jaw spacing. Keel holds a populated board between two uprights. **Flip** exchanges the component and solder faces. Set an intermediate angle with the turn slider. **Brake** seats a friction pad against the side disc and locks the wheel in Studio. The native slide and wheel are independent. The board stays captive. Components, traces and solder beads have no electrical behavior.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -547,9 +577,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Whittle, Marten, Quill, Rosin and Basil compared with a graphite pencil, card box, book press, footswitch and desk phone](workbench/desk.png)
 
+![Ember, Barlow, Cobalt, Elver and Keel compared with a multimeter, depth gauge, probe station, fan and PCB holder](workbench/meter.png)
+
 ## Release checks
 
-All eighty-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All eighty-six GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

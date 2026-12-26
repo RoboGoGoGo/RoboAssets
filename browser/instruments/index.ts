@@ -1,3 +1,8 @@
+import { keel } from "./keel.ts";
+import { elver } from "./elver.ts";
+import { cobalt } from "./cobalt.ts";
+import { barlow } from "./barlow.ts";
+import { ember } from "./ember.ts";
 import { basil } from "./basil.ts";
 import { rosin } from "./rosin.ts";
 import { quill } from "./quill.ts";
@@ -51,6 +56,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  keel,
+  elver,
+  cobalt,
+  barlow,
+  ember,
   basil,
   rosin,
   quill,

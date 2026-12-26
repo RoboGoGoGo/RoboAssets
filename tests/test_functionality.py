@@ -55,7 +55,7 @@ def test_electronics_report_tracks_archive_scope_and_separates_packaging():
         e.name for e in ra.search() if ra.design_for(e.name).default_id in visual["designs"]
     }
     assert {r["id"] for r in rows} == expected
-    assert len(expected) == len(rows) == 2817
+    assert len(expected) == len(rows) == 2820
     assert {r["id"] for r in rows if r["status"] == "active"} == set(active)
     assert {r["design"] for r in pairs} == {
         r["design"] for r in rows if r["referenceCompared"] == "1"
