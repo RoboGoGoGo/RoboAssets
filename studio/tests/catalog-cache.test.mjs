@@ -3,7 +3,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { catalogState, isPrepared } from "../scripts/catalog-cache.mjs";
+import {
+  catalogState,
+  isPrepared,
+  statusRefresh,
+} from "../scripts/catalog-cache.mjs";
 
 test("a warm launch requires matching inputs and a complete catalog", (t) => {
   const root = mkdtempSync(join(tmpdir(), "roboassets-cache-"));
@@ -34,5 +38,22 @@ test("a warm launch requires matching inputs and a complete catalog", (t) => {
   assert(!ready());
   writeFileSync(join(folder, "chair.webp"), "sample");
   assert(ready());
+  function change(path) {
+    const updated = JSON.parse(state).map(([name, size, mtime]) => [
+      name,
+      size,
+      name === path ? mtime + 1 : mtime,
+    ]);
+    return statusRefresh(stamp, JSON.stringify(updated), folder);
+  }
+  assert.equal(statusRefresh(stamp, state, folder), false);
+  assert(change("../src/roboassets/data/catalog_status.json"));
+  assert(!change("../docs/objects01-0.21.0.zip"));
+  assert(!change("scripts/prepare.mjs"));
+  writeFileSync(
+    stamp,
+    JSON.stringify({ state, files: ["ask.json", "missing.webp"] }),
+  );
+  assert(!change("../src/roboassets/data/catalog_status.json"));
   assert(!isPrepared(stamp, catalogState("0.22.0"), folder));
 });

@@ -81,3 +81,26 @@ export function isPrepared(stamp, state, folder) {
     return false;
   }
 }
+
+// A change to review decisions affects search metadata only. Reuse the last
+// fully verified packet set, including the original file-presence checks.
+export function statusRefresh(stamp, state, folder) {
+  try {
+    const previous = JSON.parse(readFileSync(stamp, "utf8")).state;
+    const assets = (snapshot) =>
+      JSON.stringify(
+        JSON.parse(snapshot).filter(
+          ([path]) =>
+            path !== "../src/roboassets/data/catalog_status.json" &&
+            path !== "scripts/status.mjs",
+        ),
+      );
+    return (
+      previous !== state &&
+      assets(previous) === assets(state) &&
+      isPrepared(stamp, previous, folder)
+    );
+  } catch {
+    return false;
+  }
+}

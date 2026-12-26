@@ -18,10 +18,11 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  renameSync,
   writeFileSync,
 } from "node:fs";
-import { gzipSync, inflateSync } from "node:zlib";
-import { catalogState, isPrepared } from "./catalog-cache.mjs";
+import { gunzipSync, gzipSync, inflateSync } from "node:zlib";
+import { catalogState, isPrepared, statusRefresh } from "./catalog-cache.mjs";
 import { unzipSync } from "fflate";
 import { release, releaseVersion, types, checkPreview } from "./release.mjs";
 
@@ -38,8 +39,31 @@ const root = "public/catalog";
 const folder = `${root}/${version}`;
 const stamp = "generated/catalog-state.json";
 const state = catalogState(version);
-if (process.argv.includes("--if-needed") && isPrepared(stamp, state, folder))
-  process.exit(0);
+if (process.argv.includes("--if-needed")) {
+  if (isPrepared(stamp, state, folder)) process.exit(0);
+  if (statusRefresh(stamp, state, folder)) {
+    const path = root + "/index.gz";
+    const manifest = JSON.parse(gunzipSync(readFileSync(path)));
+    assert.equal(manifest.version, version);
+    applyStatus(
+      Object.fromEntries(
+        manifest.items.filter((m) => m.quality).map((m) => [m.name, m.quality]),
+      ),
+    );
+    const tmp = path + "." + process.pid + ".tmp";
+    writeFileSync(tmp, gzipSync(JSON.stringify(manifest), { level: 9 }));
+    renameSync(tmp, path);
+    writeChanged(
+      stamp,
+      JSON.stringify({ state, files: JSON.parse(read(stamp)).files }),
+    );
+    console.log("Updated RoboAssets catalog status. Reused existing models.");
+    process.exit(0);
+  }
+  console.log(
+    "Preparing RoboAssets models and previews. Large releases can take several minutes.",
+  );
+}
 const thumbnails = `../docs/studio-previews-${version}.zip`;
 if (!existsSync(thumbnails)) {
   console.error(
@@ -112,7 +136,10 @@ for (const name of sources) {
   assert(robots[`source/${name}`]?.length, `Missing robot source ${name}`);
   writeChanged(`${folder}/${name}`, robots[`source/${name}`]);
 }
+let checked = 0;
 for (const row of entries) {
+  if (++checked % 2000 === 0)
+    console.log("Checking model files", checked, "of", entries.length);
   const {
     kind,
     name,

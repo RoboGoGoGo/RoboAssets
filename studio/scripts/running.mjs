@@ -79,6 +79,7 @@ async function stop() {
 }
 
 async function start() {
+  console.log("Checking the RoboAssets catalog for", origin);
   execFileSync(process.execPath, ["scripts/prepare.mjs", "--if-needed"], {
     stdio: "inherit",
   });
