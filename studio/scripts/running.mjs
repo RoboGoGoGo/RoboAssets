@@ -1,5 +1,6 @@
 // Keep "make run" independent of the terminal. A checkout-local socket lets
 // "make stop" reach only our own child, even if a port or PID gets reused.
+import { managedStudio } from "./control-socket.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
 import { closeSync, mkdirSync, openSync, readFileSync } from "node:fs";
@@ -39,7 +40,14 @@ async function serve() {
       next.kill();
     });
   });
-  await once(control.listen(socket), "listening");
+  try {
+    await once(control.listen(socket), "listening");
+  } catch (error) {
+    if (error.code !== "EADDRINUSE") throw error;
+    // Another "make run" won the race. Its launcher owns this socket.
+    process.exitCode = 75;
+    return;
+  }
   const next = spawn(
     process.execPath,
     [
@@ -89,6 +97,7 @@ async function start() {
     return;
   }
   mkdirSync("generated", { recursive: true });
+  if (await managedStudio(socket)) return waitForCatalog(index);
   const fd = openSync(log, "a");
   const child = spawn(
     process.execPath,
@@ -100,19 +109,28 @@ async function start() {
   );
   closeSync(fd);
   console.log("Starting RoboAssets Studio at", origin);
+  await waitForCatalog(index, child);
+}
+
+async function waitForCatalog(index, child) {
   const deadline = Date.now() + 30000;
   while (
-    child.exitCode === null &&
-    child.signalCode === null &&
+    (!child ||
+      child.exitCode === 75 ||
+      (child.exitCode === null && child.signalCode === null)) &&
     Date.now() < deadline
   ) {
     if (await running(index)) {
-      child.unref();
+      child?.unref();
       console.log("RoboAssets Studio is ready at", origin);
       return;
     }
     await delay(100);
   }
+  if (!child || child.exitCode === 75)
+    throw new Error(
+      `Studio already has a listener at ${socket}, but ${origin} did not serve the current catalog. See studio/${log}. To restart, use make stop PORT=${port} then make run PORT=${port} in RoboAssets.`,
+    );
   child.kill();
   throw new Error(`Could not start Studio at ${origin}. See studio/${log}`);
 }
