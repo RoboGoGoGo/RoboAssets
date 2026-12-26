@@ -773,8 +773,18 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
     new TextDecoder().decode(unzipSync(read(pack.file))["quality.json"]),
   );
   assert.equal(Object.keys(audit.items).length, models.length);
+  // The published evidence is independent of mutable Studio review decisions.
+  const statuses = JSON.parse(
+    readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
+  );
+  const reviews = JSON.parse(
+    readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
+  );
   for (const model of models) {
-    assert.deepEqual(model.quality, audit.items[model.name]);
+    const { status, review, ...evidence } = model.quality;
+    assert.deepEqual(evidence, audit.items[model.name], model.name);
+    assert.equal(status, statuses[model.name], model.name);
+    assert.equal(review, reviews[model.name], model.name);
     assert.equal(model.quality.grade, model.product ? "Q1" : "Q0");
   }
   assert(ids({ q: "Q1 Maille" }).includes("mustard_jar_90mm"));

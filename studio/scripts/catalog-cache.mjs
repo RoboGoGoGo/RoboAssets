@@ -77,6 +77,14 @@ export function isPrepared(stamp, state, folder) {
     ])
       if (!statSync(`${folder}/../${file}`).size) return false;
     const files = new Set(readdirSync(folder));
+    // A metadata refresh may reuse packets only if the cached downloads
+    // still match the release inputs. Release tests also check hashes.
+    for (const [source, size] of JSON.parse(state)) {
+      if (!source.startsWith("../docs/") || !source.endsWith(".zip")) continue;
+      const name = source.slice("../docs/".length);
+      if (files.has(name) && statSync(folder + "/" + name).size !== size)
+        return false;
+    }
     return saved.files.every((name) => files.has(name));
   } catch {
     return false;

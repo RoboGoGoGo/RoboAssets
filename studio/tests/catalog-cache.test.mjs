@@ -38,6 +38,10 @@ test("a warm launch requires matching inputs and a complete catalog", (t) => {
   assert(!ready());
   writeFileSync(join(folder, "chair.webp"), "sample");
   assert(ready());
+  const stale = join(folder, "quality-0.21.0.zip");
+  writeFileSync(stale, "old archive");
+  assert(!ready());
+  rmSync(stale);
   function change(path) {
     const updated = JSON.parse(state).map(([name, size, mtime]) => [
       name,
