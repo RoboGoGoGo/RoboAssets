@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Sixty new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Sixty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -385,6 +385,36 @@ The [pet flap](http://localhost:3019/?id=pet_flap) swings. Otter has two sliding
 
 Compare the [tube stand](http://localhost:3019/?id=archive_tube_stand_168mm) and [drip tray](http://localhost:3019/?id=drip_tray_310mm). **Lift** extends Rainier’s central post by 218 mm. Each 180 mm opening clears the rectangular collision box of the [closed umbrella](http://localhost:3019/?id=pbr_umbrella) on a centered vertical insertion path. Remove contents before pulling **Tray** forward by 86 mm. Contact blocks approximate the circular walls. The model is empty and has no water simulation.
 
+## [Tangelo citrus juicer](http://localhost:3019/?sort=latest&id=tangelo_citrus_juicer)
+
+![Tangelo ready](workbench/tangelo_citrus_juicer.webp) ![Spout parked](workbench/tangelo_citrus_juicer-travel.webp)
+
+Compare the [juice fountain](http://localhost:3019/?id=juice_fountain). Tangelo uses a tapered reamer with ten twisting ribs and two radial sweepers above a ring strainer. **Run / stop** toggles the illustrated 45 rpm drive. **Reverse** changes direction when stopped. **Tip spout** pivots the channel up by 46 degrees. The cone has stepped contacts. There is no fruit, extraction or flow model.
+
+## [Russet roller toaster](http://localhost:3019/?sort=latest&id=russet_roller_toaster)
+
+![Crumb pan in](workbench/russet_roller_toaster.webp) ![Crumb pan out](workbench/russet_roller_toaster-travel.webp)
+
+The [slot toaster](http://localhost:3019/?id=slot_toaster) loads from above. Russet has a horizontal tunnel, eleven drive rollers, a guarded heating strip and a sliding crumb pan. **Run / stop** turns the rollers in Studio. **Speed** selects 6, 12 or 18 rpm. **Heat** toggles the glow during motion. Opening the pan interrupts both. Native rollers turn independently. The [bagel](http://localhost:3019/?id=pbr_bagel) fits the tunnel by bounding box. Transport by friction, heat transfer and browning are unverified.
+
+## [Chirp pickup pager](http://localhost:3019/?sort=latest&id=chirp_pickup_pager)
+
+![Pager docked](workbench/chirp_pickup_pager.webp) ![Pager checked out](workbench/chirp_pickup_pager-travel.webp)
+
+The [patient pager](http://localhost:3019/?id=patient_pager) is handheld. Chirp has a numbered puck on a 118 mm track. **Check out / return** moves it between the brass contacts and pickup stop. **Call** flashes the perimeter lens once per second at checkout. Press **End** or return the puck to clear the call. The puck stays captive. No radio, battery charge, sound or vibration is modeled.
+
+## [Dulce syrup station](http://localhost:3019/?sort=latest&id=dulce_syrup_station)
+
+![Cup under cocoa](workbench/dulce_syrup_station.webp) ![Cup under vanilla](workbench/dulce_syrup_station-travel.webp)
+
+Compare the single [condiment pump](http://localhost:3019/?id=condiment_pump). Dulce has independent spring heads and a sliding graduate. **Slide cup** selects a nozzle. At the matching stop **Cocoa** adds 15 ml and **Vanilla** adds 10 ml to a Studio counter. The counter rejects overfills beyond 100 ml. **Reset device** clears it. The printed divisions follow the tapered inner volume. Jars stay fixed and the cup stays empty. The native springs return independently.
+
+## [Clover steam trainer](http://localhost:3019/?sort=latest&id=clover_steam_trainer)
+
+![Wand raised](workbench/clover_steam_trainer.webp) ![Lance lowered](workbench/clover_steam_trainer-travel.webp)
+
+Compare the [milk frother](http://localhost:3019/?id=milk_frother). Clover has a sliding wand, fixed open bronze pitcher and a separate ribbed valve. **Move wand** lowers the lance. **Turn valve** controls an illustrative warming rate once the lance has completed 60% of its travel. In Studio, raising it closes the valve. The reading stops at 90°C. Use **Reset device** for another trial. There is no physical steam, pressure, liquid or temperature simulation.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -403,9 +433,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Sirocco, Tundra, Alder, Otter and Rainier compared with the louver bay, towel warmer, display hook, pet flap and tube stand](workbench/entry.png)
 
+![Tangelo, Russet, Chirp, Dulce and Clover compared with a juice fountain, slot toaster, handheld pager, condiment pump and milk frother](workbench/cafe.png)
+
 ## Release checks
 
-All sixty GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All sixty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

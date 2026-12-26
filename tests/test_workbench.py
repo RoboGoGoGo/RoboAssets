@@ -1235,3 +1235,113 @@ def test_rainier_umbrella_collider_clears_all_three_ring_guides_and_tray_walls()
     track = p["track_0"]
     assert track.center[1] - track.half[1] < com - tray.travel
     assert p["rod"].center[2] + lift.travel - p["rod"].half[2] < 0.34
+
+
+def test_tangelo_flutes_sweepers_and_chute():
+    from roboassets.originals.tangelo import shells
+
+    m = ra.load("tangelo_citrus_juicer")
+    p = {part.name: part for part in m.parts}
+    rotor, spout, *_ = m.joints
+    v, f, n, _ = shells(m)["cone"]
+    assert np.isfinite(n).all()
+    assert np.allclose(np.linalg.norm(n, axis=1), 1)
+    row = v[np.isclose(v[:, 2] + p["cone"].center[2], 0.212)]
+    r = np.linalg.norm(row[:, :2], axis=1)
+    assert np.sum((r > np.roll(r, 1)) & (r > np.roll(r, -1))) == 10
+    for i in range(2):
+        sweep = p[f"sweeper_{i}"]
+        radius = np.linalg.norm(abs(np.array(sweep.center[:2])) + sweep.half[:2])
+        assert radius < 0.080
+        assert sweep.center[2] - sweep.half[2] > 0.186
+    assert rotor.travel == 2 * np.pi
+    for q in np.linspace(0, spout.travel, 47):
+        t = spout.transform(q)
+        lip = t[:3, :3] @ p["lip"].center + t[:3, 3]
+        assert lip[1] < -0.147
+    assert lip[2] > 0.19
+
+
+def test_russet_bagel_corridor_and_crumb_pan_clearances():
+    m = ra.load("russet_roller_toaster")
+    length, width, height = np.ptp(ra.load("pbr_bagel").bounds, axis=0)
+    rollers = m.joints[:11]
+    centers = np.array([j.pivot[0] for j in rollers])
+    assert np.all(np.diff(centers) > 0.045)
+    assert length > 2 * max(np.diff(centers))
+    for part in m.parts:
+        if not part.collision:
+            continue
+        if part.link == "fixed":
+            # Unobstructed corridor along the X axis above the rollers.
+            assert (
+                part.center[2] + part.half[2] < 0.148
+                or part.center[2] - part.half[2] > 0.148 + height
+                or abs(part.center[1]) - part.half[1] > width / 2
+            )
+        if part.link == "crumbs":
+            assert abs(part.center[0]) + part.half[0] < 0.242
+            assert part.center[2] + part.half[2] < 0.091
+            assert part.center[2] - part.half[2] > 0.063 or part.center[1] < -0.14
+
+
+def test_chirp_pager_clears_bumpers_and_charger():
+    m = ra.load("chirp_pickup_pager")
+    p = {part.name: part for part in m.parts}
+    pager = m.joints[0]
+    coaster = p["coaster"]
+    assert np.isclose(coaster.center[0], p["charger"].center[0])
+    assert np.isclose(
+        coaster.center[2] - coaster.half[2], p["runner_0"].center[2] + p["runner_0"].half[2]
+    )
+    for part in m.parts:
+        if part.link != "pager":
+            continue
+        assert abs(part.center[1]) + part.half[1] < p["fence_1"].center[1] - p["fence_1"].half[1]
+        assert part.center[0] - part.half[0] > p["bumper_0"].center[0] + p["bumper_0"].half[0]
+        assert (
+            part.center[0] + part.half[0] + pager.travel
+            < p["bumper_1"].center[0] - p["bumper_1"].half[0]
+        )
+        assert (
+            part.center[0] - part.half[0] + pager.travel
+            > p["charger"].center[0] + p["charger"].half[0]
+        )
+
+
+def test_dulce_spouts_align_and_graduations_match_the_taper():
+    m = ra.load("dulce_syrup_station")
+    p = {part.name: part for part in m.parts}
+    cocoa, vanilla, cup = m.joints
+    glass = p["graduate"]
+    for j, x in ((cocoa, 0), (vanilla, cup.travel)):
+        port = p[j.name + "_port"]
+        assert np.allclose(port.center[:2], np.array(glass.center[:2]) + (x, 0))
+        assert port.center[2] - j.travel > glass.center[2] + glass.half[2]
+        assert j.spring.rest < 0
+    (top, z1), (bottom, z0) = glass.profile[-3:-1]
+    for i in range(10):
+        h = p[f"level_{i}"].center[2] - glass.center[2] - z0
+        assert 0 < h < z1 - z0
+        r = bottom + h * (top - bottom) / (z1 - z0)
+        volume = np.pi * h * (bottom**2 + bottom * r + r**2) / 3
+        assert np.isclose(volume * 1e6, (i + 1) * 10)
+
+
+def test_clover_probe_clears_pitcher_lip_and_floor():
+    m = ra.load("clover_steam_trainer")
+    p = {part.name: part for part in m.parts}
+    wand, valve = m.joints
+    rim = p["pitcher"].center[2] + p["pitcher"].half[2]
+    tip = p["tip"]
+    assert tip.center[2] - tip.half[2] > rim
+    assert tip.center[2] + tip.half[2] - 0.6 * wand.travel < rim
+    assert tip.center[2] - tip.half[2] - wand.travel > p["bottom"].center[2] + p["bottom"].half[2]
+    for k in range(24):
+        wall = p[f"pitcher_arc_{k}"]
+        for key in ("tip", "lance"):
+            part = p[key]
+            assert np.any(
+                abs(np.array(wall.center[:2]) - part.center[:2]) > wall.half[:2] + part.half[:2]
+            )
+    assert valve.pivot[0] - p["knob"].half[0] > p["bearing"].center[0] + p["bearing"].half[0]

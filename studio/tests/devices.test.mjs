@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1036,
+    1041,
   );
-  assert.equal(models.length, 2497);
-  assert.equal(cards.length, 672);
+  assert.equal(models.length, 2502);
+  assert.equal(cards.length, 677);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1090,4 +1090,74 @@ test("Otter reopens while closing, honors a presence signal and holds the clear 
   assert.equal(readout(d, s, {}), "HELD");
   s = advance(d, press(d, s, "Auto", {}), 4, {});
   assert.equal(readout(d, s, {}), "CLOSED");
+});
+
+test("Tangelo reverses only after stopping and the spout moves independently", () => {
+  const d = device("tangelo_citrus_juicer");
+  let s = advance(d, perform(d, ["Run / stop", "Reverse"]), 1, {});
+  assert.equal(pose(d, s, {}).rotor, 0.75);
+  assert.equal(readout(d, s, {}), "45 RPM FWD");
+  for (const key of ["Run / stop", "Reverse", "Tip spout", "Run / stop"])
+    s = press(d, s, key, {});
+  s = advance(d, s, 0.5, {});
+  assert.equal(pose(d, s, {}).rotor, 0.375);
+  assert.equal(pose(d, s, {}).spout, 1);
+  assert.equal(readout(d, s, {}), "45 RPM REV");
+  assert(!instrumentFor(d.id).move(s, "rotor", 0.7).running);
+});
+
+test("Russet couples all eleven rollers and cuts heat when the crumb pan moves", () => {
+  const d = device("russet_roller_toaster");
+  let s = advance(d, perform(d, ["Speed", "Run / stop", "Heat"]), 2, {});
+  for (let i = 0; i < 11; i++) assert.equal(pose(d, s, {})["feed_" + i], 0.4);
+  assert.equal(readout(d, s, {}), "HOT 12");
+  s = instrumentFor(d.id).move(s, "crumbs", 0.05);
+  assert(!s.running && !s.connected);
+  assert(!press(d, s, "Run / stop", {}).running);
+  s = press(d, s, "Crumb pan", {});
+  assert.equal(readout(d, s, {}), "OFF 12");
+});
+
+test("Chirp rings only at checkout, flashes and clears on the charging pad", () => {
+  const d = device("chirp_pickup_pager"),
+    ins = instrumentFor(d.id);
+  let s = perform(d, ["Call"]);
+  assert.equal(readout(d, s, {}), "DOCK");
+  s = press(d, ins.move(s, "pager", 0.85), "Call", {});
+  assert(!s.running);
+  s = press(d, ins.move(s, "pager", 1), "Call", {});
+  assert(ins.illuminated(s));
+  assert(!ins.illuminated(advance(d, s, 0.6, {})));
+  assert(ins.illuminated(advance(d, s, 1.1, {})));
+  assert(!press(d, s, "End", {}).running);
+  assert(!ins.move(s, "pager", 0).running);
+});
+
+test("Dulce counts only aligned doses under the graduate capacity", () => {
+  const d = device("dulce_syrup_station");
+  let s = perform(d, ["Vanilla", "Cocoa", "Cocoa", "Slide cup", "Vanilla"]);
+  assert.equal(readout(d, s, {}), "40 ML");
+  const misaligned = instrumentFor(d.id).move(s, "cup", 0.85);
+  assert.equal(press(d, misaligned, "Vanilla", {}).starboard, 10);
+  for (let i = 0; i < 7; i++) s = press(d, s, "Vanilla", {});
+  assert.equal(readout(d, s, {}), "100 ML");
+  assert.equal(s.port, 30);
+  assert.equal(s.starboard, 70);
+});
+
+test("Clover disables the valve until immersed and shuts off on lift or limit", () => {
+  const d = device("clover_steam_trainer"),
+    move = instrumentFor(d.id).move;
+  let s = perform(d, ["Turn valve"]);
+  assert(!s.running);
+  s = move(move(s, "wand", 0.6), "valve", 0.5);
+  s = advance(d, s, 10, {});
+  assert.equal(readout(d, s, {}), "35.0 C");
+  s = move(s, "wand", 0.45);
+  assert.equal(pose(d, s, {}).valve, 0);
+  assert.equal(readout(d, advance(d, s, 10, {}), {}), "35.0 C");
+  s = advance(d, move(move(s, "wand", 1), "valve", 1), 100, {});
+  assert.equal(readout(d, s, {}), "90.0 C");
+  assert(!s.running);
+  assert(!press(d, s, "Turn valve", {}).running);
 });

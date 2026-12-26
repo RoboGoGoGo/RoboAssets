@@ -2069,7 +2069,7 @@ prop_vintage_oil_lamp,ikea_20651019,0.6611,pbr_risbyn_rice_pendant,0.78241
 prop_vintage_pocket_watch,prop_pocket_watch,0.80993,prop_pocket_watch,0.89212
 prop_circuit_board,coffee_scale_165mm,0.72748,dock_pocket_radio,0.74002
 prop_megaphone_01,bumper_transistor_radio,0.67949,mini_maglite_pro,0.69167
-prop_retro_multimeter,pedal_board_monitor_amp,0.49554,otter_pet_passage,0.56747
+prop_retro_multimeter,clover_steam_trainer,0.50038,otter_pet_passage,0.56747
 two_pin_plug,pbr_satechi_m1_bluetooth_mouse,0.7755,grounded_plug,0.88645
 grounded_plug,mouse,0.76271,two_pin_plug,0.88645
 data_connector,streaming_remote,0.85908,ikea_70617457,0.92728
@@ -2264,6 +2264,8 @@ mavis_braille_cell,airtag_tracker,0.82778,pbr_pugg_chrome_clock,0.85841
 sirocco_wall_register,scan_star_wars_rogue_squadron_nintendo_64,0.82011,pbr_nattbad_speaker,0.91804
 tundra_boot_dryer,dock_field_radio,0.6957,cash_drawer_kiosk_register,0.74941
 otter_pet_passage,keypad_broadcast_radio,0.67649,pedal_board_stage_amp,0.78862
+chirp_pickup_pager,talkback_synth_module,0.68563,talkback_synth_module,0.76212
+clover_steam_trainer,bookshelf_speaker,0.73015,meridian_cell_tester,0.79197
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

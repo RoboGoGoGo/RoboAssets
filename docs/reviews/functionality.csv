@@ -10420,6 +10420,11 @@ tundra_boot_dryer,tundra_boot_dryer,electronics,articulated,,4,pass,,electronics
 alder_hook_rail,alder_hook_rail,entryway,articulated,,3,pass,,household,simulation,26496,1,7,3,3,0,,0,0
 otter_pet_passage,otter_pet_passage,electronics,articulated,,5,pass,,electronics,simulation,20706,1,13,7,4,0,petPassage,3,13
 rainier_umbrella_stand,rainier_umbrella_stand,entryway,articulated,,2,pass,,household,simulation,44316,1,6,3,3,0,,0,0
+tangelo_citrus_juicer,tangelo_citrus_juicer,countertop_machines,articulated,,4,pass,,kitchen,simulation,52272,1,12,6,4,0,citrusJuicer,3,3
+russet_roller_toaster,russet_roller_toaster,countertop_machines,articulated,,15,pass,,kitchen,simulation,42488,1,12,7,3,0,rollerToaster,4,4
+chirp_pickup_pager,chirp_pickup_pager,electronics,articulated,,3,pass,,electronics,simulation,14408,1,14,7,3,0,pickupPager,3,4
+dulce_syrup_station,dulce_syrup_station,countertop_machines,articulated,,3,pass,,kitchen,simulation,35750,1,17,9,4,0,syrupPump,3,3
+clover_steam_trainer,clover_steam_trainer,electronics,articulated,,2,pass,,electronics,simulation,26196,1,11,6,4,0,steamTrainer,2,3
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

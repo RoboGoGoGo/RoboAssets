@@ -542,6 +542,7 @@ chilled_box_module
 chime_xylophone_270mm
 chimney_liner
 chipset_heat_sink_72mm
+chirp_pickup_pager
 chisel_marker
 chocolate_bar
 chocolate_eclair
@@ -587,6 +588,7 @@ clock_radio_180mm
 clothes_hanger
 clothes_iron
 clothes_peg
+clover_steam_trainer
 club_sandwich
 club_settee
 clutch_arbor
@@ -971,6 +973,7 @@ drywall_joint_blade_73mm
 dual_channel_supply
 ducat_change_trainer
 duck_egg_carton_190mm
+dulce_syrup_station
 dumbbell
 dune_explorer_106mm
 dust_brush_200mm
@@ -6345,6 +6348,7 @@ rubber_dumbbell
 rubber_sweeper
 rubbing_alcohol_bottle
 running_shorts
+russet_roller_toaster
 rye_pan_loaf_108mm
 safety_gate
 safety_razor
@@ -7075,6 +7079,7 @@ tall_pantry
 tambourine
 tandem_chassis
 tandem_chess_clock
+tangelo_citrus_juicer
 tank_top
 tapas_dish_85mm
 tape_dispenser

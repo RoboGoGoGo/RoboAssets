@@ -336,6 +336,46 @@ try {
     () =>
       document.querySelector(".device-panel output")?.innerText === "CLOSED",
   );
+  await visit("tangelo_citrus_juicer&sort=latest");
+  await control("Reverse").click();
+  await control("Run / stop").click();
+  assert.equal(await output.innerText(), "45 RPM REV");
+  await control("Run / stop").click();
+  await control("Tip spout").click();
+  await visual(["cone", "sweeper_1", "lip", "gutter"]);
+  await visit("russet_roller_toaster&sort=latest");
+  await control("Run / stop").click();
+  await control("Heat").click();
+  assert.equal(await output.innerText(), "HOT 6");
+  await control("Crumb pan").click();
+  assert.equal(await output.innerText(), "PAN OPEN");
+  await visual(["feed_0_roll", "feed_10_stripe", "pan", "element"]);
+  await visit("chirp_pickup_pager&sort=latest");
+  await control("Check out / return").click();
+  await control("Call").click();
+  assert.equal(await output.innerText(), "CALL 17");
+  await visual(["whip", "lens", "face", "contact_0"]);
+  await control("Check out / return").click();
+  assert.equal(await output.innerText(), "DOCK");
+  await visit("dulce_syrup_station&sort=latest");
+  await control("Cocoa").click();
+  await control("Slide cup").click();
+  await control("Vanilla").click();
+  assert.equal(await output.innerText(), "25 ML");
+  await visual(["cocoa_nozzle", "vanilla_pad", "graduate", "level_9"]);
+  await visit("clover_steam_trainer&sort=latest");
+  await control("Move wand").click();
+  await control("Turn valve").click();
+  await page.waitForFunction(
+    () =>
+      parseFloat(document.querySelector(".device-panel output")?.innerText) >
+      21,
+  );
+  await control("Move wand").click();
+  const cloverReading = await output.innerText();
+  await page.waitForTimeout(300);
+  assert.equal(await output.innerText(), cloverReading);
+  await visual(["tip", "pitcher", "knob", "gland"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

@@ -1,3 +1,8 @@
+import { clover } from "./clover.ts";
+import { dulce } from "./dulce.ts";
+import { chirp } from "./chirp.ts";
+import { russet } from "./russet.ts";
+import { tangelo } from "./tangelo.ts";
 import { otter } from "./otter.ts";
 import { tundra } from "./tundra.ts";
 import { sirocco } from "./sirocco.ts";
@@ -33,6 +38,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  clover,
+  dulce,
+  chirp,
+  russet,
+  tangelo,
   otter,
   tundra,
   sirocco,
