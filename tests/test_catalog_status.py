@@ -1,0 +1,63 @@
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+import roboassets as ra
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_published_status_covers_every_preset_and_matches_evidence():
+    from examples.screen_catalog import STATUS, screen
+
+    statuses = json.loads(STATUS.read_text())
+    assert statuses == screen()
+    assert set(statuses) == {e.name for e in ra.search()}
+    active = {t.default_id for t in ra.designs(scope="active")}
+    assert active == set((ROOT / "docs/reviews/active-ids.txt").read_text().splitlines())
+    assert len(active) == 3839
+    assert len(ra.search(scope="active")) == 7979
+    assert len(ra.designs(scope="archive")) == 16830
+    assert len(ra.search(scope="archive")) == 17330
+    for design in ra.designs():
+        assert {ra.catalog_status(n) for n in design.preset_ids} == {statuses[design.default_id]}
+
+
+def test_held_ids_remain_addressable():
+    for name, status in [
+        ("spool_tree_supply_sewing_desk", "grid"),
+        ("anvil_to_tower", "modular"),
+        ("ikea_70421342", "photo"),
+        ("pbr_satechi_m1_bluetooth_mouse", "grasp"),
+        ("picardie_675", "preview"),
+        ("cheerios_box", "review"),
+    ]:
+        assert ra.catalog_status(name) == status
+        assert ra.load(name).name == name
+    assert not ra.search(scope="active", family="sewing_desks")
+    assert len(ra.search(scope="archive", family="sewing_desks")) == 100
+    assert ra.designs(scope="active", family="refrigerators")
+    with pytest.raises(KeyError):
+        ra.catalog_status("does_not_exist")
+    for search in (ra.search, ra.designs):
+        with pytest.raises(ValueError):
+            search(scope="typo")
+
+
+def test_unresolved_product_findings_stay_out_of_the_active_library():
+    for path in ["daily-review.csv", "reviews/ikea-triage.csv", "reviews/ikea-grasps.csv"]:
+        with (ROOT / "docs" / path).open(encoding="utf8") as f:
+            for row in csv.DictReader(f):
+                if (
+                    "left_gap_mm" in row
+                    and max(float(row[k]) for k in ("left_gap_mm", "right_gap_mm")) <= 1
+                ):
+                    continue
+                assert ra.catalog_status(row["id"]) != "active"
+
+
+def test_preview_dismissal_does_not_clear_unrelated_flags():
+    assert ra.catalog_status("refrigerator_four_door") == "active"
+    assert ra.catalog_status("cloth_grille_monitor_amp") == "grid"

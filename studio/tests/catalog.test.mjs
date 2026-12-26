@@ -38,15 +38,16 @@ const catalog = createCatalog(
 const { items, models, byName, base } = catalog;
 const read = (file) => readFileSync("public" + base + file);
 const packet = (id) => JSON.parse(read(id + ".json"));
+// The original release tests exercise every archived ID and download.
 const search = (route, saved = []) =>
-  catalog.search(route, new Set(saved)).result;
+  catalog.search({ reuse: "all", ...route }, new Set(saved)).result;
 const ids = (route) => search(route).map((m) => m.name);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
   assert.equal(models.length, 25309);
-  assert.equal(catalog.filters.family.length, 607);
+  assert.equal(catalog.filterOptions("all").family.length, 607);
   assert.equal(catalog.designs.length, 20669);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
@@ -54,7 +55,7 @@ test("every model, layout and downloadable file resolves in the static export in
   assert.equal(search({ section: "sets" }).length, 87);
   assert.equal(new Set(featured).size, featured.length);
   for (const name of featured) assert(byName.has(name), name);
-  const groups = catalog.search({}, new Set()).counts;
+  const groups = catalog.search({ reuse: "all" }, new Set()).counts;
   assert.equal(
     Object.values(groups).reduce((sum, n) => sum + n, 0),
     catalog.designs.length,
@@ -376,8 +377,10 @@ test("object library custom downloads preserve credit and distinguish scans from
     selected.map((item) => item.quality.references[0].source),
   );
   const index = JSON.parse(new TextDecoder().decode(files["index.json"]));
-  for (const item of selected)
+  for (const item of selected) {
     assert.deepEqual(index.origins[item.name], item.quality.origin);
+    assert.equal(index.catalogStatus[item.name], item.quality.status);
+  }
   assert.match(credits[0].credit, /Google LLC/);
   assert.match(credits[1].credit, /Poly Haven/);
   assert.equal(ids({ q: "google scanned objects" }).length, 850);
@@ -1095,9 +1098,58 @@ test("all ten refrigerators have animated kitchen models and searchable controls
   );
 });
 
-test("reuse filters partition all entries, keeping every width with its design", () => {
-  const groups = { grid: 9000, modular: 2940, review: 3709, strict: 5020 };
-  const seen = new Set();
+test("the active catalog excludes held IDs in search, Latest, width lookup and categories", () => {
+  const active = new Set(
+    readFileSync("../docs/reviews/active-ids.txt", "utf8").trim().split("\n"),
+  );
+  const browse = (route = {}) => catalog.search(route, new Set());
+  const initial = browse();
+  assert.equal(initial.total, 3839);
+  assert.equal(catalog.filters.family.length, 442);
+  assert.deepEqual(new Set(initial.result.map((m) => m.name)), active);
+  assert.equal(
+    Object.values(initial.counts).reduce((a, b) => a + b, 0),
+    active.size,
+  );
+  assert.deepEqual(
+    browse({ q: "sewing desk" }).result.map((m) => m.name),
+    ["sewing_desk"],
+  );
+  assert.equal(browse({ family: "sewing_desks" }).total, 0);
+  assert.equal(browse({ q: "zoom_lens_52mm" }).total, 0);
+  for (const sort of ["latest", "small", "large", "name"]) {
+    const { result } = browse({ sort });
+    assert.equal(result.length, active.size);
+    assert(result.every((m) => m.quality.status === "active"));
+  }
+  assert.equal(browse({ reuse: "archive" }).total, 16830);
+  assert.equal(browse({ reuse: "exclude" }).total, 8729);
+  assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
+  assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
+  const desk = "spool_tree_supply_sewing_desk";
+  assert.equal(byName.get(desk).quality.status, "grid");
+  assert.deepEqual(ids({ reuse: "grid", q: desk }), [desk]);
+  assert.deepEqual(
+    catalog
+      .search({ section: "saved" }, new Set([desk]))
+      .result.map((m) => m.name),
+    [desk],
+  );
+});
+
+test("every published preset has one status and widths inherit their design status", () => {
+  const groups = {
+    grid: 9000,
+    modular: 2940,
+    review: 3583,
+    photo: 133,
+    preview: 139,
+    grasp: 1035,
+  };
+  const statuses = JSON.parse(
+    readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
+  );
+  const seen = new Set(catalog.search({}, new Set()).result.map((m) => m.name));
   for (const [reuse, count] of Object.entries(groups)) {
     const route = readRoute(href({ reuse, sort: "latest" }).slice(1));
     assert.equal(route.reuse, reuse);
@@ -1111,26 +1163,10 @@ test("reuse filters partition all entries, keeping every width with its design",
       if (reuse === "modular") assert(m.components.length);
     }
   }
-  assert.deepEqual(seen, new Set(ids({})));
-  assert.equal(ids({ reuse: "exclude" }).length, 8729);
-  assert.equal(readRoute("?reuse=unknown").reuse, undefined);
-  assert.equal(ids({ reuse: "exclude", family: "sewing_desks" }).length, 0);
-  assert(ids({ reuse: "grid" }).includes("spool_tree_supply_sewing_desk"));
-  for (const { name, quality, components } of models) {
-    const expected =
-      quality.added_batch >= 36 && quality.added_batch <= 40
-        ? "grid"
-        : components.length &&
-            !["mount_socket", "slide_rail"].includes(components.at(-1))
-          ? "modular"
-          : undefined;
-    assert.equal(
-      quality.reuse === "review" ? undefined : quality.reuse,
-      expected,
-      name,
-    );
-  }
-  for (const [name, line] of catalog.widths) {
-    assert.equal(byName.get(name).quality.reuse, line[0].quality.reuse, name);
+  assert.deepEqual(seen, new Set(ids({ reuse: "all" })));
+  for (const m of models) {
+    assert.equal(m.quality.status, statuses[m.name], m.name);
+    const line = catalog.widths.get(m.name);
+    if (line) assert.equal(line[0].quality.status, m.quality.status, m.name);
   }
 });

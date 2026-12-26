@@ -10,6 +10,7 @@ from .library import (
     ENTRIES,
     _matches_product,
     _normalize,
+    _scope_ids,
     _validate_collection,
     load,
     product,
@@ -80,11 +81,22 @@ def design_for(name):
     return _BY_NAME[name]
 
 
-def designs(query="", *, family=None, motion=None, component=None, width_mm=None, collection=None):
+def designs(
+    query="",
+    *,
+    family=None,
+    motion=None,
+    component=None,
+    width_mm=None,
+    collection=None,
+    scope="all",
+):
     """One row per design. A width selects lines that can build that size, including
     intermediate widths. Collections here refer to the design’s default ID.
     Use search(width_mm=...) to look up stocked presets.
+    Pass scope="active" for the default Studio library.
     """
+    included = _scope_ids(scope)
     _validate_collection(collection)
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
@@ -92,7 +104,8 @@ def designs(query="", *, family=None, motion=None, component=None, width_mm=None
     return tuple(
         t
         for t in _TEMPLATES.values()
-        if (family is None or t.family == family)
+        if t.default_id in included
+        and (family is None or t.family == family)
         and (collection is None or _INDEX[t.default_id].collection == collection)
         and (motion is None or t.motion == motion)
         and (component is None or component in t.components)

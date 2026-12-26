@@ -14,7 +14,16 @@ from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .ggg import save_layout
 from .kits import dock
-from .library import COLLECTIONS, Entry, Product, load, product, product_variants, search
+from .library import (
+    COLLECTIONS,
+    Entry,
+    Product,
+    catalog_status,
+    load,
+    product,
+    product_variants,
+    search,
+)
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
 from .observations import Observation, ObservationLibrary, build_collection
@@ -111,6 +120,7 @@ __all__ = [
     "oven",
     "rack",
     "search",
+    "catalog_status",
     "sideboard",
     "sink",
     "storage",

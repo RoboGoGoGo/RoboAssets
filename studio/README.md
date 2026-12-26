@@ -2,37 +2,46 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
-**[Operate 2000](../docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=operate+2000) · [Inventory](../docs/operate.csv)
+**[3,839 active entries](http://127.0.0.1:3019/)** · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
+
+Choose **Filters → Catalog status** to inspect held entries. Direct links, Saved and historical downloads still include archived models.
+
+<details>
+<summary>Archived template packs and interaction examples</summary>
+
+**[Operate 2000](../docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=operate+2000) · [Inventory](../docs/operate.csv)
 
 Use **Run cycle** or the individual sliders on all 2,000 bench instruments. Twenty families combine ten tool configurations with ten storage bases. Each assembly has working equipment and at least one drawer. Material changes and sensor output are outside the simulation.
 
 Open the [Spool Tree supply sewing desk](http://127.0.0.1:3019/?id=spool_tree_supply_sewing_desk). Under **Motion preview**, position the machine on the desk, choose **One stitch** or **Sew seam**, then **Reload fabric**. All [100 existing sewing desks](../docs/craft.md#sewing) support this operation.
 
-**[Craft 2000](../docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=craft+2000) · [Inventory](../docs/craft.csv)
+**[Craft 2000](../docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=craft+2000) · [Inventory](../docs/craft.csv)
 
 Explore sewing desks, music production stations, florist counters and coffee bars with 1,050 hinges and 1,410 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
 
-**[Habitat 2000](../docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=habitat+2000) · [Inventory](../docs/habitat.csv)
+**[Habitat 2000](../docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=habitat+2000) · [Inventory](../docs/habitat.csv)
 
 Browse 20 families of original designs. The 400 entryway benches, screen consoles, potting stations and laundry units have 440 hinges and 1,000 slides. Another 1,600 rigid configurations cover kitchen appliances, electronics, tools, garden equipment, drums and wooden toys. Each family combines ten bases with ten options.
 
-**[Living 2000](../docs/living.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=living+2000) · [Inventory](../docs/living.csv)
+**[Living 2000](../docs/living.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=living+2000) · [Inventory](../docs/living.csv)
 
 Explore 2,000 RoboAssets configurations across 20 families. The 400 desks, washstands, workbenches and café counters include 1,430 moving hinges and slides. The other 1,600 are rigid models of kitchenware, electronics, tools, garden equipment, furniture and toys.
 
-**[1,000 original designs](../docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=originals+1000) · [Inventory](../docs/originals.csv)
+**[Originals 1000 configurations](../docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=originals+1000) · [Inventory](../docs/originals.csv)
 
 200 interactive cabinets have 560 hinges and 460 slides. The other 800 rigid designs cover cameras, hand tools, audio equipment, espresso machines, chairs, lamps and pottery.
+
+</details>
 
 **Model origin** · [Created by RoboAssets](http://127.0.0.1:3019/?origin=created) · [Adapted from others](http://127.0.0.1:3019/?origin=adapted)
 
 Origin describes who built the 3D model. An original model can represent a reference product. Adaptations credit the source of the mesh or robot design. See `ra.quality(name).origin`, the catalog audit or the `origins` field in a saved ZIP for source, license and modification details. Panda models have original geometry and adapted engineering data.
 
-**[Object library](../docs/captures.md)** · [Browse all 1,000](http://127.0.0.1:3019/?sort=latest&q=object%20library) · [Sources and licenses](../docs/captures.csv)
+**[Object library](../docs/captures.md)** · [Browse all 1,000](http://127.0.0.1:3019/?reuse=all&sort=latest&q=object%20library) · [Sources and licenses](../docs/captures.csv)
 
 850 Google Research scans and 150 Poly Haven props include textured GLBs and estimated rigid box proxies. Some scans show packaged products or separate color variants.
 
-The model library has **20,669 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
+The [full release](http://127.0.0.1:3019/?reuse=all) has 20,669 cards. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](../docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
@@ -42,13 +51,13 @@ Search for [textured PBR](http://127.0.0.1:3019/?q=textured+pbr&sort=latest) to 
 
 Compare the [16 loose ingredients for sorting](http://127.0.0.1:3019/?collection=products&family=produce&action=sort). Select the fig and chestnut mushroom to compare their grasp heights at the same 48 mm width.
 
-Browse the [218 everyday products](http://127.0.0.1:3019/?collection=products&q=consumer218) added across 28 families. Try `Exodia`, `Klein Tools`, `Cheerios` or `Duncan Imperial` to find individual models.
+Browse the [218 everyday products](http://127.0.0.1:3019/?reuse=all&collection=products&q=consumer218) added across 28 families. Try `Exodia`, `Klein Tools`, `Cheerios` or `Duncan Imperial` to find individual models.
 
-The collection tabs filter by individual preset. [Real Products](http://127.0.0.1:3019/?collection=products) groups 6,282 directly sourced models into 6,278 cards. Select a package under **Other models of this product** to switch IDs. [Parametric Assets](http://127.0.0.1:3019/?collection=parametric) contains configurable widths and modular products. [Simulation Components](http://127.0.0.1:3019/?collection=simulation) includes standalone props and mechanical test fixtures. **All designs** keeps every design available. Saved models retain their individual IDs across collections.
+The collection tabs filter by individual preset. The following counts include archived entries. [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) groups 6,282 directly sourced models into 6,278 cards. Select a package under **Other models of this product** to switch IDs. [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) contains configurable widths and modular products. [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) includes standalone props and mechanical test fixtures. **All designs** respects the selected catalog status. Saved models retain their individual IDs across collections.
 
 Try [Nalgene 500 mL](http://127.0.0.1:3019/?collection=products&q=Nalgene+500+mL) to compare three lab bottles of the same capacity. Each lists the manufacturer's nominal closure size, bore and model number. Use `ra.ScrewCap` in Python to release the lid.
 
-Search for [French’s Classic Yellow Mustard](http://127.0.0.1:3019/?q=frenchs+mustard) or `mustard_squeeze_bottle` to find the same model. All 356 retail models, the 198 additions in Studio 200, all 1,000 designs in Home 200, Spaces 200, Objects 200, Motion 200 and Access 200, the 2,390 additional IKEA SKUs, 1,000 everyday products, 850 scans, and 488 earlier designs have direct product examples. Search [Q1](http://127.0.0.1:3019/?q=Q1) for presets with direct examples or [Q0](http://127.0.0.1:3019/?q=Q0) for those without one. Search [related Isuzu](http://127.0.0.1:3019/?q=related+Isuzu) to find assemblies by their component examples. [Unsourced](http://127.0.0.1:3019/?q=unsourced) lists models without any external reference. Ordinary product searches exclude comparisons. **Model details** shows the catalog group, collider count and interaction annotations. The [catalog audit](../docs/quality-0.21.0.zip) includes all 25,309 presets. Open a card and follow **reference product** to check the source. Studio keeps the stable ID for downloads and scene links. The geometry and labels are approximate. Source pages load only when you open the link.
+Search for [French’s Classic Yellow Mustard](http://127.0.0.1:3019/?q=frenchs+mustard) or `mustard_squeeze_bottle` to find the same model. All 356 retail models, the 198 additions in Studio 200, all 1,000 designs in Home 200, Spaces 200, Objects 200, Motion 200 and Access 200, the 2,390 additional IKEA SKUs, 1,000 everyday products, 850 scans, and 488 earlier designs have direct product examples. Search [Q1](http://127.0.0.1:3019/?q=Q1) for presets with direct examples or [Q0](http://127.0.0.1:3019/?q=Q0) for those without one. Search [related Isuzu](http://127.0.0.1:3019/?reuse=all&q=related+Isuzu) to find assemblies by their component examples. [Unsourced](http://127.0.0.1:3019/?q=unsourced) lists models without any external reference. Ordinary product searches exclude comparisons. **Model details** shows the catalog group, collider count and interaction annotations. The [catalog audit](../docs/quality-0.21.0.zip) includes all 25,309 presets. Open a card and follow **reference product** to check the source. Studio keeps the stable ID for downloads and scene links. The geometry and labels are approximate. Source pages load only when you open the link.
 
 For an intermediate width, search for [Sandstone citadel 191 mm](http://127.0.0.1:3019/?q=sandstone+citadel+191+mm) and open the result. **Use in Python** sets `width_mm=191` in the copied example. Edit this value to build the model at any whole millimetre between 134 and 226. The preview, measurements and downloads stay at the selected preset.
 

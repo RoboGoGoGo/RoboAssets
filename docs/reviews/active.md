@@ -1,0 +1,56 @@
+# Active library and archive
+
+[Open Studio](http://127.0.0.1:3019/) · [Active model IDs](active-ids.txt) · [Status of every preset](../../src/roboassets/data/catalog_status.json) · [Archive](http://127.0.0.1:3019/?reuse=archive)
+
+The default model library contains **3,839 entries in 442 families**. Each adjustable design gets one card. Its five published widths share the same status. The 16,830 archived entries remain accessible by ID so existing projects still load. No meshes or mechanisms were rebuilt in this cleanup.
+
+Active means the entry has no unresolved flag from the checks below. It does not guarantee photorealism, uniqueness, reliable contact, or fidelity to a commercial product. Archived models can still have legitimate uses. For example, a scan with a poor grasp target may be useful for rendering.
+
+| Primary status | Entries | Presets | Reason |
+| --- | ---: | ---: | --- |
+| [Active](http://127.0.0.1:3019/) | 3,839 | 7,979 | No current hold |
+| [Grid](http://127.0.0.1:3019/?reuse=grid) | 9,000 | 9,000 | Ten choices on each of two axes in 90 families |
+| [Modular](http://127.0.0.1:3019/?reuse=modular) | 2,940 | 2,940 | Earlier combinations of interchangeable parts |
+| [Photo](http://127.0.0.1:3019/?reuse=photo) | 133 | 133 | Open comparisons with product photographs |
+| [Review](http://127.0.0.1:3019/?reuse=review) | 3,583 | 3,991 | Similar geometry, shared recipes or open everyday product findings |
+| [Preview](http://127.0.0.1:3019/?reuse=preview) | 139 | 231 | Similar appearance in side-by-side views |
+| [Grasp](http://127.0.0.1:3019/?reuse=grasp) | 1,035 | 1,035 | A lateral target is more than 1 mm from the visible mesh |
+| **Full release** | **20,669** | **25,309** | |
+
+## How to select models
+
+Studio uses the active library for ordinary searches, categories, comparisons and Latest. Under **Filters → Catalog status**, choose an archive reason or include all entries. A search with no results also offers **Search archive**. Removing the filter restores the active library. Direct links and Saved retain archived IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include archived models.
+
+The command line uses the active library for `list` and `designs`. Add `--scope archive` or `--scope all` to change it. Python keeps full-release lookup by default for compatibility with existing experiments and exporters. Use an explicit scope for new selections.
+
+```python
+import roboassets as ra
+
+designs = ra.designs(scope="active")  # one default ID per entry
+presets = ra.search(scope="active")   # includes alternate widths
+assert ra.catalog_status("spool_tree_supply_sewing_desk") == "grid"
+```
+
+## Evidence and limits
+
+The [reuse audit](reuse.md) identified 11,940 combinations and 3,709 other entries for review. The [product and interaction audit](interaction-audit.md) added 84 previously unflagged entries. The two follow-up checks below started with all 5,020 entries outside the original reuse queues. An entry can have multiple findings. The table assigns the first applicable archive reason in the order shown. Every [everyday product finding](../daily-review.csv) and every [photo comparison](ikea-triage.csv) remains outside the active library.
+
+- **Previews.** Matched all 25,309 released thumbnails to recorded SHA-256 digests. Compared the 9,252 remaining presets against all previews outside their own design. A candidate needs at least 98.5% silhouette intersection over union at 48 × 48, an aspect ratio factor at most 1.03 and median RGB distance at most 18. Reviewed [302 pairs](remaining-previews.csv) side by side. [43 dismissals](preview-dismissals.csv) record visible differences such as a ribbed filter versus a labeled can. They clear only the specified pair. Other flags still apply. These are thumbnail comparisons, with no new supplier photo verification.
+- **Grasp targets.** Checked the [7,665 remaining free presets](remaining-grasps.csv). Of these, 1,892 exposed both left and right sites. Measured their nearest triangle distances on the archived GLB in the rest pose. At least one gap exceeded 1 mm on 1,042, including 785 scans or props. Seven of those 1,042 already have a higher-priority hold. Blank measurements mean the named pair was unavailable. Sites can lie inside or outside the visual mesh. This test does not measure finger clearance or grasp success. The [earlier IKEA measurements](ikea-grasps.csv) also remain in force.
+
+## Reproduce
+
+With the checkout installed and the exchange dependencies available, run from the repository root.
+
+```sh
+python examples/audit_reuse.py
+python examples/audit_remaining_previews.py > /tmp/roboassets-preview-pairs.csv
+python examples/audit_remaining_grasps.py > /tmp/roboassets-grasp-gaps.csv
+cmp /tmp/roboassets-preview-pairs.csv docs/reviews/remaining-previews.csv
+cmp /tmp/roboassets-grasp-gaps.csv docs/reviews/remaining-grasps.csv
+python examples/screen_catalog.py
+python -m pytest -q tests/test_catalog_status.py
+npm --prefix studio run prepare:catalog
+```
+
+Reassess affected evidence when a model changes. Regenerate the status index from the evidence. Studio checks that every preset has a status before building. A new ID without a screening record stays out of active Python selections.

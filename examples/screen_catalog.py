@@ -1,0 +1,73 @@
+"""Reconcile every published preset with the 0.21.0 cleanup evidence."""
+
+import csv
+import io
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from zipfile import ZipFile
+
+import roboassets as ra
+
+ROOT = Path(__file__).resolve().parents[1]
+REVIEWS = ROOT / "docs/reviews"
+STATUS = ROOT / "src/roboassets/data/catalog_status.json"
+
+
+def read(name):
+    with (REVIEWS / name).open(encoding="utf8") as f:
+        return list(csv.DictReader(f))
+
+
+def screen():
+    with ZipFile(REVIEWS / "reuse.zip") as archive:
+        rows = list(csv.DictReader(io.StringIO(archive.read("reuse.csv").decode())))
+    defaults = {r["id"]: r["default_id"] for r in rows}
+    current = {n: t.default_id for t in ra.designs() for n in t.preset_ids}
+    if len(defaults) != len(rows) or defaults != current:
+        raise ValueError("Reconcile reuse records with every preset before publication")
+    flags = defaultdict(set)
+    for row in rows:
+        if row["status"] != "unflagged":
+            flags[row["default_id"]].add(row["status"])
+    for row in read("ikea-triage.csv"):
+        flags[defaults[row["id"]]].add("photo")
+    dismissed = {
+        (r["first"], r["second"]) for r in read("preview-dismissals.csv") if r["distinction"]
+    }
+    for row in read("remaining-previews.csv"):
+        pair = (row["first"], row["second"])
+        if pair in dismissed:
+            dismissed.remove(pair)
+            continue
+        for col in ("first", "second"):
+            flags[defaults[row[col]]].add("preview")
+    if dismissed:
+        raise ValueError(f"Stale preview decisions: {dismissed}")
+    remaining = read("remaining-grasps.csv")
+    expected = {
+        r["id"]
+        for r in rows
+        if r["status"] == "unflagged" and ra.design_for(r["id"]).motion == "free"
+    }
+    if len(remaining) != len(expected) or {r["id"] for r in remaining} != expected:
+        raise ValueError("Incomplete free-body screen")
+    for row in remaining + read("ikea-grasps.csv"):
+        if row["span_mm"] and max(float(row[k]) for k in ("left_gap_mm", "right_gap_mm")) > 1:
+            flags[defaults[row["id"]]].add("grasp")
+    # A design inherits the strongest hold on any of its widths.
+    priority = ("grid", "modular", "photo", "review", "preview", "grasp")
+    return {
+        n: next((k for k in priority if k in flags[d]), "active")
+        for n, d in sorted(defaults.items())
+    }
+
+
+if __name__ == "__main__":
+    status = screen()
+    STATUS.write_text(json.dumps(status, indent=2) + "\n")
+    active = [t.default_id for t in ra.designs() if status[t.default_id] == "active"]
+    (REVIEWS / "active-ids.txt").write_text("".join(n + "\n" for n in sorted(active)))
+    print("Entries", Counter(status[t.default_id] for t in ra.designs()))
+    print("Presets", Counter(status.values()))
+    print("Active families", len({ra.design_for(n).family for n in active}))

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Armchair,
   Blocks,
@@ -56,7 +56,7 @@ const icons = {
 const categoryKeys = Object.keys(categories) as Category[];
 const names: Record<Filter, string> = {
   origin: "Model origin",
-  reuse: "Template reuse",
+  reuse: "Catalog status",
   family: "Family",
   motion: "Motion",
   mechanism: "Mechanism",
@@ -232,7 +232,10 @@ export function FilterDialog({ close }: { close: () => void }) {
     Object.fromEntries(modelFilters.map((k) => [k, route[k]])),
   );
   const options = {
-    ...catalog.filters,
+    ...useMemo(
+      () => catalog.filterOptions(values.reuse),
+      [catalog, values.reuse],
+    ),
     origin: Object.keys(originLabels),
     reuse: Object.keys(reuseLabels),
     motion: Object.keys(motionLabels),
@@ -279,7 +282,14 @@ export function FilterDialog({ close }: { close: () => void }) {
                   />
                 ) : (
                   <select {...props}>
-                    <option value="">All</option>
+                    <option value="">
+                      {key === "reuse" ? "Active library" : "All"}
+                    </option>
+                    {values[key] && !options[key].includes(values[key]!) && (
+                      <option value={values[key]}>
+                        {optionName(key, values[key]!)}
+                      </option>
+                    )}
                     {options[key].map((id) => (
                       <option value={id} key={id}>
                         {optionName(key, id)}

@@ -280,6 +280,28 @@ if len(ENTRIES) != len(_INDEX):
     )
 
 
+@lru_cache(maxsize=1)
+def _catalog_statuses():
+    return json.loads(files("roboassets").joinpath("data/catalog_status.json").read_text())
+
+
+def catalog_status(name: str) -> str:
+    """Return active or the primary archive reason for a published preset."""
+    if name not in _INDEX:
+        raise KeyError(name)
+    return _catalog_statuses().get(name, "unscreened")
+
+
+def _scope_ids(scope):
+    if scope == "all":
+        return _INDEX
+    if scope not in ("active", "archive"):
+        raise ValueError("Choose active, archive or all")
+    active = scope == "active"
+    statuses = _catalog_statuses()
+    return {name for name in _INDEX if (statuses.get(name) == "active") == active}
+
+
 def product(name: str) -> Product | None:
     """Look up a real product reference by stable preset ID. Legacy IDs may lack one."""
     return _INDEX[name].product
@@ -298,8 +320,10 @@ def search(
     behavior=None,
     component=None,
     collection=None,
+    scope="all",
 ):
-    """Return matching entries sorted in catalog order. Filters combine with AND."""
+    """Search presets. Use scope="active" for Studio's default library."""
+    included = _scope_ids(scope)
     _validate_collection(collection)
     if motion is not None and motion not in ("free", "fixed", "articulated"):
         raise ValueError("Choose free, fixed or articulated motion")
@@ -310,7 +334,8 @@ def search(
     return tuple(
         e
         for e in ENTRIES
-        if (family is None or e.family == family)
+        if e.name in included
+        and (family is None or e.family == family)
         and (collection is None or e.collection == collection)
         and (motion is None or e.motion == motion)
         and (environment is None or e.environment == environment)

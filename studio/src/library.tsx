@@ -165,6 +165,7 @@ export function Card({
         <div className="card-title">
           {item.kind === "model" && item.quality?.origin && (
             <small className={"origin-label " + item.quality.origin.kind}>
+              {item.quality.status !== "active" ? "Archived · " : ""}
               {originLabel(item.quality.origin)}
             </small>
           )}
@@ -351,6 +352,14 @@ function Empty() {
       </Link>
       {!favorites && route.q && (
         <div className="cross-links">
+          {(!route.section || route.section === "models") && !route.reuse && (
+            <Link
+              className="link-text"
+              to={{ ...route, reuse: "archive", page: undefined }}
+            >
+              Search archive
+            </Link>
+          )}
           {(["models", "sets", "environments"] as const)
             .filter((s) => s !== (route.section ?? "models"))
             .map((section) => (
@@ -443,6 +452,7 @@ export function Library() {
           <div className="result-head">
             <p role="status">
               <strong>{format(result.length)}</strong>{" "}
+              {models && !route.reuse && "active "}
               {result.length === 1 ? noun.slice(0, -1) : noun}
               {models &&
                 !route.collection &&

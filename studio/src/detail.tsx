@@ -11,6 +11,8 @@ import { loadAsset, roomTarget, type Asset } from "./assets";
 import {
   collections,
   format,
+  holds,
+  inScope,
   href,
   kindLabels,
   itemTitle,
@@ -35,13 +37,14 @@ import { Viewport } from "./viewport";
 import type { Settings, Viewer } from "./viewer";
 
 function More({ item }: { item: Item }) {
-  const { catalog } = useStudio();
+  const { catalog, route } = useStudio();
   if (item.kind !== "model") return null;
   const layouts = catalog.items.filter(
     (i) => i.kind !== "model" && i.parts.includes(item.name),
   );
   const other = catalog.designs.filter(
     (m) =>
+      inScope(m, route.reuse) &&
       m.family === item.family &&
       m.name !== item.name &&
       (!item.line || m.line !== item.line),
@@ -67,7 +70,10 @@ function More({ item }: { item: Item }) {
         <>
           <div className="section-head">
             <h2>More in {label(item.family)}</h2>
-            <Link className="link-text" to={{ family: item.family }}>
+            <Link
+              className="link-text"
+              to={{ family: item.family, reuse: route.reuse }}
+            >
               View family <ChevronRight size={15} />
             </Link>
           </div>
@@ -76,7 +82,7 @@ function More({ item }: { item: Item }) {
               <Card
                 item={i}
                 key={i.name}
-                to={{ id: i.name, family: i.family }}
+                to={{ id: i.name, family: i.family, reuse: route.reuse }}
               />
             ))}
           </div>
@@ -220,7 +226,15 @@ export function Detail({ item }: { item: Item }) {
               {layout ? (
                 <span>{new Set(item.parts).size} distinct models</span>
               ) : (
-                <Link to={{ family: item.family }}>{label(item.family)}</Link>
+                <Link
+                  to={{
+                    family: item.family,
+                    reuse:
+                      item.quality?.status !== "active" ? "all" : route.reuse,
+                  }}
+                >
+                  {label(item.family)}
+                </Link>
               )}
               {!layout && item.handle && <span>{item.handle}</span>}
               {!layout && item.codes.map((c) => <code key={c}>{c}</code>)}
@@ -238,6 +252,11 @@ export function Detail({ item }: { item: Item }) {
             </div>
             {item.kind === "model" && item.quality && (
               <div className="room-summary">
+                {item.quality.status && item.quality.status !== "active" && (
+                  <p className="archive-notice">
+                    <strong>Archived</strong> · {holds[item.quality.status]}
+                  </p>
+                )}
                 {item.quality.origin && (
                   <p className="model-credit">
                     <Link to={{ origin: item.quality.origin.kind }}>

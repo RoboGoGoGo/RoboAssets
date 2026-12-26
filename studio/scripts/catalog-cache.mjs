@@ -25,9 +25,8 @@ export function catalogState(version) {
     "../LICENSE",
     "../LICENSE-CONTENT",
     "../docs/everyday.zip",
-    "../docs/reviews/grid-ids.txt",
-    "../docs/reviews/modular-ids.txt",
-    "../docs/reviews/review-ids.txt",
+    "scripts/status.mjs",
+    "../src/roboassets/data/catalog_status.json",
     "../docs/environments.zip",
     `../docs/studio-meshes-${version}.json.gz`,
     ...[

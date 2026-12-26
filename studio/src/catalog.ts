@@ -42,7 +42,7 @@ export interface Model extends Base {
     origin: ModelOrigin;
     grade: "Q0" | "Q1";
     added_batch: number;
-    reuse?: "grid" | "modular" | "review";
+    status: CatalogStatus;
     kind: string;
     group: string;
     definition: string;
@@ -469,13 +469,35 @@ export const sorts = {
 export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
-export const reuseLabels = {
-  exclude: "Hide template combinations",
-  strict: "Hide combinations and review flags",
-  grid: "10 × 10 templates only",
-  modular: "Modular combinations only",
-  review: "Other review flags only",
+export const holds = {
+  grid: "10 × 10 template combination",
+  modular: "Modular combination",
+  review: "Shared geometry, recipe or open product review",
+  photo: "Product photo needs review",
+  preview: "Similar model preview",
+  grasp: "Grasp point over 1 mm from the visible surface",
 } as const;
+export type CatalogStatus = "active" | keyof typeof holds;
+export const reuseLabels = {
+  all: "All entries including archive",
+  archive: "Archive only",
+  exclude: "Hide template combinations",
+  grid: "10 × 10 templates",
+  modular: "Modular combinations",
+  review: "Geometry and product review",
+  photo: "Photo review",
+  preview: "Similar previews",
+  grasp: "Grasp review",
+} as const;
+
+export function inScope(item: Model, scope?: string) {
+  const status = item.quality?.status;
+  if (scope === "all") return true;
+  if (!status) return false;
+  if (scope === "archive") return status !== "active";
+  if (scope === "exclude") return status !== "grid" && status !== "modular";
+  return status === (scope || "active");
+}
 export const modelFilters = [
   "reuse",
   "origin",
@@ -581,14 +603,7 @@ export const features = {
   powered: "Powered",
 };
 function matches(item: Model, r: Route) {
-  if (r.reuse) {
-    const group = item.quality?.reuse;
-    if (r.reuse === "exclude") {
-      if (group === "grid" || group === "modular") return false;
-    } else if (r.reuse === "strict") {
-      if (group) return false;
-    } else if (group !== r.reuse) return false;
-  }
+  if (!inScope(item, r.reuse)) return false;
   if (
     (r.collection && item.quality?.collection !== r.collection) ||
     (r.origin && item.quality?.origin?.kind !== r.origin) ||
@@ -776,7 +791,7 @@ export function createCatalog(manifest: Manifest) {
   const byName = new Map(all.map((item) => [item.name, item]));
   const models = manifest.items.filter((m): m is Model => m.kind === "model");
   const { designs, widths } = indexDesigns(models);
-  const families = options(models, (m) => m.family);
+
   const counts = new Map<string, number>();
   const priority = new Map(
     featured.map((name, i) => [name, i - featured.length]),
@@ -804,12 +819,16 @@ export function createCatalog(manifest: Manifest) {
     })
     .sort((a, b) => a.rank - b.rank)
     .map(({ item }) => item);
-  const filters = {
-    family: families,
-    material: options(models, (m) => m.materials),
-    action: options(models, (m) => m.interactions),
-    environment: options(models, (m) => m.environment ?? ""),
-  };
+  function filterOptions(scope?: string) {
+    const visible = models.filter((m) => inScope(m, scope));
+    return {
+      family: options(visible, (m) => m.family),
+      material: options(visible, (m) => m.materials),
+      action: options(visible, (m) => m.interactions),
+      environment: options(visible, (m) => m.environment ?? ""),
+    };
+  }
+  const filters = filterOptions();
   function search(
     route: Route,
     saved: ReadonlySet<string>,
@@ -962,6 +981,7 @@ export function createCatalog(manifest: Manifest) {
     designs,
     widths,
     filters,
+    filterOptions,
     search,
     base: `/catalog/${manifest.version}/`,
   };

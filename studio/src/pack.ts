@@ -113,6 +113,15 @@ export async function collect(
     coordinates: "Z up for placements and GGG. GLB files use glTF Y up.",
     selection: items.map((i) => i.name),
     objects,
+    catalogStatus: Object.fromEntries(
+      objects.map((id) => {
+        const model = catalog.byName.get(id);
+        return [
+          id,
+          model?.kind === "model" ? model.quality?.status : undefined,
+        ];
+      }),
+    ),
     origins: Object.fromEntries(
       objects.map((id) => {
         const model = catalog.byName.get(id);

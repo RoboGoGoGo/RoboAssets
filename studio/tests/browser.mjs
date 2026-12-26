@@ -134,6 +134,10 @@ try {
       ),
     "The live gallery must use the full model renders",
   );
+  await page
+    .locator(".result-head strong")
+    .filter({ hasText: "3,839" })
+    .waitFor();
   await shoot("library");
   assert(
     await page
@@ -164,10 +168,7 @@ try {
   await button("List view").click();
   await page.locator(".rows .card-size").first().waitFor();
   await field("Sort by").selectOption("name");
-  assert.equal(
-    await page.locator(".card h3").first().textContent(),
-    "Ab wheel",
-  );
+  assert.match(await page.locator(".card h3").first().textContent(), /^3M/i);
   await field("Sort by").selectOption("featured");
   await button("Grid view").click();
   await button("Filters").click();
@@ -236,6 +237,7 @@ try {
   assert.equal(await search.inputValue(), "RA101");
   await page.keyboard.press("/");
   await search.fill("cabover_drop_side");
+  await link("Search archive").click();
   await link("Open Cabover drop side").click();
   await ready("cabover_drop_side");
   await field("Chassis").selectOption("tandem_drop_side");
@@ -294,7 +296,8 @@ try {
   await link("Compare sizes").click();
   await page.locator('.drawing[data-status="ready"]').waitFor();
   assert.equal(await page.locator(".compare-titles h2").count(), 2);
-  await view("golf_ball");
+  await page.goto(origin + "/?reuse=all&id=golf_ball");
+  await ready("golf_ball");
   await link("Compare sizes").click();
   await page.getByLabel("Search comparison models").fill("table tennis ball");
   await page.getByRole("button", { name: /^Choose Table tennis ball/ }).click();
@@ -724,6 +727,8 @@ try {
     .click();
   await ready("ketchup_squeeze_bottle");
   await page.goto(origin + "/?q=anvil_to_tower");
+  await page.getByText("No matches", { exact: true }).waitFor();
+  await link("Search archive").click();
   await link("Simulation Components").click();
   await link("Open Anvil to tower").waitFor();
   await link("Parametric Assets").click();

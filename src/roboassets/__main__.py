@@ -4,7 +4,7 @@ import argparse
 import json
 from dataclasses import asdict
 
-from .library import COLLECTIONS, search
+from .library import COLLECTIONS, catalog_status, search
 from .quality import configurations, quality
 from .reference import REFERENCES, reference
 from .variants import create, designs
@@ -26,6 +26,7 @@ def main():
     browse.add_argument("--component")
     for command in (browse, find):
         command.add_argument("--collection", choices=COLLECTIONS)
+        command.add_argument("--scope", choices=("active", "archive", "all"), default="active")
     browse.add_argument(
         "--width-mm", type=int, help="Lines that can build this width, including intermediate sizes"
     )
@@ -47,7 +48,12 @@ def main():
             info = asdict(quality(args.name))
             print(
                 json.dumps(
-                    dict(id=args.name, **info, configurations=configurations(args.name)),
+                    dict(
+                        id=args.name,
+                        catalog_status=catalog_status(args.name),
+                        **info,
+                        configurations=configurations(args.name),
+                    ),
                     indent=2,
                     ensure_ascii=False,
                 )
@@ -61,6 +67,7 @@ def main():
             parser.error("Choose a positive width")
         for t in designs(
             args.query,
+            scope=args.scope,
             collection=args.collection,
             family=args.family,
             component=args.component,
@@ -78,6 +85,7 @@ def main():
             parser.error("Choose a positive width")
         for entry in search(
             args.query,
+            scope=args.scope,
             family=args.family,
             motion=args.motion,
             collection=args.collection,

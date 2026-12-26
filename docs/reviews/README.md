@@ -1,5 +1,7 @@
 # Catalog-wide visual audit
 
+[Current active library and archive](active.md) covers all 20,669 entries and 25,309 preset IDs.
+
 [Template reuse audit and exclusion lists](reuse.md) identify 9,000 entries from 10 × 10 templates, 2,940 earlier modular combinations and 3,709 other rows that need inspection. The earlier layout and file comparisons below missed most of the template reuse.
 
 [Current coverage](after-operate.zip) includes 25,309 presets across 20,669 designs. [Operate 2000](../operate.md) adds 20 families of equipment. The [100 existing sewing desks](../craft.md#sewing) retain their IDs, with working machine controls and updated exports. All 2,100 affected models are original configurations without commercial reference photos. Their dimensions and material choices are estimates.

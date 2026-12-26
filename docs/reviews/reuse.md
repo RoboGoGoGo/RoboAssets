@@ -9,7 +9,7 @@ The 20,669 catalog rows include **11,940 combinations**. Each row has a default 
 | [Other review flags](review-ids.txt) | 3,709 | 4,117 | Similar geometry, shared recipes or an open review |
 | No flag from these checks | 5,020 | 9,252 | Visual quality and distinctness remain unverified |
 
-In Studio, open **Filters → Template reuse**. [Hide template combinations](http://127.0.0.1:3019/?sort=latest&reuse=exclude) leaves 8,729 rows. [Hide combinations and review flags](http://127.0.0.1:3019/?sort=latest&reuse=strict) leaves 5,020. The filters affect library results. Saved assets, direct links and downloads keep their IDs. Each linked text file lists every affected preset, one ID per line.
+This is the historical baseline. The [current library](active.md) applies additional checks and uses the resulting status for default browsing. Each linked text file above lists every affected preset in its original group, one ID per line.
 
 ## Which rows were combined?
 

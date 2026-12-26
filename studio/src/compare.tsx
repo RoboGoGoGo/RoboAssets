@@ -86,13 +86,17 @@ function PickModel({
   close: () => void;
   choose: (model: Model) => void;
 }) {
-  const { catalog, saved } = useStudio();
+  const { catalog, saved, route } = useStudio();
   const [query, setQuery] = useState("");
   const [savedOnly, setSavedOnly] = useState(false);
   const choices = useMemo(() => {
     const list = catalog
       .search(
-        { q: query, section: savedOnly ? "saved" : "models" },
+        {
+          q: query,
+          reuse: route.reuse,
+          section: savedOnly ? "saved" : "models",
+        },
         saved,
         new Set(models.map((model) => model.name)),
       )
@@ -107,7 +111,7 @@ function PickModel({
       list.sort((a, b) => rank(a) - rank(b));
     }
     return list.slice(0, 60);
-  }, [catalog, saved, models, query, savedOnly]);
+  }, [catalog, saved, models, query, savedOnly, route.reuse]);
   return (
     <Dialog label={replace ? "Replace model" : "Add a model"} close={close}>
       <label className="search small">
