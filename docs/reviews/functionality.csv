@@ -10451,6 +10451,11 @@ koa_wheel_stand,koa_wheel_stand,workshop_tools,articulated,,3,pass,,tools,simula
 cicada_crossing_button,cicada_crossing_button,electronics,articulated,,2,pass,,electronics,simulation,39228,1,11,5,3,0,pedestrianCall,1,22
 pennant_gate_sign,pennant_gate_sign,transit_stops,articulated,,2,pass,,architecture,simulation,35566,1,23,14,3,0,boardingSign,2,62
 fjord_parking_hoop,fjord_parking_hoop,electronics,articulated,,3,pass,,electronics,simulation,27044,1,16,8,4,0,parkingHoop,2,2
+violet_fabric_shaver,violet_fabric_shaver,electronics,articulated,,3,pass,,electronics,simulation,45350,1,11,4,3,0,lintShaver,2,3
+calder_front_loader,calder_front_loader,electronics,articulated,,5,pass,,electronics,simulation,103066,1,15,5,2,0,frontLoader,4,11
+balsa_trouser_hanger,balsa_trouser_hanger,garment_care,articulated,,3,pass,,household,simulation,19162,1,9,4,3,0,garmentClip,3,17
+haze_dehumidifier,haze_dehumidifier,electronics,articulated,,4,pass,,electronics,simulation,30728,1,15,8,4,0,humidityControl,3,4
+lupin_shoe_tree,lupin_shoe_tree,garment_care,articulated,,3,pass,,household,simulation,16402,1,8,5,4,0,shoeTree,3,10
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

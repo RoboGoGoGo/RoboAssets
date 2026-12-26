@@ -2011,3 +2011,144 @@ def test_fjord_hoop_and_placard_stay_above_ground_and_clear_of_controls():
             assert (
                 inner > 0.1425 or abs(center[1]) - half[1] > 0.1265 or center[2] - half[2] > 0.12
             ), v.name
+
+
+def test_violet_guard_cutter_and_cup_clearance():
+    from roboassets.originals.violet import shells
+
+    m = ra.load("violet_fabric_shaver")
+    p = {v.name: v for v in m.parts}
+    cup, cutter, power = m.joints
+    meshes = shells(m)
+    foil = meshes["foil"][0] + p["foil"].center
+    assert len(foil) == 138 * 192
+    for k in range(3):
+        name = f"knife_{k}"
+        xyz = meshes[name][0] + p[name].center
+        assert np.linalg.norm((xyz - cutter.pivot)[:, :2], axis=1).max() < 0.034
+        assert xyz[:, 2].max() < foil[:, 2].min()
+        assert xyz[:, 2].min() > 0.069
+    for v in m.parts:
+        if v.link != "cup":
+            continue
+        lo = v.center - v.half - [0, cup.travel, 0]
+        hi = v.center + v.half
+        for f in m.parts:
+            if f.link == "fixed" and f.collision:
+                assert (hi < f.center - f.half).any() or (lo > f.center + f.half).any(), (
+                    v.name,
+                    f.name,
+                )
+    assert p["power_key"].center[2] - power.travel - p["power_key"].half[2] > 0.069
+
+
+def test_calder_open_hatch_and_full_basket_clearance():
+    m = ra.load("calder_front_loader")
+    door, drum, soap, dial, start = m.joints
+    assert start.spring
+    # Both panels may be open at once, including during a manual turn.
+    for p in m.parts:
+        if not p.collision:
+            continue
+        if p.link == "door":
+            for q in np.linspace(0, door.travel, 61):
+                mat = door.transform(q)
+                c = (mat @ [*p.center, 1])[:3]
+                h = np.abs(mat[:3, :3]) @ p.half
+                assert c[1] + h[1] < -0.296, p.name
+                assert c[2] + h[2] < 0.701
+        if p.link == "drum":
+            far = np.abs(np.subtract(p.center, drum.pivot)) + p.half
+            assert np.hypot(far[0], far[2]) < 0.248, p.name
+            assert p.center[1] - p.half[1] > -0.256
+            assert p.center[1] + p.half[1] < 0.224
+        if p.link == "drawer":
+            low = p.center - p.half - [0, soap.travel, 0]
+            high = p.center + p.half
+            for v in m.parts:
+                if v.link == "drawer" or not v.collision:
+                    continue
+                assert (low > v.center + v.half).any() or (high < v.center - v.half).any(), (
+                    p.name,
+                    v.name,
+                )
+
+
+def test_balsa_clips_clear_rail_and_open_both_gaps():
+    m = ra.load("balsa_trouser_hanger")
+    p = {v.name: v for v in m.parts}
+    hook, left, right = m.joints
+    for v in m.parts:
+        if v.link == "hook" and v.collision:
+            assert v.center[2] - v.half[2] > 0.0615
+    for j in (left, right):
+        assert j.spring
+        pad = p[j.name + "_grip"]
+        last = 0
+        for q in np.linspace(0, j.travel, 41):
+            mat = j.transform(q)
+            y = (mat @ [*pad.center, 1])[1]
+            half = np.abs(mat[:3, :3]) @ pad.half
+            gap = -y - half[1]
+            assert gap > last
+            last = gap
+            for v in m.parts:
+                if v.link == j.name and v.collision:
+                    c = (mat @ [*v.center, 1])[:3]
+                    h = np.abs(mat[:3, :3]) @ v.half
+                    assert c[2] - h[2] >= 0
+        # Minimum radial distance is invariant around the clip's X axis.
+        # The circumscribed radius includes the corners of the box contact.
+        for v in m.parts:
+            if v.link == j.name and v.collision:
+                nearest = np.maximum(0, np.abs(np.subtract(v.center[1:], j.pivot[1:])) - v.half[1:])
+                assert np.linalg.norm(nearest) > np.linalg.norm(p["rail"].half[1:])
+        assert last > 0.008
+
+
+def test_haze_tank_draw_and_outlet_clearance():
+    m = ra.load("haze_dehumidifier")
+    tank, flap, power, target = m.joints
+    assert power.spring and target.spring
+    for p in m.parts:
+        if p.link == "tank":
+            lo = p.center - p.half - [0, tank.travel, 0]
+            hi = p.center + p.half
+            for f in m.parts:
+                if f.link != "fixed" or not f.collision:
+                    continue
+                assert (hi < f.center - f.half).any() or (lo > f.center + f.half).any(), (
+                    p.name,
+                    f.name,
+                )
+        if p.link == "flap" and p.name != "shaft":
+            assert abs(p.center[0]) + p.half[0] < 0.1335
+            for q in np.linspace(0, flap.travel, 80):
+                mat = flap.transform(q)
+                z = (mat @ [*p.center, 1])[2]
+                assert z - (np.abs(mat[:3, :3]) @ p.half)[2] > 0.5285
+
+
+def test_lupin_telescoping_rails_and_split_clearance():
+    from roboassets.originals.lupin import shells
+
+    m = ra.load("lupin_shoe_tree")
+    p = {v.name: v for v in m.parts}
+    near, far, heel = m.joints
+    assert near.spring and far.spring and heel.spring
+    for j in range(2):
+        rail = p[f"slider_{j}"]
+        assert (
+            rail.center[0] - rail.half[0] + heel.travel
+            < p["bridge"].center[0] + p["bridge"].half[0] - 0.009
+        )
+        assert rail.center[1:] == p[f"bush_{j}"].center[1:]
+    meshes = shells(m)
+    for key, s in (("near", -1), ("far", 1)):
+        name = key + "_wood"
+        v = meshes[name][0] + p[name].center
+        assert (v[:, 1] * s).min() > p["web"].half[1]
+        assert v[:, 2].min() > -1e-8
+    for v in m.parts:
+        if v.link == "heel" and v.collision:
+            assert v.center[0] - v.half[0] > 0.0765

@@ -115,6 +115,7 @@ balcony_watering_can_130mm
 ball_transfer
 ball_valve
 balm_tube_44mm
+balsa_trouser_hanger
 banded_freight_crate
 bankers_lamp
 bar_archive_console
@@ -426,6 +427,7 @@ cake_flour
 cake_lift_fork_50mm
 cake_pan_310mm
 calculator
+calder_front_loader
 calendar_punch_154mm
 calf_roller_110mm
 calibration_hardcase_286mm
@@ -1411,6 +1413,7 @@ hat_rack_map_hall_bench
 hat_rack_parcel_hall_bench
 hat_rack_shoebox_hall_bench
 hat_rack_twin_hall_bench
+haze_dehumidifier
 headphones
 hearing_screening_unit
 heat_sink
@@ -4215,6 +4218,7 @@ lp_storage_console_960mm
 lug_wrench
 luggage_wheel_75mm
 lunchbox
+lupin_shoe_tree
 lyra_slide_viewer
 macaron
 machine_keypad_108mm
@@ -7461,6 +7465,7 @@ vine_tomato
 vinegar
 vinyl_console_960mm
 vinyl_cube
+violet_fabric_shaver
 vireo_service_call
 vise_slide
 vision_conveyor

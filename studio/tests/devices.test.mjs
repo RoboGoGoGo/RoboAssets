@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1064,
+    1069,
   );
-  assert.equal(models.length, 2525);
-  assert.equal(cards.length, 700);
+  assert.equal(models.length, 2530);
+  assert.equal(cards.length, 705);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1547,4 +1547,73 @@ test("Fjord interrupts, holds and reverses before reaching the ground", () => {
   assert.equal(readout(d, flat, {}), "OPEN");
   assert.equal(readout(d, press(d, flat, "Move", {}), {}), "UP");
   assert(advance(d, press(d, flat, "Move", {}), 0, {}).running);
+});
+
+test("Violet pauses the three knives on the first millimeter of cup travel", () => {
+  const d = device("violet_fabric_shaver");
+  const s = advance(d, perform(d, ["Power"]), 0.5, {});
+  assert.equal(pose(d, s, {}).cutter, 0.4);
+  const loose = instrumentFor(d.id).move(s, "cup", 1 / 41);
+  assert(!loose.running);
+  assert(!press(d, loose, "Power", {}).running);
+  const ready = press(d, loose, "Lint cup", {});
+  assert(!ready.running);
+  assert.equal(pose(d, ready, {}).cutter, 0.4);
+  assert(press(d, ready, "Power", {}).running);
+});
+
+test("Calder reverses, pauses, interlocks both openings and crosses all three stages", () => {
+  const d = device("calder_front_loader");
+  const start = "Run or pause";
+  const controls = instrumentFor(d.id);
+  let s = perform(d, ["Program", "Program", "Program", start]);
+  assert.equal(readout(d, s, {}), "WASH 26");
+  assert.equal(advance(d, s, 4, {}).turns, 0);
+  for (const key of ["door", "drawer"]) {
+    assert.equal(pose(d, controls.move(s, key, 1), {})[key], 0);
+    const blocked = controls.move(press(d, s, start, {}), key, 0.01);
+    assert(!press(d, blocked, start, {}).running);
+  }
+  s = advance(d, s, 12, {});
+  assert.equal(readout(d, s, {}), "RINSE 14");
+  const pause = press(d, s, start, {});
+  assert.equal(readout(d, pause, {}), "PAUSE");
+  s = advance(d, press(d, pause, start, {}), 8, {});
+  assert.equal(readout(d, s, {}), "SPIN 6");
+  s = advance(d, s, 6, {});
+  assert.equal(readout(d, s, {}), "DONE");
+  assert(!s.running);
+});
+
+test("Balsa swivels the hook without releasing the clips", () => {
+  const d = device("balsa_trouser_hanger");
+  const both = perform(d, ["Right clip", "Left clip", "Swivel"]);
+  assert.equal(readout(d, both, {}), "BOTH 90°");
+  assert.equal(readout(d, press(d, both, "Right clip", {}), {}), "LEFT 90°");
+  assert.equal(readout(d, press(d, both, "Left clip", {}), {}), "RIGHT 90°");
+});
+
+test("Haze stops at capacity and empties only on complete withdrawal", () => {
+  const d = device("haze_dehumidifier");
+  const full = advance(d, perform(d, ["Target", "Dry"]), 11, {});
+  assert.equal(readout(d, full, {}), "FULL");
+  assert(!full.running);
+  const drawer = instrumentFor(d.id);
+  const reseated = drawer.move(drawer.move(full, "tank", 0.95), "tank", 0);
+  assert(!press(d, reseated, "Dry", {}).running);
+  const empty = press(d, full, "Pull tank", {});
+  assert(!press(d, empty, "Dry", {}).running);
+  const started = press(d, press(d, empty, "Pull tank", {}), "Dry", {});
+  assert.equal(pose(d, advance(d, started, 1, {}), {}).flap, 1);
+  const done = advance(d, started, 10, {});
+  assert(!done.running);
+  assert.equal(readout(d, done, {}), "55/55%");
+});
+
+test("Lupin reads width and length from the separate leaves and heel", () => {
+  const d = device("lupin_shoe_tree");
+  const s = perform(d, ["Heel", "Far toe"]);
+  assert.equal(readout(d, s, {}), "316.0 × 105.6 mm");
+  assert.equal(readout(d, press(d, s, "Near toe", {}), {}), "316.0 × 113.6 mm");
+  assert.equal(readout(d, press(d, s, "Heel", {}), {}), "281.0 × 105.6 mm");
 });

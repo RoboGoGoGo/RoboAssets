@@ -2244,7 +2244,7 @@ pinion_angle_plate,signal_terminal,0.84986,side_dial_clock_radio,0.85336
 mallow_pet_feeder,access_pad_108mm,0.84998,energizer_a544,0.93753
 cove_entry_intercom,scan_philips_60ct_warm_white_led_smooth_mini_string_lights,0.82451,pedal_board_monitor_amp,0.90633
 aspen_towel_warmer,prop_portable_cassette_player,0.48691,prop_portable_cassette_player,0.52497
-mica_jewelry_cleaner,desktop_waveform_monitor,0.93167,ikea_90555651,0.94433
+mica_jewelry_cleaner,desktop_waveform_monitor,0.93167,calder_front_loader,0.95133
 badger_boot_cleaner,ikea_s49419647,0.85616,flight_battery,0.91893
 plover_turnstile,scan_star_wars_rogue_squadron_nintendo_64,0.43311,pbr_hyperx_omen_oled_34_inch_wqhd_360hz_gaming_monitor_o,0.36445
 puff_pressure_trainer,twin_aerial_field_radio,0.69458,telescoping_handle_cassette_unit,0.75235
@@ -2284,6 +2284,9 @@ elver_bench_extractor,handle_top_center_channel,0.89323,carry_bar_gig_amp,0.9201
 marlin_parking_meter,standing_lantern,0.60199,pbr_evedal_marble_lamp,0.73359
 cicada_crossing_button,pbr_jlab_jbuds_party_portable_bluetooth_speaker_navy,0.81558,airtag_tracker,0.858
 fjord_parking_hoop,lagoon_record_cleaner,0.63538,cash_drawer_store_terminal,0.71422
+violet_fabric_shaver,side_dial_bedside_radio,0.86279,outdoor_speaker_120mm,0.90248
+calder_front_loader,pbr_presonus_eris_sub8_studio_subwoofer,0.94776,ikea_00559615,0.95672
+haze_dehumidifier,eq_panel_bass_combo,0.9127,pbr_tjinga_dial_alarm,0.94948
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

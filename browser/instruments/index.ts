@@ -1,3 +1,8 @@
+import { lupin } from "./lupin.ts";
+import { haze } from "./haze.ts";
+import { balsa } from "./balsa.ts";
+import { calder } from "./calder.ts";
+import { violet } from "./violet.ts";
 import { fjord } from "./fjord.ts";
 import { pennant } from "./pennant.ts";
 import { cicada } from "./cicada.ts";
@@ -61,6 +66,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  lupin,
+  haze,
+  balsa,
+  calder,
+  violet,
   fjord,
   pennant,
   cicada,

@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Ninety-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Ninety-six new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -579,6 +579,36 @@ Compare the pole-mounted [departure board](http://localhost:3019/?id=departure_b
 
 Compare the [low parking rail](http://localhost:3019/?id=low_parking_rail) and [yard crossing arm](http://localhost:3019/?id=yard_crossing_arm_750mm). Fjord folds an arched hoop down over a parking space. **Move** starts a three-second stroke with an amber indicator. **Stop** holds the current angle. Press **Move** again to reverse direction. The native hinge and buttons move independently. Contacts follow the curved rail in segments. No vehicle or obstacle sensing.
 
+## [Violet fabric shaver](http://localhost:3019/?sort=latest&id=violet_fabric_shaver)
+
+![Violet seated](workbench/violet_fabric_shaver.webp) ![Violet cup out](workbench/violet_fabric_shaver-travel.webp)
+
+Compare the [lint brush](http://localhost:3019/?id=lint_brush) and [BÄSTIS roller](http://localhost:3019/?id=pbr_bastis_lint_roller). Press **Power** and look through the 138 apertures in the foil to follow the marked cutter. **Lint cup** opens the drawer in the handle and cuts power. Close the cup before restarting. The native guard has a solid contact disk. The shaver rests on its back and stays in place. No fabric cutting or fiber simulation.
+
+## [Calder front loader](http://localhost:3019/?sort=latest&id=calder_front_loader)
+
+![Calder closed](workbench/calder_front_loader.webp) ![Calder open](workbench/calder_front_loader-travel.webp)
+
+Compare the flat panel [dishwasher](http://localhost:3019/?id=dishwasher). Calder has an open annular gasket, side hinge, divided detergent drawer and a steel drum with four lifters. Cycle **Program** through wash, rinse, spin or a combined run. With both panels closed, **Run or pause** starts and pauses the cycle. Pause to open either panel. The sliders also permit hand turning the basket. Native links move independently. The door insert is opaque. Drum contacts approximate the cylinder in strips. Hose fittings stay fixed. Water, cloth and actual washing are omitted.
+
+## [Balsa trouser hanger](http://localhost:3019/?sort=latest&id=balsa_trouser_hanger)
+
+![Balsa relaxed](workbench/balsa_trouser_hanger.webp) ![Balsa squeezed](workbench/balsa_trouser_hanger-travel.webp)
+
+Compare the [bar hanger](http://localhost:3019/?id=clothes_hanger) and [wooden hanger](http://localhost:3019/?id=pbr_bumerang_wood_hanger). Each green thumb pad opens a separate sprung jaw. Studio holds the clip until the next press. **Swivel** turns the bent hook a quarter turn. The native hook has segmented contacts. The rail stays fixed. No draped garment or cloth grip.
+
+## [Haze dehumidifier](http://localhost:3019/?sort=latest&id=haze_dehumidifier)
+
+![Haze ready](workbench/haze_dehumidifier.webp) ![Haze drawer and flap travel](workbench/haze_dehumidifier-travel.webp)
+
+Compare the [air purifier](http://localhost:3019/?id=air_purifier). Haze has a tilting outlet above the fins and a low open reservoir. **Target** selects 65, 55 or 45 percent. **Dry** starts or stops a practice cycle. Studio removes one percentage point per second from a starting value of 72. The reservoir holds ten points. **Pull tank** stops the cycle. Fully extend the drawer to empty it. Close and restart as needed. The static level marks, inlet slots and outlet fins do not simulate liquids or airflow.
+
+## [Lupin shoe tree](http://localhost:3019/?sort=latest&id=lupin_shoe_tree)
+
+![Lupin relaxed](workbench/lupin_shoe_tree.webp) ![Lupin extended](workbench/lupin_shoe_tree-travel.webp)
+
+Compare the [shoe last](http://localhost:3019/?id=shoe_last). Lupin has a split carved forefoot and a separate heel block with paired telescoping rods. Pull the brass toe studs separately for 8 mm of travel per side. The heel adds up to 35 mm of length. Studio holds the extensions and displays length and width. The spine stays fixed. Each native slide has its own return spring. Box contacts approximate the contours. The model omits footwear and material deformation.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -611,9 +641,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Marlin, Koa, Cicada, Pennant and Fjord compared with a ticket machine, bike stand, call button, departure board and parking rail](workbench/fare.png)
 
+![Violet, Calder, Balsa, Haze and Lupin compared with a lint brush, dishwasher, clothes hanger, air purifier and shoe last](workbench/laundry.png)
+
 ## Release checks
 
-All ninety-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All ninety-six GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 
