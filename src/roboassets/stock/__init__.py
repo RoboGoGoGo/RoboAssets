@@ -264,6 +264,12 @@ def _design(spec, finish=None):
 
 def design_for_size(name):
     """Resolve surface detail for standalone products, stocked and intermediate widths."""
+    if name.startswith("study_"):
+        from .striking import study_design
+
+        study = study_design(name)
+        if study is not None:
+            return study
     if name in RECIPES.base:
         spec = RECIPES.base[name]
         return _design(spec) if spec.family in _PLANS else None

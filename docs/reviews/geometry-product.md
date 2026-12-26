@@ -2,7 +2,7 @@
 
 [Studio archive](http://localhost:3019/?reuse=review) · [Per-preset findings](geometry-product.csv)
 
-All **1,252 designs** remain archived. The starting revision was `fa56fc2`. The 1,652 presets include 400 alternative widths. Group by `default_id` when counting designs. The evidence column preserves the original pair, recipe or product finding. The 601 specific product concerns still need individual review. All physical estimates need confirmation.
+All **1,252 archive entries** remain archived. The starting revision was `fa56fc2`. The 1,652 presets include 400 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. The 601 specific product concerns still need individual review. All physical estimates need confirmation.
 
 ## Released models
 
@@ -20,13 +20,47 @@ The audit measures the distance from each declared site to the nearest triangle 
 
 Before promotion, compare all widths with siblings and appropriate product evidence. Inspect working and resting views, verify contact and primary use, then rebuild the affected downloads and repeat the catalog screens. A commercial name requires evidence for that product and variant. Record generic designs separately. The CSV is a record of the released geometry and has no authority to change visibility.
 
+## One adjustable striking tool
+
+[Before and after](../../studio/public/reviews/striking-tools.jpg) · [Size comparisons](../../studio/public/reviews/striking-widths.jpg) · [GLB and GGG review pack](../../studio/public/reviews/striking-studies.zip)
+
+The ten existing tool IDs previously shared a rectangular head and the same rubber mallet family reference. They now map to **one proposed design** with ten head configurations. Each includes a grip, a neck or ferrule and two named striking sites. Saved lengths are examples. Studio keeps the original model in the viewer and offers the separate repair under Archive review and Use in Python.
+
+```python
+from roboassets.stock.striking import striking_tool
+
+tool = striking_tool(head="panel_hammer", width_mm=273, grip_material="walnut")
+```
+
+Choose any whole length from 200 to 360 mm. The original line recalculates proportions and estimated mass. A grip cover of ash, walnut, rubber or leather changes the finish on the grip. The default uses the head configuration's original grip. Contact uses a single bulk friction estimate, and changing the cover leaves the total mass unchanged.
+
+| Head option | Construction |
+| --- | --- |
+| rubber_mallet | Waisted rubber drum, raised edges and eye plug |
+| carving_mallet | Axial turned bell, brass ferrule and circular striking section. At 280 mm the head is 84 mm in diameter, replacing the 104 × 63 mm cross section |
+| dead_blow_mallet | Gusseted housing, recessed bands in the grip and two end pads |
+| soft_face_hammer | Steel haft with opposing nylon and rubber inserts |
+| joiners_mallet | Flared block, squared grip and wedged through-tenon |
+| brass_hammer | Relieved brass billet, end grain and ring wedge |
+| panel_hammer | Narrow necks, one round and one square dressing face |
+| hide_mallet | Nested leather end layers and two flush rivets |
+| bench_mallet | Short metal socket with leather and brass tips |
+| paving_mallet | Overstrike guard, broad rubber block and two contrasting pads |
+
+We inspected all 50 exported sizes in Blender and compared all ten middle sizes with their archived models from the same viewpoint. Reverse and plan views check silhouettes. Tests cover dimensions and grip profiles at all 161 whole lengths per head. Each saved size has closed, connected parts, four surface sites, local grasp clearance, a 5 mm drop with reset, and two simulated impacts against a 60 g target. The layout check against 25,434 presets found no other design within the 1.5% threshold. The 50 GLBs differ from every released GLB checked.
+
+These are generic studies with estimated mass and dimensions. No exact supplier photo comparison was made. Grasping with a robot remains unverified. The rigid model uses a union of box envelopes. It omits material deformation, loose shot and replacement of the tips. Keep the hold until the physical limitations and remaining visual questions are resolved.
+
 ## Reproduce locally
 
 Prepare the Studio catalog, then run these commands with the exchange extras installed.
 
 ```sh
 npm --prefix studio run prepare:catalog
-python examples/audit_geometry_archive.py > /tmp/geometry-product.csv
+python examples/audit_geometry_archive.py --studio > /tmp/geometry-product.csv
 cmp /tmp/geometry-product.csv docs/reviews/geometry-product.csv
 python -m pytest -q tests/test_geometry_archive.py
 ```
+
+
+To regenerate the study pack, stage the GLBs with `python examples/export_striking_studies.py`. Render them with `python examples/review_glb.py build/geometry/*mm.glb --output build/geometry/renders --size 480` in a Blender Python environment. Inspect the views, then run `python examples/export_striking_studies.py --pack`. Run `python -m pytest -q tests/test_striking_studies.py` with RoboPhysics and python-fcl available.

@@ -90,3 +90,25 @@ test("Furniture keeps every unoccupied design and archives bundled props", () =>
     "tulip_tray_table",
   );
 });
+
+test("geometry checks use exact archived presets and studies stay out of the catalog", () => {
+  const checks = JSON.parse(readFileSync("data/geometry-checks.json"));
+  const measured = c.models.filter(
+    (m) => m.quality.status === "review" && m.motion === "free",
+  );
+  assert.deepEqual(
+    new Set(Object.keys(checks)),
+    new Set(measured.map((m) => m.name)),
+  );
+  const results = Object.values(checks);
+  assert.equal(results.filter((x) => x.missing).length, 287);
+  assert.equal(
+    results.filter((x) => x.gaps && Math.max(...x.gaps) > 1).length,
+    145,
+  );
+  assert.equal(results.filter((x) => x.collapsed).length, 5);
+  for (const model of measured) {
+    if (model.family === "mallets")
+      assert(!c.byName.has("study_" + model.name));
+  }
+});

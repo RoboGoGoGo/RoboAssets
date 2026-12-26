@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { defaultWidth } from "../../browser/designs";
+import checks from "../data/geometry-checks.json";
 import records from "../data/archive-evidence.json";
 import { archiveCounts, guidance, reasons } from "./archive";
 import {
@@ -100,6 +101,68 @@ export function ElectronicsNote({ item }: { item: Model }) {
   );
 }
 
+type SurfaceCheck = { gaps?: number[]; collapsed?: number; missing?: boolean };
+const surfaces: Record<string, SurfaceCheck> = checks;
+
+function GeometryCheck({ item }: { item: Model }) {
+  const check = surfaces[item.name];
+  if (!check) return null;
+  const gaps = check.gaps;
+  return (
+    <>
+      {check.missing && <p>No paired grasp sites identified on this preset.</p>}
+      {gaps && (
+        <p>
+          Distance to the archived mesh · Left {gaps[0]} mm · Right {gaps[1]}{" "}
+          mm.
+          {Math.max(...gaps) > 1 && " Check grasp placement before use."}
+        </p>
+      )}
+      {check.collapsed && (
+        <p>
+          Collapsed triangles excluded from the measurement · {check.collapsed}
+        </p>
+      )}
+      {item.family === "mallets" && (
+        <>
+          <p>
+            <strong>Proposed repair</strong> · The separate review pack adds two
+            grip points and two striking faces. The viewer still shows the
+            archived tool.
+          </p>
+          <p>
+            <a
+              className="link-text"
+              href="/reviews/striking-tools.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Before and after
+            </a>
+            {" · "}
+            <a
+              className="link-text"
+              href="/reviews/striking-widths.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Stock sizes
+            </a>
+            {" · "}
+            <a
+              className="link-text"
+              href="/reviews/striking-studies.zip"
+              download
+            >
+              Download striking tool variants
+            </a>
+          </p>
+        </>
+      )}
+    </>
+  );
+}
+
 export function ArchiveNote({
   item,
   reason,
@@ -169,6 +232,7 @@ export function ArchiveNote({
           </Link>
         </>
       )}
+      {reason === "review" && <GeometryCheck item={item} />}
       <p>{guidance[reason]}</p>
       <Link className="link-text" to={family}>
         Review {label(item.family)} in Archive

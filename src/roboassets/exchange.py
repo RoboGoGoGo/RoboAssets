@@ -373,6 +373,9 @@ def _glb(model):
                 )
                 and max(p.size) >= 0.02
             )
+            or model.name.startswith("study_")
+            and panels
+            and f.pattern in ("oak", "oak_cross", "brushed")
             or model.name in refrigerators.DESIGNS
             and (
                 p.name.endswith(("_panel", "_wall"))

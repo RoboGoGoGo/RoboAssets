@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_geometry_queue_has_each_archived_width_once():
     with (ROOT / "docs/reviews/geometry-product.csv").open() as stream:
         rows = list(csv.DictReader(stream))
+    from examples.audit_geometry_archive import studio_data
+
+    assert studio_data(rows) == json.loads((ROOT / "studio/data/geometry-checks.json").read_text())
     presets = {e.name for e in ra.search(scope="archive") if ra.catalog_status(e.name) == "review"}
     assert len(rows) == len(presets) == 1652
     assert {r["id"] for r in rows} == presets

@@ -9,7 +9,6 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
-import trimesh
 
 import roboassets as ra
 
@@ -25,6 +24,8 @@ def inventory():
 
 
 def check_mesh(data, model):
+    import trimesh
+
     scene = trimesh.load_scene(io.BytesIO(data), file_type="glb", process=False)
     mesh = scene.to_mesh()
     if not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
@@ -116,10 +117,31 @@ def screen():
         raise ValueError(rows.keys() - seen)
 
 
+def studio_data(rows):
+    """Keep contact measurements keyed to the actual width, including non-defaults."""
+    results = {}
+    for row in rows:
+        key = row["id"]
+        result = {}
+        if row["pair"] == "missing":
+            result["missing"] = True
+        elif row["pair"] != "fixed":
+            result["gaps"] = [float(row[k]) for k in ("left_gap_mm", "right_gap_mm")]
+        if int(row["collapsed_faces"]):
+            result["collapsed"] = int(row["collapsed_faces"])
+        if result:
+            results[key] = result
+    return results
+
+
 if __name__ == "__main__":
     import sys
 
-    for i, row in enumerate(screen()):
+    rows = list(screen())
+    if "--studio" in sys.argv:
+        path = ROOT / "studio/data/geometry-checks.json"
+        path.write_text(json.dumps(studio_data(rows), sort_keys=True, separators=(",", ":")) + "\n")
+    for i, row in enumerate(rows):
         if not i:
             writer = csv.DictWriter(sys.stdout, fieldnames=list(row), lineterminator="\n")
             writer.writeheader()

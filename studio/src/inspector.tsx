@@ -802,6 +802,20 @@ export function Usage({ item, asset }: { item: Item; asset: Asset }) {
     Number(width),
     adjustable ? instance?.name : undefined,
   );
+  const studyCode =
+    valid &&
+    item.kind === "model" &&
+    item.family === "mallets" &&
+    item.quality?.status === "review" &&
+    item.line
+      ? `from roboassets.stock.striking import striking_tool
+
+model = striking_tool(
+    head="${item.line}",
+    width_mm=${Number(width)},
+    grip_material=None,  # ash, walnut, rubber or leather
+)`
+      : undefined;
   return (
     <>
       <details
@@ -822,7 +836,9 @@ export function Usage({ item, asset }: { item: Item; asset: Asset }) {
             <label className="field">
               {instance
                 ? `Width for ${instance.name} (mm)`
-                : "Width in Python (mm)"}
+                : item.kind === "model" && item.family === "mallets"
+                  ? "Tool length in Python (mm)"
+                  : "Width in Python (mm)"}
               <input
                 type="number"
                 min={min}
@@ -849,6 +865,20 @@ export function Usage({ item, asset }: { item: Item; asset: Asset }) {
             </pre>
             <Copy title="Copy Python code" value={code} />
           </div>
+        )}
+        {studyCode && (
+          <>
+            <p>
+              Proposed repair at {Number(width)} mm · Requires this checkout of
+              RoboAssets.
+            </p>
+            <div>
+              <pre>
+                <code>{studyCode}</code>
+              </pre>
+              <Copy title="Copy study code" value={studyCode} />
+            </div>
+          </>
         )}
       </details>
       {item.kind === "environment" && (
