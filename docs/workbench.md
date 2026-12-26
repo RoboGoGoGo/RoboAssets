@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Fifty new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Fifty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -325,6 +325,36 @@ The [sweater board](http://localhost:3019/?id=sweater_folding_board) is a rigid 
 
 Compare the [wall button](http://localhost:3019/?id=call_button_85mm) and [stack light](http://localhost:3019/?id=signal_beacon). Vireo has a spring plunger in a turned brass cup and a two-sided HELP flag inside a vertical channel. **Call** lifts the flag 44 mm and lights the pilot. Press the top rail to **Acknowledge**. Only the bottom stop clears a call. The two native slides are independent. Signaling is local and silent.
 
+## [Vellum tracing board](http://localhost:3019/?sort=latest&id=vellum_tracing_board)
+
+![Vellum at zero](workbench/vellum_tracing_board.webp) ![Clips up and rule at the rear](workbench/vellum_tracing_board-travel.webp)
+
+Compare the standalone [drafting rule](http://localhost:3019/?id=drafting_rule_250mm) and [desk](http://localhost:3019/?id=drafting_desk). The archived [animation tablet](http://localhost:3019/?id=animation_tablet_242mm&reuse=archive) shares the low silhouette and has a side keypad. Vellum combines a luminous A3 tracing surface, two rear clips and a straightedge riding twin rails. **Power** enables the panel. **Brightness** cycles in 25% steps. Raise each clip with its tab. Drag **Rule** through 280 mm or tap either orange grip to step by 10 mm. The scale reads the front edge. Paper, drawing and optical transmission are outside this model.
+
+## [Secant angle rule](http://localhost:3019/?sort=latest&id=secant_angle_rule)
+
+![Blade closed](workbench/secant_angle_rule.webp) ![Rule at 180 degrees](workbench/secant_angle_rule-travel.webp) ![Rear view at 60 degrees](workbench/secant_angle_rule-sixty.webp)
+
+The [Pinion plate](http://localhost:3019/?id=pinion_angle_plate) tilts vertically. Secant opens in the plane of the bench. Its stock and ruled blade share the pivot as the origin for their inside edges. Rotate **Angle** through 180 degrees. **Hold** freezes the reading while the blade moves. **Miter** shows half the supplement for an equal pair of cuts. Studio shows the live reading. The static export has dashes. There is no cutting operation.
+
+## [Sienna pigment fan](http://localhost:3019/?sort=latest&id=sienna_pigment_fan)
+
+![Sienna stacked](workbench/sienna_pigment_fan.webp) ![All 24 colors exposed](workbench/sienna_pigment_fan-travel.webp)
+
+Compare the rigid [sample book](http://localhost:3019/?id=sample_book_150mm) and [leaf gauge](http://localhost:3019/?id=alignment_leaf_gauge_27mm). Five swatch cards rotate independently above a fixed umber card. Select any offset tab or tap the brass pivot for **Fan all**. Tap it again to stack the cards. The full spread covers 240 degrees. Checks verify that higher cards and tabs leave every lower chip and code clear from above. The coating colors are illustrative and vary with scene lighting.
+
+## [Mavis Braille cell](http://localhost:3019/?sort=latest&id=mavis_braille_cell)
+
+![Mavis blank](workbench/mavis_braille_cell.webp) ![All pins raised](workbench/mavis_braille_cell-travel.webp)
+
+The [alarm keypad](http://localhost:3019/?id=alarm_keypad_108mm) has a rigid grid of keys. Mavis uses six independently raised pins with 9 mm travel. Toggle **Dot 1** through **Dot 6**, select **Next letter** to cycle from a through z, or **Clear** the pins. Studio maps the enlarged cell to single lowercase letters using [Hadley’s Braille alphabet](https://hadleyhelps.org/sites/default/files/2023-08/BasicBraille_BrailleAlphabet_handout.pdf). Tests compare all 64 patterns to Unicode Braille cells. Other patterns display their active dot numbers. There is no speech, contraction handling or real-size tactile output.
+
+## [Rally knockdown game](http://localhost:3019/?sort=latest&id=rally_knockdown_game)
+
+![Rally standing](workbench/rally_knockdown_game.webp) ![Targets down](workbench/rally_knockdown_game-travel.webp)
+
+Compare the loose [table tennis paddle](http://localhost:3019/?id=table_tennis_paddle) and single [paddle switch](http://localhost:3019/?id=paddle_switch). Rally has five graduated targets on a common horizontal shaft. Push a numbered face down to its rubber stop to score. Raise it again to subtract. **Reset device** returns the row upright. Studio checks the stop positions for a maximum of 15 points. No projectile or automatic impact detection is included.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -339,9 +369,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Turner, Ducat, Larch, Selvedge and Vireo compared with a handheld scanner, coin tray, micrometer, sweater board and wall call button](workbench/market.png)
 
+![Vellum, Secant, Sienna, Mavis and Rally compared with a drafting rule, Pinion plate, leaf gauge, alarm keypad and paddle switch](workbench/drafting.png)
+
 ## Release checks
 
-All fifty GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All fifty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

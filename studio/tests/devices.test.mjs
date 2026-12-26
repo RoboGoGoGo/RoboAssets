@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1028,
+    1033,
   );
-  assert.equal(models.length, 2489);
-  assert.equal(cards.length, 664);
+  assert.equal(models.length, 2494);
+  assert.equal(cards.length, 669);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -939,4 +939,103 @@ test("Vireo latches repeat calls until the flag's lower stop", () => {
   assert.equal(pose(d, s, {}).flag, 0);
   assert.equal(ins.illuminated(s), false);
   assert.equal(readout(d, s, {}), "READY");
+});
+
+test("Vellum holds the right clip and rule position across a power cycle", () => {
+  const d = device("vellum_tracing_board"),
+    ins = instrumentFor(d.id);
+  let s = perform(d, [
+    "Left clip",
+    "Right clip",
+    "Power",
+    "Brightness",
+    "Left clip",
+    "Forward 10 mm",
+  ]);
+  assert.equal(readout(d, s, {}), "100% 0 MM");
+  for (let i = 0; i < 31; i++) s = press(d, s, "Back 10 mm", {});
+  assert.equal(pose(d, s, {}).rule, 1);
+  s = press(d, s, "Power", {});
+  assert.equal(ins.illuminated(s), false);
+  assert.deepEqual(ins.pose(s, {}), { left: 0, right: 1, rule: 1 });
+  s = ins.move(s, "rule", 0.25);
+  s = press(d, s, "Power", {});
+  assert.equal(readout(d, s, {}), "100% 70 MM");
+});
+
+test("Secant converts a held inside angle to two equal cuts from square", () => {
+  const d = device("secant_angle_rule");
+  let s = perform(d, ["Hold", "Miter"], { angle: 2 / 3 });
+  assert.equal(readout(d, s, { angle: 0.75 }), "H M 30.0°");
+  s = press(d, s, "Hold", { angle: 1 });
+  assert.equal(readout(d, s, { angle: 0.75 }), "M 22.5°");
+  assert.equal(readout(d, s, { angle: 1 }), "M 0.0°");
+  assert.equal(readout(d, press(d, s, "Miter", {}), { angle: 0.75 }), "135.0°");
+});
+
+test("Sienna opens, partially folds and restacks individual leaves", () => {
+  const d = device("sienna_pigment_fan");
+  let s = perform(d, ["Fan all", "Azure"]);
+  assert.equal(readout(d, s, {}), "4 / 5 AT STOP");
+  s = instrumentFor(d.id).move(s, "azure", 0.62);
+  assert.equal(pose(d, s, {}).azure, 0.62);
+  s = press(d, s, "Fan all", {});
+  assert.equal(readout(d, s, {}), "24 CHIPS");
+  s = press(d, s, "Fan all", {});
+  assert.deepEqual(instrumentFor(d.id).pose(s, {}), {
+    indigo: 0,
+    azure: 0,
+    pine: 0,
+    ochre: 0,
+    madder: 0,
+  });
+});
+
+test("Mavis decodes all 64 cells and advances through the alphabet with rollover", () => {
+  const d = device("mavis_braille_cell");
+  const letters = "⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵";
+  for (let mask = 0; mask < 64; mask++) {
+    const selected = [..."123456"].filter((n) => mask & (2 ** (Number(n) - 1)));
+    const s = perform(
+      d,
+      selected.map((n) => "Dot " + n),
+    );
+    const i = letters.indexOf(String.fromCodePoint(0x2800 + mask));
+    assert.equal(
+      readout(d, s, {}),
+      mask
+        ? (i < 0 ? "" : String.fromCharCode(97 + i) + " ") + selected.join("")
+        : "BLANK",
+    );
+    const q = pose(d, s, {});
+    for (const n of "123456")
+      assert.equal(q["dot_" + n], Number(selected.includes(n)));
+  }
+  let s = initial();
+  for (const chr of letters + "⠁") {
+    s = press(d, s, "Next letter", {});
+    assert.equal(s.value, chr.codePointAt(0) - 0x2800);
+  }
+  assert.equal(readout(d, press(d, s, "Clear", {}), {}), "BLANK");
+});
+
+test("Rally totals all combinations and drops a score when a target is lifted", () => {
+  const d = device("rally_knockdown_game");
+  for (let mask = 0; mask < 32; mask++) {
+    const s = perform(
+      d,
+      ["Far left", "Left", "Center", "Right", "Far right"].filter(
+        (_, i) => mask & (1 << i),
+      ),
+    );
+    const total =
+      (mask & 1 ? 2 : 0) +
+      (mask & 2 ? 3 : 0) +
+      (mask & 4 ? 5 : 0) +
+      (mask & 8 ? 3 : 0) +
+      (mask & 16 ? 2 : 0);
+    assert.equal(readout(d, s, {}), total + " / 15");
+    const lifted = instrumentFor(d.id).move(s, "target_3", 0.98);
+    assert.equal(readout(d, lifted, {}), total - (mask & 4 ? 5 : 0) + " / 15");
+  }
 });

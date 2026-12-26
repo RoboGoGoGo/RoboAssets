@@ -172,6 +172,10 @@ try {
           ),
         }));
     }
+    if (travel && rear && name === "secant_angle_rule")
+      posed = posed.map((j) =>
+        j.name === "angle" ? { ...j, travel: Math.PI / 3 } : j,
+      );
     // Show one moving element at a time when their paths cross.
     if (travel && name === "selvedge_folding_board")
       posed = posed.filter((j) => j.name === (rear ? "hem" : "right"));

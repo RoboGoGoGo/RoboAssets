@@ -10410,6 +10410,11 @@ ducat_change_trainer,ducat_change_trainer,electronics,articulated,,3,pass,,elect
 larch_parcel_gauge,larch_parcel_gauge,electronics,articulated,,5,pass,,electronics,simulation,10806,1,12,6,3,0,parcelGauge,2,2
 selvedge_folding_board,selvedge_folding_board,garment_care,articulated,,3,pass,,household,simulation,26550,1,10,5,2,0,garmentBoard,3,6
 vireo_service_call,vireo_service_call,electronics,articulated,,2,pass,,electronics,simulation,25116,1,11,5,2,0,serviceCall,2,4
+vellum_tracing_board,vellum_tracing_board,electronics,articulated,,5,pass,,electronics,simulation,39380,1,15,7,3,0,tracingBoard,6,6
+secant_angle_rule,secant_angle_rule,electronics,articulated,,3,pass,,electronics,simulation,25672,1,18,12,4,0,angleRule,2,2
+sienna_pigment_fan,sienna_pigment_fan,artists_tools,articulated,,5,pass,,tools,simulation,28488,1,67,32,2,0,swatchFan,6,6
+mavis_braille_cell,mavis_braille_cell,electronics,articulated,,8,pass,,electronics,simulation,25688,1,19,13,3,0,brailleCell,8,8
+rally_knockdown_game,rally_knockdown_game,table_games,articulated,,5,pass,,leisure,simulation,26292,1,16,8,4,0,knockdown,5,15
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

@@ -1005,3 +1005,126 @@ def test_vireo_flag_clears_channel_and_call_cap_stays_inside_the_bezel():
     for part in m.parts:
         if part.link == "call" and part.collision:
             assert part.center[2] - part.half[2] - call.travel > 0.030
+
+
+def test_vellum_rule_travel_and_clamps_clear_the_drawing_surface():
+    m = ra.load("vellum_tracing_board")
+    p = {part.name: part for part in m.parts}
+    rule, *others = m.joints
+    top = p["diffuser"].center[2] + p["diffuser"].half[2]
+    blade = p["blade"]
+    assert blade.center[2] - blade.half[2] > top
+    assert np.isclose(blade.center[1] - blade.half[1], p["index_0"].center[1])
+    assert np.isclose(blade.center[1] - blade.half[1] + rule.travel, p["index_28"].center[1])
+    for i in range(2):
+        shoe = p[f"carriage_{i}"]
+        assert shoe.center[1] - shoe.half[1] > p[f"stop_{i}_0"].center[1] + p[f"stop_{i}_0"].half[1]
+        assert (
+            shoe.center[1] + rule.travel + shoe.half[1]
+            < p[f"stop_{i}_1"].center[1] - p[f"stop_{i}_1"].half[1]
+        )
+    for j in others[:2]:
+        pad = p[j.name + "_pad"]
+        for q in np.linspace(0, j.travel, 40):
+            t = j.transform(q)
+            center = t[:3, :3] @ pad.center + t[:3, 3]
+            half = abs(t[:3, :3]) @ pad.half
+            assert center[2] - half[2] > top
+            assert center[1] - half[1] > blade.center[1] + rule.travel + blade.half[1]
+        assert center[2] - half[2] > top + 0.01
+
+
+def test_secant_inside_edges_intersect_on_axis_and_blade_clears_keys():
+    m = ra.load("secant_angle_rule")
+    p = {part.name: part for part in m.parts}
+    angle, *buttons = m.joints
+    arm = p["straightedge"]
+    assert np.isclose(p["fence"].center[1] + p["fence"].half[1], 0)
+    assert np.isclose(arm.center[1] - arm.half[1], 0)
+    for joint in buttons:
+        k = p[joint.name + "_key"]
+        assert k.center[2] - k.half[2] - joint.travel > p["stock"].center[2] + p["stock"].half[2]
+    for q in np.linspace(0, angle.travel, 181):
+        t = angle.transform(q)
+        end = t @ np.array([arm.center[0] + arm.half[0], 0, arm.center[2], 1])
+        assert np.isclose(np.arctan2(end[1], end[0]), q)
+        lo = t[:2, :3] @ arm.center - abs(t[:2, :3]) @ arm.half
+        hi = t[:2, :3] @ arm.center + abs(t[:2, :3]) @ arm.half
+        for joint in buttons:
+            k = p[joint.name + "_key"]
+            assert hi[0] < k.center[0] - k.half[0] or lo[1] > k.center[1] + k.half[1]
+    assert arm.center[2] - arm.half[2] > p["washer"].center[2] + p["washer"].half[2]
+
+
+def test_sienna_all_paint_chips_and_codes_are_visible_in_the_full_spread():
+    m = ra.load("sienna_pigment_fan")
+    p = {part.name: part for part in m.parts}
+    leaves = ["umber", *(j.name for j in m.joints)]
+    heights = [p[name + "_card"].center[2] for name in leaves]
+    assert min(np.diff(heights)) > 0.004
+    for a, b in zip(m.joints, m.joints[1:], strict=False):
+        left = p[a.name + "_tab"]
+        right = p[b.name + "_tab"]
+        assert left.center[0] + left.half[0] < right.center[0] - right.half[0]
+    for i, name in enumerate(leaves[:-1]):
+        for upper in m.joints[i:]:
+            # In the higher card's frame even the nearest corner of each
+            # color and code must clear both its body and projecting tab.
+            rotation = upper.transform(upper.travel)[:2, :2].T
+            if i:
+                lower = m.joints[i - 1]
+                rotation = rotation @ lower.transform(lower.travel)[:2, :2]
+            for swatch in range(4):
+                for mark in ("chip", "plate"):
+                    part = p[f"{name}_{mark}_{swatch}"]
+                    center = rotation @ part.center[:2]
+                    half = abs(rotation) @ part.half[:2]
+                    for tag in ("card", "tab", "heel"):
+                        obstruction = p[upper.name + "_" + tag]
+                        assert np.any(
+                            abs(center - obstruction.center[:2]) > half + obstruction.half[:2]
+                        )
+
+
+def test_mavis_layout_and_independent_pin_clearances():
+    m = ra.load("mavis_braille_cell")
+    p = {part.name: part for part in m.parts}
+    for i, j in enumerate(m.joints[:6]):
+        assert j.name == f"dot_{i + 1}"
+        pin = p[j.name + "_dome"]
+        assert np.sign(pin.center[0]) == (-1 if i < 3 else 1)
+        assert np.allclose(j.axis, [0, 0, 1]) and j.travel == 0.009
+        if i % 3:
+            above = p[m.joints[i - 1].name + "_rim"]
+            assert above.center[1] - above.half[1] > pin.center[1] + pin.half[1]
+        rim = p[j.name + "_rim"]
+        assert rim.center[1] - rim.half[1] > p["next_cap"].center[1] + p["next_cap"].half[1]
+        assert rim.center[1] + rim.half[1] < p["display"].center[1] - p["display"].half[1]
+        stem = p[j.name + "_stem"]
+        assert (
+            stem.center[2] - stem.half[2] + j.travel
+            < p[j.name + "_seal"].center[2] + p[j.name + "_seal"].half[2]
+        )
+
+
+def test_rally_sweeps_stay_in_separate_lanes_and_land_on_their_pads():
+    m = ra.load("rally_knockdown_game")
+    p = {part.name: part for part in m.parts}
+    base = p["board"].center[2] + p["board"].half[2]
+    for j in m.joints:
+        pad = p[j.name + "_pad"]
+        disk = p[j.name + "_disk"]
+        moving = [part for part in m.parts if part.link == j.name and part.collision]
+        for part in moving:
+            assert abs(part.center[0] - j.pivot[0]) + part.half[0] < 0.038
+        for q in np.linspace(0, j.travel, 46):
+            t = j.transform(q)
+            for part in moving:
+                center = t[:3, :3] @ part.center + t[:3, 3]
+                half = abs(t[:3, :3]) @ part.half
+                assert center[2] - half[2] > base
+                if part is disk:
+                    assert center[2] - half[2] + 1e-10 >= pad.center[2] + pad.half[2]
+        down = t[:3, :3] @ disk.center + t[:3, 3]
+        assert np.allclose(down[:2], pad.center[:2])
+        assert np.isclose(down[2] - disk.half[1], pad.center[2] + pad.half[2])

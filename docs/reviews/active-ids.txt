@@ -4253,6 +4253,7 @@ matcha_chawan
 matcha_cup_82mm
 matcha_tin_88mm
 math_lab_frame_206mm
+mavis_braille_cell
 mayonnaise_squeeze_bottle
 mead_06900
 meal_pill_sorter_140mm
@@ -6189,6 +6190,7 @@ rails_tea_trolley
 rain_barrel_300mm
 rainbow_ink_pad_95mm
 rainbow_stack_106mm
+rally_knockdown_game
 ramekin
 range_hood
 range_knob_36mm
@@ -6582,6 +6584,7 @@ screen_door
 scrub_brush
 sea_salt_mill_58mm
 sealed_drive_case
+secant_angle_rule
 sectional_sofa
 seed_dibber
 seed_mortar_135mm
@@ -6697,6 +6700,7 @@ shutter_slide_bolt_176mm
 shutter_slider
 side_plate
 sideboard
+sienna_pigment_fan
 sightseeing_coach_64mm
 signal_beacon
 signal_terminal
@@ -7412,6 +7416,7 @@ vanity_stool
 vanity_table
 vase
 vegetable_seed_tray_262mm
+vellum_tracing_board
 vented_produce_lug
 ventilation_block
 vesper_coffee_press

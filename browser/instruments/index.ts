@@ -1,3 +1,8 @@
+import { rally } from "./rally.ts";
+import { mavis } from "./mavis.ts";
+import { sienna } from "./sienna.ts";
+import { secant } from "./secant.ts";
+import { vellum } from "./vellum.ts";
 import { vireo } from "./vireo.ts";
 import { selvedge } from "./selvedge.ts";
 import { larch } from "./larch.ts";
@@ -25,6 +30,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  rally,
+  mavis,
+  sienna,
+  secant,
+  vellum,
   vireo,
   selvedge,
   larch,
