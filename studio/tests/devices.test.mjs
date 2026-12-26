@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync, inflateSync } from "node:zlib";
-import { createCatalog } from "../src/catalog.ts";
+import { category, createCatalog } from "../src/catalog.ts";
 import {
   initial,
   press,
@@ -33,8 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.length, 301);
-  assert.equal(cards.length, 141);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 945);
+  assert.equal(models.length, 2452);
+  assert.equal(cards.length, 581);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -123,4 +124,167 @@ test("dispense, stop, resume, empty, tare and reset", () => {
     "100 g",
   );
   assert.equal(readout(scale, initial(), {}), "0 g");
+});
+test("archive operation is independent of release status and packaging stays sealed", () => {
+  const archived = catalog.search(
+    { reuse: "archive", feature: "operate" },
+    new Set(),
+  ).result;
+  assert.equal(archived.length, 1455);
+  assert(archived.every((m) => m.quality.status !== "active" && operation(m)));
+  for (const id of [
+    "scan_asus_80211ac_dualband_gigabit_wireless_router_rtac68r",
+    "ikea_60638380",
+    "ikea_70405361",
+    "pbr_satechi_dual_vertical_laptop_stand",
+    "pbr_camera_lens",
+  ])
+    assert.equal(device(id), undefined, id);
+  assert.equal(device("startech_hb30a4aib").kind, "network");
+  assert.equal(
+    device("pbr_satechi_m1_bluetooth_mouse").bindings.sculpt_11,
+    "Scroll",
+  );
+});
+test("marked keys run simulated checkout, call, label and scan tasks", () => {
+  const checkout = device("card_terminal");
+  assert.equal(checkout.bindings.key_3_3, "OK");
+  assert.equal(
+    readout(checkout, perform(checkout, ["5", "3", "1", "DEL", "OK"]), {}),
+    "Paid 0.53",
+  );
+  const phone = device("desk_phone");
+  assert.equal(perform(phone, ["Call"]).running, false);
+  assert(perform(phone, ["1", "2", "3", "Call"]).running);
+  assert(!perform(phone, ["1", "2", "3", "Call", "End"]).running);
+  const printer = device("pbr_label_maker");
+  assert.equal(printer.bindings.box_5, "A");
+  assert.equal(perform(printer, ["A", "B", "Print"]).receipt, "AB");
+  const scanner = device("pbr_barcode_scanner");
+  assert.equal(scanner.bindings.box_9, "Scan");
+  assert.equal(perform(scanner, ["Scan", "Scan"]).value, 2);
+  assert.equal(perform(device("parcel_scanner"), ["7", "Scan"]).receipt, "7");
+  const keyboard = device("pbr_mechanical_keyboard");
+  assert.equal(keyboard.bindings.box_6, "Space");
+  assert.equal(perform(keyboard, ["A", "Space", "⇧", "C"]).text, "a C");
+});
+test("battery, link, queue and recorder tasks retain progress and stop", () => {
+  const cells = device("camera_cell_charger_120mm");
+  assert.equal(cells.bindings.body_6, "Connect");
+  assert.deepEqual(cells.emitters, ["body_8", "body_9"]);
+  const charger = device("pbr_satechi_qi2_trio_wireless_charging_pad");
+  assert.equal(charger.bindings.sculpt_5, "Connect");
+  const half = advance(charger, perform(charger, ["Connect"]), 25, {});
+  const paused = press(charger, half, "Stop", {});
+  assert.equal(advance(charger, paused, 5, {}).value, 50);
+  const full = advance(charger, press(charger, paused, "Connect", {}), 33, {});
+  assert(!full.running);
+  assert.equal(full.value, 100);
+  assert.equal(press(charger, full, "New battery", {}).value, 0);
+  const hub = device("desktop_usb_hub_110mm");
+  assert.equal(
+    perform(hub, ["Connect", "Send packet", "Disconnect cable", "Send packet"])
+      .value,
+    1,
+  );
+  const printer = device("pbr_laser_printer");
+  const done = advance(printer, perform(printer, ["Add page", "Print"]), 4, {});
+  assert.equal(done.value, 2);
+  assert(!done.running);
+  const mic = device("pbr_desk_microphone");
+  assert.equal(
+    readout(
+      mic,
+      press(mic, advance(mic, perform(mic, ["Record"]), 3, {}), "Stop", {}),
+      {},
+    ),
+    "3 s",
+  );
+});
+test("working light, fan, meter, projector, audio and game controls", () => {
+  const light = device("pbr_fado_globe");
+  assert.equal(light.emitter, "oval_2");
+  assert.equal(readout(light, perform(light, ["Power on", "Dim"]), {}), "50%");
+  assert.equal(device("bench_floodlight_135mm").emitters.length, 6);
+  const fan = device("tripod_propeller_fan");
+  assert.deepEqual(fan.rotor.blades, ["plate_3", "plate_4", "plate_5"]);
+  assert.equal(
+    advance(fan, perform(fan, ["Run fan", "Faster"]), 1, {}).turns,
+    0.72,
+  );
+  assert.equal(
+    device("standard_beam_projector").bindings.cylinder_15,
+    "Power on",
+  );
+  const probe = device("digital_meter");
+  assert.equal(
+    perform(probe, ["Measure", "Sample", "HOLD", "Sample"]).value,
+    1,
+  );
+  const audio = device("plinth_subwoofer");
+  assert.equal(
+    readout(
+      audio,
+      perform(audio, ["Power on", "Volume +", "Mute", "Mute"]),
+      {},
+    ),
+    "Volume · 55%",
+  );
+  const pad = device("pbr_game_controller");
+  assert.equal(perform(pad, [pad.bindings.box_22]).text, "B");
+});
+test("only the smart bulb kit exposes color controls", () => {
+  const kit = device("ikea_s29654971");
+  assert.equal(
+    readout(kit, perform(kit, ["Power on", "Blue"]), {}),
+    "Blue · 75%",
+  );
+  assert(!device("pbr_fado_globe").actions.includes("Blue"));
+});
+test("every electronics preset has a review and each bank resolves on the published geometry", () => {
+  const { designs, issues } = JSON.parse(
+    readFileSync("data/electronics-review.json"),
+  );
+  const checked = catalog.designs.filter((i) => category(i) === "electronics");
+  assert.deepEqual(
+    new Set(checked.map((i) => i.name)),
+    new Set(Object.keys(designs)),
+  );
+  for (const item of checked) {
+    assert(issues[designs[item.name]], item.name);
+    if (designs[item.name] === "package") assert(!operation(item), item.name);
+    if (
+      [
+        "portable_receivers",
+        "lab_instruments",
+        "instrument_amplifiers",
+        "portable_stereos",
+        "field_meters",
+        "bench_instruments",
+        "studio_audio",
+        "audio_processors",
+        "projection_units",
+        "air_circulators",
+        "studio_keyboards",
+      ].includes(item.family)
+    ) {
+      const d = device(item.name);
+      assert(Object.keys(d.bindings).length, item.name);
+      if (item.family === "portable_receivers") assert(d.display, item.name);
+    }
+  }
+});
+test("shortlist preserves the active and archived scopes", () => {
+  const feature = "electronics_review";
+  const active = catalog.search({ feature }, new Set()).result;
+  const held = catalog.search({ feature, reuse: "archive" }, new Set()).result;
+  assert.equal(active.length, 149);
+  assert.equal(held.length, 46);
+  assert.equal(held.filter((i) => i.quality.status === "grasp").length, 44);
+  assert.equal(held.filter((i) => i.quality.status === "review").length, 2);
+  assert(
+    [...active, ...held].every(
+      (i) => category(i) === "electronics" && operation(i),
+    ),
+  );
 });

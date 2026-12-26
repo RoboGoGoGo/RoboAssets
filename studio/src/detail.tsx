@@ -1,4 +1,4 @@
-import { ArchiveNote } from "./archivePanel";
+import { ArchiveNote, ElectronicsNote } from "./archivePanel";
 import { isArchive } from "./archive";
 import { EditPanel } from "./editPanel";
 import { useFurniture } from "./useFurniture";
@@ -298,6 +298,7 @@ export function Detail({ item }: { item: Item }) {
                     {holds[item.quality.review]}
                   </p>
                 )}
+                <ElectronicsNote item={item} />
                 {item.quality.origin && (
                   <p className="model-credit">
                     <Link to={{ origin: item.quality.origin.kind }}>

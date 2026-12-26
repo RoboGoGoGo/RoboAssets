@@ -1,13 +1,30 @@
+import {
+  electronics,
+  bindElectronics,
+  electronicStart,
+  electronicPress,
+  electronicReadout,
+  electronicTick,
+  type ElectronicKind,
+} from "./electronics.ts";
 // Deterministic task models. Time is simulation seconds. Rates are illustrative,
 // independent of the calibrated units used by the native RoboPhysics adapter.
 export type Positions = Record<string, number>;
 type Model = { name: string; family: string; quality?: { status?: string } };
 export type Hardware = {
   markings?: { part: string; text?: string }[];
-  parts: { name: string; visible: boolean; link: string }[];
+  parts: {
+    name: string;
+    visible: boolean;
+    link: string;
+    size?: number[];
+    center?: number[];
+    finish?: { rgb?: number[] };
+  }[];
   joints: { name: string; travel: number }[];
 };
 type Kind =
+  | ElectronicKind
   | "heat"
   | "motor"
   | "brew"
@@ -27,7 +44,7 @@ type Kind =
   | "linear"
   | "screw"
   | "timer";
-type Spec = {
+export type Spec = {
   kind: Kind;
   start?: string;
   duration?: number;
@@ -45,7 +62,10 @@ function register(ids: string, spec: Spec) {
 }
 register("keyboard", { kind: "keyboard" });
 register("mouse", { kind: "mouse" });
-register("calculator", { kind: "calculator" });
+register(
+  "calculator casio_dh12 casio_dm1200 casio_dx120 casio_gx120 casio_dm1600",
+  { kind: "calculator" },
+);
 register("kitchen_timer", { kind: "timer" });
 register(
   "pbr_satechi_slim_wireless_keypad pbr_satechi_bluetooth_extended_keypad pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with",
@@ -164,14 +184,13 @@ register("espresso_scale", { kind: "scale" });
 const families: Record<string, Spec> = {
   refrigerators: { kind: "chill", start: "Cool", target: 4 },
   desktop_calculators: { kind: "calculator" },
-  office_electronics: { kind: "calculator" },
-  radios: { kind: "radio" },
   keypads: { kind: "keypad" },
-  scales: { kind: "scale" },
   cameras: { kind: "camera" },
   portable_lighting: { kind: "light", emitter: "shade" },
 };
 export function operation(model: Model) {
+  const device = electronics(model.name, model.family);
+  if (device) return device;
   if (model.quality?.status && model.quality.status !== "active") return;
   return (
     profiles.get(model.name) ??
@@ -241,6 +260,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
   }
   const start =
     spec.start ??
+    electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
   if (kind === "keyboard") {
     alphabet.forEach((row, r) =>
@@ -329,7 +349,22 @@ export function bindDevice(model: Model, hardware: Hardware) {
   } else if (kind === "camera") {
     add("Capture", "shutter");
     add("Flash", "flash");
-  } else {
+  } else if (
+    !electronicStart(kind) &&
+    [
+      "radio",
+      "light",
+      "brew",
+      "motor",
+      "chill",
+      "heat",
+      "wash",
+      "pulse",
+      "linear",
+      "screw",
+      "meter",
+    ].includes(kind)
+  ) {
     add(start, "switch");
     add("Stop");
     if (kind === "radio") {
@@ -337,6 +372,39 @@ export function bindDevice(model: Model, hardware: Hardware) {
       add("Tune +", "knob_1");
     }
     if (kind === "brew") add("Empty cup");
+  }
+  bindElectronics(model.name, model.family, kind, hardware, add);
+  const visible = hardware.parts.filter((p) => p.visible);
+  const emitters = new Set<string>();
+  if (spec.emitter) emitters.add(spec.emitter);
+  if (model.family === "power_strips") emitters.add("target");
+  if (model.name === "pbr_satechi_dock5_multi_device_charging_station")
+    emitters.add("box_39");
+  if (model.name === "pbr_satechi_duo_wireless_charger_power_stand")
+    emitters.add("box_12");
+  if (kind === "charger" && model.family === "battery_chargers") {
+    // In stock/electronics.py the n status LEDs follow the n contacts.
+    const bays = (visible.length - 4) / 11;
+    if (Number.isInteger(bays)) {
+      for (const part of visible.slice(4 + bays, 4 + 2 * bays))
+        add("Connect", part.name);
+      for (const part of visible.slice(4 + 2 * bays, 4 + 3 * bays))
+        emitters.add(part.name);
+    }
+  }
+  if (kind === "light" || kind === "flash" || kind === "projector") {
+    for (const p of visible) {
+      const rgb = p.finish?.rgb?.join(",");
+      if (
+        (kind === "light" && rgb === "255,247,231") ||
+        (model.family === "led_worklights" && rgb === "233,225,209") ||
+        (model.family === "flashlights" && p.name === "body_5") ||
+        (model.name.startsWith("pbr_ulanzi") && p.name === "box_1") ||
+        (model.family === "projection_units" && p.name.startsWith("oval_")) ||
+        (model.family === "portable_projectors" && p.name === "target")
+      )
+        emitters.add(p.name);
+    }
   }
   const guarded = Object.keys(joints).filter((n) =>
     spec.guard === "lid"
@@ -348,12 +416,56 @@ export function bindDevice(model: Model, hardware: Hardware) {
     "lcd",
     "door_display",
     "readout",
-    ...(["calculator", "kitchen_timer"].includes(model.name) ? ["screen"] : []),
+    ...(["electronics", "field_meters"].includes(model.family) ||
+    model.name === "monitor"
+      ? ["screen"]
+      : []),
+    ...(model.family === "personal_electronics" && kind === "screen"
+      ? ["box_3"]
+      : []),
+    ...(model.family === "lab_instruments" &&
+    !/_(waveform_monitor|audio_analyzer)$/.test(model.name)
+      ? ["box_13"]
+      : []),
+    ...(model.family === "portable_receivers"
+      ? visible
+          .filter(
+            (p) =>
+              p.name.startsWith("box_") &&
+              p.size &&
+              p.size[0] > 0.035 &&
+              Math.abs(p.size[1] - 0.007) < 1e-6 &&
+              p.size[2] > 0.018,
+          )
+          .map((p) => p.name)
+      : []),
+    ...(model.family === "checkout_displays" ? ["box_3"] : []),
+    ...(model.name === "pbr_monitor" ? ["box_1"] : []),
+    ...(model.name === "pbr_laptop" ? ["box_86"] : []),
+    ...(model.name === "pbr_label_maker" ? ["box_2"] : []),
+    ...(model.name === "pbr_laser_printer" ? ["box_17"] : []),
   ].find((k) => parts.has(k));
   return {
     version: 1,
     id: model.name,
     ...spec,
+    rotor:
+      model.family === "air_circulators"
+        ? {
+            hub: "cylinder_2",
+            blades: visible
+              .filter(
+                (p) =>
+                  /^plate_\d+$/.test(p.name) &&
+                  Math.abs(
+                    (p.center?.[1] ?? 0) - (visible[2].center?.[1] ?? 0),
+                  ) < 1e-5,
+              )
+              .map((p) => p.name),
+          }
+        : undefined,
+    emitter: [...emitters][0],
+    emitters: emitters.size > 1 ? [...emitters] : undefined,
     start: actions.has(start) ? start : undefined,
     actions: [...actions],
     bindings,
@@ -366,6 +478,23 @@ export type Device = NonNullable<ReturnType<typeof bindDevice>>;
 export function initial() {
   return {
     running: false,
+    turns: 0,
+    source: "",
+    mode: "",
+    paused: false,
+    tone: "",
+    brightness: 75,
+    volume: 50,
+    muted: false,
+    channel: 0,
+    level: 1,
+    queue: 1,
+    connected: false,
+    receipt: "",
+    hold: false,
+    max: false,
+    peak: 0,
+    relative: false,
     elapsed: 0,
     seconds: 0,
     value: 0,
@@ -440,6 +569,7 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     s.running = false;
     return s;
   }
+  if (electronicPress(d, s, k)) return s;
   if (d.kind === "keyboard" || d.kind === "keypad") {
     if (k === "⇧") s.shift = !s.shift;
     else if (k === "Backspace" || k === "del" || k === "delete" || k === "DEL")
@@ -523,6 +653,7 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
     s.value = target + (s.value - target) * Math.exp(-delta / 4);
   }
   s.elapsed += delta;
+  electronicTick(d, s, delta);
   if (timer) s.seconds = Math.max(0, s.seconds - delta);
   if (d.kind === "brew")
     s.value = d.target! * Math.min(1, s.elapsed / d.duration!);
@@ -539,6 +670,8 @@ function speed(d: Device, q: Positions) {
   );
 }
 export function readout(d: Device, s: State, q: Positions): string {
+  const result = electronicReadout(d, s);
+  if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
     case "keyboard":

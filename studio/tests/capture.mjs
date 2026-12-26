@@ -38,6 +38,41 @@ try {
       );
     return doc;
   }
+  await page.goto(
+    (process.env.STUDIO_ORIGIN ?? "http://127.0.0.1:3019") +
+      "/?category=electronics&reuse=archive",
+  );
+  await page.getByRole("link", { name: "Review shortlisted devices" }).click();
+  await page
+    .getByRole("link", { name: "All archived 46", exact: true })
+    .waitFor();
+  await visit("card_terminal");
+  const control = (name) =>
+    page.locator(".device-panel").getByRole("button", { name, exact: true });
+  const output = page.locator(".device-panel output");
+  for (const key of ["4", "2", "OK"]) await control(key).click();
+  assert.equal(await output.innerText(), "Paid 0.42");
+  await page.getByLabel("Electronics visual review").waitFor();
+  await control("Reset device").click();
+  assert.equal(await output.innerText(), "0.00");
+  await visit("tripod_propeller_fan&reuse=archive");
+  await control("Run fan").click();
+  await control("Faster").click();
+  assert.equal(await output.innerText(), "Speed 2");
+  await control("Stop").click();
+  assert.equal(await output.innerText(), "OFF");
+  await visit("pbr_fado_globe");
+  await control("Power on").click();
+  await control("Dim").click();
+  assert.equal(await output.innerText(), "50%");
+  const light = await visual(["oval_2"]);
+  assert(light.materials.some((m) => m.emissiveFactor?.[0] > 0));
+  await visit("scan_asus_80211ac_dualband_gigabit_wireless_router_rtac68r");
+  assert.match(
+    await page.getByLabel("Electronics visual review").innerText(),
+    /Boxed product/,
+  );
+  assert.equal(await output.count(), 0);
   await visit("microwave");
   const panel = page.locator(".device-panel");
   await page.getByLabel("Task instruction").fill("Start a ten-second cycle");

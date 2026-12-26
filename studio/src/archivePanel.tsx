@@ -4,6 +4,8 @@ import records from "../data/archive-evidence.json";
 import { archiveCounts, guidance, reasons } from "./archive";
 import {
   format,
+  visualReviews,
+  visualIssues,
   holds,
   itemTitle,
   label,
@@ -60,11 +62,39 @@ export function ArchiveBar({ result }: { result: Item[] }) {
         })}
       </nav>
       <p>
-        {current === "archive"
-          ? "Choose a reason to see what needs work. Open a design for details and bookmark it to build a review list in Saved."
-          : guidance[current]}
+        {route.feature === "electronics_review"
+          ? "These devices have simulated controls and promising previews. Open each design to check the remaining issue before activation."
+          : current === "archive"
+            ? "Choose a reason to see what needs work. Open a design for details and bookmark it to build a review list in Saved."
+            : guidance[current]}
+        {route.category === "electronics" && !route.feature && (
+          <>
+            {" "}
+            <Link
+              to={{ ...route, feature: "electronics_review", page: undefined }}
+            >
+              Review shortlisted devices
+            </Link>
+          </>
+        )}
       </p>
     </section>
+  );
+}
+
+export function ElectronicsNote({ item }: { item: Model }) {
+  const { catalog } = useStudio();
+  const widths = catalog.widths.get(item.name);
+  const review = visualReviews[widths ? defaultWidth(widths).name : item.name];
+  if (!review) return null;
+  return (
+    <p className="archive-notice" aria-label="Electronics visual review">
+      <strong>
+        {review === "package" ? "Boxed product" : "Visual review"}
+      </strong>
+      {" · "}
+      {visualIssues[review]}
+    </p>
   );
 }
 

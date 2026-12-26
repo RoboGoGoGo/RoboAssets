@@ -1,4 +1,5 @@
 // Run after prepare:catalog. Report one row per active packet, including widths.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync, inflateSync } from "node:zlib";
 import assert from "node:assert/strict";
@@ -56,13 +57,31 @@ export function inspect(item, packet) {
       ...Object.keys(device.bindings),
       device.display,
       device.emitter,
+      ...(device.emitters ?? []),
+      device.rotor?.hub,
+      ...(device.rotor?.blades ?? []),
     ].filter(Boolean))
       assert(parts.has(id), id);
+    if (device.rotor) assert(device.rotor.blades.length >= 3);
+    assert(
+      device.actions.length > 0 &&
+        device.actions.every((k) => typeof k === "string" && k.length),
+    );
     if (device.guard) assert(device.guarded.length, "unbound guard");
+    let sequence = initial();
     for (const action of device.actions) {
       const q = { valve: 1 };
       const s = advance(device, press(device, initial(), action, q), 0.25, q);
-      assert(!/NaN|Infinity/.test(readout(device, s, q)), action);
+      sequence = advance(device, press(device, sequence, action, q), 0.25, q);
+      for (const current of [s, sequence]) {
+        assert(!/NaN|Infinity/.test(readout(device, current, q)), action);
+        assert(
+          Object.values(current).every(
+            (v) => typeof v !== "number" || Number.isFinite(v),
+          ),
+          action,
+        );
+      }
       assert(
         Object.values(pose(device, s, q)).every((v) => v >= 0 && v <= 1),
         action,
@@ -86,11 +105,14 @@ export function inspect(item, packet) {
     boundParts: Object.keys(device?.bindings ?? {}).length,
   };
 }
+const electronics = process.argv.includes("--electronics");
 const manifest = JSON.parse(
   gunzipSync(readFileSync("public/catalog/index.gz")),
 );
-for (const item of manifest.items.filter(
-  (i) => i.quality?.status === "active",
+for (const item of manifest.items.filter((i) =>
+  electronics
+    ? i.kind === "model" && category(i) === "electronics"
+    : i.quality?.status === "active",
 )) {
   try {
     const packet = JSON.parse(
@@ -98,7 +120,21 @@ for (const item of manifest.items.filter(
         "public/catalog/" + manifest.version + "/" + item.name + ".json",
       ),
     );
-    console.log(JSON.stringify({ id: item.name, ...inspect(item, packet) }));
+    const result = inspect(item, packet);
+    if (electronics) {
+      const preview = readFileSync(
+        "public/catalog/" + manifest.version + "/" + item.name + ".webp",
+      );
+      assert.equal(preview.toString("ascii", 8, 12), "WEBP");
+      const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+      result.status = item.quality.status;
+      result.preview = hash(preview);
+      result.glb = hash(inflateSync(Buffer.from(packet.file, "base64")));
+      result.nativeFile = hash(Buffer.from(packet.native, "base64"));
+      result.product = item.product?.name ?? "";
+      result.source = item.product?.source ?? item.quality.origin?.source ?? "";
+    }
+    console.log(JSON.stringify({ id: item.name, ...result }));
   } catch (err) {
     console.error(item.name, err.message);
     process.exitCode = 1;

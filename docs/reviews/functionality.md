@@ -1,6 +1,6 @@
 # Functionality and scene capture
 
-[Open the 141 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
+[Open the 581 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
 
 ## What was checked
 
@@ -11,14 +11,14 @@ The screen covers the 7,462 active designs and every one of their 11,610 publish
 | Free body | 5,536 | 9,044 | Drop 10 mm at 0.27 rad yaw, check displacement and reset |
 | Fixed scene | 327 | 647 | Build colliders and step a world with a separate moving probe |
 | Articulated | 1,599 | 1,919 | Drive each joint to its limit, reverse and reset |
-| Studio device actions | 141 | 301 | Exercise each declared input and check finite output and normalized pose |
-| At least one selectable control on the mesh | 82 | 242 | Resolve the binding against the released mesh nodes |
-| Panel inputs only | 59 | 59 | Task state can change without a physical button |
+| Studio device actions | 581 | 945 | Exercise each declared input and check finite output and normalized pose |
+| At least one selectable control on the mesh | 175 | 451 | Resolve the binding against the released mesh nodes |
+| Panel inputs only | 406 | 494 | Task state can change without a physical button |
 | Native catalog behavior flag | 74 | 98 | Run the separate L2 behavior tests |
 
 The last four rows overlap the motion groups. All 5,373 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
 
-Studio has device actions on 76 of 645 Electronics designs and 65 of 1,241 Kitchen & dining designs. The remaining 569 and 1,176 respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
+Studio has device actions on 516 of 645 Electronics designs and 65 of 1,241 Kitchen & dining designs. The [electronics review](electronics.md) also covers every archived device. The remaining 129 and 1,176 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
 
 ## Collect a transition
 

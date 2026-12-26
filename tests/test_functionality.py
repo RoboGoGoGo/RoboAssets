@@ -41,3 +41,35 @@ def test_native_screen_and_device_bindings_cover_published_scope():
             assert set(d["guarded"]) <= set(d["joints"])
             if "start" in d:
                 assert d["start"] in d["actions"]
+
+
+def test_electronics_report_tracks_archive_scope_and_separates_packaging():
+    with (REVIEWS / "electronics.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    with (REVIEWS / "electronics-photos.csv").open() as stream:
+        pairs = list(csv.DictReader(stream))
+    with (REVIEWS / "functionality.csv").open() as stream:
+        active = {r["id"]: r for r in csv.DictReader(stream) if r["category"] == "electronics"}
+    visual = json.loads((REVIEWS.parents[1] / "studio/data/electronics-review.json").read_text())
+    expected = {
+        e.name for e in ra.search() if ra.design_for(e.name).default_id in visual["designs"]
+    }
+    assert {r["id"] for r in rows} == expected
+    assert len(expected) == len(rows) == 2764
+    assert {r["id"] for r in rows if r["status"] == "active"} == set(active)
+    assert {r["design"] for r in pairs} == {
+        r["design"] for r in rows if r["referenceCompared"] == "1"
+    }
+    assert len(pairs) == 414
+    for row in rows:
+        name = row["id"]
+        assert row["native"] == "pass"
+        assert row["design"] == ra.design_for(name).default_id
+        assert row["visual"] == visual["designs"][row["design"]]
+        assert row["finding"] == visual["issues"][row["visual"]]
+        assert all(len(row[key]) == 64 for key in ("glbSha256", "previewSha256", "nativeSha256"))
+        if row["visual"] == "package":
+            assert not row["operation"]
+        if name in active:
+            for key in ("operation", "actions", "boundParts", "triangles", "native"):
+                assert row[key] == active[name][key]

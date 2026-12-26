@@ -120,7 +120,6 @@ export function createAssembly(
       if (part.visible) {
         const mesh = nodes.get(part.name)!;
         bind(part.name, mesh, part.link, offset);
-        surfaces.add(part.name, mesh);
       }
       if (part.collision) {
         if (!materials.has(part.link)) {
@@ -219,6 +218,9 @@ export function createAssembly(
   }
   const supplement = device && applianceDetails(asset.name, root, nodes);
   const panel = device && instrument(device, asset, root, nodes, offsets, bind);
+  // Capture isolated emitter materials before applying user finishes.
+  for (const part of native?.parts ?? [])
+    if (part.visible) surfaces.add(part.name, nodes.get(part.name)!);
   const identity = new T.Matrix4();
   const bounds = new T.Box3(),
     selectedBounds = new T.Box3();
@@ -306,6 +308,8 @@ export function createAssembly(
         node.visible = false;
       if (!node.visible) continue;
       node.matrix.copy(rest);
+      if (detailed && !collider && panel?.blades.has(key))
+        node.matrix.premultiply(panel.spin);
       const depth =
         pose.feedback?.down === key && !collider && panel?.caps.get(key);
       if (depth) {

@@ -1,3 +1,4 @@
+import electronics from "../data/electronics-review.json" with { type: "json" };
 import { operation } from "../../browser/devices.ts";
 import {
   indexDesigns,
@@ -605,6 +606,9 @@ export function sectionFor(item: Item): Section {
 export function supportsPreset(r: Model) {
   return !!r.mount || r.components.length > 0 || !!r.line;
 }
+export const visualReviews: Record<string, string> = electronics.designs;
+export const visualIssues: Record<string, string> = electronics.issues;
+const closeUpReview = new Set(["texture", "detail", "reference", "globe"]);
 export const features = {
   configurable: "Configurable",
   modular: "Modular",
@@ -612,6 +616,7 @@ export const features = {
   barcode: "Barcode",
   powered: "Powered",
   operate: "Device controls",
+  electronics_review: "Electronics shortlist",
 };
 function matches(item: Model, r: Route) {
   if (!inScope(item, r.reuse)) return false;
@@ -643,6 +648,8 @@ function matches(item: Model, r: Route) {
       return !!item.line;
     case "barcode":
       return item.codes.length > 0;
+    case "electronics_review":
+      return closeUpReview.has(visualReviews[item.name]) && !!operation(item);
     case "operate":
       return !!operation(item);
     case "powered":

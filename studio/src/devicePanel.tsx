@@ -45,7 +45,7 @@ export function useDevice(
         last = now;
         set((s) => advance(device, s, dt, q));
       },
-      device.kind === "motor" ? 50 : 150,
+      device.rotor || device.kind === "motor" ? 50 : 150,
     );
     return () => clearInterval(timer);
   }, [device, state.running, q]);
@@ -98,7 +98,15 @@ export function useDevice(
       hold("");
     },
     fractions,
-    feedback: { text, down, on: state.running, value: state.value },
+    feedback: {
+      text,
+      down,
+      on: state.running,
+      value: state.value,
+      brightness: state.brightness,
+      tone: state.tone,
+      turns: state.turns,
+    },
   };
 }
 
@@ -152,6 +160,16 @@ export function DevicePanel({
         {Object.keys(device.bindings).length > 0
           ? "Use the buttons or select a control on the model. "
           : "Panel controls only. "}
+        {device.rotor
+          ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "charger"
+          ? "Connect adds a simulated battery. Stop disconnects it. "
+          : null}
+        {device.kind === "probe" ? "Sample advances a test signal. " : null}
+        {device.kind === "camera"
+          ? "Capture counts frames. Use Scene capture for images. "
+          : null}
         Simulated outputs are estimates.
       </p>
     </section>

@@ -6,8 +6,16 @@ import { vector } from "./geometry.ts";
 export type Feedback = {
   text: string;
   on: boolean;
+  brightness?: number;
+  tone?: string;
+  turns?: number;
   down: string;
   value: number;
+};
+const lightColors: Record<string, number> = {
+  "Cool white": 0xddeaff,
+  Blue: 0x4488ff,
+  Rose: 0xff6494,
 };
 type Attach = (
   key: string,
@@ -26,20 +34,25 @@ export function instrument(
   offsets: Map<string, T.Vector3>,
   bind: Attach,
 ) {
-  const emitters: T.MeshStandardMaterial[] = [];
+  const emitters: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[] = [];
   let update: ((text: string) => void) | undefined;
   const caps = new Map<string, T.Vector3>();
   const model = asset.model!;
+  // Visual preview only. The published fan remains a single rigid collider.
+  const blades = new Set(device.rotor?.blades);
+  const pivot = model.parts.find((p) => p.name === device.rotor?.hub);
+  const center = pivot && vector(pivot.center);
+  const spin = new T.Matrix4();
   for (const p of model.parts) {
     if (!p.visible) continue;
-    if (p.name === device.emitter) {
+    if (p.name === device.emitter || device.emitters?.includes(p.name)) {
       nodes.get(p.name)?.traverse((child) => {
         if (
           child instanceof T.Mesh &&
           child.material instanceof T.MeshStandardMaterial
         ) {
           child.material = child.material.clone();
-          emitters.push(child.material);
+          emitters.push(child);
         }
       });
     }
@@ -133,11 +146,21 @@ export function instrument(
   }
   return {
     caps,
+    blades,
+    spin,
     apply(feedback: Feedback | undefined) {
+      if (center) {
+        spin.makeRotationZ((feedback?.turns ?? 0) * 2 * Math.PI);
+        spin.setPosition(center.clone().sub(center.clone().applyMatrix4(spin)));
+      }
       update?.(feedback?.text ?? "OFF");
-      for (const m of emitters) {
-        m.emissive.setHex(feedback?.on ? 0xffdc9b : 0);
-        m.emissiveIntensity = feedback?.on ? 1.8 : 0;
+      for (const { material: m } of emitters) {
+        m.emissive.setHex(
+          feedback?.on ? (lightColors[feedback.tone ?? ""] ?? 0xffdc9b) : 0,
+        );
+        m.emissiveIntensity = feedback?.on
+          ? (1.8 * (feedback.brightness ?? 100)) / 100
+          : 0;
       }
     },
   };

@@ -4,7 +4,9 @@
 
 **[7,462 active entries across 451 families](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
-[Operate 141 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
+[Electronics review](docs/reviews/electronics.md) · [516 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [46 archived candidates for close-up review](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review)
+
+[Operate 581 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
 Studio and command-line browsing exclude 10,640 template and modular combinations, 401 furniture assemblies with props and 2,166 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
