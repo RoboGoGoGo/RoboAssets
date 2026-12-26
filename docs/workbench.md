@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Seventy new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Seventy-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -447,6 +447,38 @@ The [wood diffuser](http://localhost:3019/?id=wood_diffuser_screen) has a fixed 
 
 Compare the [turntable](http://localhost:3019/?id=turntable_player). Lagoon carries a vertical 300 mm disc through a pair of pads. **Set brush** advances the carriage 13.8 mm. **Run** turns the disc four times at 15 rpm. **Stop** pauses the pass. Moving the pad or turning the disc by hand cancels progress. The disc stays captive. Each pad stops 0.07 mm from the raised edge. Relief bands represent groups of grooves. No fluid or dirt removal is simulated.
 
+## [Cress irrigation timer](http://localhost:3019/?sort=latest&id=cress_irrigation_timer)
+
+![Cress shut](workbench/cress_irrigation_timer.webp) ![Cress open](workbench/cress_irrigation_timer-travel.webp)
+
+The [garden spigot](http://localhost:3019/?id=garden_spigot) has a cross handle. Cress has a ribbed union, barbed tail, two spring buttons and a quarter-turn valve. **Seconds** selects a 10, 20 or 30 second exercise. **Run / close** opens or closes the valve. Drag the valve to change the opening. The Studio timer closes it automatically.
+
+Load `ra.load("cress_irrigation_timer", fidelity="L2")` to transfer water between virtual tanks by applying torque to the valve. The native test verifies flow, shutoff and conservation. The two time controls act in Studio. Connections stay fixed and the internal ridges approximate threads. Hoses and visible water are omitted.
+
+## [Sorrel nursery light](http://localhost:3019/?sort=latest&id=sorrel_nursery_light)
+
+![Sorrel seated](workbench/sorrel_nursery_light.webp) ![Sorrel extended](workbench/sorrel_nursery_light-travel.webp)
+
+Compare the full-size [grow light bench](http://localhost:3019/?id=grow_light_bench). Sorrel has six open ceramic pots under a domed diffuser. **Adjust height** lifts the hood 93 mm. **Move tray** slides the cups out by 94 mm. With the tray home, select 10, 30 or 60 seconds with **Time** and toggle **Light**. Moving the tray shuts off the diffuser. Pots travel with the carrier and use segmented wall contacts. Studio omits cast light, water and plant growth.
+
+## [Dapple soil blocker](http://localhost:3019/?sort=latest&id=dapple_soil_blocker)
+
+![Dapple ready](workbench/dapple_soil_blocker.webp) ![Dapple stripping position](workbench/dapple_soil_blocker-travel.webp)
+
+Compare the single [bench press](http://localhost:3019/?id=bench_screw_press). Lower **Press** by the wooden bar to form four 38 mm tall blocks with seed dimples. Raise **Mold** by its front grip while the punches stay down, then return the punch bar. Each slide moves independently. The native clearance test covers both swept volumes. The bed stays fixed. Soil compression and sticking are omitted.
+
+## [Nimbus rain gauge](http://localhost:3019/?sort=latest&id=nimbus_rain_gauge)
+
+![West cup lowered](workbench/nimbus_rain_gauge.webp) ![East cup lowered](workbench/nimbus_rain_gauge-travel.webp)
+
+Compare the [weather mast](http://localhost:3019/?id=weather_mast). Nimbus exposes two wedge-shaped chambers below an open funnel. **Tip** rocks the bucket through 64 degrees. Moving to the opposite stop increments the Studio counter once. **Zero** clears it in place. Bucket contacts cover the floors and divider. Funnel contacts cover the rim. Manual operation only, without simulated precipitation or calibrated depth.
+
+## [Loam soil sieve](http://localhost:3019/?sort=latest&id=loam_soil_sieve)
+
+![Loam seated](workbench/loam_soil_sieve.webp) ![Loam pan out](workbench/loam_soil_sieve-travel.webp)
+
+Compare the [soil tub](http://localhost:3019/?id=soil_mixing_tub) and [hand sifter](http://localhost:3019/?id=pbr_idealisk_sifter). Slide **Screen** back and forth by the rubber grip. Pull **Pan** forward to inspect it. The 52 crossed rods have individual box contacts with 8.2 mm openings. The screen stays over the seated pan through its entire 76 mm stroke. Both carriages are captive. No soil or particle sorting is simulated.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -469,9 +501,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Largo, Linnet, Estuary, Bracken and Lagoon compared with a cassette player, desk microphone, monitor controller, diffuser screen and record player](workbench/sound.png)
 
+![Cress, Sorrel, Dapple, Nimbus and Loam with a spigot, lighting bench, screw press, weather mast and soil tub](workbench/garden.png)
+
 ## Release checks
 
-All seventy GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All seventy-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

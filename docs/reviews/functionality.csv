@@ -10430,6 +10430,11 @@ linnet_conference_mic,linnet_conference_mic,electronics,articulated,,2,pass,,ele
 estuary_monitor_router,estuary_monitor_router,electronics,articulated,,3,pass,,electronics,simulation,57832,1,15,8,2,0,monitorRoute,3,4
 bracken_reflection_shield,bracken_reflection_shield,stage_equipment,articulated,,2,pass,,leisure,simulation,23858,1,8,4,3,0,,0,0
 lagoon_record_cleaner,lagoon_record_cleaner,electronics,articulated,,4,pass,,electronics,simulation,67352,1,15,6,2,0,recordCleaner,3,4
+cress_irrigation_timer,cress_irrigation_timer,electronics,articulated,water,3,pass,,electronics,simulation,45846,1,13,6,3,0,irrigationTimer,3,4
+sorrel_nursery_light,sorrel_nursery_light,electronics,articulated,,4,pass,,electronics,simulation,52004,1,16,8,4,0,nurseryLight,4,4
+dapple_soil_blocker,dapple_soil_blocker,plant_propagation,articulated,,2,pass,,household,simulation,25826,1,9,5,4,0,,0,0
+nimbus_rain_gauge,nimbus_rain_gauge,electronics,articulated,,2,pass,,electronics,simulation,22720,1,10,4,2,0,tipCounter,2,5
+loam_soil_sieve,loam_soil_sieve,plant_propagation,articulated,,2,pass,,household,simulation,34094,1,10,5,4,0,,0,0
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

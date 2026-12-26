@@ -1,3 +1,6 @@
+import { nimbus } from "./nimbus.ts";
+import { sorrel } from "./sorrel.ts";
+import { cress } from "./cress.ts";
 import { lagoon } from "./lagoon.ts";
 import { estuary } from "./estuary.ts";
 import { linnet } from "./linnet.ts";
@@ -42,6 +45,9 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  nimbus,
+  sorrel,
+  cress,
   lagoon,
   estuary,
   linnet,

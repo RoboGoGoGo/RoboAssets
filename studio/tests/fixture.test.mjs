@@ -91,6 +91,6 @@ test("every non-rig joint responds to its suggested effort and stays within its 
   assert.equal(habitatJoints, 1440);
   assert.equal(craftJoints, 2460);
   assert.equal(operateJoints, 6800);
-  assert.equal(presets, 5849);
-  assert.equal(count, 18362);
+  assert.equal(presets, 5854);
+  assert.equal(count, 18375);
 });

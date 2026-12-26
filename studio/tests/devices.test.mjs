@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1045,
+    1048,
   );
-  assert.equal(models.length, 2506);
-  assert.equal(cards.length, 681);
+  assert.equal(models.length, 2509);
+  assert.equal(cards.length, 684);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1232,4 +1232,43 @@ test("Lagoon only counts engaged turns, holds and cancels on release", () => {
   assert.equal(pose(d, s, {}).disc, 0);
   assert(!s.running);
   assert.equal(press(d, s, "Run", {}).turns, 0);
+});
+
+test("Cress times partial openings and closes after the selected interval", () => {
+  const d = device("cress_irrigation_timer");
+  let s = perform(d, ["Seconds", "Run / close", "Seconds"]);
+  assert.equal(pose(d, s, {}).valve, 1);
+  s = advance(d, s, 12, {});
+  assert.equal(readout(d, s, {}), "8 RUN");
+  s = instrumentFor(d.id).move(s, "valve", 0.2);
+  assert.equal(pose(d, s, {}).valve, 0.2);
+  s = advance(d, s, 8, {});
+  assert(!s.running);
+  assert.equal(pose(d, s, {}).valve, 0);
+  assert.equal(readout(d, s, {}), "20 SEC");
+  assert.equal(pose(d, press(d, s, "Turn valve", {}), {}).valve, 0.5);
+});
+
+test("Sorrel retracts the light cycle when a tray moves", () => {
+  const d = device("sorrel_nursery_light");
+  const s = perform(d, ["Time", "Light", "Adjust height"]);
+  assert.equal(pose(d, s, {}).lift, 1);
+  assert.equal(readout(d, advance(d, s, 7, {}), {}), "ON 23");
+  assert(!advance(d, s, 30, {}).running);
+  let out = instrumentFor(d.id).move(s, "tray", 0.1);
+  assert(!out.running);
+  assert(!press(d, out, "Light", {}).running);
+  out = press(d, out, "Move tray", {});
+  assert(press(d, out, "Light", {}).running);
+});
+
+test("Nimbus requires alternating complete tips and zero preserves the stop", () => {
+  const d = device("nimbus_rain_gauge"),
+    ins = instrumentFor(d.id);
+  let s = perform(d, ["Tip", "Zero"]);
+  assert.equal(pose(d, s, {}).bucket, 1);
+  for (const x of [1, 0.01, 0.5, 1, 1]) s = ins.move(s, "bucket", x);
+  assert.equal(s.turns, 0);
+  for (const x of [0, 0, 0.5, 1, 0]) s = ins.move(s, "bucket", x);
+  assert.equal(readout(d, s, {}), "3 TIPS");
 });

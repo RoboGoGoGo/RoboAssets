@@ -1461,3 +1461,132 @@ def test_lagoon_carriage_and_disc_clearance():
     for angle in np.linspace(0, disc.travel, 81):
         index = (disc.transform(angle) @ np.r_[p["index"].center, 1])[:3]
         assert np.linalg.norm(index[[0, 2]] - np.array(disc.pivot)[[0, 2]]) == pytest.approx(0.039)
+
+
+def test_cress_automatic_and_manual_valve_clearance():
+    m = ra.load("cress_irrigation_timer")
+    p = {v.name: v for v in m.parts}
+    valve, *buttons = m.joints
+    for j in buttons:
+        cap = p[j.name + "_cap"]
+        assert cap.center[1] + cap.half[1] + j.travel < p["fascia"].center[1] - p["fascia"].half[1]
+        for q in np.linspace(0, valve.travel, 81):
+            mat = valve.transform(q)
+            for key in ("hub", "wing", "line"):
+                v = p[key]
+                assert (mat @ np.r_[v.center, 1])[0] + abs(mat[0, :3]) @ v.half < cap.center[
+                    0
+                ] - cap.half[0]
+    pytest.importorskip("robophysics")
+    w = ra.make_world([ra.Place("tap", ra.load(m.name, fidelity="L2"))], dt=0.001)
+    for torque in (0, 0.9, -0.9):
+        s = w.step({w.key("tap.valve", "effort"): torque}, steps=300)
+        flow = s[w.key("tap.flow", "flow")]
+        if torque > 0:
+            assert flow > 6e-5
+        else:
+            assert flow == pytest.approx(0, abs=1e-15)
+        assert sum(
+            s[w.key("tap." + name, "volume")] for name in ("supply", "basin")
+        ) == pytest.approx(0.015)
+    assert s[w.key("tap.basin", "volume")] > 0
+
+
+def test_sorrel_access_and_transport():
+    m = ra.load("sorrel_nursery_light")
+    p = {v.name: v for v in m.parts}
+    lift, tray, *keys = m.joints
+    for key in keys:
+        cap = p[key.name + "_key"]
+        assert cap.center[1] + cap.half[1] + key.travel < p["base"].center[1] - p["base"].half[1]
+    for v in m.parts:
+        if v.link == "tray":
+            assert abs(v.center[0]) + v.half[0] < 0.100
+            assert v.center[2] + v.half[2] < p["diffuser"].center[2] - p["diffuser"].half[2]
+            assert v.center[2] - v.half[2] > p["power_key"].center[2] + p["power_key"].half[2]
+        if v.link == "lift":
+            for j in range(2):
+                rail = p[f"upright_{j}"]
+                gap = np.abs(np.array(v.center) - rail.center) - v.half - rail.half
+                assert np.any(gap > 0)
+            assert v.center[2] - v.half[2] > 0.094
+    assert p["column"].center[2] - p["column"].half[2] + lift.travel < rail.center[2] + rail.half[2]
+    assert p["cup_0"].center[1] - tray.travel < -0.121
+
+
+def test_dapple_strip_with_punches_down():
+    m = ra.load("dapple_soil_blocker")
+    press, mold = m.joints
+    p = {part.name: part for part in m.parts}
+    # Only vertical translations. Swept axis-aligned boxes cover every pair
+    # of independent positions, including die up with the punches lowered.
+    sweeps = {"fixed": np.zeros(3), **{j.name: np.array(j.axis) * j.travel for j in m.joints}}
+    for a in m.parts:
+        for b in m.parts:
+            if a.link == b.link or a.name >= b.name:
+                continue
+            u, v = sweeps[a.link], sweeps[b.link]
+            gap = (
+                np.abs((a.center + u / 2) - (b.center + v / 2))
+                - a.half
+                - b.half
+                - np.abs(u / 2)
+                - np.abs(v / 2)
+            )
+            assert max(gap) > 0, (a.name, b.name, gap)
+    bottom = p["foot_0"].center[2] - p["foot_0"].half[2] - press.travel
+    assert p["face_0"].center[2] - p["face_0"].half[2] + mold.travel > bottom
+    assert bottom - p["bed"].center[2] - p["bed"].half[2] == pytest.approx(0.038)
+
+
+def test_nimbus_reverses_cups_and_clears_collector():
+    from roboassets.originals.nimbus import shells
+
+    m = ra.load("nimbus_rain_gauge")
+    p = {v.name: v for v in m.parts}
+    bucket, zero = m.joints
+    mesh = shells(m)
+    points = np.vstack([v + p[name].center for name, (v, *_) in mesh.items()])
+    for t in np.linspace(0, bucket.travel, 81):
+        mat = bucket.transform(t)
+        tilted = points @ mat[:3, :3].T + mat[:3, 3]
+        assert tilted[:, 2].max() < 0.15
+        assert tilted[:, 2].min() > 0.026
+        assert np.abs(tilted[:, 0]).max() < 0.073
+        assert np.abs(tilted[:, 1]).max() < 0.0225
+    for x in (0, 1):
+        edge = p[f"edge_{x}"]
+        mat = bucket.transform(x * bucket.travel)
+        assert (mat @ np.r_[edge.center, 1])[2] < bucket.pivot[2]
+        assert (mat @ np.r_[p["partition"].center, 1])[0] * (2 * x - 1) > 0.006
+    assert p["zero_cap"].center[1] + p["zero_cap"].half[1] + zero.travel < -0.082
+
+
+def test_loam_screen_and_pan_swept_envelopes():
+    m = ra.load("loam_soil_sieve")
+    screen, pan = m.joints
+    p = {v.name: v for v in m.parts}
+    wires = [v for v in m.parts if v.name.startswith(("warp_", "weft_"))]
+    assert len(wires) == 52
+    for v in wires:
+        assert v.collision and v.link == "screen"
+        for x in (0, screen.travel):
+            assert abs(v.center[0] + x) + v.half[0] < p["flank_1"].center[0] - p["flank_1"].half[0]
+    assert p["warp_1"].center[0] - p["warp_0"].center[0] - p["warp_1"].size[0] == pytest.approx(
+        0.0082
+    )
+    assert p["tray"].center[1] - pan.travel + p["tray"].half[1] > -0.144
+    sweeps = {"fixed": np.zeros(3), **{j.name: np.array(j.axis) * j.travel for j in m.joints}}
+    for a in m.parts:
+        for b in m.parts:
+            if a.link == b.link or a.name >= b.name:
+                continue
+            u, v = sweeps[a.link], sweeps[b.link]
+            gap = (
+                np.abs((a.center + u / 2) - (b.center + v / 2))
+                - a.half
+                - b.half
+                - np.abs(u / 2)
+                - np.abs(v / 2)
+            )
+            assert max(gap) > -1e-10, (a.name, b.name, gap)

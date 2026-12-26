@@ -716,6 +716,7 @@ cream_carafe_102mm
 cream_foundation
 cream_jar_90mm
 crepe_plate
+cress_irrigation_timer
 crew_cab_chassis
 crew_pickup
 crew_sock
@@ -780,6 +781,7 @@ cylindrical_robot
 daggaster_bowl
 dairy_chiller
 daksjus
+dapple_soil_blocker
 dark_chocolate_bar_89mm
 data_connector
 data_usb_hub_110mm
@@ -4160,6 +4162,7 @@ loading_lane_arm_750mm
 loading_platform_800mm
 loading_ramp
 loading_walkway_940mm
+loam_soil_sieve
 lobby_console_1060mm
 locating_stud
 locker_room_bench_830mm
@@ -4447,6 +4450,7 @@ neurology_hammer_84mm
 neutral_bus
 night_drawers
 night_light
+nimbus_rain_gauge
 ninth_hotel_pan
 ninth_pan_cover
 noodle_bowl_220mm
@@ -6827,6 +6831,7 @@ solder_wire_75mm
 soprano_kalimba_121mm
 sora_swivel_salt_cellar
 sorbet_bars
+sorrel_nursery_light
 sort_arm_diverter_300mm
 sorter_archive_writing_desk
 sorter_bin_writing_desk

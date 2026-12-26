@@ -87,6 +87,16 @@ try {
       ["Left", "Right"],
       ["left_grip", "right_rubber", "fixed_wedge_3", "right_leaf_1"],
     ],
+    [
+      "dapple_soil_blocker",
+      ["Press", "Mold"],
+      ["palm", "ram_0", "face_1", "web_2", "grip"],
+    ],
+    [
+      "loam_soil_sieve",
+      ["Screen", "Pan"],
+      ["warp_0", "weft_24", "pull", "tray", "bar"],
+    ],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
     ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
@@ -419,6 +429,27 @@ try {
   await control("Stop").click();
   assert.equal(await output.innerText(), "HOLD");
   await visual(["thumb", "record", "land_2", "stripe"]);
+  await visit("cress_irrigation_timer&sort=latest");
+  await control("Seconds").click();
+  assert.equal(await output.innerText(), "20 SEC");
+  await control("Run / close").click();
+  assert.match(await output.innerText(), / RUN$/);
+  await visual(["socket", "tail", "wing", "time_cap"]);
+  await control("Run / close").click();
+  assert.equal(await output.innerText(), "20 SEC");
+  await visit("sorrel_nursery_light&sort=latest");
+  await control("Light").click();
+  assert.match(await output.innerText(), /^ON /);
+  await control("Adjust height").click();
+  await control("Move tray").click();
+  assert.equal(await output.innerText(), "OUT");
+  await visual(["cup_0", "cup_5", "column", "hood", "diffuser"]);
+  await visit("nimbus_rain_gauge&sort=latest");
+  await control("Tip").click();
+  assert.equal(await output.innerText(), "1 TIP");
+  await visual(["partition", "east_ramp", "edge_1", "collector"]);
+  await control("Zero").click();
+  assert.equal(await output.innerText(), "0 TIPS");
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");
