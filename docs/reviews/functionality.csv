@@ -10369,6 +10369,8 @@ sora_swivel_salt_cellar,sora_swivel_salt_cellar,ramekins,articulated,,1,pass,,ki
 arden_countertop_pasta_roller,arden_countertop_pasta_roller,pasta_cutters,articulated,paired,2,pass,,kitchen,simulation,17582,1,9,5,4,0,,0,0
 finch_wire_egg_slicer,finch_wire_egg_slicer,food_prep,articulated,,1,pass,,kitchen,simulation,29568,1,5,0,0,0,,0,0
 pipit_cherry_pitter,pipit_cherry_pitter,prep_utensils,articulated,,2,pass,,kitchen,simulation,12612,1,7,0,0,0,,0,0
+rill_photo_turntable,rill_photo_turntable,electronics,articulated,,6,pass,,electronics,simulation,47172,1,15,7,1,0,turntable,5,5
+meridian_cell_tester,meridian_cell_tester,electronics,articulated,,3,pass,,electronics,simulation,34504,1,23,16,2,0,cellTest,6,5
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

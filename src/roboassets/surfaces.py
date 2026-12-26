@@ -208,7 +208,7 @@ def golf_ball(radius):
     return points * radius, faces, normals
 
 
-def housing(kind, size, axis, edge, *, compact=False, angles=()):
+def housing(kind, size, axis, edge, *, compact=False, angles=(), sides=None):
     import trimesh as tm
 
     if kind == "ellipsoid":
@@ -219,7 +219,7 @@ def housing(kind, size, axis, edge, *, compact=False, angles=()):
         points, triangles, normals = _box(size, edge, 2 if compact else 3)
     else:
         points, triangles, normals = _barrel(
-            size, axis, edge, 2 if compact else 4, 32 if compact else 48
+            size, axis, edge, 2 if compact else 4, sides or (32 if compact else 48)
         )
     return tm.Trimesh(
         vertices=points.copy(), faces=triangles.copy(), vertex_normals=normals.copy(), process=False

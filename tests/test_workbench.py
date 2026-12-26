@@ -239,3 +239,49 @@ def test_pipit_stroke_return_and_tray():
     force = w.key("press.punch", "effort")
     assert w.step({force: 14}, steps=160)[key] == pytest.approx(punch.travel)
     assert w.step({force: 0}, steps=300)[key] == pytest.approx(0, abs=1.0e-5)
+
+
+def test_rill_table_clears_buttons_and_supports_a_full_turn():
+    pytest.importorskip("robophysics")
+    m = ra.load("rill_photo_turntable")
+    p = {part.name: part for part in m.parts}
+    platter, *keys = m.joints
+    assert platter.travel == 2 * np.pi
+    assert len(keys) == 5
+    assert p["rim"].center[2] - p["rim"].half[2] > 0.0335
+    world = ra.make_world([ra.Place("stage", m)], dt=0.001)
+    for j in keys:
+        key = p[j.name + "_key"]
+        assert key.center[1] + key.half[1] < platter.pivot[1] - p["rim"].size[0]
+        assert key.center[2] - key.half[2] - j.travel > 0.0335
+        position = world.key("stage." + j.name, "q")
+        effort = world.key("stage." + j.name, "effort")
+        assert world.step({effort: 1.5}, steps=100)[position] == pytest.approx(j.travel)
+        assert world.step({effort: 0}, steps=100)[position] == 0
+
+
+def test_meridian_needle_clearance_and_button_return():
+    pytest.importorskip("robophysics")
+    m = ra.load("meridian_cell_tester")
+    sample, test, needle = m.joints
+    parts = {p.name: p for p in m.parts}
+    tip = parts["tip"]
+    assert needle.travel == np.pi
+    # All 31 tick centers lie on the same arc, in the reading direction.
+    for i, a in enumerate(np.linspace(0, needle.travel, 31)):
+        dot = parts[f"tick_{i}"]
+        expected = np.array(needle.pivot)[[0, 2]] + 0.051 * np.array([-np.cos(a), np.sin(a)])
+        np.testing.assert_allclose(np.array(dot.center)[[0, 2]], expected, atol=1e-12)
+        assert tip.center[1] + tip.half[1] < dot.center[1] - dot.half[1]
+    slider = parts["slider"]
+    assert (
+        slider.center[0] + sample.travel + slider.half[0]
+        < parts["socket"].center[0] - parts["socket"].half[0]
+    )
+    button = parts["switch"]
+    assert button.center[2] - button.half[2] - test.travel > 0.0295
+    world = ra.make_world([ra.Place("meter", m)], dt=0.001)
+    q = world.key("meter.test", "q")
+    effort = world.key("meter.test", "effort")
+    assert world.step({effort: 3}, steps=100)[q] == pytest.approx(test.travel)
+    assert world.step({effort: 0}, steps=100)[q] == 0

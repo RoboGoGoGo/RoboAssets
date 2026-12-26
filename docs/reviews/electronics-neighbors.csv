@@ -2229,6 +2229,8 @@ kestrel_twin_paddle_key,electronic_load,0.74488,pancake_field_camera,0.77247
 oriole_darkroom_safelight,plinth_quad_cabinet,0.71904,dock_field_radio,0.77821
 tandem_chess_clock,bumper_stereo_radio,0.87406,pocket_game,0.91155
 ferry_queue_dispenser,pedestal_bookshelf_speaker,0.70668,prop_lightbulb_led,0.76229
+rill_photo_turntable,scan_seagate_3tb_central_shared_storage,0.84085,macro_lens_64mm,0.8914
+meridian_cell_tester,dock_field_radio,0.82714,dock_field_radio,0.92256
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

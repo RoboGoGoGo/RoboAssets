@@ -33,9 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 995);
-  assert.equal(models.length, 2456);
-  assert.equal(cards.length, 631);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 997);
+  assert.equal(models.length, 2458);
+  assert.equal(cards.length, 633);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -376,4 +376,54 @@ test("Ferry advances only after a ticket has actually been pulled", () => {
   assert.equal(readout(d, s, {}), "A 002");
   assert.equal(pose(d, s, {}).ticket, 0);
   assert.deepEqual(press(d, s, "Clear", {}), initial());
+});
+
+test("Rill steps and spins in either direction without jumping on stop or rate change", () => {
+  const d = device("rill_photo_turntable");
+  assert.equal(d.bindings.rate_key, "Cycle speed");
+  let s = perform(d, ["Reverse", "Step 15°"]);
+  assert.equal(readout(d, s, {}), "345° CW 3 RPM");
+  assert.equal(pose(d, s, {}, "index_key").index, 1);
+  assert.equal(pose(d, s, {}).index, 0);
+  s = press(d, s, "Run", {});
+  s = advance(d, s, 5, {});
+  assert.equal(readout(d, s, {}), "255° CW 3 RPM");
+  s = press(d, s, "Cycle speed", {});
+  s = press(d, s, "Reverse", {});
+  assert.equal(readout(d, s, {}), "255° CCW 6 RPM");
+  s = advance(d, s, 5, {});
+  assert.equal(readout(d, s, {}), "075° CCW 6 RPM");
+  s = press(d, s, "Stop", {});
+  assert.equal(advance(d, s, 200, {}), s);
+  assert(Math.abs(pose(d, s, {}).platter - 75 / 360) < 1e-12);
+  s = perform(d, ["Cycle speed", "Cycle speed", "Run"], { platter: 0.5 });
+  assert.equal(readout(d, advance(d, s, 5, {}), {}), "180° CCW 12 RPM");
+  s = press(d, s, "Step 15°", {});
+  assert(!s.running);
+  assert.equal(readout(d, s, {}), "195° CCW 12 RPM");
+});
+
+test("Meridian sample stops, test stroke and pointer share the measured value", () => {
+  const d = device("meridian_cell_tester");
+  for (const [i, k, v] of [
+    [0, "Low cell", 0.85],
+    [1, "NiMH", 1.2],
+    [2, "AA", 1.5],
+  ]) {
+    const s = perform(d, [k, "Test"]);
+    assert.equal(pose(d, s, {}).test, 1);
+    assert.equal(pose(d, s, {}).sample, i / 2);
+    const peak = advance(d, s, 0.3, {});
+    assert.equal(readout(d, peak, {}), k + " · " + v.toFixed(2) + " V");
+    assert.equal(pose(d, peak, {}).needle, v / 1.5);
+    for (const released of [
+      advance(d, peak, 1.7, {}),
+      press(d, peak, "Stop", {}),
+      press(d, peak, "Next cell", {}),
+    ]) {
+      assert(!released.running);
+      assert.equal(pose(d, released, {}).test, 0);
+      assert.equal(pose(d, released, {}).needle, 0);
+    }
+  }
 });

@@ -4247,6 +4247,7 @@ memo_pad
 memory_module
 menu_holder
 menu_rail
+meridian_cell_tester
 mesh_base
 metal_rule_250mm
 metal_sharpener
@@ -6266,6 +6267,7 @@ rice_jar
 rice_wash_basket_190mm
 ridge_surveyor_106mm
 right_chaise
+rill_photo_turntable
 rinse_tumbler
 river_lighter_91mm
 river_tug_73mm

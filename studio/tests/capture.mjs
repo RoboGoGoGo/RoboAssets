@@ -79,6 +79,45 @@ try {
   assert(rolls.crank > 0 && rolls.crank < 1);
   assert.equal(rolls.crank, rolls.idler);
   await visual(["handle", "crank_drum", "idler_drum"]);
+  await visit("rill_photo_turntable&sort=latest");
+  await control("Step 15°").click();
+  assert.equal(await output.innerText(), "015° CCW 3 RPM");
+  await control("Reverse").click();
+  await control("Cycle speed").click();
+  await control("Run").click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".device-panel output").innerText !==
+      "015° CW 6 RPM",
+  );
+  await control("Stop").click();
+  const angle = await output.innerText();
+  await page.waitForTimeout(320);
+  assert.equal(await output.innerText(), angle);
+  await page
+    .getByRole("slider", { name: "Platter", exact: true })
+    .press("Home");
+  assert.equal(await output.innerText(), "000° CW 6 RPM");
+  await control("Step 15°").click();
+  assert.equal(await output.innerText(), "345° CW 6 RPM");
+  await visual(["dot_0", "guide_1", "rim", "rate_key"]);
+  await visit("meridian_cell_tester&sort=latest");
+  await page.getByRole("slider", { name: "Sample", exact: true }).press("End");
+  await control("Test").click();
+  await page
+    .getByText("AA · 1.50 V", { exact: true })
+    .waitFor({ timeout: 3500 });
+  const pointer = page.getByRole("slider", { name: "Needle", exact: true });
+  assert.equal(await pointer.inputValue(), "100");
+  await control("Stop").click();
+  assert.equal(await pointer.inputValue(), "0");
+  await control("NiMH").click();
+  await control("Test").click();
+  await page
+    .getByText("NiMH · 1.20 V", { exact: true })
+    .waitFor({ timeout: 3500 });
+  assert.equal(await pointer.inputValue(), "80");
+  await visual(["needle", "switch", "tick_30", "slider"]);
   await visit("tandem_chess_clock&sort=latest");
   await control("Left paddle").click();
   await page.waitForFunction(() =>

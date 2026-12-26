@@ -258,7 +258,7 @@ def _glb(model):
 
     import trimesh as tm
 
-    from . import collection, refrigerators
+    from . import collection, refrigerators, workbench
     from .drinkware import loop
     from .kitchen_knives import KNIVES
     from .printing import surface, texture
@@ -339,9 +339,18 @@ def _glb(model):
         elif segment := loop(model.name, p.name):
             mesh = surface_mesh(*loop_segment(size, segment))
         elif p.bevel and kind in ("box", "cylinder"):
-            mesh = housing(kind, size, axis, p.bevel, compact=not design)
+            mesh = housing(
+                kind,
+                size,
+                axis,
+                p.bevel,
+                compact=not design,
+                sides=128 if model.name in workbench.FINE_TURNING and max(p.size) > 0.08 else None,
+            )
         elif p.profile:
-            mesh = surface_mesh(*revolved(p.profile))
+            mesh = surface_mesh(
+                *revolved(p.profile, sides=128 if model.name in workbench.FINE_TURNING else 48)
+            )
         elif kind == "box":
             mesh = tm.creation.box(size)
         elif has_dimples(model.name, p):
@@ -357,7 +366,7 @@ def _glb(model):
             mesh.apply_transform(orient)
         if (
             (
-                model.name in {"sora_swivel_salt_cellar", "arden_countertop_pasta_roller"}
+                model.name in workbench.MAPPED
                 and f.pattern in ("oak", "oak_cross", "brushed")
                 and max(p.size) >= 0.02
             )
@@ -372,7 +381,7 @@ def _glb(model):
         ):
             mesh, material, uv = refrigerators.finish_mesh(mesh, p)
             if model.name not in refrigerators.DESIGNS and f.pattern in ("oak", "oak_cross"):
-                # Finer, close-grained stock on small turned kitchen parts.
+                # Finer, close-grained stock on small wooden parts.
                 uv *= 4.5
             add(mesh, p, p.name, material, uv)
             continue

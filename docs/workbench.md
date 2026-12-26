@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Nine new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has its own drawing in [workbench.py](../src/roboassets/workbench.py). Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Eleven new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has its own drawing in [workbench.py](../src/roboassets/workbench.py). Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -71,6 +71,30 @@ Unlike a [garlic press](http://localhost:3019/?id=pbr_garlic_press) with opposin
 
 Compare the flat platen on the [arbor press](http://localhost:3019/?id=arbor_press) and the perforated cup on the [potato press](http://localhost:3019/?id=pbr_idealisk_potato_press). Pipit has a spring-loaded punch, a ceramic seat with an open throat and an independent catch tray. Move **Punch** down 47 mm, release the spring under **Joint physics**, then pull **Tray** forward 79 mm. The tray clears the pin even with the punch down. The post and guide stay fixed. Fruit and pit separation are omitted.
 
+## [Rill photo turntable](http://localhost:3019/?sort=latest&id=rill_photo_turntable)
+
+![Rill at zero](workbench/rill_photo_turntable.webp) ![Rill in motion](workbench/rill_photo_turntable-travel.webp)
+
+The [indexing table](http://localhost:3019/?id=indexing_table) has a slotted metal platform with a peg, and the [record deck](http://localhost:3019/?id=turntable_player) has a tonearm. Rill has a grooved aluminum rim, three centering rings, 24 index marks and five spring-loaded keys. The orange mark starts at the front of the platter.
+
+Use **Run**, **Stop**, **Reverse** and **Cycle speed** for continuous motion at 3, 6 or 12 rpm. **Step 15°** pauses and moves one division in the selected direction. Drag **Platter** for manual alignment. The Studio display shows the angle, direction and selected speed. The download has a fixed initial legend. The second preview shows key and platter travel together.
+
+Native joints provide one revolution and the independent key strokes. The Studio motor wraps at the end of a revolution. The control deck is fixed. A payload needs its own contact setup in a scene. The model does not attach other objects automatically.
+
+## [Meridian cell tester](http://localhost:3019/?sort=latest&id=meridian_cell_tester)
+
+![Meridian at rest](workbench/meridian_cell_tester.webp) ![Meridian at full scale](workbench/meridian_cell_tester-travel.webp)
+
+The [battery tester](http://localhost:3019/?id=battery_tester) has exposed cell contacts and the [bench multimeter](http://localhost:3019/?id=bench_multimeter) has a digital readout. Meridian has a semicircular scale with 31 dots, a red-tipped needle, a sample selector and a spring-return test button. The round scale projects from a dark case over a wood base.
+
+Select **Low cell**, **NiMH** or **AA**, then **Test**. The needle rises over 0.3 seconds. The simulated samples read 0.85, 1.20 and 1.50 V respectively. The test ends after two seconds, on **Stop** or on a sample change. The native file provides the slider, button and pointer. All electrical readings are Studio examples. The cells, measurement circuitry and electrical contacts are omitted.
+
+## Electronics shape review
+
+The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
+
+![Three silhouette views and previews for Rill and Meridian beside existing designs](workbench/stage-and-meter.png)
+
 ## Shape comparisons for the first nine designs
 
 Each row shows the top, front and side silhouettes of an original on the left and a released comparison on the right. Each GLB is scaled independently. Sora and the salt crock have nearly identical circular footprints. Their side views and the lid mechanism distinguish them.
@@ -79,7 +103,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All nine GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All eleven GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

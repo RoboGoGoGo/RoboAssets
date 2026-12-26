@@ -39,6 +39,8 @@ type Kind =
   | "calculator"
   | "scale"
   | "camera"
+  | "cellTest"
+  | "turntable"
   | "ticket"
   | "chess"
   | "telegraph"
@@ -174,6 +176,16 @@ register("desk_lantern lamp rotary_dimmer", {
 register("oriole_darkroom_safelight", { kind: "light", emitter: "diffuser" });
 register("signal_beacon", { kind: "light", emitter: "lens2" });
 register("pocket_radio", { kind: "radio" });
+register("meridian_cell_tester", {
+  kind: "cellTest",
+  start: "Test",
+  duration: 2,
+});
+register("rill_photo_turntable", {
+  kind: "turntable",
+  start: "Run",
+  emitter: "status",
+});
 register("ferry_queue_dispenser", { kind: "ticket" });
 register("tandem_chess_clock", { kind: "chess" });
 register("kestrel_twin_paddle_key", { kind: "telegraph", emitter: "signal" });
@@ -269,7 +281,18 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "ticket") {
+  if (kind === "cellTest") {
+    cells.forEach((name, index) => add(name, "plate_" + index));
+    add("Next cell", "slider");
+    add("Test", "switch");
+    add("Stop");
+  } else if (kind === "turntable") {
+    add("Run", "start_key");
+    add("Stop", "stop_key");
+    add("Reverse", "reverse_key");
+    add("Cycle speed", "rate_key");
+    add("Step 15°", "index_key");
+  } else if (kind === "ticket") {
     add("Pull ticket", "stub");
     add("Take ticket", "paper");
     add("Return ticket");
@@ -582,13 +605,48 @@ export function blocked(d: Device, q: Positions) {
     (d.id === "gas_hob" && !(q.valve > 0))
   );
 }
+export const cells = ["Low cell", "NiMH", "AA"];
+function cellVolts(s: State) {
+  if (!s.running) return 0;
+  return [0.85, 1.2, 1.5][s.channel] * Math.min(1, s.elapsed / 0.3);
+}
+
+function rotateStage(s: State, delta: number) {
+  const turns = s.turns + (s.mode === "reverse" ? -delta : delta);
+  s.turns = turns - Math.floor(turns);
+}
+const stageRPM = (s: State) => [3, 6, 12][s.channel];
+
 export function press(d: Device, prev: State, k: string, q: Positions): State {
   if (!d.actions.includes(k)) throw Error("Unknown action " + k);
   const s = { ...prev, last: k, message: "", count: prev.count + 1 };
   if (d.kind === "calculator") return calculate(s, k);
   if (k === "Clear" || k === "CLR") return initial();
+  if (d.kind === "turntable") {
+    if (!prev.count) s.turns = q.platter ?? 0;
+    if (k === "Run") s.running = true;
+    if (k === "Stop") s.running = false;
+    if (k === "Reverse") s.mode = s.mode === "reverse" ? "" : "reverse";
+    if (k === "Cycle speed") s.channel = (s.channel + 1) % 3;
+    if (k === "Step 15°") {
+      s.running = false;
+      rotateStage(s, 1 / 24);
+    }
+    return s;
+  }
   if (k === "Stop") {
     s.running = false;
+    return s;
+  }
+  if (d.kind === "cellTest") {
+    if (k === "Test") {
+      s.running = true;
+      s.elapsed = 0;
+    } else {
+      s.running = false;
+      s.channel =
+        k === "Next cell" ? (s.channel + 1) % cells.length : cells.indexOf(k);
+    }
     return s;
   }
   if (d.kind === "ticket") {
@@ -692,6 +750,10 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
   const s = { ...prev };
   if (blocked(d, q))
     return { ...s, running: false, message: "Interlock stopped cycle" };
+  if (d.kind === "turntable") {
+    rotateStage(s, (dt * stageRPM(s)) / 60);
+    return s;
+  }
   if (d.kind === "chess") {
     const clock = s.source === "left" ? "value" : "seconds";
     s[clock] = Math.max(0, s[clock] - dt);
@@ -747,6 +809,20 @@ export function readout(d: Device, s: State, q: Positions): string {
   if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
+    case "cellTest":
+      return cells[s.channel] + " · " + cellVolts(s).toFixed(2) + " V";
+    case "turntable": {
+      const angle =
+        Math.round(360 * (s.count ? s.turns : (q.platter ?? 0))) % 360;
+      return (
+        String(angle).padStart(3, "0") +
+        "° " +
+        (s.mode === "reverse" ? "CW" : "CCW") +
+        " " +
+        stageRPM(s) +
+        " RPM"
+      );
+    }
     case "ticket":
       return "A " + String(s.value + 1).padStart(3, "0");
     case "chess": {
@@ -817,9 +893,20 @@ export function readout(d: Device, s: State, q: Positions): string {
       return on ? "ON" : "OFF";
   }
 }
-export function pose(d: Device, s: State, q: Positions): Positions {
+export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
   if (!s.count) return out;
+  if (d.kind === "turntable") {
+    out.platter = s.turns;
+    for (const key of Object.keys(d.joints)) {
+      if (key !== "platter") out[key] = Number(down === key + "_key");
+    }
+  }
+  if (d.kind === "cellTest") {
+    out.sample = s.channel / 2;
+    out.test = Number(s.running);
+    out.needle = cellVolts(s) / 1.5;
+  }
   if (d.kind === "ticket") out.ticket = Number(s.hold);
   if (d.kind === "chess") {
     out.left = Number(s.running && s.source === "right");

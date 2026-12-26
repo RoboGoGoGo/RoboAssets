@@ -3,6 +3,7 @@ import { zipSync, strToU8 } from "fflate";
 import {
   advance,
   bindDevice,
+  cells,
   initial,
   pose,
   press,
@@ -45,13 +46,18 @@ export function useDevice(
         last = now;
         set((s) => advance(device, s, dt, q));
       },
-      device.rotor || device.kind === "motor" ? 50 : 150,
+      device.rotor ||
+        device.kind === "motor" ||
+        device.kind === "turntable" ||
+        device.kind === "cellTest"
+        ? 50
+        : 150,
     );
     return () => clearInterval(timer);
   }, [device, state.running, q]);
   const fractions = useMemo(
-    () => (device ? pose(device, state, q) : q),
-    [device, state, q],
+    () => (device ? pose(device, state, q, down) : q),
+    [device, state, q, down],
   );
   if (!device) return;
   const text = readout(device, state, fractions);
@@ -83,6 +89,20 @@ export function useDevice(
     ) {
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
+    }
+    if (device!.kind === "cellTest") {
+      if (next.sample !== undefined && next.sample !== fractions.sample)
+        run(cells[Math.round(2 * next.sample)]);
+      else if (next.test >= 0.99 && !state.running) run("Test");
+      else if (next.test <= 0.01 && state.running) run("Stop");
+    }
+    if (device!.kind === "turntable") {
+      if (next.platter !== undefined && next.platter !== fractions.platter)
+        set((s) => ({ ...s, running: false, turns: next.platter }));
+      for (const [part, key] of Object.entries(device!.bindings)) {
+        const joint = part.slice(0, -4);
+        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(key);
+      }
     }
     if (device!.kind === "ticket") {
       if (next.ticket >= 0.99 && !state.hold) run("Pull ticket");
@@ -183,6 +203,12 @@ export function DevicePanel({
           : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "cellTest"
+          ? "Select a simulated cell and press Test. The needle returns to zero after two seconds. Changing the cell releases the button. "
+          : null}
+        {device.kind === "turntable"
+          ? "RPM cycles through 3, 6 and 12. Step pauses the motor and advances 15 degrees in the selected direction. Drag Platter to position by hand. "
           : null}
         {device.kind === "ticket"
           ? "Pull the stub, then select the extended paper to take a number. Return leaves the queue unchanged. "

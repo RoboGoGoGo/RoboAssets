@@ -326,6 +326,24 @@ def _entries():
         ("steel", "polymer", "ceramic"),
         ("slide",),
     )
+    yield Entry(
+        "rill_photo_turntable",
+        "electronics",
+        "articulated",
+        "workplace",
+        ("press", "turn", "reverse", "stop"),
+        ("steel", "rubber", "polymer"),
+        ("hinge", "slide"),
+    )
+    yield Entry(
+        "meridian_cell_tester",
+        "electronics",
+        "articulated",
+        "workplace",
+        ("slide", "press", "test", "release"),
+        ("brass", "wood", "polymer"),
+        ("slide", "hinge"),
+    )
     for name, recipe in refrigerators.DESIGNS.items():
         yield Entry(
             name,
