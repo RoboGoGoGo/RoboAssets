@@ -129,14 +129,22 @@ for (const row of entries) {
   const path = `${folder}/${name}`;
   const preview = previews[`${name}.webp`];
   const source = Buffer.from(native, "base64");
-  const binary = inflateSync(Buffer.from(file, "base64"));
+  const binary = inflateSync(
+    Buffer.isBuffer(file) ? file : Buffer.from(file, "base64"),
+  );
   assert.equal(binary.toString("ascii", 0, 4), "glTF", name);
   assert.equal(binary.readUInt32LE(8), binary.length, name);
   const gltf = JSON.parse(
     binary.toString("utf8", 20, 20 + binary.readUInt32LE(12)),
   );
   const nodes = new Set(gltf.nodes.map((node) => node.name));
-  const packet = { name, file, native, joints, patterns };
+  const packet = {
+    name,
+    file: Buffer.isBuffer(file) ? file.toString("base64") : file,
+    native,
+    joints,
+    patterns,
+  };
   if (kind === "Models") {
     assert.equal(source.subarray(0, 6).toString("hex"), "474747014901", name);
     // Earlier presets sometimes have live joints but no mechanism tags.

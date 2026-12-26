@@ -239,7 +239,8 @@ export function supplement(files, version, pack = "retail") {
       supplement: pack === "retail" ? "retail expansion" : pack,
       codes: [],
       joints: row.joints ?? [],
-      file: deflateSync(files[stem + ".glb"]).toString("base64"),
+      // Keep bulk geometry off the JS heap. Encode each packet only when writing it.
+      file: deflateSync(files[stem + ".glb"]),
       native: Buffer.from(files[stem + ".ggg"]).toString("base64"),
     };
   });
@@ -285,7 +286,7 @@ export function release(version = releaseVersion()) {
   for (const entry of studio) {
     const original = previous.get(entry.name);
     if (original) {
-      assert.equal(entry.file, original.file, entry.name);
+      assert(entry.file.equals(original.file), entry.name);
       assert.equal(entry.native, original.native, entry.name);
     } else {
       extra.push({ ...entry, supplement: "studio200" });
