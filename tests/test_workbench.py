@@ -2152,3 +2152,86 @@ def test_lupin_telescoping_rails_and_split_clearance():
     for v in m.parts:
         if v.link == "heel" and v.collision:
             assert v.center[0] - v.half[0] > 0.0765
+
+
+def test_calyx_loading_openings_and_axial_clearances():
+    asset = ra.load("calyx_food_dehydrator")
+    lower, upper, timer, power = asset.joints
+    assert timer.spring and power.spring
+    centres = []
+    for joint, bottom, top in [(lower, 0.077, 0.123), (upper, 0.121, 0.167)]:
+        members = [p for p in asset.parts if p.link == joint.name]
+        assert min(p.center[2] - p.half[2] for p in members) > bottom
+        assert max(p.center[2] + p.half[2] for p in members) < top
+        rim = next(p for p in members if p.name.endswith("_rim"))
+        for angle in np.linspace(0, joint.travel, 60):
+            centre = (joint.transform(angle) @ [*rim.center, 1])[:2]
+            assert np.linalg.norm(centre - joint.pivot[:2]) > rim.half[0] + 0.0155
+        assert np.linalg.norm(centre) > 0.139 + rim.half[0]
+        centres.append(centre)
+    assert np.linalg.norm(centres[0] - centres[1]) > 0.274
+
+
+def test_sorbet_scraper_sweep_and_lid_insert_clearance():
+    m = ra.load("sorbet_gelato_freezer")
+    lid, dasher, recipe, motor = m.joints
+    assert recipe.spring and motor.spring
+    radius = 0
+    for p in m.parts:
+        if p.link == "dasher":
+            radius = max(
+                radius, np.linalg.norm(abs(np.array(p.center[:2]) - dasher.pivot[:2]) + p.half[:2])
+            )
+            assert p.center[2] + p.half[2] < 0.21
+        if p.name in ("axle_cover", "liner", "inset"):
+            for angle in np.linspace(0, lid.travel, 70):
+                mat = lid.transform(angle)
+                assert (mat @ [*p.center, 1])[2] - abs(mat[2, :3]) @ p.half > 0.21
+    assert 0.084 < radius < 0.087
+    for p in m.parts:
+        if p.name.startswith("wall_"):
+            assert (
+                np.linalg.norm(
+                    np.maximum(abs(np.array(p.center[:2]) - dasher.pivot[:2]) - p.half[:2], 0)
+                )
+                > radius
+            )
+    np.testing.assert_allclose(dasher.transform(dasher.travel), np.eye(4), atol=1e-12)
+
+
+def test_hopfen_press_stop_and_guide_clearance():
+    m = ra.load("hopfen_crown_capper")
+    sled, handle, ram = m.joints
+    p = {part.name: part for part in m.parts}
+    assert handle.spring and ram.spring
+    assert p["sled"].half[0] < 0.0465
+    assert p["sled"].half[1] + sled.travel < 0.143
+    for q in np.linspace(0, 1, 80):
+        tip = handle.transform(q * handle.travel) @ [*handle.handle, 1]
+        assert tip[0] - 0.017 > 0.047
+        assert tip[2] >= 0.354 - 1e-9
+        top = p["crown"].center[2] + p["crown"].half[2]
+        gap = p["bell"].center[2] - p["bell"].half[2] - q * ram.travel - top
+        assert gap > 0
+        assert p["stop"].center[2] - p["stop"].half[2] - q * ram.travel > 0.392
+    np.testing.assert_allclose(gap, 0.0003, atol=1e-9)
+
+
+def test_sloe_prism_and_hinge_clearance():
+    s = ra.load("sloe_fruit_refractometer")
+    cover, zero, read = s.joints
+    assert read.spring and zero.spring
+    p = {v.name: v for v in s.parts}
+    hinge = p["hinge_1"]
+    shutter = p["shutter"]
+    # At the inside edge of either ear, even the nearest rim is outside
+    # the farthest upper corner's orbit about the shaft.
+    x = hinge.center[0] - hinge.half[0]
+    reach = np.sqrt(shutter.half[0] ** 2 - x * x)
+    assert cover.pivot[1] - shutter.center[1] - reach > np.hypot(
+        hinge.half[1], hinge.center[2] + hinge.half[2] - cover.pivot[2]
+    )
+    for q in np.linspace(0, cover.travel, 100):
+        mat = cover.transform(q)
+        for part in (shutter, p["seal"], p["thumb"]):
+            assert (mat @ [*part.center, 1])[2] - abs(mat[2, :3]) @ part.half > 0.045

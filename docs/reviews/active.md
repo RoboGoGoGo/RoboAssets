@@ -2,7 +2,7 @@
 
 [Open Studio](http://127.0.0.1:3019/) · [Active model IDs](active-ids.txt) · [Status of every preset](../../src/roboassets/data/catalog_status.json) · [Archive](http://127.0.0.1:3019/?reuse=archive)
 
-The default model library contains **7,604 entries in 453 families**. Each adjustable design gets one card. Its five published widths share the same status. The 13,161 archived entries remain accessible by ID so existing projects still load. No meshes or mechanisms were rebuilt in this cleanup.
+The default model library contains **7,608 entries in 453 families**. Each adjustable design gets one card. Its five published widths share the same status. The 13,161 archived entries remain accessible by ID so existing projects still load. No meshes or mechanisms were rebuilt in this cleanup.
 
 All [3,501 IKEA references](http://127.0.0.1:3019/?q=ikea) are active, including the [2,390-product assortment](http://127.0.0.1:3019/?q=ikea+assortment). Visibility is separate from review status. The [retained findings](../../src/roboassets/data/active_reviews.json) for 2,708 IKEA designs include 2,317 geometry or recipe reviews, 187 grasp flags, 133 photo reviews and 71 preview matches. Studio shows these on the detail page and stores them in saved pack metadata. Use `ra.catalog_review(name)` to retrieve the primary finding for an active or archived entry.
 
@@ -16,7 +16,7 @@ Active means an entry appears in the default library. It does not guarantee phot
 
 | Primary status | Entries | Presets | Reason |
 | --- | ---: | ---: | --- |
-| [Active](http://127.0.0.1:3019/) | 7,604 | 11,752 | Default visibility, including IKEA |
+| [Active](http://127.0.0.1:3019/) | 7,608 | 11,756 | Default visibility, including IKEA |
 | [Grid](http://127.0.0.1:3019/?reuse=grid) | 7,700 | 7,700 | Ten choices on each of two axes in 77 families |
 | [Furniture with props](http://127.0.0.1:3019/?reuse=furnished) | 401 | 401 | Furniture bundled with separate equipment or flowers |
 | [Modular](http://127.0.0.1:3019/?reuse=modular) | 2,940 | 2,940 | Earlier combinations of interchangeable parts |
@@ -24,7 +24,7 @@ Active means an entry appears in the default library. It does not guarantee phot
 | [Review](http://127.0.0.1:3019/?reuse=review) | 1,252 | 1,652 | Similar geometry, shared recipes or open everyday product findings |
 | [Preview](http://127.0.0.1:3019/?reuse=preview) | 68 | 160 | Similar appearance in side-by-side views |
 | [Grasp](http://127.0.0.1:3019/?reuse=grasp) | 800 | 800 | A lateral target is more than 1 mm from the visible mesh |
-| **Full release** | **20,765** | **25,405** | |
+| **Full release** | **20,769** | **25,409** | |
 
 ## How to select models
 
@@ -46,9 +46,9 @@ assert ra.catalog_status("spool_tree_supply_sewing_desk") == "furnished"
 
 ## Evidence and limits
 
-The [reuse audit](reuse.md) identified 11,940 combinations and 3,709 other entries for review. The [product and interaction audit](interaction-audit.md) added 84 previously unflagged entries. The two follow-up checks below started with all 5,116 entries outside the original reuse queues. An entry can have multiple findings. The table reports the primary status after applying furniture and IKEA visibility decisions. The [everyday product findings](../daily-review.csv) and [IKEA photo comparisons](ikea-triage.csv) remain available for checking references.
+The [reuse audit](reuse.md) identified 11,940 combinations and 3,709 other entries for review. The [product and interaction audit](interaction-audit.md) added 84 previously unflagged entries. The two follow-up checks below started with all 5,120 entries outside the original reuse queues. An entry can have multiple findings. The table reports the primary status after applying furniture and IKEA visibility decisions. The [everyday product findings](../daily-review.csv) and [IKEA photo comparisons](ikea-triage.csv) remain available for checking references.
 
-- **Previews.** Matched all 25,405 released thumbnails to recorded SHA-256 digests. Compared the 9,348 remaining presets against all previews outside their own design. A candidate needs at least 98.5% silhouette intersection over union at 48 × 48, an aspect ratio factor at most 1.03 and median RGB distance at most 18. Reviewed [302 pairs](remaining-previews.csv) side by side. [43 dismissals](preview-dismissals.csv) record visible differences such as a ribbed filter versus a labeled can. They clear only the specified pair. Other flags still apply. These are thumbnail comparisons, with no new supplier photo verification.
+- **Previews.** Matched all 25,409 released thumbnails to recorded SHA-256 digests. Compared the 9,352 remaining presets against all previews outside their own design. A candidate needs at least 98.5% silhouette intersection over union at 48 × 48, an aspect ratio factor at most 1.03 and median RGB distance at most 18. Reviewed [302 pairs](remaining-previews.csv) side by side. [43 dismissals](preview-dismissals.csv) record visible differences such as a ribbed filter versus a labeled can. They clear only the specified pair. Other flags still apply. These are thumbnail comparisons, with no new supplier photo verification.
 - **Grasp targets.** Checked the [7,665 remaining free presets](remaining-grasps.csv). Of these, 1,892 exposed both left and right sites. Measured their nearest triangle distances on the archived GLB in the rest pose. At least one gap exceeded 1 mm on 1,042, including 785 scans or props. Seven of those 1,042 already have a higher-priority hold. Blank measurements mean the named pair was unavailable. Sites can lie inside or outside the visual mesh. This test does not measure finger clearance or grasp success. The [earlier IKEA measurements](ikea-grasps.csv) also remain in force.
 
 ## Reproduce

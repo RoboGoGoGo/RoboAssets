@@ -15,6 +15,7 @@ from .originals import (
     brook,
     cairn,
     calder,
+    calyx,
     chirp,
     cicada,
     cinder,
@@ -38,6 +39,7 @@ from .originals import (
     ginkgo,
     gull,
     haze,
+    hopfen,
     ibis,
     keel,
     kestrel,
@@ -82,7 +84,9 @@ from .originals import (
     sencha,
     sienna,
     sirocco,
+    sloe,
     sora,
+    sorbet,
     sorrel,
     strait,
     swift,
@@ -196,6 +200,10 @@ ORIGINALS = (
     balsa.design,
     haze.design,
     lupin.design,
+    calyx.design,
+    sorbet.design,
+    hopfen.design,
+    sloe.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

@@ -434,6 +434,7 @@ calibration_hardcase_286mm
 caliper
 call_button_85mm
 calligraphy_brush
+calyx_food_dehydrator
 camera_cage
 camera_case
 camera_case_220mm
@@ -1465,6 +1466,7 @@ hoop_round_pouf
 hoop_saddle_stool
 hoop_tufted_ottoman
 hoop_vanity_stool
+hopfen_crown_capper
 hose_separator_82mm
 hot_dog
 hot_dog_roller
@@ -6818,6 +6820,7 @@ sliding_screen
 slim_usb_hub_110mm
 slip_sheet_grip
 slipper_bench_830mm
+sloe_fruit_refractometer
 slot_toaster
 slotted_shim
 slotted_spatula
@@ -6850,6 +6853,7 @@ solder_wire_75mm
 soprano_kalimba_121mm
 sora_swivel_salt_cellar
 sorbet_bars
+sorbet_gelato_freezer
 sorrel_nursery_light
 sort_arm_diverter_300mm
 sorter_archive_writing_desk

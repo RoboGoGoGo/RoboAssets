@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Ninety-six new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+One hundred new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -609,6 +609,30 @@ Compare the [air purifier](http://localhost:3019/?id=air_purifier). Haze has a t
 
 Compare the [shoe last](http://localhost:3019/?id=shoe_last). Lupin has a split carved forefoot and a separate heel block with paired telescoping rods. Pull the brass toe studs separately for 8 mm of travel per side. The heel adds up to 35 mm of length. Studio holds the extensions and displays length and width. The spine stays fixed. Each native slide has its own return spring. Box contacts approximate the contours. The model omits footwear and material deformation.
 
+## [Calyx food dehydrator](http://localhost:3019/?sort=latest&id=calyx_food_dehydrator)
+
+![Calyx closed](workbench/calyx_food_dehydrator.webp) ![Calyx extended](workbench/calyx_food_dehydrator-travel.webp)
+
+Compare the [rice cooker](http://localhost:3019/?id=rice_cooker) and [Sora swivel cellar](http://localhost:3019/?id=sora_swivel_salt_cellar). Each wire screen turns 120 degrees around the rear post. With both open the two loading areas clear each other and the canopy. **Time** selects two, four, six or eight hours when stopped. **Dry or pause** advances ten minutes per second in Studio. Opening either tray pauses the timer. Native contacts approximate each mesh floor with a disk and omit the rims. The canopy and grilles stay fixed. No heat or moisture simulation.
+
+## [Sorbet gelato freezer](http://localhost:3019/?sort=latest&id=sorbet_gelato_freezer)
+
+![Sorbet closed](workbench/sorbet_gelato_freezer.webp) ![Sorbet open](workbench/sorbet_gelato_freezer-travel.webp)
+
+Compare the overhead [stand mixer](http://localhost:3019/?id=stand_mixer). Sorbet has a ribbed well, a side condenser and two offset scrapers on a bottom drive. **Lift lid** exposes the bowl. **Index** steps the dasher a quarter turn with the lid up. Select **Recipe**, close the lid and use **Churn or pause**. Soft and Firm begin with three seconds of cooling. Chill leaves the blades still. Lifting the lid pauses the cycle in Studio. The native lid and dasher are independent. Bowl contacts use short wall segments. The vents are fixed. The cycle omits food and heat transfer.
+
+## [Hopfen crown capper](http://localhost:3019/?sort=latest&id=hopfen_crown_capper)
+
+![Hopfen ready](workbench/hopfen_crown_capper.webp) ![Hopfen at the travel limits](workbench/hopfen_crown_capper-travel.webp)
+
+Compare the [arbor press](http://localhost:3019/?id=arbor_press). Hopfen has a captive practice bottle on a sliding carrier. Seat the sled and use **Press lever** to move the bell 30 mm. **Release** lifts it again. The cap registers as seated only after a full stroke. Withdraw the sled completely to reset. The travel image shows all three independent native limits. Studio couples lever and bell and keeps the sled seated during pressing. The column is fixed. There are no internal gears, liquid or cap deformation.
+
+## [Sloe fruit refractometer](http://localhost:3019/?sort=latest&id=sloe_fruit_refractometer)
+
+![Sloe covered](workbench/sloe_fruit_refractometer.webp) ![Sloe open](workbench/sloe_fruit_refractometer-travel.webp)
+
+Compare the [light meter](http://localhost:3019/?id=light_meter) and [moisture meter](http://localhost:3019/?id=moisture_meter). Sloe has a tapered grip and a recessed prism under a hinged shade. Open **Shade**, tap **Sample** for water, close and press **Zero**. Reopen to choose pear, grape or jam. Close and press **Read** to see the example in degrees Brix. The native shade and two sprung buttons move on a fixed case. Studio uses preset readings and omits fluids and optical simulation.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -643,9 +667,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Violet, Calder, Balsa, Haze and Lupin compared with a lint brush, dishwasher, clothes hanger, air purifier and shoe last](workbench/laundry.png)
 
+![Calyx, Sorbet, Hopfen and Sloe compared with the rice cooker, stand mixer, arbor press and light meter](workbench/preserve.png)
+
 ## Release checks
 
-All ninety-six GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All one hundred GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

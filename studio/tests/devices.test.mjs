@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1069,
+    1073,
   );
-  assert.equal(models.length, 2530);
-  assert.equal(cards.length, 705);
+  assert.equal(models.length, 2534);
+  assert.equal(cards.length, 709);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1616,4 +1616,81 @@ test("Lupin reads width and length from the separate leaves and heel", () => {
   assert.equal(readout(d, s, {}), "316.0 × 105.6 mm");
   assert.equal(readout(d, press(d, s, "Near toe", {}), {}), "316.0 × 113.6 mm");
   assert.equal(readout(d, press(d, s, "Heel", {}), {}), "281.0 × 105.6 mm");
+});
+
+test("Calyx pauses on either unseated screen and resumes the countdown", () => {
+  const d = device("calyx_food_dehydrator");
+  for (const which of ["lower", "upper"]) {
+    const s = advance(d, perform(d, ["Time", "Dry or pause", "Time"]), 3.5, {});
+    assert.equal(readout(d, s, {}), "5:25");
+    const drive = instrumentFor(d.id);
+    const open = drive.move(s, which, 0.01);
+    assert(!open.running);
+    assert(!press(d, open, "Dry or pause", {}).running);
+    const start = press(d, drive.move(open, which, 0), "Dry or pause", {});
+    const done = advance(d, start, 32.5, {});
+    assert.equal(readout(d, done, {}), "DONE");
+    assert(!done.running);
+  }
+});
+
+test("Sorbet chills before mixing and stops on any lid opening", () => {
+  const d = device("sorbet_gelato_freezer");
+  const manual = perform(d, ["Lift lid", "Index", "Churn or pause"]);
+  assert(!manual.running);
+  assert.equal(pose(d, manual, {}).dasher, 0.25);
+  const firm = perform(d, ["Recipe", "Churn or pause"]);
+  assert.equal(pose(d, advance(d, firm, 3, {}), {}).dasher, 0);
+  const churn = advance(d, firm, 4, {});
+  assert.equal(pose(d, churn, {}).dasher, 0.4);
+  const pause = instrumentFor(d.id).move(churn, "lid", 0.001);
+  assert(!pause.running);
+  assert.equal(advance(d, pause, 3, {}).turns, churn.turns);
+  const cold = advance(
+    d,
+    perform(d, ["Recipe", "Recipe", "Churn or pause"]),
+    10,
+    {},
+  );
+  assert.equal(pose(d, cold, {}).dasher, 0);
+  assert.equal(readout(d, cold, {}), "DONE");
+});
+
+test("Hopfen only credits a full stroke over the seated bottle", () => {
+  const d = device("hopfen_crown_capper");
+  const h = instrumentFor(d.id);
+  const blocked = perform(d, ["Bottle sled", "Press lever"]);
+  assert.equal(pose(d, blocked, {}).ram, 0);
+  const partial = h.move(press(d, blocked, "Bottle sled", {}), "lever", 0.8);
+  assert.equal(pose(d, partial, {}).ram, 0.8);
+  assert.equal(readout(d, press(d, partial, "Release", {}), {}), "READY");
+  const closed = h.move(partial, "ram", 1);
+  assert.equal(pose(d, closed, {}).lever, 1);
+  assert.equal(pose(d, press(d, closed, "Bottle sled", {}), {}).carriage, 0);
+  const ready = press(d, closed, "Release", {});
+  assert.equal(readout(d, ready, {}), "CAPPED");
+  assert.equal(
+    readout(d, h.move(h.move(ready, "carriage", 1), "carriage", 0), {}),
+    "READY",
+  );
+});
+
+test("Sloe calibrates only with covered water and blocks exposed readings", () => {
+  const d = device("sloe_fruit_refractometer");
+  const wet = ["Shade", "Sample", "Shade"];
+  assert.equal(readout(d, perform(d, [...wet, "Read"]), {}), "ZERO?");
+  const pear = perform(d, [...wet, "Zero", ...wet, "Read"]);
+  assert.equal(readout(d, pear, {}), "12.3");
+  const partial = instrumentFor(d.id).move(pear, "shade", 0.5);
+  assert.equal(readout(d, press(d, partial, "Read", {}), {}), "PEAR");
+  assert.equal(press(d, partial, "Sample", {}).channel, 2);
+  assert(!perform(d, [...wet, ...wet, "Zero"]).connected);
+  assert.equal(
+    readout(
+      d,
+      perform(d, [...wet, "Zero", ...wet, ...wet, ...wet, "Read"]),
+      {},
+    ),
+    "62.8",
+  );
 });

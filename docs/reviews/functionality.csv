@@ -10456,6 +10456,10 @@ calder_front_loader,calder_front_loader,electronics,articulated,,5,pass,,electro
 balsa_trouser_hanger,balsa_trouser_hanger,garment_care,articulated,,3,pass,,household,simulation,19162,1,9,4,3,0,garmentClip,3,17
 haze_dehumidifier,haze_dehumidifier,electronics,articulated,,4,pass,,electronics,simulation,30728,1,15,8,4,0,humidityControl,3,4
 lupin_shoe_tree,lupin_shoe_tree,garment_care,articulated,,3,pass,,household,simulation,16402,1,8,5,4,0,shoeTree,3,10
+calyx_food_dehydrator,calyx_food_dehydrator,electronics,articulated,,4,pass,,electronics,simulation,71660,1,17,10,4,0,herbDryer,4,4
+sorbet_gelato_freezer,sorbet_gelato_freezer,electronics,articulated,,4,pass,,electronics,simulation,32288,1,14,8,4,0,gelatoFreezer,4,5
+hopfen_crown_capper,hopfen_crown_capper,presses,articulated,,3,pass,,machinery,simulation,36316,1,14,7,5,0,bottleCapper,3,7
+sloe_fruit_refractometer,sloe_fruit_refractometer,electronics,articulated,,3,pass,,electronics,simulation,18406,1,14,8,3,0,refractometer,4,6
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

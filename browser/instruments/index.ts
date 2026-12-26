@@ -1,3 +1,7 @@
+import { sloe } from "./sloe.ts";
+import { hopfen } from "./hopfen.ts";
+import { sorbet } from "./sorbet.ts";
+import { calyx } from "./calyx.ts";
 import { lupin } from "./lupin.ts";
 import { haze } from "./haze.ts";
 import { balsa } from "./balsa.ts";
@@ -66,6 +70,10 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  sloe,
+  hopfen,
+  sorbet,
+  calyx,
   lupin,
   haze,
   balsa,

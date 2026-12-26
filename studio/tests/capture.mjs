@@ -4,16 +4,32 @@ import { unzipSync, strFromU8 } from "fflate";
 import { Matrix4, Vector3 } from "three";
 import { launchBrowser } from "../scripts/chromium.mjs";
 
-const browser = await launchBrowser();
+let browser = await launchBrowser();
 try {
-  const page = await browser.newPage({
-    viewport: { width: 1440, height: 940 },
-    acceptDownloads: true,
-  });
   const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+  async function openPage() {
+    const page = await browser.newPage({
+      viewport: { width: 1440, height: 940 },
+      acceptDownloads: true,
+    });
+    page.on("pageerror", (e) => errors.push(e.message));
+    return page;
+  }
+  let page = await openPage();
+  let output = page.locator(".device-panel output");
+  let visits = 0;
   const button = (name) => page.getByRole("button", { name, exact: true });
   async function visit(id) {
+    // Bound the number of WebGL scenes and downloads in each Chromium
+    // process. Keep the final transition and editing scenarios together.
+    if (visits === 16 || id === "microwave") {
+      await browser.close();
+      browser = await launchBrowser();
+      page = await openPage();
+      output = page.locator(".device-panel output");
+      visits = 0;
+    }
+    visits++;
     await page.goto(
       (process.env.STUDIO_ORIGIN ?? "http://127.0.0.1:3019") + "/?id=" + id,
     );
@@ -49,7 +65,6 @@ try {
   await visit("card_terminal");
   const control = (name) =>
     page.locator(".device-panel").getByRole("button", { name, exact: true });
-  const output = page.locator(".device-panel output");
   for (const key of ["4", "2", "OK"]) await control(key).click();
   assert.equal(await output.innerText(), "Paid 0.42");
   await page.getByLabel("Electronics visual review").waitFor();
@@ -590,6 +605,45 @@ try {
   await control("Heel").click();
   assert.equal(await output.innerText(), "316.0 × 105.6 mm");
   await visual(["near_wood", "heel_wood", "slider_0", "handle"]);
+  await visit("calyx_food_dehydrator&sort=latest");
+  await control("Time").click();
+  assert.equal(await output.innerText(), "6:00");
+  await control("Dry or pause").click();
+  await control("Upper tray").click();
+  await control("Lower tray").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await visual(["upper_rim", "lower_rim", "upper_grip", "lower_grip"]);
+  await visit("sorbet_gelato_freezer&sort=latest");
+  await control("Recipe").click();
+  assert.equal(await output.innerText(), "FIRM");
+  await control("Churn or pause").click();
+  await control("Lift lid").click();
+  await control("Index").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await visual(["lid", "rib_0_0", "edge_1", "pull"]);
+  await visit("hopfen_crown_capper&sort=latest");
+  await control("Press lever").click();
+  assert.equal(await output.innerText(), "PRESSED");
+  await visual(["bell", "crown", "grip", "sled"]);
+  await control("Release").click();
+  assert.equal(await output.innerText(), "CAPPED");
+  await control("Bottle sled").click();
+  assert.equal(await output.innerText(), "OUT");
+  await visit("sloe_fruit_refractometer&sort=latest");
+  for (const k of [
+    "Shade",
+    "Sample",
+    "Shade",
+    "Zero",
+    "Shade",
+    "Sample",
+    "Shade",
+    "Read",
+  ])
+    await control(k).click();
+  assert.equal(await output.innerText(), "12.3");
+  await control("Shade").click();
+  await visual(["prism", "shutter", "tare_key", "hinge_1"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");
