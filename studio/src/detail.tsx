@@ -1,3 +1,4 @@
+import { useFurniture } from "./useFurniture";
 import { useEffect, useState, useRef } from "react";
 import {
   ArrowLeft,
@@ -185,7 +186,9 @@ export function Detail({ item }: { item: Item }) {
   const displayed = session
     ? { ...settings, fractions: session.fractions, feedback: session.feedback }
     : settings;
+  const furniture = useFurniture(item, asset, settings, update);
   function select(name: string) {
+    if (furniture?.select(name)) return;
     const key = session?.device.bindings[name];
     if (
       session &&
@@ -283,7 +286,8 @@ export function Detail({ item }: { item: Item }) {
                 )}
                 {item.quality.review && (
                   <p className="archive-notice">
-                    <strong>Active · Review note</strong> · {holds[item.quality.review]}
+                    <strong>Active · Review note</strong> ·{" "}
+                    {holds[item.quality.review]}
                   </p>
                 )}
                 {item.quality.origin && (
@@ -540,6 +544,7 @@ export function Detail({ item }: { item: Item }) {
                 {adjustable && usage}
                 {!layout && ready && (
                   <JointPanel
+                    furniture={furniture}
                     key={`joints:${asset.name}`}
                     onInspect={() => viewer?.focusSample()}
                     sewingView={(scope) => viewer?.sewingView(scope)}
@@ -547,6 +552,7 @@ export function Detail({ item }: { item: Item }) {
                     asset={asset}
                     settings={displayed}
                     update={(patch) => {
+                      if (patch.fractions) furniture?.stop();
                       if (session && patch.fractions)
                         session.manual(patch.fractions);
                       update(patch);

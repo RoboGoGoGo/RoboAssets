@@ -1,3 +1,5 @@
+import type { useFurniture } from "./useFurniture";
+import { motionLabel } from "./furniture";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { widthRequest } from "../../browser/designs.ts";
 import {
@@ -75,6 +77,7 @@ function amount(joint: Control, fraction: number) {
     : format(travel * 1000) + " mm";
 }
 export function JointPanel({
+  furniture,
   onInspect,
   sewingView,
   model,
@@ -83,6 +86,7 @@ export function JointPanel({
   update,
 }: {
   model: Model;
+  furniture: ReturnType<typeof useFurniture>;
   onInspect: () => void;
   sewingView: (scope: "machine" | "needle" | "all") => void;
 } & Panel) {
@@ -127,6 +131,36 @@ export function JointPanel({
           Reset
         </button>
       </div>
+      {furniture && (
+        <div className="furniture">
+          <label>
+            <input
+              type="checkbox"
+              checked={furniture.click}
+              onChange={(e) => furniture.setClick(e.target.checked)}
+            />{" "}
+            Click moving parts to operate
+          </label>
+          <div className="robot-poses">
+            <button
+              className="btn"
+              disabled={!furniture.running}
+              onClick={furniture.stop}
+            >
+              Stop motion
+            </button>
+            {furniture.controls.map(({ name }) => (
+              <button
+                key={name}
+                className="btn"
+                onClick={() => furniture.toggle(name)}
+              >
+                {motionLabel(name, furniture.closing(name))} {label(name)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {(model.family === "sewing_desks" ||
         model.quality?.definition === "collection/operate.py") && (
         <OperationPanel

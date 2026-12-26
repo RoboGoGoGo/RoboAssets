@@ -1214,3 +1214,15 @@
   color: inherit;
   background: transparent;
 }
+
+.furniture label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.furniture .robot-poses .btn {
+  flex-basis: 46%;
+  white-space: normal;
+}

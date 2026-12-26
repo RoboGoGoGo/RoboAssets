@@ -242,3 +242,9 @@ To build a new release, first generate the [robot archive](../examples/export_ro
 The release data, previews and screenshots use the repository’s [content license](../LICENSE-CONTENT). Original application code uses the [software license](../LICENSE). Third-party notices are included in the static build.
 
 Regenerate the appliance pack with `python examples/export_refrigerators.py` and `npm --prefix studio run previews -- --refrigerators` from the repository root.
+
+### Furniture controls
+
+In [IKEA furniture](http://localhost:3019/?q=ikea&category=furniture), 522 of 1,068 designs have native motion. Click a moving panel, pull, basket or desktop in the complete solid view, or choose its action under **Motion preview**. Click again to reverse. **Stop motion** holds an intermediate pose. Use the sliders for precise placement and **Reset** to return to rest. Disable **Click moving parts to operate** to select parts for inspection.
+
+The released packets bind all 1,858 IKEA furniture joints to visible parts. The remaining 546 designs have no authored joint. For example, some of the 30 rigid case furniture models contain solid drawer blocks and a single exterior collider. They need usable interiors and separate contact shapes before a robot can put an object inside. Motion preview interpolates one joint at a time and does not solve collisions between simultaneously extended parts.

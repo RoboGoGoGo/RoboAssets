@@ -98,6 +98,36 @@ try {
   await visit("pbr_satechi_slim_wireless_keypad");
   for (const key of ["7", "5"]) await button(key).click();
   assert.equal(await panel.locator("output").textContent(), "75");
+  await visit("dresser");
+  const drawer = page.getByRole("slider", { name: "Drawer 3", exact: true });
+  const saved = unzipSync(await download("Save image and state"));
+  const view = JSON.parse(strFromU8(saved["observation.json"])).camera;
+  const pull = new Vector3(0, 0.790375, 0.283)
+    .applyMatrix4(new Matrix4().fromArray(view.model))
+    .applyMatrix4(new Matrix4().fromArray(view.view))
+    .applyMatrix4(new Matrix4().fromArray(view.projection));
+  await canvas.scrollIntoViewIfNeeded();
+  const rect = await canvas.boundingBox();
+  await page.mouse.click(
+    rect.x + ((1 + pull.x) * rect.width) / 2,
+    rect.y + ((1 - pull.y) * rect.height) / 2,
+  );
+  const endpoint = async (value) =>
+    page.waitForFunction(
+      ([el, v]) => el.value === v,
+      [await drawer.elementHandle(), value],
+      { timeout: 5000 },
+    );
+  await endpoint("100");
+  await button("Close Drawer 3").click();
+  await endpoint("0");
+  await button("Open Drawer 3").click();
+  await button("Stop motion").click();
+  const stopped = await drawer.inputValue();
+  await page.waitForTimeout(780);
+  assert.equal(await drawer.inputValue(), stopped);
+  await page.locator(".joints .reset").click();
+  await endpoint("0");
   await visit("can");
   assert.equal(await panel.count(), 0);
   await visual([]);
