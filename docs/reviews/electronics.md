@@ -1,15 +1,24 @@
 # Electronics review
 
-[46 archived candidates](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review) · [149 active candidates](http://localhost:3019/?category=electronics&feature=electronics_review) · [All 2,764 presets](electronics.csv)
+[7 archived candidates](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review) · [188 active candidates](http://localhost:3019/?category=electronics&feature=electronics_review) · [All 2,764 presets](electronics.csv)
 
-**No releases changed.** All 1,599 archived designs still have an open issue. The Electronics shortlist selects working devices with a promising preview for closer inspection. It confers no photorealism or grasp certification. Each electronics detail page shows its visual finding alongside any earlier review.
+[46 designs restored after shape review](http://localhost:3019/?category=electronics&feature=distinct_electronics) include 11 mice, three standalone keyboards, two security cameras and two CRT televisions. All retain their grasp warnings. These are existing IDs. The Electronics shortlist selects working devices with a promising preview for closer inspection. It confers no photorealism or grasp certification. Each electronics detail page shows its visual finding alongside any earlier review.
+
+## Individual shape decisions
+
+I compared front, side and top silhouettes of all 2,244 default GLBs, first keeping proportions, then scaling each axis independently. The mean mask overlap across the three views identified [neighbors for inspection](electronics-neighbors.csv). Cords, straps and scan orientation can dominate that score. I checked the actual previews and recorded the [specific construction and reviewed GLB hash](../../studio/data/electronics-shapes.json) for each restoration. Studio shows the distinction with the visual finding. Only devices with a grasp hold alone were eligible for this change.
+
+- The Satechi C1 shares the M1 shell. A lead alone is insufficient. The Slim EX has a squared footprint and the OntheGo has a narrower capsule profile. The white Taipan stays archived alongside the two similar UGREEN mice pending stronger evidence of distinct shells.
+- The BlackWidow Tournament ends at the navigation cluster. The Ultimate extends to a number pad. The full-size Stealth stays archived.
+- The two CRT cabinets differ in both rear profile and control placement. The two security housings have different lens openings, hoods and mounts.
+- None of the 1,400 repeated grid designs moved. The seven restored models marked for further mouse or body comparison still need work on product fidelity. Nine restorations have selectable mesh controls and 37 use panel inputs only.
 
 ## Operation
 
 | Scope | Designs | With Studio controls | Selectable on the model | Panel only | No device controls |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Active](http://localhost:3019/?category=electronics) | 645 | 516 | 158 | 358 | 129 |
-| [Archive](http://localhost:3019/?category=electronics&reuse=archive) | 1,599 | 1,455 | 1,162 | 293 | 144 |
+| [Active](http://localhost:3019/?category=electronics) | 691 | 562 | 167 | 395 | 129 |
+| [Archive](http://localhost:3019/?category=electronics&reuse=archive) | 1,553 | 1,409 | 1,153 | 256 | 144 |
 | Total | 2,244 | 1,971 | 1,320 | 651 | 273 |
 
 The additional 520 widths bring the inventory to 2,764 presets. Each passed the native placement, motion or reset check appropriate to its motion class. The Studio audit exercised 17,484 declared actions across 2,387 presets, individually and in sequence. It checked finite state, output, node names and pose bounds. The remaining 377 presets include packaging, passive accessories, optical equipment and components without standalone tasks.
@@ -23,16 +32,16 @@ These are local task states with illustrative rates. Unmarked controls use simul
 
 ## Visual review
 
-I inspected the published preview sheets for every design and additional width, grouping siblings together. I compared 414 designs with locally saved reference images, including 320 active and 94 archived. The [reference log](electronics-photos.csv) contains 413 distinct image hashes. The generic lamp and the ÅRSTID model share one reference image. The other 1,830 designs received a preview review only. A single thumbnail comparison cannot establish exact SKU identity, hidden surfaces, texture registration, color under scene lighting or contact geometry.
+I inspected the published preview sheets for every design and additional width, grouping siblings together. I compared 414 designs with locally saved reference images, including 327 active and 87 archived. The [reference log](electronics-photos.csv) contains 413 distinct image hashes. The generic lamp and the ÅRSTID model share one reference image. The other 1,830 designs received a preview review only. A single thumbnail comparison cannot establish exact SKU identity, hidden surfaces, texture registration, color under scene lighting or contact geometry.
 
 | Review outcome | Active | Archived |
 | --- | ---: | ---: |
-| Promising for closer inspection | 162 | 56 |
+| Promising for closer inspection | 201 | 17 |
 | Repeated grid variants | 0 | 1,400 |
-| Simplified, mismatched or unresolved appearance | 476 | 123 |
+| Simplified, mismatched or unresolved appearance | 483 | 116 |
 | Retail packaging | 7 | 20 |
 
-Of the 56 archived candidates, [44 working devices need grasp repairs](http://localhost:3019/?category=electronics&reuse=grasp&feature=electronics_review). Start with the [barcode scanner](http://localhost:3019/?reuse=grasp&id=pbr_barcode_scanner) and [JBL speaker](http://localhost:3019/?reuse=grasp&id=scan_jbl_charge_speaker_portable_wireless_wired_green). The [two working drives](http://localhost:3019/?category=electronics&reuse=review&feature=electronics_review) need a product comparison. Ten other promising designs have no device actions. Seven have grasp findings, two are similar cartridge previews and one is a tripod awaiting product review.
+Of the 17 archived candidates, [five working devices need grasp repairs](http://localhost:3019/?category=electronics&reuse=grasp&feature=electronics_review). The [two working drives](http://localhost:3019/?category=electronics&reuse=review&feature=electronics_review) need a product comparison. Ten other promising designs have no device actions. Seven have grasp findings, two are similar cartridge previews and one is a tripod awaiting product review.
 
 Examples of unresolved fidelity issues include the repeated controller shells, the same rectangular housing on different camera lights, and missing driver or grille details on speaker products. Seven scans have flat blue display areas. All 27 packaged products remain non-operating props, including seven visible in Active. Inspect full-size renders from several angles against the exact source before using any candidate for close-range training.
 
@@ -45,6 +54,8 @@ mkdir -p build/electronics
 (cd studio && node --experimental-strip-types scripts/audit-operations.mjs --electronics) > build/electronics/all.jsonl
 python examples/audit_electronics.py build/electronics/all.jsonl > build/electronics/report.csv
 diff docs/reviews/electronics.csv build/electronics/report.csv
+# Optional geometry comparison with OpenCV and trimesh
+python examples/audit_electronics_shapes.py > build/electronics/neighbors.csv
 python -m pytest -q tests/test_functionality.py
 (cd studio && node --experimental-strip-types --test --test-isolation=none tests/devices.test.mjs)
 ```

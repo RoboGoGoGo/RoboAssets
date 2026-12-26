@@ -7,3 +7,7 @@ Give each operation a discoverable Studio control, a way to stop or reset, and n
 ## Counting new designs
 
 Count a shared design once. List base and attachment combinations, size presets, finish variants and updates to existing IDs separately. Before publishing a batch, inspect the generator choices and compare siblings with the existing catalog. A unique file hash or a passing normalized layout check alone cannot establish a distinct design. See [the reuse audit](docs/reviews/reuse.md) for exclusions and known limitations.
+
+## Individual design standard
+
+Author additions one at a time across all categories. Give each a descriptive name, record the distinctive construction and compare the closest existing designs in multiple views. A new label, cable route, finish or set of dimensions alone is a variant. Keep repeated templates out of Active. Record visual limitations and verify operation before counting a delivery.

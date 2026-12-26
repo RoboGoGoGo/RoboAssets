@@ -19,7 +19,7 @@ try {
   };
   await page.goto(origin);
   await main.getByText("Archive", { exact: true }).click();
-  await link("All archived 13,207").waitFor();
+  await link("All archived 13,161").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Archive");
   await page.waitForTimeout(600);
   await capture("archive");
@@ -31,7 +31,7 @@ try {
     .filter({ hasText: "Furniture with props" })
     .waitFor();
   await main.getByText("Archive", { exact: true }).click();
-  await link("Grasp points 846").click();
+  await link("Grasp points 800").click();
   await page.getByRole("searchbox").fill("pbr_serving_tongs");
   await page.locator(".card h3 a").first().click();
   const note = page.locator(".archive-note");
@@ -79,7 +79,7 @@ try {
     .waitFor();
   assert.match(
     await page.locator(".result-head p").textContent(),
-    /7,462 active designs/,
+    /7,508 active designs/,
   );
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);

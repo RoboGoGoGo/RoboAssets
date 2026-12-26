@@ -13,13 +13,13 @@ const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
 test("archive counts track filters and every distinct design", () => {
   assert.deepEqual(archiveCounts(browse("archive")), {
-    archive: 13207,
+    archive: 13161,
     review: 1252,
     grid: 7700,
     furnished: 401,
     modular: 2940,
     preview: 68,
-    grasp: 846,
+    grasp: 800,
   });
   for (const collection of [
     undefined,

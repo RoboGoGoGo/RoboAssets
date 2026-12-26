@@ -105,6 +105,13 @@ def screen(results=None):
     if results is None:
         results = screening_results()
     status = results.copy()
+    # A shape decision covers a specific reviewed mesh and only a grasp finding.
+    shapes = json.loads((ROOT / "studio/data/electronics-shapes.json").read_text())
+    grasps = {row["id"]: row["glb_sha256"] for row in read("remaining-grasps.csv")}
+    for name, decision in shapes.items():
+        if grasps.get(name) != decision["glbSha256"] or results.get(name) != "grasp":
+            raise ValueError(f"Recheck the shape and hold for {name}")
+        status[name] = "active"
     for design in ra.designs():
         if design.family in FURNISHED_FAMILIES or design.default_id == "tv_stand":
             decision = "furnished"

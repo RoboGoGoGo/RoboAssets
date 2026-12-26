@@ -1124,7 +1124,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
   );
   const browse = (route = {}) => catalog.search(route, new Set());
   const initial = browse();
-  assert.equal(initial.total, 7462);
+  assert.equal(initial.total, 7508);
   assert.equal(catalog.filters.family.length, 451);
   assert.deepEqual(new Set(initial.result.map((m) => m.name)), active);
   assert.equal(
@@ -1142,7 +1142,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert.equal(result.length, active.size);
     assert(result.every((m) => m.quality.status === "active"));
   }
-  assert.equal(browse({ reuse: "archive" }).total, 13207);
+  assert.equal(browse({ reuse: "archive" }).total, 13161);
   assert.equal(browse({ reuse: "exclude" }).total, 8729);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
@@ -1165,7 +1165,7 @@ test("every published preset has one status and widths inherit their design stat
     review: 1252,
     photo: 0,
     preview: 68,
-    grasp: 846,
+    grasp: 800,
   };
   const statuses = JSON.parse(
     readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
@@ -1202,7 +1202,7 @@ test("all IKEA products appear in the active catalog with review metadata", () =
   const reviews = JSON.parse(
     readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
   );
-  assert.equal(Object.keys(reviews).length, 3632);
+  assert.equal(Object.keys(reviews).length, 3678);
   for (const item of rows) {
     assert.equal(item.quality.status, "active");
     assert.equal(item.quality.review, reviews[item.name]);

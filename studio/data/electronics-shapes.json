@@ -1,0 +1,232 @@
+{
+  "pbr_ergonomic_mouse": {
+    "title": "Logitech Lift Vertical Mouse",
+    "distinction": "An upright rounded hood overhangs a broad thumb shelf with a projecting lever.",
+    "glbSha256": "92f92ef12166822d53a3884f71bb6842e6b56f3e0df6719f25fdcf5993506c0d"
+  },
+  "pbr_headphones": {
+    "title": "Sony WH-1000XM5 Headphones",
+    "distinction": "A narrow arch suspends two oval ear pads with no boom in front of the face.",
+    "glbSha256": "f9633c664f963507da1d997664b9a5085377c10fa0f8dccfd145f60a20764c2a"
+  },
+  "pbr_charging_pad": {
+    "title": "Belkin BoostCharge Pro Qi2 Charging Pad",
+    "distinction": "A flat, single charging disc sits directly on the work surface.",
+    "glbSha256": "b93a939b3d9580d282aba250e10f9caa877175faa0479eb81c6c8e4a678e92cb"
+  },
+  "pbr_barcode_scanner": {
+    "title": "Zebra DS2208 Scanner",
+    "distinction": "The rectangular scan head extends forward over a raked grip and trigger.",
+    "glbSha256": "a887727aab5aef244571f94eb77c1b5becf958ee36967ee038716ed111e1762a"
+  },
+  "pbr_satechi_slim_ex_wireless_mouse": {
+    "title": "Satechi Slim EX Wireless Mouse",
+    "distinction": "The low shell has a nearly rectangular footprint and a wide, squared click panel.",
+    "glbSha256": "fced8a9bb04fade1ae9b0b28b675da40f1b35d4b396841fcaba944a09abd142a"
+  },
+  "pbr_satechi_onthego_bluetooth_mouse": {
+    "title": "Satechi OntheGo Bluetooth Mouse",
+    "distinction": "A narrow capsule shell carries a small round switch directly behind the wheel.",
+    "glbSha256": "7ac99122f9ffb41d23a808b2eeb6f2a05589c51fc8e7f23261f6c6db586a7051"
+  },
+  "pbr_satechi_m1_bluetooth_mouse": {
+    "title": "Satechi M1 Bluetooth Mouse",
+    "distinction": "An oval click insert sits inside a raised perimeter that tapers at both ends.",
+    "glbSha256": "1e416ab0c984237e5526e6b46b5685c54847220137d25801528e707738549837"
+  },
+  "pbr_jlab_midnight_wireless_gaming_mouse_black": {
+    "title": "JLab Midnight Wireless Gaming Mouse Black",
+    "distinction": "A projecting thumb wing breaks the left side of the otherwise rounded shell.",
+    "glbSha256": "e358df47959fc5166bf0354c6780ea57318808a4d34e722cc2f2b493843b164b"
+  },
+  "pbr_jlab_nightfall_wireless_gaming_mouse_black": {
+    "title": "JLab Nightfall Wireless Gaming Mouse Black",
+    "distinction": "The rear crown rises above a narrow central switch strip between the buttons.",
+    "glbSha256": "38c4f6eb37a40cecb9311b31244166568bfa1129f65d8b7564cfd898cc3d74b4"
+  },
+  "pbr_keychron_m8_he_8k_wireless_mouse": {
+    "title": "Keychron M8 HE 8K Wireless Mouse",
+    "distinction": "The shoulders are squared off around a broad wheel and a long open button split.",
+    "glbSha256": "d5f2bfec59080a5997b5c0911957dd2f8303a6adb724c6ad22be2811df9cc4b3"
+  },
+  "pbr_keychron_bm27_wireless_ergonomic_mouse": {
+    "title": "Keychron BM27 Wireless Ergonomic Mouse",
+    "distinction": "A steep wedge with a broad inclined button insert rises from a squared heel.",
+    "glbSha256": "640b28a587f847f35a290995888f13a39d672eafc0ba6f0b19a02528bb9156da"
+  },
+  "scan_crosley_alarm_clock_vintage_metal": {
+    "title": "Crosley Alarm Clock Vintage Metal",
+    "distinction": "A single carrying ring crowns the round metal case on two splayed feet.",
+    "glbSha256": "1955f2691c8e5284c73c88f481fa26c1e96e8e791c8494e51f1a4f543ba05751"
+  },
+  "scan_jbl_charge_speaker_portable_wireless_wired_green": {
+    "title": "JBL Charge Speaker portable wireless wired Green",
+    "distinction": "Raised end collars frame a horizontal speaker drum with a recessed grille.",
+    "glbSha256": "5e0b6ed7a3c857553d7430695513c0b6504f45d9a08e94f91f1c8d8faea2227e"
+  },
+  "scan_kanex_multisync_wireless_keyboard": {
+    "title": "Kanex MultiSync Wireless Keyboard",
+    "distinction": "A thin deck extends under a full numeric keypad with minimal border around the keys.",
+    "glbSha256": "020c31a2df935e608b3562715fdcc61a251469607413f00c8853703f77b8280f"
+  },
+  "scan_logitech_ultimate_ears_boom_wireless_speaker_night_black": {
+    "title": "Logitech Ultimate Ears Boom Wireless Speaker Night Black",
+    "distinction": "A vertical control spine runs the height of the upright cylindrical speaker.",
+    "glbSha256": "a7ef68099f851da379da51d94a4bf288072dfabc7b781e3467c556df670b67d3"
+  },
+  "scan_razer_abyssus_ambidextrous_gaming_mouse": {
+    "title": "Razer Abyssus Ambidextrous Gaming Mouse",
+    "distinction": "The symmetric shell sweeps from a narrow nose up to a rounded palm rest.",
+    "glbSha256": "9f09de0c49bef297e030acd5f29bb7317c987dbad39df58a452a28cd9da3dade"
+  },
+  "scan_razer_blackwidow_tournament_edition_keyboard": {
+    "title": "Razer Blackwidow Tournament Edition Keyboard",
+    "distinction": "The case ends immediately after the navigation and arrow keys.",
+    "glbSha256": "7179429bf35b81514ef17e90599ccf5bdba012f2d75ac291f6287f24d7ca887e"
+  },
+  "scan_razer_blackwidow_ultimate_2014_mechanical_gaming_keyboard": {
+    "title": "Razer BlackWidow Ultimate 2014 Mechanical Gaming Keyboard",
+    "distinction": "The deep front lip extends across a full keybed and separate numeric block.",
+    "glbSha256": "25f6fcc94b8968fbfb8af8f6ca4848cd809ce66c99e911e285e2f9cd1130372c"
+  },
+  "scan_razer_kraken_pro_headset_full_size_black": {
+    "title": "Razer Kraken Pro headset Full size Black",
+    "distinction": "A curved microphone boom extends below the large circular ear cups.",
+    "glbSha256": "913d6c2a3f030bd1a3dbe672ee7812c07d9c8cad5119c4811a606f895cb41908"
+  },
+  "scan_razer_naga_mmo_gaming_mouse": {
+    "title": "Razer Naga MMO Gaming Mouse",
+    "distinction": "An asymmetric finger ledge widens the shell opposite the thumb controls.",
+    "glbSha256": "c4c5299a980afbef66702b257f1fb6254bc87619e0fdbdfe986c71fe89f1f8a2"
+  },
+  "scan_razer_taipan_black_ambidextrous_gaming_mouse": {
+    "title": "Razer Taipan Black Ambidextrous Gaming Mouse",
+    "distinction": "Two pointed front corners and side rails frame a pinched waist.",
+    "glbSha256": "37680796b223003fd51bb110c60c625ccb091b84e8e05c715601f5ae913325e4"
+  },
+  "scan_remington_tstudio_hair_dryer": {
+    "title": "Remington TStudio Hair Dryer",
+    "distinction": "A short tapered nozzle projects from a broad motor barrel above the grip.",
+    "glbSha256": "c9a4a8c35613ca0f9dec645ea5e87f034d8f470bedc15648a34e2e8ee01b493a"
+  },
+  "scan_remington_tstudio_silk_ceramic_hair_straightener_2_inch_floating_plates": {
+    "title": "Remington TStudio Silk Ceramic Hair Straightener 2 Inch Floating Plates",
+    "distinction": "Broad flat jaws meet at a hinge near the cord exit.",
+    "glbSha256": "c6049ae9dd20f25ba818e2dc62c7f6593d692c0dd06c90c996f39a9176dc6e3a"
+  },
+  "scan_seagate_3tb_central_shared_storage": {
+    "title": "Seagate 3TB Central shared storage",
+    "distinction": "The low network enclosure has a bowed top and an inclined front edge.",
+    "glbSha256": "ae020bff67b622e62fd021494df0a4e3d6c4993365fa32399aea4eab4973f3af"
+  },
+  "scan_seagate_archive_hdd_8_tb_internal_hard_drive_sata_6gbs_35_st8000as0002": {
+    "title": "Seagate Archive HDD 8 TB Internal hard drive SATA 6Gbs 35 ST8000AS0002",
+    "distinction": "A stamped metal lid outlines the platter inside four exposed corner mounts.",
+    "glbSha256": "5024709fcfceb8d6ade3bdb3f182904de8eea6181645d92c179e43e1f914c498"
+  },
+  "prop_alarm_clock_01": {
+    "title": "Twin-bell bedside alarm clock",
+    "distinction": "Two separate bells flank the hammer above the circular dial.",
+    "glbSha256": "f0014db31c9bfb0a20f45c5e1bd745f4077091bf3aba6a4ac2ca4c8c415ef1d1"
+  },
+  "prop_boombox": {
+    "title": "Twin-speaker cassette boombox",
+    "distinction": "Twin speaker openings flank the cassette bay under a carrying handle and aerial.",
+    "glbSha256": "9350886ff27f4e9729e92d3746993503f74ffa465ac85e25e550ed9928bb2e80"
+  },
+  "prop_camera_01": {
+    "title": "Strap-mounted film camera",
+    "distinction": "The projecting lens sits under a raised finder between shoulder strap lugs.",
+    "glbSha256": "53800f8aa0d655715a88b118f3b64011415cb2e0a25ea30e317917b448abcc06"
+  },
+  "prop_classic_laptop": {
+    "title": "Vintage portable computer",
+    "distinction": "An upright thick display rises from a deep keyboard deck with a side drive bay.",
+    "glbSha256": "9cb537f0b16210c363ed40837eaa77f90145c97032fec132852f0a1153a96de7"
+  },
+  "prop_desk_lamp_arm_01": {
+    "title": "Spring-arm drafting lamp",
+    "distinction": "Two linked arms form a long folding reach from a clamp to a flared shade.",
+    "glbSha256": "555ef20746520d17da758e885f04bdfdf025e6e0fb6f53317e7b86849fedfae5"
+  },
+  "prop_digital_wrist_watch": {
+    "title": "Metal bracelet digital watch",
+    "distinction": "A shallow rectangular face interrupts a narrow articulated metal band.",
+    "glbSha256": "ccd9bb149013a2334e9e4dc524a3fb8ea531d919515e6cf7f57c35accfb0ce6e"
+  },
+  "prop_fire_alarm": {
+    "title": "Wall-mounted fire alarm pull station",
+    "distinction": "A recessed pull bar spans the face of a shallow wall enclosure.",
+    "glbSha256": "e205b2ac32fbab82798def7d619dc9ad485bc965bce72dd3404510c06d20d072"
+  },
+  "prop_gamepad": {
+    "title": "Two-button wired gamepad",
+    "distinction": "Rounded grips meet at a narrow waist between the direction pad and two buttons.",
+    "glbSha256": "91eb54054e5044cd0f1316e33cdfb4313306ba10f44787299ea14871c70dfbaf"
+  },
+  "prop_lightbulb_led": {
+    "title": "Finned LED light bulb",
+    "distinction": "A ribbed heat sink steps down from the frosted dome to a threaded base.",
+    "glbSha256": "83b593943628c7989e99237c48dc74d33f7c3df9c287ba72e5689444f37a8213"
+  },
+  "prop_mantel_clock_01": {
+    "title": "Arched wooden mantel clock",
+    "distinction": "An arched dial housing flows into a long stepped wooden plinth.",
+    "glbSha256": "45ee21d3ade1fc2e799fb608c0c1831decf25830376b7edefcd547aa6171f7bf"
+  },
+  "prop_portable_cassette_player": {
+    "title": "Open-door pocket cassette player",
+    "distinction": "The front door stands open beside the exposed tape compartment.",
+    "glbSha256": "3e694d2e5e4e0d9788be349cd3959ba8bcfb1481d8c189b58589facf81d2fa37"
+  },
+  "prop_portable_searchlight": {
+    "title": "Barrel searchlight with bridge handle",
+    "distinction": "A bridge handle spans the cylindrical battery housing behind a thick lens rim.",
+    "glbSha256": "29cb2f932cbfad38b20cd617023d9b0ea36d7fd8a540e41951b47ff797629b14"
+  },
+  "prop_security_camera_01": {
+    "title": "Round-lens security camera",
+    "distinction": "The round lens sits deep in a rounded hood above an elbow wall mount.",
+    "glbSha256": "246b7d31f81b4b7af3da17d0f7f2b790e390ee312ae602be48bc46b32a9b0e8b"
+  },
+  "prop_security_camera_02": {
+    "title": "Box-hood security camera",
+    "distinction": "A wide flat visor overhangs a rectangular face on an offset bracket.",
+    "glbSha256": "99418c70db1b2b32acdf36bb163760daed1d8467537547c44a8196126f5174a1"
+  },
+  "prop_security_light": {
+    "title": "Caged wall light",
+    "distinction": "A deep protective cage surrounds a downward-facing lamp on a short wall arm.",
+    "glbSha256": "19b05bd21975b4f1c8b7f378ed84dd4db48db3f8a84fd6e5708f3d56316f4a4b"
+  },
+  "prop_signal_flashlight": {
+    "title": "Clip-on signal torch",
+    "distinction": "A raised hanging tab sits above a small box body with a low front lens.",
+    "glbSha256": "75b4edf38d85b306861299a61b068c9b50a625a1961851a0868e8e13ca18335b"
+  },
+  "prop_television_01": {
+    "title": "Side-dial CRT television",
+    "distinction": "A vertical bank of tuning dials occupies the right side of the screen.",
+    "glbSha256": "75261d33ec88c9db19eb113e6622dea8cd11a9536cc31e4f3b66ae11ae8c3fdf"
+  },
+  "prop_television_02": {
+    "title": "Sloped-back CRT television",
+    "distinction": "The cabinet slopes down toward the rear and the controls sit below the screen.",
+    "glbSha256": "c06387d86e004f2e4cd0e5b308505cc592d7e6da7d231cab2a5e3e280a34da98"
+  },
+  "prop_vintage_flashlight": {
+    "title": "Rail-handle inspection lantern",
+    "distinction": "A rail handle connects the raised lamp head to a long rectangular battery tray.",
+    "glbSha256": "38899dc56fc93a63b7bebd726e30352c403232874443e5524f6a1258af2a8008"
+  },
+  "prop_megaphone_01": {
+    "title": "Pistol-grip horn megaphone",
+    "distinction": "A flared horn extends from a short rear barrel above a pistol grip.",
+    "glbSha256": "743798b609bbb49114325f3311ae55a5e4c65dc71de34e3a65b81e0be5d17f92"
+  },
+  "prop_retro_multimeter": {
+    "title": "Analog multimeter with test leads",
+    "distinction": "A tall carry frame surrounds a needle meter above a selector dial and probe leads.",
+    "glbSha256": "e4e60dd43f15c805895cbd75e95e90b21ad29e15cf59389ae1d1577df68738d5"
+  }
+}

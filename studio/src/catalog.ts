@@ -1,3 +1,4 @@
+import reviewedShapes from "../data/electronics-shapes.json" with { type: "json" };
 import electronics from "../data/electronics-review.json" with { type: "json" };
 import { operation } from "../../browser/devices.ts";
 import {
@@ -232,7 +233,11 @@ export function label(id: string) {
     )
     .replace(/(\d+)mm\b/g, "$1 mm");
 }
+export const shapes: Record<string, { title: string; distinction: string }> =
+  reviewedShapes;
 export function itemTitle(item: Item) {
+  if (item.kind === "model" && shapes[item.name]?.title)
+    return shapes[item.name].title;
   if (
     item.kind === "model" &&
     item.quality?.definition === "data/captures.json"
@@ -617,6 +622,7 @@ export const features = {
   powered: "Powered",
   operate: "Device controls",
   electronics_review: "Electronics shortlist",
+  distinct_electronics: "Shape-reviewed electronics",
 };
 function matches(item: Model, r: Route) {
   if (!inScope(item, r.reuse)) return false;
@@ -648,6 +654,8 @@ function matches(item: Model, r: Route) {
       return !!item.line;
     case "barcode":
       return item.codes.length > 0;
+    case "distinct_electronics":
+      return Object.hasOwn(shapes, item.name);
     case "electronics_review":
       return closeUpReview.has(visualReviews[item.name]) && !!operation(item);
     case "operate":
@@ -799,7 +807,7 @@ function terms(item: Item) {
           supportsPreset(item) ? "configurable" : "",
         ]
       : [...item.parts, item.description];
-  return normalize([item.name, ...tags].join(" "));
+  return normalize([item.name, shapes[item.name]?.title, ...tags].join(" "));
 }
 function options(models: Model[], get: (m: Model) => string | string[]) {
   return Array.from(new Set(models.flatMap(get).filter(Boolean))).sort();

@@ -5,6 +5,7 @@ import { archiveCounts, guidance, reasons } from "./archive";
 import {
   format,
   visualReviews,
+  shapes,
   visualIssues,
   holds,
   itemTitle,
@@ -93,6 +94,7 @@ export function ElectronicsNote({ item }: { item: Model }) {
         {review === "package" ? "Boxed product" : "Visual review"}
       </strong>
       {" · "}
+      {shapes[item.name] && shapes[item.name].distinction + " "}
       {visualIssues[review]}
     </p>
   );

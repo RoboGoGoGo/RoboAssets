@@ -44,7 +44,7 @@ try {
   );
   await page.getByRole("link", { name: "Review shortlisted devices" }).click();
   await page
-    .getByRole("link", { name: "All archived 46", exact: true })
+    .getByRole("link", { name: "All archived 7", exact: true })
     .waitFor();
   await visit("card_terminal");
   const control = (name) =>

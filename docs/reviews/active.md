@@ -2,9 +2,11 @@
 
 [Open Studio](http://127.0.0.1:3019/) · [Active model IDs](active-ids.txt) · [Status of every preset](../../src/roboassets/data/catalog_status.json) · [Archive](http://127.0.0.1:3019/?reuse=archive)
 
-The default model library contains **7,462 entries in 451 families**. Each adjustable design gets one card. Its five published widths share the same status. The 13,207 archived entries remain accessible by ID so existing projects still load. No meshes or mechanisms were rebuilt in this cleanup.
+The default model library contains **7,508 entries in 451 families**. Each adjustable design gets one card. Its five published widths share the same status. The 13,161 archived entries remain accessible by ID so existing projects still load. No meshes or mechanisms were rebuilt in this cleanup.
 
 All [3,501 IKEA references](http://127.0.0.1:3019/?q=ikea) are active, including the [2,390-product assortment](http://127.0.0.1:3019/?q=ikea+assortment). Visibility is separate from review status. The [retained findings](../../src/roboassets/data/active_reviews.json) for 2,708 IKEA designs include 2,317 geometry or recipe reviews, 187 grasp flags, 133 photo reviews and 71 preview matches. Studio shows these on the detail page and stores them in saved pack metadata. Use `ra.catalog_review(name)` to retrieve the primary finding for an active or archived entry.
+
+[46 electronics](electronics.md) returned to Active after individual shape review. All retain grasp warnings.
 
 [Furniture](http://localhost:3019/?category=furniture) includes 2,192 designs. We restored 916 designs with clear surfaces, including 900 template combinations. Empty shelves, built-in mirrors, basins, rails and upholstery are part of the furniture. The remaining 16 restored designs carry 14 geometry flags and two grasp flags. The marble side table and beanbag chair still need better grasp points. All widths inherit the same visibility and review note.
 
@@ -14,21 +16,21 @@ Active means an entry appears in the default library. It does not guarantee phot
 
 | Primary status | Entries | Presets | Reason |
 | --- | ---: | ---: | --- |
-| [Active](http://127.0.0.1:3019/) | 7,462 | 11,610 | Default visibility, including IKEA |
+| [Active](http://127.0.0.1:3019/) | 7,508 | 11,656 | Default visibility, including IKEA |
 | [Grid](http://127.0.0.1:3019/?reuse=grid) | 7,700 | 7,700 | Ten choices on each of two axes in 77 families |
 | [Furniture with props](http://127.0.0.1:3019/?reuse=furnished) | 401 | 401 | Furniture bundled with separate equipment or flowers |
 | [Modular](http://127.0.0.1:3019/?reuse=modular) | 2,940 | 2,940 | Earlier combinations of interchangeable parts |
 | [Photo](http://127.0.0.1:3019/?reuse=photo) | 0 | 0 | Open comparisons with product photographs |
 | [Review](http://127.0.0.1:3019/?reuse=review) | 1,252 | 1,652 | Similar geometry, shared recipes or open everyday product findings |
 | [Preview](http://127.0.0.1:3019/?reuse=preview) | 68 | 160 | Similar appearance in side-by-side views |
-| [Grasp](http://127.0.0.1:3019/?reuse=grasp) | 846 | 846 | A lateral target is more than 1 mm from the visible mesh |
+| [Grasp](http://127.0.0.1:3019/?reuse=grasp) | 800 | 800 | A lateral target is more than 1 mm from the visible mesh |
 | **Full release** | **20,669** | **25,309** | |
 
 ## How to select models
 
-Studio uses the active library for ordinary searches, categories, comparisons and Latest. Choose **Archive** in the main navigation to see the 13,207 held designs. The reason counts follow the search, collection and category filters. Choose **Models** to return to the active library, or **Filters → Catalog status** to include both groups. A search with no results also offers **Search archive**. Direct links and Saved retain archived IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include archived models.
+Studio uses the active library for ordinary searches, categories, comparisons and Latest. Choose **Archive** in the main navigation to see the 13,161 held designs. The reason counts follow the search, collection and category filters. Choose **Models** to return to the active library, or **Filters → Catalog status** to include both groups. A search with no results also offers **Search archive**. Direct links and Saved retain archived IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include archived models.
 
-Open any archived design for the reason and a suggested check. The 2,166 individual reviews show recorded product issues, shared construction methods, a comparison pair or measured left and right grasp gaps. When several comparisons exist, Studio shows the closest recorded layout or the highest overlap after dismissals. Width variants link to the measured preset. Inspect a pair before deciding whether it is a duplicate. The other 11,041 entries show guidance for separating props or consolidating combinations. Use **Save** to keep a local shortlist.
+Open any archived design for the reason and a suggested check. The 2,120 individual reviews show recorded product issues, shared construction methods, a comparison pair or measured left and right grasp gaps. When several comparisons exist, Studio shows the closest recorded layout or the highest overlap after dismissals. Width variants link to the measured preset. Inspect a pair before deciding whether it is a duplicate. The other 11,041 entries show guidance for separating props or consolidating combinations. Use **Save** to keep a local shortlist.
 
 After regenerating catalog statuses, run `python examples/archive_evidence.py` to update the Studio notes from the published audits.
 

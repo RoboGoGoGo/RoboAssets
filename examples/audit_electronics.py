@@ -15,6 +15,7 @@ REVIEWS = ROOT / "docs/reviews"
 
 
 def report(path):
+    shapes = json.loads((ROOT / "studio/data/electronics-shapes.json").read_text())
     reviews = json.loads((ROOT / "studio/data/electronics-review.json").read_text())
     with (REVIEWS / "electronics-photos.csv").open() as stream:
         pairs = {row["design"] for row in csv.DictReader(stream)}
@@ -69,6 +70,10 @@ def report(path):
                 raise ValueError(f"Boxed product {name} cannot be operated")
             if native != "pass":
                 step = "check physics"
+            elif name in shapes:
+                if item["glb"] != shapes[name]["glbSha256"] or not item["operation"]:
+                    raise ValueError(f"Recheck the shape and controls for {name}")
+                step = "repair grasp"
             elif visual == "package":
                 step = "packaging only"
             elif visual in {"detail", "reference", "texture", "globe"}:

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync, inflateSync } from "node:zlib";
-import { category, createCatalog } from "../src/catalog.ts";
+import { category, createCatalog, itemTitle, shapes } from "../src/catalog.ts";
 import {
   initial,
   press,
@@ -33,9 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 945);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 991);
   assert.equal(models.length, 2452);
-  assert.equal(cards.length, 581);
+  assert.equal(cards.length, 627);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -130,7 +130,7 @@ test("archive operation is independent of release status and packaging stays sea
     { reuse: "archive", feature: "operate" },
     new Set(),
   ).result;
-  assert.equal(archived.length, 1455);
+  assert.equal(archived.length, 1409);
   assert(archived.every((m) => m.quality.status !== "active" && operation(m)));
   for (const id of [
     "scan_asus_80211ac_dualband_gigabit_wireless_router_rtac68r",
@@ -278,13 +278,40 @@ test("shortlist preserves the active and archived scopes", () => {
   const feature = "electronics_review";
   const active = catalog.search({ feature }, new Set()).result;
   const held = catalog.search({ feature, reuse: "archive" }, new Set()).result;
-  assert.equal(active.length, 149);
-  assert.equal(held.length, 46);
-  assert.equal(held.filter((i) => i.quality.status === "grasp").length, 44);
+  assert.equal(active.length, 188);
+  assert.equal(held.length, 7);
+  assert.equal(held.filter((i) => i.quality.status === "grasp").length, 5);
   assert.equal(held.filter((i) => i.quality.status === "review").length, 2);
   assert(
     [...active, ...held].every(
       (i) => category(i) === "electronics" && operation(i),
     ),
   );
+});
+test("shape review is specific to a named device and retains physical findings", () => {
+  const items = catalog.search(
+    { feature: "distinct_electronics" },
+    new Set(),
+  ).result;
+  assert.equal(items.length, 46);
+  assert.equal(new Set(items.map(itemTitle)).size, items.length);
+  assert.equal(
+    new Set(items.map((m) => shapes[m.name].distinction)).size,
+    items.length,
+  );
+  for (const m of items) {
+    assert(operation(m));
+    assert.equal(m.quality.review, "grasp");
+    assert.equal(category(m), "electronics");
+  }
+  assert.equal(
+    catalog.search({ q: "side-dial CRT" }, new Set()).result[0].name,
+    "prop_television_01",
+  );
+  for (const id of [
+    "pbr_satechi_c1_usb_c_wired_mouse",
+    "scan_razer_taipan_white_ambidextrous_gaming_mouse",
+    "scan_razer_blackwidow_stealth_2014_keyboard",
+  ])
+    assert.equal(catalog.byName.get(id).quality.status, "grasp");
 });
