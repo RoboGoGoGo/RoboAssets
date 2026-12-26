@@ -46,9 +46,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 25311);
+  assert.equal(models.length, 25314);
   assert.equal(catalog.filterOptions("all").family.length, 607);
-  assert.equal(catalog.designs.length, 20671);
+  assert.equal(catalog.designs.length, 20674);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -808,7 +808,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 11046);
+  assert.equal(ids({ collection: "simulation" }).length, 11049);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const [id, collection] of [
     ["mustard_jar_90mm", "parametric"],
@@ -1130,7 +1130,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
   );
   const browse = (route = {}) => catalog.search(route, new Set());
   const initial = browse();
-  assert.equal(initial.total, 7510);
+  assert.equal(initial.total, 7513);
   assert.equal(catalog.filters.family.length, 451);
   assert.deepEqual(new Set(initial.result.map((m) => m.name)), active);
   assert.equal(
@@ -1149,7 +1149,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert(result.every((m) => m.quality.status === "active"));
   }
   assert.equal(browse({ reuse: "archive" }).total, 13161);
-  assert.equal(browse({ reuse: "exclude" }).total, 8731);
+  assert.equal(browse({ reuse: "exclude" }).total, 8734);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
   const desk = "spool_tree_supply_sewing_desk";

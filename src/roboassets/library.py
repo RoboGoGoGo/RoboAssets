@@ -107,8 +107,10 @@ class Entry:
         if (
             self.behavior
             or self.name in {"keyboard", "mouse", "microwave", "oven", "sink", "lamp"}
-            or self.family in _INSTRUMENT_FAMILIES and self.name in DESIGNS
-            or self.family == "electronics" and self.name in RECIPES
+            or self.family in _INSTRUMENT_FAMILIES
+            and self.name in DESIGNS
+            or self.family == "electronics"
+            and self.name in RECIPES
         ):
             return "simulation"
         return "products" if self.product else "simulation"
@@ -259,6 +261,33 @@ def _entries():
         ("slide", "switch", "aim", "tilt"),
         ("steel", "polymer", "glass"),
         ("hinge", "slide"),
+    )
+    yield Entry(
+        "tandem_chess_clock",
+        "clocks_and_audio",
+        "articulated",
+        "home",
+        ("press", "release", "time"),
+        ("steel", "polymer", "glass", "wood"),
+        ("slide",),
+    )
+    yield Entry(
+        "cairn_split_lid_tool_chest",
+        "toolboxes",
+        "articulated",
+        "workplace",
+        ("open", "close", "pull", "place"),
+        ("steel", "rubber"),
+        ("hinge",),
+    )
+    yield Entry(
+        "ferry_queue_dispenser",
+        "office_devices",
+        "articulated",
+        "workplace",
+        ("pull", "take", "dispense"),
+        ("steel", "polymer", "paper"),
+        ("slide",),
     )
     for name, recipe in refrigerators.DESIGNS.items():
         yield Entry(

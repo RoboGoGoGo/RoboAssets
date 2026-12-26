@@ -409,6 +409,7 @@ cafe_upholstered_chair
 cafe_windsor_chair
 cafe_wishbone_chair
 cafeteria_tray
+cairn_split_lid_tool_chest
 cake_box
 cake_flour
 cake_lift_fork_50mm
@@ -1057,6 +1058,7 @@ feeding_mat
 feedthrough_block
 fern_cachepot_160mm
 fern_pot_145mm
+ferry_queue_dispenser
 festival_xylophone_270mm
 fettuccine_roller_128mm
 fiber_gateway
@@ -7024,6 +7026,7 @@ tall_beaker_68mm
 tall_pantry
 tambourine
 tandem_chassis
+tandem_chess_clock
 tank_top
 tapas_dish_85mm
 tape_dispenser

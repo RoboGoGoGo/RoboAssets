@@ -273,6 +273,19 @@ export function supplement(files, version, pack = "retail") {
   });
 }
 
+export function workbenchPack(version) {
+  const files = unzipSync(readFileSync(`../docs/workbench-${version}.zip`));
+  const entries = supplement(files, version, "workbench");
+  addPatterns(entries);
+  const previews = Object.fromEntries(
+    entries.map(({ name }) => [
+      name + ".webp",
+      files["previews/" + name + ".webp"],
+    ]),
+  );
+  return { entries, previews };
+}
+
 export function release(version = releaseVersion()) {
   const archive = readFileSync(`../docs/browser-${version}.zip`);
   const files = unzipSync(archive);
@@ -369,14 +382,9 @@ export function release(version = releaseVersion()) {
         files["previews/" + entry.name + ".webp"];
     }
   }
-  const bench = unzipSync(readFileSync(`../docs/workbench-${version}.zip`));
-  for (const entry of supplement(bench, version, "workbench")) {
-    assert(!names.has(entry.name), entry.name);
-    names.add(entry.name);
-    extra.push(entry);
-    retailPreviews[entry.name + ".webp"] =
-      bench["previews/" + entry.name + ".webp"];
-  }
+  const workbench = workbenchPack(version);
+  extra.push(...workbench.entries);
+  Object.assign(retailPreviews, workbench.previews);
   entries.push(...extra);
   addPatterns(entries);
   const hash = createHash("sha256").update(archive);

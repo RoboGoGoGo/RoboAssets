@@ -22,9 +22,20 @@ import {
   writeFileSync,
 } from "node:fs";
 import { gunzipSync, gzipSync, inflateSync } from "node:zlib";
-import { catalogState, isPrepared, statusRefresh } from "./catalog-cache.mjs";
+import {
+  catalogState,
+  isPrepared,
+  statusRefresh,
+  workbenchRefresh,
+} from "./catalog-cache.mjs";
 import { unzipSync } from "fflate";
-import { release, releaseVersion, types, checkPreview } from "./release.mjs";
+import {
+  release,
+  releaseVersion,
+  types,
+  checkPreview,
+  workbenchPack,
+} from "./release.mjs";
 
 // A second dev server or a local check must not invalidate all
 // cached files while another browser is using the same checkout.
@@ -64,42 +75,58 @@ if (process.argv.includes("--if-needed")) {
     "Preparing RoboAssets models and previews. Large releases can take several minutes.",
   );
 }
-const thumbnails = `../docs/studio-previews-${version}.zip`;
-if (!existsSync(thumbnails)) {
-  console.error(
-    `Missing docs/studio-previews-${version}.zip. Restore it from the matching release or run npm run previews in studio/ to render the catalog locally.`,
+function fullRelease() {
+  const thumbnails = `../docs/studio-previews-${version}.zip`;
+  if (!existsSync(thumbnails)) {
+    console.error(
+      `Missing docs/studio-previews-${version}.zip. Restore it from the matching release or run npm run previews in studio/ to render the catalog locally.`,
+    );
+    process.exit(1);
+  }
+  const {
+    entries,
+    robots,
+    robotIndex,
+    digest,
+    retailPreviews,
+    revised,
+    meshDigest,
+  } = release(version);
+  const previews = unzipSync(readFileSync(thumbnails));
+  assert.equal(
+    Buffer.from(previews["source.sha256"]).toString().trim(),
+    digest,
+    "Rebuild previews for this browser release with npm run previews",
   );
-  process.exit(1);
-}
-const {
-  entries,
-  robots,
-  robotIndex,
-  digest,
-  retailPreviews,
-  revised,
-  meshDigest,
-} = release(version);
-const previews = unzipSync(readFileSync(thumbnails));
-assert.equal(
-  Buffer.from(previews["source.sha256"]).toString().trim(),
-  digest,
-  "Rebuild previews for this browser release with npm run previews",
-);
-if (Buffer.from(previews["meshes.sha256"] ?? []).toString() !== meshDigest) {
-  const details = unzipSync(
-    readFileSync(`../docs/studio-details-${version}.zip`),
+  if (Buffer.from(previews["meshes.sha256"] ?? []).toString() !== meshDigest) {
+    const details = unzipSync(
+      readFileSync(`../docs/studio-details-${version}.zip`),
+    );
+    for (const name of revised)
+      previews[name + ".webp"] = details[name + ".webp"];
+    previews["meshes.sha256"] = details["meshes.sha256"];
+  }
+  assert.equal(
+    Buffer.from(previews["meshes.sha256"]).toString(),
+    meshDigest,
+    "Refresh the revised Studio previews with npm run previews -- --meshes",
   );
-  for (const name of revised)
-    previews[name + ".webp"] = details[name + ".webp"];
-  previews["meshes.sha256"] = details["meshes.sha256"];
+  Object.assign(previews, retailPreviews);
+
+  return { entries, previews, robots, robotIndex };
 }
-assert.equal(
-  Buffer.from(previews["meshes.sha256"]).toString(),
-  meshDigest,
-  "Refresh the revised Studio previews with npm run previews -- --meshes",
-);
-Object.assign(previews, retailPreviews);
+const cached =
+  process.argv.includes("--if-needed") && workbenchRefresh(stamp, state, folder)
+    ? JSON.parse(gunzipSync(readFileSync(root + "/index.gz")))
+    : undefined;
+if (cached) assert.equal(cached.version, version);
+const { entries, previews, robots, robotIndex } = cached
+  ? {
+      ...workbenchPack(version),
+      robotIndex: { models: {}, mounts: cached.mounts },
+      robots: {},
+    }
+  : fullRelease();
 // Check the complete preview pack before replacing any files served by Next.
 for (const { name, kind } of entries) {
   checkPreview(previews[`${name}.webp`], types[kind], name);
@@ -108,8 +135,12 @@ mkdirSync(folder, { recursive: true });
 const models = new Set(
   entries.filter((r) => r.kind === "Models").map((r) => r.name),
 );
-const names = new Set();
-const index = [];
+const index = cached
+  ? cached.items.filter((i) => i.supplement !== "workbench")
+  : [];
+const configurations = cached?.configurations ?? [];
+const names = new Set([...index, ...configurations].map((i) => i.name));
+for (const item of index) if (item.quality) models.add(item.name);
 const audit = JSON.parse(
   Buffer.from(
     unzipSync(readFileSync(`../docs/quality-${version}.zip`), {
@@ -119,20 +150,26 @@ const audit = JSON.parse(
 );
 assert.equal(audit.version, version);
 applyStatus(audit.items);
+for (const item of index) {
+  if (item.quality) item.quality = audit.items[item.name];
+}
 const products = JSON.parse(read("../src/roboassets/data/product_names.json"));
 assert.deepEqual(
   Object.keys(audit.items).sort(),
   [...models].filter((name) => !robotIndex.configurations?.[name]).sort(),
 );
 assert(Object.keys(products).every((name) => models.has(name)));
-const layouts = unzipSync(readFileSync("../docs/environments.zip"), {
-  filter: ({ name }) => name === "index.json" || name.endsWith(".ggg"),
-});
-const rooms = JSON.parse(Buffer.from(layouts["index.json"])).environments;
-const configurations = [];
+const layouts = cached
+  ? {}
+  : unzipSync(readFileSync("../docs/environments.zip"), {
+      filter: ({ name }) => name === "index.json" || name.endsWith(".ggg"),
+    });
+const rooms = cached
+  ? []
+  : JSON.parse(Buffer.from(layouts["index.json"])).environments;
 const sources = ["mobile_dual_arm.NOTICE.txt", "mobile_dual_arm.urdf"];
 if (models.has("panda_arm")) sources.push("panda.NOTICE.txt", "panda.json");
-for (const name of sources) {
+for (const name of cached ? [] : sources) {
   assert(robots[`source/${name}`]?.length, `Missing robot source ${name}`);
   writeChanged(`${folder}/${name}`, robots[`source/${name}`]);
 }
@@ -342,6 +379,13 @@ const downloads = [
   const file = ["environments", "everyday"].includes(id)
     ? `${id}.zip`
     : `${id}-${version}.zip`;
+  if (cached && !["workbench", "catalog", "quality"].includes(id)) {
+    const existing = cached.downloads.find(
+      (d) => d.file === file && d.id === id,
+    );
+    assert(existing, file);
+    return existing;
+  }
   const path = `../docs/${file}`;
   const data = readFileSync(path);
   writeChanged(`${folder}/${file}`, data);

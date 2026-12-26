@@ -33,9 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 993);
-  assert.equal(models.length, 2454);
-  assert.equal(cards.length, 629);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 995);
+  assert.equal(models.length, 2456);
+  assert.equal(cards.length, 631);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -341,4 +341,39 @@ test("Oriole power and dimming preserve the aim and red filter", () => {
     tilt: 0.7,
     control: 0,
   });
+});
+test("Tandem exchanges turns, pauses both clocks and flags exactly once", () => {
+  const d = device("tandem_chess_clock");
+  assert.equal(d.display, "display");
+  let s = perform(d, [d.bindings.left_pad]);
+  assert.deepEqual(pose(d, s, {}), { left: 1, right: 0, pause: 0 });
+  s = advance(d, s, 12, {});
+  assert.equal(readout(d, s, {}), "05:00 ▶ 04:48");
+  s = advance(d, press(d, s, d.bindings.right_pad, {}), 7, {});
+  assert.equal(readout(d, s, {}), "04:53 ◀ 04:48");
+  s = press(d, s, d.bindings.pause, {});
+  assert.deepEqual(pose(d, s, {}), { left: 0, right: 0, pause: 1 });
+  assert.deepEqual(advance(d, s, 100, {}), s);
+  s = advance(d, press(d, s, d.bindings.pause, {}), 293, {});
+  assert(!s.running);
+  assert.equal(s.message, "Left time expired");
+  assert.deepEqual(press(d, s, "Left paddle", {}), s);
+  assert.deepEqual(press(d, s, "Reset clock", {}), initial());
+});
+test("Ferry advances only after a ticket has actually been pulled", () => {
+  const d = device("ferry_queue_dispenser");
+  const pull = d.bindings.stub,
+    take = d.bindings.paper;
+  assert.equal(readout(d, perform(d, [take]), {}), "A 001");
+  assert.equal(
+    readout(d, perform(d, [pull, "Return ticket", take]), {}),
+    "A 001",
+  );
+  let s = perform(d, [pull]);
+  assert.equal(pose(d, s, {}).ticket, 1);
+  s = press(d, s, take, {});
+  assert.equal(s.receipt, "A 001");
+  assert.equal(readout(d, s, {}), "A 002");
+  assert.equal(pose(d, s, {}).ticket, 0);
+  assert.deepEqual(press(d, s, "Clear", {}), initial());
 });

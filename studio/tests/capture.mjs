@@ -55,6 +55,26 @@ try {
   await page.getByLabel("Electronics visual review").waitFor();
   await control("Reset device").click();
   assert.equal(await output.innerText(), "0.00");
+  await visit("tandem_chess_clock&sort=latest");
+  await control("Left paddle").click();
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".device-panel output")
+      ?.textContent?.includes("04:"),
+  );
+  await control("Pause / resume").click();
+  assert.match(await output.innerText(), /^05:00 Ⅱ 04:/);
+  await control("Reset clock").click();
+  assert.match(await output.innerText(), /^05:00\s+05:00$/);
+  await visit("ferry_queue_dispenser&sort=latest");
+  await control("Pull ticket").click();
+  await visual(["stub", "stripe", "paper"]);
+  await control("Take ticket").click();
+  assert.equal(await output.innerText(), "A 002");
+  await visit("cairn_split_lid_tool_chest&sort=latest");
+  for (const name of ["Front", "Rear"])
+    await page.getByRole("slider", { name, exact: true }).press("End");
+  await visual(["front_lid", "rear_lid", "divider"]);
   await visit("kestrel_twin_paddle_key&sort=latest");
   await control("Dot").click();
   await control("Dash").click();

@@ -116,3 +116,31 @@ export function statusRefresh(stamp, state, folder) {
     return false;
   }
 }
+
+// Individual additions update the Workbench, recipe index, audit and visibility
+// together. Reuse other packets only when every unrelated input is unchanged.
+export function workbenchRefresh(stamp, state, folder) {
+  try {
+    const previous = JSON.parse(readFileSync(stamp, "utf8")).state;
+    const fixed = (snapshot) =>
+      JSON.stringify(
+        JSON.parse(snapshot).filter(
+          ([path]) =>
+            !/^\.\.\/docs\/(workbench|quality|catalog)-[0-9.]+\.zip$/.test(
+              path,
+            ) &&
+            ![
+              "../src/roboassets/data/catalog_status.json",
+              "../src/roboassets/data/active_reviews.json",
+            ].includes(path),
+        ),
+      );
+    return (
+      previous !== state &&
+      fixed(previous) === fixed(state) &&
+      isPrepared(stamp, previous, folder)
+    );
+  } catch {
+    return false;
+  }
+}

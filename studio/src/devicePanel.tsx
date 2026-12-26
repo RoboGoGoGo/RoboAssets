@@ -84,6 +84,19 @@ export function useDevice(
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
     }
+    if (device!.kind === "ticket") {
+      if (next.ticket >= 0.99 && !state.hold) run("Pull ticket");
+      if (next.ticket <= 0.01 && state.hold) run("Return ticket");
+    }
+    if (device!.kind === "chess") {
+      for (const [key, action] of [
+        ["left", "Left paddle"],
+        ["right", "Right paddle"],
+        ["pause", "Pause / resume"],
+      ]) {
+        if (next[key] >= 0.99 && (fractions[key] ?? 0) < 0.99) run(action);
+      }
+    }
     if (device!.kind === "telegraph") {
       for (const [key, action] of [
         ["dot", "Dot"],
@@ -170,6 +183,12 @@ export function DevicePanel({
           : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "ticket"
+          ? "Pull the stub, then select the extended paper to take a number. Return leaves the queue unchanged. "
+          : null}
+        {device.kind === "chess"
+          ? "Press your paddle to start the other player's clock. The center key pauses and resumes the game. "
           : null}
         {device.kind === "telegraph"
           ? "Press the left paddle for a dot or the right for a dash. Clear erases the signal history. "

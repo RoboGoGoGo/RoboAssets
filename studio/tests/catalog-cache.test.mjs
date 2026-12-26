@@ -7,6 +7,7 @@ import {
   catalogState,
   isPrepared,
   statusRefresh,
+  workbenchRefresh,
 } from "../scripts/catalog-cache.mjs";
 
 test("a warm launch requires matching inputs and a complete catalog", (t) => {
@@ -42,19 +43,23 @@ test("a warm launch requires matching inputs and a complete catalog", (t) => {
   writeFileSync(stale, "old archive");
   assert(!ready());
   rmSync(stale);
-  function change(path) {
+  function change(path, refresh = statusRefresh) {
     const updated = JSON.parse(state).map(([name, size, mtime]) => [
       name,
       size,
       name === path ? mtime + 1 : mtime,
     ]);
-    return statusRefresh(stamp, JSON.stringify(updated), folder);
+    return refresh(stamp, JSON.stringify(updated), folder);
   }
   assert.equal(statusRefresh(stamp, state, folder), false);
   assert(change("../src/roboassets/data/catalog_status.json"));
   assert(change("../src/roboassets/data/active_reviews.json"));
   assert(!change("../docs/objects01-0.21.0.zip"));
   assert(!change("scripts/prepare.mjs"));
+  assert(change("../docs/workbench-0.21.0.zip", workbenchRefresh));
+  assert(change("../docs/quality-0.21.0.zip", workbenchRefresh));
+  assert(!change("../docs/refrigerators-0.21.0.zip", workbenchRefresh));
+  assert(!change("scripts/prepare.mjs", workbenchRefresh));
   writeFileSync(
     stamp,
     JSON.stringify({ state, files: ["ask.json", "missing.webp"] }),

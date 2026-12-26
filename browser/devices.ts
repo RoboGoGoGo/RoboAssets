@@ -39,6 +39,8 @@ type Kind =
   | "calculator"
   | "scale"
   | "camera"
+  | "ticket"
+  | "chess"
   | "telegraph"
   | "pulse"
   | "meter"
@@ -172,6 +174,8 @@ register("desk_lantern lamp rotary_dimmer", {
 register("oriole_darkroom_safelight", { kind: "light", emitter: "diffuser" });
 register("signal_beacon", { kind: "light", emitter: "lens2" });
 register("pocket_radio", { kind: "radio" });
+register("ferry_queue_dispenser", { kind: "ticket" });
+register("tandem_chess_clock", { kind: "chess" });
 register("kestrel_twin_paddle_key", { kind: "telegraph", emitter: "signal" });
 register("morse_key", {
   kind: "pulse",
@@ -265,7 +269,17 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "telegraph") {
+  if (kind === "ticket") {
+    add("Pull ticket", "stub");
+    add("Take ticket", "paper");
+    add("Return ticket");
+    add("Clear");
+  } else if (kind === "chess") {
+    add("Left paddle", "left_pad");
+    add("Right paddle", "right_pad");
+    add("Pause / resume", "pause");
+    add("Reset clock");
+  } else if (kind === "telegraph") {
     add("Dot", "dot_pad");
     add("Dash", "dash_pad");
     add("Stop");
@@ -577,6 +591,37 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     s.running = false;
     return s;
   }
+  if (d.kind === "ticket") {
+    if (k === "Pull ticket") s.hold = true;
+    if (k === "Return ticket") s.hold = false;
+    if (k === "Take ticket") {
+      if (!s.hold) return { ...s, message: "Pull out the paper first" };
+      s.receipt = readout(d, s, q);
+      s.value = (s.value + 1) % 999;
+      s.hold = false;
+      s.message = "Issued " + s.receipt;
+    }
+    return s;
+  }
+  if (d.kind === "chess") {
+    // Each paddle starts the opponent's clock. Only a reset clears a flag fall.
+    if (k === "Reset clock") return initial();
+    if (prev.mode === "flag") return prev;
+    if (!prev.mode) {
+      s.mode = "game";
+      s.value = 300;
+      s.seconds = 300;
+    }
+    if (k === "Pause / resume") {
+      if (!s.source) return prev;
+      s.running = !prev.running;
+    } else {
+      s.source = k === "Left paddle" ? "right" : "left";
+      s.running = true;
+    }
+    s.message = s.running ? "" : "Paused";
+    return s;
+  }
   if (d.kind === "telegraph") {
     s.running = true;
     s.elapsed = 0;
@@ -647,6 +692,18 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
   const s = { ...prev };
   if (blocked(d, q))
     return { ...s, running: false, message: "Interlock stopped cycle" };
+  if (d.kind === "chess") {
+    const clock = s.source === "left" ? "value" : "seconds";
+    s[clock] = Math.max(0, s[clock] - dt);
+    if (s[clock] < 1e-8) {
+      s[clock] = 0;
+      s.running = false;
+      s.mode = "flag";
+      s.message =
+        s.source === "left" ? "Left time expired" : "Right time expired";
+    }
+    return s;
+  }
   const timer =
     d.kind === "telegraph" || d.kind === "microwave" || d.kind === "timer";
   const remaining = timer
@@ -690,6 +747,17 @@ export function readout(d: Device, s: State, q: Positions): string {
   if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
+    case "ticket":
+      return "A " + String(s.value + 1).padStart(3, "0");
+    case "chess": {
+      const time = (seconds: number) =>
+        [Math.floor(Math.ceil(seconds) / 60), Math.ceil(seconds) % 60]
+          .map((n) => String(n).padStart(2, "0"))
+          .join(":");
+      if (!s.mode) return "05:00   05:00";
+      const arrow = s.running ? (s.source === "left" ? "◀" : "▶") : "Ⅱ";
+      return time(s.value) + " " + arrow + " " + time(s.seconds);
+    }
     case "telegraph":
       return s.text || "Ready";
     case "keyboard":
@@ -752,6 +820,12 @@ export function readout(d: Device, s: State, q: Positions): string {
 export function pose(d: Device, s: State, q: Positions): Positions {
   const out = { ...q };
   if (!s.count) return out;
+  if (d.kind === "ticket") out.ticket = Number(s.hold);
+  if (d.kind === "chess") {
+    out.left = Number(s.running && s.source === "right");
+    out.right = Number(s.running && s.source === "left");
+    out.pause = Number(!s.running && s.mode === "game");
+  }
   if (d.kind === "telegraph") {
     out.dot = Number(s.running && s.last === "Dot");
     out.dash = Number(s.running && s.last === "Dash");

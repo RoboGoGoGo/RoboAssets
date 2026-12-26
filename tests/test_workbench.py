@@ -103,3 +103,53 @@ def test_light_clears_switch_and_yoke():
             - (p.center[1] + p.half[1] - tilt.pivot[1]) * np.sin(a)
         )
         assert min(z) > top
+
+
+def test_cairn_leaves_clear_center_bridge_and_partition():
+    model = ra.load("cairn_split_lid_tool_chest")
+    parts = {p.name: p for p in model.parts}
+    for joint in model.joints:
+        a = np.linspace(0, joint.travel, 201)
+        for p in model.parts:
+            if p.link != joint.name:
+                continue
+            toward_center = abs(joint.pivot[1]) - abs(p.center[1])
+            height = p.center[2] - joint.pivot[2]
+            # Conservative projected corners through simultaneous full opening.
+            y = abs(joint.pivot[1]) - toward_center * np.cos(a) + height * np.sin(a)
+            z = joint.pivot[2] + toward_center * np.sin(a) + height * np.cos(a)
+            dy = p.half[1] * abs(np.cos(a)) + p.half[2] * np.sin(a)
+            dz = p.half[1] * np.sin(a) + p.half[2] * abs(np.cos(a))
+            assert min(y - dy) > parts["spine"].half[1]
+            assert np.all((y - dy > 0.014) | (z + dz < 0.204))
+            if "knuckle" not in p.name:
+                assert min(z - dz) > 0.126
+
+
+def test_clock_keys_press_and_return_without_touching_each_other():
+    pytest.importorskip("robophysics")
+    model = ra.load("tandem_chess_clock")
+    w = ra.make_world([ra.Place("game", model)], dt=0.001)
+    for j in model.joints:
+        q = w.key("game." + j.name, "q")
+        effort = w.key("game." + j.name, "effort")
+        assert w.step({effort: 3}, steps=100)[q] == pytest.approx(j.travel)
+        assert w.step({effort: 0}, steps=300)[q] == pytest.approx(0, abs=0.00005)
+    left, right, pause = model.joints
+    assert abs(left.handle[0] - pause.handle[0]) > 0.041
+    assert abs(right.handle[0] - pause.handle[0]) > 0.041
+
+
+def test_ticket_channel_clearance_and_feed_overlap():
+    model = ra.load("ferry_queue_dispenser")
+    parts = {p.name: p for p in model.parts}
+    ticket = model.joints[0]
+    for p in model.parts:
+        if p.link != ticket.name:
+            continue
+        assert abs(p.center[0]) + p.half[0] < 0.0315
+        assert 0.118 < p.center[2] - p.half[2]
+        assert p.center[2] + p.half[2] < 0.122
+    strip = parts["paper"]
+    assert strip.center[1] + strip.half[1] - ticket.travel > -0.097
+    assert parts["stub"].center[1] + parts["stub"].half[1] < -0.097
