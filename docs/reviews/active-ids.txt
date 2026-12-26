@@ -31,6 +31,7 @@ aisle_endcap
 aisle_floor
 alarm_keypad_108mm
 album_sideboard_960mm
+alder_hook_rail
 alignment_leaf_gauge_27mm
 allen_key
 almond_drink
@@ -4495,6 +4496,7 @@ order_tote
 ore_wagon_62mm
 organizer
 oriole_darkroom_safelight
+otter_pet_passage
 ottoman
 outdoor_speaker_120mm
 output_flange
@@ -6190,6 +6192,7 @@ rails_tea_trolley
 rain_barrel_300mm
 rainbow_ink_pad_95mm
 rainbow_stack_106mm
+rainier_umbrella_stand
 rally_knockdown_game
 ramekin
 range_hood
@@ -6713,6 +6716,7 @@ single_locker
 single_mattress
 single_quilt
 sink
+sirocco_wall_register
 site_floodlight_135mm
 site_toolbox_360mm
 six_axis_robot
@@ -7330,6 +7334,7 @@ tulip_tray_table
 tulip_vase_128mm
 tumbler
 tuna_tin
+tundra_boot_dryer
 tuning_fork
 tuning_knob_36mm
 tunnel_conveyor

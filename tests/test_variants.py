@@ -26,7 +26,7 @@ def test_designs_and_interpolation():
                 detailed = ra.create(t.key, width_mm=w, fidelity="L1")
                 assert detailed.compound or detailed.radial
                 np.testing.assert_allclose(detailed.bounds, model.bounds)
-    assert len(names) == 20_724  # Full 0.21.0 inventory, including the archive.
+    assert len(names) == 20_729  # Full 0.21.0 inventory, including the archive.
     presets = [name for t in ra.designs() for name in t.preset_ids]
     assert sorted(presets) == sorted(e.name for e in ra.search())
     assert ra.create("soap_pump").joints

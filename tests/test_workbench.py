@@ -1128,3 +1128,110 @@ def test_rally_sweeps_stay_in_separate_lanes_and_land_on_their_pads():
         down = t[:3, :3] @ disk.center + t[:3, 3]
         assert np.allclose(down[:2], pad.center[:2])
         assert np.isclose(down[2] - disk.half[1], pad.center[2] + pad.half[2])
+
+
+def test_sirocco_vanes_clear_each_other_and_open_a_continuous_passage():
+    m = ra.load("sirocco_wall_register")
+    p = {part.name: part for part in m.parts}
+    for j in m.joints[:4]:
+        z = j.pivot[2]
+        parts = [part for part in m.parts if part.link == j.name]
+        for part in parts:
+            assert abs(part.center[0]) + part.half[0] < 0.32
+            radius = np.linalg.norm(abs(np.array(part.center[1:]) - j.pivot[1:]) + part.half[1:])
+            assert radius < 0.05
+        t = j.transform(j.travel)
+        for part in parts:
+            rotated = t[:3, :3] @ part.center + t[:3, 3]
+            half = abs(t[:3, :3]) @ part.half
+            assert abs(rotated[2] - z) + half[2] < 0.021
+        assert p[j.name + "_tab"].collision
+
+
+def test_tundra_extensions_retain_engagement_and_clear_the_collars():
+    m = ra.load("tundra_boot_dryer")
+    p = {part.name: part for part in m.parts}
+    for j in m.joints:
+        if j.spring:
+            continue
+        tube = p[j.name + "_tube"]
+        bottom = tube.center[2] - tube.half[2]
+        assert bottom > 0.087
+        assert bottom + j.travel < 0.225
+        collar = p[j.name + "_collar"]
+        assert collar.center[2] - collar.half[2] > 0.251
+        for i in range(4):
+            wall = p[f"{j.name}_wall_{i}"]
+            assert np.any(
+                abs(np.array(tube.center[:2]) - wall.center[:2]) > tube.half[:2] + wall.half[:2]
+            )
+
+
+def test_alder_elbow_winding_wall_clearance_and_tip_height():
+    from roboassets.originals.alder import shells
+
+    m = ra.load("alder_hook_rail")
+    p = {part.name: part for part in m.parts}
+    shapes = shells(m)
+    face = p["rail"].center[1] - p["rail"].half[1]
+    for j in m.joints:
+        name = j.name + "_elbow"
+        v, f, n, _ = shapes[name]
+        a, b, c = v[f].transpose(1, 0, 2)
+        assert np.all((np.cross(b - a, c - a) * n[f].mean(axis=1)).sum(axis=1) > 0)
+        assert np.allclose(v.min(axis=0), -p[name].half)
+        assert np.allclose(v.max(axis=0), p[name].half)
+        tip = p[j.name + "_button"]
+        neck = p[j.name + "_cuff"]
+        for q in np.linspace(0, j.travel, 84):
+            t = j.transform(q)
+            center = t[:3, :3] @ tip.center + t[:3, 3]
+            half = abs(t[:3, :3]) @ tip.half
+            assert center[1] + half[1] < face
+            assert center[2] - half[2] > 0
+        cuff = t[:3, :3] @ neck.center + t[:3, 3]
+        assert center[2] - cuff[2] > 0.03
+        assert center[1] < -0.13
+
+
+def test_otter_leaves_retract_into_clear_pockets_behind_the_treadle():
+    m = ra.load("otter_pet_passage")
+    p = {part.name: part for part in m.parts}
+    plate, left, right, *_ = m.joints
+    assert p["mat"].center[2] - p["mat"].half[2] - plate.travel > 0.020
+    for j in (left, right):
+        for part in m.parts:
+            if part.link != j.name:
+                continue
+            assert abs(part.center[1]) + part.half[1] < 0.028
+            assert part.center[2] - part.half[2] > 0.023
+            assert part.center[2] + part.half[2] < 0.3765
+            x = abs(part.center[0]) + j.travel
+            assert x - part.half[0] > 0.183
+            assert x + part.half[0] < 0.383
+
+
+def test_rainier_umbrella_collider_clears_all_three_ring_guides_and_tray_walls():
+    m = ra.load("rainier_umbrella_stand")
+    p = {part.name: part for part in m.parts}
+    umbrella = ra.load("pbr_umbrella")
+    hull = next(part for part in umbrella.parts if part.collision)
+    lift, tray = m.joints
+    # Vertical insertion and removal share the full column above the mat.
+    for i in range(3):
+        ring = p[f"ring_{i}"]
+        assert min(r for r, _ in ring.profile) > np.linalg.norm(hull.half[:2])
+        assert ring.center[2] + lift.travel + ring.half[2] < 2 * hull.half[2]
+        for part in m.parts:
+            if not part.collision or part.name == "mat":
+                continue
+            if part.center[2] + part.half[2] < 0.0615:
+                continue
+            assert np.any(
+                abs(np.array(part.center[:2]) - ring.center[:2]) > hull.half[:2] + part.half[:2]
+            ), part.name
+    moving = [part for part in m.parts if part.link == "tray" and part.mass]
+    com = sum(part.center[1] * part.mass for part in moving) / sum(part.mass for part in moving)
+    track = p["track_0"]
+    assert track.center[1] - track.half[1] < com - tray.travel
+    assert p["rod"].center[2] + lift.travel - p["rod"].half[2] < 0.34

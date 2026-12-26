@@ -72,6 +72,16 @@ try {
       ["Board", "Rest"],
       ["cover", "pull", "rail_1", "stop"],
     ],
+    [
+      "rainier_umbrella_stand",
+      ["Lift", "Tray"],
+      ["ring_1", "crossbar", "pull", "rod"],
+    ],
+    [
+      "alder_hook_rail",
+      ["Left", "Middle", "Right"],
+      ["right_cuff", "left_elbow", "middle_button", "rail"],
+    ],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
     ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
@@ -301,6 +311,31 @@ try {
   await visual(["target_3_disk", "target_5_pad", "target_2_center"]);
   await control("Reset device").click();
   assert.equal(await output.innerText(), "0 / 15");
+  await visit("sirocco_wall_register&sort=latest");
+  await page.getByRole("slider", { name: "Vane 2", exact: true }).press("End");
+  assert.equal(await output.innerText(), "21.5°");
+  await control("Open").click();
+  await page.waitForFunction(
+    () => document.querySelector(".device-panel output")?.innerText === "86.0°",
+  );
+  await visual(["vane_3_tab", "vane_4_airfoil", "open_key", "crown"]);
+  await visit("tundra_boot_dryer&sort=latest");
+  await control("Left timer").click();
+  await control("Right timer").click();
+  await page.getByRole("slider", { name: "Left", exact: true }).press("End");
+  assert.equal(await output.innerText(), "L -- R 30");
+  await visual(["left_tube", "left_toe", "right_sleeve", "west_cap"]);
+  await visit("otter_pet_passage&sort=latest");
+  await control("Treadle").click();
+  await page.waitForFunction(
+    () => document.querySelector(".device-panel output")?.innerText === "OPEN",
+  );
+  await visual(["left_glass", "right_pull", "tread_4", "stripe"]);
+  await control("Treadle").click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".device-panel output")?.innerText === "CLOSED",
+  );
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

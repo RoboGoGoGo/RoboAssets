@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1033,
+    1036,
   );
-  assert.equal(models.length, 2494);
-  assert.equal(cards.length, 669);
+  assert.equal(models.length, 2497);
+  assert.equal(cards.length, 672);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1038,4 +1038,56 @@ test("Rally totals all combinations and drops a score when a target is lifted", 
     const lifted = instrumentFor(d.id).move(s, "target_3", 0.98);
     assert.equal(readout(d, lifted, {}), total - (mask & 4 ? 5 : 0) + " / 15");
   }
+});
+
+test("Sirocco can interrupt the drive, override one vane and close from mixed positions", () => {
+  const d = device("sirocco_wall_register");
+  let s = advance(d, perform(d, ["Open"]), 2, {});
+  assert.equal(readout(d, s, {}), "OPEN 43.0°");
+  s = instrumentFor(d.id).move(s, "vane_2", 1);
+  assert.equal(s.running, false);
+  assert.equal(pose(d, s, {}).vane_2, 1);
+  s = advance(d, press(d, s, "Close", {}), 2, {});
+  assert.equal(pose(d, s, {}).vane_2, 0.5);
+  assert.equal(pose(d, s, {}).vane_4, 0);
+  s = advance(d, press(d, s, "Stop", {}), 8, {});
+  assert.equal(pose(d, s, {}).vane_2, 0.5);
+  s = advance(d, press(d, s, "Open", {}), 7, {});
+  assert.equal(readout(d, s, {}), "86.0°");
+  s = advance(d, press(d, s, "Close", {}), 4, {});
+  assert.equal(readout(d, s, {}), "0.0°");
+});
+
+test("Tundra runs staggered timers and stops just the adjusted outlet", () => {
+  const d = device("tundra_boot_dryer");
+  const move = instrumentFor(d.id).move;
+  let s = advance(d, perform(d, ["Right timer"]), 600, {});
+  s = press(d, s, "Left timer", {});
+  assert.equal(readout(d, s, {}), "L 30 R 20");
+  const moved = move(s, "left", 0.7);
+  assert.equal(readout(d, moved, {}), "L -- R 20");
+  assert.equal(pose(d, moved, {}).left, 0.7);
+  s = advance(d, s, 1200, {});
+  assert.equal(readout(d, s, {}), "L 10 R --");
+  assert(s.running);
+  assert(!advance(d, s, 600, {}).running);
+  assert(!press(d, s, "Left timer", {}).running);
+});
+
+test("Otter reopens while closing, honors a presence signal and holds the clear interval", () => {
+  const d = device("otter_pet_passage"),
+    ins = instrumentFor(d.id);
+  let s = advance(d, perform(d, ["Treadle"]), 6, {});
+  assert.equal(readout(d, s, {}), "OPEN");
+  assert.equal(ins.move(s, "left", 0).port, 1);
+  s = advance(d, press(d, s, "Treadle", {}), 3.75, {});
+  assert.equal(s.port, 0.25);
+  assert.equal(readout(d, s, {}), "CLOSING");
+  s = advance(d, press(d, s, "Treadle", {}), 1, {});
+  assert.deepEqual(ins.pose(s, {}), { left: 1, right: 1, plate: 1 });
+  s = advance(d, press(d, s, "Hold open", {}), 1, {});
+  s = advance(d, press(d, s, "Treadle", {}), 120, {});
+  assert.equal(readout(d, s, {}), "HELD");
+  s = advance(d, press(d, s, "Auto", {}), 4, {});
+  assert.equal(readout(d, s, {}), "CLOSED");
 });

@@ -10415,6 +10415,11 @@ secant_angle_rule,secant_angle_rule,electronics,articulated,,3,pass,,electronics
 sienna_pigment_fan,sienna_pigment_fan,artists_tools,articulated,,5,pass,,tools,simulation,28488,1,67,32,2,0,swatchFan,6,6
 mavis_braille_cell,mavis_braille_cell,electronics,articulated,,8,pass,,electronics,simulation,25688,1,19,13,3,0,brailleCell,8,8
 rally_knockdown_game,rally_knockdown_game,table_games,articulated,,5,pass,,leisure,simulation,26292,1,16,8,4,0,knockdown,5,15
+sirocco_wall_register,sirocco_wall_register,electronics,articulated,,7,pass,,electronics,simulation,23938,1,14,8,3,0,airRegister,3,3
+tundra_boot_dryer,tundra_boot_dryer,electronics,articulated,,4,pass,,electronics,simulation,59834,1,12,7,2,0,bootDryer,2,2
+alder_hook_rail,alder_hook_rail,entryway,articulated,,3,pass,,household,simulation,26496,1,7,3,3,0,,0,0
+otter_pet_passage,otter_pet_passage,electronics,articulated,,5,pass,,electronics,simulation,20706,1,13,7,4,0,petPassage,3,13
+rainier_umbrella_stand,rainier_umbrella_stand,entryway,articulated,,2,pass,,household,simulation,44316,1,6,3,3,0,,0,0
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

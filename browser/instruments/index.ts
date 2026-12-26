@@ -1,3 +1,6 @@
+import { otter } from "./otter.ts";
+import { tundra } from "./tundra.ts";
+import { sirocco } from "./sirocco.ts";
 import { rally } from "./rally.ts";
 import { mavis } from "./mavis.ts";
 import { sienna } from "./sienna.ts";
@@ -30,6 +33,9 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  otter,
+  tundra,
+  sirocco,
   rally,
   mavis,
   sienna,

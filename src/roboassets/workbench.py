@@ -1,6 +1,7 @@
 """Catalog of original mechanisms. Append new drawings in release order."""
 
 from .originals import (
+    alder,
     arden,
     aspen,
     atlas,
@@ -32,11 +33,13 @@ from .originals import (
     milpa,
     morrow,
     oriole,
+    otter,
     pinion,
     pipit,
     plover,
     porter,
     puff,
+    rainier,
     rally,
     relay,
     rill,
@@ -46,11 +49,13 @@ from .originals import (
     selvedge,
     sencha,
     sienna,
+    sirocco,
     sora,
     strait,
     swift,
     tandem,
     tern,
+    tundra,
     turner,
     vellum,
     vesper,
@@ -114,6 +119,11 @@ ORIGINALS = (
     sienna.design,
     mavis.design,
     rally.design,
+    sirocco.design,
+    tundra.design,
+    alder.design,
+    otter.design,
+    rainier.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

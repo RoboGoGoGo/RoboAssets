@@ -324,7 +324,7 @@ pbr_ugreen_80gbps_thunderbolt_5_m_2_nvme_ssd_enclosure,pbr_satechi_200w_usb_c_6_
 pbr_ugreen_nasync_dxp4800_gt,dual_channel_process_timer,0.91359,pbr_ugreen_nasync_dxp2800_gt,0.99646
 pbr_ugreen_nasync_dxp2800_gt,pbr_satechi_100w_usb_c_pd_wall_charger,0.77488,pbr_ugreen_nasync_dxp4800_gt,0.99646
 pbr_satechi_3_in_1_foldable_wireless_charging_stand_with,prop_security_light,0.59867,focus_stage_bench_scope,0.63696
-pbr_satechi_qi2_trio_wireless_charging_pad,keypad_stereo_radio,0.5248,cash_drawer_kiosk_register,0.60546
+pbr_satechi_qi2_trio_wireless_charging_pad,keypad_stereo_radio,0.5248,tundra_boot_dryer,0.61579
 pbr_satechi_dock5_multi_device_charging_station,compact_camera_110mm,0.80058,compact_camera_110mm,0.85754
 pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,pbr_aukey_qi2_2_magfusion_1x_magnetic_wireless_charger_l,0.7661,pbr_aukey_qi2_2_magfusion_1x_magnetic_wireless_charger_l,0.80214
 pbr_aukey_magfusion_l_plus_foldable_2_in_1_magnetic_wire,pbr_aukey_magfusion_l_qi2_2_in_1_foldable_magnetic_fast,0.86714,pbr_aukey_magfusion_l_qi2_2_in_1_foldable_magnetic_fast,0.96514
@@ -2045,7 +2045,7 @@ scan_travel_mate_p_series_notebook,scan_lenovo_yoga_2_11,0.70177,scan_lenovo_yog
 scan_jawbone_up24_wireless_activity_tracker_pink_coral_l,valve_preamp,0.70602,pbr_satechi_aluminum_dock_for_magsafe_charger,0.77095
 prop_alarm_clock_01,scan_hyperx_cloud_ii_headset_red,0.86917,pbr_kuttersmycke_pendant_clock,0.9087
 prop_boombox,telescoping_handle_music_center,0.82663,aerial_boombox,0.85444
-prop_camera_01,pbr_jlab_nightfall_wireless_gaming_mouse_black,0.46857,keypad_pocket_radio,0.52274
+prop_camera_01,pbr_jlab_nightfall_wireless_gaming_mouse_black,0.46857,otter_pet_passage,0.52464
 prop_cassette_player,pbr_aukey_spark_reel_10000_hue_fast_charging_power_bank,0.84171,audio_patchbay,0.93709
 prop_classic_laptop,pbr_laptop,0.78328,ikea_90546690,0.83934
 prop_desk_lamp_arm_01,scan_seagate_1tb_backup_plus_portable_drive_blue,0.36648,vocal_microphone,0.33982
@@ -2069,7 +2069,7 @@ prop_vintage_oil_lamp,ikea_20651019,0.6611,pbr_risbyn_rice_pendant,0.78241
 prop_vintage_pocket_watch,prop_pocket_watch,0.80993,prop_pocket_watch,0.89212
 prop_circuit_board,coffee_scale_165mm,0.72748,dock_pocket_radio,0.74002
 prop_megaphone_01,bumper_transistor_radio,0.67949,mini_maglite_pro,0.69167
-prop_retro_multimeter,pedal_board_monitor_amp,0.49554,prop_camera_01,0.49769
+prop_retro_multimeter,pedal_board_monitor_amp,0.49554,otter_pet_passage,0.56747
 two_pin_plug,pbr_satechi_m1_bluetooth_mouse,0.7755,grounded_plug,0.88645
 grounded_plug,mouse,0.76271,two_pin_plug,0.88645
 data_connector,streaming_remote,0.85908,ikea_70617457,0.92728
@@ -2081,7 +2081,7 @@ power_adapter,ikea_50617769,0.77381,pbr_satechi_100w_usb_c_pd_wall_charger,0.863
 battery_pack,remote_dock_slide_projector,0.88145,ikea_80622910,0.96209
 circuit_board,motor_driver_board,0.73041,lighting_driver,0.84525
 heat_sink,ikea_s49419647,0.80145,ikea_80622910,0.85397
-transformer_block,pbr_edifier_mr4_5_bi_amped_studio_monitor,0.849,logging_waveform_monitor,0.87462
+transformer_block,pbr_edifier_mr4_5_bi_amped_studio_monitor,0.849,sirocco_wall_register,0.88798
 relay_cube,studio_bass_monitor,0.84104,studio_rack,0.87741
 development_board,cassette_tape,0.80041,pocket_synth_269mm,0.81032
 terminal_strip,maglite_ml25lt_2c,0.74474,heater_terminal,0.9427
@@ -2232,7 +2232,7 @@ ferry_queue_dispenser,pedestal_bookshelf_speaker,0.70668,prop_lightbulb_led,0.76
 rill_photo_turntable,mallow_pet_feeder,0.8484,macro_lens_64mm,0.8914
 meridian_cell_tester,dock_field_radio,0.82714,dock_field_radio,0.92256
 rook_badge_laminator,ikea_90525150,0.78702,pbr_vastmarke_charging_stand,0.80515
-porter_key_cabinet,ikea_90555651,0.83398,logging_bench_supply,0.8986
+porter_key_cabinet,ikea_90555651,0.83398,sirocco_wall_register,0.90027
 gull_hanging_scale,prop_signal_flashlight,0.68298,pbr_usb_charger,0.81299
 relay_parcel_hatch,desk_speaker_120mm,0.93153,column_speaker_120mm,0.96351
 strait_twin_throttle,cash_drawer_service_counter,0.71799,ducat_change_trainer,0.78887
@@ -2261,6 +2261,9 @@ vireo_service_call,selector_knob_36mm,0.77441,pbr_ugreen_dikey_kablosuz_mouse_2_
 vellum_tracing_board,animation_tablet_242mm,0.84964,meter_bridge_line_mixer,0.85779
 secant_angle_rule,desk_power_bar_274mm,0.85618,server_drive,0.87061
 mavis_braille_cell,airtag_tracker,0.82778,pbr_pugg_chrome_clock,0.85841
+sirocco_wall_register,scan_star_wars_rogue_squadron_nintendo_64,0.82011,pbr_nattbad_speaker,0.91804
+tundra_boot_dryer,dock_field_radio,0.6957,cash_drawer_kiosk_register,0.74941
+otter_pet_passage,keypad_broadcast_radio,0.67649,pedal_board_stage_amp,0.78862
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

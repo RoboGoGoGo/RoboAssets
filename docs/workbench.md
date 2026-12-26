@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Fifty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Sixty new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -355,6 +355,36 @@ The [alarm keypad](http://localhost:3019/?id=alarm_keypad_108mm) has a rigid gri
 
 Compare the loose [table tennis paddle](http://localhost:3019/?id=table_tennis_paddle) and single [paddle switch](http://localhost:3019/?id=paddle_switch). Rally has five graduated targets on a common horizontal shaft. Push a numbered face down to its rubber stop to score. Raise it again to subtract. **Reset device** returns the row upright. Studio checks the stop positions for a maximum of 15 points. No projectile or automatic impact detection is included.
 
+## [Sirocco wall register](http://localhost:3019/?sort=latest&id=sirocco_wall_register)
+
+![Sirocco closed](workbench/sirocco_wall_register.webp) ![Blades open](workbench/sirocco_wall_register-travel.webp)
+
+Compare the [louver bay](http://localhost:3019/?id=louver_bay) and [awning window](http://localhost:3019/?id=awning_window). Sirocco has four separate blades with end bearings and copper tabs. **Open** and **Close** drive them through 86 degrees in four seconds. **Stop** or adjust one blade to pause. The display gives the mean angle. The native hinges operate independently. There is no airflow, seal or duct model.
+
+## [Tundra boot dryer](http://localhost:3019/?sort=latest&id=tundra_boot_dryer)
+
+![Tundra retracted](workbench/tundra_boot_dryer.webp) ![Shelves extended](workbench/tundra_boot_dryer-travel.webp)
+
+The [Aspen towel warmer](http://localhost:3019/?id=aspen_towel_warmer) has horizontal swing arms. Tundra has two vertically telescoping outlets with ribbed toe shelves above a floor intake. Raise each over 116 mm using **Left** and **Right**. The timer keys start or cancel independent 30 minute cycles. Adjusting a tube cancels only its own timer. Studio models the countdown without heat, airflow or moisture transfer. The stand comes empty.
+
+## [Alder hook rail](http://localhost:3019/?sort=latest&id=alder_hook_rail)
+
+![Alder stowed](workbench/alder_hook_rail.webp) ![Hooks deployed](workbench/alder_hook_rail-travel.webp)
+
+Compare the [display hook](http://localhost:3019/?id=display_hook) and the [standing coat tree](http://localhost:3019/?id=pbr_coat_rack). Alder has three brass hooks on individual pivots. Lower **Left**, **Middle** or **Right** through 83 degrees. The curved tip turns up over the wooden grip. Reverse to stow. Five contact blocks approximate each quarter circle. No load rating or garments are provided.
+
+## [Otter pet passage](http://localhost:3019/?sort=latest&id=otter_pet_passage)
+
+![Passage closed](workbench/otter_pet_passage.webp) ![Side pockets open](workbench/otter_pet_passage-travel.webp)
+
+The [pet flap](http://localhost:3019/?id=pet_flap) swings. Otter has two sliding leaves with 188 mm travel each. Select **Treadle** to open and select it again to unload the plate. In **Auto**, the panels close after three seconds clear and reopen on a new request. **Hold open** keeps both panels retracted. Moving one panel manually pauses the drive. The treadle is a manual input. Native slides are independent. No animal detection or obstruction sensing is implemented.
+
+## [Rainier umbrella stand](http://localhost:3019/?sort=latest&id=rainier_umbrella_stand)
+
+![Rainier stored](workbench/rainier_umbrella_stand.webp) ![Height raised and tray forward](workbench/rainier_umbrella_stand-travel.webp)
+
+Compare the [tube stand](http://localhost:3019/?id=archive_tube_stand_168mm) and [drip tray](http://localhost:3019/?id=drip_tray_310mm). **Lift** extends Rainier’s central post by 218 mm. Each 180 mm opening clears the rectangular collision box of the [closed umbrella](http://localhost:3019/?id=pbr_umbrella) on a centered vertical insertion path. Remove contents before pulling **Tray** forward by 86 mm. Contact blocks approximate the circular walls. The model is empty and has no water simulation.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -371,9 +401,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Vellum, Secant, Sienna, Mavis and Rally compared with a drafting rule, Pinion plate, leaf gauge, alarm keypad and paddle switch](workbench/drafting.png)
 
+![Sirocco, Tundra, Alder, Otter and Rainier compared with the louver bay, towel warmer, display hook, pet flap and tube stand](workbench/entry.png)
+
 ## Release checks
 
-All fifty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All sixty GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 
