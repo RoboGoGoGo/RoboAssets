@@ -14,10 +14,11 @@ from roboassets.series import OPEN, RECIPES
 def test_dimensioned_lines():
     lines = defaultdict(list)
     for e in ra.search():
-        if not e.name.endswith("mm"):
+        width = e.width_mm
+        if width is None:
             continue
         name, suffix = e.name.rsplit("_", 1)
-        width = int(suffix[:-2])
+        assert suffix == f"{width}mm"
         model = ra.load(e.name)
         assert np.ptp(model.bounds[:, 0]) * 1000 == pytest.approx(width)
         lines[name].append((width, sum(p.mass for p in model.parts)))
@@ -30,6 +31,10 @@ def test_dimensioned_lines():
 
 
 def test_exact_width_and_cli():
+    # The 60 mm is the screwdriver shaft length, not a stocked width.
+    identifier = "pbr_wiha_softfinish_pozidriv_screwdriver_0_x_60mm"
+    assert ra.search(identifier)[0].width_mm is None
+    assert not ra.search(identifier, width_mm=60)
     hits = ra.search("jar", width_mm=90)
     assert hits and all(e.name.endswith("_90mm") for e in hits)
     assert not ra.search("salad bowl", width_mm=90)

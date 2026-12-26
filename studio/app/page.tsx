@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Bookmark, Github, LoaderCircle, RefreshCw } from "lucide-react";
 import {
   createCatalog,
+  reuseLabels,
   format,
   href,
   label,
@@ -13,7 +14,7 @@ import {
   type Section,
 } from "../src/catalog";
 import { loadManifest } from "../src/assets";
-import { isArchive } from "../src/archive";
+import { isExtended } from "../src/modelGroups";
 import { Library } from "../src/library";
 import { Detail } from "../src/detail";
 import { Compare } from "../src/compare";
@@ -37,8 +38,8 @@ const storageKey = "roboassets.saved";
 function Header() {
   const { catalog, route, saved } = useStudio();
   const item = route.id ? catalog.byName.get(route.id) : null;
-  const active = isArchive(route)
-    ? "archive"
+  const active = isExtended(route)
+    ? "extended"
     : route.section === "saved"
       ? "saved"
       : item
@@ -64,10 +65,10 @@ function Header() {
             ),
           )}
           <Link
-            to={{ reuse: "archive" }}
-            aria-current={active === "archive" ? "page" : undefined}
+            to={{ reuse: "extended" }}
+            aria-current={active === "extended" ? "page" : undefined}
           >
-            Archive
+            {reuseLabels.extended}
           </Link>
         </nav>
         <div className="utility">
@@ -154,8 +155,8 @@ function Studio({ catalog }: { catalog: Catalog }) {
         ? "Compare sizes"
         : item
           ? label(item.name)
-          : isArchive(route)
-            ? "Archive"
+          : isExtended(route)
+            ? reuseLabels.extended
             : sections[route.section ?? "models"]) + " · RoboAssets";
   }, [item, route]);
   useEffect(() => {

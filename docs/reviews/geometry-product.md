@@ -1,8 +1,8 @@
 # Geometry & product
 
-[Studio archive](http://localhost:3019/?reuse=review) · [Per-preset findings](geometry-product.csv)
+[Extended Models](http://localhost:3019/?reuse=review) · [Per-preset findings](geometry-product.csv)
 
-Of the initial 1,252 entries, **123 remain archived**. The [Real Products inspection](real-products.md) moved 1,119 product records into Active with their original findings. Ten repaired head configurations share [one Active tool](http://127.0.0.1:3019/?family=mallets). The starting revision was `fa56fc2`. The 483 remaining presets include 360 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. Specific product concerns remain available in Studio. All physical estimates need confirmation.
+Of the initial 1,252 entries, **123 remain in Extended Models**. The [Real Products inspection](real-products.md) moved 1,119 product records into Active with their original findings. Ten repaired head configurations share [one Active tool](http://127.0.0.1:3019/?family=mallets). The starting revision was `fa56fc2`. The 483 remaining presets include 360 alternative widths. Group by `default_id` when counting extended entries. The evidence column preserves the original pair, recipe or product finding. Specific product concerns remain available in Studio. All physical estimates need confirmation.
 
 ## Reviewing variants together
 
@@ -10,7 +10,7 @@ Studio shows **40 review cards** for the 123 entries. There are 23 groups with 1
 
 The [grouping rules](../../examples/geometry_groups.py) follow the existing builders and named shape arguments. They also group the two GP16 finishes and three Twinlab whey flavours. A similar bounding box alone is insufficient. The external drive and lavender fabric cube remain separate despite their scan overlap. The [variant list](../../studio/data/geometry-groups.json) records the exact membership.
 
-Open a card and use **Archived variant** to switch products or head shapes. When two variants support the same saved length, switching keeps that length. The archive filters run first, so a search can bring any matching variant to the front. Saved, direct links, review notes and downloads retain individual IDs. For activation, count one adjustable construction once. Preserve material, size and outline choices as parameters. Check each retained reference against the actual product before attaching its name.
+Open a card and use **Model variant** to switch configurations. When two variants support the same saved length, switching keeps that length. The Extended Models filters run first, so a search can bring any matching variant to the front. Saved, direct links, review notes and downloads retain individual IDs. For activation, count one adjustable construction once. Preserve material, size and outline choices as parameters. Check each retained reference against the actual product before attaching its name.
 
 ## Released models
 
@@ -55,7 +55,7 @@ Choose any whole length from 200 to 360 mm. The original line recalculates propo
 | bench_mallet | Short metal socket with leather and brass tips |
 | paving_mallet | Overstrike guard, broad rubber block and two contrasting pads |
 
-We inspected all 50 exported sizes in Blender and compared all ten middle sizes with their archived models from the same viewpoint. Reverse and plan views check silhouettes. Tests cover dimensions and grip profiles at all 161 whole lengths per head. Each saved size has closed, connected parts, four surface sites, local grasp clearance, a 5 mm drop with reset, and two simulated impacts against a 60 g target. The layout check against 25,434 presets found no other design within the 1.5% threshold. The 50 GLBs differ from every released GLB checked.
+We inspected all 50 exported sizes in Blender and compared all ten middle sizes with their previous models from the same viewpoint. Reverse and plan views check silhouettes. Tests cover dimensions and grip profiles at all 161 whole lengths per head. Each saved size has closed, connected parts, four surface sites, local grasp clearance, a 5 mm drop with reset, and two simulated impacts against a 60 g target. The layout check against 25,434 presets found no other design within the 1.5% threshold. The 50 GLBs differ from every released GLB checked.
 
 These are generic tools with estimated mass and dimensions. No exact supplier photo comparison was made. Grasping with a robot remains unverified. The rigid model uses a union of box envelopes. It omits material deformation, loose shot and replacement of the tips.
 

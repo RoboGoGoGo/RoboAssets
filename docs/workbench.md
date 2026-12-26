@@ -95,7 +95,7 @@ Select **Low cell**, **NiMH** or **AA**, then **Test**. The needle rises over 0.
 
 ![Wren with the fence at maximum width](workbench/wren_rail_paper_trimmer.webp) ![Wren with the clamp raised](workbench/wren_rail_paper_trimmer-travel.webp)
 
-The [archived trimmer](http://localhost:3019/?id=single_blade_single_paper_trimmer&reuse=archive) has an overhead crossbar and a wooden drawer base. Wren has a thin gridded bed, a 145 mm sliding registration fence, a hinged hold-down with a rubber strip and a side-mounted carriage. Set **Fence**, lift **Clamp** to load the bed, lower it and slide **Carriage** along the 310 mm stroke. The blade follows the slot between two guide rods. The cartridge is fixed to the carriage. No paper cutting or deformation is simulated.
+The [trimmer](http://localhost:3019/?id=single_blade_single_paper_trimmer&reuse=extended) has an overhead crossbar and a wooden drawer base. Wren has a thin gridded bed, a 145 mm sliding registration fence, a hinged hold-down with a rubber strip and a side-mounted carriage. Set **Fence**, lift **Clamp** to load the bed, lower it and slide **Carriage** along the 310 mm stroke. The blade follows the slot between two guide rods. The cartridge is fixed to the carriage. No paper cutting or deformation is simulated.
 
 ## [Linden reading stand](http://localhost:3019/?sort=latest&id=linden_reading_stand)
 
@@ -145,7 +145,7 @@ The [optical stage](http://localhost:3019/?id=optical_stage) supports a circular
 
 ![Bramble at the fill stop](workbench/bramble_coffee_doser.webp) ![Bramble open for refilling with the pocket at the outlet](workbench/bramble_coffee_doser-travel.webp)
 
-The [box mill](http://localhost:3019/?id=crank_box_mill&reuse=archive) has a crank above a drawer. Bramble has a glass hopper, two separate ports and a cup rest. Lift **Lid** to refill. Pull **Dose** out 64 mm to move the 32.4 mL pocket to the outlet. Push it back to fill again. The inlet closes before the pocket reaches the outlet. Capacity is geometric. A cup, grounds and flow simulation are omitted.
+The [box mill](http://localhost:3019/?id=crank_box_mill&reuse=extended) has a crank above a drawer. Bramble has a glass hopper, two separate ports and a cup rest. Lift **Lid** to refill. Pull **Dose** out 64 mm to move the 32.4 mL pocket to the outlet. Push it back to fill again. The inlet closes before the pocket reaches the outlet. Capacity is geometric. A cup, grounds and flow simulation are omitted.
 
 ## [Kite response console](http://localhost:3019/?sort=latest&id=kite_response_console)
 
@@ -169,7 +169,7 @@ Compare the [carton sealer](http://localhost:3019/?id=carton_sealer) and [deskto
 
 ![Vesper ready to fill](workbench/vesper_coffee_press.webp) ![Vesper with the basket out and the piston depressed](workbench/vesper_coffee_press-travel.webp)
 
-The [French press](http://localhost:3019/?id=pbr_french_press) is a hand-held jug. The [archived dripper](http://localhost:3019/?id=gantry_ceramic_dripper&reuse=archive) rests on a hoop. Vesper has a rear guide rod, a clear cylinder and a captive filter carrier. Pull **Basket** 92 mm to load it, slide it back and use **Press** to lower the piston through its 128 mm stroke. Two steel tongues keep the basket engaged at the end of travel. The stand stays fixed. The filter pattern is visual. No liquid or extraction is simulated.
+The [French press](http://localhost:3019/?id=pbr_french_press) is a hand-held jug. The [dripper](http://localhost:3019/?id=gantry_ceramic_dripper&reuse=extended) rests on a hoop. Vesper has a rear guide rod, a clear cylinder and a captive filter carrier. Pull **Basket** 92 mm to load it, slide it back and use **Press** to lower the piston through its 128 mm stroke. Two steel tongues keep the basket engaged at the end of travel. The stand stays fixed. The filter pattern is visual. No liquid or extraction is simulated.
 
 ## [Pinion angle plate](http://localhost:3019/?sort=latest&id=pinion_angle_plate)
 
@@ -193,7 +193,7 @@ Compare the upright [drinking fountain](http://localhost:3019/?id=drinking_fount
 
 ![Gable closed](workbench/gable_roadside_mailbox.webp) ![Gable shelf down and pickup flag raised](workbench/gable_roadside_mailbox-travel.webp)
 
-The [archived mailbox](http://localhost:3019/?id=pbr_umbra_postino_mailbox&reuse=archive) is open at the top and the [mail locker](http://localhost:3019/?id=mail_locker) has six side hinges. Gable has a hollow barrel roof and a front that folds down to form a loading shelf. Lower **Door**, slide mail over the floor ribs and close it. Raise **Flag** independently for pickup. The handle clears the mounting surface by 8.5 mm. The arched surfaces use narrow box contacts. Mail and pickup detection are omitted.
+The [mailbox](http://localhost:3019/?id=pbr_umbra_postino_mailbox) is open at the top and the [mail locker](http://localhost:3019/?id=mail_locker) has six side hinges. Gable has a hollow barrel roof and a front that folds down to form a loading shelf. Lower **Door**, slide mail over the floor ribs and close it. Raise **Flag** independently for pickup. The handle clears the mounting surface by 8.5 mm. The arched surfaces use narrow box contacts. Mail and pickup detection are omitted.
 
 ## [Cove entry intercom](http://localhost:3019/?sort=latest&id=cove_entry_intercom)
 
@@ -217,13 +217,13 @@ The [jewelry scale](http://localhost:3019/?id=jewelry_scale_165mm) has a flat pl
 
 ![Badger at rest](workbench/badger_boot_cleaner.webp) ![Dirt tray extended](workbench/badger_boot_cleaner-travel.webp)
 
-Compare the archived [loop brush](http://localhost:3019/?id=boot_cleaner_loop&reuse=archive) and [twin wheel polisher](http://localhost:3019/?id=buffing_pad_shop_polisher&reuse=archive). Badger sits on the floor with a single brush between stepped treads. The pedal starts a 30 second run at 90 rpm in Studio. Press it again or pull the 210 mm tray to stop. Close the tray to restart. Drag **Brush** to inspect one revolution. The splayed tufts share a rigid roller contact. Bristle deflection and soil removal are omitted.
+Compare the [loop brush](http://localhost:3019/?id=boot_cleaner_loop&reuse=extended) and [twin wheel polisher](http://localhost:3019/?id=buffing_pad_shop_polisher&reuse=extended). Badger sits on the floor with a single brush between stepped treads. The pedal starts a 30 second run at 90 rpm in Studio. Press it again or pull the 210 mm tray to stop. Close the tray to restart. Drag **Brush** to inspect one revolution. The splayed tufts share a rigid roller contact. Bristle deflection and soil removal are omitted.
 
 ## [Rowan ironing station](http://localhost:3019/?sort=latest&id=rowan_ironing_station)
 
 ![Rowan folded against the wall](workbench/rowan_ironing_station.webp) ![Board and iron rest deployed](workbench/rowan_ironing_station-travel.webp)
 
-The [Glide](http://localhost:3019/?id=pbr_joseph_joseph_glide_compact_110cm_grey_easy_store_ir&reuse=archive) stands on crossed legs. Rowan folds against a wall panel. Place the panel at working height. Pull the underside handle or use **Board** to lower the tapered surface. Rotate **Rest** separately for the slatted iron shelf. Both joints travel 90 degrees. The pad is rigid and the iron is a separate prop.
+The [Glide](http://localhost:3019/?id=pbr_joseph_joseph_glide_compact_110cm_grey_easy_store_ir) stands on crossed legs. Rowan folds against a wall panel. Place the panel at working height. Pull the underside handle or use **Board** to lower the tapered surface. Rotate **Rest** separately for the slatted iron shelf. Both joints travel 90 degrees. The pad is rigid and the iron is a separate prop.
 
 ## [Plover turnstile](http://localhost:3019/?sort=latest&id=plover_turnstile)
 
@@ -235,13 +235,13 @@ The [parcel barrier](http://localhost:3019/?id=parcel_lane_barrier_750mm) lifts 
 
 ![Puff extended](workbench/puff_pressure_trainer.webp) ![Puff compressed](workbench/puff_pressure_trainer-travel.webp)
 
-Compare the [tire pump](http://localhost:3019/?id=prop_tire_pump&reuse=archive) with a T handle and hose. Puff has a palm plunger, copper riser and captive receiver. Drag **Stroke** down and back, or select **Pump / refill** twice. Studio adds about 11.6 kPa per full compression and caps the reading at 100 kPa. The estimate assumes a 32 mm bore, 107 mm travel, 750 mL receiver, constant temperature and ideal check valves. **Units** switches between kPa and psi. **Vent** clears the pressure at any piston position. The native slide has constant friction and no pressure feedback.
+Compare the [tire pump](http://localhost:3019/?id=prop_tire_pump&reuse=extended) with a T handle and hose. Puff has a palm plunger, copper riser and captive receiver. Drag **Stroke** down and back, or select **Pump / refill** twice. Studio adds about 11.6 kPa per full compression and caps the reading at 100 kPa. The estimate assumes a 32 mm bore, 107 mm travel, 750 mL receiver, constant temperature and ideal check valves. **Units** switches between kPa and psi. **Vent** clears the pressure at any piston position. The native slide has constant friction and no pressure feedback.
 
 ## [Lyra slide viewer](http://localhost:3019/?sort=latest&id=lyra_slide_viewer)
 
 ![Lyra over the color bars](workbench/lyra_slide_viewer.webp) ![Lyra over the crosshair](workbench/lyra_slide_viewer-travel.webp)
 
-The [slide projector](http://localhost:3019/?id=standard_slide_projector&reuse=archive) has a forward-facing lens. Lyra carries its lens across a light table with four fixed test patterns. Use **Power** to light the diffuser and **Level** to cycle the brightness in 25% steps. Drag **Carriage** by the blue grip or select **Left** or **Right** to center on the next target. The display shows a dash outside 2 mm of an index. The clear lens is visual only. No magnification or projected image is simulated.
+The [slide projector](http://localhost:3019/?id=standard_slide_projector&reuse=extended) has a forward-facing lens. Lyra carries its lens across a light table with four fixed test patterns. Use **Power** to light the diffuser and **Level** to cycle the brightness in 25% steps. Drag **Carriage** by the blue grip or select **Left** or **Right** to center on the next target. The display shows a dash outside 2 mm of an index. The clear lens is visual only. No magnification or projected image is simulated.
 
 ## [Morrow wall calendar](http://localhost:3019/?sort=latest&id=morrow_wall_calendar)
 
@@ -283,7 +283,7 @@ Compare the flat [lighting console](http://localhost:3019/?id=lighting_console).
 
 ![Fresno with flags forward](workbench/fresno_panel_light.webp) ![Flags spread](workbench/fresno_panel_light-travel.webp)
 
-The archived [drum lamp](http://localhost:3019/?id=drum_studio_lamp&reuse=archive) has a circular shade. Fresno has a fixed rectangular diffuser with four tapered flags and a finned rear heat sink. Move **Left**, **Right**, **Top** and **Bottom** through 86 degrees independently. Turn **Power** on. **Level** cycles through four intensities and **Tone** switches between warm and cool white. Only the diffuser is emissive. The flags can occlude it but no beam is cast into the scene.
+The [drum lamp](http://localhost:3019/?id=drum_studio_lamp&reuse=extended) has a circular shade. Fresno has a fixed rectangular diffuser with four tapered flags and a finned rear heat sink. Move **Left**, **Right**, **Top** and **Bottom** through 86 degrees independently. Turn **Power** on. **Level** cycles through four intensities and **Tone** switches between warm and cool white. Only the diffuser is emissive. The flags can occlude it but no beam is cast into the scene.
 
 ## [Swift arc camera](http://localhost:3019/?sort=latest&id=swift_arc_camera)
 
@@ -331,7 +331,7 @@ Compare the [wall button](http://localhost:3019/?id=call_button_85mm) and [stack
 
 ![Vellum at zero](workbench/vellum_tracing_board.webp) ![Clips up and rule at the rear](workbench/vellum_tracing_board-travel.webp)
 
-Compare the standalone [drafting rule](http://localhost:3019/?id=drafting_rule_250mm) and [desk](http://localhost:3019/?id=drafting_desk). The archived [animation tablet](http://localhost:3019/?id=animation_tablet_242mm&reuse=archive) shares the low silhouette and has a side keypad. Vellum combines a luminous A3 tracing surface, two rear clips and a straightedge riding twin rails. **Power** enables the panel. **Brightness** cycles in 25% steps. Raise each clip with its tab. Drag **Rule** through 280 mm or tap either orange grip to step by 10 mm. The scale reads the front edge. Paper, drawing and optical transmission are outside this model.
+Compare the standalone [drafting rule](http://localhost:3019/?id=drafting_rule_250mm) and [desk](http://localhost:3019/?id=drafting_desk). The [animation tablet](http://localhost:3019/?id=animation_tablet_242mm&reuse=extended) shares the low silhouette and has a side keypad. Vellum combines a luminous A3 tracing surface, two rear clips and a straightedge riding twin rails. **Power** enables the panel. **Brightness** cycles in 25% steps. Raise each clip with its tab. Drag **Rule** through 280 mm or tap either orange grip to step by 10 mm. The scale reads the front edge. Paper, drawing and optical transmission are outside this model.
 
 ## [Secant angle rule](http://localhost:3019/?sort=latest&id=secant_angle_rule)
 

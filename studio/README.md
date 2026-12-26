@@ -2,13 +2,13 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
-**[9,458 active entries](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
+**[9,458 active entries](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Extended Models](http://127.0.0.1:3019/?reuse=extended) · [Screening report](../docs/reviews/active.md)
 
 [Workbench originals](../docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
 
-[Electronics review](../docs/reviews/electronics.md) · [733 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 archived candidates for close-up review](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review)
+[Electronics review](../docs/reviews/electronics.md) · [733 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 devices in Extended Models for close-up review](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review)
 
-Choose **Archive** in the top navigation to browse held designs. Select a reason to narrow the results, then search or filter by category. Bookmark designs to build a review list in **Saved**. Open [a product comparison](http://localhost:3019/?reuse=review&id=pbr_dash_pizza_griddle) or [a measured grasp issue](http://localhost:3019/?reuse=grasp&id=pbr_serving_tongs) to see the evidence. **Models** returns to the active catalog. Direct links, Saved and historical downloads still include archived models.
+Choose **Extended Models** in the top navigation to browse additional models and assemblies. Select a reason to narrow the results, then search or filter by category. Bookmark designs to build a review list in **Saved**. Open [a geometry comparison](http://localhost:3019/?reuse=review&id=aftercare_tube_44mm) or [a measured grasp issue](http://localhost:3019/?reuse=grasp&id=prop_brass_diya_lantern) to see the evidence. **Models** returns to the active catalog. Direct links, Saved and historical downloads still include extended models.
 
 [Customize size, colors, finishes and contact friction](../docs/reviews/customization.md) · [Results for all 13,655 active presets](../docs/reviews/customization.csv)
 
@@ -59,7 +59,7 @@ Compare the [16 loose ingredients for sorting](http://127.0.0.1:3019/?collection
 
 Browse the [218 everyday products](http://127.0.0.1:3019/?reuse=all&collection=products&q=consumer218) added across 28 families. Try `Exodia`, `Klein Tools`, `Cheerios` or `Duncan Imperial` to find individual models.
 
-The collection tabs filter by individual preset. The following counts include archived entries. [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) groups 6,177 directly sourced models into 6,173 cards. Select a package under **Other models of this product** to switch IDs. [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) contains configurable widths and modular products. [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) includes standalone props and mechanical test fixtures. **All designs** respects the selected catalog status. Saved models retain their individual IDs across collections.
+The collection tabs filter by individual preset. The following counts include extended entries. [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) groups 6,177 directly sourced models into 6,173 cards. Select a package under **Other models of this product** to switch IDs. [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) contains configurable widths and modular products. [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) includes standalone props and mechanical test fixtures. **All designs** respects the selected catalog status. Saved models retain their individual IDs across collections.
 
 Try [Nalgene 500 mL](http://127.0.0.1:3019/?collection=products&q=Nalgene+500+mL) to compare three lab bottles of the same capacity. Each lists the manufacturer's nominal closure size, bore and model number. Use `ra.ScrewCap` in Python to release the lid.
 
@@ -251,7 +251,7 @@ Regenerate the appliance pack with `python examples/export_refrigerators.py` and
 
 ### Furniture controls
 
-[Browse 2,193 furniture designs](http://localhost:3019/?category=furniture). Built-in hatches, mirrors, sinks and upholstery count as part of the furniture. [Furniture with props](http://localhost:3019/?reuse=furnished) keeps 401 assembled scenes with flowers, TVs, sewing equipment or music equipment in Archive. All 1,097 active articulated furniture designs have click targets across 4,019 joints, counted once per design at its default width.
+[Browse 2,193 furniture designs](http://localhost:3019/?category=furniture). Built-in hatches, mirrors, sinks and upholstery count as part of the furniture. [Furniture with props](http://localhost:3019/?reuse=furnished) keeps 401 assembled scenes with flowers, TVs, sewing equipment or music equipment in Extended Models. All 1,097 active articulated furniture designs have click targets across 4,019 joints, counted once per design at its default width.
 
 In [IKEA furniture](http://localhost:3019/?q=ikea&category=furniture), 522 of 1,068 designs have native motion. Click a moving panel, pull, basket or desktop in the complete solid view, or choose its action under **Motion preview**. Click again to reverse. **Stop motion** holds an intermediate pose. Use the sliders for precise placement and **Reset** to return to rest. Disable **Click moving parts to operate** to select parts for inspection.
 

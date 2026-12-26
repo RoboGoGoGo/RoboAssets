@@ -1,20 +1,20 @@
-# Active library and archive
+# Active library and Extended Models
 
-[Open Studio](http://127.0.0.1:3019/) · [Active model IDs](active-ids.txt) · [Status of every preset](../../src/roboassets/data/catalog_status.json) · [Archive](http://127.0.0.1:3019/?reuse=archive)
+[Open Studio](http://127.0.0.1:3019/) · [Active model IDs](active-ids.txt) · [Status of every preset](../../src/roboassets/data/catalog_status.json) · [Extended Models](http://127.0.0.1:3019/?reuse=extended)
 
-The default model library contains **9,458 entries in 465 families**. Studio groups shared constructions after filtering. All five published widths of an adjustable line share the same status. The 11,322 archived entries remain accessible by ID so existing projects still load. One [adjustable striking tool](geometry-product.md) replaces ten historical head entries on the Active page. All 50 size and head presets retain their IDs. The full release below counts the original lines separately.
+The default model library contains **9,458 entries in 465 families**. Studio groups shared constructions after filtering. All five published widths of an adjustable line share the same status. The 11,322 extended entries remain accessible by ID so existing projects still load. One [adjustable striking tool](geometry-product.md) replaces ten historical head entries on the Active page. All 50 size and head presets retain their IDs. The full release below counts the original lines separately.
 
 All 6,177 [Real Products](http://127.0.0.1:3019/?collection=products) IDs are Active. The [inspection of the 1,829 restored products](real-products.md) covers preview comparisons, native reset, grasp measurements and device controls. Individual issues remain visible.
 
-All [3,501 IKEA references](http://127.0.0.1:3019/?q=ikea) are active, including the [2,390-product assortment](http://127.0.0.1:3019/?q=ikea+assortment). Visibility is separate from review status. The [retained findings](../../src/roboassets/data/active_reviews.json) for 2,708 IKEA designs include 2,317 geometry or recipe reviews, 187 grasp flags, 133 photo reviews and 71 preview matches. Studio shows these on the detail page and stores them in saved pack metadata. Use `ra.catalog_review(name)` to retrieve the primary finding for an active or archived entry.
+All [3,501 IKEA references](http://127.0.0.1:3019/?q=ikea) are active, including the [2,390-product assortment](http://127.0.0.1:3019/?q=ikea+assortment). Visibility is separate from review status. The [retained findings](../../src/roboassets/data/active_reviews.json) for 2,708 IKEA designs include 2,317 geometry or recipe reviews, 187 grasp flags, 133 photo reviews and 71 preview matches. Studio shows these on the detail page and stores them in saved pack metadata. Use `ra.catalog_review(name)` to retrieve the primary finding for an active or extended entry.
 
 [46 electronics](electronics.md) returned to Active after individual shape review. All retain grasp warnings.
 
 [Furniture](http://localhost:3019/?category=furniture) includes 2,193 designs. We restored 916 designs with clear surfaces, including 900 template combinations. Empty shelves, built-in mirrors, basins, rails and upholstery are part of the furniture. The remaining 16 restored designs carry 14 geometry flags and two grasp flags. The marble side table and beanbag chair still need better grasp points. All widths inherit the same visibility and review note.
 
-[Archived furniture with props](http://localhost:3019/?reuse=furnished) includes 100 floral counters, 100 sewing desks, 100 production desks, 100 screen consoles and one TV stand. This takes priority over the template label. Existing links and placements still load.
+[Furniture with props](http://localhost:3019/?reuse=furnished) includes 100 floral counters, 100 sewing desks, 100 production desks, 100 screen consoles and one TV stand. This takes priority over the template label. Existing links and placements still load.
 
-Active means an entry appears in the default library. It does not guarantee photorealism, uniqueness, reliable contact, or fidelity to a commercial product. Archived models can still have legitimate uses. For example, a scan with a poor grasp target may be useful for rendering.
+Active means an entry appears in the default library. It does not guarantee photorealism, uniqueness, reliable contact, or fidelity to a commercial product. Check the review notes before using an extended model for manipulation.
 
 | Primary status | Entries | Presets | Reason |
 | --- | ---: | ---: | --- |
@@ -30,13 +30,13 @@ Active means an entry appears in the default library. It does not guarantee phot
 
 ## How to select models
 
-Studio uses the active library for ordinary searches, categories, comparisons and Latest. Choose **Archive** in the main navigation to see the 11,322 held designs. The reason counts follow the search, collection and category filters. Choose **Models** to return to the active library, or **Filters → Catalog status** to include both groups. A search with no results also offers **Search archive**. Direct links and Saved retain archived IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include archived models.
+Studio uses the active library for ordinary searches, categories, comparisons and Latest. Choose **Extended Models** in the main navigation to see the 11,322 additional entries. The reason counts follow the search, collection and category filters. Choose **Models** to return to the active library, or **Filters → Catalog status** to include both groups. A search with no results also offers **Search Extended Models**. Direct links and Saved retain extended IDs. Details show the primary reason. Saved ZIPs record status in `index.json` under `catalogStatus` for catalog presets. Existing environments, object sets and historical pack downloads can include extended models.
 
-Open any archived design for the reason and a suggested check. The 281 individual reviews show recorded product issues, shared construction methods, a comparison pair or measured left and right grasp gaps. When several comparisons exist, Studio shows the closest recorded layout or the highest overlap after dismissals. Width variants link to the measured preset. Inspect a pair before deciding whether it is a duplicate. The other 11,041 entries show guidance for separating props or consolidating combinations. Use **Save** to keep a local shortlist.
+Open any extended design for the reason and a suggested check. The 281 individual reviews show recorded product issues, shared construction methods, a comparison pair or measured left and right grasp gaps. When several comparisons exist, Studio shows the closest recorded layout or the highest overlap after dismissals. Width variants link to the measured preset. Inspect a pair before deciding whether it is a duplicate. The other 11,041 entries show guidance for separating props or consolidating combinations. Use **Save** to keep a local shortlist.
 
 After regenerating catalog statuses, run `python examples/archive_evidence.py` to update the Studio notes from the published audits.
 
-The command line uses the active library for `list` and `designs`. Add `--scope archive` or `--scope all` to change it. Python keeps full-release lookup by default for compatibility with existing experiments and exporters. Use an explicit scope for new selections.
+The command line uses the active library for `list` and `designs`. Add `--scope extended` or `--scope all` to change it. Python keeps full-release lookup by default for compatibility with existing experiments and exporters. In Python, use `ra.designs(scope="extended")` or `ra.search(scope="extended")`. Existing `?reuse=archive` links and `archive` scope values still work.
 
 ```python
 import roboassets as ra

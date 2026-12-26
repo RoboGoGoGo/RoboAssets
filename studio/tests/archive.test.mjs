@@ -4,11 +4,11 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createCatalog, href, readRoute } from "../src/catalog.ts";
 import {
-  isArchive,
-  archiveCounts,
-  groupArchive,
-  archiveVariants,
-} from "../src/archive.ts";
+  isExtended,
+  extendedCounts,
+  groupModels,
+  modelVariants,
+} from "../src/modelGroups.ts";
 import { defaultWidth } from "../../browser/designs.ts";
 const c = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
@@ -16,9 +16,9 @@ const c = createCatalog(
 const notes = JSON.parse(readFileSync("data/archive-evidence.json"));
 const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
-test("archive counts track filters and every distinct design", () => {
-  assert.deepEqual(archiveCounts(browse("archive")), {
-    archive: 11322,
+test("extended counts track filters and every distinct design", () => {
+  assert.deepEqual(extendedCounts(browse("extended")), {
+    extended: 11322,
     review: 123,
     grid: 7700,
     furnished: 401,
@@ -32,16 +32,16 @@ test("archive counts track filters and every distinct design", () => {
     "parametric",
     "simulation",
   ]) {
-    const all = browse("archive", collection);
-    for (const [reuse, n] of Object.entries(archiveCounts(all))) {
-      assert(isArchive(readRoute(href({ reuse, collection }).slice(1))));
+    const all = browse("extended", collection);
+    for (const [reuse, n] of Object.entries(extendedCounts(all))) {
+      assert(isExtended(readRoute(href({ reuse, collection }).slice(1))));
       assert.equal(browse(reuse, collection).length, n);
     }
   }
   for (const reuse of [undefined, "exclude", "all"])
-    assert(!isArchive({ reuse }));
+    assert(!isExtended({ reuse }));
 });
-test("each individual archive finding resolves to a measured width and a real comparison or recorded issue", () => {
+test("each individual extended finding resolves to a measured width and a real comparison or recorded issue", () => {
   const key = (id) =>
     c.widths.has(id) ? defaultWidth(c.widths.get(id)).name : id;
   const designs = new Set();
@@ -81,9 +81,9 @@ test("each individual archive finding resolves to a measured width and a real co
 test("Furniture keeps every unoccupied design and archives bundled props", () => {
   const list = (reuse) =>
     c.search({ category: "furniture", reuse }, new Set()).result;
-  const archived = list("archive");
-  assert.equal(archived.length, 401);
-  assert.deepEqual(archived, list("furnished"));
+  const extended = list("extended");
+  assert.equal(extended.length, 401);
+  assert.deepEqual(extended, list("furnished"));
   assert.equal(list().length, 2193);
   const props = new Set([
     "floral_counters",
@@ -109,7 +109,7 @@ test("Furniture keeps every unoccupied design and archives bundled props", () =>
   );
 });
 
-test("geometry checks use exact archived presets and studies stay out of the catalog", () => {
+test("geometry checks use exact extended presets and striking tools keep their IDs", () => {
   const checks = JSON.parse(readFileSync("data/geometry-checks.json"));
   const measured = c.models.filter(
     (m) => m.quality.status === "review" && m.motion === "free",
@@ -131,17 +131,17 @@ test("geometry checks use exact archived presets and studies stay out of the cat
   }
 });
 
-test("one archive card per construction after filtering, with all variants reachable", () => {
+test("one extended card per construction after filtering, with all variants reachable", () => {
   const raw = browse("review");
-  const { cards, counts } = groupArchive(raw, c.widths);
+  const { cards, counts } = groupModels(raw, c.widths);
   assert.equal(raw.length, 123);
   assert.equal(cards.length, 40);
   assert.equal(counts.size, 23);
-  const keys = cards.flatMap((m) => archiveVariants(m, c.widths) ?? [m.name]);
+  const keys = cards.flatMap((m) => modelVariants(m, c.widths) ?? [m.name]);
   assert.equal(keys.length, raw.length);
   assert.deepEqual(new Set(keys), new Set(raw.map((m) => m.name)));
   const search = (options) =>
-    groupArchive(
+    groupModels(
       c.search({ reuse: "review", ...options }, new Set()).result,
       c.widths,
     );
@@ -158,7 +158,7 @@ test("one archive card per construction after filtering, with all variants reach
     selected,
   );
   assert.equal(
-    archiveVariants(
+    modelVariants(
       c.byName.get("scan_seagate_1tb_wireless_plus_mobile_device_storage"),
       c.widths,
     ),
@@ -168,15 +168,15 @@ test("one archive card per construction after filtering, with all variants reach
 
 test("all inspected products are active and each shared construction has a variant selector", () => {
   const active = browse(undefined, "products");
-  assert.equal(browse("archive", "products").length, 0);
+  assert.equal(browse("extended", "products").length, 0);
   assert.deepEqual(active, browse("all", "products"));
   // The collection view also merges packaging for the same SKU.
   const products = browse().filter((m) => m.quality.collection === "products");
   assert.equal(products.length, 6177);
-  const { cards, counts } = groupArchive(products, c.widths);
+  const { cards, counts } = groupModels(products, c.widths);
   assert.equal(counts.size, 123);
   const keys = cards.flatMap(
-    (item) => archiveVariants(item, c.widths) ?? [item.name],
+    (item) => modelVariants(item, c.widths) ?? [item.name],
   );
   assert.deepEqual(new Set(keys), new Set(products.map((m) => m.name)));
   assert.equal(keys.length, products.length);
@@ -186,6 +186,20 @@ test("all inspected products are active and each shared construction has a varia
     "picardie_675",
   ]) {
     const exact = c.search({ q: name }, new Set()).result;
-    assert.equal(groupArchive(exact, c.widths).cards[0].name, name);
+    assert.equal(groupModels(exact, c.widths).cards[0].name, name);
   }
+});
+
+test("old bookmarks preserve the selected model, filters, page and search in Extended Models", () => {
+  const legacy =
+    "?reuse=archive&id=cabover_drop_side&collection=parametric&view=list&page=2&q=drop+side";
+  const route = readRoute(legacy);
+  assert.equal(route.reuse, "extended");
+  assert.equal(route.id, "cabover_drop_side");
+  assert(isExtended(route));
+  assert.deepEqual(readRoute(href(route).slice(1)), route);
+  assert.match(href({ ...route, reuse: "archive" }), /reuse=extended/);
+  assert.equal(href({ q: "archive" }), "/?q=archive");
+  assert.deepEqual(browse("extended"), browse("archive"));
+  assert(!isExtended({ section: "saved", reuse: "extended" }));
 });

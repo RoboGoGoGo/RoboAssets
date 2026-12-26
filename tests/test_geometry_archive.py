@@ -94,3 +94,28 @@ def test_inspected_products_are_available_with_original_findings():
     assert variants == groups(products=True)
     assert len(variants) == 123
     assert len({n for names in variants.values() for n in names}) == 1067
+
+
+def test_extended_scope_preserves_every_legacy_entry_and_preset():
+    for lookup in (ra.designs, ra.search):
+        extended = lookup(scope="extended")
+        assert extended == lookup(scope="archive")
+        assert extended
+    active = {e.name for e in ra.search(scope="active")}
+    extended = {e.name for e in ra.search(scope="extended")}
+    assert not active & extended
+    assert active | extended == {e.name for e in ra.search()}
+
+
+@pytest.mark.parametrize("command", ["list", "designs"])
+def test_extended_cli_preserves_archive_queries(command, monkeypatch, capsys):
+    from roboassets.__main__ import main
+
+    def listing(scope):
+        monkeypatch.setattr("sys.argv", ["roboassets", command, "anvil_to_tower", "--scope", scope])
+        main()
+        return capsys.readouterr().out
+
+    assert "anvil_to_tower" in listing("extended")
+    assert listing("archive") == listing("extended")
+    assert not listing("active")

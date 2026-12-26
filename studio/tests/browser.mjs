@@ -237,7 +237,7 @@ try {
   assert.equal(await search.inputValue(), "RA101");
   await page.keyboard.press("/");
   await search.fill("cabover_drop_side");
-  await link("Search archive").click();
+  await link("Search Extended Models").click();
   await link("Open Cabover drop side").click();
   await ready("cabover_drop_side");
   await field("Chassis").selectOption("tandem_drop_side");
@@ -728,7 +728,7 @@ try {
   await ready("ketchup_squeeze_bottle");
   await page.goto(origin + "/?q=anvil_to_tower");
   await page.getByText("No matches", { exact: true }).waitFor();
-  await link("Search archive").click();
+  await link("Search Extended Models").click();
   await link("Simulation Components").click();
   await link("Open Anvil to tower").waitFor();
   await link("Parametric Assets").click();

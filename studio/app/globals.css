@@ -469,7 +469,7 @@ footer span:last-child {
     width: 27px;
   }
 }
-@media (max-width: 780px) {
+@media (max-width: 860px) {
   :root {
     --gutter: 18px;
     --bar: 102px;
@@ -558,12 +558,19 @@ footer span:last-child {
   }
 }
 
-@media (min-width: 781px) and (max-width: 930px) {
+@media (min-width: 861px) and (max-width: 930px) {
   .topbar {
     gap: 18px;
   }
   .topbar nav {
     gap: 15px;
+  }
+}
+@media (max-width: 430px) {
+  .topbar nav a:last-child {
+    max-width: 5em;
+    text-align: center;
+    line-height: 1.1;
   }
 }
 @media (max-width: 380px) {

@@ -1,4 +1,4 @@
-"""Group archived parameter variations for review. Never change IDs or visibility."""
+"""Group shared constructions for browsing without changing IDs or visibility."""
 
 import csv
 import json
@@ -72,11 +72,9 @@ SHARED_BUILDERS = {
 
 
 def groups(products=False):
-    with (ROOT / "docs/reviews/geometry-product.csv").open() as stream:
-        rows = [r for r in csv.DictReader(stream) if r["id"] == r["default_id"]]
-    if products:
-        with (ROOT / "docs/reviews/real-products.csv").open() as stream:
-            rows = list(csv.DictReader(stream))
+    source_file = "real-products.csv" if products else "geometry-product.csv"
+    with (ROOT / "docs/reviews" / source_file).open() as stream:
+        rows = [r for r in csv.DictReader(stream) if products or r["id"] == r["default_id"]]
     daily = json.loads((DATA / "daily.json").read_text())
     consumer = {
         row[0]: g["shape"]

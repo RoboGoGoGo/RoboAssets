@@ -2,17 +2,7 @@ import productGroups from "../data/product-groups.json" with { type: "json" };
 import geometryGroups from "../data/geometry-groups.json" with { type: "json" };
 import { defaultWidth } from "../../browser/designs.ts";
 import type { Item, Model, Route } from "./catalog.ts";
-import { holds } from "./catalog.ts";
-
-export const reasons = {
-  review: "Geometry & product",
-  grasp: "Grasp points",
-  preview: "Similar previews",
-  furnished: "Furniture with props",
-  grid: "10 × 10 templates",
-  modular: "Modular combinations",
-  photo: "Product photos",
-} satisfies Record<keyof typeof holds, string>;
+import { holds, normalizeScope } from "./catalog.ts";
 
 export const guidance = {
   review:
@@ -29,15 +19,16 @@ export const guidance = {
   photo: "Compare the shape, colors and controls with the supplier photos.",
 } satisfies Record<keyof typeof holds, string>;
 
-export function isArchive(route: Route) {
+export function isExtended(route: Route) {
   return (
     (!route.section || route.section === "models") &&
     !!route.reuse &&
-    (route.reuse === "archive" || Object.hasOwn(holds, route.reuse))
+    (normalizeScope(route.reuse) === "extended" ||
+      Object.hasOwn(holds, route.reuse))
   );
 }
-export function archiveCounts(items: Item[]) {
-  const counts: Record<string, number> = { archive: items.length };
+export function extendedCounts(items: Item[]) {
+  const counts: Record<string, number> = { extended: items.length };
   for (const item of items) {
     const status = item.kind === "model" && item.quality?.status;
     if (status && status !== "active")
@@ -55,18 +46,18 @@ for (const ids of [
 ])
   for (const id of ids) byVariant.set(id, ids);
 
-export function archiveVariants(item: Item, widths: Map<string, Model[]>) {
+export function modelVariants(item: Item, widths: Map<string, Model[]>) {
   if (item.kind !== "model") return;
   const line = widths.get(item.name);
   return byVariant.get(line ? defaultWidth(line).name : item.name);
 }
 
-export function groupArchive(results: Item[], widths: Map<string, Model[]>) {
+export function groupModels(results: Item[], widths: Map<string, Model[]>) {
   const cards: Item[] = [];
   const counts = new Map<string, number>();
   const first = new Map<string[], string>();
   for (const item of results) {
-    const variants = archiveVariants(item, widths);
+    const variants = modelVariants(item, widths);
     if (variants) {
       const representative = first.get(variants);
       if (representative) {

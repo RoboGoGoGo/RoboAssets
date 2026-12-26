@@ -56,11 +56,11 @@ try {
   }
   await page.goto(
     (process.env.STUDIO_ORIGIN ?? "http://127.0.0.1:3019") +
-      "/?category=electronics&reuse=archive",
+      "/?category=electronics&reuse=extended",
   );
   await page.getByRole("link", { name: "Review shortlisted devices" }).click();
   await page
-    .getByRole("link", { name: "All archived 7", exact: true })
+    .getByRole("link", { name: "All extended models 2", exact: true })
     .waitFor();
   await visit("card_terminal");
   const control = (name) =>
@@ -1039,7 +1039,7 @@ try {
   );
   await control("Stop").click();
   assert.equal(await output.innerText(), "OFF");
-  await visit("tripod_propeller_fan&reuse=archive");
+  await visit("tripod_propeller_fan&reuse=extended");
   await control("Run fan").click();
   await control("Faster").click();
   assert.equal(await output.innerText(), "Speed 2");

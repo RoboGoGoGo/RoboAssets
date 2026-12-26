@@ -491,24 +491,33 @@ export const holds = {
   grasp: "Grasp point over 1 mm from the visible surface",
 } as const;
 export type CatalogStatus = "active" | keyof typeof holds;
-export const reuseLabels = {
-  all: "All entries including archive",
-  archive: "Archive only",
+export const reasons = {
+  review: "Geometry & product",
+  grasp: "Grasp points",
+  preview: "Similar previews",
   furnished: "Furniture with props",
-  exclude: "Hide template combinations",
   grid: "10 × 10 templates",
   modular: "Modular combinations",
-  review: "Geometry and product review",
-  photo: "Photo review",
-  preview: "Similar previews",
-  grasp: "Grasp review",
+  photo: "Product photos",
+} satisfies Record<keyof typeof holds, string>;
+
+export const reuseLabels = {
+  all: "Active and extended models",
+  extended: "Extended Models",
+  exclude: "Hide template combinations",
+  ...reasons,
 } as const;
+
+// Old bookmarks and saved project links use the original scope name.
+export function normalizeScope(value: string) {
+  return value === "archive" ? "extended" : value;
+}
 
 export function inScope(item: Model, scope?: string) {
   const status = item.quality?.status;
   if (scope === "all") return true;
   if (!status) return false;
-  if (scope === "archive") return status !== "active";
+  if (scope && normalizeScope(scope) === "extended") return status !== "active";
   if (scope === "exclude")
     return (
       status !== "grid" &&
@@ -571,6 +580,7 @@ export function readRoute(query: string): Route {
     const val = p.get(key);
     if (val) route[key] = val;
   }
+  if (route.reuse) route.reuse = normalizeScope(route.reuse);
   if (route.reuse && !Object.hasOwn(reuseLabels, route.reuse))
     delete route.reuse;
   if (route.origin && !Object.hasOwn(originLabels, route.origin))
@@ -601,7 +611,7 @@ export function href(route: Route) {
       (k === "sort" && v === "featured")
     )
       continue;
-    p.set(k, String(v));
+    p.set(k, k === "reuse" ? normalizeScope(String(v)) : String(v));
   }
   return p.size ? "/?" + p : "/";
 }

@@ -134,19 +134,7 @@ def rectangular(recipe, parts, color, box):
             )
         )
 
-    if family == "mallets":
-        box("shaft", (-a * 0.25, 0, 0.5), (1 - a * 0.5, 0.225, 0.46), OAK, 0.33)
-        box("grip", (-0.322, 0, 0.5), (0.356, 0.29, 0.581), INK, 0.38)
-        box("head", (0.5 - a / 2, 0, 0.5), (a, 0.79, 1), color, 0.12)
-        for i, sign in enumerate((-1, 1)):
-            box(
-                f"face_{i}",
-                (0.5 - a / 2, 0.44 * sign, 0.5),
-                (a * 0.96, 0.12, 0.94),
-                INK if color != INK else STEEL,
-                0.16,
-            )
-    elif family == "brushes":
+    if family == "brushes":
         box("handle", (-a / 2, 0, 0.5), (1 - a, 0.435, 1), color, 0.36)
         box("ferrule", (0.433 - a, 0, 0.5), (0.16, 0.97, 0.925), STEEL)
         for i in range(9):

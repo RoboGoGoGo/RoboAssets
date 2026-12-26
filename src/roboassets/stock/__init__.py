@@ -264,12 +264,6 @@ def _design(spec, finish=None):
 
 def design_for_size(name):
     """Resolve surface detail for standalone products, stocked and intermediate widths."""
-    if name.startswith("study_"):
-        from .striking import study_design
-
-        study = study_design(name)
-        if study is not None:
-            return study
     if name in RECIPES.base:
         spec = RECIPES.base[name]
         return _design(spec) if spec.family in _PLANS else None
@@ -277,12 +271,12 @@ def design_for_size(name):
         return None
     base, _, suffix = name[:-2].rpartition("_")
     line = RECIPES.lines.get(base) or MODULES.lines.get(base)
-    if not line or not suffix.isdecimal():
-        return None
-    if line.family == "mallets":
+    if base.startswith("study_") or (line and line.family == "mallets"):
         from .striking import study_design
 
         return study_design(name)
+    if not line or not suffix.isdecimal():
+        return None
     if line.family not in _BUILDERS and line.family not in _PLANS:
         return None
     if len(suffix) > len(str(line.widths[-1])):

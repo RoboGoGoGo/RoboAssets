@@ -11611,18 +11611,18 @@ Use `ra.search()` for all 25,429 preset IDs or `ra.search(width_mm=203)` for a s
 
 ![mallets](catalog/mallets.jpg)
 
-| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints |
-| --- | --- | --- | --- | --- | --- |
-| `rubber_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 98 × 55 | 449 | free | — |
-| `carving_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 104 × 63 | 396 | free | — |
-| `dead_blow_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 114 × 49 | 646 | free | — |
-| `soft_face_hammer_280mm` | 200, 240, 280, 320, 360 | 280 × 88 × 38 | 331 | free | — |
-| `joiners_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 117 × 71 | 510 | free | — |
-| `brass_hammer_280mm` | 200, 240, 280, 320, 360 | 280 × 82 × 31 | 482 | free | — |
-| `panel_hammer_280mm` | 200, 240, 280, 320, 360 | 280 × 96 × 32 | 345 | free | — |
-| `hide_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 108 × 59 | 484 | free | — |
-| `bench_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 93 × 42 | 392 | free | — |
-| `paving_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 123 × 72 | 880 | free | — |
+| Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `rubber_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 98 × 55 | 449 | free | — | workshop | grasp, strike | — |
+| `carving_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 84 × 84 | 396 | free | — | workshop | grasp, strike | — |
+| `dead_blow_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 114 × 49 | 646 | free | — | workshop | grasp, strike | — |
+| `soft_face_hammer_280mm` | 200, 240, 280, 320, 360 | 280 × 88 × 38 | 331 | free | — | workshop | grasp, strike | — |
+| `joiners_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 117 × 71 | 510 | free | — | workshop | grasp, strike | — |
+| `brass_hammer_280mm` | 200, 240, 280, 320, 360 | 280 × 82 × 31 | 482 | free | — | workshop | grasp, strike | — |
+| `panel_hammer_280mm` | 200, 240, 280, 320, 360 | 280 × 96 × 32 | 345 | free | — | workshop | grasp, strike | — |
+| `hide_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 108 × 59 | 484 | free | — | workshop | grasp, strike | — |
+| `bench_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 93 × 42 | 392 | free | — | workshop | grasp, strike | — |
+| `paving_mallet_280mm` | 200, 240, 280, 320, 360 | 280 × 123 × 72 | 880 | free | — | workshop | grasp, strike | — |
 
 ## brushes
 

@@ -4,7 +4,7 @@
 
 ## What was checked
 
-The screen covers the 9,458 active designs and every one of their 13,655 published presets. Rows with `id == design` identify historical lines. The ten mallet lines share one [Active tool](geometry-product.md) with a separate two-sided impact test. The 11,322 archived designs remain outside this screen.
+The screen covers the 9,458 active designs and every one of their 13,655 published presets. Rows with `id == design` identify historical lines. The ten mallet lines share one [Active tool](geometry-product.md) with a separate two-sided impact test. The 11,322 extended designs remain outside this screen.
 
 | Check | Designs | Presets | Evidence |
 | --- | ---: | ---: | --- |
@@ -18,7 +18,7 @@ The screen covers the 9,458 active designs and every one of their 13,655 publish
 
 The last four rows overlap the motion groups. All 5,790 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
 
-Studio has device actions on 733 of 900 Electronics designs and 70 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every archived device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
+Studio has device actions on 733 of 900 Electronics designs and 70 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every extended device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
 
 ## Collect a transition
 

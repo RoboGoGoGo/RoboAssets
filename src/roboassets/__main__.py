@@ -19,14 +19,21 @@ def main():
     for field in ("environment", "interaction", "material", "mechanism", "behavior", "component"):
         find.add_argument("--" + field)
     find.add_argument("--motion", choices=("free", "fixed", "articulated"))
-    find.add_argument("--width-mm", type=int, help="Exact size suffix of a dimensioned series")
+    find.add_argument(
+        "--width-mm", type=int, help="Exact stocked width of a dimensioned series in mm"
+    )
     browse = commands.add_parser("designs", help="List designs and supported width ranges")
     browse.add_argument("query", nargs="?", default="")
     browse.add_argument("--family")
     browse.add_argument("--component")
     for command in (browse, find):
         command.add_argument("--collection", choices=COLLECTIONS)
-        command.add_argument("--scope", choices=("active", "archive", "all"), default="active")
+        command.add_argument(
+            "--scope",
+            type=lambda value: "extended" if value == "archive" else value,
+            choices=("active", "extended", "all"),
+            default="active",
+        )
     browse.add_argument(
         "--width-mm", type=int, help="Lines that can build this width, including intermediate sizes"
     )

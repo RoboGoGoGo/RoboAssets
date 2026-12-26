@@ -1,6 +1,6 @@
 # Electronics review
 
-[2 archived candidates](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review) · [193 active candidates](http://localhost:3019/?category=electronics&feature=electronics_review) · [All 2,841 presets](electronics.csv)
+[2 candidates in Extended Models](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review) · [193 active candidates](http://localhost:3019/?category=electronics&feature=electronics_review) · [All 2,841 presets](electronics.csv)
 
 [46 designs restored after shape review](http://localhost:3019/?category=electronics&feature=distinct_electronics) include 11 mice, three standalone keyboards, two security cameras and two CRT televisions. All retain their grasp warnings. These are existing IDs. The Electronics shortlist selects working devices with a promising preview for closer inspection. It confers no photorealism or grasp certification. Each electronics detail page shows its visual finding alongside any earlier review.
 
@@ -20,14 +20,14 @@ I compared front, side and top silhouettes of all 2,321 default GLBs, first keep
 | Scope | Designs | With Studio controls | Selectable on the model | Panel only | No device controls |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Active](http://localhost:3019/?category=electronics) | 900 | 733 | 284 | 449 | 167 |
-| [Archive](http://localhost:3019/?category=electronics&reuse=archive) | 1,421 | 1,315 | 1,113 | 202 | 106 |
+| [Extended Models](http://localhost:3019/?category=electronics&reuse=extended) | 1,421 | 1,315 | 1,113 | 202 | 106 |
 | Total | 2,321 | 2,048 | 1,397 | 651 | 273 |
 
 The additional 520 widths bring the inventory to 2,841 presets. Each passed the native placement, motion or reset check appropriate to its motion class. The Studio audit exercised 17,755 declared actions across 2,464 presets, individually and in sequence. It checked finite state, output, node names and pose bounds. The remaining 377 presets include packaging, passive accessories, optical equipment and components without standalone tasks.
 
 - Enter an amount in cents on the [card terminal](http://localhost:3019/?id=card_terminal) and select **OK**. The display shows a simulated payment. The [label maker](http://localhost:3019/?id=label_maker) accepts characters, deletion and printing.
 - On the [Trio](http://localhost:3019/?id=pbr_satechi_qi2_trio_wireless_charging_pad), select a pad to connect a simulated battery. Stop disconnects it. Reconnect to resume. Each charger tracks one virtual load. The [cell charger](http://localhost:3019/?id=camera_cell_charger_120mm) lights its indicator bank while charging.
-- Run an [archived fan](http://localhost:3019/?reuse=archive&id=tripod_propeller_fan), change speed and stop. The blades rotate about the hub in Studio. Its native collider stays rigid.
+- Run the [fan in Extended Models](http://localhost:3019/?reuse=extended&id=tripod_propeller_fan), change speed and stop. The blades rotate about the hub in Studio. Its native collider stays rigid.
 - The [FADO globe](http://localhost:3019/?id=pbr_fado_globe) and [FADO / KAJPLATS kit](http://localhost:3019/?id=ikea_s29654971) have identical GLB and preview hashes. Only the kit includes simulated color selection. Both remain active under the IKEA visibility rule.
 
 These are local task states with illustrative rates. Unmarked controls use simulated assignments. A binding means Studio can pick that part. It does not imply a physical switch, calibrated sensor or working firmware. Camera, audio, network, storage, printing and payment actions update local state without external I/O. Clock hands on rigid models remain fixed. Use scene capture to check whether an action changes the image as well as the recorded state. In particular, a panel readout alone is insufficient evidence of a visible VLA transition.
@@ -36,7 +36,7 @@ These are local task states with illustrative rates. Unmarked controls use simul
 
 I inspected the published preview sheets for every design and additional width, grouping siblings together. I compared 414 designs with locally saved reference images, all now Active. The [reference log](electronics-photos.csv) contains 413 distinct image hashes. The generic lamp and the ÅRSTID model share one reference image. The seventy-seven [Workbench originals](../workbench.md) received rest and motion checks. The other 1,830 designs received a preview review only. A single thumbnail comparison cannot establish exact SKU identity, hidden surfaces, texture registration, color under scene lighting or contact geometry.
 
-| Review outcome | Active | Archived |
+| Review outcome | Active | Extended |
 | --- | ---: | ---: |
 | Original mechanisms checked in motion | 77 | 0 |
 | Promising for closer inspection | 214 | 4 |
@@ -44,7 +44,7 @@ I inspected the published preview sheets for every design and additional width, 
 | Simplified, mismatched or unresolved appearance | 582 | 17 |
 | Retail packaging | 27 | 0 |
 
-Four shortlisted designs remain archived. Two have simulated controls and need grasp repairs. Two have no device actions.
+Four shortlisted designs remain in Extended Models. Two have simulated controls and need grasp repairs. Two have no device actions.
 
 Examples of unresolved fidelity issues include the repeated controller shells, the same rectangular housing on different camera lights, and missing driver or grille details on speaker products. Seven scans have flat blue display areas. All 27 packaged products remain non-operating props, all visible in Active. Inspect full-size renders from several angles against the exact source before using any candidate for close-range training.
 

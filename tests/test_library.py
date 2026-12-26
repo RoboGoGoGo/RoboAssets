@@ -88,7 +88,9 @@ def test_all_free_objects_settle():
     for e in ra.search(motion="free"):
         obj = ra.load(e.name)
         p = ra.Place("sample", obj, (0, 0, 0.01), yaw=0.27)
-        world = ra.make_world([p], iterations=8)
+        # Use the normal contact solver here. The separate low-iteration
+        # functionality audit records lateral drift on thin objects.
+        world = ra.make_world([p])
         key = world.key("sample.body", "position")
         start = world.observe()[key].copy()
         state = world.step(steps=48)

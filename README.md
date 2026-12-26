@@ -6,11 +6,11 @@
 
 [Workbench originals](docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
 
-[Electronics review](docs/reviews/electronics.md) · [733 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 archived candidates for close-up review](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review)
+[Electronics review](docs/reviews/electronics.md) · [733 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 devices in Extended Models for close-up review](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review)
 
 [Operate 823 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
-Studio and command-line browsing exclude 10,640 template and modular combinations, 401 furniture assemblies with props and 281 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
+[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. Use `ra.designs(scope="extended")` to browse them in Python or `ra.search(scope="extended")` to include every width. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
@@ -166,7 +166,7 @@ assert state[world.key("right.load", "current")] == 0
 
 ## Browse collections
 
-Each preset belongs to one collection. The counts below include the archive. [All designs](http://127.0.0.1:3019/) shows the active library by default.
+Each preset belongs to one collection. The counts below include Extended Models. [All designs](http://127.0.0.1:3019/) shows the active library by default.
 
 | Studio collection | Python key | Presets | Contents |
 | --- | --- | ---: | --- |

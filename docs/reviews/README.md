@@ -2,7 +2,7 @@
 
 [Geometry & product](geometry-product.md) tracks every held preset and its existing evidence.
 
-[Current active library and archive](active.md) covers all 20,669 entries and 25,309 preset IDs.
+[Active library and Extended Models](active.md) lists the current totals and review criteria.
 
 [Template reuse audit and exclusion lists](reuse.md) identify 9,000 entries from 10 × 10 templates, 2,940 earlier modular combinations and 3,709 other rows that need inspection. The earlier layout and file comparisons below missed most of the template reuse.
 

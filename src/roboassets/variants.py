@@ -95,7 +95,7 @@ def designs(
     """One row per design. A width selects lines that can build that size, including
     intermediate widths. Collections here refer to the design’s default ID.
     Use search(width_mm=...) to look up stocked presets.
-    Pass scope="active" for the default Studio library.
+    Pass scope="active" for the default Studio library or "extended" for additional models.
     """
     included = _scope_ids(scope)
     _validate_collection(collection)

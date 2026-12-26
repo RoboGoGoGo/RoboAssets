@@ -667,8 +667,11 @@ export function Downloads() {
         <span className="version">RoboAssets {catalog.version}</span>
       </div>
       <p>
-        These release archives include models held for review. To download
-        active models individually, choose them in the{" "}
+        These release packages include Active and{" "}
+        <Link className="link-text" to={{ reuse: "extended" }}>
+          Extended Models
+        </Link>
+        . To download active models individually, choose them in the{" "}
         <Link className="link-text" to={{}}>
           active library
         </Link>{" "}

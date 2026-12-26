@@ -95,10 +95,16 @@ class Entry:
     product: Product | None = None
 
     @property
+    def width_mm(self) -> int | None:
+        """Nominal stocked width. Supplier IDs may also end with a length."""
+        line = RECIPES.aliases.get(self.name) or MODULES.aliases.get(self.name)
+        return line[1] if line else None
+
+    @property
     def collection(self):
         """Group by construction and use. Keep retail references independently."""
         # Stock widths stay with the same design even at a referenced size.
-        if self.name in RECIPES.aliases or self.name in MODULES.aliases:
+        if self.width_mm is not None:
             return "parametric"
         if self.components and not self.family.endswith(("_adapters", "_mounts", "_slides")):
             return "parametric"
@@ -319,7 +325,7 @@ def _catalog_statuses():
 
 
 def catalog_status(name: str) -> str:
-    """Return active or the primary archive reason for a published preset."""
+    """Return active or the primary review reason for an extended model."""
     if name not in _INDEX:
         raise KeyError(name)
     return _catalog_statuses().get(name, "unscreened")
@@ -339,8 +345,8 @@ def catalog_review(name: str) -> str | None:
 def _scope_ids(scope):
     if scope == "all":
         return _INDEX
-    if scope not in ("active", "archive"):
-        raise ValueError("Choose active, archive or all")
+    if scope not in ("active", "extended", "archive"):
+        raise ValueError("Choose active, extended or all")
     active = scope == "active"
     statuses = _catalog_statuses()
     return {name for name in _INDEX if (statuses.get(name) == "active") == active}
@@ -366,14 +372,13 @@ def search(
     collection=None,
     scope="all",
 ):
-    """Search presets. Use scope="active" for Studio's default library."""
+    """Search presets. Studio scopes are "active" and "extended" (formerly "archive")."""
     included = _scope_ids(scope)
     _validate_collection(collection)
     if motion is not None and motion not in ("free", "fixed", "articulated"):
         raise ValueError("Choose free, fixed or articulated motion")
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
-    suffix = f"_{width_mm}mm" if width_mm is not None else ""
     terms = _normalize(query).split()
     return tuple(
         e
@@ -388,7 +393,7 @@ def search(
         and (component is None or component in e.components)
         and (material is None or material in e.materials)
         and (behavior is None or behavior == e.behavior)
-        and e.name.endswith(suffix)
+        and (width_mm is None or e.width_mm == width_mm)
         and all(
             term in e.name
             or term in e.family

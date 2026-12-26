@@ -1,5 +1,5 @@
-import { ArchiveBar } from "./archivePanel";
-import { groupArchive, isArchive, reasons } from "./archive";
+import { ExtendedBar } from "./reviewPanel";
+import { groupModels, isExtended } from "./modelGroups";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { widthRequest } from "../../browser/designs.ts";
 import {
@@ -21,6 +21,7 @@ import {
   collections,
   type Collection,
   dimensions,
+  reasons,
   format,
   kindLabels,
   itemTitle,
@@ -31,6 +32,7 @@ import {
   pageSize,
   sorts,
   subtitle,
+  reuseLabels,
   type Item,
   type Route,
   type Sort,
@@ -170,9 +172,9 @@ export function Card({
           {item.kind === "model" && item.quality?.origin && (
             <small className={"origin-label " + item.quality.origin.kind}>
               {item.quality.status !== "active"
-                ? (isArchive(route)
+                ? (isExtended(route)
                     ? reasons[item.quality.status]
-                    : "Archived · " + reasons[item.quality.status]) + " · "
+                    : "Extended · " + reasons[item.quality.status]) + " · "
                 : ""}
               {originLabel(item.quality.origin)}
             </small>
@@ -364,7 +366,7 @@ function Empty() {
             : {
                 section: route.section,
                 view: route.view,
-                reuse: isArchive(route) ? "archive" : undefined,
+                reuse: isExtended(route) ? "extended" : undefined,
               }
         }
       >
@@ -375,9 +377,9 @@ function Empty() {
           {(!route.section || route.section === "models") && !route.reuse && (
             <Link
               className="link-text"
-              to={{ ...route, reuse: "archive", page: undefined }}
+              to={{ ...route, reuse: "extended", page: undefined }}
             >
-              Search archive
+              Search Extended Models
             </Link>
           )}
           {(["models", "sets", "environments"] as const)
@@ -402,24 +404,24 @@ export function Library() {
   const [filtering, setFiltering] = useState(false);
   const section = route.section ?? "models";
   const models = section === "models";
-  const archive = isArchive(route);
+  const extended = isExtended(route);
   const { result, counts, total, armCount } = useMemo(
     () => catalog.search(route, saved),
     [catalog, route, saved],
   );
   const grouped = useMemo(
     () =>
-      archive || (models && !route.reuse)
-        ? groupArchive(result, catalog.widths)
+      extended || (models && !route.reuse)
+        ? groupModels(result, catalog.widths)
         : undefined,
-    [archive, models, route.reuse, result, catalog.widths],
+    [extended, models, route.reuse, result, catalog.widths],
   );
   const cards = grouped?.cards ?? result;
   const pages = Math.ceil(cards.length / pageSize);
   const page = Math.max(1, Math.min(route.page ?? 1, pages));
   const shown = cards.slice((page - 1) * pageSize, page * pageSize);
   const filters = modelFilters.filter(
-    (key) => route[key] && (!archive || key !== "reuse"),
+    (key) => route[key] && (!extended || key !== "reuse"),
   ).length;
   const noun =
     route.collection === "products"
@@ -434,7 +436,7 @@ export function Library() {
       className={"library " + (section === "saved" ? "library-saved" : section)}
     >
       <div className="library-head">
-        <h1>{archive ? "Archive" : titles[section]}</h1>
+        <h1>{extended ? reuseLabels.extended : titles[section]}</h1>
         <SearchBox />
         {models && (
           <button
@@ -474,7 +476,7 @@ export function Library() {
           ))}
         </nav>
       )}
-      {archive && <ArchiveBar result={result} />}
+      {extended && <ExtendedBar result={result} />}
       <div className="browse">
         {models && (
           <Categories counts={counts} total={total} armCount={armCount} />
@@ -487,14 +489,14 @@ export function Library() {
                 <>
                   <strong>{format(cards.length)}</strong>{" "}
                   {cards.length === 1 ? "group" : "groups"} ·{" "}
-                  {format(result.length)} {archive ? "archived" : "active"}{" "}
+                  {format(result.length)} {extended ? "extended" : "active"}{" "}
                   entries
                 </>
               ) : (
                 <>
                   <strong>{format(result.length)}</strong>{" "}
                   {models && !route.reuse && "active "}
-                  {archive && "archived "}
+                  {extended && "extended "}
                   {result.length === 1 ? noun.slice(0, -1) : noun}
                 </>
               )}

@@ -4,8 +4,9 @@ import checks from "../data/geometry-checks.json";
 import productChecks from "../data/product-checks.json";
 import { operation } from "../../browser/devices";
 import records from "../data/archive-evidence.json";
-import { archiveCounts, archiveVariants, guidance, reasons } from "./archive";
+import { extendedCounts, modelVariants, guidance } from "./modelGroups";
 import {
+  reasons,
   format,
   visualReviews,
   shapes,
@@ -29,37 +30,37 @@ type Note = {
 };
 const notes: Record<string, Note> = records;
 
-export function ArchiveBar({ result }: { result: Item[] }) {
+export function ExtendedBar({ result }: { result: Item[] }) {
   const { catalog, route, saved } = useStudio();
   const counts = useMemo(
     () =>
-      archiveCounts(
-        route.reuse === "archive"
+      extendedCounts(
+        route.reuse === "extended"
           ? result
           : catalog.search(
-              { ...route, reuse: "archive", sort: "featured" },
+              { ...route, reuse: "extended", sort: "featured" },
               saved,
             ).result,
       ),
     [catalog, route, result, saved],
   );
-  const current = route.reuse as keyof typeof reasons | "archive";
+  const current = route.reuse as keyof typeof reasons | "extended";
   return (
-    <section className="archive-bar" aria-label="Archive review">
-      <nav aria-label="Archive reason">
+    <section className="extended-bar" aria-label="Extended model review">
+      <nav aria-label="Extended model filters">
         {(
-          ["archive", ...Object.keys(reasons)] as (
-            keyof typeof reasons | "archive"
+          ["extended", ...Object.keys(reasons)] as (
+            keyof typeof reasons | "extended"
           )[]
         ).map((k) => {
-          if (k !== "archive" && !counts[k] && current !== k) return null;
+          if (k !== "extended" && !counts[k] && current !== k) return null;
           return (
             <Link
               key={k}
               aria-current={current === k ? "page" : undefined}
               to={{ ...route, reuse: k, page: undefined }}
             >
-              {k === "archive" ? "All archived" : reasons[k]}{" "}
+              {k === "extended" ? "All extended models" : reasons[k]}{" "}
               <b>{format(counts[k] ?? 0)}</b>
             </Link>
           );
@@ -67,9 +68,9 @@ export function ArchiveBar({ result }: { result: Item[] }) {
       </nav>
       <p>
         {route.feature === "electronics_review"
-          ? "These devices have simulated controls and promising previews. Open each design to check the remaining issue before activation."
-          : current === "archive"
-            ? "Choose a reason to see what needs work. Open a design for details and bookmark it to build a review list in Saved."
+          ? "These devices have simulated controls. Check the review notes before use."
+          : current === "extended"
+            ? "Browse additional models, variants and assemblies. Choose a filter to see which details need review."
             : current === "review"
               ? "Entries that share a construction appear together. Open a card to select a variant and check its individual findings."
               : guidance[current]}
@@ -94,7 +95,7 @@ export function ElectronicsNote({ item }: { item: Model }) {
   const review = visualReviews[widths ? defaultWidth(widths).name : item.name];
   if (!review) return null;
   return (
-    <p className="archive-notice" aria-label="Electronics visual review">
+    <p className="review-notice" aria-label="Electronics visual review">
       <strong>
         {review === "package" ? "Boxed product" : "Visual review"}
       </strong>
@@ -133,7 +134,7 @@ function GeometryCheck({ item }: { item: Model }) {
   );
 }
 
-export function ArchiveNote({
+export function ReviewNote({
   item,
   reason,
 }: {
@@ -142,7 +143,7 @@ export function ArchiveNote({
 }) {
   const { catalog, route, go } = useStudio();
   const widths = catalog.widths.get(item.name);
-  const variants = archiveVariants(item, catalog.widths);
+  const variants = modelVariants(item, catalog.widths);
   const note = notes[widths ? defaultWidth(widths).name : item.name];
   const peer = note?.peer && catalog.byName.get(note.peer);
   const preset = note?.preset && catalog.byName.get(note.preset);
@@ -150,11 +151,11 @@ export function ArchiveNote({
   const family = { reuse: reason, family: item.family };
   return (
     <section
-      className="archive-note"
-      aria-label={active ? "Product review" : "Archive review"}
+      className="review-note"
+      aria-label={active ? "Product review" : "Extended model review"}
     >
       <h2>
-        {active ? "Active" : "Archived"} · {reasons[reason]}
+        {active ? "Active" : "Extended"} · {reasons[reason]}
       </h2>
       {active && (
         <p>
@@ -166,7 +167,7 @@ export function ArchiveNote({
       )}
       {variants && (
         <label className="field">
-          {active ? "Product variant" : "Archived variant"} · {variants.length}{" "}
+          {active ? "Product variant" : "Model variant"} · {variants.length}{" "}
           entries
           <select
             value={widths ? defaultWidth(widths).name : item.name}
@@ -228,7 +229,7 @@ export function ArchiveNote({
                     : format(note.delta! * 100)) +
                   "%"}
           </p>
-          <div className="archive-pair">
+          <div className="review-pair">
             {[preset, peer].map((model) => (
               <Link key={model.name} to={{ ...route, id: model.name }}>
                 <img src={catalog.base + model.name + ".webp"} alt="" />
@@ -248,7 +249,7 @@ export function ArchiveNote({
       <p>{guidance[reason]}</p>
       {!active && (
         <Link className="link-text" to={family}>
-          Review {label(item.family)} in Archive
+          Review {label(item.family)} in Extended Models
         </Link>
       )}
     </section>

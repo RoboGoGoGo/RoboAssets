@@ -9,7 +9,7 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const main = page.getByRole("navigation", { name: "Main", exact: true });
-  const nav = page.getByRole("navigation", { name: "Archive reason" });
+  const nav = page.getByRole("navigation", { name: "Extended model filters" });
   const link = (name) => nav.getByRole("link", { name, exact: true });
   const capture = async (id) => {
     if (process.env.ARCHIVE_SHOTS)
@@ -18,23 +18,23 @@ try {
       });
   };
   await page.goto(origin);
-  await main.getByText("Archive", { exact: true }).click();
-  await link("All archived 11,322").waitFor();
-  assert.equal(await page.locator("h1").innerText(), "Archive");
+  await main.getByText("Extended Models", { exact: true }).click();
+  await link("All extended models 11,322").waitFor();
+  assert.equal(await page.locator("h1").innerText(), "Extended Models");
   await page.waitForTimeout(600);
   await capture("archive");
   await link("Furniture with props 401").click();
   await page.getByRole("searchbox").fill("bouquet_supply_floral_counter");
   await page.locator(".card h3 a").first().click();
   await page
-    .locator(".archive-note h2")
+    .locator(".review-note h2")
     .filter({ hasText: "Furniture with props" })
     .waitFor();
-  await main.getByText("Archive", { exact: true }).click();
+  await main.getByText("Extended Models", { exact: true }).click();
   await link("Grasp points 115").click();
   await page.getByRole("searchbox").fill("prop_brass_diya_lantern");
   await page.locator(".card h3 a").first().click();
-  const note = page.locator(".archive-note");
+  const note = page.locator(".review-note");
   await note.getByText(/58.949 mm/).waitFor();
   await page.locator(".back").click();
   assert.equal(
@@ -56,7 +56,7 @@ try {
   await page.locator(".compare-page").waitFor();
   await page.goBack();
   await note.waitFor();
-  await main.getByText("Archive", { exact: true }).click();
+  await main.getByText("Extended Models", { exact: true }).click();
   await link("Similar previews 43").click();
   await page.locator(".card h3 a").first().click();
   await note.getByText(/silhouette overlap/).waitFor();
@@ -84,7 +84,7 @@ try {
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "Archive search, reasons, evidence, comparison, return and mobile layouts passed",
+    "Extended Models search, reasons, evidence, comparison, return and mobile layouts passed",
   );
 } finally {
   await browser.close();

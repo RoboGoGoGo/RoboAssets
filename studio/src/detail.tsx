@@ -1,6 +1,6 @@
 import { StrikePanel } from "./strikePanel";
-import { ArchiveNote, ElectronicsNote, inspectedProduct } from "./archivePanel";
-import { isArchive } from "./archive";
+import { ReviewNote, ElectronicsNote, inspectedProduct } from "./reviewPanel";
+import { isExtended } from "./modelGroups";
 import { EditPanel } from "./editPanel";
 import { useFurniture } from "./useFurniture";
 import { useEffect, useState, useRef } from "react";
@@ -25,6 +25,7 @@ import {
   label,
   motionLabels,
   sectionFor,
+  reuseLabels,
   type Item,
   type Route,
 } from "./catalog";
@@ -156,7 +157,7 @@ export function Detail({ item }: { item: Item }) {
   };
   const share = href({
     id: item.name,
-    reuse: isArchive(route) ? route.reuse : undefined,
+    reuse: isExtended(route) ? route.reuse : undefined,
     instance: layout && settings.selected ? settings.selected : undefined,
   });
   const subtitle = parent
@@ -167,8 +168,8 @@ export function Detail({ item }: { item: Item }) {
         ? item.kind === "set"
           ? "Sets"
           : "Environments"
-        : isArchive(route)
-          ? "Archive"
+        : isExtended(route)
+          ? reuseLabels.extended
           : "Asset library";
   const actions = useRef<((action: object) => void) | undefined>(undefined);
   function update(patch: Partial<Settings>) {
@@ -268,7 +269,7 @@ export function Detail({ item }: { item: Item }) {
                   to={{
                     family: item.family,
                     reuse:
-                      item.quality?.status !== "active" && !isArchive(route)
+                      item.quality?.status !== "active" && !isExtended(route)
                         ? "all"
                         : route.reuse,
                   }}
@@ -292,19 +293,19 @@ export function Detail({ item }: { item: Item }) {
             </div>
             {item.kind === "model" && item.quality && (
               <div className="room-summary">
-                {item.quality.status && item.quality.status !== "active" && (
-                  <ArchiveNote item={item} reason={item.quality.status} />
-                )}
-                {item.quality.review && inspectedProduct(item) && (
-                  <ArchiveNote item={item} reason={item.quality.review} />
-                )}
-                {item.quality.review && !inspectedProduct(item) && (
-                  <p className="archive-notice">
-                    <strong>Active · Review note</strong> ·{" "}
-                    {item.family === "mallets"
-                      ? "Rebuilt from the archived tool. Dimensions and mass are estimates."
-                      : holds[item.quality.review]}
-                  </p>
+                {item.quality.status && item.quality.status !== "active" ? (
+                  <ReviewNote item={item} reason={item.quality.status} />
+                ) : item.quality.review && inspectedProduct(item) ? (
+                  <ReviewNote item={item} reason={item.quality.review} />
+                ) : (
+                  item.quality.review && (
+                    <p className="review-notice">
+                      <strong>Active · Review note</strong> ·{" "}
+                      {item.family === "mallets"
+                        ? "Dimensions and mass are estimates. Test either face below."
+                        : holds[item.quality.review]}
+                    </p>
+                  )
                 )}
                 <ElectronicsNote item={item} />
                 {item.quality.origin && (
