@@ -18,6 +18,7 @@ const types = {
   ".woff2": "font/woff2",
   ".woff": "font/woff",
   ".ico": "image/x-icon",
+  ".jpg": "image/jpeg",
   ".png": "image/png",
 };
 export async function serve(port = 0) {

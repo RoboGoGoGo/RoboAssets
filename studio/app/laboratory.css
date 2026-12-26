@@ -1,0 +1,67 @@
+.lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.lab-bar select {
+  margin-left: auto;
+}
+.lab-note,
+.lab-caption,
+.lab-bar span,
+.lab-card span,
+.lab-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.lab-note {
+  margin: 12px 0 22px;
+}
+.lab-caption {
+  margin: 12px 0 28px;
+  overflow-wrap: anywhere;
+}
+.lab-card,
+.lab-replay {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lab-card:hover {
+  border-color: var(--accent);
+}
+.lab-card img {
+  width: 100%;
+  height: auto;
+  background: var(--wash);
+}
+.lab-card div {
+  padding: 14px;
+}
+.lab-card span {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lab-card h3 {
+  font-size: 17px;
+  margin: 4px 0;
+}
+.lab-replay {
+  width: 100%;
+  height: max(800px, 87vh);
+  margin-bottom: 30px;
+}
+@media (max-width: 660px) {
+  .laboratory .grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-bar select {
+    width: 100%;
+  }
+  .lab-replay {
+    height: 1200px;
+  }
+}

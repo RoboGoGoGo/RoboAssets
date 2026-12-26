@@ -1,3 +1,4 @@
+import { searchLabs } from "./labs";
 import { ExtendedBar } from "./reviewPanel";
 import { groupModels, isExtended } from "./modelGroups";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -54,7 +55,7 @@ const hints = {
   saved: "Search saved assets",
   downloads: "",
 };
-function SearchBox() {
+export function SearchBox() {
   const { go, route } = useStudio();
   const input = useRef<HTMLInputElement>(null);
   const [narrow, setNarrow] = useState(false);
@@ -86,7 +87,9 @@ function SearchBox() {
     return () => window.removeEventListener("keydown", focus);
   }, []);
   const change = (q: string) => go({ ...route, q, page: undefined }, "replace");
-  const hint = hints[route.section ?? "models"];
+  const hint = route.lab
+    ? "Search laboratory models and tasks"
+    : hints[route.section ?? "models"];
   return (
     <div className="search" role="search">
       <Search size={20} />
@@ -459,23 +462,7 @@ export function Library() {
           </ExportPack>
         )}
       </div>
-      {models && (
-        <nav className="collection-tabs" aria-label="Model collections">
-          {(
-            [undefined, ...Object.keys(collections)] as (
-              Collection | undefined
-            )[]
-          ).map((key) => (
-            <Link
-              key={key ?? "all"}
-              to={{ ...route, collection: key, page: undefined }}
-              aria-current={route.collection === key ? "page" : undefined}
-            >
-              {key ? collections[key] : "All designs"}
-            </Link>
-          ))}
-        </nav>
-      )}
+      {models && <CollectionTabs />}
       {extended && <ExtendedBar result={result} />}
       <div className="browse">
         {models && (
@@ -545,5 +532,39 @@ export function Library() {
       </div>
       {filtering && <FilterDialog close={() => setFiltering(false)} />}
     </div>
+  );
+}
+
+export function CollectionTabs() {
+  const { route } = useStudio();
+  return (
+    <nav className="collection-tabs" aria-label="Model collections">
+      {(
+        [undefined, ...Object.keys(collections)] as (Collection | undefined)[]
+      ).map((key) => (
+        <Link
+          key={key ?? "all"}
+          to={
+            route.lab
+              ? { reuse: "extended", q: route.q, collection: key }
+              : { ...route, collection: key, page: undefined }
+          }
+          aria-current={
+            !route.lab && route.collection === key ? "page" : undefined
+          }
+        >
+          {key ? collections[key] : "All designs"}
+        </Link>
+      ))}
+
+      {isExtended(route) && (
+        <Link
+          to={{ reuse: "extended", lab: "all", q: route.q }}
+          aria-current={route.lab ? "page" : undefined}
+        >
+          Laboratory models ({searchLabs(route.q).length})
+        </Link>
+      )}
+    </nav>
   );
 }

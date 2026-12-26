@@ -8,6 +8,7 @@ import "@fontsource/dm-sans/latin-800.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./globals.css";
 import "./library.css";
+import "./laboratory.css";
 import "./detail.css";
 import "./compare.css";
 

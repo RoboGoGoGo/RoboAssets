@@ -50,6 +50,76 @@ Material colors, metal content and roughness come from the shared finishes
 in RoboAssets. Studio uses a GPU approximation. The offline renderer uses
 Cycles, procedural surface texture and area lights.
 
+## Extended Models
+
+Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all)
+in Studio. Search the 14 categories by task, title or Python ID. A lab
+is a whole experiment with an action interface and sensor readings.
+The 137 trials reuse existing laboratory geometry. They have their own IDs
+and downloads, separate from the 11,322 extended catalog entries and
+the active release. Use `lab_models.load` for these models. Catalog search,
+Saved and GGG export continue to work with the ordinary asset IDs.
+
+Try the [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift).
+Play or pause, drag the timeline back to zero, orbit the view and compare
+the recorded trial that leaves one pad open. Inspect **Collisions** or
+**Mesh** to see the simulated geometry. The fitted hardware is for display.
+The browser replays recorded actions. To change an action, extract the ZIP
+and run the downloaded task with RoboPhysics.
+
+~~~python
+import json
+from pathlib import Path
+import robophysics
+
+task = json.loads(Path("task.json").read_bytes())
+env = robophysics.make(task, seed=42)
+state, info = env.reset()
+print(env.spec["action_names"])
+~~~
+
+Each ZIP includes `model.json` from `lab_models.load`, the native
+`task.json`, a self-contained `replay.html`, attribution and license texts.
+The task contains the simulation definition. Moving surfaces and particles
+require the recorded frames or the solver. In particular, the gallery
+previews are illustrations of recorded poses and may show extra fittings.
+The [index](../studio/data/laboratory.json) lists SHA-256 hashes for the
+packages and previews.
+
+### Selection and release checks
+
+Start with a functioning model, its task and two control sequences. Check the
+resting geometry and motion against the solver and inspect the preview beside
+similar models. Keep shared setups together, retain the individual trial IDs
+and leave active status unchanged. This first pass excludes the three catalog
+robots below. Five groups share cards, giving 131 cards for 137 trials.
+The counts describe experiments and browsing groups. All the hardware comes from the existing lab library.
+
+| Card | Trials | What varies |
+| --- | --- | --- |
+| Vacuum pickup | vacuum_pick, curved_pick | Parcel and sphere contact |
+| Fabric folding | fold, napkin | Pulling an edge or a corner |
+| Paired compression | squeeze, stiffening | Boundary conditions and material response |
+| Indentation and rebound | indent, recovery, strike | Probe loading, release and impact |
+| Sphere in water | entry, plunge | Free entry and driven immersion |
+
+The exporter reads the sibling [RoboPhysics checkout at 0e19970](https://github.com/RoboGoGoGo/RoboPhysics/tree/0e19970fcd273fde89a565c6ebd7c138f69bc42a)
+for task definitions, viewer code and preview images. It records both runs
+again on CPU with seed 42. Regenerate in an empty folder and compare before
+replacing the release. The verification command reads the shipped ZIPs,
+applies each recorded action to the bundled task and checks the state, reward
+and goal result at every control step.
+
+~~~sh
+export PYTHONPATH=src:../robophysics
+python tools/export_laboratory.py --output build/laboratory
+diff -r build/laboratory/public/laboratory studio/public/laboratory
+diff build/laboratory/data/laboratory.json studio/data/laboratory.json
+python tools/verify_laboratory.py
+python -m pytest tests/test_lab_models.py tests/test_laboratory_packages.py
+(cd studio && node --experimental-strip-types --test tests/laboratory.test.mjs)
+~~~
+
 ## Catalog robots
 
 The [robot lab builder](../src/roboassets/robot_labs.py) exports the moving links and dynamics from the robot catalog. The rendering surfaces are grouped by link and finish. A link can carry several colors. Arm trials use joint dynamics without external contacts.

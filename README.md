@@ -14,6 +14,8 @@
 
 [Extended Models](http://127.0.0.1:3019/?reuse=extended) contains 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. Use `ra.designs(scope="extended")` to browse them in Python or `ra.search(scope="extended")` to include every width. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
+Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all) under Extended Models to browse 137 experiments in 131 groups. Compare a [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift) with one pad open against a two-pad lift, then download the [model, task and replay](docs/lab-models.md#extended-models).
+
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
 [Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 13,655 active presets](docs/reviews/customization.csv)

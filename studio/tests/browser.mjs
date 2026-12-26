@@ -758,6 +758,26 @@ try {
   console.log(
     "Product references, package variants and collection navigation passed",
   );
+  await page.goto(origin + "/?reuse=extended");
+  await link("Laboratory models (131)").click();
+  await field("Laboratory category").selectOption("Manipulation");
+  await page.getByRole("searchbox").fill("team_lift");
+  await page
+    .locator(".lab-card")
+    .filter({ hasText: "Cooperative lift" })
+    .click();
+  const replay = page.frameLocator("iframe.lab-replay");
+  await replay.getByText("Offline replay", { exact: true }).waitFor();
+  const timeline = replay.getByRole("slider", { name: "Frame", exact: true });
+  await timeline.press("End");
+  assert.equal(await timeline.inputValue(), "20");
+  await timeline.press("Home");
+  assert.equal(await timeline.inputValue(), "0");
+  await noOverflow();
+  await link("Laboratory models").click();
+  assert.equal(await field("Laboratory category").inputValue(), "Manipulation");
+  assert.equal(await page.getByRole("searchbox").inputValue(), "team_lift");
+  assert.equal(await page.locator(".lab-card").count(), 1);
   await page.goto(origin + "/?id=nonexistent");
   await page.getByText("Asset not found").waitFor();
   await link("Browse models").click();
