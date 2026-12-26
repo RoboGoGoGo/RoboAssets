@@ -1,6 +1,6 @@
 # IKEA assortment
 
-[Full SKU inventory](ikea.csv) · [Local Studio](http://127.0.0.1:3019/?q=ikea+assortment&sort=latest)
+[Full SKU inventory](ikea.csv) · [Interaction audit and repair queue](reviews/interaction-audit.md) · [Local Studio](http://127.0.0.1:3019/?q=ikea+assortment&sort=latest)
 
 All 2,390 remaining product IDs in the saved IKEA US listings have a model, native file and preview. The saved listings span 251 categories and 3,390 unique SKUs. Earlier releases cover 1,000 of these SKUs. Each number below identifies one additional SKU. These are original procedural approximations. The source links refer to the US listings at collection time. They do not establish current availability or coverage of the worldwide range.
 
