@@ -356,12 +356,20 @@ export function JointPanel({
           const fraction = settings.fractions[j.name] ?? fractionAt(j);
           const labels =
             model.name === "morrow_wall_calendar"
-              ? asset.model?.markings?.filter((m) =>
-                  m.part.startsWith(j.name + "_tile_"),
-                )
+              ? asset.model?.markings
+                  ?.filter((m) => m.part.startsWith(j.name + "_tile_"))
+                  .map((m) => m.text)
+              : model.name === "atlas_aperture_wheel"
+                ? [8, 14, 20, 26, 32, 40, 8].map(
+                    (mm) => Number((mm * lengthFactor).toFixed(2)) + " mm",
+                  )
+                : undefined;
+          const limit = labels && labels.length > 1 ? labels.length - 1 : 100;
+          const stepIndex = fraction * limit;
+          const reading =
+            Math.abs(stepIndex - Math.round(stepIndex)) < 0.001
+              ? labels?.[Math.round(stepIndex)]
               : undefined;
-          const limit = labels?.length ? labels.length - 1 : 100;
-          const reading = labels?.[Math.round(fraction * limit)]?.text;
           const name = paired
             ? model.name === "arden_countertop_pasta_roller"
               ? "Roller crank"

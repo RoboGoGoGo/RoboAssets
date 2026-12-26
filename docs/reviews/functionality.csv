@@ -10401,6 +10401,10 @@ cinder_bell_kiln,cinder_bell_kiln,electronics,articulated,,3,pass,,electronics,s
 ibis_gate_timer,ibis_gate_timer,electronics,articulated,,3,pass,,electronics,simulation,12016,1,15,8,4,0,gateTimer,2,3
 milpa_tortilla_press,milpa_tortilla_press,cooking_tools,articulated,,2,pass,,kitchen,simulation,14980,1,11,6,4,0,tortillaPress,2,2
 sencha_tea_steeper,sencha_tea_steeper,countertop_appliances,articulated,,4,pass,,kitchen,simulation,73762,1,14,8,5,0,steeper,4,4
+flicker_timecode_slate,flicker_timecode_slate,electronics,articulated,,4,pass,,electronics,simulation,13276,1,21,13,5,0,slate,4,5
+fresno_panel_light,fresno_panel_light,electronics,articulated,,7,pass,,electronics,simulation,20876,1,14,7,3,0,panelLight,3,3
+swift_arc_camera,swift_arc_camera,electronics,articulated,,5,pass,,electronics,simulation,18432,1,16,10,4,0,cameraArm,4,4
+atlas_aperture_wheel,atlas_aperture_wheel,positioning_stages,articulated,,1,pass,,machinery,simulation,26486,1,10,5,4,0,,0,0
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

@@ -10401,6 +10401,10 @@ cinder_bell_kiln,cinder_bell_kiln,0,pass,,pass
 ibis_gate_timer,ibis_gate_timer,0,pass,,pass
 milpa_tortilla_press,milpa_tortilla_press,0,pass,,pass
 sencha_tea_steeper,sencha_tea_steeper,0,pass,,pass
+flicker_timecode_slate,flicker_timecode_slate,0,pass,,pass
+fresno_panel_light,fresno_panel_light,0,pass,,pass
+swift_arc_camera,swift_arc_camera,0,pass,,pass
+atlas_aperture_wheel,atlas_aperture_wheel,0,pass,,pass
 refrigerator_column,refrigerator_column,0,pass,,pass
 refrigerator_top_freezer,refrigerator_top_freezer,0,pass,,pass
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,0,pass,,pass

@@ -87,6 +87,7 @@ assembly_bench
 assembly_clamp_280mm
 assembly_vise_212mm
 atlas
+atlas_aperture_wheel
 attack_paddle_149mm
 audio_codec_board
 audio_jack
@@ -1121,6 +1122,7 @@ flat_way_rail
 flathead_driver
 flatware_bin
 flexible_spreader_73mm
+flicker_timecode_slate
 flight_battery
 floating_king
 floor_chisel_215mm
@@ -1204,6 +1206,7 @@ freight_locomotive_64mm
 french_bay
 frequency_counter
 fresh_ravioli
+fresno_panel_light
 fries_carton
 fringe_comb_150mm
 frozen_pizza
@@ -7024,6 +7027,7 @@ sustain_pedal
 swab_tube_stand_168mm
 swarf_hopper
 sweater_folding_board
+swift_arc_camera
 swing_barrier
 swivel_bench_stool
 swivel_bolster_stool

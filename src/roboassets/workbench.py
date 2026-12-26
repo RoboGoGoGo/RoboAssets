@@ -3,6 +3,7 @@
 from .originals import (
     arden,
     aspen,
+    atlas,
     badger,
     bower,
     bramble,
@@ -12,6 +13,8 @@ from .originals import (
     cove,
     ferry,
     finch,
+    flicker,
+    fresno,
     gable,
     gale,
     gull,
@@ -38,6 +41,7 @@ from .originals import (
     sencha,
     sora,
     strait,
+    swift,
     tandem,
     tern,
     vesper,
@@ -86,6 +90,10 @@ ORIGINALS = (
     ibis.design,
     milpa.design,
     sencha.design,
+    flicker.design,
+    fresno.design,
+    swift.design,
+    atlas.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

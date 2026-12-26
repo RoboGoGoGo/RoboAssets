@@ -79,7 +79,7 @@ try {
     .waitFor();
   assert.match(
     await page.locator(".result-head p").textContent(),
-    /7,549 active designs/,
+    /7,553 active designs/,
   );
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);

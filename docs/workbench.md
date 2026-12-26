@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Forty-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Forty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -271,6 +271,30 @@ Compare the [sandwich press](http://localhost:3019/?id=sandwich_press). Milpa ha
 
 [Vesper](http://localhost:3019/?id=vesper_coffee_press) plunges through a coffee carafe. Sencha carries an open wire infuser on a short motor arm. Slide the cup back under it, set **Minutes** from two to five and select **Start / stop**. The countdown begins after the 64 mm descent. Stopping early raises the basket. **Serve / return** moves the captive tray 92 mm once the infuser is clear. Studio guards the sequence. Native slides are independent. The infuser uses a cylindrical contact approximation. No tea, liquid or heating is simulated.
 
+## [Flicker timecode slate](http://localhost:3019/?sort=latest&id=flicker_timecode_slate)
+
+![Flicker closed](workbench/flicker_timecode_slate.webp) ![Clapstick open](workbench/flicker_timecode_slate-travel.webp)
+
+Compare the flat [lighting console](http://localhost:3019/?id=lighting_console). Flicker stands upright with two opposing rows of diagonal inlays. The moving stick opens 48 degrees. Set **FPS** at zero to select 24, 25 or 30 frames per second. **Run / stop** toggles the clock. Close the stick to freeze the current frame. **Zero** resets the time. This is a local Studio counter. The camera, roll and sync labels are fixed. No audio or external timecode is present.
+
+## [Fresno panel light](http://localhost:3019/?sort=latest&id=fresno_panel_light)
+
+![Fresno with flags forward](workbench/fresno_panel_light.webp) ![Flags spread](workbench/fresno_panel_light-travel.webp)
+
+The archived [drum lamp](http://localhost:3019/?id=drum_studio_lamp&reuse=archive) has a circular shade. Fresno has a fixed rectangular diffuser with four tapered flags and a finned rear heat sink. Move **Left**, **Right**, **Top** and **Bottom** through 86 degrees independently. Turn **Power** on. **Level** cycles through four intensities and **Tone** switches between warm and cool white. Only the diffuser is emissive. The flags can occlude it but no beam is cast into the scene.
+
+## [Swift arc camera](http://localhost:3019/?sort=latest&id=swift_arc_camera)
+
+![Swift at zero](workbench/swift_arc_camera.webp) ![Swift at 126 degrees](workbench/swift_arc_camera-travel.webp)
+
+The [motorized slider](http://localhost:3019/?id=motorized_slider) travels in a line. Swift has a twin-tube boom with a ribbed counterweight and a downward-facing lens. Drag **Sweep**, select **Store A**, move again and select **Store B**. **Go** alternates between the stored angles at 18 degrees per second. **Stop** holds the current angle. Go resumes toward the same destination. The camera travels along a 447 mm radius. No photo or video capture is simulated.
+
+## [Atlas aperture wheel](http://localhost:3019/?sort=latest&id=atlas_aperture_wheel)
+
+![Atlas at 8 mm](workbench/atlas_aperture_wheel.webp) ![Atlas rotated for inspection](workbench/atlas_aperture_wheel-travel.webp)
+
+The [optical stage](http://localhost:3019/?id=optical_stage) translates a flat mount. Atlas is an upright disk with six through-bores. Turn **Dial** in Studio to center an 8, 14, 20, 26, 32 or 40 mm aperture at the top of the wheel. The native joint permits a continuous revolution. The mesh test checks clear sightlines and the edge of each bore independently. Collision strips omit narrow webs. No diffraction or light transport is simulated.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -285,7 +309,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All forty-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All forty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

@@ -831,3 +831,84 @@ def test_sencha_wire_basket_clears_cup_at_both_ends_of_its_stroke():
             assert np.linalg.norm(part.half[:2]) < 0.042
             assert low - down.travel > 0.077
     assert p["rail_0"].half[1] + p["shoe_0"].half[1] - out.travel > 0.04
+
+
+def test_flicker_clapper_meets_only_the_strike_face():
+    m = ra.load("flicker_timecode_slate")
+    p = {part.name: part for part in m.parts}
+    j = m.joints[0]
+    strike = p["stop"].center[2] + p["stop"].half[2]
+    assert p["clapper"].center[2] - p["clapper"].half[2] == pytest.approx(strike)
+    for q in np.linspace(0.001, j.travel, 100):
+        t = j.transform(q)
+        for part in (p["clapper"], p["grip"]):
+            edge = t[2] @ [*part.center, 1] - abs(t[2, :3]) @ part.half
+            assert edge > p["board"].center[2] + p["board"].half[2]
+        # At the left edge of the strike plate the bottom of the stick
+        # rises by dx tan(q) minus half the thickness times sec(q)-1.
+        dx = p["stop"].center[0] - p["stop"].half[0] - j.pivot[0]
+        assert dx * np.sin(q) > p["clapper"].half[2] * (1 - np.cos(q))
+
+
+def test_fresno_flags_stay_in_separate_swept_volumes():
+    m = ra.load("fresno_panel_light")
+    boxes = []
+    for j in m.joints[:4]:
+        bounds = []
+        for q in np.linspace(0, j.travel, 121):
+            t = j.transform(q)
+            for p in m.parts:
+                if p.link != j.name:
+                    continue
+                c = t[:3] @ [*p.center, 1]
+                h = abs(t[:3, :3]) @ p.half
+                bounds.extend((c - h, c + h))
+        lo, hi = np.min(bounds, axis=0), np.max(bounds, axis=0)
+        assert lo[2] > 0.15 and hi[1] < -0.052
+        for a, b in boxes:
+            assert np.any((lo > b) | (hi < a))
+        boxes.append((lo, hi))
+
+
+def test_swift_lens_tracks_level_arc_beyond_pedestal():
+    m = ra.load("swift_arc_camera")
+    p = {part.name: part for part in m.parts}
+    j = m.joints[0]
+    for a in np.linspace(0, j.travel, 100):
+        t = j.transform(a)
+        xyz = t @ [*p["lens"].center, 1]
+        assert np.isclose(np.linalg.norm(xyz[:2]), 0.447)
+        assert np.isclose(xyz[2], 0.319)
+        assert np.allclose(t[:3, 2], [0, 0, 1])
+    for part in m.parts:
+        if part.link == "sweep" and part.center[2] - part.half[2] < 0.449:
+            assert np.linalg.norm(np.maximum(0, np.abs(part.center[:2]) - part.half[:2])) > 0.09
+
+
+def test_atlas_dial_centers_every_bore_on_clear_working_axis():
+    from roboassets.originals.atlas import shells
+
+    m = ra.load("atlas_aperture_wheel")
+    p = {part.name: part for part in m.parts}
+    v, f, n, _ = shells(m)["wheel"]
+    a, b, c = v[f].transpose(1, 0, 2)
+    assert np.all(np.sum(np.cross(b - a, c - a) * n[f[:, 0]], axis=1) > 0)
+    # Sight along Y through the wheel. Test center plus rays just inside
+    # and outside each nominal aperture, independently of the brass rings.
+    for i, mm in enumerate((8, 14, 20, 26, 32, 40)):
+        t = m.joints[0].transform(i * np.pi / 3)
+        xyz = t @ [*p[f"rim_{i}"].center, 1]
+        assert np.allclose(xyz[[0, 2]], [0, 0.185])
+        assert p["cap"].center[2] + p["cap"].half[2] < xyz[2] - mm / 2000
+        tri = ((v + p["wheel"].center) @ t[:3, :3].T + t[:3, 3])[f][:, :, [0, 2]]
+        step = np.roll(tri, -1, axis=1) - tri
+        for radius, hit in [(0, False), (0.49 * mm, False), (0.52 * mm, True)]:
+            rel = np.array([radius / 1000, 0.185]) - tri
+            cross = step[:, :, 0] * rel[:, :, 1] - step[:, :, 1] * rel[:, :, 0]
+            assert np.any((cross >= -1e-14).all(axis=1) | (cross <= 1e-14).all(axis=1)) == hit
+        for part in m.parts:
+            if part.name.startswith("strip_"):
+                distance = np.maximum(
+                    0, np.abs(np.subtract(part.center, p[f"rim_{i}"].center)) - part.half
+                )
+                assert np.linalg.norm(distance[[0, 2]]) + 1e-10 >= mm / 2000

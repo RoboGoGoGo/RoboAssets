@@ -193,6 +193,41 @@ try {
   await control("Lift / lower").click();
   await control("Serve / return").click();
   assert.equal(await output.innerText(), "OUT");
+  await visit("atlas_aperture_wheel&sort=latest");
+  const dial = page.getByRole("slider", { name: "Dial", exact: true });
+  for (const diameter of [8, 14, 20, 26, 32, 40]) {
+    assert.equal(await dial.getAttribute("aria-valuetext"), diameter + " mm");
+    if (diameter < 40) await dial.press("ArrowRight");
+  }
+  await visual(["wheel", "rim_5", "coin", "knob"]);
+  await visit("flicker_timecode_slate&sort=latest");
+  await control("FPS").click();
+  assert.equal(await output.innerText(), "25 FPS");
+  await control("Run / stop").click();
+  await control("Open / clap").click();
+  await visual(["clapper", "stripe_1_3_0", "pin", "stop", "lamp"]);
+  await control("Open / clap").click();
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await control("Zero").click();
+  assert.equal(await output.innerText(), "00:00:00:00");
+  await visit("fresno_panel_light&sort=latest");
+  await control("Power").click();
+  await control("Tone").click();
+  await control("Level").click();
+  assert.equal(await output.innerText(), "COOL 100%");
+  for (const name of ["Left", "Top", "Bottom", "Right"])
+    await page.getByRole("slider", { name, exact: true }).press("End");
+  await visual(["panel", "flag_bottom", "flag_top", "left_tab", "right_tab"]);
+  await visit("swift_arc_camera&sort=latest");
+  const sweep = page.getByRole("slider", { name: "Sweep", exact: true });
+  await sweep.press("End");
+  await control("Store A").click();
+  await sweep.press("Home");
+  await control("Store B").click();
+  await control("Go").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Stop").click();
+  await visual(["weight", "plate", "sensor", "barrel", "wheel"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

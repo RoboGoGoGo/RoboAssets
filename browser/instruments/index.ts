@@ -1,3 +1,6 @@
+import { swift } from "./swift.ts";
+import { fresno } from "./fresno.ts";
+import { flicker } from "./flicker.ts";
 import { sencha } from "./sencha.ts";
 import { milpa } from "./milpa.ts";
 import { ibis } from "./ibis.ts";
@@ -17,6 +20,9 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  swift,
+  fresno,
+  flicker,
   sencha,
   milpa,
   ibis,

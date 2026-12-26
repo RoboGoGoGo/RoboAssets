@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1020,
+    1023,
   );
-  assert.equal(models.length, 2481);
-  assert.equal(cards.length, 656);
+  assert.equal(models.length, 2484);
+  assert.equal(cards.length, 659);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -818,4 +818,43 @@ test("Sencha starts its countdown after lowering, locks the tray and raises on c
   assert.equal(s.running, false);
   assert.equal(readout(d, s, {}), "DONE");
   assert.equal(press(d, s, serve, {}).memory, 1);
+});
+
+test("Flicker latches the exact closing frame and rolls over at midnight", () => {
+  const d = device("flicker_timecode_slate");
+  let s = perform(d, ["FPS", "Open / clap", "Run / stop"]);
+  s = advance(d, s, 3661 + 24 / 25, {});
+  s = instrumentFor(d.id).move(s, "stick", 0);
+  assert.equal(s.running, false);
+  assert.equal(readout(d, advance(d, s, 1, {}), {}), "01:01:01:24");
+  assert.equal(press(d, s, "FPS", {}).channel, 1);
+  s = advance(d, press(d, s, "Run / stop", {}), 1 / 25, {});
+  assert.equal(readout(d, s, {}), "01:01:02:00");
+  assert.equal(readout(d, advance(d, s, 86400 - 3662, {}), {}), "00:00:00:00");
+});
+
+test("Fresno keeps four independent flags while changing light level and tone", () => {
+  const d = device("fresno_panel_light");
+  const q = { left: 1, right: 0.45, top: 0.12, bottom: 0.83 };
+  const s = perform(d, ["Power", "Level", "Tone", "Level"], q);
+  assert.equal(readout(d, s, q), "COOL 25%");
+  assert.equal(d.emitter, "panel");
+  assert.equal(instrumentFor(d.id).illuminated(s), true);
+  assert.deepEqual(pose(d, s, q), { ...q, level: 0, tone: 0, power: 0 });
+  assert.equal(readout(d, press(d, s, "Power", q), q), "OFF");
+});
+
+test("Swift remembers reversed marks, interrupts and returns without overshoot", () => {
+  const d = device("swift_arc_camera"),
+    move = instrumentFor(d.id).move;
+  let s = press(d, move(initial(), "sweep", 0.9), "Store A", {});
+  s = press(d, move(s, "sweep", 0.1), "Store B", {});
+  s = advance(d, press(d, s, "Go", {}), 1.4, {});
+  assert(Math.abs(pose(d, s, {}).sweep - 0.3) < 1e-8);
+  s = press(d, s, "Stop", {});
+  assert.equal(advance(d, s, 10, {}).value, s.value);
+  s = advance(d, press(d, s, "Go", {}), 10, {});
+  assert.equal(s.value, 0.9);
+  assert.equal(advance(d, press(d, s, "Go", {}), 6, {}).value, 0.1);
+  assert.equal(move(press(d, s, "Go", {}), "sweep", 0.33).running, false);
 });
