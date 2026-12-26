@@ -428,3 +428,68 @@ def test_relay_shutters_fit_inside_their_pockets():
             assert abs(part.center[1]) + part.half[1] < 0.151
             assert part.center[2] - part.half[2] >= 0.038 - 1e-10
             assert part.center[2] + part.half[2] + j.travel < 0.567
+
+
+def test_strait_independent_throttle_quadrants():
+    m = ra.load("strait_twin_throttle")
+    for j, sign in zip(m.joints[:2], [-1, 1], strict=True):
+        for p in m.parts:
+            if p.link != j.name:
+                continue
+            # The drums are confined to separate channels. Both grips clear
+            # the center crown radially, including asynchronous strokes.
+            x = sign * p.center[0] - p.half[0]
+            assert x >= 0.0049
+            if x < 0.0185 or x + 2 * p.half[0] > 0.06:
+                assert p.center[2] - p.half[2] - j.pivot[2] > 0.052
+        assert j.transform(j.travel)[1, 2] == pytest.approx(np.sin(np.pi / 3))
+
+
+def test_bower_carrier_and_focus_limits():
+    m = ra.load("bower_inspection_scope")
+    focus, scan = m.joints[:2]
+    p = {a.name: a for a in m.parts}
+    for i in range(3):
+        assert p[f"target_{i}"].center[0] + i * scan.travel / 2 == pytest.approx(0)
+    lowest = min(a.center[2] - a.half[2] for a in m.parts if a.link == "focus") - focus.travel
+    for a in m.parts:
+        if a.link == "scan":
+            assert a.half[2] + a.center[2] < lowest
+            assert abs(a.center[1] + 0.025) + a.half[1] < 0.0245
+
+
+def test_bramble_pocket_isolates_the_hopper_during_discharge():
+    m = ra.load("bramble_coffee_doser")
+    p = {part.name: part for part in m.parts}
+
+    def opening(front, back):
+        a, b = p[front], p[back]
+        return np.array([a.center[1] + a.half[1], b.center[1] - b.half[1]])
+
+    fill = opening("in_front", "in_back")
+    discharge = opening("out_front", "out_back")
+    pocket = opening("scoop", "shutter")
+    travel = m.joints[0].travel
+    np.testing.assert_allclose(pocket, fill)
+    np.testing.assert_allclose(pocket - travel, discharge)
+    assert fill[0] - discharge[1] > pocket[1] - pocket[0]
+    assert p["shutter"].center[1] + p["shutter"].half[1] - travel > fill[1]
+    assert p["scoop"].center[1] - p["scoop"].half[1] < discharge[0]
+    for name in ("scoop", "shutter", "port_rail", "star_rail"):
+        moving = p[name]
+        assert moving.center[2] - moving.half[2] > 0.171
+        assert moving.center[2] + moving.half[2] < 0.197
+        assert abs(moving.center[0]) + moving.half[0] < 0.0295
+
+
+def test_kite_pointer_targets_and_stroke():
+    m = ra.load("kite_response_console")
+    p = {part.name: part for part in m.parts}
+    pointer = m.joints[0]
+    for i, j in enumerate(m.joints[1:4], 1):
+        dot = p[j.name + "_target"]
+        tip = pointer.transform(pointer.travel * i / 3) @ np.array([*pointer.handle, 1])
+        np.testing.assert_allclose(tip[:2] / 0.035, np.array(dot.center[:2]) / 0.0494, atol=1e-10)
+        cap = p[j.name + "_cap"]
+        well = p[j.name + "_well"]
+        assert cap.center[2] - cap.half[2] - j.travel > well.center[2] + well.half[2]

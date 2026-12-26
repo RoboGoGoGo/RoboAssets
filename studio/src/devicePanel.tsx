@@ -94,20 +94,41 @@ export function useDevice(
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
     }
+    // Other sliders include the current spring-key pose while it releases.
+    const pressed = (key: string) =>
+      next[key] >= 0.99 && (fractions[key] ?? 0) < 0.99;
+    if (device!.kind === "response") {
+      for (const action of device!.actions) {
+        const key = action.toLowerCase();
+        if (pressed(key)) run(action);
+      }
+    }
+    if (device!.kind === "scope") {
+      if (pressed("power")) run("Power");
+      if (pressed("capture")) run("Hold");
+    }
+    if (device!.kind === "throttle") {
+      for (const lever of ["port", "starboard"] as const) {
+        const value = next[lever];
+        if (value !== undefined && value !== fractions[lever])
+          set((s) => ({ ...s, [lever]: value }));
+      }
+      if (pressed("match")) run("Sync");
+      if (pressed("idle")) run("Idle");
+    }
     if (device!.kind === "hatch") {
       for (const side of ["front", "rear"]) {
         if (next[side] !== undefined && next[side] !== fractions[side])
           set((s) => slideHatch(s, side, next[side]));
       }
       for (const [joint, action] of Object.entries(hatchKeys)) {
-        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99)
-          run(action, joint + "_cap");
+        if (pressed(joint)) run(action, joint + "_cap");
       }
     }
     if (device!.kind === "balance") {
       for (const [part, action] of Object.entries(device!.bindings)) {
         const joint = part.slice(0, -4);
-        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(action);
+        if (pressed(joint)) run(action);
       }
     }
     if (device!.kind === "cabinet") {
@@ -119,7 +140,7 @@ export function useDevice(
           set((s) => ({ ...s, message: "Enter 314 first" }));
       }
       for (const [joint, action] of Object.entries(cabinetKeys))
-        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(action);
+        if (pressed(joint)) run(action);
     }
     if (device!.kind === "laminator") {
       for (const j of ["feed", "upper", "lower"]) {
@@ -136,7 +157,7 @@ export function useDevice(
       }
       for (const [part, key] of Object.entries(device!.bindings)) {
         const joint = part.slice(0, -4);
-        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(key);
+        if (pressed(joint)) run(key);
       }
     }
     if (device!.kind === "cellTest") {
@@ -150,7 +171,7 @@ export function useDevice(
         set((s) => ({ ...s, running: false, turns: next.platter }));
       for (const [part, key] of Object.entries(device!.bindings)) {
         const joint = part.slice(0, -4);
-        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(key);
+        if (pressed(joint)) run(key);
       }
     }
     if (device!.kind === "ticket") {
@@ -163,7 +184,7 @@ export function useDevice(
         ["right", "Right paddle"],
         ["pause", "Pause / resume"],
       ]) {
-        if (next[key] >= 0.99 && (fractions[key] ?? 0) < 0.99) run(action);
+        if (pressed(key)) run(action);
       }
     }
     if (device!.kind === "telegraph") {
@@ -171,7 +192,7 @@ export function useDevice(
         ["dot", "Dot"],
         ["dash", "Dash"],
       ]) {
-        if (next[key] >= 0.99 && (fractions[key] ?? 0) < 0.99) run(action);
+        if (pressed(key)) run(action);
       }
     }
     if (device!.joints.tuner && next.tuner !== fractions.tuner)
@@ -191,7 +212,14 @@ export function useDevice(
     feedback: {
       text,
       down,
-      on: device.kind === "cabinet" ? state.hold : state.running,
+      on:
+        device.kind === "response"
+          ? Boolean(state.source)
+          : device.kind === "scope"
+            ? state.connected
+            : device.kind === "cabinet"
+              ? state.hold
+              : state.running,
       value: state.value,
       brightness: state.brightness,
       tone: state.tone,
@@ -252,6 +280,15 @@ export function DevicePanel({
           : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "response"
+          ? "The first pad sets the pointer and lights the indicator. Clear unlocks the pads and parks the pointer. "
+          : null}
+        {device.kind === "scope"
+          ? "Power the light, center a target with Scan and lower the head using Focus. Hold freezes the readout. The targets use simulated focus. "
+          : null}
+        {device.kind === "throttle"
+          ? "Set port and starboard power independently in percent. Sync copies port to starboard once. Idle returns both to zero. "
           : null}
         {device.kind === "hatch"
           ? "Close one shutter before raising the other. Stop holds the current position. Keep the opening clear when closing. "

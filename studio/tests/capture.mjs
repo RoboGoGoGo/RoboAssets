@@ -56,6 +56,7 @@ try {
   await control("Reset device").click();
   assert.equal(await output.innerText(), "0.00");
   for (const [id, controls, members] of [
+    ["bramble_coffee_doser", ["Lid", "Dose"], ["pull", "cover", "shutter"]],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
     ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
@@ -101,6 +102,35 @@ try {
   assert.equal(await output.innerText(), "H 5.00 kg");
   await control("Hold").click();
   assert.equal(await output.innerText(), "0.00 kg");
+  await visit("kite_response_console&sort=latest");
+  await control("Amber").click();
+  await control("Blue").click();
+  assert.equal(await output.innerText(), "Amber");
+  await visual(["arrow", "red_cap", "blue_cap", "amber_cap"]);
+  await control("Clear").click();
+  assert.equal(await output.innerText(), "Ready");
+  await visit("bower_inspection_scope&sort=latest");
+  await control("Power").click();
+  const focus = page.getByRole("slider", { name: "Focus", exact: true });
+  await focus.press("End");
+  assert.equal(await output.innerText(), "RAISE");
+  for (let i = 0; i < 25; i++) await focus.press("ArrowLeft");
+  assert.equal(await output.innerText(), "BARS");
+  await control("Hold").click();
+  await page.getByRole("slider", { name: "Scan", exact: true }).press("End");
+  assert.equal(await output.innerText(), "H BARS");
+  await control("Hold").click();
+  assert.equal(await output.innerText(), "CROSS");
+  await visual(["glass_slide", "barrel", "cross_a", "tab"]);
+  await visit("strait_twin_throttle&sort=latest");
+  await page.getByRole("slider", { name: "Port", exact: true }).press("End");
+  await control("Starboard +10%").click();
+  assert.equal(await output.innerText(), "100 | 10");
+  await control("Sync").click();
+  assert.equal(await output.innerText(), "100 | 100");
+  await visual(["port_blade", "starboard_grip", "match_cap"]);
+  await control("Idle").click();
+  assert.equal(await output.innerText(), "0 | 0");
   await visit("relay_parcel_hatch&sort=latest");
   await control("Raise front").click();
   await page.getByText("F OPEN", { exact: true }).waitFor({ timeout: 6000 });

@@ -52,6 +52,9 @@ type Kind =
   | "calculator"
   | "scale"
   | "camera"
+  | "response"
+  | "scope"
+  | "throttle"
   | "hatch"
   | "balance"
   | "cabinet"
@@ -193,6 +196,9 @@ register("desk_lantern lamp rotary_dimmer", {
 register("oriole_darkroom_safelight", { kind: "light", emitter: "diffuser" });
 register("signal_beacon", { kind: "light", emitter: "lens2" });
 register("pocket_radio", { kind: "radio" });
+register("kite_response_console", { kind: "response", emitter: "lens" });
+register("bower_inspection_scope", { kind: "scope", emitter: "diffuser" });
+register("strait_twin_throttle", { kind: "throttle" });
 register("relay_parcel_hatch", { kind: "hatch", emitter: "indicator" });
 register("gull_hanging_scale", { kind: "balance" });
 register("porter_key_cabinet", { kind: "cabinet", emitter: "light" });
@@ -306,7 +312,21 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "hatch") {
+  if (kind === "response") {
+    for (const player of ["Red", "Amber", "Blue"]) {
+      add(player, player.toLowerCase() + "_cap");
+      add(player, player.toLowerCase() + "_number");
+    }
+    add("Clear", "clear_cap");
+  } else if (kind === "scope") {
+    add("Power", "power_cap");
+    add("Hold", "capture_cap");
+  } else if (kind === "throttle") {
+    add("Port +10%", "port_grip");
+    add("Starboard +10%", "starboard_grip");
+    add("Sync", "match_cap");
+    add("Idle", "idle_cap");
+  } else if (kind === "hatch") {
     for (const [joint, action] of Object.entries(hatchKeys))
       add(action, joint + "_cap");
   } else if (kind === "balance") {
@@ -564,6 +584,8 @@ export type Device = NonNullable<ReturnType<typeof bindDevice>>;
 export function initial() {
   return {
     running: false,
+    port: 0,
+    starboard: 0,
     turns: 0,
     source: "",
     mode: "",
@@ -658,9 +680,47 @@ function rotateStage(s: State, delta: number) {
 }
 const stageRPM = (s: State) => [3, 6, 12][s.channel];
 
+// The optical axis crosses the three targets at 0, 35 and 70 mm.
+// Require a centered target and a head height within 1 mm of focus.
+function scopeReading(q: Positions) {
+  const scan = (q.scan ?? 0) * 70;
+  const index = Math.round(scan / 35);
+  if (Math.abs(scan - index * 35) > 6) return "ALIGN";
+  const travel = (q.focus ?? 0) * 44;
+  if (travel < 32) return "LOWER";
+  if (travel > 34) return "RAISE";
+  return ["BARS", "DOTS", "CROSS"][index];
+}
+
 export function press(d: Device, prev: State, k: string, q: Positions): State {
   if (!d.actions.includes(k)) throw Error("Unknown action " + k);
   const s = { ...prev, last: k, message: "", count: prev.count + 1 };
+  if (d.kind === "response") {
+    if (k === "Clear") s.source = "";
+    else if (!s.source) s.source = k;
+    else s.message = s.source + " answered first";
+    return s;
+  }
+  if (d.kind === "scope") {
+    if (k === "Power") {
+      s.connected = !s.connected;
+      s.hold = false;
+    } else if (!s.connected) s.message = "Switch on the scope first";
+    else {
+      s.hold = !s.hold;
+      if (s.hold) s.text = scopeReading(q);
+    }
+    return s;
+  }
+  if (d.kind === "throttle") {
+    if (k === "Idle") s.port = s.starboard = 0;
+    else if (k === "Sync") s.starboard = s.port;
+    else {
+      const lever = k === "Port +10%" ? "port" : "starboard";
+      s[lever] = Math.min(100, Math.round(100 * s[lever]) + 10) / 100;
+    }
+    return s;
+  }
   if (d.kind === "hatch") return hatchPress(s, k);
   if (d.kind === "balance") {
     if (k === "Power") {
@@ -893,6 +953,13 @@ export function readout(d: Device, s: State, q: Positions): string {
   if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
+    case "response":
+      return s.source || "Ready";
+    case "scope":
+      if (!s.connected) return "OFF";
+      return s.hold ? "H " + s.text : scopeReading(q);
+    case "throttle":
+      return Math.round(s.port * 100) + " | " + Math.round(s.starboard * 100);
     case "hatch":
       return hatchReadout(s);
     case "balance": {
@@ -1004,6 +1071,29 @@ export function readout(d: Device, s: State, q: Positions): string {
 }
 export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
+  if (d.kind === "response") {
+    const needle = ["", "Red", "Amber", "Blue"].indexOf(s.source) / 3;
+    const selected = down.split("_")[0];
+    return {
+      needle,
+      red: Number(selected === "red"),
+      amber: Number(selected === "amber"),
+      blue: Number(selected === "blue"),
+      clear: Number(selected === "clear"),
+    };
+  }
+  if (d.kind === "scope") {
+    out.power = Number(down === "power_cap");
+    out.capture = Number(down === "capture_cap");
+    return out;
+  }
+  if (d.kind === "throttle")
+    return {
+      port: s.port,
+      starboard: s.starboard,
+      match: Number(down === "match_cap"),
+      idle: Number(down === "idle_cap"),
+    };
   if (d.kind === "hatch") return hatchPose(s, down);
   if (d.kind === "balance" && s.count) {
     for (const name of ["power", "zero", "units", "hold"])

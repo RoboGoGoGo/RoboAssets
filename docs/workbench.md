@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Seventeen new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Twenty-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -127,6 +127,30 @@ Compare the flat pan on the [shipping scale](http://localhost:3019/?id=shipping_
 
 The [parcel drop](http://localhost:3019/?id=parcel_drop) uses a chute. Relay has a level transfer deck with two glazed shutters. Press **Raise front**, place a parcel, then **Lower front** before choosing **Raise rear**. Each 260 mm stroke takes two seconds. **Stop** pauses the moving shutter. Studio also blocks the opposite slider while one side is open. L0 exposes independent slides. There is no obstruction detection.
 
+## [Strait twin throttle](http://localhost:3019/?sort=latest&id=strait_twin_throttle)
+
+![Strait at idle](workbench/strait_twin_throttle.webp) ![Strait at full travel](workbench/strait_twin_throttle-travel.webp)
+
+Compare the [single toggle](http://localhost:3019/?id=toggle_lever). Strait has separate drums between cast cheeks, two color-coded grips with a 10 mm gap and two spring switches. Move **Port** and **Starboard** through their independent 60 degree arcs. Select a grip to advance by ten percentage points. **Sync** copies port to starboard once. **Idle** returns both to zero. The two numbers are forward power requests. Engine response, reverse gear and steering are omitted.
+
+## [Bower inspection scope](http://localhost:3019/?sort=latest&id=bower_inspection_scope)
+
+![Bower at the first target](workbench/bower_inspection_scope.webp) ![Bower with the head lowered and the third target centered](workbench/bower_inspection_scope-travel.webp)
+
+The [optical stage](http://localhost:3019/?id=optical_stage) supports a circular mount. Bower carries a vertical stack of lenses above a transverse slide. Choose **Power** to switch on the ring light and the indicator. Move **Scan** to center the bars, dots or cross at 0, 35 or 70 mm. **Focus** lowers the carriage. Set it to 33 mm for a clear reading. **Hold** freezes the display while the slide moves. Feedback uses a 6 mm centering tolerance and a 1 mm focus tolerance. The eyepiece travels with the head. There is no optical magnification.
+
+## [Bramble coffee doser](http://localhost:3019/?sort=latest&id=bramble_coffee_doser)
+
+![Bramble at the fill stop](workbench/bramble_coffee_doser.webp) ![Bramble open for refilling with the pocket at the outlet](workbench/bramble_coffee_doser-travel.webp)
+
+The [box mill](http://localhost:3019/?id=crank_box_mill&reuse=archive) has a crank above a drawer. Bramble has a glass hopper, two separate ports and a cup rest. Lift **Lid** to refill. Pull **Dose** out 64 mm to move the 32.4 mL pocket to the outlet. Push it back to fill again. The inlet closes before the pocket reaches the outlet. Capacity is geometric. A cup, grounds and flow simulation are omitted.
+
+## [Kite response console](http://localhost:3019/?sort=latest&id=kite_response_console)
+
+![Kite ready](workbench/kite_response_console.webp) ![Kite pointer on blue](workbench/kite_response_console-travel.webp)
+
+[Tandem](http://localhost:3019/?id=tandem_chess_clock) has two broad paddles on one upright housing. Kite has three spring domes on separate arms around a mechanical pointer. Press **Red**, **Amber** or **Blue**. The first input sets the pointer and lights the indicator. Other players can press their domes without changing the result. **Clear** parks the pointer away from the players and releases the lock. Studio uses input order. L0 exposes five independent joints. No audio or latency measurement is included.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -141,7 +165,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All seventeen GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All twenty-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

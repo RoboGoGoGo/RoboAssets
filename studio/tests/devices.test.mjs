@@ -33,9 +33,12 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 1001);
-  assert.equal(models.length, 2462);
-  assert.equal(cards.length, 637);
+  assert.equal(
+    models.filter((m) => m.quality.status === "active").length,
+    1004,
+  );
+  assert.equal(models.length, 2465);
+  assert.equal(cards.length, 640);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -499,4 +502,52 @@ test("Relay blocks the other side during motion and while paused", () => {
   assert.equal(readout(d, s, {}), "R OPEN");
   assert.equal(pose(d, s, { front: 1 }).front, 0);
   assert.equal(pose(d, s, {}).rear, 1);
+});
+
+test("Strait sync copies port once and the two levers stay independent", () => {
+  const d = device("strait_twin_throttle");
+  let s = perform(d, ["Port +10%", "Port +10%", "Sync", "Starboard +10%"]);
+  assert.equal(readout(d, s, {}), "20 | 30");
+  for (let i = 0; i < 12; i++) s = press(d, s, "Port +10%", {});
+  assert.deepEqual(pose(d, s, {}, "idle_cap"), {
+    port: 1,
+    starboard: 0.3,
+    match: 0,
+    idle: 1,
+  });
+  assert.equal(readout(d, press(d, s, "Idle", {}), {}), "0 | 0");
+});
+
+test("Bower identifies only centered targets within the focus band", () => {
+  const d = device("bower_inspection_scope");
+  let s = perform(d, ["Power"]);
+  assert.equal(readout(d, s, {}), "LOWER");
+  assert.equal(readout(d, s, { focus: 1 }), "RAISE");
+  for (const [scan, name] of [
+    [0, "BARS"],
+    [0.25, "ALIGN"],
+    [0.5, "DOTS"],
+    [1, "CROSS"],
+  ]) {
+    const q = { scan, focus: 0.75 };
+    assert.equal(readout(d, s, q), name);
+    const held = press(d, s, "Hold", q);
+    assert.equal(readout(d, held, {}), "H " + name);
+    s = press(d, held, "Hold", {});
+  }
+  assert.equal(readout(d, press(d, s, "Power", {}), {}), "OFF");
+});
+
+test("Kite latches the first player and clears the pointer", () => {
+  const d = device("kite_response_console");
+  const colors = ["Red", "Amber", "Blue"];
+  for (const [i, first] of colors.entries()) {
+    const s = perform(d, [first, ...colors]);
+    assert.equal(readout(d, s, {}), first);
+    assert.equal(pose(d, s, {}).needle, (i + 1) / 3);
+    const reset = press(d, s, "Clear", {});
+    assert.equal(pose(d, reset, {}, "clear_cap").clear, 1);
+    assert.equal(pose(d, reset, {}).needle, 0);
+    assert.equal(readout(d, reset, {}), "Ready");
+  }
 });

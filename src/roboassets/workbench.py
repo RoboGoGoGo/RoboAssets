@@ -2,11 +2,14 @@
 
 from .originals import (
     arden,
+    bower,
+    bramble,
     cairn,
     ferry,
     finch,
     gull,
     kestrel,
+    kite,
     linden,
     meridian,
     oriole,
@@ -16,6 +19,7 @@ from .originals import (
     rill,
     rook,
     sora,
+    strait,
     tandem,
     wren,
 )
@@ -38,6 +42,10 @@ ORIGINALS = (
     porter.design,
     gull.design,
     relay.design,
+    strait.design,
+    bower.design,
+    bramble.design,
+    kite.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):
