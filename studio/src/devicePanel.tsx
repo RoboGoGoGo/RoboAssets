@@ -84,6 +84,14 @@ export function useDevice(
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
     }
+    if (device!.kind === "telegraph") {
+      for (const [key, action] of [
+        ["dot", "Dot"],
+        ["dash", "Dash"],
+      ]) {
+        if (next[key] >= 0.99 && (fractions[key] ?? 0) < 0.99) run(action);
+      }
+    }
     if (device!.joints.tuner && next.tuner !== fractions.tuner)
       set((s) => ({ ...s, value: 205 * next.tuner }));
   }
@@ -162,6 +170,9 @@ export function DevicePanel({
           : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "telegraph"
+          ? "Press the left paddle for a dot or the right for a dash. Clear erases the signal history. "
           : null}
         {device.kind === "charger"
           ? "Connect adds a simulated battery. Stop disconnects it. "

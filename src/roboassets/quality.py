@@ -115,6 +115,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in lib.workbench.DESIGNS:
+        return "workbench.py"
     if name in lib.catalog.captures.MODELS:
         return "data/captures.json"
     if name in lib.catalog.collection.daily.MODELS:

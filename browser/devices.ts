@@ -39,6 +39,7 @@ type Kind =
   | "calculator"
   | "scale"
   | "camera"
+  | "telegraph"
   | "pulse"
   | "meter"
   | "linear"
@@ -168,8 +169,10 @@ register("desk_lantern lamp rotary_dimmer", {
   kind: "light",
   emitter: "diffuser",
 });
+register("oriole_darkroom_safelight", { kind: "light", emitter: "diffuser" });
 register("signal_beacon", { kind: "light", emitter: "lens2" });
 register("pocket_radio", { kind: "radio" });
+register("kestrel_twin_paddle_key", { kind: "telegraph", emitter: "signal" });
 register("morse_key", {
   kind: "pulse",
   emitter: "plate",
@@ -262,7 +265,12 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "keyboard") {
+  if (kind === "telegraph") {
+    add("Dot", "dot_pad");
+    add("Dash", "dash_pad");
+    add("Stop");
+    add("Clear");
+  } else if (kind === "keyboard") {
     alphabet.forEach((row, r) =>
       [...row].forEach((k, c) => add(k, "key_" + r + "_" + c)),
     );
@@ -569,6 +577,13 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     s.running = false;
     return s;
   }
+  if (d.kind === "telegraph") {
+    s.running = true;
+    s.elapsed = 0;
+    s.seconds = k === "Dot" ? 0.3 : 0.9;
+    s.text = (s.text + (k === "Dot" ? "." : "-")).slice(-32);
+    return s;
+  }
   if (electronicPress(d, s, k)) return s;
   if (d.kind === "keyboard" || d.kind === "keypad") {
     if (k === "⇧") s.shift = !s.shift;
@@ -632,7 +647,8 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
   const s = { ...prev };
   if (blocked(d, q))
     return { ...s, running: false, message: "Interlock stopped cycle" };
-  const timer = d.kind === "microwave" || d.kind === "timer";
+  const timer =
+    d.kind === "telegraph" || d.kind === "microwave" || d.kind === "timer";
   const remaining = timer
     ? s.seconds
     : d.duration
@@ -674,6 +690,8 @@ export function readout(d: Device, s: State, q: Positions): string {
   if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
+    case "telegraph":
+      return s.text || "Ready";
     case "keyboard":
     case "keypad":
     case "mouse":
@@ -734,6 +752,10 @@ export function readout(d: Device, s: State, q: Positions): string {
 export function pose(d: Device, s: State, q: Positions): Positions {
   const out = { ...q };
   if (!s.count) return out;
+  if (d.kind === "telegraph") {
+    out.dot = Number(s.running && s.last === "Dot");
+    out.dash = Number(s.running && s.last === "Dash");
+  }
   if (d.joints.control) out.control = Number(s.running);
   if (d.id === "slot_toaster") out.carriage = Number(s.running);
   if (d.kind === "linear") out.carriage = s.elapsed / d.duration!;

@@ -24,6 +24,7 @@ test("single joint positions match native pulse and release", () => {
     ["laptop", 1, 0.30937507305547934, 0.24255324576867515],
     ["writing_desk", 5, 0.03424704007385889, 0.049773972132808354],
     ["parallel_gripper", 1, 0.03161272489312724, 0.03679508140724322],
+    ["kestrel_twin_paddle_key", 0.03, 0.028850155828472376, 0],
     ["morse_key", 2, 0.002437783244899311, 0],
   ]) {
     const item = catalog.items.find((i) => i.name === name);
@@ -81,6 +82,6 @@ test("every non-rig joint responds to its suggested effort and stays within its 
   assert.equal(habitatJoints, 1440);
   assert.equal(craftJoints, 2460);
   assert.equal(operateJoints, 6800);
-  assert.equal(presets, 5779);
-  assert.equal(count, 18099);
+  assert.equal(presets, 5781);
+  assert.equal(count, 18103);
 });

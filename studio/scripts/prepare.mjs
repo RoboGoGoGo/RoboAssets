@@ -331,6 +331,7 @@ const downloads = [
   "spaces200",
   "home200",
   "studio200",
+  "workbench",
   "refrigerators",
   "quality",
   "sizes",

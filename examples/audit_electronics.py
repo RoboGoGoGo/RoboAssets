@@ -83,6 +83,8 @@ def report(path):
                     "review": "resolve product review",
                     "active": "inspect close-up",
                 }[status]
+            elif visual == "original":
+                step = "verify task in scene"
             elif visual == "template":
                 step = "consolidate variants"
             else:

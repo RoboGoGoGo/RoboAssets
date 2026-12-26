@@ -55,6 +55,26 @@ try {
   await page.getByLabel("Electronics visual review").waitFor();
   await control("Reset device").click();
   assert.equal(await output.innerText(), "0.00");
+  await visit("kestrel_twin_paddle_key&sort=latest");
+  await control("Dot").click();
+  await control("Dash").click();
+  assert.equal(await output.innerText(), ".-");
+  await control("Clear").click();
+  assert.equal(await output.innerText(), "Ready");
+  await visit("oriole_darkroom_safelight&sort=latest");
+  await control("Power on").click();
+  await control("Dim").click();
+  assert.match(await output.innerText(), /50%/);
+  const tilt = page.getByRole("slider", { name: "Tilt", exact: true });
+  await tilt.press("End");
+  const tilted = await visual(["diffuser", "switch", "rim"]);
+  assert(
+    tilted.materials.some(
+      (m) => m.emissiveFactor?.[0] > 0 && m.emissiveFactor[1] < 0.05,
+    ),
+  );
+  await control("Stop").click();
+  assert.equal(await output.innerText(), "OFF");
   await visit("tripod_propeller_fan&reuse=archive");
   await control("Run fan").click();
   await control("Faster").click();

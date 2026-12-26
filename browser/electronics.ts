@@ -934,6 +934,7 @@ export function electronicPress(d: Device, s: State, k: string) {
   const step = (v: number, inc: number, max = 100) =>
     Math.max(0, Math.min(max, v + inc));
   if (k === d.start) {
+    if (d.id === "oriole_darkroom_safelight") s.tone = "Safelight";
     if (d.kind === "charger" && s.value >= 100) s.message = "Replace battery";
     else if (d.kind === "printer" && !s.queue) s.message = "Queue empty";
     else {

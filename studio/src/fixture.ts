@@ -34,7 +34,11 @@ function fixture(asset: Asset, joint: FixtureJoint, behavior: string | null) {
     stiffness = 0,
     preload = 0;
   // Mechanical return springs from roboassets.systems and powered.
-  if (behavior === "spring_press" && name === "stamp") {
+  if (joint.spring) {
+    stiffness = joint.spring.stiffness;
+    preload = -stiffness * joint.spring.rest;
+    damping += joint.spring.damping;
+  } else if (behavior === "spring_press" && name === "stamp") {
     stiffness = 10 / travel;
     preload = mass * 9.81 + resistance + 0.6;
     damping += 4;

@@ -194,6 +194,7 @@ export type Pack = {
     | "motion200"
     | "objects200"
     | "spaces200"
+    | "workbench"
     | "refrigerators"
     | "quality"
     | "sizes"

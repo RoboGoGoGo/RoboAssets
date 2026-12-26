@@ -597,6 +597,11 @@ export function Downloads() {
       "mustard_squeeze_bottle",
       `${format(catalog.models.filter((m) => m.supplement === "retail expansion").length)} products including electronics, tools, groceries and lab bottles with GLB and GGG files, previews and dimensions.`,
     ],
+    workbench: [
+      "Workbench originals",
+      "kestrel_twin_paddle_key",
+      "Individually authored mechanisms with native joints, GLBs and previews.",
+    ],
     refrigerators: [
       "Refrigerators",
       "refrigerator_french_door",

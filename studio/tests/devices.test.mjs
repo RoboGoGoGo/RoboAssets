@@ -33,9 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 991);
-  assert.equal(models.length, 2452);
-  assert.equal(cards.length, 627);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 993);
+  assert.equal(models.length, 2454);
+  assert.equal(cards.length, 629);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -314,4 +314,31 @@ test("shape review is specific to a named device and retains physical findings",
     "scan_razer_blackwidow_stealth_2014_keyboard",
   ])
     assert.equal(catalog.byName.get(id).quality.status, "grasp");
+});
+test("Kestrel paddle timing, independent travel, signal history and stop", () => {
+  const d = device("kestrel_twin_paddle_key");
+  assert.equal(d.emitter, "signal");
+  let s = perform(d, [d.bindings.dot_pad]);
+  assert.deepEqual(pose(d, s, {}), { dot: 1, dash: 0 });
+  s = advance(d, s, 0.3, {});
+  assert(!s.running);
+  s = press(d, s, d.bindings.dash_pad, {});
+  assert.deepEqual(pose(d, s, {}), { dot: 0, dash: 1 });
+  assert(advance(d, s, 0.89, {}).running);
+  assert(!advance(d, s, 0.9, {}).running);
+  assert.equal(readout(d, s, {}), ".-");
+  assert.deepEqual(pose(d, press(d, s, "Stop", {}), {}), { dot: 0, dash: 0 });
+  assert.deepEqual(press(d, s, "Clear", {}), initial());
+});
+test("Oriole power and dimming preserve the aim and red filter", () => {
+  const d = device("oriole_darkroom_safelight");
+  assert.equal(d.emitter, "diffuser");
+  const s = perform(d, [d.bindings.switch, "Dim"]);
+  assert.equal(s.tone, "Safelight");
+  assert.equal(s.brightness, 50);
+  assert.deepEqual(pose(d, s, { tilt: 0.7 }), { tilt: 0.7, control: 1 });
+  assert.deepEqual(pose(d, press(d, s, "Stop", {}), { tilt: 0.7 }), {
+    tilt: 0.7,
+    control: 0,
+  });
 });

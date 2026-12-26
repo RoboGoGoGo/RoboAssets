@@ -25,7 +25,12 @@ import {
 } from "./release.mjs";
 const pack = process.argv[2]?.slice(2);
 const travel = process.argv.includes("--travel");
-if (travel && !operatePacks.includes(pack) && pack !== "sewing100")
+if (
+  travel &&
+  !operatePacks.includes(pack) &&
+  pack !== "sewing100" &&
+  pack !== "workbench"
+)
   throw Error("Choose an Operate pack or sewing100 for travel views");
 const staged = [
   "retail",
@@ -43,6 +48,7 @@ const staged = [
   "objects200",
   "spaces200",
   "home200",
+  "workbench",
   "refrigerators",
 ].includes(pack)
   ? unzipSync(readFileSync(`generated/${pack}.zip`))

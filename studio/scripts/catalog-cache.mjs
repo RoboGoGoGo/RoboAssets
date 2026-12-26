@@ -49,6 +49,7 @@ export function catalogState(version) {
       "spaces200",
       "home200",
       "studio200",
+      "workbench",
       "refrigerators",
       "quality",
       "sizes",

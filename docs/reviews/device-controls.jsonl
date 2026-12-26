@@ -935,6 +935,8 @@
 {"version":1,"id":"pbr_lagan_compact","kind":"chill","start":"Cool","target":4,"actions":["Cool","Stop"],"bindings":{},"joints":{"door_1":1.48},"guarded":[]}
 {"version":1,"id":"pbr_numrerad_wine","kind":"chill","start":"Cool","target":12,"actions":["Cool","Stop"],"bindings":{},"joints":{"door_1":1.48},"guarded":[]}
 {"version":1,"id":"pbr_tillreda_mini","kind":"chill","start":"Cool","target":4,"actions":["Cool","Stop"],"bindings":{},"joints":{"door_1":1.48},"guarded":[]}
+{"version":1,"id":"kestrel_twin_paddle_key","kind":"telegraph","emitter":"signal","actions":["Dot","Dash","Stop","Clear"],"bindings":{"dot_pad":"Dot","dash_pad":"Dash"},"joints":{"dot":0.028850155828472376,"dash":0.028850155828472376},"guarded":[]}
+{"version":1,"id":"oriole_darkroom_safelight","kind":"light","emitter":"diffuser","start":"Power on","actions":["Power on","Stop","Dim","Brighten"],"bindings":{"switch":"Power on"},"joints":{"tilt":1.31,"control":0.018},"guarded":[]}
 {"version":1,"id":"refrigerator_column","kind":"chill","start":"Cool","target":4,"actions":["Cool","Stop"],"bindings":{},"joints":{"door":1.48},"guarded":[],"display":"door_display"}
 {"version":1,"id":"refrigerator_top_freezer","kind":"chill","start":"Cool","target":4,"actions":["Cool","Stop"],"bindings":{},"joints":{"door":1.48,"freezer":1.48},"guarded":[],"display":"door_display"}
 {"version":1,"id":"refrigerator_bottom_freezer","kind":"chill","start":"Cool","target":4,"actions":["Cool","Stop"],"bindings":{},"joints":{"door":1.48,"drawer_0":0.45672},"guarded":[],"display":"door_display"}

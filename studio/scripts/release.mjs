@@ -226,7 +226,10 @@ export function supplement(files, version, pack = "retail") {
   assert.equal(index.version, version);
   assert.equal(index.units, "mm");
   return index.models.map((row) => {
-    if (pack === "refrigerators") {
+    if (pack === "workbench") {
+      assert.equal(row.product, null);
+      assert.equal(row.motion === "articulated", !!row.joints?.length);
+    } else if (pack === "refrigerators") {
       assert.equal(row.family, pack);
       assert(row.joints?.length);
     } else if (
@@ -365,6 +368,14 @@ export function release(version = releaseVersion()) {
       retailPreviews[entry.name + ".webp"] =
         files["previews/" + entry.name + ".webp"];
     }
+  }
+  const bench = unzipSync(readFileSync(`../docs/workbench-${version}.zip`));
+  for (const entry of supplement(bench, version, "workbench")) {
+    assert(!names.has(entry.name), entry.name);
+    names.add(entry.name);
+    extra.push(entry);
+    retailPreviews[entry.name + ".webp"] =
+      bench["previews/" + entry.name + ".webp"];
   }
   entries.push(...extra);
   addPatterns(entries);

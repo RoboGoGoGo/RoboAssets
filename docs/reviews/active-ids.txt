@@ -3940,6 +3940,7 @@ kent_7t
 kent_fot
 kent_r7t
 kent_slim_jim
+kestrel_twin_paddle_key
 ketchup
 ketchup_squeeze_bottle
 kettlebell
@@ -4464,6 +4465,7 @@ order_packing_bench_1220mm
 order_tote
 ore_wagon_62mm
 organizer
+oriole_darkroom_safelight
 ottoman
 outdoor_speaker_120mm
 output_flange

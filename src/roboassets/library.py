@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache, partial
 from importlib.resources import files
 
-from . import appliances, catalog, powered, refrigerators, softgoods, workspace
+from . import appliances, catalog, powered, refrigerators, softgoods, workbench, workspace
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -242,6 +242,24 @@ def _entries():
             else getattr(design, "interactions", ("open", "close", "pull", "place")),
             mechanisms=design.mechanisms,
         )
+    yield Entry(
+        "kestrel_twin_paddle_key",
+        "electronics",
+        "articulated",
+        "workplace",
+        ("press", "release", "signal"),
+        ("brass", "steel", "polymer"),
+        ("hinge",),
+    )
+    yield Entry(
+        "oriole_darkroom_safelight",
+        "room_lighting",
+        "articulated",
+        "workplace",
+        ("slide", "switch", "aim", "tilt"),
+        ("steel", "polymer", "glass"),
+        ("hinge", "slide"),
+    )
     for name, recipe in refrigerators.DESIGNS.items():
         yield Entry(
             name,
@@ -445,6 +463,8 @@ def load(name, *, fidelity="L0"):
         return replace(build_fixture(name), name=name)
     if name in catalog.collection.ARTICULATED:
         return catalog.collection.recipe(name).asset(name)
+    if name in workbench.DESIGNS:
+        return workbench.DESIGNS[name]()
     if name in refrigerators.DESIGNS:
         return refrigerators.build(name)
     if name in _BASE:

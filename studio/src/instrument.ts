@@ -16,6 +16,7 @@ const lightColors: Record<string, number> = {
   "Cool white": 0xddeaff,
   Blue: 0x4488ff,
   Rose: 0xff6494,
+  Safelight: 0xff0900,
 };
 type Attach = (
   key: string,

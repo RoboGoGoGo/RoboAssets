@@ -2225,6 +2225,8 @@ signal_terminal,charging_hub_110mm,0.95028,earth_terminal,0.98478
 battery_bus,travel_camera_110mm,0.84896,heater_terminal,0.94612
 relay_base,feedthrough_block,0.87208,speaker_terminal,0.99121
 heater_terminal,table_radio_180mm,0.88068,feedthrough_block,0.98038
+kestrel_twin_paddle_key,electronic_load,0.74488,pancake_field_camera,0.77247
+oriole_darkroom_safelight,plinth_quad_cabinet,0.71904,dock_field_radio,0.77821
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363
@@ -2242,4 +2244,4 @@ morse_key,tilt_frame_media_projector,0.81386,graphic_eq_field_stereo,0.88655
 air_purifier,pa_cabinet,0.94807,ikea_80605034,0.984
 rotary_dimmer,transformer_block,0.79549,signal_beacon,0.89399
 bench_supply,cooling_bank_cinema_projector,0.93943,impedance_meter,0.96243
-bench_screw_press,keypad_pocket_radio,0.66079,keypad_band_receiver,0.67578
+bench_screw_press,keypad_pocket_radio,0.66079,oriole_darkroom_safelight,0.70394

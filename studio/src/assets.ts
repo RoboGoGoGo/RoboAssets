@@ -87,6 +87,7 @@ export type FixtureJoint = Pick<Joint, "name" | "axis" | "travel" | "pivot"> & {
   handle: Vec3;
   damping: number;
   resistance: number;
+  spring?: { stiffness: number; rest: number; damping: number } | null;
 };
 type NativeModel = {
   name: string;
