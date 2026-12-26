@@ -10385,6 +10385,10 @@ gale_cup_anemometer,gale_cup_anemometer,electronics,articulated,,5,pass,,electro
 tern_impulse_sealer,tern_impulse_sealer,electronics,articulated,,3,pass,,electronics,simulation,17108,1,15,8,4,0,sealer,3,3
 vesper_coffee_press,vesper_coffee_press,coffee_equipment,articulated,,2,pass,,kitchen,simulation,54838,1,11,5,4,0,,0,0
 pinion_angle_plate,pinion_angle_plate,electronics,articulated,,4,pass,,electronics,simulation,23542,1,16,9,4,0,inclinometer,3,3
+mallow_pet_feeder,mallow_pet_feeder,electronics,articulated,,4,pass,,electronics,simulation,22096,1,14,6,2,0,feeder,3,3
+brook_paw_fountain,brook_paw_fountain,flow_controls,articulated,spring_water,1,pass,,machinery,simulation,22174,1,10,4,3,0,fountain,3,3
+gable_roadside_mailbox,gable_roadside_mailbox,streetscape,articulated,,2,pass,,architecture,simulation,14390,1,11,6,5,0,,0,0
+cove_entry_intercom,cove_entry_intercom,electronics,articulated,,4,pass,,electronics,simulation,18154,1,19,9,4,0,intercom,4,4
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

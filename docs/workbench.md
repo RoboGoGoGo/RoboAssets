@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Twenty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Twenty-nine new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -175,6 +175,30 @@ The [French press](http://localhost:3019/?id=pbr_french_press) is a hand-held ju
 
 The [angle plate](http://localhost:3019/?id=angle_plate) is a fixed square. Pinion has a hinged table with a low stop, two grip strips and a graduated dial. Move **Tilt** between 0 and 90 degrees. The dial moves with the table. **Power** enables a digital readout. **Relative** sets a local zero, so lowering the plate then gives a negative reading. **Hold** freezes the display at any angle. Release Hold before switching back to absolute angles. The mounting sockets are decorative and hinge friction is estimated.
 
+## [Mallow pet feeder](http://localhost:3019/?sort=latest&id=mallow_pet_feeder)
+
+![Mallow at the first bowl](workbench/mallow_pet_feeder.webp) ![Mallow with all three wells accessible](workbench/mallow_pet_feeder-travel.webp)
+
+The [slow feeder](http://localhost:3019/?id=slow_feeder) has a rectangular maze. Mallow has three captive wells with one, two and three raised dots. **Open / close** lifts the cover to load them. Close it and press **Next bowl** to rotate the tray clockwise through 120 degrees in one second. **Stop** pauses the tray. Next bowl resumes toward the next centered well. Opening the cover cancels motor travel. The Studio interlock still permits turning the tray by hand. Bowl contacts are approximate. No food or automatic feeding schedule is included.
+
+## [Brook paw fountain](http://localhost:3019/?sort=latest&id=brook_paw_fountain)
+
+![Brook at rest](workbench/brook_paw_fountain.webp) ![Pedal depressed](workbench/brook_paw_fountain-travel.webp)
+
+Compare the upright [drinking fountain](http://localhost:3019/?id=drinking_fountain). Brook sits low on a circular skid with a spun bowl and a wide textured pedal. **Tap** gives a 0.3 second pulse. **Hold down** and **Release** control longer delivery. Studio estimates the total in mL using a nominal full flow of 69.56 mL/s. Reset device to replenish the 15 L supply. Python L2 simulates the return spring and transfer between two tanks. Tests verify zero flow after release and conservation of volume during a pulse. The drain is decorative. No fluid surface is rendered.
+
+## [Gable roadside mailbox](http://localhost:3019/?sort=latest&id=gable_roadside_mailbox)
+
+![Gable closed](workbench/gable_roadside_mailbox.webp) ![Gable shelf down and pickup flag raised](workbench/gable_roadside_mailbox-travel.webp)
+
+The [archived mailbox](http://localhost:3019/?id=pbr_umbra_postino_mailbox&reuse=archive) is open at the top and the [mail locker](http://localhost:3019/?id=mail_locker) has six side hinges. Gable has a hollow barrel roof and a front that folds down to form a loading shelf. Lower **Door**, slide mail over the floor ribs and close it. Raise **Flag** independently for pickup. The handle clears the mounting surface by 8.5 mm. The arched surfaces use narrow box contacts. Mail and pickup detection are omitted.
+
+## [Cove entry intercom](http://localhost:3019/?sort=latest&id=cove_entry_intercom)
+
+![Cove with the camera exposed](workbench/cove_entry_intercom.webp) ![Cove with the lens shielded](workbench/cove_entry_intercom-travel.webp)
+
+Compare the [doorbell](http://localhost:3019/?id=doorbell_button). Cove has a canopy, a sliding shield above the speaker grille and three independent keys. **Call** starts a two-second simulated connection. **Mic** mutes or unmutes an active session. **End call** also cancels dialing. Drag **Shutter** or select **Privacy** to cover the lens. The 54 mm stroke is independent of microphone state. There is no recording, audio, video or network connection.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -189,7 +213,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All twenty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All twenty-nine GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

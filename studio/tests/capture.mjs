@@ -62,6 +62,11 @@ try {
       ["basket_wall", "piston", "pull"],
     ],
     ["bramble_coffee_doser", ["Lid", "Dose"], ["pull", "cover", "shutter"]],
+    [
+      "gable_roadside_mailbox",
+      ["Door", "Flag"],
+      ["grip", "pennant", "brow", "vault"],
+    ],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
     ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
@@ -107,6 +112,30 @@ try {
   assert.equal(await output.innerText(), "H 5.00 kg");
   await control("Hold").click();
   assert.equal(await output.innerText(), "0.00 kg");
+  await visit("cove_entry_intercom&sort=latest");
+  await control("Privacy").click();
+  assert.equal(await output.innerText(), "PRIVATE");
+  await control("Call").click();
+  await page.getByText("VOICE", { exact: true }).waitFor({ timeout: 6000 });
+  await control("Mic").click();
+  assert.equal(await output.innerText(), "MUTED");
+  await control("End call").click();
+  await visual(["shield", "call_cap", "finger"]);
+  await visit("brook_paw_fountain&sort=latest");
+  await control("Tap").click();
+  await page.getByText("21 mL", { exact: true }).waitFor({ timeout: 6000 });
+  await control("Hold down").click();
+  await control("Release").click();
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await visual(["pad", "tap", "basin"]);
+  await visit("mallow_pet_feeder&sort=latest");
+  await control("Open / close").click();
+  await control("Next bowl").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await control("Open / close").click();
+  await control("Next bowl").click();
+  await page.getByText("BOWL 2", { exact: true }).waitFor({ timeout: 6000 });
+  await visual(["cover", "bowl_1", "tray"]);
   await visit("pinion_angle_plate&sort=latest");
   const plateTilt = page.getByRole("slider", { name: "Tilt", exact: true });
   await control("Power").click();

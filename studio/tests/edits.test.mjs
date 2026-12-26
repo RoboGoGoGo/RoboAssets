@@ -92,7 +92,7 @@ test("Studio edits preserve the native geometry and links of every active preset
       appendFileSync(output, Buffer.concat([bytes, Buffer.from("\n")]));
     count++;
   }
-  assert.equal(count, 11681);
-  assert.equal(parts, 286012);
-  assert.equal(textured, 4749);
+  assert.equal(count, 11685);
+  assert.equal(parts, 286189);
+  assert.equal(textured, 4753);
 });

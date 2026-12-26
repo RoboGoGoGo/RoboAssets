@@ -35,10 +35,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1007,
+    1010,
   );
-  assert.equal(models.length, 2468);
-  assert.equal(cards.length, 643);
+  assert.equal(models.length, 2471);
+  assert.equal(cards.length, 646);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -594,4 +594,51 @@ test("Pinion preserves the reference when the plate moves during Hold", () => {
   s = press(d, s, "Hold", q);
   assert.equal(readout(d, s, q), "Δ 0.0°");
   assert.equal(readout(d, press(d, s, "Relative", q), q), "45.0°");
+});
+
+test("Mallow resumes interrupted indexing and stops on lid opening", () => {
+  const d = device("mallow_pet_feeder");
+  let s = advance(d, perform(d, ["Next bowl"]), 0.25, {});
+  s = press(d, s, "Stop", {});
+  assert.equal(readout(d, s, {}), "PAUSED");
+  const angle = pose(d, s, {}).tray;
+  s = press(d, s, "Open / close", {});
+  s = press(d, s, "Next bowl", {});
+  assert.equal(s.running, false);
+  assert.equal(pose(d, s, {}).tray, angle);
+  s = press(d, s, "Open / close", {});
+  for (const index of [2, 3, 1, 2]) {
+    s = advance(d, press(d, s, "Next bowl", {}), 1.1, {});
+    assert.equal(readout(d, s, {}), "BOWL " + index);
+  }
+  s = press(d, s, "Next bowl", {});
+  assert.equal(press(d, s, "Open / close", {}).running, false);
+});
+
+test("Brook meters a short tap and releases at the supply limit", () => {
+  const d = device("brook_paw_fountain");
+  let s = advance(d, perform(d, ["Tap"]), 1, {});
+  assert.equal(readout(d, s, {}), "21 mL");
+  assert.equal(pose(d, s, {}).valve, 0);
+  s = advance(d, press(d, s, "Hold down", {}), 1, {});
+  assert.equal(readout(d, s, {}), "90 mL");
+  const rest = press(d, s, "Release", {});
+  assert.equal(advance(d, rest, 1, {}), rest);
+  s = advance(d, s, 300, {});
+  assert.equal(s.memory, 15000);
+  assert.equal(s.running, false);
+});
+
+test("Cove cancels dialing and changes camera and mic states independently", () => {
+  const d = device("cove_entry_intercom");
+  let s = perform(d, ["Call", "End call"]);
+  assert.equal(readout(d, advance(d, s, 3, {}), {}), "READY");
+  s = advance(d, press(d, s, "Call", {}), 2, {});
+  assert.equal(readout(d, s, {}), "TALK");
+  s = press(d, s, "Privacy", {});
+  assert.equal(readout(d, s, {}), "VOICE");
+  s = press(d, s, "Mic", {});
+  assert.equal(readout(d, s, {}), "MUTED");
+  assert.equal(pose(d, s, {}).shutter, 1);
+  assert.equal(readout(d, press(d, s, "End call", {}), {}), "PRIVATE");
 });

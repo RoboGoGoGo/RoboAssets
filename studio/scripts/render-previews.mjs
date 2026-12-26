@@ -164,6 +164,8 @@ try {
         }));
     }
     // Only one hatch may be raised. Inspect the opposite side with --rear.
+    if (travel && name === "mallow_pet_feeder")
+      posed = posed.filter((j) => j.name === "lid");
     if (travel && name === "relay_parcel_hatch") {
       const side = rear ? "rear" : "front";
       posed = posed.filter((j) => j.name === side || j.name === side + "_up");

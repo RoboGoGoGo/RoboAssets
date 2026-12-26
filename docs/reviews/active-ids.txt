@@ -318,6 +318,7 @@ bridge_stationer_writing_desk
 bridge_valet_writing_desk
 brioche_tin_loaf_108mm
 broach_station
+brook_paw_fountain
 brown_sugar
 brownie_pan_310mm
 brulee_dish_85mm
@@ -695,6 +696,7 @@ counting_stack_106mm
 coupling_stud
 coupon_nest
 courtyard_castle_180mm
+cove_entry_intercom
 craft_bench
 craft_box
 craft_ink_pad_95mm
@@ -1212,6 +1214,7 @@ fuel_filter_90mm
 fulfillment_table_1220mm
 full_hotel_pan
 full_pan_cover
+gable_roadside_mailbox
 gait_timing_gate
 gale_cup_anemometer
 gallery_archive_console
@@ -4203,6 +4206,7 @@ mail_sorter
 mailer
 mailroom_station_1220mm
 maki_platter_192mm
+mallow_pet_feeder
 mantel_clock
 manual_wheelchair
 map_drawers

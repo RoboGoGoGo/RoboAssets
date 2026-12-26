@@ -560,3 +560,64 @@ def test_pinion_needle_and_plate_share_the_quadrant():
         table = p["table"]
         low = t[2] @ np.array([*table.center, 1]) - abs(t[2, :3]) @ table.half
         assert low > 0.0427
+
+
+def test_mallow_access_window_and_positions():
+    from roboassets.originals.mallow import shells
+
+    m = ra.load("mallow_pet_feeder")
+    p = {v.name: v for v in m.parts}
+    v, f, n, _ = shells(m)["cover"]
+    a, b, c = v[f].transpose(1, 0, 2)
+    assert np.min(np.sum(np.cross(b - a, c - a) * n[f[:, 0]], axis=1)) > 0
+    assert np.min(np.linalg.norm(v[:, :2] + (0, 0.081), axis=1)) == pytest.approx(0.0525)
+    tray = m.joints[0]
+    for i in range(3):
+        bowl = p[f"bowl_{i}"]
+        target = tray.transform(i * tray.travel / 3) @ np.array([*bowl.center, 1])
+        np.testing.assert_allclose(target[:2], (0, -0.081), atol=1e-9)
+        assert bowl.center[2] + bowl.half[2] < 0.071
+
+
+def test_brook_return_and_water_transfer():
+    pytest.importorskip("robophysics")
+    m = ra.load("brook_paw_fountain", fidelity="L2")
+    w = ra.make_world([ra.Place("brook", m)], dt=0.001)
+    for effort in (0, 25, 0):
+        s = w.step({w.key("brook.valve", "effort"): effort}, steps=300)
+        assert (s[w.key("brook.flow", "flow")] > 0) == (effort > 0)
+        assert s[w.key("brook.valve", "q")] == pytest.approx(0.01 if effort else 0)
+        assert sum(
+            s[w.key("brook." + tank, "volume")] for tank in ["supply", "basin"]
+        ) == pytest.approx(0.015)
+    assert s[w.key("brook.basin", "volume")] == pytest.approx(0.000021, abs=0.000001)
+
+
+def test_gable_opening_and_mount_clearance():
+    from roboassets.originals.gable import shells
+
+    m = ra.load("gable_roadside_mailbox")
+    for v, f, n, _ in shells(m).values():
+        a, b, c = v[f].transpose(1, 0, 2)
+        assert np.all(np.sum(np.cross(b - a, c - a) * n[f[:, 0]], axis=1) > 0)
+    door, flag = m.joints
+    for q in np.linspace(0, door.travel, 81):
+        t = door.transform(q)
+        for part in m.parts:
+            if part.link == "door":
+                assert t[2] @ np.array([*part.center, 1]) - abs(t[2, :3]) @ part.half > 0.008
+            elif part.link == "flag":
+                assert part.center[0] - part.half[0] > 0.104
+    assert (flag.transform(flag.travel) @ np.array([*flag.handle, 1]))[2] > 0.3
+
+
+def test_cove_shield_clears_optics():
+    m = ra.load("cove_entry_intercom")
+    p = {part.name: part for part in m.parts}
+    cover = p["shield"]
+    for name in ("ring", "lens", "pupil", "coat", "bezel"):
+        lens = p[name]
+        assert cover.center[1] + cover.half[1] < lens.center[1] - lens.half[1]
+        assert cover.center[0] - cover.half[0] > lens.center[0] + lens.half[0]
+        assert cover.center[0] - m.joints[0].travel == pytest.approx(lens.center[0])
+        assert cover.half[0] > lens.half[0]
