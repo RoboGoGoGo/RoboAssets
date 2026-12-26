@@ -1,7 +1,7 @@
 import * as T from "three";
 
 export type Pattern = "oak" | "oak_cross" | "stone" | "brushed";
-type Tile = Exclude<Pattern, "oak_cross">;
+type Tile = Exclude<Pattern, "oak_cross"> | "satin";
 const size = 256;
 const pixels = new Map<Tile, Uint8Array>();
 
@@ -28,6 +28,8 @@ function noise(u: number, v: number, w: number, h: number) {
 function intensity(tile: Tile, u: number, v: number) {
   // Fine tool marks vary the width of reflected highlights across the grain.
   // A lower-frequency pass breaks up the long strokes at grazing angles.
+  if (tile === "satin")
+    return 0.86 + 0.11 * noise(u, v, 16, 16) + 0.15 * noise(u, v, 256, 256);
   if (tile === "brushed")
     return 0.8 + 0.29 * noise(u, v, 4, 256) + 0.12 * noise(u, v, 16, 64);
   if (tile === "stone")
@@ -61,6 +63,9 @@ function texture(tile: Tile) {
         Math.floor(i / size) / size,
       );
       data.fill(Math.min(255, Math.round(255 * value)), 4 * i, 4 * i + 3);
+      // glTF packs roughness in green and metallic in blue. Leave metallic
+      // at unity so the material retains the authored metallic factor.
+      if (tile === "satin" || tile === "brushed") data[4 * i + 2] = 255;
       data[4 * i + 3] = 255;
     }
     pixels.set(tile, data);
@@ -78,7 +83,7 @@ function texture(tile: Tile) {
 // faces too, keeping the welded edges and the original triangle count.
 function coordinates(
   geometry: T.BufferGeometry,
-  pattern: Pattern,
+  pattern: Pattern | "satin",
   name: string,
 ) {
   const p = geometry.getAttribute("position");
@@ -89,11 +94,13 @@ function coordinates(
   const across = (along + 1) % 3,
     depth = (along + 2) % 3;
   const [length, width] =
-    pattern === "brushed"
-      ? [0.21, 0.085]
-      : pattern === "stone"
-        ? [0.38, 0.38]
-        : [0.86, 0.32];
+    pattern === "satin"
+      ? [0.16, 0.16]
+      : pattern === "brushed"
+        ? [0.21, 0.085]
+        : pattern === "stone"
+          ? [0.38, 0.38]
+          : [0.86, 0.32];
   // Offset repeated boards and tiles deterministically by placement and part.
   let seed = 0;
   for (const ch of name) seed = Math.imul(seed, 31) + ch.charCodeAt(0);
@@ -119,15 +126,27 @@ export function applyFinishes(
   root.traverse((node) => {
     if (!(node instanceof T.Mesh)) return;
     const name = node.userData.name ?? node.name;
-    const pattern = patterns[name];
+
     const source = node.material;
     if (
-      !Object.hasOwn(patterns, name) ||
       !(source instanceof T.MeshStandardMaterial) ||
       source.map ||
+      source.normalMap ||
+      source.roughnessMap ||
+      source.metalnessMap ||
+      source.transparent ||
       node.geometry.hasAttribute("uv")
     )
       return;
+    // Preserve authored textures, UVs and glossy finishes. Subtle, metric
+    // variation keeps otherwise uniform satin surfaces from reflecting as
+    // a single perfect sheet. Keep the original base colour and mean roughness.
+    const pattern = Object.hasOwn(patterns, name)
+      ? patterns[name]
+      : source.roughness >= 0.24 && source.roughness <= 0.7
+        ? "satin"
+        : undefined;
+    if (!pattern) return;
     const tile = pattern === "oak_cross" ? "oak" : pattern;
     if (!maps.has(tile)) maps.set(tile, texture(tile));
     // GLB can share a single PBR material across plain and patterned parts.
@@ -135,8 +154,11 @@ export function applyFinishes(
     let material = variants.get(key);
     if (!material) {
       material = source.clone();
-      if (tile === "brushed") {
-        material.roughnessMap = maps.get(tile)!;
+      if (tile === "satin") {
+        material.metalnessMap = material.roughnessMap = maps.get(tile)!;
+        material.roughness /= 0.86;
+      } else if (tile === "brushed") {
+        material.metalnessMap = material.roughnessMap = maps.get(tile)!;
         metals.push({ material, roughness: source.roughness });
         material.roughness /= 0.8;
       } else {
@@ -158,7 +180,9 @@ export function applyFinishes(
     if (enabled === detailed) return;
     detailed = enabled;
     for (const { material, roughness } of metals) {
-      material.roughnessMap = enabled ? maps.get("brushed")! : null;
+      material.metalnessMap = material.roughnessMap = enabled
+        ? maps.get("brushed")!
+        : null;
       material.roughness = enabled ? roughness / 0.8 : roughness;
       material.needsUpdate = true;
     }

@@ -1,0 +1,322 @@
+import { useEffect, useMemo, useState, type RefObject } from "react";
+import { zipSync, strToU8 } from "fflate";
+import {
+  advance,
+  bindDevice,
+  initial,
+  pose,
+  press,
+  readout,
+  type Positions,
+} from "../../browser/devices.ts";
+import { download, type Asset } from "./assets";
+import type { Item } from "./catalog";
+import type { Settings, Viewer } from "./viewer";
+
+type Recorder = RefObject<((action: object) => void) | undefined>;
+export function useDevice(
+  item: Item,
+  asset: Asset | undefined,
+  q: Positions,
+  actions: Recorder,
+) {
+  const device = useMemo(
+    () =>
+      item.kind === "model" && asset?.model
+        ? bindDevice(item, asset.model)
+        : undefined,
+    [item, asset],
+  );
+  const [state, set] = useState(initial);
+  const [down, hold] = useState("");
+  useEffect(() => {
+    if (!down) return;
+    const timer = setTimeout(() => hold(""), 180);
+    return () => clearTimeout(timer);
+  }, [down, state.count]);
+  useEffect(() => {
+    if (!device || !state.running) return;
+    set((s) => advance(device, s, 0, q));
+    let last = performance.now();
+    const timer = setInterval(
+      () => {
+        const now = performance.now();
+        const dt = (now - last) / 1000;
+        last = now;
+        set((s) => advance(device, s, dt, q));
+      },
+      device.kind === "motor" ? 50 : 150,
+    );
+    return () => clearInterval(timer);
+  }, [device, state.running, q]);
+  const fractions = useMemo(
+    () => (device ? pose(device, state, q) : q),
+    [device, state, q],
+  );
+  if (!device) return;
+  const text = readout(device, state, fractions);
+  function run(k: string, part?: string) {
+    actions.current?.({
+      kind: "press",
+      key: k,
+      part,
+      source: part ? "mesh" : "control",
+    });
+    set((s) => press(device!, s, k, q));
+    hold(
+      part ??
+        Object.keys(device!.bindings).find((p) => device!.bindings[p] === k) ??
+        "",
+    );
+  }
+  function manual(next: Positions) {
+    if (!Object.keys(next).length) {
+      actions.current?.({ kind: "reset" });
+      set(initial());
+      hold("");
+      return;
+    }
+    if (
+      device!.start &&
+      device!.joints.control &&
+      next.control !== fractions.control
+    ) {
+      if (next.control >= 0.5 && !state.running) run(device!.start);
+      if (next.control < 0.5 && state.running) run("Stop");
+    }
+    if (device!.joints.tuner && next.tuner !== fractions.tuner)
+      set((s) => ({ ...s, value: 205 * next.tuner }));
+  }
+  return {
+    device,
+    state,
+    run,
+    manual,
+    reset: () => {
+      actions.current?.({ kind: "reset" });
+      set(initial());
+      hold("");
+    },
+    fractions,
+    feedback: { text, down, on: state.running, value: state.value },
+  };
+}
+
+type Session = NonNullable<ReturnType<typeof useDevice>>;
+export function DevicePanel({
+  session,
+  reset,
+}: {
+  session: Session;
+  reset: () => void;
+}) {
+  const { device, state, run, feedback } = session;
+  return (
+    <section
+      className="inspector-section device-panel"
+      aria-label="Device controls"
+    >
+      <div className="section-head">
+        <h2>Operate</h2>
+        <button className="reset" onClick={reset}>
+          Reset device
+        </button>
+      </div>
+      <output data-running={state.running}>{feedback.text}</output>
+      <div className="robot-poses">
+        {device.actions.map((k) => (
+          <button
+            type="button"
+            className="btn"
+            key={k}
+            onClick={() => run(k)}
+            disabled={
+              k === "Stop"
+                ? !state.running
+                : state.running && (k === device.start || k === "Start")
+            }
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+      <p role="status">
+        {state.message ||
+          (state.running
+            ? "Running"
+            : state.last
+              ? "Last input · " + state.last
+              : "Ready")}
+      </p>
+      <p>
+        {Object.keys(device.bindings).length > 0
+          ? "Use the buttons or select a control on the model. "
+          : "Panel controls only. "}
+        Simulated outputs are estimates.
+      </p>
+    </section>
+  );
+}
+
+export function CapturePanel({
+  actions,
+  item,
+  viewer,
+  settings,
+  session,
+}: {
+  actions: Recorder;
+  item: Item;
+  viewer: Viewer;
+  settings: Settings;
+  session?: Session;
+}) {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
+  const unavailable =
+    settings.mode !== "solid" ||
+    !!settings.explode ||
+    settings.isolate ||
+    settings.driving ||
+    settings.dropping;
+  const [instruction, setInstruction] = useState("");
+  const [before, setBefore] = useState<{
+    frame: ReturnType<typeof frame>;
+    events: object[];
+    time: number;
+  }>();
+  useEffect(
+    () => () => {
+      actions.current = undefined;
+    },
+    [actions],
+  );
+  function frame() {
+    viewer.apply(settings);
+    const { png, ...camera } = viewer.capture();
+    const record = {
+      schema: "roboassets-observation/1",
+      id: item.name,
+      kind: item.kind,
+      origin: item.kind === "model" ? item.quality?.origin : undefined,
+      device: session?.device,
+      state: session?.state,
+      feedback: settings.feedback,
+      fractions: settings.fractions,
+      roomView: settings.roomView,
+      camera,
+    };
+    return { png, record };
+  }
+  function capture() {
+    const { png, record } = frame();
+    download(
+      zipSync(
+        {
+          "rgb.png": png,
+          "observation.json": strToU8(JSON.stringify(record, null, 2)),
+        },
+        { level: 0 },
+      ),
+      item.name + "-observation.zip",
+    );
+  }
+  function pair() {
+    const time = performance.now();
+    if (!before) {
+      const events: object[] = [];
+      setBefore({ frame: frame(), time, events });
+      actions.current = (action) =>
+        events.push({ ms: performance.now() - time, ...action });
+      return;
+    }
+    const after = frame();
+    const record = {
+      schema: "roboassets-transition/1",
+      instruction: instruction.trim(),
+      durationMs: time - before.time,
+      actions: before.events,
+      before: before.frame.record,
+      after: after.record,
+    };
+    download(
+      zipSync(
+        {
+          "before.png": before.frame.png,
+          "after.png": after.png,
+          "transition.json": strToU8(JSON.stringify(record, null, 2)),
+        },
+        { level: 0 },
+      ),
+      item.name + "-transition.zip",
+    );
+    cancel();
+  }
+  function cancel() {
+    actions.current = undefined;
+    setBefore(undefined);
+  }
+  async function save() {
+    setSaving(true);
+    setError(false);
+    try {
+      download(await viewer.visual(), item.name + "-posed.glb");
+    } catch (err) {
+      console.error("Pose export failed", err);
+      setError(true);
+    } finally {
+      setSaving(false);
+    }
+  }
+  return (
+    <section className="inspector-section">
+      <h2>Scene capture</h2>
+      <label className="capture-task">
+        Task instruction
+        <input
+          value={instruction}
+          placeholder="Start a ten-second cycle"
+          onChange={(e) => setInstruction(e.target.value)}
+        />
+      </label>
+      <div className="robot-poses">
+        <button
+          className="btn"
+          disabled={unavailable || !instruction.trim()}
+          onClick={pair}
+        >
+          {before ? "Save after and download pair" : "Capture before"}
+        </button>
+        {before && (
+          <button className="btn" onClick={cancel}>
+            Discard pair
+          </button>
+        )}
+      </div>
+      {before && (
+        <p role="status">
+          Before image saved locally. Operate the model, then capture the
+          result.
+        </p>
+      )}
+      <div className="robot-poses">
+        <button className="btn" disabled={unavailable} onClick={capture}>
+          Save image and state
+        </button>
+        <button className="btn" disabled={unavailable || saving} onClick={save}>
+          {saving ? "Exporting…" : "Save posed GLB"}
+        </button>
+      </div>
+      <p>
+        {unavailable
+          ? "Return to the complete solid view and stop motion tests to capture."
+          : "The image includes camera and action data in a separate JSON file. The GLB is a visual snapshot in metres."}
+      </p>
+      {error && (
+        <p role="alert">
+          Could not export this pose. The original file is available below.
+        </p>
+      )}
+    </section>
+  );
+}

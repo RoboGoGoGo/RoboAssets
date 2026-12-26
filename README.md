@@ -4,6 +4,8 @@
 
 **[3,839 active entries across 442 families](http://127.0.0.1:3019/)** · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
+[Operate 141 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
+
 Studio and command-line browsing exclude 11,940 template combinations and 4,890 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.

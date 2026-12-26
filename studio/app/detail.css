@@ -1170,3 +1170,47 @@
 .operation .sliders {
   margin-bottom: 14px;
 }
+
+.device-panel output {
+  display: block;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font: 500 17px/1.4 var(--mono);
+  background: #16252a;
+  color: #e1eff0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 8em;
+  overflow: auto;
+}
+.device-panel output[data-running="true"] {
+  color: #9ff3ca;
+}
+.device-panel .robot-poses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.device-panel .robot-poses .btn {
+  min-width: 36px;
+  padding: 6px 10px;
+}
+.device-panel p {
+  margin: 8px 0;
+}
+
+.capture-task {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.capture-task input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  color: inherit;
+  background: transparent;
+}

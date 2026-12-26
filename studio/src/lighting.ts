@@ -7,7 +7,7 @@ export function stageObject(
   object: T.Object3D,
   patterns?: Record<string, Pattern>,
 ) {
-  const metalDetail = patterns && applyFinishes(object, patterns);
+  const metalDetail = applyFinishes(object, patterns ?? {});
   const box = new T.Box3().setFromObject(object, true);
   const center = box.getCenter(new T.Vector3());
   const extent = box.getSize(new T.Vector3());

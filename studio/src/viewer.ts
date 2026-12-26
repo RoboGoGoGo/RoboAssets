@@ -1,3 +1,4 @@
+import { bindDevice } from "../../browser/devices.ts";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -48,7 +49,13 @@ export async function createViewer(
     releaseObject(root);
     signal.throwIfAborted();
   }
-  const assembly = createAssembly(asset, root);
+  const assembly = createAssembly(
+    asset,
+    root,
+    item.kind === "model" && asset.model
+      ? bindDevice(item, asset.model)
+      : undefined,
+  );
   const { group, extent, bounds, selectedBounds, scale, names } = assembly;
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -386,7 +393,8 @@ export async function createViewer(
       next.fractions !== prev.fractions ||
       next.mode !== prev.mode ||
       next.isolate !== prev.isolate ||
-      next.selected !== prev.selected;
+      next.selected !== prev.selected ||
+      next.feedback !== prev.feedback;
     if (poseChanged) {
       outline.visible = grid.visible = false;
       assembly.apply(next);
@@ -545,6 +553,51 @@ export async function createViewer(
   signal.addEventListener("abort", dispose, { once: true });
   return {
     drive,
+    async visual() {
+      const { GLTFExporter } =
+        await import("three/addons/exporters/GLTFExporter.js");
+      if (
+        disposed ||
+        current?.mode !== "solid" ||
+        current.explode ||
+        current.isolate
+      )
+        throw Error("Use the complete solid view");
+      assembly.metalDetail?.(true);
+      // Export the visual tree in its original metre frame. The parent holds
+      // Studio's normalization, selection boxes and invisible contact shapes.
+      const result = await new GLTFExporter().parseAsync(root.clone(), {
+        binary: true,
+        onlyVisible: true,
+      });
+      if (!(result instanceof ArrayBuffer)) throw Error("Expected binary glTF");
+      return new Uint8Array(result);
+    },
+    capture() {
+      const visible = [grid.visible, outline.visible];
+      grid.visible = outline.visible = false;
+      try {
+        assembly.metalDetail?.(true);
+        renderer.render(scene, camera);
+        const png = Uint8Array.from(
+          atob(canvas.toDataURL("image/png").split(",")[1]),
+          (c) => c.charCodeAt(0),
+        );
+        return {
+          png,
+          width: canvas.width,
+          height: canvas.height,
+          projection: camera.projectionMatrix.toArray(),
+          view: camera.matrixWorldInverse.toArray(),
+          model: group.matrixWorld.toArray(),
+          convention:
+            "glTF metres, Y up. Column-major matrices. Clip = projection * view * model * position.",
+        };
+      } finally {
+        [grid.visible, outline.visible] = visible;
+        invalidate();
+      }
+    },
     resetDrive,
     proxy,
     showDrop,

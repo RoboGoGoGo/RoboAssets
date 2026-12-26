@@ -1,3 +1,4 @@
+import { operation } from "../../browser/devices.ts";
 import {
   indexDesigns,
   matchingWidth,
@@ -601,6 +602,7 @@ export const features = {
   sized: "Adjustable width",
   barcode: "Barcode",
   powered: "Powered",
+  operate: "Device controls",
 };
 function matches(item: Model, r: Route) {
   if (!inScope(item, r.reuse)) return false;
@@ -632,6 +634,8 @@ function matches(item: Model, r: Route) {
       return !!item.line;
     case "barcode":
       return item.codes.length > 0;
+    case "operate":
+      return !!operation(item);
     case "powered":
       return item.behavior === "powered";
     default:

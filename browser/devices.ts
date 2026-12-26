@@ -1,0 +1,617 @@
+// Deterministic task models. Time is simulation seconds. Rates are illustrative,
+// independent of the calibrated units used by the native RoboPhysics adapter.
+export type Positions = Record<string, number>;
+type Model = { name: string; family: string; quality?: { status?: string } };
+export type Hardware = {
+  markings?: { part: string; text?: string }[];
+  parts: { name: string; visible: boolean; link: string }[];
+  joints: { name: string; travel: number }[];
+};
+type Kind =
+  | "heat"
+  | "motor"
+  | "brew"
+  | "wash"
+  | "chill"
+  | "microwave"
+  | "light"
+  | "radio"
+  | "keypad"
+  | "keyboard"
+  | "mouse"
+  | "calculator"
+  | "scale"
+  | "camera"
+  | "pulse"
+  | "meter"
+  | "linear"
+  | "screw"
+  | "timer";
+type Spec = {
+  kind: Kind;
+  start?: string;
+  duration?: number;
+  target?: number;
+  guard?: "lid" | "door";
+  emitter?: string;
+};
+
+const profiles = new Map<string, Spec>();
+function register(ids: string, spec: Spec) {
+  for (const id of ids.split(" ")) {
+    if (profiles.has(id)) throw Error("Duplicate operation for " + id);
+    profiles.set(id, spec);
+  }
+}
+register("keyboard", { kind: "keyboard" });
+register("mouse", { kind: "mouse" });
+register("calculator", { kind: "calculator" });
+register("kitchen_timer", { kind: "timer" });
+register(
+  "pbr_satechi_slim_wireless_keypad pbr_satechi_bluetooth_extended_keypad pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with",
+  { kind: "keypad" },
+);
+register(
+  "microwave pbr_gatebo_air_fryer pbr_askebo_built_in pbr_solnebo_microwave pbr_tillreda_microwave pbr_ygsbo_convection",
+  { kind: "microwave", guard: "door" },
+);
+register("oven pbr_orminge_gas pbr_snesslinge_gas pbr_snesslinge_ceramic", {
+  kind: "heat",
+  start: "Preheat",
+  target: 180,
+  guard: "door",
+});
+register(
+  "dishwasher pbr_ransberg_narrow pbr_fornaboda_integrated pbr_vintrosa_dishwasher",
+  { kind: "wash", start: "Run wash", duration: 60, guard: "door" },
+);
+register(
+  "refrigerator pbr_bergsnas_freezer pbr_overskadlig_french pbr_lagan_compact pbr_tillreda_mini",
+  { kind: "chill", start: "Cool", target: 4 },
+);
+register("pbr_numrerad_wine", { kind: "chill", start: "Cool", target: 12 });
+register("espresso_machine twin_group_espresso_machine", {
+  kind: "brew",
+  start: "Pull shot",
+  duration: 10,
+  target: 40,
+});
+register("batch_brewer twin_brewer coffee_station", {
+  kind: "brew",
+  start: "Brew coffee",
+  duration: 30,
+  target: 480,
+});
+register("juice_fountain soda_fountain hot_water_tower", {
+  kind: "brew",
+  start: "Dispense",
+  duration: 5,
+  target: 250,
+});
+register("electric_kettle", { kind: "heat", start: "Boil", target: 100 });
+register("rice_cooker", {
+  kind: "heat",
+  start: "Cook rice",
+  target: 100,
+  duration: 40,
+});
+register("soup_warmer hot_well_station", {
+  kind: "heat",
+  start: "Warm",
+  target: 75,
+});
+register("slot_toaster", {
+  kind: "heat",
+  start: "Toast",
+  duration: 15,
+  target: 170,
+});
+register("waffle_iron", {
+  kind: "heat",
+  start: "Bake",
+  target: 185,
+  guard: "lid",
+});
+register(
+  "gas_hob induction_hob electric_griddle panini_grill double_contact_grill waffle_station crepe_plate sandwich_press griddle_station range_station",
+  { kind: "heat", start: "Heat", target: 190 },
+);
+register("fryer_station", { kind: "heat", start: "Heat oil", target: 175 });
+register("solder_station", { kind: "heat", start: "Heat tip", target: 320 });
+register("bench_blender", {
+  kind: "motor",
+  start: "Blend",
+  target: 12000,
+  guard: "lid",
+});
+register("coffee_grinder", {
+  kind: "motor",
+  start: "Grind",
+  target: 9000,
+  guard: "lid",
+});
+register("burr_coffee_grinder", { kind: "motor", start: "Grind", target: 480 });
+register("stand_mixer", { kind: "motor", start: "Mix", target: 220 });
+register("milk_frother pbr_produkt_frother", {
+  kind: "motor",
+  start: "Froth",
+  target: 8000,
+});
+register("hot_dog_roller", { kind: "motor", start: "Roll", target: 10 });
+register("air_purifier cooling_fan pbr_desk_fan range_hood", {
+  kind: "motor",
+  start: "Run fan",
+  target: 1200,
+});
+register("turntable_player", { kind: "motor", start: "Spin", target: 33.33 });
+register("desk_lantern lamp rotary_dimmer", {
+  kind: "light",
+  emitter: "diffuser",
+});
+register("signal_beacon", { kind: "light", emitter: "lens2" });
+register("pocket_radio", { kind: "radio" });
+register("morse_key", {
+  kind: "pulse",
+  emitter: "plate",
+  start: "Send pulse",
+  duration: 0.4,
+});
+register("bench_supply battery_tester", { kind: "meter", start: "Measure" });
+register("motorized_slider", { kind: "linear", start: "Extend", duration: 4 });
+register("bench_screw_press", { kind: "screw", start: "Advance", duration: 4 });
+register("espresso_scale", { kind: "scale" });
+
+const families: Record<string, Spec> = {
+  refrigerators: { kind: "chill", start: "Cool", target: 4 },
+  desktop_calculators: { kind: "calculator" },
+  office_electronics: { kind: "calculator" },
+  radios: { kind: "radio" },
+  keypads: { kind: "keypad" },
+  scales: { kind: "scale" },
+  cameras: { kind: "camera" },
+  portable_lighting: { kind: "light", emitter: "shade" },
+};
+export function operation(model: Model) {
+  if (model.quality?.status && model.quality.status !== "active") return;
+  return (
+    profiles.get(model.name) ??
+    (Object.hasOwn(families, model.family) ? families[model.family] : undefined)
+  );
+}
+
+const layouts: Record<string, string> = {
+  pbr_satechi_slim_wireless_keypad:
+    "clear / * backspace 7 8 9 - 4 5 6 + 1 2 3 enter 0 decimal",
+  pbr_satechi_bluetooth_extended_keypad:
+    "F13 F14 F15 esc tab = del prtscn home page_up clear / * - delete end page_down 7 8 9 + 4 5 6 up 1 2 3 enter left down right 0 decimal",
+  pbr_keychron_b0_max_ultra_slim_wireless_number_pad_with:
+    "knob esc del tab back M1 num_clear / * - M2 7 8 9 + M3 4 5 6 M4 1 2 3 enter fn 0 decimal",
+};
+const arithmetic: Record<string, string> = {
+  decimal: ".",
+  equals: "=",
+  plus: "+",
+  minus: "-",
+  multiply: "*",
+  divide: "/",
+  ac: "Clear",
+  c: "Clear",
+  percent: "%",
+  mr: "MR",
+  memory_add: "M+",
+  memory_subtract: "M-",
+};
+const digits = "7 8 9 4 5 6 1 2 3 0".split(" ");
+const keypad = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "Clear",
+  "0",
+  "Start",
+];
+const alphabet = [
+  "1234567890-=",
+  "QWERTYUIOP[]",
+  "ASDFGHJKL;'↵",
+  "⇧ZXCVBNM,./⇧",
+];
+export function bindDevice(model: Model, hardware: Hardware) {
+  const spec = operation(model);
+  if (!spec) return;
+  const { kind } = spec;
+  const parts = new Set(
+    hardware.parts.filter((p) => p.visible).map((p) => p.name),
+  );
+  const joints = Object.fromEntries(
+    hardware.joints.map((j) => [j.name, j.travel]),
+  );
+  const legends = new Map(hardware.markings?.map((m) => [m.part, m.text]));
+  const actions = new Set<string>();
+  const bindings: Record<string, string> = {};
+  function add(action: string, part?: string) {
+    actions.add(action);
+    if (part && parts.has(part)) bindings[part] = action;
+  }
+  const start =
+    spec.start ??
+    (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
+  if (kind === "keyboard") {
+    alphabet.forEach((row, r) =>
+      [...row].forEach((k, c) => add(k, "key_" + r + "_" + c)),
+    );
+    add("Space", "space");
+    add("Backspace");
+  } else if (kind === "mouse") {
+    add("Left click", "button_0");
+    add("Right click", "button_1");
+    add("Scroll", "wheel");
+  } else if (kind === "calculator") {
+    for (const k of [
+      ...digits,
+      ".",
+      "+",
+      "-",
+      "*",
+      "/",
+      "=",
+      "%",
+      "Clear",
+      "M+",
+      "M-",
+      "MR",
+    ])
+      add(k, "key_" + k);
+    for (const [id, k] of Object.entries(arithmetic))
+      if (parts.has("key_" + id)) add(k, "key_" + id);
+    if (model.name === "calculator") {
+      const symbols: Record<string, string> = {
+        AC: "Clear",
+        "÷": "/",
+        "×": "*",
+        "−": "-",
+      };
+      for (const [part, text] of legends)
+        if (part.startsWith("key_") && text) add(symbols[text] ?? text, part);
+    }
+  } else if (kind === "keypad") {
+    const layout = layouts[model.name];
+    if (layout)
+      layout.split(" ").forEach((k, i) => {
+        const label =
+          (
+            {
+              num_clear: "Clear",
+              clear: "Clear",
+              decimal: ".",
+              enter: "Enter",
+              backspace: "Backspace",
+              back: "Backspace",
+            } as Record<string, string>
+          )[k] ?? k;
+        add(
+          label,
+          k === "knob"
+            ? "turn_9"
+            : "sculpt_" + (6 + 2 * i + (layout.startsWith("knob") ? 3 : 0)),
+        );
+      });
+    else {
+      const keys = [...parts].filter((p) => /^key_\d+_\d+$/.test(p));
+      for (const part of keys) {
+        const key = legends.get(part);
+        if (!key) throw Error("Missing key legend " + model.name + "/" + part);
+        add(key, part);
+      }
+      add("Clear");
+      add("Enter");
+    }
+  } else if (kind === "microwave" || kind === "timer") {
+    if (kind === "timer") {
+      add("+1 min", "key_0_0");
+      add("+1 s", "key_0_1");
+      add("Start", "key_0_2");
+      add("Clear");
+    } else keypad.forEach((k, i) => add(k, "key_" + i));
+    add("+30 s");
+    add("Stop");
+  } else if (kind === "scale") {
+    add("Tare", "key_0");
+    add("Units", "key_1");
+    add("Add 100 g", "platform");
+    add("Unload");
+  } else if (kind === "camera") {
+    add("Capture", "shutter");
+    add("Flash", "flash");
+  } else {
+    add(start, "switch");
+    add("Stop");
+    if (kind === "radio") {
+      add("Tune −", "knob_0");
+      add("Tune +", "knob_1");
+    }
+    if (kind === "brew") add("Empty cup");
+  }
+  const guarded = Object.keys(joints).filter((n) =>
+    spec.guard === "lid"
+      ? n === "lid"
+      : spec.guard === "door" && /^(door|drop)(_|$)/.test(n),
+  );
+  const display = [
+    "display",
+    "lcd",
+    "door_display",
+    "readout",
+    ...(["calculator", "kitchen_timer"].includes(model.name) ? ["screen"] : []),
+  ].find((k) => parts.has(k));
+  return {
+    version: 1,
+    id: model.name,
+    ...spec,
+    start: actions.has(start) ? start : undefined,
+    actions: [...actions],
+    bindings,
+    joints,
+    guarded,
+    display,
+  };
+}
+export type Device = NonNullable<ReturnType<typeof bindDevice>>;
+export function initial() {
+  return {
+    running: false,
+    elapsed: 0,
+    seconds: 0,
+    value: 0,
+    text: "",
+    memory: 0,
+    operand: 0,
+    operator: "",
+    fresh: false,
+    shift: false,
+    last: "",
+    count: 0,
+    message: "",
+  };
+}
+export type State = ReturnType<typeof initial>;
+function calculate(s: State, k: string) {
+  if (k === "Clear" || s.text === "Error") return initial();
+  const value = Number(s.text || 0);
+  if (k === "MC") s.memory = 0;
+  else if (k === "√" || k === "+/−") {
+    s.text =
+      k === "√"
+        ? value < 0
+          ? "Error"
+          : String(Math.sqrt(value))
+        : String(-value);
+    s.fresh = true;
+  } else if (k === "M+" || k === "M-") s.memory += k === "M+" ? value : -value;
+  else if (k === "MR") {
+    s.text = String(s.memory);
+    s.fresh = true;
+  } else if (k === "%") {
+    s.text = String(value / 100);
+    s.fresh = true;
+  } else if (["+", "-", "*", "/", "="].includes(k)) {
+    if (s.operator && !s.fresh) {
+      const a = s.operand;
+      const result =
+        s.operator === "+"
+          ? a + value
+          : s.operator === "-"
+            ? a - value
+            : s.operator === "*"
+              ? a * value
+              : a / value;
+      if (!Number.isFinite(result)) return { ...initial(), text: "Error" };
+      s.text = String(Number(result.toPrecision(12)));
+    }
+    s.operand = Number(s.text || 0);
+    s.operator = k === "=" ? "" : k;
+    s.fresh = true;
+  } else {
+    if (s.fresh) s.text = "";
+    if (s.text.length < 12 && !(k === "." && s.text.includes(".")))
+      s.text += k === "." && !s.text ? "0." : k;
+    s.fresh = false;
+  }
+  return s;
+}
+export function blocked(d: Device, q: Positions) {
+  return (
+    d.guarded.some((n) => (q[n] ?? 0) > 0.01) ||
+    (d.id === "gas_hob" && !(q.valve > 0))
+  );
+}
+export function press(d: Device, prev: State, k: string, q: Positions): State {
+  if (!d.actions.includes(k)) throw Error("Unknown action " + k);
+  const s = { ...prev, last: k, message: "", count: prev.count + 1 };
+  if (d.kind === "calculator") return calculate(s, k);
+  if (k === "Clear" || k === "CLR") return initial();
+  if (k === "Stop") {
+    s.running = false;
+    return s;
+  }
+  if (d.kind === "keyboard" || d.kind === "keypad") {
+    if (k === "⇧") s.shift = !s.shift;
+    else if (k === "Backspace" || k === "del" || k === "delete" || k === "DEL")
+      s.text = s.text.slice(0, -1);
+    else {
+      const input =
+        k === "Enter" || k === "↵" || k === "ENT"
+          ? "\n"
+          : k === "Space"
+            ? " "
+            : k === "00"
+              ? "00"
+              : k.length > 1
+                ? "[" + k + "]"
+                : s.shift || d.kind === "keypad"
+                  ? k
+                  : k.toLowerCase();
+      s.text = (s.text + input).slice(-256);
+      s.shift = false;
+    }
+  } else if (d.kind === "mouse") s.text = k + " · " + s.count;
+  else if (d.kind === "camera") {
+    if (k === "Flash") s.shift = !s.shift;
+    else s.value++;
+  } else if (d.kind === "scale") {
+    if (k === "Units") s.shift = !s.shift;
+    if (k === "Tare") s.memory = s.value;
+    if (k === "Unload") s.value = 0;
+    if (k === "Add 100 g") s.value += 100;
+  } else if (k === "Empty cup") {
+    s.value = s.elapsed = 0;
+    s.running = false;
+  } else if (k.startsWith("Tune"))
+    s.value = Math.min(205, Math.max(0, s.value + (k === "Tune +" ? 1 : -1)));
+  else if (k === d.start || k === "Start") {
+    if (blocked(d, q))
+      s.message = d.id === "gas_hob" ? "Open valve" : "Close " + d.guard;
+    else if ((d.kind === "microwave" || d.kind === "timer") && !s.seconds)
+      s.message = "Set a time";
+    else if (!s.running) {
+      if (d.kind === "brew" && s.value >= d.target!)
+        s.message = "Empty cup first";
+      else {
+        s.running = true;
+        if (d.kind !== "brew") s.elapsed = 0;
+      }
+    }
+  } else if (k === "+30 s" || k === "+1 min" || k === "+1 s")
+    s.seconds = Math.min(
+      5999,
+      s.seconds + (k === "+30 s" ? 30 : k === "+1 min" ? 60 : 1),
+    );
+  else if (!s.running)
+    s.seconds = Math.min(5999, Math.ceil(s.seconds) * 10 + Number(k));
+  return s;
+}
+export function advance(d: Device, prev: State, dt: number, q: Positions) {
+  if (!Number.isFinite(dt) || dt < 0) throw Error("Invalid time step");
+  if (!prev.running) return prev;
+  const s = { ...prev };
+  if (blocked(d, q))
+    return { ...s, running: false, message: "Interlock stopped cycle" };
+  const timer = d.kind === "microwave" || d.kind === "timer";
+  const remaining = timer
+    ? s.seconds
+    : d.duration
+      ? d.duration - s.elapsed
+      : Infinity;
+  const delta = Math.min(dt, remaining);
+  if (d.kind === "heat" || d.kind === "chill") {
+    const open =
+      d.kind === "chill" &&
+      Object.keys(d.joints).some((k) => (q[k] ?? 0) > 0.02);
+    const level =
+      d.id === "gas_hob"
+        ? (q.valve ?? 0)
+        : "dial" in d.joints
+          ? 0.3 + 0.7 * (q.dial ?? 0)
+          : 1;
+    const target = open ? 0 : (d.target! - 20) * level;
+    s.value = target + (s.value - target) * Math.exp(-delta / 4);
+  }
+  s.elapsed += delta;
+  if (timer) s.seconds = Math.max(0, s.seconds - delta);
+  if (d.kind === "brew")
+    s.value = d.target! * Math.min(1, s.elapsed / d.duration!);
+  if (remaining - delta < 1e-8) {
+    s.running = false;
+    s.message = "Complete";
+    if (timer) s.seconds = 0;
+  }
+  return s;
+}
+function speed(d: Device, q: Positions) {
+  return (
+    (d.target ?? 0) * ("dial" in d.joints ? 0.25 + 0.75 * (q.dial ?? 0) : 1)
+  );
+}
+export function readout(d: Device, s: State, q: Positions): string {
+  const on = s.running;
+  switch (d.kind) {
+    case "keyboard":
+    case "keypad":
+    case "mouse":
+      return s.text + (s.shift ? " ⇧" : "") || "Ready";
+    case "calculator":
+      return (s.text || "0") + (s.operator ? " " + s.operator : "");
+    case "scale":
+      return s.shift
+        ? ((s.value - s.memory) / 28.3495).toFixed(2) + " oz"
+        : s.value - s.memory + " g";
+    case "camera":
+      return s.value + " frames · Flash " + (s.shift ? "on" : "off");
+    case "microwave":
+    case "timer":
+      return [Math.floor(Math.ceil(s.seconds) / 60), Math.ceil(s.seconds) % 60]
+        .map((n) => String(n).padStart(2, "0"))
+        .join(":");
+    case "brew":
+      return Math.round(s.value) + " mL";
+    case "wash":
+      return !on
+        ? s.message === "Complete"
+          ? "Clean"
+          : "Idle"
+        : s.elapsed < 25
+          ? "Wash"
+          : s.elapsed < 45
+            ? "Rinse"
+            : "Dry";
+    case "radio":
+      return on ? (87.5 + s.value / 10).toFixed(1) + " MHz" : "OFF";
+    case "chill":
+    case "heat": {
+      return !on && s.message !== "Complete"
+        ? "OFF"
+        : Math.round(20 + s.value) + " °C";
+    }
+    case "motor":
+      return on ? Math.round(speed(d, q)) + " rpm" : "OFF";
+    case "meter":
+      return on
+        ? d.id === "battery_tester"
+          ? "1.50 V"
+          : (12 * (q.dial ?? 0)).toFixed(1) + " V"
+        : "OFF";
+    case "linear":
+    case "screw":
+      return (
+        Math.round(
+          (1000 * (d.joints.ram ?? d.joints.carriage) * s.elapsed) /
+            d.duration!,
+        ) + " mm"
+      );
+    default:
+      return on ? "ON" : "OFF";
+  }
+}
+export function pose(d: Device, s: State, q: Positions): Positions {
+  const out = { ...q };
+  if (!s.count) return out;
+  if (d.joints.control) out.control = Number(s.running);
+  if (d.id === "slot_toaster") out.carriage = Number(s.running);
+  if (d.kind === "linear") out.carriage = s.elapsed / d.duration!;
+  if (d.kind === "screw") out.shaft = out.ram = s.elapsed / d.duration!;
+  if (d.kind === "motor" && d.joints.shaft) {
+    // Slow the preview to avoid strobing. Round trips end on a full turn.
+    const turns = Math.max(1, Math.floor(d.joints.shaft / (2 * Math.PI)));
+    out.shaft =
+      (((s.elapsed * Math.min(1.5, speed(d, q) / 60)) % turns) * 2 * Math.PI) /
+      d.joints.shaft;
+  }
+  if (d.kind === "radio" && d.joints.tuner) out.tuner = s.value / 205;
+  return out;
+}

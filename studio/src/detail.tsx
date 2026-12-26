@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -33,6 +33,7 @@ import {
 } from "./inspector";
 import { Card } from "./library";
 import { Copy, Link, Save, useStudio } from "./ui";
+import { DevicePanel, useDevice, CapturePanel } from "./devicePanel";
 import { Viewport } from "./viewport";
 import type { Settings, Viewer } from "./viewer";
 
@@ -159,7 +160,12 @@ export function Detail({ item }: { item: Item }) {
           ? "Sets"
           : "Environments"
         : "Asset library";
+  const actions = useRef<((action: object) => void) | undefined>(undefined);
   function update(patch: Partial<Settings>) {
+    if (patch.fractions)
+      actions.current?.({ kind: "pose", fractions: patch.fractions });
+    if ("roomView" in patch)
+      actions.current?.({ kind: "view", roomView: patch.roomView ?? null });
     setSettings((s) => ({
       ...s,
       ...(patch.points ? { driving: false, dropping: false } : {}),
@@ -175,7 +181,25 @@ export function Detail({ item }: { item: Item }) {
     )
       go({ ...route, instance: patch.selected }, "replace");
   }
+  const session = useDevice(item, asset, settings.fractions, actions);
+  const displayed = session
+    ? { ...settings, fractions: session.fractions, feedback: session.feedback }
+    : settings;
   function select(name: string) {
+    const key = session?.device.bindings[name];
+    if (
+      session &&
+      key &&
+      settings.mode === "solid" &&
+      !settings.isolate &&
+      !settings.explode
+    ) {
+      session.run(
+        key === session.device.start && session.state.running ? "Stop" : key,
+        name,
+      );
+      return;
+    }
     update({ selected: name, isolate: false });
   }
   const ready = !!viewer && !staticOnly;
@@ -208,7 +232,7 @@ export function Detail({ item }: { item: Item }) {
         <Viewport
           item={item}
           asset={asset}
-          settings={settings}
+          settings={displayed}
           update={update}
           select={select}
           viewer={viewer}
@@ -499,6 +523,15 @@ export function Detail({ item }: { item: Item }) {
           ) : (
             asset && (
               <>
+                {session && ready && (
+                  <DevicePanel
+                    session={session}
+                    reset={() => {
+                      session.reset();
+                      update({ fractions: {} });
+                    }}
+                  />
+                )}
                 {adjustable && usage}
                 {!layout && ready && (
                   <JointPanel
@@ -507,19 +540,36 @@ export function Detail({ item }: { item: Item }) {
                     sewingView={(scope) => viewer?.sewingView(scope)}
                     model={item}
                     asset={asset}
-                    settings={settings}
-                    update={update}
+                    settings={displayed}
+                    update={(patch) => {
+                      if (session && patch.fractions)
+                        session.manual(patch.fractions);
+                      update(patch);
+                    }}
                   />
                 )}
                 {layout && (
-                  <Contents asset={asset} settings={settings} select={select} />
+                  <Contents
+                    asset={asset}
+                    settings={displayed}
+                    select={select}
+                  />
+                )}
+                {ready && (
+                  <CapturePanel
+                    actions={actions}
+                    item={item}
+                    session={session}
+                    settings={displayed}
+                    viewer={viewer}
+                  />
                 )}
                 <FileButtons item={item} asset={asset} />
                 {!layout && (
                   <ModelInfo
                     model={item}
                     asset={asset}
-                    settings={settings}
+                    settings={displayed}
                     update={update}
                     ready={ready}
                   />

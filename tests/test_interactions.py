@@ -191,6 +191,12 @@ def test_controls(entry):
         active = step(control=5)
         assert read(active, "load", "current") > 0
         assert read(step(control=-5), "load", "current") == pytest.approx(0, abs=1e-9)
+    elif entry.behavior == "refrigerator":
+        closed = read(step(), "inside", "temperature")
+        w.reset()
+        opened = step(door=30)
+        assert read(opened, "door") > 0
+        assert read(opened, "inside", "temperature") > closed
     elif entry.behavior == "spring_press":
         assert read(step(), "stamp") == pytest.approx(0, abs=1e-10)
         assert read(step(stamp=30), "stamp") == pytest.approx(a.joints[0].travel)

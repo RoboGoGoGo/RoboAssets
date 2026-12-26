@@ -1,3 +1,6 @@
+import { applianceDetails } from "./applianceDetails.ts";
+import type { Device } from "../../browser/devices.ts";
+import { instrument, type Feedback } from "./instrument.ts";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { interactionPoints, type Asset, type Sample } from "./assets.ts";
@@ -36,6 +39,7 @@ function testPiece(sample: Sample) {
 }
 
 export type Pose = {
+  feedback?: Feedback;
   roomView?: string;
   hideSample?: boolean;
   fractions: Record<string, number>;
@@ -52,7 +56,11 @@ type Piece = {
   collider: boolean;
   key: string;
 };
-export function createAssembly(asset: Asset, root: T.Object3D) {
+export function createAssembly(
+  asset: Asset,
+  root: T.Object3D,
+  device?: Device,
+) {
   const { group, base, scale, center, extent, metalDetail } = stageObject(
     root,
     asset.patterns,
@@ -132,6 +140,10 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
     }
     for (const mark of native.markings ?? []) {
       const part = native.parts.find((p) => p.name === mark.part)!;
+      if (device?.display === part.name) {
+        nodes.get("print." + mark.name)!.visible = false;
+        continue;
+      }
       bind(
         part.name,
         nodes.get("print." + mark.name)!,
@@ -198,12 +210,20 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
     seam.frustumCulled = false;
     group.add(seam);
   }
+  const supplement = device && applianceDetails(asset.name, root, nodes);
+  const panel = device && instrument(device, asset, root, nodes, offsets, bind);
   const identity = new T.Matrix4();
   const bounds = new T.Box3(),
     selectedBounds = new T.Box3();
   function apply(pose: Pose) {
     group.position.y = restingHeight;
     const transforms = linkTransforms(asset, pose.fractions);
+    panel?.apply(pose.feedback);
+    const detailed = pose.mode === "solid" && !pose.isolate && !pose.explode;
+    if (supplement) {
+      supplement.details.visible = detailed;
+      supplement.update(!!pose.feedback?.on, pose.feedback?.value ?? 0);
+    }
     const f = pose.fractions;
     if (seam) {
       machine.makeTranslation(
@@ -260,8 +280,23 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
       node.visible =
         collider === physical &&
         (!pose.isolate || !pose.selected || pose.selected === key);
+      if (detailed && supplement?.replaced.has(key)) node.visible = false;
+      if (
+        detailed &&
+        panel &&
+        device?.display === "display" &&
+        /^indicator_/.test(key) &&
+        !collider
+      )
+        node.visible = false;
       if (!node.visible) continue;
       node.matrix.copy(rest);
+      const depth =
+        pose.feedback?.down === key && !collider && panel?.caps.get(key);
+      if (depth) {
+        node.matrix.elements[13] += depth.y;
+        node.matrix.elements[14] += depth.z;
+      }
       if (pose.explode) {
         node.matrix.elements[12] += offset.x * pose.explode;
         node.matrix.elements[13] += offset.y * pose.explode;

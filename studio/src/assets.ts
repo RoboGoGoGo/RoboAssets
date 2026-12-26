@@ -93,7 +93,7 @@ type NativeModel = {
   parts: Part[];
   sites?: Site[];
   joints: FixtureJoint[];
-  markings?: { part: string; name: string }[];
+  markings?: { part: string; name: string; text?: string }[];
 };
 export type RoomView = {
   title: string;

@@ -1,0 +1,68 @@
+# Functionality and scene capture
+
+[Open the 141 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
+
+## What was checked
+
+The screen covers the 3,839 active designs and every one of their 7,979 published presets. Use rows with `id == design` for one row per design. The 16,830 archived designs remain outside this screen.
+
+| Check | Designs | Presets | Evidence |
+| --- | ---: | ---: | --- |
+| Free body | 2,947 | 6,455 | Drop 10 mm at 0.27 rad yaw, check displacement and reset |
+| Fixed scene | 322 | 634 | Build colliders and step a world with a separate moving probe |
+| Articulated | 570 | 890 | Drive each joint to its limit, reverse and reset |
+| Studio device actions | 141 | 301 | Exercise each declared input and check finite output and normalized pose |
+| At least one selectable control on the mesh | 82 | 242 | Resolve the binding against the released mesh nodes |
+| Panel inputs only | 59 | 59 | Task state can change without a physical button |
+| Native catalog behavior flag | 74 | 98 | Run the separate L2 behavior tests |
+
+The last four rows overlap the motion groups. All 1,727 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
+
+Studio has device actions on 76 of 470 Electronics designs and 65 of 446 Kitchen & dining designs. The remaining 394 and 381 respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
+
+## Collect a transition
+
+1. Open the [microwave](http://127.0.0.1:3019/?id=microwave) in the complete solid view. In **Scene capture**, enter “Start a ten-second cycle” and choose **Capture before**.
+2. Click **1** on the machine, then **0** and **Start**. Open the door to test the interlock, or let the countdown finish.
+3. Choose **Save after and download pair**. The ZIP contains `before.png`, `after.png` and `transition.json`. The latter records the instruction, elapsed milliseconds, input events, and both observations. Capture stays local to the current page. Navigating away discards an unfinished pair.
+4. Use **Save image and state** for one PNG and JSON observation. **Save posed GLB** exports visual geometry at its current pose in metres. The regular GLB and GGG buttons keep the original released assets.
+
+The camera uses glTF Y-up metres and column-major matrices. Multiply a posed model point by model, view and projection in that order, then divide by clip W. For image coordinates, scale normalized X by half the width after adding one, and scale one minus normalized Y by half the height. The browser regression test uses this transform to press a physical microwave key. The PNG omits Studio controls, grid and selection outline. A change in viewpoint is captured in the camera matrices at each endpoint. The action list covers requested controls, poses and room views. It is not a continuous sensor stream or a robot trajectory. Validate downstream tasks separately before training.
+
+## Operation contract
+
+[The runtime](../../browser/devices.ts) resolves an explicit profile by ID or family and binds it to the packet's parts and joint limits. The JSON Lines file contains one versioned definition per supported preset. `bindings` maps visible mesh names to actions, `guarded` lists interlock links, and `joints` gives travel in metres or radians. A control without a binding is panel-only. Pass normalized joint positions to `press`, `advance`, `pose` and `readout`. Each placement needs its own state. For example, in Node with TypeScript support run the following from the repository root.
+
+```js
+import { readFileSync } from "node:fs";
+import { initial, press, advance, readout } from "./browser/devices.ts";
+const records = readFileSync("docs/reviews/device-controls.jsonl", "utf8").trim().split("\n").map(JSON.parse);
+const device = records.find(row => row.id === "espresso_machine");
+const started = press(device, initial(), "Pull shot", {});
+const state = advance(device, started, 3, {});
+console.log(readout(device, state, {})); // 12 mL
+```
+
+Studio uses illustrative rates and simplified state transitions. Keypads emit keystrokes, camera controls count shutter events, and a scale uses an explicit sample load. A radio reports tuning without audio. Heat, wash, motor and dispensing previews do not provide calibrated thermal, fluid, electrical or food-processing results. A control mapped to a mesh is a click target. Physical contact actuation requires separate native modeling. For example, use `ra.Device("microwave")` for press force, door and electrical behavior. See [native tests](../../tests/test_powered.py).
+
+## Appearance and evidence
+
+The GLB screen validated headers, primitive counts, and controller bindings for all active packets. 1,977 presets carry a base-color texture and 928 have normal maps. The `satin` column flags candidates for subtle roughness detail on untextured opaque surfaces in Studio, spanning 6,299 presets and 2,459 designs. Authored maps and existing UVs take precedence. Counts indicate eligible geometry, not human review or a photo match.
+
+Studio adds on-model readouts where a display is available. The blender and grinder have a contoured vessel, and the espresso machine has a cup, streams and a rising coffee surface. These are visual supplements. Their added surfaces, including the cup, have no independent collision or grasp model. The original native collision shapes and rest-pose downloads are unchanged. The current pose export includes visible supplements. Browser inspection covered selected devices. No new product-photo approval follows from this screen. Retain the model origin and license when exporting or sharing observations.
+
+## Reproduce locally
+
+With the project dependencies, RoboPhysics and prepared Studio catalog available, run these commands from the RoboAssets repository.
+
+```sh
+mkdir -p build/function
+python examples/audit_functionality.py >build/function/final.csv
+(cd studio && node --experimental-strip-types scripts/audit-operations.mjs) >build/function/operations.jsonl
+python examples/audit_functionality.py --report build/function/final.csv build/function/operations.jsonl docs/reviews
+python -m pytest -q tests/test_interactions.py::test_controls tests/test_reference.py::test_typing_and_touch tests/test_reference.py::test_microwave_and_display tests/test_refrigerators.py::test_refrigerator_actuation tests/test_powered.py
+(cd studio && node --experimental-strip-types --test tests/devices.test.mjs)
+node studio/tests/capture.mjs
+```
+
+The last command expects a running Studio on port 3019 or an explicit `STUDIO_ORIGIN`. It verifies a mesh click, the downloaded pair, a lid interlock, exported geometry, calculator arithmetic, keypad input and a passive control case.
