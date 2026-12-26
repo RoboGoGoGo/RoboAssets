@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.workbench import DESIGNS
+from roboassets.workbench import DESIGNS, ORIGINALS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,13 +23,20 @@ def test_pack_members_and_provenance():
     assert len(ledger) == len(records) == len(DESIGNS)
     with ZipFile(ROOT / f"docs/workbench-{version('roboassets')}.zip") as archive:
         rows = json.loads(archive.read("index.json"))["models"]
-        assert len(rows) == len(DESIGNS)
-        assert {row["name"] for row in rows} == DESIGNS.keys()
+        assert [row["name"] for row in rows] == list(DESIGNS)
+        assert len(set(DESIGNS.values())) == len(rows)
+        assert archive.read("README.txt").decode().splitlines()[3:] == [d.notes for d in ORIGINALS]
         for row in rows:
             name = row["name"]
             assert ra.quality(name).origin.kind == "created"
             assert ra.catalog_status(name) == "active"
             model = ra.load(name)
+            assert model.name == name
+            if row["behavior"]:
+                assert ra.load(name, fidelity="L2").behavior == row["behavior"]
+            else:
+                with pytest.raises(ValueError, match="No functional behavior"):
+                    ra.load(name, fidelity="L2")
             stem = row["family"] + "/" + name
             assert ra.ggg.loads(archive.read(stem + ".ggg")) == model
             assert archive.read("previews/" + name + ".webp")[8:12] == b"WEBP"

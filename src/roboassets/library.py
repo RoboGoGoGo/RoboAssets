@@ -244,106 +244,17 @@ def _entries():
             else getattr(design, "interactions", ("open", "close", "pull", "place")),
             mechanisms=design.mechanisms,
         )
-    yield Entry(
-        "kestrel_twin_paddle_key",
-        "electronics",
-        "articulated",
-        "workplace",
-        ("press", "release", "signal"),
-        ("brass", "steel", "polymer"),
-        ("hinge",),
-    )
-    yield Entry(
-        "oriole_darkroom_safelight",
-        "room_lighting",
-        "articulated",
-        "workplace",
-        ("slide", "switch", "aim", "tilt"),
-        ("steel", "polymer", "glass"),
-        ("hinge", "slide"),
-    )
-    yield Entry(
-        "tandem_chess_clock",
-        "clocks_and_audio",
-        "articulated",
-        "home",
-        ("press", "release", "time"),
-        ("steel", "polymer", "glass", "wood"),
-        ("slide",),
-    )
-    yield Entry(
-        "cairn_split_lid_tool_chest",
-        "toolboxes",
-        "articulated",
-        "workplace",
-        ("open", "close", "pull", "place"),
-        ("steel", "rubber"),
-        ("hinge",),
-    )
-    yield Entry(
-        "ferry_queue_dispenser",
-        "office_devices",
-        "articulated",
-        "workplace",
-        ("pull", "take", "dispense"),
-        ("steel", "polymer", "paper"),
-        ("slide",),
-    )
-    yield Entry(
-        "sora_swivel_salt_cellar",
-        "ramekins",
-        "articulated",
-        "kitchen",
-        ("open", "close", "turn"),
-        ("ceramic", "brass", "wood"),
-        ("hinge",),
-    )
-    yield Entry(
-        "arden_countertop_pasta_roller",
-        "pasta_cutters",
-        "articulated",
-        "kitchen",
-        ("turn", "roll"),
-        ("steel", "rubber", "wood"),
-        ("hinge",),
-        behavior="paired",
-    )
-    yield Entry(
-        "finch_wire_egg_slicer",
-        "food_prep",
-        "articulated",
-        "kitchen",
-        ("lift", "press", "slice"),
-        ("steel", "polymer", "rubber"),
-        ("hinge",),
-    )
-    yield Entry(
-        "pipit_cherry_pitter",
-        "prep_utensils",
-        "articulated",
-        "kitchen",
-        ("press", "release", "open", "close"),
-        ("steel", "polymer", "ceramic"),
-        ("slide",),
-    )
-    yield Entry(
-        "rill_photo_turntable",
-        "electronics",
-        "articulated",
-        "workplace",
-        ("press", "turn", "reverse", "stop"),
-        ("steel", "rubber", "polymer"),
-        ("hinge", "slide"),
-    )
-    yield Entry(
-        "meridian_cell_tester",
-        "electronics",
-        "articulated",
-        "workplace",
-        ("slide", "press", "test", "release"),
-        ("brass", "wood", "polymer"),
-        ("slide", "hinge"),
-    )
+    for original in workbench.ORIGINALS:
+        yield Entry(
+            original.name,
+            original.family,
+            "articulated",
+            original.environment,
+            original.interactions,
+            original.materials,
+            original.mechanisms,
+            behavior=original.behavior,
+        )
     for name, recipe in refrigerators.DESIGNS.items():
         yield Entry(
             name,
@@ -512,8 +423,11 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
-        if name == "arden_countertop_pasta_roller":
-            return replace(load(name), behavior="paired")
+        if name in workbench.INDEX:
+            behavior = workbench.INDEX[name].behavior
+            if not behavior:
+                raise ValueError("No functional behavior for this asset")
+            return replace(load(name), behavior=behavior)
         if name in refrigerators.DESIGNS:
             return replace(load(name), behavior="refrigerator")
         if name in MODULES:
