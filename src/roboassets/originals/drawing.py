@@ -105,3 +105,4 @@ class Original:
     mapped: bool = False
     fine_turning: bool = False
     coated_parts: tuple[str, ...] = ()
+    shells: Callable[[Asset], dict[str, tuple]] | None = None

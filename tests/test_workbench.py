@@ -493,3 +493,70 @@ def test_kite_pointer_targets_and_stroke():
         cap = p[j.name + "_cap"]
         well = p[j.name + "_well"]
         assert cap.center[2] - cap.half[2] - j.travel > well.center[2] + well.half[2]
+
+
+def test_gale_hemispheres_and_rotor_clearance():
+    from roboassets.originals.gale import shells
+
+    m = ra.load("gale_cup_anemometer")
+    cups = shells(m)
+    assert len(cups) == 4
+    p = {part.name: part for part in m.parts}
+    for name, (v, f, n, _) in cups.items():
+        np.testing.assert_allclose(np.ptp(v, axis=0), p[name].size)
+        a, b, c = v[f].transpose(1, 0, 2)
+        assert np.min(np.sum(np.cross(b - a, c - a) * n[f[:, 0]], axis=1)) > 0
+        center = np.subtract(p[name].center, m.joints[0].pivot)
+        assert np.min(np.linalg.norm(v[:, :2] + center[:2], axis=1)) > 0.073
+        assert np.min(v[:, 2]) + p[name].center[2] > p["console"].center[2] + p["console"].half[2]
+
+
+def test_tern_pressure_bar_stays_above_the_strip():
+    m = ra.load("tern_impulse_sealer")
+    p = {v.name: v for v in m.parts}
+    j = m.joints[0]
+    bar = p["bar"]
+    strip = p["ribbon"]
+    assert np.all(bar.half[:2] > strip.half[:2])
+    np.testing.assert_allclose(bar.center[:2], strip.center[:2])
+    for angle in np.linspace(0, j.travel, 65):
+        t = j.transform(angle)
+        bottom = t[2] @ np.array([*bar.center, 1]) - abs(t[2, :3]) @ bar.half
+        assert bottom >= strip.center[2] + strip.half[2] + 0.000099
+
+
+def test_vesper_captive_basket_and_plunger():
+    m = ra.load("vesper_coffee_press")
+    p = {part.name: part for part in m.parts}
+    press, basket = m.joints
+    for i in range(2):
+        rail, tab = p[f"guideway_{i}"], p[f"tongue_{i}"]
+        assert abs(tab.center[0] - rail.center[0]) + tab.half[0] < rail.half[0]
+        assert tab.center[1] + tab.half[1] - basket.travel > rail.center[1] - rail.half[1] + 0.027
+        assert tab.center[2] - tab.half[2] > rail.center[2] + rail.half[2]
+    assert p["bridge"].center[2] - p["bridge"].half[2] - press.travel > 0.278
+    assert p["guide"].center[2] - p["guide"].half[2] < 0.25
+    assert p["guide"].center[2] + p["guide"].half[2] - press.travel > 0.262
+    assert p["palm"].center[2] - p["palm"].half[2] - press.travel > 0.278
+    assert p["seal"].center[2] - p["seal"].half[2] - press.travel > 0.165
+    for part in m.parts:
+        if part.name.startswith(("north_", "east_")):
+            closest = np.maximum(
+                abs(np.subtract(part.center[:2], p["seal"].center[:2])) - part.half[:2], 0
+            )
+            assert np.linalg.norm(closest) > p["seal"].size[0]
+
+
+def test_pinion_needle_and_plate_share_the_quadrant():
+    m = ra.load("pinion_angle_plate")
+    p = {part.name: part for part in m.parts}
+    j = m.joints[0]
+    for i in range(19):
+        t = j.transform(i * j.travel / 18)
+        center = t @ np.array([*p["pointer"].center, 1])
+        radial = center[[0, 2]] - np.array(j.pivot)[[0, 2]]
+        tick = np.subtract(p[f"grad_{i}"].center, j.pivot)[[0, 2]]
+        np.testing.assert_allclose(radial * 2.5, tick, atol=1e-10)
+        table = p["table"]
+        low = t[2] @ np.array([*table.center, 1]) - abs(t[2, :3]) @ table.half
+        assert low > 0.0427

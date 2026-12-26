@@ -43,6 +43,14 @@ def bend(size, side):
     return vertices, faces if side == 1 else faces[:, ::-1].copy(), normals
 
 
+def shells(asset):
+    return {
+        p.name: (*bend(p.size, 1 if p.name == "bail" else -1), p.finish)
+        for p in asset.parts
+        if p.name in ("bail", "crook") and p.visible
+    }
+
+
 def build():
     d = Drawing()
     b = d.block
@@ -151,5 +159,6 @@ design = Original(
     mechanisms=("slide",),
     notes="Gull hanging scale. Power, tare, switch units and hold the displayed load. Pull the sprung hook down 24 mm for 5 kg. The upper bail is fixed. Allow at least 24 mm beneath the unloaded hook. Display uses simulated spring travel. No certified measurements.",
     mapped=True,
+    shells=shells,
     coated_parts=("case",),
 )

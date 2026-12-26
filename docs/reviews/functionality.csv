@@ -10381,6 +10381,10 @@ strait_twin_throttle,strait_twin_throttle,electronics,articulated,,4,pass,,elect
 bower_inspection_scope,bower_inspection_scope,electronics,articulated,,4,pass,,electronics,simulation,25436,1,17,7,3,0,scope,2,2
 bramble_coffee_doser,bramble_coffee_doser,coffee_equipment,articulated,,2,pass,,kitchen,simulation,22528,1,12,6,4,0,,0,0
 kite_response_console,kite_response_console,electronics,articulated,,5,pass,,electronics,simulation,24358,1,16,7,2,0,response,4,7
+gale_cup_anemometer,gale_cup_anemometer,electronics,articulated,,5,pass,,electronics,simulation,36724,1,16,10,4,0,anemometer,4,4
+tern_impulse_sealer,tern_impulse_sealer,electronics,articulated,,3,pass,,electronics,simulation,17108,1,15,8,4,0,sealer,3,3
+vesper_coffee_press,vesper_coffee_press,coffee_equipment,articulated,,2,pass,,kitchen,simulation,54838,1,11,5,4,0,,0,0
+pinion_angle_plate,pinion_angle_plate,electronics,articulated,,4,pass,,electronics,simulation,23542,1,16,9,4,0,inclinometer,3,3
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

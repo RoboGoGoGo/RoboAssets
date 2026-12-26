@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Twenty-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Twenty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -151,6 +151,30 @@ The [box mill](http://localhost:3019/?id=crank_box_mill&reuse=archive) has a cra
 
 [Tandem](http://localhost:3019/?id=tandem_chess_clock) has two broad paddles on one upright housing. Kite has three spring domes on separate arms around a mechanical pointer. Press **Red**, **Amber** or **Blue**. The first input sets the pointer and lights the indicator. Other players can press their domes without changing the result. **Clear** parks the pointer away from the players and releases the lock. Studio uses input order. L0 exposes five independent joints. No audio or latency measurement is included.
 
+## [Gale cup anemometer](http://localhost:3019/?sort=latest&id=gale_cup_anemometer)
+
+![Gale in calm air](workbench/gale_cup_anemometer.webp) ![Red cup rotated past the mast](workbench/gale_cup_anemometer-travel.webp)
+
+The [weather mast](http://localhost:3019/?id=weather_mast) has fixed sensors high above a junction box. Gale has four hollow cups on a bench instrument. Turn on **Power** and cycle **Wind** through 1, 2.5, 4 and 0 m/s. **Units** switches to km/h. **Hold** freezes the reading while the rotor continues moving. Drag **Rotor** to stop the simulated wind and position the red cup. Studio advances one revolution per two metres of wind travel. The native joint has one turn of travel. Contacts use boxes at the cups. This is an illustrative speed response with no aerodynamic forces.
+
+## [Tern impulse sealer](http://localhost:3019/?sort=latest&id=tern_impulse_sealer)
+
+![Tern closed](workbench/tern_impulse_sealer.webp) ![Tern with the strip exposed](workbench/tern_impulse_sealer-travel.webp)
+
+Compare the [carton sealer](http://localhost:3019/?id=carton_sealer) and [desktop stapler](http://localhost:3019/?id=desktop_stapler). Tern has a 280 mm heating ribbon, a long pivoting pressure bar and a timer beside the hinge. **Open / close** raises the arm 48 degrees or returns it to the strip. Set **Seconds**, close the arm and select **Go / stop**. Leave it closed for the pulse and one second of cooling. Lifting or stopping early cancels the cycle. The indicator follows the heating state. The simulation omits actual heat and material bonding.
+
+## [Vesper coffee press](http://localhost:3019/?sort=latest&id=vesper_coffee_press)
+
+![Vesper ready to fill](workbench/vesper_coffee_press.webp) ![Vesper with the basket out and the piston depressed](workbench/vesper_coffee_press-travel.webp)
+
+The [French press](http://localhost:3019/?id=pbr_french_press) is a hand-held jug. The [archived dripper](http://localhost:3019/?id=gantry_ceramic_dripper&reuse=archive) rests on a hoop. Vesper has a rear guide rod, a clear cylinder and a captive filter carrier. Pull **Basket** 92 mm to load it, slide it back and use **Press** to lower the piston through its 128 mm stroke. Two steel tongues keep the basket engaged at the end of travel. The stand stays fixed. The filter pattern is visual. No liquid or extraction is simulated.
+
+## [Pinion angle plate](http://localhost:3019/?sort=latest&id=pinion_angle_plate)
+
+![Pinion flat](workbench/pinion_angle_plate.webp) ![Pinion at 90 degrees](workbench/pinion_angle_plate-travel.webp)
+
+The [angle plate](http://localhost:3019/?id=angle_plate) is a fixed square. Pinion has a hinged table with a low stop, two grip strips and a graduated dial. Move **Tilt** between 0 and 90 degrees. The dial moves with the table. **Power** enables a digital readout. **Relative** sets a local zero, so lowering the plate then gives a negative reading. **Hold** freezes the display at any angle. Release Hold before switching back to absolute angles. The mounting sockets are decorative and hinge friction is estimated.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -165,7 +189,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All twenty-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All twenty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

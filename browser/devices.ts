@@ -1,4 +1,9 @@
 import {
+  instruments,
+  instrumentFor,
+  type InstrumentKind,
+} from "./instruments/index.ts";
+import {
   hatchKeys,
   hatchPress,
   hatchPose,
@@ -37,6 +42,7 @@ export type Hardware = {
   joints: { name: string; travel: number }[];
 };
 type Kind =
+  | InstrumentKind
   | ElectronicKind
   | "heat"
   | "motor"
@@ -84,6 +90,12 @@ function register(ids: string, spec: Spec) {
     if (profiles.has(id)) throw Error("Duplicate operation for " + id);
     profiles.set(id, spec);
   }
+}
+for (const instrument of instruments) {
+  register(instrument.id, {
+    kind: instrument.kind,
+    emitter: instrumentFor(instrument.id)?.emitter,
+  });
 }
 register("keyboard", { kind: "keyboard" });
 register("mouse", { kind: "mouse" });
@@ -312,7 +324,14 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "response") {
+  const instrument = instrumentFor(model.name);
+  if (instrument) {
+    for (const { action, part, key } of instrument.controls) {
+      if (!parts.has(part) || (key && !joints[key]))
+        throw Error("Missing physical control on " + model.name + ": " + part);
+      add(action, part);
+    }
+  } else if (kind === "response") {
     for (const player of ["Red", "Amber", "Blue"]) {
       add(player, player.toLowerCase() + "_cap");
       add(player, player.toLowerCase() + "_number");
@@ -695,6 +714,8 @@ function scopeReading(q: Positions) {
 export function press(d: Device, prev: State, k: string, q: Positions): State {
   if (!d.actions.includes(k)) throw Error("Unknown action " + k);
   const s = { ...prev, last: k, message: "", count: prev.count + 1 };
+  const instrument = instrumentFor(d.id);
+  if (instrument) return instrument.press(s, k, q);
   if (d.kind === "response") {
     if (k === "Clear") s.source = "";
     else if (!s.source) s.source = k;
@@ -876,6 +897,8 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
 export function advance(d: Device, prev: State, dt: number, q: Positions) {
   if (!Number.isFinite(dt) || dt < 0) throw Error("Invalid time step");
   if (!prev.running) return prev;
+  const instrument = instrumentFor(d.id);
+  if (instrument?.advance) return instrument.advance(prev, dt, q);
   if (d.kind === "hatch") return moveHatch(prev, dt);
   const s = { ...prev };
   if (blocked(d, q))
@@ -949,6 +972,8 @@ function speed(d: Device, q: Positions) {
   );
 }
 export function readout(d: Device, s: State, q: Positions): string {
+  const instrument = instrumentFor(d.id);
+  if (instrument) return instrument.readout(s, q);
   const result = electronicReadout(d, s);
   if (result !== undefined) return result;
   const on = s.running;
@@ -1071,6 +1096,13 @@ export function readout(d: Device, s: State, q: Positions): string {
 }
 export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
+  const instrument = instrumentFor(d.id);
+  if (instrument) {
+    Object.assign(out, instrument.pose?.(s, q));
+    for (const { key, part } of instrument.controls)
+      if (key) out[key] = Number(part === down);
+    return out;
+  }
   if (d.kind === "response") {
     const needle = ["", "Red", "Amber", "Blue"].indexOf(s.source) / 3;
     const selected = down.split("_")[0];

@@ -35,10 +35,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1004,
+    1007,
   );
-  assert.equal(models.length, 2465);
-  assert.equal(cards.length, 640);
+  assert.equal(models.length, 2468);
+  assert.equal(cards.length, 643);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -550,4 +550,48 @@ test("Kite latches the first player and clears the pointer", () => {
     assert.equal(pose(d, reset, {}).needle, 0);
     assert.equal(readout(d, reset, {}), "Ready");
   }
+});
+
+test("Gale holds the meter independently of rotor speed", () => {
+  const d = device("gale_cup_anemometer");
+  let s = perform(d, ["Power", "Wind"]);
+  s = advance(d, s, 0.5, {});
+  assert.equal(pose(d, s, {}).rotor, 0.25);
+  for (const k of ["Hold", "Wind", "Units"]) s = press(d, s, k, {});
+  assert.equal(readout(d, s, {}), "H 3.6 km/h");
+  s = advance(d, s, 1, {});
+  assert.equal(pose(d, s, {}).rotor, 0.5);
+  assert.equal(readout(d, press(d, s, "Hold", {}), {}), "9.0 km/h");
+  const off = press(d, s, "Power", {});
+  assert.equal(advance(d, off, 20, {}), off);
+  assert.equal(readout(d, off, {}), "OFF");
+});
+
+test("Tern requires closure and cancels interrupted heat and cooling cycles", () => {
+  const d = device("tern_impulse_sealer");
+  let s = perform(d, ["Open / close", "Go / stop"]);
+  assert.equal(s.running, false);
+  assert.equal(pose(d, s, {}).arm, 1);
+  for (const k of ["Open / close", "Seconds", "Go / stop"])
+    s = press(d, s, k, {});
+  assert.equal(advance(d, s, 0, {}).mode, "heat");
+  assert.equal(press(d, s, "Seconds", {}).channel, s.channel);
+  assert.equal(press(d, s, "Go / stop", {}).running, false);
+  const cool = advance(d, s, 1.5, {});
+  assert.equal(readout(d, cool, {}), "COOL");
+  assert.equal(press(d, cool, "Open / close", {}).running, false);
+  assert.equal(readout(d, advance(d, cool, 1, {}), {}), "DONE");
+});
+
+test("Pinion preserves the reference when the plate moves during Hold", () => {
+  const d = device("pinion_angle_plate");
+  const q = { tilt: 0.5 };
+  let s = perform(d, ["Power", "Relative"], q);
+  assert.equal(readout(d, s, { tilt: 0 }), "Δ -45.0°");
+  s = press(d, s, "Hold", { tilt: 1 });
+  assert.equal(readout(d, s, q), "H Δ 45.0°");
+  assert.equal(pose(d, s, q).tilt, 0.5);
+  s = press(d, s, "Hold", q);
+  assert.equal(readout(d, s, q), "Δ 0.0°");
+  assert.equal(readout(d, press(d, s, "Relative", q), q), "45.0°");
 });

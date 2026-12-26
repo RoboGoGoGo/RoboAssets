@@ -1,3 +1,4 @@
+import { instrumentFor } from "../../browser/instruments/index.ts";
 import { hatchKeys, slideHatch } from "../../browser/parcelHatch.ts";
 import { cabinetKeys, moveDoor } from "../../browser/keyCabinet.ts";
 import { useEffect, useMemo, useState, type RefObject } from "react";
@@ -30,6 +31,7 @@ export function useDevice(
         : undefined,
     [item, asset],
   );
+  const instrument = device && instrumentFor(device.id);
   const [state, set] = useState(initial);
   const [down, hold] = useState("");
   useEffect(() => {
@@ -48,7 +50,8 @@ export function useDevice(
         last = now;
         set((s) => advance(device, s, dt, q));
       },
-      device.rotor ||
+      instrument?.advance ||
+        device.rotor ||
         device.kind === "motor" ||
         device.kind === "turntable" ||
         device.kind === "hatch" ||
@@ -58,7 +61,7 @@ export function useDevice(
         : 150,
     );
     return () => clearInterval(timer);
-  }, [device, state.running, q]);
+  }, [device, instrument, state.running, q]);
   const fractions = useMemo(
     () => (device ? pose(device, state, q, down) : q),
     [device, state, q, down],
@@ -97,6 +100,15 @@ export function useDevice(
     // Other sliders include the current spring-key pose while it releases.
     const pressed = (key: string) =>
       next[key] >= 0.99 && (fractions[key] ?? 0) < 0.99;
+    if (instrument) {
+      for (const [joint, value] of Object.entries(next)) {
+        if (value !== fractions[joint] && instrument.move)
+          set((s) => instrument.move!(s, joint, value));
+      }
+      for (const { key, action } of instrument.controls)
+        if (key && pressed(key)) run(action);
+      return;
+    }
     if (device!.kind === "response") {
       for (const action of device!.actions) {
         const key = action.toLowerCase();
@@ -213,13 +225,14 @@ export function useDevice(
       text,
       down,
       on:
-        device.kind === "response"
+        instrument?.illuminated?.(state) ??
+        (device.kind === "response"
           ? Boolean(state.source)
           : device.kind === "scope"
             ? state.connected
             : device.kind === "cabinet"
               ? state.hold
-              : state.running,
+              : state.running),
       value: state.value,
       brightness: state.brightness,
       tone: state.tone,
@@ -281,6 +294,7 @@ export function DevicePanel({
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
           : null}
+        {instrumentFor(device.id)?.guidance}
         {device.kind === "response"
           ? "The first pad sets the pointer and lights the indicator. Clear unlocks the pads and parks the pointer. "
           : null}

@@ -56,6 +56,11 @@ try {
   await control("Reset device").click();
   assert.equal(await output.innerText(), "0.00");
   for (const [id, controls, members] of [
+    [
+      "vesper_coffee_press",
+      ["Press", "Basket"],
+      ["basket_wall", "piston", "pull"],
+    ],
     ["bramble_coffee_doser", ["Lid", "Dose"], ["pull", "cover", "shutter"]],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
@@ -102,6 +107,45 @@ try {
   assert.equal(await output.innerText(), "H 5.00 kg");
   await control("Hold").click();
   assert.equal(await output.innerText(), "0.00 kg");
+  await visit("pinion_angle_plate&sort=latest");
+  const plateTilt = page.getByRole("slider", { name: "Tilt", exact: true });
+  await control("Power").click();
+  await plateTilt.press("End");
+  await control("Relative").click();
+  await plateTilt.press("Home");
+  assert.equal(await output.innerText(), "Δ -90.0°");
+  await control("Hold").click();
+  await plateTilt.press("End");
+  assert.equal(await output.innerText(), "H Δ -90.0°");
+  await visual(["pointer", "table", "handle", "rotor"]);
+  await visit("tern_impulse_sealer&sort=latest");
+  await control("Open / close").click();
+  await control("Go / stop").click();
+  assert.equal(await output.innerText(), "OPEN");
+  const arm = page.getByRole("slider", { name: "Arm", exact: true });
+  await arm.press("Home");
+  await control("Go / stop").click();
+  await arm.press("End");
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await visual(["grip", "beam", "ribbon", "bar"]);
+  await arm.press("Home");
+  await control("Go / stop").click();
+  await page.getByText("DONE", { exact: true }).waitFor({ timeout: 8000 });
+  await visit("gale_cup_anemometer&sort=latest");
+  await control("Power").click();
+  await control("Wind").click();
+  await page.waitForFunction(
+    () =>
+      Number(document.querySelector('input[aria-label="Rotor"]')?.value) > 0,
+  );
+  await control("Hold").click();
+  await control("Wind").click();
+  await control("Units").click();
+  assert.equal(await output.innerText(), "H 3.6 km/h");
+  await control("Hold").click();
+  assert.equal(await output.innerText(), "9.0 km/h");
+  await control("Power").click();
+  await visual(["cup_0", "cup_3", "hub", "rod_2"]);
   await visit("kite_response_console&sort=latest");
   await control("Amber").click();
   await control("Blue").click();
