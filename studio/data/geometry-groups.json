@@ -1104,18 +1104,6 @@
     "salt_jar",
     "spice_jar"
   ],
-  "stock/mallets": [
-    "bench_mallet_280mm",
-    "brass_hammer_280mm",
-    "carving_mallet_280mm",
-    "dead_blow_mallet_280mm",
-    "hide_mallet_280mm",
-    "joiners_mallet_280mm",
-    "panel_hammer_280mm",
-    "paving_mallet_280mm",
-    "rubber_mallet_280mm",
-    "soft_face_hammer_280mm"
-  ],
   "stock/ointment_tubes": [
     "aftercare_tube_44mm",
     "barrier_cream_tube_44mm",

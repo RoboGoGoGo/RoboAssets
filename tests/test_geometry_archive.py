@@ -16,9 +16,9 @@ def test_geometry_queue_has_each_archived_width_once():
 
     assert studio_data(rows) == json.loads((ROOT / "studio/data/geometry-checks.json").read_text())
     presets = {e.name for e in ra.search(scope="archive") if ra.catalog_status(e.name) == "review"}
-    assert len(rows) == len(presets) == 1652
+    assert len(rows) == len(presets) == 1602
     assert {r["id"] for r in rows} == presets
-    assert len({r["default_id"] for r in rows}) == 1252
+    assert len({r["default_id"] for r in rows}) == 1242
     notes = json.loads((ROOT / "studio/data/archive-evidence.json").read_text())
     for r in rows:
         default = ra.design_for(r["id"]).default_id
@@ -36,7 +36,7 @@ def test_geometry_queue_has_each_archived_width_once():
 
 @pytest.mark.parametrize(
     "name",
-    ["scan_ecoforms_garden_pot_gp16aturquois", "brass_hammer_280mm", "pbr_dash_pizza_griddle"],
+    ["scan_ecoforms_garden_pot_gp16aturquois", "card_file_divider_280mm", "pbr_dash_pizza_griddle"],
 )
 def test_geometry_measurements_match_release(name):
     pytest.importorskip("trimesh")
@@ -64,6 +64,6 @@ def test_shared_constructions_are_grouped_before_promotion():
         assert all(ra.design_for(name).default_id == name for name in ids)
         active = [name for name in ids if ra.catalog_status(name) == "active"]
         assert len(active) <= 1, (key, active)
-    assert len(variants) == 134
-    assert len(seen) == 1179
-    assert set(variants["stock/mallets"]) == {t.default_id for t in ra.designs(family="mallets")}
+    assert len(variants) == 133
+    assert len(seen) == 1169
+    assert "stock/mallets" not in variants

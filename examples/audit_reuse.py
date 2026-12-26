@@ -64,6 +64,15 @@ def audit():
     # Preserve the historical visual audit. Each subsequent original supplies
     # its own reviewed preview in the downloadable pack.
     digests = {row["preview_sha256"] for row in coverage.values()}
+    # Preserve the original review reason while tracking the replacement previews.
+    with ZipFile(DOCS.parent / "studio/public/reviews/striking-studies.zip") as archive:
+        for row in json.loads(archive.read("index.json"))["models"]:
+            name = row["name"]
+            digest = sha256(archive.read(f"previews/{name}.webp")).hexdigest()
+            if digest in digests or defaults[name] in matches:
+                raise ValueError(f"Recheck striking tool preview or layout for {name}")
+            digests.add(digest)
+            coverage[name].update(preview_sha256=digest, manual_flag="striking tool repair")
     for volume in volumes():
         with ZipFile(DOCS / f"{volume}-{version('roboassets')}.zip") as archive:
             for row in json.loads(archive.read("index.json"))["models"]:

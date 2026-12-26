@@ -17,6 +17,7 @@ export function catalogState(version) {
   const inputs = [
     "scripts/catalog-cache.mjs",
     "scripts/prepare.mjs",
+    "public/reviews/striking-studies.zip",
     "scripts/release.mjs",
     "../browser/unpack.mjs",
     "package.json",

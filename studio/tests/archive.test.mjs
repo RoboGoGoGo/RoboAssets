@@ -18,8 +18,8 @@ const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
 test("archive counts track filters and every distinct design", () => {
   assert.deepEqual(archiveCounts(browse("archive")), {
-    archive: 13161,
-    review: 1252,
+    archive: 13151,
+    review: 1242,
     grid: 7700,
     furnished: 401,
     modular: 2940,
@@ -106,24 +106,24 @@ test("geometry checks use exact archived presets and studies stay out of the cat
     new Set(measured.map((m) => m.name)),
   );
   const results = Object.values(checks);
-  assert.equal(results.filter((x) => x.missing).length, 287);
+  assert.equal(results.filter((x) => x.missing).length, 237);
   assert.equal(
     results.filter((x) => x.gaps && Math.max(...x.gaps) > 1).length,
     145,
   );
   assert.equal(results.filter((x) => x.collapsed).length, 5);
-  for (const model of measured) {
-    if (model.family === "mallets")
-      assert(!c.byName.has("study_" + model.name));
+  for (const model of c.models.filter((m) => m.family === "mallets")) {
+    assert.equal(model.quality.status, "active");
+    assert(!c.byName.has("study_" + model.name));
   }
 });
 
 test("one archive card per construction after filtering, with all variants reachable", () => {
   const raw = browse("review");
   const { cards, counts } = groupArchive(raw, c.widths);
-  assert.equal(raw.length, 1252);
-  assert.equal(cards.length, 207);
-  assert.equal(counts.size, 134);
+  assert.equal(raw.length, 1242);
+  assert.equal(cards.length, 206);
+  assert.equal(counts.size, 133);
   const keys = cards.flatMap((m) => archiveVariants(m, c.widths) ?? [m.name]);
   assert.equal(keys.length, raw.length);
   assert.deepEqual(new Set(keys), new Set(raw.map((m) => m.name)));
@@ -133,13 +133,7 @@ test("one archive card per construction after filtering, with all variants reach
       c.widths,
     );
   const tools = search({ family: "mallets", sort: "large" });
-  assert.equal(tools.cards.length, 1);
-  assert.equal(tools.cards[0].size[0], 360);
-  assert.equal(tools.counts.get(tools.cards[0].name), 10);
-  assert.equal(
-    archiveVariants(c.byName.get("panel_hammer_240mm"), c.widths).length,
-    10,
-  );
+  assert.equal(tools.cards.length, 0);
   const exact = "pbr_dash_pizza_griddle";
   assert.deepEqual(
     search({ q: exact }).cards.map((m) => m.name),

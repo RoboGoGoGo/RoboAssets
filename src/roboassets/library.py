@@ -229,6 +229,11 @@ def _entries():
             family = RECIPES.aliases[name][0].family
         else:
             family = RECIPES[name].family if name in RECIPES else "household"
+        if family == "mallets":
+            from .stock.striking import _design
+
+            yield _task(name, _design(RECIPES[name]))
+            continue
         if name in ("egg", "salad_tomato"):
             yield Entry(name, family, "free", interactions=("grasp",))
             continue

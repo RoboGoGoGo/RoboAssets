@@ -1,4 +1,4 @@
-"""Stage or package isolated review models without replacing released assets."""
+"""Stage or package the active striking tool for Studio and offline use."""
 
 import argparse
 import io
@@ -12,17 +12,16 @@ from PIL import Image
 
 import roboassets as ra
 from roboassets.exchange import _glb
-from roboassets.stock.striking import BUILDERS, GRIP_MATERIALS, candidate
+from roboassets.stock.striking import BUILDERS, GRIP_MATERIALS
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "studio/public/reviews"
 WORK = ROOT / "build/geometry"
-NOTICE = """RoboAssets striking tools | review only | CC BY 4.0
+NOTICE = """RoboAssets striking tools | rigid tool | CC BY 4.0
 RoboGoGoGo RoboAssets contributors
 https://github.com/RoboGoGoGo/RoboAssets
 
-One adjustable striking tool with ten head options and five stock lengths. The archived models and
-their catalog visibility are unchanged. GLBs contain the finished surfaces.
+One adjustable striking tool with ten head options and five stock lengths. GLBs contain the finished surfaces.
 Read an inline GGG with roboassets.ggg.loads. Use grasp_left and grasp_right
 for the handle and strike_front and strike_back for the two working faces.
 Rigid contact uses a union of boxes. Mass and friction are estimates. Faces
@@ -33,14 +32,13 @@ The carving mallet has a circular head and a revised transverse envelope.
 
 def models():
     for entry in ra.search(family="mallets"):
-        if ra.catalog_status(entry.name) != "review":
-            raise ValueError(f"Reassess archived study {entry.name}")
-        yield entry.name, candidate(entry.name)
+        yield entry, ra.simulation_asset(entry.name)
 
 
 def stage():
     WORK.mkdir(exist_ok=True, parents=True)
-    for original, model in models():
+    for entry, model in models():
+        original = entry.name
         (WORK / (original + ".glb")).write_bytes(_glb(model))
 
 
@@ -52,7 +50,8 @@ def pack():
         "LICENSE-CONTENT": (ROOT / "LICENSE-CONTENT").read_bytes(),
     }
     rows = []
-    for original, model in models():
+    for entry, model in models():
+        original = entry.name
         stem = "mallets/" + model.name
         glb = (WORK / (original + ".glb")).read_bytes()
         packet = ra.ggg.dumps(model, inline=True)
@@ -61,7 +60,7 @@ def pack():
             raise ValueError(original)
         preview = io.BytesIO()
         with Image.open(path) as image:
-            image.convert("RGB").save(preview, format="WEBP", quality=90)
+            image.crop((0, 60, 480, 420)).convert("RGB").save(preview, format="WEBP", quality=90)
         files[stem + ".glb"] = glb
         files[stem + ".ggg"] = packet
         files["previews/" + model.name + ".webp"] = preview.getvalue()
@@ -77,7 +76,10 @@ def pack():
                 "family": "mallets",
                 "product": None,
                 "motion": "free",
-                "status": "hold",
+                "status": "active",
+                "interactions": entry.interactions,
+                "environment": entry.environment,
+                "materials": entry.materials,
                 "size": np.round(np.ptp(model.bounds, axis=0) * 1000, 2).tolist(),
                 "estimatedGrams": round(1000 * model.parts[0].mass),
                 "sites": {

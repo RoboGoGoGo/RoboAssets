@@ -6388,6 +6388,7 @@ rov_service_cradle
 rowan_ironing_station
 rubber_ball
 rubber_dumbbell
+rubber_mallet_280mm
 rubber_sweeper
 rubbing_alcohol_bottle
 running_shorts

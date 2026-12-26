@@ -19,7 +19,7 @@ try {
   };
   await page.goto(origin);
   await main.getByText("Archive", { exact: true }).click();
-  await link("All archived 13,161").waitFor();
+  await link("All archived 13,151").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Archive");
   await page.waitForTimeout(600);
   await capture("archive");
@@ -46,7 +46,7 @@ try {
     "page",
   );
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
-  await link("Geometry & product 1,252").click();
+  await link("Geometry & product 1,242").click();
   await page.getByRole("searchbox").fill("pbr_dash_pizza_griddle");
   await page.locator(".card h3 a").first().click();
   await note.getByText(/Clamshell pizza maker/).waitFor();
@@ -79,7 +79,7 @@ try {
     .waitFor();
   assert.match(
     await page.locator(".result-head p").textContent(),
-    /7,628 active designs/,
+    /7,629 active designs/,
   );
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);

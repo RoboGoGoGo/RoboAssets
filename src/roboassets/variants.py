@@ -32,6 +32,7 @@ class Template:
     default_id: str
     widths_mm: tuple[int, ...] = ()
     components: tuple[str, ...] = ()
+    heads: tuple[str, ...] = ()
 
     @property
     def product(self):
@@ -43,8 +44,8 @@ class Template:
         """Published IDs in ascending width order, or just the standalone ID."""
         if not self.widths_mm:
             return (self.default_id,)
-        line = self.key.split("/")[1]
-        return tuple(f"{line}_{w}mm" for w in self.widths_mm)
+        lines = self.heads or (self.key.split("/")[1],)
+        return tuple(f"{line}_{w}mm" for line in lines for w in self.widths_mm)
 
 
 _LINES = {
@@ -101,7 +102,7 @@ def designs(
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
     terms = _normalize(query).split()
-    return tuple(
+    matches = tuple(
         t
         for t in _TEMPLATES.values()
         if t.default_id in included
@@ -112,6 +113,19 @@ def designs(
         and (width_mm is None or (t.widths_mm and t.widths_mm[0] <= width_mm <= t.widths_mm[-1]))
         and all(word in t.key or _matches_product(t.default_id, word) for word in terms)
     )
+
+    if scope == "active":
+        # Keep the historical lines addressable and expose all matching sizes
+        # and head choices on the first matching tool in the default library.
+        tools = [t for t in matches if t.family == "mallets"]
+        if tools:
+            heads = tuple(t.key.split("/")[1] for t in tools)
+            return tuple(
+                replace(t, heads=heads) if t is tools[0] else t
+                for t in matches
+                if t.family != "mallets" or t is tools[0]
+            )
+    return matches
 
 
 def _positive(value):

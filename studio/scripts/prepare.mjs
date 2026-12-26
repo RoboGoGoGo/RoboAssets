@@ -22,7 +22,7 @@ import {
   renameSync,
   writeFileSync,
 } from "node:fs";
-import { gunzipSync, gzipSync, inflateSync } from "node:zlib";
+import { deflateSync, gunzipSync, gzipSync, inflateSync } from "node:zlib";
 import {
   catalogState,
   isPrepared,
@@ -113,6 +113,37 @@ function fullRelease() {
     "Refresh the revised Studio previews with npm run previews -- --meshes",
   );
   Object.assign(previews, retailPreviews);
+
+  // Replace the legacy five-box tools in place, preserving their size lines.
+  const tools = unzipSync(readFileSync("public/reviews/striking-studies.zip"));
+  const pack = JSON.parse(Buffer.from(tools["index.json"]));
+  assert.equal(pack.version, version);
+  const originals = new Map(
+    entries.filter((e) => e.family === "mallets").map((e) => [e.name, e]),
+  );
+  for (const {
+    name,
+    size,
+    environment,
+    interactions,
+    materials,
+  } of pack.models) {
+    const entry = originals.get(name);
+    assert(entry, name);
+    originals.delete(name);
+    const stem = "mallets/" + name;
+    Object.assign(entry, {
+      size,
+      environment,
+      interactions,
+      materials,
+      file: deflateSync(tools[stem + ".glb"]),
+      native: Buffer.from(tools[stem + ".ggg"]).toString("base64"),
+    });
+    delete entry.patterns;
+    previews[name + ".webp"] = tools["previews/" + name + ".webp"];
+  }
+  assert.equal(originals.size, 0);
 
   return { entries, previews, robots, robotIndex };
 }

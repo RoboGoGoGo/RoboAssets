@@ -796,18 +796,8 @@ export function Usage({ item, asset }: { item: Item; asset: Asset }) {
     (Number.isInteger(Number(width)) &&
       Number(width) >= min &&
       Number(width) <= max);
-  const code = pythonCode(
-    item,
-    asset.rig,
-    Number(width),
-    adjustable ? instance?.name : undefined,
-  );
-  const studyCode =
-    valid &&
-    item.kind === "model" &&
-    item.family === "mallets" &&
-    item.quality?.status === "review" &&
-    item.line
+  const code =
+    valid && item.kind === "model" && item.family === "mallets" && item.line
       ? `from roboassets.stock.striking import striking_tool
 
 model = striking_tool(
@@ -815,7 +805,12 @@ model = striking_tool(
     width_mm=${Number(width)},
     grip_material=None,  # ash, walnut, rubber or leather
 )`
-      : undefined;
+      : pythonCode(
+          item,
+          asset.rig,
+          Number(width),
+          adjustable ? instance?.name : undefined,
+        );
   return (
     <>
       <details
@@ -865,20 +860,6 @@ model = striking_tool(
             </pre>
             <Copy title="Copy Python code" value={code} />
           </div>
-        )}
-        {studyCode && (
-          <>
-            <p>
-              Proposed repair at {Number(width)} mm · Requires this checkout of
-              RoboAssets.
-            </p>
-            <div>
-              <pre>
-                <code>{studyCode}</code>
-              </pre>
-              <Copy title="Copy study code" value={studyCode} />
-            </div>
-          </>
         )}
       </details>
       {item.kind === "environment" && (

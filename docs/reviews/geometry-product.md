@@ -2,11 +2,11 @@
 
 [Studio archive](http://localhost:3019/?reuse=review) · [Per-preset findings](geometry-product.csv)
 
-All **1,252 archive entries** remain archived. The starting revision was `fa56fc2`. The 1,652 presets include 400 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. The 601 specific product concerns still need individual review. All physical estimates need confirmation.
+Of the initial 1,252 entries, **1,242 remain archived**. Ten repaired head configurations share [one Active tool](http://127.0.0.1:3019/?family=mallets). The starting revision was `fa56fc2`. The 1,602 remaining presets include 360 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. The 601 specific product concerns still need individual review. All physical estimates need confirmation.
 
 ## Reviewing variants together
 
-Studio shows **207 review cards** for the 1,252 entries. There are 134 groups with 1,179 entries between them, plus 73 entries shown individually. The groups help review shared constructions. They still require visual and functional assessment before deciding how many distinct designs to publish.
+Studio shows **206 review cards** for the 1,242 entries. There are 133 groups with 1,169 entries between them, plus 73 entries shown individually. The groups help review shared constructions. They still require visual and functional assessment before deciding how many distinct designs to publish.
 
 The [grouping rules](../../examples/geometry_groups.py) follow the existing builders and named shape arguments. They also group the two GP16 finishes and three Twinlab whey flavours. A similar bounding box alone is insufficient. The external drive and lavender fabric cube remain separate despite their scan overlap. The [variant list](../../studio/data/geometry-groups.json) records the exact membership.
 
@@ -16,12 +16,12 @@ Open a card and use **Archived variant** to switch products or head shapes. When
 
 | Check | Result |
 | --- | --- |
-| GLBs and recorded Studio previews | 1,652 of each across 19 packs, unique hashes within the queue |
+| GLBs and recorded Studio previews | 1,602 of each across 19 packs, unique hashes within the queue |
 | Native files bundled beside GLBs | 1,098 match the Python models. The two legacy visual packs lack adjacent GGG files |
 | Largest difference between a mesh bound and native envelope | 0.12 mm |
 | Scans with collapsed triangles | 5 |
 | Free objects with a measured pair | 1,361, including 145 with at least one gap above 1 mm |
-| Free objects without a recognized pair | 287 presets across 83 designs |
+| Free objects without a recognized pair | 237 presets across 73 designs |
 | Fixed objects | 4 |
 
 The audit measures the distance from each declared site to the nearest triangle in the entire resting GLB. It recognizes both left/right naming conventions. Distances are unsigned. Interior surfaces can be near a site. Collapsed triangles are counted and omitted from distance calculations. Empty cells mean no measurement. Neither close bounds nor small gaps establish finger access, stable contact, visual quality or correct operation.
@@ -30,9 +30,9 @@ Before promotion, compare all widths with siblings and appropriate product evide
 
 ## One adjustable striking tool
 
-[Before and after](../../studio/public/reviews/striking-tools.jpg) · [Size comparisons](../../studio/public/reviews/striking-widths.jpg) · [GLB and GGG review pack](../../studio/public/reviews/striking-studies.zip)
+[Before and after](../../studio/public/reviews/striking-tools.jpg) · [Size comparisons](../../studio/public/reviews/striking-widths.jpg) · [GLB and GGG pack](../../studio/public/reviews/striking-studies.zip)
 
-The ten existing tool IDs previously shared a rectangular head and the same rubber mallet family reference. They now map to **one proposed design** with ten head configurations. Each includes a grip, a neck or ferrule and two named striking sites. Saved lengths are examples. Studio keeps the original model in the viewer and offers the separate repair under Archive review and Use in Python.
+The ten existing tool IDs previously shared a rectangular head and the same rubber mallet family reference. They now map to **one adjustable design** with ten head configurations. Each includes a grip, a neck or ferrule and two named striking sites. Saved lengths are examples. Choose **Head** and **Tool length** in Studio. **Strike front** and **Strike back** run a fresh zero-gravity Rapier impact against a 60 g block with a 10 mm gap. Scrub the first 60 ms to read travel and speed. Reset clears the result. This test uses stock parameters. Studio and the native catalog use the rebuilt geometry. The legacy visual ZIPs preserve the original models.
 
 ```python
 from roboassets.stock.striking import striking_tool
@@ -57,7 +57,7 @@ Choose any whole length from 200 to 360 mm. The original line recalculates propo
 
 We inspected all 50 exported sizes in Blender and compared all ten middle sizes with their archived models from the same viewpoint. Reverse and plan views check silhouettes. Tests cover dimensions and grip profiles at all 161 whole lengths per head. Each saved size has closed, connected parts, four surface sites, local grasp clearance, a 5 mm drop with reset, and two simulated impacts against a 60 g target. The layout check against 25,434 presets found no other design within the 1.5% threshold. The 50 GLBs differ from every released GLB checked.
 
-These are generic studies with estimated mass and dimensions. No exact supplier photo comparison was made. Grasping with a robot remains unverified. The rigid model uses a union of box envelopes. It omits material deformation, loose shot and replacement of the tips. Keep the hold until the physical limitations and remaining visual questions are resolved.
+These are generic tools with estimated mass and dimensions. No exact supplier photo comparison was made. Grasping with a robot remains unverified. The rigid model uses a union of box envelopes. It omits material deformation, loose shot and replacement of the tips.
 
 ## Reproduce locally
 

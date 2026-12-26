@@ -125,42 +125,6 @@ function GeometryCheck({ item }: { item: Model }) {
           Collapsed triangles excluded from the measurement · {check.collapsed}
         </p>
       )}
-      {item.family === "mallets" && (
-        <>
-          <p>
-            <strong>Proposed repair</strong> · The separate review pack adds two
-            grip points and two striking faces. The viewer still shows the
-            archived tool.
-          </p>
-          <p>
-            <a
-              className="link-text"
-              href="/reviews/striking-tools.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Before and after
-            </a>
-            {" · "}
-            <a
-              className="link-text"
-              href="/reviews/striking-widths.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Stock sizes
-            </a>
-            {" · "}
-            <a
-              className="link-text"
-              href="/reviews/striking-studies.zip"
-              download
-            >
-              Download striking tool variants
-            </a>
-          </p>
-        </>
-      )}
     </>
   );
 }

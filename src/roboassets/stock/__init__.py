@@ -279,6 +279,10 @@ def design_for_size(name):
     line = RECIPES.lines.get(base) or MODULES.lines.get(base)
     if not line or not suffix.isdecimal():
         return None
+    if line.family == "mallets":
+        from .striking import study_design
+
+        return study_design(name)
     if line.family not in _BUILDERS and line.family not in _PLANS:
         return None
     if len(suffix) > len(str(line.widths[-1])):

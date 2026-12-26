@@ -1,4 +1,4 @@
-"""Unpublished striking-tool studies. All dimensions in mm, masses in grams."""
+"""Adjustable striking tool. All dimensions in mm, masses in grams."""
 
 from dataclasses import replace
 
@@ -412,9 +412,10 @@ def _design(spec):
 
 def study_design(name):
     """Resolve both stock and intermediate widths for inline GGG and GLB exports."""
-    if not name.startswith(PREFIX) or not name.endswith("mm"):
+    name = name.removeprefix(PREFIX)  # Support previously saved review models.
+    if not name.endswith("mm"):
         return None
-    key, _, number = name[len(PREFIX) : -2].rpartition("_")
+    key, _, number = name[:-2].rpartition("_")
     if key not in BUILDERS or len(number) > 3 or not number.isdecimal():
         return None
     line = RECIPES.lines[key]
@@ -444,12 +445,12 @@ def striking_tool(*, head, width_mm=None, grip_material=None):
                 replace(b, stock=stock) if b.name == "grip" else b for b in design.members
             ),
         )
-    identifier = f"{PREFIX}{line.name}_{spec.size[0]}mm"
+    identifier = f"{line.name}_{spec.size[0]}mm"
     return replace(design.build(identifier), compound=True)
 
 
 def candidate(name, *, width_mm=None):
-    """Build an archived design study at any integer length in its product line.
+    """Build a striking tool at any integer length in its product line.
 
     Accept a design key such as mallets/rubber_mallet or a saved size ID.
     A saved size is preserved unless width_mm overrides it.

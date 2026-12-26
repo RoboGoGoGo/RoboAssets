@@ -15,6 +15,10 @@ from .spindles import spindle
 def build_item(name, finish=None, *, spec=None):
     if spec is None:
         spec = RECIPES[name]
+    if spec.family == "mallets":
+        from .stock.striking import _design
+
+        return _design(spec).build(name, finish)
     if spec.family in RECIPES.facets:
         from .stock import build
 

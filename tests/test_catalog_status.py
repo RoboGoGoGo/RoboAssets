@@ -17,10 +17,10 @@ def test_published_status_covers_every_preset_and_matches_evidence():
     assert set(statuses) == {e.name for e in ra.search()}
     active = {t.default_id for t in ra.designs(scope="active")}
     assert active == set((ROOT / "docs/reviews/active-ids.txt").read_text().splitlines())
-    assert len(active) == 7628
-    assert len(ra.search(scope="active")) == 11776
-    assert len(ra.designs(scope="archive")) == 13161
-    assert len(ra.search(scope="archive")) == 13653
+    assert len(active) == 7629
+    assert len(ra.search(scope="active")) == 11826
+    assert len(ra.designs(scope="archive")) == 13151
+    assert len(ra.search(scope="archive")) == 13603
     for design in ra.designs():
         assert {ra.catalog_status(n) for n in design.preset_ids} == {statuses[design.default_id]}
 
@@ -97,7 +97,7 @@ def test_empty_furniture_stays_separate_from_bundled_equipment():
         for n, reason in findings.items()
         if reason != "active" and ra.catalog_status(n) == "active"
     }
-    assert len(restored) == 2708 + 924 + 46
+    assert len(restored) == 2708 + 924 + 46 + 50
     for name in restored:
         assert ra.catalog_review(name) == findings[name]
     for family in (

@@ -1,4 +1,4 @@
-"""Unpublished models stay separate from archived presets and inline saves."""
+"""One active striking tool retains every head and length ID."""
 
 import io
 import json
@@ -31,21 +31,24 @@ def test_review_pack_manifest():
             model = candidate(row["sourcePreset"])
             assert row["name"] == model.name
             assert striking_tool(**row["parameters"]) == model
-            assert row["status"] == "hold"
+            assert row["status"] == "active"
             assert archive.read("previews/" + model.name + ".webp")[8:12] == b"WEBP"
             np.testing.assert_allclose(row["size"], np.ptp(model.bounds, axis=0) * 1000, atol=0.005)
             for key, value in ra.Place("item", model).interaction_points().items():
                 np.testing.assert_allclose(row["sites"][key], value * 1000, atol=0.00005)
 
 
-def test_archive_stays_intact():
+def test_active_tool_keeps_all_preset_ids():
     assert len(NAMES) == 50
     assert {n.rsplit("_", 1)[0] for n in NAMES} == set(BUILDERS)
-    all_ids = {e.name for e in ra.search()}
+    (tool,) = ra.designs(family="mallets", scope="active")
+    assert set(tool.preset_ids) == set(NAMES)
+    assert set(tool.heads) == set(BUILDERS)
     for name in NAMES:
         model = candidate(name)
-        assert model.name not in all_ids
-        assert ra.catalog_status(name) == "review"
+        assert model.name == name
+        assert ra.simulation_asset(name) == model
+        assert ra.catalog_status(name) == "active"
         assert model.movable and model.compound
         assert model.parts[0].mass == ra.load(name).parts[0].mass
         assert model.affordances() == ("grasp", "strike")

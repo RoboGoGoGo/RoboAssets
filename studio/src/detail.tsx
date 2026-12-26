@@ -1,3 +1,4 @@
+import { StrikePanel } from "./strikePanel";
 import { ArchiveNote, ElectronicsNote } from "./archivePanel";
 import { isArchive } from "./archive";
 import { EditPanel } from "./editPanel";
@@ -50,6 +51,7 @@ function More({ item }: { item: Item }) {
   const other = catalog.designs.filter(
     (m) =>
       inScope(m, route.reuse) &&
+      item.family !== "mallets" &&
       m.family === item.family &&
       m.name !== item.name &&
       (!item.line || m.line !== item.line),
@@ -295,7 +297,9 @@ export function Detail({ item }: { item: Item }) {
                 {item.quality.review && (
                   <p className="archive-notice">
                     <strong>Active · Review note</strong> ·{" "}
-                    {holds[item.quality.review]}
+                    {item.family === "mallets"
+                      ? "Rebuilt from the archived tool. Dimensions and mass are estimates."
+                      : holds[item.quality.review]}
                   </p>
                 )}
                 <ElectronicsNote item={item} />
@@ -541,6 +545,9 @@ export function Detail({ item }: { item: Item }) {
           ) : (
             asset && (
               <>
+                {!layout && item.family === "mallets" && asset.model && (
+                  <StrikePanel key={asset.name} model={asset.model} />
+                )}
                 {!layout && (
                   <EditPanel
                     asset={asset}

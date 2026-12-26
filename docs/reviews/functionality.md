@@ -4,11 +4,11 @@
 
 ## What was checked
 
-The screen covers the 7,628 active designs and every one of their 11,776 published presets. Use rows with `id == design` for one row per design. The 13,161 archived designs remain outside this screen.
+The screen covers the 7,629 active designs and every one of their 11,826 published presets. Rows with `id == design` identify historical lines. The ten mallet lines share one [Active tool](geometry-product.md) with a separate two-sided impact test. The 13,151 archived designs remain outside this screen.
 
 | Check | Designs | Presets | Evidence |
 | --- | ---: | ---: | --- |
-| Free body | 5,582 | 9,090 | Drop 10 mm at 0.27 rad yaw, check displacement and reset |
+| Free body | 5,583 | 9,140 | Drop 10 mm at 0.27 rad yaw, check displacement and reset |
 | Fixed scene | 327 | 647 | Build colliders and step a world with a separate moving probe |
 | Articulated | 1,719 | 2,039 | Drive each joint to its limit, reverse and reset |
 | Studio device actions | 729 | 1,093 | Exercise each declared input and check finite output and normalized pose |

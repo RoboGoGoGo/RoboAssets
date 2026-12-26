@@ -252,6 +252,7 @@ def portable_shapes(model, parts):
 
 def _glb(model):
     from . import captures
+    from .stock.striking import BUILDERS
 
     if model.name in captures.MODELS:
         return captures.visual(model.name)
@@ -373,8 +374,8 @@ def _glb(model):
                 )
                 and max(p.size) >= 0.02
             )
-            or model.name.startswith("study_")
-            and panels
+            or panels
+            and model.name.removeprefix("study_").rpartition("_")[0] in BUILDERS
             and f.pattern in ("oak", "oak_cross", "brushed")
             or model.name in refrigerators.DESIGNS
             and (

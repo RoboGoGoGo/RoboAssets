@@ -872,6 +872,7 @@ export function createCatalog(manifest: Manifest) {
     const result: Item[] = [];
     const products = route.collection === "products";
     const shownProducts = new Set<string>();
+    let strikingToolShown = false;
     const counts: Partial<Record<Category, number>> = {};
     let total = 0;
     let armCount = 0;
@@ -942,6 +943,10 @@ export function createCatalog(manifest: Manifest) {
           continue;
         if (shownProducts.has(canonical)) continue;
         shownProducts.add(canonical);
+      }
+      if (!route.reuse && item.family === "mallets") {
+        if (strikingToolShown) continue;
+        strikingToolShown = true;
       }
       if (item.family === "robot_arms") armCount++;
       const key = category(item);
@@ -1070,12 +1075,20 @@ export function variants(item: Model, models: Model[], mounts: Mounts = {}) {
       });
   });
   if (item.line) {
+    if (item.family === "mallets") {
+      groups.push({
+        name: "Head",
+        choices: models
+          .filter((m) => m.family === item.family && m.size[0] === item.size[0])
+          .map((m) => ({ name: m.name, title: label(m.line!) })),
+      });
+    }
     const sizes = models
       .filter((m) => m.family === item.family && m.line === item.line)
       .sort((a, b) => a.size[0] - b.size[0]);
     if (sizes.length > 1)
       groups.push({
-        name: "Nominal width",
+        name: item.family === "mallets" ? "Tool length" : "Nominal width",
         choices: sizes.map((m) => ({
           name: m.name,
           title: `${format(m.size[0])} mm`,

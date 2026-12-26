@@ -112,6 +112,18 @@ def screen(results=None):
         if grasps.get(name) != decision["glbSha256"] or results.get(name) != "grasp":
             raise ValueError(f"Recheck the shape and hold for {name}")
         status[name] = "active"
+    with ZipFile(ROOT / "studio/public/reviews/striking-studies.zip") as archive:
+        tools = {
+            row["name"]
+            for row in json.loads(archive.read("index.json"))["models"]
+            if row["status"] == "active"
+        }
+    if tools != {e.name for e in ra.search(family="mallets")}:
+        raise ValueError("Recheck striking tool coverage")
+    for name in tools:
+        if results[name] != "review":
+            raise ValueError(f"Reassess hold for {name}")
+        status[name] = "active"
     for design in ra.designs():
         if design.family in FURNISHED_FAMILIES or design.default_id == "tv_stand":
             decision = "furnished"
@@ -136,7 +148,7 @@ if __name__ == "__main__":
     }
     REVIEWS_FILE.write_text(json.dumps(retained, indent=2) + "\n")
     STATUS.write_text(json.dumps(status, indent=2) + "\n")
-    active = [t.default_id for t in ra.designs() if status[t.default_id] == "active"]
+    active = [t.default_id for t in ra.designs(scope="active")]
     (REVIEWS / "active-ids.txt").write_text("".join(n + "\n" for n in sorted(active)))
     print("Entries", Counter(status[t.default_id] for t in ra.designs()))
     print("Presets", Counter(status.values()))
