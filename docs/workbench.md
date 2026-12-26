@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-One hundred and fifteen new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+One hundred and twenty new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -723,6 +723,36 @@ Compare the [Haze dehumidifier](http://localhost:3019/?id=haze_dehumidifier). Th
 
 Compare the [oven](http://localhost:3019/?id=oven) and [fire grate](http://localhost:3019/?id=fire_grate). Raise the brass **Catch** fully before opening **Fire door**. Studio prevents relatching until the door closes. **Draft** uncovers the intake slots. **Ash pan** draws the tray 219 mm along its runners. The grate, liner and flue are fixed. Cold handling only. No fire, ash or heat model.
 
+## [Argent photo enlarger](http://localhost:3019/?sort=latest&id=argent_photo_enlarger)
+
+![Argent carrier home](workbench/argent_photo_enlarger.webp) ![Argent inspecting the negative](workbench/argent_photo_enlarger-travel.webp)
+
+Compare the [Lyra slide viewer](http://localhost:3019/?id=lyra_slide_viewer). The [Bower inspection scope](http://localhost:3019/?id=bower_inspection_scope) carries an eyepiece above a specimen slide. Argent has a column-mounted lamphouse, a lateral negative carrier and a sliding objective. Use **Carrier** to check the negative and reseat it. **Focus** steps by 6 mm. Set 12 mm for the sharp indication. **Seconds** cycles through 5, 10 and 20. **Expose or stop** controls the timer. Moving the lens or negative interrupts it. Fixed height, film sample and paper field. No image projection or processing.
+
+## [Sepia print rocker](http://localhost:3019/?sort=latest&id=sepia_print_rocker)
+
+![Sepia level](workbench/sepia_print_rocker.webp) ![Sepia tipped](workbench/sepia_print_rocker-travel.webp)
+
+Compare the [oven tray](http://localhost:3019/?id=oven_tray_310mm). A rolled lip surrounds the sloping sides of Sepia’s ribbed bath. Side bearings carry the saddle. Select four, eight or twelve **Strokes**. **Rock or pause** starts or resumes the two-second strokes. **Tip** interrupts the sequence for manual positioning. The tray stays attached and has simplified wall contacts. No paper, chemicals or fluid motion.
+
+## [Lucida contact frame](http://localhost:3019/?sort=latest&id=lucida_contact_frame)
+
+![Lucida clamped](workbench/lucida_contact_frame.webp) ![Lucida open](workbench/lucida_contact_frame-travel.webp)
+
+Compare the [book press](http://localhost:3019/?id=book_press). Two brass clips hold the felt backs against a glass plate. Turn **Left clip** before opening **Left leaf** to inspect one half while the right side stays registered. Both sides work independently. Studio prevents fastening an open leaf. The native joints move independently. Loading side faces up. No paper, compression or exposure simulation.
+
+## [Halide spiral tank](http://localhost:3019/?sort=latest&id=halide_spiral_tank)
+
+![Halide closed](workbench/halide_spiral_tank.webp) ![Halide with the spiral exposed](workbench/halide_spiral_tank-travel.webp)
+
+Compare the [Sorbet freezer](http://localhost:3019/?id=sorbet_gelato_freezer) and [film cartridge](http://localhost:3019/?id=film_cartridge). **Cover** exposes two nine-turn winding guides on a common hub. The fluted lower ring turns the reel. Use **Agitate or stop** to alternate half turns. Only completed strokes with the cover shut count. Opening the cover or manually turning the ring clears the tally. Partial reel and shell contacts. No film or liquid.
+
+## [Dorian densitometer](http://localhost:3019/?sort=latest&id=dorian_densitometer)
+
+![Dorian head raised](workbench/dorian_densitometer.webp) ![Dorian head lowered](workbench/dorian_densitometer-travel.webp)
+
+Compare the [light meter](http://localhost:3019/?id=light_meter). The sample wheel has ten patches at nominal 0.20 density intervals. **Step** advances the wheel when the probe is raised. Lower **Head**, then **Measure**. Use **Set reference** to subtract the selected value from subsequent readings. Studio handles the interlock and readings. No scene light sampling or calibrated optics.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -765,9 +795,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Solstice, Boreal, Cirrus, Mistral and Tamarack compared with the climate meter, Aspen, Sirocco, Haze and oven](workbench/climate.png)
 
+![Argent, Sepia, Lucida, Halide and Dorian compared with Lyra, an oven tray, a book press, Sorbet and a light meter](workbench/darkroom.png)
+
 ## Release checks
 
-All one hundred and fifteen GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All one hundred and twenty GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

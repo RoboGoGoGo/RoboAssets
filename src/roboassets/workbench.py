@@ -3,6 +3,7 @@
 from .originals import (
     alder,
     arden,
+    argent,
     aspen,
     atlas,
     badger,
@@ -26,6 +27,7 @@ from .originals import (
     cove,
     cress,
     dapple,
+    dorian,
     ducat,
     dulce,
     elver,
@@ -40,6 +42,7 @@ from .originals import (
     gale,
     ginkgo,
     gull,
+    halide,
     haze,
     hopfen,
     ibis,
@@ -57,6 +60,7 @@ from .originals import (
     linnet,
     loam,
     lode,
+    lucida,
     lupin,
     lyra,
     mako,
@@ -91,6 +95,7 @@ from .originals import (
     secant,
     selvedge,
     sencha,
+    sepia,
     shoal,
     sienna,
     sirocco,
@@ -234,6 +239,11 @@ ORIGINALS = (
     cirrus.design,
     mistral.design,
     tamarack.design,
+    argent.design,
+    sepia.design,
+    lucida.design,
+    halide.design,
+    dorian.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

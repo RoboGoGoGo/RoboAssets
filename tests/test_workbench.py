@@ -2554,3 +2554,96 @@ def test_tamarack_latch_door_pan_and_draft_clearances():
         > p["runner_1"].center[1] - p["runner_1"].half[1] + 0.04
     )
     assert p["shutter"].center[0] + air.travel - p["shutter"].half[0] > p["draft_5"].center[0]
+
+
+def test_argent_gate_clearance_and_objective_extension():
+    m = ra.load("argent_photo_enlarger")
+    film, focus, timer, light = m.joints
+    p = {v.name: v for v in m.parts}
+    assert timer.spring and light.spring
+    assert p["carrier"].center[2] - p["carrier"].half[2] > p["table"].center[2] + p["table"].half[2]
+    assert p["frame"].center[2] + p["frame"].half[2] < p["gate"].center[2] - p["gate"].half[2]
+    assert (
+        p["carrier"].center[1] + p["carrier"].half[1]
+        < p["guide_1"].center[1] - p["guide_1"].half[1]
+    )
+    assert p["negative"].half[0] - film.travel < -p["gate"].half[0]
+    assert p["carrier"].half[0] - film.travel > -0.04
+    assert p["tube"].center[2] + p["tube"].half[2] - focus.travel > 0.378
+    assert p["knurl"].center[2] + p["knurl"].half[2] < 0.368
+
+
+def test_sepia_rocker_shell_stays_clear_of_controls_and_pivots():
+    from roboassets.originals.sepia import shells
+
+    m = ra.load("sepia_print_rocker")
+    tip, strokes, drive = m.joints
+    p = {v.name: v for v in m.parts}
+    assert strokes.spring and drive.spring
+    v, f, n, _ = shells(m)["tray"]
+    assert np.isfinite(n).all()
+    assert p["pivot_1"].center[0] - p["pivot_1"].half[0] > 0.155
+    assert p["pivot_0"].center[0] + p["pivot_0"].half[0] < -0.155
+    assert np.abs(v[:, 0]).max() < p["hub_1"].center[0] - p["hub_1"].half[0]
+    for q in np.linspace(0, tip.travel, 81):
+        t = tip.transform(q)
+        z = (v + p["tray"].center) @ t[2, :3] + t[2, 3]
+        assert z.min() > p["control"].center[2] + p["control"].half[2] + 0.010
+
+
+def test_lucida_split_back_seam_and_parked_clip():
+    m = ra.load("lucida_contact_frame")
+    p = {v.name: v for v in m.parts}
+    for s, k, (clip, leaf) in [(-1, "left", m.joints[:2]), (1, "right", m.joints[2:])]:
+        t = clip.transform(clip.travel)
+        v = p[k + "_tongue"]
+        assert (t @ [*v.center, 1])[1] + (abs(t[:3, :3]) @ v.half)[1] < -p[k + "_leaf"].half[1]
+        for q in np.linspace(0, leaf.travel, 101):
+            t = leaf.transform(q)
+            for v in m.parts:
+                if v.link != k:
+                    continue
+                c = (t @ [*v.center, 1])[:3]
+                h = abs(t[:3, :3]) @ v.half
+                assert s * c[0] - h[0] > 0.00075
+                assert c[2] - h[2] > 0.014
+
+
+def test_halide_paired_spiral_clearance_and_hood_sweep():
+    from roboassets.originals.halide import shells
+
+    m = ra.load("halide_spiral_tank")
+    lid, reel = m.joints
+    p = {v.name: v for v in m.parts}
+    for v, f, n, _ in shells(m).values():
+        assert np.isfinite(n).all()
+        assert np.linalg.norm(v[:, :2], axis=1).max() < 0.053
+        edges = np.stack((f, np.roll(f, -1, axis=1)), axis=2).reshape(-1, 2)
+        assert sorted(map(tuple, edges)) == sorted(map(tuple, edges[:, ::-1]))
+    assert p["spiral_1"].center[2] - p["spiral_0"].center[2] - 0.005 == pytest.approx(0.035)
+    for q in np.linspace(0, reel.travel, 91):
+        t = reel.transform(q)
+        c = p["entry_1"]
+        assert np.linalg.norm((t @ [*(np.array(c.center) + c.half), 1])[:2]) < 0.058
+        r = lid.transform(q * lid.travel / reel.travel)
+        assert (r @ [0, 0.0695, 0.121, 1])[2] > 0.120
+
+
+def test_dorian_patch_registration_and_probe_clearance():
+    m = ra.load("dorian_densitometer")
+    index, head, zero, read = m.joints
+    p = {v.name: v for v in m.parts}
+    assert read.spring and zero.spring
+    probe = p["glass"]
+    for i in range(10):
+        t = index.transform(i * index.travel / 10)
+        swatch = p[f"sample_{i}"]
+        np.testing.assert_allclose((t @ [*swatch.center, 1])[:2], probe.center[:2], atol=1e-9)
+        gap = probe.center[2] - head.travel - probe.half[2] - swatch.center[2] - swatch.half[2]
+        assert gap == pytest.approx(0.0002)
+        gray = swatch.finish.rgb[0] / 255
+        density = -np.log10(((gray + 0.055) / 1.055) ** 2.4)
+        assert density == pytest.approx(i / 5, abs=0.012)
+    for v in (p["bed"], p["arm"]):
+        assert v.center[1] - v.half[1] > p["guide_0"].center[1] + p["guide_0"].half[1]
+        assert v.center[1] + v.half[1] < p["guide_1"].center[1] - p["guide_1"].half[1]

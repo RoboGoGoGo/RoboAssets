@@ -78,6 +78,7 @@ archive_punch_154mm
 archive_tube_stand_168mm
 arden_countertop_pasta_roller
 area_floodlight_135mm
+argent_photo_enlarger
 arithmetic_frame_206mm
 armless_seat
 art_easel
@@ -932,6 +933,7 @@ door_keypad_108mm
 door_knocker
 door_tower_bolt_176mm
 doorbell_button
+dorian_densitometer
 dosing_cup_68mm
 double_basket_cart
 double_bed
@@ -1379,6 +1381,7 @@ half_panel_map_hall_bench
 half_panel_parcel_hall_bench
 half_panel_shoebox_hall_bench
 half_panel_twin_hall_bench
+halide_spiral_tank
 hall_bench_1100mm
 hall_cabinet
 hall_console_1060mm
@@ -4223,6 +4226,7 @@ lower_shelf_side_table
 lower_shelf_tea_table
 lower_shelf_tray_table
 lp_storage_console_960mm
+lucida_contact_frame
 lug_wrench
 luggage_wheel_75mm
 lunchbox
@@ -6649,6 +6653,7 @@ sensor_heat_sink_72mm
 sensor_reflector
 sensor_stud
 sensor_test_sled_302mm
+sepia_print_rocker
 serial_imprinter_164mm
 server_drive
 server_power_bar_274mm

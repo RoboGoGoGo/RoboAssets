@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1088,
+    1093,
   );
-  assert.equal(models.length, 2549);
-  assert.equal(cards.length, 724);
+  assert.equal(models.length, 2554);
+  assert.equal(cards.length, 729);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1940,4 +1940,80 @@ test("Workbench originals route the live readout to each designated display", ()
   assert.equal(device("mistral_table_humidifier").display, "dial");
   assert.equal(device("linnet_conference_mic").display, "window");
   assert.equal(device("estuary_monitor_router").display, "reading");
+});
+
+test("Argent needs a seated film carrier and reports the chosen focus", () => {
+  const d = device("argent_photo_enlarger");
+  const go = "Expose or stop";
+  assert(!perform(d, ["Carrier", go]).running);
+  const shot = perform(d, ["Focus", "Focus", "Seconds", go]);
+  assert.equal(readout(d, advance(d, shot, 3, {}), {}), "7 s");
+  for (const part of ["film", "focus"])
+    assert(!instrumentFor(d.id).move(shot, part, 0.4).running);
+  assert.equal(readout(d, advance(d, shot, 11, {}), {}), "SHARP");
+  assert.equal(readout(d, advance(d, perform(d, [go]), 5, {}), {}), "SOFT");
+});
+
+test("Sepia resumes from tilt, counts complete rocking cycles and finishes level", () => {
+  const d = device("sepia_print_rocker"),
+    go = "Rock or pause";
+  const tilted = advance(d, perform(d, ["Strokes", go]), 1, {});
+  assert.equal(pose(d, tilted, {}).tip, 1);
+  const still = advance(d, press(d, tilted, go, {}), 3, {});
+  assert.equal(still.elapsed, 1);
+  const next = advance(d, press(d, still, go, {}), 1, {});
+  assert.equal(readout(d, next, {}), "7X");
+  const end = advance(d, next, 14, {});
+  assert.equal(readout(d, end, {}), "LEVEL");
+  assert.equal(pose(d, end, {}).tip, 0);
+  assert(!end.running);
+  assert.equal(press(d, end, go, {}).elapsed, 0);
+});
+
+test("Lucida retains either half during a partial inspection", () => {
+  const d = device("lucida_contact_frame");
+  const check = perform(d, [
+    "Left clip",
+    "Left leaf",
+    "Left clip",
+    "Right leaf",
+  ]);
+  assert.equal(readout(d, check, {}), "OPEN / HELD");
+  assert.equal(pose(d, check, {}).left_clip, 1);
+  const both = press(d, press(d, check, "Right clip", {}), "Right leaf", {});
+  assert.equal(readout(d, both, {}), "OPEN / OPEN");
+  const half = press(d, press(d, both, "Left leaf", {}), "Left clip", {});
+  assert.equal(readout(d, half, {}), "HELD / OPEN");
+});
+
+test("Halide only credits completed covered strokes and reverses the ring", () => {
+  const d = device("halide_spiral_tank"),
+    turn = "Agitate or stop";
+  const interrupted = advance(d, perform(d, [turn]), 0.25, {});
+  const paused = press(d, interrupted, turn, {});
+  assert.equal(paused.channel, 0);
+  assert(!paused.running);
+  const half = advance(d, perform(d, [turn]), 1, {});
+  assert.equal(pose(d, half, {}).reel, 0.5);
+  const full = advance(d, press(d, half, turn, {}), 2, {});
+  assert.equal(pose(d, full, {}).reel, 0);
+  assert.equal(full.channel, 2);
+  const open = press(d, full, "Cover", {});
+  assert.equal(advance(d, press(d, open, turn, {}), 1, {}).channel, 0);
+});
+
+test("Dorian measures the indexed patch against the stored reference", () => {
+  const d = device("dorian_densitometer");
+  const blank = perform(d, ["Step", "Step", "Head", "Set reference"]);
+  assert.equal(readout(d, blank, {}), "0.00");
+  assert.equal(press(d, blank, "Step", {}).channel, 2);
+  const up = press(d, blank, "Head", {});
+  const sample = instrumentFor(d.id).move(up, "index", 0.91);
+  const result = press(d, press(d, sample, "Head", {}), "Measure", {});
+  assert.equal(readout(d, result, {}), "1.40");
+  const white = press(d, press(d, result, "Head", {}), "Step", {});
+  assert.equal(
+    readout(d, press(d, press(d, white, "Head", {}), "Measure", {}), {}),
+    "-0.40",
+  );
 });

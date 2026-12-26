@@ -750,6 +750,45 @@ try {
   await control("Ash pan").click();
   assert.equal(await output.innerText(), "OPEN 50% PAN");
   await visual(["pan", "catch", "shutter", "pane", "knob"]);
+  await visit("argent_photo_enlarger&sort=latest");
+  await control("Focus").click();
+  await control("Focus").click();
+  assert.equal(await output.innerText(), "5s OK");
+  await control("Expose or stop").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Carrier").click();
+  assert.equal(await output.innerText(), "CHECK");
+  await visual(["carrier", "knurl", "timer_key", "light_key", "field"]);
+  await visit("sepia_print_rocker&sort=latest");
+  await control("Strokes").click();
+  assert.equal(await output.innerText(), "8X");
+  await control("Rock or pause").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Tip").click();
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await visual(["tray", "ridge_4", "drive_key", "indicator_1"]);
+  await visit("lucida_contact_frame&sort=latest");
+  await control("Right clip").click();
+  await control("Right leaf").click();
+  assert.equal(await output.innerText(), "HELD / OPEN");
+  await visual(["glass", "right_pad", "left_leaf", "right_tongue"]);
+  await visit("halide_spiral_tank&sort=latest");
+  await control("Agitate or stop").click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".device-panel output")?.textContent === "1 HALF",
+  );
+  await control("Cover").click();
+  assert.equal(await output.innerText(), "OPEN");
+  await visual(["spiral_0", "spiral_1", "ring", "cap"]);
+  await visit("dorian_densitometer&sort=latest");
+  await control("Step").click();
+  await control("Head").click();
+  await control("Measure").click();
+  assert.equal(await output.innerText(), "0.20");
+  await control("Set reference").click();
+  assert.equal(await output.innerText(), "0.00");
+  await visual(["rotor", "glass", "sample_1", "zero_key", "read_key"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

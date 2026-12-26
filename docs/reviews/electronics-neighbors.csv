@@ -2236,7 +2236,7 @@ porter_key_cabinet,solstice_room_thermostat,0.84364,sirocco_wall_register,0.9002
 gull_hanging_scale,prop_signal_flashlight,0.68298,pbr_usb_charger,0.81299
 relay_parcel_hatch,desk_speaker_120mm,0.93153,column_speaker_120mm,0.96351
 strait_twin_throttle,cash_drawer_service_counter,0.71799,ducat_change_trainer,0.78887
-bower_inspection_scope,signal_beacon,0.65427,cylinder_desk_light,0.71458
+bower_inspection_scope,argent_photo_enlarger,0.71264,cylinder_desk_light,0.71458
 kite_response_console,drum_machine,0.70228,wide_angle_rangefinder,0.75719
 gale_cup_anemometer,swivel_finder_scope,0.56212,swivel_finder_scope,0.53873
 tern_impulse_sealer,terminal_strip,0.73921,battery_tester,0.81892
@@ -2299,6 +2299,9 @@ reef_dosing_pump,studio_nearfield_monitor,0.88634,corner_guards_practice_amp,0.9
 solstice_room_thermostat,cloth_grille_stack_amp,0.84913,mesh_base,0.90578
 boreal_sectional_radiator,scan_netgear_nighthawk_x6_ac3200_triband_gigabit_wireless_router,0.7593,porter_key_cabinet,0.79059
 mistral_table_humidifier,ikea_00323887,0.84648,ikea_10617078,0.89722
+argent_photo_enlarger,bower_inspection_scope,0.71264,pbr_ugreen_magflow_pro_qi2_25w_2_in_1_wireless_charger_w,0.73036
+sepia_print_rocker,tube_preamp_console_deck,0.77962,dock_bedside_radio,0.82374
+dorian_densitometer,film_camera_110mm,0.79101,buffer_memory_112mm,0.84486
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363
@@ -2308,7 +2311,7 @@ graphic_equalizer,audio_patchbay,0.97784,audio_patchbay,0.9836
 desk_lantern,pbr_ugreen_magflow_pro_qi2_25w_2_in_1_wireless_charger_w,0.67633,pbr_ugreen_magflow_pro_qi2_25w_2_in_1_wireless_charger_w,0.74703
 signal_beacon,head_unit_practice_amp,0.78051,rotary_dimmer,0.89399
 pocket_radio,twin_aerial_travel_radio,0.72557,aerial_field_stereo,0.77552
-solder_station,heater_terminal,0.74135,aerial_boombox,0.79215
+solder_station,dorian_densitometer,0.75248,aerial_boombox,0.79215
 battery_tester,studio_projector_168mm,0.84707,tuner_bedside_radio,0.8887
 motorized_slider,rackmount_analog_console,0.82452,tuner_band_receiver,0.89037
 turntable_player,built_in_speakers_hifi_deck,0.85,built_in_speakers_broadcast_deck,0.90165

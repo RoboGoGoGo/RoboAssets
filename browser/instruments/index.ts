@@ -1,3 +1,8 @@
+import { dorian } from "./dorian.ts";
+import { halide } from "./halide.ts";
+import { lucida } from "./lucida.ts";
+import { sepia } from "./sepia.ts";
+import { argent } from "./argent.ts";
 import { tamarack } from "./tamarack.ts";
 import { mistral } from "./mistral.ts";
 import { cirrus } from "./cirrus.ts";
@@ -85,6 +90,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  dorian,
+  halide,
+  lucida,
+  sepia,
+  argent,
   tamarack,
   mistral,
   cirrus,
