@@ -10,6 +10,16 @@ The first 400 workstations have 520 hinges and 780 drawer slides. Open a [sewing
 
 The remaining 1,600 objects move as rigid assemblies. Switches, tools, wheels, handles, swing seats and other details stay in the pose shown. A single box approximates contact for each rigid model, including the space inside open frames or hollow vessels. Dimensions, mass, friction and grasp locations are estimates. Mass in the inventory refers to moving links for the workstations and total mass for rigid objects.
 
+## Studio examples
+
+The four views show the workstations at full travel. Use the links in the download table to compare all 400 closed and open poses.
+
+| Sewing desk with light | Music desk with two displays |
+| --- | --- |
+| ![Storage under the sewing machine](catalog/sewing_light_tool_sewing_desk.png) | ![Open storage beside the keyboard](catalog/twin_display_stock_music_desk.png) |
+| **Florist counter with a raised shelf** | **Coffee counter with two mills** |
+| ![Drawers beneath the flower stand](catalog/shelf_stand_book_floral_counter.png) | ![Cabinet storage beneath the espresso machine](catalog/twin_mills_double_coffee_counter.png) |
+
 ## Downloads and review
 
 Each download contains 100 rest-pose GLBs with Y up, native GGG models with Z up and simulation parameters, previews and an inventory. Models by RoboGoGoGo and contributors are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,6 +1,14 @@
 # Catalog-wide visual audit
 
-[Current coverage](after-habitat.zip) includes 21,309 presets across 16,669 designs. All [2,000 Habitat configurations](../habitat.md) have detectable foregrounds. Comparing the new GLBs and previews against the full release found no repeated file hashes involving these designs. The normalized layout comparison found no new pairs within the 1.5% coordinate tolerance. Related configurations can still look alike, particularly when the attachment is partly hidden.
+[Current coverage](after-craft.zip) includes 23,309 presets across 18,669 designs. All [2,000 Craft configurations](../craft.md) have detectable foregrounds. Comparing the new GLBs and previews against the entire release found no repeated file hashes involving these designs. The comparison of normalized part layouts found no new pairs within the 1.5% coordinate tolerance. Models with a common base can still look similar, especially when the difference is a small attachment.
+
+The [inventory](../craft.csv) records dimensions, recipe paths, origin, joint counts and file hashes. We reviewed the 2,000 previews and all 400 open views of [sewing desks](../catalog/sewing_desks_open.jpg), [music production desks](../catalog/production_desks_open.jpg), [florist counters](../catalog/floral_counters_open.jpg) and [coffee counters](../catalog/coffee_counters_open.jpg). We tested clearance, powered motion and reset on every workstation. In Studio we opened one example per family and operated the storage sliders on the four workstation examples.
+
+These unbranded models have no independent product photos. The comparison column reads `no photo` for all 2,000. The audit cannot establish photorealism. The 601 flags from the earlier everyday product review remain open.
+
+## Before Craft 2000
+
+[Previous coverage](after-habitat.zip) includes 21,309 presets across 16,669 designs. All [2,000 Habitat configurations](../habitat.md) have detectable foregrounds. Comparing the new GLBs and previews against the full release found no repeated file hashes involving these designs. The normalized layout comparison found no new pairs within the 1.5% coordinate tolerance. Related configurations can still look alike, particularly when the attachment is partly hidden.
 
 The [inventory](../habitat.csv) records each model’s origin, dimensions, recipe, joint counts and hashes. The review covered all 2,000 gallery previews and a second view with all joints at full travel for every [hall bench](../catalog/entryway_benches_open.jpg), [screen console](../catalog/screen_consoles_open.jpg), [potting station](../catalog/garden_stations_open.jpg) and [laundry unit](../catalog/laundry_stations_open.jpg). Clearance and powered travel tests covered all 400 units. In Studio we opened one model per family, checked the four storage examples at full travel and reset them. The [download table](../habitat.md#downloads-and-review) links to both poses for each storage family.
 
