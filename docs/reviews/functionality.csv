@@ -10405,6 +10405,11 @@ flicker_timecode_slate,flicker_timecode_slate,electronics,articulated,,4,pass,,e
 fresno_panel_light,fresno_panel_light,electronics,articulated,,7,pass,,electronics,simulation,20876,1,14,7,3,0,panelLight,3,3
 swift_arc_camera,swift_arc_camera,electronics,articulated,,5,pass,,electronics,simulation,18432,1,16,10,4,0,cameraArm,4,4
 atlas_aperture_wheel,atlas_aperture_wheel,positioning_stages,articulated,,1,pass,,machinery,simulation,26486,1,10,5,4,0,,0,0
+turner_counter_scanner,turner_counter_scanner,electronics,articulated,,3,pass,,electronics,simulation,9898,1,18,10,5,0,counterScanner,3,3
+ducat_change_trainer,ducat_change_trainer,electronics,articulated,,3,pass,,electronics,simulation,19292,1,18,13,6,0,coinTrainer,3,6
+larch_parcel_gauge,larch_parcel_gauge,electronics,articulated,,5,pass,,electronics,simulation,10806,1,12,6,3,0,parcelGauge,2,2
+selvedge_folding_board,selvedge_folding_board,garment_care,articulated,,3,pass,,household,simulation,26550,1,10,5,2,0,garmentBoard,3,6
+vireo_service_call,vireo_service_call,electronics,articulated,,2,pass,,electronics,simulation,25116,1,11,5,2,0,serviceCall,2,4
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

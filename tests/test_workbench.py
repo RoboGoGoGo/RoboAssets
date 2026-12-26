@@ -912,3 +912,96 @@ def test_atlas_dial_centers_every_bore_on_clear_working_axis():
                     0, np.abs(np.subtract(part.center, p[f"rim_{i}"].center)) - part.half
                 )
                 assert np.linalg.norm(distance[[0, 2]]) + 1e-10 >= mm / 2000
+
+
+def test_turner_sweep_centers_both_sides_of_test_card_above_window():
+    m = ra.load("turner_counter_scanner")
+    p = {part.name: part for part in m.parts}
+    j = m.joints[0]
+    window = p["glass"]
+    for name in ("target", "sample"):
+        center = j.transform(j.travel) @ [*p[name].center, 1]
+        assert np.allclose(center[:2], window.center[:2])
+        assert p[name].center[2] - p[name].half[2] > window.center[2] + window.half[2] + 0.005
+    marks = [a for a in m.markings if a.style == "barcode"]
+    assert {a.face for a in marks} == {"top", "bottom"}
+    assert {a.text for a in marks} == {"CR-08"}
+
+
+def test_ducat_tabs_and_revealed_tokens_clear_their_neighbors():
+    m = ra.load("ducat_change_trainer")
+    p = {part.name: part for part in m.parts}
+    for j in m.joints:
+        tab = p[j.name + "_tab"]
+        assert tab.collision and tab.mass > 0
+        assert np.isclose(j.handle[1], tab.center[1] - tab.half[1])
+        token = p[j.name + "_rim"]
+        assert token.center[1] + token.half[1] - j.travel < p["deck"].center[1] - p["deck"].half[1]
+        for part in m.parts:
+            if part.link != j.name or not part.collision:
+                continue
+            for wall in m.parts:
+                if not wall.name.startswith("web_"):
+                    continue
+                assert abs(part.center[0] - wall.center[0]) > part.half[0] + wall.half[0]
+
+
+def test_larch_parcel_can_touch_all_three_stops_simultaneously():
+    from itertools import product
+
+    m = ra.load("larch_parcel_gauge")
+    for x, y, z in product((0, 0.5, 1), repeat=3):
+        size = np.array([0.400 - 0.300 * x, 0.300 - 0.240 * y, 0.060 + 0.260 * z])
+        middle = size * [0.5, -0.5, 0.5] + [0, 0, 0.066]
+        shifts = {
+            j.name: np.array(j.axis) * j.travel * u
+            for j, u in zip(m.joints[:3], (x, y, z), strict=True)
+        }
+        for part in m.parts:
+            center = part.center + shifts.get(part.link, np.zeros(3))
+            gap = np.abs(center - middle) - part.half - size / 2
+            if part.collision:
+                assert max(gap) >= -1e-9, part.name
+            if part.name in ("right_pad", "front_pad", "top_pad", "bed", "side", "rear"):
+                assert np.isclose(max(gap), 0), part.name
+
+
+def test_selvedge_each_leaf_clears_table_and_lands_over_core():
+    m = ra.load("selvedge_folding_board")
+    for j in m.joints:
+        grip = next(p for p in m.parts if p.name == j.name + "_grip")
+        assert grip.collision and grip.link == j.name
+        for q in np.linspace(0, 1, 89):
+            t = j.transform(q * j.travel)
+            for part in m.parts:
+                if part.link != j.name:
+                    continue
+                center = t[:3, :3] @ part.center + t[:3, 3]
+                half = abs(t[:3, :3]) @ part.half
+                assert center[2] > half[2]
+                if q >= 0.5 and not ("root" in part.name or "eye" in part.name):
+                    assert center[2] - half[2] > 0.018
+        end = t[:3, :3] @ grip.center + t[:3, 3]
+        assert abs(end[0]) < 0.123 and abs(end[1]) < 0.300
+        assert 0.018 < end[2] < 0.05
+
+
+def test_vireo_flag_clears_channel_and_call_cap_stays_inside_the_bezel():
+    m = ra.load("vireo_service_call")
+    p = {part.name: part for part in m.parts}
+    call, flag = m.joints
+    assert call.spring and call.spring.rest < 0
+    panel = p["panel_0"]
+    card = p["flag"]
+    assert card.half[0] < p["guide_1"].center[0] - p["guide_1"].half[0]
+    for i in (0, 1):
+        side = p[f"panel_{i}"]
+        assert abs(card.center[1] - side.center[1]) > card.half[1] + side.half[1]
+    top = panel.center[2] + panel.half[2]
+    assert p["rail"].center[2] - p["rail"].half[2] > top
+    assert card.center[2] + flag.travel - card.half[2] < top
+    assert card.center[2] + flag.travel > top + 0.016
+    assert p["plunger"].half[0] < 0.036
+    for part in m.parts:
+        if part.link == "call" and part.collision:
+            assert part.center[2] - part.half[2] - call.travel > 0.030

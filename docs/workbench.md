@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Forty-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Fifty new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -295,6 +295,36 @@ The [motorized slider](http://localhost:3019/?id=motorized_slider) travels in a 
 
 The [optical stage](http://localhost:3019/?id=optical_stage) translates a flat mount. Atlas is an upright disk with six through-bores. Turn **Dial** in Studio to center an 8, 14, 20, 26, 32 or 40 mm aperture at the top of the wheel. The native joint permits a continuous revolution. The mesh test checks clear sightlines and the edge of each bore independently. Collision strips omit narrow webs. No diffraction or light transport is simulated.
 
+## [Turner counter scanner](http://localhost:3019/?sort=latest&id=turner_counter_scanner)
+
+![Turner clear](workbench/turner_counter_scanner.webp) ![Card over glass](workbench/turner_counter_scanner-travel.webp)
+
+The [handheld scanner](http://localhost:3019/?id=pbr_barcode_scanner) has a pistol grip. Turner has a flat window and a captive test card marked CR-08 on both sides. **Swing card** rotates the sample 90 degrees. **Read** counts one pass within 4 mm of center. Move the sample at least 82 mm away to rearm the scanner. **Clear** resets the tally. Studio infers alignment from the card angle. It cannot decode arbitrary barcodes.
+
+## [Ducat change trainer](http://localhost:3019/?sort=latest&id=ducat_change_trainer)
+
+![Ducat at zero](workbench/ducat_change_trainer.webp) ![Three slides out](workbench/ducat_change_trainer-travel.webp)
+
+Compare the fixed dividers of the [coin tray](http://localhost:3019/?id=coin_tray). Ducat pairs three stationary examples with individual moving tokens. Pull the **5 cents**, **10 cents** and **25 cents** tabs to the 62 mm stops to add the values. Push any tab back to subtract. The raised tabs have their own contact surfaces. Tokens stay attached to the slides. There is no payout.
+
+## [Larch parcel gauge](http://localhost:3019/?sort=latest&id=larch_parcel_gauge)
+
+![Gauging corner](workbench/larch_parcel_gauge.webp) ![Stops moved](workbench/larch_parcel_gauge-travel.webp)
+
+The [bench micrometer](http://localhost:3019/?id=bench_micrometer) has a single spindle. Larch measures a box against a fixed corner with three sliding stops. Lift **Height** before loading. Adjust **Width** from 400 to 100 mm, **Depth** from 300 to 60 mm and height from 60 to 320 mm. **Hold** stores all three readings and **Volume** toggles liters. The clearance test fits 27 box sizes against the six faces. Studio uses nominal dimensions with manual placement. There is no automatic contact sensing or sample parcel.
+
+## [Selvedge folding board](http://localhost:3019/?sort=latest&id=selvedge_folding_board)
+
+![Board flat](workbench/selvedge_folding_board.webp) ![Right wing folded](workbench/selvedge_folding_board-travel.webp) ![Hem folded](workbench/selvedge_folding_board-hem.webp)
+
+The [sweater board](http://localhost:3019/?id=sweater_folding_board) is a rigid sheet. Selvedge has a solid central panel, two long openwork wings and a short lower leaf. Fold and return **Left wing**, **Right wing** and **Hem** in numerical order. Each hinge travels 176 degrees. Studio allows one leaf off the table at a time. The native joints move independently. No fabric is simulated.
+
+## [Vireo service call](http://localhost:3019/?sort=latest&id=vireo_service_call)
+
+![Vireo ready](workbench/vireo_service_call.webp) ![Help requested](workbench/vireo_service_call-travel.webp)
+
+Compare the [wall button](http://localhost:3019/?id=call_button_85mm) and [stack light](http://localhost:3019/?id=signal_beacon). Vireo has a spring plunger in a turned brass cup and a two-sided HELP flag inside a vertical channel. **Call** lifts the flag 44 mm and lights the pilot. Press the top rail to **Acknowledge**. Only the bottom stop clears a call. The two native slides are independent. Signaling is local and silent.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -307,9 +337,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Kestrel, Oriole, Tandem, Cairn, Ferry, Sora, Arden, Finch and Pipit compared with the Morse key, bench floodlight, kitchen timer, site toolbox, receipt printer, salt crock, fettuccine roller, tagliatelle cutter and arbor press](workbench/first-nine.png)
 
+![Turner, Ducat, Larch, Selvedge and Vireo compared with a handheld scanner, coin tray, micrometer, sweater board and wall call button](workbench/market.png)
+
 ## Release checks
 
-All forty-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All fifty GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

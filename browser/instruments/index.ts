@@ -1,3 +1,8 @@
+import { vireo } from "./vireo.ts";
+import { selvedge } from "./selvedge.ts";
+import { larch } from "./larch.ts";
+import { ducat } from "./ducat.ts";
+import { turner } from "./turner.ts";
 import { swift } from "./swift.ts";
 import { fresno } from "./fresno.ts";
 import { flicker } from "./flicker.ts";
@@ -20,6 +25,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  vireo,
+  selvedge,
+  larch,
+  ducat,
+  turner,
   swift,
   fresno,
   flicker,

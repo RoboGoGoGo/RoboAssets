@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1023,
+    1028,
   );
-  assert.equal(models.length, 2484);
-  assert.equal(cards.length, 659);
+  assert.equal(models.length, 2489);
+  assert.equal(cards.length, 664);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -857,4 +857,86 @@ test("Swift remembers reversed marks, interrupts and returns without overshoot",
   assert.equal(s.value, 0.9);
   assert.equal(advance(d, press(d, s, "Go", {}), 6, {}).value, 0.1);
   assert.equal(move(press(d, s, "Go", {}), "sweep", 0.33).running, false);
+});
+
+test("Turner rejects misalignment and repeated reads until the card clears", () => {
+  const d = device("turner_counter_scanner"),
+    move = instrumentFor(d.id).move;
+  let s = perform(d, ["Read"]);
+  assert.equal(s.channel, 0);
+  for (const [value, count] of [
+    [0.97, 0],
+    [0.98, 1],
+    [1, 1],
+    [0.77, 1],
+    [1, 1],
+    [0, 1],
+    [1, 2],
+  ]) {
+    s = press(d, move(s, "card", value), "Read", {});
+    assert.equal(s.channel, count);
+  }
+  assert.equal(readout(d, s, {}), "CR-08");
+  assert.equal(readout(d, advance(d, s, 0.61, {}), {}), "2");
+  assert.equal(press(d, s, "Clear", {}).channel, 0);
+});
+
+test("Ducat distinguishes all eight token combinations and ignores partial extensions", () => {
+  const d = device("ducat_change_trainer");
+  for (let mask = 0; mask < 8; mask++) {
+    const keys = ["5 cents", "10 cents", "25 cents"].filter(
+      (_, i) => mask & (1 << i),
+    );
+    const s = perform(d, keys);
+    assert.equal(
+      readout(d, s, {}),
+      keys.reduce((v, k) => v + parseInt(k), 0) + " CENTS",
+    );
+  }
+  const partial = instrumentFor(d.id).move(initial(), "quarter", 0.96);
+  assert.equal(readout(d, partial, {}), "0 CENTS");
+  assert.equal(readout(d, press(d, partial, "25 cents", {}), {}), "25 CENTS");
+});
+
+test("Larch measures independent axes and holds a volume while the jaws move", () => {
+  const d = device("larch_parcel_gauge");
+  const q = { width: 0.4, depth: 0.5, height: 0.5 };
+  assert.equal(readout(d, initial(), q), "280x180x190");
+  let s = perform(d, ["Hold", "Volume"], q);
+  assert.equal(readout(d, s, {}), "H 9.58 L");
+  s = press(d, s, "Hold", {});
+  assert.equal(readout(d, s, {}), "7.20 L");
+});
+
+test("Selvedge blocks crossing leaves until each grip returns", () => {
+  const d = device("selvedge_folding_board");
+  const move = instrumentFor(d.id).move;
+  let s = initial();
+  for (const [action, key, other] of [
+    ["Left wing", "left", "right"],
+    ["Right wing", "right", "hem"],
+    ["Hem", "hem", "left"],
+  ]) {
+    s = move(s, key, 0.3);
+    assert.equal(pose(d, move(s, other, 1), {})[other], 0);
+    s = press(d, s, action, {});
+    assert.equal(readout(d, s, {}), "FLAT");
+    s = press(d, s, action, {});
+    assert.equal(pose(d, s, {})[key], 1);
+    s = press(d, s, action, {});
+  }
+});
+
+test("Vireo latches repeat calls until the flag's lower stop", () => {
+  const d = device("vireo_service_call"),
+    ins = instrumentFor(d.id);
+  let s = perform(d, ["Call", "Call"]);
+  assert.equal(pose(d, s, {}).flag, 1);
+  assert.equal(readout(d, s, {}), "HELP");
+  s = ins.move(s, "flag", 0.03);
+  assert.ok(ins.illuminated(s));
+  s = press(d, s, "Acknowledge", {});
+  assert.equal(pose(d, s, {}).flag, 0);
+  assert.equal(ins.illuminated(s), false);
+  assert.equal(readout(d, s, {}), "READY");
 });

@@ -849,7 +849,7 @@ zoom_reportage_camera,hooded_reportage_camera,0.95742,hooded_reportage_camera,0.
 portrait_reportage_camera,wide_angle_reportage_camera,0.97468,fisheye_reportage_camera,0.97515
 bellows_reportage_camera,cine_prime_reportage_camera,0.93438,cine_prime_reportage_camera,0.97061
 wide_angle_reportage_camera,portrait_reportage_camera,0.97468,portrait_reportage_camera,0.97511
-pancake_flash_camera,pedal_board_stack_amp,0.76135,fisheye_flash_camera,0.87608
+pancake_flash_camera,ducat_change_trainer,0.7841,fisheye_flash_camera,0.87608
 telephoto_flash_camera,hooded_flash_camera,0.79583,hooded_flash_camera,0.93713
 macro_flash_camera,portrait_flash_camera,0.92204,portrait_flash_camera,0.94702
 hooded_flash_camera,zoom_flash_camera,0.94093,zoom_flash_camera,0.95458
@@ -2090,7 +2090,7 @@ power_bank,audio_player,0.94128,scan_hyperx_cloud_ii_headset_red,0.97537
 binoculars,electronic_load,0.85639,pbr_rodstrafse_pill_clock,0.88842
 spotting_scope,vocal_microphone,0.7901,pbr_tokabo_mushroom,0.83058
 flash_unit,plinth_floor_speaker,0.83463,pbr_camera_flash,0.88395
-camera_cage,pbr_skogssvala_oak_clock,0.54545,arch_desk_breeze,0.61565
+camera_cage,ducat_change_trainer,0.55072,arch_desk_breeze,0.61565
 light_meter,pbr_keychron_m8_he_8k_wireless_mouse,0.75571,jewelry_scale_165mm,0.8962
 film_cartridge,handle_top_column_array,0.81531,pbr_kattarp_framed_ceiling,0.8827
 tripod_plate,strobe_console_deck,0.83297,cassette_tape,0.87915
@@ -2146,7 +2146,7 @@ streaming_remote,climate_remote,0.90437,climate_remote,0.9527
 tablet_stand,keypad_bedside_radio,0.682,pbr_satechi_duo_wireless_charger_power_stand,0.7585
 reading_tablet,ikea_50645611,0.56877,remote_caddy,0.99517
 fiber_gateway,torch_cell_charger_120mm,0.93489,poe_injector,0.98158
-wifi_router,prop_classic_laptop,0.5799,wireless_bridge,0.71334
+wifi_router,larch_parcel_gauge,0.59144,wireless_bridge,0.71334
 mesh_base,cooling_bank_gallery_projector,0.91199,fiber_gateway,0.97756
 edge_switch,rack_lan_switch_238mm,0.94329,prop_fire_alarm,0.97304
 rack_switch,pbr_satechi_thunderbolt_4_docking_station_with_displayli,0.87394,distribution_switch,0.99168
@@ -2235,7 +2235,7 @@ rook_badge_laminator,ikea_90525150,0.78702,pbr_vastmarke_charging_stand,0.80515
 porter_key_cabinet,ikea_90555651,0.83398,logging_bench_supply,0.8986
 gull_hanging_scale,prop_signal_flashlight,0.68298,pbr_usb_charger,0.81299
 relay_parcel_hatch,desk_speaker_120mm,0.93153,column_speaker_120mm,0.96351
-strait_twin_throttle,cash_drawer_service_counter,0.71799,dock_travel_radio,0.78524
+strait_twin_throttle,cash_drawer_service_counter,0.71799,ducat_change_trainer,0.78887
 bower_inspection_scope,signal_beacon,0.65427,cylinder_desk_light,0.71458
 kite_response_console,drum_machine,0.70228,wide_angle_rangefinder,0.75719
 gale_cup_anemometer,swivel_finder_scope,0.56212,swivel_finder_scope,0.53873
@@ -2254,6 +2254,10 @@ ibis_gate_timer,cylinder_desk_light,0.65423,cylinder_desk_light,0.68207
 flicker_timecode_slate,pbr_external_drive,0.76552,keypad_stereo_radio,0.80745
 fresno_panel_light,plinth_column_array,0.74979,flash_unit,0.77279
 swift_arc_camera,flicker_timecode_slate,0.48051,pedestal_desk_breeze,0.51174
+turner_counter_scanner,remote_dock_beam_projector,0.77972,tilt_frame_gallery_projector,0.80851
+ducat_change_trainer,pancake_flash_camera,0.7841,dock_clock_radio,0.85573
+larch_parcel_gauge,lid_open_belt_deck,0.62737,industrial_gateway,0.70728
+vireo_service_call,selector_knob_36mm,0.77441,pbr_ugreen_dikey_kablosuz_mouse_2_4g_siyah,0.78328
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

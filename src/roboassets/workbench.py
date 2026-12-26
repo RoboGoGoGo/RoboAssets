@@ -11,6 +11,7 @@ from .originals import (
     cairn,
     cinder,
     cove,
+    ducat,
     ferry,
     finch,
     flicker,
@@ -21,6 +22,7 @@ from .originals import (
     ibis,
     kestrel,
     kite,
+    larch,
     linden,
     lyra,
     mallow,
@@ -38,13 +40,16 @@ from .originals import (
     rill,
     rook,
     rowan,
+    selvedge,
     sencha,
     sora,
     strait,
     swift,
     tandem,
     tern,
+    turner,
     vesper,
+    vireo,
     wren,
 )
 
@@ -94,6 +99,11 @@ ORIGINALS = (
     fresno.design,
     swift.design,
     atlas.design,
+    turner.design,
+    ducat.design,
+    larch.design,
+    selvedge.design,
+    vireo.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

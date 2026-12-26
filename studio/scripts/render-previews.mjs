@@ -172,7 +172,9 @@ try {
           ),
         }));
     }
-    // Only one hatch may be raised. Inspect the opposite side with --rear.
+    // Show one moving element at a time when their paths cross.
+    if (travel && name === "selvedge_folding_board")
+      posed = posed.filter((j) => j.name === (rear ? "hem" : "right"));
     if (travel && name === "sencha_tea_steeper")
       posed = posed.filter((j) => j.name === (rear ? "cup" : "basket"));
     if (travel && name === "mallow_pet_feeder")
