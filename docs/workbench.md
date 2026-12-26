@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Twenty-nine new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Thirty-three new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -199,6 +199,30 @@ The [archived mailbox](http://localhost:3019/?id=pbr_umbra_postino_mailbox&reuse
 
 Compare the [doorbell](http://localhost:3019/?id=doorbell_button). Cove has a canopy, a sliding shield above the speaker grille and three independent keys. **Call** starts a two-second simulated connection. **Mic** mutes or unmutes an active session. **End call** also cancels dialing. Drag **Shutter** or select **Privacy** to cover the lens. The 54 mm stroke is independent of microphone state. There is no recording, audio, video or network connection.
 
+## [Aspen towel warmer](http://localhost:3019/?sort=latest&id=aspen_towel_warmer)
+
+![Aspen parked along the wall](workbench/aspen_towel_warmer.webp) ![Rails extended](workbench/aspen_towel_warmer-travel.webp)
+
+Compare the two fixed bars of the freestanding [towel tree](http://localhost:3019/?id=towel_tree). Aspen carries three unequal arms on a wall strip. Turn any grip through 90 degrees. **Heat** switches between low and high. **Time** cycles through 15, 30, 60 and 90 minutes and restarts the countdown. **Power** starts or cancels it. Studio simulates the timer and indicator. No towel or heat transfer is modeled.
+
+## [Mica jewelry cleaner](http://localhost:3019/?sort=latest&id=mica_jewelry_cleaner)
+
+![Mica closed](workbench/mica_jewelry_cleaner.webp) ![Mica with raised basket](workbench/mica_jewelry_cleaner-travel.webp)
+
+The [jewelry scale](http://localhost:3019/?id=jewelry_scale_165mm) has a flat platform. Mica has a deep steel bath under a window and a wire basket with two lifting ears. **Open / close** rotates the lid 104 degrees. **Lift / lower** moves the basket 51 mm. Lower it before closing. Select 90, 180, 300 or 60 seconds with **Time**, then press **Run / stop**. Opening the lid interrupts the cycle. Studio enforces the sequence. Native joints are independent. No fluid or ultrasound is simulated.
+
+## [Badger boot cleaner](http://localhost:3019/?sort=latest&id=badger_boot_cleaner)
+
+![Badger at rest](workbench/badger_boot_cleaner.webp) ![Dirt tray extended](workbench/badger_boot_cleaner-travel.webp)
+
+Compare the archived [loop brush](http://localhost:3019/?id=boot_cleaner_loop&reuse=archive) and [twin wheel polisher](http://localhost:3019/?id=buffing_pad_shop_polisher&reuse=archive). Badger sits on the floor with a single brush between stepped treads. The pedal starts a 30 second run at 90 rpm in Studio. Press it again or pull the 210 mm tray to stop. Close the tray to restart. Drag **Brush** to inspect one revolution. The splayed tufts share a rigid roller contact. Bristle deflection and soil removal are omitted.
+
+## [Rowan ironing station](http://localhost:3019/?sort=latest&id=rowan_ironing_station)
+
+![Rowan folded against the wall](workbench/rowan_ironing_station.webp) ![Board and iron rest deployed](workbench/rowan_ironing_station-travel.webp)
+
+The [Glide](http://localhost:3019/?id=pbr_joseph_joseph_glide_compact_110cm_grey_easy_store_ir&reuse=archive) stands on crossed legs. Rowan folds against a wall panel. Place the panel at working height. Pull the underside handle or use **Board** to lower the tapered surface. Rotate **Rest** separately for the slatted iron shelf. Both joints travel 90 degrees. The pad is rigid and the iron is a separate prop.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -213,7 +237,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All twenty-nine GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All thirty-three GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

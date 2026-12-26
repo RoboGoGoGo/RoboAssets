@@ -35,10 +35,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1010,
+    1013,
   );
-  assert.equal(models.length, 2471);
-  assert.equal(cards.length, 646);
+  assert.equal(models.length, 2474);
+  assert.equal(cards.length, 649);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -641,4 +641,46 @@ test("Cove cancels dialing and changes camera and mic states independently", () 
   assert.equal(readout(d, s, {}), "MUTED");
   assert.equal(pose(d, s, {}).shutter, 1);
   assert.equal(readout(d, press(d, s, "End call", {}), {}), "PRIVATE");
+});
+
+test("Aspen keeps independent arm poses and stops at its timer limit", () => {
+  const d = device("aspen_towel_warmer");
+  let s = perform(d, ["Heat", "Time", "Power"]);
+  const q = { lower: 1, middle: 0.67, upper: 0.2 };
+  s = advance(d, s, 1799, q);
+  assert.equal(readout(d, s, q), "HI 0:01");
+  assert.equal(pose(d, s, q).middle, 0.67);
+  s = advance(d, s, 1, q);
+  assert.equal(s.running, false);
+  assert.equal(readout(d, s, q), "DONE");
+  assert.equal(pose(d, s, q).lower, 1);
+});
+
+test("Mica prevents a trapped basket and cancels on opening", () => {
+  const d = device("mica_jewelry_cleaner");
+  let s = perform(d, ["Lift / lower"]);
+  assert.equal(pose(d, s, {}).basket, 0);
+  s = perform(d, [
+    "Open / close",
+    "Lift / lower",
+    "Open / close",
+    "Run / stop",
+  ]);
+  assert.deepEqual(pose(d, s, {}), { lid: 1, basket: 1, time: 0, start: 0 });
+  assert.equal(s.running, false);
+  s = perform(d, ["Time", "Run / stop"]);
+  assert.equal(readout(d, advance(d, s, 180, {}), {}), "DONE");
+  assert.equal(press(d, s, "Open / close", {}).running, false);
+});
+
+test("Badger stops for an open collection tray or elapsed time", () => {
+  const d = device("badger_boot_cleaner");
+  let s = perform(d, ["Start / stop"]);
+  assert.equal(advance(d, s, 30, {}).running, false);
+  s = advance(d, s, 0.5, {});
+  assert.equal(pose(d, s, {}).brush, 0.75);
+  const open = press(d, s, "Open / close", {});
+  assert.equal(open.running, false);
+  assert.equal(press(d, open, "Start / stop", {}).running, false);
+  assert.equal(pose(d, open, {}).tray, 1);
 });

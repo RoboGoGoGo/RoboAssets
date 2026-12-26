@@ -81,6 +81,7 @@ arithmetic_frame_206mm
 armless_seat
 art_easel
 art_supply_box_360mm
+aspen_towel_warmer
 assay_vial_stand_168mm
 assembly_bench
 assembly_clamp_280mm
@@ -99,6 +100,7 @@ baby_bib
 baby_powder_bottle
 backbar_dresser
 backless_settee
+badger_boot_cleaner
 bag_rack
 baggage_dolly
 bagging_station
@@ -4267,6 +4269,7 @@ metro_tram_55mm
 metrology_elevator_231mm
 metrology_island
 metropolitan_decker_62mm
+mica_jewelry_cleaner
 microgreen_cells_262mm
 microphone_case_220mm
 microplate
@@ -6319,6 +6322,7 @@ rooting_tray_262mm
 rosebud_vase_128mm
 rotary_dimmer
 rov_service_cradle
+rowan_ironing_station
 rubber_ball
 rubber_dumbbell
 rubber_sweeper

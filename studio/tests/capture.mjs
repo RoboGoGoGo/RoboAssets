@@ -67,6 +67,11 @@ try {
       ["Door", "Flag"],
       ["grip", "pennant", "brow", "vault"],
     ],
+    [
+      "rowan_ironing_station",
+      ["Board", "Rest"],
+      ["cover", "pull", "rail_1", "stop"],
+    ],
     ["sora_swivel_salt_cellar", ["Lid"], ["lid", "pull", "crock"]],
     ["finch_wire_egg_slicer", ["Bow"], ["wire_8", "paddle", "nest_5_2"]],
     ["pipit_cherry_pitter", ["Punch", "Tray"], ["tray_floor", "pin", "seat"]],
@@ -112,6 +117,38 @@ try {
   assert.equal(await output.innerText(), "H 5.00 kg");
   await control("Hold").click();
   assert.equal(await output.innerText(), "0.00 kg");
+  await visit("badger_boot_cleaner&sort=latest");
+  await control("Start / stop").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Open / close").click();
+  assert.equal(await output.innerText(), "TRAY OPEN");
+  await control("Start / stop").click();
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await visual(["tufts", "pull", "pedal", "pan"]);
+  await visit("mica_jewelry_cleaner&sort=latest");
+  await control("Open / close").click();
+  await control("Lift / lower").click();
+  await control("Open / close").click();
+  assert.equal(await output.innerText(), "LIFTED");
+  await visual(["window", "wire_0", "grip_1", "frame_0"]);
+  await control("Lift / lower").click();
+  await control("Open / close").click();
+  await control("Run / stop").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Open / close").click();
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await visit("aspen_towel_warmer&sort=latest");
+  for (const name of ["Lower", "Middle", "Upper"]) {
+    await page.getByRole("slider", { name, exact: true }).press("End");
+  }
+  await control("Time").click();
+  await control("Heat").click();
+  assert.equal(await output.innerText(), "HI 30:00");
+  await control("Power").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await visual(["upper_shaft", "lower_grip", "middle_end"]);
+  await control("Power").click();
+  assert.equal(await output.innerText(), "OFF");
   await visit("cove_entry_intercom&sort=latest");
   await control("Privacy").click();
   assert.equal(await output.innerText(), "PRIVATE");

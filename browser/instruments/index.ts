@@ -1,3 +1,6 @@
+import { badger } from "./badger.ts";
+import { mica } from "./mica.ts";
+import { aspen } from "./aspen.ts";
 import { cove } from "./cove.ts";
 import { brook } from "./brook.ts";
 import { mallow } from "./mallow.ts";
@@ -6,7 +9,17 @@ import { tern } from "./tern.ts";
 import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
-export const instruments = [gale, tern, pinion, mallow, brook, cove];
+export const instruments = [
+  aspen,
+  mica,
+  badger,
+  gale,
+  tern,
+  pinion,
+  mallow,
+  brook,
+  cove,
+];
 export type InstrumentKind = (typeof instruments)[number]["kind"];
 const index = new Map<string, Instrument>(instruments.map((i) => [i.id, i]));
 if (index.size !== instruments.length) throw Error("Duplicate instrument");

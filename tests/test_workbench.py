@@ -621,3 +621,68 @@ def test_cove_shield_clears_optics():
         assert cover.center[0] - cover.half[0] > lens.center[0] + lens.half[0]
         assert cover.center[0] - m.joints[0].travel == pytest.approx(lens.center[0])
         assert cover.half[0] > lens.half[0]
+
+
+def test_aspen_arms_never_share_height():
+    m = ra.load("aspen_towel_warmer")
+    low = 0.125
+    for j in m.joints[:3]:
+        parts = [p for p in m.parts if p.link == j.name]
+        assert min(p.center[2] - p.half[2] for p in parts) > low
+        low = max(p.center[2] + p.half[2] for p in parts)
+        for angle in np.linspace(0, j.travel, 37):
+            t = j.transform(angle)
+            for p in parts:
+                assert t[1] @ np.array([*p.center, 1]) + abs(t[1, :3]) @ p.half < 0.009
+
+
+def test_mica_basket_clears_liners_but_requires_open_lid():
+    m = ra.load("mica_jewelry_cleaner")
+    lid, lift = m.joints[:2]
+    basket = [p for p in m.parts if p.link == "basket"]
+    for p in basket:
+        assert abs(p.center[0]) + p.half[0] < 0.0985
+        assert abs(p.center[1]) + p.half[1] < 0.0535
+        assert p.center[2] - p.half[2] > 0.042
+    top = max(p.center[2] + p.half[2] for p in basket)
+    t = lid.transform(lid.travel)
+    for p in m.parts:
+        if p.link == "lid":
+            assert t[1] @ np.array([*p.center, 1]) - abs(t[1, :3]) @ p.half > 0.05
+            assert top < p.center[2] - p.half[2] < top + lift.travel
+
+
+def test_badger_tufts_clear_bridges_and_extended_tray():
+    from roboassets.originals.badger import shells
+
+    m = ra.load("badger_boot_cleaner")
+    p = {part.name: part for part in m.parts}
+    v, f, n, _ = shells(m)["tufts"]
+    a, b, c = v[f].transpose(1, 0, 2)
+    assert np.min(np.sum(np.cross(b - a, c - a) * n[f[:, 0]], axis=1)) > 0
+    radius = np.max(np.linalg.norm(v[:, 1:], axis=1))
+    assert np.isclose(radius, p["tufts"].half[2])
+    assert np.isclose(v[:, 2].max(), radius)
+    assert abs(v[:, 0]).max() < 0.083
+    for i in range(2):
+        bridge = p[f"bridge_{i}"]
+        assert abs(bridge.center[1]) - bridge.half[1] > radius
+        edge = p[f"rim_{i}"]
+        assert edge.center[2] + edge.half[2] < p["tufts"].center[2] - radius
+    assert p["pan"].half[1] + p["bed"].half[1] > m.joints[0].travel + 0.06
+
+
+def test_rowan_table_and_rack_clear_floor_and_each_other():
+    m = ra.load("rowan_ironing_station")
+    for j in m.joints:
+        for a in np.linspace(0, j.travel, 51):
+            t = j.transform(a)
+            for p in m.parts:
+                if p.link != j.name:
+                    continue
+                lo = t[2] @ np.array([*p.center, 1]) - abs(t[2, :3]) @ p.half
+                assert lo > 0.029
+                if j.name == "board":
+                    assert abs(p.center[0]) + p.half[0] < 0.19
+                else:
+                    assert p.center[0] - p.half[0] > 0.25

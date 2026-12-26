@@ -10389,6 +10389,10 @@ mallow_pet_feeder,mallow_pet_feeder,electronics,articulated,,4,pass,,electronics
 brook_paw_fountain,brook_paw_fountain,flow_controls,articulated,spring_water,1,pass,,machinery,simulation,22174,1,10,4,3,0,fountain,3,3
 gable_roadside_mailbox,gable_roadside_mailbox,streetscape,articulated,,2,pass,,architecture,simulation,14390,1,11,6,5,0,,0,0
 cove_entry_intercom,cove_entry_intercom,electronics,articulated,,4,pass,,electronics,simulation,18154,1,19,9,4,0,intercom,4,4
+aspen_towel_warmer,aspen_towel_warmer,electronics,articulated,,6,pass,,electronics,simulation,16712,1,14,9,5,0,warmer,3,3
+mica_jewelry_cleaner,mica_jewelry_cleaner,electronics,articulated,,4,pass,,electronics,simulation,29792,1,14,8,4,0,ultrasonic,4,5
+badger_boot_cleaner,badger_boot_cleaner,electronics,articulated,,3,pass,,electronics,simulation,57638,1,10,4,3,0,bootBrush,2,2
+rowan_ironing_station,rowan_ironing_station,workbenches,articulated,,2,pass,,furniture,simulation,16306,1,8,5,4,0,,0,0
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

@@ -2,6 +2,8 @@
 
 from .originals import (
     arden,
+    aspen,
+    badger,
     bower,
     bramble,
     brook,
@@ -17,6 +19,7 @@ from .originals import (
     linden,
     mallow,
     meridian,
+    mica,
     oriole,
     pinion,
     pipit,
@@ -24,6 +27,7 @@ from .originals import (
     relay,
     rill,
     rook,
+    rowan,
     sora,
     strait,
     tandem,
@@ -62,6 +66,10 @@ ORIGINALS = (
     brook.design,
     gable.design,
     cove.design,
+    aspen.design,
+    mica.design,
+    badger.design,
+    rowan.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

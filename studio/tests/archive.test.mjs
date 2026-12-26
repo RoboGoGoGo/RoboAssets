@@ -66,7 +66,7 @@ test("Furniture keeps every unoccupied design and archives bundled props", () =>
   const archived = list("archive");
   assert.equal(archived.length, 401);
   assert.deepEqual(archived, list("furnished"));
-  assert.equal(list().length, 2192);
+  assert.equal(list().length, 2193);
   const props = new Set([
     "floral_counters",
     "screen_consoles",
