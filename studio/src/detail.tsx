@@ -281,6 +281,11 @@ export function Detail({ item }: { item: Item }) {
                     <strong>Archived</strong> · {holds[item.quality.status]}
                   </p>
                 )}
+                {item.quality.review && (
+                  <p className="archive-notice">
+                    <strong>Active · Review note</strong> · {holds[item.quality.review]}
+                  </p>
+                )}
                 {item.quality.origin && (
                   <p className="model-credit">
                     <Link to={{ origin: item.quality.origin.kind }}>

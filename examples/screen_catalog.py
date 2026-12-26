@@ -19,7 +19,10 @@ def read(name):
         return list(csv.DictReader(f))
 
 
-def screen():
+REVIEWS_FILE = STATUS.with_name("active_reviews.json")
+
+
+def screening_results():
     with ZipFile(REVIEWS / "reuse.zip") as archive:
         rows = list(csv.DictReader(io.StringIO(archive.read("reuse.csv").decode())))
     defaults = {r["id"]: r["default_id"] for r in rows}
@@ -63,8 +66,22 @@ def screen():
     }
 
 
+def screen(results=None):
+    """Keep the IKEA assortment visible independently of its quality findings."""
+    if results is None:
+        results = screening_results()
+    ikea = {t.default_id for t in ra.designs() if t.product and t.product.name.startswith("IKEA ")}
+    return {
+        n: "active" if ra.design_for(n).default_id in ikea else result
+        for n, result in results.items()
+    }
+
+
 if __name__ == "__main__":
-    status = screen()
+    results = screening_results()
+    status = screen(results)
+    retained = {n: reason for n, reason in results.items() if status[n] != reason}
+    REVIEWS_FILE.write_text(json.dumps(retained, indent=2) + "\n")
     STATUS.write_text(json.dumps(status, indent=2) + "\n")
     active = [t.default_id for t in ra.designs() if status[t.default_id] == "active"]
     (REVIEWS / "active-ids.txt").write_text("".join(n + "\n" for n in sorted(active)))

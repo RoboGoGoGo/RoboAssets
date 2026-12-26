@@ -307,6 +307,17 @@ def catalog_status(name: str) -> str:
     return _catalog_statuses().get(name, "unscreened")
 
 
+@lru_cache(maxsize=1)
+def _active_reviews():
+    return json.loads(files("roboassets").joinpath("data/active_reviews.json").read_text())
+
+
+def catalog_review(name: str) -> str | None:
+    """Return the primary screening finding independently of catalog visibility."""
+    status = catalog_status(name)
+    return _active_reviews().get(name) if status == "active" else status
+
+
 def _scope_ids(scope):
     if scope == "all":
         return _INDEX

@@ -5,6 +5,13 @@ export function applyStatus(items) {
   const statuses = JSON.parse(
     readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
   );
+  const reviews = JSON.parse(
+    readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
+  );
+  for (const [id, reason] of Object.entries(reviews)) {
+    assert.equal(statuses[id], "active", id);
+    assert(["review", "photo", "preview", "grasp"].includes(reason), id);
+  }
   assert.deepEqual(
     Object.keys(statuses).sort(),
     Object.keys(items).sort(),
@@ -24,6 +31,8 @@ export function applyStatus(items) {
       id,
     );
     items[id].status = status;
+    if (reviews[id]) items[id].review = reviews[id];
+    else delete items[id].review;
     delete items[id].reuse;
   }
 }

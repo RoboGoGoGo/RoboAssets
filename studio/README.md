@@ -2,7 +2,7 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
-**[3,839 active entries](http://127.0.0.1:3019/)** · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
+**[6,547 active entries](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
 
 Choose **Filters → Catalog status** to inspect held entries. Direct links, Saved and historical downloads still include archived models.
 

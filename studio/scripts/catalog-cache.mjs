@@ -27,6 +27,7 @@ export function catalogState(version) {
     "../docs/everyday.zip",
     "scripts/status.mjs",
     "../src/roboassets/data/catalog_status.json",
+    "../src/roboassets/data/active_reviews.json",
     "../docs/environments.zip",
     `../docs/studio-meshes-${version}.json.gz`,
     ...[
@@ -92,6 +93,8 @@ export function statusRefresh(stamp, state, folder) {
         JSON.parse(snapshot).filter(
           ([path]) =>
             path !== "../src/roboassets/data/catalog_status.json" &&
+            path !== "../src/roboassets/data/active_reviews.json" &&
+            path !== "scripts/catalog-cache.mjs" &&
             path !== "scripts/status.mjs",
         ),
       );

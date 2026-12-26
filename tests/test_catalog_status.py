@@ -17,10 +17,10 @@ def test_published_status_covers_every_preset_and_matches_evidence():
     assert set(statuses) == {e.name for e in ra.search()}
     active = {t.default_id for t in ra.designs(scope="active")}
     assert active == set((ROOT / "docs/reviews/active-ids.txt").read_text().splitlines())
-    assert len(active) == 3839
-    assert len(ra.search(scope="active")) == 7979
-    assert len(ra.designs(scope="archive")) == 16830
-    assert len(ra.search(scope="archive")) == 17330
+    assert len(active) == 6547
+    assert len(ra.search(scope="active")) == 10687
+    assert len(ra.designs(scope="archive")) == 14122
+    assert len(ra.search(scope="archive")) == 14622
     for design in ra.designs():
         assert {ra.catalog_status(n) for n in design.preset_ids} == {statuses[design.default_id]}
 
@@ -29,7 +29,6 @@ def test_held_ids_remain_addressable():
     for name, status in [
         ("spool_tree_supply_sewing_desk", "grid"),
         ("anvil_to_tower", "modular"),
-        ("ikea_70421342", "photo"),
         ("pbr_satechi_m1_bluetooth_mouse", "grasp"),
         ("picardie_675", "preview"),
         ("cheerios_box", "review"),
@@ -46,7 +45,22 @@ def test_held_ids_remain_addressable():
             search(scope="typo")
 
 
-def test_unresolved_product_findings_stay_out_of_the_active_library():
+def test_all_ikea_is_visible_with_prior_reviews_preserved():
+    from examples.screen_catalog import REVIEWS_FILE, screening_results
+
+    findings = screening_results()
+    reviews = json.loads(REVIEWS_FILE.read_text())
+    ikea = {e.name for e in ra.search() if e.product and e.product.name.startswith("IKEA ")}
+    assert len(ikea) == 3501
+    assert sum(n.startswith("ikea_") for n in ikea) == 2390
+    assert reviews == {n: findings[n] for n in ikea if findings[n] != "active"}
+    for name, reason in findings.items():
+        assert ra.catalog_status(name) == ("active" if name in ikea else reason)
+        assert ra.catalog_review(name) == (reason if reason != "active" else None)
+    assert ra.catalog_review("ikea_70421342") == "photo"
+
+
+def test_unresolved_product_findings_remain_recorded():
     for path in ["daily-review.csv", "reviews/ikea-triage.csv", "reviews/ikea-grasps.csv"]:
         with (ROOT / "docs" / path).open(encoding="utf8") as f:
             for row in csv.DictReader(f):
@@ -55,7 +69,7 @@ def test_unresolved_product_findings_stay_out_of_the_active_library():
                     and max(float(row[k]) for k in ("left_gap_mm", "right_gap_mm")) <= 1
                 ):
                     continue
-                assert ra.catalog_status(row["id"]) != "active"
+                assert ra.catalog_review(row["id"])
 
 
 def test_preview_dismissal_does_not_clear_unrelated_flags():

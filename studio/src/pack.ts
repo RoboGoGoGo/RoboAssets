@@ -122,6 +122,14 @@ export async function collect(
         ];
       }),
     ),
+    reviewNotes: Object.fromEntries(
+      objects.flatMap((id) => {
+        const model = catalog.byName.get(id);
+        return model?.kind === "model" && model.quality?.review
+          ? [[id, model.quality.review]]
+          : [];
+      }),
+    ),
     origins: Object.fromEntries(
       objects.map((id) => {
         const model = catalog.byName.get(id);

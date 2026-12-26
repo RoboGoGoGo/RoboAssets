@@ -44,6 +44,7 @@ export interface Model extends Base {
     grade: "Q0" | "Q1";
     added_batch: number;
     status: CatalogStatus;
+    review?: keyof typeof holds;
     kind: string;
     group: string;
     definition: string;

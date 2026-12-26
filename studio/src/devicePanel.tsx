@@ -199,6 +199,7 @@ export function CapturePanel({
       id: item.name,
       kind: item.kind,
       origin: item.kind === "model" ? item.quality?.origin : undefined,
+      review: item.kind === "model" ? item.quality?.review : undefined,
       device: session?.device,
       state: session?.state,
       feedback: settings.feedback,
