@@ -4092,6 +4092,7 @@ lime_juice_bottle
 limit_plug_gauge
 limit_switch
 limit_switch_module
+linden_reading_stand
 line_access_bridge_940mm
 line_diverter_300mm
 line_haul_diesel_64mm
@@ -6299,6 +6300,7 @@ rolling_pin
 roof_access
 roof_guardrail
 roof_tile_brick_64mm
+rook_badge_laminator
 root_beer
 root_grater_95mm
 rooting_tray_262mm
@@ -7505,6 +7507,7 @@ workstation_strip_274mm
 worktop_spacer_60mm
 worktop_spacer_70mm
 wrap_station_1220mm
+wren_rail_paper_trimmer
 wrist_tool_stand
 writing_desk
 xylophone

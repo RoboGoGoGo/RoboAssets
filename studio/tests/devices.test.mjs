@@ -33,9 +33,9 @@ function perform(d, actions, q = {}) {
 test("active filter and every operating profile have executable controls", () => {
   const models = manifest.items.filter((m) => m.quality && operation(m));
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
-  assert.equal(models.filter((m) => m.quality.status === "active").length, 997);
-  assert.equal(models.length, 2458);
-  assert.equal(cards.length, 633);
+  assert.equal(models.filter((m) => m.quality.status === "active").length, 998);
+  assert.equal(models.length, 2459);
+  assert.equal(cards.length, 634);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -426,4 +426,28 @@ test("Meridian sample stops, test stroke and pointer share the measured value", 
       assert.equal(pose(d, released, {}).needle, 0);
     }
   }
+});
+
+test("Rook keeps the rollers synchronized through warmup, reversal and a partial feed", () => {
+  const d = device("rook_badge_laminator");
+  const s = perform(d, ["Feed"]);
+  const heat = advance(d, s, 1, {});
+  assert.equal(readout(d, heat, {}), "Heat 50%");
+  assert.equal(pose(d, heat, {}).feed, 0);
+  const halfway = advance(d, heat, 4, {});
+  assert.equal(readout(d, halfway, {}), "Feed 45 mm");
+  const paused = press(d, halfway, "Stop", {});
+  const f = pose(d, advance(d, paused, 3, {}), {});
+  assert.equal(f.feed, 0.5);
+  assert.equal(f.upper, f.feed);
+  assert.equal(f.lower, f.feed);
+  const reverse = press(d, paused, "Reverse", {});
+  assert.equal(pose(d, reverse, {}, "reverse_cap").reverse, 1);
+  assert.equal(readout(d, advance(d, reverse, 1, {}), {}), "Reverse 30 mm");
+  assert.equal(readout(d, advance(d, reverse, 4, {}), {}), "Ready");
+  const end = advance(d, s, 8, {});
+  assert(!end.running);
+  assert.equal(readout(d, end, {}), "At output");
+  assert.equal(pose(d, end, {}).feed, 1);
+  assert(!press(d, end, "Feed", {}).running);
 });

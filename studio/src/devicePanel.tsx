@@ -49,6 +49,7 @@ export function useDevice(
       device.rotor ||
         device.kind === "motor" ||
         device.kind === "turntable" ||
+        device.kind === "laminator" ||
         device.kind === "cellTest"
         ? 50
         : 150,
@@ -89,6 +90,24 @@ export function useDevice(
     ) {
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
+    }
+    if (device!.kind === "laminator") {
+      for (const j of ["feed", "upper", "lower"]) {
+        if (next[j] !== undefined && next[j] !== fractions[j]) {
+          set((s) => ({
+            ...s,
+            running: false,
+            count: s.count || 1,
+            message: "Manual feed",
+            value: next[j],
+          }));
+          break;
+        }
+      }
+      for (const [part, key] of Object.entries(device!.bindings)) {
+        const joint = part.slice(0, -4);
+        if (next[joint] >= 0.99 && (fractions[joint] ?? 0) < 0.99) run(key);
+      }
     }
     if (device!.kind === "cellTest") {
       if (next.sample !== undefined && next.sample !== fractions.sample)
@@ -203,6 +222,9 @@ export function DevicePanel({
           : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
+          : null}
+        {device.kind === "laminator"
+          ? "Feed warms for two seconds before moving the badge. Reverse returns it without heating. Stop holds it in place. "
           : null}
         {device.kind === "cellTest"
           ? "Select a simulated cell and press Test. The needle returns to zero after two seconds. Changing the cell releases the button. "

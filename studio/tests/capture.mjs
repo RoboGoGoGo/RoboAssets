@@ -79,6 +79,41 @@ try {
   assert(rolls.crank > 0 && rolls.crank < 1);
   assert.equal(rolls.crank, rolls.idler);
   await visual(["handle", "crank_drum", "idler_drum"]);
+  await visit("wren_rail_paper_trimmer&sort=latest");
+  for (const name of ["Fence", "Clamp", "Carriage"])
+    await page.getByRole("slider", { name, exact: true }).press("End");
+  await visual(["blade", "press", "finger"]);
+  await visit("linden_reading_stand&sort=latest");
+  for (const name of ["Tilt", "Left", "Right"])
+    await page.getByRole("slider", { name, exact: true }).press("End");
+  await visual(["left_wing", "right_tip", "header"]);
+  await visit("rook_badge_laminator&sort=latest");
+  await control("Feed").click();
+  await page
+    .getByText(/^Feed [1-9][0-9]* mm$/)
+    .first()
+    .waitFor({ timeout: 9000 });
+  await control("Stop").click();
+  assert.match(await output.innerText(), /^Held/);
+  await page.getByRole("slider", { name: "Feed", exact: true }).press("End");
+  assert.equal(await output.innerText(), "At output");
+  const ejected = await visual(["card", "band", "upper_roller", "sleeve"]);
+  const printed = ejected.nodes.find(
+    (n) => n.name === "printvisitor" || n.extras?.name === "print.visitor",
+  );
+  assert(printed, "Visitor marking is missing from the posed export");
+  const band = ejected.nodes.find((n) => n.name === "band");
+  const z = (n) => n.matrix?.[14] ?? n.translation?.[2] ?? 0;
+  assert(
+    Math.abs(z(band) + 0.02) < 0.00001 &&
+      Math.abs(z(printed) - z(band)) < 0.00001,
+  );
+  await control("Reverse").click();
+  await page
+    .getByText("Ready", { exact: true })
+    .first()
+    .waitFor({ timeout: 10000 });
+  assert.equal(await output.innerText(), "Ready");
   await visit("rill_photo_turntable&sort=latest");
   await control("Step 15°").click();
   assert.equal(await output.innerText(), "015° CCW 3 RPM");

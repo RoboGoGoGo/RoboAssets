@@ -25,6 +25,8 @@ import {
 } from "./release.mjs";
 const pack = process.argv[2]?.slice(2);
 const travel = process.argv.includes("--travel");
+const rear = process.argv.includes("--rear");
+if (rear && !travel) throw Error("Rear inspection requires --travel");
 if (
   travel &&
   !operatePacks.includes(pack) &&
@@ -81,7 +83,9 @@ for (const path of [
 ])
   inputs.update(readFileSync(path));
 const output = travel
-  ? "generated/travel"
+  ? rear
+    ? "generated/travel-rear"
+    : "generated/travel"
   : `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
 mkdirSync(output, { recursive: true });
 const compile = (name) =>
@@ -134,6 +138,7 @@ try {
     kind: rawKind,
     family,
     file,
+    native,
     joints,
     patterns,
   } of entries) {
@@ -141,9 +146,33 @@ try {
     const kind = types[rawKind];
     // The same GLB can be compressed differently by Python and Node.js.
     const model = inflateSync(Buffer.from(file, "base64"));
+    // Printed labels are separate GLB nodes. Mirror Studio's attachment to the
+    // marked part without changing the native joint membership in the packet.
+    let posed = travel || family?.endsWith("_cases") ? joints : [];
+    if (posed?.length && native && kind === "model") {
+      const { asset } = JSON.parse(
+        inflateSync(Buffer.from(native, "base64").subarray(6)),
+      );
+      if (asset.markings?.length)
+        posed = posed.map((joint) => ({
+          ...joint,
+          members: joint.members.concat(
+            asset.markings
+              .filter((mark) => joint.members.includes(mark.part))
+              .map((mark) => "print." + mark.name),
+          ),
+        }));
+    }
     const digest = createHash("sha256")
       .update(model)
-      .update(JSON.stringify([kind, family, joints, patterns]))
+      .update(
+        JSON.stringify([
+          kind,
+          family,
+          posed?.length ? posed : joints,
+          patterns,
+        ]),
+      )
       .digest("hex")
       .slice(0, 20);
     const target = travel
@@ -156,10 +185,11 @@ try {
           model.toString("base64"),
           kind !== "model",
           /fleet|vehicles|transport|truck/.test(family),
-          travel || family?.endsWith("_cases") ? joints : [],
+          posed,
           family?.endsWith("_adapters"),
           patterns,
           travel,
+          rear,
         ],
       );
       writeFileSync(target, Buffer.from(data, "base64"));

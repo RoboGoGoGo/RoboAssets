@@ -292,3 +292,82 @@ def test_meridian_needle_clearance_and_button_return():
     effort = world.key("meter.test", "effort")
     assert world.step({effort: 3}, steps=100)[q] == pytest.approx(test.travel)
     assert world.step({effort: 0}, steps=100)[q] == 0
+
+
+def test_wren_track_and_moving_clearances():
+    m = ra.load("wren_rail_paper_trimmer")
+    fence, clamp, carriage = m.joints
+    p = {part.name: part for part in m.parts}
+
+    # Clamp rotates around X so its lateral clearance cannot change.
+    def span(link):
+        items = [part for part in m.parts if part.link == link]
+        return (
+            min(v.center[0] - v.half[0] for v in items),
+            max(v.center[0] + v.half[0] for v in items),
+        )
+
+    assert span(fence.name)[1] + fence.travel < span(clamp.name)[0]
+    assert span(clamp.name)[1] < span(carriage.name)[0]
+    for part in m.parts:
+        if part.link == clamp.name:
+            a = np.linspace(0, clamp.travel, 201)
+            low = (
+                clamp.pivot[2]
+                + (part.center[2] - part.half[2] - clamp.pivot[2]) * np.cos(a)
+                + (clamp.pivot[1] - part.center[1] - part.half[1]) * np.sin(a)
+            )
+            assert min(low) > 0.02212
+        if part.link != carriage.name:
+            continue
+        assert part.center[1] - part.half[1] > -0.176
+        assert part.center[1] + part.half[1] + carriage.travel < 0.176
+        for rod in [p["rod_0"], p["rod_1"]]:
+            assert any(
+                abs(part.center[k] - rod.center[k]) > part.half[k] + rod.half[k] for k in (0, 2)
+            )
+    assert abs(p["blade"].center[0] - 0.094) + p["blade"].half[0] < 0.0015
+    assert p["blade"].center[2] - p["blade"].half[2] > 0.0164
+
+
+def test_linden_page_stops_fold_clear_of_the_shelf():
+    m = ra.load("linden_reading_stand")
+    tilt, left, right = m.joints
+    assert np.array_equal(left.axis, np.negative(right.axis))
+    for j in m.joints:
+        a = np.linspace(0, j.travel, 181)
+        for p in m.parts:
+            if p.link != j.name:
+                continue
+            height = p.center[2] - p.half[2] - j.pivot[2]
+            if j == tilt:
+                side = p.center[1] + p.half[1] - j.pivot[1]
+                assert abs(p.center[0]) + p.half[0] < 0.152
+            else:
+                side = p.half[0]
+                assert p.center[1] + p.half[1] < -0.052
+            assert min(j.pivot[2] + height * np.cos(a) - side * np.sin(a)) > 0.032
+
+
+def test_rook_rollers_keep_the_sleeve_clear_through_the_feed():
+    m = ra.load("rook_badge_laminator")
+    feed, lower, upper, *keys = m.joints
+    np.testing.assert_allclose(lower.axis, np.negative(upper.axis))
+    radius = feed.travel / lower.travel
+    assert upper.travel == lower.travel
+    assert lower.pivot[2] - radius > 0.0046
+    assert upper.pivot[2] + radius < 0.0355
+    for p in m.parts:
+        if p.link == "feed":
+            assert p.center[2] - p.half[2] > lower.pivot[2] + radius
+            assert p.center[2] + p.half[2] + 0.00012 < upper.pivot[2] - radius
+            assert abs(p.center[0]) + p.half[0] < 0.045
+            assert p.center[1] - p.half[1] + feed.travel >= -1e-12
+            assert p.center[1] + p.half[1] <= 1e-12
+        if p.collision and p.link in ("lower", "upper"):
+            j = lower if p.link == "lower" else upper
+            assert (
+                np.linalg.norm(abs(np.subtract(p.center[1:], j.pivot[1:])) + p.half[1:])
+                <= radius + 1e-10
+            )
+    assert len(keys) == 3 and all(k.spring for k in keys)

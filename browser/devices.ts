@@ -39,6 +39,7 @@ type Kind =
   | "calculator"
   | "scale"
   | "camera"
+  | "laminator"
   | "cellTest"
   | "turntable"
   | "ticket"
@@ -176,6 +177,11 @@ register("desk_lantern lamp rotary_dimmer", {
 register("oriole_darkroom_safelight", { kind: "light", emitter: "diffuser" });
 register("signal_beacon", { kind: "light", emitter: "lens2" });
 register("pocket_radio", { kind: "radio" });
+register("rook_badge_laminator", {
+  kind: "laminator",
+  start: "Feed",
+  emitter: "lamp",
+});
 register("meridian_cell_tester", {
   kind: "cellTest",
   start: "Test",
@@ -281,7 +287,11 @@ export function bindDevice(model: Model, hardware: Hardware) {
     spec.start ??
     electronicStart(kind) ??
     (kind === "timer" || kind === "microwave" ? "Start" : "Power on");
-  if (kind === "cellTest") {
+  if (kind === "laminator") {
+    add("Feed", "run_cap");
+    add("Reverse", "reverse_cap");
+    add("Stop", "stop_cap");
+  } else if (kind === "cellTest") {
     cells.forEach((name, index) => add(name, "plate_" + index));
     add("Next cell", "slider");
     add("Test", "switch");
@@ -638,6 +648,16 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     s.running = false;
     return s;
   }
+  if (d.kind === "laminator") {
+    if (!prev.count) s.value = q.feed ?? 0;
+    s.mode = k === "Reverse" ? "reverse" : "feed";
+    s.running = s.mode === "reverse" ? s.value > 0 : s.value < 1;
+    s.elapsed = 0;
+    if (!s.running)
+      s.message =
+        s.value === 1 ? "Reverse to return the sleeve" : "At the input";
+    return s;
+  }
   if (d.kind === "cellTest") {
     if (k === "Test") {
       s.running = true;
@@ -754,6 +774,20 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
     rotateStage(s, (dt * stageRPM(s)) / 60);
     return s;
   }
+  if (d.kind === "laminator") {
+    // Spend two seconds warming up, then feed at 15 mm/s. Reverse runs cold.
+    const reverse = s.mode === "reverse";
+    const motion = reverse ? dt : Math.max(0, dt - Math.max(0, 2 - s.elapsed));
+    s.elapsed += dt;
+    const amount = (motion * 0.015) / d.joints.feed;
+    s.value = Math.max(0, Math.min(1, s.value + (reverse ? -amount : amount)));
+    if (reverse ? s.value <= 1e-8 : s.value >= 1 - 1e-8) {
+      s.running = false;
+      s.value = reverse ? 0 : 1;
+      s.message = reverse ? "Returned" : "Feed complete";
+    }
+    return s;
+  }
   if (d.kind === "chess") {
     const clock = s.source === "left" ? "value" : "seconds";
     s[clock] = Math.max(0, s[clock] - dt);
@@ -809,6 +843,19 @@ export function readout(d: Device, s: State, q: Positions): string {
   if (result !== undefined) return result;
   const on = s.running;
   switch (d.kind) {
+    case "laminator": {
+      const pos = s.count ? s.value : (q.feed ?? 0);
+      if (!s.running && pos === 0) return "Ready";
+      if (!s.running && pos === 1) return "At output";
+      if (s.running && s.mode === "feed" && s.elapsed < 2)
+        return "Heat " + Math.floor(50 * s.elapsed) + "%";
+      return (
+        (!s.running ? "Held" : s.mode === "reverse" ? "Reverse" : "Feed") +
+        " " +
+        Math.round(90 * pos) +
+        " mm"
+      );
+    }
     case "cellTest":
       return cells[s.channel] + " · " + cellVolts(s).toFixed(2) + " V";
     case "turntable": {
@@ -895,6 +942,12 @@ export function readout(d: Device, s: State, q: Positions): string {
 }
 export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
+  if (d.kind === "laminator") {
+    out.lower = out.upper = out.feed = s.count ? s.value : (q.feed ?? 0);
+    for (const key of ["run", "reverse", "stop"])
+      out[key] = down === key + "_cap" ? 1 : s.count ? 0 : (q[key] ?? 0);
+    return out;
+  }
   if (!s.count) return out;
   if (d.kind === "turntable") {
     out.platter = s.turns;

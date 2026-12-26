@@ -33,11 +33,15 @@ window.preview = async (
   adapter,
   patterns,
   travel = false,
+  rear = false,
 ) => {
   const bytes = Uint8Array.fromBase64(glb);
   const { scene: object } = await loader.parseAsync(bytes.buffer, "");
   // An open lid exposes the actual compartment design. Poses in the
   // published files are untouched, and every motion stays in joint limits.
+  const nodes = new Map();
+  if (lids.length)
+    object.traverse((node) => nodes.set(node.userData.name ?? node.name, node));
   for (const joint of lids) {
     const pose = motionMatrix(
       joint,
@@ -49,8 +53,7 @@ window.preview = async (
             : 1
         : 0.98,
     );
-    for (const member of joint.members)
-      object.getObjectByName(member).applyMatrix4(pose);
+    for (const member of joint.members) nodes.get(member).applyMatrix4(pose);
   }
   const { group, extent, base } = stageObject(object, patterns);
   scene.add(group);
@@ -61,6 +64,7 @@ window.preview = async (
   const eye = overview(extent, layout, vehicle);
   if (lids.length && !travel) eye.set(0.62, 2.8, 1.4);
   if (adapter) eye.set(0.32, 0.235, 1.28);
+  if (rear) eye.set(-eye.x, Math.max(eye.y, 1.15), -eye.z);
   camera.position.copy(eye).setLength(6);
   camera.lookAt(0, 0, 0);
   camera.updateMatrixWorld();
