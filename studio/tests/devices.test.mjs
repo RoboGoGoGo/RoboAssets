@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1093,
+    1187,
   );
   assert.equal(models.length, 2554);
-  assert.equal(cards.length, 729);
+  assert.equal(cards.length, 823);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -134,7 +134,7 @@ test("archive operation is independent of release status and packaging stays sea
     { reuse: "archive", feature: "operate" },
     new Set(),
   ).result;
-  assert.equal(archived.length, 1409);
+  assert.equal(archived.length, 1315);
   assert(archived.every((m) => m.quality.status !== "active" && operation(m)));
   for (const id of [
     "scan_asus_80211ac_dualband_gigabit_wireless_router_rtac68r",
@@ -282,10 +282,10 @@ test("shortlist preserves the active and archived scopes", () => {
   const feature = "electronics_review";
   const active = catalog.search({ feature }, new Set()).result;
   const held = catalog.search({ feature, reuse: "archive" }, new Set()).result;
-  assert.equal(active.length, 188);
-  assert.equal(held.length, 7);
-  assert.equal(held.filter((i) => i.quality.status === "grasp").length, 5);
-  assert.equal(held.filter((i) => i.quality.status === "review").length, 2);
+  assert.equal(active.length, 193);
+  assert.equal(held.length, 2);
+  assert.equal(held.filter((i) => i.quality.status === "grasp").length, 2);
+  assert.equal(held.filter((i) => i.quality.status === "review").length, 0);
   assert(
     [...active, ...held].every(
       (i) => category(i) === "electronics" && operation(i),
@@ -316,8 +316,10 @@ test("shape review is specific to a named device and retains physical findings",
     "pbr_satechi_c1_usb_c_wired_mouse",
     "scan_razer_taipan_white_ambidextrous_gaming_mouse",
     "scan_razer_blackwidow_stealth_2014_keyboard",
-  ])
-    assert.equal(catalog.byName.get(id).quality.status, "grasp");
+  ]) {
+    assert.equal(catalog.byName.get(id).quality.status, "active");
+    assert.equal(catalog.byName.get(id).quality.review, "grasp");
+  }
 });
 test("Kestrel paddle timing, independent travel, signal history and stop", () => {
   const d = device("kestrel_twin_paddle_key");

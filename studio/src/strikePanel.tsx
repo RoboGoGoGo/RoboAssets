@@ -25,13 +25,13 @@ export function StrikePanel({ model }: { model: Tool }) {
     }
   }
   return (
-    <section className="inspector-section config">
+    <section className="inspector-section impact-test">
       <h2>Impact test</h2>
       <p>
         Strike a 60 g block across a 10 mm gap at 0.8 m/s. Uses the stock tool,
         rigid faces and zero gravity. No moving shot or deformation.
       </p>
-      <div className="actions">
+      <div className="impact-controls">
         {(["front", "back"] as const).map((face) => (
           <button
             key={face}

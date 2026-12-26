@@ -2,19 +2,19 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**[7,629 active entries across 454 families](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
+**[9,458 active entries across 465 families](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
 [Workbench originals](docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
 
-[Electronics review](docs/reviews/electronics.md) · [639 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [7 archived candidates for close-up review](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review)
+[Electronics review](docs/reviews/electronics.md) · [733 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 archived candidates for close-up review](http://localhost:3019/?category=electronics&reuse=archive&feature=electronics_review)
 
-[Operate 729 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
+[Operate 823 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
-Studio and command-line browsing exclude 10,640 template and modular combinations, 401 furniture assemblies with props and 2,110 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
+Studio and command-line browsing exclude 10,640 template and modular combinations, 401 furniture assemblies with props and 281 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
-[Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 11,826 active presets](docs/reviews/customization.csv)
+[Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 13,655 active presets](docs/reviews/customization.csv)
 
 <details>
 <summary>Template packs and interaction examples</summary>

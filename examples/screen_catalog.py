@@ -137,6 +137,19 @@ def screen(results=None):
             continue
         for name in design.preset_ids:
             status[name] = decision
+    # Restore only the individually inspected records. Preserve every original
+    # finding in active_reviews.json, including secondary mesh checks in Studio.
+    for row in read("real-products.csv"):
+        name = row["id"]
+        if (
+            status.get(name) != row["reason"]
+            or row["native"] != "pass"
+            or row["packet"] != "default"
+            or not ra.design_for(name).product
+            or ra.design_for(name).product.source != row["source"]
+        ):
+            raise ValueError(f"Recheck inspected product {name}")
+        status[name] = "active"
     return status
 
 

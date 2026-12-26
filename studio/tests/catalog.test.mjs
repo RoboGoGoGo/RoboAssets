@@ -269,6 +269,10 @@ test("all compatible swaps change only the selected slot and lead to published m
         assert.equal(other.kind, "model");
         if (!model.components.length) {
           assert.equal(other.family, model.family);
+          if (model.family === "mallets" && index === 0) {
+            assert.equal(other.size[0], model.size[0]);
+            continue;
+          }
           assert.equal(
             other.name.replace(/_\d+mm$/, ""),
             model.name.replace(/_\d+mm$/, ""),
@@ -1133,8 +1137,8 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
   );
   const browse = (route = {}) => catalog.search(route, new Set());
   const initial = browse();
-  assert.equal(initial.total, 7629);
-  assert.equal(catalog.filters.family.length, 454);
+  assert.equal(initial.total, 9458);
+  assert.equal(catalog.filters.family.length, 465);
   assert.deepEqual(new Set(initial.result.map((m) => m.name)), active);
   assert.equal(
     Object.values(initial.counts).reduce((a, b) => a + b, 0),
@@ -1151,7 +1155,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert.equal(result.length, active.size);
     assert(result.every((m) => m.quality.status === "active"));
   }
-  assert.equal(browse({ reuse: "archive" }).total, 13151);
+  assert.equal(browse({ reuse: "archive" }).total, 11322);
   assert.equal(browse({ reuse: "exclude" }).total, 8849);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
@@ -1171,10 +1175,10 @@ test("every published preset has one status and widths inherit their design stat
     grid: 7700,
     furnished: 401,
     modular: 2940,
-    review: 1242,
+    review: 123,
     photo: 0,
-    preview: 68,
-    grasp: 800,
+    preview: 43,
+    grasp: 115,
   };
   const statuses = JSON.parse(
     readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
@@ -1216,7 +1220,7 @@ test("all IKEA products appear in the active catalog with review metadata", () =
   const reviews = JSON.parse(
     readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
   );
-  assert.equal(Object.keys(reviews).length, 3728);
+  assert.equal(Object.keys(reviews).length, 5557);
   for (const item of rows) {
     assert.equal(item.quality.status, "active");
     assert.equal(item.quality.review, reviews[item.name]);

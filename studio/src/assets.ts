@@ -59,6 +59,7 @@ export function fractionAt(joint: Control, value = 0) {
   return (value - (joint.lower ?? 0)) / joint.travel;
 }
 export type Part = {
+  finish?: { pattern?: Pattern; rgb?: number[] };
   round_axis?: string;
   name: string;
   center: Vec3;
@@ -163,7 +164,21 @@ export function decodeAsset(packet: Packet, item: Item): Asset {
   return {
     name: item.name,
     roomViews: packet.roomViews,
-    patterns: packet.patterns,
+    patterns:
+      packet.patterns ??
+      (model &&
+        Object.fromEntries(
+          model.parts
+            .filter(
+              (p) =>
+                p.visible &&
+                p.finish?.pattern &&
+                ["oak", "oak_cross", "stone", "brushed"].includes(
+                  p.finish.pattern,
+                ),
+            )
+            .map((p) => [p.name, p.finish!.pattern!]),
+        )),
     glb,
     native,
     joints,

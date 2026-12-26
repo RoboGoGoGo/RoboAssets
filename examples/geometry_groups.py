@@ -71,9 +71,12 @@ SHARED_BUILDERS = {
 }
 
 
-def groups():
+def groups(products=False):
     with (ROOT / "docs/reviews/geometry-product.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["id"] == r["default_id"]]
+    if products:
+        with (ROOT / "docs/reviews/real-products.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
     daily = json.loads((DATA / "daily.json").read_text())
     consumer = {
         row[0]: g["shape"]
@@ -89,7 +92,7 @@ def groups():
     scans = {key: group for group, keys in SCAN_VARIANTS.items() for key in keys}
     result = defaultdict(list)
     for row in rows:
-        key, source, family = row["id"], row["definition"], row["family"]
+        key, source, family = row["id"], row.get("definition"), row["family"]
         if key in daily:
             pack, form = daily[key][:2]
             group = pack + "/" + common.get((pack, form), form)
@@ -99,6 +102,15 @@ def groups():
         elif key in consumer:
             shape = consumer[key]
             group = ("stock/" if shape in SHARED_BUILDERS else "consumer/") + shape
+        elif products and family in {
+            "cartons",
+            "dispensers",
+            "jars",
+            "pantry_boxes",
+            "tins",
+            "balls",
+        }:
+            group = "stock/" + family
         elif source in {"data/products.json", "presets.py", "data/retail.json"}:
             group = "stock/" + family
         elif key in scans:
@@ -112,6 +124,9 @@ def groups():
 
 
 if __name__ == "__main__":
+    GROUPS.with_name("product-groups.json").write_text(
+        json.dumps(groups(products=True), indent=2) + "\n"
+    )
     records = groups()
     GROUPS.write_text(json.dumps(records, indent=2) + "\n")
     print(len(records), "groups covering", sum(map(len, records.values())), "entries")

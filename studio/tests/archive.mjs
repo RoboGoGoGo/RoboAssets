@@ -19,7 +19,7 @@ try {
   };
   await page.goto(origin);
   await main.getByText("Archive", { exact: true }).click();
-  await link("All archived 13,151").waitFor();
+  await link("All archived 11,322").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Archive");
   await page.waitForTimeout(600);
   await capture("archive");
@@ -31,25 +31,25 @@ try {
     .filter({ hasText: "Furniture with props" })
     .waitFor();
   await main.getByText("Archive", { exact: true }).click();
-  await link("Grasp points 800").click();
-  await page.getByRole("searchbox").fill("pbr_serving_tongs");
+  await link("Grasp points 115").click();
+  await page.getByRole("searchbox").fill("prop_brass_diya_lantern");
   await page.locator(".card h3 a").first().click();
   const note = page.locator(".archive-note");
-  await note.getByText(/15.639 mm/).waitFor();
+  await note.getByText(/58.949 mm/).waitFor();
   await page.locator(".back").click();
   assert.equal(
     await page.getByRole("searchbox").inputValue(),
-    "pbr_serving_tongs",
+    "prop_brass_diya_lantern",
   );
   assert.equal(
     await link("Grasp points 1").getAttribute("aria-current"),
     "page",
   );
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
-  await link("Geometry & product 1,242").click();
-  await page.getByRole("searchbox").fill("pbr_dash_pizza_griddle");
+  await link("Geometry & product 123").click();
+  await page.getByRole("searchbox").fill("aftercare_tube_44mm");
   await page.locator(".card h3 a").first().click();
-  await note.getByText(/Clamshell pizza maker/).waitFor();
+  await note.getByText(/Geometry & product/).waitFor();
   await page.waitForTimeout(900);
   await capture("review");
   await note.getByText("Compare dimensions").click();
@@ -57,7 +57,7 @@ try {
   await page.goBack();
   await note.waitFor();
   await main.getByText("Archive", { exact: true }).click();
-  await link("Similar previews 68").click();
+  await link("Similar previews 43").click();
   await page.locator(".card h3 a").first().click();
   await note.getByText(/silhouette overlap/).waitFor();
   assert.equal(await note.locator("img").count(), 2);
@@ -79,7 +79,7 @@ try {
     .waitFor();
   assert.match(
     await page.locator(".result-head p").textContent(),
-    /7,629 active designs/,
+    /9,458 active entries/,
   );
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);

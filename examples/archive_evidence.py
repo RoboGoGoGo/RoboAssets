@@ -14,6 +14,9 @@ else:
 
 def build():
     status = json.loads(STATUS.read_text())
+    # Product activation changes visibility. Keep the individual evidence
+    # reachable on the same detail page after promotion.
+    status.update({row["id"]: row["reason"] for row in read("real-products.csv")})
     with ZipFile(REVIEWS / "reuse.zip") as archive:
         rows = list(csv.DictReader(io.StringIO(archive.read("reuse.csv").decode())))
     defaults = {row["id"]: row["default_id"] for row in rows}

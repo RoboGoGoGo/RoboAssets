@@ -1,5 +1,5 @@
 import { StrikePanel } from "./strikePanel";
-import { ArchiveNote, ElectronicsNote } from "./archivePanel";
+import { ArchiveNote, ElectronicsNote, inspectedProduct } from "./archivePanel";
 import { isArchive } from "./archive";
 import { EditPanel } from "./editPanel";
 import { useFurniture } from "./useFurniture";
@@ -51,6 +51,7 @@ function More({ item }: { item: Item }) {
   const other = catalog.designs.filter(
     (m) =>
       inScope(m, route.reuse) &&
+      !inspectedProduct(item) &&
       item.family !== "mallets" &&
       m.family === item.family &&
       m.name !== item.name &&
@@ -294,7 +295,10 @@ export function Detail({ item }: { item: Item }) {
                 {item.quality.status && item.quality.status !== "active" && (
                   <ArchiveNote item={item} reason={item.quality.status} />
                 )}
-                {item.quality.review && (
+                {item.quality.review && inspectedProduct(item) && (
+                  <ArchiveNote item={item} reason={item.quality.review} />
+                )}
+                {item.quality.review && !inspectedProduct(item) && (
                   <p className="archive-notice">
                     <strong>Active · Review note</strong> ·{" "}
                     {item.family === "mallets"

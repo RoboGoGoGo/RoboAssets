@@ -16,9 +16,9 @@ def test_geometry_queue_has_each_archived_width_once():
 
     assert studio_data(rows) == json.loads((ROOT / "studio/data/geometry-checks.json").read_text())
     presets = {e.name for e in ra.search(scope="archive") if ra.catalog_status(e.name) == "review"}
-    assert len(rows) == len(presets) == 1602
+    assert len(rows) == len(presets) == 483
     assert {r["id"] for r in rows} == presets
-    assert len({r["default_id"] for r in rows}) == 1242
+    assert len({r["default_id"] for r in rows}) == 123
     notes = json.loads((ROOT / "studio/data/archive-evidence.json").read_text())
     for r in rows:
         default = ra.design_for(r["id"]).default_id
@@ -36,7 +36,7 @@ def test_geometry_queue_has_each_archived_width_once():
 
 @pytest.mark.parametrize(
     "name",
-    ["scan_ecoforms_garden_pot_gp16aturquois", "card_file_divider_280mm", "pbr_dash_pizza_griddle"],
+    ["fruit", "card_file_divider_280mm", "aftercare_tube_44mm"],
 )
 def test_geometry_measurements_match_release(name):
     pytest.importorskip("trimesh")
@@ -64,6 +64,33 @@ def test_shared_constructions_are_grouped_before_promotion():
         assert all(ra.design_for(name).default_id == name for name in ids)
         active = [name for name in ids if ra.catalog_status(name) == "active"]
         assert len(active) <= 1, (key, active)
-    assert len(variants) == 133
-    assert len(seen) == 1169
+    assert len(variants) == 23
+    assert len(seen) == 106
     assert "stock/mallets" not in variants
+
+
+def test_inspected_products_are_available_with_original_findings():
+    from examples.audit_geometry_archive import studio_data
+    from examples.geometry_groups import groups
+
+    with (ROOT / "docs/reviews/real-products.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    products = {e.name: e for e in ra.search(collection="products", scope="active")}
+    assert len(products) == 6177 and not ra.search(collection="products", scope="archive")
+    assert len(rows) == len({r["id"] for r in rows}) == 1829
+    for r in rows:
+        entry = products[r["id"]]
+        assert entry.product.name == r["product"] and entry.product.source == r["source"]
+        assert ra.catalog_review(entry.name) == r["reason"]
+        assert r["motion"] == "free" and r["native"] == "pass" and r["packet"] == "default"
+        assert int(r["triangles"]) > int(r["collapsed_faces"]) >= 0
+    for key in ("glb_sha256", "native_sha256", "preview_sha256"):
+        assert len({bytes.fromhex(r[key]) for r in rows}) == len(rows)
+    checks = json.loads((ROOT / "studio/data/product-checks.json").read_text())
+    assert checks == studio_data(rows)
+    assert sum(max(c.get("gaps", [0])) > 1 for c in checks.values()) == 836
+    assert sum(bool(c.get("missing")) for c in checks.values()) == 12
+    variants = json.loads((ROOT / "studio/data/product-groups.json").read_text())
+    assert variants == groups(products=True)
+    assert len(variants) == 123
+    assert len({n for names in variants.values() for n in names}) == 1067

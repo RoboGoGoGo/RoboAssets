@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { defaultWidth } from "../../browser/designs";
 import checks from "../data/geometry-checks.json";
+import productChecks from "../data/product-checks.json";
+import { operation } from "../../browser/devices";
 import records from "../data/archive-evidence.json";
 import { archiveCounts, archiveVariants, guidance, reasons } from "./archive";
 import {
@@ -104,7 +106,10 @@ export function ElectronicsNote({ item }: { item: Model }) {
 }
 
 type SurfaceCheck = { gaps?: number[]; collapsed?: number; missing?: boolean };
-const surfaces: Record<string, SurfaceCheck> = checks;
+const surfaces: Record<string, SurfaceCheck> = { ...checks, ...productChecks };
+export function inspectedProduct(item: Model) {
+  return Object.hasOwn(productChecks, item.name);
+}
 
 function GeometryCheck({ item }: { item: Model }) {
   const check = surfaces[item.name];
@@ -115,8 +120,7 @@ function GeometryCheck({ item }: { item: Model }) {
       {check.missing && <p>No paired grasp sites identified on this preset.</p>}
       {gaps && (
         <p>
-          Distance to the archived mesh · Left {gaps[0]} mm · Right {gaps[1]}{" "}
-          mm.
+          Distance to the mesh · Left {gaps[0]} mm · Right {gaps[1]} mm.
           {Math.max(...gaps) > 1 && " Check grasp placement before use."}
         </p>
       )}
@@ -142,13 +146,28 @@ export function ArchiveNote({
   const note = notes[widths ? defaultWidth(widths).name : item.name];
   const peer = note?.peer && catalog.byName.get(note.peer);
   const preset = note?.preset && catalog.byName.get(note.preset);
+  const active = item.quality?.status === "active";
   const family = { reuse: reason, family: item.family };
   return (
-    <section className="archive-note" aria-label="Archive review">
-      <h2>Archived · {reasons[reason]}</h2>
+    <section
+      className="archive-note"
+      aria-label={active ? "Product review" : "Archive review"}
+    >
+      <h2>
+        {active ? "Active" : "Archived"} · {reasons[reason]}
+      </h2>
+      {active && (
+        <p>
+          Rigid object · Drop and reset checked.{" "}
+          {operation(item)
+            ? "Simulated controls available."
+            : "No simulated device controls."}
+        </p>
+      )}
       {variants && (
         <label className="field">
-          Archived variant · {variants.length} entries
+          {active ? "Product variant" : "Archived variant"} · {variants.length}{" "}
+          entries
           <select
             value={widths ? defaultWidth(widths).name : item.name}
             onChange={(event) => {
@@ -176,7 +195,7 @@ export function ArchiveNote({
       {note?.recipeCount && (
         <p>{format(note.recipeCount)} models share this construction method.</p>
       )}
-      {note?.gaps && (
+      {!active && note?.gaps && (
         <p>
           Gap to mesh · Left {note.gaps[0]} mm · Right {note.gaps[1]} mm
         </p>
@@ -225,11 +244,13 @@ export function ArchiveNote({
           </Link>
         </>
       )}
-      {reason === "review" && <GeometryCheck item={item} />}
+      {(active || reason === "review") && <GeometryCheck item={item} />}
       <p>{guidance[reason]}</p>
-      <Link className="link-text" to={family}>
-        Review {label(item.family)} in Archive
-      </Link>
+      {!active && (
+        <Link className="link-text" to={family}>
+          Review {label(item.family)} in Archive
+        </Link>
+      )}
     </section>
   );
 }

@@ -408,8 +408,11 @@ export function Library() {
     [catalog, route, saved],
   );
   const grouped = useMemo(
-    () => (archive ? groupArchive(result, catalog.widths) : undefined),
-    [archive, result, catalog.widths],
+    () =>
+      archive || (models && !route.reuse)
+        ? groupArchive(result, catalog.widths)
+        : undefined,
+    [archive, models, route.reuse, result, catalog.widths],
   );
   const cards = grouped?.cards ?? result;
   const pages = Math.ceil(cards.length / pageSize);
@@ -484,7 +487,8 @@ export function Library() {
                 <>
                   <strong>{format(cards.length)}</strong>{" "}
                   {cards.length === 1 ? "group" : "groups"} ·{" "}
-                  {format(result.length)} archived entries
+                  {format(result.length)} {archive ? "archived" : "active"}{" "}
+                  entries
                 </>
               ) : (
                 <>

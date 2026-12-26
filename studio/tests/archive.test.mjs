@@ -18,13 +18,13 @@ const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
 test("archive counts track filters and every distinct design", () => {
   assert.deepEqual(archiveCounts(browse("archive")), {
-    archive: 13151,
-    review: 1242,
+    archive: 11322,
+    review: 123,
     grid: 7700,
     furnished: 401,
     modular: 2940,
-    preview: 68,
-    grasp: 800,
+    preview: 43,
+    grasp: 115,
   });
   for (const collection of [
     undefined,
@@ -61,6 +61,19 @@ test("each individual archive finding resolves to a measured width and a real co
     if (reason === "grasp") assert(Math.max(...n.gaps) > 1);
     if (reason === "preview") assert(n.peer && n.iou >= 0.985);
     if (reason === "review") assert(n.peer || n.finding || n.recipeCount > 1);
+  }
+  const products = JSON.parse(readFileSync("data/product-checks.json"));
+  assert.equal(Object.keys(products).length, 1829);
+  for (const id of Object.keys(products)) {
+    const m = c.byName.get(id);
+    assert(
+      m.product &&
+        m.quality.status === "active" &&
+        m.quality.review &&
+        notes[id],
+      id,
+    );
+    designs.add(id);
   }
   assert.deepEqual(new Set(Object.keys(notes)), designs);
 });
@@ -106,12 +119,12 @@ test("geometry checks use exact archived presets and studies stay out of the cat
     new Set(measured.map((m) => m.name)),
   );
   const results = Object.values(checks);
-  assert.equal(results.filter((x) => x.missing).length, 237);
+  assert.equal(results.filter((x) => x.missing).length, 227);
   assert.equal(
     results.filter((x) => x.gaps && Math.max(...x.gaps) > 1).length,
-    145,
+    0,
   );
-  assert.equal(results.filter((x) => x.collapsed).length, 5);
+  assert.equal(results.filter((x) => x.collapsed).length, 0);
   for (const model of c.models.filter((m) => m.family === "mallets")) {
     assert.equal(model.quality.status, "active");
     assert(!c.byName.has("study_" + model.name));
@@ -121,9 +134,9 @@ test("geometry checks use exact archived presets and studies stay out of the cat
 test("one archive card per construction after filtering, with all variants reachable", () => {
   const raw = browse("review");
   const { cards, counts } = groupArchive(raw, c.widths);
-  assert.equal(raw.length, 1242);
-  assert.equal(cards.length, 206);
-  assert.equal(counts.size, 133);
+  assert.equal(raw.length, 123);
+  assert.equal(cards.length, 40);
+  assert.equal(counts.size, 23);
   const keys = cards.flatMap((m) => archiveVariants(m, c.widths) ?? [m.name]);
   assert.equal(keys.length, raw.length);
   assert.deepEqual(new Set(keys), new Set(raw.map((m) => m.name)));
@@ -134,7 +147,7 @@ test("one archive card per construction after filtering, with all variants reach
     );
   const tools = search({ family: "mallets", sort: "large" });
   assert.equal(tools.cards.length, 0);
-  const exact = "pbr_dash_pizza_griddle";
+  const exact = "aftercare_tube_44mm";
   assert.deepEqual(
     search({ q: exact }).cards.map((m) => m.name),
     [exact],
@@ -151,4 +164,28 @@ test("one archive card per construction after filtering, with all variants reach
     ),
     undefined,
   );
+});
+
+test("all inspected products are active and each shared construction has a variant selector", () => {
+  const active = browse(undefined, "products");
+  assert.equal(browse("archive", "products").length, 0);
+  assert.deepEqual(active, browse("all", "products"));
+  // The collection view also merges packaging for the same SKU.
+  const products = browse().filter((m) => m.quality.collection === "products");
+  assert.equal(products.length, 6177);
+  const { cards, counts } = groupArchive(products, c.widths);
+  assert.equal(counts.size, 123);
+  const keys = cards.flatMap(
+    (item) => archiveVariants(item, c.widths) ?? [item.name],
+  );
+  assert.deepEqual(new Set(keys), new Set(products.map((m) => m.name)));
+  assert.equal(keys.length, products.length);
+  for (const name of [
+    "pbr_dash_pizza_griddle",
+    "pbr_serving_tongs",
+    "picardie_675",
+  ]) {
+    const exact = c.search({ q: name }, new Set()).result;
+    assert.equal(groupArchive(exact, c.widths).cards[0].name, name);
+  }
 });

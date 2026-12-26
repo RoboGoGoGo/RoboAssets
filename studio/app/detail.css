@@ -1288,3 +1288,29 @@
   border-radius: 7px;
   margin-bottom: 4px;
 }
+
+.impact-test,
+.impact-controls {
+  display: flex;
+  gap: 10px;
+}
+.impact-test {
+  flex-direction: column;
+}
+.impact-test p {
+  margin: 0;
+}
+.impact-test svg {
+  width: 100%;
+  color: var(--accent);
+}
+.impact-test output {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.impact-controls {
+  flex-wrap: wrap;
+}
+.impact-controls .btn {
+  padding-inline: 10px;
+}

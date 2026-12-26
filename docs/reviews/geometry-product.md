@@ -2,11 +2,11 @@
 
 [Studio archive](http://localhost:3019/?reuse=review) · [Per-preset findings](geometry-product.csv)
 
-Of the initial 1,252 entries, **1,242 remain archived**. Ten repaired head configurations share [one Active tool](http://127.0.0.1:3019/?family=mallets). The starting revision was `fa56fc2`. The 1,602 remaining presets include 360 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. The 601 specific product concerns still need individual review. All physical estimates need confirmation.
+Of the initial 1,252 entries, **123 remain archived**. The [Real Products inspection](real-products.md) moved 1,119 product records into Active with their original findings. Ten repaired head configurations share [one Active tool](http://127.0.0.1:3019/?family=mallets). The starting revision was `fa56fc2`. The 483 remaining presets include 360 alternative widths. Group by `default_id` when counting archive entries. The evidence column preserves the original pair, recipe or product finding. Specific product concerns remain available in Studio. All physical estimates need confirmation.
 
 ## Reviewing variants together
 
-Studio shows **206 review cards** for the 1,242 entries. There are 133 groups with 1,169 entries between them, plus 73 entries shown individually. The groups help review shared constructions. They still require visual and functional assessment before deciding how many distinct designs to publish.
+Studio shows **40 review cards** for the 123 entries. There are 23 groups with 106 entries between them, plus 17 entries shown individually. The groups help review shared constructions. They still require visual and functional assessment before deciding how many distinct designs to publish.
 
 The [grouping rules](../../examples/geometry_groups.py) follow the existing builders and named shape arguments. They also group the two GP16 finishes and three Twinlab whey flavours. A similar bounding box alone is insufficient. The external drive and lavender fabric cube remain separate despite their scan overlap. The [variant list](../../studio/data/geometry-groups.json) records the exact membership.
 
@@ -16,12 +16,12 @@ Open a card and use **Archived variant** to switch products or head shapes. When
 
 | Check | Result |
 | --- | --- |
-| GLBs and recorded Studio previews | 1,602 of each across 19 packs, unique hashes within the queue |
-| Native files bundled beside GLBs | 1,098 match the Python models. The two legacy visual packs lack adjacent GGG files |
-| Largest difference between a mesh bound and native envelope | 0.12 mm |
-| Scans with collapsed triangles | 5 |
-| Free objects with a measured pair | 1,361, including 145 with at least one gap above 1 mm |
-| Free objects without a recognized pair | 237 presets across 73 designs |
+| GLBs and recorded Studio previews | 483 of each across two packs, unique hashes within the queue |
+| Native files bundled beside GLBs | The two legacy visual packs lack adjacent GGG files |
+| Largest difference between a mesh bound and native envelope | 0 mm at reported precision |
+| Scans with collapsed triangles | 0 |
+| Free objects with a measured pair | 252, including zero with at least one gap above 1 mm |
+| Free objects without a recognized pair | 227 presets across 63 designs |
 | Fixed objects | 4 |
 
 The audit measures the distance from each declared site to the nearest triangle in the entire resting GLB. It recognizes both left/right naming conventions. Distances are unsigned. Interior surfaces can be near a site. Collapsed triangles are counted and omitted from distance calculations. Empty cells mean no measurement. Neither close bounds nor small gaps establish finger access, stable contact, visual quality or correct operation.
