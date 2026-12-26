@@ -22,10 +22,110 @@ export function Downloads() {
       "family_sedan",
       "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
     ],
+    throwing100: [
+      "Pottery wheels",
+      "bowl_pigeonhole_pottery_wheel",
+      "100 RoboAssets designs. Turn hollow vessels from shallow bowls to handled carafes. Working tool and storage controls.",
+    ],
+    turnbins100: [
+      "Parts carousels",
+      "hex_tiers_split_parts_carousel",
+      "100 RoboAssets designs. Rotate one or two tiers of open parts cups. Working tool and storage controls.",
+    ],
+    winders100: [
+      "Yarn swifts",
+      "twin_cross_right_bin_yarn_swift",
+      "100 RoboAssets designs. Turn skeins on radial arms and pegs. Working tool and storage controls.",
+    ],
+    rotors100: [
+      "Orbit mobiles",
+      "dual_triad_card_file_orbit_mobile",
+      "100 RoboAssets designs. Spin weighted arms on single and twin hubs. Working tool and storage controls.",
+    ],
+    winches100: [
+      "Cord reels",
+      "triple_braid_split_cord_winch",
+      "100 RoboAssets designs. Crank bare or loaded spindles with dividing flanges. Working tool and storage controls.",
+    ],
+    tumblers100: [
+      "Tumbling drums",
+      "twin_hex_pigeonhole_barrel_tumbler",
+      "100 RoboAssets designs. Rotate polygonal barrels on a hand crank. Working tool and storage controls.",
+    ],
+    polishers100: [
+      "Buffing arbors",
+      "narrow_cone_quad_buffing_arbor",
+      "100 RoboAssets designs. Spin single pads, cones and abrasive stacks. Working tool and storage controls.",
+    ],
+    flywheels100: [
+      "Flywheel stands",
+      "twin_six_stack_flywheel",
+      "100 RoboAssets designs. Turn single or paired spoked rims. Working tool and storage controls.",
+    ],
+    paddles100: [
+      "Paddle wheels",
+      "eight_fin_card_file_paddle_wheel",
+      "100 RoboAssets designs. Crank one or two banks of paddles. Working tool and storage controls.",
+    ],
+    pinwheels100: [
+      "Pinwheel stands",
+      "four_tip_triple_pinwheel",
+      "100 RoboAssets designs. Spin solid vanes and open rings. Working tool and storage controls.",
+    ],
+    stamps100: [
+      "Block printers",
+      "twin_card_stack_block_printer",
+      "100 RoboAssets designs. Slide out the bed and lower single or grouped blocks. Working tool and storage controls.",
+    ],
+    presses100: [
+      "Binding presses",
+      "album_pigeonhole_book_press",
+      "100 RoboAssets designs. Compress the bed with leather-faced platens. Working tool and storage controls.",
+    ],
+    punches100: [
+      "Hole punches",
+      "double_trio_triple_hole_punch",
+      "100 RoboAssets designs. Lower single or paired rows of hollow punches. Working tool and storage controls.",
+    ],
+    crimps100: [
+      "Pleating presses",
+      "nine_rib_folio_pleat_press",
+      "100 RoboAssets designs. Bring longitudinal or transverse ribs down to the bed. Working tool and storage controls.",
+    ],
+    tampers100: [
+      "Coffee tampers",
+      "six_cup_left_bin_coffee_tamper",
+      "100 RoboAssets designs. Lower one or more tamping heads on a loading bed. Working tool and storage controls.",
+    ],
+    fences100: [
+      "Bench clamps",
+      "twin_rail_right_bin_bench_clamp",
+      "100 RoboAssets designs. Close a traveling jaw against pads or pins. Working tool and storage controls.",
+    ],
+    sliders100: [
+      "Inspection carriages",
+      "grid_left_bin_inspection_carriage",
+      "100 RoboAssets designs. Slide a camera array or sensor bar along a bridge. Working tool and storage controls.",
+    ],
+    bookstops100: [
+      "Book supports",
+      "arch_pigeonhole_book_support",
+      "100 RoboAssets designs. Set both stops with independent slides. Working tool and storage controls.",
+    ],
+    gauges100: [
+      "Height gauges",
+      "twin_roller_folio_height_gauge",
+      "100 RoboAssets designs. Lower a gauge with rollers, feet or a pointed probe. Working tool and storage controls.",
+    ],
+    cutters100: [
+      "Paper trimmers",
+      "six_blade_stack_paper_trimmer",
+      "100 RoboAssets designs. Slide the cutting head on parallel guides. Working tool and storage controls.",
+    ],
     sewing100: [
       "Sewing desks",
       "sewing_light_tool_sewing_desk",
-      "100 RoboAssets designs. Sewing machines with spool racks, quilting arms and work lights. Working doors and drawers.",
+      "100 RoboAssets designs. Sewing machines with spool racks, quilting arms and work lights. Move the machine, sew a seam and open the storage.",
     ],
     musicians100: [
       "Music production desks",

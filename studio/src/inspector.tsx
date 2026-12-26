@@ -18,6 +18,7 @@ import {
   type Asset,
   type Control,
 } from "./assets";
+import { OperationPanel } from "./operationPanel";
 import { JointTest } from "./jointTest";
 import { controls } from "./delta";
 import { controlGroups, noteName } from "./controlGroups";
@@ -75,11 +76,16 @@ function amount(joint: Control, fraction: number) {
 }
 export function JointPanel({
   onInspect,
+  sewingView,
   model,
   asset,
   settings,
   update,
-}: { model: Model; onInspect: () => void } & Panel) {
+}: {
+  model: Model;
+  onInspect: () => void;
+  sewingView: (scope: "machine" | "needle" | "all") => void;
+} & Panel) {
   const { catalog, route } = useStudio();
   const piano = model.name === "stage_piano";
   const [group, setGroup] = useState(piano ? "4" : "");
@@ -121,6 +127,15 @@ export function JointPanel({
           Reset
         </button>
       </div>
+      {(model.family === "sewing_desks" ||
+        model.quality?.definition === "collection/operate.py") && (
+        <OperationPanel
+          sewingView={sewingView}
+          asset={asset}
+          fractions={settings.fractions}
+          move={(fractions) => update({ fractions })}
+        />
+      )}
       {asset.rig && (
         <div className="robot-poses" role="group" aria-label="Example poses">
           {Object.keys(asset.rig.poses).map((name) => {
@@ -283,7 +298,13 @@ export function JointPanel({
             ? "Paired jaws"
             : piano
               ? noteName(j.name)
-              : label(j.name);
+              : j.name.startsWith("supply_spool_")
+                ? "Supply spool " +
+                  (fields
+                    .filter((k) => k.name.startsWith("supply_spool_"))
+                    .indexOf(j) +
+                    1)
+                : label(j.name);
           return (
             <label key={j.name} className="joint">
               <span>

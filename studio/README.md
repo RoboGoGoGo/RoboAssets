@@ -2,9 +2,15 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
+**[Operate 2000](../docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=operate+2000) · [Inventory](../docs/operate.csv)
+
+Use **Run cycle** or the individual sliders on all 2,000 bench instruments. Twenty families combine ten tool configurations with ten storage bases. Each assembly has working equipment and at least one drawer. Material changes and sensor output are outside the simulation.
+
+Open the [Spool Tree supply sewing desk](http://127.0.0.1:3019/?id=spool_tree_supply_sewing_desk). Under **Motion preview**, position the machine on the desk, choose **One stitch** or **Sew seam**, then **Reload fabric**. All [100 existing sewing desks](../docs/craft.md#sewing) support this operation.
+
 **[Craft 2000](../docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=craft+2000) · [Inventory](../docs/craft.csv)
 
-Explore sewing desks, music production stations, florist counters and coffee bars with 520 hinges and 780 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
+Explore sewing desks, music production stations, florist counters and coffee bars with 1,050 hinges and 1,410 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
 
 **[Habitat 2000](../docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=habitat+2000) · [Inventory](../docs/habitat.csv)
 
@@ -26,7 +32,7 @@ Origin describes who built the 3D model. An original model can represent a refer
 
 850 Google Research scans and 150 Poly Haven props include textured GLBs and estimated rigid box proxies. Some scans show packaged products or separate color variants.
 
-The model library has **18,669 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
+The model library has **20,669 cards**. Each adjustable design shows its full width range. Search for [Sandstone citadel](http://127.0.0.1:3019/?q=sandstone+citadel) to see one design, then choose **Nominal width** to switch between the five downloadable presets. Searching for `Sandstone citadel 203 mm` opens that preset. Width filters apply to the available previews. You can save or compare more than one width of the same design.
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](../docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
@@ -42,7 +48,7 @@ The collection tabs filter by individual preset. [Real Products](http://127.0.0.
 
 Try [Nalgene 500 mL](http://127.0.0.1:3019/?collection=products&q=Nalgene+500+mL) to compare three lab bottles of the same capacity. Each lists the manufacturer's nominal closure size, bore and model number. Use `ra.ScrewCap` in Python to release the lid.
 
-Search for [French’s Classic Yellow Mustard](http://127.0.0.1:3019/?q=frenchs+mustard) or `mustard_squeeze_bottle` to find the same model. All 356 retail models, the 198 additions in Studio 200, all 1,000 designs in Home 200, Spaces 200, Objects 200, Motion 200 and Access 200, the 2,390 additional IKEA SKUs, 1,000 everyday products, 850 scans, and 488 earlier designs have direct product examples. Search [Q1](http://127.0.0.1:3019/?q=Q1) for presets with direct examples or [Q0](http://127.0.0.1:3019/?q=Q0) for those without one. Search [related Isuzu](http://127.0.0.1:3019/?q=related+Isuzu) to find assemblies by their component examples. [Unsourced](http://127.0.0.1:3019/?q=unsourced) lists models without any external reference. Ordinary product searches exclude comparisons. **Model details** shows the catalog group, collider count and interaction annotations. The [catalog audit](../docs/quality-0.21.0.zip) includes all 23,309 presets. Open a card and follow **reference product** to check the source. Studio keeps the stable ID for downloads and scene links. The geometry and labels are approximate. Source pages load only when you open the link.
+Search for [French’s Classic Yellow Mustard](http://127.0.0.1:3019/?q=frenchs+mustard) or `mustard_squeeze_bottle` to find the same model. All 356 retail models, the 198 additions in Studio 200, all 1,000 designs in Home 200, Spaces 200, Objects 200, Motion 200 and Access 200, the 2,390 additional IKEA SKUs, 1,000 everyday products, 850 scans, and 488 earlier designs have direct product examples. Search [Q1](http://127.0.0.1:3019/?q=Q1) for presets with direct examples or [Q0](http://127.0.0.1:3019/?q=Q0) for those without one. Search [related Isuzu](http://127.0.0.1:3019/?q=related+Isuzu) to find assemblies by their component examples. [Unsourced](http://127.0.0.1:3019/?q=unsourced) lists models without any external reference. Ordinary product searches exclude comparisons. **Model details** shows the catalog group, collider count and interaction annotations. The [catalog audit](../docs/quality-0.21.0.zip) includes all 25,309 presets. Open a card and follow **reference product** to check the source. Studio keeps the stable ID for downloads and scene links. The geometry and labels are approximate. Source pages load only when you open the link.
 
 For an intermediate width, search for [Sandstone citadel 191 mm](http://127.0.0.1:3019/?q=sandstone+citadel+191+mm) and open the result. **Use in Python** sets `width_mm=191` in the copied example. Edit this value to build the model at any whole millimetre between 134 and 226. The preview, measurements and downloads stay at the selected preset.
 
@@ -98,7 +104,7 @@ Under **Motion preview**, expand **Joint physics**. Try the [laptop lid](http://
 - **Release** starts from the selected position without applied effort. Each trial starts at zero speed, runs for two simulated seconds and leaves the joint at its final position. The readout shows elapsed time and joint speed. Moving a slider, pressing **Reset** or closing the panel interrupts the test.
 - On the [locking till](http://127.0.0.1:3019/?id=locking_till), move the release slider to at least 65% before testing the door. The other independent joints hold their positions throughout the trial.
 
-The browser integrates the selected joint every 2 ms using moving collider masses, gravity, damping, dry friction and travel limits. Paired jaws and the bench screw press reflect the connected parts’ inertia and resistance onto the selected joint. Return springs are included for spring presses, signal switches, latched releases, spring valves, the Morse key, the motorized slider and the screw press. The [tests](tests/fixture.test.mjs) compare five pulse and release responses with RoboPhysics and check all 10,139 joints across 3,779 presets.
+The browser integrates the selected joint every 2 ms using moving collider masses, gravity, damping, dry friction and travel limits. Paired jaws and the bench screw press reflect the connected parts’ inertia and resistance onto the selected joint. Return springs are included for spring presses, signal switches, latched releases, spring valves, the Morse key, the motorized slider and the screw press. The [tests](tests/fixture.test.mjs) compare five pulse and release responses with RoboPhysics and check all 18,099 joints across 5,779 presets.
 
 The base stays anchored. The test omits contacts between moving parts, powered operation, fluid flow and continuous latch dynamics. The independent robot and hand rig controls remain kinematic. The catalog includes 31 such rigs and 646 fixed presets.
 
@@ -135,7 +141,7 @@ The viewer, comparison view and preview generator share one shadow-casting light
 
 ## Interpret the files
 
-GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes 124 archives, sizes and SHA-256 checksums. **Base designs** includes one GLB for each of the original 5,715 designs. The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) provides 356 designs with GLB, GGG, dimensions and previews. **Additional widths** includes the other 4,640 presets.
+GLB files contain Y-up visual geometry at rest in metres. Individual GGG files contain self-contained native definitions. Layout JSON uses Z up, metres and radians. **Downloads** includes 144 archives, sizes and SHA-256 checksums. **Base designs** includes one GLB for each of the original 5,715 designs. The [retail expansion](http://127.0.0.1:3019/?q=retail+expansion) provides 356 designs with GLB, GGG, dimensions and previews. **Additional widths** includes the other 4,640 presets.
 
 For articulated robots and hands, use **Robot URDF** for a self-contained joint tree with primitive collision geometry. **Joint tree** gives you the JSON axes, member names and presets for the detailed GLB. The delta picker uses coordinated joint positions to keep the arms connected. For the other 13 mobile robots, the Python helpers calculate differential-drive placements from wheel travel. The [robot guide](../README.md#work-with-robots) covers the coordinate conventions and source files.
 

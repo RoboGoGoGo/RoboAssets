@@ -2,13 +2,19 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**18,669 catalog entries in 587 families** · 1,160 with adjustable width · 23,309 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md) · [Catalog-wide visual audit](docs/reviews/README.md)
+**20,669 catalog entries in 607 families** · 1,160 with adjustable width · 25,309 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md) · [Catalog-wide visual audit](docs/reviews/README.md)
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
+**[Operate 2000](docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=operate+2000) · [Inventory](docs/operate.csv)
+
+Use **Run cycle** or the individual sliders on all 2,000 bench instruments. Twenty families combine ten tool configurations with ten storage bases. Each assembly has working equipment and at least one drawer. Material changes and sensor output are outside the simulation.
+
+Open the [Spool Tree supply sewing desk](http://127.0.0.1:3019/?id=spool_tree_supply_sewing_desk). Under **Motion preview**, position the machine on the desk, choose **One stitch** or **Sew seam**, then **Reload fabric**. All [100 existing sewing desks](docs/craft.md#sewing) support this operation.
+
 **[Craft 2000](docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=craft+2000) · [Inventory](docs/craft.csv)
 
-Explore sewing desks, music production stations, florist counters and coffee bars with 520 hinges and 780 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
+Explore sewing desks, music production stations, florist counters and coffee bars with 1,050 hinges and 1,410 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
 
 **[Habitat 2000](docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=habitat+2000) · [Inventory](docs/habitat.csv)
 
@@ -94,7 +100,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 18,853 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 10,139 hinges and slides on 3,779 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,099 hinges and slides on 5,779 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 
@@ -151,7 +157,7 @@ assert state[world.key("right.load", "current")] == 0
 | --- | --- | ---: | --- |
 | [Real Products](http://127.0.0.1:3019/?collection=products) | `products` | 6,282 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 6,278 product cards. |
 | [Parametric Assets](http://127.0.0.1:3019/?collection=parametric) | `parametric` | 8,048 | Adjustable widths, interchangeable grips, storage cases and configurable trucks without a direct product identity. |
-| [Simulation Components](http://127.0.0.1:3019/?collection=simulation) | `simulation` | 8,979 | Custom mechanical fixtures, robots, scene props and other standalone models without a direct product identity. |
+| [Simulation Components](http://127.0.0.1:3019/?collection=simulation) | `simulation` | 10,979 | Custom mechanical fixtures, robots, scene props and other standalone models without a direct product identity. |
 
 ```python
 import roboassets as ra
@@ -240,7 +246,7 @@ Every new preset needs a real product name and a direct manufacturer or retailer
 
 ### Check the evidence for a model
 
-The [catalog audit](docs/quality-0.21.0.zip) covers all 23,309 presets across 18,669 designs and 587 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
+The [catalog audit](docs/quality-0.21.0.zip) covers all 25,309 presets across 20,669 designs and 607 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |
@@ -310,7 +316,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | [Retail expansion](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/retail-0.21.0.zip) | 356 products with individual GLB and native GGG files, WebP previews and a JSON index with dimensions in millimetres |
 | [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,597 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
 | [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 23,309 preset recipes and 271 reference recipes with a searchable GGG index. Install RoboAssets from this checkout and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 25,309 preset recipes and 271 reference recipes with a searchable GGG index. Install RoboAssets from this checkout and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 Base designs, Additional widths and Retail expansion together cover every preset once. Extract them into separate directories to keep the inventories. The original offline browser and offline catalog cover the base release. Use Studio or this Python checkout for the expansion. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
@@ -577,7 +583,7 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **18,669** catalog rows, including separately listed IKEA SKUs. Each adjustable series occupies a single row. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **20,669** catalog rows, including separately listed IKEA SKUs. Each adjustable series occupies a single row. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |

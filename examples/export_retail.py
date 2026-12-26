@@ -26,6 +26,7 @@ CREATED = {
     **collection.living.PACKS,
     **collection.habitat.PACKS,
     **collection.craft.PACKS,
+    **collection.operate.PACKS,
 }
 PACKS = {**collection.ikea.PACKS, **collection.daily.PACKS, **CREATED}
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +155,10 @@ def build(*, pack="retail"):
             )
             else "All items are rigid. GGG uses simplified contact envelopes. Grasp sites are estimates."
         )
+        if pack in collection.operate.PACKS:
+            note = "Anchored base. Use GGG or index joint definitions for tool and storage travel. GLB is at rest. Estimated masses cover moving links. Workpieces travel with their carriers. Material changes are not simulated."
+        if pack == "sewing100":
+            note = "GGG includes separate machine controls, supply links and storage. Studio coordinates the needle, wheel and sample fabric. Parts prefixed machine_ move together during setup. Thread and flexible cloth physics are omitted."
         if pack in collection.ikea.PACKS:
             note = "Approximate family models. Sets may show a representative piece. Dimensions and finishes are fitted or estimated. Use GGG for motion where joints are listed. Mass for fixtures covers moving links only."
         if pack in collection.daily.PACKS:

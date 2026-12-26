@@ -93,7 +93,7 @@ export async function createViewer(
     left: new T.Vector3(-1, 0, 0),
     right: new T.Vector3(1, 0, 0),
   };
-  type Framing = "all" | "selection" | "sample";
+  type Framing = "all" | "selection" | "sample" | "machine" | "needle";
   let current: Settings | undefined,
     frame = 0,
     disposed = false,
@@ -266,8 +266,23 @@ export async function createViewer(
         ? selectedBounds
         : bounds;
     if (box.isEmpty()) return;
+    // Keep a stable frame through needle strokes. Only a setup adjustment
+    // moves the camera target, so advancing fabric never pans the view.
+    const needle =
+      (scope === "machine" || scope === "needle") &&
+      asset.model?.joints.find((j) => j.name === "needle");
     focused = sample ? "sample" : selection ? "selection" : "all";
     const target = box.getCenter(controls.target);
+    if (needle) {
+      focused = scope;
+      const f = current?.fractions;
+      target.copy(vector(needle.handle));
+      if (scope === "machine") target.add(new T.Vector3(0.157, 0.118, 0));
+      else target.y -= 0.015;
+      target.x += (f?.machine_x ?? 0) / 1000;
+      target.z += (f?.machine_front ?? 0) / 1000;
+      target.applyMatrix4(group.matrixWorld);
+    }
     const forward = direction.clone().normalize();
     const right = new T.Vector3().crossVectors(camera.up, forward).normalize();
     const up = new T.Vector3().crossVectors(forward, right);
@@ -284,29 +299,33 @@ export async function createViewer(
           : selection
             ? 0.65
             : 0.73;
-    let distance = 0.01;
+    let distance = needle
+      ? ((scope === "machine" ? 0.43 : 0.115) * scale) /
+        (tan * Math.min(camera.aspect, 1))
+      : 0.01;
     const point = new T.Vector3();
-    group.traverseVisible((node) => {
-      if (
-        !(node instanceof T.Mesh) ||
-        (sample && node !== sample) ||
-        (selection && names.get(node) !== current?.selected)
-      )
-        return;
-      const vertices = node.geometry.getAttribute("position");
-      for (let i = 0; i < vertices.count; i++) {
-        point
-          .fromBufferAttribute(vertices, i)
-          .applyMatrix4(node.matrixWorld)
-          .sub(target);
-        const needed = Math.max(
-          Math.abs(point.dot(right)) /
-            (camera.aspect * (tracking ? 0.48 : sample ? 0.52 : 0.81)),
-          Math.abs(point.dot(up)) / fillY,
-        );
-        distance = Math.max(distance, point.dot(forward) + needed / tan);
-      }
-    });
+    if (!needle)
+      group.traverseVisible((node) => {
+        if (
+          !(node instanceof T.Mesh) ||
+          (sample && node !== sample) ||
+          (selection && names.get(node) !== current?.selected)
+        )
+          return;
+        const vertices = node.geometry.getAttribute("position");
+        for (let i = 0; i < vertices.count; i++) {
+          point
+            .fromBufferAttribute(vertices, i)
+            .applyMatrix4(node.matrixWorld)
+            .sub(target);
+          const needed = Math.max(
+            Math.abs(point.dot(right)) /
+              (camera.aspect * (tracking ? 0.48 : sample ? 0.52 : 0.81)),
+            Math.abs(point.dot(up)) / fillY,
+          );
+          distance = Math.max(distance, point.dot(forward) + needed / tan);
+        }
+      });
     if (current?.dropping && dropHeight) {
       // Keep the release and floor in view without zooming during a tumble.
       const radius = (extent.length() * scale) / 2;
@@ -533,6 +552,17 @@ export async function createViewer(
     zoom,
     view: (name: CameraView) => fit(views[name]),
     focus: () => fit(direction(), "selection"),
+    sewingView: (scope: "machine" | "needle" | "all") => {
+      fit(
+        scope === "all"
+          ? hero
+          : scope === "needle"
+            ? new T.Vector3(-0.44, 0.42, 1)
+            : new T.Vector3(0.48, 0.34, 1),
+        scope,
+      );
+      canvas.scrollIntoView({ block: "nearest", inline: "nearest" });
+    },
     focusSample: () => {
       if (!assembly.sample) return;
       fit(direction(), "sample");

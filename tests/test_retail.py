@@ -9,7 +9,7 @@ import pytest
 
 import roboassets as ra
 from roboassets import captures, refrigerators
-from roboassets.collection import craft, habitat, living, originals
+from roboassets.collection import craft, habitat, living, operate, originals
 from roboassets.library import _PRODUCTS
 
 audit = runpy.run_path(str(Path(__file__).resolve().parents[1] / "examples/audit_retail.py"))[
@@ -74,7 +74,8 @@ def test_product_coverage():
     assert _PRODUCTS.keys() <= names
     # Keep the complete set explicit so a missing product link still fails.
     created = (
-        craft.DESIGNS.keys()
+        operate.FIXTURES.keys()
+        | craft.DESIGNS.keys()
         | craft.FIXTURES.keys()
         | habitat.DESIGNS.keys()
         | habitat.FIXTURES.keys()

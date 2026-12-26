@@ -1,6 +1,14 @@
 # Catalog-wide visual audit
 
-[Current coverage](after-craft.zip) includes 23,309 presets across 18,669 designs. All [2,000 Craft configurations](../craft.md) have detectable foregrounds. Comparing the new GLBs and previews against the entire release found no repeated file hashes involving these designs. The comparison of normalized part layouts found no new pairs within the 1.5% coordinate tolerance. Models with a common base can still look similar, especially when the difference is a small attachment.
+[Current coverage](after-operate.zip) includes 25,309 presets across 20,669 designs. [Operate 2000](../operate.md) adds 20 families of equipment. The [100 existing sewing desks](../craft.md#sewing) retain their IDs, with working machine controls and updated exports. All 2,100 affected models are original configurations without commercial reference photos. Their dimensions and material choices are estimates.
+
+We reviewed thumbnail pairs for all 2,100 models at rest and in a working pose. We checked exported surfaces for connectivity within each link, tested clearance and powered travel with reset, and compared normalized layouts across the catalog. The initial comparison flagged 198 pairs. Revisions included drum fasteners, a carafe handle and distinct support and pinwheel fittings. We also corrected inspection frame and roller connections. The final comparison found no new pair within the 1.5% normalized tolerance. Siblings share frames, particularly presses with different dies and gauges with different contact tips.
+
+The [Operate inventory](../operate.csv) and [Craft inventory](../craft.csv) list dimensions, moving mass, authorship, joint counts and digests. We verified all 2,100 served model packets and preview files. In Studio we exercised a complete cycle in one example per new family and tested the Spool Tree desk at desktop and phone widths. These checks cover the mechanisms and presentation. They do not certify photorealism or a real manufacturing process.
+
+## Before Operate 2000
+
+[Previous coverage](after-craft.zip) includes 23,309 presets across 18,669 designs. All [2,000 Craft configurations](../craft.md) have detectable foregrounds. Comparing the new GLBs and previews against the entire release found no repeated file hashes involving these designs. The comparison of normalized part layouts found no new pairs within the 1.5% coordinate tolerance. Models with a common base can still look similar, especially when the difference is a small attachment.
 
 The [inventory](../craft.csv) records dimensions, recipe paths, origin, joint counts and file hashes. We reviewed the 2,000 previews and all 400 open views of [sewing desks](../catalog/sewing_desks_open.jpg), [music production desks](../catalog/production_desks_open.jpg), [florist counters](../catalog/floral_counters_open.jpg) and [coffee counters](../catalog/coffee_counters_open.jpg). We tested clearance, powered motion and reset on every workstation. In Studio we opened one example per family and operated the storage sliders on the four workstation examples.
 

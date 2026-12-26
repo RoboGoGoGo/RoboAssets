@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import pytest
 
 import roboassets as ra
-from roboassets.collection import craft, habitat, living, originals
+from roboassets.collection import craft, habitat, living, operate, originals
 
 DOCS = Path(__file__).parents[1] / "docs"
 
@@ -23,7 +23,8 @@ DOCS = Path(__file__).parents[1] / "docs"
         (originals, "originals.csv", 1000, 560, 460),
         (living, "living.csv", 2000, 360, 1070),
         (habitat, "habitat.csv", 2000, 440, 1000),
-        (craft, "craft.csv", 2000, 520, 780),
+        (craft, "craft.csv", 2000, 1050, 1410),
+        (operate, "operate.csv", 2000, 1000, 5800),
     ],
 )
 def test_original_releases(collection, inventory_file, total, hinges, slides):
@@ -33,7 +34,7 @@ def test_original_releases(collection, inventory_file, total, hinges, slides):
     assert [r["id"] for r in inventory] == names
     assert len(names) == len(set(names)) == total
     assert set(names) == collection.DESIGNS.keys() | collection.FIXTURES.keys()
-    assert len(collection.FIXTURES) == total // 5
+    assert len(collection.FIXTURES) == (total if collection is operate else total // 5)
     hashes = {r["id"]: r for r in inventory}
     for field in ("glb_sha256", "preview_sha256"):
         assert len({row[field] for row in inventory}) == total

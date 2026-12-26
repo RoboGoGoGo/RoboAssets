@@ -3,6 +3,7 @@ import {
   livingPacks,
   habitatPacks,
   craftPacks,
+  operatePacks,
   capturePacks,
   dailyPacks,
   ikeaPacks,
@@ -23,6 +24,9 @@ import {
   checkPreview,
 } from "./release.mjs";
 const pack = process.argv[2]?.slice(2);
+const travel = process.argv.includes("--travel");
+if (travel && !operatePacks.includes(pack) && pack !== "sewing100")
+  throw Error("Choose an Operate pack or sewing100 for travel views");
 const staged = [
   "retail",
   "studio200",
@@ -33,6 +37,7 @@ const staged = [
   ...livingPacks,
   ...habitatPacks,
   ...craftPacks,
+  ...operatePacks,
   "access200",
   "motion200",
   "objects200",
@@ -69,7 +74,9 @@ for (const path of [
   "package-lock.json",
 ])
   inputs.update(readFileSync(path));
-const output = `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
+const output = travel
+  ? "generated/travel"
+  : `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
 mkdirSync(output, { recursive: true });
 const compile = (name) =>
   ts.transpileModule(readFileSync("src/" + name + ".ts", "utf8"), {
@@ -133,17 +140,20 @@ try {
       .update(JSON.stringify([kind, family, joints, patterns]))
       .digest("hex")
       .slice(0, 20);
-    const target = `${output}/${name}-${digest}.webp`;
-    if (args.length || !existsSync(target)) {
+    const target = travel
+      ? `${output}/${name}.webp`
+      : `${output}/${name}-${digest}.webp`;
+    if (travel || args.length || !existsSync(target)) {
       const data = await page.evaluate(
         (params) => window.preview(...params),
         [
           model.toString("base64"),
           kind !== "model",
           /fleet|vehicles|transport|truck/.test(family),
-          family?.endsWith("_cases") ? joints : [],
+          travel || family?.endsWith("_cases") ? joints : [],
           family?.endsWith("_adapters"),
           patterns,
+          travel,
         ],
       );
       writeFileSync(target, Buffer.from(data, "base64"));
@@ -152,7 +162,9 @@ try {
     checkPreview(previews[`${name}.webp`], kind, name);
     if (++count % 200 === 0 || args.length) console.log(count, name, target);
   }
-  if (staged) {
+  if (travel) {
+    console.log(count, pack, "in motion");
+  } else if (staged) {
     for (const [name, data] of Object.entries(previews))
       staged["previews/" + name] = data;
     writeFileSync(

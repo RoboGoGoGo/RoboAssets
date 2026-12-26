@@ -1161,3 +1161,12 @@
   min-height: 1.4em;
   font: 12px var(--mono);
 }
+.operation p {
+  margin: 6px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.operation .sliders {
+  margin-bottom: 14px;
+}

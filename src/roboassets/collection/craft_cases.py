@@ -1,5 +1,8 @@
 """Workstation cabinetry and fixed countertop equipment, dimensions in mm."""
 
+from dataclasses import replace
+from math import pi
+
 from .casework import Cabinet
 from .living_cases import PULLS, WOODS
 from .motion200 import Design
@@ -19,6 +22,13 @@ BASES = (
     ("stock", 555, "pair1", 520, "open1 right2"),
     ("locker", 410, "left1", 401, "right1"),
 )
+
+
+class SewingDesign(Design):
+    mechanisms = ("hinge", "slide")
+    interactions = ("sew", "feed", "turn", "open", "close", "pull", "place")
+
+
 PACKS = {}
 FIXTURES = {}
 OPTIONS = {}
@@ -76,7 +86,7 @@ for pack, group, setting, kind, depth, height, options in (
                 else "open1 open1",
             )
             bays = (bay(u, left), middle, bay(v, right))
-            spec = Design(
+            spec = (SewingDesign if kind == "sewing_desk" else Design)(
                 u + v + middle.share,
                 depth,
                 height,
@@ -91,6 +101,18 @@ for pack, group, setting, kind, depth, height, options in (
 
 
 class Workstation(Cabinet):
+    machine = ()
+
+    def asset(self, name):
+        asset = super().asset(name)
+        if not self.machine:
+            return asset
+        parts = tuple(
+            replace(p, name="machine_" + p.name) if i in self.machine else p
+            for i, p in enumerate(asset.parts)
+        )
+        return replace(asset, parts=parts)
+
     def bay(self, x, w, h, z, tiers):
         if tiers == (("empty", 1),):
             # The joint-free center spans the two pedestals. Keep the floor clear.
@@ -103,20 +125,51 @@ def sewing(m, w, d, h, j):
     b, c = m.box, m.cylinder
     y = 286
     paint = ("opal", "mint", "azure", "white", "blackmetal")[j % 5]
-    b(paint, 0, y, h + 41, 516, 227, 85, 19)
+    first = len(m.shapes)
+    b(paint, 0, y, h + 42, 516, 227, 84, 17)
     b(paint, 152, y, h + 211, 164, 188, 287, 27)
     b(paint, 4, y, h + 342, 442, 175, 117, 32)
     b(paint, -157, y, h + 271, 106, 157, 142, 25)
-    c("steel", -157, y, h + 147, 6, 132)
-    b("steel", -157, y, h + 91, 59, 74, 14)
-    c("chrome", 230, y, h + 319, 54, 57, "x")
-    c("black", 259, y, h + 319, 30, 14, "x")
     m.badge("screen", (145, y - 95, h + 280), (112, 14, 66), "A  3.5")
-    for k in range(3):
-        c("iron", 104 + 41 * k, y - 96, h + 183, 13, 15, "y")
-    for x in [61, 147] if j == 4 else [93]:
-        c("iron", x, y, h + 434, 9, 76)
+    b("iron", 0, y - 113, h + 22, 482, 4, 7)
+    for k, control in enumerate(("tension", "stitch_length", "stitch_width")):
+        x = 103 + 44 * k
+        m.link = control
+        c("iron", x, y - 105, h + 183, 13, 22, "y")
+        b("opal", x, y - 116, h + 191, 3, 3, 7)
+        m.joint((x, y - 117, h + 194), (0, -1, 0), pi, (x, y, h + 183))
+    m.link = "handwheel"
+    c("chrome", 251, y, h + 319, 54, 34, "x")
+    c("black", 270, y, h + 319, 30, 14, "x")
+    c("opal", 269, y, h + 360, 6, 5, "x")
+    m.joint((271, y, h + 360), (1, 0, 0), 2 * pi, (251, y, h + 319))
+    m.link = "needle"
+    c("steel", -157, y, h + 197, 5, 98)
+    c("chrome", -157, y, h + 132, 1.7, 35)
+    b("iron", -157, y, h + 153, 16, 13, 13)
+    # Upper rod and foot shank telescope into bores in the head.
+    m.trim.add(len(m.shapes) - 3)
+    m.joint((-157, y, h + 116), (0, 0, -1), 0.0305)
+    m.link = "presser_foot"
+    for x in (-167, -147):
+        b("steel", x, y, h + 89, 8, 42, 4)
+    b("steel", -157, y + 16, h + 90, 26, 9, 6)
+    m.trim.add(c("chrome", -157, y + 16, h + 153, 4, 126))
+    m.joint((-147, y - 19, h + 89), (0, 0, 1), 0.016)
+    m.link = "fabric_feed"
+    # Leave a 4 mm piercing channel in the collision proxy only.
+    for x in (-201.5, -112.5):
+        b("denim", x, y - 30, h + 85.5, 85, 144, 3)
+    m.trim.add(b("denim", -157, y - 30, h + 85.5, 4, 144, 3))
+    b("flax", -237, y - 30, h + 86.0, 7, 143, 3)
+    m.joint((-201, y - 101, h + 86), (0, 1, 0), 0.06)
+    for k, x in enumerate([61, 147] if j == 4 else [93]):
+        m.link = "thread_spool" if not k else "second_spool"
+        c("iron", x, y, h + 436, 8, 71)
         c("plum", x, y, h + 433, 27, 53)
+        b("flax", x + 21, y, h + 460, 9, 6, 3)
+        m.joint((x + 24, y, h + 460), (0, 0, 1), pi, (x, y, h + 436))
+    m.machine = range(first, len(m.shapes))
     if j in (0, 7, 9):
         x = -w * 0.337
         b(m.c, x, d - 73, h + 241, 410, 34, 486)
@@ -124,38 +177,66 @@ def sewing(m, w, d, h, j):
             level = h + 65 + row * 145
             b(m.c, x, d - 153, level, 410, 157, 18)
             for k in range(3 + j % 3):
+                m.begin("supply_spool")
+                u = x + (k - (2 + j % 3) / 2) * 73
                 c(
                     ("denim", "plum", "canvas", "sage", "flax")[k],
-                    x + (k - (2 + j % 3) / 2) * 73,
+                    u,
                     d - 156,
-                    level + 51,
+                    level + 54.5,
                     28,
-                    91,
+                    84,
                 )
+                for off in (12, 97):
+                    c("maple", u, d - 156, level + off, 31, 6)
+                m.joint((u, d - 183, level + 54), (0, -1, 0), 0.063)
         if j == 9:
             b(m.c, x, d - 156, h + 486, 442, 192, 24)
     if j in (1, 5, 6):
         for s in SIDES:
             b("iron", w * 0.36 * s, d - 47, h + 332, 28, 28, 666)
-        c("oak", 0, d - 47, h + 649, 19, w * 0.74, "x")
+        if j == 6:
+            m.link = "fabric_roll"
+            c("oak", 0, d - 47, h + 649, 19, w * 0.72 - 28, "x")
+        else:
+            c("oak", 0, d - 47, h + 649, 19, w * 0.74, "x")
         if j == 6:
             c("denim", 0, d - 47, h + 649, 68, w * 0.49, "x")
+            b("flax", 0, d - 111, h + 649, w * 0.48, 12, 15)
+            m.joint((0, d - 111, h + 649), (1, 0, 0), pi, (0, d - 47, h + 649))
         if j == 5:
             b("cork", 0, d - 53, h + 411, w * 0.71, 28, 482)
         if j == 1:
             b("ash", -w * 0.36, d - 222, h + 640, 47, 380, 45)
     if j == 2:
-        m.tube("iron", 16, (-468, y, h), (-468, y, h + 527), (-211, y, h + 527))
-        c("brass", -204, y, h + 504, 79, 71)
-        c("opal", -204, y, h + 468, 67, 11)
+        c("iron", -468, y, h + 264, 16, 528)
+        c("iron", -336, y, h + 527, 16, 264, "x")
+        m.link = "lamp_shade"
+        c("brass", -204, y, h + 486, 79, 50)
+        c("opal", -204, y, h + 458, 67, 11)
+        b("iron", -138, y, h + 464, 15, 15, 17)
+        m.joint((-138, y, h + 464), (0, 0, 1), pi, (-204, y, h + 486))
     if j == 3:
-        b(m.c, 479, y, h + 96, 321, 267, 195, 15)
+        b(m.c, 479, y, h + 6, 321, 267, 12)
+        b(m.c, 479, y, h + 188, 321, 267, 12)
+        for side in (-1, 1):
+            b(m.c, 479 + side * 154, y, h + 97, 13, 267, 174)
         for k in range(3):
-            b("brass", 479, y - 142, h + 39 + k * 56, 76, 21, 14)
+            z = h + 40 + 56 * k
+            m.begin("notions")
+            b(m.c, 479, y - 127, z, 290, 15, 52)
+            b("ash", 479, y, z - 20, 284, 246, 10)
+            for side in (-1, 1):
+                b("ash", 479 + 137 * side, y, z, 10, 246, 44)
+            b("ash", 479, y + 119, z, 280, 10, 44)
+            b("brass", 479, y - 143, z, 76, 21, 14)
+            m.joint((479, y - 152, z), (0, -1, 0), 0.184)
     if j == 8:
         for k in range(3):
             r = 101 + 18 * k
-            m.ring("oak", 427 + 82 * k, y + k * 42, h + r - 2, r, 32, r - 12, "y")
+            m.begin("hoop")
+            m.ring("oak", 427 + 82 * k, y + k * 42, h + r, r, 32, r - 12, "y")
+            m.joint((427 + 82 * k, y + k * 42, h + 2 * r), (0, 0, 1), 0.21)
 
 
 def music(m, w, d, h, j):
@@ -325,3 +406,36 @@ def fixture(name):
     }[kind]
     builder(m, m.spec.width, m.d, m.spec.height, j)
     return m
+
+
+def sewing_setup(name, *, sideways_mm=0, forward_mm=0):
+    """Place the machine on the worktop before starting a native simulation.
+
+    Offsets are absolute from the named desk's rest pose. The tool remains
+    anchored in the selected position while its links and storage operate.
+    """
+    if name not in OPTIONS or OPTIONS[name][0] != "sewing_desk":
+        raise ValueError("Expected a Craft sewing desk")
+    right = {3: 40, 8: 60}.get(OPTIONS[name][1], 140)
+    if not -140 <= sideways_mm <= right or not 0 <= forward_mm <= 145:
+        raise ValueError("Machine outside the clear work area")
+    asset = fixture(name).asset(name)
+
+    def move(xyz):
+        x, y, z = xyz
+        return x + sideways_mm / 1000, y - forward_mm / 1000, z
+
+    def machine(part):
+        return part.name.startswith("machine_")
+
+    links = {p.link for p in asset.parts if machine(p)}
+    return replace(
+        asset,
+        parts=tuple(replace(p, center=move(p.center)) if machine(p) else p for p in asset.parts),
+        joints=tuple(
+            replace(j, handle=move(j.handle), pivot=move(j.pivot) if j.pivot else None)
+            if j.name in links
+            else j
+            for j in asset.joints
+        ),
+    )

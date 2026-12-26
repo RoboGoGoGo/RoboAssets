@@ -6,13 +6,33 @@ RoboAssets created these 2,000 unbranded configurations in code. Each gallery pa
 
 ## Working storage
 
-The first 400 workstations have 520 hinges and 780 drawer slides. Open a [sewing desk](http://localhost:3019/?id=sewing_light_tool_sewing_desk), [music production desk](http://localhost:3019/?id=twin_display_stock_music_desk), [florist counter](http://localhost:3019/?id=shelf_stand_book_floral_counter) or [coffee counter](http://localhost:3019/?id=twin_mills_double_coffee_counter). Move the sliders under **Motion preview** and choose **Reset** to return to the closed position. The equipment and accessories stay fixed to the worktop.
+The first 400 workstations have 1,050 hinges and 1,410 slides. Open a [sewing desk](http://localhost:3019/?id=sewing_light_tool_sewing_desk), [music production desk](http://localhost:3019/?id=twin_display_stock_music_desk), [florist counter](http://localhost:3019/?id=shelf_stand_book_floral_counter) or [coffee counter](http://localhost:3019/?id=twin_mills_double_coffee_counter). Move the sliders under **Motion preview** and choose **Reset** to return to the closed position. Music, florist and coffee equipment stays fixed to the worktop.
 
 The remaining 1,600 objects move as rigid assemblies. Switches, tools, wheels, handles, swing seats and other details stay in the pose shown. A single box approximates contact for each rigid model, including the space inside open frames or hollow vessels. Dimensions, mass, friction and grasp locations are estimates. Mass in the inventory refers to moving links for the workstations and total mass for rigid objects.
 
+## Sewing
+
+[Open the Spool Tree supply sewing desk](http://localhost:3019/?id=spool_tree_supply_sewing_desk) and choose **Motion preview**. Slide the entire machine left, right or toward you. Try **One stitch** to watch the needle stroke and the feed advance, or use **Sew seam** to run to the end of the swatch. **Stop** holds the current pose. **Reload fabric** raises the foot and returns the sample. **Reset** restores the entire desk.
+
+Use **Machine view** to see the full housing and **Needle view** to follow the cloth. Return to **Whole desk** for supplies and drawers.
+
+| Spool Tree after repositioning | Stitch guide with a wide setting |
+| --- | --- |
+| ![Spool Tree machine](catalog/sewing_machine.png) | ![Needle, foot and fabric](catalog/sewing_stitches.png) |
+
+All 100 desks retain their original IDs. Each has a handwheel, needle, presser foot, fabric feed, spool and three dials. The length dial changes feed per stitch from 2 to 5 mm. Width and tension adjust the visual stitch guide. The six supply spools on the Spool Tree slide forward individually. Other setups include movable hoops, notions drawers, a rotating fabric roll or an adjustable lamp shade. Fixed racks, boards, arms and supports stay in place. The display and controls do not model electronics, flexible fabric, winding or thread forces. The guide illustrates stitch spacing without creating a physical seam.
+
+Machine placement is a setup adjustment. Each native model is anchored once placed. The inline GGG asset includes independent moving links. The coordinated sewing cycle and stitch guide are Studio features. To place a machine before simulation in Python, use millimetres relative to the rest pose.
+
+```python
+from roboassets.collection.craft_cases import sewing_setup
+
+desk = sewing_setup("spool_tree_supply_sewing_desk", sideways_mm=100, forward_mm=80)
+```
+
 ## Studio examples
 
-The four views show the workstations at full travel. Use the links in the download table to compare all 400 closed and open poses.
+The four views show the workstations with their storage open. Use the links in the download table to compare all 400 closed and open poses.
 
 | Sewing desk with light | Music desk with two displays |
 | --- | --- |
@@ -28,7 +48,7 @@ The geometry checks cover triangle areas, closed surfaces and connectivity withi
 
 | Download | Previews | Assembly | Joints |
 | --- | --- | --- | ---: |
-| [Sewing desks](sewing100-0.21.0.zip) | [Closed](catalog/sewing_desks.jpg) · [Open](catalog/sewing_desks_open.jpg) | Sewing machines with spool racks, quilting arms and work lights | 300 |
+| [Sewing desks](sewing100-0.21.0.zip) | [Closed](catalog/sewing_desks.jpg) · [Open](catalog/sewing_desks_open.jpg) | Sewing machines with spool racks, quilting arms and work lights | 1,460 |
 | [Music production desks](musicians100-0.21.0.zip) | [Closed](catalog/production_desks.jpg) · [Open](catalog/production_desks_open.jpg) | Keyboards with mixing controls, displays and speaker pairs | 300 |
 | [Florist counters](florists100-0.21.0.zip) | [Closed](catalog/floral_counters.jpg) · [Open](catalog/floral_counters_open.jpg) | Flower arrangements on raised tiers, shelves and stands | 300 |
 | [Coffee counters](baristas100-0.21.0.zip) | [Closed](catalog/coffee_counters.jpg) · [Open](catalog/coffee_counters_open.jpg) | Espresso stations with mills, cup rails and menu boards | 400 |

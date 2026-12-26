@@ -224,7 +224,7 @@ def _entries():
             room,
             ("raise", "lower", "place")
             if getattr(design, "stroke", 0)
-            else ("open", "close", "pull", "place"),
+            else getattr(design, "interactions", ("open", "close", "pull", "place")),
             mechanisms=design.mechanisms,
         )
     for name, recipe in refrigerators.DESIGNS.items():

@@ -485,6 +485,7 @@ export function Detail({ item }: { item: Item }) {
                   <JointPanel
                     key={`joints:${asset.name}`}
                     onInspect={() => viewer?.focusSample()}
+                    sewingView={(scope) => viewer?.sewingView(scope)}
                     model={item}
                     asset={asset}
                     settings={settings}

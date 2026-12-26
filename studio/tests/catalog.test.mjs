@@ -29,6 +29,7 @@ import {
   livingPacks,
   habitatPacks,
   craftPacks,
+  operatePacks,
 } from "../scripts/release.mjs";
 
 const catalog = createCatalog(
@@ -44,9 +45,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 23309);
-  assert.equal(catalog.filters.family.length, 587);
-  assert.equal(catalog.designs.length, 18669);
+  assert.equal(models.length, 25309);
+  assert.equal(catalog.filters.family.length, 607);
+  assert.equal(catalog.designs.length, 20669);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -59,7 +60,7 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 124);
+  assert.equal(catalog.downloads.length, 144);
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -794,7 +795,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 8979);
+  assert.equal(ids({ collection: "simulation" }).length, 10979);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const collection of ["products", "parametric", "simulation"]) {
     const route = { collection, q: "search", page: 2 };
@@ -937,13 +938,14 @@ test("Latest orders every matching design by publication batch", () => {
 });
 
 for (const [batch, offset, count, includes] of [
-  ["craft 2000", 0, 2000, (id) => craftPacks.includes(id)],
-  ["habitat 2000", 2000, 2000, (id) => habitatPacks.includes(id)],
-  ["living 2000", 4000, 2000, (id) => livingPacks.includes(id)],
-  ["originals 1000", 6000, 1000, (id) => originalPacks.includes(id)],
-  ["object library", 7000, 1000, (id) => capturePacks.includes(id)],
-  ["daily 1000", 8000, 1000, (id) => dailyPacks.includes(id)],
-  ["ikea assortment", 9000, 2390, (id) => id.startsWith("ikea")],
+  ["operate 2000", 0, 2000, (id) => operatePacks.includes(id)],
+  ["craft 2000", 2000, 2000, (id) => craftPacks.includes(id)],
+  ["habitat 2000", 4000, 2000, (id) => habitatPacks.includes(id)],
+  ["living 2000", 6000, 2000, (id) => livingPacks.includes(id)],
+  ["originals 1000", 8000, 1000, (id) => originalPacks.includes(id)],
+  ["object library", 9000, 1000, (id) => capturePacks.includes(id)],
+  ["daily 1000", 10000, 1000, (id) => dailyPacks.includes(id)],
+  ["ikea assortment", 11000, 2390, (id) => id.startsWith("ikea")],
 ])
   test(`${batch} resolves every model and archive in Latest order`, () => {
     const latest = ids({ sort: "latest" }).slice(offset, offset + count);
@@ -957,7 +959,8 @@ for (const [batch, offset, count, includes] of [
         originalPacks.includes(pack.id) ||
           livingPacks.includes(pack.id) ||
           habitatPacks.includes(pack.id) ||
-          craftPacks.includes(pack.id)
+          craftPacks.includes(pack.id) ||
+          operatePacks.includes(pack.id)
           ? 100
           : capturePacks.includes(pack.id)
             ? 50
@@ -1032,7 +1035,7 @@ for (const id of [
     );
     if (id !== "studio200") {
       const start =
-        11390 +
+        13390 +
         200 *
           [
             "access200",

@@ -183,12 +183,69 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
       return [name, mesh] as const;
     }),
   );
+  // Machine placement is a setup transform, shared by the mesh and contact
+  // envelopes. Apply it after each local stroke, including the swatch.
+  const sewing = asset.name.endsWith("_sewing_desk");
+  const machine = new T.Matrix4();
+  const seam = sewing
+    ? new T.InstancedMesh(
+        new T.CylinderGeometry(0.0008, 0.0008, 1, 6),
+        new T.MeshStandardMaterial({ color: 0xffca63 }),
+        30,
+      )
+    : null;
+  if (seam) {
+    seam.frustumCulled = false;
+    group.add(seam);
+  }
   const identity = new T.Matrix4();
   const bounds = new T.Box3(),
     selectedBounds = new T.Box3();
   function apply(pose: Pose) {
     group.position.y = restingHeight;
     const transforms = linkTransforms(asset, pose.fractions);
+    const f = pose.fractions;
+    if (seam) {
+      machine.makeTranslation(
+        (f.machine_x ?? 0) / 1000,
+        0,
+        (f.machine_front ?? 0) / 1000,
+      );
+      seam.visible =
+        !!f.sewn && pose.mode === "solid" && !pose.isolate && !pose.explode;
+      if (seam.visible) {
+        const feed = (f.fabric_feed ?? 0) * 0.06;
+        const pitch = 0.002 + 0.003 * (f.stitch_length ?? 0);
+        const width = 0.004 * (f.stitch_width ?? 0);
+        const gap = 0.00045 + 0.00045 * (f.tension ?? 0);
+        const needle = native!.joints.find((j) => j.name === "needle")!.handle;
+        const start = vector(needle).applyMatrix4(machine);
+        start.y -= 0.0286;
+        start.z -= feed;
+        // Mark the sewn length on the moving sample. Unthreaded manual
+        // feed translates the existing seam without adding stitches.
+        seam.count = Math.min(30, Math.round((f.sewn * 0.06) / pitch));
+        for (let i = 0; i < seam.count; i++) {
+          const dir = new T.Vector3(i % 2 ? width : -width, 0, pitch);
+          const pos = start.clone();
+          pos.z += pitch * (i + 0.5);
+          const length = dir.length();
+          const rotation = new T.Quaternion().setFromUnitVectors(
+            new T.Vector3(0, 1, 0),
+            dir.normalize(),
+          );
+          seam.setMatrixAt(
+            i,
+            new T.Matrix4().compose(
+              pos,
+              rotation,
+              new T.Vector3(1, length - gap, 1),
+            ),
+          );
+        }
+        seam.instanceMatrix.needsUpdate = true;
+      }
+    }
     const currentSample =
       !pose.hideSample &&
       !pose.explode &&
@@ -211,6 +268,8 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
         node.matrix.elements[14] += offset.z * pose.explode;
       }
       node.matrix.premultiply(transforms.get(link) ?? identity);
+      if (sewing && key.startsWith("machine_"))
+        node.matrix.premultiply(machine);
       node.matrixWorldNeedsUpdate = true;
     }
     for (const [node, rest] of neutral) {
@@ -243,9 +302,10 @@ export function createAssembly(asset: Asset, root: T.Object3D) {
       const point = markers[i].copy(vector(site.position));
       const offset = offsets.get(site.part);
       if (offset) point.addScaledVector(offset, pose.explode);
-      point
-        .applyMatrix4(transforms.get(site.link) ?? identity)
-        .applyMatrix4(group.matrixWorld);
+      point.applyMatrix4(transforms.get(site.link) ?? identity);
+      if (sewing && site.part.startsWith("machine_"))
+        point.applyMatrix4(machine);
+      point.applyMatrix4(group.matrixWorld);
     });
   }
   return {

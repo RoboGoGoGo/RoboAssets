@@ -25,13 +25,30 @@ const vertex = new T.Vector3();
 const matrix = new T.Matrix4();
 const bounds = new T.Box3();
 
-window.preview = async (glb, layout, vehicle, lids, adapter, patterns) => {
+window.preview = async (
+  glb,
+  layout,
+  vehicle,
+  lids,
+  adapter,
+  patterns,
+  travel = false,
+) => {
   const bytes = Uint8Array.fromBase64(glb);
   const { scene: object } = await loader.parseAsync(bytes.buffer, "");
   // An open lid exposes the actual compartment design. Poses in the
   // published files are untouched, and every motion stays in joint limits.
   for (const joint of lids) {
-    const pose = motionMatrix(joint, 0.98);
+    const pose = motionMatrix(
+      joint,
+      travel
+        ? ["presser_foot", "load_bed"].includes(joint.name)
+          ? 0
+          : joint.pivot && joint.travel > 6
+            ? 0.31
+            : 1
+        : 0.98,
+    );
     for (const member of joint.members)
       object.getObjectByName(member).applyMatrix4(pose);
   }
@@ -42,7 +59,7 @@ window.preview = async (glb, layout, vehicle, lids, adapter, patterns) => {
     height = layout ? 576 : 360;
   if (renderer.domElement.width !== width) renderer.setSize(width, height);
   const eye = overview(extent, layout, vehicle);
-  if (lids.length) eye.set(0.62, 2.8, 1.4);
+  if (lids.length && !travel) eye.set(0.62, 2.8, 1.4);
   if (adapter) eye.set(0.32, 0.235, 1.28);
   camera.position.copy(eye).setLength(6);
   camera.lookAt(0, 0, 0);

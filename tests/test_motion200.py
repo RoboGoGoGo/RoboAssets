@@ -23,7 +23,13 @@ def test_independent_travel(name):
         "hinge" if j.pivot else "slide" for j in a.joints
     }
     for j in a.joints:
-        assert np.linalg.norm(unit.handle(j.name, j.travel) - unit.handle(j.name)) > 0.04
+        # A full revolution returns to the start. Check the swept handle at
+        # half travel too, and allow the short strokes of sewing controls.
+        reach = max(
+            np.linalg.norm(unit.handle(j.name, j.travel * f) - unit.handle(j.name))
+            for f in (0.5, 1.0)
+        )
+        assert reach > (0.01 if name.endswith("_sewing_desk") else 0.04)
         moving = [p for p in a.parts if p.link == j.name and p.collision]
         other = [p for p in a.parts if p.link != j.name and p.collision]
         mc, mh, oc, oh = [
