@@ -11,9 +11,22 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.workbench import DESIGNS, ORIGINALS
+from roboassets.workbench import DESIGNS, volumes
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_volume_boundaries(monkeypatch):
+    import roboassets.workbench as bench
+
+    # Exercise a rollover without checking artificial IDs into the catalog.
+    rows = tuple(range(151))
+    monkeypatch.setattr(bench, "ORIGINALS", rows)
+    assert bench.volumes() == {
+        "workbench": rows[:75],
+        "workbench02": rows[75:150],
+        "workbench03": rows[150:],
+    }
 
 
 def test_pack_members_and_provenance():
@@ -21,42 +34,50 @@ def test_pack_members_and_provenance():
         records = list(csv.DictReader(stream))
     ledger = {entry["id"]: entry for entry in records}
     assert len(ledger) == len(records) == len(DESIGNS)
-    with ZipFile(ROOT / f"docs/workbench-{version('roboassets')}.zip") as archive:
-        rows = json.loads(archive.read("index.json"))["models"]
-        assert [row["name"] for row in rows] == list(DESIGNS)
-        assert len(set(DESIGNS.values())) == len(rows)
-        assert archive.read("README.txt").decode().splitlines()[3:] == [d.notes for d in ORIGINALS]
-        for row in rows:
-            name = row["name"]
-            assert ra.quality(name).origin.kind == "created"
-            assert ra.catalog_status(name) == "active"
-            model = ra.load(name)
-            assert model.name == name
-            if row["behavior"]:
-                assert ra.load(name, fidelity="L2").behavior == row["behavior"]
-            else:
-                with pytest.raises(ValueError, match="No functional behavior"):
-                    ra.load(name, fidelity="L2")
-            stem = row["family"] + "/" + name
-            assert ra.ggg.loads(archive.read(stem + ".ggg")) == model
-            assert archive.read("previews/" + name + ".webp")[8:12] == b"WEBP"
-            glb = archive.read(stem + ".glb")
-            for kind, path in (
-                ("glb", stem + ".glb"),
-                ("ggg", stem + ".ggg"),
-                ("preview", "previews/" + name + ".webp"),
-            ):
-                assert sha256(archive.read(path)).hexdigest() == ledger[name][kind + "_sha256"]
-            assert glb[:4] == b"glTF"
-            scene = json.loads(glb[20 : 20 + int.from_bytes(glb[12:16], "little")])
-            nodes = {node["name"] for node in scene["nodes"]}
-            assert {p.name for p in model.parts if p.visible} <= nodes
-            assert len(model.joints) == len(row["joints"])
-            for joint in row["joints"]:
-                assert set(joint["members"]) == {
-                    p.name for p in model.parts if p.link == joint["name"] and p.visible
-                }
-            np.testing.assert_allclose(np.ptp(model.bounds, axis=0) * 1000, row["size"], atol=0.051)
+    assert [d.name for pack in volumes().values() for d in pack] == list(DESIGNS)
+    assert len(set(DESIGNS.values())) == len(ledger)
+    for volume, designs in volumes().items():
+        with ZipFile(ROOT / f"docs/{volume}-{version('roboassets')}.zip") as archive:
+            index = json.loads(archive.read("index.json"))
+            assert index.get("volume", "workbench") == volume
+            rows = index["models"]
+            assert [row["name"] for row in rows] == [d.name for d in designs]
+            assert archive.read("README.txt").decode().splitlines()[3:] == [
+                d.notes for d in designs
+            ]
+            for row in rows:
+                name = row["name"]
+                assert ra.quality(name).origin.kind == "created"
+                assert ra.catalog_status(name) == "active"
+                model = ra.load(name)
+                assert model.name == name
+                if row["behavior"]:
+                    assert ra.load(name, fidelity="L2").behavior == row["behavior"]
+                else:
+                    with pytest.raises(ValueError, match="No functional behavior"):
+                        ra.load(name, fidelity="L2")
+                stem = row["family"] + "/" + name
+                assert ra.ggg.loads(archive.read(stem + ".ggg")) == model
+                assert archive.read("previews/" + name + ".webp")[8:12] == b"WEBP"
+                glb = archive.read(stem + ".glb")
+                for kind, path in (
+                    ("glb", stem + ".glb"),
+                    ("ggg", stem + ".ggg"),
+                    ("preview", "previews/" + name + ".webp"),
+                ):
+                    assert sha256(archive.read(path)).hexdigest() == ledger[name][kind + "_sha256"]
+                assert glb[:4] == b"glTF"
+                scene = json.loads(glb[20 : 20 + int.from_bytes(glb[12:16], "little")])
+                nodes = {node["name"] for node in scene["nodes"]}
+                assert {p.name for p in model.parts if p.visible} <= nodes
+                assert len(model.joints) == len(row["joints"])
+                for joint in row["joints"]:
+                    assert set(joint["members"]) == {
+                        p.name for p in model.parts if p.link == joint["name"] and p.visible
+                    }
+                np.testing.assert_allclose(
+                    np.ptp(model.bounds, axis=0) * 1000, row["size"], atol=0.051
+                )
 
 
 def test_paddle_contact_and_release():
@@ -1590,3 +1611,28 @@ def test_loam_screen_and_pan_swept_envelopes():
                 - np.abs(v / 2)
             )
             assert max(gap) > -1e-10, (a.name, b.name, gap)
+
+
+def test_ginkgo_card_guide_and_independent_hands():
+    m = ra.load("ginkgo_time_recorder")
+    p = {v.name: v for v in m.parts}
+    card, h, mn, *keys = m.joints
+    for v in m.parts:
+        if v.link == "ticket":
+            assert v.center[2] - v.half[2] - card.travel > p["sill"].center[2] + p["sill"].half[2]
+            assert abs(v.center[0]) + v.half[0] < p["channel_1"].center[0] - p["channel_1"].half[0]
+            if v.name != "clip":
+                assert abs(v.center[1] - 0.006) + v.half[1] < 0.003
+            else:
+                assert v.center[2] - v.half[2] - card.travel > 0.264
+    for key in keys:
+        cap = p[key.name + "_key"]
+        assert cap.center[1] + cap.half[1] + key.travel < -0.058
+    short, long = p["short"], p["long"]
+    assert short.center[1] - short.half[1] > long.center[1] + long.half[1]
+    for j, v in ((h, short), (mn, long)):
+        for q in np.linspace(0, j.travel, 61):
+            mat = j.transform(q)
+            center = (mat @ np.r_[v.center, 1])[:3]
+            far = abs(center - j.pivot) + abs(mat[:3, :3]) @ v.half
+            assert np.hypot(far[0], far[2]) < 0.065

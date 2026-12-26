@@ -195,12 +195,15 @@ export type Pack = {
     | "objects200"
     | "spaces200"
     | "workbench"
+    | `workbench${number}`
     | "refrigerators"
     | "quality"
     | "sizes"
     | "catalog"
     | "environments"
     | "everyday";
+  cover?: string;
+  count?: number;
   file: string;
   bytes: number;
   sha256: string;

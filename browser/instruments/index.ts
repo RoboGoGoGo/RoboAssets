@@ -1,3 +1,4 @@
+import { ginkgo } from "./ginkgo.ts";
 import { nimbus } from "./nimbus.ts";
 import { sorrel } from "./sorrel.ts";
 import { cress } from "./cress.ts";
@@ -45,6 +46,7 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  ginkgo,
   nimbus,
   sorrel,
   cress,

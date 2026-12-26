@@ -1,4 +1,5 @@
 import {
+  workbenchPacks,
   originalPacks,
   livingPacks,
   habitatPacks,
@@ -49,7 +50,7 @@ export function catalogState(version) {
       "spaces200",
       "home200",
       "studio200",
-      "workbench",
+      ...workbenchPacks(version),
       "refrigerators",
       "quality",
       "sizes",
@@ -126,7 +127,7 @@ export function workbenchRefresh(stamp, state, folder) {
       JSON.stringify(
         JSON.parse(snapshot).filter(
           ([path]) =>
-            !/^\.\.\/docs\/(workbench|quality|catalog)-[0-9.]+\.zip$/.test(
+            !/^\.\.\/docs\/(workbench[0-9]*|quality|catalog)-[0-9.]+\.zip$/.test(
               path,
             ) &&
             ![

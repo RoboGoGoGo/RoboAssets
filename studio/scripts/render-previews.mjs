@@ -230,8 +230,14 @@ try {
   } else if (staged) {
     for (const [name, data] of Object.entries(previews))
       staged["previews/" + name] = data;
+    const volume =
+      pack === "workbench"
+        ? JSON.parse(Buffer.from(staged["index.json"])).volume
+        : undefined;
+    if (volume !== undefined && !/^workbench[0-9]+$/.test(volume))
+      throw Error("Invalid Workbench volume");
     writeFileSync(
-      `../docs/${pack}-${version}.zip`,
+      `../docs/${volume ?? pack}-${version}.zip`,
       zipSync(staged, { level: 6, mtime: new Date(2020, 0, 1) }),
     );
     console.log("Packed", count, pack, "models and previews");

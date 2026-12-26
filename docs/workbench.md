@@ -1,8 +1,10 @@
 # Workbench originals
 
-[Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
+[Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Seventy-five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Seventy-six new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+
+Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -479,6 +481,14 @@ Compare the [weather mast](http://localhost:3019/?id=weather_mast). Nimbus expos
 
 Compare the [soil tub](http://localhost:3019/?id=soil_mixing_tub) and [hand sifter](http://localhost:3019/?id=pbr_idealisk_sifter). Slide **Screen** back and forth by the rubber grip. Pull **Pan** forward to inspect it. The 52 crossed rods have individual box contacts with 8.2 mm openings. The screen stays over the seated pan through its entire 76 mm stroke. Both carriages are captive. No soil or particle sorting is simulated.
 
+## [Ginkgo time recorder](http://localhost:3019/?sort=latest&id=ginkgo_time_recorder)
+
+![Card up](workbench/ginkgo_time_recorder.webp) ![Card inserted](workbench/ginkgo_time_recorder-travel.webp)
+
+Compare the [stamp press](http://localhost:3019/?id=time_stamp_press_164mm) and [Rook badge laminator](http://localhost:3019/?id=rook_badge_laminator). Ginkgo draws a staff card down through a brass throat beside a wall clock. **Slide card** seats it. **Clock in** starts a shift at 09:00. Each second advances the hands by one simulated minute. Removing the card leaves the shift running. Insert it again to **Clock out**. Drag either hand during a shift to set the elapsed time. The shift ends at 12 hours. Reset to begin again.
+
+The card stays captive. Both clock hands have independent native pivots. Studio coordinates them and shows the elapsed minutes. The travel image illustrates joint movement. There is no printing or persistent employee record.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -503,12 +513,14 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Cress, Sorrel, Dapple, Nimbus and Loam with a spigot, lighting bench, screw press, weather mast and soil tub](workbench/garden.png)
 
+![Ginkgo compared with the stamp press](workbench/office.png)
+
 ## Release checks
 
-All seventy-five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All seventy-six GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 
-Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
+Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the latest volume and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. To rebuild an earlier volume, stage it with `python examples/export_workbench.py --volume workbench` for volume 01 or use the numbered ID such as `workbench02` before repeating the render commands. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 
 With Studio prepared, run `python examples/audit_workbench.py > build/workbench.csv` with trimesh installed, then `diff docs/workbench.csv build/workbench.csv`. Run `python -m pytest -q tests/test_workbench.py` with RoboPhysics installed to exercise the mechanisms.

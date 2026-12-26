@@ -450,6 +450,17 @@ try {
   await visual(["partition", "east_ramp", "edge_1", "collector"]);
   await control("Zero").click();
   assert.equal(await output.innerText(), "0 TIPS");
+  await visit("ginkgo_time_recorder&sort=latest");
+  await control("Slide card").click();
+  assert.equal(await output.innerText(), "STAFF 15");
+  await control("Clock in").click();
+  await control("Slide card").click();
+  await control("Clock out").click();
+  assert.match(await output.innerText(), /^IN /);
+  await control("Slide card").click();
+  await control("Clock out").click();
+  assert.match(await output.innerText(), /^OUT /);
+  await visual(["short", "long", "clip", "arrive_key"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

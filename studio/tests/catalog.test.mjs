@@ -46,9 +46,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 25384);
+  assert.equal(models.length, 25385);
   assert.equal(catalog.filterOptions("all").family.length, 607);
-  assert.equal(catalog.designs.length, 20744);
+  assert.equal(catalog.designs.length, 20745);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -61,7 +61,10 @@ test("every model, layout and downloadable file resolves in the static export in
     catalog.designs.length,
   );
   for (const m of models) assert(groups[category(m)]);
-  assert.equal(catalog.downloads.length, 145);
+  assert.equal(
+    catalog.downloads.filter((p) => !/^workbench[0-9]+$/.test(p.id)).length,
+    145,
+  );
   for (const pack of catalog.downloads) {
     const bytes = read(pack.file);
     assert.equal(bytes.length, pack.bytes);
@@ -808,7 +811,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 11119);
+  assert.equal(ids({ collection: "simulation" }).length, 11120);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const [id, collection] of [
     ["mustard_jar_90mm", "parametric"],
@@ -1130,7 +1133,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
   );
   const browse = (route = {}) => catalog.search(route, new Set());
   const initial = browse();
-  assert.equal(initial.total, 7583);
+  assert.equal(initial.total, 7584);
   assert.equal(catalog.filters.family.length, 453);
   assert.deepEqual(new Set(initial.result.map((m) => m.name)), active);
   assert.equal(
@@ -1149,7 +1152,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert(result.every((m) => m.quality.status === "active"));
   }
   assert.equal(browse({ reuse: "archive" }).total, 13161);
-  assert.equal(browse({ reuse: "exclude" }).total, 8804);
+  assert.equal(browse({ reuse: "exclude" }).total, 8805);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
   const desk = "spool_tree_supply_sewing_desk";
@@ -1216,28 +1219,51 @@ test("all IKEA products appear in the active catalog with review metadata", () =
 });
 
 test("Workbench originals lead Latest and each has its own model and native download", () => {
-  const pack = catalog.downloads.find((p) => p.id === "workbench");
-  const files = unzipSync(read(pack.file));
-  const { models } = JSON.parse(Buffer.from(files["index.json"]));
-  const active = catalog.search({ sort: "latest" }, new Set()).result;
-  assert.deepEqual(
-    new Set(active.slice(0, models.length).map((i) => i.name)),
-    new Set(models.map((i) => i.name)),
-  );
-  for (const { name, family } of models) {
-    const item = byName.get(name);
-    assert.equal(item.quality.origin.kind, "created");
-    assert.equal(item.quality.definition, "workbench.py");
-    const asset = decodeAsset(packet(name), item);
-    const stem = family + "/" + name;
-    assert.deepEqual(Buffer.from(files[stem + ".glb"]), Buffer.from(asset.glb));
-    assert.deepEqual(
-      Buffer.from(files[stem + ".ggg"]),
-      Buffer.from(packet(name).native, "base64"),
+  const names = [];
+  for (const pack of catalog.downloads.filter((p) =>
+    p.id.startsWith("workbench"),
+  )) {
+    const files = unzipSync(read(pack.file));
+    const { models, volume = "workbench" } = JSON.parse(
+      Buffer.from(files["index.json"]),
     );
-    assert.deepEqual(
-      Buffer.from(files["previews/" + name + ".webp"]),
-      read(name + ".webp"),
-    );
+    assert.equal(pack.id, volume);
+    assert.equal(pack.count, models.length);
+    assert.equal(pack.cover, models[0].name);
+    names.push(...models.map((m) => m.name));
+    for (const { name, family } of models) {
+      const item = byName.get(name);
+      assert.equal(item.quality.origin.kind, "created");
+      assert.equal(item.quality.definition, "workbench.py");
+      const asset = decodeAsset(packet(name), item);
+      const stem = family + "/" + name;
+      assert.deepEqual(
+        Buffer.from(files[stem + ".glb"]),
+        Buffer.from(asset.glb),
+      );
+      assert.deepEqual(
+        Buffer.from(files[stem + ".ggg"]),
+        Buffer.from(packet(name).native, "base64"),
+      );
+      assert.deepEqual(
+        Buffer.from(files["previews/" + name + ".webp"]),
+        read(name + ".webp"),
+      );
+    }
   }
+  const active = catalog.search({ sort: "latest" }, new Set()).result;
+  assert(names.length);
+  assert.equal(new Set(names).size, names.length);
+  assert.deepEqual(
+    new Set(active.slice(0, names.length).map((i) => i.name)),
+    new Set(names),
+  );
+  assert.deepEqual(
+    new Set(
+      catalog.models
+        .filter((i) => i.supplement === "workbench")
+        .map((i) => i.name),
+    ),
+    new Set(names),
+  );
 });

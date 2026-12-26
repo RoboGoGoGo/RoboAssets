@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1048,
+    1049,
   );
-  assert.equal(models.length, 2509);
-  assert.equal(cards.length, 684);
+  assert.equal(models.length, 2510);
+  assert.equal(cards.length, 685);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1271,4 +1271,25 @@ test("Nimbus requires alternating complete tips and zero preserves the stop", ()
   assert.equal(s.turns, 0);
   for (const x of [0, 0, 0.5, 1, 0]) s = ins.move(s, "bucket", x);
   assert.equal(readout(d, s, {}), "3 TIPS");
+});
+
+test("Ginkgo records one shift, verifies insertion and stops at twelve hours", () => {
+  const d = device("ginkgo_time_recorder");
+  const ins = instrumentFor(d.id);
+  assert(!perform(d, ["Clock in"]).running);
+  let s = advance(
+    d,
+    perform(d, ["Slide card", "Clock in", "Slide card", "Clock out"]),
+    75,
+    {},
+  );
+  assert(s.running);
+  assert.equal(pose(d, s, {}).minutes, 0.25);
+  assert.equal(pose(d, s, {}).hours, 75 / 720);
+  assert.equal(readout(d, advance(d, s, 650, {}), {}), "OUT 720 MIN");
+  s = ins.move(s, "minutes", 0.5);
+  assert.equal(s.elapsed, 90);
+  s = press(d, ins.move(s, "ticket", 1), "Clock out", {});
+  assert.equal(readout(d, s, {}), "OUT 90 MIN");
+  assert(!press(d, s, "Clock in", {}).running);
 });

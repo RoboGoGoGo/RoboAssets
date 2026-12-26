@@ -26,6 +26,7 @@ from .originals import (
     fresno,
     gable,
     gale,
+    ginkgo,
     gull,
     ibis,
     kestrel,
@@ -154,6 +155,7 @@ ORIGINALS = (
     dapple.design,
     nimbus.design,
     loam.design,
+    ginkgo.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):
@@ -161,3 +163,17 @@ if len(INDEX) != len(ORIGINALS):
 DESIGNS = {d.name: d.build for d in ORIGINALS}
 MAPPED = {d.name for d in ORIGINALS if d.mapped}
 FINE_TURNING = {d.name for d in ORIGINALS if d.fine_turning}
+
+
+# Preserve file names and boundaries as new drawings are appended. Retain
+# the original unsuffixed download for clients of the first release.
+VOLUME_SIZE = 75
+
+
+def volumes():
+    return {
+        ("workbench" if i == 0 else f"workbench{i // VOLUME_SIZE + 1:02d}"): ORIGINALS[
+            i : i + VOLUME_SIZE
+        ]
+        for i in range(0, len(ORIGINALS), VOLUME_SIZE)
+    }

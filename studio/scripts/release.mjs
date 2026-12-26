@@ -116,7 +116,7 @@ export const ikeaPacks = Array.from(
 );
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { unzipSync } from "fflate";
 import { deflateSync, gunzipSync, inflateSync } from "node:zlib";
 import { unpack } from "../../browser/unpack.mjs";
@@ -273,16 +273,40 @@ export function supplement(files, version, pack = "retail") {
   });
 }
 
-export function workbenchPack(version) {
-  const files = unzipSync(readFileSync(`../docs/workbench-${version}.zip`));
-  const entries = supplement(files, version, "workbench");
-  addPatterns(entries);
-  const previews = Object.fromEntries(
-    entries.map(({ name }) => [
-      name + ".webp",
-      files["previews/" + name + ".webp"],
-    ]),
+export function workbenchPacks(version, files = readdirSync("../docs")) {
+  const suffix = "-" + version + ".zip";
+  const ids = files
+    .filter((name) => name.endsWith(suffix))
+    .map((name) => name.slice(0, -suffix.length))
+    .filter((id) => /^workbench[0-9]+$/.test(id))
+    .sort((a, b) => Number(a.slice(9)) - Number(b.slice(9)));
+  ids.forEach((id, i) =>
+    assert.equal(
+      id,
+      "workbench" + String(i + 2).padStart(2, "0"),
+      "Nonconsecutive Workbench volume",
+    ),
   );
+  return ["workbench", ...ids];
+}
+
+export function workbenchPack(version) {
+  const entries = [],
+    previews = {};
+  for (const id of workbenchPacks(version)) {
+    const files = unzipSync(readFileSync(`../docs/${id}-${version}.zip`));
+    const index = JSON.parse(Buffer.from(files["index.json"]));
+    assert.equal(index.volume ?? "workbench", id);
+    const models = supplement(files, version, "workbench");
+    assert(models.length);
+    for (const model of models) {
+      const key = model.name + ".webp";
+      assert(!previews[key], "Duplicate Workbench design " + model.name);
+      previews[key] = files["previews/" + key];
+      entries.push(model);
+    }
+  }
+  addPatterns(entries);
   return { entries, previews };
 }
 

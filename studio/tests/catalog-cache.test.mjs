@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { workbenchPacks } from "../scripts/release.mjs";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -66,4 +67,19 @@ test("a warm launch requires matching inputs and a complete catalog", (t) => {
   );
   assert(!change("../src/roboassets/data/catalog_status.json"));
   assert(!isPrepared(stamp, catalogState("0.22.0"), folder));
+});
+
+test("Workbench originals use consecutive volumes for this version only", () => {
+  const packs = [
+    "workbench03-1.zip",
+    "workbench-1.zip",
+    "workbench02-1.zip",
+    "workbench04-2.zip",
+  ];
+  assert.deepEqual(workbenchPacks("1", packs), [
+    "workbench",
+    "workbench02",
+    "workbench03",
+  ]);
+  assert.throws(() => workbenchPacks("2", packs), /Nonconsecutive/);
 });

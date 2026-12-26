@@ -1,5 +1,6 @@
 import { applyStatus } from "./status.mjs";
 import {
+  workbenchPacks,
   originalPacks,
   livingPacks,
   habitatPacks,
@@ -368,7 +369,7 @@ const downloads = [
   "spaces200",
   "home200",
   "studio200",
-  "workbench",
+  ...workbenchPacks(version),
   "refrigerators",
   "quality",
   "sizes",
@@ -379,7 +380,11 @@ const downloads = [
   const file = ["environments", "everyday"].includes(id)
     ? `${id}.zip`
     : `${id}-${version}.zip`;
-  if (cached && !["workbench", "catalog", "quality"].includes(id)) {
+  if (
+    cached &&
+    !id.startsWith("workbench") &&
+    !["catalog", "quality"].includes(id)
+  ) {
     const existing = cached.downloads.find(
       (d) => d.file === file && d.id === id,
     );
@@ -389,7 +394,15 @@ const downloads = [
   const path = `../docs/${file}`;
   const data = readFileSync(path);
   writeChanged(`${folder}/${file}`, data);
-  return { id, file, bytes: data.length, sha256: hash(data) };
+  const download = { id, file, bytes: data.length, sha256: hash(data) };
+  if (id.startsWith("workbench")) {
+    const info = unzipSync(data, {
+      filter: ({ name }) => name === "index.json",
+    });
+    const models = JSON.parse(Buffer.from(info["index.json"])).models;
+    return { ...download, cover: models[0].name, count: models.length };
+  }
+  return download;
 });
 for (const name of ["LICENSE", "LICENSE-CONTENT"])
   writeChanged(`${root}/${name}.txt`, readFileSync(`../${name}`));

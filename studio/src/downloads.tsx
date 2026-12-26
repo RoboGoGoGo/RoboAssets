@@ -634,6 +634,16 @@ export function Downloads() {
     ],
   };
   for (const pack of catalog.downloads) {
+    if (pack.id.startsWith("workbench") && pack.cover && pack.count) {
+      const number = pack.id.slice(9) || "01";
+      packs[pack.id] = [
+        "Workbench originals · " + number,
+        pack.cover,
+        format(pack.count) +
+          " individually authored mechanisms with native joints, GLBs and previews.",
+      ];
+      continue;
+    }
     if (!/^objects\d{2}$/.test(pack.id)) continue;
     const models = catalog.models.filter((m) => m.supplement === pack.id);
     const families = [
