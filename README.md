@@ -4,6 +4,8 @@
 
 **20,669 catalog entries in 607 families** · 1,160 with adjustable width · 25,309 preset IDs · [Browse designs, sizes, masses and joints](docs/catalog.md) · [Catalog-wide visual audit](docs/reviews/README.md)
 
+**11,940 entries are template combinations**, including 9,000 from Originals through Operate and 2,940 earlier modular assemblies. [Review the counts and IDs](docs/reviews/reuse.md) or [browse without these combinations](http://127.0.0.1:3019/?sort=latest&reuse=exclude).
+
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
 **[Operate 2000](docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=operate+2000) · [Inventory](docs/operate.csv)
@@ -24,7 +26,7 @@ Browse 20 families of original designs. The 400 entryway benches, screen console
 
 Explore 2,000 RoboAssets configurations across 20 families. The 400 desks, washstands, workbenches and café counters include 1,430 moving hinges and slides. The other 1,600 are rigid models of kitchenware, electronics, tools, garden equipment, furniture and toys.
 
-**[1,000 original designs](docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=originals+1000) · [Inventory](docs/originals.csv)
+**[Originals 1000 configurations](docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?sort=latest&origin=created&q=originals+1000) · [Inventory](docs/originals.csv)
 
 200 interactive cabinets have 560 hinges and 460 slides. The other 800 rigid designs cover cameras, hand tools, audio equipment, espresso machines, chairs, lamps and pottery.
 
@@ -587,7 +589,8 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |
-| Standalone | Stock objects, fixtures and task models | 1,915 | 1,915 |
+| Other entries | Stock objects, fixtures, task models, scans and product variants | 7,551 | 7,551 |
+| Originals through Operate | 90 families × 10 × 10 choices | 9,000 | 9,000 |
 | Product lines | Five catalog sizes per line | 1,160 | 5,800 |
 | Hand tools | 160 working ends × 8 grips | 1,280 | 1,280 |
 | Storage cases | 24 inserts × 8 supports × 5 access mechanisms | 960 | 960 |

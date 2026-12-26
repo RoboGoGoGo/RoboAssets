@@ -42,6 +42,7 @@ export interface Model extends Base {
     origin: ModelOrigin;
     grade: "Q0" | "Q1";
     added_batch: number;
+    reuse?: "grid" | "modular" | "review";
     kind: string;
     group: string;
     definition: string;
@@ -468,7 +469,15 @@ export const sorts = {
 export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
+export const reuseLabels = {
+  exclude: "Hide template combinations",
+  strict: "Hide combinations and review flags",
+  grid: "10 × 10 templates only",
+  modular: "Modular combinations only",
+  review: "Other review flags only",
+} as const;
 export const modelFilters = [
+  "reuse",
   "origin",
   "family",
   "motion",
@@ -520,6 +529,8 @@ export function readRoute(query: string): Route {
     const val = p.get(key);
     if (val) route[key] = val;
   }
+  if (route.reuse && !Object.hasOwn(reuseLabels, route.reuse))
+    delete route.reuse;
   if (route.origin && !Object.hasOwn(originLabels, route.origin))
     delete route.origin;
   if (route.category && !Object.hasOwn(categories, route.category))
@@ -570,6 +581,14 @@ export const features = {
   powered: "Powered",
 };
 function matches(item: Model, r: Route) {
+  if (r.reuse) {
+    const group = item.quality?.reuse;
+    if (r.reuse === "exclude") {
+      if (group === "grid" || group === "modular") return false;
+    } else if (r.reuse === "strict") {
+      if (group) return false;
+    } else if (group !== r.reuse) return false;
+  }
   if (
     (r.collection && item.quality?.collection !== r.collection) ||
     (r.origin && item.quality?.origin?.kind !== r.origin) ||

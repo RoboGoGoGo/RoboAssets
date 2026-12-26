@@ -28,6 +28,7 @@ import {
   modelFilters,
   motionLabels,
   originLabels,
+  reuseLabels,
   type Category,
   type Filters,
   type Route,
@@ -55,6 +56,7 @@ const icons = {
 const categoryKeys = Object.keys(categories) as Category[];
 const names: Record<Filter, string> = {
   origin: "Model origin",
+  reuse: "Template reuse",
   family: "Family",
   motion: "Motion",
   mechanism: "Mechanism",
@@ -66,6 +68,8 @@ const names: Record<Filter, string> = {
   feature: "Feature",
 };
 function optionName(filter: Filter, id: string) {
+  if (filter === "reuse" && Object.hasOwn(reuseLabels, id))
+    return reuseLabels[id as keyof typeof reuseLabels];
   if (filter === "origin" && Object.hasOwn(originLabels, id))
     return originLabels[id as keyof typeof originLabels];
   if (filter === "feature" && Object.hasOwn(features, id))
@@ -230,6 +234,7 @@ export function FilterDialog({ close }: { close: () => void }) {
   const options = {
     ...catalog.filters,
     origin: Object.keys(originLabels),
+    reuse: Object.keys(reuseLabels),
     motion: Object.keys(motionLabels),
     feature: Object.keys(features),
     mechanism: ["slide", "hinge"],

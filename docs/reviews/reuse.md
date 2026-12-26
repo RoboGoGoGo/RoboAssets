@@ -1,0 +1,30 @@
+# Template reuse in RoboAssets 0.21.0
+
+The 20,669 catalog rows include **11,940 combinations**. Each row has a default ID. Another 4,640 IDs select widths of existing rows. A separate ID, a working mechanism or a unique export hash cannot establish visual originality.
+
+| Group | Rows | Preset IDs | Evidence |
+| --- | ---: | ---: | --- |
+| [10 × 10 templates](grid-ids.txt) | 9,000 | 9,000 | 90 families with 100 combinations each |
+| [Other modular combinations](modular-ids.txt) | 2,940 | 2,940 | Repeated component sets in six earlier generators |
+| [Other review flags](review-ids.txt) | 3,709 | 4,117 | Similar geometry, shared recipes or an open review |
+| No flag from these checks | 5,020 | 9,252 | Visual quality and distinctness remain unverified |
+
+In Studio, open **Filters → Template reuse**. [Hide template combinations](http://127.0.0.1:3019/?sort=latest&reuse=exclude) leaves 8,729 rows. [Hide combinations and review flags](http://127.0.0.1:3019/?sort=latest&reuse=strict) leaves 5,020. The filters affect library results. Saved assets, direct links and downloads keep their IDs. Each linked text file lists every affected preset, one ID per line.
+
+## Which rows were combined?
+
+[Originals](../originals.md) has 10 families. [Living](../living.md), [Habitat](../habitat.md), [Craft](../craft.md) and [Operate](../operate.md) have 20 each. The generators pair ten choices on each of two axes. For example, each of the 20 Operate families pairs ten equipment choices with ten bases. All 100 sewing desks belong to Craft. The later motion updates count as repairs.
+
+Older modular families contribute 1,280 tools (160 heads × 8 grips), 960 cases (24 inserts × 8 supports × 5 closures), 400 adapters (20 × 20 patterns), 48 trucks (4 chassis × 12 bodies), 72 carriages (6 rails × 12 carriages) and 180 attachments (12 sockets × 15 attachments). The six bare rails and twelve bare sockets are separate. These combinations can have physical uses even when a study requires distinct object designs.
+
+## What else needs inspection?
+
+Outside the two groups above, 2,958 rows have a matching normalized part layout in another row. Another 523 have a near match within 1.5% of each axis. This compares visible part types, centers, extents and profiles after scaling. It ignores finish and absolute size. A match can reflect legitimate product variants. A changed attachment can also make two similar designs escape this check. **Zero of the 2,000 Operate rows triggered it.**
+
+A further 228 rows have at least one other signal. These checks cover shared IKEA basis keys within the IKEA assortment, repeated pack/form/variant keys within the everyday products, [similar scan surfaces](capture-pairs.csv) and [open product review findings](../daily-review.csv). Overlapping flags count once. A shared key alone does not prove a wrong product shape. The 3,709 review entries need inspection before deciding which to keep.
+
+## Reproduce the inventory
+
+Run `python examples/audit_reuse.py` with this checkout installed. [Download reuse.csv](reuse.zip) for all 25,309 IDs. Filter to `id == default_id` to count rows. Each width inherits its row's status. Grid positions are one-based in generator order. The two preset columns identify the closest reported pair across different rows, including matches at nondefault widths. Join by ID with [inventory.csv](../quality-0.21.0.zip) and [coverage.csv](after-operate.zip) for reference links, origins, measurements and previous image checks.
+
+This is a generator and metadata audit of the published release. It uses existing geometry and image records. It does not establish photorealism or include a fresh visual comparison of every model.

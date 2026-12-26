@@ -93,6 +93,14 @@ const audit = JSON.parse(
   ),
 );
 assert.equal(audit.version, version);
+for (const group of ["grid", "modular", "review"]) {
+  const ids = read(`../docs/reviews/${group}-ids.txt`).trim().split(/\s+/);
+  for (const id of ids) {
+    assert(Object.hasOwn(audit.items, id), `Unknown review ID ${id}`);
+    assert(!audit.items[id].reuse, `Conflicting review groups for ${id}`);
+    audit.items[id].reuse = group;
+  }
+}
 const products = JSON.parse(read("../src/roboassets/data/product_names.json"));
 assert.deepEqual(
   Object.keys(audit.items).sort(),

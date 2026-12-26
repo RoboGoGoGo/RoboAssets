@@ -1,0 +1,149 @@
+"""Reconcile the 0.21.0 generator families with every published preset."""
+
+import csv
+import io
+import json
+from collections import Counter
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+import roboassets as ra
+from roboassets.collection import craft, daily, habitat, ikea, living, operate, originals
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+OUT = DOCS / "reviews"
+GRIDS = {36: originals, 37: living, 38: habitat, 39: craft, 40: operate}
+STANDALONE = {"mount_socket", "slide_rail"}
+
+
+def grid_positions():
+    positions = {}
+    for batch, module in GRIDS.items():
+        for pack, names in module.PACKS.items():
+            if len(names) != 100:
+                raise ValueError(pack)
+            for i, name in enumerate(names):
+                if name in positions:
+                    raise ValueError(name)
+                row, column = divmod(i, 10)
+                positions[name] = (batch, pack, row + 1, column + 1)
+    return positions
+
+
+def closest(pairs, defaults):
+    # Collapse width variants only after comparing every pair. Keep both
+    # preset IDs so the reported match can be inspected at the right sizes.
+    matches = {}
+    for pair in pairs:
+        a, b = pair["first"], pair["second"]
+        if defaults[a] == defaults[b]:
+            continue
+        for src, other in ((a, b), (b, a)):
+            key = defaults[src]
+            candidate = (float(pair["max_normalized_delta"]), src, other)
+            if key not in matches or candidate < matches[key]:
+                matches[key] = candidate
+    return matches
+
+
+def audit():
+    with ZipFile(DOCS / "quality-0.21.0.zip") as archive:
+        inventory = list(csv.DictReader(io.StringIO(archive.read("inventory.csv").decode())))
+        defaults = {r["id"]: r["default_id"] for r in inventory}
+        quality = json.loads(archive.read("quality.json"))["items"]
+        matches = closest(
+            csv.DictReader(io.StringIO(archive.read("similar.csv").decode())), defaults
+        )
+    with ZipFile(OUT / "after-operate.zip") as archive:
+        coverage = {
+            r["id"]: r for r in csv.DictReader(io.StringIO(archive.read("coverage.csv").decode()))
+        }
+    designs = {t.default_id: t for t in ra.designs()}
+    if (
+        len(defaults) != len(inventory)
+        or defaults.keys() != quality.keys()
+        or defaults.keys() != coverage.keys()
+        or set(defaults.values()) != designs.keys()
+        or any(coverage[k]["default_id"] != d or defaults[d] != d for k, d in defaults.items())
+    ):
+        raise ValueError("Catalog, quality and visual inventories disagree")
+    grids = grid_positions()
+    modular = {k for k, t in designs.items() if t.components and t.components[-1] not in STANDALONE}
+    batches = {k: v["added_batch"] for k, v in quality.items() if v["added_batch"] in GRIDS}
+    if (
+        {k: v[0] for k, v in grids.items()} != batches
+        or modular & grids.keys()
+        or any(k != d for k, d in defaults.items() if d in grids or d in modular)
+    ):
+        raise ValueError("Check generator membership and width presets")
+    recipes = {k: "ikea/" + v.basis for k, v in ikea.MODELS.items()}
+    recipes.update({k: "/".join((v.pack, v.form, v.variant)) for k, v in daily.MODELS.items()})
+    counts = Counter(recipes.values())
+    with (OUT / "capture-pairs.csv").open() as stream:
+        scans = {row[col] for row in csv.DictReader(stream) for col in ("first", "second")}
+    if (scans | recipes.keys()) - designs.keys():
+        raise ValueError("Unrecognized recipe or scan")
+    review = (
+        (
+            matches.keys()
+            | scans
+            | {k for k, v in recipes.items() if counts[v] > 1}
+            | {defaults[k] for k, v in coverage.items() if v["manual_flag"]}
+        )
+        - modular
+        - grids.keys()
+    )
+    groups = {"grid": grids, "modular": modular, "review": review}
+    rows = []
+    for item in inventory:
+        name = item["id"]
+        key = defaults[name]
+        _, pack, row, col = grids.get(key, ("", "", "", ""))
+        delta, first, second = matches.get(key, ("", "", ""))
+        recipe = recipes.get(key, "")
+        rows.append(
+            {
+                "id": name,
+                "default_id": key,
+                "family": item["family"],
+                "definition": item["definition"],
+                "batch": quality[name]["added_batch"],
+                "status": next((g for g, keys in groups.items() if key in keys), "unflagged"),
+                "pack": pack,
+                "grid_row": row,
+                "grid_column": col,
+                "components": "|".join(designs[key].components),
+                "closest_preset": first,
+                "other_preset": second,
+                "max_normalized_delta": delta,
+                "recipe": recipe,
+                "recipe_count": counts[recipe] if recipe else "",
+                "scan_pair": int(key in scans),
+                "manual_flag": coverage[name]["manual_flag"],
+                "preview_sha256": coverage[name]["preview_sha256"],
+            }
+        )
+    for group in groups:
+        names = [r["id"] for r in rows if r["status"] == group]
+        (OUT / f"{group}-ids.txt").write_text("".join(k + "\n" for k in sorted(names)))
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=rows[0].keys(), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    with ZipFile(OUT / "reuse.zip", "w") as archive:
+        archive.writestr(ZipInfo("reuse.csv"), buf.getvalue(), compress_type=ZIP_DEFLATED)
+    primary = [r for r in rows if r["id"] == r["default_id"]]
+    print(len(rows), "presets,", len(primary), "entries")
+    print(Counter(r["status"] for r in primary))
+    print(
+        "Layout matches outside both lists:",
+        Counter(
+            "exact" if r["max_normalized_delta"] == 0 else "near"
+            for r in primary
+            if r["other_preset"] and r["status"] == "review"
+        ),
+    )
+
+
+if __name__ == "__main__":
+    audit()

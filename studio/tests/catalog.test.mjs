@@ -1094,3 +1094,43 @@ test("all ten refrigerators have animated kitchen models and searchable controls
     ["door", "door_right", "drawer_0", "drawer_1"],
   );
 });
+
+test("reuse filters partition all entries, keeping every width with its design", () => {
+  const groups = { grid: 9000, modular: 2940, review: 3709, strict: 5020 };
+  const seen = new Set();
+  for (const [reuse, count] of Object.entries(groups)) {
+    const route = readRoute(href({ reuse, sort: "latest" }).slice(1));
+    assert.equal(route.reuse, reuse);
+    const results = search(route);
+    assert.equal(results.length, count);
+    for (const m of results) {
+      assert(!seen.has(m.name), m.name);
+      seen.add(m.name);
+      if (reuse === "grid")
+        assert(m.quality.added_batch >= 36 && m.quality.added_batch <= 40);
+      if (reuse === "modular") assert(m.components.length);
+    }
+  }
+  assert.deepEqual(seen, new Set(ids({})));
+  assert.equal(ids({ reuse: "exclude" }).length, 8729);
+  assert.equal(readRoute("?reuse=unknown").reuse, undefined);
+  assert.equal(ids({ reuse: "exclude", family: "sewing_desks" }).length, 0);
+  assert(ids({ reuse: "grid" }).includes("spool_tree_supply_sewing_desk"));
+  for (const { name, quality, components } of models) {
+    const expected =
+      quality.added_batch >= 36 && quality.added_batch <= 40
+        ? "grid"
+        : components.length &&
+            !["mount_socket", "slide_rail"].includes(components.at(-1))
+          ? "modular"
+          : undefined;
+    assert.equal(
+      quality.reuse === "review" ? undefined : quality.reuse,
+      expected,
+      name,
+    );
+  }
+  for (const [name, line] of catalog.widths) {
+    assert.equal(byName.get(name).quality.reuse, line[0].quality.reuse, name);
+  }
+});
