@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Eighty-six new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Ninety-one new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -549,6 +549,36 @@ The [cooling fan](http://localhost:3019/?id=cooling_fan) has a four-blade axial 
 
 The [PCB holder](http://localhost:3019/?id=pcb_holder) adjusts the jaw spacing. Keel holds a populated board between two uprights. **Flip** exchanges the component and solder faces. Set an intermediate angle with the turn slider. **Brake** seats a friction pad against the side disc and locks the wheel in Studio. The native slide and wheel are independent. The board stays captive. Components, traces and solder beads have no electrical behavior.
 
+## [Marlin parking meter](http://localhost:3019/?sort=latest&id=marlin_parking_meter)
+
+![Marlin expired](workbench/marlin_parking_meter.webp) ![Marlin full travel](workbench/marlin_parking_meter-travel.webp)
+
+Compare the standing [ticket machine](http://localhost:3019/?id=ticket_machine) and the [Ginkgo time recorder](http://localhost:3019/?id=ginkgo_time_recorder). **Insert token** and **Wind** add 15 minutes of credit, up to 60. The hand sweeps across a numbered half circle. The handle and token return for the next cycle. Studio advances one minute per second. Reset clears credit. The native file has an independent token slide, sprung handle and hand. No money, network or payment system.
+
+## [Koa wheel stand](http://localhost:3019/?sort=latest&id=koa_wheel_stand)
+
+![Koa parked](workbench/koa_wheel_stand.webp) ![Koa probes set](workbench/koa_wheel_stand-travel.webp)
+
+Compare the [bike stand](http://localhost:3019/?id=bike_stand). Koa holds a 28-spoke wheel with 5.8 mm of deliberate lateral runout at the probe centers. Adjust **Near probe** and **Far probe** separately. **Spin or stop** toggles a slow rotation. Track the orange valve and read the nominal gaps from the front and back, or drag the wheel to inspect one spot. The native rim uses discrete contacts. The spokes, valve and wheel remain captive, with no tension or deformation.
+
+## [Cicada crossing button](http://localhost:3019/?sort=latest&id=cicada_crossing_button)
+
+![Cicada idle](workbench/cicada_crossing_button.webp) ![Cicada pressed](workbench/cicada_crossing_button-travel.webp)
+
+Compare the [call button](http://localhost:3019/?id=call_button_85mm). Press the raised arrow on the 5 mm spring plate. Studio counts down three seconds before the lamp and ridged cone run for seven seconds. Repeated requests leave the interval unchanged. Reset to cancel. The independent native cone has a simplified contact core. The mount and hood are fixed. No traffic interface, vibration or sound.
+
+## [Pennant gate sign](http://localhost:3019/?sort=latest&id=pennant_gate_sign)
+
+![Gate one waiting](workbench/pennant_gate_sign.webp) ![Gate two open](workbench/pennant_gate_sign-travel.webp)
+
+Compare the pole-mounted [departure board](http://localhost:3019/?id=departure_board). Pennant displays a gate number and boarding message on separate four-sided drums. **Next gate** and **Next status** step by a quarter turn. Drag either slider to stop between faces. Studio marks incomplete turns with ALIGN. Native knobs and corresponding drums share a shaft. The shafts, labels and knurling have no separate contacts. No network connection.
+
+## [Fjord parking hoop](http://localhost:3019/?sort=latest&id=fjord_parking_hoop)
+
+![Fjord upright](workbench/fjord_parking_hoop.webp) ![Fjord lowered](workbench/fjord_parking_hoop-travel.webp)
+
+Compare the [low parking rail](http://localhost:3019/?id=low_parking_rail) and [yard crossing arm](http://localhost:3019/?id=yard_crossing_arm_750mm). Fjord folds an arched hoop down over a parking space. **Move** starts a three-second stroke with an amber indicator. **Stop** holds the current angle. Press **Move** again to reverse direction. The native hinge and buttons move independently. Contacts follow the curved rail in segments. No vehicle or obstacle sensing.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -579,9 +609,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Ember, Barlow, Cobalt, Elver and Keel compared with a multimeter, depth gauge, probe station, fan and PCB holder](workbench/meter.png)
 
+![Marlin, Koa, Cicada, Pennant and Fjord compared with a ticket machine, bike stand, call button, departure board and parking rail](workbench/fare.png)
+
 ## Release checks
 
-All eighty-six GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All ninety-one GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

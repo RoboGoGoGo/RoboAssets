@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1059,
+    1064,
   );
-  assert.equal(models.length, 2520);
-  assert.equal(cards.length, 695);
+  assert.equal(models.length, 2525);
+  assert.equal(cards.length, 700);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1457,4 +1457,94 @@ test("Keel brake holds the shaft at an intermediate position and either face", (
     const released = press(d, locked, "Brake", {});
     assert.notEqual(press(d, released, "Flip", {}).value, x);
   }
+});
+
+test("Marlin needs a seated token for each quarter hour, caps credit and expires", () => {
+  const d = device("marlin_parking_meter");
+  assert(!perform(d, ["Wind"]).running);
+  const deviceActions = instrumentFor(d.id);
+  let s = perform(d, ["Insert token", "Wind"]);
+  assert.equal(readout(d, s, {}), "15 MIN");
+  assert.equal(pose(d, s, {}).pointer, 0.25);
+  assert.equal(press(d, s, "Wind", {}).seconds, 15);
+  s = advance(d, s, 0.5, {});
+  assert.equal(s.turns, 0);
+  assert.equal(s.value, 0);
+  for (let j = 0; j < 4; j++) {
+    const partial = deviceActions.move(s, "coin", 0.7);
+    assert.equal(press(d, partial, "Wind", {}).seconds, s.seconds);
+    s = advance(
+      d,
+      press(d, press(d, s, "Insert token", {}), "Wind", {}),
+      0.5,
+      {},
+    );
+  }
+  assert.equal(s.seconds, 59.5);
+  assert.equal(pose(d, s, {}).wind, 0);
+  s = advance(d, s, 60, {});
+  assert(!s.running);
+  assert.equal(readout(d, s, {}), "EXPIRED");
+});
+
+test("Koa follows the tilted rim from both sides with independently set probes", () => {
+  const d = device("koa_wheel_stand");
+  const s = perform(d, ["Near probe", "Spin or stop"]);
+  assert.equal(readout(d, s, {}), "2.3 / 18.7 mm");
+  const moving = press(d, s, "Far probe", {});
+  assert.equal(readout(d, advance(d, moving, 1.5, {}), {}), "6.3 / 1.7 mm");
+  const brake = instrumentFor(d.id).move(moving, "wheel", 0.5);
+  assert(!brake.running);
+  assert.equal(readout(d, brake, {}), "5.7 / 2.3 mm");
+});
+
+test("Cicada keeps the wait and walk intervals through repeated requests", () => {
+  const d = device("cicada_crossing_button");
+  const c = instrumentFor(d.id);
+  const waiting = advance(d, perform(d, ["Request"]), 2.5, {});
+  assert.equal(readout(d, waiting, {}), "WAIT 1");
+  assert(!c.illuminated(waiting));
+  assert.equal(pose(d, waiting, {}, "arrow").request, 1);
+  const walking = advance(d, press(d, waiting, "Request", {}), 1, {});
+  assert(c.illuminated(walking));
+  assert.equal(pose(d, walking, {}).turn, 0.75);
+  assert.equal(readout(d, walking, {}), "WALK 7");
+  const end = advance(d, press(d, walking, "Request", {}), 8, {});
+  assert(!c.illuminated(end));
+  assert.equal(pose(d, end, {}).turn, 0.5);
+  assert.equal(readout(d, end, {}), "STOP");
+});
+
+test("Pennant exposes sixteen independent combinations and shows partial turns", () => {
+  const d = device("pennant_gate_sign");
+  let s = initial();
+  for (let i = 1; i <= 4; i++) {
+    for (const label of ["WAIT", "OPEN", "FINAL", "CLOSED"]) {
+      assert.equal(readout(d, s, {}), i + " " + label);
+      s = press(d, s, "Next status", {});
+    }
+    s = press(d, s, "Next gate", {});
+  }
+  assert.equal(
+    readout(d, instrumentFor(d.id).move(s, "phase", 0.4), {}),
+    "ALIGN",
+  );
+});
+
+test("Fjord interrupts, holds and reverses before reaching the ground", () => {
+  const d = device("fjord_parking_hoop");
+  const started = perform(d, ["Move"]);
+  assert(advance(d, started, 0, {}).running);
+  const partial = advance(d, started, 1.5, {});
+  const stopped = press(d, partial, "Stop", {});
+  assert.equal(pose(d, stopped, {}).hoop, 0.5);
+  assert(!stopped.running);
+  assert.equal(
+    readout(d, advance(d, press(d, stopped, "Move", {}), 2, {}), {}),
+    "LOCK",
+  );
+  const flat = advance(d, started, 4, {});
+  assert.equal(readout(d, flat, {}), "OPEN");
+  assert.equal(readout(d, press(d, flat, "Move", {}), {}), "UP");
+  assert(advance(d, press(d, flat, "Move", {}), 0, {}).running);
 });

@@ -1895,3 +1895,119 @@ def test_keel_brake_at_the_rim_and_both_board_faces():
         v = p[key]
         assert (v.center[2] > 0.113) == above
         assert ((turn.transform(turn.travel) @ [*v.center, 1])[2] < 0.113) == above
+
+
+def test_marlin_credit_and_slot_geometry():
+    m = ra.load("marlin_parking_meter")
+    coin, wind, pointer = m.joints
+    p = {v.name: v for v in m.parts}
+    assert wind.spring
+    token = p["token"]
+    for v in m.parts:
+        if v.link != "fixed":
+            continue
+        lo = token.center - token.half
+        hi = token.center + token.half + [0, coin.travel, 0]
+        assert (lo > v.center + v.half).any() or (hi < v.center - v.half).any(), v.name
+    for i in range(31):
+        v = pointer.transform(i * pointer.travel / 30) @ [*p["hand"].center, 1]
+        tick = np.subtract(p[f"dot_{i}"].center, pointer.pivot)
+        np.testing.assert_allclose(
+            tick[[0, 2]] / 0.123, (v[:3] - pointer.pivot)[[0, 2]] / 0.047, atol=1e-9
+        )
+    for q in np.linspace(0, wind.travel, 37):
+        mat = wind.transform(q)
+        grip = p["grip"]
+        x = (mat @ [*grip.center, 1])[:3] - np.abs(mat[:3, :3]) @ grip.half
+        assert x[0] > -0.025
+
+
+def test_koa_probe_limits_clear_the_sheared_wheel():
+    from roboassets.originals.koa import shells
+
+    m = ra.load("koa_wheel_stand")
+    wheel, near, far = m.joints
+    p = {v.name: v for v in m.parts}
+    r = shells(m)["rim"][0]
+    # Check actual vertices at the two sides, including the lateral runout.
+    assert np.isclose(abs(r[:, 1] - 0.01 * r[:, 0]).max(), 0.009)
+    gap = min(
+        abs(p[k + "_tip"].center[1]) - p[k + "_tip"].half[1] - j.travel
+        for k, j in (("near", near), ("far", far))
+    )
+    assert np.isclose(gap, 0.013)
+    assert abs(r[:, 1]).max() < gap
+    assert np.isclose(np.linalg.norm(r[:, [0, 2]], axis=1).max(), 0.3)
+    assert len([v for v in m.parts if v.name.startswith("spoke_")]) == 28
+    for q in np.linspace(0, wheel.travel, 73):
+        x, y, z, _ = np.linalg.inv(wheel.transform(q)) @ [-0.174, 0, 0.118, 1]
+        assert np.isclose(np.hypot(x, z - 0.35), 0.29)
+        assert np.isclose(x, -0.174 * np.cos(q) + 0.232 * np.sin(q))
+        assert gap - abs(0.01 * x) - 0.009 > 0.001
+
+
+def test_cicada_cone_and_arrow_clear_mounted_plate():
+    m = ra.load("cicada_crossing_button")
+    p = {v.name: v for v in m.parts}
+    request, turn = m.joints
+    assert request.spring and request.travel == 0.005
+    assert (
+        p["key"].center[1] + p["key"].half[1] + request.travel
+        < p["face"].center[1] - p["face"].half[1]
+    )
+    for v in m.parts:
+        if v.link == "turn" and v.name != "axle":
+            assert v.center[2] + v.half[2] < p["bearing"].center[2] - p["bearing"].half[2]
+            assert v.center[2] > v.half[2]
+            assert (
+                turn.pivot[1]
+                + np.linalg.norm(np.abs(np.subtract(v.center[:2], turn.pivot[:2])) + v.half[:2])
+                < 0.048
+            )
+
+
+def test_pennant_sweeps_separate_and_faces_read_forward():
+    m = ra.load("pennant_gate_sign")
+    p = {v.name: v for v in m.parts}
+    lengths = []
+    for j in m.joints:
+        core = p[j.name + "_core"]
+        radius = np.linalg.norm(core.half[:2])
+        lengths.append(radius)
+        for i in range(4):
+            label = p[f"{j.name}_face_{i}"]
+            front = (j.transform(i * j.travel / 4) @ [*label.center, 1])[:3]
+            np.testing.assert_allclose(front, p[j.name + "_face_0"].center, atol=1e-9)
+            assert (
+                np.linalg.norm(np.abs(np.subtract(label.center[:2], j.pivot[:2])) + label.half[:2])
+                < radius
+            )
+        for v in m.parts:
+            if v.link != "fixed" or abs(v.center[2] - core.center[2]) > v.half[2] + core.half[2]:
+                continue
+            closest = np.maximum(0, np.abs(np.subtract(v.center[:2], j.pivot[:2])) - v.half[:2])
+            assert np.linalg.norm(closest) > radius, v.name
+    assert sum(lengths) < np.linalg.norm(np.subtract(m.joints[0].pivot, m.joints[1].pivot))
+
+
+def test_fjord_hoop_and_placard_stay_above_ground_and_clear_of_controls():
+    m = ra.load("fjord_parking_hoop")
+    hoop, drive, halt = m.joints
+    assert drive.spring and halt.spring
+    # Compare every moving contact with the housing and the fixed bearings,
+    # also covering the extended front keys.
+    for q in np.linspace(0, hoop.travel, 91):
+        mat = hoop.transform(q)
+        for v in m.parts:
+            if v.link != "hoop" or not v.collision:
+                continue
+            center = (mat @ [*v.center, 1])[:3]
+            half = np.abs(mat[:3, :3]) @ v.half
+            if v.name.startswith("boss_"):
+                half = v.half
+            assert center[2] - half[2] > 0.023
+            inner = abs(center[0]) - half[0]
+            assert abs(center[0]) + half[0] < 0.205
+            assert (
+                inner > 0.1425 or abs(center[1]) - half[1] > 0.1265 or center[2] - half[2] > 0.12
+            ), v.name

@@ -2088,7 +2088,7 @@ terminal_strip,maglite_ml25lt_2c,0.74474,heater_terminal,0.9427
 server_drive,pin_pad_108mm,0.90761,power_bank,0.96035
 power_bank,audio_player,0.94128,scan_hyperx_cloud_ii_headset_red,0.97537
 binoculars,electronic_load,0.85639,pbr_rodstrafse_pill_clock,0.88842
-spotting_scope,vocal_microphone,0.7901,pbr_tokabo_mushroom,0.83058
+spotting_scope,vocal_microphone,0.7901,cicada_crossing_button,0.83087
 flash_unit,plinth_floor_speaker,0.83463,pbr_camera_flash,0.88395
 camera_cage,ducat_change_trainer,0.55072,arch_desk_breeze,0.61565
 light_meter,pbr_keychron_m8_he_8k_wireless_mouse,0.75571,jewelry_scale_165mm,0.8962
@@ -2281,6 +2281,9 @@ basil_rotary_phone,meter_bridge_field_recorder,0.80288,light_meter,0.7867
 ember_clamp_meter,optical_tachometer,0.72716,illuminance_meter,0.80045
 cobalt_logic_trainer,talkback_drum_machine,0.61317,talkback_drum_machine,0.66383
 elver_bench_extractor,handle_top_center_channel,0.89323,carry_bar_gig_amp,0.92012
+marlin_parking_meter,standing_lantern,0.60199,pbr_evedal_marble_lamp,0.73359
+cicada_crossing_button,pbr_jlab_jbuds_party_portable_bluetooth_speaker_navy,0.81558,airtag_tracker,0.858
+fjord_parking_hoop,lagoon_record_cleaner,0.63538,cash_drawer_store_terminal,0.71422
 lamp,column_bench_scope,0.48021,pbr_aukey_magfusion_3_in_1_pro_plus_magnetic_wireless_ch,0.56188
 monitor,pbr_hyperx_omen_27_inch_uhd_fhd_160hz_320hz_dual_mode_ga,0.65341,pbr_monitor,0.76093
 laptop,pen_display_pad_242mm,0.94497,samsung_t7_ssd,0.97363

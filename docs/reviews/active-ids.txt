@@ -555,6 +555,7 @@ chord_kalimba_121mm
 chord_keyboard_269mm
 chuck_crossbar_178mm
 chutney_dish_84mm
+cicada_crossing_button
 cinder_bell_kiln
 cinema_sofa
 cinnamon_jar
@@ -1121,6 +1122,7 @@ five_keyway_insert_102mm
 fivestar_200
 fixture_bench_vise_212mm
 fixture_shim_pack_82mm
+fjord_parking_hoop
 flange_arbor
 flange_nut
 flanged_bronze_bushing
@@ -4011,6 +4013,7 @@ klein_603_6
 klein_603_7
 klein_604_3
 kneading_bowl_220mm
+koa_wheel_stand
 kohlrabi
 kombucha_bottle
 konstfull
@@ -4250,6 +4253,7 @@ market_egg_carton_190mm
 market_partition
 market_stand_690mm
 marking_gauge
+marlin_parking_meter
 marmalade_jar_90mm
 marquee_archive_washstand
 marquee_bin_washstand
@@ -5915,6 +5919,7 @@ pencil_case
 pencil_pot
 pencil_tray
 pendulum_metronome
+pennant_gate_sign
 penne
 pentatonic_xylophone_270mm
 peony_vase_128mm

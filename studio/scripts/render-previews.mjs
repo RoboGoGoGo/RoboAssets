@@ -172,6 +172,8 @@ try {
           ),
         }));
     }
+    if (travel && name === "pennant_gate_sign")
+      posed = posed.map((j) => ({ ...j, travel: Math.PI / 2 }));
     if (travel && rear && name === "secant_angle_rule")
       posed = posed.map((j) =>
         j.name === "angle" ? { ...j, travel: Math.PI / 3 } : j,

@@ -1,13 +1,13 @@
 # Template reuse in RoboAssets 0.21.0
 
-The 20,755 catalog rows include **11,940 combinations**. Each row has a default ID. Another 4,640 IDs select widths of existing rows. A separate ID, a working mechanism or a unique export hash cannot establish visual originality.
+The 20,760 catalog rows include **11,940 combinations**. Each row has a default ID. Another 4,640 IDs select widths of existing rows. A separate ID, a working mechanism or a unique export hash cannot establish visual originality.
 
 | Group | Rows | Preset IDs | Evidence |
 | --- | ---: | ---: | --- |
 | [10 × 10 templates](grid-ids.txt) | 9,000 | 9,000 | 90 families with 100 combinations each |
 | [Other modular combinations](modular-ids.txt) | 2,940 | 2,940 | Repeated component sets in six earlier generators |
 | [Other review flags](review-ids.txt) | 3,709 | 4,117 | Similar geometry, shared recipes or an open review |
-| No flag from these checks | 5,106 | 9,338 | Visual quality and distinctness remain unverified |
+| No flag from these checks | 5,111 | 9,343 | Visual quality and distinctness remain unverified |
 
 The baseline includes the [individually authored additions](../workbench.md). The [current library](active.md) applies additional checks and uses the resulting status for default browsing. Each linked text file above lists every affected preset in its original group, one ID per line.
 
@@ -25,6 +25,6 @@ A further 228 rows have at least one other signal. These checks cover shared IKE
 
 ## Reproduce the inventory
 
-Run `python examples/audit_reuse.py` with this checkout installed. [Download reuse.csv](reuse.zip) for all 25,395 IDs. Filter to `id == default_id` to count rows. Each width inherits its row's status. Grid positions are one-based in generator order. The two preset columns identify the closest reported pair across different rows, including matches at nondefault widths. Join by ID with [inventory.csv](../quality-0.21.0.zip) and [coverage.csv](after-operate.zip) for reference links, origins, measurements and previous image checks. New originals supply their preview hashes directly from the [Workbench downloads](../workbench.md).
+Run `python examples/audit_reuse.py` with this checkout installed. [Download reuse.csv](reuse.zip) for all 25,400 IDs. Filter to `id == default_id` to count rows. Each width inherits its row's status. Grid positions are one-based in generator order. The two preset columns identify the closest reported pair across different rows, including matches at nondefault widths. Join by ID with [inventory.csv](../quality-0.21.0.zip) and [coverage.csv](after-operate.zip) for reference links, origins, measurements and previous image checks. New originals supply their preview hashes directly from the [Workbench downloads](../workbench.md).
 
 This is a generator and metadata audit of the published release. It uses existing geometry and image records. It does not establish photorealism or include a fresh visual comparison of every model.

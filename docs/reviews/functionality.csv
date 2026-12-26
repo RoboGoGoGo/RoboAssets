@@ -10446,6 +10446,11 @@ barlow_thickness_gauge,barlow_thickness_gauge,layout_tools,articulated,,2,pass,,
 cobalt_logic_trainer,cobalt_logic_trainer,electronics,articulated,,4,pass,,electronics,simulation,33302,1,19,8,3,0,logicSocket,4,6
 elver_bench_extractor,elver_bench_extractor,electronics,articulated,,4,pass,,electronics,simulation,35672,1,12,7,3,0,crossFlow,3,5
 keel_board_carrier,keel_board_carrier,workshop_tools,articulated,,2,pass,,tools,simulation,48186,1,12,6,3,0,boardTurner,2,5
+marlin_parking_meter,marlin_parking_meter,electronics,articulated,,3,pass,,electronics,simulation,41348,1,21,15,5,0,parkingMeter,2,4
+koa_wheel_stand,koa_wheel_stand,workshop_tools,articulated,,3,pass,,tools,simulation,72360,1,12,7,5,0,wheelStand,3,6
+cicada_crossing_button,cicada_crossing_button,electronics,articulated,,2,pass,,electronics,simulation,39228,1,11,5,3,0,pedestrianCall,1,22
+pennant_gate_sign,pennant_gate_sign,transit_stops,articulated,,2,pass,,architecture,simulation,35566,1,23,14,3,0,boardingSign,2,62
+fjord_parking_hoop,fjord_parking_hoop,electronics,articulated,,3,pass,,electronics,simulation,27044,1,16,8,4,0,parkingHoop,2,2
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

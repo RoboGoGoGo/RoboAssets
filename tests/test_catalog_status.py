@@ -17,8 +17,8 @@ def test_published_status_covers_every_preset_and_matches_evidence():
     assert set(statuses) == {e.name for e in ra.search()}
     active = {t.default_id for t in ra.designs(scope="active")}
     assert active == set((ROOT / "docs/reviews/active-ids.txt").read_text().splitlines())
-    assert len(active) == 7594
-    assert len(ra.search(scope="active")) == 11742
+    assert len(active) == 7599
+    assert len(ra.search(scope="active")) == 11747
     assert len(ra.designs(scope="archive")) == 13161
     assert len(ra.search(scope="archive")) == 13653
     for design in ra.designs():

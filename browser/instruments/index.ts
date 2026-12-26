@@ -1,3 +1,8 @@
+import { fjord } from "./fjord.ts";
+import { pennant } from "./pennant.ts";
+import { cicada } from "./cicada.ts";
+import { koa } from "./koa.ts";
+import { marlin } from "./marlin.ts";
 import { keel } from "./keel.ts";
 import { elver } from "./elver.ts";
 import { cobalt } from "./cobalt.ts";
@@ -56,6 +61,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  fjord,
+  pennant,
+  cicada,
+  koa,
+  marlin,
   keel,
   elver,
   cobalt,
