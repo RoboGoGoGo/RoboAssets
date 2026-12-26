@@ -267,7 +267,7 @@ Regenerate the appliance pack with `python examples/export_refrigerators.py` and
 
 ### Furniture controls
 
-[Browse 2,193 furniture designs](http://localhost:3019/?category=furniture). Built-in hatches, mirrors, sinks and upholstery count as part of the furniture. [Furniture with props](http://localhost:3019/?reuse=furnished) keeps 401 assembled scenes with flowers, TVs, sewing equipment or music equipment in Extended Models. All 1,097 active articulated furniture designs have click targets across 4,019 joints, counted once per design at its default width.
+[Browse 2,193 furniture designs](http://localhost:3019/?category=furniture). Built-in hatches, mirrors, sinks and upholstery count as part of the furniture. [Furniture with props](http://localhost:3019/?reuse=furnished) keeps 401 assembled scenes with flowers, TVs, sewing equipment or music equipment in Extended Models. All 1,098 active articulated furniture designs have click targets across 4,021 joints, counted once per design at its default width.
 
 In [IKEA furniture](http://localhost:3019/?q=ikea&category=furniture), 522 of 1,068 designs have native motion. Click a moving panel, pull, basket or desktop in the complete solid view, or choose its action under **Motion preview**. Click again to reverse. **Stop motion** holds an intermediate pose. Use the sliders for precise placement and **Reset** to return to rest. Disable **Click moving parts to operate** to select parts for inspection.
 

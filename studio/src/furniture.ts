@@ -14,13 +14,14 @@ export function furnitureControls(item: Item, asset?: Asset) {
   );
   return asset.joints.filter(
     (j) =>
-      /^(?:(?:left_|right_)?door|(?:pedestal_)?drawer|bin|basket|slider?|desktop|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
+      /^(?:(?:left_|right_)?door|(?:pedestal_)?drawer|bin|basket|slider?|desktop|board|rest|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
         j.name,
       ) && j.members.some((m) => visible.has(m)),
   );
 }
 
 export function motionLabel(name: string, closing: boolean) {
+  if (name === "board" || name === "rest") return closing ? "Raise" : "Lower";
   if (name.startsWith("desktop")) return closing ? "Lower" : "Raise";
   return closing ? "Close" : "Open";
 }

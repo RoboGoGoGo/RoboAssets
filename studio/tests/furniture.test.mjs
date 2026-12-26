@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync, inflateSync } from "node:zlib";
 import { createCatalog } from "../src/catalog.ts";
-import { furnitureControls, interpolate } from "../src/furniture.ts";
+import {
+  furnitureControls,
+  interpolate,
+  motionLabel,
+} from "../src/furniture.ts";
 
 test("every articulated active furniture joint has a visible click target", () => {
   const manifest = JSON.parse(
@@ -45,12 +49,19 @@ test("every articulated active furniture joint has a visible click target", () =
   }
   assert.equal(ikea, 522);
   assert.equal(ikeaJoints, 1858);
-  assert.equal(models, 1097);
-  assert.equal(count, 4019);
+  assert.equal(models, 1098);
+  assert.equal(count, 4021);
   for (let i = 0; i <= 100; i++) {
     const f = i / 100;
     const v = interpolate(0, 1, f);
     assert(v >= 0 && v <= 1);
     assert(Math.abs(v - interpolate(1, 0, 1 - f)) < 1e-10);
+  }
+});
+
+test("Rowan lowers each surface from storage and raises it on return", () => {
+  for (const name of ["board", "rest"]) {
+    assert.equal(motionLabel(name, false), "Lower");
+    assert.equal(motionLabel(name, true), "Raise");
   }
 });
