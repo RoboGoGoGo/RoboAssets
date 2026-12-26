@@ -1,5 +1,7 @@
 # Parallel grip and lift
 
+[Start Studio](../studio/README.md#run-locally) · [Install RoboAssets](../README.md#install) · [Python example](#python) · [Restored product results](#restored-product-check)
+
 Open the [280 mm rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm) in Studio. Select **Grip test** below the 3D view, then **Lift**. The dark surfaces are the two contact pads. The orange blocks show their backs. Pause or drag the timeline to inspect a contact. **Reset grip test** rewinds the motion and keeps your settings. Exit to restore the regular viewer.
 
 | Open | 10 N per jaw | 1 N per jaw |
@@ -17,7 +19,21 @@ These Blender views use the released mesh and the simulated Studio pad poses. At
 
 The default trial uses a maximum opening of 85 mm, 10 N per jaw and an 80 mm lift. It closes over 250 ms, lifts over 750 ms, holds for 400 ms, then releases. The solver uses a 5 ms step and an inelastic floor. The contact force opposes relative vertical slip and is limited to twice the force per jaw times the combined coefficient. Once the marked point slides past the edge of the 12 mm pad, contact is lost for that attempt.
 
+## Find an eligible model
+
+Across both libraries, **14,565 presets** support the guided lift. These counts include each stocked size. A single Studio card can offer several sizes and head choices.
+
+| Studio scope | Free objects with Drop test | Also offer Grip test |
+| --- | ---: | ---: |
+| [Active](http://127.0.0.1:3019/) | 10,949 | 8,912 |
+| [Extended Models](http://127.0.0.1:3019/?reuse=extended) | 7,904 | 5,653 |
+| Total | 18,853 | 14,565 |
+
+Python lists 18,873 free bodies. Studio treats 20 of those as articulated robot or hand rigs. The remaining free objects need a distinct, level pair of grasp sites for the grip control to appear. A warning about a stock site gives its distance from the released mesh in millimetres.
+
 ## Python
+
+The [base install](../README.md#install) is sufficient. Bind the jaws to a loaded asset, then run the default two-second cycle. The timeline includes the initial pose at frame 0. Read frame 280 at 1.4 seconds to check the hold before release.
 
 ```python
 import roboassets as ra
@@ -39,6 +55,19 @@ trial.step(gap=jaws.opening, lift=0.01, squeeze=False)
 
 Each step takes an absolute gap and carriage height in metres. Frames report seconds, metres, metres per second and the signed total vertical force from the pads in newtons. A new cycle resets the trial. The original asset stays unchanged. To test calibrated values, bind the result of `ra.apply_material`.
 
+### Read the result
+
+| Frame field | Meaning |
+| --- | --- |
+| `time` | Seconds since reset |
+| `gap` | Distance between the inner pad faces in metres |
+| `lift` and `height` | Vertical displacement of the carriage and object respectively, in metres |
+| `velocity` | Vertical object speed with positive values upward, in m/s |
+| `friction_force` | Signed vertical force from both pads in newtons |
+| `state` | `open`, `blocked`, `holding`, `slipping`, `lost` or `released` |
+
+If `trial.fits` is false, compare `trial.span` with `jaws.opening`. If the sites fit but the object stays on the floor, compare `trial.capacity` with `trial.mass * 9.81`. A load close to that limit may slip during acceleration. The `slipping` state records a position difference even if relative motion has since stopped. Use `trial.reset()` before trying to clamp again after a release or lost contact.
+
 ## Turning a cap in Python
 
 ```python
@@ -53,7 +82,7 @@ assert cap.released
 cap.reset()
 ```
 
-The optional `grip` argument limits torque and axial pull together. The jaws need to span the threaded rim, including on off-centre sprayers. For rim radius r, torque T and pull F, the combined tangential demand is √((T/r)² + F²). Both loads scale down together if the rim and pad friction cannot sustain that demand. The rim uses its own part friction. The existing thread, seal and damping model then advances with the transmitted loads. Omitting `grip` preserves direct load control.
+All 198 presets in `ra.CLOSURES` support this Python operation. It uses the rim and does not require the paired body sites used for lifting. The optional `grip` argument limits torque and axial pull together. The jaws need to span the threaded rim, including on off-centre sprayers. For rim radius r, torque T and pull F, the combined tangential demand is √((T/r)² + F²). Both loads scale down together if the rim and pad friction cannot sustain that demand. The rim uses its own part friction. The existing thread, seal and damping model then advances with the transmitted loads. Omitting `grip` preserves direct load control.
 
 ## Interpretation
 
@@ -64,3 +93,14 @@ The lift models a vertically guided object with a single massive collider and a 
 Under the default test settings, 1,813 of the [1,829 restored products](reviews/real-products.md) had a usable pair. Of these, 1,097 exceeded the opening, 700 followed the pads, 15 lost contact and one slipped within the pads. Of the 700 that followed, 271 had a recorded gap over 1 mm between a site and the visible mesh. Studio displays a warning for these. The 16 products without a distinct level pair have no grip control.
 
 Try the [Dash hand blender](http://127.0.0.1:3019/?id=pbr_dash_chef_series_hand_blender). At the same 10 N per jaw, a 20 mm lift tracks the pads. At 80 mm it slips about 1.22 mm. At 160 mm it loses contact. All three motions take 750 ms, so the longer lifts require more acceleration.
+
+## Repeat the checks
+
+With the [Python test dependencies](../pyproject.toml) installed and the [Studio catalog prepared](../studio/README.md#run-locally), run these commands from the RoboAssets checkout.
+
+```sh
+python -m pytest -q tests/test_grip.py tests/test_closures.py
+(cd studio && node --experimental-strip-types --test tests/grip.test.mjs)
+```
+
+The [Python tests](../tests/test_grip.py) exercise force limits, release, reset, material changes and cap turning. The [Studio tests](../studio/tests/grip.test.mjs) check pad positions and edited properties, and repeat the default lift screen for the restored products.

@@ -2,6 +2,8 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
+[Guide to the asset engine](docs/README.md) · [Run Studio](studio/README.md#run-locally) · [Python setup](#install) · [Test a grip](docs/grip.md) · [Author a model](docs/authoring.md)
+
 **[9,458 active entries across 465 families](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
 [Workbench originals](docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
@@ -105,11 +107,13 @@ Origin describes who built the 3D model. An original model can represent a refer
 
 With Node.js 22.13 or newer and npm, run `make run` here or `make roboassets/run` from the micro-repo root. The server runs in the background. Stop it with `make stop` here or `make roboassets/stop` from the micro-repo root. Open [127.0.0.1:3019](http://127.0.0.1:3019). Use `make run PORT=3020` for another port, or `make build` to export the static site to `studio/out/`.
 
-Studio shows one card per design. Try the [six toy castles](http://127.0.0.1:3019/?family=toy_castles). Choose **Nominal width** to switch between downloadable sizes. Choose **Use in Python** to [build any whole-millimetre width in the range](#create-variations-without-copying-models).
+Studio groups matching variants after filtering. A card can represent several sizes or products. Saving a preset preserves its exact ID. Try the [six toy castles](http://127.0.0.1:3019/?family=toy_castles). Choose **Nominal width** to switch between downloadable sizes. Choose **Use in Python** to [build any whole-millimetre width in the range](#create-variations-without-copying-models).
 
 Studio and Python share detailed [road vehicles and upholstered furniture](studio/README.md#surface-detail). Use **Download GLB** on a Studio model or export it from Python to get the current visual geometry. The versioned 0.21.0 archives below retain the earlier meshes.
 
 ### Test the physics of one asset
+
+Try **Grip test** on the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Press **Lift** at 10 N per jaw, then at 1 N. The first trial lifts the mallet. In the second the pads lose contact. [Compare the available tests](docs/README.md#choose-a-test) or [run the lift in Python](#test-grip-force-and-slip).
 
 Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Studio and choose **Drop test**. Compare an upright release with a 25° tilt at the same height. Pause and drag the timeline to inspect the first contact. The [Studio guide](studio/README.md#drop-an-object) covers the controls and limits.
 
@@ -170,7 +174,7 @@ Each preset belongs to one collection. The counts below include Extended Models.
 
 | Studio collection | Python key | Presets | Contents |
 | --- | --- | ---: | --- |
-| [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. Four pairs of alternative models share a card, giving 6,173 product cards. |
+| [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. The default [Active view](http://127.0.0.1:3019/?collection=products) groups shared constructions into 5,230 cards. [See how to select a variant](docs/reviews/real-products.md#using-a-model). |
 | [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,088 | Adjustable widths, interchangeable grips, storage cases and configurable trucks. |
 | [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 11,164 | Custom mechanical fixtures, robots, scene props and other standalone models. |
 
@@ -852,20 +856,34 @@ Supply a list of L3 vessel placements for other layouts. Keep the outlet and ves
 
 ### Test grip force and slip
 
-Try the [mallet in Studio](http://127.0.0.1:3019/?id=rubber_mallet_280mm) with **Grip test**. Tune jaw opening, force, pad friction and lift distance. The [parallel grip guide](docs/grip.md) shows the guided lift, contact limits and Python control with `ra.ParallelGrip`. The same grip can limit the torque and axial pull passed to `ra.ScrewCap.step`.
+The [guided lift](docs/grip.md) works on 14,565 presets with paired grasp sites. Run this example with the [base Python package](#install). The force is per jaw in newtons. Opening and lift are in metres.
+
+```python
+import roboassets as ra
+
+tool = ra.load("rubber_mallet_280mm")
+for force in (10, 1):
+    jaws = ra.ParallelGrip(opening=0.085, force=force, pad_friction=0.8)
+    trial = jaws.bind(tool)
+    frames = trial.cycle(height=0.08)
+    held = frames[280]  # Last frame before release at 1.4 s
+    print(force, held.state, round(held.height * 1000), "mm")
+```
+
+Expect `10 holding 80 mm` and `1 lost 0 mm`. The last frame of the complete cycle shows the object back on the floor. The test assumes reachable contacts and keeps the object level. Check [grasp warnings](docs/reviews/real-products.md) before planning a robot lift.
 
 ### Twist a cap off a bottle or jar
 
 [![A cap breaking free, turning and lifting off the neck](docs/screw-cap.jpg)](examples/screw_cap.py)
 
-`ra.ScrewCap` works with all 198 bottle and jar presets in `ra.CLOSURES`. Nozzles, flip tops and trigger assemblies lift off with the collar. Offset sprayers turn about the neck axis. Thread torque and pitch are simulation parameters. Use a preset ID, an annotated water bottle or a compatible customized model. Normal catalog loads keep the cap attached and have no thread simulation cost.
+`ra.ScrewCap` works with all 198 bottle and jar presets in `ra.CLOSURES`. Nozzles, flip tops and trigger assemblies lift off with the collar. Offset sprayers turn about the neck axis. Thread torque and pitch are simulation parameters. Use a preset ID, an annotated water bottle or a compatible customized model. Normal catalog loads keep the cap attached and have no thread simulation cost. The final free-body steps in this example use [RoboPhysics](#install).
 
 ```python
 import roboassets as ra
 
 closure = ra.ScrewCap("mineral_water", pitch=0.003)
 assert closure.step(0.1, steps=20) == 0
-closure.step(0.45, steps=500)
+closure.step(0.45, steps=1000)  # Stops early when the cap releases
 assert closure.released
 container, cap = closure.placements(lift=0.03)
 world = closure.world(lift=0.03)
@@ -873,9 +891,11 @@ world.step(steps=20)
 print(cap.interaction_points(world))
 ```
 
+For a force-limited turn, pass `grip=ra.ParallelGrip(force=30)` to `closure.step`. Torque and axial pull share the available friction at the rim. The [grip example](docs/grip.md#turning-a-cap-in-python) compares two jaw forces on the same cap. Omitting `grip` applies the requested loads directly.
+
 The container is held upright during turning. Positive torque opens it counterclockwise viewed from above. The model couples axial rise to rotation using the pitch in metres per turn. Apply torque in N·m and optional `axial_force` in N. Reverse torque before release to tighten it. Use `reset()` to start over. The seal, dry resistance, damping and cap mass are estimates. Tune `breakaway`, `resistance`, `damping` and `cap_mass` for your experiment.
 
-`placements()` gives the current visual poses. After release, `world()` starts both bodies at rest, with optional extra cap lift in metres. They use solid cylinder contacts. The modeled recesses and ridges are visual. Thread engagement is a separate one-axis model, so exporting individual bodies omits it. This example does not model a gripper, re-threading or fluid transfer.
+`placements()` gives the current visual poses. After release, `world()` starts both bodies at rest, with optional extra cap lift in metres. They use solid cylinder contacts. The modeled recesses and ridges are visual. Thread engagement is a separate one-axis model, so exporting individual bodies omits it. The optional grip limits transmitted force. The simulation omits finger geometry, re-threading and fluid transfer.
 
 ### Open a case and track its compartments
 

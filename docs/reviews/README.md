@@ -1,12 +1,14 @@
 # Catalog-wide visual audit
 
+[Real Products](real-products.md) records the inspection of 1,829 restored IDs. [Grip test results](../grip.md#restored-product-check) explain which of those products can enter a guided lift. [Functionality](functionality.md) covers mechanical checks and device actions.
+
 [Geometry & product](geometry-product.md) tracks every held preset and its existing evidence.
 
 [Active library and Extended Models](active.md) lists the current totals and review criteria.
 
 [Template reuse audit and exclusion lists](reuse.md) identify 9,000 entries from 10 × 10 templates, 2,940 earlier modular combinations and 3,709 other rows that need inspection. The earlier layout and file comparisons below missed most of the template reuse.
 
-[Current coverage](after-operate.zip) includes 25,309 presets across 20,669 designs. [Operate 2000](../operate.md) adds 20 families of equipment. The [100 existing sewing desks](../craft.md#sewing) retain their IDs, with working machine controls and updated exports. All 2,100 affected models are original configurations without commercial reference photos. Their dimensions and material choices are estimates.
+[Coverage after Operate 2000](after-operate.zip) includes 25,309 presets across 20,669 designs. [Operate 2000](../operate.md) adds 20 families of equipment. The [100 existing sewing desks](../craft.md#sewing) retain their IDs, with working machine controls and updated exports. All 2,100 affected models are original configurations without commercial reference photos. Their dimensions and material choices are estimates.
 
 We reviewed thumbnail pairs for all 2,100 models at rest and in a working pose. We checked exported surfaces for connectivity within each link, tested clearance and powered travel with reset, and compared normalized layouts across the catalog. The initial comparison flagged 198 pairs. Revisions included drum fasteners, a carafe handle and distinct support and pinwheel fittings. We also corrected inspection frame and roller connections. The final comparison found no new pair within the 1.5% normalized tolerance. Siblings share frames, particularly presses with different dies and gauges with different contact tips.
 

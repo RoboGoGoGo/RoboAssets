@@ -10,6 +10,10 @@ All 6,177 Real Products IDs are visible in Active. This restores 1,829 existing 
 - Check the review on the detail page before choosing a robot task. Products without device controls can be repositioned as rigid bodies. Scanned boxes represent packaging. A picture of a device on a box provides no device actions.
 - Treat grasp distances as diagnostics. A small distance alone gives no assurance that gripper fingers can reach or lift an object.
 
+### Testing a product grip
+
+[Grip test](../grip.md#restored-product-check) is available on 1,813 restored products. Twelve lack a recognized pair of grasp sites and four more lack a distinct level pair. Under the default settings, 700 products follow the pads. Of those, 271 have a recorded site gap over 1 mm. Check the [per-ID distances](real-products.csv) before relying on the result. The 94 products with simulated device controls are counted independently.
+
 ## Inspection of the 1,829 restored products
 
 | Check | Result |

@@ -21,6 +21,8 @@ Register a builder by its family ID in [stock/__init__.py](../src/roboassets/sto
 
 Put contact points on exposed surfaces. For a frame, use `grip(front, opposite=back)` to mark the outside of both rails. Use `banded_grip` for a ribbed shaft and `grip(shell, widest=True)` for a flared loft. The [mesh tests](../tests/test_product_meshes.py) measure the distance to the named triangle surface and check local clearance just outside it.
 
+For a [guided lift](grip.md), give the free asset one body collider with positive mass. Place `grasp_left` and `grasp_right` at distinct points at the same height. Existing `left_side` and `right_side` pairs also work. The test reads friction from the collider. Inspect the visible surfaces independently, since a pair can satisfy the naming and height checks while sitting inside the mesh.
+
 Test the smallest, middle, largest and intermediate widths. The [product tests](../tests/test_product_families.py) check shape differences after removing overall scale and finish, drop inserts onto paired receivers and close vises against a workpiece. Rebuild changed sheets with `python examples/catalog.py --reuse --refresh FAMILY`. After exporting the [two visual packs](../browser/README.md), install `python-fcl` and run `python -m pytest -q tests/test_product_meshes.py` to inspect the shipped triangle surfaces.
 
 ## Assemblies

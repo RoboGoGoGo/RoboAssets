@@ -2,6 +2,8 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
+[Start Studio](#run-locally) · [Choose a test](../docs/README.md#choose-a-test) · [Grip](#test-a-grip) · [Drop](#drop-an-object) · [Joint physics](#test-a-hinge-or-slide)
+
 **[9,458 active entries](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Extended Models](http://127.0.0.1:3019/?reuse=extended) · [Screening report](../docs/reviews/active.md)
 
 [Workbench originals](../docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
@@ -59,7 +61,7 @@ Compare the [16 loose ingredients for sorting](http://127.0.0.1:3019/?collection
 
 Browse the [218 everyday products](http://127.0.0.1:3019/?reuse=all&collection=products&q=consumer218) added across 28 families. Try `Exodia`, `Klein Tools`, `Cheerios` or `Duncan Imperial` to find individual models.
 
-The collection tabs filter by individual preset. The following counts include extended entries. [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) groups 6,177 directly sourced models into 6,173 cards. Select a package under **Other models of this product** to switch IDs. [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) contains configurable widths and modular products. [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) includes standalone props and mechanical test fixtures. **All designs** respects the selected catalog status. Saved models retain their individual IDs across collections.
+The collection tabs filter individual presets. [Real Products](http://127.0.0.1:3019/?collection=products) contains 6,177 active IDs. The default view combines packages and shared constructions into 5,230 cards. Use **Product variant** to choose a related model or **Other models of this product** to switch packages. The [combined view](http://127.0.0.1:3019/?reuse=all&collection=products) groups only the package alternatives and shows 6,173 cards. [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) contains configurable widths and modular products. [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) includes standalone props and mechanical test fixtures. **All designs** respects the selected catalog status. Saved models retain their individual IDs across collections.
 
 Try [Nalgene 500 mL](http://127.0.0.1:3019/?collection=products&q=Nalgene+500+mL) to compare three lab bottles of the same capacity. Each lists the manufacturer's nominal closure size, bore and model number. Use `ra.ScrewCap` in Python to release the lid.
 
@@ -99,9 +101,17 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` from the matching checkout. The release includes this file so normal startup needs no rendering. The [release guide](#release-inputs) explains how to rebuild it locally with Chromium.
 
+If `make run` reports that Studio could not start, check `studio/generated/studio-3019.log` from the RoboAssets checkout. For a managed server with an outdated catalog, run `make stop` and then `make run`. If another application owns the port, use `make run PORT=3020` and open [127.0.0.1:3020](http://127.0.0.1:3020). The links in this guide use the default port.
+
 ## Test a grip
 
-Open the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm) and select **Grip test** below the 3D view. Compare 10 N per jaw with 1 N. The [grip guide](../docs/grip.md) explains the contact model, edited friction, slip and release. This guided test assumes that the pads can reach the marked sites.
+1. Open the [280 mm rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Choose **Grip test** below the 3D view and press **Lift**.
+2. At 10 N per jaw the mallet follows the pads for 80 mm. Pause or drag the timeline to inspect the hold before release. Change **Per jaw** to 1 N and repeat to see contact loss.
+3. Use **Reset grip test** to rewind with the same settings. Choose **Exit grip test** to change size or collider friction in **Customize size & materials**, then start another trial.
+
+**Too wide** means the marked span exceeds **Opening**. Select the suggested opening to try a wider gripper. **Slipped** means the object moved relative to the pads but the sites stayed within them. **Contact lost** means the pads moved past the sites.
+
+The control requires WebGL 2 and a free object with a suitable pair of sites. The [grip guide](../docs/grip.md) covers eligibility, mesh warnings and the Python equivalent. This test assumes the pads can reach both sites and keeps the object level.
 
 ## Drop an object
 

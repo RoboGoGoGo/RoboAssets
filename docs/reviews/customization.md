@@ -4,6 +4,8 @@
 
 Open **Customize size & materials** on a model page. Set **Uniform size** between 50% and 150%. Pick **All visible parts** or select individual parts to apply a base color and matte, satin, gloss or metal finish. Part settings take priority over whole-model settings. **Contact friction** changes a specific collision shape, which can be distinct from the visible part. Use **Reset edits** to return to catalog values.
 
+The [Grip test](../grip.md) uses the edited span, mass and collision friction. At 125% size a preset has 1.25 times the original span and about 1.95 times the mass. Changing color or finish alone leaves traction unchanged. Exit the grip test before editing. Reset physical edits to use the original **Drop test** or **Drive** controls.
+
 Save edits before navigating to another model or preset.
 
 | Output | What it contains |

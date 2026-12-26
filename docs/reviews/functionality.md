@@ -20,6 +20,10 @@ The last four rows overlap the motion groups. All 5,790 native joints completed 
 
 Studio has device actions on 733 of 900 Electronics designs and 70 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every extended device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
 
+## Guided lift and device actions
+
+[Grip test](../grip.md) uses the free body's mass, friction and two marked sites. This trial is separate from the device actions counted above. A rigid scan can support a guided lift even when its switches and internal mechanisms have no simulation. Exit the grip, drop or drive test before using **Scene capture**. For the lift trajectory, use the [Python frames](../grip.md#python).
+
 ## Collect a transition
 
 1. Open the [microwave](http://127.0.0.1:3019/?id=microwave) in the complete solid view. In **Scene capture**, enter “Start a ten-second cycle” and choose **Capture before**.
