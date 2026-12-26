@@ -143,13 +143,30 @@ def test_articulated_presets_and_reset():
             )
             for j in unit.asset.joints
         }
+        # Apply the usual 30 N above the static load when a lift would
+        # otherwise stall against gravity and its holding resistance.
+        for joint in unit.asset.joints:
+            if joint.pivot is None and joint.axis[2] > 0:
+                mass = sum(p.mass for p in unit.asset.parts if p.link == joint.name)
+                load = joint.resistance + 9.81 * mass * joint.axis[2]
+                key = world.key(f"fixture.{joint.name}", "effort")
+                if load >= commands[key]:
+                    commands[key] = load + 30
         state = world.step(commands, steps=160)
-        if e.name in {"launch_davit", "roof_access"}:
-            # The boom and the full-size steel door take more than 0.8 s
+        if e.name in {"launch_davit", "roof_access", "plover_turnstile"}:
+            # The boom, steel door and turnstile take more than 0.8 s
             # to turn through their arcs under a constant 30 N m.
-            (hinge,) = unit.asset.joints
+            hinge = next(j for j in unit.asset.joints if j.pivot is not None)
             assert 0 < state[world.key(f"fixture.{hinge.name}", "q")] < hinge.travel
             state = world.step(commands, steps=160)
+        elif e.name == "gull_hanging_scale":
+            # The hook balances its own weight. A 30 N pull reads below
+            # the 5 kg rating, so check both that deflection and full scale.
+            hook = next(j for j in unit.asset.joints if j.name == "hook")
+            assert state[world.key("fixture.hook", "q")] == pytest.approx(
+                30 / hook.spring.stiffness
+            )
+            state = world.step({world.key("fixture.hook", "effort"): 5 * 9.81}, steps=160)
         elif e.name == "adjustable_care_bed":
             # A 14.6 kg backrest with its center of mass about 0.5 m
             # from the hinge needs over 70 N m just to balance gravity.
