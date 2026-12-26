@@ -10465,6 +10465,11 @@ lode_desoldering_pump,lode_desoldering_pump,0,pass,,pass
 joule_electronic_load,joule_electronic_load,0,pass,,pass
 spar_lead_former,spar_lead_former,0,pass,,pass
 iota_component_counter,iota_component_counter,0,pass,,pass
+tide_aquarium_feeder,tide_aquarium_feeder,0,pass,,pass
+kelp_canister_filter,kelp_canister_filter,0,pass,,pass
+shoal_float_valve,shoal_float_valve,0,pass,,pass
+mako_magnetic_scraper,mako_magnetic_scraper,0,pass,,pass
+reef_dosing_pump,reef_dosing_pump,0,pass,,pass
 refrigerator_column,refrigerator_column,0,pass,,pass
 refrigerator_top_freezer,refrigerator_top_freezer,0,pass,,pass
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,0,pass,,pass

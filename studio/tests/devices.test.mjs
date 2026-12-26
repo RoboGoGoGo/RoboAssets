@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1078,
+    1083,
   );
-  assert.equal(models.length, 2539);
-  assert.equal(cards.length, 714);
+  assert.equal(models.length, 2544);
+  assert.equal(cards.length, 719);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -1756,4 +1756,89 @@ test("Iota counts parts separately from pitch holes, even when reversing", () =>
   const h = instrumentFor(d.id);
   assert.equal(readout(d, h.move(end, "feed", 0.499), {}), "5 / 6");
   assert.equal(readout(d, press(d, end, "Home", {}), {}), "0 / 0");
+});
+
+test("Tide counts downward passes once and resumes only with the shoe seated", () => {
+  const d = device("tide_aquarium_feeder");
+  assert(!perform(d, ["Feed or pause"]).running);
+  const run = perform(d, ["Fit rim", "Portions", "Feed or pause"]);
+  const pass = advance(d, run, 1, {});
+  assert.equal(readout(d, pass, {}), "1 / 2");
+  assert.equal(pose(d, pass, {}).drum, 0.5);
+  const loose = instrumentFor(d.id).move(pass, "shoe", 0.9);
+  assert(!press(d, loose, "Feed or pause", {}).running);
+  const resumed = press(
+    d,
+    instrumentFor(d.id).move(loose, "shoe", 1),
+    "Feed or pause",
+    {},
+  );
+  const end = advance(d, resumed, 3, {});
+  assert.equal(pose(d, end, {}).drum, 0);
+  assert.equal(readout(d, end, {}), "DONE");
+});
+
+test("Kelp isolates both ports for service and clears prime on withdrawal", () => {
+  const d = device("kelp_canister_filter");
+  assert(!perform(d, ["Prime", "Pump"]).running);
+  const run = perform(d, ["Prime", "Prime", "Pump"]);
+  const closed = press(d, run, "Inlet", {});
+  assert(!closed.running);
+  assert.equal(pose(d, press(d, closed, "Service", {}), {}).media, 0);
+  let s = advance(d, run, 18, {});
+  assert.equal(readout(d, s, {}), "CHANGE");
+  for (const k of ["Inlet", "Outlet", "Service", "Inlet"])
+    s = press(d, s, k, {});
+  assert.equal(pose(d, s, {}).inlet, 1);
+  for (const k of ["Service", "Inlet", "Outlet", "Pump"])
+    s = press(d, s, k, {});
+  assert.equal(readout(d, s, {}), "0 / 2");
+  assert(!s.running);
+});
+
+test("Shoal closes as the level rises and can pause midway", () => {
+  const d = device("shoal_float_valve");
+  const start = perform(d, ["Lower float", "Refill or pause"]);
+  assert.equal(pose(d, start, {}).valve, 1);
+  const midway = advance(d, start, 2, {});
+  assert(midway.value > 0.23 && midway.value < 0.24);
+  const held = advance(d, press(d, midway, "Refill or pause", {}), 8, {});
+  assert.equal(pose(d, held, {}).valve, midway.value);
+  const full = advance(d, press(d, held, "Refill or pause", {}), 8, {});
+  assert.equal(readout(d, full, {}), "FULL");
+  assert(!full.running);
+});
+
+test("Mako requires alignment across the pane before tracking can resume", () => {
+  const d = device("mako_magnetic_scraper");
+  const separated = perform(d, [
+    "Sweep",
+    "Couple or release",
+    "Inner pad",
+    "Couple or release",
+  ]);
+  assert.equal(readout(d, separated, {}), "GAP 200 mm");
+  const near = instrumentFor(d.id).move(separated, "outer", 0.02);
+  const paired = press(d, near, "Couple or release", {});
+  assert.equal(readout(d, paired, {}), "PAIRED 0 mm");
+  assert.deepEqual(
+    pose(d, instrumentFor(d.id).move(paired, "inner", 0.75), {}),
+    { inner: 0.75, outer: 0.75 },
+  );
+});
+
+test("Reef dispenses only the remainder after a shield interruption", () => {
+  const d = device("reef_dosing_pump");
+  const running = advance(d, perform(d, ["Dose or pause"]), 1, {});
+  assert.equal(pose(d, running, {}).rotor, 0.5);
+  const paused = press(d, running, "Shield", {});
+  assert(!paused.running);
+  assert(!press(d, paused, "Dose or pause", {}).running);
+  const closed = press(d, paused, "Shield", {});
+  const complete = advance(d, press(d, closed, "Dose or pause", {}), 3, {});
+  assert.equal(readout(d, complete, {}), "DONE");
+  assert.equal(pose(d, complete, {}).rotor, 0);
+  const jog = press(d, paused, "Index", {});
+  assert.equal(jog.elapsed, 0);
+  assert.equal(jog.turns, 0.5 + 1 / 3);
 });

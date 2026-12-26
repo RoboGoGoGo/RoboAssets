@@ -3978,6 +3978,7 @@ junior_xylophone_270mm
 jute_twine
 keel_board_carrier
 kefir
+kelp_canister_filter
 kent_2t
 kent_7t
 kent_fot
@@ -4247,6 +4248,7 @@ mail_sorter
 mailer
 mailroom_station_1220mm
 maki_platter_192mm
+mako_magnetic_scraper
 mallow_pet_feeder
 mantel_clock
 manual_wheelchair
@@ -6280,6 +6282,7 @@ record_showcase_console
 record_showcase_tower
 red_onion
 reed_vase
+reef_dosing_pump
 reference_tab_strip_98mm
 reference_volumes
 refill_pouch
@@ -6693,6 +6696,7 @@ shipping_bench_1220mm
 shipping_collar_430mm
 shipping_drum_300mm
 shipping_scale_165mm
+shoal_float_valve
 shoe_archive_console
 shoe_archive_tower
 shoe_bench
@@ -7201,6 +7205,7 @@ thumb_piano
 ticket_imprinter_164mm
 ticket_machine
 ticket_punch_154mm
+tide_aquarium_feeder
 tile_comb_210mm
 tile_scrubber
 tile_wall

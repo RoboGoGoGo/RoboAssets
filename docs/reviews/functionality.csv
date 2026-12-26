@@ -10465,6 +10465,11 @@ lode_desoldering_pump,lode_desoldering_pump,repair_tools,articulated,,2,pass,,to
 joule_electronic_load,joule_electronic_load,electronics,articulated,,3,pass,,electronics,simulation,29586,1,14,7,4,0,currentSink,3,7
 spar_lead_former,spar_lead_former,repair_tools,articulated,,3,pass,,tools,simulation,22074,1,16,6,5,0,leadFormer,3,6
 iota_component_counter,iota_component_counter,electronics,articulated,,4,pass,,electronics,simulation,29074,1,17,9,4,0,stripCounter,3,3
+tide_aquarium_feeder,tide_aquarium_feeder,electronics,articulated,,4,pass,,electronics,simulation,11296,1,14,7,3,0,rimFeeder,3,4
+kelp_canister_filter,kelp_canister_filter,electronics,articulated,,5,pass,,electronics,simulation,30156,1,18,9,3,0,aquariumFilter,5,6
+shoal_float_valve,shoal_float_valve,flow_controls,articulated,water,1,pass,,machinery,simulation,22178,1,12,6,5,0,floatValve,3,5
+mako_magnetic_scraper,mako_magnetic_scraper,cleaning,articulated,,2,pass,,tools,simulation,19070,1,14,5,4,0,pairedScraper,4,6
+reef_dosing_pump,reef_dosing_pump,electronics,articulated,,4,pass,,electronics,simulation,23960,1,17,8,4,0,tubeDoser,4,6
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

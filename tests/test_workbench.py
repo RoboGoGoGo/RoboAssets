@@ -2339,3 +2339,115 @@ def test_iota_strip_reaches_every_pocket_and_clears_the_head():
             assert abs(v.center[1] + 0.013) + v.half[1] < 0.016
             assert v.center[2] - v.half[2] > 0.0405
             assert v.center[2] + v.half[2] < 0.057
+
+
+def test_tide_clamp_range_and_slotted_cylinder():
+    from roboassets.originals.tide import shells
+
+    m = ra.load("tide_aquarium_feeder")
+    shoe, drum, qty, run = m.joints
+    p = {v.name: v for v in m.parts}
+    assert qty.spring and run.spring
+    pad, sole = p["pad"], p["sole"]
+    gap = pad.center[0] - pad.half[0] - sole.center[0] - sole.half[0]
+    np.testing.assert_allclose([gap, gap - shoe.travel], [0.013, 0.001])
+    v, _, n, _ = shells(m)["bin"]
+    np.testing.assert_allclose(np.linalg.norm(n, axis=1), 1)
+    assert np.all(abs(v[v[:, 2] > 0.029, 1]) > 0.008)
+    for x in m.parts:
+        if x.link == "drum":
+            assert x.center[0] - x.half[0] > 0.0085
+    bottom = drum.transform(drum.travel / 2) @ [*p["marker"].center, 1]
+    assert bottom[2] < drum.pivot[2] - 0.018
+
+
+def test_kelp_cartridge_retention_and_valve_clearance():
+    m = ra.load("kelp_canister_filter")
+    media, prime, pump, inlet, outlet = m.joints
+    assert prime.spring and pump.spring
+    p = {v.name: v for v in m.parts}
+    slide, runner = p["shoe"], p["runner_0"]
+    overlap = slide.center[1] + slide.half[1] - media.travel - (runner.center[1] - runner.half[1])
+    assert overlap > 0.037
+    for v in m.parts:
+        if v.link == "media":
+            lo = v.center - v.half - [0, media.travel, 0]
+            hi = v.center + v.half
+            for fixed in m.parts:
+                if fixed.link == "fixed" and fixed.collision:
+                    assert (hi < fixed.center - fixed.half).any() or (
+                        lo > fixed.center + fixed.half
+                    ).any(), (v.name, fixed.name)
+    for valve in (inlet, outlet):
+        h = p[valve.name + "_handle"]
+        for q in np.linspace(0, valve.travel, 50):
+            mat = valve.transform(q)
+            pos = (mat @ [*h.center, 1])[:3]
+            r = abs(mat[:3, :3]) @ h.half
+            assert abs(pos[0]) - r[0] > 0.039
+            assert pos[2] - r[2] > 0.365
+
+
+def test_shoal_clearance_and_valve_driven_flow():
+    m = ra.load("shoal_float_valve")
+    (valve,) = m.joints
+    for q in np.linspace(0, valve.travel, 50):
+        mat = valve.transform(q)
+        for p in m.parts:
+            if p.link == "valve":
+                assert (mat @ [*p.center, 1])[2] - (abs(mat[:3, :3]) @ p.half)[2] > 0.002
+    pytest.importorskip("robophysics")
+    w = ra.make_world([ra.Place("shoal", ra.load(m.name, fidelity="L2"))], dt=0.001)
+    for torque in (0, 0.55, -0.55):
+        data = w.step({w.key("shoal.valve", "effort"): torque}, steps=240)
+        flow = data[w.key("shoal.flow", "flow")]
+        if torque > 0:
+            assert flow > 6e-5
+        else:
+            assert flow == pytest.approx(0, abs=1e-15)
+        assert sum(
+            data[w.key("shoal." + k, "volume")] for k in ("supply", "basin")
+        ) == pytest.approx(0.015)
+    assert data[w.key("shoal.basin", "volume")] > 0
+
+
+def test_mako_pads_and_cursor_clear_the_glass_and_both_posts():
+    m = ra.load("mako_magnetic_scraper")
+    for slide in m.joints:
+        for pad in m.parts:
+            if pad.link != slide.name:
+                continue
+            assert abs(pad.center[1]) - pad.half[1] > 0.004
+            assert pad.center[0] - pad.half[0] > -0.1505
+            assert pad.center[0] + pad.half[0] + slide.travel < 0.1505
+            assert pad.center[2] - pad.half[2] > 0.0315
+
+
+def test_reef_shield_clearance_and_tube_tangency():
+    from roboassets.originals.reef import shells
+
+    m = ra.load("reef_dosing_pump")
+    shield, rotor, volume, dose = m.joints
+    p = {v.name: v for v in m.parts}
+    assert dose.spring and volume.spring
+    points, _, n, _ = shells(m)["tube"]
+    assert np.isfinite(n).all()
+    arcs = points + p["tube"].center
+    bore = np.linalg.norm((arcs - rotor.pivot)[:, [0, 2]], axis=1).min()
+    assert bore == pytest.approx(0.041)
+    for q in np.linspace(0, rotor.travel, 81):
+        mat = rotor.transform(q)
+        for i in range(3):
+            roll = p[f"roller_{i}"]
+            x, _, z, _ = mat @ [*roll.center, 1]
+            assert np.hypot(x - rotor.pivot[0], z - rotor.pivot[2]) + roll.half[0] == pytest.approx(
+                bore
+            )
+    for q in np.linspace(0, shield.travel, 72):
+        mat = shield.transform(q)
+        for k in ("window", "frame", "grip"):
+            v = p[k]
+            pos = (mat @ [*v.center, 1])[:3]
+            half = abs(mat[:3, :3]) @ v.half
+            assert pos[1] + half[1] < -0.0755
+            assert pos[0] + half[0] < 0.034

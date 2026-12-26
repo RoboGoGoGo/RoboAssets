@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-One hundred and five new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+One hundred and ten new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -663,6 +663,36 @@ Compare the [crimping pliers](http://localhost:3019/?id=crimping_pliers_170mm). 
 
 Compare the pivoting sample on the [Turner scanner](http://localhost:3019/?id=turner_counter_scanner). Iota moves a carrier strip past a fixed overhead reader. **Step** advances one pitch and **Run or pause** scans two pitches per second. Three of the twelve pockets are empty. The display tracks components and total pockets passed, including when the slider reverses. **Home** rewinds. Native contacts approximate the strip as one piece with end stops. Studio uses known positions. No loose parts or optical sensing.
 
+## [Tide aquarium feeder](http://localhost:3019/?sort=latest&id=tide_aquarium_feeder)
+
+![Tide slot up](workbench/tide_aquarium_feeder.webp) ![Tide rotating](workbench/tide_aquarium_feeder-travel.webp)
+
+Compare the [Mallow feeder](http://localhost:3019/?id=mallow_pet_feeder). Tide has a horizontal drum with a cutout between two orange lips. **Fit rim** advances the mounting shoe. **Portions** selects one or two turns. **Feed or pause** rotates the drum and the counter registers each downward pass. Loosening the shoe pauses the drive. Manual rotation is available when stopped. The native contact drum is solid. The saddle is fixed. No tank, food or water.
+
+## [Kelp canister filter](http://localhost:3019/?sort=latest&id=kelp_canister_filter)
+
+![Kelp valves open](workbench/kelp_canister_filter.webp) ![Kelp isolated](workbench/kelp_canister_filter-travel.webp)
+
+Compare the [irrigation cistern](http://localhost:3019/?id=irrigation_cistern) and [Haze](http://localhost:3019/?id=haze_dehumidifier), whose top flap oscillates over an open water drawer. Kelp has two quarter-turn shutoffs and a pleated cartridge on runners. With both handles upright, press **Prime** twice and **Pump**. Turning either valve stops the pump. After 30 simulated litres, isolate both ports and use **Service**. Fully extend the cartridge to refresh it, reseat it, reopen both valves and prime again. Studio handles the sequence. The native links move independently. No hoses, rendered liquid or filtration physics.
+
+## [Shoal float valve](http://localhost:3019/?sort=latest&id=shoal_float_valve)
+
+![Shoal closed](workbench/shoal_float_valve.webp) ![Shoal drawn down](workbench/shoal_float_valve-travel.webp)
+
+Compare the manual [ball valve](http://localhost:3019/?id=ball_valve). Shoal has a hollow outlet, two suction cups and a long arm with a seamed float. **Lower float** opens the valve. **Refill or pause** simulates a rising level and the display shows the remaining volume. **Raise float** closes it. The independent Python L2 model transfers water between supply and basin when the arm drops. The native test checks flow and total volume. The mounting rail stays fixed. No native buoyancy or rendered water.
+
+## [Mako magnetic scraper](http://localhost:3019/?sort=latest&id=mako_magnetic_scraper)
+
+![Mako left](workbench/mako_magnetic_scraper.webp) ![Mako right](workbench/mako_magnetic_scraper-travel.webp)
+
+Compare the [whiteboard eraser](http://localhost:3019/?id=whiteboard_eraser). Mako has a handle outside the glass and a twin-edge scraper inside. **Sweep** moves the pair through a 200 mm stroke. **Couple or release** separates the pads so each slider moves independently. Use **Align** or bring the pads within 4 mm before coupling again. Studio simulates tracking. Native slides move separately on a fixed test pane. No magnetic field, surface cleaning or water.
+
+## [Reef dosing pump](http://localhost:3019/?sort=latest&id=reef_dosing_pump)
+
+![Reef closed](workbench/reef_dosing_pump.webp) ![Reef open](workbench/reef_dosing_pump-travel.webp)
+
+Compare the plunger heads on the [Dulce station](http://localhost:3019/?id=dulce_syrup_station). Reef has a three-roller rotor behind a transparent guard. Set **Volume** to 5, 10 or 15 mL and press **Dose or pause**. Opening the shield pauses delivery. Close it to resume the remainder or use **Index** while open to jog a third turn and clear the count. Studio illustrates 2.5 mL per revolution. The native guard and rotor move independently. Rollers travel with the rotor. The tube remains rigid. No independent roller spin, tube compression or liquid model.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -701,9 +731,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Zinnia, Lode, Joule, Spar and Iota compared with the PCB holder, caulking gun, dual supply, crimping pliers and Turner scanner](workbench/board.png)
 
+![Tide, Kelp, Shoal, Mako and Reef compared with Mallow, the irrigation cistern, ball valve, whiteboard eraser and Dulce](workbench/aquarium.png)
+
 ## Release checks
 
-All one hundred and five GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All one hundred and ten GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 

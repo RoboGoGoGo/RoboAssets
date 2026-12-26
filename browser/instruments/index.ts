@@ -1,3 +1,8 @@
+import { reef } from "./reef.ts";
+import { mako } from "./mako.ts";
+import { shoal } from "./shoal.ts";
+import { kelp } from "./kelp.ts";
+import { tide } from "./tide.ts";
 import { iota } from "./iota.ts";
 import { spar } from "./spar.ts";
 import { joule } from "./joule.ts";
@@ -75,6 +80,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  reef,
+  mako,
+  shoal,
+  kelp,
+  tide,
   iota,
   spar,
   joule,
