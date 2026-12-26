@@ -136,7 +136,7 @@ try {
   );
   await page
     .locator(".result-head strong")
-    .filter({ hasText: "6,547" })
+    .filter({ hasText: "7,462" })
     .waitFor();
   await shoot("library");
   assert(

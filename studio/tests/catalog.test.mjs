@@ -1124,8 +1124,8 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
   );
   const browse = (route = {}) => catalog.search(route, new Set());
   const initial = browse();
-  assert.equal(initial.total, 6547);
-  assert.equal(catalog.filters.family.length, 442);
+  assert.equal(initial.total, 7462);
+  assert.equal(catalog.filters.family.length, 451);
   assert.deepEqual(new Set(initial.result.map((m) => m.name)), active);
   assert.equal(
     Object.values(initial.counts).reduce((a, b) => a + b, 0),
@@ -1142,13 +1142,13 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert.equal(result.length, active.size);
     assert(result.every((m) => m.quality.status === "active"));
   }
-  assert.equal(browse({ reuse: "archive" }).total, 14122);
+  assert.equal(browse({ reuse: "archive" }).total, 13207);
   assert.equal(browse({ reuse: "exclude" }).total, 8729);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
   const desk = "spool_tree_supply_sewing_desk";
-  assert.equal(byName.get(desk).quality.status, "grid");
-  assert.deepEqual(ids({ reuse: "grid", q: desk }), [desk]);
+  assert.equal(byName.get(desk).quality.status, "furnished");
+  assert.deepEqual(ids({ reuse: "furnished", q: desk }), [desk]);
   assert.deepEqual(
     catalog
       .search({ section: "saved" }, new Set([desk]))
@@ -1159,12 +1159,13 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
 
 test("every published preset has one status and widths inherit their design status", () => {
   const groups = {
-    grid: 9000,
+    grid: 7700,
+    furnished: 401,
     modular: 2940,
-    review: 1266,
+    review: 1252,
     photo: 0,
     preview: 68,
-    grasp: 848,
+    grasp: 846,
   };
   const statuses = JSON.parse(
     readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
@@ -1201,7 +1202,7 @@ test("all IKEA products appear in the active catalog with review metadata", () =
   const reviews = JSON.parse(
     readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
   );
-  assert.equal(Object.keys(reviews).length, 2708);
+  assert.equal(Object.keys(reviews).length, 3632);
   for (const item of rows) {
     assert.equal(item.quality.status, "active");
     assert.equal(item.quality.review, reviews[item.name]);

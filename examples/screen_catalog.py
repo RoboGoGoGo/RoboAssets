@@ -66,21 +66,67 @@ def screening_results():
     }
 
 
+# Reviewed against the furniture builders and released previews. Empty shelving,
+# counter basins, mounted mirrors, hooks and seat upholstery belong to the furniture.
+EMPTY_FAMILIES = {
+    "storage_consoles",
+    "storage_towers",
+    "dining_chairs",
+    "writing_stations",
+    "mirror_vanities",
+    "utility_carts",
+    "padded_stools",
+    "occasional_tables",
+    "entryway_benches",
+}
+EMPTY_DESIGNS = {
+    "piano_stool",
+    "vanity_stool",
+    "record_collection_unit",
+    "six_bay_toy_cubby",
+    "queen_quilt",
+    "king_quilt",
+    "table",
+    "project_table",
+    "office_desk",
+    "library_desk",
+    "sample_stand_690mm",
+    "pastry_stand_690mm",
+    "worktop_spacer_60mm",
+    "worktop_spacer_70mm",
+    "pbr_marble_side_table",
+    "pbr_beanbag_chair",
+}
+FURNISHED_FAMILIES = {"floral_counters", "screen_consoles", "sewing_desks", "production_desks"}
+
+
 def screen(results=None):
-    """Keep the IKEA assortment visible independently of its quality findings."""
+    """Keep empty furniture visible and separate furniture with bundled props."""
     if results is None:
         results = screening_results()
-    ikea = {t.default_id for t in ra.designs() if t.product and t.product.name.startswith("IKEA ")}
-    return {
-        n: "active" if ra.design_for(n).default_id in ikea else result
-        for n, result in results.items()
-    }
+    status = results.copy()
+    for design in ra.designs():
+        if design.family in FURNISHED_FAMILIES or design.default_id == "tv_stand":
+            decision = "furnished"
+        elif (
+            design.family in EMPTY_FAMILIES
+            or design.default_id in EMPTY_DESIGNS
+            or (design.product and design.product.name.startswith("IKEA "))
+        ):
+            decision = "active"
+        else:
+            continue
+        for name in design.preset_ids:
+            status[name] = decision
+    return status
 
 
 if __name__ == "__main__":
     results = screening_results()
     status = screen(results)
-    retained = {n: reason for n, reason in results.items() if status[n] != reason}
+    retained = {
+        n: reason for n, reason in results.items() if status[n] == "active" and reason != "active"
+    }
     REVIEWS_FILE.write_text(json.dumps(retained, indent=2) + "\n")
     STATUS.write_text(json.dumps(status, indent=2) + "\n")
     active = [t.default_id for t in ra.designs() if status[t.default_id] == "active"]

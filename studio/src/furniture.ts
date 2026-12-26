@@ -14,7 +14,7 @@ export function furnitureControls(item: Item, asset?: Asset) {
   );
   return asset.joints.filter(
     (j) =>
-      /^(?:(?:left_|right_)?door|drawer|bin|basket|slider|desktop|tilt|lift|lid|drop)(?:_\d+)?$/.test(
+      /^(?:(?:left_|right_)?door|(?:pedestal_)?drawer|bin|basket|slider?|desktop|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
         j.name,
       ) && j.members.some((m) => visible.has(m)),
   );

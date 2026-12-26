@@ -472,6 +472,7 @@ export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
 export const holds = {
+  furnished: "Furniture includes separate objects or equipment",
   grid: "10 × 10 template combination",
   modular: "Modular combination",
   review: "Shared geometry, recipe or open product review",
@@ -483,6 +484,7 @@ export type CatalogStatus = "active" | keyof typeof holds;
 export const reuseLabels = {
   all: "All entries including archive",
   archive: "Archive only",
+  furnished: "Furniture with props",
   exclude: "Hide template combinations",
   grid: "10 × 10 templates",
   modular: "Modular combinations",
@@ -497,7 +499,13 @@ export function inScope(item: Model, scope?: string) {
   if (scope === "all") return true;
   if (!status) return false;
   if (scope === "archive") return status !== "active";
-  if (scope === "exclude") return status !== "grid" && status !== "modular";
+  if (scope === "exclude")
+    return (
+      status !== "grid" &&
+      status !== "modular" &&
+      item.quality?.review !== "grid" &&
+      (status !== "furnished" || item.name === "tv_stand")
+    );
   return status === (scope || "active");
 }
 export const modelFilters = [

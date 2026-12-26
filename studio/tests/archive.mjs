@@ -19,11 +19,19 @@ try {
   };
   await page.goto(origin);
   await main.getByText("Archive", { exact: true }).click();
-  await link("All archived 14,122").waitFor();
+  await link("All archived 13,207").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Archive");
   await page.waitForTimeout(600);
   await capture("archive");
-  await link("Grasp points 848").click();
+  await link("Furniture with props 401").click();
+  await page.getByRole("searchbox").fill("bouquet_supply_floral_counter");
+  await page.locator(".card h3 a").first().click();
+  await page
+    .locator(".archive-note h2")
+    .filter({ hasText: "Furniture with props" })
+    .waitFor();
+  await main.getByText("Archive", { exact: true }).click();
+  await link("Grasp points 846").click();
   await page.getByRole("searchbox").fill("pbr_serving_tongs");
   await page.locator(".card h3 a").first().click();
   const note = page.locator(".archive-note");
@@ -38,7 +46,7 @@ try {
     "page",
   );
   await page.getByRole("button", { name: "Clear search", exact: true }).click();
-  await link("Geometry & product 1,266").click();
+  await link("Geometry & product 1,252").click();
   await page.getByRole("searchbox").fill("pbr_dash_pizza_griddle");
   await page.locator(".card h3 a").first().click();
   await note.getByText(/Clamshell pizza maker/).waitFor();
@@ -71,7 +79,7 @@ try {
     .waitFor();
   assert.match(
     await page.locator(".result-head p").textContent(),
-    /6,547 active designs/,
+    /7,462 active designs/,
   );
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);

@@ -2,34 +2,34 @@
 
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
-**[6,547 active entries](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
+**[7,462 active entries](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Archive](http://127.0.0.1:3019/?reuse=archive) · [Screening report](../docs/reviews/active.md)
 
 Choose **Archive** in the top navigation to browse held designs. Select a reason to narrow the results, then search or filter by category. Bookmark designs to build a review list in **Saved**. Open [a product comparison](http://localhost:3019/?reuse=review&id=pbr_dash_pizza_griddle) or [a measured grasp issue](http://localhost:3019/?reuse=grasp&id=pbr_serving_tongs) to see the evidence. **Models** returns to the active catalog. Direct links, Saved and historical downloads still include archived models.
 
-[Customize size, colors, finishes and contact friction](../docs/reviews/customization.md) · [Results for all 10,687 active presets](../docs/reviews/customization.csv)
+[Customize size, colors, finishes and contact friction](../docs/reviews/customization.md) · [Results for all 11,610 active presets](../docs/reviews/customization.csv)
 
 <details>
-<summary>Archived template packs and interaction examples</summary>
+<summary>Template packs and interaction examples</summary>
 
-**[Operate 2000](../docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=operate+2000) · [Inventory](../docs/operate.csv)
+**[Operate 2000](../docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=operate+2000) · [Inventory](../docs/operate.csv)
 
 Use **Run cycle** or the individual sliders on all 2,000 bench instruments. Twenty families combine ten tool configurations with ten storage bases. Each assembly has working equipment and at least one drawer. Material changes and sensor output are outside the simulation.
 
 Open the [Spool Tree supply sewing desk](http://127.0.0.1:3019/?id=spool_tree_supply_sewing_desk). Under **Motion preview**, position the machine on the desk, choose **One stitch** or **Sew seam**, then **Reload fabric**. All [100 existing sewing desks](../docs/craft.md#sewing) support this operation.
 
-**[Craft 2000](../docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=craft+2000) · [Inventory](../docs/craft.csv)
+**[Craft 2000](../docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=craft+2000) · [Inventory](../docs/craft.csv)
 
 Explore sewing desks, music production stations, florist counters and coffee bars with 1,050 hinges and 1,410 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
 
-**[Habitat 2000](../docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=habitat+2000) · [Inventory](../docs/habitat.csv)
+**[Habitat 2000](../docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=habitat+2000) · [Inventory](../docs/habitat.csv)
 
 Browse 20 families of original designs. The 400 entryway benches, screen consoles, potting stations and laundry units have 440 hinges and 1,000 slides. Another 1,600 rigid configurations cover kitchen appliances, electronics, tools, garden equipment, drums and wooden toys. Each family combines ten bases with ten options.
 
-**[Living 2000](../docs/living.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=living+2000) · [Inventory](../docs/living.csv)
+**[Living 2000](../docs/living.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=living+2000) · [Inventory](../docs/living.csv)
 
 Explore 2,000 RoboAssets configurations across 20 families. The 400 desks, washstands, workbenches and café counters include 1,430 moving hinges and slides. The other 1,600 are rigid models of kitchenware, electronics, tools, garden equipment, furniture and toys.
 
-**[Originals 1000 configurations](../docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=originals+1000) · [Inventory](../docs/originals.csv)
+**[Originals 1000 configurations](../docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=originals+1000) · [Inventory](../docs/originals.csv)
 
 200 interactive cabinets have 560 hinges and 460 slides. The other 800 rigid designs cover cameras, hand tools, audio equipment, espresso machines, chairs, lamps and pottery.
 
@@ -246,6 +246,8 @@ The release data, previews and screenshots use the repository’s [content licen
 Regenerate the appliance pack with `python examples/export_refrigerators.py` and `npm --prefix studio run previews -- --refrigerators` from the repository root.
 
 ### Furniture controls
+
+[Browse 2,192 furniture designs](http://localhost:3019/?category=furniture). Built-in hatches, mirrors, sinks and upholstery count as part of the furniture. [Furniture with props](http://localhost:3019/?reuse=furnished) keeps 401 assembled scenes with flowers, TVs, sewing equipment or music equipment in Archive. All 1,097 active articulated furniture designs have click targets across 4,019 joints, counted once per design at its default width.
 
 In [IKEA furniture](http://localhost:3019/?q=ikea&category=furniture), 522 of 1,068 designs have native motion. Click a moving panel, pull, basket or desktop in the complete solid view, or choose its action under **Motion preview**. Click again to reverse. **Stop motion** holds an intermediate pose. Use the sliders for precise placement and **Reset** to return to rest. Disable **Click moving parts to operate** to select parts for inspection.
 

@@ -5,6 +5,7 @@ export const reasons = {
   review: "Geometry & product",
   grasp: "Grasp points",
   preview: "Similar previews",
+  furnished: "Furniture with props",
   grid: "10 × 10 templates",
   modular: "Modular combinations",
   photo: "Product photos",
@@ -17,6 +18,8 @@ export const guidance = {
     "Move the flagged contact points onto the visible surface. Check finger clearance and test a grasp.",
   preview:
     "Compare both models from several angles. Document distinct details or combine duplicate variants.",
+  furnished:
+    "Separate the props from the furniture before restoring it. Keep flowers, screens, sewing machines and audio gear independently placeable.",
   grid: "Inspect the family together. Group interchangeable options under one configurable design and keep the existing IDs for saved projects.",
   modular:
     "Check which parts are interchangeable. Group compatible assemblies as configurations of the same design.",

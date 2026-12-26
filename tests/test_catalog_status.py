@@ -17,17 +17,17 @@ def test_published_status_covers_every_preset_and_matches_evidence():
     assert set(statuses) == {e.name for e in ra.search()}
     active = {t.default_id for t in ra.designs(scope="active")}
     assert active == set((ROOT / "docs/reviews/active-ids.txt").read_text().splitlines())
-    assert len(active) == 6547
-    assert len(ra.search(scope="active")) == 10687
-    assert len(ra.designs(scope="archive")) == 14122
-    assert len(ra.search(scope="archive")) == 14622
+    assert len(active) == 7462
+    assert len(ra.search(scope="active")) == 11610
+    assert len(ra.designs(scope="archive")) == 13207
+    assert len(ra.search(scope="archive")) == 13699
     for design in ra.designs():
         assert {ra.catalog_status(n) for n in design.preset_ids} == {statuses[design.default_id]}
 
 
 def test_held_ids_remain_addressable():
     for name, status in [
-        ("spool_tree_supply_sewing_desk", "grid"),
+        ("spool_tree_supply_sewing_desk", "furnished"),
         ("anvil_to_tower", "modular"),
         ("pbr_satechi_m1_bluetooth_mouse", "grasp"),
         ("picardie_675", "preview"),
@@ -53,10 +53,12 @@ def test_all_ikea_is_visible_with_prior_reviews_preserved():
     ikea = {e.name for e in ra.search() if e.product and e.product.name.startswith("IKEA ")}
     assert len(ikea) == 3501
     assert sum(n.startswith("ikea_") for n in ikea) == 2390
-    assert reviews == {n: findings[n] for n in ikea if findings[n] != "active"}
-    for name, reason in findings.items():
-        assert ra.catalog_status(name) == ("active" if name in ikea else reason)
-        assert ra.catalog_review(name) == (reason if reason != "active" else None)
+    assert {n: reviews[n] for n in ikea if n in reviews} == {
+        n: findings[n] for n in ikea if findings[n] != "active"
+    }
+    for name in ikea:
+        assert ra.catalog_status(name) == "active"
+        assert ra.catalog_review(name) == reviews.get(name)
     assert ra.catalog_review("ikea_70421342") == "photo"
 
 
@@ -84,3 +86,39 @@ def test_archive_review_notes_match_the_published_audits():
     assert notes == build()
     assert notes["pbr_serving_tongs"]["gaps"] == [15.639, 0.839]
     assert "front-opening oven" in notes["pbr_dash_pizza_griddle"]["finding"]
+
+
+def test_empty_furniture_stays_separate_from_bundled_equipment():
+    from examples.screen_catalog import screening_results
+
+    findings = screening_results()
+    restored = {
+        n
+        for n, reason in findings.items()
+        if reason != "active" and ra.catalog_status(n) == "active"
+    }
+    assert len(restored) == 2708 + 924
+    for name in restored:
+        assert ra.catalog_review(name) == findings[name]
+    for family in (
+        "storage_towers",
+        "writing_stations",
+        "entryway_benches",
+        "mirror_vanities",
+        "storage_consoles",
+        "dining_chairs",
+        "padded_stools",
+        "occasional_tables",
+        "utility_carts",
+    ):
+        assert len(ra.designs(scope="active", family=family)) == 100
+    for family in ("floral_counters", "screen_consoles", "sewing_desks", "production_desks"):
+        entries = ra.search(family=family)
+        assert len(entries) == 100 and all(
+            ra.catalog_status(e.name) == "furnished" for e in entries
+        )
+    assert ra.catalog_status("tv_stand") == "furnished"
+    assert ra.catalog_status("sewing_desk") == "active"
+    assert ra.catalog_status("pbr_marble_side_table") == "active"
+    assert ra.catalog_review("pbr_marble_side_table") == "grasp"
+    assert ra.catalog_review("panel_folio_writing_desk") == "grid"

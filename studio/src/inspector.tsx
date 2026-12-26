@@ -168,7 +168,12 @@ export function JointPanel({
                 className="btn"
                 onClick={() => furniture.toggle(name)}
               >
-                {motionLabel(name, furniture.closing(name))} {label(name)}
+                {motionLabel(name, furniture.closing(name))}{" "}
+                {name === "open"
+                  ? "Lid"
+                  : name === "pull"
+                    ? "Tray"
+                    : label(name)}
               </button>
             ))}
           </div>

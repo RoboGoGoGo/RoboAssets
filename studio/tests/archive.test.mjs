@@ -13,12 +13,13 @@ const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
 test("archive counts track filters and every distinct design", () => {
   assert.deepEqual(archiveCounts(browse("archive")), {
-    archive: 14122,
-    review: 1266,
-    grid: 9000,
+    archive: 13207,
+    review: 1252,
+    grid: 7700,
+    furnished: 401,
     modular: 2940,
     preview: 68,
-    grasp: 848,
+    grasp: 846,
   });
   for (const collection of [
     undefined,
@@ -57,4 +58,35 @@ test("each individual archive finding resolves to a measured width and a real co
     if (reason === "review") assert(n.peer || n.finding || n.recipeCount > 1);
   }
   assert.deepEqual(new Set(Object.keys(notes)), designs);
+});
+
+test("Furniture keeps every unoccupied design and archives bundled props", () => {
+  const list = (reuse) =>
+    c.search({ category: "furniture", reuse }, new Set()).result;
+  const archived = list("archive");
+  assert.equal(archived.length, 401);
+  assert.deepEqual(archived, list("furnished"));
+  assert.equal(list().length, 2192);
+  const props = new Set([
+    "floral_counters",
+    "screen_consoles",
+    "sewing_desks",
+    "production_desks",
+  ]);
+  for (const item of list("all")) {
+    const bundled = props.has(item.family) || item.name === "tv_stand";
+    assert.equal(
+      item.quality.status,
+      bundled ? "furnished" : "active",
+      item.name,
+    );
+  }
+  assert.equal(
+    c.search({ q: "bouquet_supply_floral_counter" }, new Set()).result.length,
+    0,
+  );
+  assert.equal(
+    c.search({ q: "tulip_tray_table" }, new Set()).result[0].name,
+    "tulip_tray_table",
+  );
 });

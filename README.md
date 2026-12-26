@@ -2,38 +2,38 @@
 
 **Build a mechanical asset once, then use its geometry, interaction points and physical properties in different environments.** RoboAssets is a NumPy package for authoring, checking and placing objects. Optional adapters connect to [RoboPhysics](https://github.com/RoboGoGoGo/RoboPhysics) and [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics).
 
-**[6,547 active entries across 442 families](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
+**[7,462 active entries across 451 families](http://127.0.0.1:3019/)** · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
 [Operate 141 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
-Studio and command-line browsing exclude 11,940 template combinations and 2,182 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
+Studio and command-line browsing exclude 10,640 template and modular combinations, 401 furniture assemblies with props and 2,166 other entries under review. Use `ra.designs(scope="active")` or `ra.search(scope="active")` to select the same library in Python. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
-[Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 10,687 active presets](docs/reviews/customization.csv)
+[Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 11,610 active presets](docs/reviews/customization.csv)
 
 <details>
-<summary>Archived template packs and interaction examples</summary>
+<summary>Template packs and interaction examples</summary>
 
-**[Operate 2000](docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=operate+2000) · [Inventory](docs/operate.csv)
+**[Operate 2000](docs/operate.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=operate+2000) · [Inventory](docs/operate.csv)
 
 Use **Run cycle** or the individual sliders on all 2,000 bench instruments. Twenty families combine ten tool configurations with ten storage bases. Each assembly has working equipment and at least one drawer. Material changes and sensor output are outside the simulation.
 
 Open the [Spool Tree supply sewing desk](http://127.0.0.1:3019/?id=spool_tree_supply_sewing_desk). Under **Motion preview**, position the machine on the desk, choose **One stitch** or **Sew seam**, then **Reload fabric**. All [100 existing sewing desks](docs/craft.md#sewing) support this operation.
 
-**[Craft 2000](docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=craft+2000) · [Inventory](docs/craft.csv)
+**[Craft 2000](docs/craft.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=craft+2000) · [Inventory](docs/craft.csv)
 
 Explore sewing desks, music production stations, florist counters and coffee bars with 1,050 hinges and 1,410 slides across 400 units. The other 1,600 rigid configurations include kitchen tools, audio equipment, workshop tools, lighting, outdoor furniture and toys. Each gallery pairs ten base designs with ten equipment options.
 
-**[Habitat 2000](docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=habitat+2000) · [Inventory](docs/habitat.csv)
+**[Habitat 2000](docs/habitat.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=habitat+2000) · [Inventory](docs/habitat.csv)
 
 Browse 20 families of original designs. The 400 entryway benches, screen consoles, potting stations and laundry units have 440 hinges and 1,000 slides. Another 1,600 rigid configurations cover kitchen appliances, electronics, tools, garden equipment, drums and wooden toys. Each family combines ten bases with ten options.
 
-**[Living 2000](docs/living.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=living+2000) · [Inventory](docs/living.csv)
+**[Living 2000](docs/living.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=living+2000) · [Inventory](docs/living.csv)
 
 Explore 2,000 RoboAssets configurations across 20 families. The 400 desks, washstands, workbenches and café counters include 1,430 moving hinges and slides. The other 1,600 are rigid models of kitchenware, electronics, tools, garden equipment, furniture and toys.
 
-**[Originals 1000 configurations](docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=grid&sort=latest&origin=created&q=originals+1000) · [Inventory](docs/originals.csv)
+**[Originals 1000 configurations](docs/originals.md)** · [Browse in Studio](http://127.0.0.1:3019/?reuse=all&sort=latest&origin=created&q=originals+1000) · [Inventory](docs/originals.csv)
 
 200 interactive cabinets have 560 hinges and 460 slides. The other 800 rigid designs cover cameras, hand tools, audio equipment, espresso machines, chairs, lamps and pottery.
 

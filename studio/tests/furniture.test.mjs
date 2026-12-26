@@ -5,19 +5,22 @@ import { gunzipSync, inflateSync } from "node:zlib";
 import { createCatalog } from "../src/catalog.ts";
 import { furnitureControls, interpolate } from "../src/furniture.ts";
 
-test("every articulated IKEA furniture joint has a visible click target", () => {
+test("every articulated active furniture joint has a visible click target", () => {
   const manifest = JSON.parse(
     gunzipSync(readFileSync("public/catalog/index.gz")),
   );
   const rows = createCatalog(manifest).search(
-    { q: "ikea", category: "furniture" },
+    { category: "furniture" },
     new Set(),
   ).result;
-  let models = 0,
+  let ikea = 0,
+    ikeaJoints = 0,
+    models = 0,
     count = 0;
   for (const item of rows) {
     if (item.motion !== "articulated") continue;
     models++;
+    if (item.product?.name.startsWith("IKEA ")) ikea++;
     const packet = JSON.parse(
       readFileSync(
         "public/catalog/" + manifest.version + "/" + item.name + ".json",
@@ -30,6 +33,7 @@ test("every articulated IKEA furniture joint has a visible click target", () => 
     assert.equal(controls.length, model.joints.length, item.name);
     for (const j of controls) {
       count++;
+      if (item.product?.name.startsWith("IKEA ")) ikeaJoints++;
       assert(j.travel > 0);
       assert(
         model.parts.some(
@@ -39,8 +43,10 @@ test("every articulated IKEA furniture joint has a visible click target", () => 
       );
     }
   }
-  assert.equal(models, 522);
-  assert.equal(count, 1858);
+  assert.equal(ikea, 522);
+  assert.equal(ikeaJoints, 1858);
+  assert.equal(models, 1097);
+  assert.equal(count, 4019);
   for (let i = 0; i <= 100; i++) {
     const f = i / 100;
     const v = interpolate(0, 1, f);

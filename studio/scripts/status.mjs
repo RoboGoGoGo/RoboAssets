@@ -10,7 +10,10 @@ export function applyStatus(items) {
   );
   for (const [id, reason] of Object.entries(reviews)) {
     assert.equal(statuses[id], "active", id);
-    assert(["review", "photo", "preview", "grasp"].includes(reason), id);
+    assert(
+      ["grid", "review", "photo", "preview", "grasp"].includes(reason),
+      id,
+    );
   }
   assert.deepEqual(
     Object.keys(statuses).sort(),
@@ -22,6 +25,7 @@ export function applyStatus(items) {
       [
         "active",
         "grid",
+        "furnished",
         "modular",
         "review",
         "photo",
