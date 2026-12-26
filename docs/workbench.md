@@ -2,7 +2,7 @@
 
 [Download GLBs, GGG models and previews](workbench-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-Thirty-three new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+Thirty-seven new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
@@ -223,6 +223,30 @@ Compare the archived [loop brush](http://localhost:3019/?id=boot_cleaner_loop&re
 
 The [Glide](http://localhost:3019/?id=pbr_joseph_joseph_glide_compact_110cm_grey_easy_store_ir&reuse=archive) stands on crossed legs. Rowan folds against a wall panel. Place the panel at working height. Pull the underside handle or use **Board** to lower the tapered surface. Rotate **Rest** separately for the slatted iron shelf. Both joints travel 90 degrees. The pad is rigid and the iron is a separate prop.
 
+## [Plover turnstile](http://localhost:3019/?sort=latest&id=plover_turnstile)
+
+![Plover at the lock position](workbench/plover_turnstile.webp) ![Arms moving past the comb](workbench/plover_turnstile-travel.webp)
+
+The [parcel barrier](http://localhost:3019/?id=parcel_lane_barrier_750mm) lifts a single boom and the [scan gate](http://localhost:3019/?id=conveyor_scan_gate) is fixed. Plover rotates four sets of three rails between two stationary bars. **Admit** unlocks one quarter-turn. Use **Push through**, select a yellow grip or move **Rotor** forward. Completion locks the gate and increments the three-digit counter. **Cancel** locks it mid-turn. Admit again to finish. Studio enforces the latch. Native travel is one unlatched revolution. No card or occupancy sensor is modeled.
+
+## [Puff pressure trainer](http://localhost:3019/?sort=latest&id=puff_pressure_trainer)
+
+![Puff extended](workbench/puff_pressure_trainer.webp) ![Puff compressed](workbench/puff_pressure_trainer-travel.webp)
+
+Compare the [tire pump](http://localhost:3019/?id=prop_tire_pump&reuse=archive) with a T handle and hose. Puff has a palm plunger, copper riser and captive receiver. Drag **Stroke** down and back, or select **Pump / refill** twice. Studio adds about 11.6 kPa per full compression and caps the reading at 100 kPa. The estimate assumes a 32 mm bore, 107 mm travel, 750 mL receiver, constant temperature and ideal check valves. **Units** switches between kPa and psi. **Vent** clears the pressure at any piston position. The native slide has constant friction and no pressure feedback.
+
+## [Lyra slide viewer](http://localhost:3019/?sort=latest&id=lyra_slide_viewer)
+
+![Lyra over the color bars](workbench/lyra_slide_viewer.webp) ![Lyra over the crosshair](workbench/lyra_slide_viewer-travel.webp)
+
+The [slide projector](http://localhost:3019/?id=standard_slide_projector&reuse=archive) has a forward-facing lens. Lyra carries its lens across a light table with four fixed test patterns. Use **Power** to light the diffuser and **Level** to cycle the brightness in 25% steps. Drag **Carriage** by the blue grip or select **Left** or **Right** to center on the next target. The display shows a dash outside 2 mm of an index. The clear lens is visual only. No magnification or projected image is simulated.
+
+## [Morrow wall calendar](http://localhost:3019/?sort=latest&id=morrow_wall_calendar)
+
+![Morrow on 1 January](workbench/morrow_wall_calendar.webp) ![Morrow on 31 December](workbench/morrow_wall_calendar-travel.webp)
+
+The [desk calendar](http://localhost:3019/?id=desk_calendar) has a fixed grid. Morrow has three open frames with projecting tabs. Select **Month**, **Date** and **Weekday** independently. Studio steps through all 50 printed positions. The native slides are continuous with 53, 21 and 90 mm between adjacent labels respectively. Setting a valid combination is up to the operator. There is no clock.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -237,7 +261,7 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ## Release checks
 
-All thirty-three GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All thirty-seven GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 Run `python examples/export_workbench.py`, then `npm --prefix studio run previews -- --workbench` for the download and `npm --prefix studio run previews -- --workbench --travel` to inspect the working poses. Append `--rear` to inspect the output side. The [catalog screen](reviews/active.md) and [operation audit](reviews/functionality.md) cover release integration.
 

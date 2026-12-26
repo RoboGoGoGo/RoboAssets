@@ -686,3 +686,70 @@ def test_rowan_table_and_rack_clear_floor_and_each_other():
                     assert abs(p.center[0]) + p.half[0] < 0.19
                 else:
                     assert p.center[0] - p.half[0] > 0.25
+
+
+def test_plover_rotating_arms_pass_between_comb_and_clear_both_posts():
+    m = ra.load("plover_turnstile")
+    fixed = {p.name: p for p in m.parts if p.link == "fixed"}
+    throat = min(abs(fixed[name].center[0]) - fixed[name].half[0] for name in ("post", "console"))
+    for p in m.parts:
+        if p.link != "rotor":
+            continue
+        radius = np.linalg.norm(np.abs(p.center[:2]) + p.half[:2])
+        assert radius + 0.03 < throat
+        for name, bar in fixed.items():
+            if name.startswith(("tip_", "comb_", "seat_")):
+                if radius >= abs(bar.center[0]) - bar.half[0]:
+                    assert abs(p.center[2] - bar.center[2]) > p.half[2] + bar.half[2] + 0.078
+
+
+def test_puff_plunger_and_palm_clear_bore_and_seal():
+    m = ra.load("puff_pressure_trainer")
+    p = {part.name: part for part in m.parts}
+    piston = p["plunger"]
+    travel = m.joints[0].travel
+    assert np.isclose(travel, 0.107)
+    assert p["outlet"].center[2] + 0.006 < piston.center[2] - piston.half[2] - travel
+    assert np.isclose(min(r for r, z in p["cylinder"].profile), 0.016)
+    assert 0 < 0.016 - piston.size[0] < 0.0003
+    assert piston.center[2] - piston.half[2] - travel > p["foot"].center[2] + p["foot"].half[2]
+    assert (
+        p["boss"].center[2] - p["boss"].half[2] - travel > p["gland"].center[2] + p["gland"].half[2]
+    )
+    for i in range(4):
+        guide = p["guide_" + str(i)]
+        assert np.any(
+            np.abs(np.subtract(piston.center[:2], guide.center[:2]))
+            > guide.half[:2] + piston.size[0]
+        )
+
+
+def test_lyra_pointer_and_lens_track_all_four_indices_without_scuffing():
+    m = ra.load("lyra_slide_viewer")
+    p = {part.name: part for part in m.parts}
+    for i in range(4):
+        slide = m.joints[0].travel * i / 3
+        assert np.isclose(p["lens"].center[0] + slide, p[f"index_{i}"].center[0])
+        assert np.isclose(p["tip"].center[0] + slide, p[f"division_{16 * i}"].center[0])
+    assert min(a.center[2] - a.half[2] for a in m.parts if a.link == "carriage") > 0.0543
+    assert (
+        p["truck"].center[0] + m.joints[0].travel + p["truck"].half[0]
+        < p["seat_1"].center[0] - p["seat_1"].half[0]
+    )
+
+
+def test_morrow_frames_align_with_all_printed_tiles_and_stay_on_separate_tracks():
+    m = ra.load("morrow_wall_calendar")
+    p = {part.name: part for part in m.parts}
+    bottom = np.inf
+    for j, count in zip(m.joints, (12, 31, 7), strict=True):
+        moving = [part for part in m.parts if part.link == j.name]
+        assert max(part.center[2] + part.half[2] for part in moving) < bottom
+        bottom = min(part.center[2] - part.half[2] for part in moving)
+        for i, q in enumerate(np.linspace(0, j.travel, count)):
+            tile = p[f"{j.name}_tile_{i}"]
+            tab = p[j.name + "_tab"]
+            assert np.isclose(tile.center[0], tab.center[0] + q)
+            assert all(
+                part.center[1] + part.half[1] < tile.center[1] - tile.half[1] for part in moving
+            )

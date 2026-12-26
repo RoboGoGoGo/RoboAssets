@@ -17,13 +17,17 @@ from .originals import (
     kestrel,
     kite,
     linden,
+    lyra,
     mallow,
     meridian,
     mica,
+    morrow,
     oriole,
     pinion,
     pipit,
+    plover,
     porter,
+    puff,
     relay,
     rill,
     rook,
@@ -70,6 +74,10 @@ ORIGINALS = (
     mica.design,
     badger.design,
     rowan.design,
+    plover.design,
+    puff.design,
+    lyra.design,
+    morrow.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

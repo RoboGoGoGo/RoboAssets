@@ -1,3 +1,6 @@
+import { lyra } from "./lyra.ts";
+import { puff } from "./puff.ts";
+import { plover } from "./plover.ts";
 import { badger } from "./badger.ts";
 import { mica } from "./mica.ts";
 import { aspen } from "./aspen.ts";
@@ -10,6 +13,9 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  lyra,
+  puff,
+  plover,
   aspen,
   mica,
   badger,

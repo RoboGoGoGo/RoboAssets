@@ -354,6 +354,14 @@ export function JointPanel({
       <div className="sliders" key={group}>
         {shown.map((j) => {
           const fraction = settings.fractions[j.name] ?? fractionAt(j);
+          const labels =
+            model.name === "morrow_wall_calendar"
+              ? asset.model?.markings?.filter((m) =>
+                  m.part.startsWith(j.name + "_tile_"),
+                )
+              : undefined;
+          const limit = labels?.length ? labels.length - 1 : 100;
+          const reading = labels?.[Math.round(fraction * limit)]?.text;
           const name = paired
             ? model.name === "arden_countertop_pasta_roller"
               ? "Roller crank"
@@ -376,6 +384,7 @@ export function JointPanel({
                 </small>
               </span>
               <output>
+                {reading && reading + " · "}
                 {measure(j, fraction)}
                 <span>
                   {asset.rig ? " · " + measure(j, 0) + " to " : " / "}
@@ -385,13 +394,15 @@ export function JointPanel({
               <input
                 type="range"
                 min={0}
-                max={100}
+                max={limit}
                 step={asset.rig ? 0.1 : 1}
-                value={asset.rig ? fraction * 100 : Math.round(fraction * 100)}
+                value={
+                  asset.rig ? fraction * limit : Math.round(fraction * limit)
+                }
                 aria-label={name}
-                aria-valuetext={measure(j, fraction)}
+                aria-valuetext={reading ?? measure(j, fraction)}
                 onChange={(event) => {
-                  const q = Number(event.target.value) / 100;
+                  const q = Number(event.target.value) / limit;
                   const fractions = { ...settings.fractions, [j.name]: q };
                   if (paired) fractions[asset.joints[1].name] = q;
                   update({ fractions });

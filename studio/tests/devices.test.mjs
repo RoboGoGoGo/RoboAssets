@@ -1,3 +1,4 @@
+import { instrumentFor } from "../../browser/instruments/index.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -35,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1013,
+    1016,
   );
-  assert.equal(models.length, 2474);
-  assert.equal(cards.length, 649);
+  assert.equal(models.length, 2477);
+  assert.equal(cards.length, 652);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -683,4 +684,57 @@ test("Badger stops for an open collection tray or elapsed time", () => {
   assert.equal(open.running, false);
   assert.equal(press(d, open, "Start / stop", {}).running, false);
   assert.equal(pose(d, open, {}).tray, 1);
+});
+
+test("Plover locks at each quarter, even after cancellation and a full revolution", () => {
+  const d = device("plover_turnstile");
+  let s = perform(d, ["Push through"]);
+  assert.equal(s.running, false);
+  s = perform(d, ["Admit", "Push through"]);
+  s = press(d, advance(d, s, 1, {}), "Cancel", {});
+  assert.equal(pose(d, advance(d, s, 10, {}), {}).rotor, 0.125);
+  assert.equal(readout(d, s, {}), "000");
+  for (let count = 1; count <= 5; count++) {
+    for (const k of ["Admit", "Admit", "Push through"]) s = press(d, s, k, {});
+    s = advance(d, s, 7, {});
+    assert.equal(pose(d, s, {}).rotor, (((count - 1) % 4) + 1) / 4);
+    assert.equal(readout(d, s, {}), "00" + count);
+    assert.equal(press(d, s, "Push through", {}).running, false);
+  }
+});
+
+test("Puff counts piston displacement only on compression and vents without retracting", () => {
+  const d = device("puff_pressure_trainer");
+  const cycle = "Pump / refill";
+  let s = perform(d, [cycle, cycle]);
+  assert.equal(readout(d, s, {}), "11.6 kPa");
+  assert.equal(pose(d, s, {}).stroke, 0);
+  s = press(d, s, "Units", {});
+  assert.equal(readout(d, s, {}), "1.69 psi");
+  s = perform(d, Array(21).fill(cycle));
+  assert.equal(readout(d, s, {}), "100.0 kPa");
+  s = press(d, s, "Vent", {});
+  assert.equal(readout(d, s, {}), "0.0 kPa");
+  assert.equal(pose(d, s, {}).stroke, 1);
+});
+
+test("Lyra distinguishes manual misalignment, indexes in both directions and cycles light levels", () => {
+  const d = device("lyra_slide_viewer");
+  let s = perform(d, ["Power", "Level", "Right", "Left", "Left"]);
+  assert.equal(readout(d, s, {}), "1 / 100%");
+  s = press(d, s, "Level", {});
+  assert.equal(readout(d, s, {}), "1 / 25%");
+  s = instrumentFor(d.id).move(s, "carriage", 0.45);
+  assert.equal(readout(d, s, {}), "- / 25%");
+  assert.equal(pose(d, press(d, s, "Left", {}), {}).carriage, 1 / 3);
+  assert.equal(pose(d, press(d, s, "Right", {}), {}).carriage, 2 / 3);
+});
+
+test("Puff follows partial strokes without refilling on repeated positions", () => {
+  const d = device("puff_pressure_trainer"),
+    move = instrumentFor(d.id).move;
+  let s = initial();
+  for (const v of [0.3, 0.5, 0.5, 0.1]) s = move(s, "stroke", v);
+  assert.equal(readout(d, s, {}), "5.8 kPa");
+  assert.equal(readout(d, move(s, "stroke", 0.6), {}), "11.6 kPa");
 });

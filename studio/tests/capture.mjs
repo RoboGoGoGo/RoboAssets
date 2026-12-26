@@ -117,6 +117,47 @@ try {
   assert.equal(await output.innerText(), "H 5.00 kg");
   await control("Hold").click();
   assert.equal(await output.innerText(), "0.00 kg");
+  await visit("morrow_wall_calendar&sort=latest");
+  for (const [name, second, last] of [
+    ["Month", "FEB", "DEC"],
+    ["Date", "2", "31"],
+    ["Weekday", "TUE", "SUN"],
+  ]) {
+    const slide = page.getByRole("slider", { name, exact: true });
+    await slide.press("ArrowRight");
+    assert.equal(await slide.getAttribute("aria-valuetext"), second);
+    await slide.press("End");
+    assert.equal(await slide.getAttribute("aria-valuetext"), last);
+  }
+  await visual(["month_tab", "date_edge_0", "weekday_bar_1", "date_tile_30"]);
+  await visit("plover_turnstile&sort=latest");
+  await control("Push through").click();
+  assert.equal(await output.innerText(), "000");
+  await control("Admit").click();
+  await page.getByRole("slider", { name: "Rotor", exact: true }).press("End");
+  await page.waitForFunction(
+    () => document.querySelector(".device-panel output")?.textContent === "001",
+  );
+  await visual(["comb_0", "drum", "rail_2_2", "sleeve_1_3"]);
+  await visit("puff_pressure_trainer&sort=latest");
+  const piston = page.getByRole("slider", { name: "Stroke", exact: true });
+  await piston.press("End");
+  assert.equal(await output.innerText(), "11.6 kPa");
+  await piston.press("Home");
+  await piston.press("End");
+  assert.equal(await output.innerText(), "23.3 kPa");
+  await visual(["palm", "plunger", "line", "receiver"]);
+  await control("Vent").click();
+  assert.equal(await output.innerText(), "0.0 kPa");
+  await visit("lyra_slide_viewer&sort=latest");
+  await control("Power").click();
+  await control("Right").click();
+  assert.equal(await output.innerText(), "2 / 75%");
+  await page
+    .getByRole("slider", { name: "Carriage", exact: true })
+    .press("End");
+  assert.equal(await output.innerText(), "4 / 75%");
+  await visual(["spectrum_3", "bezel", "lens", "tip", "truck"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

@@ -4186,6 +4186,7 @@ lp_storage_console_960mm
 lug_wrench
 luggage_wheel_75mm
 lunchbox
+lyra_slide_viewer
 macaron
 machine_keypad_108mm
 machine_skid
@@ -4360,6 +4361,7 @@ monitor_trolley
 monitor_valet_writing_desk
 mooncake_stamp_68mm
 mooring_winch_202mm
+morrow_wall_calendar
 morse_key
 mortar_spreader_210mm
 mortise_block
@@ -5948,6 +5950,7 @@ platform_cart
 platform_guard
 platform_walkway_940mm
 play_ball
+plover_turnstile
 plug_tray
 plum
 plum_punnet_148mm
@@ -6090,6 +6093,7 @@ protein_shake_bottle
 pruning_caddy
 pruning_saw
 pudding_bowl_220mm
+puff_pressure_trainer
 pull_bar_art_cart
 pull_bar_book_cart
 pull_bar_garden_cart

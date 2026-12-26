@@ -10393,6 +10393,10 @@ aspen_towel_warmer,aspen_towel_warmer,electronics,articulated,,6,pass,,electroni
 mica_jewelry_cleaner,mica_jewelry_cleaner,electronics,articulated,,4,pass,,electronics,simulation,29792,1,14,8,4,0,ultrasonic,4,5
 badger_boot_cleaner,badger_boot_cleaner,electronics,articulated,,3,pass,,electronics,simulation,57638,1,10,4,3,0,bootBrush,2,2
 rowan_ironing_station,rowan_ironing_station,workbenches,articulated,,2,pass,,furniture,simulation,16306,1,8,5,4,0,,0,0
+plover_turnstile,plover_turnstile,electronics,articulated,,3,pass,,electronics,simulation,38252,1,15,7,3,0,turnstile,3,6
+puff_pressure_trainer,puff_pressure_trainer,electronics,articulated,,3,pass,,electronics,simulation,35470,1,17,9,6,0,pressureTrainer,3,4
+lyra_slide_viewer,lyra_slide_viewer,electronics,articulated,,5,pass,,electronics,simulation,66366,1,31,13,4,0,slideViewer,4,4
+morrow_wall_calendar,morrow_wall_calendar,desk_supplies,articulated,,3,pass,,household,simulation,30438,1,59,54,3,0,,0,0
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0
