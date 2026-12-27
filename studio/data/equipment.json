@@ -428,14 +428,14 @@
     "name": "garnet_honey_gate",
     "title": "Garnet honey gate",
     "equipment": {
-      "notes": "Swing the red gate to uncover the outlet above the jar shelf. Reverse to close. The pail and shelf are fixed. No viscosity or liquid simulation.",
-      "active": false,
-      "finding": "The outlet is a dark inset. Model the open passage before using it for dispensing."
+      "notes": "Swing the red gate to uncover the outlet above the jar shelf. Reverse to close. The rectangular settling tank, 28 mm square outlet and jar shelf are fixed. No viscosity or liquid simulation.",
+      "active": true,
+      "finding": "The shutter covers all four corners of the outlet and swings 122° to clear the full 28 mm square passage."
     },
     "size": [
       235.0,
-      290.5,
-      355.0
+      285.0,
+      357.5
     ],
     "materials": [
       "steel",

@@ -6,7 +6,7 @@ The default model library contains **9,463 entries in 465 families**. Studio gro
 
 **Models** also includes a [Laboratory models](http://127.0.0.1:3019/?lab=all) tab. Its [131 groups and 137 trials](../lab-models.md#laboratory-models-in-studio) use separate task IDs, outside both entry counts. Local Studio can simulate edited controls. Existing Extended Models bookmarks open the same trials under Models.
 
-Studio also counts [16 active kitchen mechanisms](http://localhost:3019/?equipment=all) and [5 equipment previews](http://localhost:3019/?reuse=extended&equipment=all) separately. Each [review record](equipment.csv) identifies the closest comparison and the reason for activation or continued review.
+Studio also counts [17 active kitchen mechanisms](http://localhost:3019/?equipment=all) and [4 equipment previews](http://localhost:3019/?reuse=extended&equipment=all) separately. Each [review record](equipment.csv) identifies the closest comparison and the reason for activation or continued review.
 
 All 6,177 [Real Products](http://127.0.0.1:3019/?collection=products) IDs are Active. The [inspection of the 1,829 restored products](real-products.md) covers preview comparisons, native reset, grasp measurements and device controls. Individual issues remain visible.
 

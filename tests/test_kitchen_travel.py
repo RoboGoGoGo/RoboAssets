@@ -67,9 +67,30 @@ def test_rotating_tools_and_guides():
     spit = fixture(equipment.saffron)
     assert spit("prong_0_0", 0.5)[2] == spit("prong_0_1", 0)[2]
     assert spit("basin")[1] < -90
-    gate = fixture(equipment.garnet)
-    assert np.linalg.norm((gate("cover") - gate("opening"))[[0, 2]]) > 43
-    assert np.allclose(gate("cover", 0)[[0, 2]], gate("opening")[[0, 2]])
+
+
+def test_honey_gate_opens_a_clear_path_into_the_tank():
+    model = equipment.garnet.build()
+    parts = {p.name: p for p in model.parts}
+    gate = model.joints[0]
+    cover = parts["cover"]
+    center = np.array(cover.center)
+    # At rest the round shutter covers all four corners of the square throat.
+    for x in (-0.014, 0.014):
+        for z in (0.215, 0.243):
+            assert np.linalg.norm(center[[0, 2]] - [x, z]) < cover.half[0]
+    jamb = parts["jamb_1"]
+    assert center[1] + cover.half[1] == pytest.approx(jamb.center[1] - jamb.half[1])
+    # Check the entire open throat from in front of the handle to the tank interior.
+    low = np.array([-0.014, -0.15, 0.215])
+    high = np.array([0.014, 0, 0.243])
+    matrix = gate.transform(gate.travel)
+    for part in parts.values():
+        xyz, half = np.array(part.center), np.array(part.half)
+        if part.link == gate.name:
+            xyz = (matrix @ [*xyz, 1])[:3]
+            half = abs(matrix[:3, :3]) @ half
+        assert np.any(xyz - half >= high - 1e-9) or np.any(xyz + half <= low + 1e-9), part.name
 
 
 def test_adjustments_retain_alignment():

@@ -1,6 +1,7 @@
 """Individual kitchen review decisions. A new drawing defaults to Extended."""
 
 ACTIVE = {
+    "garnet_honey_gate": "The shutter covers all four corners of the outlet and swings 122° to clear the full 28 mm square passage.",
     "tambour_rotary_flour_sifter": "Both wipers clear the 54 contact wires by 1.25 mm throughout a revolution. The rotating shaft clears the bearing.",
     "cloverleaf_butter_churn": "Six contact bands line the barrel. The dasher clears the bearing and floor during a 106 mm stroke.",
     "cirque_expanding_trivet": "All four shoes retain the rails at full extension with 6.5 mm of overlap. The 166 mm rack widens to 218 mm.",
@@ -21,7 +22,6 @@ ACTIVE = {
 EXTENDED = {
     "pippin_bottle_capper": "The lift seats the crown at 52 mm. The cap is captive, so the fixture cannot test a loose cap or a misaligned bottle.",
     "vireo_screw_cap_tightener": "The chuck rotates without thread advance or a slip limit.",
-    "garnet_honey_gate": "The outlet is a dark inset. Model the open passage before using it for dispensing.",
     "scripta_cookbook_stand": "The page fingers translate but do not apply pressure toward the backrest.",
     "ribbon_kitchen_foil_dispenser": "The reel and cutter move separately with no connected sheet.",
 }
