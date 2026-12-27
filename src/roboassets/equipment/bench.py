@@ -1,7 +1,7 @@
 """Helpers for drawing individual bench fixtures in millimetres and grams."""
 
 from dataclasses import dataclass
-from math import radians, sqrt
+from math import ceil, radians, sqrt
 
 from ..model import Asset, Finish, Joint, Part, Site
 from ..originals.drawing import Drawing, metres
@@ -35,7 +35,16 @@ class Bench(Drawing):
         """Inscribed contact strips for a fixed annular guide on the vertical axis."""
         # Use the nearest edge to bound the bore and the far edge for the outside.
         # Splitting at the tangent keeps the full-width end strips continuous.
-        edges = [inner * i / 10 for i in range(11)]
+        if not 0 < inner < outer or not low < high:
+            raise ValueError("Expected a positive bore, wall thickness and height")
+        # On thin walls, partition by squared distance so neighbouring strips
+        # overlap at the middle radius even close to the tangent.
+        if outer - inner < inner / 4:
+            mid = (inner + outer) / 2
+            count = ceil(inner**2 / (mid**2 - inner**2)) + 1
+            edges = [inner * sqrt(i / count) for i in range(count + 1)]
+        else:
+            edges = [inner * i / 10 for i in range(11)]
         edges.extend(inner + (outer - inner) * i / 5 for i in range(1, 5))
         for i, (a, b) in enumerate(zip(edges, edges[1:], strict=False)):
             start = sqrt(max(0, inner**2 - a**2))

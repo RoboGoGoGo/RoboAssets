@@ -2,7 +2,7 @@ from .bench import Bench, DrawingReview, brass, oak, rubber, steel, walnut
 
 review = DrawingReview(
     "Cloverleaf butter churn",
-    "Cycle the vertical dasher in the stave barrel. The top guide and hoops are fixed. The paddle moves inside the vessel. No cream or phase change is simulated.",
+    "Cycle the vertical dasher in the stave barrel. The bearing, hoops and barrel are fixed. Contact bands approximate the curved wall. The paddle moves inside the vessel. No cream or phase change is simulated.",
     "vesper_coffee_press",
     "A four-wing dasher reciprocates through a narrow bearing in a banded barrel. There is no coffee basket, pump or discharge spout.",
     ("wood", "steel", "brass"),
@@ -46,11 +46,24 @@ def build():
             b(f"rivet_{i}_{k}", walnut, ((-1) ** k * 7, -r - 4, z), (4, 3, 4), 1, "y")
     for i, s in enumerate((-1, 1)):
         b(f"brace_{i}", walnut, (s * 52, 0, 248), (61, 99, 11), 3, solid=True)
-        b(f"shell_{i}", walnut, (0, s * 80, 130), (48, 9, 212), 2, solid=True)
+    # Approximate the stave profile with overlapping strips in each height band.
+    for i, (low, high, bore, rim) in enumerate(
+        (
+            (17, 55, 76, 87),
+            (55, 92, 78, 90),
+            (92, 146, 78, 94),
+            (146, 191, 78, 88),
+            (191, 222, 76, 84),
+            (222, 241, 74, 81),
+        )
+    ):
+        d.sleeve(f"wall_{i}", oak, bore, rim, low, high)
+    d.sleeve("bearing", brass, 12, 19, 236, 261)
     d.turn(
         "collar", brass, 0, 0, [(12, 236), (26, 236), (26, 253), (19, 261), (12, 261), (12, 236)]
     )
-    b("rod", oak, (0, 0, 271), (20, 20, 228), 2, "z", "churn", 82)
+    b("rod", oak, (0, 0, 271), (20, 20, 228), 2, "z", "churn")
+    d.round_contact("churn", oak, (0, 0, 271), 10, 228, 2, 82)
     b("hub", brass, (0, 0, 164), (34, 34, 32), 4, "z", "churn", 62)
     for i, (x, y, z) in enumerate(((106, 17, 158), (17, 106, 170))):
         b(f"blade_{i}", walnut, (0, 0, z), (x, y, 10), 3, link="churn", mass=15)

@@ -277,9 +277,9 @@
     "name": "cloverleaf_butter_churn",
     "title": "Cloverleaf butter churn",
     "equipment": {
-      "notes": "Cycle the vertical dasher in the stave barrel. The top guide and hoops are fixed. The paddle moves inside the vessel. No cream or phase change is simulated.",
-      "active": false,
-      "finding": "The turned barrel has only partial wall contacts around the dasher."
+      "notes": "Cycle the vertical dasher in the stave barrel. The bearing, hoops and barrel are fixed. Contact bands approximate the curved wall. The paddle moves inside the vessel. No cream or phase change is simulated.",
+      "active": true,
+      "finding": "Six contact bands line the barrel. The dasher clears the bearing and floor during a 106 mm stroke."
     },
     "size": [
       194.0,
@@ -306,9 +306,9 @@
     "name": "tambour_rotary_flour_sifter",
     "title": "Tambour rotary flour sifter",
     "equipment": {
-      "notes": "Turn the side crank to sweep a pair of agitators over a fixed wire screen. The curved wall and mesh are display geometry with coarse edge contacts. No flour flow.",
-      "active": false,
-      "finding": "The wire screen and curved wall need contact shapes for loading tasks."
+      "notes": "Turn the side crank to sweep a pair of agitators over a fixed wire screen. The wall and all 54 wires have contact surfaces. Flour flow is omitted.",
+      "active": true,
+      "finding": "Both wipers clear the 54 contact wires by 1.25 mm throughout a revolution. The rotating shaft clears the bearing."
     },
     "size": [
       221.0,
@@ -364,9 +364,9 @@
     "name": "cirque_expanding_trivet",
     "title": "Cirque expanding trivet",
     "equipment": {
-      "notes": "Spread the two halves to support a wider pan. The combs slide independently on the fixed center rails. No thermal transfer or pan is modeled.",
-      "active": false,
-      "finding": "The fingers remain engaged, but the guide shoes need captive profiles for lifting."
+      "notes": "Spread the two halves to support a wider pan. Both combs ride in captive shoes on the center rails. Each has 26 mm of travel. No thermal transfer or pan is modeled.",
+      "active": true,
+      "finding": "All four shoes retain the rails at full extension with 6.5 mm of overlap. The 166 mm rack widens to 218 mm."
     },
     "size": [
       166.0,

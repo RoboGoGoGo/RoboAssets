@@ -1,6 +1,9 @@
 """Individual kitchen review decisions. A new drawing defaults to Extended."""
 
 ACTIVE = {
+    "tambour_rotary_flour_sifter": "Both wipers clear the 54 contact wires by 1.25 mm throughout a revolution. The rotating shaft clears the bearing.",
+    "cloverleaf_butter_churn": "Six contact bands line the barrel. The dasher clears the bearing and floor during a 106 mm stroke.",
+    "cirque_expanding_trivet": "All four shoes retain the rails at full extension with 6.5 mm of overlap. The 166 mm rack widens to 218 mm.",
     "silken_tofu_press": "Twin rear rails support the 131 mm stroke. A 58 mm opening allows front loading and the follower stops 2 mm above the slats.",
     "camellia_tea_sachet_wringer": "The cup stays under the guide lips through its 63 mm stroke. Both stops meet its base and the jaw closes to 2.5 mm.",
     "lento_cake_leveler": "The 264 mm stroke carries the board 10 mm past the wire at each end. The wire adjusts from 14.5 to 94.5 mm above the board.",
@@ -18,9 +21,6 @@ ACTIVE = {
 EXTENDED = {
     "pippin_bottle_capper": "The lift seats the crown at 52 mm. The cap is captive, so the fixture cannot test a loose cap or a misaligned bottle.",
     "vireo_screw_cap_tightener": "The chuck rotates without thread advance or a slip limit.",
-    "cloverleaf_butter_churn": "The turned barrel has only partial wall contacts around the dasher.",
-    "tambour_rotary_flour_sifter": "The wire screen and curved wall need contact shapes for loading tasks.",
-    "cirque_expanding_trivet": "The fingers remain engaged, but the guide shoes need captive profiles for lifting.",
     "garnet_honey_gate": "The outlet is a dark inset. Model the open passage before using it for dispensing.",
     "scripta_cookbook_stand": "The page fingers translate but do not apply pressure toward the backrest.",
     "ribbon_kitchen_foil_dispenser": "The reel and cutter move separately with no connected sheet.",

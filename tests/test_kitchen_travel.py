@@ -96,9 +96,20 @@ def test_adjustments_retain_alignment():
 
 
 @pytest.mark.parametrize(
-    "drawing,prefix,bore", [(equipment.maris, "liner_", 13), (equipment.pippin, "die_", 18)]
+    "drawing,prefix,bore,rim",
+    [
+        (equipment.maris, "liner_", 13, 19),
+        (equipment.pippin, "die_", 18, 25),
+        (equipment.tambour, "shell_", 82, 86),
+        (equipment.tambour, "liner_", 7.5, 16),
+        (equipment.cloverleaf, "bearing_", 12, 19),
+        *[
+            (equipment.cloverleaf, f"wall_{i}_", a, b)
+            for i, (a, b) in enumerate([(76, 87), (78, 90), (78, 94), (78, 88), (76, 84), (74, 81)])
+        ],
+    ],
 )
-def test_guide_covers_all_directions_and_leaves_bore_open(drawing, prefix, bore):
+def test_guide_covers_all_directions_and_leaves_bore_open(drawing, prefix, bore, rim):
     parts = [p for p in drawing.build().parts if p.name.startswith(prefix)]
     assert parts and all(p.collision and not p.visible and p.link == "fixed" for p in parts)
     center = np.array([p.center[:2] for p in parts]) * 1000
@@ -106,7 +117,8 @@ def test_guide_covers_all_directions_and_leaves_bore_open(drawing, prefix, bore)
     nearest = np.maximum(abs(center) - half, 0)
     assert np.linalg.norm(nearest, axis=1).min() == pytest.approx(bore)
     angle = np.radians(np.arange(360))
-    samples = np.column_stack((np.sin(angle), np.cos(angle))) * (bore + 2)
+    assert np.linalg.norm(abs(center) + half, axis=1).max() <= rim + 1e-7
+    samples = np.column_stack((np.sin(angle), np.cos(angle))) * ((bore + rim) / 2)
     assert (abs(samples[:, None] - center) <= half + 1e-7).all(axis=2).any(axis=1).all()
 
 
@@ -167,3 +179,28 @@ def test_decorating_and_leveling_datums():
             track = level(f"track_{i}")
             assert shoe[0] == track[0] and shoe[2] - 4.5 == track[2] + 4.5
             assert abs(shoe[1]) + 73.5 < 217
+
+
+def test_trivet_shoes_retain_rails_through_extension():
+    trivet = fixture(equipment.cirque)
+    for i in range(2):
+        for j in range(2):
+            rail = trivet(f"rail_{j}")
+            for f in np.linspace(0, 1, 27):
+                shoe = trivet(f"keeper_{i}_{j}", f)
+                assert abs(shoe[0]) + 1.5 <= 61.5
+                assert shoe[1] == rail[1]
+                assert rail[2] - 4 - (shoe[2] + 1.1) == pytest.approx(0.5)
+                for k in (0, 1):
+                    cheek = trivet(f"cheek_{i}_{j}_{k}", f)
+                    assert abs(cheek[1] - rail[1]) - 1.5 - 6.5 == 0.5
+
+
+def test_sifter_has_a_contact_grid_below_both_wipers():
+    model = equipment.tambour.build()
+    mesh = [p for p in model.parts if p.name.startswith(("warp_", "weft_"))]
+    assert len(mesh) == 54 and all(p.visible and p.collision for p in mesh)
+    top = max(p.center[2] + p.half[2] for p in mesh)
+    for part in model.parts:
+        if part.name.startswith("wiper_"):
+            assert part.center[2] - part.half[2] - top == pytest.approx(0.00125)
