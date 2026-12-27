@@ -1,3 +1,4 @@
+import { constructionPacks, ledger } from "./construction.mjs";
 import {
   workbenchPacks,
   originalPacks,
@@ -17,6 +18,8 @@ export function catalogState(version) {
   const inputs = [
     "scripts/catalog-cache.mjs",
     "scripts/prepare.mjs",
+    "scripts/construction.mjs",
+    ledger,
     "public/reviews/striking-studies.zip",
     "scripts/release.mjs",
     "../browser/unpack.mjs",
@@ -33,6 +36,7 @@ export function catalogState(version) {
     "../docs/environments.zip",
     `../docs/studio-meshes-${version}.json.gz`,
     ...[
+      ...constructionPacks,
       "browser",
       "robots",
       "visuals",

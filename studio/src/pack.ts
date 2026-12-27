@@ -61,6 +61,24 @@ export async function collect(
   const captures = objects.flatMap((id) => {
     const item = catalog.byName.get(id);
     if (
+      item?.kind === "model" &&
+      item.supplement === "construction" &&
+      item.quality
+    )
+      return [
+        {
+          id,
+          source: item.quality.origin.source,
+          credit:
+            "LDraw · " +
+            item.quality.origin.creator +
+            " and contributors listed in the GLB",
+          license: "https://creativecommons.org/licenses/by/4.0/",
+          changes:
+            "Triangulated, centered, converted to metres and recolored. Separate rigid proxy.",
+        },
+      ];
+    if (
       item?.kind !== "model" ||
       item.quality?.definition !== "data/captures.json"
     )

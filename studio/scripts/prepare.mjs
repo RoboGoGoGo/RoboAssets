@@ -1,3 +1,4 @@
+import { addConstruction } from "./construction.mjs";
 import { applyStatus } from "./status.mjs";
 import {
   workbenchPacks,
@@ -59,7 +60,9 @@ if (process.argv.includes("--if-needed")) {
     assert.equal(manifest.version, version);
     applyStatus(
       Object.fromEntries(
-        manifest.items.filter((m) => m.quality).map((m) => [m.name, m.quality]),
+        manifest.items
+          .filter((m) => m.quality && m.supplement !== "construction")
+          .map((m) => [m.name, m.quality]),
       ),
     );
     const tmp = path + "." + process.pid + ".tmp";
@@ -168,7 +171,9 @@ const models = new Set(
   entries.filter((r) => r.kind === "Models").map((r) => r.name),
 );
 const index = cached
-  ? cached.items.filter((i) => i.supplement !== "workbench")
+  ? cached.items.filter(
+      (i) => i.supplement !== "workbench" && i.supplement !== "construction",
+    )
   : [];
 const configurations = cached?.configurations ?? [];
 const names = new Set([...index, ...configurations].map((i) => i.name));
@@ -438,6 +443,7 @@ const downloads = [
 for (const name of ["LICENSE", "LICENSE-CONTENT"])
   writeChanged(`${root}/${name}.txt`, readFileSync(`../${name}`));
 writeChanged(`${root}/notices.txt`, notices());
+addConstruction(index, folder, version, writeChanged);
 const manifest = gzipSync(
   JSON.stringify({
     version,

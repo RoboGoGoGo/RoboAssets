@@ -2,7 +2,7 @@
 
 [Open Studio](http://127.0.0.1:3019/) · [Active model IDs](active-ids.txt) · [Status of every preset](../../src/roboassets/data/catalog_status.json) · [Extended Models](http://127.0.0.1:3019/?reuse=extended)
 
-The default model library contains **9,463 entries in 465 families**. Studio groups shared constructions after filtering. All five published widths of an adjustable line share the same status. The 11,322 extended entries remain accessible by ID so existing projects still load. One [adjustable striking tool](geometry-product.md) replaces ten historical head entries on the Active page. All 50 size and head presets retain their IDs. The full release below counts the original lines separately.
+The default model library contains **9,463 entries in 465 families**. Studio groups shared constructions after filtering. All five published widths of an adjustable line share the same status. Studio shows 13,522 Extended entries including 2,200 [construction parts](../construction.md). The release audit below covers the 11,322 original extended entries. All remain accessible by ID. One [adjustable striking tool](geometry-product.md) replaces ten historical head entries on the Active page. All 50 size and head presets retain their IDs. The full release below counts the original lines separately.
 
 All 6,177 [Real Products](http://127.0.0.1:3019/?collection=products) IDs are Active. The [inspection of the 1,829 restored products](real-products.md) covers preview comparisons, native reset, grasp measurements and device controls. Individual issues remain visible.
 

@@ -19,10 +19,17 @@ try {
   };
   await page.goto(origin);
   await main.getByText("Extended Models", { exact: true }).click();
-  await link("All extended models 11,322").waitFor();
+  await link("All extended models 13,522").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Extended Models");
   await page.waitForTimeout(600);
   await capture("archive");
+  await link("Construction parts 2,200").click();
+  await page.getByRole("searchbox").fill("ldraw_6572");
+  await page.locator(".card h3 a").first().click();
+  await page
+    .getByRole("link", { name: "Download this pack of 200 parts" })
+    .waitFor();
+  await main.getByText("Extended Models", { exact: true }).click();
   await link("Furniture with props 401").click();
   await page.getByRole("searchbox").fill("bouquet_supply_floral_counter");
   await page.locator(".card h3 a").first().click();

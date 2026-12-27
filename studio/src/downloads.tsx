@@ -20,7 +20,7 @@ export function Downloads() {
     quality: [
       "Catalog audit",
       "family_sedan",
-      "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for every preset. Includes CSV and JSON.",
+      "Model origins, creators, licenses, product sources, model estimates, actions, collision shapes, grasp annotations and possible duplicates for the base release. Includes CSV and JSON.",
     ],
     throwing100: [
       "Pottery wheels",
@@ -715,6 +715,13 @@ export function Downloads() {
           })}
         </div>
         <aside className="guide">
+          <h2>Construction parts</h2>
+          <p>
+            Open a <Link to={{ reuse: "construction" }}>construction part</Link>{" "}
+            to download its pack of 200. The GLB includes the LDraw credits. The
+            GGG contains the rigid box and grasp points.
+          </p>
+          <hr />
           <h2>Model origin</h2>
           <p>
             Created by RoboAssets means we built the geometry. A reference

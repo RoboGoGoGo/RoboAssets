@@ -40,6 +40,8 @@ export interface Model extends Base {
   family: string;
   line?: string;
   supplement?: string;
+  title?: string;
+  pack?: string;
   handle?: string;
   quality?: {
     origin: ModelOrigin;
@@ -224,7 +226,8 @@ export function format(n: number) {
 export function dimensions(r: Item) {
   return r.size.map((v) => format(v)).join(" × ") + " mm";
 }
-export function label(id: string) {
+export function label(id: string): string {
+  if (id.startsWith("ldraw_")) return "LDraw " + label(id.slice(6));
   if (id === "rg_mobile_duo") return "RG Mobile Duo";
   if (id === "mobile_panda") return "Mobile Panda";
   if (/^tripod_[ab]$/.test(id)) return "Tripod " + id.at(-1)!.toUpperCase();
@@ -240,6 +243,7 @@ export function label(id: string) {
 export const shapes: Record<string, { title: string; distinction: string }> =
   reviewedShapes;
 export function itemTitle(item: Item) {
+  if (item.kind === "model" && item.title) return item.title;
   if (item.kind === "model" && shapes[item.name]?.title)
     return shapes[item.name].title;
   if (
@@ -351,6 +355,7 @@ const overrides: Record<string, Category> = {
 };
 export function category(model: Model): Category {
   const f = model.family;
+  if (model.supplement === "construction") return "hardware";
   if (f.endsWith("_fleet")) return "vehicles";
   if (f.endsWith("_cases")) return "storage";
   if (/(?:_adapters|_mounts|_slides)$/.test(f)) return "hardware";
@@ -365,6 +370,11 @@ export const featured = [
   "seven_axis_cobot",
   "robot_dog",
   "dexterous_right_hand",
+  "ldraw_6572",
+  "ldraw_58088",
+  "ldraw_4733",
+  "ldraw_11299",
+  "ldraw_37695",
   "jack_hand_plane_67mm",
   "tomato_punnet_148mm",
   "scara_pick_robot",
@@ -482,6 +492,8 @@ export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
 export const holds = {
+  construction:
+    "Rigid construction part with estimated mass and a box collider. Openings and sockets are filled in the physics model.",
   furnished: "Furniture includes separate objects or equipment",
   grid: "10 × 10 template combination",
   modular: "Modular combination",
@@ -492,6 +504,7 @@ export const holds = {
 } as const;
 export type CatalogStatus = "active" | keyof typeof holds;
 export const reasons = {
+  construction: "Construction parts",
   review: "Geometry & product",
   grasp: "Grasp points",
   preview: "Similar previews",
@@ -811,6 +824,7 @@ function terms(item: Item) {
       ? [
           categories[category(item)],
           item.supplement,
+          item.title,
           item.handle,
           item.family === "refrigerators"
             ? "fridge refrigerator cold storage textured pbr"

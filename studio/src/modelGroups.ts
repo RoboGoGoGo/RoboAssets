@@ -5,6 +5,8 @@ import type { Item, Model, Route } from "./catalog.ts";
 import { holds, normalizeScope } from "./catalog.ts";
 
 export const guidance = {
+  construction:
+    "Inspect the CAD mesh and collision box, or try a drop or grip test. These individual pieces do not simulate snapping or assembled joints.",
   review:
     "Check the silhouette, dimensions and controls against the product or the closest design. Document real differences or fix the shared geometry.",
   grasp:

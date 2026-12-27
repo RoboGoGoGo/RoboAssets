@@ -142,6 +142,7 @@ export function Detail({ item }: { item: Item }) {
 
   const layout = item.kind !== "model";
   const adjustable = !layout && !!item.line;
+  const reuse = isExtended(route) ? route.reuse : undefined;
   const usage = asset && (
     <Usage key={route.instance} item={item} asset={asset} />
   );
@@ -157,7 +158,7 @@ export function Detail({ item }: { item: Item }) {
   };
   const share = href({
     id: item.name,
-    reuse: isExtended(route) ? route.reuse : undefined,
+    reuse,
     instance: layout && settings.selected ? settings.selected : undefined,
   });
   const subtitle = parent
@@ -317,7 +318,7 @@ export function Detail({ item }: { item: Item }) {
                 <ElectronicsNote item={item} />
                 {item.quality.origin && (
                   <p className="model-credit">
-                    <Link to={{ origin: item.quality.origin.kind }}>
+                    <Link to={{ reuse, origin: item.quality.origin.kind }}>
                       {originLabel(item.quality.origin)}
                     </Link>
                     {" · "}
@@ -340,11 +341,11 @@ export function Detail({ item }: { item: Item }) {
                   </p>
                 )}
                 <p>
-                  <Link to={{ collection: item.quality.collection }}>
+                  <Link to={{ reuse, collection: item.quality.collection }}>
                     {collections[item.quality.collection]}
                   </Link>
                   {" · "}
-                  <Link to={{ q: item.quality.grade }}>
+                  <Link to={{ reuse, q: item.quality.grade }}>
                     {item.quality.grade}
                   </Link>
                   {" · "}

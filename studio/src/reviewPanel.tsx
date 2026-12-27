@@ -255,6 +255,11 @@ export function ReviewNote({
       )}
       {(active || reason === "review") && <GeometryCheck item={item} />}
       <p>{guidance[reason]}</p>
+      {reason === "construction" && item.pack && (
+        <a className="link-text" download href={catalog.base + item.pack}>
+          Download this pack of 200 parts
+        </a>
+      )}
       {!active && (
         <Link className="link-text" to={family}>
           Review {label(item.family)} in Extended Models

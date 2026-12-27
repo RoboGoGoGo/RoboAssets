@@ -13,6 +13,15 @@ remain under the software license. Attribute the relevant RoboGoGoGo project
 and contributors, retain the source link and license notice, and identify
 modifications.
 
+## Construction parts
+
+The [construction packs](docs/construction.md) adapt geometry from the
+[LDraw official parts library](https://library.ldraw.org/) under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [inventory](src/roboassets/data/construction.json) names the principal
+author of each part. Each GLB lists file contributors, source and changes
+in `asset.extras`. Retain those credits and identify further changes.
+
 ## Object library
 
 The [inventory](docs/captures.csv) lists each source, author, license and conversion checksum.

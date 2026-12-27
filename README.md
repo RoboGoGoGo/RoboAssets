@@ -12,7 +12,7 @@
 
 [Operate 828 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
-[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. Use `ra.designs(scope="extended")` to browse them in Python or `ra.search(scope="extended")` to include every width. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
+[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **13,522 entries** in Studio. The [2,200 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the new parts and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all) under Extended Models to browse 137 experiments in 131 groups. Compare a [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift) with one pad open against a two-pad lift, then download the [model, task and replay](docs/lab-models.md#extended-models).
 
@@ -172,13 +172,13 @@ assert state[world.key("right.load", "current")] == 0
 
 ## Browse collections
 
-Each preset belongs to one collection. The counts below include Extended Models. [All designs](http://127.0.0.1:3019/) shows the active library by default.
+Each preset belongs to one collection. The counts below include Extended Models in Studio. [All designs](http://127.0.0.1:3019/) shows the active library by default.
 
 | Studio collection | Python key | Presets | Contents |
 | --- | --- | ---: | --- |
 | [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. The default [Active view](http://127.0.0.1:3019/?collection=products) groups shared constructions into 5,230 cards. [See how to select a variant](docs/reviews/real-products.md#using-a-model). |
 | [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,088 | Adjustable widths, interchangeable grips, storage cases and configurable trucks. |
-| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 11,169 | Custom mechanical fixtures, robots, scene props and other standalone models. |
+| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 13,369 | 11,169 base models including fixtures, robots and scene props, plus 2,200 [construction parts](docs/construction.md). |
 
 ```python
 import roboassets as ra
@@ -267,7 +267,7 @@ Every new preset needs a real product name and a direct manufacturer or retailer
 
 ### Check the evidence for a model
 
-The [catalog audit](docs/quality-0.21.0.zip) covers all 25,434 presets across 20,794 designs and 607 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
+The [catalog audit](docs/quality-0.21.0.zip) covers the 25,434 base presets across 20,794 designs and 607 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |

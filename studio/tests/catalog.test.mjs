@@ -35,6 +35,11 @@ import {
 const catalog = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
 );
+const construction = new Map(
+  JSON.parse(readFileSync("../src/roboassets/data/construction.json")).map(
+    (row) => [row.name, row],
+  ),
+);
 const { items, models, byName, base } = catalog;
 const read = (file) => readFileSync("public" + base + file);
 const packet = (id) => JSON.parse(read(id + ".json"));
@@ -42,13 +47,18 @@ const packet = (id) => JSON.parse(read(id + ".json"));
 const search = (route, saved = []) =>
   catalog.search({ reuse: "all", ...route }, new Set(saved)).result;
 const ids = (route) => search(route).map((m) => m.name);
+// These offsets describe the original release before the supplementary packs.
+const releaseOrder = () =>
+  ids({ sort: "latest" }).filter(
+    (id) => !["workbench", "construction"].includes(byName.get(id).supplement),
+  );
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 25434);
-  assert.equal(catalog.filterOptions("all").family.length, 607);
-  assert.equal(catalog.designs.length, 20794);
+  assert.equal(models.length, 27634);
+  assert.equal(catalog.filterOptions("all").family.length, 663);
+  assert.equal(catalog.designs.length, 22994);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -352,7 +362,7 @@ test("decode every packet and reconcile native parts, markings, hinges and place
 test("model origin filters by geometry authorship independently of product evidence", () => {
   const created = ids({ origin: "created" });
   const adapted = ids({ origin: "adapted" });
-  assert.equal(adapted.length, 1001);
+  assert.equal(adapted.length, 3201);
   assert.equal(created.length + adapted.length, catalog.designs.length);
   assert.equal(new Set([...created, ...adapted]).size, catalog.designs.length);
   assert(adapted.includes("rg_mobile_duo"));
@@ -779,7 +789,10 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
   const audit = JSON.parse(
     new TextDecoder().decode(unzipSync(read(pack.file))["quality.json"]),
   );
-  assert.equal(Object.keys(audit.items).length, models.length);
+  assert.equal(
+    Object.keys(audit.items).length + construction.size,
+    models.length,
+  );
   // The published evidence is independent of mutable Studio review decisions.
   const statuses = JSON.parse(
     readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
@@ -789,6 +802,15 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
   );
   for (const model of models) {
     const { status, review, ...evidence } = model.quality;
+    const part = construction.get(model.name);
+    if (part) {
+      assert.equal(status, "construction");
+      assert.equal(evidence.origin.creator, part.creator);
+      assert.equal(evidence.grade, "Q0");
+      assert.equal(model.title, part.title);
+      assert.equal(evidence.mass, part.mass * 1000);
+      continue;
+    }
     assert.deepEqual(evidence, audit.items[model.name], model.name);
     assert.equal(status, statuses[model.name], model.name);
     assert.equal(review, reviews[model.name], model.name);
@@ -815,7 +837,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 11169);
+  assert.equal(ids({ collection: "simulation" }).length, 13369);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const [id, collection] of [
     ["mustard_jar_90mm", "parametric"],
@@ -978,9 +1000,7 @@ for (const [batch, offset, count, includes] of [
   ["ikea assortment", 11000, 2390, (id) => id.startsWith("ikea")],
 ])
   test(`${batch} resolves every model and archive in Latest order`, () => {
-    const latest = ids({ sort: "latest" })
-      .filter((id) => byName.get(id).supplement !== "workbench")
-      .slice(offset, offset + count);
+    const latest = releaseOrder().slice(offset, offset + count);
     assert.deepEqual(new Set(latest), new Set(ids({ q: batch })));
     const names = new Set();
     for (const pack of catalog.downloads.filter((p) => includes(p.id))) {
@@ -1077,11 +1097,7 @@ for (const id of [
             "home200",
           ].indexOf(id);
       assert.deepEqual(
-        new Set(
-          ids({ sort: "latest" })
-            .filter((id) => byName.get(id).supplement !== "workbench")
-            .slice(start, start + 200),
-        ),
+        new Set(releaseOrder().slice(start, start + 200)),
         new Set(found.map((item) => item.name)),
       );
     }
@@ -1155,8 +1171,8 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert.equal(result.length, active.size);
     assert(result.every((m) => m.quality.status === "active"));
   }
-  assert.equal(browse({ reuse: "archive" }).total, 11322);
-  assert.equal(browse({ reuse: "exclude" }).total, 8854);
+  assert.equal(browse({ reuse: "archive" }).total, 13522);
+  assert.equal(browse({ reuse: "exclude" }).total, 11054);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
   const desk = "spool_tree_supply_sewing_desk";
@@ -1172,6 +1188,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
 
 test("every published preset has one status and widths inherit their design status", () => {
   const groups = {
+    construction: 2200,
     grid: 7700,
     furnished: 401,
     modular: 2940,
@@ -1204,7 +1221,11 @@ test("every published preset has one status and widths inherit their design stat
   }
   assert.deepEqual(seen, new Set(ids({ reuse: "all" })));
   for (const m of models) {
-    assert.equal(m.quality.status, statuses[m.name], m.name);
+    assert.equal(
+      m.quality.status,
+      construction.has(m.name) ? "construction" : statuses[m.name],
+      m.name,
+    );
     const line = catalog.widths.get(m.name);
     if (line) assert.equal(line[0].quality.status, m.quality.status, m.name);
   }

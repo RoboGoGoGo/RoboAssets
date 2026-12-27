@@ -255,6 +255,11 @@ objects = ra.place_environment(
     widths_mm={"${instance}": ${width}},
 )`;
   }
+  if (item.kind === "model" && item.supplement === "construction")
+    return `from roboassets import construction_parts
+
+model = construction_parts.load("${item.name}")
+obj = construction_parts.visual("${item.name}")  # GLB bytes from the local pack`;
   if (isRoadVehicle(item))
     return `import roboassets as ra
 
