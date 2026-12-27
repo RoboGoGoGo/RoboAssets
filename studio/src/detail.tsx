@@ -1,3 +1,4 @@
+import { equipmentMeasurement } from "./measureEquipment";
 import { EquipmentControls } from "./equipment";
 import { quince, sliceThickness } from "./prototypes";
 import { StrikePanel } from "./strikePanel";
@@ -211,6 +212,10 @@ export function Detail({ item }: { item: Item }) {
   const displayed = session
     ? { ...settings, fractions: session.fractions, feedback: session.feedback }
     : settings;
+  const measurement =
+    equipment &&
+    asset &&
+    equipmentMeasurement(asset, displayed.fractions, settings.edits?.scale);
   const furniture = useFurniture(item, asset, settings, update);
   function select(name: string) {
     if (furniture?.select(name)) return;
@@ -315,6 +320,12 @@ export function Detail({ item }: { item: Item }) {
                   · {equipment.notes}
                 </p>
                 <p>{equipment.finding}</p>
+                {measurement && (
+                  <p>
+                    {measurement.label}{" "}
+                    <output>{measurement.mm.toFixed(1)} mm</output>
+                  </p>
+                )}
                 {item.name === quince.name && (
                   <p>
                     Slice thickness{" "}

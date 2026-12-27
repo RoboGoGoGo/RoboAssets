@@ -1,3 +1,4 @@
+import { equipmentMeasurement } from "../src/measureEquipment.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -36,9 +37,13 @@ test("Quince has independent bow and fence controls without changing release cou
       transforms.get("bow"),
     );
     assert.ok(wire.y > 0.2);
-    assert.ok(
-      Math.abs((face.x - wire.x) * 1000 - sliceThickness(fraction)) < 1e-8,
-    );
+    for (const scale of [0.75, 1, 1.25]) {
+      assert.ok(
+        Math.abs(
+          (face.x - wire.x) * 1000 * scale - sliceThickness(fraction, scale),
+        ) < 1e-8,
+      );
+    }
   }
   for (const joint of asset.model.joints) {
     const m = mechanism(asset, quince.behavior, joint);
@@ -128,4 +133,40 @@ test("all equipment joints have native handles and complete travel in Studio", (
     }
   }
   assert.equal(count, 32);
+});
+
+test("equipment readings follow the moving faces, including scaled and asymmetric poses", () => {
+  const examples = [
+    ["maris_potato_ricer", 120.5, 1.5],
+    ["silken_tofu_press", 133, 2],
+    ["lento_cake_leveler", 14.5, 94.5],
+    ["camellia_tea_sachet_wringer", 39.5, 2.5],
+    ["cirque_expanding_trivet", 166, 218],
+    ["pippin_bottle_capper", 52, 0],
+    ["scripta_cookbook_stand", 280, 52],
+  ];
+  for (const [id, start, end] of examples) {
+    const asset = decodeAsset(
+      JSON.parse(readFileSync("public/prototypes/" + id + ".json")),
+      prototypeFor(id),
+    );
+    for (const f of [0, 0.25, 0.5, 1]) {
+      const fractions = Object.fromEntries(
+        asset.joints.map((j) => [j.name, f]),
+      );
+      for (const scale of [0.75, 1, 1.25]) {
+        const { label, mm } = equipmentMeasurement(asset, fractions, scale);
+        assert.ok(
+          label && Math.abs(mm - (start + (end - start) * f) * scale) < 1e-7,
+          id,
+        );
+      }
+    }
+    if (id === "cirque_expanding_trivet") {
+      assert.equal(
+        equipmentMeasurement(asset, { left: 1 }).mm.toFixed(1),
+        "192.0",
+      );
+    }
+  }
 });

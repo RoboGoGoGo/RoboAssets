@@ -775,6 +775,18 @@ try {
   assert.equal(await range("Fence").inputValue(), "0");
   await page.goto(origin + "/?reuse=extended");
   await link("Equipment previews (4)").click();
+  await page
+    .locator(".lab-card")
+    .filter({ hasText: "Pippin bottle capper" })
+    .click();
+  await ready("pippin_bottle_capper");
+  const clearance = page.locator(".room-summary");
+  await clearance.getByText("52.0 mm").waitFor();
+  await button("Raise").click();
+  await clearance.getByText("0.0 mm", { exact: true }).waitFor();
+  await button("Reset equipment").click();
+  await clearance.getByText("52.0 mm").waitFor();
+  await link("Kitchen equipment").click();
   await link("All designs (21)").click();
   await button("Working poses").click();
   await page.getByRole("searchbox").fill("fry cutter");

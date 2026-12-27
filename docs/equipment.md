@@ -8,6 +8,8 @@ The first kitchen batch adds 20 original mechanisms alongside the updated Quince
 
 Select **Working poses** to compare the gallery with the resting positions. Open a design and try the action buttons. In **Motion preview**, drag a joint to any intermediate position or test an applied force. **Reset equipment** returns every joint to its starting position. For the [fry cutter](http://localhost:3019/?equipment=all&id=lotte_fry_cutter), check how the 25 fingers pass through the grid. On the [drying fan](http://localhost:3019/?equipment=all&id=fettuccia_pasta_drying_fan), move each arm separately.
 
+Eight designs display a live measurement. Try **Raise** on [Pippin](http://localhost:3019/?reuse=extended&equipment=all&id=pippin_bottle_capper) and watch the gap drop from 52 mm to zero. On the [expanding trivet](http://localhost:3019/?equipment=all&id=cirque_expanding_trivet), spread one side for 192 mm or both for 218 mm. Quince displays slice thickness. The ricer, tofu press, tea wringer, cake leveler and cookbook stand show the working clearance, height or spacing. All readings follow the selected scale.
+
 The fixtures have fixed bases. A movement test measures mechanism travel. It does not establish food processing, breakage, threaded contact, liquid flow or safe operating loads. Each entry describes its omissions. The downloadable ZIP contains the GLB mesh, native GGG model with joints, both views, notes, inventory and attribution.
 
 The [Maris ricer](http://localhost:3019/?equipment=all&id=maris_potato_ricer) passed review after its brass sleeve and steel ram received separate contact surfaces. The native solver uses strips to approximate the ricer and capper bores, churn barrel and sifter walls. Tests verify the minimum opening and check for gaps at one-degree intervals around each wall. Each tool has its own grip, stroke and stop.
@@ -28,6 +30,22 @@ bench.reset()
 ~~~
 
 Install RoboPhysics for the world example. Use `equipment.names()` for the complete collection, `equipment.names("active")` or `equipment.names("extended")` for one list, and `equipment.assessment(name)` for a status and a reason. New drawings start in Extended Models. Record the [individual review](../src/roboassets/equipment/review.py) before promotion. The review records give the closest existing design considered for each mechanism and explain the differences. The kitchen inventory includes the original Quince ID once.
+
+## Expansion plan
+
+The goal is 500 distinct additions. The first 20 new IDs are in the [inventory](reviews/equipment.csv). Quince was already present. The existing design, review repairs, size settings and finish options contribute zero to that target.
+
+| Category | Planned | New designs delivered | Remaining |
+| --- | ---: | ---: | ---: |
+| Kitchen | 120 | 20 | 100 |
+| Workshop | 100 | 0 | 100 |
+| Industrial | 100 | 0 | 100 |
+| Laboratory | 80 | 0 | 80 |
+| Warehouse and logistics | 60 | 0 | 60 |
+| Gardening | 40 | 0 | 40 |
+| Total | 500 | 20 | 480 |
+
+The four previews count as delivered models in Extended Models. For activation, Pippin still needs a loose-cap loading check, Vireo needs threaded advance or a slip limit, Scripta needs page pressure, and Ribbon needs a sheet connecting its reel and cutter.
 
 ## Release checks
 
