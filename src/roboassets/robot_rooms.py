@@ -28,27 +28,29 @@ def shell(floor, back, left):
 def _apartment():
     return (
         *shell(
-            "oak_apartment_floor",
-            "panel_door batten_wall curtained_bay acoustic_wall",
-            "wainscot_wall french_bay peg_wall",
+            "studio_oak_floor",
+            "panel_door batten_wall curtained_bay acoustic_wall plain_wall",
+            "wainscot_wall french_bay peg_wall wainscot_wall",
         ),
-        ("loveseat", 160, 1440, 0, 0),
-        ("end_table", -890, 1480, 0, 0),
-        ("mushroom_lamp", -890, 1480, 582, 0),
-        ("floor_reading_lamp", 1200, 1560, 0, 0),
-        ("reading_chair", -1230, 320, 0, 1),
+        ("loveseat", 160, 1860, 0, 0),
+        ("end_table", -890, 1900, 0, 0),
+        ("mushroom_lamp", -890, 1900, 582, 0),
+        ("floor_reading_lamp", 1200, 1980, 0, 0),
+        ("reading_chair", -1930, 320, 0, 1),
         ("coffee_table", 160, 186, 0, 0),
         ("folded_throw", -86, 186, 428, 0),
         ("television_remote", 311, 180, 428, 0),
         ("remote_caddy", 535, 180, 428, 0),
-        ("library_bookcase", -2500, -990, 0, 1),
-        ("low_credenza", 2430, -930, 0, -1),
-        ("paper_lantern", 2430, -465, 526, -1),
-        ("entry_console", -990, -1850, 0, 2),
-        ("valet_tray", -1160, -1850, 760, 2),
-        ("bedside_lamp", -706, -1850, 760, 2),
-        ("vacuum_dock", 1640, 2070, 0, 0),
+        ("library_bookcase", -3200, -990, 0, 1),
+        ("low_credenza", 3080, -930, 0, -1),
+        ("paper_lantern", 3080, -465, 526, -1),
+        ("entry_console", -990, -2100, 0, 2),
+        ("valet_tray", -1160, -2100, 760, 2),
+        ("bedside_lamp", -706, -2100, 760, 2),
+        ("vacuum_dock", 1640, 2490, 0, 0),
         ("vacuum_robot", 1640, -684, 0, 0),
+        ("potted_rubber_tree", 3040, 2070, 0, 0),
+        ("reference_volumes", -3200, -785, 19, 1),
     )
 
 
@@ -66,8 +68,8 @@ def cafe_table(x, y):
 def _cafe():
     return (
         *shell(
-            "cafe_tile_floor",
-            "service_door tile_wall pass_through_bay tile_wall picture_bay",
+            "terrazzo_lobby_floor",
+            "tile_wall tile_wall pass_through_bay tile_wall glass_slider",
             "plain_wall storefront_bay picture_bay",
         ),
         ("coffee_station", -1170, 2360, 0, 0),
@@ -79,8 +81,8 @@ def _cafe():
         ("braided_loaf", 716, 2310, 929, 0),
         ("plate_stacker", 1580, 2295, 900, 0),
         ("dish_return_station", 2530, 2360, 0, 0),
-        *cafe_table(-2080, -1280),
-        *cafe_table(1750, -1280),
+        *cafe_table(-2570, -1430),
+        *cafe_table(2010, -1430),
         ("service_robot_dock", -85, 2580, 0, 0),
         ("tray_service_robot", -85, -612, 0, 0),
         # Independent payloads placed on the actual mat faces of the serving robot.
@@ -88,6 +90,10 @@ def _cafe():
         ("cup", -18, -652, 865, 0),
         ("berry_tart", -85, -652, 592, 0),
         ("butter_waffle", -85, -652, 319, 0),
+        ("wash_station", -2650, 2300, 0, 0),
+        ("wire_tote", -2800, 2250, 215, 0),
+        ("standing_lectern", 3460, -2210, 0, -1),
+        ("potted_rubber_tree", 3580, 900, 0, 0),
     )
 
 
@@ -98,23 +104,25 @@ def _meeting():
             "office_door notice_wall mullion_bay acoustic_wall",
             "plain_wall picture_bay acoustic_wall",
         ),
-        ("conference_table", -330, -80, 0, 0),
+        ("conference_table", -690, -80, 0, 0),
         *(
             ("classroom_chair", x, y, 0, turn)
-            for x in (-1090, -330, 430)
+            for x in (-1450, -690, 70)
             for y, turn in ((-884, 2), (724, 0))
         ),
-        ("laptop", -952, 115, 767, 2),
-        ("laptop", 360, -238, 767, 0),
-        ("sticky_notes", -676, -245, 767, 0),
-        ("cup", 553, 145, 767, 2),
-        ("whiteboard_stand", -2390, -446, 0, 1),
-        ("printer_station", 2155, -1620, 0, -1),
+        ("laptop", -1312, 115, 767, 2),
+        ("laptop", 0, -238, 767, 0),
+        ("sticky_notes", -1036, -245, 767, 0),
+        ("cup", 193, 145, 767, 2),
+        ("whiteboard_stand", -2470, -496, 0, 1),
+        ("printer_station", 2485, -1620, 0, -1),
         ("low_credenza", -360, 1775, 0, 0),
         ("desk_phone", -885, 1770, 526, 0),
         ("desk_lantern", 201, 1760, 526, 0),
         ("service_robot_dock", 2590, -140, 0, -1),
         ("telepresence_robot", 1360, -140, 0, -1),
+        ("tabletop_radio", -315, 1775, 526, 0),
+        ("potted_rubber_tree", 2460, 1720, 0, 0),
     )
 
 
@@ -128,20 +136,22 @@ def _lobby():
         ("reception_desk", -807, 1780, 0, 2),
         ("monitor", -1210, 1710, 921, 2),
         ("desk_phone", -206, 1870, 921, 2),
-        ("standing_lectern", -2220, 1100, 0, 0),
+        ("standing_lectern", -2840, 1220, 0, 0),
         ("club_settee", -3070, -1100, 0, 1),
         ("end_table", -3070, 290, 0, 1),
         ("paper_lantern", -3070, 290, 582, 1),
         ("coffee_table", -1830, -1120, 0, 1),
-        ("cabin_spinner", -2455, -2230, 0, 0),
-        ("checked_suitcase", -1940, -2230, 0, 0),
+        ("cabin_spinner", -2725, -2340, 0, 0),
+        ("checked_suitcase", -2210, -2340, 0, 0),
         ("backless_settee", 2170, -2020, 0, 2),
         ("overnight_roller", 3290, -1920, 0, -1),
         ("floor_reading_lamp", 3190, 2240, 0, 0),
         ("service_robot_dock", 955, 2470, 0, 0),
         ("concierge_robot", 955, -240, 0, 0),
         ("potted_rubber_tree", 3510, 453, 0, -1),
-        ("queue_rail", 3187, -281, 0, 0),
+        ("queue_rail", 3327, -281, 0, 0),
+        ("printer_station", 3100, 1290, 0, 0),
+        ("valet_tray", -790, 1680, 921, 0),
     )
 
 
@@ -174,18 +184,21 @@ def _warehouse():
         ("large_parcel", -501, 1662, 936, 0),
         ("packing_tape", -15, 1682, 936, 0),
         ("medium_parcel", 492, 1643, 936, 0),
-        ("roller_infeed", 0, -118, 0, 1),
-        ("medium_parcel", 0, 124, 800, 1),
-        ("large_parcel", 0, -388, 800, 1),
-        ("pack_out", 0, -1338, 0, 1),
-        ("small_parcel", 106, -1121, 800, 1),
-        ("operator_pedestal", 793, -1205, 0, 0),
+        ("roller_infeed", 0, -608, 0, 1),
+        ("medium_parcel", 0, -366, 800, 1),
+        ("large_parcel", 0, -878, 800, 1),
+        ("pack_out", 0, -1828, 0, 1),
+        ("small_parcel", 106, -1611, 800, 1),
+        ("operator_pedestal", 793, -1695, 0, 0),
         ("stringer_export_pallet", 3854, -1615, 0, 0),
         ("banded_freight_crate", 3854, -1615, 129, 0),
-        ("stocking_trolley", 3711, 655, 0, 0),
-        ("return_crate", 3711, 655, 288, 0),
-        ("two_deck_half_pallet", 3840, 1731, 0, 0),
-        ("large_parcel", 3840, 1731, 129, 0),
+        ("stocking_trolley", 3891, 1075, 0, 0),
+        ("return_crate", 3891, 1075, 288, 0),
+        ("two_deck_half_pallet", 3840, 2276, 0, 0),
+        ("large_parcel", 3840, 2276, 129, 0),
+        ("hand_truck", -3960, -3295, 0, 1),
+        ("label_stock_roll", 221, 1780, 936, 0),
+        ("packing_dispenser", -345, 1930, 936, 0),
     )
 
 

@@ -8,6 +8,7 @@ import pytest
 from test_robot_rooms import _boxes
 
 import roboassets as ra
+from roboassets.architecture import FIXTURES
 from roboassets.kitchens import KITCHENS
 from roboassets.robots.mobile_panda import MOUNT
 from roboassets.room_poses import _mug_approach
@@ -55,13 +56,22 @@ def _hits(obstacles, rotation, center, half):
 
 
 def test_individual_fixture_sweeps(places):
+    _fixture_sweeps(places, doors_only=False)
+
+
+@pytest.mark.parametrize("name", sorted(set(ra.ENVIRONMENTS) - set(KITCHENS)))
+def test_architectural_sweeps(name):
+    _fixture_sweeps(ra.place_environment(name), doors_only=True)
+
+
+def _fixture_sweeps(places, *, doors_only):
     for p in places:
-        if not p.asset.joints:
+        if not p.asset.joints or (doors_only and p.asset.name not in FIXTURES):
             continue
         obstacles = _obstacles(places, p.name)
         for j in p.asset.joints:
             parts = [b for b in p.asset.parts if b.link == j.name]
-            for t in np.linspace(0, j.travel, 35):
+            for t in np.linspace(0, j.travel, 41):
                 matrix = p.root @ j.transform(t)
                 rot = matrix[:3, :3]
                 for b in parts:

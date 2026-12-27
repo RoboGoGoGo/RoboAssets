@@ -78,11 +78,13 @@ def build(output, *, environments=False):
                 native = ra.ggg.dumps(p.asset, inline=True)
                 if ra.ggg.loads(native) != p.asset:
                     raise ValueError(f"Cannot restore {p.name}")
-                path = Path(temp) / f"{p.name}.glb"
-                ra.export(p.asset, path)
                 if content.setdefault(f"objects/{p.asset.name}.ggg", native) != native:
                     raise ValueError(f"Multiple definitions of {p.asset.name}, use ra.save_layout")
-                content[f"objects/{p.asset.name}.glb"] = path.read_bytes()
+                mesh = f"objects/{p.asset.name}.glb"
+                if mesh not in content:
+                    path = Path(temp) / f"{p.asset.name}.glb"
+                    ra.export(p.asset, path)
+                    content[mesh] = path.read_bytes()
                 records.append(
                     {
                         "name": p.name,
@@ -92,7 +94,7 @@ def build(output, *, environments=False):
                         "actions": p.asset.affordances(),
                     }
                 )
-                add_instance(scene, p, path)
+                add_instance(scene, p, io.BytesIO(content[mesh]))
             data = scene.export(file_type="glb")
             _verify(data, places)
             content[f"sets/{key}.glb"] = data

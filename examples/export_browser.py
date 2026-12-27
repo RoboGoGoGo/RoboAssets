@@ -127,6 +127,33 @@ def _robot_data():
     return json.dumps(result, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
 
 
+def layout_record(kind, name, places, rows, archive, image):
+    bounds = np.stack([p.bounds for p in places])
+    native = {"units": "metres, radians", "up": "Z", "instances": rows}
+    info = {}
+    if kind == "Rooms":
+        info = ra.environment_info(name)
+        native["access"] = info["access"]
+        info["roomViews"] = room_views(name)
+        # In placement order, with the slab first. Keep the local origin even
+        # when the floor is offset. Omit overhead features above the route.
+        info["footprints"] = {
+            p.name: np.round(box[:, :2].ravel(), 5).tolist()
+            for p, box in zip(places, bounds, strict=True)
+            if box[0, 2] < 2
+        }
+    return {
+        "name": name,
+        "kind": kind,
+        "parts": [p.asset.name for p in places],
+        **info,
+        "size": dimensions(bounds[:, 1].max(0) - bounds[:, 0].min(0)),
+        "image": preview(image),
+        "file": archive.read(f"sets/{name}.glb"),
+        "native": encode(json.dumps(native, indent=2).encode()),
+    }
+
+
 def package():
     from everyday import render, rg
 
@@ -141,24 +168,10 @@ def package():
             for name in items:
                 print(f"Rendering {name}", flush=True)
                 places = place(name)
-                bounds = np.stack([p.bounds for p in places])
-                rows = records[name]
                 result.append(
-                    {
-                        "name": name,
-                        "kind": kind,
-                        "parts": [p.asset.name for p in places],
-                        **(ra.environment_info(name) if kind == "Rooms" else {}),
-                        **({"roomViews": room_views(name)} if kind == "Rooms" else {}),
-                        "size": dimensions(bounds[:, 1].max(0) - bounds[:, 0].min(0)),
-                        "image": preview(render(renderer, places)),
-                        "file": archive.read(f"sets/{name}.glb"),
-                        "native": encode(
-                            json.dumps(
-                                {"units": "metres, radians", "up": "Z", "instances": rows}, indent=2
-                            ).encode()
-                        ),
-                    }
+                    layout_record(
+                        kind, name, places, records[name], archive, render(renderer, places)
+                    )
                 )
     with (
         ZipFile(DOCS / f"visuals-{version('roboassets')}.zip") as visuals,

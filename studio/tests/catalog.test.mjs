@@ -432,6 +432,11 @@ test("custom packages contain original models once, complete layouts and attribu
     new TextDecoder().decode(files["layouts/neighborhood_market.json"]),
   );
   assert.equal(layout.instances.length, 168);
+  assert.deepEqual(
+    index.environments.neighborhood_market.access,
+    layout.access,
+  );
+  assert.equal(layout.access.target, "drink_chiller");
   assert.deepEqual(progress.at(-1), [49, 49]);
   assert.deepEqual(index.sets.neighborhood_market, layout.instances);
   assert.deepEqual(index.environments.neighborhood_market.robots, [
@@ -652,6 +657,11 @@ test("robot discovery includes families, arm aliases and the deployed units in e
   );
   for (const room of rooms) {
     assert(room.description?.length);
+    assert(room.access.task.length);
+    assert(room.access.width >= 1.1);
+    assert(room.access.path.length >= 2);
+    assert(room.footprints[room.access.target]);
+    assert.equal(Object.keys(room.footprints)[0], room.parts[0]);
     assert.equal(
       room.robots.length,
       room.name === "delivery_warehouse" ? 2 : 1,

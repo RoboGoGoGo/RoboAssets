@@ -86,6 +86,13 @@ export interface Layout extends Base {
   parts: string[];
   robots?: string[];
   description?: string;
+  access?: {
+    target: string;
+    width: number;
+    path: [number, number][];
+    task: string;
+  };
+  footprints?: Record<string, [number, number, number, number]>;
 }
 export type Item = Model | Layout;
 export type Pack = {
@@ -881,7 +888,7 @@ function terms(item: Item) {
           item.components.length ? "modular" : "",
           supportsPreset(item) ? "configurable" : "",
         ]
-      : [...item.parts, item.description];
+      : [...item.parts, item.description, item.access?.task];
   return normalize([item.name, shapes[item.name]?.title, ...tags].join(" "));
 }
 function options(models: Model[], get: (m: Model) => string | string[]) {

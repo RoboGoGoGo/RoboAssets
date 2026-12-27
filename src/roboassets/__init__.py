@@ -1,6 +1,7 @@
 """Metric assets for simulation and rendering."""
 
 from . import assembler, elements, ggg, robots
+from .access import service_route
 from .appliances import dishwasher, microwave, oven, sink
 from .assembly import assemble
 from .calibration import calibrate, calibrate_joint, verify_calibration
@@ -45,6 +46,7 @@ __all__ = [
     "ENVIRONMENTS",
     "place_environment",
     "environment_info",
+    "service_route",
     "room_poses",
     "place_truck",
     "ROAD_IDS",

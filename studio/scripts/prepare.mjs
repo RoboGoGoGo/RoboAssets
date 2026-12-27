@@ -324,6 +324,9 @@ for (const row of entries) {
       assert.deepEqual(rooms[name].robots, units, name);
       assert.deepEqual(fields.robots, units, name);
       assert.equal(fields.description, rooms[name].description);
+      assert.deepEqual(fields.access, rooms[name].access, name);
+      assert.deepEqual(JSON.parse(source).access, fields.access, name);
+      assert(fields.footprints[fields.access.target], name);
       assert(
         units.length > 0 &&
           (units.length === 1 || name === "delivery_warehouse"),

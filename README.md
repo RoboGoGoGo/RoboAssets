@@ -326,7 +326,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | --- | --- |
 | [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 35 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 47 URDFs with companion joint data, GLBs, native GGG files and reference notices |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 1,879 placements of 559 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 2,119 placements of 554 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
 | [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
 | [IKEA assortment](docs/ikea.md#downloads) | 12 archives of 190–200 SKUs each with textured GLBs, native GGG, previews, joint definitions and references. |
@@ -427,7 +427,9 @@ Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show w
 
 Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own name and pose. Use the same prefix for a complete installation, or place another copy with a different prefix. The download stores locations in metres and yaw in radians, with Z up.
 
-`ra.environment_info(name)` gives the room description and robot IDs. `ra.room_poses(name)` returns named previews for the default layout. Its 4 × 4 matrices act on the left of the original placement transform for instance names, or on the left of the member transform within the object for `instance.member` names. Start from the original pose for each preview. The 86 previews across the collection leave the physical world and exported layout unchanged.
+`ra.environment_info(name)` gives the room description, robot IDs and a [measured service route](docs/environments.md). Use `ra.service_route(name)` for the route alone. In Studio, open **Floor plan** to trace the approach to the target.
+
+`ra.room_poses(name)` returns named previews for the default layout. Its 4 × 4 matrices act on the left of the original placement transform for instance names, or on the left of the member transform within the object for `instance.member` names. Start from the original pose for each preview. The 86 previews across the collection leave the physical world and exported layout unchanged.
 
 ```python
 import roboassets as ra

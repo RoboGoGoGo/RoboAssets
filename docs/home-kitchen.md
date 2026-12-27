@@ -5,9 +5,9 @@ and search for `mobile panda`. Each room uses the same robot and coffee station.
 
 | Environment | Floor plan | Working area |
 | --- | --- | --- |
-| [Home kitchen](http://127.0.0.1:3019/?id=home_kitchen) | 6 × 4.8 m | Two-sided prep island, breakfast bar and dining table |
-| [Galley kitchen](http://127.0.0.1:3019/?id=galley_kitchen) | 6 × 4.2 m | Cooking and washing on opposite sides of the aisle |
-| [Corner kitchen](http://127.0.0.1:3019/?id=corner_kitchen) | 6 × 4.8 m | L-shaped counter, side approach and four dining chairs |
+| [Home kitchen](http://127.0.0.1:3019/?id=home_kitchen) | 7.6 × 5.6 m | Two-sided prep island, breakfast bar and dining table |
+| [Galley kitchen](http://127.0.0.1:3019/?id=galley_kitchen) | 7.2 × 6 m | Cooking and washing on opposite sides of the aisle |
+| [Corner kitchen](http://127.0.0.1:3019/?id=corner_kitchen) | 7.6 × 5.6 m | L-shaped counter, side approach and four dining chairs |
 
 Select the robot in any room to open its [model card](http://127.0.0.1:3019/?id=mobile_panda).
 The same card appears under **Robots → Mobile manipulators**. The

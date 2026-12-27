@@ -195,6 +195,9 @@ export function Card({
           </h3>
           {robots?.length ? (
             <span className="card-robot" title={robots.map(label).join(" · ")}>
+              {item.kind === "environment" &&
+                item.access &&
+                `${item.access.width.toFixed(2)} m clear · `}
               <Bot size={15} aria-hidden />
               {robots.map(label).join(" · ")}
             </span>

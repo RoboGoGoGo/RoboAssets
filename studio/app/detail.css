@@ -1345,3 +1345,52 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.floor-plan {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+  margin-bottom: 12px;
+}
+.floor-plan summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.floor-plan[open] summary {
+  margin-bottom: 8px;
+}
+.floor-plan svg[role="img"] {
+  display: block;
+  width: 100%;
+  background: var(--wash);
+  outline: 1px solid var(--line);
+}
+.floor-plan label,
+.plan-key {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.floor-plan input {
+  width: 100%;
+  margin: 6px 0 12px;
+  accent-color: #156357;
+}
+.plan-key {
+  gap: 3px 12px;
+  margin: 7px 0 13px;
+}
+.plan-key span::before {
+  display: inline-block;
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  background: #24826e;
+}
+.plan-key span:nth-child(2)::before {
+  background: #bd4819;
+}
+.plan-key span:last-child::before {
+  background: #27364d;
+}

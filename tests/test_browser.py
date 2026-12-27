@@ -23,6 +23,7 @@ from roboassets.presets import RETAIL
 from roboassets.produce import PRODUCE
 from roboassets.refrigerators import DESIGNS as REFRIGERATORS
 from roboassets.textured_goods import GOODS as TEXTURED
+from roboassets.workbench import DESIGNS as WORKBENCH
 
 RETAIL_NAMES = (
     RETAIL.keys()
@@ -34,7 +35,9 @@ RETAIL_NAMES = (
     | {"egg", "salad_tomato"}
 )
 
-SUPPLEMENT = RETAIL_NAMES | captures.MODELS.keys() | VISUALS | REFRIGERATORS.keys()
+SUPPLEMENT = (
+    RETAIL_NAMES | captures.MODELS.keys() | VISUALS | REFRIGERATORS.keys() | WORKBENCH.keys()
+)
 VERSION = version("roboassets")
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 
@@ -95,6 +98,12 @@ def _check_room(row, glb):
     info = ra.environment_info(key)
     assert row["robots"] == info["robots"]
     assert row["description"] == info["description"]
+    assert row["access"] == info["access"] == json.loads(b64decode(row["native"]))["access"]
+    assert row["footprints"] == {
+        p.name: np.round(p.bounds[:, :2].ravel(), 5).tolist()
+        for p in ra.place_environment(key)
+        if p.bounds[0, 2] < 2
+    }
     _check_views(glb, row["roomViews"], ra.room_poses(key))
 
 
@@ -128,6 +137,7 @@ def test_offline_downloads():
     with (
         ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,
         ZipFile(DOCS / f"sizes-{VERSION}.zip") as sizes,
+        ZipFile(DOCS.parent / "studio/public/reviews/striking-studies.zip") as tools,
     ):
         base_ids = {p for p in visuals.namelist() if p.endswith(".glb")}
         size_ids = {p for p in sizes.namelist() if p.endswith(".glb")}
@@ -150,6 +160,13 @@ def test_offline_downloads():
                 assert row["max_width_mm"] == (str(widths[-1]) if widths else "")
                 width = widths[design.preset_ids.index(row["name"])] if widths else ""
                 assert row["width_mm"] == str(width)
+        # Version 0.21 shipped the old mallet presets. Pin their original
+        # native bytes and check the same replacement pack Studio loads.
+        legacy = sorted(e.name for e in entries if e.family == "mallets")
+        digest = sha256(b"".join(b64decode(index[n]["native"]) for n in legacy))
+        assert (
+            digest.hexdigest() == "0a9cf97fb9314d53e820fbd49eff245ee4ca7f5f1c8bf2c66e432769b4a0c01a"
+        )
         for entry in entries:
             row = index[entry.name]
             assert row["kind"] == "Models"
@@ -181,7 +198,13 @@ def test_offline_downloads():
                     }
                 _check_views(glb, data["views"], poses)
             assert row["codes"] == [m.text for m in asset.markings if m.style == "barcode"]
-            assert ra.ggg.loads(b64decode(row["native"])) == asset
+            native = ra.ggg.loads(b64decode(row["native"]))
+            if entry.family == "mallets":
+                assert native.name == entry.name
+                current = tools.read(f"mallets/{entry.name}.ggg")
+                assert ra.ggg.loads(current) == ra.load(entry.name, fidelity="L1")
+            else:
+                assert native == asset
             if asset.joints:
                 end = 20 + int.from_bytes(glb[12:16], "little")
                 nodes = {n["name"] for n in json.loads(glb[20:end])["nodes"]}
@@ -189,6 +212,11 @@ def test_offline_downloads():
                     assert joint.name == spec["name"] and joint.travel == spec["travel"]
                     members = {p.name for p in asset.parts if p.visible and p.link == joint.name}
                     assert members and set(spec["members"]) == members and members <= nodes
+
+
+def test_offline_layouts():
+    items, buffers, _ = _library()
+    index = {row["name"]: row for row in items}
     for archive, keys in (("environments.zip", ra.ENVIRONMENTS), ("everyday.zip", ra.SETS)):
         with ZipFile(DOCS / archive) as bundle:
             layouts = json.loads(bundle.read("index.json"))["sets"]

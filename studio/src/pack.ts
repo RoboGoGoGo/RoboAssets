@@ -161,7 +161,16 @@ export async function collect(
     environments: Object.fromEntries(
       items.flatMap((i) =>
         i.kind === "environment"
-          ? [[i.name, { robots: i.robots, description: i.description }]]
+          ? [
+              [
+                i.name,
+                {
+                  robots: i.robots,
+                  description: i.description,
+                  access: i.access,
+                },
+              ],
+            ]
           : [],
       ),
     ),

@@ -1,3 +1,4 @@
+import { FloorPlan } from "./floorPlan";
 import { equipmentMeasurement } from "./measureEquipment";
 import { EquipmentControls } from "./equipment";
 import { quince, sliceThickness } from "./prototypes";
@@ -234,6 +235,18 @@ export function Detail({ item }: { item: Item }) {
       return;
     }
     update({ selected: name, isolate: false });
+  }
+  function focusInstance(instance: string) {
+    if (!viewer) return;
+    if (settings.selected === instance) {
+      select("");
+      viewer.frame();
+      return;
+    }
+    const patch = { selected: instance, isolate: false, follow: false };
+    update(patch);
+    viewer.apply({ ...settings, ...patch });
+    viewer.focus();
   }
   const ready = !!viewer && !staticOnly;
   return (
@@ -479,6 +492,12 @@ export function Detail({ item }: { item: Item }) {
             {item.kind === "environment" && item.description && (
               <div className="room-summary">
                 <p>{item.description}</p>
+                <FloorPlan
+                  key={item.name}
+                  room={item}
+                  selected={settings.selected}
+                  focus={ready ? focusInstance : undefined}
+                />
                 {item.robots?.map((id) => {
                   const instance =
                     asset?.instances.find((p) => (p.asset ?? p.name) === id)
@@ -514,21 +533,7 @@ export function Detail({ item }: { item: Item }) {
                               : "Focus " + label(id) + " in room"
                           }
                           aria-pressed={selected}
-                          onClick={() => {
-                            if (selected) {
-                              select("");
-                              viewer.frame();
-                            } else {
-                              select(instance);
-                              viewer.apply({
-                                ...settings,
-                                selected: instance,
-                                isolate: false,
-                                follow: false,
-                              });
-                              viewer.focus();
-                            }
-                          }}
+                          onClick={() => focusInstance(instance)}
                         >
                           <LocateFixed size={17} />
                         </button>

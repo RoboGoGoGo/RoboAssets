@@ -85,6 +85,8 @@ In a furnished room, select an adjustable object before opening **Use in Python*
 
 Open [Robots](http://127.0.0.1:3019/?category=robots) to browse the 35 robots. [Robot arms](http://127.0.0.1:3019/?family=robot_arms) groups the 11 fixed manipulators. [Mobile manipulators](http://127.0.0.1:3019/?family=mobile_manipulators) includes the [mobile Panda](http://127.0.0.1:3019/?id=mobile_panda), the wheeled dual arm, the tomato harvester and the telescoping shelf picker. Searches in [Environments](http://127.0.0.1:3019/?section=environments) match the robot as well as the room and its objects.
 
+Open **Floor plan** in an environment to trace a delivery on the starting layout. The shaded square shows the checked clearance. **Locate** focuses the destination in 3D. See [room dimensions and routes](../docs/environments.md).
+
 Search [Environments for mobile Panda](http://127.0.0.1:3019/?section=environments&q=mobile+panda) to compare the [three domestic kitchens](../docs/home-kitchen.md).
 
 Try **Pick**, **Lift** and **Retract** in the [parts stockroom](http://127.0.0.1:3019/?id=parts_stockroom). The cartridge moves with the gripper. The crosshair next to the robot name frames it in the room. Click the name to open its model, see the joint tree or use the presets. **Start** restores a room's initial placement. These previews leave the files you download unchanged.

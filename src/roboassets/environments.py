@@ -5,6 +5,7 @@ from math import pi
 import numpy as np
 
 from . import furnished
+from .access import service_route
 from .dynamics import bind_dynamics, simulation_asset
 from .flooring import THICKNESS
 from .kitchens import KITCHENS
@@ -36,24 +37,24 @@ _LAYOUTS = {
         ("night_drawers", 1140, 820, 0, 0),
         ("bedside_lamp", -1140, 820, 526, 0),
         ("bedside_lamp", 1140, 820, 526, 0),
-        ("double_dresser", -1740, -500, 0, 1),
-        ("folded_throw", -1740, -720, 716, 1),
-        ("reading_chair", 1570, -620, 0, -1),
-        ("floor_reading_lamp", 1600, 30, 0, 0),
+        ("double_dresser", -2270, -500, 0, 1),
+        ("folded_throw", -2270, -720, 716, 1),
+        ("reading_chair", 2640, -620, 0, -1),
+        ("floor_reading_lamp", 2670, 30, 0, 0),
     ),
     "studio_lounge": (
         ("left_chaise", -810, 235, 0, 0),
         ("armless_seat", 0, 550, 0, 0),
         ("right_chaise", 810, 235, 0, 0),
-        ("coffee_table", 0, -960, 0, 0),
-        ("remote_caddy", -314, -960, 428, 0),
-        ("television_remote", 0, -960, 428, 0),
-        ("mushroom_lamp", 345, -960, 428, 0),
-        ("library_bookcase", -1580, -100, 0, 1),
-        ("floor_reading_lamp", -1550, 700, 0, 0),
-        ("low_credenza", 1600, 75, 0, -1),
-        ("paper_lantern", 1600, 565, 526, 0),
-        ("folded_throw", 1600, -335, 526, 0),
+        ("coffee_table", 0, -1950, 0, 0),
+        ("remote_caddy", -314, -1950, 428, 0),
+        ("television_remote", 0, -1950, 428, 0),
+        ("mushroom_lamp", 345, -1950, 428, 0),
+        ("library_bookcase", -2330, -100, 0, 1),
+        ("floor_reading_lamp", -2300, 700, 0, 0),
+        ("low_credenza", 2270, 75, 0, -1),
+        ("paper_lantern", 2270, 565, 526, 0),
+        ("folded_throw", 2270, -335, 526, 0),
     ),
     "breakfast_buffet": (
         ("coffee_station", -1470, 0, 0, 0),
@@ -154,29 +155,20 @@ _LAYOUTS = {
         ("grid_plate", -69, -123, 900, 0),
     ),
     "apartment_entry": (
-        ("panel_door", -1120, 1260, 0, 0),
-        ("peg_wall", 20, 1260, 0, 0),
-        ("mirror_wall", 1220, 1260, 0, 0),
-        ("wainscot_wall", -1740, 570, 0, 1),
-        ("french_bay", -1740, -780, 0, 1),
-        ("shoe_bench", 0, 973, 0, 0),
-        ("entry_console", 1210, 930, 0, 0),
-        ("mushroom_lamp", 1500, 930, 760, 0),
-        ("valet_tray", 985, 930, 760, 0),
-        ("standing_lantern", -1320, -1000, 0, 0),
+        ("shoe_bench", 0, 1313, 0, 0),
+        ("entry_console", 1470, 1270, 0, 0),
+        ("mushroom_lamp", 1760, 1270, 760, 0),
+        ("valet_tray", 1245, 1270, 760, 0),
+        ("standing_lantern", -1760, -1260, 0, 0),
     ),
     "reading_room": (
-        ("batten_wall", -1500, 1300, 0, 0),
-        ("curtained_bay", 150, 1300, 0, 0),
-        ("acoustic_wall", 1800, 1300, 0, 0),
-        ("shoji_slider", -2180, -75, 0, 1),
-        ("library_bookcase", -1430, 988, 0, 0),
-        ("reading_chair", 1575, 610, 0, 0),
-        ("floor_reading_lamp", 2135, 660, 0, 0),
-        ("loveseat", 0, 456, 0, 0),
-        ("coffee_table", 0, -786, 0, 0),
-        ("folded_throw", -234, -786, 428, 0),
-        ("paper_lantern", 314, -786, 428, 0),
+        ("library_bookcase", -2050, 1770, 0, 0),
+        ("reading_chair", 1965, 1300, 0, 0),
+        ("floor_reading_lamp", 2525, 1350, 0, 0),
+        ("loveseat", 0, 1206, 0, 0),
+        ("coffee_table", 0, -1366, 0, 0),
+        ("folded_throw", -234, -1366, 428, 0),
+        ("paper_lantern", 314, -1366, 428, 0),
     ),
     "supermarket_aisle": (
         ("gondola_bay", -610, 310, 0, 0),
@@ -281,14 +273,16 @@ _LAYOUTS = {
 }
 
 
-def _section(layout, dx, dy):
+def _section(layout, dx, dy, **offsets):
     """Translate an existing group before assigning globally unique instance IDs."""
-    return ((key, x + dx, y + dy, z, turns) for key, x, y, z, turns in _LAYOUTS[layout])
+    for key, x, y, z, turns in _LAYOUTS[layout]:
+        shift_x, shift_y = offsets.get(key, (dx, dy))
+        yield key, x + shift_x, y + shift_y, z, turns
 
 
 _LAYOUTS["neighborhood_market"] = (
-    *_section("supermarket_aisle", -1550, 1780),
-    *_section("chilled_aisle", 1250, 1780),
+    *_section("supermarket_aisle", -1550, 1780, store_trolley=(-1760, 2005)),
+    *_section("chilled_aisle", 1250, 1780, hand_basket=(2110, 2100)),
     *_section("market_checkout", -625, -1270),
     ("storefront_bay", -3160, 1140, 0, 1),
     ("glass_slider", -3160, -1340, 0, 1),
@@ -321,16 +315,19 @@ _LAYOUTS["studio_apartment"] = (
     ("loveseat", 1720, 1660, 0, 0),
     ("reading_chair", 3030, 1110, 0, -1),
     ("floor_reading_lamp", 3020, 1940, 0, 0),
-    ("coffee_table", 1720, 135, 0, 0),
-    ("television_remote", 1720, 115, 428, 0),
-    ("folded_throw", 1390, 135, 428, 0),
+    ("coffee_table", 2080, 135, 0, 0),
+    ("television_remote", 2080, 115, 428, 0),
+    ("folded_throw", 1750, 135, 428, 0),
     ("wash_station", -3050, -850, 0, 1),
     ("prep_station", -3050, -2110, 0, 1),
     ("panini_grill", -3050, -2440, 900, 1),
     ("batch_brewer", -3050, -1820, 900, 1),
-    ("pastry_station", -870, -1900, 0, 1),
-    ("counter_stool", 0, -2150, 0, -1),
-    ("rg_mobile_duo", 710, -1180, 0, 0),
+    ("pastry_station", -1330, -1900, 0, 1),
+    ("counter_stool", -460, -2150, 0, -1),
+    ("cutting_board", -1330, -1780, 900, 1),
+    ("bowl", -1350, -2230, 900, 0),
+    ("kitchen_towel", -1330, -1440, 900, 0),
+    ("rg_mobile_duo", 1300, -1180, 0, 0),
 )
 _LAYOUTS["freight_terminal"] = (
     *_section("loading_dock", -4770, 2110),
@@ -354,9 +351,10 @@ ENVIRONMENTS = tuple(_LAYOUTS)
 
 
 def environment_info(name):
-    """Return a description and the robot model IDs in placement order."""
+    """Return the description, service approach and robot IDs in placement order."""
     return {
         "description": DESCRIPTIONS[name],
+        "access": service_route(name),
         "robots": [key for key, *_ in _LAYOUTS[name] if key in ROBOT_IDS],
     }
 
