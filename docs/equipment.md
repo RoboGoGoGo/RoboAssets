@@ -2,7 +2,7 @@
 
 [Browse 21 mechanisms](http://localhost:3019/?reuse=all&equipment=all) · [Download all 21](../studio/public/prototypes/kitchen.zip) · [Review records and file hashes](reviews/equipment.csv)
 
-[Models → Equipment](http://localhost:3019/?equipment=all) contains nine reviewed designs. [Extended Models → Equipment previews](http://localhost:3019/?reuse=extended&equipment=all) lists the remaining 12 with a specific limitation on each detail page. The [Pippin bottle capper](http://localhost:3019/?reuse=extended&equipment=all&id=pippin_bottle_capper) raises the bottle 52 mm into a fixed bell. Its captive cap limits it to alignment and seating exercises. Both lists have their own counts outside the base catalog. Old links follow the current review decision.
+[Models → Equipment](http://localhost:3019/?equipment=all) contains 13 reviewed designs. [Extended Models → Equipment previews](http://localhost:3019/?reuse=extended&equipment=all) lists the remaining eight with a specific limitation on each detail page. The [Pippin bottle capper](http://localhost:3019/?reuse=extended&equipment=all&id=pippin_bottle_capper) raises the bottle 52 mm into a fixed bell. Its captive cap limits it to alignment and seating exercises. Both lists have their own counts outside the base catalog. Old links follow the current review decision.
 
 The first kitchen batch adds 20 original mechanisms alongside the updated Quince wire cutter. Each [drawing](../src/roboassets/equipment) defines an individual assembly. The 32 joints include sliding plates, hinged jaws, revolving shafts and folding arms. Size and finish adjustments stay with each model. The drawings use estimated dimensions and masses and have no manufacturer SKU.
 

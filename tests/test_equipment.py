@@ -22,7 +22,7 @@ PACK = ROOT / "studio/public/prototypes"
 def test_review_scope():
     active = set(names("active"))
     extended = set(names("extended"))
-    assert len(active) == 9 and len(extended) == 12
+    assert len(active) == 13 and len(extended) == 8
     assert active.isdisjoint(extended) and active | extended == set(names())
     with pytest.raises(ValueError):
         names("missing")

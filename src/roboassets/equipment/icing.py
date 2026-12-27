@@ -1,10 +1,12 @@
 from math import cos, pi, sin
 
-from .bench import Bench, DrawingReview, brass, ivory, rubber, steel, teal
+from ..model import Part
+from ..originals.drawing import metres
+from .bench import Bench, DrawingReview, brass, ivory, red, rubber, steel, teal
 
 review = DrawingReview(
     "Icing cake turntable",
-    "Rotate the platter against the fixed index to position a cake for decorating. Concentric markings are visual guides. No icing or cake is included.",
+    "Rotate the platter against the fixed index to position a cake for decorating. Align the red zero with the fixed pointer. The four rings mark 80, 130, 180 and 230 mm diameters. No icing or cake is included.",
     "rill_photo_turntable",
     "An elevated pedestal exposes the edge of a large, marked pastry plate for hand rotation. There is no motor or switch panel.",
     ("steel", "ceramic", "rubber"),
@@ -37,27 +39,25 @@ def build():
         ],
     )
     b("stem", teal, (0, 0, 46), (76, 76, 85), 2, "z", solid=True)
-    b("bearing", brass, (0, 0, 96), (104, 104, 11), 2, "z", solid=True)
-    b("datum", brass, (0, -97, 89), (12, 98, 5), 2, solid=True)
-    b("tip", teal, (0, -145, 95), (11, 9, 17), 2, solid=True)
-    b("disc", steel, (0, 0, 110), (298, 298, 12), 4, "z", "decorate", 829)
-    b("surface", ivory, (0, 0, 117), (292, 292, 4), 1.7, "z", "decorate", 119)
+    b("bearing", brass, (0, 0, 97), (104, 104, 14), 2, "z", solid=True)
+    b("datum", brass, (0, -107, 89), (14, 118, 5), 2, solid=True)
+    b("tip", red, (0, -163, 102), (14, 12, 31), 2, solid=True)
+    b("disc", steel, (0, 0, 110), (298, 298, 12), 4, "z", "decorate")
+    d.round_contact("decorate", steel, (0, 0, 111.5), 149, 15, 2, 948)
+    b("surface", ivory, (0, 0, 117), (292, 292, 4), 1.7, "z", "decorate")
     for i in range(36):
         angle = i * pi / 18
-        x, y = 140 * sin(angle), 140 * cos(angle)
-        dia = 6 if i % 3 == 0 else 3
-        b(f"mark_{i}", teal if i else brass, (x, y, 119), (dia, dia, 0.5), 0.2, "z", "decorate")
+        x, y = 140 * sin(angle), -140 * cos(angle)
+        dia = 10 if i == 0 else 7 if i % 3 == 0 else 4
+        b(f"mark_{i}", teal if i else red, (x, y, 118.9), (dia, dia, 0.5), 0.2, "z", "decorate")
     for j, r in enumerate((40, 65, 90, 115)):
-        for i in range(40):
-            a = 2 * pi * i / 40
-            b(
-                f"guide_{j}_{i}",
-                steel,
-                (r * sin(a), r * cos(a), 119),
-                (1.7, 1.7, 0.4),
-                0.15,
-                "z",
-                "decorate",
-            )
-    d.motion("decorate", "surface", (0, 0, 1), 360, ("turn", "reverse"), pivot=(0, 0, 110))
+        ring = [
+            (r - 1.25, 118.9),
+            (r + 1.25, 118.9),
+            (r + 1.25, 119.18),
+            (r - 1.25, 119.18),
+            (r - 1.25, 118.9),
+        ]
+        d.parts.append(Part.revolved(f"guide_{j}", [metres(p) for p in ring], teal, "decorate"))
+    d.motion("decorate", "mark_0", (0, 0, 1), 360, ("turn", "reverse"), pivot=(0, 0, 110))
     return d.model("icing_cake_turntable")

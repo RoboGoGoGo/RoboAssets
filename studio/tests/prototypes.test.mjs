@@ -73,8 +73,8 @@ test("the equipment gallery preserves the search when opening an individual fixt
 test("reviewed equipment and previews are disjoint, with stable bookmarks", () => {
   const active = searchEquipment("", "active");
   const previews = searchEquipment("", "extended");
-  assert.equal(active.length, 9);
-  assert.equal(previews.length, 12);
+  assert.equal(active.length, 13);
+  assert.equal(previews.length, 8);
   assert.deepEqual(
     new Set([...active, ...previews]),
     new Set(searchEquipment()),

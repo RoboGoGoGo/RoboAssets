@@ -2,9 +2,9 @@ from .bench import Bench, DrawingReview, brass, ivory, steel, teal, walnut
 
 review = DrawingReview(
     "Camellia tea sachet wringer",
-    "Slide the right jaw toward the slotted back to squeeze a sachet. Pull out the small cup independently. No tea, bag deformation or fluid simulation.",
+    "Slide the right jaw toward the slotted back to squeeze a sachet. Slide the captive cup forward to the brass stops. No tea, bag deformation or fluid simulation.",
     "tea_strainer",
-    "A horizontal wringing jaw travels above a removable cup under a slatted drain rather than a wire infuser.",
+    "A horizontal wringing jaw travels over a slatted drain with a captive collection cup below.",
     ("ceramic", "steel", "wood", "brass"),
 )
 
@@ -27,12 +27,20 @@ def build():
     b("grip", walnut, (91, 0, 148), (34, 52, 52), 13, "x", "squeeze", 34)
     for i, y in enumerate((-24, 24)):
         b(f"support_{i}", brass, (28, y, 138), (11, 10, 54), 2, solid=True)
-    b("guide", teal, (28, 0, 148), (17, 24, 24), 4, "x")
+    for i, s in enumerate((-1, 1)):
+        b(f"cheek_{i}", teal, (28, 10 * s, 148), (17, 6, 25), 2, solid=True)
+        b(f"guide_{i}", teal, (28, 0, 148 + 10 * s), (17, 16, 6), 2, solid=True)
     b("top", teal, (28, 0, 164), (16, 55, 12), 3, solid=True)
     b("rest", teal, (-20, -73, 12), (88, 72, 15), 4, solid=True)
     for i, x in enumerate((-51, 11)):
         b(f"slide_{i}", brass, (x, -35, 20), (6, 125, 1), 0.4, solid=True)
         b(f"support_pad_{i}", teal, (x, -92, 4), (19, 19, 8), 2, "z", solid=True)
+    # Capture the flared base below narrow lips with 0.5 mm vertical play.
+    for i, s in enumerate((-1, 1)):
+        b(f"rail_{i}", brass, (-20 + s * 35.25, -31, 24.5), (1.5, 134, 11), 0.5, solid=True)
+        b(f"keeper_{i}", brass, (-20 + s * 34.25, -31, 29.5), (3.5, 134, 3), 0.7, solid=True)
+    for i, y in enumerate((-99, 36)):
+        b(f"stop_{i}", brass, (-20, y, 22.5), (70, 4, 7), 1, solid=True)
     b("cup", ivory, (-20, 0, 24), (68, 68, 7), 3, None, "cup_slide", 41)
     for i, k in enumerate((-1, 1)):
         b(f"side_{i}", ivory, (-20 + k * 29, 0, 46), (6, 59, 43), 2, link="cup_slide", mass=27)

@@ -155,14 +155,14 @@
     "name": "silken_tofu_press",
     "title": "Silken tofu press",
     "equipment": {
-      "notes": "Lower the weighted follower into the slatted mold. Draw the drip tray forward independently. No curd or water dynamics. The frame stays fixed.",
-      "active": false,
-      "finding": "The weighted lid uses a constrained slide. Check its bearing and support when loading the mold."
+      "notes": "Load the slatted mold through the 58 mm opening. Lower the weighted follower along the rear guides. Draw the drip tray forward independently. No curd or water dynamics. The frame stays fixed.",
+      "active": true,
+      "finding": "Twin rear rails support the 131 mm stroke. A 58 mm opening allows front loading and the follower stops 2 mm above the slats."
     },
     "size": [
       222.0,
-      176.0,
-      214.0
+      209.0,
+      309.0
     ],
     "materials": [
       "wood",
@@ -216,14 +216,14 @@
     "name": "icing_cake_turntable",
     "title": "Icing cake turntable",
     "equipment": {
-      "notes": "Rotate the platter against the fixed index to position a cake for decorating. Concentric markings are visual guides. No icing or cake is included.",
-      "active": false,
-      "finding": "The small concentric marks are hard to read in the gallery. Improve contrast and index visibility."
+      "notes": "Rotate the platter against the fixed index to position a cake for decorating. Align the red zero with the fixed pointer. The four rings mark 80, 130, 180 and 230 mm diameters. No icing or cake is included.",
+      "active": true,
+      "finding": "The red index aligns with the pointer after a full turn. Four contrasting rings stay centered through rotation."
     },
     "size": [
       298.0,
-      298.5,
-      119.25
+      318.0,
+      119.18
     ],
     "materials": [
       "steel",
@@ -458,14 +458,14 @@
     "name": "lento_cake_leveler",
     "title": "Lento cake leveler",
     "equipment": {
-      "notes": "Set the horizontal wire height, then slide the wooden cake carriage through the frame. Retract to unload. No crumb or cutting simulation.",
-      "active": false,
-      "finding": "The carriage travels 210 mm under a 244 mm board. Define a usable cake diameter or extend the stroke."
+      "notes": "Center a cake up to 230 mm across and 100 mm high. Set the wire 14.5–94.5 mm above the board and slide the carriage through the frame. Retract to unload. No crumb or cutting simulation.",
+      "active": true,
+      "finding": "The 264 mm stroke carries the board 10 mm past the wire at each end. The wire adjusts from 14.5 to 94.5 mm above the board."
     },
     "size": [
       321.0,
-      467.5,
-      171.0
+      494.5,
+      198.5
     ],
     "materials": [
       "steel",
@@ -614,9 +614,9 @@
     "name": "camellia_tea_sachet_wringer",
     "title": "Camellia tea sachet wringer",
     "equipment": {
-      "notes": "Slide the right jaw toward the slotted back to squeeze a sachet. Pull out the small cup independently. No tea, bag deformation or fluid simulation.",
-      "active": false,
-      "finding": "The jaw closes to 2.5 mm. Check the drawer guides and cup retention during handling."
+      "notes": "Slide the right jaw toward the slotted back to squeeze a sachet. Slide the captive cup forward to the brass stops. No tea, bag deformation or fluid simulation.",
+      "active": true,
+      "finding": "The cup stays under the guide lips through its 63 mm stroke. Both stops meet its base and the jaw closes to 2.5 mm."
     },
     "size": [
       191.0,

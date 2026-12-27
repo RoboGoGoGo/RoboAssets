@@ -52,7 +52,7 @@ def test_rotating_tools_and_guides():
     assert np.allclose(cap("closure"), cap("mouth") + [0, 0, 17])
     assert cap("knob")[0] == -cap("knob", 0)[0]
     turntable = fixture(equipment.icing)
-    assert turntable("mark_0", 0.5)[1] == -140
+    assert turntable("mark_0", 0.5)[1] == 140
     rack = fixture(equipment.fettuccia)
     for i in range(4):
         assert rack(f"end_{i}")[2] == 330 + 25 * i
@@ -121,3 +121,49 @@ def test_lift_seats_crown_without_moving_the_bell():
         assert capper("handle", fraction)[2] == pytest.approx(49 + 52 * fraction)
         for i in range(21):
             assert np.linalg.norm(capper(f"pleat_{i}", fraction)[:2]) + 1.25 < 18
+
+
+def test_supported_press_and_captive_drawer():
+    press = fixture(equipment.silken)
+    assert press("plate", 0)[2] - 6 - (press("end_0")[2] + 41) == 58
+    for f in np.linspace(0, 1, 51):
+        assert press("plate", f)[2] - 6 == pytest.approx(194 - 131 * f)
+        for i in (0, 1):
+            rail = press(f"rail_{i}")
+            shoe = press(f"shoe_{i}", f)
+            assert abs(shoe[2] - rail[2]) + 9 < 96
+            assert abs(shoe[0] - rail[0]) - 17.5 - 6 == pytest.approx(1.5)
+            assert shoe[2] - 9 > 136
+            for j in (0, 1):
+                assert abs(press(f"flange_{i}_{j}", f)[1] - rail[1]) - 4.5 - 6 == 1.5
+
+    tea = fixture(equipment.camellia)
+    assert tea("cup", 0)[1] + 34 == tea("stop_1")[1] - 2
+    assert tea("cup")[1] - 34 == tea("stop_0")[1] + 2
+    for i in (0, 1):
+        keeper = tea(f"keeper_{i}")
+        assert keeper[2] - 1.5 - (tea("cup")[2] + 3.5) == 0.5
+        assert 32 < abs(keeper[0] - tea("cup")[0]) - 1.75 < 34
+        assert abs(tea(f"guide_{i}")[2] - tea("ram")[2]) - 3 - 6 == 1
+        assert abs(tea(f"cheek_{i}")[1] - tea("ram")[1]) - 3 - 6 == 1
+
+
+def test_decorating_and_leveling_datums():
+    table = fixture(equipment.icing)
+    assert table("tip")[1] + 6 < table("mark_0", 0)[1]
+    assert table("mark_0", 0)[1] == -140
+    assert table("bearing")[2] + 7 == table("disc")[2] - 6
+    assert np.allclose(table("mark_0", 0), table("mark_0", 1))
+    assert table("mark_0", 0.25)[0] == 140
+    level = fixture(equipment.lento)
+    assert level("board", 0)[1] + 122 == -10
+    assert level("board")[1] - 122 == 10
+    top = level("board")[2] + 7.5
+    assert level("handle", 0)[2] - 12.5 > top + 100
+    for f in np.linspace(0, 1, 41):
+        assert level("wire", f)[2] - top == pytest.approx(14.5 + 80 * f)
+        for i in (0, 1):
+            shoe = level(f"shoe_{i}", f)
+            track = level(f"track_{i}")
+            assert shoe[0] == track[0] and shoe[2] - 4.5 == track[2] + 4.5
+            assert abs(shoe[1]) + 73.5 < 217
