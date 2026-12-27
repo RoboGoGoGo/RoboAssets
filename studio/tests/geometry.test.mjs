@@ -146,7 +146,7 @@ test("room patterns use qualified names and offset adjacent floorboards", async 
   const { assembly } = await instantiate("vacuum_apartment");
   const boards = [];
   assembly.group.traverse((node) => {
-    if (node.userData.name?.startsWith("oak_apartment_floor.fixed_"))
+    if (node.userData.name?.startsWith("studio_oak_floor.fixed_"))
       boards.push(node);
   });
   assert(boards.length > 1);
