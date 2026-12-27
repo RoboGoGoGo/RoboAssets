@@ -31,7 +31,7 @@ const { items, buffers } = JSON.parse($("data").textContent);
 $("data").remove();
 const inflate = (value) => unzlibSync(bytes(value));
 const glb = ({ file, shared }) =>
-  unpack(inflate(file), shared, (index) => inflate(buffers[index]));
+  unpack(file, shared, (index) => inflate(buffers[index]), inflate);
 const byName = new Map(items.map((r) => [r.name, r]));
 const models = items.filter((r) => r.kind === "Models");
 const { designs, widths } = indexDesigns(items);

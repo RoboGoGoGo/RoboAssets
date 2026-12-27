@@ -2,11 +2,11 @@
 
 Open [Environments in Studio](http://127.0.0.1:3019/?section=environments) and choose **Floor plan**. Move **Trace approach** from the open edge to the orange work area. The green square shows the space reserved around the route centre. **Locate** focuses the destination in the 3D view. The drawing shows the starting layout even when the viewer shows a later task pose.
 
-[Browse all 44 rooms](environments.jpg) or [download the scenes and placements](environments.zip). The collection has 2,148 placements of 555 different assets. Thirty-one rooms have larger floors. The other thirteen use the same floor dimensions with revised equipment or furniture arrangements.
+[Browse all 44 rooms](environments.jpg) or [download the scenes and placements](environments.zip). The collection has 2,265 placements of 586 different assets. Thirty-one rooms have larger floors. The other thirteen use the same floor dimensions with revised equipment or furniture arrangements.
 
 ## Seating and storage
 
-[Kitchen close-ups](home-kitchen.md#doors-and-storage) show the different hinges and cabinet layouts. The seating checks trace a line from each dining chair, meeting chair and work stool to its table or work surface. The checks use the modeled backrest direction and the distance from the seat centre to the work edge. The boarding benches and shelter face the bus. These checks do not model a seated person.
+[Kitchen close-ups](home-kitchen.md#doors-and-storage) show the cookware, groceries and cabinet layouts. The [restaurant kitchen](http://127.0.0.1:3019/?id=restaurant_kitchen) has three pans on the range and a cast-iron skillet on the lower prep shelf. The seating checks trace a line from each dining chair, meeting chair and work stool to its table or work surface. The checks use the modeled backrest direction and the distance from the seat centre to the work edge. The boarding benches and shelter face the bus. These checks do not model a seated person.
 
 ## What the route measures
 

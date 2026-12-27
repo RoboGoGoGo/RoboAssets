@@ -77,7 +77,13 @@ def _library():
 
 
 def _glb(row, buffers):
-    data = zlib.decompress(b64decode(row["file"]))
+    if isinstance(row["file"], list):
+        page, lo, hi = row["file"]
+        assert 0 <= page < len(buffers)
+        assert 0 <= lo < hi <= len(buffers[page]) <= 128 * 1024
+        data = buffers[page][lo:hi]
+    else:
+        data = zlib.decompress(b64decode(row["file"]))
     # Offsets in the table refer to the complete file, including shared views.
     pieces = []
     index = 0
@@ -132,14 +138,25 @@ def test_offline_downloads():
     entries = [e for e in ra.search() if e.name not in SUPPLEMENT]
     linked = {key for row in items if row["kind"] == "Rooms" for key in row["parts"]}
     dependencies = {row["name"] for row in items if row.get("roomDependency")}
-    assert dependencies == linked & REFRIGERATORS.keys()
+    assert dependencies == linked & SUPPLEMENT
     assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS) + len(dependencies)
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
-    with ZipFile(DOCS / f"refrigerators-{VERSION}.zip") as archive:
-        for name in dependencies:
-            assert _glb(index[name], buffers) == archive.read(f"refrigerators/{name}.glb")
-            assert ra.ggg.loads(b64decode(index[name]["native"])) == ra.load(name, fidelity="L2")
+    verified = set()
+    for pack in ("refrigerators", "studio200", "home200"):
+        with ZipFile(DOCS / f"{pack}-{VERSION}.zip") as archive:
+            for entry in json.loads(archive.read("index.json"))["models"]:
+                name = entry["name"]
+                if name not in dependencies:
+                    continue
+                stem = f"{entry['family']}/{name}"
+                assert _glb(index[name], buffers) == archive.read(stem + ".glb")
+                native = b64decode(index[name]["native"])
+                assert native == archive.read(stem + ".ggg")
+                fidelity = "L2" if name in REFRIGERATORS else "L0"
+                assert ra.ggg.loads(native) == ra.load(name, fidelity=fidelity)
+                verified.add(name)
+    assert verified == dependencies
     defaults = {t.default_id for t in ra.designs() if t.default_id not in SUPPLEMENT}
     with (
         ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,

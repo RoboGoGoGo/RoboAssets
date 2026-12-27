@@ -326,7 +326,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | --- | --- |
 | [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 35 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 47 URDFs with companion joint data, GLBs, native GGG files and reference notices |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 2,148 placements of 555 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 2,265 placements of 586 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
 | [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
 | [IKEA assortment](docs/ikea.md#downloads) | 12 archives of 190–200 SKUs each with textured GLBs, native GGG, previews, joint definitions and references. |
@@ -447,7 +447,7 @@ world.step(steps=120)
 | Layout IDs | Included families and capabilities |
 | --- | --- |
 | `guest_suite`, `studio_lounge` | [Bed frames](docs/catalog.md#bed_frames), [separate mattresses, quilts and pillows](docs/catalog.md#bedding), [sliding drawers](docs/catalog.md#bedroom_storage), [sectional seats](docs/catalog.md#sofa_sections) |
-| `home_kitchen`, `galley_kitchen`, `corner_kitchen` | [Three kitchen floor plans](docs/home-kitchen.md) with one [mobile Panda](docs/catalog.md#mobile_manipulators), a movable mug and functional appliances |
+| `home_kitchen`, `galley_kitchen`, `corner_kitchen` | [Three kitchen floor plans](docs/home-kitchen.md) with one [mobile Panda](docs/catalog.md#mobile_manipulators), round cookware, stocked refrigerators and a mug grasp sequence |
 | `breakfast_buffet`, `restaurant_kitchen` | [Kitchen line](docs/catalog.md#kitchen_line), [removable pans and lids](docs/catalog.md#buffet_pans), [buffet accessories](docs/catalog.md#buffet_service), [countertop machines](docs/catalog.md#countertop_machines) |
 | `inspection_line`, `machine_shop` | [Transfer decks](docs/catalog.md#transfer_line), [machine tools](docs/catalog.md#machine_tools), [work trays and pallets](docs/catalog.md#line_handling). The pusher, shuttle and tool feeds have independent linear joints |
 | `slide_assembly`, `drive_assembly` | [Linear guides](docs/catalog.md#twin_way_slides), [shafts and arbors](docs/catalog.md#drive_shafts), [open square hubs](docs/catalog.md#square_drive_hubs) |

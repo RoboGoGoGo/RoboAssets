@@ -1,6 +1,9 @@
-// Restore a single GLB. The buffer table contains independently compressed
-// glTF views, so selecting an object never decompresses unrelated models.
-export function unpack(local, shared, getView) {
+// Local bytes are either a single compressed file or a slice of a shared
+// page. Older archives contain only single files.
+export function unpack(file, shared, getView, inflate) {
+  const local = Array.isArray(file)
+    ? getView(file[0]).subarray(file[1], file[2])
+    : inflate(file);
   if (!shared.length) return local;
   const header = new DataView(local.buffer, local.byteOffset, local.byteLength);
   const glb = new Uint8Array(header.getUint32(8, true));

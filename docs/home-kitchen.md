@@ -9,17 +9,29 @@ and search for `mobile panda`. Each room uses the same robot and coffee station.
 | [Galley kitchen](http://127.0.0.1:3019/?id=galley_kitchen) | 7.2 × 6 m | Cooking and washing on opposite sides of the aisle |
 | [Corner kitchen](http://127.0.0.1:3019/?id=corner_kitchen) | 7.6 × 5.6 m | L-shaped counter, side approach and four dining chairs |
 
+## Cookware and prep
+
+The bowl of each pan sits over a large burner. The model origin includes the handle, so it sits off the burner centre. Handles point across the unused rings, clear of the front edge. Each kitchen has five separate pieces of cookware.
+
+| Room | Front left | Rear right | Stored in cabinets |
+| --- | --- | --- | --- |
+| Home | Frying pan | Lidded saucepan | Skillet, Dutch oven, wok |
+| Galley | Cast-iron skillet | Dutch oven | Frying pan, saucepan, wok |
+| Corner | Lidded saucepan | Frying pan | Skillet, Dutch oven, wok |
+
+The whisk, peeler and garlic press sit beside the work areas. The cutting boards and the mug approach remain clear. The pans have grasp sites and can be moved as rigid bodies. The lids stay attached. The layouts do not simulate heat, cooking or liquids.
+
 ## Doors and storage
 
 Use **Open refrigerator**, **Open freezer** and **Open cabinets** to inspect the installed hardware. Reset to the starting pose before trying a robot approach. The views show independent end positions. They do not simulate a robot pulling the doors.
 
-![Closed and open views of the refrigerator, freezer and cabinets in each kitchen](kitchen-hardware.jpg)
+![Refrigerator, freezer, cabinet contents and cooktop in each kitchen](kitchen-hardware.jpg)
 
 - The home kitchen has a 912 mm French-door refrigerator with a pull-out freezer and a pair of cabinet doors on each side of the island.
 - The galley has a 705 mm top-freezer model. Its hinges sit at the right end of the counter, leaving the landing area on the left accessible.
 - The corner kitchen has a 700 mm panel-front refrigerator. Its hinge sits at the outside end of the short run. Both the pull and the door pivot rotate with the case.
 
-The room instance keeps the name `refrigerator` in all three kitchens. Look up `p.asset.name` for the specific model. Groceries and dishes are separate movable bodies on the shelves. The island stools start pulled back for door travel.
+The room instance keeps the name `refrigerator` in all three kitchens. Look up `p.asset.name` for the specific model. Each refrigerator holds eggs, dairy, drinks and produce. Groceries and dishes are separate movable bodies on the shelves. The freezer compartments start empty. The island stools start pulled back for door travel.
 
 ### Reusing installed cabinets
 

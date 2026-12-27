@@ -49,6 +49,11 @@ def pack(records):
     counts = Counter(block for row in records for _, block in _views_in_file(row["file"]))
     pool = {block: i for i, block in enumerate(b for b, n in counts.items() if n > 1)}
     del counts
+    buffers = [encode(zlib.compress(block, 9)) for block in pool]
+    # Small GLB headers share a lot of structure. Compress them together in
+    # bounded pages so a single selection never needs the whole catalog.
+    limit = 128 * 1024
+    page = bytearray()
     for row in records:
         glb = row["file"]
         shared = []
@@ -60,9 +65,18 @@ def pack(records):
                 local.extend(glb[previous:start])
                 previous = start + len(block)
         local.extend(glb[previous:])
-        row["file"] = encode(zlib.compress(local, 9))
         row["shared"] = shared
-    return {"items": records, "buffers": [encode(zlib.compress(b, 9)) for b in pool]}
+        if len(local) >= limit:
+            row["file"] = encode(zlib.compress(local, 9))
+            continue
+        if len(page) + len(local) > limit:
+            buffers.append(encode(zlib.compress(page, 9)))
+            page.clear()
+        row["file"] = (len(buffers), len(page), len(page) + len(local))
+        page.extend(local)
+    if page:
+        buffers.append(encode(zlib.compress(page, 9)))
+    return {"items": records, "buffers": buffers}
 
 
 def preview(image):
@@ -155,23 +169,29 @@ def layout_record(kind, name, places, rows, archive, image):
 
 
 def room_dependencies(records):
-    """Include the supplemental appliances linked from the offline room viewer."""
+    """Embed models used in rooms that ship separately from the base catalog."""
     used = {key for row in records if row["kind"] == "Rooms" for key in row["parts"]}
-    with ZipFile(DOCS / f"refrigerators-{version('roboassets')}.zip") as archive:
-        for fields in json.loads(archive.read("index.json"))["models"]:
-            name = fields["name"]
-            if name not in used:
-                continue
-            stem = f"refrigerators/{name}"
-            yield {
-                **fields,
-                "kind": "Models",
-                "codes": [],
-                "roomDependency": True,
-                "file": archive.read(stem + ".glb"),
-                "native": encode(archive.read(stem + ".ggg")),
-                "image": preview(Image.open(io.BytesIO(archive.read(f"previews/{name}.webp")))),
-            }
+    missing = used - {row["name"] for row in records if row["kind"] == "Models"}
+    for pack in ("refrigerators", "studio200", "home200"):
+        with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
+            for fields in json.loads(archive.read("index.json"))["models"]:
+                name = fields["name"]
+                if name not in missing:
+                    continue
+                missing.remove(name)
+                stem = f"{fields['family']}/{name}"
+                yield {
+                    **fields,
+                    "kind": "Models",
+                    "codes": [],
+                    "joints": fields.get("joints", []),
+                    "roomDependency": True,
+                    "file": archive.read(stem + ".glb"),
+                    "native": encode(archive.read(stem + ".ggg")),
+                    "image": preview(Image.open(io.BytesIO(archive.read(f"previews/{name}.webp")))),
+                }
+    if missing:
+        raise ValueError(f"Missing room models: {sorted(missing)}")
 
 
 def package():
@@ -234,8 +254,7 @@ def package():
                             native=encode(native),
                         )
                     )
-    existing = {row["name"] for row in result}
-    result.extend(row for row in room_dependencies(result) if row["name"] not in existing)
+    result.extend(room_dependencies(result))
     return result
 
 

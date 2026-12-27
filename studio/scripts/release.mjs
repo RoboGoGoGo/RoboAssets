@@ -216,7 +216,7 @@ function expand(library) {
   return Array.isArray(library)
     ? library
     : library.items.map(({ shared, file, ...row }) => {
-        const glb = unpack(inflate(file), shared, (index) => views[index]);
+        const glb = unpack(file, shared, (index) => views[index], inflate);
         return { ...row, file: deflateSync(glb).toString("base64") };
       });
 }
@@ -320,8 +320,8 @@ export function release(version = releaseVersion()) {
   const library = JSON.parse(
     html.slice(start + marker.length, html.indexOf("</script>", start)),
   );
-  // The standalone viewer embeds appliances referenced by rooms. Studio
-  // loads those IDs once, at their normal positions in the refrigerator pack.
+  // Offline rooms embed their appliances and cookware. Studio loads each
+  // model once in its original catalog pack.
   const entries = expand(library).filter((row) => !row.roomDependency);
   // Keep the offline release and its archive downloads intact. Studio uses
   // the newer Python GLBs for these models and their complete layouts.

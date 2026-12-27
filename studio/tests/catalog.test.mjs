@@ -1308,14 +1308,15 @@ test("Workbench originals lead Latest and each has its own model and native down
   );
 });
 
-test("kitchen downloads retain the installed cabinet hardware and fridge controls", async (t) => {
+test("kitchen downloads retain cookware, installed cabinet hardware and fridge controls", async (t) => {
   t.mock.method(
     globalThis,
     "fetch",
     async (path) => new Response(readFileSync("public" + path)),
   );
   const original = unzipSync(read("environments.zip"), {
-    filter: ({ name }) => name.startsWith("objects/cabinet_"),
+    filter: ({ name }) =>
+      name.startsWith("objects/cabinet_") || name.startsWith("objects/pbr_"),
   });
   const rooms = ["home_kitchen", "galley_kitchen", "corner_kitchen"].map(
     (name) => byName.get(name),
@@ -1331,6 +1332,22 @@ test("kitchen downloads retain the installed cabinet hardware and fridge control
     for (const title of ["Open refrigerator", "Open freezer", "Open cabinets"])
       assert(controls.includes(title));
     const rows = index.sets[room.name];
+    for (const id of [
+      "pbr_frying_pan",
+      "pbr_hemlagad_saucepan",
+      "pbr_cast_iron_skillet",
+      "pbr_enameled_dutch_oven",
+      "pbr_steel_wok",
+    ]) {
+      assert(
+        rows.some((p) => p.asset === id),
+        room.name + " " + id,
+      );
+      assert(files[`objects/${id}.glb`]?.length);
+      const path = `objects/${id}.ggg`;
+      assert(original[path]?.length);
+      assert.deepEqual(files[path], original[path]);
+    }
     const cabinets = rows.filter((p) => p.asset === "cabinet");
     assert.deepEqual(
       new Set(cabinets.map((p) => p.options.hinge)),

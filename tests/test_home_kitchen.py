@@ -1,7 +1,10 @@
 """Check the independent room bodies, fixture travel and Panda mounting frames."""
 
+import io
 from itertools import combinations, pairwise
+from pathlib import Path
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 import numpy as np
 import pytest
@@ -189,3 +192,77 @@ def test_installed_hardware(places):
     assert len(fridge.asset.joints) >= 2
     for p in cabinets:
         assert p.handle("door")[2] == pytest.approx(0.694)
+
+
+_COOKWARE = {
+    "pbr_frying_pan": "turn_0",
+    "pbr_cast_iron_skillet": "turn_0",
+    "pbr_steel_wok": "turn_0",
+    "pbr_enameled_dutch_oven": "turn_0",
+    "pbr_hemlagad_saucepan": "sculpt_0",
+}
+
+
+@pytest.mark.parametrize("room", [*KITCHENS, "restaurant_kitchen"])
+def test_round_cookware_in_download(room):
+    """Compare diameters through the actual mesh, including diagonal directions."""
+    trimesh = pytest.importorskip("trimesh")
+    with ZipFile(Path(__file__).resolve().parents[1] / "docs/environments.zip") as archive:
+        scene = trimesh.load_scene(io.BytesIO(archive.read(f"sets/{room}.glb")), file_type="glb")
+    angles = np.linspace(0, np.pi, 32, endpoint=False)
+    directions = np.stack((np.cos(angles), np.sin(angles)))
+    for name, part in _COOKWARE.items():
+        if name == "pbr_steel_wok" and room == "restaurant_kitchen":
+            continue
+        transform, key = scene.graph[f"{name}.{part}"]
+        vertices = trimesh.transform_points(scene.geometry[key].vertices, transform)
+        # glTF is Y-up. A square looks circular on the two cardinal axes alone.
+        diameters = np.ptp(vertices[:, [0, 2]] @ directions, axis=0)
+        assert diameters.min() > 0.99 * diameters.max(), name
+
+
+def test_cookware_and_storage(places):
+    """Check the centre of each pan, independent of handle length and orientation."""
+    oven = next(p for p in places if p.name == "oven")
+    zones = [part for part in oven.asset.parts if part.name in {"zone_0", "zone_3"}]
+    cookware = {p.asset.name: p for p in places if p.asset.name in _COOKWARE}
+    assert cookware.keys() == _COOKWARE.keys()
+    occupied = set()
+    for design, pan in cookware.items():
+        assert pan.asset.movable and "grasp" in pan.asset.affordances()
+        body = next(part for part in pan.asset.parts if part.name == _COOKWARE[design])
+        assert body.size[0] == pytest.approx(body.size[1])
+        centre = (np.linalg.inv(oven.root) @ pan.root @ [*body.center, 1])[:2]
+        if pan.bounds[0, 2] < 0.9:
+            assert any(
+                np.all(cab.bounds[0] <= pan.bounds[0]) and np.all(pan.bounds[1] <= cab.bounds[1])
+                for cab in places
+                if cab.asset.name == "cabinet"
+            )
+            continue
+        zone = next(z for z in zones if np.allclose(z.center[:2], centre))
+        assert zone.name not in occupied
+        occupied.add(zone.name)
+        assert pan.bounds[0, 2] == pytest.approx(zone.center[2] + zone.half[2])
+    assert occupied == {"zone_0", "zone_3"}
+
+
+def test_refrigerator_shelves_stocked(places):
+    fridge = next(p for p in places if p.name == "refrigerator")
+    floor = "base" if fridge.asset.name == "refrigerator_top_freezer" else "floor_partition"
+    levels = [
+        part
+        for part in fridge.asset.parts
+        if part.name == floor or part.name.removeprefix("shelf_").isdigit()
+    ]
+    for level in levels:
+        top = level.center[2] + level.half[2]
+        goods = [
+            p
+            for p in places
+            if p.asset.movable
+            and np.isclose(p.bounds[0, 2], top)
+            and np.all(fridge.bounds[0] <= p.bounds[0])
+            and np.all(p.bounds[1] <= fridge.bounds[1])
+        ]
+        assert len(goods) >= 2, level.name

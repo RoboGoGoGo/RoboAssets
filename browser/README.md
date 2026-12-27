@@ -15,13 +15,14 @@ python examples/export_browser.py
 python -m pytest -q tests/test_browser.py
 ```
 
-The GLB exporter creates new files and refuses to overwrite an existing ZIP. Move previous builds aside before regenerating them. Omit `--subset` to generate a single local archive containing all presets. The browser stores repeated glTF buffers once and reconstructs the selected GLB on demand. The download test checks every file byte for byte.
+The GLB exporter creates new files and refuses to overwrite an existing ZIP. Move previous builds aside before regenerating them. Omit `--subset` to generate a single local archive containing all presets. The browser stores repeated glTF buffers once and reconstructs the selected GLB on demand. Small files share compressed pages of up to 128 KiB. The room models also draw on the `refrigerators`, `studio200` and `home200` archives. The download test checks every file byte for byte.
 
 The exporter writes a local cache at `build/library.json`. For viewer-only changes, rebuild the JavaScript and run `python -c 'from examples.export_browser import bundle; bundle()'` with the cache in place. The package version must match the cache.
 
 ## Interaction checks
 
 - Search for `assembly vise`, change its width and move the clamp. Download the GLB to check the rest pose. Search for `accounting calculator` to inspect printed keys.
+- Open the home kitchen and select **Open refrigerator** and **Open cabinets**. Select the frying pan in the room contents to inspect it separately.
 - Open the turning cell and step through **Insert**, **Tilt** and **Clamp**. Select the polar loading robot for the independent arm and hand presets.
 - Search for `precision tweezers`, try **Wire** and **Relay** and download the joint tree with **Robot URDF**. The [Studio configurator](../studio/README.md) also lets you fit the hand to an arm.
 - Open the terrain lab, try **Tripod A** and **Step up**, and choose **Start** to return to the six-foot stance. The robot appears first in the object list with a green outline.
