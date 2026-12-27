@@ -6,6 +6,8 @@ The default model library contains **9,463 entries in 465 families**. Studio gro
 
 **Models** also includes a [Laboratory models](http://127.0.0.1:3019/?lab=all) tab. Its [131 groups and 137 trials](../lab-models.md#laboratory-models-in-studio) use separate task IDs, outside both entry counts. Local Studio can simulate edited controls. Existing Extended Models bookmarks open the same trials under Models.
 
+Studio also counts [eight active kitchen mechanisms](http://localhost:3019/?equipment=all) and [12 equipment previews](http://localhost:3019/?reuse=extended&equipment=all) separately. Each [review record](equipment.csv) identifies the closest comparison and the reason for activation or continued review.
+
 All 6,177 [Real Products](http://127.0.0.1:3019/?collection=products) IDs are Active. The [inspection of the 1,829 restored products](real-products.md) covers preview comparisons, native reset, grasp measurements and device controls. Individual issues remain visible.
 
 All [3,501 IKEA references](http://127.0.0.1:3019/?q=ikea) are active, including the [2,390-product assortment](http://127.0.0.1:3019/?q=ikea+assortment). Visibility is separate from review status. The [retained findings](../../src/roboassets/data/active_reviews.json) for 2,708 IKEA designs include 2,317 geometry or recipe reviews, 187 grasp flags, 133 photo reviews and 71 preview matches. Studio shows these on the detail page and stores them in saved pack metadata. Use `ra.catalog_review(name)` to retrieve the primary finding for an active or extended entry.

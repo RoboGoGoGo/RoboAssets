@@ -22,6 +22,7 @@ from . import (
     tambour,
     vireo,
 )
+from .review import ACTIVE, EXTENDED
 
 DRAWINGS = (
     quince,
@@ -47,8 +48,24 @@ DRAWINGS = (
 )
 
 
-def names():
-    return tuple(d.build().name for d in DRAWINGS)
+def names(scope="all"):
+    """List all equipment or just the active or extended fixtures."""
+    if scope not in ("active", "extended", "all"):
+        raise ValueError("Choose active, extended or all")
+    ids = tuple(d.build().name for d in DRAWINGS)
+    if scope == "all":
+        return ids
+    return tuple(name for name in ids if (name in ACTIVE) == (scope == "active"))
+
+
+def assessment(name):
+    """Return the review outcome and evidence for a named fixture."""
+    if name in ACTIVE:
+        return "active", ACTIVE[name]
+    if name in EXTENDED:
+        return "extended", EXTENDED[name]
+    load(name)
+    return "extended", "Awaiting individual review."
 
 
 def load(name):

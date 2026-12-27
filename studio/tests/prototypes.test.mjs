@@ -19,6 +19,8 @@ test("Quince has independent bow and fence controls without changing release cou
     JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
   );
   const route = readRoute("?reuse=extended&id=" + quince.name);
+  assert.equal(route.reuse, undefined);
+  assert.equal(route.equipment, "all");
   assert.equal(prototypeFor(route.id), quince);
   assert.equal(prototypeFor("missing"), undefined);
   assert.equal(catalog.byName.has(quince.name), false);
@@ -51,7 +53,6 @@ test("Quince has independent bow and fence controls without changing release cou
 
 test("the equipment gallery preserves the search when opening an individual fixture", () => {
   const query = {
-    reuse: "extended",
     equipment: "all",
     q: "pasta",
     id: "fettuccia_pasta_drying_fan",
@@ -69,6 +70,24 @@ test("the equipment gallery preserves the search when opening an individual fixt
   );
 });
 
+test("reviewed equipment and previews are disjoint, with stable bookmarks", () => {
+  const active = searchEquipment("", "active");
+  const previews = searchEquipment("", "extended");
+  assert.equal(active.length, 8);
+  assert.equal(previews.length, 12);
+  assert.deepEqual(
+    new Set([...active, ...previews]),
+    new Set(searchEquipment()),
+  );
+  for (const item of searchEquipment()) {
+    assert.ok(item.equipment.finding);
+    const id = item.name;
+    const route = readRoute("?id=" + id);
+    assert.equal(route.reuse, active.includes(item) ? undefined : "extended");
+    const combined = { reuse: "all", equipment: "all", id };
+    assert.deepEqual(readRoute(href(combined).slice(1)), combined);
+  }
+});
 test("all equipment joints have native handles and complete travel in Studio", () => {
   const specs = searchEquipment();
   let count = 0;

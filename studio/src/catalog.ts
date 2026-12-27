@@ -1,3 +1,4 @@
+import { prototypeFor } from "./prototypes.ts";
 import reviewedShapes from "../data/electronics-shapes.json" with { type: "json" };
 import electronics from "../data/electronics-review.json" with { type: "json" };
 import { operation } from "../../browser/devices.ts";
@@ -40,7 +41,7 @@ export interface Model extends Base {
   family: string;
   line?: string;
   supplement?: string;
-  prototype?: string;
+  equipment?: { notes: string; active: boolean; finding: string };
   title?: string;
   pack?: string;
   handle?: string;
@@ -605,15 +606,22 @@ export function readRoute(query: string): Route {
   if (route.reuse) route.reuse = normalizeScope(route.reuse);
   if (route.reuse && !Object.hasOwn(reuseLabels, route.reuse))
     delete route.reuse;
-  if (
+  const fixture = route.id ? prototypeFor(route.id) : undefined;
+  const gallery =
+    !route.id &&
     p.get("equipment") === "all" &&
-    route.reuse === "extended" &&
-    !route.section &&
-    !route.compare &&
-    !p.has("lab")
-  ) {
+    !p.has("lab") &&
+    (!route.reuse || route.reuse === "extended" || route.reuse === "all");
+  if (!route.section && !route.compare && (fixture || gallery)) {
+    // Preserve the combined gallery, but follow individual reviews on old bookmarks.
+    const reuse =
+      fixture && route.reuse !== "all"
+        ? fixture.equipment!.active
+          ? undefined
+          : "extended"
+        : route.reuse;
     return {
-      reuse: "extended",
+      ...(reuse && { reuse }),
       equipment: "all",
       ...(route.q && { q: route.q }),
       ...(route.id && { id: route.id }),

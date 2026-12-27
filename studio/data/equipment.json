@@ -2,7 +2,11 @@
   {
     "name": "quince_wire_cheese_cutter",
     "title": "Quince wire cheese cutter",
-    "prototype": "Lift the bow, slide the fence and lower the wire into the slot. The fixed board has a 4–38 mm range. Food cutting and wire flex are omitted.",
+    "equipment": {
+      "notes": "Lift the bow, slide the fence and lower the wire into the slot. The fixed board has a 4–38 mm range. Food cutting and wire flex are omitted.",
+      "active": true,
+      "finding": "The single wire clears the slot throughout its 82° stroke. The fence sets a 4–38 mm cut."
+    },
     "size": [
       230.0,
       208.5,
@@ -32,7 +36,11 @@
   {
     "name": "maris_potato_ricer",
     "title": "Maris potato ricer",
-    "prototype": "Push the palm pad to drive the platen through the open basket. Lift it to reload. The die and stabilizing handles are fixed. Food extrusion is omitted.",
+    "equipment": {
+      "notes": "Push the palm pad to drive the platen through the open basket. Lift it to reload. The die and stabilizing handles are fixed. Food extrusion is omitted.",
+      "active": false,
+      "finding": "The guide sleeve is illustrative. Add radial contact surfaces around the ram."
+    },
     "size": [
       182.0,
       107.0,
@@ -57,7 +65,11 @@
   {
     "name": "hazel_lever_nutcracker",
     "title": "Hazel lever nutcracker",
-    "prototype": "Lift the handle to open the jaw. Lower it over the serrated anvil. The nut and shell fracture are omitted.",
+    "equipment": {
+      "notes": "Lift the handle to open the jaw. Lower it over the serrated anvil. The nut and shell fracture are omitted.",
+      "active": true,
+      "finding": "The jaw clears the anvil teeth and opens over 30 mm at the middle tooth."
+    },
     "size": [
       251.0,
       84.0,
@@ -82,7 +94,11 @@
   {
     "name": "vireo_screw_cap_tightener",
     "title": "Vireo screw cap tightener",
-    "prototype": "Turn the eccentric knob to spin the chuck and captive screw cap. Reverse to unwind. The bottle is a fixed specimen. Threads, seal compression and torque sensing are omitted.",
+    "equipment": {
+      "notes": "Turn the eccentric knob to spin the chuck and captive screw cap. Reverse to unwind. The bottle is a fixed specimen. Threads, seal compression and torque sensing are omitted.",
+      "active": false,
+      "finding": "The chuck rotates without thread advance or a slip limit."
+    },
     "size": [
       168.5,
       176.0,
@@ -108,7 +124,11 @@
   {
     "name": "silken_tofu_press",
     "title": "Silken tofu press",
-    "prototype": "Lower the weighted follower into the slatted mold. Draw the drip tray forward independently. No curd or water dynamics. The frame stays fixed.",
+    "equipment": {
+      "notes": "Lower the weighted follower into the slatted mold. Draw the drip tray forward independently. No curd or water dynamics. The frame stays fixed.",
+      "active": false,
+      "finding": "The weighted lid uses a constrained slide. Check its bearing and support when loading the mold."
+    },
     "size": [
       222.0,
       176.0,
@@ -136,7 +156,11 @@
   {
     "name": "bryn_bagel_guillotine",
     "title": "Bryn bagel guillotine",
-    "prototype": "Draw the bridge down to carry the blade through the upright cradle. Lift to clear the opening. Fixed shields and simulated blade travel only. Bread is omitted.",
+    "equipment": {
+      "notes": "Draw the bridge down to carry the blade through the upright cradle. Lift to clear the opening. Fixed shields and simulated blade travel only. Bread is omitted.",
+      "active": true,
+      "finding": "The blade clears the upright cradle and enters the gap without the grip striking the guides."
+    },
     "size": [
       199.0,
       114.0,
@@ -161,7 +185,11 @@
   {
     "name": "icing_cake_turntable",
     "title": "Icing cake turntable",
-    "prototype": "Rotate the platter against the fixed index to position a cake for decorating. Concentric markings are visual guides. No icing or cake is included.",
+    "equipment": {
+      "notes": "Rotate the platter against the fixed index to position a cake for decorating. Concentric markings are visual guides. No icing or cake is included.",
+      "active": false,
+      "finding": "The small concentric marks are hard to read in the gallery. Improve contrast and index visibility."
+    },
     "size": [
       298.0,
       298.5,
@@ -186,7 +214,11 @@
   {
     "name": "fettuccia_pasta_drying_fan",
     "title": "Fettuccia pasta drying fan",
-    "prototype": "Fan out four staggered dowels for hanging fresh pasta. Each pivots separately on the mast. The feet and spacers are fixed. No hanging load is modeled.",
+    "equipment": {
+      "notes": "Fan out four staggered dowels for hanging fresh pasta. Each pivots separately on the mast. The feet and spacers are fixed. No hanging load is modeled.",
+      "active": true,
+      "finding": "All four rods spread independently and return to the stack without crossing."
+    },
     "size": [
       341.5,
       209.0,
@@ -214,7 +246,11 @@
   {
     "name": "cloverleaf_butter_churn",
     "title": "Cloverleaf butter churn",
-    "prototype": "Cycle the vertical dasher in the stave barrel. The top guide and hoops are fixed. The paddle moves inside the vessel. No cream or phase change is simulated.",
+    "equipment": {
+      "notes": "Cycle the vertical dasher in the stave barrel. The top guide and hoops are fixed. The paddle moves inside the vessel. No cream or phase change is simulated.",
+      "active": false,
+      "finding": "The turned barrel has only partial wall contacts around the dasher."
+    },
     "size": [
       194.0,
       197.5,
@@ -239,7 +275,11 @@
   {
     "name": "tambour_rotary_flour_sifter",
     "title": "Tambour rotary flour sifter",
-    "prototype": "Turn the side crank to sweep a pair of agitators over a fixed wire screen. The curved wall and mesh are display geometry with coarse edge contacts. No flour flow.",
+    "equipment": {
+      "notes": "Turn the side crank to sweep a pair of agitators over a fixed wire screen. The curved wall and mesh are display geometry with coarse edge contacts. No flour flow.",
+      "active": false,
+      "finding": "The wire screen and curved wall need contact shapes for loading tasks."
+    },
     "size": [
       221.0,
       180.0,
@@ -264,7 +304,11 @@
   {
     "name": "lotte_fry_cutter",
     "title": "Lotte fry cutter",
-    "prototype": "Advance the pusher to pass its fingers through the fixed cutting grid. Retract to load the open trough. Food and blade forces are omitted.",
+    "equipment": {
+      "notes": "Advance the pusher to pass its fingers through the fixed cutting grid. Retract to load the open trough. Food and blade forces are omitted.",
+      "active": true,
+      "finding": "All 25 fingers pass through their matching apertures and clear the fixed rails."
+    },
     "size": [
       269.0,
       116.0,
@@ -289,7 +333,11 @@
   {
     "name": "cirque_expanding_trivet",
     "title": "Cirque expanding trivet",
-    "prototype": "Spread the two halves to support a wider pan. The combs slide independently on the fixed center rails. No thermal transfer or pan is modeled.",
+    "equipment": {
+      "notes": "Spread the two halves to support a wider pan. The combs slide independently on the fixed center rails. No thermal transfer or pan is modeled.",
+      "active": false,
+      "finding": "The fingers remain engaged, but the guide shoes need captive profiles for lifting."
+    },
     "size": [
       166.0,
       164.0,
@@ -315,7 +363,11 @@
   {
     "name": "saffron_counter_rotisserie",
     "title": "Saffron counter rotisserie",
-    "prototype": "Use the crank to rotate the forked spit over the drip pan. Pull the pan forward to empty it. The stand and fork spacing are fixed. Heating and food are omitted.",
+    "equipment": {
+      "notes": "Use the crank to rotate the forked spit over the drip pan. Pull the pan forward to empty it. The stand and fork spacing are fixed. Heating and food are omitted.",
+      "active": true,
+      "finding": "Both forks turn with the crank and clear the sliding pan throughout its stroke."
+    },
     "size": [
       447.0,
       189.5,
@@ -345,7 +397,11 @@
   {
     "name": "garnet_honey_gate",
     "title": "Garnet honey gate",
-    "prototype": "Swing the red gate to uncover the outlet above the jar shelf. Reverse to close. The pail and shelf are fixed. No viscosity or liquid simulation.",
+    "equipment": {
+      "notes": "Swing the red gate to uncover the outlet above the jar shelf. Reverse to close. The pail and shelf are fixed. No viscosity or liquid simulation.",
+      "active": false,
+      "finding": "The outlet is a dark inset. Model the open passage before using it for dispensing."
+    },
     "size": [
       235.0,
       290.5,
@@ -371,7 +427,11 @@
   {
     "name": "lento_cake_leveler",
     "title": "Lento cake leveler",
-    "prototype": "Set the horizontal wire height, then slide the wooden cake carriage through the frame. Retract to unload. No crumb or cutting simulation.",
+    "equipment": {
+      "notes": "Set the horizontal wire height, then slide the wooden cake carriage through the frame. Retract to unload. No crumb or cutting simulation.",
+      "active": false,
+      "finding": "The carriage travels 210 mm under a 244 mm board. Define a usable cake diameter or extend the stroke."
+    },
     "size": [
       321.0,
       467.5,
@@ -400,7 +460,11 @@
   {
     "name": "scripta_cookbook_stand",
     "title": "Scripta cookbook stand",
-    "prototype": "Slide the two weighted page fingers inward on separate tracks. Spread them to release the book. The upright slats and book ledge are fixed. Pages are omitted.",
+    "equipment": {
+      "notes": "Slide the two weighted page fingers inward on separate tracks. Spread them to release the book. The upright slats and book ledge are fixed. Pages are omitted.",
+      "active": false,
+      "finding": "The page fingers translate but do not apply pressure toward the backrest."
+    },
     "size": [
       337.0,
       144.0,
@@ -426,7 +490,11 @@
   {
     "name": "ribbon_kitchen_foil_dispenser",
     "title": "Ribbon kitchen foil dispenser",
-    "prototype": "Turn the exposed roll to feed or rewind, then draw the yellow blade guard across the slotted rail. The fixed axle and captive roll are illustrative. Sheet deformation and severing are omitted.",
+    "equipment": {
+      "notes": "Turn the exposed roll to feed or rewind, then draw the yellow blade guard across the slotted rail. The fixed axle and captive roll are illustrative. Sheet deformation and severing are omitted.",
+      "active": false,
+      "finding": "The reel and cutter move separately with no connected sheet."
+    },
     "size": [
       378.0,
       132.0,
@@ -456,7 +524,11 @@
   {
     "name": "minnow_hinged_grill_basket",
     "title": "Minnow hinged grill basket",
-    "prototype": "Raise the upper wire grid, then close it against the lower rack with the long insulated grip. The bottom rack is fixed for testing. No latch, food or heat transfer.",
+    "equipment": {
+      "notes": "Raise the upper wire grid, then close it against the lower rack with the long insulated grip. The bottom rack is fixed for testing. No latch, food or heat transfer.",
+      "active": true,
+      "finding": "The two grips separate and the moving grid stays on the rear hinge throughout the stroke."
+    },
     "size": [
       276.0,
       370.5,
@@ -481,7 +553,11 @@
   {
     "name": "praline_chocolate_ejector_mold",
     "title": "Praline chocolate ejector mold",
-    "prototype": "Lift the two end tabs together to raise all twelve cavity floors to the rim. Return the insert for filling. No chocolate or release forces.",
+    "equipment": {
+      "notes": "Lift the two end tabs together to raise all twelve cavity floors to the rim. Return the insert for filling. No chocolate or release forces.",
+      "active": true,
+      "finding": "All twelve plugs clear the cavity walls and rise to within 0.5 mm of the rim."
+    },
     "size": [
       253.0,
       154.0,
@@ -507,7 +583,11 @@
   {
     "name": "camellia_tea_sachet_wringer",
     "title": "Camellia tea sachet wringer",
-    "prototype": "Slide the right jaw toward the slotted back to squeeze a sachet. Pull out the small cup independently. No tea, bag deformation or fluid simulation.",
+    "equipment": {
+      "notes": "Slide the right jaw toward the slotted back to squeeze a sachet. Pull out the small cup independently. No tea, bag deformation or fluid simulation.",
+      "active": false,
+      "finding": "The jaw closes to 2.5 mm. Check the drawer guides and cup retention during handling."
+    },
     "size": [
       191.0,
       164.0,

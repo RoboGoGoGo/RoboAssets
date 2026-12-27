@@ -11,7 +11,7 @@ import numpy as np
 import trimesh
 
 import roboassets as ra
-from roboassets.equipment import DRAWINGS
+from roboassets.equipment import DRAWINGS, assessment
 from roboassets.inspection import clearance_findings, visible_layout
 
 from .index import Screen, digest
@@ -58,7 +58,7 @@ def publish():
     ledger = io.StringIO()
     writer = csv.writer(ledger, lineterminator="\n")
     writer.writerow(
-        "id,source,comparison,distinction,width_mm,depth_mm,height_mm,parts,joints,triangles,closest_layout,delta,glb_sha256,ggg_sha256,rest_sha256,working_sha256".split(
+        "id,source,status,finding,comparison,distinction,width_mm,depth_mm,height_mm,parts,joints,triangles,closest_layout,delta,glb_sha256,ggg_sha256,rest_sha256,working_sha256".split(
             ","
         )
     )
@@ -77,6 +77,7 @@ def publish():
             base = drawing.__name__.split(".")[-1]
             model = drawing.build()
             review = drawing.review
+            status, finding = assessment(model.name)
             packet, native, glb, faces = verify(model, base)
             rest, working = [(BUILD / f"{base}{i}.webp").read_bytes() for i in (0, 1)]
             if rest == working or not all(x[8:12] == b"WEBP" for x in (rest, working)):
@@ -92,6 +93,8 @@ def publish():
                 [
                     model.name,
                     base + ".py",
+                    status,
+                    finding,
                     review.comparison,
                     review.distinction,
                     *size,
@@ -110,7 +113,11 @@ def publish():
                 {
                     "name": model.name,
                     "title": review.title,
-                    "prototype": review.notes,
+                    "equipment": {
+                        "notes": review.notes,
+                        "active": status == "active",
+                        "finding": finding,
+                    },
                     "size": size,
                     "materials": review.materials,
                     "interactions": sorted({a for p in model.sites for a in p.actions}),
@@ -118,7 +125,7 @@ def publish():
                     "controls": [j.name for j in model.joints],
                 }
             )
-            notes.append(f"{model.name} • {review.title}\n{review.notes}")
+            notes.append(f"{model.name} • {review.title} • {status}\n{review.notes}\n{finding}")
             for suffix, content in (
                 (".glb", glb),
                 (".ggg", native),

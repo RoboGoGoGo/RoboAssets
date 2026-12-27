@@ -24,9 +24,11 @@ export const quince = byId.get("quince_wire_cheese_cutter")!;
 export function prototypeFor(id: string) {
   return byId.get(id);
 }
-export function searchEquipment(query = "") {
+export function searchEquipment(query = "", scope = "all") {
   const words = query.toLowerCase().split(/[ _]+/).filter(Boolean);
   return equipment.filter((item) => {
+    if (scope !== "all" && (scope === "active") !== item.equipment!.active)
+      return false;
     const text = [
       item.name.replaceAll("_", " "),
       item.environment,

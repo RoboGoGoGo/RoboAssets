@@ -8,7 +8,7 @@ Each volume includes GLBs, native GGG models, operating notes and previews. Volu
 
 ## Equipment prototype
 
-[Open the Quince wire cheese cutter](http://localhost:3019/?reuse=extended&id=quince_wire_cheese_cutter) in Extended Models. This original drawing is under review and separate from the 125 released designs. Save the GLB for the mesh or the GGG for both native joints. Studio supports motion preview, effort tests and reset. Quince has no released Python catalog ID or Saved entry yet.
+[Open the Quince wire cheese cutter](http://localhost:3019/?equipment=all&id=quince_wire_cheese_cutter) under **Models → Equipment**. The [equipment collection](equipment.md) counts this drawing separately from the 125 Workbench designs. Save the GLB for the mesh or the GGG for both native joints. Studio supports motion preview, effort tests and reset. In Python, import `equipment` from `roboassets` and use `equipment.load("quince_wire_cheese_cutter")`.
 
 | Closed at 4 mm | Raised at 30 mm |
 | --- | --- |

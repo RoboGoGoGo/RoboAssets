@@ -145,8 +145,8 @@ export function Detail({ item }: { item: Item }) {
   const layout = item.kind !== "model";
   const adjustable = !layout && !!item.line;
   const reuse = isExtended(route) ? route.reuse : undefined;
-  const prototype = !layout && item.prototype;
-  const usage = !prototype && asset && (
+  const equipment = !layout && item.equipment;
+  const usage = !equipment && asset && (
     <Usage key={route.instance} item={item} asset={asset} />
   );
   const target = asset && roomTarget(item, asset);
@@ -239,7 +239,7 @@ export function Detail({ item }: { item: Item }) {
           {subtitle}
         </Link>
         <div>
-          {!layout && !prototype && (
+          {!layout && !equipment && (
             <Link
               className="btn to-compare"
               aria-label="Compare sizes"
@@ -250,7 +250,7 @@ export function Detail({ item }: { item: Item }) {
               <span>Compare</span>
             </Link>
           )}
-          {!prototype && <Save item={item} />}
+          {!equipment && <Save item={item} />}
           <Copy share title="Copy share link" value={share}>
             Share
           </Copy>
@@ -304,11 +304,17 @@ export function Detail({ item }: { item: Item }) {
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
             </div>
-            {prototype && (
+            {equipment && (
               <div className="room-summary">
                 <p>
-                  <strong>Equipment prototype</strong> · {prototype}
+                  <strong>
+                    {equipment.active
+                      ? "Active equipment"
+                      : "Equipment preview"}
+                  </strong>{" "}
+                  · {equipment.notes}
                 </p>
+                <p>{equipment.finding}</p>
                 {item.name === quince.name && (
                   <p>
                     Slice thickness{" "}
@@ -329,8 +335,8 @@ export function Detail({ item }: { item: Item }) {
                   />
                 )}
                 <p>
-                  Estimated dimensions and masses. Download the GGG to use this
-                  prototype outside Studio.
+                  Dimensions and masses are estimates. Download the GGG or use{" "}
+                  <code>equipment.load("{item.name}")</code> in Python.
                 </p>
               </div>
             )}

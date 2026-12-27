@@ -202,7 +202,7 @@ export async function loadManifest(signal: AbortSignal): Promise<Manifest> {
   return parse(data[0] === 0x1f ? gunzipSync(data) : data);
 }
 export function assetBase(catalog: Catalog, item: Item) {
-  return item.kind === "model" && item.prototype
+  return item.kind === "model" && item.equipment
     ? "/prototypes/"
     : catalog.base;
 }

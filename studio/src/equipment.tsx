@@ -9,11 +9,11 @@ import { Link, useStudio } from "./ui";
 export function Equipment() {
   const { route } = useStudio();
   const [working, setWorking] = useState(false);
-  const items = searchEquipment(route.q);
+  const items = searchEquipment(route.q, route.reuse ?? "active");
   return (
     <div className="library laboratory">
       <div className="library-head">
-        <h1>Extended Models</h1>
+        <h1>{route.reuse === "extended" ? "Extended Models" : "Models"}</h1>
         <SearchBox />
       </div>
       <CollectionTabs />
@@ -22,6 +22,22 @@ export function Equipment() {
         <span role="status">
           {items.length} {items.length === 1 ? "design" : "designs"}
         </span>
+        {(
+          [
+            ["Active", undefined],
+            ["In review", "extended"],
+            ["All designs", "all"],
+          ] as const
+        ).map(([title, reuse]) => (
+          <Link
+            key={title}
+            className={route.reuse === reuse ? "btn primary" : "btn"}
+            aria-current={route.reuse === reuse ? "page" : undefined}
+            to={{ equipment: "all", reuse, q: route.q }}
+          >
+            {title} ({searchEquipment(route.q, reuse ?? "active").length})
+          </Link>
+        ))}
         <button
           type="button"
           className="btn"
@@ -36,9 +52,9 @@ export function Equipment() {
         </a>
       </div>
       <p className="lab-note">
-        Open a prototype to try its controls, inspect contact shapes or download
-        a model. The fixtures have fixed bases and estimated dimensions. These
-        previews are separate from the release totals.
+        Open a design to try its controls, inspect contact shapes or download a
+        model. The fixtures have fixed bases and estimated dimensions. Studio
+        counts this collection separately from the release catalog.
       </p>
       {!items.length && (
         <div className="empty">
@@ -68,7 +84,10 @@ export function Equipment() {
               }
             />
             <div>
-              <span>{dimensions(item)}</span>
+              <span>
+                {item.equipment!.active ? "Active" : "In review"} ·{" "}
+                {dimensions(item)}
+              </span>
               <h3>{item.title}</h3>
               <p>{item.interactions.join(" · ")}</p>
             </div>

@@ -562,12 +562,23 @@ export function CollectionTabs() {
         </Link>
       ))}
 
-      {isExtended(route) && (
+      {(!route.reuse || isExtended(route) || route.reuse === "all") && (
         <Link
-          to={{ reuse: "extended", equipment: "all", q: route.q }}
+          to={{
+            reuse: isExtended(route) ? "extended" : route.reuse,
+            equipment: "all",
+            q: route.q,
+          }}
           aria-current={route.equipment ? "page" : undefined}
         >
-          Equipment previews ({searchEquipment(route.q).length})
+          {isExtended(route) ? "Equipment previews" : "Equipment"} (
+          {
+            searchEquipment(
+              route.q,
+              isExtended(route) ? "extended" : (route.reuse ?? "active"),
+            ).length
+          }
+          )
         </Link>
       )}
       {!route.reuse && (

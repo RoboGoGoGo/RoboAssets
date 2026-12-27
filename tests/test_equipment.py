@@ -12,11 +12,33 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.equipment import DRAWINGS, load, names
+from roboassets.equipment import DRAWINGS, assessment, load, names
 from roboassets.inspection import clearance_findings, visible_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "studio/public/prototypes"
+
+
+def test_review_scope():
+    active = set(names("active"))
+    extended = set(names("extended"))
+    assert len(active) == 8 and len(extended) == 12
+    assert active.isdisjoint(extended) and active | extended == set(names())
+    with pytest.raises(ValueError):
+        names("missing")
+    records = json.loads((ROOT / "studio/data/equipment.json").read_bytes())
+    with ZipFile(PACK / "kitchen.zip") as archive:
+        rows = {
+            r["id"]: r for r in csv.DictReader(archive.read("inventory.csv").decode().splitlines())
+        }
+    assert rows.keys() == set(names())
+    for record in records:
+        name = record["name"]
+        status, finding = assessment(name)
+        assert rows[name]["status"] == status == ("active" if name in active else "extended")
+        assert rows[name]["finding"] == finding == record["equipment"]["finding"]
+        assert record["equipment"]["active"] == (name in active)
+        assert finding and "Awaiting individual review" not in finding
 
 
 def test_inventory():
