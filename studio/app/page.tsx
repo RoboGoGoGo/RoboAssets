@@ -11,7 +11,6 @@ import {
   sectionFor,
   type Catalog,
   type Item,
-  type Section,
 } from "../src/catalog";
 import { loadManifest } from "../src/assets";
 import { isExtended } from "../src/modelGroups";
@@ -55,23 +54,28 @@ function Header() {
           RoboAssets
         </Link>
         <nav aria-label="Main">
-          {(["models", "environments", "sets", "downloads"] as Section[]).map(
-            (section) => (
-              <Link
-                key={section}
-                to={{ section }}
-                aria-current={active === section ? "page" : undefined}
-              >
-                {sections[section]}
-              </Link>
-            ),
-          )}
           <Link
+            to={{ section: "models" }}
+            aria-current={active === "models" ? "page" : undefined}
+          >
+            {sections.models}
+          </Link>
+          <Link
+            className="extended-link"
             to={{ reuse: "extended" }}
             aria-current={active === "extended" ? "page" : undefined}
           >
             {reuseLabels.extended}
           </Link>
+          {(["environments", "sets", "downloads"] as const).map((section) => (
+            <Link
+              key={section}
+              to={{ section }}
+              aria-current={active === section ? "page" : undefined}
+            >
+              {sections[section]}
+            </Link>
+          ))}
         </nav>
         <div className="utility">
           <Link

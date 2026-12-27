@@ -18,6 +18,14 @@ try {
       });
   };
   await page.goto(origin);
+  await main.getByRole("link", { name: "Models", exact: true }).waitFor();
+  assert.deepEqual(await main.getByRole("link").allTextContents(), [
+    "Models",
+    "Extended Models",
+    "Environments",
+    "Sets",
+    "Downloads",
+  ]);
   await main.getByText("Extended Models", { exact: true }).click();
   await link("All extended models 13,522").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Extended Models");

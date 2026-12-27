@@ -567,7 +567,7 @@ footer span:last-child {
   }
 }
 @media (max-width: 430px) {
-  .topbar nav a:last-child {
+  .topbar nav .extended-link {
     max-width: 5em;
     text-align: center;
     line-height: 1.1;

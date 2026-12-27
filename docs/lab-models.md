@@ -55,9 +55,10 @@ Cycles, procedural surface texture and area lights.
 Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all)
 in Studio. Search the 14 categories by task, title or Python ID. A lab
 is a whole experiment with an action interface and sensor readings.
-The 137 trials reuse existing laboratory geometry. They have their own IDs
-and downloads, separate from the 11,322 extended catalog entries and
-the active release. Use `lab_models.load` for these models. Catalog search,
+Studio groups 137 trials into 131 cards by shared laboratory geometry.
+They appear under Extended Models because they use a task, sensor readings
+and a replay. They have their own IDs and downloads. Neither catalog total
+includes the trials. Use `lab_models.load` for these models. Catalog search,
 Saved and GGG export continue to work with the ordinary asset IDs.
 
 Try the [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift).
