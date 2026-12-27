@@ -1671,6 +1671,8 @@ exceptions.
 ### Camera mounts for simulated robots
 
 Use `roboassets.cameras.camera_mounts(asset)` to discover virtual RGB-D sensors.
+The mobile Panda has a virtual chassis-mounted head camera and a wrist camera aimed between the finger pads. Use the robot's current joint positions when resolving the wrist. Both cameras use 320 × 200 pixels. Run `python examples/export_panda_cameras.py` to regenerate the Studio profile after changing the mounts or arm geometry.
+
 The relay SCARA has a wrist view, the tray service robot has a tray view,
 and the shelf picker has front and wrist views. These profiles are simulation
 choices, with no claim of measured hardware calibration. Other assets return

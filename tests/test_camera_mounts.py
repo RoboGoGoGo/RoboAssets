@@ -125,3 +125,29 @@ def test_unregistered_joint_tree_and_instruments():
         Robot.from_description(model, doc)
     with pytest.raises(ValueError, match="Missing sensor link"):
         replace(rig, asset=replace(model, sensors=(ImuMount("missing", on_link=True),)))
+
+
+def test_mobile_panda_observations():
+    robot = load_robot("mobile_panda")
+    head, wrist = camera_mounts(robot.asset)
+    assert (head.name, wrist.name) == ("head", "wrist")
+    assert camera_mounts(ra.Asset.loads(robot.asset.dumps())) == (head, wrist)
+    for q in ({}, robot.poses["grasp"], robot.poses["lift"]):
+        np.testing.assert_allclose(
+            head.site_frame(robot.asset, robot=robot, positions=q), head.site_frame(robot.asset)
+        )
+        flange = wrist.site_frame(robot.asset, robot=robot, positions=q)
+        contacts = robot.interaction_points(q)
+        mid = np.mean([contacts["left_contact"], contacts["right_contact"]], axis=0)
+        target = (flange @ [*wrist.target_m, 1])[:3]
+        assert np.linalg.norm(target - mid) < 0.012
+
+
+def test_studio_camera_profile():
+    import json
+    from pathlib import Path
+
+    from examples.export_panda_cameras import profile
+
+    source = Path(__file__).parents[1] / "studio/data/panda-cameras.json"
+    assert json.loads(source.read_text()) == profile()
