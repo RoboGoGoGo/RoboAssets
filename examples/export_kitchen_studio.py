@@ -27,11 +27,10 @@ from roboassets.kitchen_design import (
 TARGET = Path(__file__).resolve().parents[1] / "studio/public/kitchens.zip"
 
 
-def build(path):
+def export(path, generate, surfaces, count, original, households):
+    """Share a mesh once across all plans and household choices."""
     assets = {}
     models = {}
-    plans = []
-    gallery = []
     with ZipFile(path, "w") as archive:
 
         def write(key, data):
@@ -65,84 +64,95 @@ def build(path):
                 }
             return {"name": p.name, "model": assets[a], "center": p.center, "yaw": p.yaw}
 
-        for number, (template, index) in enumerate(ORDER):
-            size = SIZES[index]
-            seed = plan_seed(number)
-            _, aisle = _layout(template, index)
-            base = contents(template, index, 0, "everyday")
-            choices = {s.choices[0].name: s for s in slots(template, index)}
-            full = _arrange(contents(template, index, 0, "cluttered"), "everyday", 0)
-            inventory = []
-            for item in full:
-                slot = choices.get(item.name)
-                record = {"base": row(item)}
-                if slot:
-                    if len(slot.choices) > 1:
-                        record.update(offset=slot.offset, options=[row(v) for v in slot.choices])
-                    if slot.minimum:
-                        record["minimum"] = slot.minimum
-                    if slot.carrier:
-                        record["carrier"] = slot.carrier
-                inventory.append(record)
-            places = _arrange(base, "everyday", 0)
-            shell = next(p.asset for p in places if p.name == "kitchen_shell")
-            floor = next(b for b in shell.parts if b.name == "subfloor")
-            gallery.append(
-                {
-                    "template": template,
-                    "seed": seed,
-                    "size": size,
-                    "width": round(floor.size[0] * 1000),
-                    "depth": round(floor.size[1] * 1000),
-                    "objects": " ".join(sorted({p.asset.name for p in places})),
-                }
-            )
-            rows = [row(p) for p in places]
-            stocks = {}
-            wash = {}
-            for stock in STOCK:
-                stocked = _arrange(base, stock, 0)
-                wash[stock] = [row(p) for p in stocked if p.name.startswith("wash_")]
-                stocks[stock] = {
-                    p.name: row(p)["model"] for p in stocked if p.name.startswith("coffee_supply_")
-                }
-            positions = []
-            for placement in range(25):
-                positions.append(
-                    {
-                        p.name: p.center
-                        for p in _arrange(base, "everyday", placement)
-                        if p.asset.name in ("cortado_mug", "tomato", "lemon")
-                    }
-                )
-            plans.append(
-                {
-                    "template": template,
-                    "size": size,
-                    "aisle": aisle,
-                    "rows": rows,
-                    "inventory": inventory,
-                    "wash": wash,
-                    "route": mug_route(places),
-                    "stocks": stocks,
-                    "positions": positions,
-                    "seed": seed,
-                }
-            )
+        plans, gallery = generate(row)
         manifest = {
-            "count": VARIATIONS,
+            "count": count,
             "densities": DENSITIES,
-            "households": HOUSEHOLDS,
-            "original": ORIGINAL,
+            "households": households,
+            "original": original,
             "models": models,
             "plans": plans,
             "finishes": {
-                k: {n: asdict(f) for n, f in group.items()} for k, group in FINISHES.items()
+                k: {n: asdict(f) for n, f in group.items()} for k, group in surfaces.items()
             },
         }
         write("index.json", json.dumps(manifest, separators=(",", ":")))
 
     return gallery
+
+
+def build(path):
+    return export(path, kitchens, FINISHES, VARIATIONS, ORIGINAL, HOUSEHOLDS)
+
+
+def kitchens(row):
+    plans = []
+    gallery = []
+    for number, (template, index) in enumerate(ORDER):
+        size = SIZES[index]
+        seed = plan_seed(number)
+        _, aisle = _layout(template, index)
+        base = contents(template, index, 0, "everyday")
+        choices = {s.choices[0].name: s for s in slots(template, index)}
+        full = _arrange(contents(template, index, 0, "cluttered"), "everyday", 0)
+        inventory = []
+        for item in full:
+            slot = choices.get(item.name)
+            record = {"base": row(item)}
+            if slot:
+                if len(slot.choices) > 1:
+                    record.update(offset=slot.offset, options=[row(v) for v in slot.choices])
+                if slot.minimum:
+                    record["minimum"] = slot.minimum
+                if slot.carrier:
+                    record["carrier"] = slot.carrier
+            inventory.append(record)
+        places = _arrange(base, "everyday", 0)
+        shell = next(p.asset for p in places if p.name == "kitchen_shell")
+        floor = next(b for b in shell.parts if b.name == "subfloor")
+        gallery.append(
+            {
+                "template": template,
+                "seed": seed,
+                "size": size,
+                "width": round(floor.size[0] * 1000),
+                "depth": round(floor.size[1] * 1000),
+                "objects": " ".join(sorted({p.asset.name for p in places})),
+            }
+        )
+        rows = [row(p) for p in places]
+        stocks = {}
+        wash = {}
+        for stock in STOCK:
+            stocked = _arrange(base, stock, 0)
+            wash[stock] = [row(p) for p in stocked if p.name.startswith("wash_")]
+            stocks[stock] = {
+                p.name: row(p)["model"] for p in stocked if p.name.startswith("coffee_supply_")
+            }
+        positions = []
+        for placement in range(25):
+            positions.append(
+                {
+                    p.name: p.center
+                    for p in _arrange(base, "everyday", placement)
+                    if p.asset.name in ("cortado_mug", "tomato", "lemon")
+                }
+            )
+        plans.append(
+            {
+                "template": template,
+                "size": size,
+                "aisle": aisle,
+                "rows": rows,
+                "inventory": inventory,
+                "wash": wash,
+                "route": mug_route(places),
+                "stocks": stocks,
+                "positions": positions,
+                "seed": seed,
+            }
+        )
+    return plans, gallery
 
 
 if __name__ == "__main__":

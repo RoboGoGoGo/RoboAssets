@@ -162,7 +162,9 @@ export function arrangePlan(
 ): Plan {
   const models = plan.stocks[stock];
   const centers = plan.positions[placement];
-  const dx = centers.cortado_mug[0] - plan.positions[0].cortado_mug[0];
+  const dx = centers.cortado_mug
+    ? centers.cortado_mug[0] - plan.positions[0].cortado_mug[0]
+    : 0;
   const level = plan.densities.indexOf(density);
   const rows: Row[] = [];
   for (const { base, minimum = 0, options, offset = 0 } of plan.inventory) {

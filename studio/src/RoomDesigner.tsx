@@ -1,0 +1,532 @@
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, Download, RotateCcw, Shuffle } from "lucide-react";
+import {
+  arrangePlan,
+  decodeKitchen,
+  galleryKeys,
+  kitchenLabel as label,
+  recipeFor,
+  readKitchen,
+  type Library,
+  type Recipe,
+} from "./kitchen";
+import { kitchenView } from "./kitchenView";
+import "../app/kitchens/kitchens.css";
+
+function Designer({ lib, home }: { lib: Library; home: boolean }) {
+  const kind = home ? "residential" : "kitchen";
+  const fields: Record<string, string> | null = home
+    ? {
+        fronts: "Furniture",
+        uppers: "Walls",
+        floor: "Floor",
+        hardware: "Metalwork",
+      }
+    : null;
+
+  const [gallery] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return Object.fromEntries(
+      galleryKeys.flatMap((key) =>
+        params.has(key) ? [[key, params.get(key)!]] : [],
+      ),
+    );
+  });
+  const [recipe, change] = useState(() =>
+    readKitchen(lib, new URLSearchParams(location.search)),
+  );
+  const { seed, template, size, finishes } = recipe;
+  const plan = lib.plans.find(
+    (p) => p.template === template && p.size === size,
+  )!;
+  const arranged = useMemo(() => arrangePlan(plan, recipe), [plan, recipe]);
+  const [roof, setRoof] = useState(false);
+  const [path, setPath] = useState(false);
+  const [storage, setStorage] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const view = useRef<ReturnType<typeof kitchenView> | null>(null);
+  const [actions, setActions] = useState<string[]>([]);
+  const [action, select] = useState("");
+  const [amount, setAmount] = useState(0);
+  const [notice, message] = useState("Loading 3D preview…");
+  useEffect(() => {
+    try {
+      view.current = kitchenView(canvas.current!);
+    } catch {
+      message(
+        "WebGL 2 is unavailable. You can still save and build this layout in Python.",
+      );
+    }
+    return () => {
+      view.current?.dispose();
+      view.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    const query = new URLSearchParams({
+      seed: String(seed),
+      template,
+      size,
+      stock: recipe.stock,
+      density: recipe.density,
+      household: String(recipe.household),
+      placement: String(recipe.placement),
+      ...finishes,
+      ...gallery,
+    });
+    history.replaceState(history.state, "", "?" + query);
+    if (!view.current) return;
+    let done = false;
+    setActions([]);
+    setAmount(0);
+    message("Loading 3D preview…");
+    view.current
+      .show(lib, arranged, finishes)
+      .then((keys) => {
+        if (done || !keys) return;
+        setActions(keys);
+        select(keys.find((k) => k.startsWith("refrigerator")) ?? keys[0]);
+        message("");
+      })
+      .catch(() => {
+        if (!done) message("Could not load the 3D preview.");
+      });
+    return () => {
+      done = true;
+    };
+  }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
+  useEffect(() => view.current?.pose(action, amount), [action, amount]);
+  useEffect(
+    () => view.current?.layers(roof, path, storage),
+    [roof, path, storage],
+  );
+  function randomize() {
+    const index = lib.plans.indexOf(plan);
+    const step =
+      index < lib.original ? lib.original : lib.plans.length - lib.original;
+    const seed =
+      plan.seed +
+      step * Math.floor(Math.random() * (lib.count / lib.plans.length));
+    change({ ...recipe, seed, finishes: recipeFor(lib, seed).finishes });
+  }
+  function shuffleLayout() {
+    const { template, size } =
+      lib.plans[Math.floor(Math.random() * lib.plans.length)];
+    change({ ...recipe, template, size });
+  }
+  function save(value: Recipe) {
+    const link = document.createElement("a");
+    const saved = home
+      ? {
+          seed,
+          template,
+          size,
+          household: value.household,
+          density: value.density,
+          finishes,
+        }
+      : value;
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(saved, null, 2)], { type: "application/json" }),
+    );
+    link.href = url;
+    link.download = kind + "_" + value.seed + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return (
+    <main className="kitchen-designer">
+      <a
+        className="back"
+        href={
+          "/?" + new URLSearchParams({ section: "environments", ...gallery })
+        }
+      >
+        <ArrowLeft size={16} />
+        Environments
+      </a>
+      <header>
+        <h1>{home ? "Residential rooms" : "Kitchen designer"}</h1>
+        <a className="btn" href={home ? "/kitchens/" : "/homes/"}>
+          {home ? "Kitchen designer" : "Residential rooms"}
+        </a>
+        <a className="btn" href="/kitchens/tasks/">
+          Robot tasks
+        </a>
+        <button
+          className="btn"
+          onClick={() =>
+            change(recipeFor(lib, Math.floor(Math.random() * lib.count)))
+          }
+        >
+          <Shuffle size={16} /> Random {home ? "room" : "kitchen"}
+        </button>
+        <button className="btn primary" onClick={() => save(recipe)}>
+          <Download size={16} />
+          Save recipe
+        </button>
+      </header>
+      <div className="kitchen-work">
+        <section aria-label="Room preview">
+          <div className="kitchen-stage">
+            <canvas
+              ref={canvas}
+              aria-label="3D room. Drag to orbit and scroll to zoom."
+            />
+            <button className="btn" onClick={() => view.current?.fit()}>
+              <RotateCcw size={15} />
+              Fit view
+            </button>
+            {notice && <span role="status">{notice}</span>}
+          </div>
+          <div className="kitchen-info">
+            <strong>
+              {label(template)} · {label(size)}
+            </strong>{" "}
+            {arranged.rows.length} objects · {Math.round(plan.aisle * 1000)} mm
+            {home ? "entry aisle" : "nominal work aisle"}
+          </div>
+          <div className="kitchen-fields">
+            {!home && (
+              <button
+                className="btn"
+                aria-pressed={storage}
+                onClick={() => {
+                  setAmount(0);
+                  setStorage(!storage);
+                }}
+              >
+                {storage ? "Restore doors" : "Show cabinet and fridge contents"}
+              </button>
+            )}
+            <button
+              className="btn"
+              aria-pressed={path}
+              onClick={() => setPath(!path)}
+            >
+              {path ? "Hide" : "Show"} {home ? "entry route" : "route to mug"}
+            </button>
+            <button
+              className="btn"
+              aria-pressed={roof}
+              onClick={() => setRoof(!roof)}
+            >
+              {roof ? "Hide" : "Show"} ceiling
+            </button>
+          </div>
+          {actions.length > 0 && (
+            <div className="kitchen-fields">
+              <label>
+                Fixture
+                <select
+                  value={action}
+                  onChange={(e) => {
+                    setStorage(false);
+                    select(e.target.value);
+                    setAmount(0);
+                  }}
+                >
+                  {actions.map((k) => (
+                    <option key={k} value={k}>
+                      {label(k)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Travel · {Math.round(amount * 100)}%
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={amount}
+                  onChange={(e) => {
+                    setStorage(false);
+                    setAmount(Number(e.target.value));
+                  }}
+                />
+              </label>
+              <button className="btn" onClick={() => setAmount(0)}>
+                Reset fixture
+              </button>
+            </div>
+          )}
+        </section>
+        <aside>
+          <form
+            key={seed}
+            onSubmit={(e) => {
+              e.preventDefault();
+              change(
+                recipeFor(
+                  lib,
+                  Number(new FormData(e.currentTarget).get("seed")),
+                ),
+              );
+            }}
+          >
+            <label>
+              Seed · 0–{lib.count - 1}
+              <input
+                name="seed"
+                type="number"
+                required
+                min="0"
+                max={lib.count - 1}
+                defaultValue={seed}
+              />
+            </label>
+            <button className="btn">Load seed</button>
+          </form>
+          <header>
+            <h2>Floor plan</h2>
+            <button className="btn" onClick={shuffleLayout}>
+              <Shuffle size={15} /> Shuffle layout
+            </button>
+          </header>
+          <div className="kitchen-fields">
+            {(["template", "size"] as const).map((field) => (
+              <label key={field}>
+                {label(field)}
+                <select
+                  value={recipe[field]}
+                  onChange={(e) =>
+                    change({ ...recipe, [field]: e.target.value })
+                  }
+                >
+                  {Array.from(new Set(lib.plans.map((p) => p[field]))).map(
+                    (k) => (
+                      <option key={k} value={k}>
+                        {label(k)}
+                      </option>
+                    ),
+                  )}
+                </select>
+              </label>
+            ))}
+          </div>
+          <header>
+            <h2>Objects</h2>
+            <button
+              className="btn"
+              onClick={() =>
+                change({
+                  ...recipe,
+                  household:
+                    (recipe.household +
+                      1 +
+                      Math.floor(Math.random() * (lib.households - 1))) %
+                    lib.households,
+                })
+              }
+            >
+              <Shuffle size={15} /> Shuffle inventory
+            </button>
+          </header>
+          <div className="kitchen-fields">
+            <label>
+              Household
+              <select
+                value={recipe.household}
+                onChange={(e) =>
+                  change({ ...recipe, household: Number(e.target.value) })
+                }
+              >
+                {Array.from({ length: lib.households }, (_, i) => (
+                  <option key={i} value={i}>
+                    {i + 1}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Stock level
+              <select
+                value={recipe.density}
+                onChange={(e) => change({ ...recipe, density: e.target.value })}
+              >
+                {lib.densities.map((k) => (
+                  <option key={k} value={k}>
+                    {label(k)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {!home && (
+            <>
+              {" "}
+              <div className="kitchen-fields">
+                <label>
+                  Counter setup
+                  <select
+                    value={recipe.stock}
+                    onChange={(e) =>
+                      change({ ...recipe, stock: e.target.value })
+                    }
+                  >
+                    {Object.keys(plan.stocks).map((k) => (
+                      <option key={k} value={k}>
+                        {label(k)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Placement
+                  <select
+                    value={recipe.placement}
+                    onChange={(e) =>
+                      change({ ...recipe, placement: Number(e.target.value) })
+                    }
+                  >
+                    {plan.positions.map((_, i) => (
+                      <option key={i} value={i}>
+                        {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="kitchen-fields">
+                <button
+                  className="btn"
+                  onClick={() => {
+                    const keys = Object.keys(plan.stocks).filter(
+                      (k) => k !== recipe.stock,
+                    );
+                    change({
+                      ...recipe,
+                      stock: keys[Math.floor(Math.random() * keys.length)],
+                    });
+                  }}
+                >
+                  <Shuffle size={15} /> Shuffle setup
+                </button>
+                <button
+                  className="btn"
+                  onClick={() =>
+                    change({
+                      ...recipe,
+                      placement:
+                        (recipe.placement +
+                          1 +
+                          Math.floor(
+                            Math.random() * (plan.positions.length - 1),
+                          )) %
+                        plan.positions.length,
+                    })
+                  }
+                >
+                  <Shuffle size={15} /> Move objects
+                </button>
+              </div>
+            </>
+          )}{" "}
+          <header>
+            <h2>Materials</h2>
+            <button className="btn" onClick={randomize}>
+              <Shuffle size={15} />
+              Shuffle finishes
+            </button>
+          </header>
+          {Object.entries(lib.finishes).map(([role, options]) => (
+            <label key={role} className="kitchen-choice">
+              <span>{fields?.[role] ?? label(role)}</span>
+              <span
+                style={{
+                  backgroundColor:
+                    "rgb(" + options[finishes[role]].rgb.join(",") + ")",
+                }}
+              />
+              <select
+                value={finishes[role]}
+                onChange={(e) =>
+                  change({
+                    ...recipe,
+                    finishes: { ...finishes, [role]: e.target.value },
+                  })
+                }
+              >
+                {Object.keys(options).map((k) => (
+                  <option key={k} value={k}>
+                    {label(k)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <details>
+            <summary>Build in Python</summary>
+            <p>
+              Save the recipe first. This creates a native layout with the
+              fixtures at rest.
+            </p>
+            <pre>
+              {'import json, roboassets as ra\nwith open("' +
+                kind +
+                "_" +
+                seed +
+                '.json") as f:\n    room = ra.' +
+                kind +
+                '(**json.load(f))\nra.save_layout("room.zip", "' +
+                kind +
+                '", room.places)'}
+            </pre>
+          </details>
+        </aside>
+      </div>
+      {home && (
+        <>
+          <h2>Residential plans</h2>
+          <div className="home-plans">
+            {lib.plans.map((p, i) => (
+              <button
+                key={i}
+                aria-pressed={p === plan}
+                onClick={() => {
+                  change(recipeFor(lib, i));
+                  canvas.current?.scrollIntoView({ block: "center" });
+                }}
+              >
+                <img
+                  src={"/home-previews/" + i + ".webp"}
+                  width="432"
+                  height="288"
+                  loading="lazy"
+                  alt=""
+                />
+                {label(p.template)} · {label(p.size)}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
+export function RoomDesigner({ home }: { home: boolean }) {
+  const [lib, load] = useState<Library>();
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    const cancel = new AbortController();
+    fetch(home ? "/homes.zip" : "/kitchens.zip", { signal: cancel.signal })
+      .then((response) => response.arrayBuffer())
+      .then((bytes) => load(decodeKitchen(new Uint8Array(bytes))))
+      .catch(() => {
+        if (!cancel.signal.aborted) fail(true);
+      });
+    return () => cancel.abort();
+  }, [home]);
+  return lib ? (
+    <Designer lib={lib} home={home} />
+  ) : (
+    <main className="kitchen-designer" role="status">
+      {failed
+        ? "Could not load layouts. Refresh to try again."
+        : "Loading layouts…"}
+    </main>
+  );
+}

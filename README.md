@@ -425,6 +425,8 @@ Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show w
 
 ## Generate a kitchen
 
+[Open 18 residential plans](http://localhost:3019/homes/) across dining rooms, living rooms, bedrooms, bathrooms, laundry rooms and garages. Choose a size and household, vary the finishes, inspect fixture travel and save a recipe for `ra.residential`. See the [room guide and operating limits](docs/residential.md).
+
 [Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Gallery plans have 120–282 objects. Use **Show cabinet and fridge contents** to inspect the groceries, dishes and cookware. Search for equipment such as a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer). Shuffle the layout, household inventory, activity, object positions or seven finishes independently. Choose a stock level from sparse to cluttered. Inspect the mobile Panda’s route to the mug and operate the fixtures. [Replay seven MuJoCo contact trials](http://localhost:3019/kitchens/tasks/) with a Cartesian gripper and powered doors or drawers. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
 
 ~~~python

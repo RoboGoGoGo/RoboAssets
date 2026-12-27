@@ -133,3 +133,29 @@
 .kitchen-designer h1 {
   margin-right: auto;
 }
+.home-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.home-plans button {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid #ced4db;
+  border-radius: 12px;
+  background: white;
+  padding: 9px;
+  cursor: pointer;
+}
+.home-plans button:hover,
+.home-plans button[aria-pressed="true"] {
+  border-color: #16786c;
+  box-shadow: 0 0 0 1px #16786c;
+}
+.home-plans img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}

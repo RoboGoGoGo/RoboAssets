@@ -33,6 +33,7 @@ from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
 from .observations import Observation, ObservationLibrary, build_collection
 from .quality import Quality, configurations, quality
 from .reference import REFERENCES, reference, references
+from .residential import Residential, residential
 from .room_poses import room_poses
 from .scene import Place, Visuals, make_world
 from .sets import DISPLAYS, SETS, place_set
@@ -49,6 +50,8 @@ __all__ = [
     "Kitchen",
     "kitchen",
     "kitchen_recipe",
+    "Residential",
+    "residential",
     "environment_info",
     "service_route",
     "room_poses",

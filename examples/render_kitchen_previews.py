@@ -13,23 +13,31 @@ def main():
     from roboassets.kitchen_design import ORDER, kitchen, plan_seed
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--homes", action="store_true", help="Render the residential gallery")
     parser.add_argument("--blender", default="blender")
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "studio/public/kitchen-previews",
     )
     parser.add_argument(
         "plans", nargs="*", type=int, help="Zero-based plan indices. Defaults to all plans."
     )
     args = parser.parse_args()
+    if args.homes:
+        from roboassets.residential import ORDER, residential
+    if args.output is None:
+        args.output = (
+            Path(__file__).resolve().parents[1]
+            / "studio/public"
+            / ("home-previews" if args.homes else "kitchen-previews")
+        )
     args.output.mkdir(parents=True, exist_ok=True)
     plans = args.plans or list(range(len(ORDER)))
     for start in range(0, len(plans), 6):
         with TemporaryDirectory() as work:
             batch = plans[start : start + 6]
             for i in batch:
-                room = kitchen(plan_seed(i))
+                room = residential(i) if args.homes else kitchen(plan_seed(i))
                 places = [p for p in room.places if p.name != "ceiling"]
                 (Path(work) / f"{i}.glb").write_bytes(scene_glb(places))
             subprocess.run(
