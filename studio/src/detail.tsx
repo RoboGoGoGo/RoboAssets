@@ -492,6 +492,11 @@ export function Detail({ item }: { item: Item }) {
             {item.kind === "environment" && item.description && (
               <div className="room-summary">
                 <p>{item.description}</p>
+                {item.name.endsWith("_kitchen") && (
+                  <a className="link-text" href="/kitchens/">
+                    Design a kitchen
+                  </a>
+                )}
                 <FloorPlan
                   key={item.name}
                   room={item}

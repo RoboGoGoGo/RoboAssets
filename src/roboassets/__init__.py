@@ -15,6 +15,7 @@ from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .ggg import save_layout
 from .grip import GripFrame, GripTrial, ParallelGrip
+from .kitchen_design import Kitchen, kitchen, kitchen_recipe
 from .kits import dock
 from .library import (
     COLLECTIONS,
@@ -45,6 +46,9 @@ __all__ = [
     "SETS",
     "ENVIRONMENTS",
     "place_environment",
+    "Kitchen",
+    "kitchen",
+    "kitchen_recipe",
     "environment_info",
     "service_route",
     "room_poses",

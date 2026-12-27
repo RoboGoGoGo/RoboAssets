@@ -447,6 +447,11 @@ export function Library() {
       <div className="library-head">
         <h1>{extended ? reuseLabels.extended : titles[section]}</h1>
         <SearchBox />
+        {section === "environments" && (
+          <a className="btn" href="/kitchens/">
+            Kitchen designer
+          </a>
+        )}
         {models && (
           <button
             type="button"

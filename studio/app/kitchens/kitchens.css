@@ -1,0 +1,135 @@
+.kitchen-designer {
+  width: min(1540px, 100% - 2 * var(--gutter));
+  margin: 24px auto;
+}
+.kitchen-designer header,
+.kitchen-info,
+.kitchen-designer form,
+.kitchen-fields {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.kitchen-designer header,
+.kitchen-info {
+  justify-content: space-between;
+  margin: 18px 0;
+}
+.kitchen-designer h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin: 0;
+}
+.kitchen-designer h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.kitchen-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(335px, 29%);
+  gap: 30px;
+}
+.kitchen-work section,
+.kitchen-work aside {
+  min-width: 0;
+}
+.kitchen-stage {
+  height: clamp(380px, 62vh, 780px);
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #e9edee;
+}
+.kitchen-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.kitchen-stage button {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.kitchen-stage span {
+  position: absolute;
+  inset: 40% 10% auto;
+  text-align: center;
+  background: white;
+  padding: 14px;
+  border-radius: 10px;
+}
+.kitchen-info {
+  color: var(--muted);
+  font-size: 14px;
+}
+.kitchen-info strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+.kitchen-designer form,
+.kitchen-fields {
+  align-items: end;
+  margin-bottom: 16px;
+}
+.kitchen-designer label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 128px;
+}
+.kitchen-designer :is(select, input[type="number"]) {
+  width: 100%;
+  border: 1px solid #ced4db;
+  border-radius: 8px;
+  background: white;
+  min-height: 40px;
+  padding: 6px 9px;
+  font-weight: 500;
+}
+.kitchen-designer input[type="range"] {
+  height: 40px;
+}
+.kitchen-designer .kitchen-choice {
+  display: grid;
+  grid-template-columns: 1fr 24px 43%;
+  gap: 10px;
+  align-items: center;
+  margin: 9px 0;
+}
+.kitchen-choice span + span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+.kitchen-designer details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  margin-top: 18px;
+}
+.kitchen-designer summary {
+  font-weight: 600;
+}
+.kitchen-designer pre {
+  font: 12px/1.6 var(--mono);
+  overflow: auto;
+  background: var(--wash);
+  padding: 12px;
+}
+@media (max-width: 860px) {
+  .kitchen-work {
+    display: block;
+  }
+  .kitchen-stage {
+    height: clamp(290px, 46svh, 500px);
+  }
+  .kitchen-work aside {
+    margin-top: 24px;
+  }
+}
+
+.kitchen-designer h1 {
+  margin-right: auto;
+}

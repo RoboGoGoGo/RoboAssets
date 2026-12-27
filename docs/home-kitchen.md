@@ -1,5 +1,7 @@
 # Domestic kitchen environments
 
+For generated layouts, see [Kitchen designer](kitchen-design.md). The three fixed rooms below include a calibrated mobile Panda approach.
+
 In Studio, open [Environments](http://127.0.0.1:3019/?section=environments&q=mobile+panda)
 and search for `mobile panda`. Each room uses the same robot and coffee station.
 

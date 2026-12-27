@@ -423,6 +423,17 @@ Path(f"{rig.asset.name}.urdf").write_bytes(rig.urdf())
 
 Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show where a part meets the fingers in each preset. The part stays separate. Holding, lifting and suction require a controller or contact model. The adaptive fin joints approximate bending with rigid segments.
 
+## Generate a kitchen
+
+[Kitchen designer](http://localhost:3019/kitchens/?seed=20) offers eight US and Canadian kitchen layouts in three sizes. Change seven finishes independently, inspect door and drawer travel, then save the recipe. [See all 24 plans](docs/kitchen-layouts.jpg), [get 10,000 recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
+
+~~~python
+import roboassets as ra
+
+room = ra.kitchen(20, finishes={"fronts": "navy", "hardware": "brass"})
+ra.save_layout("kitchen.zip", "kitchen", room.places)
+~~~
+
 ## Place a furnished layout
 
 Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own name and pose. Use the same prefix for a complete installation, or place another copy with a different prefix. The download stores locations in metres and yaw in radians, with Z up.

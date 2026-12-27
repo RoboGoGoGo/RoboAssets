@@ -1,0 +1,76 @@
+import { strFromU8, unzipSync } from "fflate";
+type XYZ = [number, number, number];
+export type Surface = {
+  rgb: XYZ;
+  roughness: number;
+  metal: number;
+  pattern: string;
+};
+export type Recipe = {
+  seed: number;
+  template: string;
+  size: string;
+  finishes: Record<string, string>;
+};
+export type Plan = {
+  template: string;
+  size: string;
+  aisle: number;
+  rows: { name: string; model: string; center: XYZ; yaw: number }[];
+};
+export type Joint = {
+  name: string;
+  axis: XYZ;
+  pivot: XYZ | null;
+  travel: number;
+  nodes: string[];
+};
+export type Library = {
+  count: number;
+  models: Record<
+    string,
+    { name: string; slots: Record<string, string>; controls: Joint[] }
+  >;
+  plans: Plan[];
+  finishes: Record<string, Record<string, Surface>>;
+  files: Record<string, Uint8Array>;
+};
+export function decodeKitchen(data: Uint8Array): Library {
+  const files = unzipSync(data);
+  return { ...JSON.parse(strFromU8(files["index.json"])), files };
+}
+export function recipeFor(lib: Library, seed: number): Recipe {
+  if (!Number.isInteger(seed) || seed < 0 || seed >= lib.count)
+    throw RangeError("Invalid kitchen seed");
+  const i = seed % lib.plans.length;
+  const { template, size } = lib.plans[i];
+  let value =
+    (Math.floor(seed / lib.plans.length) * 7919 + i * 3571) %
+    (lib.count / lib.plans.length);
+  const finishes: Record<string, string> = {};
+  for (const [role, options] of Object.entries(lib.finishes)) {
+    const names = Object.keys(options);
+    finishes[role] = names[value % names.length];
+    value = Math.floor(value / names.length);
+  }
+  return { seed, template, size, finishes };
+}
+export function readKitchen(lib: Library, params: URLSearchParams) {
+  const seed = Number(params.get("seed") ?? 20);
+  const recipe = recipeFor(
+    lib,
+    Number.isInteger(seed) && seed >= 0 && seed < lib.count ? seed : 20,
+  );
+  const template = params.get("template"),
+    size = params.get("size");
+  if (lib.plans.some((p) => p.template === template && p.size === size)) {
+    recipe.template = template!;
+    recipe.size = size!;
+  }
+  for (const role of Object.keys(lib.finishes)) {
+    const choice = params.get(role);
+    if (choice && Object.hasOwn(lib.finishes[role], choice))
+      recipe.finishes[role] = choice;
+  }
+  return recipe;
+}
