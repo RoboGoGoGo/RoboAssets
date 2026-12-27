@@ -1,3 +1,4 @@
+import { quince } from "./prototypes";
 import { useMemo } from "react";
 import { defaultWidth } from "../../browser/designs";
 import checks from "../data/geometry-checks.json";
@@ -74,6 +75,21 @@ export function ExtendedBar({ result }: { result: Item[] }) {
             : current === "review"
               ? "Entries that share a construction appear together. Open a card to select a variant and check its individual findings."
               : guidance[current]}
+        {current === "extended" &&
+          (!route.category || route.category === "kitchen") &&
+          !route.feature &&
+          !route.collection &&
+          (route.q ?? "")
+            .toLowerCase()
+            .split(/[ _]+/)
+            .every((word) => quince.name.includes(word)) && (
+            <>
+              {" "}
+              <Link to={{ ...route, id: quince.name }}>
+                Try the {quince.title} prototype
+              </Link>
+            </>
+          )}
         {route.category === "electronics" && !route.feature && (
           <>
             {" "}

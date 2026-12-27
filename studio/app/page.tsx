@@ -14,6 +14,7 @@ import {
 } from "../src/catalog";
 import { loadManifest } from "../src/assets";
 import { isExtended } from "../src/modelGroups";
+import { prototypeFor } from "../src/prototypes";
 import { Laboratory } from "../src/laboratory";
 import { labById } from "../src/labs";
 import { Library } from "../src/library";
@@ -134,7 +135,9 @@ function Studio({ catalog }: { catalog: Catalog }) {
   const [route, setRoute] = useState(() => readRoute(window.location.search));
   const [saved, setSaved] = useState(() => readSaved(catalog));
   const [message, notify] = useState("");
-  const item = route.id ? catalog.byName.get(route.id) : undefined;
+  const item = route.id
+    ? (catalog.byName.get(route.id) ?? prototypeFor(route.id))
+    : undefined;
   useEffect(() => {
     const previous = history.scrollRestoration;
     history.scrollRestoration = "manual";

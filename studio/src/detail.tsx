@@ -1,3 +1,4 @@
+import { quince, sliceThickness } from "./prototypes";
 import { StrikePanel } from "./strikePanel";
 import { ReviewNote, ElectronicsNote, inspectedProduct } from "./reviewPanel";
 import { isExtended } from "./modelGroups";
@@ -143,7 +144,8 @@ export function Detail({ item }: { item: Item }) {
   const layout = item.kind !== "model";
   const adjustable = !layout && !!item.line;
   const reuse = isExtended(route) ? route.reuse : undefined;
-  const usage = asset && (
+  const prototype = !layout && item.prototype;
+  const usage = !prototype && asset && (
     <Usage key={route.instance} item={item} asset={asset} />
   );
   const target = asset && roomTarget(item, asset);
@@ -234,7 +236,7 @@ export function Detail({ item }: { item: Item }) {
           {subtitle}
         </Link>
         <div>
-          {!layout && (
+          {!layout && !prototype && (
             <Link
               className="btn to-compare"
               aria-label="Compare sizes"
@@ -245,7 +247,7 @@ export function Detail({ item }: { item: Item }) {
               <span>Compare</span>
             </Link>
           )}
-          <Save item={item} />
+          {!prototype && <Save item={item} />}
           <Copy share title="Copy share link" value={share}>
             Share
           </Copy>
@@ -299,6 +301,29 @@ export function Detail({ item }: { item: Item }) {
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
             </div>
+            {prototype && (
+              <div className="room-summary">
+                <p>
+                  <strong>Equipment prototype</strong> · {prototype}
+                </p>
+                {item.name === quince.name && (
+                  <p>
+                    Slice thickness{" "}
+                    <output>
+                      {sliceThickness(
+                        displayed.fractions.fence ?? 0,
+                        settings.edits?.scale,
+                      ).toFixed(1)}{" "}
+                      mm
+                    </output>
+                  </p>
+                )}
+                <p>
+                  Estimated dimensions and masses. Download the GGG to use this
+                  prototype outside Studio.
+                </p>
+              </div>
+            )}
             {item.kind === "model" && item.quality && (
               <div className="room-summary">
                 {item.quality.status && item.quality.status !== "active" ? (

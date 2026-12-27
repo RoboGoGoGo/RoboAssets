@@ -40,6 +40,7 @@ export interface Model extends Base {
   family: string;
   line?: string;
   supplement?: string;
+  prototype?: string;
   title?: string;
   pack?: string;
   handle?: string;

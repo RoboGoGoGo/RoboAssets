@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { DropPanel } from "./dropPanel";
 import { DrivePad } from "./drivePad";
-import { interactionPoints, type Asset } from "./assets";
+import { assetBase, interactionPoints, type Asset } from "./assets";
 import { itemTitle, label, type Item } from "./catalog";
 import { useStudio } from "./ui";
 import type { CameraView, Settings, Viewer } from "./viewer";
@@ -159,7 +159,7 @@ export function Viewport({
         {!ready && (
           <div className="preview">
             <img
-              src={catalog.base + item.name + ".webp"}
+              src={assetBase(catalog, item) + item.name + ".webp"}
               alt={itemTitle(item)}
             />
             <span role="status">

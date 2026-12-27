@@ -6,6 +6,22 @@
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
+## Equipment prototype
+
+[Open the Quince wire cheese cutter](http://localhost:3019/?reuse=extended&id=quince_wire_cheese_cutter) in Extended Models. This original drawing is under review and separate from the 125 released designs. Save the GLB for the mesh or the GGG for both native joints. Studio supports motion preview, effort tests and reset. Quince has no released Python catalog ID or Saved entry yet.
+
+| Closed at 4 mm | Raised at 30 mm |
+| --- | --- |
+| ![Wire resting in the slot between two oak surfaces](../studio/public/prototypes/quince_wire_cheese_cutter.webp) | ![Rear view with the bow raised and fence extended](workbench/quince_wire_cheese_cutter-travel.webp) |
+
+Raise **Bow**, slide **Fence** and lower the wire. The displayed slice thickness is the gap from the center of the wire to the working face of the fence. The 34 mm slide gives a 4–38 mm gap at the original scale. **Reset** returns the bow and fence to the closed position.
+
+The [drawing](../examples/quince.py) uses estimated dimensions of 230 × 208.5 × 44.9 mm and 308.4 g of moving mass. The fixed board has a 3 mm slot for a single 0.6 mm wire, two slide guides and an 82° pivot. The display includes a brass scale, axle and fixed hardware. The model omits wire tension, food deformation and cutting.
+
+The [cheese board](http://localhost:3019/?id=cheese_board_290mm) has a carrying handle. The [cheese plane](http://localhost:3019/?id=cheese_plane) uses a fixed blade. [Finch](http://localhost:3019/?id=finch_wire_egg_slicer) has a nine-wire bow and a dished nest with fixed spacing. Front and rear comparisons confirmed that Quince combines a single-wire bow with an independently moving fence. A check across 27,834 published preset IDs found no matching mesh or preview. The 58 existing 84-part presets in the quality inventory had different normalized layouts.
+
+The [native tests](../tests/test_quince.py) sweep 181 positions per joint, check the entire fence envelope against the bow and drive both mechanisms out and back. The [Studio test](../studio/tests/prototypes.test.mjs) checks the displayed thickness against the transformed parts. The prototype packet can be rebuilt with `python examples/quince.py` in the RoboAssets development environment. Render the new geometry in both poses again after changes.
+
 ## [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key)
 
 ![Kestrel at rest](workbench/kestrel_twin_paddle_key.webp)

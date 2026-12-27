@@ -201,12 +201,20 @@ export async function loadManifest(signal: AbortSignal): Promise<Manifest> {
   // Some static hosts add Content-Encoding: gzip for a .gz resource.
   return parse(data[0] === 0x1f ? gunzipSync(data) : data);
 }
+export function assetBase(catalog: Catalog, item: Item) {
+  return item.kind === "model" && item.prototype
+    ? "/prototypes/"
+    : catalog.base;
+}
 export async function loadAsset(
   catalog: Catalog,
   item: Item,
   signal?: AbortSignal,
 ) {
-  const response = await request(catalog.base + item.name + ".json", signal);
+  const response = await request(
+    assetBase(catalog, item) + item.name + ".json",
+    signal,
+  );
   return decodeAsset(await response.json(), item);
 }
 // A grasp moves one root instance. Keyed equipment (e.g. the piano)

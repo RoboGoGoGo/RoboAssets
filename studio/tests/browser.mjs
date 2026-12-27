@@ -760,6 +760,14 @@ try {
   );
   await page.goto(origin + "/?reuse=extended");
   assert.equal(await link("Laboratory models (131)").count(), 0);
+  await link("Try the Quince wire cheese cutter prototype").click();
+  await ready("quince_wire_cheese_cutter");
+  await range("Bow").press("End");
+  await range("Fence").press("End");
+  await page.locator(".room-summary").getByText("38.0 mm").waitFor();
+  await page.locator(".joints .section-head .reset").click();
+  assert.equal(await range("Bow").inputValue(), "0");
+  assert.equal(await range("Fence").inputValue(), "0");
   await page.goto(origin + "/?reuse=extended&lab=all");
   await page.getByRole("heading", { name: "Models", exact: true }).waitFor();
   await page.goto(origin + "/");
