@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Download, RotateCcw, Shuffle } from "lucide-react";
 import {
   decodeKitchen,
+  galleryKeys,
+  kitchenLabel as label,
   recipeFor,
   readKitchen,
   type Library,
@@ -11,22 +13,15 @@ import {
 import { kitchenView } from "../../src/kitchenView";
 import "./kitchens.css";
 
-const names: Record<string, string> = {
-  fronts: "Base cabinets",
-  uppers: "Wall cabinets",
-  tile: "Backsplash",
-  counter: "Countertop",
-  hardware: "Pulls",
-  appliances: "Range and dishwasher",
-  l_shape: "L-shaped",
-  u_shape: "U-shaped",
-  l_island: "L-shaped with island",
-  wet_island: "Sink island",
-};
-const label = (s: string) =>
-  names[s] ?? s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
-
 function Designer({ lib }: { lib: Library }) {
+  const [gallery] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return Object.fromEntries(
+      galleryKeys.flatMap((key) =>
+        params.has(key) ? [[key, params.get(key)!]] : [],
+      ),
+    );
+  });
   const [recipe, change] = useState(() =>
     readKitchen(lib, new URLSearchParams(location.search)),
   );
@@ -59,6 +54,7 @@ function Designer({ lib }: { lib: Library }) {
       template,
       size,
       ...finishes,
+      ...gallery,
     });
     history.replaceState(history.state, "", "?" + query);
     if (!view.current) return;
@@ -80,7 +76,7 @@ function Designer({ lib }: { lib: Library }) {
     return () => {
       done = true;
     };
-  }, [lib, recipe, plan, seed, template, size, finishes]);
+  }, [lib, recipe, plan, seed, template, size, finishes, gallery]);
   useEffect(() => view.current?.pose(action, amount), [action, amount]);
   function randomize() {
     const palette = Math.floor(Math.random() * (lib.count / lib.plans.length));
@@ -100,7 +96,12 @@ function Designer({ lib }: { lib: Library }) {
   }
   return (
     <main className="kitchen-designer">
-      <a className="back" href="/?section=environments">
+      <a
+        className="back"
+        href={
+          "/?" + new URLSearchParams({ section: "environments", ...gallery })
+        }
+      >
         <ArrowLeft size={16} />
         Environments
       </a>

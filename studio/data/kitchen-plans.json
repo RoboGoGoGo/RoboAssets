@@ -1,0 +1,170 @@
+[
+  {
+    "template": "one_wall",
+    "size": "compact",
+    "width": 4664,
+    "depth": 3384,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sink_window sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "galley",
+    "size": "compact",
+    "width": 4484,
+    "depth": 2743,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sugar_jar tea_cloth tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "l_shape",
+    "size": "compact",
+    "width": 4026,
+    "depth": 4498,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sink_window sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "u_shape",
+    "size": "compact",
+    "width": 4010,
+    "depth": 4498,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sink_window sugar_jar tea_cloth tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "prep_island",
+    "size": "compact",
+    "width": 5884,
+    "depth": 4274,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "l_island",
+    "size": "compact",
+    "width": 5246,
+    "depth": 4498,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "wet_island",
+    "size": "compact",
+    "width": 4484,
+    "depth": 4274,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_steel_wok pbr_swivel_peeler plate refrigerator_top_freezer salt_jar scribe sink sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "peninsula",
+    "size": "compact",
+    "width": 5246,
+    "depth": 5448,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok pbr_swivel_peeler peninsula_corner plate refrigerator_top_freezer salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "one_wall",
+    "size": "standard",
+    "width": 4817,
+    "depth": 3612,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sink_window sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "galley",
+    "size": "standard",
+    "width": 4637,
+    "depth": 2972,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sugar_jar tea_cloth tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "l_shape",
+    "size": "standard",
+    "width": 4179,
+    "depth": 4650,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sink_window sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "u_shape",
+    "size": "standard",
+    "width": 4086,
+    "depth": 4650,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sink_window sugar_jar tea_cloth tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "prep_island",
+    "size": "standard",
+    "width": 6037,
+    "depth": 4502,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "l_island",
+    "size": "standard",
+    "width": 5399,
+    "depth": 4650,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "wet_island",
+    "size": "standard",
+    "width": 4637,
+    "depth": 4502,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_panel_ready salt_jar scribe sink sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "peninsula",
+    "size": "standard",
+    "width": 5399,
+    "depth": 5600,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_garlic_press pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok peninsula_corner plate refrigerator_panel_ready salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "one_wall",
+    "size": "generous",
+    "width": 5179,
+    "depth": 3841,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sink_window sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "galley",
+    "size": "generous",
+    "width": 4999,
+    "depth": 3200,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sugar_jar tea_cloth tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "l_shape",
+    "size": "generous",
+    "width": 4541,
+    "depth": 4803,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sink_window sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "u_shape",
+    "size": "generous",
+    "width": 4162,
+    "depth": 4803,
+    "objects": "apple backsplash bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sink_window sugar_jar tea_cloth tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "prep_island",
+    "size": "generous",
+    "width": 6399,
+    "depth": 4731,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "l_island",
+    "size": "generous",
+    "width": 5761,
+    "depth": 4803,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "wet_island",
+    "size": "generous",
+    "width": 4999,
+    "depth": 4731,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans heavy_cream jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_steel_wok plate refrigerator_french_door salt_jar scribe sink sugar_jar tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  },
+  {
+    "template": "peninsula",
+    "size": "generous",
+    "width": 5761,
+    "depth": 5753,
+    "objects": "apple backsplash bar_top bowl cabinet cheddar_block coffee_grinder corner_counter cortado_mug counter_stool cutting_board dish_soap dishwasher drawers egg_dozen espresso_beans espresso_cup heavy_cream herb_pot jam_jar juice_bottle kefir kitchen_shell kitchen_towel lemon mobile_panda olive_oil orange_juice outlet oven pbr_balloon_whisk pbr_cast_iron_skillet pbr_enameled_dutch_oven pbr_frying_pan pbr_hemlagad_saucepan pbr_moka_pot pbr_steel_wok peninsula_corner plate refrigerator_french_door salt_jar scribe sink sink_window sugar_jar tea_cup tea_tin toe_block tofu_pack tomato vent_hood wall_cabinet whole_milk yogurt_four_pack"
+  }
+]

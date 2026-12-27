@@ -74,3 +74,22 @@ export function readKitchen(lib: Library, params: URLSearchParams) {
   }
   return recipe;
 }
+
+const names: Record<string, string> = {
+  fronts: "Base cabinets",
+  uppers: "Wall cabinets",
+  tile: "Backsplash",
+  counter: "Countertop",
+  hardware: "Pulls",
+  appliances: "Range and dishwasher",
+  one_wall: "One-wall",
+  l_shape: "L-shaped",
+  u_shape: "U-shaped",
+  l_island: "L-shaped with island",
+  wet_island: "Sink island",
+};
+export const kitchenLabel = (s: string) =>
+  names[s] ?? s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+
+// Carry only library controls through recipe edits and back to Environments.
+export const galleryKeys = ["page", "q", "sort", "view"] as const;

@@ -151,6 +151,12 @@
   margin-bottom: 15px;
   min-height: 36px;
 }
+.environments .result-head {
+  flex-wrap: wrap;
+}
+.environments .result-head .link-text {
+  white-space: nowrap;
+}
 .result-head p {
   font-size: 14px;
   color: var(--muted);

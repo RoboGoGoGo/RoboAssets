@@ -15,6 +15,7 @@ def build(path):
     assets = {}
     models = {}
     plans = []
+    gallery = []
     with ZipFile(path, "w") as archive:
 
         def write(key, data):
@@ -27,6 +28,17 @@ def build(path):
         for index, size in enumerate(SIZES):
             for template in TEMPLATES:
                 places, aisle = _layout(template, index)
+                shell = next(p.asset for p in places if p.name == "kitchen_shell")
+                floor = next(b for b in shell.parts if b.name == "subfloor")
+                gallery.append(
+                    {
+                        "template": template,
+                        "size": size,
+                        "width": round(floor.size[0] * 1000),
+                        "depth": round(floor.size[1] * 1000),
+                        "objects": " ".join(sorted({p.asset.name for p in places})),
+                    }
+                )
                 rows = []
                 for p in places:
                     a = p.asset
@@ -67,6 +79,10 @@ def build(path):
         }
         write("index.json", json.dumps(manifest, separators=(",", ":")))
 
+    return gallery
+
 
 if __name__ == "__main__":
-    build(TARGET)
+    # The environment gallery can be searched before downloading the 3D bundle.
+    index = TARGET.parents[1] / "data/kitchen-plans.json"
+    index.write_text(json.dumps(build(TARGET), indent=2) + "\n")

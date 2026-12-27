@@ -494,6 +494,21 @@ try {
     [864, 576],
   );
   await shoot("environments");
+  await link("Page 2").click();
+  const kitchens = page.locator('[data-kind="kitchen"]');
+  await kitchens.first().waitFor();
+  assert.equal(await kitchens.count(), 24);
+  await noOverflow(page);
+  await kitchens.first().getByRole("link").click();
+  await page.locator(".kitchen-info").waitFor();
+  assert.match(
+    await page.locator(".kitchen-info").innerText(),
+    /One-wall · Compact/,
+  );
+  await link("Environments").click();
+  await kitchens.first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("page"), "2");
+  await link("Page 1").click();
   await link("Open Neighborhood market").click();
   await ready("neighborhood_market");
   const list = page.locator(".instance-list");

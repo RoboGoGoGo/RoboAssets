@@ -1,6 +1,8 @@
 # Kitchen designer
 
-[Open Kitchen designer](http://localhost:3019/kitchens/?seed=20) from Environments in Studio. **Random kitchen** changes the plan and finishes. **Shuffle finishes** keeps the current template and size. To make a single change, choose a material from the seven menus. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
+Open [Environments, page 2](http://localhost:3019/?section=environments&page=2) in Studio or select [24 kitchen plans](http://localhost:3019/?section=environments&q=kitchen+plans) above the gallery. Each card opens the pictured layout, size and finishes in [Kitchen designer](http://localhost:3019/kitchens/?seed=20). Search for a layout, size or object, such as `compact galley` or `French door`. The Environments link returns to your gallery page and search.
+
+**Random kitchen** changes the plan and finishes. **Shuffle finishes** keeps the current template and size. To make a single change, choose a material from the seven menus. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
 
 **Save recipe** records the seed, layout, size and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
 
@@ -61,4 +63,4 @@ with open("recipes.jsonl") as stream:
             break
 ~~~
 
-Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. See [the generator](../src/roboassets/kitchen_design.py) for the available finish names. After changing templates, run `python examples/export_kitchen_studio.py` to refresh the shared Studio meshes and placements. The packaged viewer uses the same finish keys and seeds.
+Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. See [the generator](../src/roboassets/kitchen_design.py) for the available finish names. After changing templates, run `python examples/export_kitchen_studio.py` to refresh the shared Studio meshes, placements and gallery index. Gallery previews in `studio/public/kitchen-previews/` are 864 × 576 WebP renders named by seed (0–23). The packaged viewer uses the same finish keys and seeds.

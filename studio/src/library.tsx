@@ -1,3 +1,8 @@
+import {
+  designerLink,
+  environmentCards,
+  type KitchenCard,
+} from "./kitchenGallery";
 import { searchEquipment } from "./prototypes";
 import { searchLabs } from "./labs";
 import { ExtendedBar } from "./reviewPanel";
@@ -238,6 +243,49 @@ export function Card({
     </article>
   );
 }
+function KitchenPreview({
+  plan,
+  eager,
+}: {
+  plan: KitchenCard;
+  eager: boolean;
+}) {
+  const { route } = useStudio();
+  return (
+    <article className="card">
+      <div className="card-link" data-kind="kitchen">
+        <div className="poster">
+          <img
+            loading={eager ? "eager" : "lazy"}
+            width={864}
+            height={576}
+            src={"/kitchen-previews/" + plan.seed + ".webp"}
+            alt=""
+          />
+        </div>
+        <div className="card-title">
+          <h3>
+            <a
+              href={designerLink(route, plan.seed)}
+              aria-label={`Open ${plan.title} · ${label(plan.size)} in Kitchen designer`}
+            >
+              {plan.title}
+            </a>
+          </h3>
+          <span>Kitchen designer</span>
+        </div>
+        <span className="card-size">
+          {format(plan.width)} × {format(plan.depth)} mm
+        </span>
+        <span className="tag">
+          <span className="dot environment" />
+          {label(plan.size)}
+        </span>
+      </div>
+    </article>
+  );
+}
+
 function Tools({ selected }: { selected: Item[] }) {
   const { route, go } = useStudio();
   return (
@@ -425,7 +473,12 @@ export function Library() {
         : undefined,
     [extended, models, route.reuse, result, catalog.widths],
   );
-  const cards = grouped?.cards ?? result;
+  const cards =
+    section === "environments"
+      ? environmentCards(result, route)
+      : (grouped?.cards ?? result);
+  const planCount =
+    section === "environments" ? cards.length - result.length : 0;
   const pages = Math.ceil(cards.length / pageSize);
   const page = Math.max(1, Math.min(route.page ?? 1, pages));
   const shown = cards.slice((page - 1) * pageSize, page * pageSize);
@@ -448,7 +501,7 @@ export function Library() {
         <h1>{extended ? reuseLabels.extended : titles[section]}</h1>
         <SearchBox />
         {section === "environments" && (
-          <a className="btn" href="/kitchens/">
+          <a className="btn" href={designerLink(route)}>
             Kitchen designer
           </a>
         )}
@@ -483,7 +536,7 @@ export function Library() {
           <h2 className="sr-only">Results</h2>
           <div className="result-head">
             <p role="status">
-              {cards.length !== result.length ? (
+              {grouped && cards.length !== result.length ? (
                 <>
                   <strong>{format(cards.length)}</strong>{" "}
                   {cards.length === 1 ? "group" : "groups"} ·{" "}
@@ -492,10 +545,22 @@ export function Library() {
                 </>
               ) : (
                 <>
-                  <strong>{format(result.length)}</strong>{" "}
+                  <strong>{format(cards.length)}</strong>{" "}
                   {models && !route.reuse && "active "}
                   {extended && "extended "}
-                  {result.length === 1 ? noun.slice(0, -1) : noun}
+                  {cards.length === 1 ? noun.slice(0, -1) : noun}
+                </>
+              )}
+              {planCount > 0 && !route.q && (
+                <>
+                  {" "}
+                  ·{" "}
+                  <Link
+                    className="link-text"
+                    to={{ section, q: "kitchen plans", view: route.view }}
+                  >
+                    {planCount} kitchen plans
+                  </Link>
                 </>
               )}
               {models &&
@@ -522,18 +587,26 @@ export function Library() {
             />
           </div>
           {models && <AppliedFilters />}
-          {result.length ? (
+          {cards.length ? (
             <div
               className={route.view === "list" ? "cards rows" : "cards grid"}
             >
-              {shown.map((item, index) => (
-                <Card
-                  key={item.name}
-                  item={item}
-                  eager={index < 8}
-                  variants={grouped?.counts.get(item.name)}
-                />
-              ))}
+              {shown.map((item, index) =>
+                item.kind === "kitchen" ? (
+                  <KitchenPreview
+                    key={item.seed}
+                    plan={item}
+                    eager={index < 8}
+                  />
+                ) : (
+                  <Card
+                    key={item.name}
+                    item={item}
+                    eager={index < 8}
+                    variants={grouped?.counts.get(item.name)}
+                  />
+                ),
+              )}
             </div>
           ) : (
             <Empty />
