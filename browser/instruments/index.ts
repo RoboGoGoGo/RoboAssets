@@ -1,3 +1,8 @@
+import { orion } from "./orion.ts";
+import { altair } from "./altair.ts";
+import { spica } from "./spica.ts";
+import { lark } from "./lark.ts";
+import { pace } from "./pace.ts";
 import { dorian } from "./dorian.ts";
 import { halide } from "./halide.ts";
 import { lucida } from "./lucida.ts";
@@ -90,6 +95,11 @@ import { gale } from "./gale.ts";
 import type { Instrument } from "./types.ts";
 
 export const instruments = [
+  orion,
+  altair,
+  spica,
+  lark,
+  pace,
   dorian,
   halide,
   lucida,

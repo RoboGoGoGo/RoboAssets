@@ -1,24 +1,24 @@
 # Functionality and scene capture
 
-[Open the 823 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
+[Open the 828 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
 
 ## What was checked
 
-The screen covers the 9,458 active designs and every one of their 13,655 published presets. Rows with `id == design` identify historical lines. The ten mallet lines share one [Active tool](geometry-product.md) with a separate two-sided impact test. The 11,322 extended designs remain outside this screen.
+The screen covers the 9,463 active designs and every one of their 13,660 published presets. Rows with `id == design` identify historical lines. The ten mallet lines share one [Active tool](geometry-product.md) with a separate two-sided impact test. The 11,322 extended designs remain outside this screen.
 
 | Check | Designs | Presets | Evidence |
 | --- | ---: | ---: | --- |
 | Free body | 7,412 | 10,969 | Drop 10 mm at 0.27 rad yaw, check displacement and reset |
 | Fixed scene | 327 | 647 | Build colliders and step a world with a separate moving probe |
-| Articulated | 1,719 | 2,039 | Drive each joint to its limit, reverse and reset |
-| Studio device actions | 823 | 1,187 | Exercise each declared input and check finite output and normalized pose |
-| At least one selectable control on the mesh | 326 | 602 | Resolve the binding against the released mesh nodes |
+| Articulated | 1,724 | 2,044 | Drive each joint to its limit, reverse and reset |
+| Studio device actions | 828 | 1,192 | Exercise each declared input and check finite output and normalized pose |
+| At least one selectable control on the mesh | 331 | 607 | Resolve the binding against the released mesh nodes |
 | Panel inputs only | 497 | 585 | Task state can change without a physical button |
 | Native catalog behavior flag | 79 | 103 | Run the separate L2 behavior tests |
 
-The last four rows overlap the motion groups. All 5,790 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
+The last four rows overlap the motion groups. All 5,804 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
 
-Studio has device actions on 733 of 900 Electronics designs and 70 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every extended device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
+Studio has device actions on 736 of 903 Electronics designs and 70 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every extended device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
 
 ## Guided lift and device actions
 
@@ -51,7 +51,7 @@ Studio uses illustrative rates and simplified state transitions. Keypads emit ke
 
 ## Appearance and evidence
 
-The GLB screen validated headers, primitive counts, and controller bindings for all active packets. 5,746 presets carry a base-color texture and 4,677 have normal maps. The `satin` column flags candidates for subtle roughness detail on untextured opaque surfaces in Studio, spanning 6,439 presets and 2,591 designs. Authored maps and existing UVs take precedence. Counts indicate eligible geometry, not human review or a photo match.
+The GLB screen validated headers, primitive counts, and controller bindings for all active packets. 5,751 presets carry a base-color texture and 4,682 have normal maps. The `satin` column flags candidates for subtle roughness detail on untextured opaque surfaces in Studio, spanning 6,444 presets and 2,596 designs. Authored maps and existing UVs take precedence. Counts indicate eligible geometry, not human review or a photo match.
 
 Studio adds on-model readouts where a display is available. The blender and grinder have a contoured vessel, and the espresso machine has a cup, streams and a rising coffee surface. These are visual supplements. Their added surfaces, including the cup, have no independent collision or grasp model. The original native collision shapes and rest-pose downloads are unchanged. The current pose export includes visible supplements. Browser inspection covered selected devices. No new product-photo approval follows from this screen. Retain the model origin and license when exporting or sharing observations.
 

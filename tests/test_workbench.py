@@ -4,6 +4,7 @@ import csv
 import json
 from hashlib import sha256
 from importlib.metadata import version
+from inspect import getmodule
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -11,7 +12,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.workbench import DESIGNS, volumes
+from roboassets.workbench import DESIGNS, INDEX, volumes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,6 +71,25 @@ def test_pack_members_and_provenance():
                 scene = json.loads(glb[20 : 20 + int.from_bytes(glb[12:16], "little")])
                 nodes = {node["name"] for node in scene["nodes"]}
                 assert {p.name for p in model.parts if p.visible} <= nodes
+                # A forgotten registration leaves convincing but incorrect proxy shapes.
+                drawing = INDEX[name]
+                assert getattr(getmodule(drawing.build), "shells", None) is drawing.shells, name
+                if drawing.shells:
+                    meshes = {n["name"]: n["mesh"] for n in scene["nodes"] if "mesh" in n}
+                    for key, (verts, faces, _, _) in drawing.shells(model).items():
+                        (primitive,) = scene["meshes"][meshes[key]]["primitives"]
+                        accessors = scene["accessors"]
+                        assert accessors[primitive["indices"]]["count"] == 3 * len(faces), (
+                            name,
+                            key,
+                        )
+                        positions = accessors[primitive["attributes"]["POSITION"]]
+                        np.testing.assert_allclose(
+                            [positions["min"], positions["max"]],
+                            [verts.min(0), verts.max(0)],
+                            atol=1e-7,
+                            err_msg=f"{name}.{key}",
+                        )
                 assert len(model.joints) == len(row["joints"])
                 for joint in row["joints"]:
                     assert set(joint["members"]) == {
@@ -2647,3 +2667,110 @@ def test_dorian_patch_registration_and_probe_clearance():
     for v in (p["bed"], p["arm"]):
         assert v.center[1] - v.half[1] > p["guide_0"].center[1] + p["guide_0"].half[1]
         assert v.center[1] + v.half[1] < p["guide_1"].center[1] - p["guide_1"].half[1]
+
+
+def test_pace_chuck_throw_and_valve_clearance():
+    m = ra.load("pace_cycle_inflator")
+    cam, *keys = m.joints
+    p = {v.name: v for v in m.parts}
+    assert all(key.spring for key in keys)
+    assert cam.pivot[0] + p["cam"].half[0] < p["chuck"].center[0] - p["chuck"].half[0]
+    assert cam.pivot[2] - p["cam"].half[2] > p["port"].center[2] + p["port"].half[2]
+    for q in np.linspace(0, cam.travel, 61):
+        t = cam.transform(q)
+        for v in [p["lever"], p["thumb"]]:
+            c = (t @ [*v.center, 1])[:3]
+            h = abs(t[:3, :3]) @ v.half
+            assert c[2] - h[2] > p["port"].center[2] + p["port"].half[2]
+            assert c[0] + h[0] < p["chuck"].center[0] - p["chuck"].half[0]
+
+
+def test_lark_strike_tangent_bar_fit_and_spring_return():
+    m = ra.load("lark_cycle_bell")
+    clamp, hammer = m.joints
+    p = {v.name: v for v in m.parts}
+    for q in np.linspace(0, clamp.travel, 31):
+        gap = p["liner"].center[2] - p["liner"].half[2] - p["pad"].center[2] - p["pad"].half[2] - q
+        assert gap == pytest.approx(0.032 - q)
+        assert p["post_1"].center[0] - p["post_1"].half[0] > gap / 2
+        assert (
+            p["slider_1"].center[2] + q + p["slider_1"].half[2]
+            < p["post_1"].center[2] - p["post_1"].half[2]
+        )
+    for q in np.linspace(0, hammer.travel, 101):
+        t = hammer.transform(q)
+        c = (t @ [*p["knock"].center, 1])[:3]
+        assert 0.061 < c[2] < 0.067
+        gap = c[0] - p["knock"].half[0] - p["dome"].size[0]
+        assert gap >= -1e-12
+    assert gap == pytest.approx(0)
+    pytest.importorskip("robophysics")
+    w = ra.make_world([ra.Place("bell", m)], dt=0.002)
+    torque = w.key("bell.hammer", "effort")
+    position = w.key("bell.hammer", "q")
+    assert w.step({torque: 0.12}, steps=90)[position] == pytest.approx(hammer.travel)
+    assert w.step({torque: 0}, steps=100)[position] < 0.001
+
+
+def test_spica_lever_clearance_and_offset_scale():
+    m = ra.load("spica_spoke_gauge")
+    (j,) = m.joints
+    p = {v.name: v for v in m.parts}
+    assert j.spring
+    for q in np.linspace(0, j.travel, 101):
+        t = j.transform(q)
+        c = (t @ [*p["roller"].center, 1])[:3]
+        gap = c[1] - p["roller"].half[1] - (p["anchor_1"].center[1] + p["anchor_1"].half[1])
+        assert gap * 1000 == pytest.approx(-4 + 40 * np.sin(q) + 37 * (1 - np.cos(q)))
+        v = p["handle"]
+        assert (t @ [*v.center, 1])[1] + (abs(t[:3, :3]) @ v.half)[1] < 0.0606
+    for i in range(6):
+        tip = (j.transform(i * j.travel / 5) @ [*p["tip"].center, 1])[:2] - j.pivot[:2]
+        tick = np.subtract(p[f"tick_{i}"].center, j.pivot)[:2]
+        np.testing.assert_allclose(tip / 0.072, tick / 0.075, atol=1e-8)
+
+
+def test_altair_fresnel_lens_sweep_and_roller_clearance():
+    from roboassets.originals.altair import shells
+
+    m = ra.load("altair_dynamo_light")
+    power, spin, aim = m.joints
+    p = {v.name: v for v in m.parts}
+    assert (
+        p["switch"].center[2] + power.travel + p["switch"].half[2]
+        < p["badge"].center[2] - p["badge"].half[2]
+    )
+    assert p["roller"].center[2] - p["roller"].half[2] > p["neck"].center[2] + p["neck"].half[2]
+    assert spin.travel == pytest.approx(2 * np.pi)
+    for k, (v, f, n, _) in shells(m).items():
+        assert len(f) > len(v)
+        pts = v + p[k].center
+        assert np.isfinite(n).all()
+        assert pts[:, 0].min() > p["bearing"].center[0] + p["bearing"].half[0]
+        for q in np.linspace(0, aim.travel, 61):
+            t = aim.transform(q)
+            assert (pts @ t[2, :3] + t[2, 3]).min() > 0.013
+
+
+def test_orion_crank_clearance_and_drag_limits():
+    m = ra.load("orion_hand_cycle")
+    crank, drag, mode, brake = m.joints
+    p = {v.name: v for v in m.parts}
+    assert mode.spring and brake.spring
+    assert (
+        p["slider"].center[1] + drag.travel + p["slider"].half[1]
+        < p["track"].center[1] + p["track"].half[1]
+    )
+    for q in np.linspace(0, crank.travel, 201):
+        t = crank.transform(q)
+        a, b = [(t @ [*p[f"grip_{i}"].center, 1])[:3] for i in (0, 1)]
+        np.testing.assert_allclose((a + b) / 2, crank.pivot, atol=1e-9)
+        for i in (0, 1):
+            arm = p[f"arm_{i}"]
+            assert (
+                abs(arm.center[0]) - arm.half[0]
+                > abs(p[f"cap_{i}"].center[0]) + p[f"cap_{i}"].half[0]
+            )
+            guard = p[f"guard_{i}_0"]
+            c = (t @ [*guard.center, 1])[:3]
+            assert c[2] - guard.half[2] > 0.042

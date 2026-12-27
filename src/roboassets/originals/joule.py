@@ -161,5 +161,6 @@ design = Original(
     ("hinge", "slide"),
     "Joule electronic load. Select a simulated source at the terminals and dial in a current. Press On to run the load and vary the guarded fan speed. Native fan, knob and key move independently. Fins and jacks stay fixed. No real wiring, heat transfer or airflow.",
     mapped=True,
+    shells=shells,
     coated_parts=("base", "console"),
 )

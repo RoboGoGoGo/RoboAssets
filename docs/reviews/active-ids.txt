@@ -38,6 +38,7 @@ allen_key
 almond_drink
 aloe_cachepot_160mm
 alseda_stool
+altair_dynamo_light
 alto_kalimba_121mm
 alumina_wheel
 ambulance_van
@@ -4118,6 +4119,7 @@ laptop
 larch_parcel_gauge
 large_parcel
 largo_reel_deck
+lark_cycle_bell
 lasagna_box
 lasagna_pan_310mm
 lasagna_wheel_set_128mm
@@ -4624,6 +4626,7 @@ order_tote
 ore_wagon_62mm
 organizer
 oriole_darkroom_safelight
+orion_hand_cycle
 otter_pet_passage
 ottoman
 outdoor_speaker_120mm
@@ -4654,6 +4657,7 @@ oxo_box_grater
 oxo_dough_cutter
 oxo_y_peeler
 pa_cabinet
+pace_cycle_inflator
 pack_out
 packing_bench
 packing_bin
@@ -8701,6 +8705,7 @@ speaker_terminal
 special_20_harmonica
 spectrum_stack_106mm
 speed_knob_36mm
+spica_spoke_gauge
 spice_cabinet
 spice_divider
 spice_jar

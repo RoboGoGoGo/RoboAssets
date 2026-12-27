@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1187,
+    1192,
   );
-  assert.equal(models.length, 2554);
-  assert.equal(cards.length, 823);
+  assert.equal(models.length, 2559);
+  assert.equal(cards.length, 828);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -2018,4 +2018,67 @@ test("Dorian measures the indexed patch against the stored reference", () => {
     readout(d, press(d, press(d, white, "Head", {}), "Measure", {}), {}),
     "-0.40",
   );
+});
+
+test("Pace retains pressure through disconnect and stops on target or bleed", () => {
+  const d = device("pace_cycle_inflator"),
+    run = "Inflate or stop";
+  assert(!perform(d, [run]).running);
+  const pump = perform(d, ["Chuck", "Target", run]);
+  const detached = press(d, advance(d, pump, 3, {}), "Chuck", {});
+  assert(!detached.running);
+  assert.equal(advance(d, detached, 8, {}).value, 12);
+  const ready = press(d, detached, "Chuck", {});
+  const done = advance(d, press(d, ready, run, {}), 25, {});
+  assert.equal(readout(d, done, {}), "55/55");
+  assert(!done.running);
+  assert.equal(press(d, done, "Bleed", {}).value, 50);
+});
+
+test("Lark credits one strike even when a frame spans contact and return", () => {
+  const d = device("lark_cycle_bell");
+  const a = perform(d, ["Fit bar", "Strike"]);
+  const tip = advance(d, a, 0.15, {});
+  assert.equal(pose(d, tip, {}).hammer, 1);
+  assert.equal(tip.channel, 1);
+  const rest = advance(d, tip, 0.25, {});
+  assert.equal(pose(d, rest, {}).hammer, 0);
+  assert.equal(rest.channel, 1);
+  const full = advance(d, press(d, rest, "Strike", {}), 0.6, {});
+  assert.equal(readout(d, full, {}), "27 mm / 2");
+});
+
+test("Spica holds the measured gap without locking the spring arm", () => {
+  const d = device("spica_spoke_gauge");
+  const open = perform(d, ["Squeeze", "Hold reading", "Release"]);
+  assert.equal(pose(d, open, {}).squeeze, 0);
+  assert.equal(readout(d, open, {}), "HOLD 5.15 mm");
+  assert.equal(readout(d, press(d, open, "Hold reading", {}), {}), "-4.00 mm");
+});
+
+test("Altair coasts through the switch and dims with decreasing speed", () => {
+  const d = device("altair_dynamo_light");
+  const on = perform(d, ["Switch", "Dip", "Roll"]);
+  const mid = advance(d, on, 3, {});
+  assert.equal(readout(d, mid, {}), "50% 15°");
+  assert.equal(pose(d, mid, {}).spin, 0.5);
+  const dark = press(d, mid, "Switch", {});
+  assert(!instrumentFor(d.id).illuminated(dark));
+  assert(dark.running);
+  assert.equal(advance(d, dark, 5, {}).brightness, 0);
+  assert(!press(d, on, "Brake", {}).running);
+});
+
+test("Orion coasts according to resistance and preserves travel on braking", () => {
+  const d = device("orion_hand_cycle");
+  const a = perform(d, ["Push", "Push"]);
+  const b = instrumentFor(d.id).move(a, "drag", 1);
+  assert.equal(readout(d, advance(d, a, 10, {}), {}), "4.0 REV");
+  assert.equal(readout(d, advance(d, b, 10, {}), {}), "1.0 REV");
+  const active = press(d, advance(d, b, 1, {}), "Cadence", {});
+  assert.equal(readout(d, active, {}), "30 RPM");
+  const stop = press(d, active, "Brake", {});
+  assert(!stop.running);
+  assert.equal(pose(d, stop, {}).crank, 0.75);
+  assert.equal(readout(d, stop, {}), "0 RPM");
 });

@@ -79,7 +79,7 @@ try {
     .waitFor();
   assert.match(
     await page.locator(".result-head p").textContent(),
-    /9,458 active entries/,
+    /9,463 active entries/,
   );
   assert.equal(await nav.count(), 0);
   assert.deepEqual(errors, []);

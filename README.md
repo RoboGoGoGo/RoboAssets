@@ -4,13 +4,13 @@
 
 [Guide to the asset engine](docs/README.md) · [Run Studio](studio/README.md#run-locally) · [Python setup](#install) · [Test a grip](docs/grip.md) · [Author a model](docs/authoring.md)
 
-**[9,458 active entries across 465 families](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
+**[9,463 active entries across 465 families](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
 [Workbench originals](docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
 
-[Electronics review](docs/reviews/electronics.md) · [733 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 devices in Extended Models for close-up review](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review)
+[Electronics review](docs/reviews/electronics.md) · [736 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 devices in Extended Models for close-up review](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review)
 
-[Operate 823 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
+[Operate 828 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
 [Extended Models](http://127.0.0.1:3019/?reuse=extended) contains 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. Use `ra.designs(scope="extended")` to browse them in Python or `ra.search(scope="extended")` to include every width. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
@@ -18,7 +18,7 @@ Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all) under Ex
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
 
-[Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 13,655 active presets](docs/reviews/customization.csv)
+[Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 13,660 active presets](docs/reviews/customization.csv)
 
 <details>
 <summary>Template packs and interaction examples</summary>
@@ -121,7 +121,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 18,853 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,516 hinges and slides on 5,899 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,530 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 
@@ -178,7 +178,7 @@ Each preset belongs to one collection. The counts below include Extended Models.
 | --- | --- | ---: | --- |
 | [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. The default [Active view](http://127.0.0.1:3019/?collection=products) groups shared constructions into 5,230 cards. [See how to select a variant](docs/reviews/real-products.md#using-a-model). |
 | [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,088 | Adjustable widths, interchangeable grips, storage cases and configurable trucks. |
-| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 11,164 | Custom mechanical fixtures, robots, scene props and other standalone models. |
+| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 11,169 | Custom mechanical fixtures, robots, scene props and other standalone models. |
 
 ```python
 import roboassets as ra
@@ -267,13 +267,13 @@ Every new preset needs a real product name and a direct manufacturer or retailer
 
 ### Check the evidence for a model
 
-The [catalog audit](docs/quality-0.21.0.zip) covers all 25,429 presets across 20,789 designs and 607 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
+The [catalog audit](docs/quality-0.21.0.zip) covers all 25,434 presets across 20,794 designs and 607 families. Search Studio for [Q1](http://127.0.0.1:3019/?q=Q1) to see direct product examples or [Q0](http://127.0.0.1:3019/?q=Q0) to find presets without one. Grades apply to individual IDs. A width series may appear in both searches.
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |
 | Q1 · Direct product example | 6,282 | 6,282 |
 | Q0 · Related example only | 3,639 | 8,279 |
-| Q0 · No external source | 10,868 | 10,868 |
+| Q0 · No external source | 10,873 | 10,873 |
 
 A [comparison](src/roboassets/data/comparisons.json) can describe a family, component, specimen or default size. For example, the 90 mm mustard jar has a direct product example. Its four other widths only point back to that example. Each assembled truck lists the chassis and body separately. The custom adapters use project-specific pin layouts. A manufacturer selling a similar connector cannot validate those layouts.
 
@@ -337,7 +337,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | [Retail expansion](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/retail-0.21.0.zip) | 356 products with individual GLB and native GGG files, WebP previews and a JSON index with dimensions in millimetres |
 | [Base designs](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/visuals-0.21.0.zip) | One GLB per design. Includes 1,597 standalone models, 2,958 modular assemblies and 1,160 adjustable models at their default width |
 | [Additional widths](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/sizes-0.21.0.zip) | The remaining 4,640 GLBs, four additional widths per adjustable design. Both archives include a CSV inventory with the design key, default ID and available width range |
-| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 25,429 preset recipes and 271 reference recipes with a searchable GGG index. Install RoboAssets from this checkout and open the extracted `catalog` directory with `ra.ggg.Catalog` |
+| [Offline catalog](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/catalog-0.21.0.zip) | 25,434 preset recipes and 271 reference recipes with a searchable GGG index. Install RoboAssets from this checkout and open the extracted `catalog` directory with `ra.ggg.Catalog` |
 
 Base designs, Additional widths and Retail expansion together cover every preset once. Extract them into separate directories to keep the inventories. The original offline browser and offline catalog cover the base release. Use Studio or this Python checkout for the expansion. The GLBs contain visual geometry at rest, in metres with Y up. Use the native models for contact geometry, joints and interaction points. The scene layouts use metres with Z up. [Attribution and licensing](LICENSING.md) · [Rebuild sets](examples/export_sets.py) · [Export GLBs by family](examples/export_glb.py) · [Build the offline catalog](examples/export_catalog.py)
 
@@ -604,7 +604,7 @@ The [layout tests](tests/test_sets.py) check that separate objects start without
 
 ## Catalog structure
 
-`ra.designs()` returns **20,789** catalog rows, including separately listed IKEA SKUs. Each adjustable series occupies a single row. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
+`ra.designs()` returns **20,794** catalog rows, including separately listed IKEA SKUs. Each adjustable series occupies a single row. Each modular row identifies its reusable parts in `components`. Filter by component to hold a grip, storage insert or connector pattern constant across trials.
 
 | Group | Construction | Designs | Preset IDs |
 | --- | --- | ---: | ---: |

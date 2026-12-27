@@ -1,6 +1,6 @@
 # Electronics review
 
-[2 candidates in Extended Models](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review) · [193 active candidates](http://localhost:3019/?category=electronics&feature=electronics_review) · [All 2,841 presets](electronics.csv)
+[2 candidates in Extended Models](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review) · [193 active candidates](http://localhost:3019/?category=electronics&feature=electronics_review) · [All 2,844 presets](electronics.csv)
 
 [46 designs restored after shape review](http://localhost:3019/?category=electronics&feature=distinct_electronics) include 11 mice, three standalone keyboards, two security cameras and two CRT televisions. All retain their grasp warnings. These are existing IDs. The Electronics shortlist selects working devices with a promising preview for closer inspection. It confers no photorealism or grasp certification. Each electronics detail page shows its visual finding alongside any earlier review.
 
@@ -8,7 +8,7 @@ The [Real Products inspection](real-products.md) later made 132 additional elect
 
 ## Individual shape decisions
 
-I compared front, side and top silhouettes of all 2,321 default GLBs, first keeping proportions, then scaling each axis independently. The mean mask overlap across the three views identified [neighbors for inspection](electronics-neighbors.csv). Cords, straps and scan orientation can dominate that score. I checked the actual previews and recorded the [specific construction and reviewed GLB hash](../../studio/data/electronics-shapes.json) for each restoration. Studio shows the distinction with the visual finding. Only devices with a grasp hold alone were eligible for this change.
+I compared front, side and top silhouettes of all 2,324 default GLBs, first keeping proportions, then scaling each axis independently. The mean mask overlap across the three views identified [neighbors for inspection](electronics-neighbors.csv). Cords, straps and scan orientation can dominate that score. I checked the actual previews and recorded the [specific construction and reviewed GLB hash](../../studio/data/electronics-shapes.json) for each restoration. Studio shows the distinction with the visual finding. Only devices with a grasp hold alone were eligible for this change.
 
 - The Satechi C1 shares the M1 shell. A lead alone is insufficient. The Slim EX has a squared footprint and the OntheGo has a narrower capsule profile. The white Taipan still needs review alongside the two similar UGREEN mice pending stronger evidence of distinct shells.
 - The BlackWidow Tournament ends at the navigation cluster. The Ultimate extends to a number pad. The full-size Stealth still needs review.
@@ -19,11 +19,11 @@ I compared front, side and top silhouettes of all 2,321 default GLBs, first keep
 
 | Scope | Designs | With Studio controls | Selectable on the model | Panel only | No device controls |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Active](http://localhost:3019/?category=electronics) | 900 | 733 | 284 | 449 | 167 |
+| [Active](http://localhost:3019/?category=electronics) | 903 | 736 | 287 | 449 | 167 |
 | [Extended Models](http://localhost:3019/?category=electronics&reuse=extended) | 1,421 | 1,315 | 1,113 | 202 | 106 |
-| Total | 2,321 | 2,048 | 1,397 | 651 | 273 |
+| Total | 2,324 | 2,051 | 1,400 | 651 | 273 |
 
-The additional 520 widths bring the inventory to 2,841 presets. Each passed the native placement, motion or reset check appropriate to its motion class. The Studio audit exercised 17,755 declared actions across 2,464 presets, individually and in sequence. It checked finite state, output, node names and pose bounds. The remaining 377 presets include packaging, passive accessories, optical equipment and components without standalone tasks.
+The additional 520 widths bring the inventory to 2,844 presets. Each passed the native placement, motion or reset check appropriate to its motion class. The Studio audit exercised 17,767 declared actions across 2,467 presets, individually and in sequence. It checked finite state, output, node names and pose bounds. The remaining 377 presets include packaging, passive accessories, optical equipment and components without standalone tasks.
 
 - Enter an amount in cents on the [card terminal](http://localhost:3019/?id=card_terminal) and select **OK**. The display shows a simulated payment. The [label maker](http://localhost:3019/?id=label_maker) accepts characters, deletion and printing.
 - On the [Trio](http://localhost:3019/?id=pbr_satechi_qi2_trio_wireless_charging_pad), select a pad to connect a simulated battery. Stop disconnects it. Reconnect to resume. Each charger tracks one virtual load. The [cell charger](http://localhost:3019/?id=camera_cell_charger_120mm) lights its indicator bank while charging.
@@ -34,11 +34,11 @@ These are local task states with illustrative rates. Unmarked controls use simul
 
 ## Visual review
 
-I inspected the published preview sheets for every design and additional width, grouping siblings together. I compared 414 designs with locally saved reference images, all now Active. The [reference log](electronics-photos.csv) contains 413 distinct image hashes. The generic lamp and the ÅRSTID model share one reference image. The seventy-seven [Workbench originals](../workbench.md) received rest and motion checks. The other 1,830 designs received a preview review only. A single thumbnail comparison cannot establish exact SKU identity, hidden surfaces, texture registration, color under scene lighting or contact geometry.
+I inspected the published preview sheets for every design and additional width, grouping siblings together. I compared 414 designs with locally saved reference images, all now Active. The [reference log](electronics-photos.csv) contains 413 distinct image hashes. The generic lamp and the ÅRSTID model share one reference image. The eighty [Workbench originals](../workbench.md) received rest and motion checks. The other 1,830 designs received a preview review only. A single thumbnail comparison cannot establish exact SKU identity, hidden surfaces, texture registration, color under scene lighting or contact geometry.
 
 | Review outcome | Active | Extended |
 | --- | ---: | ---: |
-| Original mechanisms checked in motion | 77 | 0 |
+| Original mechanisms checked in motion | 80 | 0 |
 | Promising for closer inspection | 214 | 4 |
 | Repeated grid variants | 0 | 1,400 |
 | Simplified, mismatched or unresolved appearance | 582 | 17 |

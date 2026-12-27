@@ -2,6 +2,7 @@
 
 from .originals import (
     alder,
+    altair,
     arden,
     argent,
     aspen,
@@ -56,6 +57,7 @@ from .originals import (
     lagoon,
     larch,
     largo,
+    lark,
     linden,
     linnet,
     loam,
@@ -75,7 +77,9 @@ from .originals import (
     morrow,
     nimbus,
     oriole,
+    orion,
     otter,
+    pace,
     pennant,
     pinion,
     pipit,
@@ -105,6 +109,7 @@ from .originals import (
     sorbet,
     sorrel,
     spar,
+    spica,
     strait,
     swift,
     tamarack,
@@ -244,6 +249,11 @@ ORIGINALS = (
     lucida.design,
     halide.design,
     dorian.design,
+    pace.design,
+    lark.design,
+    spica.design,
+    altair.design,
+    orion.design,
 )
 INDEX = {design.name: design for design in ORIGINALS}
 if len(INDEX) != len(ORIGINALS):

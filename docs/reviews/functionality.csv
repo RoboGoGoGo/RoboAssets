@@ -12341,7 +12341,7 @@ hopfen_crown_capper,hopfen_crown_capper,presses,articulated,,3,pass,,machinery,s
 sloe_fruit_refractometer,sloe_fruit_refractometer,electronics,articulated,,3,pass,,electronics,simulation,18406,1,14,8,3,0,refractometer,4,6
 zinnia_reflow_plate,zinnia_reflow_plate,electronics,articulated,,4,pass,,electronics,simulation,28280,1,17,8,4,0,reflowTable,4,5
 lode_desoldering_pump,lode_desoldering_pump,repair_tools,articulated,,2,pass,,tools,simulation,26474,1,9,2,1,0,suctionStroke,2,7
-joule_electronic_load,joule_electronic_load,electronics,articulated,,3,pass,,electronics,simulation,29586,1,14,7,4,0,currentSink,3,7
+joule_electronic_load,joule_electronic_load,electronics,articulated,,3,pass,,electronics,simulation,33254,1,14,7,4,0,currentSink,3,7
 spar_lead_former,spar_lead_former,repair_tools,articulated,,3,pass,,tools,simulation,22074,1,16,6,5,0,leadFormer,3,6
 iota_component_counter,iota_component_counter,electronics,articulated,,4,pass,,electronics,simulation,29074,1,17,9,4,0,stripCounter,3,3
 tide_aquarium_feeder,tide_aquarium_feeder,electronics,articulated,,4,pass,,electronics,simulation,11296,1,14,7,3,0,rimFeeder,3,4
@@ -12359,6 +12359,11 @@ sepia_print_rocker,sepia_print_rocker,electronics,articulated,,3,pass,,electroni
 lucida_contact_frame,lucida_contact_frame,artists_tools,articulated,,4,pass,,tools,simulation,19922,1,11,4,3,0,contactPrint,4,8
 halide_spiral_tank,halide_spiral_tank,artists_tools,articulated,,2,pass,,tools,simulation,63242,1,9,3,2,0,spiralTank,2,6
 dorian_densitometer,dorian_densitometer,electronics,articulated,,4,pass,,electronics,simulation,22138,1,28,10,5,0,densityWheel,4,7
+pace_cycle_inflator,pace_cycle_inflator,electronics,articulated,,4,pass,,electronics,simulation,23206,1,16,9,4,0,cycleChuck,4,5
+lark_cycle_bell,lark_cycle_bell,sports_outdoors,articulated,,2,pass,,leisure,simulation,20038,1,13,6,5,0,cycleStriker,2,4
+spica_spoke_gauge,spica_spoke_gauge,workshop_tools,articulated,,1,pass,,tools,simulation,15746,1,12,5,4,0,probeGap,3,4
+altair_dynamo_light,altair_dynamo_light,electronics,articulated,,3,pass,,electronics,simulation,35898,1,10,3,2,0,bottleDynamo,4,6
+orion_hand_cycle,orion_hand_cycle,electronics,articulated,,4,pass,,electronics,simulation,27616,1,15,8,4,0,crankCycle,4,6
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
 refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0

@@ -789,6 +789,46 @@ try {
   await control("Set reference").click();
   assert.equal(await output.innerText(), "0.00");
   await visual(["rotor", "glass", "sample_1", "zero_key", "read_key"]);
+  await visit("pace_cycle_inflator&sort=latest");
+  await control("Target").click();
+  await control("Chuck").click();
+  assert.equal(await output.innerText(), "0/55");
+  await control("Inflate or stop").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Chuck").click();
+  assert.equal(await output.getAttribute("data-running"), "false");
+  await visual(["thumb", "chuck", "bleed_key", "screen"]);
+  await visit("lark_cycle_bell&sort=latest");
+  await control("Fit bar").click();
+  await control("Strike").click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector(".device-panel output")?.textContent ===
+      "27 mm / 1",
+  );
+  await visual(["dome", "jaw", "paddle", "knock"]);
+  await visit("spica_spoke_gauge&sort=latest");
+  await control("Squeeze").click();
+  await control("Hold reading").click();
+  await control("Release").click();
+  assert.equal(await output.innerText(), "HOLD 5.15 mm");
+  await visual(["roller", "handle", "pointer", "scale"]);
+  await visit("altair_dynamo_light&sort=latest");
+  await control("Switch").click();
+  await control("Dip").click();
+  await control("Roll").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Brake").click();
+  assert.equal(await output.innerText(), "READY 15°");
+  await visual(["lens", "rim", "roller", "stripe", "switch"]);
+  await visit("orion_hand_cycle&sort=latest");
+  await control("Drag").click();
+  await control("Cadence").click();
+  await control("Push").click();
+  assert.equal(await output.getAttribute("data-running"), "true");
+  await control("Brake").click();
+  assert.equal(await output.innerText(), "0 RPM");
+  await visual(["arm_0", "arm_1", "pod", "slider", "grip_0"]);
   await visit("badger_boot_cleaner&sort=latest");
   await control("Start / stop").click();
   assert.equal(await output.getAttribute("data-running"), "true");

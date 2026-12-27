@@ -2,7 +2,7 @@
 
 [Volume 01](workbench-0.21.0.zip) · [Volume 02](workbench02-0.21.0.zip) · [Individual records and file hashes](workbench.csv) · [Browse Latest](http://localhost:3019/?sort=latest)
 
-One hundred and twenty new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
+125 new designs since RoboAssets `0ee6b01`. The [46 restored electronics](reviews/electronics.md) are tracked separately. Each original has a [separate drawing and operation notes](../src/roboassets/originals). The [index](../src/roboassets/workbench.py) lists the drawings in delivery order. Dimensions, moving masses and material properties are design estimates. All use a fixed base and have no commercial reference SKU.
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
@@ -753,6 +753,36 @@ Compare the [Sorbet freezer](http://localhost:3019/?id=sorbet_gelato_freezer) an
 
 Compare the [light meter](http://localhost:3019/?id=light_meter). The sample wheel has ten patches at nominal 0.20 density intervals. **Step** advances the wheel when the probe is raised. Lower **Head**, then **Measure**. Use **Set reference** to subtract the selected value from subsequent readings. Studio handles the interlock and readings. No scene light sampling or calibrated optics.
 
+## [Pace cycle inflator](http://localhost:3019/?sort=latest&id=pace_cycle_inflator)
+
+![Pace chuck open](workbench/pace_cycle_inflator.webp) ![Pace lever locked](workbench/pace_cycle_inflator-travel.webp)
+
+Compare the [tire gauge](http://localhost:3019/?id=tire_gauge). Pace has a cam lever above a finned pump housing. Lock **Chuck**, choose a **Target** and press **Inflate or stop**. Opening the lever stops the pump. **Bleed** subtracts up to five simulated psi. Studio retains the reading after disconnection. The tire and air flow are simulated values.
+
+## [Lark cycle bell](http://localhost:3019/?sort=latest&id=lark_cycle_bell)
+
+![Lark saddle open](workbench/lark_cycle_bell.webp) ![Lark saddle raised and hammer at the rim](workbench/lark_cycle_bell-travel.webp)
+
+Compare the [hand bell](http://localhost:3019/?id=hand_bell). **Fit bar** moves the sliding saddle through gaps of 32, 27 and 22 mm. **Strike** swings a spring-loaded hammer into the brass dome. Studio counts contacts at the rim. Partial strokes leave the count unchanged. The bell has no audio or resonance model.
+
+## [Spica spoke gauge](http://localhost:3019/?sort=latest&id=spica_spoke_gauge)
+
+![Spica at rest](workbench/spica_spoke_gauge.webp) ![Spica with the probe clear](workbench/spica_spoke_gauge-travel.webp)
+
+[Barlow](http://localhost:3019/?id=barlow_thickness_gauge) uses a vertical spindle. Spica carries a roller and a pointer on the same pivoting arm. **Squeeze** moves the roller clear of the two supports. **Hold reading** freezes the signed offset in millimetres while **Release** returns the arm. The model omits the spoke and tension calibration.
+
+## [Altair dynamo light](http://localhost:3019/?sort=latest&id=altair_dynamo_light)
+
+![Altair lamp level](workbench/altair_dynamo_light.webp) ![Altair lamp dipped](workbench/altair_dynamo_light-travel.webp)
+
+Compare the [bench floodlight](http://localhost:3019/?id=bench_floodlight_135mm). Altair pairs an adjustable round reflector with a bottle dynamo. Turn on **Switch** and select **Roll**. The lens dims as the roller coasts for six seconds. **Brake** stops the roller. **Dip** tilts the reflector in 15-degree steps. Studio simulates brightness without wiring, wheel contact or scene lighting.
+
+## [Orion hand cycle](http://localhost:3019/?sort=latest&id=orion_hand_cycle)
+
+![Orion grips horizontal](workbench/orion_hand_cycle.webp) ![Orion grips rotated](workbench/orion_hand_cycle-travel.webp)
+
+Compare the [winch motor](http://localhost:3019/?id=winch_motor). Orion has opposed hand cranks on a common axle above two wide feet. **Push** either grip to add speed. **Drag** increases the rate of deceleration and **Cadence** switches between rpm and total turns. **Brake** stops the rotor without clearing the distance. The native crank has constant resistance. Studio computes coasting without modeling a rider.
+
 ## Electronics shape review
 
 The nearest silhouettes for Rill were a low storage enclosure and, after scaling each axis independently, a macro lens. Meridian shares a cabinet outline with the dock field radio. The views below compare the footprints and profiles with those neighbors and two functionally related objects. The GLB previews show the differences in the working surfaces.
@@ -797,9 +827,11 @@ Each row shows the top, front and side silhouettes of an original on the left an
 
 ![Argent, Sepia, Lucida, Halide and Dorian compared with Lyra, an oven tray, a book press, Sorbet and a light meter](workbench/darkroom.png)
 
+![Pace, Lark, Spica, Altair and Orion compared with a tire gauge, hand bell, Barlow, a bench floodlight and a winch motor](workbench/cycling.png)
+
 ## Release checks
 
-All one hundred and twenty GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
+All 125 GLBs were inspected at rest and in working poses against the existing devices above. The review moved Kestrel’s signal lens into view and replaced Ferry’s solid feed block with separate guides. Checks cover normalized layouts, preview overlap, exact mesh reuse, finite vertices, nonzero triangle area, dimensions, native round trips, link membership and controls. The reviews establish the construction and movement shown here. Close-range appearance, robot contact and placement in a training scene still require scene-specific checks.
 
 To inspect one drawing, run `python examples/export_workbench.py --draft sencha_tea_steeper` and `npm --prefix studio run previews -- --workbench --draft`. Add `--travel` for the lowered basket or `--travel --rear` for the extended tray. The draft archive and images stay in `studio/generated`.
 
