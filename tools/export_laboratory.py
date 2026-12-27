@@ -1,4 +1,4 @@
-"""Build the Extended Models laboratory from the sibling RoboPhysics recordings."""
+"""Build the Studio laboratory from the sibling RoboPhysics recordings."""
 
 import argparse
 import hashlib

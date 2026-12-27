@@ -759,6 +759,10 @@ try {
     "Product references, package variants and collection navigation passed",
   );
   await page.goto(origin + "/?reuse=extended");
+  assert.equal(await link("Laboratory models (131)").count(), 0);
+  await page.goto(origin + "/?reuse=extended&lab=all");
+  await page.getByRole("heading", { name: "Models", exact: true }).waitFor();
+  await page.goto(origin + "/");
   await link("Laboratory models (131)").click();
   await field("Laboratory category").selectOption("Manipulation");
   await page.getByRole("searchbox").fill("team_lift");

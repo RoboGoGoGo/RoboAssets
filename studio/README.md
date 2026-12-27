@@ -14,7 +14,7 @@ Browse the released [RoboAssets](../README.md) collection, inspect its geometry 
 
 Choose **Extended Models** in the top navigation to browse additional models and assemblies. Select a reason to narrow the results, then search or filter by category. Bookmark designs to build a review list in **Saved**. Open [a geometry comparison](http://localhost:3019/?reuse=review&id=aftercare_tube_44mm) or [a measured grasp issue](http://localhost:3019/?reuse=grasp&id=prop_brass_diya_lantern) to see the evidence. **Models** returns to the active catalog. Direct links, Saved and historical downloads still include extended models.
 
-Choose [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all) under **Extended Models** for 137 experiments in 14 categories. Search by name, ID or task. Open a card, play the recorded motion and compare the second run. The ZIP contains the native model, the task and a self-contained replay. See [laboratory formats and limits](../docs/lab-models.md#extended-models) for the Python workflow.
+Choose **Models → [Laboratory models](http://127.0.0.1:3019/?lab=all)** to search 131 groups and 137 trials in 14 categories. Open [the servo](http://127.0.0.1:3019/?lab=servo), edit **Controls** and select **Run simulation**. Check **Signals** against the original or use **Reset experiment**. Local runs need [RoboPhysics](../docs/lab-models.md#laboratory-models-in-studio). Static hosting and the downloadable ZIP provide both recorded runs offline.
 
 [Customize size, colors, finishes and contact friction](../docs/reviews/customization.md) · [Results for all 13,660 active presets](../docs/reviews/customization.csv)
 

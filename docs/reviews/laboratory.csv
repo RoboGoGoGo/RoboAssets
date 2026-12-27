@@ -1,0 +1,138 @@
+id,category,group,inputs,sensors,steps_per_run,reference,comparison,independent_edit,local_api,example_signal,peak_delta_from_original,package_sha256
+cushion,Pneumatics,Air cushion,1,9,19,pass,pass,pass,pass,work_mJ,535.03185,adbfda888edef7a229cdafc8219a7dec4785fd44852ec3dc985970cb5ee5f537
+airspring,Pneumatics,Air spring cooling,1,10,36,pass,pass,pass,pass,wall_mJ,323.14524,af8eb55b8b3cd35951c043159ba7e0d931d58e74db7513c804fed26e35453117
+balance,Dynamics,Balance beam,1,2,40,pass,pass,pass,pass,beam_deg,10.298596,4cdfe882fe2f5a8724a847abe1e4465c147291a5c9f22de53c08e31310cb7bf3
+impact,Dynamics,Ball collision,1,8,100,pass,pass,pass,pass,contact_N,4.7392971,efd70ec2a76d1eb9ce880721793cfa8b9ba8c96296ce0ee04c5b29cc8ce562eb
+launch,Dynamics,Ball launcher,1,5,28,pass,pass,pass,pass,contact_N,0.9128834,dc52ddbb5e4fefa0c7e0626f29280e13eb06e275653900ba837839ccea249831
+push,Manipulation,Ball pusher,1,6,25,pass,pass,pass,pass,contact_N,0.94478032,e951f10c3368ca441e56dab59d686ae8999e8a14941e43ec09524fb401d21d8a
+ringdown,Viscoelasticity,Beam ringdown,1,6,52,pass,pass,pass,pass,relaxing_mm,6.4804422,bea09d774b2cd52b18137cf6c501a2385a247e0c90e921985ebd003f59d5e937
+penetration,Granular,Bed resistance,1,7,22,pass,pass,pass,pass,kinetic_mJ,33.996344,84c8ece7d14556185944b07e32f032bb274d4965edd7964c3575597fd44a179b
+brakeheat,Thermal,Brake heating,1,9,85,pass,pass,pass,pass,spin_rad_s,32.896985,7ee9a022e35a349872b44ad395d2bf99e9cd0c40b563612a97a41293b8640be0
+snap_strip,Manipulation,Breakable strip,1,29,18,pass,pass,pass,pass,force,1.3330677,bd188f13040244ccb2b4a14c7531464d005969bbf76af8456670fdf91a936dec
+pulley,Cables,Cable pulley,1,8,18,pass,pass,pass,pass,imbalance_mm,50.113271,593a988b52e23301d266d6d63933e054b8b7faaee407e3096a5cbbcbef9b9429
+regen,Electric drives,Capacitor recovery,1,11,35,pass,pass,pass,pass,work_mJ,106.1539,6f9689920ee64f446be573775e4c9bba98c0f0a4b7234c8cb2fd1b36b104d465
+compressor,Pneumatics,Check-valve pump,1,10,60,pass,pass,pass,pass,work_mJ,2015.24,7ec2845c2323c328da2c6ce4c20218c031e14a944b58dba722f02ad2c30021ef
+jets,Liquid,Colliding jets,1,7,16,pass,pass,pass,pass,center_crest_mm,140.56062,dd2e79c112b667cfcad44f5134595bb52332d779d6e1a00b4df183348ae6a5f2
+buckle,Elastic solids,Column buckling,1,4,25,pass,pass,pass,pass,bow_mm,31.184641,d35b06f9b603dab9c4996476e4aa5f03ee1692ab2aeb007993543c7f5e9706bd
+soft_landing,Dynamics,Compliant landing,1,4,24,pass,pass,pass,pass,load_N,1.342143,1a47c2aeca37df951e35a8e69778fceef9fdbf7d5905062eed66eaa10e129b45
+fan,Thermal,Cooling fan,1,5,40,pass,pass,pass,pass,air_L_s,60.040417,7ce100add362b8c74315891ff74cd5ee7a3410109a41c26b38e79b181250ab5a
+fin,Thermal,Cooling fins,1,6,50,pass,pass,pass,pass,rejected_J,25.468569,146d7ff680c444cefadefa8dd93a105749ec55112da0b9ba6bf52b9ea70a24d2
+team_lift,Manipulation,Cooperative lift,4,19,20,pass,pass,pass,pass,right.0,5.2835467,27c3f0c40bef70461b8fa00c28e97195fc86cc16dc31258ca6701dc1c8546214
+napkin,Fabric,Fabric folding,1,5,21,pass,pass,pass,pass,deflection_mm,48.488264,a745feba82dee90448d7d75988ddcbdc38347501c6323f71a51413fc54915cc7
+mixer,Granular,Counter-moving rakes,1,7,26,pass,pass,pass,pass,exchanged,34,3ab9985ad0f73f377c07813c312070be539dbc1d3b196ae891d5f22c79f5db2f
+beats,Vibrations,Coupled oscillators,1,7,64,pass,pass,pass,pass,work_mJ,8.6358856,8ce68f76917a724b7d43bf025cca3d4600ed7367e4956b1d8334bcfdcaecc4d5
+creep,Viscoelasticity,Creep under load,1,5,38,pass,pass,pass,pass,loss_mJ,23.446339,2e90a4ca1f4e8ac1ef18fb54fde43178aaa5bc7328d32f074ada0e3116ba3e50
+hysteresis,Viscoelasticity,Cyclic shear,1,6,40,pass,pass,pass,pass,loss_mJ,21.916718,36dabe39c359817ca6ade598e682acffa05c75e00618a260b6cb06c2f0c7611a
+dam,Liquid,Dam break,1,5,16,pass,pass,pass,pass,right_ml,295.936,99a29d8ac77e849f818a7f59555d7c37944b0e992bdf760ec809512c37126c6e
+differential,Electric drives,Differential drive,2,12,44,pass,pass,pass,pass,work_mJ,355.80026,1809900b51098997da4f1e94d251de000c97318617056bd9d416cb69fd5068c7
+dominoes,Dynamics,Domino cascade,1,2,21,pass,pass,pass,pass,position_mm,22.473869,350fdcfbcec11d9b3301f9e7777006f09b7f7c70656b44a8c2a03d51132d35b9
+drape,Cables,Drape over guides,1,9,10,pass,pass,pass,pass,imbalance_mm,9.3192979,1e217619432c9f7838485e7f05d37544487e36d17045bf3ae7ac90dfbb0bec10
+pendulum,Dynamics,Driven pendulum,1,2,60,pass,pass,pass,pass,tilt_deg,13.599347,e20403ecadba1106627c7e80dabb5e50d465fee8d03f6ab942dcd9ca095f62ee
+release,Manipulation,Drop onto scale,1,6,40,pass,pass,pass,pass,contact_N,2.2369895,b34a2416d5fb9e8eb986d8afbff591bdf953636a1587f8b3a8dbdfeeef740c1d
+fold,Fabric,Fabric folding,1,5,21,pass,pass,pass,pass,edge_mm,87.959883,3ba231d09874d334b6ac32f520fa26482ef74caf98cfe363cd644a3e19b88d17
+strike,Elastic solids,Indentation and rebound,1,6,16,pass,pass,pass,pass,probe_mm,15.941451,9689fc27bdeec47ab2cf6c4706c18f1facc2db910dc75e2d0de7b565b887c35f
+bounce,Elastic solids,Elastic rebound,1,5,18,pass,pass,pass,pass,energy_mJ,58.513922,1897a2ae7622ec63590585bc9eb771a767ade29d500185b4d8b9cb5b8775a4be
+tow,Cables,Elastic towline,1,6,18,pass,pass,pass,pass,tow_mm,47.548991,6275022185256322be1222bc666d5031a64f739df299958e7c93370baa2a1a7c
+winch,Electric drives,Electric winch,1,10,34,pass,pass,pass,pass,work_mJ,726.19152,4d947b6e57ffe4cea019a03de64a52dadae43d760213fcd643c01597cf9ef76c
+meterout,Pneumatics,Exhaust control,1,10,28,pass,pass,pass,pass,stroke_mm,22.056136,0228a61a87abfa6ede65817f446d3449d3c7c07f2cc775e8f2a8d191e09c9b5c
+twistrate,Viscoelasticity,Fast and slow torsion,1,7,25,pass,pass,pass,pass,fast_deg,12,01607b074ed9160cd304bd084e32999b3e86a8b92f861a8c7c2bf939ceaee50a
+station,Fluid systems,Filling station,1,6,56,pass,pass,pass,pass,speed,10.620031,39d0eb01cc63ab843da7b142d006f0dcbe9f92553e56a8966931daf9372beae6
+beam,Elastic solids,Flexible cantilever,1,5,24,pass,pass,pass,pass,tip_mm,9.1852783,60a72074479b6be1ad5a5d383c84ed004c24c6e09a0c0fe1284d1f1076e62cba
+torsion,Vibrations,Flexible drive shaft,1,8,53,pass,pass,pass,pass,peak_twist_deg,8.8253167,01e7a83810b0c30bef22cb856374aaa21a8d9f142f9666f31e54ae75601c7d2e
+wetpaddle,Liquid,Flexible paddle,1,11,18,pass,pass,pass,pass,carriage_mm,6.48,69d02dd3f22d9124f4475b33e2a0fd2564b842a6f64d21264ebd613c9dfac5de
+servo,Electric drives,Flexible servo arm,2,12,85,pass,pass,pass,pass,work_mJ,183.42801,64e73a33e59a1dfe1cb5cce4ed07245c49a073b23e95691fb0016cc2165f1cdf
+raft,Liquid,Float stability,1,12,20,pass,pass,pass,pass,transfer_mNs,8.8941917,868175373a9748c6a10719dadc4e55ecbbc6ced8fb9f48efe837eb5d73282949
+foam,Elastic solids,Foam compression,1,5,24,pass,pass,pass,pass,energy_mJ,477.18831,5ad1ad42f05bf689dea25b995cced923cbc1ed585ebb2e11ca077dd4cc11dfad
+indent,Elastic solids,Indentation and rebound,1,6,15,pass,pass,pass,pass,stress_kPa,1.3481423,d86668e78104029bbc28bbe3ea5776e90fbaa3bc8419c5aafed0b4fced7ec0c1
+forcehold,Viscoelasticity,Force feedback grip,2,8,42,pass,pass,pass,pass,clearance_mm,8.7273763,f456fa641a807aebffc448e0d5cc617012271ec438ad3f44e90a2d437c30b3ea
+resonance,Vibrations,Forced resonance,1,6,60,pass,pass,pass,pass,work_mJ,152.89948,8de0f5c3569ef17feeda31b8a249eaf7c2862f88082fbe6e025d0b7449fce86b
+tumble,Dynamics,Free tumble,1,2,16,pass,pass,pass,pass,spin_rad_s,0.47991206,7aaec0a7d7462968375678d3ab93caad3666d5ab86fedc7d627636eac4c78bd1
+friction,Dynamics,Friction race,1,3,19,pass,pass,pass,pass,smooth_mm,237.93999,c11074a5ef71c4d6863599fefd951553b0e4577874aa6debc111b2449900a74c
+plow,Granular,Grain plow,1,7,23,pass,pass,pass,pass,delivered_g,144.05668,5850dfed25c984d25f4f5ff68b15fe32e5bd223eeab023a3688e082516fe05da
+avalanche,Granular,Granular collapse,1,7,22,pass,pass,pass,pass,runout_mm,67.413109,4d86fa6c1faea328b6c4ed10bc5dbb790cfbf7bba8855e8f83af18f5b377c9bf
+tap,Fluid systems,Gravity feed,1,5,40,pass,pass,pass,pass,flow_ml_s,64.353541,ea8bacaf2b3932648931a48d40d5b90adf7e9452645d82c918e2810a530e4bbc
+heatgrip,Thermal,Heated gripper,1,6,50,pass,pass,pass,pass,supplied_J,9,7264ccb000ce9880e076c03d437544aa685a7e7bec4ca8e585e2a91fa2a3439d
+hoist,Cables,Hoist under load,1,8,16,pass,pass,pass,pass,payload_mm,30.231939,56fb32c29aafc1a2d9f0d3f22a27fac906b8b6387a7e65f8fe7c646e91a41591
+hopper,Granular,Hopper dosing,1,7,24,pass,pass,pass,pass,dispensed_g,100.83968,712989c847051d289b4caf3b77895a264e3078c37f0e39f0c5adba17377f9d98
+recovery,Viscoelasticity,Indentation and rebound,1,6,16,pass,pass,pass,pass,loss_mJ,2.1079766,5a073bfdad67c4b638ed96111ee9346080c4c334cbeafaf48d3bc5b2592c1040
+insulation,Thermal,Insulating coat,1,8,35,pass,pass,pass,pass,coating_K,25.629345,02b772bb81d64e44f4830be9ff91c09357fcbfaf7171ddd6f2f20cc3e6f1101b
+latch,Mechanisms,Latched drawer,2,4,40,pass,pass,pass,pass,key_mm,6.0075316,23403164b816328dad56aea49b3f4fc52f0c67a9a1bbbd88b8a3d3f00209d5b3
+tandem,Pneumatics,Linked pistons,1,11,25,pass,pass,pass,pass,work_mJ,277.03278,6f23875224910f54059640d10c25f93dffa3aa7e73c82717f247565ea81f5fc0
+generator,Electric drives,Loaded generator,1,10,50,pass,pass,pass,pass,work_mJ,412.13293,20560b9f3098b95a97ac0c17e25b3a45edd14cb2f4cb694460d9a4317c500fb4
+hammock,Fabric,Loaded hammock,1,5,21,pass,pass,pass,pass,center_height_mm,8.5892772,3f8ee20a137f3937a1328abc03fc41aa8140abf8ec056cc6c9a5163d65a44fd7
+stiffening,Elastic solids,Paired compression,1,5,18,pass,pass,pass,pass,compression_pct,12,24c858f9a27534307d0d53f76b18a2af426a9155867898ad39fde1c11a202747
+burner,Thermal,Metered burner,1,4,40,pass,pass,pass,pass,fuel_J,157.28123,c1bf28caa204c2956cbcd580fe5f8cb34f55874ee0e1b499c85e0d20cad5c0d1
+motor,Electric drives,Motor startup,1,10,45,pass,pass,pass,pass,work_mJ,1788.0615,70ade295b88cc64509ccae9c819d60bc94c252bd2a221073bdf67e8c5f1928d6
+motor_lift,Electric drives,Motorized lift,1,7,26,pass,pass,pass,pass,motor_N,7.7107135,6f1f8a0bbf561b409318a07ca6dc07567a1a6d6d53ccffc03deb09c5975cfd62
+scanheat,Thermal,Moving heater,1,7,25,pass,pass,pass,pass,track_K,29.262677,4daacebb677f94597ae0ff45f2ef0dc710663307f584fc224b4d86707bd39d53
+jetspin,Liquid,Opposing water jets,1,9,30,pass,pass,pass,pass,angular_uNms,369.26794,397c66643d979ab1102887b3c842d6a3b513255a7f197183190036ebdd23d5a9
+stir,Liquid,Orbital stirring,1,7,16,pass,pass,pass,pass,right_ml,72.704,aee12e95c824c71c141f6550a85fbc38447cc087da8744d052d4caad2b0aafdf
+gripper,Manipulation,Parallel gripper,1,7,50,pass,pass,pass,pass,right_N,1.1876318,18a722e7a93af7b320f3854ebca5b4d3d63627fafa48d42818c375dc592f5735
+pins,Granular,Pegboard,1,5,24,pass,pass,pass,pass,centroid_mm,69.273796,5dc0a842544edf135941e7e680a661a29603a93d6ed093ad92a79ac7fa0c948d
+plunge,Liquid,Sphere in water,1,6,16,pass,pass,pass,pass,crest_mm,7.5815701,193190db62b476e6deea345c2f465685d84c920dbd2ead5d2e9aad3eb5d7c7b6
+airlift,Pneumatics,Pneumatic lift,1,8,32,pass,pass,pass,pass,work_mJ,520.06197,a9973f6da42dce197c59419353e3b1d6bfa4b65d2493712f43642ff92ccd8ba6
+wave,Vibrations,Pulse reflection,1,8,42,pass,pass,pass,pass,first_mm,1.8123103,8858951750bebffe7db65b6098e2088f04616bff01195b27dd55cca637aed37e
+ramp,Dynamics,Ramp brake,1,3,16,pass,pass,pass,pass,position_mm,139.29352,3d13ba6e03bd97459f3e9fad9788333eed981c89134a4043df202feed36cacc9
+reaction,Electric drives,Reaction wheel,1,10,58,pass,pass,pass,pass,work_mJ,136.5386,e5425b184ca641cd629228ff6868bb12938405168f498f7eea701b985d66579a
+rebound,Viscoelasticity,Rebound loss,1,7,12,pass,pass,pass,pass,stress_kPa,5.1374521,7f8d8014bbdf95ce20953022e0ba816e182c65d461c80a7cebc12ded1599bfb0
+fridge,Thermal,Refrigerated cabinet,1,4,40,pass,pass,pass,pass,angle_rad,0.5961202,d2617c23ad50d2287330f00aa456ff96f1917834135413a56f2747f918b1a93e
+gears,Mechanisms,Reversing gears,1,3,40,pass,pass,pass,pass,spin_rad_s,3.0411632,0179ceb9e91c97ad93e5fd45e23e312808c1ee244405e902f045021680a52f65
+heatbend,Thermal,Reversing strip,1,6,50,pass,pass,pass,pass,top_K,11.861899,2be8c55d50367b7b22ed89fbbf9af083251c6b4cc8e6555d74ebd2831ea73c9c
+cascade,Liquid,Rock cascade,1,8,16,pass,pass,pass,pass,flow_ml_s,230.4,bf3a60aaf2bdebd83fc4ebad356ba53a57250f0abebf9ea166877e0381ede675
+conveyor,Mechanisms,Roller conveyor,1,6,25,pass,pass,pass,pass,spin_rad_s,13.143543,91abe7dff4563789e8e62d1039291df2e1ecad7d1bea8b66389ecaed1df5fe69
+route,Cables,Route around a post,1,7,20,pass,pass,pass,pass,energy_mJ,65.276243,3b91f938f1cdacdffc6eb1e3cdfe587fc3c253745a51771a4ef5b98d26ca48e6
+deflector,Liquid,Rubber deflector,1,9,24,pass,pass,pass,pass,transfer_mNs,28.441549,a678a7b3b7e4093d599f414b59c02bb23f297d1f35ad243c849ecfe2812a0997
+twist,Elastic solids,Rubber torsion,1,6,24,pass,pass,pass,pass,energy_mJ,389.33284,61a02344aeb096961d3d5a943af0b3807570638a62623db8460e79480ae0e6c8
+press,Mechanisms,Screw press,1,4,40,pass,pass,pass,pass,stroke_mm,10.453298,9d7f634c04e1b23d43d9e758440bd168625e81c5ad02b2715f43724ea83ec742
+jaw_center,Manipulation,Self-centering vise,1,7,16,pass,pass,pass,pass,left_N,1.7361907,085e497e05710c853b3cd40d4d167dc913860b617ea98c566d9ff33aa7c21006
+shock,Vibrations,Sensor shock mount,1,8,40,pass,pass,pass,pass,work_mJ,7.8251083,cdbb65f34e67aa0039fa68452cf434eb27d8cf877f8b5f05cf66a80da5a8b728
+shear,Elastic solids,Shear and slip,1,6,18,pass,pass,pass,pass,stress_kPa,27.427376,331ef98c9814a21e1a17ac982cfc9151bc9590321b6b2d1a51a07db89b047991
+bowling,Dynamics,Six-pin bowling,1,2,17,pass,pass,pass,pass,position_mm,77.885481,f79f06dbecf19de603602e204d087f441936ce30ea33dcb00accf9da2cb1ee68
+catch,Manipulation,Sliding catch tray,1,5,30,pass,pass,pass,pass,slide_m,0.072047842,e7d9fdb388a95981d919541223bdf44b39504eae5407e399408f749f8e35ce08
+drawer,Mechanisms,Sliding drawer,1,4,50,pass,pass,pass,pass,contact_N,1.6246547,f74b1dd6d9500ac724095e1776cbac0e5ea6764c1cea2e0feea9cf44241eb527
+squeeze,Elastic solids,Paired compression,1,5,16,pass,pass,pass,pass,bonded_N,6.1488695,52131c130e12275986dd6fbfca0db50838244c3fa58fed08201fa1e3ee837efa
+pinch,Elastic solids,Soft grasp,2,7,31,pass,pass,pass,pass,clearance_mm,3.3960719,5794643f920c9f45203fd385b14c84f2fc9c2d3578a44de3a1b459020ca194f2
+airclamp,Pneumatics,Soft pad air clamp,1,10,30,pass,pass,pass,pass,wall_mJ,45.884691,6259d47c87792eb895daae138222735dc6bff6a5bff2d6a9ef3784eb553a10ea
+curved_pick,Manipulation,Vacuum pickup,2,11,22,pass,pass,pass,pass,vacuum_Pa,36000,8455ba9663e4f1e3efc3696afbdc0f787c45ae15f475c533ac4fed70a624885e
+shield,Liquid,Splash curtain,1,9,30,pass,pass,pass,pass,edge_mm,18.085588,1f153164b673432c7c1bb309c347ee5e511d41591f7830b35239a689e5a18e40
+splashpad,Liquid,Splash launcher,1,10,23,pass,pass,pass,pass,loss_mJ,25.150902,9c34d773eee653c9dde6c0d86b61c3e52c8c57b00231056860500e9dbe8053fd
+button,Mechanisms,Spring button,1,5,40,pass,pass,pass,pass,travel_mm,6.1763629,6db0ed9e58a2d58a7f8cb79e3f7de19bd2ba0f1eac3890593a825867c837747b
+door,Mechanisms,Spring door,1,4,50,pass,pass,pass,pass,speed,0.95149396,3d63c8d35700b60ab6ff0457aebea67a2a8d4927c22750bb1729b3a8d2d0f7c2
+stack,Dynamics,Stack slip,1,2,15,pass,pass,pass,pass,base_mm,33.038296,370a2e555ae9010acd0e6459dc1128f8320dae1c270e734586fb27ef9c5750b2
+relax,Viscoelasticity,Stress relaxation,1,6,32,pass,pass,pass,pass,loss_mJ,5.3571149,4d7e6100e4287aec853b0e4e688c89f270feea916bb0f487f1a23ffcfe08461b
+pluck,Cables,String vibration,1,9,16,pass,pass,pass,pass,sag_mm,15.884756,4568a43f3dece1715625709f0a07cfbb88829eb0671c80666e3c087607991b59
+sag,Cables,Suspended load,1,8,25,pass,pass,pass,pass,energy_mJ,17.069303,c1ad6d59eff479ee4725864ae8d74c72c31e95940b0625ebd047011ad5fea32c
+swing,Cables,Suspended swing,1,8,15,pass,pass,pass,pass,offset_mm,29.864415,b5843bb825b7a8cae40d4860c68307a9109dddde33ad38d8b888eecbb629e5ae
+cart,Dynamics,Swinging cart load,2,4,26,pass,pass,pass,pass,rates.1,5.0341314,54fc33bcf56826e9540e486c533b16c8a827fe3e80cac00e85702a1bef05a8aa
+slosh,Liquid,Tank slosh,1,5,16,pass,pass,pass,pass,right_ml,374.784,4ac29ac59f7b1094c7b045635843993e9be52b4f14df11bd4c8ada17d9c21bbb
+turret,Manipulation,Telescoping arm,2,4,50,pass,pass,pass,pass,travel_mm,2.3223474,a28440ecac09e7f2e3b9f56c5707d3f3d72dfb6b82c98006261bdfb761995ab5
+stretch,Elastic solids,Tensile test,1,5,24,pass,pass,pass,pass,energy_mJ,282.55056,d9de50f169de088f9987e9441136e858461c2a9ef77bd3131aa4afb861f6dfdc
+sail,Fabric,Tensioned sail,1,5,21,pass,pass,pass,pass,deflection_mm,30.787061,43af33426ce4b9a3604eb388dc81473fdcd39d1be6b8ef979a0ba64b95cbe5ab
+cutout,Thermal,Thermal cutoff,1,8,30,pass,pass,pass,pass,peak_K,11.539744,2bf77ddd1a4899468d473f0525d5dc8f64bccbfa48c694d558bc4f2671f9c21d
+heatprobe,Thermal,Thermal touch,1,10,25,pass,pass,pass,pass,start_gap_K,7.2,a3c368ccf9d39f994b8c086271148d455982fa9d321ec801cd5ca4554521153a
+tripod_pick,Manipulation,Three-finger pickup,4,10,30,pass,pass,pass,pass,finger2_N,5.0730531,4a7647f54903574363296b3040162c1a8a146e347163fbecb3a572a7a824ad1c
+flexure,Elastic solids,Three-point bending,1,6,22,pass,pass,pass,pass,height_mm,1.37444,828de932626161ea466d9f4897a9c2dddbba38733bf27905d0f87790c3f9025f
+absorber,Vibrations,Tuned mass absorber,1,11,120,pass,pass,pass,pass,work_mJ,183.56336,65d568b903a30a934b0efa371700c7a8bcffd0ea3a39d1e95d4d2b601504ba92
+gantry,Manipulation,Two-axis gantry,2,5,50,pass,pass,pass,pass,position.0,0.010350503,d315e9aba494c0a6eb5324aa437294738ad436d1bfb300a3321139ae93bd644a
+rocking,Vibrations,Uneven supports,1,7,48,pass,pass,pass,pass,work_mJ,7.8108898,48ca0265294ab1bcdaf204aac58c44f6ee91068b722184901e7825997512ab38
+pump,Fluid systems,Uphill pump,1,6,40,pass,pass,pass,pass,pressure_Pa,1725.3781,47f88a8b762ce75243444058cee2e5222dda57189b83439c619c911a8f82d2c5
+vacuum,Pneumatics,Vacuum lifter,1,9,38,pass,pass,pass,pass,work_mJ,281.80006,11c2ca90d281f8802242e39bc7e12e5d49ca148962ea41608d95cc92163b518a
+vacuum_pick,Manipulation,Vacuum pickup,2,11,22,pass,pass,pass,pass,vacuum_Pa,30000,fc942333e2ab92fe13ffb8b2ec091bc325f5292de896af88169cde0f98c6cdce
+fountain,Liquid,Vertical fountain,1,6,16,pass,pass,pass,pass,crest_mm,88.061749,d3dc3d0b004ded68d9c4d1204b20bf04b294d8a94ddaff71dcf719b1f0e1c9a0
+shaker,Granular,Vibrating platform,1,7,22,pass,pass,pass,pass,kinetic_mJ,132.67409,158732234b8d9b61555c5ee927c001a89f79240a23bdb21f5a93cc583fa335e3
+sieve,Granular,Vibrating sieve,1,8,23,pass,pass,pass,pass,kinetic_mJ,62.57443,55d9c920b4df8887dffef0698070bfb2e18750e8e4ae8ebc44720754cccda0a1
+isolation,Vibrations,Vibration isolation,1,7,65,pass,pass,pass,pass,heat_mJ,69.880035,ea10add9ab32f9d5e65154f67211d12f3f27367a029e3e666ec525d89393115b
+voicecoil,Electric drives,Voice coil,1,10,48,pass,pass,pass,pass,work_mJ,139.69139,01141a97c29d65c43568dc0c6c5283cc32cd9ed3864775aedb5e02b96aa287ee
+coil_lift,Manipulation,Voltage-driven slider,1,7,22,pass,pass,pass,pass,rotor_v,9.2896939,cbe3a02d254eb3977365512dedf6165811624468bf6377a94f98042b3059d8fa
+waterbrake,Liquid,Water brake,1,8,22,pass,pass,pass,pass,transfer_mNs,12.678566,8bb89f3a07f7374fd31430e0c7399f27b04fceb18d9c9b21ecdcc6d87c57d4dc
+entry,Liquid,Sphere in water,1,11,19,pass,pass,pass,pass,transfer_mNs,29.281789,bcbfe46e795a48ce66343424ba29c99208ee8536ab694b33db793dcfdfb6a14c
+hammer,Liquid,Water hammer,1,11,16,pass,pass,pass,pass,transfer_mNs,101.32503,9a344f906f3ea35ee67582e7cc9fc4f12d9069c27e12b50bce11c1be092c9de2
+touchjet,Liquid,Water impact sensor,1,12,22,pass,pass,pass,pass,transfer_mNs,20.647761,bd89212d64b27d150acdabd1b587d07735d3e01437bf14431ab98d8fe445f1bd
+liftfilm,Liquid,Water lifting a film,1,9,22,pass,pass,pass,pass,film_mm,7.3821183,e1ed44012cc493b542edee883a92bf274fee313edc78ffbaad123e16714282a2
+relay,Liquid,Water relay,1,12,21,pass,pass,pass,pass,driver_mm,24.601712,7236c10d2e95e541dfd4359b9b20b161d934739bb5c5ae3d0761e17834cf0740
+oar,Liquid,Water resistance,1,10,17,pass,pass,pass,pass,drag_mNs,40.930817,ec2ee2f745cb1f3d5aaccdd3500d8abedc8b1777553e44c2453205700667f745
+twistflow,Liquid,Water-driven torsion,1,10,22,pass,pass,pass,pass,root_uNms,494.12192,e084599e9e1f45cc14ed64ee6d150fe7d0891bc6abfb4e6154561b6925746ac9
+paddle,Liquid,Wave paddle,1,6,16,pass,pass,pass,pass,right_ml,24.576,1fe85d8015eab86235ea30e2c2be69d2a465bd3eaead7a5c6fec05c705e90d9f
+softscale,Liquid,Weighing falling water,1,13,65,pass,pass,pass,pass,apparent_g,122.77757,e4b8e33811e95c825f10bc06924596f1d4d4409514fd75601a05e9a1505821f0
+wetbeam,Liquid,Wet and dry beams,1,10,19,pass,pass,pass,pass,dry_mm,12.706739,4016c31c98246e67af9a1781a9678738a148e36a014489004bc0041e1aa693c9
+curtain,Fabric,Wind curtain,1,5,21,pass,pass,pass,pass,deflection_mm,83.329058,ff828bf6288fd1bfc862e9f31ed4876c3a60c9a3e707e9935128ffff3b2f3eb8

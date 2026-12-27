@@ -48,3 +48,34 @@ export async function unpackReplay(lab: Lab, bytes: ArrayBuffer) {
   });
   return strFromU8(files["replay.html"]);
 }
+
+// The signed-off ZIP remains a standalone offline recording. When Studio has
+// a local solver, use the viewer's own bounded editor, timeline and charts.
+// Only the parent fetches from Studio. The iframe keeps its opaque origin.
+export function interactiveReplay(html: string) {
+  const start = html.indexOf('const response = await fetch("/run", {');
+  const end = html.indexOf("load(await response.json());", start);
+  const flag = "live = scenes.length > 0";
+  if (start < 0 || end < 0 || !html.includes(flag))
+    throw Error("Unsupported laboratory viewer");
+  const bridge = `const result = await new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = ({data}) => {
+        channel.port1.close();
+        if (data.error) reject(new Error(data.error));
+        else resolve(data);
+      };
+      parent.postMessage({type:"run-laboratory", actions}, "*", [channel.port2]);
+    });
+    load(result);`;
+  return (
+    html.slice(0, start) +
+    bridge +
+    html.slice(end + "load(await response.json());".length)
+  )
+    .replace(flag, "live = true")
+    .replace(
+      "</body>",
+      '<script>document.getElementById("inputs-tab").click();</script></body>',
+    );
+}

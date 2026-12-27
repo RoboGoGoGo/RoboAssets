@@ -546,7 +546,7 @@ export function CollectionTabs() {
           key={key ?? "all"}
           to={
             route.lab
-              ? { reuse: "extended", q: route.q, collection: key }
+              ? { q: route.q, collection: key }
               : { ...route, collection: key, page: undefined }
           }
           aria-current={
@@ -557,9 +557,9 @@ export function CollectionTabs() {
         </Link>
       ))}
 
-      {isExtended(route) && (
+      {!route.reuse && (
         <Link
-          to={{ reuse: "extended", lab: "all", q: route.q }}
+          to={{ lab: "all", q: route.q }}
           aria-current={route.lab ? "page" : undefined}
         >
           Laboratory models ({searchLabs(route.q).length})

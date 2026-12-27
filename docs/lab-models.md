@@ -50,23 +50,36 @@ Material colors, metal content and roughness come from the shared finishes
 in RoboAssets. Studio uses a GPU approximation. The offline renderer uses
 Cycles, procedural surface texture and area lights.
 
-## Extended Models
+## Laboratory models in Studio
 
-Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all)
-in Studio. Search the 14 categories by task, title or Python ID. A lab
-is a whole experiment with an action interface and sensor readings.
-Studio groups 137 trials into 131 cards by shared laboratory geometry.
-They appear under Extended Models because they use a task, sensor readings
-and a replay. They have their own IDs and downloads. Neither catalog total
-includes the trials. Use `lab_models.load` for these models. Catalog search,
-Saved and GGG export continue to work with the ordinary asset IDs.
+Choose **Models → [Laboratory models](http://127.0.0.1:3019/?lab=all)**.
+Search 14 categories by task, title or Python ID. Studio groups 137 trials
+into 131 cards by shared geometry. Old Extended Models links still work.
+Each trial has a task ID, its own controls and sensor readings. These IDs
+are separate from the catalog counts, Saved and GGG export.
 
-Try the [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift).
-Play or pause, drag the timeline back to zero, orbit the view and compare
-the recorded trial that leaves one pad open. Inspect **Collisions** or
-**Mesh** to see the simulated geometry. The fitted hardware is for display.
-The browser replays recorded actions. To change an action, extract the ZIP
-and run the downloaded task with RoboPhysics.
+Start local Studio with `make roboassets/run` in the parent repository.
+The local server uses the sibling RoboPhysics checkout and its
+`.venv/bin/python`, falling back to `python3`. Set `ROBOASSETS_PYTHON`
+to an interpreter with the RoboPhysics dependencies before starting Studio
+to override that choice. Open Studio on HTTP using localhost or 127.0.0.1.
+
+1. Open the [servo](http://127.0.0.1:3019/?lab=servo). Under **Controls**,
+   set the initial angle to 35° and choose **Run simulation**. The CPU
+   solver starts at the packaged seed and computes a fresh trajectory.
+2. Compare the angle traces under **Signals**. Scrub the timeline or play
+   the motion. Try a second input partway through the run or import a JSON
+   sequence with one bounded action vector per step.
+3. Choose **Reset experiment** to restore the original controls and frame
+   zero. During a run, **Cancel and reset** discards the pending result.
+
+Try the [cooperative lift](http://127.0.0.1:3019/?lab=team_lift) with
+one pad open. Inspect **Collisions** or **Mesh** for the simulated geometry.
+Fitted hardware is for display. The solver accepts only indexed tasks from
+verified ZIPs and numeric input sequences within each task's limits.
+
+The static site and standalone ZIP play two recordings. To change inputs
+outside local Studio, extract the ZIP and use the task in Python.
 
 ~~~python
 import json
@@ -92,7 +105,7 @@ packages and previews.
 Start with a functioning model, its task and two control sequences. Check the
 resting geometry and motion against the solver and inspect the preview beside
 similar models. Keep shared setups together, retain the individual trial IDs
-and leave active status unchanged. This first pass excludes the three catalog
+and verify the control editor before promotion. Studio excludes the three catalog
 robots below. Five groups share cards, giving 131 cards for 137 trials.
 The counts describe experiments and browsing groups. All the hardware comes from the existing lab library.
 
@@ -107,16 +120,28 @@ The counts describe experiments and browsing groups. All the hardware comes from
 The exporter reads the sibling [RoboPhysics checkout at 0e19970](https://github.com/RoboGoGoGo/RoboPhysics/tree/0e19970fcd273fde89a565c6ebd7c138f69bc42a)
 for task definitions, viewer code and preview images. It records both runs
 again on CPU with seed 42. Regenerate in an empty folder and compare before
-replacing the release. The verification command reads the shipped ZIPs,
-applies each recorded action to the bundled task and checks the state, reward
-and goal result at every control step.
+replacing the release.
+
+The [trial report](reviews/laboratory.csv) covers three solver runs per
+task plus one request per task to the local Studio server. Together they
+exercised 548 runs and 17,328 control steps. Verification checks the initial
+state, frame counts, finite output and sensor response to an independent
+input edit. It also checks both reference runs at every step for matching
+actions, states, rewards and goal outcomes (relative tolerance 1e-6,
+absolute tolerance 1e-8).
+
+For the server check, each input combines 40% of the primary command
+with 60% of the comparison command at that step, rounding whole doses.
+The CSV gives an example signal and its largest absolute change from the
+primary recording in the signal's own units. These checks cover solver
+behavior. The display hardware remains illustrative.
 
 ~~~sh
 export PYTHONPATH=src:../robophysics
 python tools/export_laboratory.py --output build/laboratory
 diff -r build/laboratory/public/laboratory studio/public/laboratory
 diff build/laboratory/data/laboratory.json studio/data/laboratory.json
-python tools/verify_laboratory.py
+../robophysics/.venv/bin/python tools/verify_laboratory.py
 python -m pytest tests/test_lab_models.py tests/test_laboratory_packages.py
 (cd studio && node --experimental-strip-types --test tests/laboratory.test.mjs)
 ~~~

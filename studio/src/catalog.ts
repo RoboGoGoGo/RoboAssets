@@ -606,14 +606,13 @@ export function readRoute(query: string): Route {
   const lab = p.get("lab");
   if (
     lab &&
-    route.reuse === "extended" &&
+    (!route.reuse || route.reuse === "extended") &&
     !route.section &&
     !route.id &&
     !route.compare
   ) {
     const discipline = p.get("discipline");
     return {
-      reuse: "extended",
       lab,
       ...(route.q && { q: route.q }),
       ...(discipline && { discipline }),

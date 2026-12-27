@@ -1,20 +1,30 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { Script } from "node:vm";
+import { POST } from "../app/api/laboratory/route.ts";
 import { test } from "node:test";
 import { href, readRoute } from "../src/catalog.ts";
-import { disciplines, labById, searchLabs, unpackReplay } from "../src/labs.ts";
+import {
+  disciplines,
+  labById,
+  searchLabs,
+  interactiveReplay,
+  unpackReplay,
+} from "../src/labs.ts";
 
 test("laboratory routes preserve search without taking over asset IDs", () => {
   const route = {
-    reuse: "extended",
     lab: "napkin",
     discipline: "Fabric",
     q: "corner lift",
   };
   assert.deepEqual(readRoute(href(route).slice(1)), route);
+  assert.deepEqual(
+    readRoute("?reuse=extended&lab=napkin&discipline=Fabric&q=corner+lift"),
+    route,
+  );
   assert.deepEqual(readRoute("?reuse=archive&lab=all&category=robots"), {
-    reuse: "extended",
     lab: "all",
   });
   for (const other of [
@@ -59,6 +69,14 @@ test("every package opens offline with its own preview and two complete runs", a
     assert.equal(createHash("sha256").update(photo).digest("hex"), lab.preview);
     previews.add(lab.preview);
     const html = await unpackReplay(lab, bytes);
+    const connected = interactiveReplay(html);
+    assert.match(html, /live = scenes.length > 0/);
+    assert.match(connected, /live = true/);
+    assert.match(connected, /run-laboratory/);
+    assert.match(connected, /getElementById\("inputs-tab"\).click/);
+    assert.doesNotMatch(connected, /fetch\("\/run"/);
+    for (const [, code] of connected.matchAll(/<script>([\s\S]*?)<\/script>/g))
+      new Script(code, { filename: lab.id });
     const data = JSON.parse(
       html.split('type="application/json">')[1].split("</script>")[0],
     );
@@ -94,4 +112,82 @@ test("every package opens offline with its own preview and two complete runs", a
     ),
     /differs/,
   );
+});
+
+test("the viewer submits controls through a private reply port and handles solver errors", async () => {
+  const lab = labById.get("servo");
+  const html = interactiveReplay(
+    await unpackReplay(lab, readFileSync("public/laboratory/servo.zip")),
+  );
+  const code = html.match(
+    /async function simulate\(actions\) \{[\s\S]*?\n\}/,
+  )[0];
+  const actions = [[35, 0.35]];
+  for (const reply of [{ example: lab.id }, { error: "Offline" }]) {
+    const elements = {};
+    let loaded, message;
+    const context = {
+      actions,
+      busy: false,
+      MessageChannel,
+      run: { steps: 85, actions: ["a", "b"], low: [0, 0], high: [50, 1] },
+      $: (id) => (elements[id] ??= { click() {} }),
+      stop() {},
+      play() {},
+      text() {},
+      load(run) {
+        loaded = run;
+      },
+      error(value) {
+        message = value;
+      },
+      parent: {
+        postMessage(data, target, [port]) {
+          assert.equal(data.type, "run-laboratory");
+          assert.equal(data.actions, actions);
+          port.postMessage(reply);
+          port.close();
+        },
+      },
+    };
+    await new Script(code + "\nsimulate(actions)").runInNewContext(context);
+    assert.equal(context.busy, false);
+    assert.equal(message, reply.error);
+    assert.deepEqual(loaded, reply.error ? undefined : reply);
+  }
+  assert.throws(() => interactiveReplay("<html></html>"), /Unsupported/);
+});
+
+test("only local requests for a known laboratory and a bounded request size reach the solver", async () => {
+  const host = "127.0.0.1:3019";
+  const origin = "http://" + host;
+  async function status(
+    headers = {},
+    payload = { id: "servo", actions: [[35, 0.35]] },
+  ) {
+    const body = JSON.stringify(payload);
+    const response = await POST(
+      new Request(origin + "/api/laboratory/", {
+        method: "POST",
+        headers: {
+          host,
+          origin,
+          "content-type": "application/json",
+          "content-length": String(body.length),
+          ...headers,
+        },
+        body,
+      }),
+    );
+    return response.status;
+  }
+  assert.equal(await status({ origin: "http://localhost:3020" }), 403);
+  assert.equal(
+    await status({ host: "remote.example", origin: "http://remote.example" }),
+    403,
+  );
+  assert.equal(await status({ "content-type": "text/plain" }), 403);
+  assert.equal(await status({ "content-length": "65537" }), 413);
+  assert.equal(await status({}, { id: "missing", actions: [] }), 400);
+  assert.equal(await status({}, { id: "servo", task: {} }), 400);
 });

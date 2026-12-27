@@ -8,7 +8,7 @@ from roboassets import lab_models
 from roboassets.robot_labs import ROBOTS
 
 
-def test_extended_laboratory_downloads():
+def test_studio_laboratory_downloads():
     studio = Path(__file__).resolve().parents[1] / "studio"
     index = json.loads((studio / "data/laboratory.json").read_bytes())
     public = studio / "public/laboratory"
