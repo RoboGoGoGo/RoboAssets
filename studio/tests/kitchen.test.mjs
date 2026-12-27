@@ -80,6 +80,41 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
           );
         }
       }
+      const fridge = p.rows.find((r) => r.name.startsWith("refrigerator_"));
+      const doors = [fridge.name, "cabinet", "wall_cabinet"].map((name) =>
+        room.root.getObjectByName(name + ".door_panel"),
+      );
+      room.revealStorage(true);
+      assert(doors.every((door) => !door.visible));
+      assert(room.root.getObjectByName("wall_cabinet.shelf_0").visible);
+      assert(room.root.getObjectByName("pbr_cucumber").visible);
+      room.revealStorage(false);
+      assert(doors.every((door) => door.visible));
+      const appliances = p.rows.filter((row) =>
+        /^(slot_toaster|rice_cooker|electric_kettle|stand_mixer|espresso_machine|sandwich_press|waffle_iron)$/.test(
+          row.name,
+        ),
+      );
+      assert.equal(appliances.length, 1);
+      const [device] = appliances;
+      const controls = lib.models[device.model].controls;
+      assert(controls.length >= 2);
+      for (const control of controls) {
+        const key = device.name + " / " + control.name;
+        const node = room.root.getObjectByName(
+          device.name + "." + control.nodes[0],
+        );
+        node.updateMatrix();
+        const rest = node.matrix.clone();
+        room.pose(key, 0.5);
+        node.updateMatrix();
+        assert(!node.matrix.equals(rest), key);
+        room.pose(key, 0);
+        node.updateMatrix();
+        node.matrix.elements.forEach((n, i) =>
+          assert(Math.abs(n - rest.elements[i]) < 1e-7, key),
+        );
+      }
       const { group } = stageObject(room.root, room.patterns);
       const pull = room.root.getObjectByName("cabinet.door_pull");
       const rest = pull.getWorldPosition(new Vector3());
@@ -140,6 +175,8 @@ test("Environments features 24 templates on page 2 and links every plan to its p
   assert.equal(new Set(second.map((card) => card.size)).size, 5);
   assert.equal(search("kitchen plans french door").length, 60);
   assert(search("kitchen plans island").length >= 60);
+  assert.equal(search("kitchen plans stand mixer").length, 20);
+  assert.equal(search("kitchen plans waffle iron").length, 15);
   assert.equal(search("kitchen plans missing-xyz").length, 0);
   for (const sort of ["small", "large"]) {
     const widths = environmentCards(result, { ...route, sort }).map((card) =>

@@ -13,6 +13,8 @@ and search for `mobile panda`. Each room uses the same robot and coffee station.
 
 ## Cookware and prep
 
+The home kitchen has 154 objects, including a toaster and tongs on the island. The galley has 126 objects, including a kettle by the tea supplies and a slotted spatula near the range. The corner kitchen has 127 objects, including measuring spoons, a timer and four place settings. All three have dry goods, coffee supplies and cleaning tools. Select an item in Studio’s object list to locate or isolate it.
+
 The bowl of each pan sits over a large burner. The model origin includes the handle, so it sits off the burner centre. Handles point across the unused rings, clear of the front edge. Each kitchen has five separate pieces of cookware.
 
 | Room | Front left | Rear right | Stored in cabinets |

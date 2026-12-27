@@ -88,7 +88,16 @@ def test_open_cabinets_together(places):
 
 @pytest.mark.parametrize("name", sorted(set(ra.ENVIRONMENTS) - set(KITCHENS)))
 def test_architectural_sweeps(name):
-    _fixture_sweeps(ra.place_environment(name), doors_only=True)
+    # Table settings, pantry supplies and prep tools also need clearance
+    # around the moving appliances in the food-service rooms.
+    stocked = {
+        "restaurant_kitchen",
+        "breakfast_buffet",
+        "espresso_bar",
+        "robot_cafe",
+        "studio_apartment",
+    }
+    _fixture_sweeps(ra.place_environment(name), doors_only=name not in stocked)
 
 
 def _fixture_sweeps(places, *, doors_only):

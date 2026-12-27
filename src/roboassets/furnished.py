@@ -256,6 +256,14 @@ def restaurants(layouts):
         ("chocolate_eclair", -565, 32, 592, 0),
         ("toast_rack", -565, 60, 319, 0),
         ("standing_lantern", 3360, 990, 0, 0),
+        ("toast_tongs", 620, 1980, 900, 1),
+        ("coffee_tin", -1680, 2240, 215, 0),
+        ("tea_box", -1475, 2200, 215, 0),
+        ("cocoa_tin", -1300, 2210, 215, 0),
+        ("nut_butter", 760, 2450, 900, 0),
+        ("honey_jar", 600, 2450, 900, 0),
+        ("tea_tin", -1420, 2510, 1296, 0),
+        ("sugar_jar", -1230, 2510, 1296, 0),
     )
     layouts["restaurant_kitchen"] = (
         *shell(
@@ -292,6 +300,27 @@ def restaurants(layouts):
         ("braided_loaf", 1780, -2200, 929, 2),
         ("flatware_bin", 2470, -2230, 900, 2),
         ("dish_soap", -2007, 2156, 221, 0),
+        ("dishcloth", -1740, 2350, 215, 0),
+        ("sponge", -1510, 2320, 215, 0),
+        ("hot_sauce", -635, -1290, 900, 2),
+        ("ketchup", -805, -1280, 900, 2),
+        ("soy_sauce", -930, -1285, 900, 2),
+        ("toast_tongs", 1790, -2450, 900, 1),
+        ("sauce_dish", 2100, -2110, 900, 2),
+        ("kitchen_timer", 2240, -2455, 900, 2),
+        ("olive_oil", 2650, -2450, 900, 2),
+        ("vinegar", 2530, -2450, 900, 2),
+        ("tomato_paste", 1800, -2160, 215, 2),
+        ("corn_tin", 1940, -2160, 215, 2),
+        ("beans_tin", 2080, -2160, 215, 2),
+        ("tuna_tin", 2220, -2160, 215, 2),
+        ("soup_tin", 2360, -2160, 215, 2),
+        ("pasta_box", 2490, -2160, 215, 2),
+        ("rice_box", 2630, -2160, 215, 2),
+        ("pasta_sauce", 1850, -2400, 215, 2),
+        ("slotted_spatula", 147, -842, 900, 1),
+        ("cinnamon_jar", 718, -1050, 900, 2),
+        ("pbr_measuring_spoons", -348, -860, 900, 2),
     )
 
 

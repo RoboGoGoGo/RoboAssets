@@ -12,6 +12,7 @@ class Plan:
     island: str = ""
     peninsula: bool = False
     annex: str = ""
+    appliance: str = "electric_kettle"
 
 
 # F cold storage, C coffee, W dishwasher, S sink, P prep, R range,
@@ -30,40 +31,64 @@ STATIONS = {
 }
 
 PLANS = {
-    "one_wall": Plan("FCWSPRD"),
-    "galley": Plan("FCRPD", opposite="DSWP"),
+    "one_wall": Plan("FCWSPRD", appliance="slot_toaster"),
+    "galley": Plan("FCRPD", opposite="DSWP", appliance="rice_cooker"),
     "l_shape": Plan("FCRPD", left="DSWP"),
-    "u_shape": Plan("DSWCB", left="DRP", right="BDF"),
-    "prep_island": Plan("FCWSPRD", island="TDB"),
+    "u_shape": Plan("DSWCB", left="DRP", right="BDF", appliance="stand_mixer"),
+    "prep_island": Plan("FCWSPRD", island="TDB", appliance="espresso_machine"),
     "l_island": Plan("FCRPD", left="DSWP", island="TDB"),
-    "wet_island": Plan("FCRPD", island="DSWP"),
+    "wet_island": Plan("FCRPD", island="DSWP", appliance="rice_cooker"),
     "peninsula": Plan("DRPCF", left="DSWP", island="TDB", peninsula=True),
     # Apartments and narrow through kitchens.
-    "studio_alcove": Plan("FCRPSWD", annex="shelves"),
-    "loft_dining": Plan("FCDRPSWB", annex="dining"),
-    "railroad_flat": Plan("FCPRD", opposite="PWSDB", annex="shelves"),
+    "studio_alcove": Plan("FCRPSWD", annex="shelves", appliance="sandwich_press"),
+    "loft_dining": Plan("FCDRPSWB", annex="dining", appliance="espresso_machine"),
+    "railroad_flat": Plan("FCPRD", opposite="PWSDB", annex="shelves", appliance="slot_toaster"),
     "condo_gallery": Plan("FCDSWP", opposite="BRPT", annex="nook"),
-    "townhouse_passage": Plan("FCDRPT", opposite="TWSDB", annex="pantry"),
+    "townhouse_passage": Plan(
+        "FCDRPT", opposite="TWSDB", annex="pantry", appliance="sandwich_press"
+    ),
     # Two-wall kitchens, with the sink, range or storage on the return.
-    "cottage_breakfast": Plan("FCDRP", left="PWSDB", annex="nook"),
-    "bungalow_dining": Plan("FCWSDB", left="TRPD", annex="dining"),
-    "ranch_corner": Plan("FCPSWD", left="BRDT", annex="pantry"),
-    "garden_flat": Plan("FCRPDB", left="TWSDB", annex="shelves"),
+    "cottage_breakfast": Plan("FCDRP", left="PWSDB", annex="nook", appliance="waffle_iron"),
+    "bungalow_dining": Plan("FCWSDB", left="TRPD", annex="dining", appliance="slot_toaster"),
+    "ranch_corner": Plan("FCPSWD", left="BRDT", annex="pantry", appliance="rice_cooker"),
+    "garden_flat": Plan("FCRPDB", left="TWSDB", annex="shelves", appliance="slot_toaster"),
     # Three runs. Leave the front of the U open to circulation.
-    "courtyard": Plan("BSWCD", left="TRPD", right="BDF", annex="nook"),
-    "split_level": Plan("DRPCB", left="PWSDB", right="TDF", annex="shelves"),
+    "courtyard": Plan("BSWCD", left="TRPD", right="BDF", annex="nook", appliance="sandwich_press"),
+    "split_level": Plan(
+        "DRPCB", left="PWSDB", right="TDF", annex="shelves", appliance="espresso_machine"
+    ),
     "craftsman": Plan("BWSCP", left="DRBT", right="DBTF", annex="dining"),
-    "suburban_horseshoe": Plan("DRPDCB", left="DSWP", right="TDBF", annex="pantry"),
+    "suburban_horseshoe": Plan(
+        "DRPDCB", left="DSWP", right="TDBF", annex="pantry", appliance="slot_toaster"
+    ),
     # Freestanding islands and seated counter returns.
-    "farmhouse_table": Plan("FCDSWPRB", island="BTDB", annex="dining"),
-    "loft_breakfast": Plan("FCPRDSWB", island="BDT", annex="nook"),
+    "farmhouse_table": Plan("FCDSWPRB", island="BTDB", annex="dining", appliance="stand_mixer"),
+    "loft_breakfast": Plan("FCPRDSWB", island="BDT", annex="nook", appliance="waffle_iron"),
     "ranch_prep_island": Plan("FCWSPDRB", island="DPBT", annex="pantry"),
-    "family_baking": Plan("FCDRPB", left="PWSDB", island="BDT", annex="dining"),
-    "corner_breakfast": Plan("FCWSDB", left="DRPT", island="TDB", annex="nook"),
-    "great_room": Plan("FCDRPBT", island="PWSDB", annex="dining"),
-    "chef_island": Plan("FCPRDB", island="TWSDB", annex="pantry"),
-    "townhouse_bar": Plan("BPRDCF", left="PWSDB", island="BDT", peninsula=True, annex="nook"),
-    "family_peninsula": Plan("DWSBCF", left="BRPD", island="TDBP", peninsula=True, annex="dining"),
+    "family_baking": Plan(
+        "FCDRPB", left="PWSDB", island="BDT", annex="dining", appliance="stand_mixer"
+    ),
+    "corner_breakfast": Plan(
+        "FCWSDB", left="DRPT", island="TDB", annex="nook", appliance="waffle_iron"
+    ),
+    "great_room": Plan("FCDRPBT", island="PWSDB", annex="dining", appliance="rice_cooker"),
+    "chef_island": Plan("FCPRDB", island="TWSDB", annex="pantry", appliance="espresso_machine"),
+    "townhouse_bar": Plan(
+        "BPRDCF",
+        left="PWSDB",
+        island="BDT",
+        peninsula=True,
+        annex="nook",
+        appliance="sandwich_press",
+    ),
+    "family_peninsula": Plan(
+        "DWSBCF",
+        left="BRPD",
+        island="TDBP",
+        peninsula=True,
+        annex="dining",
+        appliance="stand_mixer",
+    ),
 }
 
 TEMPLATES = tuple(PLANS)

@@ -326,7 +326,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | --- | --- |
 | [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 35 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 47 URDFs with companion joint data, GLBs, native GGG files and reference notices |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 2,265 placements of 586 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 2,467 placements of 627 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
 | [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
 | [IKEA assortment](docs/ikea.md#downloads) | 12 archives of 190–200 SKUs each with textured GLBs, native GGG, previews, joint definitions and references. |
@@ -425,7 +425,7 @@ Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show w
 
 ## Generate a kitchen
 
-[Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Shuffle the layout, counter setup, object placement or seven finishes independently. Inspect the mobile Panda’s route to the mug and operate the fixtures. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
+[Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Each plan has 104–252 objects. Use **Show cabinet and fridge contents** to inspect the groceries, dishes and cookware. Search for equipment such as a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer). Shuffle the layout, counter setup, object placement or seven finishes independently. Inspect the mobile Panda’s route to the mug and operate the fixtures. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
 
 ~~~python
 import roboassets as ra

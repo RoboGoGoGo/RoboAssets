@@ -453,6 +453,17 @@ def _espresso_bar():
         ("potted_rubber_tree", 3013, 1550, 0, 1),
         ("dish_return_station", 2540, 2310, 0, 0),
         ("plate_stacker", 2410, 2240, 956, 0),
+        ("coffee_tin", -2510, 2420, 2056, 0),
+        ("tea_box", -1840, 2430, 1676, 0),
+        ("sugar_jar", -1370, 2420, 2056, 0),
+        ("honey_jar", -1550, 2420, 2056, 0),
+        ("tea_tin", -1170, 2420, 2056, 0),
+        ("cinnamon_jar", -2590, 2420, 1676, 0),
+        ("cocoa_tin", -1040, 2420, 1306, 0),
+        ("juice_cup", 2720, 639, 765, 0),
+        ("butter_spreader", 2590, 461, 765, 0),
+        ("jam_cookie", 2630, -2090, 765, 0),
+        ("tea_sachet", 2450, -1870, 765, 0),
     )
 
 

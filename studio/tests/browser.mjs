@@ -505,6 +505,9 @@ try {
     await page.locator(".kitchen-info").innerText(),
     /One-wall · Compact/,
   );
+  await button("Show cabinet and fridge contents").click();
+  await noOverflow(page);
+  await button("Restore doors").click();
   await button("Show route to mug").click();
   await button("Show ceiling").click();
   await button("Hide ceiling").click();

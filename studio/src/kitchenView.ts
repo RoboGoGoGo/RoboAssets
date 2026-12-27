@@ -28,9 +28,10 @@ export async function buildRoom(
     string,
     { joint: Joint; moving: { node: T.Object3D; rest: T.Matrix4 }[] }
   >();
+  const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
     const model = models.get(row.model)!.clone();
-    const { slots, controls } = lib.models[row.model];
+    const { slots, controls, name } = lib.models[row.model];
     const parts = new Map<string, T.Object3D>();
     model.name = row.name;
     model.position.copy(yup(row.center));
@@ -61,6 +62,14 @@ export async function buildRoom(
         node.updateMatrix();
         return { node, rest: node.matrix.clone() };
       });
+      if (
+        joint.name.startsWith("door") &&
+        (name === "wall_cabinet" ||
+          name === "cabinet" ||
+          name.startsWith("refrigerator_"))
+      ) {
+        for (const { node } of moving) storageDoors.push(node);
+      }
       actions.set(row.name + " / " + joint.name, { joint, moving });
     }
     root.add(model);
@@ -104,7 +113,20 @@ export async function buildRoom(
   }
   route.visible = false;
   root.add(route);
-  return { root, patterns, actions: [...actions.keys()], pose, ceiling, route };
+  // Hide complete door assemblies, including handles and door racks. This
+  // cutaway leaves the installed geometry and each fixture's pose intact.
+  function revealStorage(reveal: boolean) {
+    for (const node of storageDoors) node.visible = !reveal;
+  }
+  return {
+    root,
+    patterns,
+    actions: [...actions.keys()],
+    pose,
+    ceiling,
+    route,
+    revealStorage,
+  };
 }
 
 export function kitchenView(canvas: HTMLCanvasElement) {
@@ -123,7 +145,8 @@ export function kitchenView(canvas: HTMLCanvasElement) {
   let lastPlan: Plan | undefined;
   let version = 0;
   let showCeiling = false,
-    showRoute = false;
+    showRoute = false,
+    reveal = false;
   function fit() {
     controls.target.set(0, 0, 0);
     camera.position
@@ -149,13 +172,15 @@ export function kitchenView(canvas: HTMLCanvasElement) {
   fit();
   return {
     fit,
-    layers(roof: boolean, path: boolean) {
+    layers(roof: boolean, path: boolean, storage: boolean) {
       const refit = showCeiling !== roof;
       showCeiling = roof;
       showRoute = path;
+      reveal = storage;
       if (current) {
         current.ceiling.visible = roof;
         current.route.visible = path;
+        current.revealStorage(reveal);
         if (refit) fit();
         else draw();
       }
@@ -174,6 +199,7 @@ export function kitchenView(canvas: HTMLCanvasElement) {
       current = room;
       room.ceiling.visible = showCeiling;
       room.route.visible = showRoute;
+      room.revealStorage(reveal);
       group = stageObject(room.root, room.patterns).group;
       scene.add(group);
       if (plan.template !== lastPlan?.template || plan.size !== lastPlan?.size)

@@ -32,6 +32,7 @@ function Designer({ lib }: { lib: Library }) {
   )!;
   const [roof, setRoof] = useState(false);
   const [path, setPath] = useState(false);
+  const [storage, setStorage] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<ReturnType<typeof kitchenView> | null>(null);
   const [actions, setActions] = useState<string[]>([]);
@@ -83,7 +84,10 @@ function Designer({ lib }: { lib: Library }) {
     };
   }, [lib, recipe, plan, seed, template, size, finishes, gallery]);
   useEffect(() => view.current?.pose(action, amount), [action, amount]);
-  useEffect(() => view.current?.layers(roof, path), [roof, path]);
+  useEffect(
+    () => view.current?.layers(roof, path, storage),
+    [roof, path, storage],
+  );
   function randomize() {
     const index = lib.plans.indexOf(plan);
     const step =
@@ -157,6 +161,16 @@ function Designer({ lib }: { lib: Library }) {
           <div className="kitchen-fields">
             <button
               className="btn"
+              aria-pressed={storage}
+              onClick={() => {
+                setAmount(0);
+                setStorage(!storage);
+              }}
+            >
+              {storage ? "Restore doors" : "Show cabinet and fridge contents"}
+            </button>
+            <button
+              className="btn"
               aria-pressed={path}
               onClick={() => setPath(!path)}
             >
@@ -177,6 +191,7 @@ function Designer({ lib }: { lib: Library }) {
                 <select
                   value={action}
                   onChange={(e) => {
+                    setStorage(false);
                     select(e.target.value);
                     setAmount(0);
                   }}
@@ -196,7 +211,10 @@ function Designer({ lib }: { lib: Library }) {
                   max={1}
                   step={0.01}
                   value={amount}
-                  onChange={(e) => setAmount(Number(e.target.value))}
+                  onChange={(e) => {
+                    setStorage(false);
+                    setAmount(Number(e.target.value));
+                  }}
                 />
               </label>
               <button className="btn" onClick={() => setAmount(0)}>

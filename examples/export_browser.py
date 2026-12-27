@@ -172,7 +172,7 @@ def room_dependencies(records):
     """Embed models used in rooms that ship separately from the base catalog."""
     used = {key for row in records if row["kind"] == "Rooms" for key in row["parts"]}
     missing = used - {row["name"] for row in records if row["kind"] == "Models"}
-    for pack in ("refrigerators", "studio200", "home200"):
+    for pack in ("refrigerators", "studio200", "home200", "retail"):
         with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
             for fields in json.loads(archive.read("index.json"))["models"]:
                 name = fields["name"]

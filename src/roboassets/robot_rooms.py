@@ -62,6 +62,13 @@ def cafe_table(x, y):
         ("napkin_dispenser", x + 234, y, 737, 1),
         ("espresso_cup", x - 170, y - 185, 737, 0),
         ("espresso_cup", x + 5, y + 206, 737, 2),
+        ("side_plate", x + 10, y - 186, 737, 0),
+        ("dinner_fork", x - 104, y - 184, 737, 0),
+        ("cold_brew_glass", x + 161, y - 201, 737, 0),
+        ("pbr_croissant", x - 186, y + 185, 737, 2),
+        ("butter_spreader", x - 70, y + 177, 737, 2),
+        ("jam_jar", x - 241, y, 737, 0),
+        ("maple_syrup", x - 121, y, 737, 0),
     )
 
 
@@ -92,6 +99,13 @@ def _cafe():
         ("butter_waffle", -85, -652, 319, 0),
         ("wash_station", -2650, 2300, 0, 0),
         ("wire_tote", -2800, 2250, 215, 0),
+        ("espresso_scale", 1160, 2270, 900, 0),
+        ("espresso_tamper", 989, 2260, 900, 0),
+        ("coffee_tin", -1350, 2260, 215, 0),
+        ("tea_box", -1160, 2240, 215, 0),
+        ("cocoa_tin", -957, 2240, 215, 0),
+        ("latte_cup", 1110, 2510, 900, 0),
+        ("dishcloth", 1310, 2490, 900, 0),
         ("standing_lectern", 3460, -2210, 0, -1),
         ("potted_rubber_tree", 3580, 900, 0, 0),
     )

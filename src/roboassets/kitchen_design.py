@@ -450,8 +450,25 @@ def _furnish(add, annex, start, width, depth):
             for sign in (-1, 1):
                 add("spindle_chair", x + dx, y + sign * 0.76, 0, 0 if sign == 1 else 2)
                 add("plate", x + dx, y + sign * 0.22, top)
-                add("tea_cup", x + dx + 0.18, y + sign * 0.18, top)
+                # Mirror the place setting so each diner has the fork on the left.
+                add("tea_cup", x + dx - sign * 0.242, y + sign * 0.18, top)
+                add(
+                    "dinner_fork",
+                    x + dx + sign * 0.146,
+                    y + sign * 0.212,
+                    top,
+                    0 if sign < 0 else 2,
+                )
+                add(
+                    "butter_spreader",
+                    x + dx - sign * 0.146,
+                    y + sign * 0.212,
+                    top,
+                    0 if sign < 0 else 2,
+                )
         add("herb_pot", x, y, top)
+        add("maple_syrup", x - 0.30, y, top)
+        add("jam_jar", x + 0.30, y, top)
         return
     # A recessed open larder, or a floor-to-ceiling cabinet with display shelves.
     span = width - 0.20
@@ -515,6 +532,65 @@ def _outlet():
             ),
         ],
     )
+
+
+# Two rows of provisions above the daily dishes. The shelf heights are
+# measured from the upper case base (the wall installation omits the toe kick).
+_UPPER_STOCK = {
+    "coffee": (
+        ("tea_cup", "espresso_cup"),
+        ("coffee_beaker", "juice_cup", "latte_cup"),
+        ("biscuits", "nut_butter"),
+    ),
+    "prep": (
+        ("ramekin", "sauce_dish"),
+        ("spice_jar", "cinnamon_jar", "tomato_paste"),
+        ("baking_mix", "cornstarch"),
+    ),
+    "drawers": (
+        ("water_goblet", "cold_brew_glass"),
+        ("spice_jar", "hot_sauce", "cinnamon_jar"),
+        ("crackers", "soup_tin"),
+    ),
+    "store": (
+        ("saucer", "tea_cup"),
+        ("juice_cup", "espresso_cup", "coffee_beaker"),
+        ("sugar_box", "cocoa_tin"),
+    ),
+}
+
+
+def _stock_upper(put, kind):
+    for items, z in zip(_UPPER_STOCK[kind], (0.096, 0.341, 0.577), strict=True):
+        for i, item in enumerate(items):
+            put(
+                item,
+                (i - (len(items) - 1) / 2) * (0.19 if len(items) == 2 else 0.123),
+                -0.241,
+                UPPER - 0.076 + z,
+            )
+
+
+def _counter_tools(put, device):
+    # The appliance sits at the rear with its controls facing the aisle.
+    if device == "espresso_machine":
+        put("espresso_tamper", -0.12, -0.506, TOP)
+        put("espresso_cup", 0.018, -0.517, TOP)
+    elif device == "stand_mixer":
+        put("pbr_measuring_spoons", -0.104, -0.469, TOP)
+        put("cocoa_tin", 0.081, -0.483, TOP)
+    elif device == "rice_cooker":
+        put("rice_bowl", -0.078, -0.487, TOP)
+        put("sauce_dish", 0.109, -0.48, TOP)
+    elif device == "electric_kettle":
+        put("tea_sachet", -0.118, -0.467, TOP)
+        put("stoneware_diner_mug", 0.041, -0.49, TOP)
+    elif device == "waffle_iron":
+        put("maple_syrup", -0.118, -0.468, TOP)
+        put("butter_waffle", 0.054, -0.466, TOP)
+    else:
+        put("toast_tongs", -0.065, -0.467, TOP, 1)
+        put("nut_butter", 0.127, -0.469, TOP)
 
 
 @lru_cache(maxsize=_LAYOUTS)
@@ -636,6 +712,30 @@ def _layout(template, index):
                         ("tofu_pack", 0, 205, -110),
                         ("apple", bottom, -85, -70),
                         ("juice_bottle", bottom, 130, -95),
+                        # Keep the front row reachable. Put reserve bottles and
+                        # produce behind it, clear of the door racks.
+                        ("pbr_cucumber", bottom, -112, 114),
+                        ("pbr_bell_pepper", bottom, 106, 90),
+                        ("avocado", bottom, 224, 115),
+                        ("pbr_carrot", 0, -165, 100),
+                        ("red_onion", 0, 38, 90),
+                        ("pickle_jar", 0, 205, 90),
+                        ("apple_juice", 1, -212, 90),
+                        ("chocolate_milk", 1, -87, 115),
+                        ("iced_coffee", 1, 80, 100),
+                        ("ketchup", 2, -204, 118),
+                        ("soy_sauce", 2, -86, 92),
+                        ("hot_sauce", 2, 5, 94),
+                        ("butter_stick", 2, 142, 92),
+                        *(
+                            (
+                                ("pbr_broccoli", 3, -145, -80),
+                                ("salad_tomato", 3, 42, -106),
+                                ("lime", 3, 154, -90),
+                            )
+                            if equipment == 0
+                            else ()
+                        ),
                     ),
                 ):
                     unit = load(key) if key.startswith("refrigerator_") else key
@@ -664,17 +764,26 @@ def _layout(template, index):
                     shelf = next(b for b in case.parts if b.name == "shelf_0")
                     level = shelf.center[2] + shelf.half[2]
                     if kind == "coffee":
+                        put("coffee_tin", -0.172, -0.172, level)
+                        put("tea_box", 0.003, -0.16, level)
+                        put("honey_jar", 0.167, -0.157, level)
                         put("tea_tin", -0.12, -0.41, level)
                         put("sugar_jar", 0.10, -0.41, level)
                         put("pbr_enameled_dutch_oven", z=0.096)
                     elif kind == "prep":
                         put("pbr_steel_wok", z=0.096)
+                        put("pasta_box", -0.175, -0.129, level)
+                        put("pasta_sauce", -0.042, -0.146, level)
+                        put("corn_tin", 0.084, -0.148, level)
+                        put("beans_tin", 0.20, -0.146, level)
                         put("plate", -0.126, -0.37, level)
                         put("bowl", 0.118, -0.37, level)
                     else:
                         put("pbr_cast_iron_skillet", z=0.096, yaw=1)
-                        put("tea_cup", -0.09, -0.42, level)
-                        put("tea_cup", 0.09, -0.42, level)
+                        put("soup_bowl", -0.09, -0.38, level)
+                        put("ramekin", 0.094, -0.38, level)
+                        put("rice_box", -0.082, -0.128, level)
+                        put("tuna_tin", 0.096, -0.128, level)
             if kind == "range":
                 put(_hood(), v=-0.013, z=TOP + 0.78)
                 bottom = TOP + 0.78 + 0.68
@@ -729,9 +838,7 @@ def _layout(template, index):
                         ),
                         v=0,
                     )
-                    for side, key in enumerate(("tea_cup", "espresso_cup")):
-                        put(key, (side - 0.5) * 0.18, -0.25, UPPER + 0.020)
-                    put("spice_jar", 0, -0.26, UPPER - 0.076 + 0.341)
+                    _stock_upper(put, kind)
                 put(_outlet(), u=span * 0.31, v=0)
             if kind == "coffee":
                 put("coffee_grinder", -0.157, -0.135, TOP)
@@ -743,24 +850,46 @@ def _layout(template, index):
                 put("lemon", 0.018, -0.108, TOP)
                 tool = ("pbr_swivel_peeler", "pbr_garlic_press", "pbr_balloon_whisk")[equipment]
                 put(tool, 0.185, -0.35, TOP)
+                put("garlic", -0.223, -0.119, TOP)
+                put("shallot", 0.105, -0.109, TOP)
+                put("lemon_zester", -0.062, -0.522, TOP, 1)
             elif kind == "washer":
                 put("dish_soap", 0.18, -0.145, TOP)
                 put("kitchen_towel", 0.015, -0.40, TOP)
+                put("sponge", 0.042, -0.125, TOP)
+                put("dishcloth", -0.17, -0.113, TOP)
             elif kind == "drawers":
                 if seating:
                     put("bowl", v=-0.26, z=TOP)
                     put("apple", 0.145, -0.15, TOP)
+                    put("dinner_fork", -0.148, -0.265, TOP)
+                    put("cold_brew_glass", -0.135, -0.088, TOP)
+                    put("napkin", 0, 0.18, TOP)
                 elif not wall:
                     put("tea_cloth", v=-0.34, z=TOP)
+                    put("toast_tongs", -0.15, -0.303, TOP)
+                    put("vinegar", 0.114, -0.119, TOP)
+                    put("intressant_mill", 0.114, -0.223, TOP)
+                elif not counts.get(spec.appliance):
+                    # Reserve the first wall drawer bank for the household appliance.
+                    put(spec.appliance, -0.043, -0.243, TOP)
+                    put("olive_oil", 0.168, -0.117, TOP)
+                    put("salt_jar", 0.168, -0.235, TOP)
+                    _counter_tools(put, spec.appliance)
                 else:
-                    put("olive_oil", -0.085, -0.10, TOP)
-                    put("salt_jar", 0.035, -0.125, TOP)
+                    put("heat_trivet", -0.067, -0.334, TOP)
+                    put("intressant_mill", -0.086, -0.099, TOP)
+                    put("vinegar", 0.034, -0.103, TOP)
+                    put("slotted_spatula", 0.137, -0.312, TOP)
             elif kind == "serve":
                 put("pbr_moka_pot", -0.11, -0.213, TOP)
                 put("espresso_cup", 0.08, -0.32, TOP)
                 put("espresso_cup", 0.19, -0.32, TOP)
             elif kind == "store":
-                put("herb_pot", v=-0.15, z=TOP)
+                put("herb_pot", -0.115, -0.142, TOP)
+                put("box_grater", 0.084, -0.131, TOP)
+                put("kitchen_timer", -0.112, -0.32, TOP)
+                put("pbr_kitchen_shears", 0.06, -0.342, TOP)
             if seating:
                 put(
                     Asset(

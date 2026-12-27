@@ -61,6 +61,39 @@ def _cooktop(x, y, front, rear):
     yield rear, x + 145 - offsets[rear], y + 143, 900.4, 2
 
 
+def _spice_shelves(x, y):
+    """Store jars below the next rail, preserving travel of the glass front."""
+    for shelf, contents in (
+        (996, ("salt_jar", "tomato_paste", "spice_jar")),
+        (1138.75, ("cinnamon_jar", "tuna_tin", "honey_jar")),
+        (1272.5, ("jam_jar", "corn_tin", "soup_tin")),
+        (1406.25, ("tea_box", "espresso_cup", "tea_cup")),
+    ):
+        for dx, key in zip((-115, 0, 115), contents, strict=True):
+            yield key, x + dx, y - 24, shelf, 0
+
+
+def _pantry_top(x, y, turn):
+    for key, u, v in (
+        ("oats", -129, 94),
+        ("cereal", 91, 103),
+        ("baking_mix", -132, -85),
+        ("rice_box", 26, -84),
+        ("crackers", 162, -90),
+    ):
+        for _ in range(turn):
+            u, v = -v, u
+        yield key, x + u, y + v, 1443, turn
+
+
+def _silverware(x, y, turn):
+    for key, u in (("dinner_fork", -142), ("butter_spreader", 142)):
+        dx, dy = u, 0
+        for _ in range(turn):
+            dx, dy = -dy, dx
+        yield key, x + dx, y + dy, 766, turn
+
+
 # Island with a breakfast bar and a separate dining table.
 _ISLAND = (
     *shell(
@@ -176,6 +209,26 @@ _ISLAND = (
         for x in (235, 895)
         for y, turn in ((-1270, 0), (-690, 2))
     ),
+    *_spice_shelves(2390, 2330),
+    *_pantry_top(-3190, 860, 1),
+    *_silverware(-2490, -970, 1),
+    *_silverware(-2030, -970, 3),
+    ("maple_syrup", -2260, -785, 766, 0),
+    ("pbr_croissant", -2250, -1260, 766, 0),
+    ("slot_toaster", 548, -1260, 900, 0),
+    ("toast_tongs", 540, -1460, 900, 1),
+    ("kitchen_sieve", 1255, -588, 96, 2),
+    ("rice_bowl", -80, -666, 96, 2),
+    ("lemon_zester", 1390, -620, 900, 2),
+    ("garlic", 312, -795, 900, 0),
+    ("red_onion", 407, -866, 900, 0),
+    ("sponge", -818, 2360, 900, 0),
+    ("dishcloth", -1025, 2340, 900, 0),
+    ("coffee_tin", 1090, 2320, 490, 0),
+    ("biscuits", 1260, 2325, 490, 0),
+    ("tuna_tin", -1450, 2330, 96, 0),
+    ("beans_tin", -1610, 2330, 96, 0),
+    ("corn_tin", -1300, 2330, 96, 0),
 )
 
 # Opposing runs keep the wet station across the aisle from food preparation.
@@ -263,6 +316,26 @@ _GALLEY = (
     ("honey_jar", 955, -1865, 900, 2),
     ("apple", -1270, -1790, 900, 2),
     ("apple", -1325, -1910, 900, 2),
+    *_spice_shelves(1880, 2320),
+    *_pantry_top(2850, -1800, 2),
+    ("electric_kettle", 475, -1915, 900, 2),
+    ("tea_sachet", 687, -1840, 900, 2),
+    ("juice_cup", 285, -1920, 900, 2),
+    ("coffee_tin", -995, 2320, 490, 0),
+    ("tea_box", -796, 2320, 490, 0),
+    ("biscuits", -616, 2320, 490, 0),
+    ("pasta_box", -928, 2120, 96, 0),
+    ("pasta_sauce", -782, 2120, 96, 0),
+    ("soup_tin", -636, 2120, 96, 0),
+    ("flour_jar", 2070, 2110, 490, 0),
+    ("sponge", -835, -1950, 900, 2),
+    ("dishcloth", -970, -1745, 900, 2),
+    ("pbr_kitchen_shears", 1460, 2170, 900, 0),
+    ("slotted_spatula", 1740, 2020, 900, 1),
+    ("garlic", 95, 2390, 900, 0),
+    ("butter_spreader", -2730, -1420, 900, 1),
+    ("nut_butter", -2840, -1310, 900, 1),
+    ("maple_syrup", -3020, -1300, 900, 1),
 )
 
 # An L-shaped counter turns the working direction toward the side wall.
@@ -350,6 +423,33 @@ _CORNER = (
     ("juice_cup", 1095, -1200, 766, 2),
     ("juice_cup", 1690, -800, 766, 0),
     ("juice_cup", 2100, -1200, 766, 2),
+    *_pantry_top(1190, 2210, 0),
+    *(
+        _item
+        for x in (890, 1890)
+        for y, turn in ((-800, 2), (-1200, 0))
+        for _item in _silverware(x, y, turn)
+    ),
+    ("pbr_bagel", 1250, -820, 766, 0),
+    ("jam_jar", 1240, -1180, 766, 0),
+    ("nut_butter", 1500, -1180, 766, 0),
+    ("maple_syrup", 1510, -820, 766, 0),
+    ("electric_kettle", -1025, 2350, 900, 0),
+    ("sponge", 137, 2350, 900, 0),
+    ("dishcloth", 325, 2340, 900, 0),
+    ("garlic", -2270, 2360, 900, 0),
+    ("coffee_tin", -3270, 125, 490, 1),
+    ("tea_box", -3280, 313, 490, 1),
+    ("rice_jar", -3090, 391, 96, 1),
+    ("flour_jar", -3090, 183, 96, 1),
+    ("baking_mix", -3270, 181, 96, 1),
+    ("pasta_box", -3280, 364, 96, 1),
+    ("pasta_sauce", -3270, 58, 96, 1),
+    ("soup_tin", -3280, 2240, 490, 0),
+    ("corn_tin", -3140, 2240, 490, 0),
+    ("beans_tin", -3010, 2240, 490, 0),
+    ("kitchen_timer", -2960, -562, 900, 1),
+    ("pbr_measuring_spoons", -2960, -255, 900, 1),
 )
 
 KITCHENS = {"home_kitchen": _ISLAND, "galley_kitchen": _GALLEY, "corner_kitchen": _CORNER}

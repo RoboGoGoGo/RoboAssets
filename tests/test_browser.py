@@ -143,7 +143,7 @@ def test_offline_downloads():
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
     verified = set()
-    for pack in ("refrigerators", "studio200", "home200"):
+    for pack in ("refrigerators", "studio200", "home200", "retail"):
         with ZipFile(DOCS / f"{pack}-{VERSION}.zip") as archive:
             for entry in json.loads(archive.read("index.json"))["models"]:
                 name = entry["name"]

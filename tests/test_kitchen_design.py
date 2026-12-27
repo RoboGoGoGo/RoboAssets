@@ -24,6 +24,7 @@ from roboassets.kitchen_design import (
     mug_route,
     plan_seed,
 )
+from roboassets.kitchen_plans import PLANS as SCHEDULES
 
 ROOT = Path(__file__).resolve().parents[1]
 PLANS = len(SIZES) * len(TEMPLATES)
@@ -68,9 +69,38 @@ def test_design(number, manifest):
         "dishwasher",
         "vent_hood",
         "wall_cabinet",
+        "pbr_cucumber",
+        "pbr_carrot",
+        "hot_sauce",
+        "pasta_box",
+        "coffee_tin",
+        "lemon_zester",
+        "sponge",
+        "dishcloth",
     } <= by_name.keys()
     assert sum(name.startswith("refrigerator_") for name in by_name) == 1
+    appliance = SCHEDULES[room.template].appliance
+    assert len(by_name[appliance].asset.joints) >= 2
+    assert by_name[appliance].bounds[0, 2] == pytest.approx(0.9144)
     boxes = {name: _boxes(p) for name, p in by_name.items()}
+    for seat in (p for p in room.places if p.asset.name == "spindle_chair"):
+        # A chair faces local -Y. Its left hand is local +X.
+        for item, side in (("dinner_fork", 1), ("butter_spreader", -1), ("tea_cup", -1)):
+            assert any(
+                side * x > 0 and abs(x) < 0.30 and -0.62 < y < -0.50
+                for p in room.places
+                if p.asset.name == item
+                for x, y, _ in [seat.root[:3, :3].T @ np.subtract(p.center, seat.center)]
+            ), (seed, seat.name, item)
+    # A collision-free shelf placement can still be floating. Check that
+    # each movable object's origin projects onto a surface at its base.
+    centers, halves = map(np.concatenate, zip(*boxes.values(), strict=True))
+    tops = centers[:, 2] + halves[:, 2]
+    for p in room.places:
+        if p.asset.movable and p.bounds[0, 2] > 0:
+            level = np.abs(tops - p.bounds[0, 2]) < 1e-5
+            inside = np.abs(centers[level, :2] - p.center[:2]) < halves[level, :2]
+            assert inside.all(axis=1).any(), (seed, p.name)
     for a, b in combinations(boxes, 2):
         assert not _intersects(boxes[a], boxes[b]), (seed, a, b)
     _fixture_sweeps(room.places, doors_only=False)

@@ -6,6 +6,8 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 **Random kitchen** changes the whole recipe. **Shuffle layout**, **Shuffle setup**, **Move objects** and **Shuffle finishes** change one aspect at a time. The counter setups are everyday, breakfast, produce and baking. Each changes three supplies around the coffee station. The 25 placements combine five mug positions with five tomato and lemon arrangements on the counter and cutting board.
 
+**Show cabinet and fridge contents** hides the hinged cabinet and refrigerator doors, including their racks. Use **Restore doors** to return to the normal view. Changing the fixture or moving the travel slider also restores the doors. This cutaway only changes the preview. The saved kitchen keeps all of its doors.
+
 **Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
 
 **Save recipe** records the seed, layout, size, stock, placement and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
@@ -13,6 +15,14 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 [Download 10,000 example recipes](kitchen-recipes.zip) or [compare the 30 standard-size layouts](kitchen-layouts.jpg). Each row in `recipes.jsonl` is a complete Python input. The balanced sample visits all 150 floor plans, with 66 or 67 setups per plan. Each row has a distinct combination of template, size, counter setup and placement before considering colors.
 
 ![Thirty standard-size kitchens with different station schedules and finishes](kitchen-layouts.jpg)
+
+## What’s in the kitchen
+
+Each plan has 104–252 independently placed objects, including the room fixtures and robot. Upper cabinets hold different items by work area. Look above the grinder for cups and biscuits, above the prep counter for baking supplies, and inside the lower cabinets for cookware and pantry staples. Refrigerators have a second row of produce, sauces and drinks. The sink area has a sponge and dishcloth.
+
+[![Farmhouse kitchen with the refrigerator and cabinet doors hidden, showing the groceries, tableware and Dutch oven beside the stand mixer](kitchen-storage.webp)](http://localhost:3019/kitchens/?seed=276493)
+
+Search the gallery for a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer) or [waffle iron](http://localhost:3019/?section=environments&q=kitchen+plans+waffle+iron). Other templates have a toaster, electric kettle, sandwich press, rice cooker or espresso machine. Each has matching tools or ingredients on the counter. Select an appliance under **Fixture** and move **Travel** to try a control, carriage, lid, shaft or dial. **Reset fixture** returns it to rest. These controls move the modeled parts. They do not heat food or dispense drinks.
 
 ## What varies
 
