@@ -888,6 +888,14 @@
 .room-summary p {
   margin-bottom: 12px;
 }
+.room-summary .robot-poses .btn {
+  flex: 1 1 max(30%, 94px);
+  min-height: 40px;
+  padding-inline: 6px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .room-unit,
 .room-unit a {
   display: flex;

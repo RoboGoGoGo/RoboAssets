@@ -543,6 +543,35 @@ try {
   console.log(
     "Ray picking, room links, selection, isolation, navigation, layout ZIP and sets passed",
   );
+  await view("home_kitchen");
+  const preview = role("group", "Room preview");
+  const poses = preview.getByRole("button");
+  assert.equal(await poses.count(), 9);
+  for (const width of [320, 960, 1440]) {
+    await page.setViewportSize({ width, height: 960 });
+    const layout = await poses.evaluateAll((buttons) => ({
+      rows: new Set(buttons.map((b) => b.offsetTop)).size,
+      overflow: buttons
+        .filter(
+          (b) =>
+            b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight,
+        )
+        .map((b) => b.textContent),
+    }));
+    assert(layout.rows >= 3, `Room previews crowded at ${width}px`);
+    assert.deepEqual(layout.overflow, [], `Clipped room labels at ${width}px`);
+    await noOverflow();
+  }
+  for (const title of [
+    "Open refrigerator",
+    "Open freezer",
+    "Open cabinets",
+    "Start",
+  ]) {
+    const control = button(title, preview);
+    await control.click();
+    assert.equal(await control.getAttribute("aria-pressed"), "true");
+  }
   await view("parts_stockroom");
   const initialStockroom = await frame();
   const roomLayout = await download(
@@ -811,11 +840,14 @@ try {
     .click();
   const replay = page.frameLocator("iframe.lab-replay");
   await replay.getByText("Offline replay", { exact: true }).waitFor();
-  const timeline = replay.getByRole("slider", { name: "Frame", exact: true });
-  await timeline.press("End");
-  assert.equal(await timeline.inputValue(), "20");
-  await timeline.press("Home");
-  assert.equal(await timeline.inputValue(), "0");
+  const replayTimeline = replay.getByRole("slider", {
+    name: "Frame",
+    exact: true,
+  });
+  await replayTimeline.press("End");
+  assert.equal(await replayTimeline.inputValue(), "20");
+  await replayTimeline.press("Home");
+  assert.equal(await replayTimeline.inputValue(), "0");
   await noOverflow();
   await link("Laboratory models").click();
   assert.equal(await field("Laboratory category").inputValue(), "Manipulation");
