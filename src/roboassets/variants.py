@@ -253,6 +253,8 @@ def create(
             "depth",
             "height",
             "shelves",
+            "hinge",
+            "pull_height",
             "drawers",
         }:
             raise ValueError("Unknown dimensions for this design")

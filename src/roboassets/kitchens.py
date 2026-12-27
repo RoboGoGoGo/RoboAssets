@@ -1,5 +1,6 @@
 """Domestic kitchen layouts in millimetres, with independent counter modules."""
 
+from . import refrigerators
 from .robot_rooms import shell
 from .robots import RIGS
 
@@ -20,6 +21,31 @@ def _coffee(x, y, turn=0):
         yield key, x + dx, y + dy, z, (turn + facing) % 4
 
 
+# Hinge sides are local to the cabinet front. Opposing island runs face
+# different directions. Pull pairs meet at the centre of the serving area.
+_RIGHT_HINGED = {
+    "home_kitchen": {"cabinet_3", "cabinet_4", "cabinet_7"},
+    "galley_kitchen": {"cabinet_2", "cabinet_3"},
+    "corner_kitchen": {"cabinet_3"},
+}
+
+
+def cabinet_options(room, instance):
+    hinge = "right" if instance in _RIGHT_HINGED[room] else "left"
+    return {"hinge": hinge, "pull_height": 0.694}
+
+
+def _cold_storage(model, x, y, turn, groceries):
+    """Place loose groceries on the actual shelf planes, inside the door racks."""
+    yield model, x, y, 0, turn
+    unit = refrigerators.build(model)
+    shelves = {p.name: 1000 * (p.center[2] + p.half[2]) for p in unit.parts}
+    for key, level, dx, dy in groceries:
+        for _ in range(turn):
+            dx, dy = -dy, dx
+        yield key, x + dx, y + dy, shelves[f"shelf_{level}"], turn
+
+
 # Island with a breakfast bar and a separate dining table.
 _ISLAND = (
     *shell(
@@ -27,7 +53,20 @@ _ISLAND = (
         "tile_wall tile_wall picture_bay tile_wall tile_wall",
         "plain_wall mullion_bay plain_wall panel_door",
     ),
-    ("refrigerator", -2120, 2210, 0, 0),
+    *_cold_storage(
+        "refrigerator_french_door",
+        -2280,
+        2155,
+        0,
+        (
+            ("yogurt_four_pack", 0, -220, -85),
+            ("tofu_pack", 0, 70, -90),
+            ("cheddar_block", 0, 270, -110),
+            ("kefir", 1, -250, -100),
+            ("heavy_cream", 1, -140, -90),
+            ("iced_coffee", 1, 180, -90),
+        ),
+    ),
     ("cabinet", -1450, 2210, 0, 0),
     ("microwave", -1450, 2200, 900, 0),
     ("dishwasher", -840, 2210, 0, 0),
@@ -45,6 +84,11 @@ _ISLAND = (
     ("saucepan", 1661, 2067, 900.4, 0),
     ("kitchen_timer", 2380, 2000, 900, 0),
     ("potted_rubber_tree", 3210, -2090, 0, 0),
+    ("plate", -235, -1390, 490, 0),
+    ("bowl", 5, -1380, 490, 0),
+    ("tea_cup", 1100, -1390, 490, 0),
+    ("tea_cup", 1240, -1390, 490, 0),
+    ("tea_cup", 1380, -1390, 490, 0),
     # Island, with storage facing the cooking aisle and the breakfast seats.
     *(
         (key, x, y, 0, turn)
@@ -57,11 +101,11 @@ _ISLAND = (
     ("bowl", 1105, -740, 900, 0),
     ("cup", 1230, -545, 900, 0),
     ("jar", -165, -575, 900, 0),
-    ("kitchen_stool", 160, -2190, 0, 0),
-    ("kitchen_stool", 610, -2190, 0, 0),
+    ("counter_stool", 195, -2200, 0, 2),
+    ("counter_stool", 935, -2200, 0, 2),
     ("dining_table", -2260, -990, 0, 1),
-    ("spindle_chair", -2960, -730, 0, -1),
-    ("spindle_chair", -1560, -730, 0, 1),
+    ("spindle_chair", -3030, -970, 0, 1),
+    ("spindle_chair", -1490, -970, 0, -1),
     ("napkin_dispenser", -2250, -375, 766, 0),
     ("plate", -2490, -970, 766, 0),
     ("plate", -2030, -970, 766, 0),
@@ -83,7 +127,20 @@ _GALLEY = (
         "tile_wall picture_bay tile_wall plain_wall tile_wall",
         "plain_wall panel_door plain_wall picture_bay",
     ),
-    ("refrigerator", -2140, 2200, 0, 0),
+    # Right hinge at the outer end leaves the landing counter to the left.
+    *_cold_storage(
+        "refrigerator_top_freezer",
+        2606,
+        2147.5,
+        0,
+        (
+            ("cheddar_block", 1, -110, -85),
+            ("yogurt_four_pack", 1, 175, -100),
+            ("kefir", 2, -185, -130),
+            ("kefir", 2, -85, -130),
+            ("heavy_cream", 2, 120, -90),
+        ),
+    ),
     ("drawers", -1470, 2200, 0, 0),
     ("microwave", -1470, 2200, 900, 0),
     *_coffee(-800, 2200),
@@ -96,7 +153,7 @@ _GALLEY = (
     ("plate", 1210, 2100, 900, 0),
     ("cabinet", 1880, 2200, 0, 0),
     ("spice_cabinet", 1880, 2320, 900, 0),
-    *(("worktop_spacer_70mm", x, 2200, 0, 0) for x in range(-1805, 1546, 670)),
+    *(("worktop_spacer_70mm", x, 2200, 0, 0) for x in range(-1135, 2216, 670)),
     ("drawers", -1460, -1790, 0, 2),
     ("bowl", -1460, -1720, 900, 2),
     ("dishwasher", -790, -1790, 0, 2),
@@ -112,6 +169,10 @@ _GALLEY = (
     ("bread_board", -2790, -1740, 900, 1),
     ("braided_loaf", -2790, -1740, 929, 1),
     ("pantry_drawers", 2850, -1800, 0, 2),
+    ("plate", 355, -1700, 490, 2),
+    ("plate", 610, -1700, 490, 2),
+    ("bowl", 445, -1710, 96, 2),
+    ("bowl", 645, -1710, 96, 2),
 )
 
 # An L-shaped counter turns the working direction toward the side wall.
@@ -138,16 +199,32 @@ _CORNER = (
     *_coffee(-3150, 255, 1),
     ("cabinet", -3150, -415, 0, 1),
     ("bowl", -3130, -415, 900, 0),
-    ("refrigerator", -3150, -1085, 0, 1),
+    *_cold_storage(
+        "refrigerator_panel_ready",
+        -3139,
+        -1139,
+        1,
+        (
+            ("tofu_pack", 0, 110, -80),
+            ("yogurt_four_pack", 0, -155, -105),
+            ("iced_coffee", 1, -130, -80),
+            ("heavy_cream", 1, 125, -95),
+        ),
+    ),
     *(("worktop_spacer_70mm", -3150, y, 0, 1) for y in (590, -80, -750)),
     ("pantry_drawers", 1190, 2210, 0, 0),
     ("dining_table", 1390, -1000, 0, 0),
-    *(("spindle_chair", x, y, 0, turn) for x in (890, 1890) for y, turn in ((-300, 0), (-1700, 2))),
+    *(("spindle_chair", x, y, 0, turn) for x in (890, 1890) for y, turn in ((-235, 0), (-1765, 2))),
     ("plate", 890, -800, 766, 0),
     ("plate", 1890, -1200, 766, 2),
     ("jar", 1390, -1000, 766, 0),
     ("apple", 1560, -1000, 766, 0),
     ("potted_rubber_tree", 2840, -2050, 0, 0),
+    ("tea_cup", -3040, 90, 490, 1),
+    ("tea_cup", -3040, 240, 490, 1),
+    ("tea_cup", -3040, 390, 490, 1),
+    ("plate", -3050, -545, 490, 1),
+    ("bowl", -3050, -295, 490, 1),
 )
 
 KITCHENS = {"home_kitchen": _ISLAND, "galley_kitchen": _GALLEY, "corner_kitchen": _CORNER}

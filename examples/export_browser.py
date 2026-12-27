@@ -154,6 +154,26 @@ def layout_record(kind, name, places, rows, archive, image):
     }
 
 
+def room_dependencies(records):
+    """Include the supplemental appliances linked from the offline room viewer."""
+    used = {key for row in records if row["kind"] == "Rooms" for key in row["parts"]}
+    with ZipFile(DOCS / f"refrigerators-{version('roboassets')}.zip") as archive:
+        for fields in json.loads(archive.read("index.json"))["models"]:
+            name = fields["name"]
+            if name not in used:
+                continue
+            stem = f"refrigerators/{name}"
+            yield {
+                **fields,
+                "kind": "Models",
+                "codes": [],
+                "roomDependency": True,
+                "file": archive.read(stem + ".glb"),
+                "native": encode(archive.read(stem + ".ggg")),
+                "image": preview(Image.open(io.BytesIO(archive.read(f"previews/{name}.webp")))),
+            }
+
+
 def package():
     from everyday import render, rg
 
@@ -214,6 +234,8 @@ def package():
                             native=encode(native),
                         )
                     )
+    existing = {row["name"] for row in result}
+    result.extend(row for row in room_dependencies(result) if row["name"] not in existing)
     return result
 
 

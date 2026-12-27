@@ -11,6 +11,7 @@ import numpy as np
 import trimesh
 
 import roboassets as ra
+from roboassets.kitchens import KITCHENS, cabinet_options
 
 ROOT = Path(__file__).resolve().parents[1]
 # RoboAssets is Z-up and glTF is Y-up. Individual GLBs already use glTF axes.
@@ -78,17 +79,25 @@ def build(output, *, environments=False):
                 native = ra.ggg.dumps(p.asset, inline=True)
                 if ra.ggg.loads(native) != p.asset:
                     raise ValueError(f"Cannot restore {p.name}")
-                if content.setdefault(f"objects/{p.asset.name}.ggg", native) != native:
-                    raise ValueError(f"Multiple definitions of {p.asset.name}, use ra.save_layout")
-                mesh = f"objects/{p.asset.name}.glb"
+                # The catalog ID is shared. Keep each installed configuration
+                # independently loadable without registering duplicate designs.
+                options = {}
+                stem = p.asset.name
+                if key in KITCHENS and stem == "cabinet":
+                    options = cabinet_options(key, p.name)
+                    stem = f"cabinet_{options['hinge']}_{round(1000 * options['pull_height'])}mm"
+                if content.setdefault(f"objects/{stem}.ggg", native) != native:
+                    raise ValueError(f"Multiple definitions of {stem}, use ra.save_layout")
+                mesh = f"objects/{stem}.glb"
                 if mesh not in content:
-                    path = Path(temp) / f"{p.asset.name}.glb"
+                    path = Path(temp) / f"{stem}.glb"
                     ra.export(p.asset, path)
                     content[mesh] = path.read_bytes()
                 records.append(
                     {
                         "name": p.name,
                         **({"asset": p.asset.name} if environments else {}),
+                        **({"object": stem, "options": options} if options else {}),
                         "center": p.center,
                         "yaw": p.yaw,
                         "actions": p.asset.affordances(),

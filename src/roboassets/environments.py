@@ -8,7 +8,7 @@ from . import furnished
 from .access import service_route
 from .dynamics import bind_dynamics, simulation_asset
 from .flooring import THICKNESS
-from .kitchens import KITCHENS
+from .kitchens import KITCHENS, cabinet_options
 from .library import load, search
 from .model import frame
 from .robot_rooms import ROOMS
@@ -243,7 +243,7 @@ _LAYOUTS = {
         ("egg_dozen", -687, 0, 884, 0),
         ("cheddar_block", 115, 0, 892, 0),
         ("store_trolley", -1280, -1030, 0, 1),
-        ("counter_stool", 1080, 839, 0, 2),
+        ("counter_stool", 1080, 839, 0, 0),
     ),
     "loading_dock": (
         ("cabover_chassis", 0, 2020, 0, 0),
@@ -256,9 +256,9 @@ _LAYOUTS = {
     ),
     "bus_interchange": (
         ("city_bus", -250, 0, 0, 0),
-        ("bus_shelter", -1940, 3310, 0, 0),
-        ("park_bench", 1230, 3120, 0, 0),
-        ("park_bench", 3370, 3120, 0, 0),
+        ("bus_shelter", -1940, 3310, 0, 2),
+        ("park_bench", 1230, 3120, 0, 2),
+        ("park_bench", 3370, 3120, 0, 2),
         *(("bollard", x, 2030, 0, 0) for x in range(-4800, 4801, 1200)),
         ("airport_taxi", 2610, -3500, 0, 0),
         ("city_hatchback", -3140, -3500, 0, 0),
@@ -376,8 +376,12 @@ def place_environment(
     for key, x, y, z, turns in _LAYOUTS[name]:
         counts[key] = counts.get(key, 0) + 1
         label = key if counts[key] == 1 else f"{key}_{counts[key]}"
+        if key.startswith("refrigerator_") and name in KITCHENS:
+            label = "refrigerator"  # Preserve the room instance across appliance choices.
         design = design_for(key)
-        if simulation and design.motion != "free":
+        if key == "cabinet" and name in KITCHENS:
+            asset = create(key, **cabinet_options(name, label))
+        elif simulation and design.motion != "free":
             asset = simulation_asset(key)
         else:
             asset = load(key, fidelity="L1" if design.motion == "free" else "L0")

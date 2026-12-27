@@ -320,7 +320,9 @@ export function release(version = releaseVersion()) {
   const library = JSON.parse(
     html.slice(start + marker.length, html.indexOf("</script>", start)),
   );
-  const entries = expand(library);
+  // The standalone viewer embeds appliances referenced by rooms. Studio
+  // loads those IDs once, at their normal positions in the refrigerator pack.
+  const entries = expand(library).filter((row) => !row.roomDependency);
   // Keep the offline release and its archive downloads intact. Studio uses
   // the newer Python GLBs for these models and their complete layouts.
   const meshes = readFileSync(`../docs/studio-meshes-${version}.json.gz`);

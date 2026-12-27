@@ -24,7 +24,18 @@ _KINDS = {b"D": "design", b"R": "reference", b"I": "inline"}
 _COMMON = {"scale", "color", "finish", "fidelity"}
 _OPTIONS = {
     "reference": _COMMON | {"language", "texts"},
-    "design": _COMMON | {"part", "width_mm", "width", "depth", "height", "drawers", "shelves"},
+    "design": _COMMON
+    | {
+        "part",
+        "width_mm",
+        "width",
+        "depth",
+        "height",
+        "drawers",
+        "shelves",
+        "hinge",
+        "pull_height",
+    },
 }
 _LIMIT = 16 << 20
 
@@ -67,7 +78,7 @@ def _check(kind, name, params):
     ):
         raise ValueError("Invalid GGG source or parameters")
     for key, value in params.items():
-        if key in {"scale", "width", "depth", "height"}:
+        if key in {"scale", "width", "depth", "height", "pull_height"}:
             valid = type(value) in (float, int) and 0 < value < float("inf")
         elif key in {"drawers", "shelves", "width_mm"}:
             valid = type(value) is int and 0 <= value <= 0xFFFFFFFF
@@ -84,6 +95,8 @@ def _check(kind, name, params):
                 and len(value) == 3
                 and all(type(v) in (int, float) and 0 <= v <= 255 for v in value)
             )
+        elif key == "hinge":
+            valid = value in ("left", "right")
         elif key == "fidelity":
             valid = value in ("L0", "L1", "L2", "L3")
         else:

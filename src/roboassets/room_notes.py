@@ -1,9 +1,9 @@
 """Short descriptions of the furnished starting arrangements for the catalog."""
 
 DESCRIPTIONS = {
-    "home_kitchen": "A mobile Panda faces the coffee grinder between a two-sided prep island and the appliance wall. Two stools and a dining table flank the island.",
-    "galley_kitchen": "A single-arm mobile Panda shares the aisle between parallel counters. The sink and dishwasher face the cooking and coffee stations.",
-    "corner_kitchen": "A mobile Panda faces the coffee counter on the short side of an L-shaped kitchen beside a four-seat dining area.",
+    "home_kitchen": "A mobile Panda faces the coffee grinder between a two-sided prep island and the appliance wall. The island has paired cabinet pulls. A French-door refrigerator and lower freezer drawer sit beside the microwave.",
+    "galley_kitchen": "A single-arm mobile Panda shares the aisle between parallel counters. The sink and dishwasher face the cooking and coffee stations. The top-freezer refrigerator opens to the right, away from the counter.",
+    "corner_kitchen": "A mobile Panda faces the coffee counter on the short side of an L-shaped kitchen beside a four-seat dining area. A panel-front refrigerator and pull-out freezer finish the short run.",
     "turning_cell": "A polar arm takes a bronze bushing off the stock carousel, turns it through 90 degrees and seats it in a four-jaw lathe chuck.",
     "music_studio": "A wheeled two-handed player faces a 61-key piano. Monitors flank a mixing desk beside a rack of audio processors and a vocal microphone.",
     "gripper_lab": "An instrumented manipulation lab with a rotary column, two locating nests, six interchangeable tools and a dimensional inspection bench.",

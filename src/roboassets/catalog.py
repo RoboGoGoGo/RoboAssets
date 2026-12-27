@@ -63,9 +63,20 @@ ITEM_KINDS = (
 
 
 def storage(
-    *, width=0.60, depth=0.58, height=0.90, drawers=0, finish=TEAL, appliance=False, shelves=None
+    *,
+    width=0.60,
+    depth=0.58,
+    height=0.90,
+    drawers=0,
+    finish=TEAL,
+    appliance=False,
+    shelves=None,
+    hinge="left",
+    pull_height=None,
 ):
-    """A framed hinged cabinet, drawer bank or refrigerator shell."""
+    """Storage with hinge side seen from the front and pull centre above the floor."""
+    if drawers and (hinge != "left" or pull_height is not None):
+        raise ValueError("Door hardware requires a hinged front")
     w, d, h = width, depth, height
     if not (
         0.35 <= w <= 1.25
@@ -95,7 +106,14 @@ def storage(
         for i in range(drawers):
             components.append(Place(f"drawer_{i}", drawer, (0, 0, 0.101 + pitch * i)))
     else:
-        door = elements.door(width=w, height=pitch - 0.006, finish=finish, appliance=appliance)
+        door = elements.door(
+            width=w,
+            height=pitch - 0.006,
+            finish=finish,
+            appliance=appliance,
+            side=hinge,
+            pull_height=None if pull_height is None else pull_height - 0.101,
+        )
         components.append(Place("door", door, (0, -d / 2, 0.101)))
     return assemble(
         "refrigerator" if appliance else "drawers" if drawers else "cabinet", components

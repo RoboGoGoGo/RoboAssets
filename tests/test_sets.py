@@ -75,7 +75,9 @@ def test_display_catalog_and_geometry():
     seen = {}
     for family in ra.DISPLAYS:
         members = ra.place_set(family)
-        assert {p.name for p in members} == {e.name for e in ra.search(family=family)}
+        # Display sets contain free objects. Articulated tools also share some families.
+        catalog = ra.search(family=family, motion="free")
+        assert {p.name for p in members} == {e.name for e in catalog}
         for p in members:
             lo, hi = p.asset.bounds
             parts = [b for b in p.asset.parts if b.visible]

@@ -1,6 +1,6 @@
 """Check the independent room bodies, fixture travel and Panda mounting frames."""
 
-from itertools import pairwise
+from itertools import combinations, pairwise
 from xml.etree import ElementTree
 
 import numpy as np
@@ -57,6 +57,30 @@ def _hits(obstacles, rotation, center, half):
 
 def test_individual_fixture_sweeps(places):
     _fixture_sweeps(places, doors_only=False)
+
+
+def test_open_cabinets_together(places):
+    """Check moving fronts against one another throughout the Studio pose."""
+    cabinets = [p for p in places if p.asset.name == "cabinet"]
+    for first, second in combinations(cabinets, 2):
+        a, b = first.asset.joints[0], second.asset.joints[0]
+        parts = [p for p in first.asset.parts if p.link == a.name]
+        obstacles = (
+            np.array([p.center for p in parts]),
+            np.array([p.half for p in parts]),
+            np.array([p.name for p in parts]),
+        )
+        for t in np.linspace(0, 1, 41):
+            # Express the second door in the first door's moving frame.
+            relative = np.linalg.inv(first.root @ a.transform(t * a.travel)) @ (
+                second.root @ b.transform(t * b.travel)
+            )
+            rot = relative[:3, :3]
+            for part in second.asset.parts:
+                if part.link == b.name:
+                    center = rot @ part.center + relative[:3, 3]
+                    hits = _hits(obstacles, rot, center, part.half)
+                    assert not hits, (first.name, second.name, t, part.name, hits)
 
 
 @pytest.mark.parametrize("name", sorted(set(ra.ENVIRONMENTS) - set(KITCHENS)))
@@ -135,3 +159,33 @@ def test_urdf_clearance():
     for (_, q0), (_, q1) in pairwise(_mug_approach(ra.Place("mobile_panda", robot.asset)).values()):
         for t in np.linspace(0, 1, 41):
             check({k: (1 - t) * q0.get(k, 0) + t * q1.get(k, 0) for k in q0.keys() | q1.keys()})
+
+
+@pytest.mark.parametrize("side, direction", [("left", 1), ("right", -1)])
+@pytest.mark.parametrize("kind", ["cabinet", "refrigerator"])
+def test_handed_storage(side, direction, kind):
+    default = ra.load(kind)
+    placed = ra.Place("test", ra.create(kind, hinge=side, pull_height=0.694))
+    (joint,) = placed.asset.joints
+    pull = next(b for b in placed.asset.parts if b.name == "door_pull")
+    assert joint.pivot[0] * direction < 0 < joint.handle[0] * direction
+    assert joint.axis[2] == -direction
+    assert joint.handle[2] == pytest.approx(0.694)
+    assert pull.center == joint.handle and pull.link == joint.name and pull.collision
+    assert placed.handle("door", joint.travel)[1] < placed.handle("door")[1]
+    recipe = ra.ggg.recipe(design=kind, hinge=side, pull_height=0.694)
+    assert ra.ggg.loads(recipe) == placed.asset
+    assert ra.ggg.loads(ra.ggg.dumps(placed.asset, inline=True)) == placed.asset
+    assert ra.load(kind) == default
+    with pytest.raises(ValueError, match="Pull"):
+        ra.create(kind, pull_height=0.10)
+
+
+def test_installed_hardware(places):
+    cabinets = [p for p in places if p.asset.name == "cabinet"]
+    assert {np.sign(p.asset.joints[0].handle[0]) for p in cabinets} == {-1, 1}
+    fridge = next(p for p in places if p.name == "refrigerator")
+    assert fridge.asset.behavior == "refrigerator"
+    assert len(fridge.asset.joints) >= 2
+    for p in cabinets:
+        assert p.handle("door")[2] == pytest.approx(0.694)

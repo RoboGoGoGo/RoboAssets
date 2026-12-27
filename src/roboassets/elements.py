@@ -54,11 +54,11 @@ def cabinet_frame(*, width=0.6, depth=0.58, height=0.9, finish=TEAL, appliance=F
     return Asset("cabinet_frame", parts)
 
 
-def door(*, width=0.6, height=0.76, finish=TEAL, side="left", appliance=False):
+def door(*, width=0.6, height=0.76, finish=TEAL, side="left", appliance=False, pull_height=None):
     """Hinged front. Origin is the bottom center of the opening on its front plane."""
     if side not in ("left", "right"):
         raise ValueError("Choose left or right hinge")
-    return _front(width, height, finish, None, appliance, side)
+    return _front(width, height, finish, None, appliance, side, pull_height)
 
 
 def drawer(*, width=0.6, depth=0.58, height=0.18, finish=TEAL):
@@ -68,7 +68,7 @@ def drawer(*, width=0.6, depth=0.58, height=0.18, finish=TEAL):
     return _front(width, height, finish, depth, False, "left")
 
 
-def _front(w, height, finish, d, appliance, side):
+def _front(w, height, finish, d, appliance, side, pull_height=None):
     if not (0.35 <= w <= 1.25 and 0.108 <= height <= 2.4):
         raise ValueError("Invalid front dimensions")
     drawers = d is not None
@@ -133,7 +133,11 @@ def _front(w, height, finish, d, appliance, side):
     else:
         sign = 1 if side == "left" else -1
         x = sign * (w / 2 - 0.064)
-        handle = (x, y - 0.044, z)
+        length = min(height * 0.58, 0.48 if appliance else 0.21)
+        pull_z = z if pull_height is None else pull_height
+        if not length / 2 <= pull_z <= height - length / 2:
+            raise ValueError("Pull must fit within the door")
+        handle = (x, y - 0.044, pull_z)
         joints.append(
             Joint(
                 link,
@@ -145,12 +149,11 @@ def _front(w, height, finish, d, appliance, side):
                 resistance=0.12,
             )
         )
-        length = min(height * 0.58, 0.48 if appliance else 0.21)
         add("pull", handle, (0.02, 0.02, length), STEEL if appliance else BRASS, 0.13, 0.007)
         for s, end in ((-1, "a"), (1, "b")):
             add(
                 "mount_" + end,
-                (x, y - 0.014, z + s * (length / 2 - 0.02)),
+                (x, y - 0.014, pull_z + s * (length / 2 - 0.02)),
                 (0.015, 0.042, 0.015),
                 STEEL if appliance else BRASS,
             )

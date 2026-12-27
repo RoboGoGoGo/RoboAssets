@@ -115,7 +115,11 @@ def test_environment(key):
                 tuple(row["center"]),
                 row["yaw"],
             )
-            assert ra.ggg.loads(archive.read(f"objects/{p.asset.name}.ggg")) == p.asset
+            stem = row.get("object", p.asset.name)
+            assert ra.ggg.loads(archive.read(f"objects/{stem}.ggg")) == p.asset
+            if "options" in row:
+                assert ra.create(row["asset"], **row["options"]) == p.asset
+                assert archive.read(f"objects/{stem}.glb").startswith(b"glTF")
 
 
 @pytest.mark.parametrize("key", ra.ENVIRONMENTS)

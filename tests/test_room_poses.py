@@ -26,7 +26,13 @@ def test_pose_nodes(name):
     assert poses
     for title, changes in poses.items():
         assert title and changes and changes.keys() <= valid
-        assert robots <= {node.split(".")[0] for node in changes}
+        moved = {node.split(".")[0] for node in changes}
+        if title in ("Open refrigerator", "Open freezer"):
+            assert moved == {"refrigerator"}
+        elif title == "Open cabinets":
+            assert moved == {p.name for p in places if p.asset.name == "cabinet"}
+        else:
+            assert robots <= moved
         matrices = np.array(list(changes.values()))
         rotation = matrices[:, :3, :3]
         np.testing.assert_allclose(

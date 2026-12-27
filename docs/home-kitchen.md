@@ -9,6 +9,34 @@ and search for `mobile panda`. Each room uses the same robot and coffee station.
 | [Galley kitchen](http://127.0.0.1:3019/?id=galley_kitchen) | 7.2 × 6 m | Cooking and washing on opposite sides of the aisle |
 | [Corner kitchen](http://127.0.0.1:3019/?id=corner_kitchen) | 7.6 × 5.6 m | L-shaped counter, side approach and four dining chairs |
 
+## Doors and storage
+
+Use **Open refrigerator**, **Open freezer** and **Open cabinets** to inspect the installed hardware. Reset to the starting pose before trying a robot approach. The views show independent end positions. They do not simulate a robot pulling the doors.
+
+![Closed and open views of the refrigerator, freezer and cabinets in each kitchen](kitchen-hardware.jpg)
+
+- The home kitchen has a 912 mm French-door refrigerator with a pull-out freezer and a pair of cabinet doors on each side of the island.
+- The galley has a 705 mm top-freezer model. Its hinges sit at the right end of the counter, leaving the landing area on the left accessible.
+- The corner kitchen has a 700 mm panel-front refrigerator. Its hinge sits at the outside end of the short run. Both the pull and the door pivot rotate with the case.
+
+The room instance keeps the name `refrigerator` in all three kitchens. Look up `p.asset.name` for the specific model. Groceries and dishes are separate movable bodies on the shelves. The island stools start pulled back for door travel.
+
+### Reusing installed cabinets
+
+The `hinge` option names the hinge side as seen from the front. The pull goes on the opposite side. `pull_height` sets the centre of the pull in metres above the case base. The generic refrigerator and hinged cabinet accept these options in Python and GGG recipes.
+
+~~~python
+import roboassets as ra
+
+options = dict(hinge="right", pull_height=0.694)
+unit = ra.create("cabinet", **options)
+assert ra.ggg.loads(ra.ggg.recipe(design="cabinet", **options)) == unit
+~~~
+
+For the environment ZIP and Studio custom downloads, `row["asset"]` identifies the catalog design. When `row["object"]` is present, use that file stem for the installed GLB and GGG. For example, read `objects/cabinet_right_694mm.ggg`. The same configuration is available as `row["options"]`. Use the catalog ID as the stem when the object field is absent.
+
+## Robot approach
+
 Select the robot in any room to open its [model card](http://127.0.0.1:3019/?id=mobile_panda).
 The same card appears under **Robots → Mobile manipulators**. The
 [environment archive](environments.zip) contains the placements, native

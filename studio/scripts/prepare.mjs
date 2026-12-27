@@ -199,7 +199,8 @@ assert(Object.keys(products).every((name) => models.has(name)));
 const layouts = cached
   ? {}
   : unzipSync(readFileSync("../docs/environments.zip"), {
-      filter: ({ name }) => name === "index.json" || name.endsWith(".ggg"),
+      filter: ({ name }) =>
+        name === "index.json" || name.startsWith("objects/"),
     });
 const rooms = cached
   ? []
@@ -332,10 +333,18 @@ for (const row of entries) {
           (units.length === 1 || name === "delivery_warehouse"),
         name,
       );
-      assert(
-        fields.parts.every((id) => layouts[`objects/${id}.ggg`]),
-        name,
-      );
+      for (const { asset, object } of instances) {
+        const stem = "objects/" + (object ?? asset);
+        const native = layouts[stem + ".ggg"];
+        assert(native, stem);
+        if (!object) continue;
+        assert(/^[a-z0-9_]+$/.test(object), object);
+        packet.variants ??= {};
+        packet.variants[object] = {
+          native: Buffer.from(native).toString("base64"),
+          file: deflateSync(layouts[stem + ".glb"]).toString("base64"),
+        };
+      }
     }
     assert.deepEqual(
       instances.map((i) => i.asset ?? i.name),

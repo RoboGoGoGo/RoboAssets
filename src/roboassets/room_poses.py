@@ -283,6 +283,20 @@ def _snapshots(name, places):
             changes = _members(robot, machine, q)
             changes[machine.name] = frame(np.subtract(base.center, machine.center))
             yield title, changes
+        # Show the installed hardware in the parked layout. Keep each
+        # appliance operation independent of the mug approach.
+        fridge = places["refrigerator"]
+        for title, freezer in (("Open refrigerator", False), ("Open freezer", True)):
+            changes = {}
+            for joint in fridge.asset.joints:
+                if joint.name.startswith("door") != freezer:
+                    _stroke(changes, fridge, joint)
+            yield title, changes
+        changes = {}
+        for instance in places.values():
+            if instance.asset.name == "cabinet":
+                _stroke(changes, instance, instance.asset.joints[0])
+        yield "Open cabinets", changes
     elif name in _TRAVEL:
         title, distance, payload = _TRAVEL[name]
         yield title, _drive_snapshot(machine, distance, payload.split())

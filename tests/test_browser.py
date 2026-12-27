@@ -130,9 +130,16 @@ def test_offline_downloads():
     items, buffers, robots = _library()
     assert robots.keys() == ra.robots.RIGS.keys()
     entries = [e for e in ra.search() if e.name not in SUPPLEMENT]
-    assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS)
+    linked = {key for row in items if row["kind"] == "Rooms" for key in row["parts"]}
+    dependencies = {row["name"] for row in items if row.get("roomDependency")}
+    assert dependencies == linked & REFRIGERATORS.keys()
+    assert len(items) == len(entries) + len(ra.SETS) + len(ra.ENVIRONMENTS) + len(dependencies)
     index = {row["name"]: row for row in items}
     assert len(index) == len(items)
+    with ZipFile(DOCS / f"refrigerators-{VERSION}.zip") as archive:
+        for name in dependencies:
+            assert _glb(index[name], buffers) == archive.read(f"refrigerators/{name}.glb")
+            assert ra.ggg.loads(b64decode(index[name]["native"])) == ra.load(name, fidelity="L2")
     defaults = {t.default_id for t in ra.designs() if t.default_id not in SUPPLEMENT}
     with (
         ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,

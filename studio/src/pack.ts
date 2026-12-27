@@ -1,4 +1,4 @@
-import { strToU8, zipSync } from "fflate";
+import { strToU8, zipSync, unzlibSync } from "fflate";
 import { loadAsset, request, type Instance } from "./assets.ts";
 import type { Catalog, Item } from "./catalog";
 
@@ -48,6 +48,18 @@ export async function collect(
       } else {
         files[`layouts/${id}.glb`] = asset.glb;
         files[`layouts/${id}.json`] = asset.native;
+        for (const { object } of asset.instances) {
+          if (!object) continue;
+          const variant = asset.variants?.[object];
+          if (!variant || !/^[a-z0-9_]+$/.test(object))
+            throw Error("Missing installed object in " + id);
+          const stem = "objects/" + object;
+          if (files[stem + ".ggg"]) continue;
+          const decode = (s: string) =>
+            Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+          files[stem + ".glb"] = unzlibSync(decode(variant.file));
+          files[stem + ".ggg"] = decode(variant.native);
+        }
         sets[id] = asset.instances.map((row, i) => ({
           ...row,
           asset: row.asset ?? item.parts[i],

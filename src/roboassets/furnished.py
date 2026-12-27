@@ -179,7 +179,7 @@ def benches(layouts):
         ("motor_tray", -259, -580, 210.445, 0),
         ("line_tote", 561, -552, 210.445, 0),
         ("stocking_trolley", -2063, -1003, 0, 0),
-        ("counter_stool", 2500, -1000, 0, 1),
+        ("counter_stool", 1830, -1480, 0, 2),
         ("operator_pedestal", 1840, -865, 0, 0),
         ("return_crate", -2063, -1003, 288, 0),
     )
@@ -207,7 +207,7 @@ def benches(layouts):
         ("small_parts_hopper", 501, -566, 923, 0),
         ("wire_tote", -620, -569, 210.445, 0),
         ("shaft_tray", -90, -569, 210.445, 0),
-        ("counter_stool", 1907, -965, 0, -1),
+        ("counter_stool", 1120, -580, 0, -1),
         ("stocking_trolley", -1950, -1230, 0, 0),
         ("return_crate", -1950, -1230, 288, 0),
     )
@@ -228,7 +228,7 @@ def benches(layouts):
         ("linear_actuator", 294, -566, 923, 0),
         ("optical_stage", 342, -264, 923, 0),
         ("relay_tray", 46, -523, 210.445, 0),
-        ("counter_stool", 1921, -1075, 0, 2),
+        ("counter_stool", 843, -1290, 0, 2),
         ("inspection_bench", 238, 2145, 0, 0),
         ("caliper", 116, 1955, 970, 0),
         ("dial_comparator", 430, 2115, 970, 0),
@@ -452,7 +452,7 @@ def production(layouts):
         ("operator_pedestal", 2859, -435, 0, 0),
         ("cell_screen", 955, -310, 0, 1),
         *_electronics(1960, 2233),
-        ("counter_stool", 2667, 1540, 0, 2),
+        ("counter_stool", 2150, 1450, 0, 2),
         *_stores(
             -2920,
             1557,

@@ -78,6 +78,8 @@ export type Site = {
   actions: string[];
 };
 export type Instance = {
+  object?: string;
+  options?: Record<string, string | number>;
   name: string;
   asset?: string;
   center: Vec3;
@@ -102,6 +104,7 @@ export type RoomView = {
   moves: { nodes: string[]; matrix: number[] }[];
 };
 export interface Asset {
+  variants?: Packet["variants"];
   patterns?: Record<string, Pattern>;
   roomViews?: RoomView[];
   name: string;
@@ -115,6 +118,7 @@ export interface Asset {
   instances: Instance[];
 }
 export interface Packet {
+  variants?: Record<string, { native: string; file: string }>;
   patterns?: Record<string, Pattern>;
   roomViews?: RoomView[];
   name: string;
@@ -182,6 +186,7 @@ export function decodeAsset(packet: Packet, item: Item): Asset {
     glb,
     native,
     joints,
+    variants: packet.variants,
     placed: packet.placed ? decode(packet.placed) : undefined,
     rig: packet.rig,
     urdf: packet.urdf ? decode(packet.urdf) : undefined,
