@@ -6,6 +6,8 @@
 
 **[9,463 active entries across 465 families](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
+[Kitchen equipment](http://localhost:3019/?reuse=extended&equipment=all) includes 20 mechanisms with 31 joints. Try a [basket ricer](http://localhost:3019/?reuse=extended&equipment=all&id=maris_potato_ricer) or [rotisserie](http://localhost:3019/?reuse=extended&equipment=all&id=saffron_counter_rotisserie). [Download the models and read the review notes](docs/equipment.md).
+
 [Workbench originals](docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
 
 [Electronics review](docs/reviews/electronics.md) · [736 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 devices in Extended Models for close-up review](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review)

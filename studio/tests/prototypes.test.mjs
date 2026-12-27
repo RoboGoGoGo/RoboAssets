@@ -3,9 +3,14 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
 import { decodeAsset, assetBase } from "../src/assets.ts";
-import { createCatalog, readRoute } from "../src/catalog.ts";
+import { createCatalog, href, readRoute } from "../src/catalog.ts";
 import { mechanism } from "../src/fixture.ts";
-import { prototypeFor, quince, sliceThickness } from "../src/prototypes.ts";
+import {
+  prototypeFor,
+  quince,
+  searchEquipment,
+  sliceThickness,
+} from "../src/prototypes.ts";
 import { linkTransforms } from "../src/pose.ts";
 import { Vector3 } from "three";
 
@@ -42,4 +47,66 @@ test("Quince has independent bow and fence controls without changing release cou
       assert.equal(state.q, sign === 1 ? joint.travel : 0);
     }
   }
+});
+
+test("the equipment gallery preserves the search when opening an individual fixture", () => {
+  const query = {
+    reuse: "extended",
+    equipment: "all",
+    q: "pasta",
+    id: "fettuccia_pasta_drying_fan",
+  };
+  assert.deepEqual(readRoute(href(query).slice(1)), query);
+  assert.equal(searchEquipment().length, 20);
+  assert.deepEqual(
+    searchEquipment("pasta fan").map((item) => item.name),
+    [query.id],
+  );
+  assert.equal(searchEquipment("walnut material impossible").length, 0);
+  assert.equal(
+    readRoute("?section=sets&equipment=all&reuse=extended").equipment,
+    undefined,
+  );
+});
+
+test("all equipment joints have native handles and complete travel in Studio", () => {
+  const specs = searchEquipment();
+  let count = 0;
+  for (const item of specs) {
+    const base = "public/prototypes/" + item.name;
+    const asset = decodeAsset(JSON.parse(readFileSync(base + ".json")), item);
+    const active = linkTransforms(
+      asset,
+      Object.fromEntries(asset.joints.map((j) => [j.name, 0.35])),
+    );
+    assert.ok(
+      !readFileSync(base + ".webp").equals(readFileSync(base + "-travel.webp")),
+    );
+    for (const [i, joint] of asset.model.joints.entries()) {
+      count++;
+      assert.ok(active.get(joint.name).elements.every(Number.isFinite));
+      const site = asset.model.sites[i];
+      assert.ok(
+        site.actions.length === 2 &&
+          asset.joints[i].members.includes(site.part),
+        item.name,
+      );
+      const fixture = mechanism(asset, item.behavior, joint);
+      let state = { q: 0, v: 0 };
+      for (const sign of [1, -1]) {
+        for (let k = 0; k < 1000; k++) {
+          state = fixture.step(state.q, state.v, sign * fixture.suggested);
+          assert.ok(
+            Number.isFinite(state.v) && state.q >= 0 && state.q <= joint.travel,
+          );
+        }
+        assert.equal(
+          state.q,
+          sign === 1 ? joint.travel : 0,
+          item.name + "." + joint.name,
+        );
+      }
+    }
+  }
+  assert.equal(count, 31);
 });

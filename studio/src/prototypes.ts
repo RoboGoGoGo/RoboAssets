@@ -1,28 +1,42 @@
+import records from "../data/equipment.json" with { type: "json" };
 import type { Model } from "./catalog.ts";
 
-// Prototypes have Studio packets and direct links, but no released catalog ID yet.
-export const quince: Model = {
-  kind: "model",
-  name: "quince_wire_cheese_cutter",
-  title: "Quince wire cheese cutter",
-  prototype:
-    "Lift the bow, slide the fence to set the slice thickness and lower the wire into the slot. The base is fixed. Food cutting and wire flex are not simulated.",
-  size: [230, 208.5, 44.925],
-  family: "food_prep",
-  environment: "kitchen",
-  materials: ["wood", "steel", "brass", "rubber"],
-  mechanisms: ["hinge", "slide"],
-  interactions: ["lift", "slide", "press"],
-  motion: "articulated",
-  behavior: null,
-  components: [],
-  codes: [],
-};
-
+const equipment = records.map((record): Model => {
+  const [width, depth, height] = record.size;
+  return {
+    ...record,
+    kind: "model",
+    family: "food_prep",
+    environment: "kitchen",
+    motion: "articulated",
+    size: [width, depth, height],
+    mechanisms: record.mechanisms.map((key) => {
+      if (key === "hinge" || key === "slide") return key;
+      throw Error("Unknown equipment joint");
+    }),
+    behavior: null,
+    components: [],
+    codes: [],
+  };
+});
+const byId = new Map(equipment.map((item) => [item.name, item]));
+export const quince = byId.get("quince_wire_cheese_cutter")!;
 export function prototypeFor(id: string) {
-  return id === quince.name ? quince : undefined;
+  return byId.get(id);
 }
-
+export function searchEquipment(query = "") {
+  const words = query.toLowerCase().split(/[ _]+/).filter(Boolean);
+  return equipment.filter((item) => {
+    const text = [
+      item.name.replaceAll("_", " "),
+      item.environment,
+      ...item.materials,
+      ...item.mechanisms,
+      ...item.interactions,
+    ].join(" ");
+    return words.every((word) => text.includes(word));
+  });
+}
 export function sliceThickness(travel: number, scale = 1) {
   return (4 + 34 * travel) * scale;
 }

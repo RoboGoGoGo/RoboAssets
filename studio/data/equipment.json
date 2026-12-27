@@ -1,0 +1,536 @@
+[
+  {
+    "name": "quince_wire_cheese_cutter",
+    "title": "Quince wire cheese cutter",
+    "prototype": "Lift the bow, slide the fence and lower the wire into the slot. The fixed board has a 4–38 mm range. Food cutting and wire flex are omitted.",
+    "size": [
+      230.0,
+      208.5,
+      44.925
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "brass",
+      "rubber"
+    ],
+    "interactions": [
+      "lift",
+      "press",
+      "return",
+      "slide"
+    ],
+    "mechanisms": [
+      "hinge",
+      "slide"
+    ],
+    "controls": [
+      "bow",
+      "fence"
+    ]
+  },
+  {
+    "name": "maris_potato_ricer",
+    "title": "Maris potato ricer",
+    "prototype": "Push the palm pad to drive the platen through the open basket. Lift it to reload. The die and stabilizing handles are fixed. Food extrusion is omitted.",
+    "size": [
+      182.0,
+      107.0,
+      367.0
+    ],
+    "materials": [
+      "steel",
+      "polymer",
+      "rubber"
+    ],
+    "interactions": [
+      "lift",
+      "push"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "plunge"
+    ]
+  },
+  {
+    "name": "hazel_lever_nutcracker",
+    "title": "Hazel lever nutcracker",
+    "prototype": "Lift the handle to open the jaw. Lower it over the serrated anvil. The nut and shell fracture are omitted.",
+    "size": [
+      251.0,
+      84.0,
+      77.0
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "brass"
+    ],
+    "interactions": [
+      "crack",
+      "lift"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "jaw"
+    ]
+  },
+  {
+    "name": "vireo_screw_cap_tightener",
+    "title": "Vireo screw cap tightener",
+    "prototype": "Turn the eccentric knob to spin the chuck and captive screw cap. Reverse to unwind. The bottle is a fixed specimen. Threads, seal compression and torque sensing are omitted.",
+    "size": [
+      168.5,
+      176.0,
+      363.0
+    ],
+    "materials": [
+      "steel",
+      "brass",
+      "rubber",
+      "polymer"
+    ],
+    "interactions": [
+      "loosen",
+      "tighten"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "turn"
+    ]
+  },
+  {
+    "name": "silken_tofu_press",
+    "title": "Silken tofu press",
+    "prototype": "Lower the weighted follower into the slatted mold. Draw the drip tray forward independently. No curd or water dynamics. The frame stays fixed.",
+    "size": [
+      222.0,
+      176.0,
+      214.0
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "ceramic"
+    ],
+    "interactions": [
+      "lift",
+      "press",
+      "pull",
+      "return"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "weight",
+      "drain"
+    ]
+  },
+  {
+    "name": "bryn_bagel_guillotine",
+    "title": "Bryn bagel guillotine",
+    "prototype": "Draw the bridge down to carry the blade through the upright cradle. Lift to clear the opening. Fixed shields and simulated blade travel only. Bread is omitted.",
+    "size": [
+      199.0,
+      114.0,
+      302.5
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "brass"
+    ],
+    "interactions": [
+      "raise",
+      "slice"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "cut"
+    ]
+  },
+  {
+    "name": "icing_cake_turntable",
+    "title": "Icing cake turntable",
+    "prototype": "Rotate the platter against the fixed index to position a cake for decorating. Concentric markings are visual guides. No icing or cake is included.",
+    "size": [
+      298.0,
+      298.5,
+      119.25
+    ],
+    "materials": [
+      "steel",
+      "ceramic",
+      "rubber"
+    ],
+    "interactions": [
+      "reverse",
+      "turn"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "decorate"
+    ]
+  },
+  {
+    "name": "fettuccia_pasta_drying_fan",
+    "title": "Fettuccia pasta drying fan",
+    "prototype": "Fan out four staggered dowels for hanging fresh pasta. Each pivots separately on the mast. The feet and spacers are fixed. No hanging load is modeled.",
+    "size": [
+      341.5,
+      209.0,
+      439.0
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "brass"
+    ],
+    "interactions": [
+      "fan",
+      "fold"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "lower",
+      "second",
+      "third",
+      "upper"
+    ]
+  },
+  {
+    "name": "cloverleaf_butter_churn",
+    "title": "Cloverleaf butter churn",
+    "prototype": "Cycle the vertical dasher in the stave barrel. The top guide and hoops are fixed. The paddle moves inside the vessel. No cream or phase change is simulated.",
+    "size": [
+      194.0,
+      197.5,
+      405.0
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "brass"
+    ],
+    "interactions": [
+      "pull",
+      "push"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "churn"
+    ]
+  },
+  {
+    "name": "tambour_rotary_flour_sifter",
+    "title": "Tambour rotary flour sifter",
+    "prototype": "Turn the side crank to sweep a pair of agitators over a fixed wire screen. The curved wall and mesh are display geometry with coarse edge contacts. No flour flow.",
+    "size": [
+      221.0,
+      180.0,
+      164.5
+    ],
+    "materials": [
+      "steel",
+      "wood",
+      "brass"
+    ],
+    "interactions": [
+      "reverse",
+      "sift"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "sift"
+    ]
+  },
+  {
+    "name": "lotte_fry_cutter",
+    "title": "Lotte fry cutter",
+    "prototype": "Advance the pusher to pass its fingers through the fixed cutting grid. Retract to load the open trough. Food and blade forces are omitted.",
+    "size": [
+      269.0,
+      116.0,
+      165.5
+    ],
+    "materials": [
+      "steel",
+      "polymer",
+      "rubber"
+    ],
+    "interactions": [
+      "push",
+      "retract"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "feed"
+    ]
+  },
+  {
+    "name": "cirque_expanding_trivet",
+    "title": "Cirque expanding trivet",
+    "prototype": "Spread the two halves to support a wider pan. The combs slide independently on the fixed center rails. No thermal transfer or pan is modeled.",
+    "size": [
+      166.0,
+      164.0,
+      26.0
+    ],
+    "materials": [
+      "wood",
+      "brass",
+      "rubber"
+    ],
+    "interactions": [
+      "collapse",
+      "spread"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "name": "saffron_counter_rotisserie",
+    "title": "Saffron counter rotisserie",
+    "prototype": "Use the crank to rotate the forked spit over the drip pan. Pull the pan forward to empty it. The stand and fork spacing are fixed. Heating and food are omitted.",
+    "size": [
+      447.0,
+      189.5,
+      221.0
+    ],
+    "materials": [
+      "steel",
+      "wood",
+      "brass",
+      "rubber"
+    ],
+    "interactions": [
+      "pull",
+      "return",
+      "reverse",
+      "turn"
+    ],
+    "mechanisms": [
+      "hinge",
+      "slide"
+    ],
+    "controls": [
+      "roast",
+      "pan"
+    ]
+  },
+  {
+    "name": "garnet_honey_gate",
+    "title": "Garnet honey gate",
+    "prototype": "Swing the red gate to uncover the outlet above the jar shelf. Reverse to close. The pail and shelf are fixed. No viscosity or liquid simulation.",
+    "size": [
+      235.0,
+      290.5,
+      355.0
+    ],
+    "materials": [
+      "steel",
+      "brass",
+      "wood",
+      "rubber"
+    ],
+    "interactions": [
+      "open",
+      "seal"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "gate"
+    ]
+  },
+  {
+    "name": "lento_cake_leveler",
+    "title": "Lento cake leveler",
+    "prototype": "Set the horizontal wire height, then slide the wooden cake carriage through the frame. Retract to unload. No crumb or cutting simulation.",
+    "size": [
+      321.0,
+      467.5,
+      171.0
+    ],
+    "materials": [
+      "steel",
+      "wood",
+      "polymer",
+      "brass"
+    ],
+    "interactions": [
+      "feed",
+      "lower",
+      "raise",
+      "retract"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "height",
+      "carriage"
+    ]
+  },
+  {
+    "name": "scripta_cookbook_stand",
+    "title": "Scripta cookbook stand",
+    "prototype": "Slide the two weighted page fingers inward on separate tracks. Spread them to release the book. The upright slats and book ledge are fixed. Pages are omitted.",
+    "size": [
+      337.0,
+      144.0,
+      248.0
+    ],
+    "materials": [
+      "wood",
+      "brass",
+      "rubber"
+    ],
+    "interactions": [
+      "release",
+      "retain"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "name": "ribbon_kitchen_foil_dispenser",
+    "title": "Ribbon kitchen foil dispenser",
+    "prototype": "Turn the exposed roll to feed or rewind, then draw the yellow blade guard across the slotted rail. The fixed axle and captive roll are illustrative. Sheet deformation and severing are omitted.",
+    "size": [
+      378.0,
+      132.0,
+      109.0
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "polymer",
+      "rubber"
+    ],
+    "interactions": [
+      "cut",
+      "feed",
+      "return",
+      "rewind"
+    ],
+    "mechanisms": [
+      "hinge",
+      "slide"
+    ],
+    "controls": [
+      "feed",
+      "cut"
+    ]
+  },
+  {
+    "name": "minnow_hinged_grill_basket",
+    "title": "Minnow hinged grill basket",
+    "prototype": "Raise the upper wire grid, then close it against the lower rack with the long insulated grip. The bottom rack is fixed for testing. No latch, food or heat transfer.",
+    "size": [
+      276.0,
+      370.5,
+      42.0
+    ],
+    "materials": [
+      "steel",
+      "wood",
+      "brass"
+    ],
+    "interactions": [
+      "close",
+      "open"
+    ],
+    "mechanisms": [
+      "hinge"
+    ],
+    "controls": [
+      "open"
+    ]
+  },
+  {
+    "name": "praline_chocolate_ejector_mold",
+    "title": "Praline chocolate ejector mold",
+    "prototype": "Lift the two end tabs together to raise all twelve cavity floors to the rim. Return the insert for filling. No chocolate or release forces.",
+    "size": [
+      253.0,
+      154.0,
+      74.0
+    ],
+    "materials": [
+      "wood",
+      "steel",
+      "brass",
+      "polymer"
+    ],
+    "interactions": [
+      "lift",
+      "return"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "eject"
+    ]
+  },
+  {
+    "name": "camellia_tea_sachet_wringer",
+    "title": "Camellia tea sachet wringer",
+    "prototype": "Slide the right jaw toward the slotted back to squeeze a sachet. Pull out the small cup independently. No tea, bag deformation or fluid simulation.",
+    "size": [
+      191.0,
+      164.0,
+      186.5
+    ],
+    "materials": [
+      "ceramic",
+      "steel",
+      "wood",
+      "brass"
+    ],
+    "interactions": [
+      "press",
+      "pull",
+      "release",
+      "return"
+    ],
+    "mechanisms": [
+      "slide"
+    ],
+    "controls": [
+      "squeeze",
+      "cup_slide"
+    ]
+  }
+]

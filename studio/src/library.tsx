@@ -1,3 +1,4 @@
+import { searchEquipment } from "./prototypes";
 import { searchLabs } from "./labs";
 import { ExtendedBar } from "./reviewPanel";
 import { groupModels, isExtended } from "./modelGroups";
@@ -89,7 +90,9 @@ export function SearchBox() {
   const change = (q: string) => go({ ...route, q, page: undefined }, "replace");
   const hint = route.lab
     ? "Search laboratory models and tasks"
-    : hints[route.section ?? "models"];
+    : route.equipment
+      ? "Search equipment and actions"
+      : hints[route.section ?? "models"];
   return (
     <div className="search" role="search">
       <Search size={20} />
@@ -545,18 +548,28 @@ export function CollectionTabs() {
         <Link
           key={key ?? "all"}
           to={
-            route.lab
-              ? { q: route.q, collection: key }
+            route.lab || route.equipment
+              ? { reuse: route.reuse, q: route.q, collection: key }
               : { ...route, collection: key, page: undefined }
           }
           aria-current={
-            !route.lab && route.collection === key ? "page" : undefined
+            !route.lab && !route.equipment && route.collection === key
+              ? "page"
+              : undefined
           }
         >
           {key ? collections[key] : "All designs"}
         </Link>
       ))}
 
+      {isExtended(route) && (
+        <Link
+          to={{ reuse: "extended", equipment: "all", q: route.q }}
+          aria-current={route.equipment ? "page" : undefined}
+        >
+          Equipment previews ({searchEquipment(route.q).length})
+        </Link>
+      )}
       {!route.reuse && (
         <Link
           to={{ lab: "all", q: route.q }}

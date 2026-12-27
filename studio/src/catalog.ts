@@ -566,6 +566,7 @@ export type Route = Filters & {
   collection?: Collection;
   id?: string;
   lab?: string;
+  equipment?: "all";
   discipline?: string;
   instance?: string;
   from?: string;
@@ -604,6 +605,20 @@ export function readRoute(query: string): Route {
   if (route.reuse) route.reuse = normalizeScope(route.reuse);
   if (route.reuse && !Object.hasOwn(reuseLabels, route.reuse))
     delete route.reuse;
+  if (
+    p.get("equipment") === "all" &&
+    route.reuse === "extended" &&
+    !route.section &&
+    !route.compare &&
+    !p.has("lab")
+  ) {
+    return {
+      reuse: "extended",
+      equipment: "all",
+      ...(route.q && { q: route.q }),
+      ...(route.id && { id: route.id }),
+    };
+  }
   const lab = p.get("lab");
   if (
     lab &&

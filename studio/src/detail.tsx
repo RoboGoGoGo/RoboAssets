@@ -1,3 +1,4 @@
+import { EquipmentControls } from "./equipment";
 import { quince, sliceThickness } from "./prototypes";
 import { StrikePanel } from "./strikePanel";
 import { ReviewNote, ElectronicsNote, inspectedProduct } from "./reviewPanel";
@@ -163,17 +164,19 @@ export function Detail({ item }: { item: Item }) {
     reuse,
     instance: layout && settings.selected ? settings.selected : undefined,
   });
-  const subtitle = parent
-    ? label(parent.name)
-    : back.section === "saved"
-      ? "Saved"
-      : layout
-        ? item.kind === "set"
-          ? "Sets"
-          : "Environments"
-        : isExtended(route)
-          ? reuseLabels.extended
-          : "Asset library";
+  const subtitle = back.equipment
+    ? "Kitchen equipment"
+    : parent
+      ? label(parent.name)
+      : back.section === "saved"
+        ? "Saved"
+        : layout
+          ? item.kind === "set"
+            ? "Sets"
+            : "Environments"
+          : isExtended(route)
+            ? reuseLabels.extended
+            : "Asset library";
   const actions = useRef<((action: object) => void) | undefined>(undefined);
   function update(patch: Partial<Settings>) {
     if ("edits" in patch)
@@ -317,6 +320,13 @@ export function Detail({ item }: { item: Item }) {
                       mm
                     </output>
                   </p>
+                )}
+                {asset && ready && (
+                  <EquipmentControls
+                    asset={asset}
+                    fractions={displayed.fractions}
+                    setPose={(fractions) => update({ fractions })}
+                  />
                 )}
                 <p>
                   Estimated dimensions and masses. Download the GGG to use this

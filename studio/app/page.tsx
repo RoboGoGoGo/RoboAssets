@@ -15,6 +15,7 @@ import {
 import { loadManifest } from "../src/assets";
 import { isExtended } from "../src/modelGroups";
 import { prototypeFor } from "../src/prototypes";
+import { Equipment } from "../src/equipment";
 import { Laboratory } from "../src/laboratory";
 import { labById } from "../src/labs";
 import { Library } from "../src/library";
@@ -164,11 +165,13 @@ function Studio({ catalog }: { catalog: Catalog }) {
         ? "Compare sizes"
         : item
           ? label(item.name)
-          : route.lab
-            ? (labById.get(route.lab)?.title ?? "Laboratory models")
-            : isExtended(route)
-              ? reuseLabels.extended
-              : sections[route.section ?? "models"]) + " · RoboAssets";
+          : route.equipment
+            ? "Kitchen equipment"
+            : route.lab
+              ? (labById.get(route.lab)?.title ?? "Laboratory models")
+              : isExtended(route)
+                ? reuseLabels.extended
+                : sections[route.section ?? "models"]) + " · RoboAssets";
   }, [item, route]);
   useEffect(() => {
     if (!message) return;
@@ -232,6 +235,8 @@ function Studio({ catalog }: { catalog: Catalog }) {
               </Link>
             </div>
           )
+        ) : route.equipment ? (
+          <Equipment />
         ) : route.lab ? (
           <Laboratory />
         ) : route.section === "downloads" ? (
