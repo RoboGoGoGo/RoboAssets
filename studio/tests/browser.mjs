@@ -505,6 +505,13 @@ try {
     await page.locator(".kitchen-info").innerText(),
     /One-wall · Compact/,
   );
+  await button("Show route to mug").click();
+  await button("Show ceiling").click();
+  await button("Hide ceiling").click();
+  await field("Counter setup").selectOption("breakfast");
+  await field("Placement").selectOption("14");
+  await page.waitForURL((url) => url.searchParams.get("placement") === "14");
+  assert.equal(new URL(page.url()).searchParams.get("stock"), "breakfast");
   await link("Environments").click();
   await kitchens.first().waitFor();
   assert.equal(new URL(page.url()).searchParams.get("page"), "2");

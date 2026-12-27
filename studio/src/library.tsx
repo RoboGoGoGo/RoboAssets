@@ -259,7 +259,7 @@ function KitchenPreview({
             loading={eager ? "eager" : "lazy"}
             width={864}
             height={576}
-            src={"/kitchen-previews/" + plan.seed + ".webp"}
+            src={"/kitchen-previews/" + plan.preview + ".webp"}
             alt=""
           />
         </div>

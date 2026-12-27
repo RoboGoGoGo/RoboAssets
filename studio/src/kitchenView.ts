@@ -85,7 +85,26 @@ export async function buildRoom(
       }
     }
   }
-  return { root, patterns, actions: [...actions.keys()], pose };
+  const ceiling = root.getObjectByName("ceiling")!;
+  ceiling.visible = false;
+  const route = new T.Group();
+  const material = new T.MeshBasicMaterial({ color: 0x148372 });
+  const disc = new T.CircleGeometry(0.038, 16);
+  const points = plan.route.map(([x, y]) => new T.Vector3(x, 0.009, -y));
+  for (let i = 1; i < points.length; i++) {
+    const from = points[i - 1],
+      to = points[i];
+    const count = Math.ceil(from.distanceTo(to) / 0.13);
+    for (let j = 1; j <= count; j++) {
+      const mark = new T.Mesh(disc, material);
+      mark.position.lerpVectors(from, to, j / count);
+      mark.rotation.x = -Math.PI / 2;
+      route.add(mark);
+    }
+  }
+  route.visible = false;
+  root.add(route);
+  return { root, patterns, actions: [...actions.keys()], pose, ceiling, route };
 }
 
 export function kitchenView(canvas: HTMLCanvasElement) {
@@ -103,10 +122,12 @@ export function kitchenView(canvas: HTMLCanvasElement) {
   let group: T.Group | undefined;
   let lastPlan: Plan | undefined;
   let version = 0;
+  let showCeiling = false,
+    showRoute = false;
   function fit() {
     controls.target.set(0, 0, 0);
     camera.position
-      .set(0.45, 1.01, 1.35)
+      .set(showCeiling ? 0.12 : 0.45, showCeiling ? 0.01 : 1.01, 1.35)
       .normalize()
       .multiplyScalar(Math.max(3.5, 3.35 / camera.aspect));
     controls.update();
@@ -128,6 +149,17 @@ export function kitchenView(canvas: HTMLCanvasElement) {
   fit();
   return {
     fit,
+    layers(roof: boolean, path: boolean) {
+      const refit = showCeiling !== roof;
+      showCeiling = roof;
+      showRoute = path;
+      if (current) {
+        current.ceiling.visible = roof;
+        current.route.visible = path;
+        if (refit) fit();
+        else draw();
+      }
+    },
     async show(lib: Library, plan: Plan, choices: Recipe["finishes"]) {
       const ticket = ++version;
       const room = await buildRoom(lib, plan, choices);
@@ -140,9 +172,12 @@ export function kitchenView(canvas: HTMLCanvasElement) {
         releaseObject(group);
       }
       current = room;
+      room.ceiling.visible = showCeiling;
+      room.route.visible = showRoute;
       group = stageObject(room.root, room.patterns).group;
       scene.add(group);
-      if (plan !== lastPlan) fit();
+      if (plan.template !== lastPlan?.template || plan.size !== lastPlan?.size)
+        fit();
       lastPlan = plan;
       draw();
       return room.actions;

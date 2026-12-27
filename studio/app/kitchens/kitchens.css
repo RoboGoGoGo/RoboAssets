@@ -77,7 +77,7 @@
   font-size: 14px;
   font-weight: 600;
   flex: 1;
-  min-width: 128px;
+  min-width: min(100%, 128px);
 }
 .kitchen-designer :is(select, input[type="number"]) {
   width: 100%;

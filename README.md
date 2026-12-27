@@ -425,7 +425,7 @@ Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show w
 
 ## Generate a kitchen
 
-[Kitchen designer](http://localhost:3019/kitchens/?seed=20) offers eight US and Canadian kitchen layouts in three sizes. Change seven finishes independently, inspect door and drawer travel, then save the recipe. [Browse all 24 plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans), [get 10,000 recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
+[Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Shuffle the layout, counter setup, object placement or seven finishes independently. Inspect the mobile Panda’s route to the mug and operate the fixtures. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
 
 ~~~python
 import roboassets as ra

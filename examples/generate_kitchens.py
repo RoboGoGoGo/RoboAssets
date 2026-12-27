@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import roboassets as ra
-from roboassets.kitchen_design import SIZES, TEMPLATES, VARIATIONS
+from roboassets.kitchen_design import ORDER, SIZES, STOCK, TEMPLATES, VARIATIONS, plan_seed
 
 
 def scene_glb(places):
@@ -34,32 +34,55 @@ def main():
     parser.add_argument("--recipe", type=Path, help="Replay one saved Studio JSON recipe")
     parser.add_argument("--template", choices=TEMPLATES)
     parser.add_argument("--size", choices=SIZES)
+    parser.add_argument("--stock", choices=STOCK)
+    parser.add_argument("--placement", type=int, choices=range(25))
+    parser.add_argument(
+        "--balanced", action="store_true", help="Interleave all floor plans, starting at cycle zero"
+    )
     parser.add_argument("--finish", action="append", default=[], metavar="ROLE=NAME")
     parser.add_argument("--format", choices=("recipes", "zip", "glb"), default="recipes")
     args = parser.parse_args()
     if args.count < 1 or args.seed < 0 or args.seed + args.count > VARIATIONS:
         parser.error(f"Choose a positive count and seeds within 0..{VARIATIONS - 1}")
+    pinned = args.template or args.size or args.finish or args.stock or args.placement is not None
+    if args.balanced and (pinned or args.seed or args.recipe):
+        parser.error("--balanced requires unpinned layouts, starting at zero")
     if args.recipe:
-        if args.count != 1 or args.seed or args.template or args.size or args.finish:
+        if args.count != 1 or args.seed or pinned:
             parser.error("Use --recipe on its own with --format and an output directory")
         saved = ra.kitchen_recipe(**json.loads(args.recipe.read_text()))
         seeds = [saved["seed"]]
+    elif args.balanced:
+        seeds = (plan_seed(i % len(ORDER), i // len(ORDER)) for i in range(args.count))
     else:
         seeds = range(args.seed, args.seed + args.count)
     try:
         fixed = dict(pair.split("=", 1) for pair in args.finish)
 
         def recipe(seed):
-            return ra.kitchen_recipe(seed, template=args.template, size=args.size, finishes=fixed)
+            return ra.kitchen_recipe(
+                seed,
+                template=args.template,
+                size=args.size,
+                finishes=fixed,
+                stock=args.stock,
+                placement=args.placement,
+            )
 
         recipe(args.seed)
-        if args.count > 1 and (args.template or args.size or fixed):
+        if args.count > 1 and pinned:
             # Pinned fields can collapse different seeds into one scene.
             seen = set()
             seeds = []
             for seed in range(args.seed, VARIATIONS):
                 row = recipe(seed)
-                key = (row["template"], row["size"], *row["finishes"].values())
+                key = (
+                    row["template"],
+                    row["size"],
+                    row["stock"],
+                    row["placement"],
+                    *row["finishes"].values(),
+                )
                 if key not in seen:
                     seen.add(key)
                     seeds.append(seed)

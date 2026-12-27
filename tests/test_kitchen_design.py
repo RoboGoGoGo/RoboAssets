@@ -1,16 +1,29 @@
 """The Studio preview and physics builder consume the same authored kitchens."""
 
 import json
-from itertools import combinations
+from itertools import combinations, pairwise
 from pathlib import Path
 from zipfile import ZipFile
 
+import numpy as np
 import pytest
 from test_environments import _boxes, _intersects
-from test_home_kitchen import _fixture_sweeps
+from test_home_kitchen import _fixture_sweeps, _hits, _obstacles
 
 import roboassets as ra
-from roboassets.kitchen_design import _ROLES, FINISHES, SIZES, TEMPLATES, VARIATIONS, _layout
+from roboassets.kitchen_design import (
+    _ROLES,
+    FINISHES,
+    ORDER,
+    SIZES,
+    STOCK,
+    TEMPLATES,
+    VARIATIONS,
+    _arrange,
+    _layout,
+    mug_route,
+    plan_seed,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PLANS = len(SIZES) * len(TEMPLATES)
@@ -18,21 +31,31 @@ PLANS = len(SIZES) * len(TEMPLATES)
 
 def test_recipe_space():
     # Every geometry gets every palette exactly once, without counting seed labels.
-    assert VARIATIONS == 276480
-    for i in range(PLANS):
+    assert len(TEMPLATES) == 30 and PLANS == 150 and len(set(ORDER)) == PLANS
+    assert VARIATIONS == 1728000
+    assert ra.kitchen_recipe(18279)["template"] == "peninsula"
+    seeds = bytearray(VARIATIONS)
+    for i, (template, index) in enumerate(ORDER):
         palettes = set()
-        for seed in range(i, VARIATIONS, PLANS):
+        for cycle in range(VARIATIONS // PLANS):
+            seed = plan_seed(i, cycle)
             r = ra.kitchen_recipe(seed)
-            assert (r["template"], r["size"]) == (
-                TEMPLATES[i % len(TEMPLATES)],
-                SIZES[i // len(TEMPLATES)],
-            )
+            assert (r["template"], r["size"]) == (template, SIZES[index])
             palettes.add(tuple(r["finishes"].values()))
+            seeds[seed] = 1
         assert len(palettes) == VARIATIONS // PLANS
+    assert all(seeds)
 
 
-@pytest.mark.parametrize("seed", range(PLANS))
-def test_design(seed):
+@pytest.fixture(scope="module")
+def manifest():
+    with ZipFile(ROOT / "studio/public/kitchens.zip") as archive:
+        return json.loads(archive.read("index.json"))
+
+
+@pytest.mark.parametrize("number", range(PLANS))
+def test_design(number, manifest):
+    seed = plan_seed(number)
     room = ra.kitchen(seed)
     assert room.aisle >= 1.2192
     assert room.recipe() == ra.kitchen_recipe(seed)
@@ -55,11 +78,12 @@ def test_design(seed):
         0.762
     )
     assert by_name["cabinet"].bounds[1, 2] == pytest.approx(0.9144)
-    with ZipFile(ROOT / "studio/public/kitchens.zip") as archive:
-        manifest = json.loads(archive.read("index.json"))
-    plan = manifest["plans"][seed]
+    plan = manifest["plans"][number]
+    assert plan["seed"] == seed
+    assert plan["route"] == [list(v) for v in mug_route(room.places)]
     assert plan["template"] == room.template and plan["size"] == room.size
     base, _ = _layout(room.template, SIZES.index(room.size))
+    base = _arrange(base, room.stock, room.placement)
     for row, p, source in zip(plan["rows"], room.places, base, strict=True):
         model = manifest["models"][row["model"]]
         assert (row["name"], tuple(row["center"]), row["yaw"]) == (p.name, p.center, p.yaw)
@@ -105,6 +129,9 @@ def test_pinned_recipe_and_native_layout(tmp_path):
         {"seed": VARIATIONS},
         {"template": "bogus"},
         {"size": "xs"},
+        {"stock": "bad"},
+        {"placement": 25},
+        {"placement": True},
         {"finishes": {"counter": "bad"}},
         {"finishes": {"missing": "cream"}},
     ],
@@ -112,3 +139,113 @@ def test_pinned_recipe_and_native_layout(tmp_path):
 def test_reject_invalid_recipes(options):
     with pytest.raises(ValueError):
         ra.kitchen(**options)
+
+
+@pytest.mark.parametrize("number", range(PLANS))
+def test_object_arrangements(number, manifest):
+    base, _ = _layout(*ORDER[number])
+    plan = manifest["plans"][number]
+    # Only three supply models, the mug and the produce change. The mug and
+    # produce have disjoint support surfaces, so exercise each independent set.
+    fixed = {
+        p.name: _boxes(p) for p in base if p.asset.name not in ("cortado_mug", "tomato", "lemon")
+    }
+    seen = set()
+    for stock in STOCK:
+        for n in range(25):
+            places = _arrange(base, stock, n)
+            changed = [p for p in places if p.name not in fixed]
+            seen.add(tuple((p.asset.name, p.center) for p in changed))
+            for p in changed:
+                if p.name in plan["stocks"][stock]:
+                    key = plan["stocks"][stock][p.name]
+                    assert manifest["models"][key]["name"] == p.asset.name
+                else:
+                    assert plan["positions"][n][p.name] == list(p.center)
+            if n >= 5 and (stock != "everyday" or n % 5):
+                continue
+            groups = {p.name: _boxes(p) for p in changed}
+            for a, b in combinations(groups, 2):
+                assert not _intersects(groups[a], groups[b]), (stock, n, a, b)
+            for a, group in groups.items():
+                for b, blocks in fixed.items():
+                    assert not _intersects(group, blocks), (stock, n, a, b)
+    assert len(seen) == 100
+
+
+@pytest.fixture(scope="module")
+def mug_motion():
+    """Cache the moving arm in its dock frame for all rooms."""
+    robot = ra.robots.load_robot("mobile_panda")
+    root = ra.Place("mobile_panda", robot.asset, yaw=np.pi).root
+    raised = {"torso": 0.2024}
+    grasp = {**robot.poses["grasp"], **raised}
+    lift = robot.poses["lift"]
+
+    def opened(pose):
+        return {**pose, "finger_joint1": 0.0, "finger_joint2": 0.0}
+
+    above = opened({**lift, "torso": lift["torso"] + 0.0144})
+    steps = [{}, raised, above, opened(grasp), grasp]
+    # Group by part to reject obstacles outside that part's entire swept box.
+    paths = {b: [] for b in robot.asset.parts if b.visible}
+    for a, b in pairwise(steps):
+        for u in np.linspace(0, 1, 16):
+            q = {k: (1 - u) * a.get(k, 0) + u * b.get(k, 0) for k in a.keys() | b.keys()}
+            poses = robot.part_poses(q)
+            for part, frames in paths.items():
+                m = root @ poses[part.name]
+                if not frames or not np.array_equal(m, frames[-1]):
+                    frames.append(m)
+    sweeps = []
+    for part, frames in paths.items():
+        poses = np.stack(frames)
+        centers = poses[:, :3, 3]
+        half = abs(poses[:, :3, :3]) @ part.half
+        sweeps.append((part, frames, (centers - half).min(0), (centers + half).max(0)))
+    return robot, grasp, sweeps
+
+
+@pytest.mark.parametrize("number", range(PLANS))
+def test_robot_access(number, mug_motion):
+    robot, q, sweeps = mug_motion
+    base, _ = _layout(*ORDER[number])
+    # An enclosing circle for the stowed robot also covers in-place turns.
+    assert np.linalg.norm(np.abs(robot.asset.bounds[:, :2]).max(0)) < 0.495
+    for n in range(5):
+        places = _arrange(base, "everyday", n)
+        mug = next(p for p in places if p.name == "cortado_mug")
+        path = np.array(mug_route(places))
+        obs = _obstacles(places, "mobile_panda")
+        c, h, names = obs
+        for a, b in zip(path[:2], path[1:3], strict=True):
+            near = (
+                (c[:, 2] - h[:, 2] < 1.46)
+                & (c[:, 2] + h[:, 2] > 0)
+                & np.all(abs(c[:, :2] - (a + b) / 2) < h[:, :2] + 0.495 + abs(a - b) / 2, axis=1)
+            )
+            assert not near.any(), set(names[near])
+        dock = ra.Place("mobile_panda", robot.asset, (*path[-1], 0), np.pi)
+        # At docking the robot no longer turns. Sweep each stowed part along +Y.
+        centers, halves = _boxes(dock)
+        travel = (path[-1, 1] - path[-2, 1]) / 2
+        delta = np.array([0, travel, 0])
+        assert not _intersects((centers - delta, halves + delta), (c, h))
+        for side in ("left", "right"):
+            target = dock.root @ np.r_[robot.interaction_points(q)[side + "_contact"], 1]
+            np.testing.assert_allclose(
+                target[:3], mug.interaction_points()[side + "_side"], atol=1e-9
+            )
+        for part, frames, lo, hi in sweeps:
+            nearby = ((c + h > lo + dock.center) & (c - h < hi + dock.center)).all(axis=1)
+            if not nearby.any():
+                continue
+            obstacles = c[nearby], h[nearby], names[nearby]
+            for m in frames:
+                hits = _hits(obstacles, m[:3, :3], m[:3, 3] + dock.center, part.half)
+                if hits:
+                    assert hits == {"cortado_mug"} and part.name in ("left_pad", "right_pad"), (
+                        n,
+                        part.name,
+                        hits,
+                    )

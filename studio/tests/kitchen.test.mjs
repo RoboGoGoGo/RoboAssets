@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Box3, Vector3 } from "three";
-import { decodeKitchen, recipeFor, readKitchen } from "../src/kitchen.ts";
+import {
+  arrangePlan,
+  decodeKitchen,
+  recipeFor,
+  readKitchen,
+} from "../src/kitchen.ts";
+import { strFromU8, unzipSync } from "fflate";
 import { gunzipSync } from "node:zlib";
 import { createCatalog, pageSize } from "../src/catalog.ts";
 import { designerLink, environmentCards } from "../src/kitchenGallery.ts";
@@ -12,11 +18,13 @@ import { releaseObject, stageObject } from "../src/lighting.ts";
 
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
 test("kitchen seeds reproduce the Python recipe and surface overrides", () => {
-  assert.equal(lib.plans.length, 24);
-  assert.equal(lib.count, 276480);
+  assert.equal(lib.plans.length, 150);
+  assert.equal(lib.count, 1728000);
   const recipe = recipeFor(lib, 18279);
   assert.deepEqual(recipe, {
     seed: 18279,
+    stock: "breakfast",
+    placement: 15,
     template: "peninsula",
     size: "standard",
     finishes: {
@@ -50,10 +58,15 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
     close() {},
   });
   try {
-    for (const [i, p] of lib.plans.entries()) {
-      const recipe = recipeFor(lib, i);
+    for (const p of lib.plans) {
+      const recipe = recipeFor(lib, p.seed);
+      assert.equal(recipe.template, p.template);
+      assert.equal(recipe.size, p.size);
       const room = await buildRoom(lib, p, recipe.finishes);
-      assert.equal(room.root.children.length, p.rows.length);
+      assert.equal(room.root.children.length, p.rows.length + 1);
+      assert.equal(room.ceiling.visible, false);
+      assert.equal(room.route.visible, false);
+      assert(room.route.children.length > 4);
       const bounds = new Box3().setFromObject(room.root, true);
       assert(bounds.max.y > 2.4);
       for (const row of p.rows) {
@@ -82,7 +95,7 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
   }
 });
 
-test("Environments page 2 opens every pictured plan in Kitchen designer", () => {
+test("Environments features 24 templates on page 2 and links every plan to its preview", () => {
   const catalog = createCatalog(
     JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
   );
@@ -96,15 +109,18 @@ test("Environments page 2 opens every pictured plan in Kitchen designer", () => 
   assert.equal(cards.length, result.length + lib.plans.length);
   const second = cards.slice(pageSize, 2 * pageSize);
   const images = new Set();
-  for (const [i, card] of second.entries()) {
+  assert.equal(new Set(second.map((card) => card.template)).size, pageSize);
+  const gallery = cards.filter((card) => card.kind === "kitchen");
+  for (const card of gallery) {
+    const i = card.preview;
     assert.equal(card.kind, "kitchen");
-    assert.equal(card.seed, i);
+    assert.equal(card.seed, lib.plans[i].seed);
     const link = new URL(designerLink(route, card.seed), "http://localhost");
     assert.equal(link.pathname, "/kitchens/");
     assert.equal(link.searchParams.get("page"), "2");
     const recipe = readKitchen(lib, link.searchParams);
     assert.equal(recipe.size, card.size);
-    assert.equal(recipe.seed, i);
+    assert.equal(recipe.seed, card.seed);
     assert(card.search.includes(recipe.template.replaceAll("_", " ")));
     const image = readFileSync("public/kitchen-previews/" + i + ".webp");
     checkPreview(image, "environment", card.title);
@@ -116,10 +132,14 @@ test("Environments page 2 opens every pictured plan in Kitchen designer", () => 
       ...route,
       q,
     });
-  assert.deepEqual(search("kitchen plans"), second);
-  assert.deepEqual(search("compact galley"), [second[1]]);
-  assert.equal(search("kitchen plans french door").length, 8);
-  assert.equal(search("kitchen plans island").length, 9);
+  assert.deepEqual(search("kitchen plans"), gallery);
+  assert.deepEqual(
+    search("compact galley").map((c) => c.seed),
+    [1],
+  );
+  assert.equal(new Set(second.map((card) => card.size)).size, 5);
+  assert.equal(search("kitchen plans french door").length, 60);
+  assert(search("kitchen plans island").length >= 60);
   assert.equal(search("kitchen plans missing-xyz").length, 0);
   for (const sort of ["small", "large"]) {
     const widths = environmentCards(result, { ...route, sort }).map((card) =>
@@ -130,4 +150,51 @@ test("Environments page 2 opens every pictured plan in Kitchen designer", () => 
       widths.toSorted((a, b) => (sort === "small" ? a - b : b - a)),
     );
   }
+});
+
+test("Stock and placement overrides move the route and objects independently", () => {
+  const plan = lib.plans[37];
+  const recipe = readKitchen(
+    lib,
+    new URLSearchParams("seed=" + plan.seed + "&stock=produce&placement=14"),
+  );
+  const updated = arrangePlan(plan, recipe);
+  const byName = (p, name) => p.rows.find((row) => row.name === name);
+  assert.equal(
+    lib.models[byName(updated, "coffee_supply_0").model].name,
+    "pear",
+  );
+  assert.equal(
+    lib.models[byName(plan, "coffee_supply_0").model].name,
+    "tea_tin",
+  );
+  assert.equal(
+    byName(updated, "tomato").center[2],
+    byName(plan, "tomato").center[2] + 0.019,
+  );
+  assert.deepEqual(updated.route[0], plan.route[0]);
+  assert(
+    Math.abs(updated.route.at(-1)[0] - plan.route.at(-1)[0] + 0.052) < 1e-9,
+  );
+  assert.equal(
+    recipeFor(lib, lib.count - 1).template,
+    lib.plans.at(-1).template,
+  );
+});
+
+test("the 10,000 published recipes replay independently of palette changes", () => {
+  const files = unzipSync(readFileSync("../docs/kitchen-recipes.zip"));
+  const examples = strFromU8(files["recipes.jsonl"]).trim().split("\n");
+  const layouts = new Set(),
+    scenes = new Set();
+  for (const line of examples) {
+    const row = JSON.parse(line);
+    assert.deepEqual(recipeFor(lib, row.seed), row);
+    const key = [row.template, row.size].join("/");
+    layouts.add(key);
+    scenes.add([key, row.stock, row.placement].join("/"));
+  }
+  assert.equal(examples.length, 10000);
+  assert.equal(scenes.size, examples.length);
+  assert.equal(layouts.size, 150);
 });

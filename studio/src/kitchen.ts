@@ -8,6 +8,8 @@ export type Surface = {
 };
 export type Recipe = {
   seed: number;
+  stock: string;
+  placement: number;
   template: string;
   size: string;
   finishes: Record<string, string>;
@@ -16,6 +18,10 @@ export type Plan = {
   template: string;
   size: string;
   aisle: number;
+  seed: number;
+  stocks: Record<string, Record<string, string>>;
+  positions: Record<string, XYZ>[];
+  route: [number, number][];
   rows: { name: string; model: string; center: XYZ; yaw: number }[];
 };
 export type Joint = {
@@ -27,6 +33,7 @@ export type Joint = {
 };
 export type Library = {
   count: number;
+  original: number;
   models: Record<
     string,
     { name: string; slots: Record<string, string>; controls: Joint[] }
@@ -42,18 +49,25 @@ export function decodeKitchen(data: Uint8Array): Library {
 export function recipeFor(lib: Library, seed: number): Recipe {
   if (!Number.isInteger(seed) || seed < 0 || seed >= lib.count)
     throw RangeError("Invalid kitchen seed");
-  const i = seed % lib.plans.length;
+  const palettes = lib.count / lib.plans.length;
+  const start = seed < lib.original * palettes ? 0 : lib.original;
+  const block = start ? lib.plans.length - start : lib.original;
+  const local = seed - start * palettes;
+  const i = start + (local % block);
+  const cycle = Math.floor(local / block);
+  const stocks = Object.keys(lib.plans[i].stocks);
+  const stock = stocks[cycle % stocks.length];
+  const placement =
+    Math.floor(cycle / stocks.length) % lib.plans[i].positions.length;
   const { template, size } = lib.plans[i];
-  let value =
-    (Math.floor(seed / lib.plans.length) * 7919 + i * 3571) %
-    (lib.count / lib.plans.length);
+  let value = (cycle * 7919 + i * 3571) % palettes;
   const finishes: Record<string, string> = {};
   for (const [role, options] of Object.entries(lib.finishes)) {
     const names = Object.keys(options);
     finishes[role] = names[value % names.length];
     value = Math.floor(value / names.length);
   }
-  return { seed, template, size, finishes };
+  return { seed, template, size, finishes, stock, placement };
 }
 export function readKitchen(lib: Library, params: URLSearchParams) {
   const seed = Number(params.get("seed") ?? 20);
@@ -67,6 +81,15 @@ export function readKitchen(lib: Library, params: URLSearchParams) {
     recipe.template = template!;
     recipe.size = size!;
   }
+  const stock = params.get("stock");
+  const placement = Number(params.get("placement") ?? NaN);
+  if (stock && Object.hasOwn(lib.plans[0].stocks, stock)) recipe.stock = stock;
+  if (
+    Number.isInteger(placement) &&
+    placement >= 0 &&
+    placement < lib.plans[0].positions.length
+  )
+    recipe.placement = placement;
   for (const role of Object.keys(lib.finishes)) {
     const choice = params.get(role);
     if (choice && Object.hasOwn(lib.finishes[role], choice))
@@ -93,3 +116,18 @@ export const kitchenLabel = (s: string) =>
 
 // Carry only library controls through recipe edits and back to Environments.
 export const galleryKeys = ["page", "q", "sort", "view"] as const;
+
+export function arrangePlan(plan: Plan, { stock, placement }: Recipe): Plan {
+  const models = plan.stocks[stock];
+  const centers = plan.positions[placement];
+  const dx = centers.cortado_mug[0] - plan.positions[0].cortado_mug[0];
+  return {
+    ...plan,
+    rows: plan.rows.map((row) => ({
+      ...row,
+      model: models[row.name] ?? row.model,
+      center: centers[row.name] ?? row.center,
+    })),
+    route: plan.route.map(([x, y], i) => [i >= 2 ? x + dx : x, y]),
+  };
+}

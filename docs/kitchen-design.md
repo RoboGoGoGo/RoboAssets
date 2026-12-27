@@ -1,14 +1,18 @@
 # Kitchen designer
 
-Open [Environments, page 2](http://localhost:3019/?section=environments&page=2) in Studio or select [24 kitchen plans](http://localhost:3019/?section=environments&q=kitchen+plans) above the gallery. Each card opens the pictured layout, size and finishes in [Kitchen designer](http://localhost:3019/kitchens/?seed=20). Search for a layout, size or object, such as `compact galley` or `French door`. The Environments link returns to your gallery page and search.
+Open [Environments, page 2](http://localhost:3019/?section=environments&page=2) in Studio or select [150 kitchen plans](http://localhost:3019/?section=environments&q=kitchen+plans) above the gallery. Each card opens the pictured layout, size and finishes in [Kitchen designer](http://localhost:3019/kitchens/?seed=276493). Search for a layout, size or object, such as `compact galley` or `French door`. The Environments link returns to your gallery page and search.
 
-**Random kitchen** changes the plan and finishes. **Shuffle finishes** keeps the current template and size. To make a single change, choose a material from the seven menus. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
+Page 2 features 24 different templates across all five sizes. The filtered gallery includes every template and size. The 44 fixed rooms are still separate assets.
 
-**Save recipe** records the seed, layout, size and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
+**Random kitchen** changes the whole recipe. **Shuffle layout**, **Shuffle setup**, **Move objects** and **Shuffle finishes** change one aspect at a time. The counter setups are everyday, breakfast, produce and baking. Each changes three supplies around the coffee station. The 25 placements combine five mug positions with five tomato and lemon arrangements on the counter and cutting board.
 
-[Download 10,000 example recipes](kitchen-recipes.zip) or [view the full gallery](kitchen-layouts.jpg). Each row in `recipes.jsonl` is a complete Python input. The examples use seeds 0 through 9,999.
+**Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
 
-![Three sizes of all eight kitchen plans, each with a different finish selection](kitchen-layouts.jpg)
+**Save recipe** records the seed, layout, size, stock, placement and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
+
+[Download 10,000 example recipes](kitchen-recipes.zip) or [compare the 30 standard-size layouts](kitchen-layouts.jpg). Each row in `recipes.jsonl` is a complete Python input. The balanced sample visits all 150 floor plans, with 66 or 67 setups per plan. Each row has a distinct combination of template, size, counter setup and placement before considering colors.
+
+![Thirty standard-size kitchens with different station schedules and finishes](kitchen-layouts.jpg)
 
 ## What varies
 
@@ -23,26 +27,42 @@ Open [Environments, page 2](http://localhost:3019/?section=environments&page=2) 
 | `wet_island` | Sink and dishwasher in the island facing the cooking wall |
 | `peninsula` | A return connects the breakfast counter to the sink run |
 
-Each template has compact, standard and generous versions. These change room dimensions, cabinet widths, appliance selection and tools. The three refrigerator types are top-freezer, panel-front and French-door. The cooking vessels sit on the large rings and the other cookware sits in cabinets. The mobile Panda is an independent body.
+The 22 additional templates use the same construction system. They vary the station sequence, which wall or island carries the working fixtures, and the use of the space across the entry. The [station schedules](../src/roboassets/kitchen_plans.py) give the exact arrangement of each plan.
 
-The 24 physical plans each support 11,520 finish combinations. Base cabinets, uppers, counters, floors, backsplash, pulls and appliances have 8, 5, 4, 4, 3, 3 and 2 choices respectively. Seeds 0–276,479 visit every combination once. The same geometry can be used for appearance variation without changing friction, mass or contacts. Patterns are renderer dependent. The generated scenes stay outside the fixed catalog counts.
+| Arrangement | Additional templates |
+| --- | --- |
+| Single run with open larder or dining table | `studio_alcove`, `loft_dining` |
+| Opposing runs with shelves, dining nook or pantry | `railroad_flat`, `condo_gallery`, `townhouse_passage` |
+| Corner with sink or range on the return | `cottage_breakfast`, `bungalow_dining`, `ranch_corner`, `garden_flat` |
+| Three runs with a separate entry aisle | `courtyard`, `split_level`, `craftsman`, `suburban_horseshoe` |
+| Work island with seating | `farmhouse_table`, `loft_breakfast`, `ranch_prep_island`, `family_baking`, `corner_breakfast` |
+| Washing island | `great_room`, `chef_island` |
+| Attached breakfast bar | `townhouse_bar`, `family_peninsula` |
+
+Each template has compact, standard, generous, wide and grand versions. “Wide” describes the aisle allowance. A narrower refrigerator can reduce the overall room width. These change room dimensions, cabinet widths, appliance selection and tools. The three refrigerator types are top-freezer, panel-front and French-door. The cooking vessels sit on the large rings and the other cookware sits in cabinets. The mobile Panda is an independent body.
+
+The 150 physical plans each support 11,520 finish combinations. Base cabinets, uppers, counters, floors, backsplash, pulls and appliances have 8, 5, 4, 4, 3, 3 and 2 choices respectively. Seeds 0–1,727,999 visit each plan and finish combination once. Seeds 0–276,479 retain the original template, size and palette mapping with the revised architecture and furnishings. New plans start at 276,480. Counter setup and placement are derived from the seed and can be overridden separately. Studio numbers placements 1–25 and the recipe stores 0–24. The same geometry can be used for appearance variation without changing friction, mass or contacts. Patterns are renderer dependent. The generated scenes stay outside the fixed catalog counts.
 
 ## Dimensions and limits
 
 The designs use 24-inch base depth, 36-inch work height and 15-inch upper depth. References include the [US SEKTION cabinet guide](https://www.ikea.com/us/en/files/pdf/e5/d4/e5d4911b/sektion-bw_mar_2026.pdf) and [Canadian SEKTION sizes](https://www.ikea.com/ca/en/p/sektion-base-cabinet-white-80265398/). The range is 30 inches wide. The large refrigerator uses the existing 912 mm model, comparable in width to [36-inch French-door refrigerators](https://www.whirlpool.com/blog/kitchen/large-capacity-refrigerators.html).
 
-The nominal work aisle setting is 60, 69 or 78 inches. It sets the spacing of opposing runs in the galley and freestanding island plans. In open and return layouts it is a planning allowance. Appliance handles, doors and the robot occupy part of the space. For context, the [NKBA planning guidelines, work aisle section](https://nkba-ps.com/images/downloads/Awards/nkba_kitchen_planning_guidelines_pre_2023.pdf#page=5) recommend 42 inches for one cook and 48 for multiple cooks.
+The nominal work aisle setting is 60, 69, 78, 81 or 84 inches. It sets the spacing of opposing runs in the galley and freestanding island plans. In open and return layouts it is a planning allowance. Appliance handles, doors and the robot occupy part of the space. For context, the [NKBA planning guidelines, work aisle section](https://nkba-ps.com/images/downloads/Awards/nkba_kitchen_planning_guidelines_pre_2023.pdf#page=5) recommend 42 inches for one cook and 48 for multiple cooks.
 
-These are generic US and Canadian residential layouts for simulation. The room is a cutaway. Cabinet doors, drawers, appliance doors and taps have joints. Windows, outlets, hood and lights are visual fixtures. Water, heating, electrical service and ventilation are outside the simulation. Collision checks cover initial placements and one moving fixture at a time. Recheck simultaneous operations, access paths and robot reach for your task. The layouts have no building-code or installation certification.
+These are generic US and Canadian residential layouts for simulation. The [IKEA Canada layout guide](https://www.ikea.com/ca/en/customer-service/knowledge/articles/f0da8b9c-6318-4c8c-9dee-6c668f6c9310.html) informed the run types and the [corner kitchen examples](https://www.ikea.com/ca/en/rooms/kitchen/gallery/l-shaped-kitchens-pubec5cf310/) informed connections to dining areas. The room dimensions and station sequences are authored estimates. The front remains open for inspection. The ceiling, downlights, cased entry, window openings and other trim are included in native layouts. Gallery previews hide the ceiling. Cabinet doors, drawers, appliance doors and taps have joints. Windows, outlets, hood and lights are visual fixtures. Water, heating, electrical service and ventilation are outside the simulation. Collision checks cover initial placements and one moving fixture at a time. For each floor plan and mug position the access test checks base clearance during travel and turns, the straight docking sweep, an interpolated reach and both gripper contacts. The test uses the everyday setup with doors closed. The route is a geometric check. It does not simulate driving dynamics, lift the mug or validate simultaneous fixture operations. Recheck changed objects, robot bodies and tasks. The layouts have no building-code or installation certification.
+
+## Review coverage
+
+The [review sheet](kitchen-review.csv) lists the 150 plans, estimated floor dimensions in millimetres, station sequences, object counts and preview checksums. The batch extends eight layouts to 30 and three sizes to five. No individual product IDs were added to Active. All plans were inspected in the cutaway renders. The fixture sweeps, mobile base clearance and gripper alignments were checked programmatically. The standard-size comparison above shows one variant per template. Window glazing is a colored surface and the surrounding rooms beyond each opening are omitted.
 
 ## Generate and replay
 
 Run from the RoboAssets module with the package installed. GLB export uses the exchange extra.
 
 ~~~sh
-python examples/generate_kitchens.py build/sample --count 10000
+python examples/generate_kitchens.py build/sample --balanced --count 10000
 python examples/generate_kitchens.py build/galley --template galley --size compact --finish fronts=navy --count 1000
-python examples/generate_kitchens.py build/native --seed 20 --count 4 --format zip
+python examples/generate_kitchens.py build/native --seed 276493 --stock breakfast --placement 14 --count 4 --format zip
 python examples/generate_kitchens.py build/render --recipe kitchen_20.json --format glb
 ~~~
 
@@ -50,9 +70,12 @@ Each command writes a new recipe file and refuses to overwrite it. With pinned c
 
 ~~~python
 import json
-import roboassets as ra
 
-room = ra.kitchen(20, finishes={"fronts": "navy", "counter": "quartz"})
+import roboassets as ra
+from roboassets.kitchen_design import mug_route
+
+room = ra.kitchen(276493, stock="produce", placement=14, finishes={"fronts": "navy", "counter": "quartz"})
+print(mug_route(room.places))
 ra.save_layout("my_kitchen.zip", "kitchen", room.places)
 
 with open("recipes.jsonl") as stream:
@@ -63,4 +86,4 @@ with open("recipes.jsonl") as stream:
             break
 ~~~
 
-Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. See [the generator](../src/roboassets/kitchen_design.py) for the available finish names. After changing templates, run `python examples/export_kitchen_studio.py` to refresh the shared Studio meshes, placements and gallery index. Gallery previews in `studio/public/kitchen-previews/` are 864 × 576 WebP renders named by seed (0–23). The packaged viewer uses the same finish keys and seeds.
+Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. See [the generator](../src/roboassets/kitchen_design.py) for the available finish names. After changing templates, run `python examples/export_kitchen_studio.py` to refresh the shared Studio meshes, placements and gallery index. Run `python examples/render_kitchen_previews.py` with Blender on your path to rebuild 864 × 576 WebP gallery images. Pass plan indices such as `37 59` to render a subset. The index in the preview filename is the position in `studio/data/kitchen-plans.json`, which also stores the seed to use for replay. The packaged viewer uses the same finish keys and seeds.

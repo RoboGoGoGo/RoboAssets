@@ -6,7 +6,19 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from roboassets.exchange import _glb
-from roboassets.kitchen_design import _ROLES, FINISHES, SIZES, TEMPLATES, VARIATIONS, _layout
+from roboassets.kitchen_design import (
+    _ROLES,
+    FINISHES,
+    ORDER,
+    ORIGINAL,
+    SIZES,
+    STOCK,
+    VARIATIONS,
+    _arrange,
+    _layout,
+    mug_route,
+    plan_seed,
+)
 
 TARGET = Path(__file__).resolve().parents[1] / "studio/public/kitchens.zip"
 
@@ -25,52 +37,78 @@ def build(path):
         for name in ("LICENSE", "LICENSE-CONTENT"):
             write(name, (root / name).read_bytes())
         write("panda.NOTICE.txt", (root / "src/roboassets/data/panda.NOTICE.txt").read_bytes())
-        for index, size in enumerate(SIZES):
-            for template in TEMPLATES:
-                places, aisle = _layout(template, index)
-                shell = next(p.asset for p in places if p.name == "kitchen_shell")
-                floor = next(b for b in shell.parts if b.name == "subfloor")
-                gallery.append(
+
+        def row(p):
+            a = p.asset
+            if a not in assets:
+                key = str(len(assets))
+                assets[a] = key
+                write(key + ".glb", _glb(a))
+                models[key] = {
+                    "name": a.name,
+                    "slots": {b.name: _ROLES[b.finish] for b in a.parts if b.finish in _ROLES},
+                    "controls": [
+                        {
+                            "name": j.name,
+                            "axis": j.axis,
+                            "pivot": j.pivot,
+                            "travel": j.travel,
+                            "nodes": [b.name for b in a.parts if b.visible and b.link == j.name],
+                        }
+                        for j in a.joints
+                        if a.name != "mobile_panda"
+                    ],
+                }
+            return {"name": p.name, "model": assets[a], "center": p.center, "yaw": p.yaw}
+
+        for number, (template, index) in enumerate(ORDER):
+            size = SIZES[index]
+            seed = plan_seed(number)
+            base, aisle = _layout(template, index)
+            places = _arrange(base, "everyday", 0)
+            shell = next(p.asset for p in places if p.name == "kitchen_shell")
+            floor = next(b for b in shell.parts if b.name == "subfloor")
+            gallery.append(
+                {
+                    "template": template,
+                    "seed": seed,
+                    "size": size,
+                    "width": round(floor.size[0] * 1000),
+                    "depth": round(floor.size[1] * 1000),
+                    "objects": " ".join(sorted({p.asset.name for p in places})),
+                }
+            )
+            rows = [row(p) for p in places]
+            stocks = {}
+            for stock in STOCK:
+                stocked = _arrange(base, stock, 0)
+                stocks[stock] = {
+                    p.name: row(p)["model"] for p in stocked if p.name.startswith("coffee_supply_")
+                }
+            positions = []
+            for placement in range(25):
+                positions.append(
                     {
-                        "template": template,
-                        "size": size,
-                        "width": round(floor.size[0] * 1000),
-                        "depth": round(floor.size[1] * 1000),
-                        "objects": " ".join(sorted({p.asset.name for p in places})),
+                        p.name: p.center
+                        for p in _arrange(base, "everyday", placement)
+                        if p.asset.name in ("cortado_mug", "tomato", "lemon")
                     }
                 )
-                rows = []
-                for p in places:
-                    a = p.asset
-                    if a not in assets:
-                        key = str(len(assets))
-                        assets[a] = key
-                        write(key + ".glb", _glb(a))
-                        models[key] = {
-                            "name": a.name,
-                            "slots": {
-                                b.name: _ROLES[b.finish] for b in a.parts if b.finish in _ROLES
-                            },
-                            "controls": [
-                                {
-                                    "name": j.name,
-                                    "axis": j.axis,
-                                    "pivot": j.pivot,
-                                    "travel": j.travel,
-                                    "nodes": [
-                                        b.name for b in a.parts if b.visible and b.link == j.name
-                                    ],
-                                }
-                                for j in a.joints
-                                if a.name != "mobile_panda"
-                            ],
-                        }
-                    rows.append(
-                        {"name": p.name, "model": assets[a], "center": p.center, "yaw": p.yaw}
-                    )
-                plans.append({"template": template, "size": size, "aisle": aisle, "rows": rows})
+            plans.append(
+                {
+                    "template": template,
+                    "size": size,
+                    "aisle": aisle,
+                    "rows": rows,
+                    "route": mug_route(places),
+                    "stocks": stocks,
+                    "positions": positions,
+                    "seed": seed,
+                }
+            )
         manifest = {
             "count": VARIATIONS,
+            "original": ORIGINAL,
             "models": models,
             "plans": plans,
             "finishes": {

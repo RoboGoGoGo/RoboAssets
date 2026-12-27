@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Download, RotateCcw, Shuffle } from "lucide-react";
 import {
+  arrangePlan,
   decodeKitchen,
   galleryKeys,
   kitchenLabel as label,
@@ -29,6 +30,8 @@ function Designer({ lib }: { lib: Library }) {
   const plan = lib.plans.find(
     (p) => p.template === template && p.size === size,
   )!;
+  const [roof, setRoof] = useState(false);
+  const [path, setPath] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<ReturnType<typeof kitchenView> | null>(null);
   const [actions, setActions] = useState<string[]>([]);
@@ -53,6 +56,8 @@ function Designer({ lib }: { lib: Library }) {
       seed: String(seed),
       template,
       size,
+      stock: recipe.stock,
+      placement: String(recipe.placement),
       ...finishes,
       ...gallery,
     });
@@ -63,7 +68,7 @@ function Designer({ lib }: { lib: Library }) {
     setAmount(0);
     message("Loading 3D preview…");
     view.current
-      .show(lib, plan, finishes)
+      .show(lib, arrangePlan(plan, recipe), finishes)
       .then((keys) => {
         if (done || !keys) return;
         setActions(keys);
@@ -78,11 +83,20 @@ function Designer({ lib }: { lib: Library }) {
     };
   }, [lib, recipe, plan, seed, template, size, finishes, gallery]);
   useEffect(() => view.current?.pose(action, amount), [action, amount]);
+  useEffect(() => view.current?.layers(roof, path), [roof, path]);
   function randomize() {
-    const palette = Math.floor(Math.random() * (lib.count / lib.plans.length));
-    change(
-      recipeFor(lib, palette * lib.plans.length + lib.plans.indexOf(plan)),
-    );
+    const index = lib.plans.indexOf(plan);
+    const step =
+      index < lib.original ? lib.original : lib.plans.length - lib.original;
+    const seed =
+      plan.seed +
+      step * Math.floor(Math.random() * (lib.count / lib.plans.length));
+    change({ ...recipe, seed, finishes: recipeFor(lib, seed).finishes });
+  }
+  function shuffleLayout() {
+    const { template, size } =
+      lib.plans[Math.floor(Math.random() * lib.plans.length)];
+    change({ ...recipe, template, size });
   }
   function save(value: Recipe) {
     const link = document.createElement("a");
@@ -139,6 +153,22 @@ function Designer({ lib }: { lib: Library }) {
             </strong>{" "}
             {plan.rows.length} objects · {Math.round(plan.aisle * 1000)} mm
             nominal work aisle
+          </div>
+          <div className="kitchen-fields">
+            <button
+              className="btn"
+              aria-pressed={path}
+              onClick={() => setPath(!path)}
+            >
+              {path ? "Hide" : "Show"} route to mug
+            </button>
+            <button
+              className="btn"
+              aria-pressed={roof}
+              onClick={() => setRoof(!roof)}
+            >
+              {roof ? "Hide" : "Show"} ceiling
+            </button>
           </div>
           {actions.length > 0 && (
             <div className="kitchen-fields">
@@ -201,6 +231,12 @@ function Designer({ lib }: { lib: Library }) {
             </label>
             <button className="btn">Load seed</button>
           </form>
+          <header>
+            <h2>Floor plan</h2>
+            <button className="btn" onClick={shuffleLayout}>
+              <Shuffle size={15} /> Shuffle layout
+            </button>
+          </header>
           <div className="kitchen-fields">
             {(["template", "size"] as const).map((field) => (
               <label key={field}>
@@ -221,6 +257,70 @@ function Designer({ lib }: { lib: Library }) {
                 </select>
               </label>
             ))}
+          </div>
+          <header>
+            <h2>Objects</h2>
+          </header>
+          <div className="kitchen-fields">
+            <label>
+              Counter setup
+              <select
+                value={recipe.stock}
+                onChange={(e) => change({ ...recipe, stock: e.target.value })}
+              >
+                {Object.keys(plan.stocks).map((k) => (
+                  <option key={k} value={k}>
+                    {label(k)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Placement
+              <select
+                value={recipe.placement}
+                onChange={(e) =>
+                  change({ ...recipe, placement: Number(e.target.value) })
+                }
+              >
+                {plan.positions.map((_, i) => (
+                  <option key={i} value={i}>
+                    {i + 1}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="kitchen-fields">
+            <button
+              className="btn"
+              onClick={() => {
+                const keys = Object.keys(plan.stocks).filter(
+                  (k) => k !== recipe.stock,
+                );
+                change({
+                  ...recipe,
+                  stock: keys[Math.floor(Math.random() * keys.length)],
+                });
+              }}
+            >
+              <Shuffle size={15} /> Shuffle setup
+            </button>
+            <button
+              className="btn"
+              onClick={() =>
+                change({
+                  ...recipe,
+                  placement:
+                    (recipe.placement +
+                      1 +
+                      Math.floor(Math.random() * (plan.positions.length - 1))) %
+                    plan.positions.length,
+                })
+              }
+            >
+              <Shuffle size={15} /> Move objects
+            </button>
           </div>
           <header>
             <h2>Materials</h2>

@@ -7,6 +7,7 @@ from math import pi, prod
 from . import appliances
 from .catalog import storage
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
+from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
 from .kitchens import _cold_storage
 from .library import load
 from .model import Asset, Finish, Part
@@ -18,17 +19,12 @@ TOP = 36 * INCH
 CORNER = 30 * INCH
 UPPER = 54 * INCH
 
-TEMPLATES = (
-    "one_wall",
-    "galley",
-    "l_shape",
-    "u_shape",
-    "prep_island",
-    "l_island",
-    "wet_island",
-    "peninsula",
-)
-SIZES = ("compact", "standard", "generous")
+STOCK = {
+    "everyday": ("tea_tin", "sugar_jar", "tea_cup"),
+    "breakfast": ("whole_milk", "jam_jar", "butter_stick"),
+    "produce": ("pear", "avocado", "lime"),
+    "baking": ("cocoa_tin", "cinnamon_jar", "egg"),
+}
 
 
 def _wood(rgb):
@@ -92,28 +88,44 @@ class Kitchen:
     finishes: dict[str, str]
     places: tuple[Place, ...]
     aisle: float
+    stock: str
+    placement: int
 
     def recipe(self):
         return {
             "seed": self.seed,
+            "stock": self.stock,
+            "placement": self.placement,
             "template": self.template,
             "size": self.size,
             "finishes": dict(self.finishes),
         }
 
 
-def kitchen_recipe(seed=0, *, template=None, size=None, finishes=None):
+def kitchen_recipe(seed=0, *, template=None, size=None, finishes=None, stock=None, placement=None):
     """Generate a replayable kitchen. Seeds 0..VARIATIONS-1 enumerate the full product."""
     if type(seed) is not int or not 0 <= seed < VARIATIONS:
         raise ValueError(f"Choose an integer seed from 0 to {VARIATIONS - 1}")
+    original = seed < ORIGINAL * _PALETTES
+    start = 0 if original else ORIGINAL
+    block = ORIGINAL if original else _LAYOUTS - ORIGINAL
+    cycle, offset = divmod(seed - start * _PALETTES, block)
+    number = start + offset
+    plan, i = ORDER[number]
     if template is None:
-        template = TEMPLATES[seed % len(TEMPLATES)]
+        template = plan
     if size is None:
-        size = SIZES[seed // len(TEMPLATES) % len(SIZES)]
+        size = SIZES[i]
     if template not in TEMPLATES or size not in SIZES:
         raise ValueError("Unknown kitchen template or size")
-    # A coprime stride visits every palette once for each geometry.
-    value = (seed // _LAYOUTS * 7919 + (seed % _LAYOUTS) * 3571) % _PALETTES
+    if stock is None:
+        stock = tuple(STOCK)[cycle % len(STOCK)]
+    if placement is None:
+        placement = cycle // len(STOCK) % 25
+    if stock not in STOCK or type(placement) is not int or not 0 <= placement < 25:
+        raise ValueError("Invalid kitchen stock or placement")
+    # Each block retains the coprime stride over the finish palette.
+    value = (cycle * 7919 + number * 3571) % _PALETTES
     choices = {}
     for role, options in FINISHES.items():
         value, index = divmod(value, len(options))
@@ -123,15 +135,58 @@ def kitchen_recipe(seed=0, *, template=None, size=None, finishes=None):
             if role not in FINISHES or name not in FINISHES[role]:
                 raise ValueError(f"Invalid kitchen finish {role}={name}")
             choices[role] = name
-    return {"seed": seed, "template": template, "size": size, "finishes": choices}
+    return {
+        "seed": seed,
+        "template": template,
+        "size": size,
+        "finishes": choices,
+        "stock": stock,
+        "placement": placement,
+    }
 
 
-def kitchen(seed=0, *, template=None, size=None, finishes=None):
+def plan_seed(number, cycle=0):
+    if not 0 <= number < _LAYOUTS or not 0 <= cycle < _PALETTES:
+        raise ValueError("Invalid plan or cycle")
+    if number < ORIGINAL:
+        return cycle * ORIGINAL + number
+    return ORIGINAL * _PALETTES + cycle * (_LAYOUTS - ORIGINAL) + number - ORIGINAL
+
+
+def _arrange(places, stock, placement):
+    # Coffee is always on the back wall. Produce follows the local preparation
+    # run, including when that run is turned through a corner.
+    result = []
+    for p in places:
+        if p.name == "cortado_mug":
+            x, y, z = p.center
+            for i, (item, (u, v)) in enumerate(
+                zip(STOCK[stock], ((0.08, 0.418), (-0.30, 0.258), (0.06, 0.258)), strict=True)
+            ):
+                result.append(
+                    Place(f"coffee_supply_{i}", load(item, fidelity="L1"), (x + u, y + v, z))
+                )
+            p = replace(p, center=(x - 0.013 * (placement % 5), y, z))
+        elif p.asset.name in ("tomato", "lemon"):
+            step = placement // 5
+            # Place produce on the rear strip, or directly on the cutting board.
+            u = (0.138 if p.asset.name == "tomato" else -0.138) if step % 2 else 0
+            on_board = step in (2, 3) or (step == 4 and p.asset.name == "tomato")
+            v = -0.21 if on_board else (0, 0.01, 0, 0, -0.04)[step]
+            p = replace(p, center=(p.root @ [u, v, 0.019 if on_board else 0, 1])[:3])
+        result.append(p)
+    return tuple(result)
+
+
+def kitchen(seed=0, *, template=None, size=None, finishes=None, stock=None, placement=None):
     """Materialize the specified kitchen as editable, independent placements."""
-    options = kitchen_recipe(seed, template=template, size=size, finishes=finishes)
+    options = kitchen_recipe(
+        seed, template=template, size=size, finishes=finishes, stock=stock, placement=placement
+    )
     template, size, choices = options["template"], options["size"], options["finishes"]
     palette = {_SLOTS[k]: FINISHES[k][v] for k, v in choices.items()}
     places, aisle = _layout(template, SIZES.index(size))
+    places = _arrange(places, options["stock"], options["placement"])
     updated = []
     for p in places:
         if not any(part.finish in palette for part in p.asset.parts):
@@ -142,7 +197,9 @@ def kitchen(seed=0, *, template=None, size=None, finishes=None):
             for part in p.asset.parts
         ]
         updated.append(replace(p, asset=replace(p.asset, parts=parts)))
-    return Kitchen(seed, template, size, choices, tuple(updated), aisle)
+    return Kitchen(
+        seed, template, size, choices, tuple(updated), aisle, options["stock"], options["placement"]
+    )
 
 
 def _box(name, xyz, dims, surface, *, decor=False):
@@ -252,26 +309,179 @@ def _window():
     )
 
 
-def _shell(width, depth, left, galley):
-    # Open cutaway on the camera side. Floor boards and tile joints have real seams.
-    wall = Finish((236, 231, 221))
+HEIGHT = 2.64
+TRIM = Finish((250, 248, 239), 0.35)
+WALL = Finish((230, 227, 216), 0.84)
+
+
+def _shell(width, depth, entry, windows, galley, run_width):
     parts = [_box("subfloor", (width / 2, -depth / 2, -0.03), (width, depth, 0.036), INK)]
     n = round(depth / 0.18)
     for i in range(n):
+        # Stagger end joints as well as the long edges.
+        a = 0
+        for j in range(int(width / 1.85) + 2):
+            b = min(width, (0.65 + (i * 7 % 11) * 0.115) + j * 1.85)
+            if b - a > 0.003:
+                parts.append(
+                    _box(
+                        f"board_{i}_{j}",
+                        ((a + b) / 2, -(i + 0.5) * depth / n, -0.006),
+                        (b - a - 0.001, depth / n - 0.001, 0.012),
+                        "floor",
+                    )
+                )
+            a = b
+            if b == width:
+                break
+
+    def wall(side, span, holes):
+        def section(name, low_edge, r, base, top):
+            if r <= low_edge or top <= base:
+                return
+            mid = (low_edge + r) / 2
+            z = (base + top) / 2
+            parts.append(
+                _box(
+                    name,
+                    (-0.05, -mid, z) if side else (mid, 0.05, z),
+                    (0.10, r - low_edge, top - base) if side else (r - low_edge, 0.10, top - base),
+                    WALL,
+                )
+            )
+
+        cursor = 0
+        for j, (a, b, low, high) in enumerate(sorted(holes)):
+            prefix = f"wall_{int(side)}_{j}"
+            section(prefix, cursor, a, 0, HEIGHT)
+            section(prefix + "_sill", a, b, 0, low)
+            section(prefix + "_lintel", a, b, high, HEIGHT)
+            cursor = b
+        section(f"wall_{int(side)}_end", cursor, span, 0, HEIGHT)
+
+    back = [(entry - 0.54, entry + 0.54, 0, 2.14)]
+    side = []
+    for p in windows:
+        c = -p.center[1] if p.yaw else p.center[0]
+        (side if p.yaw else back).append(
+            (c - 0.52, c + 0.52, p.center[2] + 0.02, p.center[2] + 0.89)
+        )
+    wall(False, width, back)
+    wall(True, depth, side)
+    parts.extend(
+        [
+            _box("left_casing", (entry - 0.55, -0.014, 1.07), (0.075, 0.028, 2.14), TRIM),
+            _box("right_casing", (entry + 0.55, -0.014, 1.07), (0.075, 0.028, 2.14), TRIM),
+            _box("casing_head", (entry, -0.014, 2.18), (1.175, 0.028, 0.08), TRIM),
+            _box("threshold", (entry, 0.055, -0.006), (1.08, 0.11, 0.012), "floor"),
+            _box("crown", (width / 2, -0.035, HEIGHT - 0.06), (width, 0.07, 0.12), TRIM),
+            _box(
+                "return_crown",
+                (0.035, -(depth + 0.07) / 2, HEIGHT - 0.06),
+                (0.07, depth - 0.07, 0.12),
+                TRIM,
+            ),
+            _box("return_end", (-0.05, -depth, HEIGHT / 2), (0.1, 0.025, HEIGHT), TRIM),
+            _box("right_return", (width + 0.05, -0.45, HEIGHT / 2), (0.1, 0.9, HEIGHT), WALL),
+            _box("switch_plate", (entry - 0.63, -0.006, 1.18), (0.07, 0.012, 0.115), TRIM),
+            _box("rocker", (entry - 0.63, -0.015, 1.18), (0.035, 0.006, 0.055), IVORY),
+        ]
+    )
+    if galley:
+        parts.append(
+            _box("half_wall", (run_width / 2, -depth - 0.05, 0.51), (run_width, 0.10, 1.02), WALL)
+        )
+    return Asset("kitchen_shell", parts)
+
+
+def _ceiling(width, depth, lamps):
+    parts = [_box("plaster", (width / 2, -depth / 2, HEIGHT + 0.045), (width, depth, 0.09), TRIM)]
+    for i in range(round(width / 1.5)):
+        for j in range(2):
+            x = (i + 0.5) * width / round(width / 1.5)
+            y = -depth * (0.23 + j * 0.51)
+            if any((x - a) ** 2 + (y - b) ** 2 < 0.18**2 for a, b, _ in lamps):
+                continue
+            parts.append(Part(f"downlight_{i}_{j}", (x, y, HEIGHT - 0.006), (0.074, 0.012), IVORY))
+    return Asset("ceiling", parts)
+
+
+def _pendant():
+    return Asset(
+        "pendant",
+        [
+            Part("ceiling_plate", (0, 0, HEIGHT - 0.014), (0.06, 0.028), INK),
+            Part("cable", (0, 0, 2.31), (0.004, 2 * (HEIGHT - 0.028 - 2.31)), INK),
+            Part("socket", (0, 0, 1.974), (0.033, 0.068), _SLOTS["hardware"]),
+            Part.revolved(
+                "shade",
+                [
+                    (0.03, 1.94),
+                    (0.025, 1.94),
+                    (0.14, 1.775),
+                    (0.148, 1.775),
+                    (0.148, 1.785),
+                    (0.03, 1.94),
+                ],
+                INK,
+            ),
+            Part("bulb", (0, 0, 1.81), (0.051,), IVORY),
+        ],
+    )
+
+
+def _furnish(add, annex, start, width, depth):
+    x = start + width / 2
+    if annex in ("dining", "nook"):
+        y = -depth / 2
+        add(_window(), x, 0, 1.02)
+        add(_pendant(), x, y)
+        if annex == "dining":
+            add("dining_table", x, y)
+            seats = (-0.44, 0.44)
+            top = 0.766
+        else:
+            from .catalog import table
+
+            add(table(width=1.10, depth=0.76), x, y)
+            seats = (0,)
+            top = 0.76
+        for dx in seats:
+            for sign in (-1, 1):
+                add("spindle_chair", x + dx, y + sign * 0.76, 0, 0 if sign == 1 else 2)
+                add("plate", x + dx, y + sign * 0.22, top)
+                add("tea_cup", x + dx + 0.18, y + sign * 0.18, top)
+        add("herb_pot", x, y, top)
+        return
+    # A recessed open larder, or a floor-to-ceiling cabinet with display shelves.
+    span = width - 0.20
+    parts = [_box("back", (0, -0.012, 1.095), (span, 0.024, 2.19), "uppers")]
+    for i, sign in enumerate((-1, 1)):
         parts.append(
             _box(
-                f"board_{i}",
-                (width / 2, -(i + 0.5) * depth / n, -0.006),
-                (width, depth / n - 0.001, 0.012),
-                "floor",
+                f"end_{i}",
+                (sign * (span / 2 - 0.012), -0.225, 1.095),
+                (0.024, 0.402, 2.19),
+                "fronts",
             )
         )
-    parts.append(_box("back_wall", (width / 2, 0.05, 1.27), (width, 0.1, 2.54), wall))
-    if left:
-        parts.append(_box("side_wall", (-0.05, -depth / 2, 1.27), (0.1, depth, 2.54), wall))
-    if galley:
-        parts.append(_box("half_wall", (width / 2, -depth - 0.05, 0.51), (width, 0.1, 1.02), wall))
-    return Asset("kitchen_shell", parts)
+    if annex == "pantry":
+        parts.append(_box("partition", (span / 2 + 0.04, -0.79, 1.23), (0.08, 1.58, 2.46), WALL))
+    for i, level in enumerate((0.11, 0.51, 0.91, 1.31, 1.71, 2.19)):
+        parts.append(
+            _box(f"shelf_{i}", (0, -0.225, level - 0.015), (span - 0.048, 0.402, 0.03), "uppers")
+        )
+        if i < 5:
+            contents = (
+                ("pbr_enameled_dutch_oven",),
+                ("bowl", "plate"),
+                ("sugar_jar", "tea_tin", "cocoa_tin"),
+                ("jam_jar", "can", "spice_jar"),
+                ("herb_pot", "tea_cup"),
+            )[i]
+            for j, key in enumerate(contents):
+                add(key, x + (j - (len(contents) - 1) / 2) * 0.26, -0.25, level)
+    add(Asset("larder", parts), x, 0)
 
 
 def _splash(length):
@@ -322,18 +532,20 @@ def _layout(template, index):
         label = k if counts[k] == 1 else f"{k}_{counts[k]}"
         places.append(Place(label, asset, (x, y, z), turn * pi / 2))
 
-    w = (18 + index * 3) * INCH
-    aisle = (60 + index * 9) * INCH
+    spec = PLANS[template]
+    equipment = (0, 1, 2, 1, 2)[index]
+    w = (18, 21, 24, 24, 27)[index] * INCH
+    aisle = (60, 69, 78, 81, 84)[index] * INCH
     fridge = ("refrigerator_top_freezer", "refrigerator_panel_ready", "refrigerator_french_door")[
-        index
+        equipment
     ]
     sizes = {
-        "fridge": (0.75, 0.75, 0.96)[index],
+        "fridge": (0.75, 0.75, 0.96)[equipment],
         "coffee": 24 * INCH,
         "range": 30 * INCH,
         "washer": 0.60,
         "sink": 30 * INCH,
-        "prep": 24 * INCH + index * 3 * INCH,
+        "prep": (24, 27, 30, 30, 30)[index] * INCH,
         "drawers": w,
         "store": w,
         "serve": 24 * INCH,
@@ -343,34 +555,30 @@ def _layout(template, index):
     def length(keys):
         return sum(sizes[k] for k in keys) + gap * (len(keys) - 1)
 
-    wet = ["drawers", "sink", "washer", "prep"]
-    cook = ["fridge", "coffee", "range", "prep", "drawers"]
-    side = ["drawers", "range", "prep"]
-    left = template in ("l_shape", "l_island", "u_shape", "peninsula")
-    island = template in ("prep_island", "l_island", "wet_island", "peninsula")
-    double = template == "u_shape"
-    galley = template == "galley"
-    back = ["fridge", "coffee", "washer", "sink", "prep", "range", "drawers"]
-    if double:
-        back = ["drawers", "sink", "washer", "coffee"]
-    elif galley or template in ("l_shape", "l_island", "wet_island"):
-        back = cook
-    elif template == "peninsula":
-        back = ["drawers", "range", "prep", "coffee", "fridge"]
-    start = CORNER if left else 0
-    width = start + length(back) + (CORNER if double else 0)
-    # The galley extends beyond the two facing runs for a robot parking bay.
-    if galley:
-        width += 1.22
-    depth = DEPTH + aisle + (DEPTH if galley else 2.14 if island else 1.25)
-    if left:
-        depth = max(depth, CORNER + length(wet) + 1.25)
-    if template == "peninsula":
-        depth = CORNER + length(wet) + 2.20
-    add(_shell(width + 1.22 if island else width, depth, left, galley), 0, 0)
+    def stations(schedule):
+        return [STATIONS[key] for key in schedule]
+
+    back = stations(spec.back)
+    wing = stations(spec.left)
+    right_run = stations(spec.right)
+    opposite = stations(spec.opposite)
+    island = stations(spec.island)
+    start = CORNER if wing else 0
+    width = start + length(back) + (CORNER if right_run else 0)
+    if opposite:
+        width = max(width, length(opposite))
+    depth = DEPTH + aisle + (DEPTH if opposite else 2.14 if island else 1.25)
+    if wing:
+        depth = max(depth, CORNER + max(length(wing), length(right_run)) + 1.35)
+    if spec.peninsula:
+        depth = CORNER + length(wing) + 2.20
+    entry = width + 0.68
+    extra = {"dining": 2.6, "nook": 2.0, "shelves": 1.25, "pantry": 1.85, "": 0}[spec.annex]
+    extent = width + 1.36 + extra
+    # The shell is installed after the runs so window openings follow sinks.
     add(_splash(width), 0, 0)
-    if left:
-        add(_splash(depth - 0.01), 0, -depth, 0, 1)
+    if wing:
+        add(_splash(CORNER + length(wing) - 0.01), 0, -CORNER - length(wing), 0, 1)
 
     def run(keys, x, y, turn=0, *, wall=True, seating=False):
         dx, dy = ((1, 0), (0, 1), (-1, 0), (0, -1))[turn]
@@ -410,7 +618,7 @@ def _layout(template, index):
 
             if kind == "fridge":
                 # The top-freezer keeps the fresh compartment below the partition.
-                bottom = "base" if index == 0 else "floor_partition"
+                bottom = "base" if equipment == 0 else "floor_partition"
                 for key, u, v, z, _ in _cold_storage(
                     fridge,
                     0,
@@ -431,7 +639,7 @@ def _layout(template, index):
                     ),
                 ):
                     unit = load(key) if key.startswith("refrigerator_") else key
-                    put(unit, u / 1000, v / 1000 - (0.36, 0.334, 0.362)[index], z / 1000)
+                    put(unit, u / 1000, v / 1000 - (0.36, 0.334, 0.362)[equipment], z / 1000)
                 continue
             if kind in ("sink", "range", "washer"):
                 put(_appliance(kind), v=-DEPTH + 0.30, z=TOP - 0.90)
@@ -469,8 +677,23 @@ def _layout(template, index):
                         put("tea_cup", 0.09, -0.42, level)
             if kind == "range":
                 put(_hood(), v=-0.013, z=TOP + 0.78)
+                bottom = TOP + 0.78 + 0.68
+                put(
+                    Asset(
+                        "hood_duct",
+                        [
+                            _box(
+                                "duct",
+                                (0, 0, (HEIGHT + bottom) / 2),
+                                (0.29, 0.23, HEIGHT - bottom),
+                                "appliances",
+                            )
+                        ],
+                    ),
+                    v=-0.19,
+                )
                 offset = 0.145 * sizes["range"] / 0.60
-                if index == 0:
+                if equipment == 0:
                     put("pbr_cast_iron_skillet", 0.070 - offset, -DEPTH + 0.157, TOP + 0.0004)
                 else:
                     put("pbr_frying_pan", 0.087 - offset, -DEPTH + 0.157, TOP + 0.0004)
@@ -485,16 +708,40 @@ def _layout(template, index):
                         v=-0.012 - 7.5 * INCH,
                         z=UPPER - 0.076,
                     )
+                    # A top valance and a task light under the lower shelf.
+                    put(
+                        Asset(
+                            "cabinet_trim",
+                            [
+                                _box(
+                                    "crown",
+                                    (0, -0.204, UPPER + 0.777),
+                                    (span, 0.408, 0.03),
+                                    "uppers",
+                                ),
+                                _box(
+                                    "light_strip",
+                                    (0, -0.30, UPPER - 0.005),
+                                    (span - 0.09, 0.038, 0.01),
+                                    IVORY,
+                                ),
+                            ],
+                        ),
+                        v=0,
+                    )
+                    for side, key in enumerate(("tea_cup", "espresso_cup")):
+                        put(key, (side - 0.5) * 0.18, -0.25, UPPER + 0.020)
+                    put("spice_jar", 0, -0.26, UPPER - 0.076 + 0.341)
                 put(_outlet(), u=span * 0.31, v=0)
             if kind == "coffee":
                 put("coffee_grinder", -0.157, -0.135, TOP)
                 put("espresso_beans", 0.04, -0.135, TOP)
-                put("cortado_mug", 0.13, -0.505, TOP, 2)
+                put("cortado_mug", 0.13, -0.563, TOP, 2)
             elif kind == "prep":
                 put("cutting_board", -0.057, -0.32, TOP)
                 put("tomato", -0.12, -0.119, TOP)
                 put("lemon", 0.018, -0.108, TOP)
-                tool = ("pbr_swivel_peeler", "pbr_garlic_press", "pbr_balloon_whisk")[index]
+                tool = ("pbr_swivel_peeler", "pbr_garlic_press", "pbr_balloon_whisk")[equipment]
                 put(tool, 0.185, -0.35, TOP)
             elif kind == "washer":
                 put("dish_soap", 0.18, -0.145, TOP)
@@ -538,8 +785,8 @@ def _layout(template, index):
                 )
 
     run(back, start, 0)
-    if left:
-        for right in range(1 + int(double)):
+    if wing:
+        for right in range(1 + int(bool(right_run))):
             edge = width - CORNER if right else 0
             centre = CORNER - DEPTH / 2 if right else DEPTH / 2
             add(
@@ -564,19 +811,18 @@ def _layout(template, index):
                 edge,
                 0,
             )
-        wing = side if double else wet
         run(wing, 0, -CORNER - length(wing), 1)
-        if double:
-            run(["store", "drawers", "fridge"], width, -CORNER, 3, wall=False)
-    if galley:
-        run(wet, length(wet), -depth, 2, wall=False)
+        if right_run:
+            run(right_run, width, -CORNER, 3, wall=False)
+    if opposite:
+        run(opposite, length(opposite), -depth, 2, wall=False)
     if island:
-        keys = wet if template == "wet_island" else ["serve", "drawers", "store"]
-        end = width - 0.20 if template == "l_island" else (width + length(keys)) / 2
+        keys = island
+        end = width - 0.2 if wing else (width + length(keys)) / 2
         front = DEPTH + aisle
-        if template == "peninsula":
+        if spec.peninsula:
             end = length(keys) + CORNER
-            front = CORNER + length(wet) + 0.14
+            front = CORNER + length(wing) + 0.14
             add(
                 Asset(
                     "peninsula_corner",
@@ -594,8 +840,37 @@ def _layout(template, index):
                 -front - DEPTH / 2,
             )
         run(keys, end, -front - DEPTH, 2, wall=False, seating=True)
-    park = (width - 0.56, -DEPTH - aisle / 2) if galley else (width / 2, -depth + 0.56)
-    if island:
-        park = (width + 0.60, -DEPTH - aisle / 2)
+        for x in (end - 0.42, end - length(keys) + 0.42):
+            add(_pendant(), x, -front - 0.58)
+    if spec.annex:
+        _furnish(add, spec.annex, width + 1.36, extra, depth)
+    windows = [p for p in places if p.asset.name == "sink_window"]
+    add(_shell(extent, depth, entry, windows, bool(opposite), width), 0, 0)
+    places.insert(0, places.pop())
+    add(_ceiling(extent, depth, [p.center for p in places if p.asset.name == "pendant"]), 0, 0)
+    park = (width / 2, -depth + 0.6) if right_run else (entry, -DEPTH - aisle / 2)
     add(load("mobile_panda", fidelity="L1"), *park, turn=2)
     return tuple(places), aisle
+
+
+@lru_cache(maxsize=1)
+def _grasp_offset():
+    from .robots import load_robot
+
+    model = load_robot("mobile_panda")
+    q = {**model.poses["grasp"], "torso": 0.188 + TOP - 0.90}
+    return model.interaction_points(q)["left_contact"]
+
+
+def mug_route(places):
+    """Planar waypoints for the parked Panda, with the last approach facing +Y.
+
+    Turn in place between axis-aligned segments. The final pose aligns the
+    gripper with the mug using the Panda grasp pose and a 202.4 mm torso lift.
+    """
+    robot = next(p for p in places if p.name == "mobile_panda")
+    mug = next(p for p in places if p.name == "cortado_mug")
+    # At yaw pi the robot's local X and Y are both negated.
+    goal = mug.interaction_points()["left_side"] + _grasp_offset()
+    x, y, _ = robot.center
+    return ((x, y), (x, -1.48), (float(goal[0]), -1.48), (float(goal[0]), float(goal[1])))
