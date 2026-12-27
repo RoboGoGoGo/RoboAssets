@@ -56,9 +56,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 27634);
-  assert.equal(catalog.filterOptions("all").family.length, 663);
-  assert.equal(catalog.designs.length, 22994);
+  assert.equal(models.length, 27834);
+  assert.equal(catalog.filterOptions("all").family.length, 671);
+  assert.equal(catalog.designs.length, 23194);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -362,7 +362,7 @@ test("decode every packet and reconcile native parts, markings, hinges and place
 test("model origin filters by geometry authorship independently of product evidence", () => {
   const created = ids({ origin: "created" });
   const adapted = ids({ origin: "adapted" });
-  assert.equal(adapted.length, 3201);
+  assert.equal(adapted.length, 3401);
   assert.equal(created.length + adapted.length, catalog.designs.length);
   assert.equal(new Set([...created, ...adapted]).size, catalog.designs.length);
   assert(adapted.includes("rg_mobile_duo"));
@@ -837,7 +837,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 13369);
+  assert.equal(ids({ collection: "simulation" }).length, 13569);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const [id, collection] of [
     ["mustard_jar_90mm", "parametric"],
@@ -1171,8 +1171,8 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert.equal(result.length, active.size);
     assert(result.every((m) => m.quality.status === "active"));
   }
-  assert.equal(browse({ reuse: "archive" }).total, 13522);
-  assert.equal(browse({ reuse: "exclude" }).total, 11054);
+  assert.equal(browse({ reuse: "archive" }).total, 13722);
+  assert.equal(browse({ reuse: "exclude" }).total, 11254);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
   const desk = "spool_tree_supply_sewing_desk";
@@ -1188,7 +1188,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
 
 test("every published preset has one status and widths inherit their design status", () => {
   const groups = {
-    construction: 2200,
+    construction: 2400,
     grid: 7700,
     furnished: 401,
     modular: 2940,

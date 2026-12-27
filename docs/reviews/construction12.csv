@@ -1,0 +1,201 @@
+id,title,construction_peer,three_view_iou,base_peer,preview_iou,grip_span_mm,grip_85mm,drop_height_delta_mm
+ldraw_30082,Arm Piece with Towball and Clip,ldraw_90370,0.84864,bridge_brick_48mm,0.82192,6.2805,holding,-0.0844
+ldraw_3612,Arm Piece with 2 and 3 Fingers Aligned,ldraw_3613,0.87433,stake_expedition_truck,0.90051,7.9996,holding,-0.086
+ldraw_3613,Arm Piece with Towball Socket,ldraw_69635,0.88146,art_supply_box_480mm,0.9148,7.9996,holding,-0.0828
+ldraw_4220b,Arm Piece with Grab Jaw Holder with Truncated Middle Finger,ldraw_13358,0.81557,oven_tray_360mm,0.90966,7.9996,holding,-0.0835
+ldraw_6048,Arm Piece with Pin and 2 Fingers,ldraw_78258,0.87372,network_plug,0.86433,7.9996,holding,-0.086
+ldraw_795,Arm Piece with Disc and 2 Fingers,ldraw_6048,0.83544,electrical_box_420mm,0.89869,11.9999,holding,-0.0829
+ldraw_42013,Belville Ice Skate,ldraw_6075,0.73862,pbr_galant_wall,0.72825,7.541,holding,-0.0973
+ldraw_42409,Snow Flake 4 x 4,ldraw_98393g,0.73689,tank_top,0.63636,31.8,holding,-0.1145
+ldraw_6169,Staircase 13 x 13 x 12 Curved Open,ldraw_41750,0.63949,boot_cleaner_guard,0.73981,30.7324,holding,-0.0588
+ldraw_6195,Belville Sink 4 x 4 Oval,ldraw_2512,0.88645,ikea_s99444197,0.92568,32,holding,-0.1076
+ldraw_6199,Belville Swing,ldraw_30256,0.62465,pbr_standing_desk,0.4345,47.9997,holding,-30.1166
+ldraw_6200,Belville Swing Stand,ldraw_30322,0.62484,prop_drill_01,0.56137,35.6294,holding,-0.03
+ldraw_6253,Belville Parasol Stand,ldraw_11062,0.87568,pedestal_arbor,0.77461,4.7996,holding,-27.2922
+ldraw_71861,Handle for Baskets and Bucket 2 x 2,ldraw_95344,0.71013,pbr_micke_writing_desk,0.47267,24.5434,holding,-6.0681
+ldraw_45473,Clikits Disc,ldraw_3629,0.84931,pbr_klockren_disc_lid,0.95267,12.7882,holding,-0.1117
+ldraw_13355,Duplo Plate 2 x 2 with Hinge Extended on Side,ldraw_2361,0.8375,scale_base_960mm,0.87454,32,holding,-0.1034
+ldraw_16686,Duplo Plate 2 x 4 with Hinge,ldraw_22890,0.84507,festival_xylophone_330mm,0.90536,32,holding,-0.1029
+ldraw_24179,Duplo Cabin 4 x 4 x 3,ldraw_3233,0.84579,classroom_projector_188mm,0.8604,64,holding,-0.0706
+ldraw_24417,Duplo Dog Sled,ldraw_87913,0.87304,roof_tile_brick_48mm,0.9239,32,holding,-0.0994
+ldraw_24807,Duplo Brush with Handle,ldraw_33061,0.76993,column_saucer_lamp,0.84773,23.9025,holding,-27.3069
+ldraw_3118,Duplo Plant Stem / Frond / Carrot Top,ldraw_27256,0.76458,diamond_bit_tray,0.75864,50.3561,holding,-25.7162
+ldraw_31195,Duplo Ball Tube 45 Degrees,ldraw_98606,0.80318,pbr_uppsta_hedgehog,0.912,60.5834,holding,-0.0674
+ldraw_31301,Duplo Train Compartment/Container Frame 4 x 4 x 3,ldraw_2362a,0.81116,wood_cheek_field_recorder,0.7542,64,holding,-0.0743
+ldraw_31452,Duplo Ball Tube Straight,ldraw_3250,0.85998,tenor_kalimba_121mm,0.92977,56.8775,holding,-0.0641
+ldraw_3519,Duplo Ladder 1 x 3 x 5 with 3 Studs on Top,ldraw_64448,0.78966,soup_mix_125mm,0.63022,42.5983,holding,-43.9158
+ldraw_35579,Duplo Airport Tower with 3 Windows,ldraw_38317,0.71743,fern_cachepot_160mm,0.6805,47.9997,holding,-0.0606
+ldraw_35960,Duplo Tipper Box 4 x 4 x 2,ldraw_92710,0.88405,ikea_70597497,0.87069,60.8,holding,-0.0899
+ldraw_40554,Duplo Umbrella with Stop Ring,ldraw_92695,0.62632,vented_lid_terrace_grill,0.74607,53.1303,holding,-0.0595
+ldraw_42077,Duplo Wand 7 Point Star,ldraw_24807,0.71348,column_console_table,0.74749,27.5174,holding,-30.6606
+ldraw_45141,Duplo Fuel Canister 1 x 2 x 3,ldraw_30540,0.90276,pickup_counter,0.8452,16,holding,-0.0349
+ldraw_4544a,Duplo Train Cabin 3.2 x 3 x 3 with Wide Front Windows,ldraw_65803,0.85282,cake_box,0.86681,51.2,holding,-0.0671
+ldraw_4549,Duplo Train Tipper Holder 2 x 6,ldraw_33086,0.85953,ikea_s89428126,0.73587,96,blocked,-0.0778
+ldraw_4892,Duplo Bathroom Sink,ldraw_69066,0.91515,joule_electronic_load,0.89504,32,holding,-0.0672
+ldraw_4893,Duplo Semi-oval Bath Tub,ldraw_69066,0.91576,ikea_80261258,0.82478,85.3506,blocked,-0.1007
+ldraw_4895,Duplo Bed 3 x 5 x 1.667,ldraw_95227,0.92912,pbr_fruktskal_handle_tray,0.88305,47.6,holding,-0.0941
+ldraw_4911,Duplo Toilet,ldraw_2937,0.88992,girder_wire_comb,0.83025,32,holding,-0.0774
+ldraw_4912,Duplo Toilet Seat,ldraw_73230,0.89342,scan_ubisoft_rocksmith_real_tone_cable_xbox_360,0.77689,33.6,holding,-0.1199
+ldraw_51702,Duplo Portcullis 1 x 7 x 6,ldraw_69066,0.79234,scan_nightmare_before_christmas_collectors_edition_operation,0.88056,102.72,blocked,-47.7584
+ldraw_51703,Duplo Flame 1 x 2 x 5,ldraw_85959,0.77183,parting_blade_holder,0.79714,12.7991,holding,-29.7322
+ldraw_6181,Belville Swimming Pool,ldraw_65474,0.92944,low_credenza,0.95953,96,blocked,-0.1079
+ldraw_51706,Duplo Trap Door Grate 4 x 4,ldraw_94161,0.75385,sixth_pan_cover,0.77557,62.4,holding,-0.089
+ldraw_57888,Duplo Support Column 2 x 2 x 6 Round with Open Latticed Back,ldraw_92696,0.86208,standing_lectern,0.86105,32,holding,-43.8913
+ldraw_6360,Duplo Door Frame 4 x 4 x 5,ldraw_4033,0.90721,barista_knock_box,0.92778,64,holding,-0.047
+ldraw_6395,Duplo Container 4 x 4 x 3 with Open Sides,ldraw_60594,0.81786,musician_flight_case,0.91796,64,holding,-0.0696
+ldraw_6396,Duplo Container Side Panel,ldraw_60581,0.91663,pbr_yamazaki_wall_mounted_magnet_board_steel,0.9019,58.4,holding,-21.5189
+ldraw_6408,Duplo Train Cabin Roof 3 x 4 x 1.5 with 2 x 3 Studs,ldraw_4231,0.81948,indexing_table,0.81262,48,holding,-0.0918
+ldraw_6428,Duplo Panel 1 x 2 x 1.667 Sloped with Embossed Gauges,ldraw_88930,0.92186,sample_stand_810mm,0.94653,32,holding,-0.0535
+ldraw_6440,Duplo Flatbed Wagon 2 x 8 x 1 with Open Sides,ldraw_4512,0.89043,door_tower_bolt_226mm,0.77128,128,blocked,-0.1093
+ldraw_6441,Duplo Flatbed Wagon 2 x 8 x 1 Side Hatch,ldraw_64570,0.9016,ikea_s39580994,0.89716,93.6,blocked,-8.6167
+ldraw_6497,Duplo Fence 1 x 6 x 2 Picket,ldraw_2040,0.78362,ikea_90563726,0.75533,95.2,blocked,-10.3113
+ldraw_65157,Duplo Cake with Stud on Top,ldraw_98606,0.90924,scan_top_paw_dog_bow_bone_ceramic_13_fl_oz_total,0.95524,44.7997,holding,-0.0843
+ldraw_73355,Duplo Train Steam Engine Boiler with Fixed Funnel,ldraw_24445,0.80446,roller_saddle,0.82286,54.6,holding,-0.0663
+ldraw_95463,Duplo Plate 6 x 12 with Center Ramp,ldraw_41740,0.92509,ikea_00465141,0.9198,192,blocked,-0.1062
+ldraw_98458,Duplo Plate 4 x 4 with 4 x 2 Bottom Cutout,ldraw_7769,0.89945,ikea_10577949,0.87333,64,holding,-0.1158
+ldraw_33086,Scala Arch 22 x 2 x 16 1/3,ldraw_4549,0.85953,pbr_micke_writing_desk,0.64953,172.8,blocked,-71.3195
+ldraw_33088,Scala Table Top 7 x 14 Semicircle,ldraw_47974,0.86563,container_crew_truck,0.81359,55.9996,holding,-0.1095
+ldraw_33195,Scala Platform 7 x 14 x 1.333 With 8 Legs,ldraw_42936,0.74028,ikea_50625104,0.83861,52.871,holding,-0.1
+ldraw_33279,Scala Ski Pole 13L,ldraw_2569,0.80367,ikea_10264302,0.75,2.4568,holding,-49.0955
+ldraw_6941,Scala Support 2 x 8 x 1.667,ldraw_30055,0.80161,pbr_lanespelare_riser,0.6827,54.6247,holding,-0.0887
+ldraw_27372,Duplo Serving Tray,ldraw_69761,0.92172,pbr_klockren_disc_lid,0.9548,48.9787,holding,-0.1181
+ldraw_6969,Scala Towel Bar 1 x 5,ldraw_2432,0.79791,cereal_bar,0.84721,37.5998,holding,-0.085
+ldraw_15516,Duplo Furniture Table Round 4 x 4 x 1,ldraw_38799,0.88712,ikea_10609158,0.98767,63.9995,holding,-0.1044
+ldraw_5557,Duplo Tunnel Entrance 4 x 10 x 7,ldraw_15254,0.89838,privacy_folio_writing_desk,0.67735,160,blocked,-0.0555
+ldraw_6436,Duplo Arch 4 x 10 x 3 with 7 x 3 Cutout,ldraw_3417,0.5713,wax_seal_offset,0.4827,64,holding,-0.0916
+ldraw_31625,Duplo Worm Gear,ldraw_10152,0.93146,repair_kit_480mm,0.91234,28.8346,holding,-0.0795
+ldraw_2621,Boat Bow Plate 10 x 9,ldraw_47974,0.92265,tennis_skirt,0.83234,72,holding,-0.1201
+ldraw_47988,Boat Bow 12 x 14 x 4 with Reeling,ldraw_18909,0.70349,pbr_begripa_half_pull,0.79383,85.9218,blocked,-0.1069
+ldraw_53452,Boat Bow 16 x 20 x 8.333 with Tall Prow,ldraw_27928,0.80267,soap_bar_feet_bypass,0.81292,122.2137,blocked,-0.0945
+ldraw_64645,Boat Base 10 x 16 Stern / Bow,ldraw_62360,0.87031,pbr_lack_console,0.66363,125.724,blocked,-0.103
+ldraw_13358,Duplo Brick 2 x 2 Hinge Base,ldraw_85943,0.83932,flat_stack_bench_clamp,0.89154,32,holding,-0.0603
+ldraw_26832,Duplo Brick Gear 8 Tooth 4 x 4,ldraw_6529,0.83307,scan_braille_alphabet_az,0.83945,69.9925,holding,-0.1032
+ldraw_31215,Duplo Brick 2 x 4 with Wings,ldraw_3044a,0.81681,cabover_chassis,0.78743,64,holding,-0.1059
+ldraw_6442,Duplo Train Track Point Lever,ldraw_14418,0.91225,square_pan_shop_scale,0.90471,32,holding,-0.0598
+ldraw_72133,Duplo Brick 2 x 4 x 2 with Rounded Ends with Ears on Sides,ldraw_19212,0.92149,gable_roadside_mailbox,0.87766,32,holding,-0.0714
+ldraw_98238,Duplo Roof Spire Half 4.5 x 2 x 4,ldraw_18909,0.85548,prop_mantel_clock_01,0.89898,63.8153,holding,-0.048
+ldraw_6446,Duplo Crate 3 x 3,ldraw_69066,0.85228,desktop_mastering_deck,0.82514,48,holding,-0.0849
+ldraw_15449,Duplo Hook with Thick Bracing,ldraw_92695,0.78525,herb_mill_58mm,0.80103,21.4119,holding,-22.6576
+ldraw_15450,Duplo Crane Base 2 x 2 with Hook Holder,ldraw_5649,0.80389,iphone_16,0.82577,32,holding,-0.0634
+ldraw_21996,Duplo Arm 3L with Locking Ring,ldraw_6553,0.76985,washstand_soap_dish_148mm,0.82105,32,holding,-0.0984
+ldraw_92009,Duplo Dish Radar,ldraw_30167,0.79943,guarded_frequency_counter,0.83423,47.9991,holding,-0.051
+ldraw_11345,Duplo Door Frame 2 x 4 x 3 with Thick Top Rim,ldraw_3691,0.9077,pantry_slide_440mm,0.95993,64,holding,-0.0715
+ldraw_18816,Duplo Door 1 x 4 x 3 with Two Rounded Panes and Handle,ldraw_98459,0.76784,pbr_aurdal_anthracite,0.84469,54.4,holding,-20.0153
+ldraw_2294,Duplo Stables Gate 1 x 4 x 6,ldraw_11458,0.85147,pbr_besta_staggered,0.59306,2,holding,-47.9204
+ldraw_31171,Duplo Door 1 x 4 x 4 with Flat Top with 9 Panes,ldraw_69066,0.8192,lathe_splashback,0.70723,55.2,holding,-35.2213
+ldraw_4248,Duplo Door 1 x 4 x 3 with Arched Top with Porthole,ldraw_4809,0.88383,pbr_skruvby_combination,0.8661,54.4,holding,-22.7197
+ldraw_51288,Duplo Door 1 x 4 x 4 Wooden with Handle and Rounded Top,ldraw_4092a,0.65788,lathe_splashback,0.92324,54.4,holding,-34.2182
+ldraw_69897,Duplo Door / Window 1 x 4 x 3 with Flat Top with 4 Panes Cross Bars,ldraw_39793,0.91225,pbr_aurdal_anthracite,0.7949,2,holding,-23.1211
+ldraw_31191,Duplo Ball Tube Exit with Round Doorway 2 x 6 x 5,ldraw_73764,0.94658,ikea_s09580976,0.84194,96,blocked,-34.3106
+ldraw_98459,Duplo Door 1 x 4 x 3 Wooden with Handle,ldraw_25195,0.77048,pbr_aurdal_anthracite,0.96005,54.4,holding,-20.2181
+ldraw_12602,Duplo Fence with 6 Posts,ldraw_86210,0.73353,bit_socket_rail_135mm,0.52178,84.7997,holding,-10.9131
+ldraw_31021,Duplo Fence 1 x 6 x 2,ldraw_2040,0.76285,maglite_classic_2d,0.67607,96,blocked,-0.0669
+ldraw_98460,Duplo Fence 1 x 10 x 2 with Clip and Bar,ldraw_6497,0.67375,ikea_00340047,0.65125,143.9999,blocked,-0.0693
+ldraw_31925,Duplo Flag Wavy 3 x 4 with Post,ldraw_13459,0.59637,squeegee_offset,0.61947,59.0253,holding,-23.1146
+ldraw_51725,Duplo Flag Wavy 2 x 5 with Slits,ldraw_42938,0.68447,pbr_cucumber,0.74747,67.307,holding,-12.3785
+ldraw_31059,Duplo Palm Tree Leaves with 2 x 2 Studs on Top,ldraw_33122,0.8336,vent_cap_mini_cooker,0.73761,108.5857,blocked,-0.1165
+ldraw_6510,Duplo Plant Flower with 5 Petals and 1 Top Stud,ldraw_19215,0.81151,button_mushroom,0.80148,41.9582,holding,-0.0955
+ldraw_3808,Duplo Plate 2 x 4 x 0.333 Half Circle with 2 Studs,ldraw_2468,0.88004,ikea_s69574374,0.85984,31.9998,holding,-0.0949
+ldraw_44670,Duplo Plate 2 x 8 with 4L Bar,ldraw_18975,0.79645,ikea_s39491002,0.61128,128,blocked,-0.0965
+ldraw_51698,Duplo Plate 3 x 4 with 1 x 4 x 2 Wall and 1 x 2 x 1 Cutout,ldraw_4865a,0.83567,spice_jars_feet_hatch,0.80496,64,holding,-0.0715
+ldraw_93150,Duplo Slide Straight with Two Studs at Top End,ldraw_92474,0.80035,seed_tamper_eye,0.70796,43.2545,holding,-0.0588
+ldraw_2210,Duplo Building 6 x 8 x 6 with Door and Window,ldraw_11345,0.89629,shipping_collar_478mm,0.93554,96,blocked,-0.065
+ldraw_41969,Duplo Support Column 2 x 3 x 3 with 2 Top Studs,ldraw_4913,0.81523,wafer_stamp_84mm,0.76466,32,holding,-0.0475
+ldraw_4913,Duplo Sign Post Tall,ldraw_4844b,0.84973,clutch_arbor,0.82391,32,holding,-0.0387
+ldraw_51695,Duplo Building Wall 1 x 8 x 6 Hinge on Left with Door Opening - Castle,ldraw_15627,0.91637,scan_nestle_raisinets_milk_chocolate_35_oz_992_g,0.72408,126.3998,blocked,-51.9188
+ldraw_15327,Duplo Shower Head on Stand with 1 x 1 Base,ldraw_93222,0.62635,street_lamp,0.48241,47.3793,holding,-29.4673
+ldraw_116165,Technic Gear Stepper with 9 Teeth with Dual Mould Teeth,ldraw_69964,0.86999,half_hotel_pan,0.86191,19.3041,holding,-0.0515
+ldraw_31622,Duplo Gear 24 Tooth Crown,ldraw_20482,0.88708,ikea_90611058,0.86709,51.7311,holding,-0.0476
+ldraw_31623,Duplo Axle 8 with Gear 8 Tooth,ldraw_6549,0.832,flat_file_reach,0.74534,128,blocked,-0.0908
+ldraw_31624,Duplo Gearbox,ldraw_4627,0.77938,buffet_label,0.8373,64,holding,-27.104
+ldraw_44790,Technic Hockey Helmet,ldraw_49656,0.88278,independent_lathe_chuck,0.89972,30.7127,holding,-0.087
+ldraw_6526,Duplo Beam 3 x 0.5 Liftarm with Axle,ldraw_33299b,0.79341,seven_dowel_key_96mm,0.81231,19.2,holding,-0.0683
+ldraw_6527,Duplo Wheel with 2 Belt Groves,ldraw_7335,0.9249,pbr_umbra_blink_wall_clock,0.94647,32.7994,holding,-0.0531
+ldraw_6529,Duplo Gear 24 Tooth,ldraw_7610,0.88116,pbr_umbra_blink_wall_clock,0.90883,51.2965,holding,-0.0481
+ldraw_35962,Duplo Train Action Brick,ldraw_6082,0.92204,pbr_cucumber,0.89649,94.48,blocked,-0.1156
+ldraw_35967,Duplo Train Buffer Stop,ldraw_4474,0.74689,groove_trowel_offset,0.8201,60.087,holding,-0.0834
+ldraw_4543,Duplo Train Cabin Roof,ldraw_54091,0.78996,platform_pallet,0.85613,57.6,holding,-0.1112
+ldraw_6377,Duplo Train Track Straight 4 x 8,ldraw_30100,0.76562,ikea_00465141,0.79934,64,holding,-0.118
+ldraw_6378,Duplo Train Track Curved,ldraw_61069,0.77846,keyboard_slide_680mm,0.74844,139.1417,blocked,-0.1036
+ldraw_6391,Duplo Train Track Level Crossing,ldraw_80428,0.86938,selvedge_folding_board,0.80212,160,blocked,-0.1088
+ldraw_6405,Duplo Train Level Crossing Gate Base,ldraw_4627,0.8134,processor_heat_sink_72mm,0.9222,32,holding,-0.0583
+ldraw_6406,Duplo Train Level Crossing Gate Crossbar,ldraw_11250,0.76172,pbr_hairbrush,0.61263,139.6365,blocked,-0.0708
+ldraw_92005,Duplo Turntable Base 4 x 4,ldraw_916,0.92571,cookie_tray_210mm,0.9295,64,holding,-0.1043
+ldraw_11377,Duplo Car Base 2 x 6 with Mudguards,ldraw_3652,0.84819,pbr_satechi_usb_c_monitor_stand_hub_xl,0.85795,95.6,blocked,-0.1079
+ldraw_15314,Duplo Car Base 4 x 8,ldraw_4893,0.85536,date_stamp_pad_95mm,0.87158,74.4,holding,-0.107
+ldraw_3982,Duplo Wagon Body 4 x 6 with Sloped Sides,ldraw_4862,0.83858,mini_cube_mold_164mm,0.81985,100,blocked,-0.1065
+ldraw_42235,Duplo Vehicle Cement Mixer Bucket,ldraw_68495,0.74948,helper_grip_stew_pot,0.76599,63.5724,holding,-0.0713
+ldraw_2206,Duplo Window 1 x 4 x 2 with Four Panes,ldraw_3680,0.91206,entry_console,0.65435,2,holding,-23.1211
+ldraw_4809,Duplo Window 1 x 4 x 3 with Arched Top with 4 Panes,ldraw_4248,0.88383,ikea_20604141,0.69726,54.4,holding,-22.7197
+ldraw_6345,Duplo Windscreen 4 x 4 x 2 Curved,ldraw_42602,0.83206,optical_tachometer,0.80109,57.016,holding,-0.0729
+ldraw_6361,Duplo Windscreen 6 x 6 x 4 Inverted,ldraw_30109,0.92704,flange_nut,0.88065,79.1273,holding,-0.0774
+ldraw_26050,Figure Cloud,ldraw_20953,0.90479,mavis_braille_cell,0.90737,24.8,holding,-0.05
+ldraw_2700,Technic Action Figure Arm Segment,ldraw_69635,0.8639,desktop_usb_hub_82mm,0.93699,6.1999,holding,-0.0816
+ldraw_2701,Technic Action Figure Arm Bearing,ldraw_30222,0.90875,pbr_duktig_pizza,0.88704,7.5674,holding,-0.1083
+ldraw_2702,Technic Action Figure Hand,ldraw_2701,0.80872,pouring_flat_griddle,0.84184,7.1472,holding,-0.1028
+ldraw_2706,Technic Action Figure Foot,ldraw_3187,0.80708,cine_prime_pocket_camera,0.84762,8,holding,-0.0757
+ldraw_67017,Figure Cap on Brick 2 x 2 with Flat Bill,ldraw_50747,0.88559,mavis_braille_cell,0.91647,26.4696,holding,-0.1064
+ldraw_93090,Figure Friends Accessories Bag Round with Ruffle,ldraw_92911,0.85655,vice_journal_workbench,0.87669,11.5671,holding,-0.0537
+ldraw_93091,Figure Friends Handbag with Zipper,ldraw_19212,0.90175,calibration_hardcase_286mm,0.88546,14.1828,holding,-0.0609
+ldraw_31330,Duplo Kettle with Open Handles,ldraw_12884,0.8948,prop_brass_pot_02,0.94118,47.9995,holding,-0.087
+ldraw_33025,Scala Hair Dryer,ldraw_75904,0.79189,twin_shelves_camp_grill,0.65578,7.0862,holding,-0.0433
+ldraw_4222a,Fabuland Chair,ldraw_4474,0.84207,diamond_wire_comb,0.87265,24,holding,-0.0657
+ldraw_4839,Duplo Furniture Chair 2 x 2 x 2 with One Middle Stud,ldraw_36841,0.85553,scan_oval_xylophone,0.77509,32,holding,-0.0672
+ldraw_58086,Duplo Pitchfork,ldraw_3837,0.71788,scan_ugg_jena_womens_java_7,0.66379,22.0615,holding,-31.4122
+ldraw_6479,Duplo Furniture Table 3 x 4 x 1.5 with Four Studs on Top,ldraw_6361,0.77115,waist_bit_tray,0.8431,64,holding,-0.0913
+ldraw_65273,Duplo Stool with 4 Studs,ldraw_66790,0.88622,pantry_slide_440mm,0.88372,32,holding,-0.0845
+ldraw_87690,Scala Clip-On Bow,ldraw_29635,0.76685,edge_switch,0.84257,12.0615,holding,-0.1097
+ldraw_1621,Minifig Candy Cane with Dual Mould Spiral,ldraw_18455,0.84038,prop_drill_01,0.6885,3.1508,holding,-11.2888
+ldraw_96480,Figure Friends Hair Brush with Heart on Reverse,ldraw_96488,0.88408,pbr_cauliflower,0.87017,4.65,holding,-0.0277
+ldraw_10190,Minifig Flipper Thick,ldraw_49668,0.83465,junior_xylophone_210mm,0.8914,19.1498,holding,-0.1162
+ldraw_11253,Minifig Roller Skate,ldraw_34103,0.86832,steamer_pan,0.83313,11.2,holding,-0.0991
+ldraw_21271,Minifig Hoverboard,ldraw_3678b,0.90538,intercity_motor_coach_64mm,0.90452,16,holding,-0.115
+ldraw_28263,Minifig Snowshoe with Short Toe Webbing,ldraw_18909,0.79618,ikea_s69490317,0.88545,23.6453,holding,-0.1156
+ldraw_90509,Minifig Ski 6L,ldraw_11237,0.84623,pocket_level_390mm,0.91892,7.2,holding,-0.113
+ldraw_10183,Minifig Wings Fairy,ldraw_80674,0.59274,twin_dowel_key_128mm,0.7161,34.0921,holding,-0.0849
+ldraw_12897,Minifig Backpack Skydiver,ldraw_1621,0.79493,pbr_ikea_ps_2026_pipe_clock,0.75528,12.4826,holding,-0.0648
+ldraw_15406,Minifig Backpack with Horizontal Pin Holes,ldraw_4747,0.78878,utility_cart,0.82715,16,holding,-0.0885
+ldraw_15428,Minifig Hood Folded Down,ldraw_65067,0.65917,tennis_skirt,0.68052,12.2736,holding,-0.0859
+ldraw_24504,Minifig Face Scarf with Notch in Back,ldraw_53585,0.81841,relish_dish_92mm,0.83388,12.605,holding,-0.1083
+ldraw_2526,Minifig Epaulette,ldraw_35962,0.7957,slipper_bench_1090mm,0.76865,18.3998,holding,-0.1084
+ldraw_25376,Minifig Scarf Long Wrapped,ldraw_30250,0.61864,junior_paddle_161mm,0.79909,11.6784,holding,-0.0658
+ldraw_26066,Minifig Collar Fur,ldraw_99251,0.77607,ikea_s49508894,0.8087,16.5329,holding,-0.1046
+ldraw_26073,Minifig Backpack with Three Pouches and Bedroll,ldraw_33025,0.74514,block_nesting_table,0.76037,17.4433,holding,-0.069
+ldraw_30091,Minifig Scuba Tank,ldraw_506,0.63645,junior_paddle_173mm,0.66425,19.5998,holding,-0.0822
+ldraw_36452,Minifig Neck Bracket with 4 Angled Handles,ldraw_30209,0.70557,deck_brush_guard,0.75165,20.8367,holding,-0.0722
+ldraw_37822,Minifig Baby Carrier,ldraw_22411,0.64373,ikea_s29622824,0.62693,11.3876,holding,-0.0707
+ldraw_3838,Minifig Airtanks,ldraw_15070,0.76024,pbr_ikea_ps_2026_pipe_clock,0.75418,11.1113,holding,-0.0612
+ldraw_38781,Minifig Life Jacket with 2 Straps,ldraw_6396,0.7221,pbr_satechi_m1_bluetooth_mouse,0.85403,13.3449,holding,-0.066
+ldraw_39796,Minifig Aviator Oxygen Mask,ldraw_87688,0.66234,pbr_camera_lens,0.74564,13.9594,holding,-0.0773
+ldraw_41811,Minifig Front Harness with 4 Back Studs,ldraw_42607,0.75596,defrost_three_slot_toaster,0.87493,16,holding,-0.0621
+ldraw_4523,Minifig Container D-Basket,ldraw_28535,0.81283,pbr_mavinn_sauce_bowl,0.80669,16,holding,-0.0857
+ldraw_4524,Minifig Cape,ldraw_35463,0.62094,fence_garden_roost,0.80899,10.8436,holding,-0.0572
+ldraw_66913,Minifig Headset Around Neck,ldraw_36840,0.74772,tilt_frame_classroom_projector,0.82784,9.5311,holding,-0.1017
+ldraw_97895,Minifig Life Jacket,ldraw_65132,0.73184,ikea_30611160,0.84291,11.974,holding,-0.0612
+ldraw_99250,Minifig Neckwear Ribbon with Medal,ldraw_2651,0.6238,pbr_pipe_cutter,0.62389,9.5049,holding,-0.0663
+ldraw_99251,Minifig Neck Ruff,ldraw_4788,0.86686,iron_plate_5lb,0.90372,14.9497,holding,-0.114
+ldraw_12899,Minifig Helmet Sport with Front Handle,ldraw_30124b,0.89353,bridge_lid_rice_pot,0.89402,14.6088,holding,-0.0696
+ldraw_15446,Minifig Helmet Visor with Night Vision,ldraw_64645,0.80321,ikea_40552023,0.76172,13.7614,holding,-0.1061
+ldraw_15851,Minifig Helmet Motorcycle with Open Face and Visor,ldraw_90541,0.88663,independent_lathe_chuck,0.89271,13.588,holding,-0.077
+ldraw_22380,Minifig Helmet Space with Air Intakes and Top Pin Hole,ldraw_30668,0.89165,prop_strawberry_chocolate_cake,0.91893,11.7371,holding,-0.0646
+ldraw_2594a,Minifig Helmet Visor Pointed with Rounded Nose,ldraw_11476,0.62505,lint_roller_offset,0.7388,16,holding,-0.0683
+ldraw_30048,Minifig Helmet Morion,ldraw_4094a,0.85059,prop_fishermans_hat,0.89949,14.6406,holding,-0.0824
+ldraw_30124b,Minifig Helmet Standard,ldraw_12899,0.89353,ikea_50175276,0.93122,13.1605,holding,-0.0689
+ldraw_30172,Minifig Hat Pith Helmet,ldraw_95674,0.86664,dock_tug_63mm,0.87062,14.9242,holding,-0.0752
+ldraw_30175,Minifig Helmet Samurai,ldraw_18970,0.83946,porch_garden_roost,0.84696,15.2,holding,-0.0826
+ldraw_30214,Minifig Helmet Round Bubble,ldraw_41334,0.87079,pbr_umbra_blink_wall_clock,0.88902,16.9924,holding,-0.0767
+ldraw_30273,Minifig Helmet with Chinstrap and Wide Brim,ldraw_38799,0.88578,strawberry,0.89537,21.5998,holding,-0.0877
+ldraw_30325,Minifig Helmet Mining,ldraw_3569,0.86829,pbr_baseball_cap,0.90811,13.4862,holding,-0.0796
+ldraw_35458,Minifig Helmet Dirt Bike,ldraw_30124b,0.88036,ikea_70340044,0.89852,12.4586,holding,-0.0745
+ldraw_3834,Minifig Fire Helmet,ldraw_57881,0.84147,pbr_keychron_m8_he_8k_wireless_mouse,0.87707,12.8,holding,-0.0887
+ldraw_3843,Minifig Helmet Visor with Grille and Feather,ldraw_740,0.63826,boot_cleaner_offset,0.76174,14.3865,holding,-0.0573
+ldraw_3844,Minifig Helmet Castle with Neck Protector,ldraw_71015,0.86985,pbr_finsmak_fluted_stick,0.90432,12.8,holding,-0.0683
+ldraw_4503,Minifig Helmet Castle with Fixed Face Grille,ldraw_25971,0.86574,ikea_90602167,0.93189,16.9138,holding,-0.0721
+ldraw_46303,Minifig Helmet Skateboard,ldraw_90541,0.90374,ikea_90602172,0.94047,12.6552,holding,-0.0902
+ldraw_46304,Minifig Helmet Visor Snow Goggles,ldraw_30170b,0.67265,junior_paddle_161mm,0.61935,14.3315,holding,-0.0943
+ldraw_53450,Minifig Helmet Viking with Nose Protector,ldraw_16497,0.88872,model_city_car,0.88346,12.5609,holding,-0.0702
+ldraw_6088,Minifig Helmet with Underwater Antenna and Clips,ldraw_35759,0.71933,field_instrument_case_246mm,0.81223,15.8085,holding,-0.0513
+ldraw_6090,Minifig Helmet Visor Underwater,ldraw_24504,0.73398,parcel_highway_truck,0.7471,13.5742,holding,-0.0591
+ldraw_71016,Minifig Helmet Visor Space,ldraw_53450,0.85386,junior_paddle_161mm,0.79391,13.1195,holding,-0.0648
+ldraw_71591,Minifig Helmet Ornament Horn,ldraw_87695,0.75598,seam_roller_loop,0.60866,3.1915,holding,-3.3743
+ldraw_30090b,Minifig Helmet Visor Diver Mask,ldraw_33086,0.62382,quarter_display_skid,0.76445,15.2874,holding,-0.087

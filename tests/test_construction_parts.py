@@ -52,7 +52,7 @@ def on_surface(triangles, point):
 
 def test_all_published_geometry_credits_and_grasp_sites():
     names = set(parts.names())
-    assert len(names) == 2200
+    assert len(names) == 2400
     seen = set()
     geometry = set()
     for pack in sorted(DOCS.glob("construction??-0.21.0.zip")):

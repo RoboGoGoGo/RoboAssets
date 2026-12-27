@@ -370,6 +370,11 @@ export const featured = [
   "seven_axis_cobot",
   "robot_dog",
   "dexterous_right_hand",
+  "ldraw_6169",
+  "ldraw_31622",
+  "ldraw_6378",
+  "ldraw_40554",
+  "ldraw_6199",
   "ldraw_6572",
   "ldraw_58088",
   "ldraw_4733",
@@ -824,6 +829,7 @@ function terms(item: Item) {
       ? [
           categories[category(item)],
           item.supplement,
+          item.pack?.split("-")[0],
           item.title,
           item.handle,
           item.family === "refrigerators"

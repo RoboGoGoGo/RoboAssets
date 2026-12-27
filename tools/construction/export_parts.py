@@ -1,5 +1,6 @@
 """Produce the redistributable construction supplement and Python proxy data."""
 
+import argparse
 import json
 import struct
 from concurrent.futures import ProcessPoolExecutor
@@ -203,10 +204,10 @@ def store(archive, name, data):
     archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=6)
 
 
-def publish(records):
-    if len(records) != 2200 or len({r["sha256"] for r in records}) != len(records):
+def publish(records, start=0):
+    if len(records) != 2400 or len({r["sha256"] for r in records}) != len(records):
         raise ValueError("Check for repeated or missing models")
-    for i in range(0, len(records), 200):
+    for i in range(start, len(records), 200):
         batch = records[i : i + 200]
         pack = f"construction{i // 200 + 1:02d}"
         with ZipFile(ROOT / "docs" / f"{pack}-0.21.0.zip", "w") as z:
@@ -226,14 +227,28 @@ def publish(records):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--volume12-only",
+        action="store_true",
+        help="Keep the original eleven published packs intact",
+    )
+    args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     selected = json.loads((CACHE / "selected.json").read_text())
+    records = []
+    if args.volume12_only:
+        for number in range(1, 12):
+            with ZipFile(ROOT / "docs" / f"construction{number:02d}-0.21.0.zip") as archive:
+                records.extend(json.loads(archive.read("index.json")))
+        if [r["path"] for r in records] != [r["path"] for r in selected[:2200]]:
+            raise ValueError("Base selection differs from the published packs")
+    start = len(records)
     init()
-    build(selected[0])
+    build(selected[start])
     with ProcessPoolExecutor(6, initializer=init) as pool:
-        records = []
-        for row in pool.map(build, selected, chunksize=6):
+        for row in pool.map(build, selected[start:], chunksize=6):
             records.append(row)
             if len(records) % 100 == 0:
                 print(len(records), row["name"], flush=True)
-    publish(records)
+    publish(records, start)

@@ -3,23 +3,24 @@
 import json
 import re
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
-from read_parts import CACHE
+from read_parts import CACHE, Source, family, library, meta, projections
 
 
-def overlap(masks):
+def overlap(masks, start=0):
     n = len(masks)
-    score = np.zeros((n, n), np.float32)
+    score = np.zeros((n - start, n), np.float32)
     for view in range(3):
         x = masks[:, view].reshape(n, -1)
         best = np.zeros_like(score)
         area = x.sum(axis=1)
         for sx, sy in [(1, 1), (-1, 1), (1, -1), (-1, -1)]:
-            inter = x @ masks[:, view, ::sx, ::sy].reshape(n, -1).T
-            np.maximum(best, inter / (area[:, None] + area[None, :] - inter), out=best)
+            inter = x[start:] @ masks[:, view, ::sx, ::sy].reshape(n, -1).T
+            np.maximum(best, inter / (area[start:, None] + area[None, :] - inter), out=best)
         score += best / 3
-    np.fill_diagonal(score, 0)
+    np.fill_diagonal(score[:, start:], 0)
     return score
 
 
@@ -52,8 +53,51 @@ def select(rows, score):
     return sorted((rows[i] for i in keep), key=lambda r: (r["category"], r["title"]))
 
 
+def volume12(previous, masks_by_path):
+    """Check the individually selected parts against one another and packs 1–11."""
+    db = library()
+    source = Source(db)
+    used = {family(row["title"]) for row in previous}
+    views = [masks_by_path[row["path"]] for row in previous]
+    additions = []
+    for code in Path(__file__).with_name("volume12.txt").read_text().split():
+        path = f"parts/{code}.dat"
+        text = db[path]
+        title = " ".join(text.splitlines()[0].split()[1:])
+        group = family(title)
+        if group in used or not meta(text, "!LDRAW_ORG").startswith(
+            ("Part UPDATE", "Part ORIGINAL")
+        ):
+            raise ValueError(f"Duplicate family or unapproved part: {path}")
+        used.add(group)
+        vertices, _ = source.read(path)
+        views.append(projections(vertices))
+        additions.append(
+            {
+                "path": path,
+                "title": title,
+                "category": meta(text, "!CATEGORY") or title.split()[0],
+            }
+        )
+    if len(additions) != 200:
+        raise ValueError("Expected 200 parts in volume 12")
+    scores = overlap(np.asarray(views, dtype="f"), start=len(previous))
+    all_rows = previous + additions
+    for row, scores_for_part in zip(additions, scores, strict=True):
+        peer = int(np.argmax(scores_for_part))
+        row["peer"] = all_rows[peer]["path"]
+        row["overlap"] = round(float(scores_for_part[peer]), 5)
+        if row["overlap"] >= 0.96:
+            raise ValueError(f"Review similar geometry: {row}")
+    return additions
+
+
 if __name__ == "__main__":
-    scores = overlap(np.load(CACHE / "masks.npy").astype("f"))
-    selected = select(json.loads((CACHE / "options.json").read_text()), scores)
+    masks = np.load(CACHE / "masks.npy").astype("f")
+    options = json.loads((CACHE / "options.json").read_text())
+    selected = select(options, overlap(masks))
+    selected.extend(
+        volume12(selected, {row["path"]: mask for row, mask in zip(options, masks, strict=True)})
+    )
     print(max(r["overlap"] for r in selected), Counter(r["category"] for r in selected))
     (CACHE / "selected.json").write_text(json.dumps(selected, indent=1))

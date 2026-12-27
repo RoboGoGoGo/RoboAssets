@@ -9,7 +9,7 @@ import { checkPreview } from "./release.mjs";
 
 export const ledger = "../src/roboassets/data/construction.json";
 export const constructionPacks = Array.from(
-  { length: 11 },
+  { length: 12 },
   (_, i) => "construction" + String(i + 1).padStart(2, "0"),
 );
 
@@ -80,7 +80,7 @@ export function addConstruction(index, folder, version, write) {
           collection: "simulation",
           product_variants: [],
           references: [],
-          added_batch: 71,
+          added_batch: pack === "construction12" ? 72 : 71,
           status: "construction",
           mass: r.mass * 1000,
           colliders: 1,

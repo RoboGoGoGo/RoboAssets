@@ -123,8 +123,8 @@ export function statusRefresh(stamp, state, folder) {
   }
 }
 
-// Individual additions update the Workbench, recipe index, audit and visibility
-// together. Reuse other packets only when every unrelated input is unchanged.
+// This path rebuilds the Workbench, construction packs, recipe index, audit
+// and visibility. Other release packets must still match their inputs.
 export function workbenchRefresh(stamp, state, folder) {
   try {
     const previous = JSON.parse(readFileSync(stamp, "utf8")).state;
@@ -132,10 +132,13 @@ export function workbenchRefresh(stamp, state, folder) {
       JSON.stringify(
         JSON.parse(snapshot).filter(
           ([path]) =>
-            !/^\.\.\/docs\/(workbench[0-9]*|quality|catalog)-[0-9.]+\.zip$/.test(
+            !/^\.\.\/docs\/(workbench[0-9]*|construction[0-9]+|quality|catalog)-[0-9.]+\.zip$/.test(
               path,
             ) &&
             ![
+              "scripts/catalog-cache.mjs",
+              "scripts/construction.mjs",
+              ledger,
               "../src/roboassets/data/catalog_status.json",
               "../src/roboassets/data/active_reviews.json",
             ].includes(path),

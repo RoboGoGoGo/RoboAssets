@@ -22,12 +22,17 @@ const decode = (item) =>
   );
 
 test("construction parts are searchable in Extended and absent from Active", () => {
-  assert.equal(parts.length, 2200);
-  assert.equal(new Set(parts.map((i) => i.family)).size, 56);
+  assert.equal(parts.length, 2400);
+  assert.equal(new Set(parts.map((i) => i.family)).size, 64);
   assert.equal(search("").length, 9463);
   assert(!search("").some((i) => i.supplement === "construction"));
   const newest = search("?reuse=extended&sort=latest").slice(0, parts.length);
   assert.deepEqual(new Set(newest), new Set(parts));
+  const additions = search("?reuse=extended&q=construction12");
+  assert.equal(additions.length, 200);
+  assert.deepEqual(new Set(newest.slice(0, 200)), new Set(additions));
+  assert(additions.every((item) => item.quality.added_batch === 72));
+  assert(additions.some((item) => item.name === "ldraw_31622"));
   const arm = catalog.byName.get("ldraw_6572");
   assert.match(itemTitle(arm), /Suspension Arm/);
   assert(search("?reuse=extended&q=suspension+arm").includes(arm));

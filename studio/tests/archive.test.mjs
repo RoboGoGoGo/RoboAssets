@@ -18,8 +18,8 @@ const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
 test("extended counts track filters and every distinct design", () => {
   assert.deepEqual(extendedCounts(browse("extended")), {
-    extended: 13522,
-    construction: 2200,
+    extended: 13722,
+    construction: 2400,
     review: 123,
     grid: 7700,
     furnished: 401,

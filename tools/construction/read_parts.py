@@ -166,10 +166,26 @@ class Source:
         return result
 
 
+def projections(v):
+    import cv2
+
+    points = v.reshape(-1, 3)
+    size = points.max(0) - points.min(0)
+    # Up to an axis permutation, independent scale and mirror.
+    order = np.argsort(-size)
+    points = (points - points.min(0)) / size
+    xyz = np.rint(points[:, order] * 47).astype("i").reshape(-1, 3, 3)
+    views = []
+    for a, b in ((0, 1), (0, 2), (1, 2)):
+        mask = np.zeros((48, 48), dtype="uint8")
+        for face in np.ascontiguousarray(xyz[:, :, [a, b]]):
+            cv2.fillConvexPoly(mask, face, 1)
+        views.append(mask)
+    return views
+
+
 if __name__ == "__main__":
     import collections
-
-    import cv2
 
     db = library()
     source = Source(db)
@@ -183,19 +199,8 @@ if __name__ == "__main__":
             except ValueError as ex:
                 counts[str(ex)] += 1
                 continue
-            points = v.reshape(-1, 3)
-            size = points.max(0) - points.min(0)
-            # Up to an axis permutation, independent scale and mirror.
-            order = np.argsort(-size)
-            points = (points - points.min(0)) / size
-            xyz = np.rint(points[:, order] * 47).astype("i").reshape(-1, 3, 3)
-            views = []
-            for a, b in ((0, 1), (0, 2), (1, 2)):
-                mask = np.zeros((48, 48), dtype="uint8")
-                for face in np.ascontiguousarray(xyz[:, :, [a, b]]):
-                    cv2.fillConvexPoly(mask, face, 1)
-                views.append(mask)
-            masks.append(views)
+            size = np.ptp(v.reshape(-1, 3), axis=0)
+            masks.append(projections(v))
             records.append(
                 {
                     "title": title,
