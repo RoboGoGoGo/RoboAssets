@@ -1088,13 +1088,14 @@ def _layout(template, index):
                     v=0,
                 )
         if seating:
+            # Stools sit on the run’s local +Y side and face back toward its edge (−Y).
             for pos in (0.325, cursor - 0.325):
                 add(
                     "counter_stool",
                     x + dx * pos - dy * 0.64,
                     y + dy * pos + dx * 0.64,
                     0,
-                    (turn + 2) % 4,
+                    turn,
                 )
 
     run(back, start, 0)

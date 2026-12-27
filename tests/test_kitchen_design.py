@@ -84,6 +84,21 @@ def test_design(number, manifest):
     assert len(by_name[appliance].asset.joints) >= 2
     assert by_name[appliance].bounds[0, 2] == pytest.approx(0.9144)
     boxes = {name: _boxes(p) for name, p in by_name.items()}
+    stools = [p for p in room.places if p.asset.name == "counter_stool"]
+    bars = [p for p in room.places if p.asset.name == "bar_top"]
+    assert len(stools) == (2 if bars else 0)
+    for stool in stools:
+        # Project forward from the seat, away from the highest backrest rail.
+        # The point halfway across the overhang must land on the counter.
+        rail = max((b for b in stool.asset.parts if b.visible), key=lambda b: b.center[2])
+        rear = stool.root[:2, :2] @ rail.center[:2]
+        target = stool.center[:2] - 0.48 * rear / np.linalg.norm(rear)
+        assert any(
+            (abs(c[:2] - target) < h[:2]).all()
+            for bar in bars
+            for c, h in zip(*boxes[bar.name], strict=True)
+            if c[2] > 0.85
+        ), (seed, stool.name)
     for seat in (p for p in room.places if p.asset.name == "spindle_chair"):
         # A chair faces local -Y. Its left hand is local +X.
         for item, side in (("dinner_fork", 1), ("butter_spreader", -1), ("tea_cup", -1)):
