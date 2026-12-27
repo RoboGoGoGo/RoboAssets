@@ -9,11 +9,14 @@ export type Surface = {
 export type Recipe = {
   seed: number;
   stock: string;
+  household: number;
+  density: string;
   placement: number;
   template: string;
   size: string;
   finishes: Record<string, string>;
 };
+type Row = { name: string; model: string; center: XYZ; yaw: number };
 export type Plan = {
   template: string;
   size: string;
@@ -22,7 +25,16 @@ export type Plan = {
   stocks: Record<string, Record<string, string>>;
   positions: Record<string, XYZ>[];
   route: [number, number][];
-  rows: { name: string; model: string; center: XYZ; yaw: number }[];
+  rows: Row[];
+  densities: string[];
+  inventory: {
+    base: Row;
+    minimum?: number;
+    options?: Row[];
+    offset?: number;
+    carrier?: [string, string];
+  }[];
+  wash: Record<string, Row[]>;
 };
 export type Joint = {
   name: string;
@@ -33,6 +45,8 @@ export type Joint = {
 };
 export type Library = {
   count: number;
+  households: number;
+  densities: string[];
   original: number;
   models: Record<
     string,
@@ -44,7 +58,9 @@ export type Library = {
 };
 export function decodeKitchen(data: Uint8Array): Library {
   const files = unzipSync(data);
-  return { ...JSON.parse(strFromU8(files["index.json"])), files };
+  const lib: Library = { ...JSON.parse(strFromU8(files["index.json"])), files };
+  for (const plan of lib.plans) plan.densities = lib.densities;
+  return lib;
 }
 export function recipeFor(lib: Library, seed: number): Recipe {
   if (!Number.isInteger(seed) || seed < 0 || seed >= lib.count)
@@ -67,7 +83,21 @@ export function recipeFor(lib: Library, seed: number): Recipe {
     finishes[role] = names[value % names.length];
     value = Math.floor(value / names.length);
   }
-  return { seed, template, size, finishes, stock, placement };
+  const household = cycle % lib.households;
+  const density =
+    lib.densities[
+      (Math.floor(cycle / stocks.length) + 2) % lib.densities.length
+    ];
+  return {
+    seed,
+    template,
+    size,
+    finishes,
+    stock,
+    placement,
+    household,
+    density,
+  };
 }
 export function readKitchen(lib: Library, params: URLSearchParams) {
   const seed = Number(params.get("seed") ?? 20);
@@ -81,6 +111,15 @@ export function readKitchen(lib: Library, params: URLSearchParams) {
     recipe.template = template!;
     recipe.size = size!;
   }
+  const household = Number(params.get("household") ?? NaN);
+  if (
+    Number.isInteger(household) &&
+    household >= 0 &&
+    household < lib.households
+  )
+    recipe.household = household;
+  const density = params.get("density");
+  if (density && lib.densities.includes(density)) recipe.density = density;
   const stock = params.get("stock");
   const placement = Number(params.get("placement") ?? NaN);
   if (stock && Object.hasOwn(lib.plans[0].stocks, stock)) recipe.stock = stock;
@@ -117,17 +156,29 @@ export const kitchenLabel = (s: string) =>
 // Carry only library controls through recipe edits and back to Environments.
 export const galleryKeys = ["page", "q", "sort", "view"] as const;
 
-export function arrangePlan(plan: Plan, { stock, placement }: Recipe): Plan {
+export function arrangePlan(
+  plan: Plan,
+  { stock, placement, household, density }: Recipe,
+): Plan {
   const models = plan.stocks[stock];
   const centers = plan.positions[placement];
   const dx = centers.cortado_mug[0] - plan.positions[0].cortado_mug[0];
-  return {
-    ...plan,
-    rows: plan.rows.map((row) => ({
+  const level = plan.densities.indexOf(density);
+  const rows: Row[] = [];
+  for (const { base, minimum = 0, options, offset = 0 } of plan.inventory) {
+    if (minimum > level) continue;
+    if (base.name === "sink") rows.push(...plan.wash[stock]);
+    const row =
+      options?.[household ? (household + offset) % options.length : 0] ?? base;
+    rows.push({
       ...row,
       model: models[row.name] ?? row.model,
       center: centers[row.name] ?? row.center,
-    })),
+    });
+  }
+  return {
+    ...plan,
+    rows,
     route: plan.route.map(([x, y], i) => [i >= 2 ? x + dx : x, y]),
   };
 }

@@ -23,8 +23,10 @@ test("kitchen seeds reproduce the Python recipe and surface overrides", () => {
   const recipe = recipeFor(lib, 18279);
   assert.deepEqual(recipe, {
     seed: 18279,
-    stock: "breakfast",
-    placement: 15,
+    stock: "cleanup",
+    placement: 1,
+    density: "busy",
+    household: 249,
     template: "peninsula",
     size: "standard",
     finishes: {
@@ -90,6 +92,16 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       assert(room.root.getObjectByName("pbr_cucumber").visible);
       room.revealStorage(false);
       assert(doors.every((door) => door.visible));
+      for (const kind of ["drawer_2", "door"]) {
+        const slot = p.inventory.find((s) => s.carrier?.[1] === kind);
+        const article = room.root.getObjectByName(slot.base.name);
+        const rest = article.position.clone();
+        const action = slot.carrier.join(" / ");
+        room.pose(action, 1);
+        assert(article.position.distanceTo(rest) > 0.15, action);
+        room.pose(action, 0);
+        assert(article.position.distanceTo(rest) < 1e-7);
+      }
       const appliances = p.rows.filter((row) =>
         /^(slot_toaster|rice_cooker|electric_kettle|stand_mixer|espresso_machine|sandwich_press|waffle_iron)$/.test(
           row.name,

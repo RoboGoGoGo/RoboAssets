@@ -8,6 +8,27 @@ import {
 } from "./catalog.ts";
 import { galleryKeys, kitchenLabel } from "./kitchen.ts";
 
+// Keep multiword model names together so a waffle and a cast iron skillet
+// cannot accidentally match a search for a waffle iron.
+const modelNames = new Set(
+  plans.flatMap(({ objects }) => objects.split(" ").map(normalize)),
+);
+function searchTerms(query: string) {
+  const words = normalize(query).split(" ").filter(Boolean);
+  const terms: string[] = [];
+  for (let start = 0; start < words.length;) {
+    let end = Math.min(start + 8, words.length);
+    while (
+      end > start + 1 &&
+      !modelNames.has(words.slice(start, end).join(" "))
+    )
+      end--;
+    terms.push(words.slice(start, end).join(" "));
+    start = end;
+  }
+  return terms;
+}
+
 const kitchens = plans.map(
   ({ template, size, width, depth, objects, seed }, preview) => {
     const title =
@@ -41,9 +62,7 @@ const kitchens = plans.map(
 export type KitchenCard = (typeof kitchens)[number];
 
 export function environmentCards(rooms: Item[], route: Route) {
-  const words = normalize(route.q ?? "")
-    .split(" ")
-    .filter(Boolean);
+  const words = searchTerms(route.q ?? "");
   const matches = kitchens.filter((plan) =>
     words.every((word) => plan.search.includes(word)),
   );

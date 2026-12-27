@@ -8,6 +8,7 @@ from . import appliances
 from .catalog import storage
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
+from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory
 from .kitchens import _cold_storage
 from .library import load
 from .model import Asset, Finish, Part
@@ -24,6 +25,8 @@ STOCK = {
     "breakfast": ("whole_milk", "jam_jar", "butter_stick"),
     "produce": ("pear", "avocado", "lime"),
     "baking": ("cocoa_tin", "cinnamon_jar", "egg"),
+    "cooking": ("soy_sauce", "spice_jar", "garlic"),
+    "cleanup": ("dish_soap", "foam_soap", "sponge"),
 }
 
 
@@ -90,19 +93,33 @@ class Kitchen:
     aisle: float
     stock: str
     placement: int
+    household: int
+    density: str
 
     def recipe(self):
         return {
             "seed": self.seed,
             "stock": self.stock,
             "placement": self.placement,
+            "density": self.density,
+            "household": self.household,
             "template": self.template,
             "size": self.size,
             "finishes": dict(self.finishes),
         }
 
 
-def kitchen_recipe(seed=0, *, template=None, size=None, finishes=None, stock=None, placement=None):
+def kitchen_recipe(
+    seed=0,
+    *,
+    template=None,
+    size=None,
+    finishes=None,
+    stock=None,
+    placement=None,
+    household=None,
+    density=None,
+):
     """Generate a replayable kitchen. Seeds 0..VARIATIONS-1 enumerate the full product."""
     if type(seed) is not int or not 0 <= seed < VARIATIONS:
         raise ValueError(f"Choose an integer seed from 0 to {VARIATIONS - 1}")
@@ -118,6 +135,12 @@ def kitchen_recipe(seed=0, *, template=None, size=None, finishes=None, stock=Non
         size = SIZES[i]
     if template not in TEMPLATES or size not in SIZES:
         raise ValueError("Unknown kitchen template or size")
+    if household is None:
+        household = cycle % HOUSEHOLDS
+    if density is None:
+        density = DENSITIES[(cycle // 6 + 2) % len(DENSITIES)]
+    if type(household) is not int or not 0 <= household < HOUSEHOLDS or density not in DENSITIES:
+        raise ValueError("Invalid household or density")
     if stock is None:
         stock = tuple(STOCK)[cycle % len(STOCK)]
     if placement is None:
@@ -142,6 +165,8 @@ def kitchen_recipe(seed=0, *, template=None, size=None, finishes=None, stock=Non
         "finishes": choices,
         "stock": stock,
         "placement": placement,
+        "household": household,
+        "density": density,
     }
 
 
@@ -153,11 +178,29 @@ def plan_seed(number, cycle=0):
     return ORIGINAL * _PALETTES + cycle * (_LAYOUTS - ORIGINAL) + number - ORIGINAL
 
 
+_WASH = {
+    "everyday": (),
+    "breakfast": ("juice_cup", "tea_cup"),
+    "produce": ("granny_smith", "pbr_bell_pepper"),
+    "baking": ("bowl", "ramekin"),
+    "cooking": ("pbr_potato", "pbr_carrot"),
+    "cleanup": ("plate", "coffee_beaker"),
+}
+
+
 def _arrange(places, stock, placement):
     # Coffee is always on the back wall. Produce follows the local preparation
     # run, including when that run is turned through a corner.
     result = []
     for p in places:
+        if p.asset.name == "sink":
+            for i, key in enumerate(_WASH[stock]):
+                x, y = ((-0.155, -0.088), (0.16, -0.078))[i]
+                result.append(
+                    Place(
+                        f"wash_{p.name}_{i}", article(key), (p.root @ [x, y, 0.6944, 1])[:3], p.yaw
+                    )
+                )
         if p.name == "cortado_mug":
             x, y, z = p.center
             for i, (item, (u, v)) in enumerate(
@@ -178,14 +221,32 @@ def _arrange(places, stock, placement):
     return tuple(result)
 
 
-def kitchen(seed=0, *, template=None, size=None, finishes=None, stock=None, placement=None):
+def kitchen(
+    seed=0,
+    *,
+    template=None,
+    size=None,
+    finishes=None,
+    stock=None,
+    placement=None,
+    household=None,
+    density=None,
+):
     """Materialize the specified kitchen as editable, independent placements."""
     options = kitchen_recipe(
-        seed, template=template, size=size, finishes=finishes, stock=stock, placement=placement
+        seed,
+        template=template,
+        size=size,
+        finishes=finishes,
+        stock=stock,
+        placement=placement,
+        household=household,
+        density=density,
     )
     template, size, choices = options["template"], options["size"], options["finishes"]
     palette = {_SLOTS[k]: FINISHES[k][v] for k, v in choices.items()}
-    places, aisle = _layout(template, SIZES.index(size))
+    _, aisle = _layout(template, SIZES.index(size))
+    places = contents(template, SIZES.index(size), options["household"], options["density"])
     places = _arrange(places, options["stock"], options["placement"])
     updated = []
     for p in places:
@@ -198,7 +259,16 @@ def kitchen(seed=0, *, template=None, size=None, finishes=None, stock=None, plac
         ]
         updated.append(replace(p, asset=replace(p.asset, parts=parts)))
     return Kitchen(
-        seed, template, size, choices, tuple(updated), aisle, options["stock"], options["placement"]
+        seed,
+        template,
+        size,
+        choices,
+        tuple(updated),
+        aisle,
+        options["stock"],
+        options["placement"],
+        options["household"],
+        options["density"],
     )
 
 
@@ -234,6 +304,35 @@ def _case(w, kind, hinge):
         if b.name == "cap":
             b = replace(b, finish=material if upper else _SLOTS["counter"])
         parts.append(b)
+    # Small cast rosettes follow the pull on the moving front.
+    for b in tuple(parts):
+        if "_mount_" in b.name:
+            x, y, z = b.center
+            parts.append(
+                Part(
+                    b.name + "_rose",
+                    (x, y + b.half[1] - 0.003, z),
+                    (0.027, 0.006, 0.027),
+                    _SLOTS["hardware"],
+                    b.link,
+                    collision=False,
+                    round_axis="y",
+                )
+            )
+        if b.name.startswith("door_hinge_"):
+            x, y, z = b.center
+            for i, dz in enumerate((-0.019, 0, 0.019)):
+                parts.append(
+                    Part(
+                        b.name + f"_barrel_{i}",
+                        (x, y, z + dz),
+                        (0.004, 0.016),
+                        _SLOTS["hardware"],
+                        b.link,
+                        collision=False,
+                        bevel=0.0008,
+                    )
+                )
     return replace(case, name="wall_cabinet" if upper else case.name, parts=parts)
 
 
@@ -257,6 +356,55 @@ def _appliance(kind):
             dims = (dims[0] * factor, *dims[1:])
         color = _SLOTS["counter"] if b.finish == STONE else b.finish
         parts.append(replace(b, center=(x * factor, y, z), size=dims, finish=color))
+    if kind == "sink":
+        for i in range(3):
+            parts.append(
+                _box(
+                    f"drain_slot_{i}",
+                    ((i - 1) * 0.012, 0.066, 0.69455),
+                    (0.004, 0.027, 0.0003),
+                    INK,
+                    decor=True,
+                )
+            )
+        for i, side in enumerate((-1, 1)):
+            parts.append(
+                Part(
+                    f"lever_{i}",
+                    (side * 0.165, 0.205, 0.958),
+                    (0.075, 0.014, 0.010),
+                    STEEL,
+                    collision=False,
+                    bevel=0.003,
+                )
+            )
+            parts.append(
+                Part(
+                    f"temp_{i}",
+                    (side * 0.133, 0.205, 0.964),
+                    (0.004, 0.002),
+                    Finish(((181, 50, 42), (39, 105, 164))[i]),
+                    collision=False,
+                )
+            )
+            parts.append(
+                _box(
+                    f"panel_{i}",
+                    (side * 0.142, -0.285, 0.36),
+                    (0.275, 0.009, 0.48),
+                    "fronts",
+                    decor=True,
+                )
+            )
+            parts.append(
+                _box(
+                    f"handle_{i}",
+                    (side * 0.032, -0.295, 0.51),
+                    (0.013, 0.011, 0.129),
+                    "hardware",
+                    decor=True,
+                )
+            )
     return replace(asset, parts=parts)
 
 
@@ -525,6 +673,18 @@ def _outlet():
         "outlet",
         [
             _box("plate", (0, -0.015, 1.11), (0.074, 0.01, 0.116), IVORY),
+            Part(
+                "screw",
+                (0, -0.021, 1.108),
+                (0.003, 0.002, 0.003),
+                STEEL,
+                collision=False,
+                round_axis="y",
+            ),
+            *(
+                _box(f"ground_{i}", (0, -0.021, z), (0.006, 0.002, 0.006), INK, decor=True)
+                for i, z in enumerate((1.074, 1.119))
+            ),
             *(
                 _box(f"slot_{i}_{j}", (x, -0.021, z), (0.004, 0.002, 0.013), INK, decor=True)
                 for i, x in enumerate((-0.008, 0.008))
@@ -738,7 +898,16 @@ def _layout(template, index):
                         ),
                     ),
                 ):
-                    unit = load(key) if key.startswith("refrigerator_") else key
+                    unit = key
+                    if key.startswith("refrigerator_"):
+                        fridge_asset = load(key)
+                        unit = replace(
+                            fridge_asset,
+                            parts=[
+                                replace(b, collision=True, mass=0.092) if "_rack_" in b.name else b
+                                for b in fridge_asset.parts
+                            ],
+                        )
                     put(unit, u / 1000, v / 1000 - (0.36, 0.334, 0.362)[equipment], z / 1000)
                 continue
             if kind in ("sink", "range", "washer"):
@@ -834,6 +1003,16 @@ def _layout(template, index):
                                     (span - 0.09, 0.038, 0.01),
                                     IVORY,
                                 ),
+                                *(
+                                    _box(
+                                        f"diffuser_{i + 2}",
+                                        (i * (span - 0.12) / 4, -0.30, UPPER - 0.011),
+                                        (0.042, 0.024, 0.002),
+                                        Finish((255, 240, 199)),
+                                        decor=True,
+                                    )
+                                    for i in range(-2, 3)
+                                ),
                             ],
                         ),
                         v=0,
@@ -854,10 +1033,13 @@ def _layout(template, index):
                 put("shallot", 0.105, -0.109, TOP)
                 put("lemon_zester", -0.062, -0.522, TOP, 1)
             elif kind == "washer":
-                put("dish_soap", 0.18, -0.145, TOP)
-                put("kitchen_towel", 0.015, -0.40, TOP)
-                put("sponge", 0.042, -0.125, TOP)
-                put("dishcloth", -0.17, -0.113, TOP)
+                put("pbr_yamazaki_paper_towel_dispenser_steel_wood", -0.119, -0.121, TOP)
+                put("dish_soap", 0.223, -0.137, TOP)
+                put("sponge", 0.108, -0.123, TOP)
+                put("pbr_stamling_dish_rack", 0, -0.309, TOP)
+                put("kitchen_towel", -0.141, -0.49, TOP)
+                put("dishcloth", 0.069, -0.497, TOP)
+                put("cork_coaster", 0.221, -0.49, TOP)
             elif kind == "drawers":
                 if seating:
                     put("bowl", v=-0.26, z=TOP)
@@ -876,6 +1058,8 @@ def _layout(template, index):
                     put("olive_oil", 0.168, -0.117, TOP)
                     put("salt_jar", 0.168, -0.235, TOP)
                     _counter_tools(put, spec.appliance)
+                    for j in (0, 1):
+                        places[-2 + j] = replace(places[-2 + j], name=f"station_tool_{j}")
                 else:
                     put("heat_trivet", -0.067, -0.334, TOP)
                     put("intressant_mill", -0.086, -0.099, TOP)
@@ -1003,3 +1187,39 @@ def mug_route(places):
     goal = mug.interaction_points()["left_side"] + _grasp_offset()
     x, y, _ = robot.center
     return ((x, y), (x, -1.48), (float(goal[0]), -1.48), (float(goal[0]), float(goal[1])))
+
+
+@lru_cache(maxsize=_LAYOUTS)
+def slots(template, index):
+    """Keep the device and both tools together across substitutions."""
+    base, _ = _layout(template, index)
+    spec = PLANS[template]
+    device = next(p for p in base if p.name == spec.appliance)
+    station = {device.name: [], "station_tool_0": [], "station_tool_1": []}
+    for key in dict.fromkeys([spec.appliance, *(plan.appliance for plan in PLANS.values())]):
+        station[device.name].append(replace(device, asset=article(key)))
+        tools = []
+
+        def tool(item, u, v, z, yaw=0, tools=tools):
+            point = (device.root @ [u + 0.043, v + 0.243, 0, 1])[:3]
+            tools.append(
+                Place(
+                    f"station_tool_{len(tools)}",
+                    article(item),
+                    point,
+                    (device.yaw + yaw * pi / 2) % (2 * pi),
+                )
+            )
+
+        _counter_tools(tool, key)
+        for item in tools:
+            station[item.name].append(item)
+    return tuple(
+        Slot(tuple(station[s.choices[0].name])) if s.choices[0].name in station else s
+        for s in inventory(base)
+    )
+
+
+def contents(template, index, household, density):
+    level = DENSITIES.index(density)
+    return tuple(s.pick(household) for s in slots(template, index) if s.minimum <= level)

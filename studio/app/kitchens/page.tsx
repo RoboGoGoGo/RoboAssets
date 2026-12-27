@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Download, RotateCcw, Shuffle } from "lucide-react";
 import {
   arrangePlan,
@@ -30,6 +30,7 @@ function Designer({ lib }: { lib: Library }) {
   const plan = lib.plans.find(
     (p) => p.template === template && p.size === size,
   )!;
+  const arranged = useMemo(() => arrangePlan(plan, recipe), [plan, recipe]);
   const [roof, setRoof] = useState(false);
   const [path, setPath] = useState(false);
   const [storage, setStorage] = useState(false);
@@ -58,6 +59,8 @@ function Designer({ lib }: { lib: Library }) {
       template,
       size,
       stock: recipe.stock,
+      density: recipe.density,
+      household: String(recipe.household),
       placement: String(recipe.placement),
       ...finishes,
       ...gallery,
@@ -69,7 +72,7 @@ function Designer({ lib }: { lib: Library }) {
     setAmount(0);
     message("Loading 3D preview…");
     view.current
-      .show(lib, arrangePlan(plan, recipe), finishes)
+      .show(lib, arranged, finishes)
       .then((keys) => {
         if (done || !keys) return;
         setActions(keys);
@@ -82,7 +85,7 @@ function Designer({ lib }: { lib: Library }) {
     return () => {
       done = true;
     };
-  }, [lib, recipe, plan, seed, template, size, finishes, gallery]);
+  }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
   useEffect(() => view.current?.pose(action, amount), [action, amount]);
   useEffect(
     () => view.current?.layers(roof, path, storage),
@@ -155,7 +158,7 @@ function Designer({ lib }: { lib: Library }) {
             <strong>
               {label(template)} · {label(size)}
             </strong>{" "}
-            {plan.rows.length} objects · {Math.round(plan.aisle * 1000)} mm
+            {arranged.rows.length} objects · {Math.round(plan.aisle * 1000)} mm
             nominal work aisle
           </div>
           <div className="kitchen-fields">
@@ -278,7 +281,52 @@ function Designer({ lib }: { lib: Library }) {
           </div>
           <header>
             <h2>Objects</h2>
+            <button
+              className="btn"
+              onClick={() =>
+                change({
+                  ...recipe,
+                  household:
+                    (recipe.household +
+                      1 +
+                      Math.floor(Math.random() * (lib.households - 1))) %
+                    lib.households,
+                })
+              }
+            >
+              <Shuffle size={15} /> Shuffle inventory
+            </button>
           </header>
+          <div className="kitchen-fields">
+            <label>
+              Household
+              <select
+                value={recipe.household}
+                onChange={(e) =>
+                  change({ ...recipe, household: Number(e.target.value) })
+                }
+              >
+                {Array.from({ length: lib.households }, (_, i) => (
+                  <option key={i} value={i}>
+                    {i + 1}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Stock level
+              <select
+                value={recipe.density}
+                onChange={(e) => change({ ...recipe, density: e.target.value })}
+              >
+                {lib.densities.map((k) => (
+                  <option key={k} value={k}>
+                    {label(k)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <div className="kitchen-fields">
             <label>
               Counter setup

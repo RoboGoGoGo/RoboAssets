@@ -6,7 +6,15 @@ import json
 from pathlib import Path
 
 import roboassets as ra
-from roboassets.kitchen_design import ORDER, SIZES, STOCK, TEMPLATES, VARIATIONS, plan_seed
+from roboassets.kitchen_design import (
+    DENSITIES,
+    ORDER,
+    SIZES,
+    STOCK,
+    TEMPLATES,
+    VARIATIONS,
+    plan_seed,
+)
 
 
 def scene_glb(places):
@@ -35,6 +43,8 @@ def main():
     parser.add_argument("--template", choices=TEMPLATES)
     parser.add_argument("--size", choices=SIZES)
     parser.add_argument("--stock", choices=STOCK)
+    parser.add_argument("--household", type=int)
+    parser.add_argument("--density", choices=DENSITIES)
     parser.add_argument("--placement", type=int, choices=range(25))
     parser.add_argument(
         "--balanced", action="store_true", help="Interleave all floor plans, starting at cycle zero"
@@ -44,7 +54,15 @@ def main():
     args = parser.parse_args()
     if args.count < 1 or args.seed < 0 or args.seed + args.count > VARIATIONS:
         parser.error(f"Choose a positive count and seeds within 0..{VARIATIONS - 1}")
-    pinned = args.template or args.size or args.finish or args.stock or args.placement is not None
+    pinned = (
+        args.template
+        or args.size
+        or args.finish
+        or args.stock
+        or args.placement is not None
+        or args.household is not None
+        or args.density
+    )
     if args.balanced and (pinned or args.seed or args.recipe):
         parser.error("--balanced requires unpinned layouts, starting at zero")
     if args.recipe:
@@ -67,6 +85,8 @@ def main():
                 finishes=fixed,
                 stock=args.stock,
                 placement=args.placement,
+                density=args.density,
+                household=args.household,
             )
 
         recipe(args.seed)
@@ -81,6 +101,8 @@ def main():
                     row["size"],
                     row["stock"],
                     row["placement"],
+                    row["density"],
+                    row["household"],
                     *row["finishes"].values(),
                 )
                 if key not in seen:

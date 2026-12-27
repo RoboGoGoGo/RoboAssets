@@ -20,9 +20,10 @@ from roboassets.kitchen_design import (
     TEMPLATES,
     VARIATIONS,
     _arrange,
-    _layout,
+    contents,
     mug_route,
     plan_seed,
+    slots,
 )
 from roboassets.kitchen_plans import PLANS as SCHEDULES
 
@@ -78,7 +79,7 @@ def test_design(number, manifest):
         "sponge",
         "dishcloth",
     } <= by_name.keys()
-    assert sum(name.startswith("refrigerator_") for name in by_name) == 1
+    assert sum(p.asset.name.startswith("refrigerator_") for p in room.places) == 1
     appliance = SCHEDULES[room.template].appliance
     assert len(by_name[appliance].asset.joints) >= 2
     assert by_name[appliance].bounds[0, 2] == pytest.approx(0.9144)
@@ -103,7 +104,8 @@ def test_design(number, manifest):
             assert inside.all(axis=1).any(), (seed, p.name)
     for a, b in combinations(boxes, 2):
         assert not _intersects(boxes[a], boxes[b]), (seed, a, b)
-    _fixture_sweeps(room.places, doors_only=False)
+    carriers = {s.choices[0].name: s.carrier for s in slots(*ORDER[number]) if s.carrier}
+    _fixture_sweeps(room.places, doors_only=False, carriers=carriers)
     assert by_name["oven"].asset.bounds[1, 0] - by_name["oven"].asset.bounds[0, 0] == pytest.approx(
         0.762
     )
@@ -112,7 +114,7 @@ def test_design(number, manifest):
     assert plan["seed"] == seed
     assert plan["route"] == [list(v) for v in mug_route(room.places)]
     assert plan["template"] == room.template and plan["size"] == room.size
-    base, _ = _layout(room.template, SIZES.index(room.size))
+    base = contents(*ORDER[number], 0, "everyday")
     base = _arrange(base, room.stock, room.placement)
     for row, p, source in zip(plan["rows"], room.places, base, strict=True):
         model = manifest["models"][row["model"]]
@@ -160,6 +162,9 @@ def test_pinned_recipe_and_native_layout(tmp_path):
         {"template": "bogus"},
         {"size": "xs"},
         {"stock": "bad"},
+        {"household": 256},
+        {"household": True},
+        {"density": "bad"},
         {"placement": 25},
         {"placement": True},
         {"finishes": {"counter": "bad"}},
@@ -173,7 +178,7 @@ def test_reject_invalid_recipes(options):
 
 @pytest.mark.parametrize("number", range(PLANS))
 def test_object_arrangements(number, manifest):
-    base, _ = _layout(*ORDER[number])
+    base = contents(*ORDER[number], 0, "cluttered")
     plan = manifest["plans"][number]
     # Only three supply models, the mug and the produce change. The mug and
     # produce have disjoint support surfaces, so exercise each independent set.
@@ -190,6 +195,8 @@ def test_object_arrangements(number, manifest):
                 if p.name in plan["stocks"][stock]:
                     key = plan["stocks"][stock][p.name]
                     assert manifest["models"][key]["name"] == p.asset.name
+                elif p.name.startswith("wash_"):
+                    assert any(row["name"] == p.name for row in plan["wash"][stock])
                 else:
                     assert plan["positions"][n][p.name] == list(p.center)
             if n >= 5 and (stock != "everyday" or n % 5):
@@ -200,7 +207,7 @@ def test_object_arrangements(number, manifest):
             for a, group in groups.items():
                 for b, blocks in fixed.items():
                     assert not _intersects(group, blocks), (stock, n, a, b)
-    assert len(seen) == 100
+    assert len(seen) == len(STOCK) * 25
 
 
 @pytest.fixture(scope="module")
@@ -239,7 +246,7 @@ def mug_motion():
 @pytest.mark.parametrize("number", range(PLANS))
 def test_robot_access(number, mug_motion):
     robot, q, sweeps = mug_motion
-    base, _ = _layout(*ORDER[number])
+    base = contents(*ORDER[number], 0, "cluttered")
     # An enclosing circle for the stowed robot also covers in-place turns.
     assert np.linalg.norm(np.abs(robot.asset.bounds[:, :2]).max(0)) < 0.495
     for n in range(5):
@@ -279,3 +286,26 @@ def test_robot_access(number, mug_motion):
                         part.name,
                         hits,
                     )
+
+
+@pytest.mark.parametrize("household", [0, 1, 17, 249, 255])
+def test_inventory(household, manifest):
+    plan = manifest["plans"][37]
+    template, index = ORDER[37]
+    counts = []
+    for level, density in enumerate(("sparse", "tidy", "everyday", "busy", "cluttered")):
+        expected = []
+        for slot in plan["inventory"]:
+            if slot.get("minimum", 0) > level:
+                continue
+            choices = slot.get("options", [slot["base"]])
+            selected = (household + slot.get("offset", 0)) % len(choices) if household else 0
+            expected.append(choices[selected])
+        places = _arrange(contents(template, index, household, density), "everyday", 0)
+        counts.append(len(places))
+        for row, place in zip(expected, places, strict=True):
+            assert row["name"] == place.name
+            assert manifest["models"][row["model"]]["name"] == place.asset.name
+            assert tuple(row["center"]) == place.center
+            assert row["yaw"] == place.yaw
+    assert all(a < b for a, b in pairwise(counts))

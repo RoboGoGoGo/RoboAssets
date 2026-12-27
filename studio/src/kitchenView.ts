@@ -26,7 +26,10 @@ export async function buildRoom(
   );
   const actions = new Map<
     string,
-    { joint: Joint; moving: { node: T.Object3D; rest: T.Matrix4 }[] }
+    {
+      joint: Joint;
+      moving: { node: T.Object3D; rest: T.Matrix4; parent?: T.Matrix4 }[];
+    }
   >();
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
@@ -70,9 +73,33 @@ export async function buildRoom(
       ) {
         for (const { node } of moving) storageDoors.push(node);
       }
-      actions.set(row.name + " / " + joint.name, { joint, moving });
+      const title = lib.models[row.model].name;
+      const unit = plan.inventory.some(
+        (s) => s.base.name === row.name && s.options && !s.carrier,
+      )
+        ? title
+        : row.name;
+      actions.set(unit + " / " + joint.name, { joint, moving });
     }
     root.add(model);
+  }
+  // Stored articles are independent room objects. Express their resting
+  // transform in the carrier frame so rotations work on every wall.
+  const instances = new Map(root.children.map((o) => [o.name, o]));
+  for (const { base, carrier } of plan.inventory) {
+    const node = instances.get(base.name);
+    if (!carrier || !node) continue;
+    const [owner, key] = carrier;
+    const parent = instances.get(owner)!;
+    parent.updateMatrix();
+    node.updateMatrix();
+    const action = actions.get(owner + " / " + key)!;
+    action.moving.push({
+      node,
+      parent: parent.matrix.clone(),
+      rest: parent.matrix.clone().invert().multiply(node.matrix),
+    });
+    if (key.startsWith("door")) storageDoors.push(node);
   }
   function pose(selected: string, amount: number) {
     for (const [key, { joint, moving }] of actions) {
@@ -86,9 +113,8 @@ export async function buildRoom(
           .multiply(new T.Matrix4().makeRotationAxis(axis, travel))
           .multiply(new T.Matrix4().makeTranslation(pivot.negate()));
       } else matrix.makeTranslation(axis.multiplyScalar(travel));
-      for (const { node, rest } of moving) {
-        matrix
-          .clone()
+      for (const { node, rest, parent } of moving) {
+        (parent ? parent.clone().multiply(matrix) : matrix.clone())
           .multiply(rest)
           .decompose(node.position, node.quaternion, node.scale);
       }

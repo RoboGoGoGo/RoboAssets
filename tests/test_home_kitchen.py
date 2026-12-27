@@ -100,16 +100,29 @@ def test_architectural_sweeps(name):
     _fixture_sweeps(ra.place_environment(name), doors_only=name not in stocked)
 
 
-def _fixture_sweeps(places, *, doors_only):
+def _fixture_sweeps(places, *, doors_only, carriers=None):
     for p in places:
         if not p.asset.joints or (doors_only and p.asset.name not in FIXTURES):
             continue
-        obstacles = _obstacles(places, p.name)
         for j in p.asset.joints:
+            cargo = [q for q in places if carriers and carriers.get(q.name) == (p.name, j.name)]
+            obstacles = _obstacles([q for q in places if q not in cargo], p.name)
+            payload = [
+                (np.linalg.inv(p.root) @ q.root, b)
+                for q in cargo
+                for b in q.asset.parts
+                if b.visible
+            ]
             parts = [b for b in p.asset.parts if b.link == j.name]
             for t in np.linspace(0, j.travel, 41):
                 matrix = p.root @ j.transform(t)
                 rot = matrix[:3, :3]
+                for local, b in payload:
+                    world = matrix @ local
+                    hits = _hits(
+                        obstacles, world[:3, :3], world[:3, :3] @ b.center + world[:3, 3], b.half
+                    )
+                    assert not hits, (p.name, j.name, b.name, hits)
                 for b in parts:
                     hits = _hits(obstacles, rot, rot @ b.center + matrix[:3, 3], b.half)
                     assert not hits, (p.name, j.name, hits)

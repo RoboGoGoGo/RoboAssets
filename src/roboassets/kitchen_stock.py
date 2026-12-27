@@ -1,0 +1,278 @@
+"""Kitchen storage, compatible substitutions and independent inventory controls."""
+
+from dataclasses import dataclass, replace
+from functools import lru_cache
+from math import pi
+from zlib import crc32
+
+from .library import load
+from .scene import Place
+
+DENSITIES = ("sparse", "tidy", "everyday", "busy", "cluttered")
+HOUSEHOLDS = 256
+
+# Each list fits a specific footprint, shelf clearance and neighbouring contents.
+# The original article stays first for the gallery and for household zero.
+_ALTERNATIVES = {
+    "apple": "pear plum peach avocado satsuma kiwi fig juicing_orange apricot granny_smith conference_pear hass_avocado",
+    "avocado": "pbr_sweet_corn beetroot salad_tomato plum pear peach persimmon",
+    "pbr_bell_pepper": "pbr_mango pomegranate white_grapefruit eggplant kohlrabi",
+    "pbr_carrot": "pbr_ginger pbr_sweet_potato pbr_potato pbr_banana",
+    "pbr_cucumber": "pbr_banana pbr_sweet_potato pbr_carrot",
+    "pbr_broccoli": "pbr_cauliflower cantaloupe pbr_coconut butternut_squash",
+    "red_onion": "pbr_mango pbr_bell_pepper eggplant pbr_potato",
+    "garlic": "chestnut_mushroom radish fig shallot",
+    "shallot": "radish apricot passion_fruit chestnut_mushroom",
+    "lime": "passion_fruit kiwi apricot plum",
+    "kefir": "oat_milk soy_milk almond_drink chocolate_milk cream_carton",
+    "orange_juice": "pineapple_juice berry_juice apple_juice tomato_juice",
+    "juice_bottle": "juice_pouch pineapple_juice",
+    "apple_juice": "cranberry_carton_60mm lemonade_carton_60mm vegetable_stock_60mm peach_nectar_60mm",
+    "chocolate_milk": "buttermilk_60mm rice_milk_60mm coconut_milk_60mm almond_milk_60mm",
+    "cheddar_block": "pbr_cheese_wedge pbr_butter_stick",
+    "tofu_pack": "pbr_beef_steak pbr_cheese_wedge",
+    "soy_sauce": "teriyaki_sauce_50mm salad_dressing_50mm mustard_squeeze_bottle",
+    "ketchup": "barbecue_squeeze_bottle mayonnaise_squeeze_bottle sriracha_squeeze_bottle ketchup_squeeze_bottle",
+    "pickle_jar": "green_olives_jar pickled_onions_jar relish_jar_76mm salsa_jar_76mm mustard_jar_76mm pesto_jar_76mm",
+    "jam_jar": "strawberry_jam_jar marmalade_jar_76mm honey_jar hazelnut_spread_jar",
+    "spice_jar": "pepper_jar curry_paste_jar pbr_guldfisk_spice_jar pbr_aftonhaj_shaker pbr_citronhaj_spice_jar pbr_ikea_365_ihardig_pepper_mill",
+    "salt_jar": "pepper_jar pbr_citronhaj_spice_mill pbr_plats_steel_shaker pbr_citronhaj_spice_bottle",
+    "honey_jar": "peanut_butter_jar honey_squeeze_bottle caramel_squeeze_bottle chocolate_squeeze_bottle",
+    "nut_butter": "peanut_butter_jar hazelnut_spread_jar instant_coffee_jar jam_jar",
+    "corn_tin": "green_peas_tin pineapple_tin olives_tin evaporated_milk_tin peach_tin_76mm",
+    "beans_tin": "black_beans_tin chili_tin_76mm chickpea_tin_76mm coconut_tin_76mm",
+    "soup_tin": "chicken_soup_tin tomato_soup_tin lentil_soup_tin green_peas_tin",
+    "tuna_tin": "salmon_tin_76mm sardine_tin_76mm fruit_tin_76mm",
+    "coffee_tin": "pbr_blomning_coffee_tin pbr_aftonhaj_swing_tin coffee_can instant_coffee_jar",
+    "tea_tin": "matcha_tin_76mm coffee_jar_76mm pbr_eklatera_black_jar",
+    "sugar_jar": "brown_sugar pbr_citronhaj_sugar_pourer sugar_box",
+    "tea_box": "breakfast_tea herbal_tea_85mm coffee_pods_85mm",
+    "crackers": "macaroni_box sugar_box cocoa_box baking_soda_box salt_box",
+    "baking_mix": "cake_flour baking_soda cornstarch instant_yeast",
+    "cornstarch": "gelatin_box jelly_box pudding_mix_box baking_soda_box",
+    "pasta_box": "noodle_box_85mm soup_mix_85mm lasagna_box",
+    "rice_box": "granola_box_85mm rice_cereal_85mm corn_flakes_85mm wafer_box_85mm bread_mix_85mm",
+    "olive_oil": "chili_oil_50mm sesame_oil_50mm vinegar pbr_citronhaj_oil_pourer",
+    "vinegar": "salad_dressing_50mm sesame_oil_50mm soy_sauce",
+    "water_goblet": "picardie_highball cold_brew_glass soda_cup smoothie_cup",
+    "coffee_beaker": "picardie_675 picardie_1038 picardie_gray picardie_438 picardie_3",
+    "latte_cup": "cup juice_cup camp_cup espresso_cup",
+    "ramekin": "daggaster_bowl matcha_chawan latte_bowl rice_bowl pbr_havsgadda_ribbed_bowl",
+    "sauce_dish": "sample_cup porcelain_demitasse espresso_cup",
+    "plate": "side_plate saucer",
+    "dish_soap": "hand_wash foam_soap dishwashing_liquid_bottle",
+    "slotted_spatula": "pasta_server pie_server salad_paddle cheese_plane",
+    "pbr_steel_wok": "casserole saucepan steamer_pan",
+    "pbr_enameled_dutch_oven": "salad_bowl serving_bowl blanda_bamboo steamer_basket",
+    "pbr_cast_iron_skillet": "pasta_plate dinner_plate casserole",
+}
+
+# Keep commercial products grouped by use and package clearance. The explicit
+# names pin the selection order even when the catalog grows.
+_ALTERNATIVES["iced_coffee"] = """
+    pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12
+    pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot
+    pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda
+    pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda
+    pbr_olipop_caramel_apple
+    pbr_olipop_pomegranate_sparkle
+    pbr_olipop_orange_cream
+    pbr_olipop_crisp_apple
+    pbr_olipop_classic_grape
+    pbr_olipop_strawberry_vanilla
+    pbr_olipop_vintage_cola
+    pbr_olipop_ginger_ale
+    pbr_olipop_cream_soda
+    pbr_olipop_classic_root_beer
+    pbr_olipop_citrus_rush
+    pbr_olipop_lemon_lime
+    pbr_olipop_cherry_cola
+    pbr_olipop_raspberry_sherbet
+"""
+_ALTERNATIVES["hot_sauce"] = """
+    pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz
+    pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0
+    pbr_old_bay_hot_sauce_5_0_oz
+"""
+_ALTERNATIVES["pasta_sauce"] = """
+    pbr_cholula_cochinita_pibil_cooking_sauce
+    pbr_cholula_mild_salsa_12_0_oz
+    pbr_momofuku_sweet_sour_sauce
+    pbr_momofuku_momoyaki_sauce
+    pbr_momofuku_chili_crunch_sauce
+    pbr_momofuku_miso_ginger_sauce
+    pbr_momofuku_sweet_spicy_sauce
+"""
+_ALTERNATIVES["cinnamon_jar"] = """
+    pbr_lawry_s_hot_seasoned_salt_3_5_oz
+    pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz
+    pbr_mccormick_culinary_sea_salt_grinder_2_12_oz
+    pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz
+    pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz
+    pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz
+    pbr_lawry_s_salt_free_17_seasoning_20_0_oz
+    pbr_lawry_s_seasoned_pepper_10_3_oz
+    pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz
+"""
+_ALTERNATIVES["cocoa_tin"] = """
+    pbr_burlap_barrel_pumpkin_spice_sugar
+    pbr_burlap_barrel_cinnamon_vanilla_spiced_honey
+    pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink
+    pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz
+    pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz
+    pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl
+    pbr_mccormick_culinary_imitation_banana_extract_16_0_fl
+    pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz
+    pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl
+    pbr_burlap_barrel_cinnamon_extract
+"""
+_CHOCOLATE = """
+    pbr_raaka_maple_date_oat
+    pbr_raaka_double_chocolate_chip
+    pbr_raaka_apple_chai
+    pbr_raaka_raspberry_waffle_crunch
+    pbr_raaka_strawberry_cream
+    pbr_raaka_bananas_foster
+    pbr_raaka_bourbon_cask_aged
+""".split()
+
+
+@lru_cache(maxsize=None)
+def article(key):
+    return load(key, fidelity="L1" if load(key).movable else "L0")
+
+
+@dataclass(frozen=True)
+class Slot:
+    choices: tuple[Place, ...]
+    minimum: int = 0
+    carrier: tuple[str, str] | None = None
+    offset: int = 0
+
+    def pick(self, household):
+        return self.choices[(household + self.offset if household else 0) % len(self.choices)]
+
+
+def _storage(p):
+    """Locate articles on actual shelf tops, including moving drawer bottoms."""
+    parts = {b.name: b for b in p.asset.parts}
+
+    def on(key, x, y, items, minimum=0, yaw=0):
+        b = parts[key]
+        point = (p.root @ [x, y, b.center[2] + b.half[2], 1])[:3]
+        label = f"{p.name}__{key}__{round(x * 1000)}_{round(y * 1000)}".replace("-", "m")
+        choices = tuple(Place(label, article(k), point, p.yaw + yaw) for k in items.split())
+        parent = None if b.link == "fixed" else (p.name, b.link)
+        return Slot(choices, minimum, parent, crc32(label.encode()) % 1024)
+
+    if p.asset.name == "drawers":
+        yield on("drawer_2_bottom", -0.124, -0.08, "dinner_fork butter_spreader lemon_zester")
+        yield on("drawer_2_bottom", -0.050, -0.08, "butter_spreader dinner_fork toast_tongs", 1)
+        yield on("drawer_2_bottom", 0.035, -0.08, "oxo_y_peeler rubbermaid_fg1962 mercer_m35112", 2)
+        yield on("drawer_2_bottom", 0.125, -0.08, "cheese_plane pie_server salad_paddle", 3)
+        yield on("drawer_2_bottom", 0, 0.158, "herb_stripper honey_dipper chocolate_packet", 4)
+        yield on(
+            "drawer_1_bottom",
+            -0.086,
+            0,
+            "slotted_spatula pasta_server pizza_wheel vollrath_52023 oxo_11281100 oxo_11280100",
+            1,
+        )
+        yield on(
+            "drawer_1_bottom",
+            0.082,
+            -0.073,
+            "pbr_kitchen_shears pbr_garlic_press pbr_swivel_peeler pbr_balloon_whisk",
+            2,
+        )
+        yield on(
+            "drawer_1_bottom",
+            0.074,
+            0.154,
+            "pastry_blender finch_wire_egg_slicer pbr_lattbakad_scraper",
+            3,
+        )
+        yield on("drawer_0_bottom", 0, -0.10, "divided_bento lunchbox butter_dish", 1)
+        yield on("drawer_0_bottom", 0, 0.128, "kitchen_towel napkin tea_cloth", 2)
+    elif p.asset.name.startswith("refrigerator_"):
+        floor = "ceiling_partition" if "ceiling_partition" in parts else "drawer_0_bottom"
+        yield on(floor, -0.145, 0, "frozen_pizza pbr_whole_fish pbr_whole_chicken")
+        yield on(floor, 0.145, -0.092, "ice_cream_tub sorbet_bars", 1)
+        yield on(floor, 0.145, 0.117, "ice_cube_tray fresh_ravioli", 2)
+        for name, b in parts.items():
+            if name.startswith("door") and "_rack_" in name:
+                # These 18 mm racks have room for slim wrapped chocolate bars.
+                start = int(name[-1]) + int(b.link == "door_right") * 2
+                items = _CHOCOLATE[start:] + _CHOCOLATE[:start]
+                yield on(name, b.center[0], b.center[1] - 0.0005, " ".join(items), int(name[-1]))
+                yield on(
+                    name,
+                    b.center[0] + 0.102,
+                    b.center[1] - 0.0005,
+                    " ".join(items[::-1]),
+                    3 + int(name[-1]),
+                )
+    elif p.asset.name == "dishwasher":
+        yield on("basket_0", -0.131, 0.104, "plate side_plate soup_bowl", 2)
+        yield on("basket_0", 0.122, 0.104, "bowl soup_bowl rice_bowl", 3)
+        yield on("basket_1", -0.110, 0.09, "tea_cup cup coffee_beaker", 1)
+        yield on("basket_1", 0.106, 0.065, "espresso_cup juice_cup tumbler", 3)
+        yield on("basket_1", 0.102, -0.109, "ramekin sauce_dish", 4)
+
+
+def inventory(places):
+    """Build one deterministic set of choices for both Studio and Python."""
+    result = []
+    for p in places:
+        key = p.asset.name
+        options = _ALTERNATIVES.get(key, "")
+        # Keep the installed stove, dining place settings and task handles intact.
+        if (key == "pbr_cast_iron_skillet" and p.center[2] > 0.8) or (
+            key == "plate" and p.center[2] > 0.7
+        ):
+            options = ""
+        offset = crc32(p.name.encode()) % 1024
+        level = 0
+        if options or key in (
+            "pbr_stamling_dish_rack",
+            "pbr_yamazaki_paper_towel_dispenser_steel_wood",
+            "biscuits",
+            "dishcloth",
+            "sponge",
+            "sugar_box",
+            "iced_coffee",
+            "kitchen_timer",
+            "toast_tongs",
+            "napkin",
+            "tea_cloth",
+            "box_grater",
+            "espresso_beans",
+            "pbr_measuring_spoons",
+            "cork_coaster",
+        ):
+            level = 1 + offset % 2
+        if key in ("plate", "pbr_cast_iron_skillet", "dish_soap", "dinner_fork", "butter_spreader"):
+            level = 0
+        if key == "cork_coaster":
+            level = 3
+
+        # Small offsets break shelf alignment without moving an item off its support.
+        def alternative(k, i, p=p):
+            dx = (
+                0
+                if p.asset.name in ("pbr_cucumber", "pbr_steel_wok", "pbr_cast_iron_skillet")
+                else (i % 3 - 1) * 0.003
+            )
+            center = (p.root @ [dx, 0, 0, 1])[:3]
+            return replace(
+                p,
+                asset=article(k),
+                center=center,
+                yaw=p.yaw + (pi if k in ("pie_server", "cheese_plane") else 0),
+            )
+
+        choices = (p, *(alternative(k, i) for i, k in enumerate(options.split())))
+        result.append(Slot(choices, level, offset=offset))
+        if key in ("drawers", "dishwasher") or key.startswith("refrigerator_"):
+            result.extend(_storage(p))
+    return tuple(result)

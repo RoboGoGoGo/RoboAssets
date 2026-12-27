@@ -4,13 +4,13 @@ Open [Environments, page 2](http://localhost:3019/?section=environments&page=2) 
 
 Page 2 features 24 different templates across all five sizes. The filtered gallery includes every template and size. The 44 fixed rooms are still separate assets.
 
-**Random kitchen** changes the whole recipe. **Shuffle layout**, **Shuffle setup**, **Move objects** and **Shuffle finishes** change one aspect at a time. The counter setups are everyday, breakfast, produce and baking. Each changes three supplies around the coffee station. The 25 placements combine five mug positions with five tomato and lemon arrangements on the counter and cutting board.
+**Random kitchen** changes the whole recipe. **Shuffle layout**, **Shuffle inventory**, **Shuffle setup**, **Move objects** and **Shuffle finishes** change one aspect at a time. The counter setups are everyday, breakfast, produce, baking, cooking and cleanup. Each changes the supplies by the coffee station and what is in the sink. The 25 placements combine five mug positions with five tomato and lemon arrangements on the counter and cutting board.
 
 **Show cabinet and fridge contents** hides the hinged cabinet and refrigerator doors, including their racks. Use **Restore doors** to return to the normal view. Changing the fixture or moving the travel slider also restores the doors. This cutaway only changes the preview. The saved kitchen keeps all of its doors.
 
 **Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
 
-**Save recipe** records the seed, layout, size, stock, placement and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
+**Save recipe** records the seed, layout, size, household, density, stock, placement and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
 
 [Download 10,000 example recipes](kitchen-recipes.zip) or [compare the 30 standard-size layouts](kitchen-layouts.jpg). Each row in `recipes.jsonl` is a complete Python input. The balanced sample visits all 150 floor plans, with 66 or 67 setups per plan. Each row has a distinct combination of template, size, counter setup and placement before considering colors.
 
@@ -18,7 +18,7 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 ## What’s in the kitchen
 
-Each plan has 104–252 independently placed objects, including the room fixtures and robot. Upper cabinets hold different items by work area. Look above the grinder for cups and biscuits, above the prep counter for baking supplies, and inside the lower cabinets for cookware and pantry staples. Refrigerators have a second row of produce, sauces and drinks. The sink area has a sponge and dishcloth.
+Gallery plans have 120–282 independently placed objects, including the room fixtures and robot. Upper cabinets hold different items by work area. Look above the grinder for cups and biscuits, above the prep counter for baking supplies, and inside the lower cabinets for cookware and pantry staples. Refrigerators have a second row of produce, sauces and drinks. The sink area has a sponge and dishcloth.
 
 [![Farmhouse kitchen with the refrigerator and cabinet doors hidden, showing the groceries, tableware and Dutch oven beside the stand mixer](kitchen-storage.webp)](http://localhost:3019/kitchens/?seed=276493)
 
@@ -65,6 +65,12 @@ These are generic US and Canadian residential layouts for simulation. The [IKEA 
 
 The [review sheet](kitchen-review.csv) lists the 150 plans, estimated floor dimensions in millimetres, station sequences, object counts and preview checksums. The batch extends eight layouts to 30 and three sizes to five. No individual product IDs were added to Active. All plans were inspected in the cutaway renders. The fixture sweeps, mobile base clearance and gripper alignments were checked programmatically. The standard-size comparison above shows one variant per template. Window glazing is a colored surface and the surrounding rooms beyond each opening are omitted.
 
+## Inventory and motion
+
+Use `household` (0–255) to choose compatible groceries, utensils, cookware and a small appliance with its tools. Household 0 keeps the gallery assortment. The shared library includes 384 model names, including room fixtures. The five `density` levels are sparse, tidy, everyday, busy and cluttered. They progressively fill available spaces while keeping the route to the mug clear. Set `stock` separately to choose the activity. Save the full recipe to retain overrides. Older recipes without these two new fields use the seed defaults. Seed-only setup choices have changed with the expanded set of activities.
+
+In Studio the stored objects follow moving drawers, freezer trays and refrigerator door racks. Open the fixtures individually to inspect them. The narrow door racks hold flat packages. Taller beverages stand on the main shelves. The designer previews these motions geometrically. Native layouts place the individual items at rest and leave their motion to the simulator.
+
 ## Generate and replay
 
 Run from the RoboAssets module with the package installed. GLB export uses the exchange extra.
@@ -72,7 +78,7 @@ Run from the RoboAssets module with the package installed. GLB export uses the e
 ~~~sh
 python examples/generate_kitchens.py build/sample --balanced --count 10000
 python examples/generate_kitchens.py build/galley --template galley --size compact --finish fronts=navy --count 1000
-python examples/generate_kitchens.py build/native --seed 276493 --stock breakfast --placement 14 --count 4 --format zip
+python examples/generate_kitchens.py build/native --seed 276493 --stock breakfast --density busy --household 17 --placement 14 --count 4 --format zip
 python examples/generate_kitchens.py build/render --recipe kitchen_20.json --format glb
 ~~~
 

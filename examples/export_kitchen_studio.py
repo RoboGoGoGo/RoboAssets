@@ -8,7 +8,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from roboassets.exchange import _glb
 from roboassets.kitchen_design import (
     _ROLES,
+    DENSITIES,
     FINISHES,
+    HOUSEHOLDS,
     ORDER,
     ORIGINAL,
     SIZES,
@@ -16,8 +18,10 @@ from roboassets.kitchen_design import (
     VARIATIONS,
     _arrange,
     _layout,
+    contents,
     mug_route,
     plan_seed,
+    slots,
 )
 
 TARGET = Path(__file__).resolve().parents[1] / "studio/public/kitchens.zip"
@@ -64,7 +68,22 @@ def build(path):
         for number, (template, index) in enumerate(ORDER):
             size = SIZES[index]
             seed = plan_seed(number)
-            base, aisle = _layout(template, index)
+            _, aisle = _layout(template, index)
+            base = contents(template, index, 0, "everyday")
+            choices = {s.choices[0].name: s for s in slots(template, index)}
+            full = _arrange(contents(template, index, 0, "cluttered"), "everyday", 0)
+            inventory = []
+            for item in full:
+                slot = choices.get(item.name)
+                record = {"base": row(item)}
+                if slot:
+                    if len(slot.choices) > 1:
+                        record.update(offset=slot.offset, options=[row(v) for v in slot.choices])
+                    if slot.minimum:
+                        record["minimum"] = slot.minimum
+                    if slot.carrier:
+                        record["carrier"] = slot.carrier
+                inventory.append(record)
             places = _arrange(base, "everyday", 0)
             shell = next(p.asset for p in places if p.name == "kitchen_shell")
             floor = next(b for b in shell.parts if b.name == "subfloor")
@@ -80,8 +99,10 @@ def build(path):
             )
             rows = [row(p) for p in places]
             stocks = {}
+            wash = {}
             for stock in STOCK:
                 stocked = _arrange(base, stock, 0)
+                wash[stock] = [row(p) for p in stocked if p.name.startswith("wash_")]
                 stocks[stock] = {
                     p.name: row(p)["model"] for p in stocked if p.name.startswith("coffee_supply_")
                 }
@@ -100,6 +121,8 @@ def build(path):
                     "size": size,
                     "aisle": aisle,
                     "rows": rows,
+                    "inventory": inventory,
+                    "wash": wash,
                     "route": mug_route(places),
                     "stocks": stocks,
                     "positions": positions,
@@ -108,6 +131,8 @@ def build(path):
             )
         manifest = {
             "count": VARIATIONS,
+            "densities": DENSITIES,
+            "households": HOUSEHOLDS,
             "original": ORIGINAL,
             "models": models,
             "plans": plans,
