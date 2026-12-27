@@ -103,3 +103,13 @@ with open("recipes.jsonl") as stream:
 ~~~
 
 Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. See [the generator](../src/roboassets/kitchen_design.py) for the available finish names. After changing templates, run `python examples/export_kitchen_studio.py` to refresh the shared Studio meshes, placements and gallery index. Run `python examples/render_kitchen_previews.py` with Blender on your path to rebuild 864 × 576 WebP gallery images. Pass plan indices such as `37 59` to render a subset. The index in the preview filename is the position in `studio/data/kitchen-plans.json`, which also stores the seed to use for replay. The packaged viewer uses the same finish keys and seeds.
+
+## Contact trials
+
+Open [Kitchen robot tasks](http://localhost:3019/kitchens/tasks/) to play, pause, scrub or reset seven measured trajectories. Retrieve a carton of milk, take a fork out of the top drawer, load or unload a ramekin, serve a bagel on a plate, clear a cup to the sink or put a tin in the cupboard. The blue pads are the gripper. Drag to orbit the view.
+
+Install the `tasks` extra and run `python examples/run_kitchen_tasks.py`. With the exchange extra installed, append `--export studio/public/kitchen-tasks.zip` to refresh the replays. Tests include a negative control for every transfer with the fingers held open.
+
+Each isolated station uses a gravity-compensated Cartesian gripper with six force-limited position servos. The object has a free joint. The solver uses the catalog mass and a box or cylinder fitted to its dimensions. Contact and friction carry the object, including during drawer travel. A separate servo opens the fixture along its catalog joint. The cabinet, refrigerator, drawer and dishwasher use box colliders from their authored parts. Landing surfaces, table, plate and sink are simplified. Visual meshes can differ from the collision shapes. Finger contact is sampled at 100 Hz and playback at 25 Hz.
+
+The success check requires two-sided contact during lift, clearance from the surrounding fixtures, release onto the destination, a settled object within 10 mm of target and at least 97% of the commanded fixture travel where applicable. These are scripted station tests. They omit the complete arm, handle grasp, navigation, other stored items and food processing. The mobile Panda route above is evaluated separately.

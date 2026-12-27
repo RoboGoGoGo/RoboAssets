@@ -128,6 +128,9 @@ function Designer({ lib }: { lib: Library }) {
       </a>
       <header>
         <h1>Kitchen designer</h1>
+        <a className="btn" href="/kitchens/tasks/">
+          Robot tasks
+        </a>
         <button
           className="btn"
           onClick={() =>
