@@ -1,14 +1,16 @@
 # Kitchen equipment
 
-[Browse 20 mechanisms](http://localhost:3019/?reuse=all&equipment=all) · [Download all 20](../studio/public/prototypes/kitchen.zip) · [Review records and file hashes](reviews/equipment.csv)
+[Browse 21 mechanisms](http://localhost:3019/?reuse=all&equipment=all) · [Download all 21](../studio/public/prototypes/kitchen.zip) · [Review records and file hashes](reviews/equipment.csv)
 
-[Models → Equipment](http://localhost:3019/?equipment=all) contains eight reviewed designs. [Extended Models → Equipment previews](http://localhost:3019/?reuse=extended&equipment=all) lists the remaining 12 with a specific limitation on each detail page. For example, the potato ricer still needs radial contact surfaces around its ram. Both lists have their own counts outside the base catalog. Old links follow the current review decision.
+[Models → Equipment](http://localhost:3019/?equipment=all) contains nine reviewed designs. [Extended Models → Equipment previews](http://localhost:3019/?reuse=extended&equipment=all) lists the remaining 12 with a specific limitation on each detail page. The [Pippin bottle capper](http://localhost:3019/?reuse=extended&equipment=all&id=pippin_bottle_capper) raises the bottle 52 mm into a fixed bell. Its captive cap limits it to alignment and seating exercises. Both lists have their own counts outside the base catalog. Old links follow the current review decision.
 
-The first kitchen batch adds 19 original mechanisms alongside the updated Quince wire cutter. Each [drawing](../src/roboassets/equipment) defines an individual assembly. The 31 joints include sliding plates, hinged jaws, revolving shafts and folding arms. Size and finish adjustments stay with each model. The drawings use estimated dimensions and masses and have no manufacturer SKU.
+The first kitchen batch adds 20 original mechanisms alongside the updated Quince wire cutter. Each [drawing](../src/roboassets/equipment) defines an individual assembly. The 32 joints include sliding plates, hinged jaws, revolving shafts and folding arms. Size and finish adjustments stay with each model. The drawings use estimated dimensions and masses and have no manufacturer SKU.
 
 Select **Working poses** to compare the gallery with the resting positions. Open a design and try the action buttons. In **Motion preview**, drag a joint to any intermediate position or test an applied force. **Reset equipment** returns every joint to its starting position. For the [fry cutter](http://localhost:3019/?equipment=all&id=lotte_fry_cutter), check how the 25 fingers pass through the grid. On the [drying fan](http://localhost:3019/?equipment=all&id=fettuccia_pasta_drying_fan), move each arm separately.
 
 The fixtures have fixed bases. A movement test measures mechanism travel. It does not establish food processing, breakage, threaded contact, liquid flow or safe operating loads. Each entry describes its omissions. The downloadable ZIP contains the GLB mesh, native GGG model with joints, both views, notes, inventory and attribution.
+
+The [Maris ricer](http://localhost:3019/?equipment=all&id=maris_potato_ricer) passed review after its brass sleeve and steel ram received separate contact surfaces. The ricer and capper use strips to approximate a circular bore in the native solver. Tests check the minimum opening and sample the wall every degree at a depth of 2 mm. Each tool has its own grip, stroke and stop.
 
 ## Use the native models
 

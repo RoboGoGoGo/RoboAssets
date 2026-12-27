@@ -58,7 +58,7 @@ test("the equipment gallery preserves the search when opening an individual fixt
     id: "fettuccia_pasta_drying_fan",
   };
   assert.deepEqual(readRoute(href(query).slice(1)), query);
-  assert.equal(searchEquipment().length, 20);
+  assert.equal(searchEquipment().length, 21);
   assert.deepEqual(
     searchEquipment("pasta fan").map((item) => item.name),
     [query.id],
@@ -73,7 +73,7 @@ test("the equipment gallery preserves the search when opening an individual fixt
 test("reviewed equipment and previews are disjoint, with stable bookmarks", () => {
   const active = searchEquipment("", "active");
   const previews = searchEquipment("", "extended");
-  assert.equal(active.length, 8);
+  assert.equal(active.length, 9);
   assert.equal(previews.length, 12);
   assert.deepEqual(
     new Set([...active, ...previews]),
@@ -127,5 +127,5 @@ test("all equipment joints have native handles and complete travel in Studio", (
       }
     }
   }
-  assert.equal(count, 31);
+  assert.equal(count, 32);
 });

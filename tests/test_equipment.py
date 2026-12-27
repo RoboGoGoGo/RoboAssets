@@ -22,7 +22,7 @@ PACK = ROOT / "studio/public/prototypes"
 def test_review_scope():
     active = set(names("active"))
     extended = set(names("extended"))
-    assert len(active) == 8 and len(extended) == 12
+    assert len(active) == 9 and len(extended) == 12
     assert active.isdisjoint(extended) and active | extended == set(names())
     with pytest.raises(ValueError):
         names("missing")
@@ -43,8 +43,8 @@ def test_review_scope():
 
 def test_inventory():
     models = names()
-    assert len(set(models)) == len(models) == 20
-    assert sum(len(load(name).joints) for name in models) == 31
+    assert len(set(models)) == len(models) == 21
+    assert sum(len(load(name).joints) for name in models) == 32
     assert {p.stem for p in PACK.glob("*.json")} == set(models)
     assert (
         tuple(row["name"] for row in json.loads((ROOT / "studio/data/equipment.json").read_bytes()))

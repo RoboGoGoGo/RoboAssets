@@ -1,6 +1,7 @@
 """Individual kitchen review decisions. A new drawing defaults to Extended."""
 
 ACTIVE = {
+    "maris_potato_ricer": "The 24 mm ram travels inside a 26 mm sleeve with radial contact strips. The platen stops 1.5 mm above the die.",
     "quince_wire_cheese_cutter": "The single wire clears the slot throughout its 82° stroke. The fence sets a 4–38 mm cut.",
     "hazel_lever_nutcracker": "The jaw clears the anvil teeth and opens over 30 mm at the middle tooth.",
     "bryn_bagel_guillotine": "The blade clears the upright cradle and enters the gap without the grip striking the guides.",
@@ -11,7 +12,7 @@ ACTIVE = {
     "praline_chocolate_ejector_mold": "All twelve plugs clear the cavity walls and rise to within 0.5 mm of the rim.",
 }
 EXTENDED = {
-    "maris_potato_ricer": "The guide sleeve is illustrative. Add radial contact surfaces around the ram.",
+    "pippin_bottle_capper": "The lift seats the crown at 52 mm. The cap is captive, so the fixture cannot test a loose cap or a misaligned bottle.",
     "vireo_screw_cap_tightener": "The chuck rotates without thread advance or a slip limit.",
     "silken_tofu_press": "The weighted lid uses a constrained slide. Check its bearing and support when loading the mold.",
     "icing_cake_turntable": "The small concentric marks are hard to read in the gallery. Improve contrast and index visibility.",

@@ -93,3 +93,31 @@ def test_adjustments_retain_alignment():
     tea = fixture(equipment.camellia)
     assert 1 < tea("pad")[0] - 6 - tea("screen_3")[0] - 3.5 < 4
     assert tea("cup")[1] == -63
+
+
+@pytest.mark.parametrize(
+    "drawing,prefix,bore", [(equipment.maris, "liner_", 13), (equipment.pippin, "die_", 18)]
+)
+def test_guide_covers_all_directions_and_leaves_bore_open(drawing, prefix, bore):
+    parts = [p for p in drawing.build().parts if p.name.startswith(prefix)]
+    assert parts and all(p.collision and not p.visible and p.link == "fixed" for p in parts)
+    center = np.array([p.center[:2] for p in parts]) * 1000
+    half = np.array([p.half[:2] for p in parts]) * 1000
+    nearest = np.maximum(abs(center) - half, 0)
+    assert np.linalg.norm(nearest, axis=1).min() == pytest.approx(bore)
+    angle = np.radians(np.arange(360))
+    samples = np.column_stack((np.sin(angle), np.cos(angle))) * (bore + 2)
+    assert (abs(samples[:, None] - center) <= half + 1e-7).all(axis=2).any(axis=1).all()
+
+
+def test_lift_seats_crown_without_moving_the_bell():
+    capper = fixture(equipment.pippin)
+    assert capper("handle")[1] + 13 < capper("bed")[1] - 73
+    for fraction in np.linspace(0, 1, 53):
+        seat = capper("seat", fraction)
+        crown = capper("crown", fraction)
+        assert np.allclose(crown[:2], seat[:2])
+        assert seat[2] - 6 - (crown[2] + 4) == pytest.approx(52 * (1 - fraction))
+        assert capper("handle", fraction)[2] == pytest.approx(49 + 52 * fraction)
+        for i in range(21):
+            assert np.linalg.norm(capper(f"pleat_{i}", fraction)[:2]) + 1.25 < 18

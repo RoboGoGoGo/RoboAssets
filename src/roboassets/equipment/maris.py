@@ -37,9 +37,11 @@ def build():
         0,
         [(13, 198), (18, 198), (19, 200), (19, 214), (17, 216), (13, 216), (13, 198)],
     )
+    d.sleeve("liner", brass, 13, 19, 200, 214)
     b("plate", ivory, (0, 0, 184), (80, 80, 10), 3, link="plunge", mass=84)
     b("boss", red, (0, 0, 191), (46, 46, 9), 3, "z", "plunge", 24)
-    b("neck", steel, (0, 0, 272), (24, 24, 158), 1, "z", "plunge", 90)
+    b("neck", steel, (0, 0, 272), (24, 24, 158), 1, "z", "plunge")
+    d.round_contact("plunge", steel, (0, 0, 272), 12, 158, 2, 90)
     b("pad", red, (0, 0, 355), (78, 78, 19), 8, "z", "plunge", 70)
     b("palm", ink, (0, 0, 365), (61, 61, 4), 1.9, "z", "plunge", 10)
     for i in range(3):

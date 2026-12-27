@@ -1,9 +1,9 @@
 """Helpers for drawing individual bench fixtures in millimetres and grams."""
 
 from dataclasses import dataclass
-from math import radians
+from math import radians, sqrt
 
-from ..model import Asset, Finish, Joint, Site
+from ..model import Asset, Finish, Joint, Part, Site
 from ..originals.drawing import Drawing, metres
 
 steel = Finish((158, 170, 174), 0.29, 0.76, "brushed")
@@ -30,6 +30,27 @@ class Bench(Drawing):
         self, name, finish, center, size, edge=0, axis=None, link="fixed", mass=0, *, solid=False
     ):
         self.block(name, finish, center, size, edge, axis=axis, link=link, grams=mass, solid=solid)
+
+    def sleeve(self, name, finish, inner, outer, low, high):
+        """Inscribed contact strips for a fixed annular guide on the vertical axis."""
+        # Use the nearest edge to bound the bore and the far edge for the outside.
+        # Splitting at the tangent keeps the full-width end strips continuous.
+        edges = [inner * i / 10 for i in range(11)]
+        edges.extend(inner + (outer - inner) * i / 5 for i in range(1, 5))
+        for i, (a, b) in enumerate(zip(edges, edges[1:], strict=False)):
+            start = sqrt(max(0, inner**2 - a**2))
+            end = sqrt(outer**2 - b**2)
+            for k, (sx, sy) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+                center = sx * (start + end) / 2, sy * (a + b) / 2, (low + high) / 2
+                self.parts.append(
+                    Part(
+                        f"{name}_{i}_{k}",
+                        metres(center),
+                        metres((end - start, b - a, high - low)),
+                        finish,
+                        visible=False,
+                    )
+                )
 
     def motion(self, name, grip, axis, travel, actions, *, pivot=None, drag=None, friction=None):
         handle = next(p for p in self.parts if p.name == grip)

@@ -13,6 +13,7 @@ from . import (
     lotte,
     maris,
     minnow,
+    pippin,
     praline,
     quince,
     ribbon,
@@ -25,6 +26,7 @@ from . import (
 from .review import ACTIVE, EXTENDED
 
 DRAWINGS = (
+    pippin,
     quince,
     maris,
     hazel,

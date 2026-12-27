@@ -761,7 +761,7 @@ try {
   await page.goto(origin + "/?reuse=extended");
   assert.equal(await link("Laboratory models (131)").count(), 0);
   await page.goto(origin + "/");
-  await link("Equipment (8)").click();
+  await link("Equipment (9)").click();
   await page
     .locator(".lab-card")
     .filter({ hasText: "Quince wire cheese cutter" })
@@ -775,7 +775,7 @@ try {
   assert.equal(await range("Fence").inputValue(), "0");
   await page.goto(origin + "/?reuse=extended");
   await link("Equipment previews (12)").click();
-  await link("All designs (20)").click();
+  await link("All designs (21)").click();
   await button("Working poses").click();
   await page.getByRole("searchbox").fill("fry cutter");
   await page.locator(".lab-card img[src$='-travel.webp']").waitFor();
