@@ -160,7 +160,13 @@ export function Viewport({
         {!ready && (
           <div className="preview">
             <img
-              src={assetBase(catalog, item) + item.name + ".webp"}
+              src={
+                (item.kind === "environment" && !item.robot
+                  ? "/room-previews/"
+                  : assetBase(catalog, item)) +
+                item.name +
+                ".webp"
+              }
               alt={itemTitle(item)}
             />
             <span role="status">
@@ -513,7 +519,11 @@ export function Viewport({
         <CameraPanel
           observer={viewer.observer}
           revision={settings}
-          context={{ name: item.name, pose: settings.roomView }}
+          context={{
+            name: item.name,
+            robot: item.kind === "environment" ? item.robot : undefined,
+            pose: settings.roomView,
+          }}
         />
       )}
     </div>

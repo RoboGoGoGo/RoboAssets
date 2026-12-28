@@ -76,12 +76,12 @@ def test_panda_matches_robophysics():
 def test_espresso_bar_transfer():
     import roboassets as ra
 
-    places = {p.name: p for p in ra.place_environment("espresso_bar")}
+    places = {p.name: p for p in ra.place_environment("espresso_bar", robot="preset")}
     tool = places["panda_arm"]
     mug = places["cortado_mug"]
     arm = load_robot(tool.asset.name)
     touch = mug.interaction_points()
-    poses = ra.room_poses("espresso_bar")
+    poses = ra.room_poses("espresso_bar", robot="preset")
     coaster = [places[k].interaction_points()["seat"] for k in ("cork_coaster", "cork_coaster_2")]
     np.testing.assert_allclose(mug.center, coaster[0], atol=1e-12)
     np.testing.assert_allclose(coaster[1] - coaster[0], [0.32, 0, 0], atol=1e-12)

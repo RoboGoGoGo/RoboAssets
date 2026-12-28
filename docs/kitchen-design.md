@@ -8,9 +8,11 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 **Show cabinet and fridge contents** hides the hinged cabinet and refrigerator doors, including their racks. Use **Restore doors** to return to the normal view. Changing the fixture or moving the travel slider also restores the doors. This cutaway only changes the preview. The saved kitchen keeps all of its doors.
 
+Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the head and wrist cameras, mug route and grasp poses. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
+
 **Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
 
-**Save recipe** records the seed, layout, size, household, density, stock, placement and selected finishes. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
+**Save recipe** records the seed, layout, size, household, density, stock, placement, finishes and optional robot. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
 
 [Download 10,000 example recipes](kitchen-recipes.zip) or [compare the 30 standard-size layouts](kitchen-layouts.jpg). Each row in `recipes.jsonl` is a complete Python input. The balanced sample visits all 150 floor plans, with 66 or 67 setups per plan. Each row has a distinct combination of template, size, counter setup and placement before considering colors.
 
@@ -28,7 +30,7 @@ Adjacent upper doors meet handle to handle and swing apart. Base cabinets pair i
 
 ## What’s in the kitchen
 
-Gallery plans have 120–282 independently placed objects, including the room fixtures and robot. Upper cabinets hold different items by work area. Look above the grinder for cups and biscuits, above the prep counter for baking supplies, and inside the lower cabinets for cookware and pantry staples. Refrigerators have a second row of produce, sauces and drinks. The sink area has a sponge and dishcloth.
+Gallery plans have 119–281 independently placed objects, including the room fixtures. Upper cabinets hold different items by work area. Look above the grinder for cups and biscuits, above the prep counter for baking supplies, and inside the lower cabinets for cookware and pantry staples. Refrigerators have a second row of produce, sauces and drinks. The sink area has a sponge and dishcloth.
 
 [![Farmhouse kitchen with the refrigerator and cabinet doors hidden, showing the groceries, tableware and Dutch oven beside the stand mixer](kitchen-storage.webp)](http://localhost:3019/kitchens/?seed=276493)
 
@@ -100,7 +102,7 @@ import json
 import roboassets as ra
 from roboassets.kitchen_design import mug_route
 
-room = ra.kitchen(276493, stock="produce", placement=14, finishes={"fronts": "navy", "counter": "quartz"})
+room = ra.kitchen(276493, robot="mobile_panda", stock="produce", placement=14, finishes={"fronts": "navy", "counter": "quartz"})
 print(mug_route(room.places))
 ra.save_layout("my_kitchen.zip", "kitchen", room.places)
 

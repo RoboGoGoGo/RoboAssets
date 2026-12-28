@@ -7,34 +7,13 @@ These are visual snapshots. A physics world still starts at the layout pose.
 
 import numpy as np
 
+from .environments import TRAVEL as _TRAVEL
 from .environments import place_environment
 from .kitchens import KITCHENS
 from .model import frame
 from .robot_rooms import APPROACHES
 from .robots import ROBOT_IDS, dock_robot, drive, load_robot, wheel_angles
 from .robots.bodywork import casings
-
-# Signed axle travel in metres. Loads are separate physical instances.
-_CARTON = "large_parcel parcel_robot_lid"
-_TRAVEL = {
-    "guest_suite": ("Serve breakfast", 0.62, "cup cup_2 butter_waffle berry_tart"),
-    "breakfast_buffet": (
-        "Approach table",
-        0.49,
-        "iced_cupcake iced_cupcake_2 chocolate_eclair toast_rack_2",
-    ),
-    "restaurant_kitchen": ("Leave pass", 0.67, "serving_cloche berry_tart raspberry_mousse"),
-    "apartment_entry": ("Deliver parcel", 0.52, _CARTON),
-    "reading_room": ("Move forward", 0.48, ""),
-    "supermarket_aisle": ("Scan shelves", -1.54, ""),
-    "loading_dock": ("Withdraw forks", -0.9, ""),
-    "bus_interchange": ("Sweep lane", 2.1, ""),
-    "delivery_yard": ("Approach van", -0.42, _CARTON),
-    "neighborhood_market": ("Scan aisle", 0.95, ""),
-    "freight_terminal": ("Move pallet", 1.45, "stringer_export_pallet_5 banded_freight_crate_5"),
-    "clinic_ward": ("Return to counter", -1.39, "instrument_tray_2 pulse_monitor wire_tote_2"),
-    "tug_dispatch": ("Tow cart", 1.25, "tow_wagon order_tote order_tote_2"),
-}
 
 # Presets use the same joint coordinates as the downloadable rigs.
 _PRESETS = {
@@ -260,10 +239,30 @@ def _mug_approach(unit):
     }
 
 
+def _fixtures(places):
+    # Show the installed hardware in the parked layout. Keep each
+    # appliance operation independent of the mug approach.
+    fridge = places["refrigerator"]
+    for title, freezer in (("Open refrigerator", False), ("Open freezer", True)):
+        changes = {}
+        for joint in fridge.asset.joints:
+            if joint.name.startswith("door") != freezer:
+                _stroke(changes, fridge, joint)
+        yield title, changes
+    changes = {}
+    for instance in places.values():
+        if instance.asset.name == "cabinet":
+            _stroke(changes, instance, instance.asset.joints[0])
+    yield "Open cabinets", changes
+
+
 def _snapshots(name, places):
     if name in APPROACHES:
         changes = {}
         for unit, charger, load in APPROACHES[name]:
+            if unit not in places:
+                # A shared docking pose requires both robots.
+                return
             start = places[unit]
             goal = dock_robot(start, places[charger])
             changes.update(
@@ -283,20 +282,7 @@ def _snapshots(name, places):
             changes = _members(robot, machine, q)
             changes[machine.name] = frame(np.subtract(base.center, machine.center))
             yield title, changes
-        # Show the installed hardware in the parked layout. Keep each
-        # appliance operation independent of the mug approach.
-        fridge = places["refrigerator"]
-        for title, freezer in (("Open refrigerator", False), ("Open freezer", True)):
-            changes = {}
-            for joint in fridge.asset.joints:
-                if joint.name.startswith("door") != freezer:
-                    _stroke(changes, fridge, joint)
-            yield title, changes
-        changes = {}
-        for instance in places.values():
-            if instance.asset.name == "cabinet":
-                _stroke(changes, instance, instance.asset.joints[0])
-        yield "Open cabinets", changes
+        yield from _fixtures(places)
     elif name in _TRAVEL:
         title, distance, payload = _TRAVEL[name]
         yield title, _drive_snapshot(machine, distance, payload.split())
@@ -332,12 +318,14 @@ def _snapshots(name, places):
         yield from _rigged(name, machine)
 
 
-def room_poses(name):
+def room_poses(name, *, robot=None):
     """Return named snapshots of an environment as local 4x4 displacement matrices.
 
     For every moved instance left-multiply its neutral root by the matrix
     under its name. For each moved member left-multiply its neutral local
     pose by the matrix under `instance.member`. Missing matrices are identity.
     """
-    places = {p.name: p for p in place_environment(name)}
+    places = {p.name: p for p in place_environment(name, robot=robot)}
+    if robot is None:
+        return dict(_fixtures(places)) if name in KITCHENS else {}
     return dict(_snapshots(name, places))

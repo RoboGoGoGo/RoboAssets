@@ -1,3 +1,4 @@
+import { roomParts } from "./roomSetup.ts";
 import { strToU8, zipSync, unzlibSync } from "fflate";
 import { loadAsset, request, type Instance } from "./assets.ts";
 import type { Catalog, Item } from "./catalog";
@@ -12,14 +13,12 @@ export async function collect(
   signal: AbortSignal,
   progress: (n: number, total: number) => void,
 ) {
-  const placed = new Set(
-    items.flatMap((i) => (i.kind === "model" ? [] : i.parts)),
-  );
-  const ids = new Set(
-    items.flatMap((i) =>
-      i.kind === "model" ? [i.name] : [i.name, ...i.parts],
-    ),
-  );
+  const selection = new Map(items.map((item) => [item.name, item]));
+  const parts = new Map<string, string[]>();
+  for (const item of items)
+    if (item.kind !== "model") parts.set(item.name, roomParts(item));
+  const placed = new Set([...parts.values()].flat());
+  const ids = new Set([...selection.keys(), ...placed]);
   if (!ids.size) throw new Error("No assets selected");
   const files: Record<string, Uint8Array> = {};
   const sets: Record<string, Instance[]> = {};
@@ -35,7 +34,7 @@ export async function collect(
     while (queue.length) {
       signal.throwIfAborted();
       const id = queue.shift()!;
-      const item = catalog.byName.get(id)!;
+      const item = selection.get(id) ?? catalog.byName.get(id)!;
       const asset = await loadAsset(catalog, item, signal);
       if (item.kind === "model") {
         files[`objects/${id}.glb`] = asset.glb;
@@ -62,7 +61,7 @@ export async function collect(
         }
         sets[id] = asset.instances.map((row, i) => ({
           ...row,
-          asset: row.asset ?? item.parts[i],
+          asset: row.asset ?? parts.get(id)![i],
         }));
       }
       progress(++count, ids.size);
@@ -177,8 +176,11 @@ export async function collect(
               [
                 i.name,
                 {
-                  robots: i.robots,
-                  description: i.description,
+                  robots: i.robots?.filter(
+                    (id) => i.robot === "preset" || i.robot === id,
+                  ),
+                  availableRobots: i.robots,
+                  description: i.robot ? i.description : undefined,
                   access: i.access,
                 },
               ],

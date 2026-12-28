@@ -1,0 +1,183 @@
+{
+  "guest_suite": {
+    "tray_service_robot": [
+      "cup",
+      "cup_2",
+      "butter_waffle",
+      "berry_tart"
+    ]
+  },
+  "studio_lounge": {
+    "robot_dog": []
+  },
+  "breakfast_buffet": {
+    "tray_service_robot": [
+      "iced_cupcake",
+      "iced_cupcake_2",
+      "chocolate_eclair",
+      "toast_rack_2"
+    ]
+  },
+  "restaurant_kitchen": {
+    "tray_service_robot": [
+      "serving_cloche",
+      "berry_tart",
+      "raspberry_mousse"
+    ]
+  },
+  "inspection_line": {
+    "delta_picker_robot": [
+      "inspection_coupon"
+    ]
+  },
+  "machine_shop": {
+    "cartesian_gantry_robot": [
+      "sealed_drive_case",
+      "sealed_drive_case_2",
+      "sealed_drive_case_3"
+    ]
+  },
+  "slide_assembly": {
+    "scara_pick_robot": []
+  },
+  "drive_assembly": {
+    "six_axis_robot": []
+  },
+  "fixture_station": {
+    "seven_axis_cobot": []
+  },
+  "positioning_bench": {
+    "desktop_teaching_arm": []
+  },
+  "apartment_entry": {
+    "parcel_delivery_robot": [
+      "large_parcel",
+      "parcel_robot_lid"
+    ]
+  },
+  "reading_room": {
+    "telepresence_robot": []
+  },
+  "supermarket_aisle": {
+    "inventory_scan_robot": []
+  },
+  "chilled_aisle": {
+    "rg_mobile_duo": []
+  },
+  "market_checkout": {
+    "humanoid_robot": []
+  },
+  "loading_dock": {
+    "robot_forklift": []
+  },
+  "bus_interchange": {
+    "street_sweeper_robot": []
+  },
+  "delivery_yard": {
+    "parcel_delivery_robot": [
+      "large_parcel",
+      "parcel_robot_lid"
+    ]
+  },
+  "neighborhood_market": {
+    "inventory_scan_robot": []
+  },
+  "studio_apartment": {
+    "rg_mobile_duo": []
+  },
+  "freight_terminal": {
+    "pallet_carrier_robot": [
+      "stringer_export_pallet_5",
+      "banded_freight_crate_5"
+    ]
+  },
+  "home_kitchen": {
+    "mobile_panda": []
+  },
+  "galley_kitchen": {
+    "mobile_panda": []
+  },
+  "corner_kitchen": {
+    "mobile_panda": []
+  },
+  "vacuum_apartment": {
+    "vacuum_robot": []
+  },
+  "robot_cafe": {
+    "tray_service_robot": [
+      "cup",
+      "cup_2",
+      "berry_tart",
+      "butter_waffle"
+    ]
+  },
+  "hybrid_meeting_room": {
+    "telepresence_robot": []
+  },
+  "hotel_robot_lobby": {
+    "concierge_robot": []
+  },
+  "delivery_warehouse": {
+    "parcel_delivery_robot": [
+      "large_parcel",
+      "parcel_robot_lid"
+    ],
+    "floor_scrubber_robot": []
+  },
+  "turning_cell": {
+    "polar_loading_robot": []
+  },
+  "music_studio": {
+    "wheeled_humanoid": []
+  },
+  "gripper_lab": {
+    "cylindrical_robot": []
+  },
+  "tomato_greenhouse": {
+    "tomato_harvester": [
+      "vented_produce_lug"
+    ]
+  },
+  "espresso_bar": {
+    "panda_arm": []
+  },
+  "terrain_lab": {
+    "survey_hexapod": []
+  },
+  "rov_launch_bay": {
+    "inspection_rov": []
+  },
+  "pump_room": {
+    "inspection_crawler": []
+  },
+  "rooftop_inspection": {
+    "inspection_drone": []
+  },
+  "clinic_ward": {
+    "clinic_courier_robot": [
+      "instrument_tray_2",
+      "pulse_monitor",
+      "wire_tote_2"
+    ]
+  },
+  "parts_stockroom": {
+    "shelf_picker_robot": []
+  },
+  "electronics_lab": {
+    "bimanual_assembly_robot": [
+      "circuit_board_2",
+      "inspection_coupon"
+    ]
+  },
+  "palletizing_cell": {
+    "palletizing_robot": []
+  },
+  "tug_dispatch": {
+    "tow_robot": []
+  },
+  "tote_transfer": {
+    "roller_transfer_robot": [
+      "line_tote"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { decodeKitchen, recipeFor } from "../src/kitchen.ts";
+import { arrangePlan, decodeKitchen, recipeFor } from "../src/kitchen.ts";
 import { buildRoom } from "../src/kitchenView.ts";
 import { decodeTrials, workcell } from "../src/kitchenTasks.ts";
 import { releaseObject } from "../src/lighting.ts";
@@ -46,7 +46,12 @@ async function rooms(name) {
   const lib = decodeKitchen(readFileSync("public/" + name + ".zip"));
   for (const plan of lib.plans) {
     const scene = name + "/" + plan.seed;
-    const room = await buildRoom(lib, plan, recipeFor(lib, plan.seed).finishes);
+    const recipe = { ...recipeFor(lib, plan.seed), robot: "mobile_panda" };
+    const room = await buildRoom(
+      lib,
+      arrangePlan(plan, recipe),
+      recipe.finishes,
+    );
     const observer = observe(room.root);
     for (const pose of room.reach ? reachFrames : ["Parked"]) {
       room.reach?.(pose);
@@ -98,7 +103,7 @@ async function fixed() {
         "public/catalog/" + catalog.version + "/" + item.name + ".json",
       ),
     );
-    const asset = decodeAsset(packet, item);
+    const asset = decodeAsset(packet, { ...item, robot: "preset" });
     const { scene } = await new GLTFLoader().parseAsync(
       asset.glb.slice().buffer,
       "",

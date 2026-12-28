@@ -7,6 +7,7 @@ export type Surface = {
   pattern: string;
 };
 export type Recipe = {
+  robot?: string;
   seed: number;
   stock: string;
   household: number;
@@ -26,6 +27,7 @@ export type Plan = {
   positions: Record<string, XYZ>[];
   route: [number, number][];
   rows: Row[];
+  robots: Record<string, Row>;
   densities: string[];
   inventory: {
     base: Row;
@@ -134,6 +136,11 @@ export function readKitchen(lib: Library, params: URLSearchParams) {
     if (choice && Object.hasOwn(lib.finishes[role], choice))
       recipe.finishes[role] = choice;
   }
+  const robot = params.get("robot");
+  const plan = lib.plans.find(
+    (p) => p.template === recipe.template && p.size === recipe.size,
+  )!;
+  if (robot && Object.hasOwn(plan.robots, robot)) recipe.robot = robot;
   return recipe;
 }
 
@@ -158,7 +165,7 @@ export const galleryKeys = ["page", "q", "sort", "view"] as const;
 
 export function arrangePlan(
   plan: Plan,
-  { stock, placement, household, density }: Recipe,
+  { stock, placement, household, density, robot }: Recipe,
 ): Plan {
   const models = plan.stocks[stock];
   const centers = plan.positions[placement];
@@ -177,6 +184,11 @@ export function arrangePlan(
       model: models[row.name] ?? row.model,
       center: centers[row.name] ?? row.center,
     });
+  }
+  if (robot) {
+    if (!Object.hasOwn(plan.robots, robot))
+      throw RangeError("Unknown room robot");
+    rows.push(plan.robots[robot]);
   }
   return {
     ...plan,

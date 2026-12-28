@@ -2,6 +2,7 @@
 
 from export_kitchen_studio import TARGET, export
 
+from roboassets.kitchen_design import ROOM_ROBOTS, park_robot
 from roboassets.residential import AISLE, HOUSEHOLDS, ORDER, SURFACES, VARIATIONS, dimensions, slots
 
 
@@ -25,6 +26,7 @@ def homes(row):
                 "aisle": AISLE,
                 "inventory": inventory,
                 "rows": [s["base"] for s in inventory if s["minimum"] <= 2],
+                "robots": {id: row(park_robot(id, (entry, -depth + 0.64))) for id in ROOM_ROBOTS},
                 "route": [[entry, -depth + 0.64], [entry, -0.50]],
                 "stocks": {"furnished": {}},
                 "wash": {},

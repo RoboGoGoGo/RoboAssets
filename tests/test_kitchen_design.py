@@ -15,13 +15,16 @@ from roboassets.kitchen_design import (
     _ROLES,
     FINISHES,
     ORDER,
+    ROOM_ROBOTS,
     SIZES,
     STOCK,
     TEMPLATES,
     VARIATIONS,
     _arrange,
+    _layout,
     contents,
     mug_route,
+    park_robot,
     plan_seed,
     slots,
 )
@@ -64,8 +67,8 @@ def test_design(number, manifest):
     assert room.recipe() == ra.kitchen_recipe(seed)
     by_name = {p.name: p for p in room.places}
     assert len(by_name) == len(room.places)
+    assert not by_name.keys() & set(ROOM_ROBOTS)
     assert {
-        "mobile_panda",
         "oven",
         "sink",
         "dishwasher",
@@ -128,7 +131,18 @@ def test_design(number, manifest):
     assert by_name["cabinet"].bounds[1, 2] == pytest.approx(0.9144)
     plan = manifest["plans"][number]
     assert plan["seed"] == seed
-    assert plan["route"] == [list(v) for v in mug_route(room.places)]
+    for robot in ROOM_ROBOTS:
+        active = ra.kitchen(seed, robot=robot)
+        assert active.recipe()["robot"] == robot
+        assert active.places[:-1] == room.places
+        added = active.places[-1]
+        assert added.name == robot
+        assert list(added.center) == plan["robots"][robot]["center"]
+        assert all(not _intersects(_boxes(added), box) for box in boxes.values())
+        if robot == "mobile_panda":
+            assert plan["route"] == [list(v) for v in mug_route(active.places)]
+    with pytest.raises(ValueError, match="mobile_panda"):
+        mug_route(room.places)
     assert plan["template"] == room.template and plan["size"] == room.size
     base = contents(*ORDER[number], 0, "everyday")
     base = _arrange(base, room.stock, room.placement)
@@ -174,6 +188,7 @@ def test_pinned_recipe_and_native_layout(tmp_path):
     "options",
     [
         {"seed": -1},
+        {"robot": "invalid"},
         {"seed": VARIATIONS},
         {"template": "bogus"},
         {"size": "xs"},
@@ -263,6 +278,7 @@ def mug_motion():
 def test_robot_access(number, mug_motion):
     robot, q, sweeps = mug_motion
     base = contents(*ORDER[number], 0, "cluttered")
+    base += (park_robot("mobile_panda", _layout(*ORDER[number])[2]),)
     # An enclosing circle for the stowed robot also covers in-place turns.
     assert np.linalg.norm(np.abs(robot.asset.bounds[:, :2]).max(0)) < 0.495
     for n in range(5):

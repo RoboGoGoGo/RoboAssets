@@ -38,7 +38,7 @@ def test_measuring_stops():
 
 
 def test_tool_crib_centers():
-    places = ra.place_environment("gripper_lab")
+    places = ra.place_environment("gripper_lab", robot="preset")
     alignments = [
         p.interaction_points()["flange"] for p in places if p.asset.name == "wrist_tool_stand"
     ]
@@ -72,11 +72,11 @@ def test_cylindrical_wrist_matches_standalone():
 
 
 def test_coupon_seats_square_in_both_nests():
-    places = {p.name: p for p in ra.place_environment("gripper_lab")}
+    places = {p.name: p for p in ra.place_environment("gripper_lab", robot="preset")}
     part = places["grip_coupon"]
     arm = places["cylindrical_robot"]
     rig = load_robot(arm.asset.name)
-    views = ra.room_poses("gripper_lab")
+    views = ra.room_poses("gripper_lab", robot="preset")
     for title, pose, nest in (
         ("Grip block", "grasp", "coupon_nest"),
         ("Seat block", "seat", "coupon_nest_2"),

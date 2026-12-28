@@ -13,6 +13,7 @@ from roboassets.kitchen_design import (
     HOUSEHOLDS,
     ORDER,
     ORIGINAL,
+    ROOM_ROBOTS,
     SIZES,
     STOCK,
     VARIATIONS,
@@ -20,6 +21,7 @@ from roboassets.kitchen_design import (
     _layout,
     contents,
     mug_route,
+    park_robot,
     plan_seed,
     slots,
 )
@@ -59,7 +61,7 @@ def export(path, generate, surfaces, count, original, households):
                             "nodes": [b.name for b in a.parts if b.visible and b.link == j.name],
                         }
                         for j in a.joints
-                        if a.name != "mobile_panda"
+                        if a.name not in ROOM_ROBOTS
                     ],
                 }
             return {"name": p.name, "model": assets[a], "center": p.center, "yaw": p.yaw}
@@ -91,7 +93,7 @@ def kitchens(row):
     for number, (template, index) in enumerate(ORDER):
         size = SIZES[index]
         seed = plan_seed(number)
-        _, aisle = _layout(template, index)
+        _, aisle, park = _layout(template, index)
         base = contents(template, index, 0, "everyday")
         choices = {s.choices[0].name: s for s in slots(template, index)}
         full = _arrange(contents(template, index, 0, "cluttered"), "everyday", 0)
@@ -146,7 +148,8 @@ def kitchens(row):
                 "rows": rows,
                 "inventory": inventory,
                 "wash": wash,
-                "route": mug_route(places),
+                "robots": {id: row(park_robot(id, park)) for id in ROOM_ROBOTS},
+                "route": mug_route((*places, park_robot("mobile_panda", park))),
                 "stocks": stocks,
                 "positions": positions,
                 "seed": seed,

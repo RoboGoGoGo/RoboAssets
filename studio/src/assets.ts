@@ -1,3 +1,4 @@
+import { omitted, roomGeometry } from "./roomSetup.ts";
 import { gunzipSync, unzlibSync } from "fflate";
 import { widthCode } from "../../browser/designs.ts";
 import type { Pattern } from "./finishes";
@@ -134,14 +135,37 @@ const decode = (data: string) =>
 const parse = (data: Uint8Array) => JSON.parse(new TextDecoder().decode(data));
 export function decodeAsset(packet: Packet, item: Item): Asset {
   if (packet.name !== item.name) throw Error("Mismatched asset");
-  const glb = unzlibSync(decode(packet.file));
-  const native = decode(packet.native);
+  let glb: Uint8Array = unzlibSync(decode(packet.file));
+  let native = decode(packet.native);
   const model: NativeModel | undefined =
     item.kind === "model"
       ? parse(unzlibSync(native.subarray(6))).asset
       : undefined;
-  const instances: Instance[] =
-    item.kind === "model" ? [] : parse(native).instances;
+  const layout = item.kind === "model" ? undefined : parse(native);
+  let instances: Instance[] = layout?.instances ?? [];
+  let roomViews = packet.roomViews;
+  let patterns = packet.patterns;
+  if (item.kind === "environment") {
+    const skip = omitted(item);
+    if (skip.size) {
+      instances = instances.filter((i) => !skip.has(i.name));
+      native = new TextEncoder().encode(
+        JSON.stringify({ ...layout, instances }, null, 2),
+      );
+      glb = roomGeometry(glb, skip);
+      if (patterns)
+        patterns = Object.fromEntries(
+          Object.entries(patterns).filter(
+            ([key]) => !skip.has(key.split(".")[0]),
+          ),
+        );
+      roomViews = roomViews?.filter((view) =>
+        view.moves.every((move) =>
+          move.nodes.every((n) => !skip.has(n.split(".")[0])),
+        ),
+      );
+    }
+  }
   if (
     (item.kind === "model" && model?.name !== item.name) ||
     !Array.isArray(instances)
@@ -167,9 +191,9 @@ export function decodeAsset(packet: Packet, item: Item): Asset {
   }
   return {
     name: item.name,
-    roomViews: packet.roomViews,
+    roomViews,
     patterns:
-      packet.patterns ??
+      patterns ??
       (model &&
         Object.fromEntries(
           model.parts
@@ -264,7 +288,7 @@ export function pythonCode(
     return `import roboassets as ra
 
 objects = ra.place_environment(
-    "${item.name}",
+    "${item.name}",${item.robot ? ` robot="${item.robot}",` : ""}
     widths_mm={"${instance}": ${width}},
 )`;
   }
@@ -316,7 +340,7 @@ print(robot.interaction_points(q))`;
       : item.kind === "set"
         ? "objects = ra.place_set"
         : "objects = ra.place_environment";
-  return `import roboassets as ra\n\n${call}("${item.name}")`;
+  return `import roboassets as ra\n\n${call}("${item.name}"${item.kind === "environment" && item.robot ? `, robot="${item.robot}"` : ""})`;
 }
 export function scenarioCode(item: Item) {
   return `from roboscenario.asset_room import from_environment\n\nroom = from_environment(\n    "${item.name}",\n    archive="${item.name}.zip",\n    payload_kg=0.5,\n)\nfor task in room.tasks:\n    print(task.component, task.description)`;

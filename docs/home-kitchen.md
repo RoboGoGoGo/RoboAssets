@@ -1,9 +1,9 @@
 # Domestic kitchen environments
 
-For generated layouts, see [Kitchen designer](kitchen-design.md). The three fixed rooms below include a calibrated mobile Panda approach.
+For generated layouts, see [Kitchen designer](kitchen-design.md). The three fixed rooms below offer an optional calibrated mobile Panda approach.
 
 In Studio, open [Environments](http://127.0.0.1:3019/?section=environments&q=mobile+panda)
-and search for `mobile panda`. Each room uses the same robot and coffee station.
+and search for `mobile panda`. The rooms open without a robot. Choose **Mobile Panda** under **Add robot** for the mug approach, grasp poses and onboard cameras.
 
 | Environment | Floor plan | Working area |
 | --- | --- | --- |
@@ -69,9 +69,9 @@ import roboassets as ra
 robot = ra.robots.load_robot("mobile_panda")
 for name in ra.ENVIRONMENTS:
     if "mobile_panda" in ra.environment_info(name)["robots"]:
-        room = {p.name: p for p in ra.place_environment(name)}
+        room = {p.name: p for p in ra.place_environment(name, robot="mobile_panda")}
         print(name, len(room), room["cortado_mug"].interaction_points())
-        poses = ra.room_poses(name)
+        poses = ra.room_poses(name, robot="mobile_panda")
 ~~~
 
 The [RoboCasa365 setup](https://robocasa.ai/assets/robocasa365_iclr26.pdf#page=5)

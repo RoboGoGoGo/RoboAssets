@@ -45,6 +45,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const arranged = useMemo(() => arrangePlan(plan, recipe), [plan, recipe]);
   const [observer, setObserver] = useState<Observer>();
   const [stage, setStage] = useState("Parked");
+  const hasRoute = !!recipe.robot && (home || recipe.robot === "mobile_panda");
   const [roof, setRoof] = useState(false);
   const [path, setPath] = useState(false);
   const [storage, setStorage] = useState(false);
@@ -77,6 +78,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       household: String(recipe.household),
       placement: String(recipe.placement),
       ...finishes,
+      ...(recipe.robot ? { robot: recipe.robot } : {}),
       ...gallery,
     });
     history.replaceState(history.state, "", "?" + query);
@@ -85,6 +87,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     setActions([]);
     setObserver(undefined);
     setStage("Parked");
+    setPath(false);
     setAmount(0);
     message("Loading 3D preview…");
     view.current
@@ -128,6 +131,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     const saved = home
       ? {
           seed,
+          robot: value.robot,
           template,
           size,
           household: value.household,
@@ -196,6 +200,30 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             {home ? "entry aisle" : "nominal work aisle"}
           </div>
           <div className="kitchen-fields">
+            <label>
+              Add robot
+              <select
+                value={recipe.robot ?? ""}
+                onChange={(e) =>
+                  change({ ...recipe, robot: e.target.value || undefined })
+                }
+              >
+                <option value="">No robot</option>
+                {Object.keys(plan.robots).map((id) => (
+                  <option key={id} value={id}>
+                    {id === "mobile_panda" ? "Mobile Panda" : label(id)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {recipe.robot && (
+              <button
+                className="btn"
+                onClick={() => change({ ...recipe, robot: undefined })}
+              >
+                Remove robot
+              </button>
+            )}
             {!home && (
               <button
                 className="btn"
@@ -208,13 +236,15 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
                 {storage ? "Restore doors" : "Show cabinet and fridge contents"}
               </button>
             )}
-            <button
-              className="btn"
-              aria-pressed={path}
-              onClick={() => setPath(!path)}
-            >
-              {path ? "Hide" : "Show"} {home ? "entry route" : "route to mug"}
-            </button>
+            {hasRoute && (
+              <button
+                className="btn"
+                aria-pressed={path}
+                onClick={() => setPath(!path)}
+              >
+                {path ? "Hide" : "Show"} {home ? "entry route" : "route to mug"}
+              </button>
+            )}
             <button
               className="btn"
               aria-pressed={roof}
@@ -261,7 +291,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </button>
             </div>
           )}
-          {!home && (
+          {!home && recipe.robot === "mobile_panda" && (
             <div className="kitchen-fields">
               <label>
                 Panda pose

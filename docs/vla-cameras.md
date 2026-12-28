@@ -2,12 +2,14 @@
 
 The **VLA cameras** panel opens below the 3D view in [Kitchen designer](http://localhost:3019/kitchens/), [Residential designer](http://localhost:3019/homes/), a [fixed room](http://localhost:3019/?id=home_kitchen) or a [recorded trial](http://localhost:3019/kitchens/tasks/). All cameras appear side by side. Select a tile to adjust that camera while keeping the other views visible. **Show frustum** draws the selected camera’s field of view in the 3D scene.
 
+Rooms open with four external views. Choose **Mobile Panda** under **Add robot** to include the head and wrist views. The audit uses the full demonstration setups.
+
 **Demo** opens at 960 × 600 per camera. Choose **VLA** for 320 × 200 per camera, the resolution used by the audit. One switch changes every view and the exported data together.
 
 ## Try two checks
 
-1. In the [white oak townhouse](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&page=8), keep the doors visible and the robot parked. Select **Station** and **whole milk**. Choose the refrigerator door under **Fixture**. Move **Travel** from 0% to 100%. The milk should become visible as the door swings away from the counter. **Show cabinet and fridge contents** removes parts from the preview, including sensor views. Use **Restore doors** before checking visibility.
-2. Reset the fixture, select **cortado mug** and compare all cameras. Change **Panda pose** from **Parked** through **Docked** to **Grasp**. Check the head during approach and the wrist during alignment. The kitchen poses are kinematic snapshots. For a continuous sequence with recorded contacts, use the trial replay.
+1. In the [white oak townhouse](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&page=8), keep the doors visible. Select **Station** and **whole milk**. Choose the refrigerator door under **Fixture**. Move **Travel** from 0% to 100%. The milk should become visible as the door swings away from the counter. **Show cabinet and fridge contents** removes parts from the preview, including sensor views. Use **Restore doors** before checking visibility.
+2. Reset the fixture, add **Mobile Panda**, select **cortado mug** and compare all cameras. Change **Panda pose** from **Parked** through **Docked** to **Grasp**. Check the head during approach and the wrist during alignment. The kitchen poses are kinematic snapshots. For a continuous sequence with recorded contacts, use the trial replay.
 
 The [townhouse at Demo resolution](townhouse-cameras.png) shows the grasp from all six cameras at 960 × 600 each.
 

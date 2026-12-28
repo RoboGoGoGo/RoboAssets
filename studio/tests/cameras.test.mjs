@@ -116,7 +116,7 @@ test("Townhouse camera mounts follow the gripper, reopen storage and reset", () 
     const recipe = readKitchen(
       lib,
       new URLSearchParams(
-        "seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&page=8",
+        "robot=mobile_panda&seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&page=8",
       ),
     );
     const plan = lib.plans.find(
@@ -176,10 +176,10 @@ test("Fixed kitchens carry both cameras through authored poses in the scaled vie
       const packet = JSON.parse(
         readFileSync(`public/catalog/${catalog.version}/${name}.json`),
       );
-      const asset = decodeAsset(
-        packet,
-        catalog.items.find((i) => i.name === name),
-      );
+      const asset = decodeAsset(packet, {
+        ...catalog.items.find((i) => i.name === name),
+        robot: "preset",
+      });
       const { scene } = await new GLTFLoader().parseAsync(
         asset.glb.slice().buffer,
         "",

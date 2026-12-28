@@ -27,7 +27,7 @@ def _overlap(a, b):
 
 @pytest.mark.parametrize("key", ra.ENVIRONMENTS)
 def test_supported_room(key):
-    places = ra.place_environment(key)
+    places = ra.place_environment(key, robot="preset")
     units = [p.asset.name for p in places if p.asset.name in ROBOT_IDS]
     info = ra.environment_info(key)
     assert info["robots"] == units
@@ -62,7 +62,7 @@ def test_supported_room(key):
 def test_clear_docking_lane(key):
     # A straight translation along one room axis sweeps each box exactly into
     # the union of its start and end extents. Include the payload and overhangs.
-    places = {p.name: p for p in ra.place_environment(key)}
+    places = {p.name: p for p in ra.place_environment(key, robot="preset")}
     for unit, dock, payload in APPROACHES[key]:
         robot = places[unit]
         goal = dock_robot(robot, places[dock])
@@ -89,7 +89,7 @@ def test_clear_docking_lane(key):
     ],
 )
 def test_tool_meets_placed_workpiece(room, model, pose, target, part):
-    objects = {p.name: p for p in ra.place_environment(room)}
+    objects = {p.name: p for p in ra.place_environment(room, robot="preset")}
     robot = ra.robots.load_robot(model)
     points = robot.interaction_points(robot.poses[pose])
     sites = [p for k, p in points.items() if "contact" in k or "pad_center" in k or k == "suction"]
@@ -110,7 +110,7 @@ def _top(place, name):
 
 
 def test_electronics_lab_tools():
-    lab = {p.name: p for p in ra.place_environment("electronics_lab")}
+    lab = {p.name: p for p in ra.place_environment("electronics_lab", robot="preset")}
     machine = lab["bimanual_assembly_robot"]
     rig = ra.robots.load_robot(machine.asset.name)
     sites = rig.interaction_points(rig.poses["paired"])
@@ -122,7 +122,7 @@ def test_electronics_lab_tools():
 
 
 def test_palletizer_pickup_and_stack():
-    cell = {p.name: p for p in ra.place_environment("palletizing_cell")}
+    cell = {p.name: p for p in ra.place_environment("palletizing_cell", robot="preset")}
     machine = cell["palletizing_robot"]
     rig = ra.robots.load_robot(machine.asset.name)
     parcel = cell["large_parcel"]
@@ -144,7 +144,7 @@ def test_palletizer_pickup_and_stack():
 
 
 def test_ward_supply_and_return():
-    ward = {p.name: p for p in ra.place_environment("clinic_ward")}
+    ward = {p.name: p for p in ra.place_environment("clinic_ward", robot="preset")}
     unit = ward["clinic_courier_robot"]
     for shelf, load in (("supply_floor", "instrument_tray_2"), ("return_floor", "wire_tote_2")):
         np.testing.assert_allclose(_top(unit, shelf), ward[load].center)
@@ -161,7 +161,7 @@ def _check_sweep(places, group, delta):
 
 
 def test_loaded_wagon_lane():
-    places = {p.name: p for p in ra.place_environment("tug_dispatch")}
+    places = {p.name: p for p in ra.place_environment("tug_dispatch", robot="preset")}
     tug = places["tow_robot"]
     pin = next(p for p in tug.asset.parts if p.name == "tow_pin")
     eye = [p.center for p in places["tow_wagon"].asset.parts if p.name in {"eye_front", "eye_rear"}]
@@ -176,7 +176,7 @@ def test_loaded_wagon_lane():
 def test_roller_backs_into_line_and_transfers():
     from dataclasses import replace
 
-    lane = {p.name: p for p in ra.place_environment("tote_transfer")}
+    lane = {p.name: p for p in ra.place_environment("tote_transfer", robot="preset")}
     robot = lane["roller_transfer_robot"]
     target = lane["belt_conveyor"]
     dist = robot.center[1] - target.center[1]
@@ -199,7 +199,7 @@ def test_every_robot_appears_in_a_finished_environment():
 
 
 def test_rooftop_flight_clearance():
-    places = {p.name: p for p in ra.place_environment("rooftop_inspection")}
+    places = {p.name: p for p in ra.place_environment("rooftop_inspection", robot="preset")}
     drone = places["inspection_drone"]
     # Reserve the full disk of each propeller up through the roof skyline.
     rig = ra.robots.load_robot(drone.asset.name)
@@ -236,7 +236,7 @@ def test_rooftop_flight_clearance():
 
 
 def test_pressure_dial_is_in_crawler_view():
-    room = {p.name: p for p in ra.place_environment("pump_room")}
+    room = {p.name: p for p in ra.place_environment("pump_room", robot="preset")}
     machine = room["inspection_crawler"]
     rig = ra.robots.load_robot(machine.asset.name)
     q = rig.poses["read_gauge"]

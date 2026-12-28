@@ -170,7 +170,7 @@ assert state[world.key("right.load", "current")] == 0
 
 `ra.save_layout` creates a new ZIP with placements and inline GGG definitions. Identical assets share a definition. Calibrated copies with the same catalog ID keep their separate values. The archive records the initial layout, excluding live velocities and switch state. Use `ra.bind_dynamics(model)` to embed defaults in an existing L2 model before saving it individually. Existing GGG records remain readable. Models with explicit drives or springs use `roboassets/6` JSON.
 
-`ra.place_environment` now loads functional fixtures where available. Use `simulation=False` to reproduce the original downloaded layouts. For a specific fidelity, pass an explicit `ra.load` result to `ra.Place`. Keep powered appliances as separate placements. L3 liquids and deformable materials use their dedicated solvers.
+`ra.place_environment` now loads functional fixtures where available. Use `simulation=False, robot="preset"` to reproduce the original downloadable demonstrations. For a specific fidelity, pass an explicit `ra.load` result to `ra.Place`. Keep powered appliances as separate placements. L3 liquids and deformable materials use their dedicated solvers.
 
 ## Browse collections
 
@@ -326,7 +326,7 @@ With RoboVision and the local YCB recordings available, run `python examples/che
 | --- | --- |
 | [Offline 3D browser](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/browser-0.21.0.zip) | Search, inspect and download models and layouts. Extract the ZIP and open `RoboAssets.html` in a WebGL 2 browser |
 | [Robots, hands and docks](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/robots-0.21.0.zip) | 35 robots, nine hands, two charging stations and a cargo lid. Includes 16 additional arm and hand combinations, 47 URDFs with companion joint data, GLBs, native GGG files and reference notices |
-| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB scenes with 2,467 placements of 627 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
+| [Furnished layouts](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/environments.zip) | 44 GLB demonstrations with robots and cargo, totaling 2,467 placements of 627 distinct assets. Includes separate GLB and native GGG models and a JSON placement index |
 | [Sets and product displays](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/everyday.zip) | 87 assembled GLB scenes, 925 individual GLBs, the same 925 objects as self-contained GGG files and a JSON layout index |
 | [Catalog audit](docs/quality-0.21.0.zip) | Per-preset inventory and evidence, family totals, possible duplicates and review flags in CSV and JSON |
 | [IKEA assortment](docs/ikea.md#downloads) | 12 archives of 190–200 SKUs each with textured GLBs, native GGG, previews, joint definitions and references. |
@@ -423,13 +423,30 @@ Path(f"{rig.asset.name}.urdf").write_bytes(rig.urdf())
 
 Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show where a part meets the fingers in each preset. The part stays separate. Holding, lifting and suction require a controller or contact model. The adaptive fin joints approximate bending with rigid segments.
 
-## Generate a kitchen
+## Furnish a room and choose a robot
+
+All 212 environments open furnished and robot-free in Studio. The four external cameras and fixture controls work immediately. Use **Add robot** to select a compatible robot. **Remove robot** returns to the same layout, stock and finishes. Links and saved recipes include the robot only when selected.
+
+The 150 kitchens and 18 residential plans accept `mobile_panda`, `tray_service_robot` or `vacuum_robot`. Compare a [furnished kitchen](http://localhost:3019/kitchens/?seed=276493) with the [same layout and Mobile Panda](http://localhost:3019/kitchens/?seed=276493&robot=mobile_panda) to inspect the head and wrist views and the approach to the mug. Each of the 44 fixed layouts offers its own robots. The offline viewer, full demonstration archive and recorded trials retain their original setups.
+
+~~~python
+import roboassets as ra
+
+bedroom = ra.residential(2)
+kitchen = ra.kitchen(276493, robot="mobile_panda")
+room = ra.place_environment("home_kitchen")
+print(ra.robot_setups("home_kitchen"))  # Robot IDs and the objects they carry
+demo = ra.place_environment("home_kitchen", robot="preset")
+poses = ra.room_poses("home_kitchen", robot="preset")
+~~~
+
+### Generate a kitchen
 
 [Open 18 residential plans](http://localhost:3019/homes/) across dining rooms, living rooms, bedrooms, bathrooms, laundry rooms and garages. Choose a size and household, vary the finishes, inspect fixture travel and save a recipe for `ra.residential`. See the [room guide and operating limits](docs/residential.md).
 
 **VLA cameras** shows synchronized views side by side in rooms and kitchen trials. Choose **Demo** (960 × 600 by default) or **VLA** (320 × 200) for all cameras. Switch between RGB, depth and instance views. Inspect target visibility while moving doors and the robot, adjust the cameras and export a snapshot with calibration. The [camera guide and audit](docs/vla-cameras.md) include a [six-view example](docs/camera-views.png) and measurements for all 212 environments and seven recorded trials.
 
-[Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Gallery plans have 120–282 objects. Use **Show cabinet and fridge contents** to inspect the groceries, dishes and cookware. Search for equipment such as a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer). Shuffle the layout, household inventory, activity, object positions or seven finishes independently. Choose a stock level from sparse to cluttered. Inspect the mobile Panda’s route to the mug and operate the fixtures. [Replay seven MuJoCo contact trials](http://localhost:3019/kitchens/tasks/) with a Cartesian gripper and powered doors or drawers. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
+[Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Gallery plans have 119–281 objects. Use **Show cabinet and fridge contents** to inspect the groceries, dishes and cookware. Search for equipment such as a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer). Shuffle the layout, household inventory, activity, object positions or seven finishes independently. Choose a stock level from sparse to cluttered. Operate the fixtures or add Mobile Panda to inspect its route to the mug. [Replay seven MuJoCo contact trials](http://localhost:3019/kitchens/tasks/) with a Cartesian gripper and powered doors or drawers. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
 
 ~~~python
 import roboassets as ra
@@ -442,9 +459,9 @@ ra.save_layout("kitchen.zip", "kitchen", room.places)
 
 Choose a room or assembly from `ra.ENVIRONMENTS`. Each placement keeps its own name and pose. Use the same prefix for a complete installation, or place another copy with a different prefix. The download stores locations in metres and yaw in radians, with Z up.
 
-`ra.environment_info(name)` gives the room description, robot IDs and a [measured service route](docs/environments.md). Use `ra.service_route(name)` for the route alone. In Studio, open **Floor plan** to trace the approach to the target.
+`ra.environment_info(name)` gives the room description, robot IDs and a [measured service route](docs/environments.md). Use `ra.service_route(name)` for the route alone. In Studio, add a robot and open **Floor plan** to trace the approach to the target.
 
-`ra.room_poses(name)` returns named previews for the default layout. Its 4 × 4 matrices act on the left of the original placement transform for instance names, or on the left of the member transform within the object for `instance.member` names. Start from the original pose for each preview. The 110 previews across the collection leave the physical world and exported layout unchanged.
+`ra.room_poses(name)` returns named previews for the default layout. Its 4 × 4 matrices act on the left of the original placement transform for instance names, or on the left of the member transform within the object for `instance.member` names. Start from the original pose for each preview. Pass the same `robot` argument to both placement and pose functions. The 110 previews across the full demonstrations leave the physical world and exported layout unchanged.
 
 ```python
 import roboassets as ra
@@ -462,7 +479,7 @@ world.step(steps=120)
 | Layout IDs | Included families and capabilities |
 | --- | --- |
 | `guest_suite`, `studio_lounge` | [Bed frames](docs/catalog.md#bed_frames), [separate mattresses, quilts and pillows](docs/catalog.md#bedding), [sliding drawers](docs/catalog.md#bedroom_storage), [sectional seats](docs/catalog.md#sofa_sections) |
-| `home_kitchen`, `galley_kitchen`, `corner_kitchen` | [Three kitchen floor plans](docs/home-kitchen.md) with one [mobile Panda](docs/catalog.md#mobile_manipulators), round cookware, stocked refrigerators and a mug grasp sequence |
+| `home_kitchen`, `galley_kitchen`, `corner_kitchen` | [Three kitchen floor plans](docs/home-kitchen.md) with an optional [mobile Panda](docs/catalog.md#mobile_manipulators), round cookware, stocked refrigerators and a mug grasp sequence |
 | `breakfast_buffet`, `restaurant_kitchen` | [Kitchen line](docs/catalog.md#kitchen_line), [removable pans and lids](docs/catalog.md#buffet_pans), [buffet accessories](docs/catalog.md#buffet_service), [countertop machines](docs/catalog.md#countertop_machines) |
 | `inspection_line`, `machine_shop` | [Transfer decks](docs/catalog.md#transfer_line), [machine tools](docs/catalog.md#machine_tools), [work trays and pallets](docs/catalog.md#line_handling). The pusher, shuttle and tool feeds have independent linear joints |
 | `slide_assembly`, `drive_assembly` | [Linear guides](docs/catalog.md#twin_way_slides), [shafts and arbors](docs/catalog.md#drive_shafts), [open square hubs](docs/catalog.md#square_drive_hubs) |
@@ -480,7 +497,7 @@ The apartment and market use open-sided cutaways for access. Wall sections are 2
 
 ### Pick and scan groceries
 
-The 168 objects in `neighborhood_market` include individually removable stock. The [dry groceries](docs/catalog.md#dry_groceries), [chilled goods](docs/catalog.md#chilled_groceries) and [beverage packs](docs/catalog.md#beverage_packs) have 34 distinct synthetic Code 128 labels. The scan site is on the back. Printed GLBs are ready to use. For native rendering, install `.[labels]` or pass `label_resolution=0` to omit printing.
+The 167 objects in `neighborhood_market` include individually removable stock. The [dry groceries](docs/catalog.md#dry_groceries), [chilled goods](docs/catalog.md#chilled_groceries) and [beverage packs](docs/catalog.md#beverage_packs) have 34 distinct synthetic Code 128 labels. The scan site is on the back. Printed GLBs are ready to use. For native rendering, install `.[labels]` or pass `label_resolution=0` to omit printing.
 
 ```python
 market = ra.place_environment("neighborhood_market")

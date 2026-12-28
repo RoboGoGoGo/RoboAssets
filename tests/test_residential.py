@@ -45,7 +45,16 @@ def test_home(i, manifest, tmp_path):
     for a, b in combinations(choices, 2):
         for p, q in product(a.choices, b.choices):
             assert not _intersects(_boxes(p), _boxes(q)), (p.name, q.name)
-    full = ra.residential(i, density="cluttered").places
+    assert not any(p.asset.name in ra.robots.ROBOT_IDS for p in room.places)
+    for model in plan["robots"]:
+        active = ra.residential(i, robot=model)
+        assert active == ra.residential(**active.recipe())
+        assert active.places[:-1] == room.places
+        added = active.places[-1]
+        assert added.name == model
+        assert list(added.center) == plan["robots"][model]["center"]
+        assert all(not _intersects(_boxes(added), _boxes(p)) for p in room.places)
+    full = ra.residential(i, density="cluttered", robot="mobile_panda").places
     _fixture_sweeps(full, doors_only=False)
     width, depth = dimensions(*ORDER[i])
     robot = next(p for p in full if p.name == "mobile_panda")

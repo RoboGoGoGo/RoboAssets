@@ -506,18 +506,20 @@ try {
     /One-wall · Compact/,
   );
   const cameras = page.locator(".camera-panel");
-  async function checkGrid(width) {
+  async function checkGrid(width, count = 6) {
     const images = cameras.locator(
       `.sensor-grid[aria-busy=false] canvas[width="${width}"][height="${(width * 5) / 8}"]`,
     );
-    await images.nth(5).waitFor();
-    assert.equal(await images.count(), 6);
+    await images.nth(count - 1).waitFor();
+    assert.equal(await images.count(), count);
     const [left, right] = await images.evaluateAll((els) =>
       els.map((el) => el.getBoundingClientRect().toJSON()),
     );
     assert.equal(left.top, right.top);
     assert(left.right <= right.left);
   }
+  await checkGrid(960, 4);
+  await field("Add robot").selectOption("mobile_panda");
   await checkGrid(960);
   await cameras.locator(".sensor-feed").filter({ hasText: "Wrist" }).click();
   await cameras.getByText("Adjust wrist camera").waitFor();
@@ -525,6 +527,15 @@ try {
   await button("VLA · 320 × 200", cameras).click();
   await checkGrid(320);
   await button("Demo · 960 × 600", cameras).click();
+  await checkGrid(960);
+  await button("Remove robot").click();
+  await cameras
+    .locator(".sensor-feed")
+    .filter({ hasText: "Wrist" })
+    .waitFor({ state: "detached" });
+  await checkGrid(960, 4);
+  assert(!new URL(page.url()).searchParams.has("robot"));
+  await field("Add robot").selectOption("mobile_panda");
   await checkGrid(960);
   await button("Show cabinet and fridge contents").click();
   await noOverflow(page);
@@ -543,7 +554,7 @@ try {
   await link("Open Neighborhood market").click();
   await ready("neighborhood_market");
   const list = page.locator(".instance-list");
-  assert.equal(await list.locator("button").count(), 168);
+  assert.equal(await list.locator("button").count(), 167);
   await page.getByLabel("Find an object").fill("corn flakes");
   await list
     .getByRole("button", { name: "Corn flakes 2", exact: true })
@@ -567,11 +578,11 @@ try {
   const layout = JSON.parse(
     await download("Download layout JSON", "neighborhood_market.json"),
   );
-  assert.equal(layout.instances.length, 168);
+  assert.equal(layout.instances.length, 167);
   const pack = unzipSync(
     await download("ZIP with all objects", "neighborhood_market.zip"),
   );
-  assert.equal(Object.keys(pack).length, 100);
+  assert.equal(Object.keys(pack).length, 98);
   await button("Clear selection").click();
   await page.getByLabel("Find an object").fill("");
   const rect = await canvas.boundingBox();
@@ -590,6 +601,13 @@ try {
     "Ray picking, room links, selection, isolation, navigation, layout ZIP and sets passed",
   );
   await view("home_kitchen");
+  assert.equal(await field("Add robot").inputValue(), "");
+  assert.equal(
+    await role("group", "Room preview").getByRole("button").count(),
+    4,
+  );
+  await field("Add robot").selectOption("mobile_panda");
+  await button("Grasp pose").waitFor();
   const preview = role("group", "Room preview");
   const poses = preview.getByRole("button");
   assert.equal(await poses.count(), 9);
@@ -619,6 +637,8 @@ try {
     assert.equal(await control.getAttribute("aria-pressed"), "true");
   }
   await view("parts_stockroom");
+  await field("Add robot").selectOption("shelf_picker_robot");
+  await button("Retract").waitFor();
   const initialStockroom = await frame();
   const roomLayout = await download(
     "Download layout JSON",
@@ -661,6 +681,8 @@ try {
   await audit("robot");
   await shoot("robot");
   await view("turning_cell");
+  await field("Add robot").selectOption("polar_loading_robot");
+  await button("Seat").waitFor();
   const toggleTarget = button("Follow flanged bronze bushing");
   const roomScale = await page.locator(".ruler").textContent();
   await toggleTarget.click();

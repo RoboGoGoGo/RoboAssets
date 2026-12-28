@@ -1,3 +1,4 @@
+import { roomParts } from "../src/roomSetup.ts";
 import { drawing, selectedModels } from "../src/scale.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -244,6 +245,7 @@ test("deep links retain context and ignore unsupported route parameters", () => 
     section: "environments",
     id: "neighborhood_market",
     instance: "corn_flakes_2",
+    robot: "inventory_scan_robot",
     q: "a & b",
     page: 4,
     view: "list",
@@ -349,11 +351,12 @@ test("decode every packet and reconcile native parts, markings, hinges and place
         assert(item.mechanisms.includes(joint.pivot ? "hinge" : "slide"), name);
       }
     } else {
-      assert.equal(data.instances.length, item.parts.length);
+      const parts = roomParts(item);
+      assert.equal(data.instances.length, parts.length);
       data.instances.forEach((i, k) => {
         assert(nodes.has(i.name), name);
-        assert.equal(i.asset ?? i.name, item.parts[k]);
-        assert.equal(byName.get(item.parts[k]).kind, "model");
+        assert.equal(i.asset ?? i.name, parts[k]);
+        assert.equal(byName.get(parts[k]).kind, "model");
       });
     }
   }
@@ -422,24 +425,25 @@ test("custom packages contain original models once, complete layouts and attribu
     ),
   );
   const index = JSON.parse(new TextDecoder().decode(files["index.json"]));
-  assert.equal(index.objects.length, 48);
+  assert.equal(index.objects.length, 47);
   assert.equal(
     files["LICENSE-CONTENT.txt"].length,
     readFileSync("../LICENSE-CONTENT").length,
   );
-  assert.equal(Object.keys(files).length, 100);
+  assert.equal(Object.keys(files).length, 98);
   const layout = JSON.parse(
     new TextDecoder().decode(files["layouts/neighborhood_market.json"]),
   );
-  assert.equal(layout.instances.length, 168);
+  assert.equal(layout.instances.length, 167);
   assert.deepEqual(
     index.environments.neighborhood_market.access,
     layout.access,
   );
   assert.equal(layout.access.target, "drink_chiller");
-  assert.deepEqual(progress.at(-1), [49, 49]);
+  assert.deepEqual(progress.at(-1), [48, 48]);
   assert.deepEqual(index.sets.neighborhood_market, layout.instances);
-  assert.deepEqual(index.environments.neighborhood_market.robots, [
+  assert.deepEqual(index.environments.neighborhood_market.robots, []);
+  assert.deepEqual(index.environments.neighborhood_market.availableRobots, [
     "inventory_scan_robot",
   ]);
   assert.equal(index.units, "metres, radians");
@@ -502,7 +506,8 @@ test("the room camera follows an individual load, never an arbitrary robot or a 
   })) {
     const item = byName.get(name);
     assert.equal(
-      roomTarget(item, decodeAsset(packet(name), item))?.name,
+      roomTarget(item, decodeAsset(packet(name), { ...item, robot: "preset" }))
+        ?.name,
       target,
     );
   }
@@ -689,9 +694,9 @@ test("robot packs keep the source URDF, calibrated poses and moving member names
     await collect(
       catalog,
       [
-        byName.get("studio_apartment"),
+        { ...byName.get("studio_apartment"), robot: "preset" },
         byName.get("delta_picker_robot"),
-        byName.get("espresso_bar"),
+        { ...byName.get("espresso_bar"), robot: "preset" },
         byName.get("polar_loading_robot_with_precision_tweezers"),
       ],
       new AbortController().signal,

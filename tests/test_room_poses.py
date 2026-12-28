@@ -18,11 +18,11 @@ def _boxes(p):
 
 @pytest.mark.parametrize("name", ra.ENVIRONMENTS)
 def test_pose_nodes(name):
-    places = ra.place_environment(name)
+    places = ra.place_environment(name, robot="preset")
     valid = {p.name for p in places}
     valid.update(f"{p.name}.{part.name}" for p in places for part in p.asset.parts if part.visible)
     robots = {p.name for p in places if p.asset.name in ra.robots.ROBOT_IDS}
-    poses = ra.room_poses(name)
+    poses = ra.room_poses(name, robot="preset")
     assert poses
     for title, changes in poses.items():
         assert title and changes and changes.keys() <= valid
@@ -47,9 +47,9 @@ def test_pose_nodes(name):
 
 @pytest.mark.parametrize("name", _TRAVEL)
 def test_cart_loads_and_path(name):
-    places = ra.place_environment(name)
+    places = ra.place_environment(name, robot="preset")
     floor = places[0]
-    (pose,) = ra.room_poses(name).values()
+    (pose,) = ra.room_poses(name, robot="preset").values()
     delta = next(iter(pose.values()))[:3, 3]
     assert np.count_nonzero(abs(delta) > 1e-9) == 1
     shapes = {p.name: _boxes(p) for p in places}
@@ -69,11 +69,11 @@ def test_cart_loads_and_path(name):
 @pytest.mark.parametrize("name", _HANDLING)
 def test_load_follows_gripper(name):
     cargo, start, site, sequence = _HANDLING[name]
-    places = {p.name: p for p in ra.place_environment(name)}
+    places = {p.name: p for p in ra.place_environment(name, robot="preset")}
     unit = next(p for p in places.values() if p.asset.name in ra.robots.ROBOT_IDS)
     rig = ra.robots.load_robot(unit.asset.name)
     member = next(s.part for s in rig.asset.sites if s.name == site)
-    poses = list(ra.room_poses(name).values())
+    poses = list(ra.room_poses(name, robot="preset").values())
     part = unit.name + "." + member
 
     def relative(move):
@@ -96,7 +96,7 @@ def test_rounded_feet_stay_on_floor_in_mesh():
     trimesh = pytest.importorskip("trimesh")
     dog = ra.load("robot_dog")
     scene = trimesh.load_scene(BytesIO(_glb(dog)), file_type="glb", process=False)
-    for pose in ra.room_poses("studio_lounge").values():
+    for pose in ra.room_poses("studio_lounge", robot="preset").values():
         for part in dog.parts:
             if not part.name.endswith("_foot"):
                 continue
@@ -111,11 +111,11 @@ def test_rounded_feet_stay_on_floor_in_mesh():
 
 
 def test_walker_foothold():
-    room = {p.name: p for p in ra.place_environment("terrain_lab")}
+    room = {p.name: p for p in ra.place_environment("terrain_lab", robot="preset")}
     walker, step = room["survey_hexapod"], room["foothold_step"]
     foot = next(p for p in walker.asset.parts if p.name == "front_right_foot")
     point = np.r_[np.subtract(foot.center, (0, 0, foot.half[2])), 1]
-    for title, pose in ra.room_poses("terrain_lab").items():
+    for title, pose in ra.room_poses("terrain_lab", robot="preset").items():
         root = walker.root @ pose.get("survey_hexapod.front_right_foot", frame())
         sole = (root @ point)[:3]
         if title in ("Clear step", "Step up"):

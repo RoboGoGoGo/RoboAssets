@@ -116,7 +116,7 @@ def _views(changes):
 
 
 def room_views(name):
-    return _views(ra.room_poses(name))
+    return _views(ra.room_poses(name, robot="preset"))
 
 
 def _robot_data():
@@ -207,7 +207,7 @@ def package():
             records = json.loads(archive.read("index.json"))["sets"]
             for name in items:
                 print(f"Rendering {name}", flush=True)
-                places = place(name)
+                places = place(name, robot="preset") if kind == "Rooms" else place(name)
                 result.append(
                     layout_record(
                         kind, name, places, records[name], archive, render(renderer, places)

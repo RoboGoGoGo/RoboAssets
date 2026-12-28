@@ -72,7 +72,7 @@ def build(output, *, environments=False):
         for key in layouts:
             # Reproduce the original public downloads. New simulation layouts
             # use ra.save_layout and keep distinct variants of each catalog ID.
-            places = place(key, simulation=False) if environments else place(key)
+            places = place(key, simulation=False, robot="preset") if environments else place(key)
             scene = trimesh.Scene()
             records = []
             for p in places:

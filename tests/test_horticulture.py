@@ -33,14 +33,14 @@ def test_horticulture(name):
 
 
 def test_harvest():
-    layout = {p.name: p for p in ra.place_environment("tomato_greenhouse")}
+    layout = {p.name: p for p in ra.place_environment("tomato_greenhouse", robot="preset")}
     machine = layout["tomato_harvester"]
     robot = load_robot(machine.asset.name)
     load = layout["vine_tomato"]
     start = layout["tomato_trellis"].interaction_points()["pick_station"]
     end = layout["vented_produce_lug"].interaction_points()["landing"]
     np.testing.assert_allclose(load.center, start)
-    poses = ra.room_poses("tomato_greenhouse")
+    poses = ra.room_poses("tomato_greenhouse", robot="preset")
     for q, move in zip(list(robot.poses.values())[1:], poses.values(), strict=True):
         held = move.get(load.name, np.eye(4))
         pos = (held @ load.root)[:3, 3]

@@ -10,7 +10,13 @@ from .closures import CLOSURES, ScrewCap
 from .coupled import LiquidScene, deformable
 from .devices import Device
 from .dynamics import Drive, Spring, bind_dynamics, simulation_asset
-from .environments import ENVIRONMENTS, environment_info, place_environment, place_truck
+from .environments import (
+    ENVIRONMENTS,
+    environment_info,
+    place_environment,
+    place_truck,
+    robot_setups,
+)
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .ggg import save_layout
@@ -53,6 +59,7 @@ __all__ = [
     "Residential",
     "residential",
     "environment_info",
+    "robot_setups",
     "service_route",
     "room_poses",
     "place_truck",

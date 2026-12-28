@@ -13,7 +13,9 @@ def main():
     from roboassets.kitchen_design import ORDER, kitchen, plan_seed
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--homes", action="store_true", help="Render the residential gallery")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--rooms", action="store_true", help="Render the fixed room gallery")
+    modes.add_argument("--homes", action="store_true", help="Render the residential gallery")
     parser.add_argument("--blender", default="blender")
     parser.add_argument(
         "--output",
@@ -23,13 +25,22 @@ def main():
         "plans", nargs="*", type=int, help="Zero-based plan indices. Defaults to all plans."
     )
     args = parser.parse_args()
-    if args.homes:
+    if args.rooms:
+        from roboassets import ENVIRONMENTS as ORDER
+        from roboassets import place_environment
+    elif args.homes:
         from roboassets.residential import ORDER, residential
     if args.output is None:
         args.output = (
             Path(__file__).resolve().parents[1]
             / "studio/public"
-            / ("home-previews" if args.homes else "kitchen-previews")
+            / (
+                "room-previews"
+                if args.rooms
+                else "home-previews"
+                if args.homes
+                else "kitchen-previews"
+            )
         )
     args.output.mkdir(parents=True, exist_ok=True)
     plans = args.plans or list(range(len(ORDER)))
@@ -37,8 +48,11 @@ def main():
         with TemporaryDirectory() as work:
             batch = plans[start : start + 6]
             for i in batch:
-                room = residential(i) if args.homes else kitchen(plan_seed(i))
-                places = [p for p in room.places if p.name != "ceiling"]
+                if args.rooms:
+                    places = place_environment(ORDER[i])
+                else:
+                    room = residential(i) if args.homes else kitchen(plan_seed(i))
+                    places = [p for p in room.places if p.name != "ceiling"]
                 (Path(work) / f"{i}.glb").write_bytes(scene_glb(places))
             subprocess.run(
                 [
@@ -57,6 +71,9 @@ def main():
                 ],
                 check=True,
             )
+            if args.rooms:
+                for i in batch:
+                    (args.output / f"{i}.webp").replace(args.output / f"{ORDER[i]}.webp")
 
 
 def render(source, output):

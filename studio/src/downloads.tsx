@@ -620,7 +620,7 @@ export function Downloads() {
     environments: [
       "Furnished environments",
       "studio_apartment",
-      `${count("environment")} complete scenes with individual GLB and GGG models and a JSON index of placements.`,
+      `${count("environment")} demonstrations with robots and cargo, individual GLB and GGG models and a JSON placement index. For a room without a robot, download it individually from Environments.`,
     ],
     everyday: [
       "Object sets",

@@ -12,7 +12,6 @@ import { widthRequest } from "../../browser/designs.ts";
 import {
   ArrowDownWideNarrow,
   Bookmark,
-  Bot,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -175,7 +174,11 @@ export function Card({
             loading={eager ? "eager" : "lazy"}
             width={model ? 480 : 864}
             height={model ? 360 : 576}
-            src={catalog.base + item.name + ".webp"}
+            src={
+              (item.kind === "environment" ? "/room-previews/" : catalog.base) +
+              item.name +
+              ".webp"
+            }
             alt=""
           />
         </div>
@@ -199,12 +202,11 @@ export function Card({
             </Link>
           </h3>
           {robots?.length ? (
-            <span className="card-robot" title={robots.map(label).join(" · ")}>
+            <span className="card-robot">
               {item.kind === "environment" &&
                 item.access &&
                 `${item.access.width.toFixed(2)} m clear · `}
-              <Bot size={15} aria-hidden />
-              {robots.map(label).join(" · ")}
+              {subtitle(item)}
             </span>
           ) : (
             <span>
@@ -232,11 +234,7 @@ export function Card({
         </span>
         <span className={"tag " + (model ? item.motion : item.kind)}>
           <span className={"dot " + (model ? item.motion : item.kind)} />
-          {model
-            ? motionLabels[item.motion]
-            : robots?.length
-              ? subtitle(item)
-              : kindLabels[item.kind]}
+          {model ? motionLabels[item.motion] : kindLabels[item.kind]}
         </span>
       </div>
       <Save item={item} compact />

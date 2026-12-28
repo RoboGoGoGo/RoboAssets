@@ -50,10 +50,10 @@ def test_pressed_keys_touch_only_playing_fingers():
             "right_little": "d6",
         },
     }
-    layout = {p.name: p for p in ra.place_environment("music_studio")}
+    layout = {p.name: p for p in ra.place_environment("music_studio", robot="preset")}
     player = layout["wheeled_humanoid"]
     piano = layout["stage_piano"]
-    poses = ra.room_poses("music_studio")
+    poses = ra.room_poses("music_studio", robot="preset")
     assert poses.keys() == notes.keys()
     for title, changes in poses.items():
         played = notes[title]
@@ -76,7 +76,7 @@ def test_pressed_keys_touch_only_playing_fingers():
 
 
 def test_recording_rack():
-    places = {p.name: p for p in ra.place_environment("music_studio")}
+    places = {p.name: p for p in ra.place_environment("music_studio", robot="preset")}
     rack = places["studio_rack"]
     names = [
         "rack_amplifier",

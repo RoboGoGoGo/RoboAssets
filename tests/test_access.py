@@ -32,10 +32,11 @@ def _check_route(places, route):
 
 @pytest.mark.parametrize("name", ra.ENVIRONMENTS)
 @pytest.mark.parametrize("simulation", [True, False])
-def test_service_route(name, simulation):
+@pytest.mark.parametrize("robot", [None, "preset"])
+def test_service_route(name, simulation, robot):
     route = ra.service_route(name)
     assert ra.environment_info(name)["access"] == route
-    _check_route(ra.place_environment(name, simulation=simulation), route)
+    _check_route(ra.place_environment(name, simulation=simulation, robot=robot), route)
 
 
 def test_obstruction_and_independent_routes():

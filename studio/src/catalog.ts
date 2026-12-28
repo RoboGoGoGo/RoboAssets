@@ -1,3 +1,4 @@
+import { roomParts } from "./roomSetup.ts";
 import { prototypeFor } from "./prototypes.ts";
 import reviewedShapes from "../data/electronics-shapes.json" with { type: "json" };
 import electronics from "../data/electronics-review.json" with { type: "json" };
@@ -85,6 +86,7 @@ export interface Layout extends Base {
   kind: "environment" | "set";
   parts: string[];
   robots?: string[];
+  robot?: string;
   description?: string;
   access?: {
     target: string;
@@ -281,7 +283,7 @@ export function subtitle(item: Item) {
     return item.supplement ? label(item.name) : item.product.name;
   return item.kind === "model"
     ? label(item.family)
-    : `${format(item.parts.length)} objects`;
+    : `${format(roomParts(item).length)} objects`;
 }
 export const motionLabels = {
   free: "Movable",
@@ -577,6 +579,7 @@ export type Route = Filters & {
   equipment?: "all";
   discipline?: string;
   instance?: string;
+  robot?: string;
   from?: string;
   compare?: string;
   plane?: "side" | "top";
@@ -604,6 +607,7 @@ export function readRoute(query: string): Route {
     "category",
     "id",
     "instance",
+    "robot",
     "from",
     ...modelFilters,
   ] as const) {

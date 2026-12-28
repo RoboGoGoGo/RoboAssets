@@ -95,9 +95,11 @@ class Kitchen:
     placement: int
     household: int
     density: str
+    robot: str | None = None
 
     def recipe(self):
         return {
+            **({"robot": self.robot} if self.robot else {}),
             "seed": self.seed,
             "stock": self.stock,
             "placement": self.placement,
@@ -119,8 +121,11 @@ def kitchen_recipe(
     placement=None,
     household=None,
     density=None,
+    robot=None,
 ):
     """Generate a replayable kitchen. Seeds 0..VARIATIONS-1 enumerate the full product."""
+    if robot is not None and robot not in ROOM_ROBOTS:
+        raise ValueError("Unknown room robot")
     if type(seed) is not int or not 0 <= seed < VARIATIONS:
         raise ValueError(f"Choose an integer seed from 0 to {VARIATIONS - 1}")
     original = seed < ORIGINAL * _PALETTES
@@ -159,6 +164,7 @@ def kitchen_recipe(
                 raise ValueError(f"Invalid kitchen finish {role}={name}")
             choices[role] = name
     return {
+        **({"robot": robot} if robot else {}),
         "seed": seed,
         "template": template,
         "size": size,
@@ -221,6 +227,16 @@ def _arrange(places, stock, placement):
     return tuple(result)
 
 
+ROOM_ROBOTS = ("mobile_panda", "tray_service_robot", "vacuum_robot")
+
+
+def park_robot(name, park):
+    """Install a mobile robot facing into the room at its reserved floor position."""
+    if name not in ROOM_ROBOTS:
+        raise ValueError("Unknown room robot")
+    return Place(name, load(name, fidelity="L1"), (*park, 0), pi)
+
+
 def kitchen(
     seed=0,
     *,
@@ -231,6 +247,7 @@ def kitchen(
     placement=None,
     household=None,
     density=None,
+    robot=None,
 ):
     """Materialize the specified kitchen as editable, independent placements."""
     options = kitchen_recipe(
@@ -242,10 +259,11 @@ def kitchen(
         placement=placement,
         household=household,
         density=density,
+        robot=robot,
     )
     template, size, choices = options["template"], options["size"], options["finishes"]
     palette = {_SLOTS[k]: FINISHES[k][v] for k, v in choices.items()}
-    _, aisle = _layout(template, SIZES.index(size))
+    _, aisle, park = _layout(template, SIZES.index(size))
     places = contents(template, SIZES.index(size), options["household"], options["density"])
     places = _arrange(places, options["stock"], options["placement"])
     updated = []
@@ -258,6 +276,8 @@ def kitchen(
             for part in p.asset.parts
         ]
         updated.append(replace(p, asset=replace(p.asset, parts=parts)))
+    if robot:
+        updated.append(park_robot(robot, park))
     return Kitchen(
         seed,
         template,
@@ -269,6 +289,7 @@ def kitchen(
         options["placement"],
         options["household"],
         options["density"],
+        robot,
     )
 
 
@@ -1192,8 +1213,7 @@ def _layout(template, index):
     places.insert(0, places.pop())
     add(_ceiling(extent, depth, [p.center for p in places if p.asset.name == "pendant"]), 0, 0)
     park = (width / 2, -depth + 0.6) if right_run else (entry, -DEPTH - aisle / 2)
-    add(load("mobile_panda", fidelity="L1"), *park, turn=2)
-    return tuple(places), aisle
+    return tuple(places), aisle, park
 
 
 @lru_cache(maxsize=1)
@@ -1211,7 +1231,9 @@ def mug_route(places):
     Turn in place between axis-aligned segments. The final pose aligns the
     gripper with the mug using the Panda grasp pose and a 202.4 mm torso lift.
     """
-    robot = next(p for p in places if p.name == "mobile_panda")
+    robot = next((p for p in places if p.name == "mobile_panda"), None)
+    if robot is None:
+        raise ValueError("The mug route requires robot='mobile_panda'")
     mug = next(p for p in places if p.name == "cortado_mug")
     # At yaw pi the robot's local X and Y are both negated.
     goal = mug.interaction_points()["left_side"] + _grasp_offset()
@@ -1222,7 +1244,7 @@ def mug_route(places):
 @lru_cache(maxsize=_LAYOUTS)
 def slots(template, index):
     """Keep the device and both tools together across substitutions."""
-    base, _ = _layout(template, index)
+    base, _, _ = _layout(template, index)
     spec = PLANS[template]
     device = next(p for p in base if p.name == spec.appliance)
     station = {device.name: [], "station_tool_0": [], "station_tool_1": []}

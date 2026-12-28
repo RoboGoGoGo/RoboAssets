@@ -26,9 +26,10 @@ function load(name) {
   const packet = JSON.parse(
     readFileSync(`public/catalog/${catalog.version}/${name}.json`),
   );
+  const item = all.find((i) => i.name === name);
   return decodeAsset(
     packet,
-    all.find((i) => i.name === name),
+    item.kind === "environment" ? { ...item, robot: "preset" } : item,
   );
 }
 async function instantiate(name) {

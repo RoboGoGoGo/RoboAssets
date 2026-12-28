@@ -1,3 +1,4 @@
+import { omitted, roomParts } from "./roomSetup";
 import { FloorPlan } from "./floorPlan";
 import { equipmentMeasurement } from "./measureEquipment";
 import { EquipmentControls } from "./equipment";
@@ -7,7 +8,7 @@ import { ReviewNote, ElectronicsNote, inspectedProduct } from "./reviewPanel";
 import { isExtended } from "./modelGroups";
 import { EditPanel } from "./editPanel";
 import { useFurniture } from "./useFurniture";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -106,6 +107,20 @@ function More({ item }: { item: Item }) {
 }
 
 export function Detail({ item }: { item: Item }) {
+  const { route } = useStudio();
+  const available = item.kind === "environment" ? item.robots : undefined;
+  let robot: string | undefined;
+  if (available && route.robot === "preset")
+    robot = available.length === 1 ? available[0] : "preset";
+  else if (route.robot && available?.includes(route.robot)) robot = route.robot;
+  const configured = useMemo(
+    () => (robot ? { ...item, robot } : item),
+    [item, robot],
+  );
+  return <ConfiguredDetail key={robot ?? "room"} item={configured} />;
+}
+
+function ConfiguredDetail({ item }: { item: Item }) {
   const { route, go, catalog } = useStudio();
   const [attempt, setAttempt] = useState(0);
   const [asset, setAsset] = useState<Asset>();
@@ -159,11 +174,13 @@ export function Detail({ item }: { item: Item }) {
     section: route.section ?? sectionFor(parent ?? item),
     id: parent?.name,
     instance: parent ? route.instance : undefined,
+    robot: parent ? route.robot : undefined,
     from: undefined,
   };
   const share = href({
     id: item.name,
     reuse,
+    robot: item.kind === "environment" ? item.robot : undefined,
     instance: layout && settings.selected ? settings.selected : undefined,
   });
   const subtitle = back.equipment
@@ -294,7 +311,7 @@ export function Detail({ item }: { item: Item }) {
                 {layout ? kindLabels[item.kind] : motionLabels[item.motion]}
               </span>
               {layout ? (
-                <span>{new Set(item.parts).size} distinct models</span>
+                <span>{new Set(roomParts(item)).size} distinct models</span>
               ) : (
                 <Link
                   to={{
@@ -491,7 +508,43 @@ export function Detail({ item }: { item: Item }) {
             )}
             {item.kind === "environment" && item.description && (
               <div className="room-summary">
-                <p>{item.description}</p>
+                <label className="field">
+                  Add robot
+                  <select
+                    value={item.robot ?? ""}
+                    onChange={(e) =>
+                      go({
+                        ...route,
+                        robot: e.target.value || undefined,
+                        instance: undefined,
+                      })
+                    }
+                  >
+                    <option value="">No robot</option>
+                    {item.robots?.map((id) => (
+                      <option key={id} value={id}>
+                        {id === "mobile_panda" ? "Mobile Panda" : label(id)}
+                      </option>
+                    ))}
+                    {(item.robots?.length ?? 0) > 1 && (
+                      <option value="preset">Both robots</option>
+                    )}
+                  </select>
+                </label>
+                {item.robot && (
+                  <button
+                    className="btn"
+                    onClick={() =>
+                      go({ ...route, robot: undefined, instance: undefined })
+                    }
+                  >
+                    Remove robot
+                  </button>
+                )}
+                {item.robot &&
+                  (item.robots?.length === 1 || item.robot === "preset") && (
+                    <p>{item.description}</p>
+                  )}
                 {item.name.endsWith("_kitchen") && (
                   <a className="link-text" href="/kitchens/">
                     Design a kitchen
@@ -503,49 +556,51 @@ export function Detail({ item }: { item: Item }) {
                   selected={settings.selected}
                   focus={ready ? focusInstance : undefined}
                 />
-                {item.robots?.map((id) => {
-                  const instance =
-                    asset?.instances.find((p) => (p.asset ?? p.name) === id)
-                      ?.name ?? id;
-                  const selected = settings.selected === instance;
-                  return (
-                    <div key={id} className="room-unit">
-                      <Link
-                        to={{ ...route, id, instance, from: item.name }}
-                        aria-label={"Open model " + label(id)}
-                      >
-                        <img
-                          src={catalog.base + id + ".webp"}
-                          alt=""
-                          width={54}
-                          height={41}
-                        />
-                        <span>{label(id)}</span>
-                        <ArrowUpRight size={15} />
-                      </Link>
-                      {ready && (
-                        <button
-                          className="icon"
-                          type="button"
-                          title={
-                            selected
-                              ? "Show whole environment"
-                              : "Focus robot in room"
-                          }
-                          aria-label={
-                            selected
-                              ? "Show whole environment"
-                              : "Focus " + label(id) + " in room"
-                          }
-                          aria-pressed={selected}
-                          onClick={() => focusInstance(instance)}
+                {item.robots
+                  ?.filter((id) => !omitted(item).has(id))
+                  .map((id) => {
+                    const instance =
+                      asset?.instances.find((p) => (p.asset ?? p.name) === id)
+                        ?.name ?? id;
+                    const selected = settings.selected === instance;
+                    return (
+                      <div key={id} className="room-unit">
+                        <Link
+                          to={{ ...route, id, instance, from: item.name }}
+                          aria-label={"Open model " + label(id)}
                         >
-                          <LocateFixed size={17} />
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
+                          <img
+                            src={catalog.base + id + ".webp"}
+                            alt=""
+                            width={54}
+                            height={41}
+                          />
+                          <span>{label(id)}</span>
+                          <ArrowUpRight size={15} />
+                        </Link>
+                        {ready && (
+                          <button
+                            className="icon"
+                            type="button"
+                            title={
+                              selected
+                                ? "Show whole environment"
+                                : "Focus robot in room"
+                            }
+                            aria-label={
+                              selected
+                                ? "Show whole environment"
+                                : "Focus " + label(id) + " in room"
+                            }
+                            aria-pressed={selected}
+                            onClick={() => focusInstance(instance)}
+                          >
+                            <LocateFixed size={17} />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
                 {ready && target && (
                   <button
                     className="btn follow-object"

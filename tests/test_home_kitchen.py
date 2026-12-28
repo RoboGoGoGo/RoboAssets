@@ -22,7 +22,7 @@ def places(request):
     name = request.param
     assert name in ra.ENVIRONMENTS
     assert ra.environment_info(name)["robots"] == ["mobile_panda"]
-    return ra.place_environment(name)
+    return ra.place_environment(name, robot="preset")
 
 
 def test_catalog_and_drive(places):
@@ -97,7 +97,7 @@ def test_architectural_sweeps(name):
         "robot_cafe",
         "studio_apartment",
     }
-    _fixture_sweeps(ra.place_environment(name), doors_only=name not in stocked)
+    _fixture_sweeps(ra.place_environment(name, robot="preset"), doors_only=name not in stocked)
 
 
 def _fixture_sweeps(places, *, doors_only, carriers=None):

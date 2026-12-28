@@ -1,6 +1,8 @@
 # Residential rooms
 
-Open [Residential rooms](http://localhost:3019/homes/) from Environments. Choose a thumbnail under the designer or select a template and size. A thumbnail loads its pictured recipe. The template and size controls preserve the other choices. Show the entry route or ceiling, orbit the room, choose a fixture and drag **Travel**. **Reset fixture** returns it to rest. Select **Save recipe** to keep your changes.
+Open [Residential rooms](http://localhost:3019/homes/) from Environments. Choose a thumbnail under the designer or select a template and size. A thumbnail loads its pictured recipe. The template and size controls preserve the other choices. Show the ceiling, orbit the room, choose a fixture and drag **Travel**. **Reset fixture** returns it to rest. Select **Save recipe** to keep your changes.
+
+Rooms open without a robot. Use **Add robot** to place a Mobile Panda, tray service robot or vacuum robot and show the entry route. Use **Remove robot** to keep the furnishings alone. The URL and saved recipe preserve this choice. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.residential`.
 
 The six layouts each have compact, standard and generous sizes. The following compact footprints are authored estimates in metres. Standard adds 0.48 m of width and 0.42 m of depth. Generous adds twice those amounts.
 

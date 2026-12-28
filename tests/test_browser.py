@@ -107,10 +107,10 @@ def _check_room(row, glb):
     assert row["access"] == info["access"] == json.loads(b64decode(row["native"]))["access"]
     assert row["footprints"] == {
         p.name: np.round(p.bounds[:, :2].ravel(), 5).tolist()
-        for p in ra.place_environment(key)
+        for p in ra.place_environment(key, robot="preset")
         if p.bounds[0, 2] < 2
     }
-    _check_views(glb, row["roomViews"], ra.room_poses(key))
+    _check_views(glb, row["roomViews"], ra.room_poses(key, robot="preset"))
 
 
 def _check_views(glb, views, poses):

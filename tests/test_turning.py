@@ -11,7 +11,7 @@ from roboassets.turning import TURNING
 
 
 def _layout():
-    return {p.name: p for p in ra.place_environment("turning_cell")}
+    return {p.name: p for p in ra.place_environment("turning_cell", robot="preset")}
 
 
 @pytest.mark.parametrize("key", TURNING)
@@ -27,7 +27,7 @@ def test_seat_and_clamp():
     lathe = places["independent_lathe_chuck"]
     work = places["flanged_bronze_bushing"]
     rig = ra.robots.load_robot(arm.name)
-    views = ra.room_poses("turning_cell")
+    views = ra.room_poses("turning_cell", robot="preset")
     assert list(views) == ["Insert", "Expand", "Lift", "Tilt", "Align", "Seat", "Clamp"]
     for (title, changes), key in zip(
         views.items(),

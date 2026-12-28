@@ -1,8 +1,12 @@
 # Furnished environments
 
-Open [Environments in Studio](http://127.0.0.1:3019/?section=environments) and choose **Floor plan**. Move **Trace approach** from the open edge to the orange work area. The green square shows the space reserved around the route centre. **Locate** focuses the destination in the 3D view. The drawing shows the starting layout even when the viewer shows a later task pose.
+Open [Environments in Studio](http://127.0.0.1:3019/?section=environments) and choose **Floor plan**. The room opens with its furnishings and four external cameras. **Add robot** places a robot and any cargo resting on it. **Remove robot** clears both. Studio’s individual GLB, layout and custom package downloads follow that selection.
 
-[Browse all 44 rooms](environments.jpg) or [download the scenes and placements](environments.zip). The collection has 2,467 placements of 627 different assets. Thirty-one rooms have larger floors. The other thirteen use the same floor dimensions with revised equipment or furniture arrangements.
+With a robot selected, move **Trace approach** from the open edge to the orange work area. The green square shows the space reserved around the route centre. **Locate** focuses the destination in the 3D view. The drawing shows the starting layout even when the viewer shows a later task pose.
+
+[Browse all 44 rooms](environments.jpg) or [download the scenes and placements](environments.zip). The full demonstration archive has 2,467 placements of 627 different assets. Thirty-one rooms have larger floors. The other thirteen use the same floor dimensions with revised equipment or furniture arrangements.
+
+In Python, `ra.place_environment(name)` creates the furnished room. Use `ra.robot_setups(name)` to see which robots and payloads are available. Supply a robot ID or `robot="preset"` for the complete setup. In `delivery_warehouse` you can choose either robot or both. Pass the same choice to `ra.room_poses` for the corresponding poses. Regenerate Studio’s list with `python examples/export_room_setups.py` after changing robot assignments. Run `python examples/render_kitchen_previews.py --rooms` with Blender to refresh the fixed room thumbnails.
 
 ## Seating and storage
 
@@ -12,7 +16,7 @@ The domestic kitchens and studio apartment have separate groceries, cleaning sup
 
 ## What the route measures
 
-Each room has one example handoff for a separate service cart. In the default arrangement, a square of the listed width can follow the entire centre line, including the bends, with 2 m of headroom. The test uses the full horizontal bounds of every placed object extending below 2 m, including the parked robot and its payload. The last square stops within 200 mm of a face of the target object. The cart can retrace the path to leave.
+Each room has one example handoff for a separate service cart. In the full demonstration, a square of the listed width can follow the entire centre line, including the bends, with 2 m of headroom. The test uses the full horizontal bounds of every placed object extending below 2 m, including the parked robot and its payload. The last square stops within 200 mm of a face of the target object. The cart can retrace the path to leave.
 
 These cutaway scenes have open front and right edges. The approach starts on one of those edges. It does not establish a route through a working door. Door motion is checked separately against the starting scene. A moving arm, open drawer, wider part or additional person can occupy the route. Check the actual vehicle, turning envelope, braking distance, tooling and load before using a route. The measurements describe virtual layouts only.
 

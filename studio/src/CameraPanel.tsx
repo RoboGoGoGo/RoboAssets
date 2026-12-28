@@ -171,7 +171,16 @@ export function CameraPanel({ observer, revision, context }: Props) {
     };
   }, [observer, open, guide, capture, selected]);
   if (!observer) return null;
-  const settings = { ...config, target: active, camera: selected };
+  // An onboard calibration may outlive the robot while editing a room.
+  // Only export adjustments for the cameras in this capture.
+  const settings = {
+    ...config,
+    target: active,
+    camera: selected,
+    adjust: Object.fromEntries(
+      Object.entries(offsets).filter(([key]) => Object.hasOwn(options, key)),
+    ),
+  };
   const current =
     capture &&
     capture.revision === revision &&
@@ -184,7 +193,7 @@ export function CameraPanel({ observer, revision, context }: Props) {
   for (const name of observer.targets) targets.add(name);
   const delta = config.adjust[selected] ?? neutral;
   function edit(patch: Partial<Settings>) {
-    change({ ...settings, ...patch });
+    change({ ...config, target: active, camera: selected, ...patch });
     warn("");
   }
   function adjust(patch: Partial<Adjustment>) {

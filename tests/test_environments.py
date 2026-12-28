@@ -94,6 +94,17 @@ def test_invalid_width_override(label, width, message):
 def test_environment(key):
     places = ra.place_environment(key)
     assert len({p.name for p in places}) == len(places)
+    setups = ra.robot_setups(key)
+    optional = {name for robot, cargo in setups.items() for name in (robot, *cargo)}
+    full = ra.place_environment(key, robot="preset")
+    assert not any(p.asset.name in ra.robots.ROBOT_IDS for p in places)
+    assert {p.name for p in full} - {p.name for p in places} == optional
+    assert tuple(p for p in full if p.name not in optional) == places
+    for robot, cargo in setups.items():
+        active = ra.place_environment(key, robot=robot)
+        assert {p.name for p in active} == {p.name for p in places} | {robot, *cargo}
+    for change in ra.room_poses(key).values():
+        assert not {k.split(".")[0] for k in change} & optional
     moved = ra.place_environment(key, (2, 3, 0), yaw=np.pi / 2, prefix="copy_")
     for p, q in zip(places, moved, strict=True):
         assert q.name == "copy_" + p.name
@@ -107,7 +118,7 @@ def test_environment(key):
         assert index["environments"][key] == ra.environment_info(key)
         rows = index["sets"][key]
         assert archive.read(f"sets/{key}.glb").startswith(b"glTF")
-        original = ra.place_environment(key, simulation=False)
+        original = ra.place_environment(key, simulation=False, robot="preset")
         for p, row in zip(original, rows, strict=True):
             assert (p.name, p.asset.name, p.center, p.yaw) == (
                 row["name"],
@@ -230,3 +241,13 @@ def test_stock_labels():
         set(entry.materials) <= {"paper", "polymer"} for entry in ra.search(family="dry_groceries")
     )
     assert ra.search("paper_grocery_bag")[0].materials == ("paper",)
+
+
+def test_studio_robot_setups():
+    manifest = Path(__file__).parents[1] / "studio/data/room-setups.json"
+    assert json.loads(manifest.read_text()) == {
+        room: {key: list(cargo) for key, cargo in ra.robot_setups(room).items()}
+        for room in ra.ENVIRONMENTS
+    }
+    with pytest.raises(ValueError, match="Unknown robot preset"):
+        ra.place_environment("home_kitchen", robot="unknown")

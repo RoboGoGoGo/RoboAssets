@@ -14,6 +14,7 @@ from .kitchen_design import (
     _furnish,
     _shell,
     _window,
+    park_robot,
 )
 from .kitchen_stock import DENSITIES, Slot, article
 from .model import Asset, Finish, Joint, Part
@@ -459,8 +460,7 @@ def slots(template, size):
     windows = [p for p in fixed if p.asset.name == "sink_window"]
     add(replace(_shell(w, d, entry, windows, False, w), name="home_shell"), 0, 0)
     add(_ceiling(w, d, [p.center for p in fixed if p.asset.name == "pendant"]), 0, 0)
-    add("mobile_panda", entry, -d + 0.64, 0, 2)
-    return tuple(items[-3:] + items[:-3])
+    return tuple(items[-2:] + items[:-2])
 
 
 @dataclass(frozen=True)
@@ -472,15 +472,18 @@ class Residential:
     density: str
     finishes: dict
     places: tuple
+    robot: str | None = None
 
     def recipe(self):
         return {
             key: getattr(self, key)
             for key in ("seed", "template", "size", "household", "density", "finishes")
-        }
+        } | ({"robot": self.robot} if self.robot else {})
 
 
-def residential(seed=0, *, template=None, size=None, household=None, density=None, finishes=None):
+def residential(
+    seed=0, *, template=None, size=None, household=None, density=None, finishes=None, robot=None
+):
     """Build one of six furnished spaces with a clear approach from the entry."""
     if type(seed) is not int or not 0 <= seed < VARIATIONS:
         raise ValueError("Invalid room seed")
@@ -516,4 +519,7 @@ def residential(seed=0, *, template=None, size=None, household=None, density=Non
             parts = [replace(b, finish=palette.get(b.finish, b.finish)) for b in p.asset.parts]
             p = replace(p, asset=replace(p.asset, parts=parts))
         places.append(p)
-    return Residential(seed, template, size, household, density, choices, tuple(places))
+    if robot is not None:
+        w, d = dimensions(template, size)
+        places.append(park_robot(robot, (w - AISLE / 2, -d + 0.64)))
+    return Residential(seed, template, size, household, density, choices, tuple(places), robot)

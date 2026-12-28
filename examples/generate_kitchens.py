@@ -9,6 +9,7 @@ import roboassets as ra
 from roboassets.kitchen_design import (
     DENSITIES,
     ORDER,
+    ROOM_ROBOTS,
     SIZES,
     STOCK,
     TEMPLATES,
@@ -40,6 +41,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--recipe", type=Path, help="Replay one saved Studio JSON recipe")
+    parser.add_argument("--robot", choices=ROOM_ROBOTS)
     parser.add_argument("--template", choices=TEMPLATES)
     parser.add_argument("--size", choices=SIZES)
     parser.add_argument("--stock", choices=STOCK)
@@ -56,6 +58,7 @@ def main():
         parser.error(f"Choose a positive count and seeds within 0..{VARIATIONS - 1}")
     pinned = (
         args.template
+        or args.robot
         or args.size
         or args.finish
         or args.stock
@@ -81,6 +84,7 @@ def main():
             return ra.kitchen_recipe(
                 seed,
                 template=args.template,
+                robot=args.robot,
                 size=args.size,
                 finishes=fixed,
                 stock=args.stock,

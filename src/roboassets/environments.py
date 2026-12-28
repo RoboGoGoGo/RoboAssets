@@ -11,7 +11,7 @@ from .flooring import THICKNESS
 from .kitchens import KITCHENS, cabinet_options
 from .library import load, search
 from .model import frame
-from .robot_rooms import ROOMS
+from .robot_rooms import APPROACHES, ROOMS
 from .robots import ROBOT_IDS
 from .room_notes import DESCRIPTIONS
 from .scene import Place
@@ -365,8 +365,54 @@ _LAYOUTS.update(STATIONS)
 ENVIRONMENTS = tuple(_LAYOUTS)
 
 
+# Signed axle travel in metres. Loads are separate physical instances.
+_CARTON = "large_parcel parcel_robot_lid"
+TRAVEL = {
+    "guest_suite": ("Serve breakfast", 0.62, "cup cup_2 butter_waffle berry_tart"),
+    "breakfast_buffet": (
+        "Approach table",
+        0.49,
+        "iced_cupcake iced_cupcake_2 chocolate_eclair toast_rack_2",
+    ),
+    "restaurant_kitchen": ("Leave pass", 0.67, "serving_cloche berry_tart raspberry_mousse"),
+    "apartment_entry": ("Deliver parcel", 0.52, _CARTON),
+    "reading_room": ("Move forward", 0.48, ""),
+    "supermarket_aisle": ("Scan shelves", -1.54, ""),
+    "loading_dock": ("Withdraw forks", -0.9, ""),
+    "bus_interchange": ("Sweep lane", 2.1, ""),
+    "delivery_yard": ("Approach van", -0.42, _CARTON),
+    "neighborhood_market": ("Scan aisle", 0.95, ""),
+    "freight_terminal": ("Move pallet", 1.45, "stringer_export_pallet_5 banded_freight_crate_5"),
+    "clinic_ward": ("Return to counter", -1.39, "instrument_tray_2 pulse_monitor wire_tote_2"),
+    "tug_dispatch": ("Tow cart", 1.25, "tow_wagon order_tote order_tote_2"),
+}
+
+
+def robot_setups(name):
+    """Map optional robot instances to the independent objects they support."""
+    units = {key: () for key, *_ in _LAYOUTS[name] if key in ROBOT_IDS}
+    for unit, _, cargo in APPROACHES.get(name, ()):
+        units[unit] = cargo
+    # The towed wagon supports its own load and remains on the floor.
+    if name in TRAVEL and name != "tug_dispatch":
+        (unit,) = units
+        units[unit] = tuple(TRAVEL[name][2].split())
+    # These pieces rest on the machine's own deck, above the bare plinth.
+    onboard = {
+        "inspection_line": ("inspection_coupon",),
+        "machine_shop": ("sealed_drive_case", "sealed_drive_case_2", "sealed_drive_case_3"),
+        "electronics_lab": ("circuit_board_2", "inspection_coupon"),
+        "tomato_greenhouse": ("vented_produce_lug",),
+        "tote_transfer": ("line_tote",),
+    }
+    if name in onboard:
+        (unit,) = units
+        units[unit] = onboard[name]
+    return units
+
+
 def environment_info(name):
-    """Return the description, service approach and robot IDs in placement order."""
+    """Return the demo description, service approach and available robot presets."""
     return {
         "description": DESCRIPTIONS[name],
         "access": service_route(name),
@@ -375,15 +421,26 @@ def environment_info(name):
 
 
 def place_environment(
-    name, center=(0, 0, 0), *, yaw=0.0, prefix="", widths_mm=None, simulation=True
+    name, center=(0, 0, 0), *, yaw=0.0, prefix="", widths_mm=None, simulation=True, robot=None
 ):
     """Place independent bodies with unique instance IDs, in metres and radians.
 
-    Set simulation=False to reproduce the original L0 fixture layouts.
+    By default the room contains furnishings and equipment only. Select an
+    available robot by ID or use robot="preset" for the full demonstration,
+    including any carried objects. Set simulation=False for L0 fixtures.
     widths_mm maps local instance names (before prefix) to integer widths.
     Resizing keeps the layout's anchors and names. Check support and clearance
     if a new footprint or height affects neighbouring objects.
     """
+    setups = robot_setups(name)
+    if robot is not None and robot != "preset" and robot not in setups:
+        raise ValueError(f"Unknown robot preset for {name}: {robot}")
+    omit = {
+        instance
+        for unit, cargo in setups.items()
+        if robot not in ("preset", unit)
+        for instance in (unit, *cargo)
+    }
     root = frame(center, yaw)
     widths = {} if widths_mm is None else dict(widths_mm)
     result = []
@@ -393,6 +450,9 @@ def place_environment(
         label = key if counts[key] == 1 else f"{key}_{counts[key]}"
         if key.startswith("refrigerator_") and name in KITCHENS:
             label = "refrigerator"  # Preserve the room instance across appliance choices.
+        # Count before filtering so other instances keep their original IDs.
+        if label in omit:
+            continue
         design = design_for(key)
         if key == "cabinet" and name in KITCHENS:
             asset = create(key, **cabinet_options(name, label))
