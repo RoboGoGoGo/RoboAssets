@@ -55,11 +55,13 @@ export async function workcell({ files }: Bundle, t: Trial) {
     article = new T.Group();
   const item = await model(t.item);
   item.position.y -= t.height / 2;
+  item.traverse((node) => (node.userData.instance = t.item));
   article.add(item);
   group.add(article);
   const moving = new T.Group();
   if (t.axis) {
     const fixture = await model(t.fixture);
+    fixture.traverse((node) => (node.userData.instance = t.fixture));
     group.add(fixture, moving);
     for (const name of t.nodes) {
       const node = fixture.getObjectByName(name);
@@ -82,6 +84,7 @@ export async function workcell({ files }: Bundle, t: Trial) {
         color: pad ? 0x1564c0 : name === "plate" ? 0xf7eee3 : 0xb29978,
       }),
     );
+    box.name = name;
     box.position.copy(vec(center));
     group.add(box);
     if (pad) pads.set(name, box);
@@ -124,8 +127,9 @@ export function taskView(
   orbit.target.set(-0.17, 0.8, 0.44);
   camera.position.set(-1.32, 1.72, 2.95);
   orbit.update();
+  let disposed = false;
   function paint() {
-    renderer.render(scene, camera);
+    if (!disposed) renderer.render(scene, camera);
   }
   const resize = new ResizeObserver(() => {
     camera.aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -138,6 +142,7 @@ export function taskView(
   return {
     paint,
     dispose() {
+      disposed = true;
       resize.disconnect();
       orbit.dispose();
       renderer.dispose();

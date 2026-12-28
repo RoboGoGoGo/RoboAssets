@@ -7,9 +7,12 @@ import {
   releaseCell,
 } from "../../../src/kitchenTasks";
 import "../kitchens.css";
+import { CameraPanel } from "../../../src/CameraPanel";
+import { observe, type Observer } from "../../../src/observation";
 
 type Bundle = ReturnType<typeof decodeTrials>;
 function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
+  const [observer, setObserver] = useState<Observer>();
   const trial = bundle.trials[id];
   const [index, seek] = useState(0),
     [playing, play] = useState(false);
@@ -26,6 +29,7 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
         if (done) return releaseCell(cell);
         cleanup = () => releaseCell(cell);
         const view = taskView(canvas.current!, cell);
+        setObserver(observe(cell.group, trial.item, true, view.paint));
         pose.current = (n) => {
           cell.pose(n);
           view.paint();
@@ -108,6 +112,11 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
               ),
           )}
         </div>
+        <CameraPanel
+          observer={observer}
+          revision={index}
+          context={{ id, index, frame }}
+        />
       </section>
       <aside>
         <h2>

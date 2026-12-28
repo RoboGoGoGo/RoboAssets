@@ -15,7 +15,7 @@ INSTALLED = {
     # across the pads. Distances are relative to the named action sites.
     "mobile_panda": (
         CameraMount("head", "front", (0.22, 0.23, 1.35), (0, -0.57, 0.74), (0, 0, 1), 72),
-        CameraMount("wrist", "wrist", (0, -0.084, 0.012), (0, 0, -0.102), (0, -1, 0), 78),
+        CameraMount("wrist", "wrist", (0, -0.084, -0.038), (0, 0, -0.102), (0, 1, 0), 78),
     ),
     "parcel_delivery_robot": _stereo(243),
     "floor_scrubber_robot": _stereo(148),

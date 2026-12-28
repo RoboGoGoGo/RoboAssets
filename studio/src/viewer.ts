@@ -1,3 +1,4 @@
+import { observe } from "./observation";
 import { bindDevice } from "../../browser/devices.ts";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -617,6 +618,10 @@ export async function createViewer(
   signal.addEventListener("abort", dispose, { once: true });
   return {
     drive,
+    observer:
+      item.kind === "environment"
+        ? observe(root, "", false, invalidate)
+        : undefined,
     async visual() {
       const { GLTFExporter } =
         await import("three/addons/exporters/GLTFExporter.js");

@@ -1,3 +1,4 @@
+import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
 import { GripPanel } from "./gripPanel";
@@ -386,6 +387,13 @@ export function Viewport({
           title="Approximate scale at orbit centre"
         />
       </div>
+      {ready && viewer.observer && (
+        <CameraPanel
+          observer={viewer.observer}
+          revision={settings}
+          context={{ name: item.name, pose: settings.roomView }}
+        />
+      )}
       <div className="stage-foot" id="view-help">
         {ready && settings.gripping && grip && item.kind === "model" ? (
           <GripPanel

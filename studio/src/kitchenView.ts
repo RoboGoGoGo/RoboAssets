@@ -1,3 +1,4 @@
+import { reach, observe } from "./observation.ts";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -132,6 +133,7 @@ export async function buildRoom(
     const count = Math.ceil(from.distanceTo(to) / 0.13);
     for (let j = 1; j <= count; j++) {
       const mark = new T.Mesh(disc, material);
+      mark.userData.guide = true;
       mark.position.lerpVectors(from, to, j / count);
       mark.rotation.x = -Math.PI / 2;
       route.add(mark);
@@ -145,6 +147,7 @@ export async function buildRoom(
     for (const node of storageDoors) node.visible = !reveal;
   }
   return {
+    reach: reach(root, plan.route),
     root,
     patterns,
     actions: [...actions.keys()],
@@ -165,8 +168,12 @@ export function kitchenView(canvas: HTMLCanvasElement) {
   controls.maxPolarAngle = Math.PI * 0.495;
   controls.minDistance = 0.24;
   controls.maxDistance = 9;
-  const draw = () => renderer.render(scene, camera);
+  let disposed = false;
+  const draw = () => {
+    if (!disposed) renderer.render(scene, camera);
+  };
   let current: Awaited<ReturnType<typeof buildRoom>> | undefined;
+  let observer: ReturnType<typeof observe> | undefined;
   let group: T.Group | undefined;
   let lastPlan: Plan | undefined;
   let version = 0;
@@ -198,6 +205,13 @@ export function kitchenView(canvas: HTMLCanvasElement) {
   fit();
   return {
     fit,
+    observe() {
+      return observer;
+    },
+    reach(label: string) {
+      current?.reach?.(label);
+      draw();
+    },
     layers(roof: boolean, path: boolean, storage: boolean) {
       const refit = showCeiling !== roof;
       showCeiling = roof;
@@ -223,6 +237,8 @@ export function kitchenView(canvas: HTMLCanvasElement) {
         releaseObject(group);
       }
       current = room;
+      // Calibrate before applying any cutaway left on from a previous recipe.
+      observer = observe(room.root, "", false, draw);
       room.ceiling.visible = showCeiling;
       room.route.visible = showRoute;
       room.revealStorage(reveal);
@@ -239,6 +255,7 @@ export function kitchenView(canvas: HTMLCanvasElement) {
       draw();
     },
     dispose() {
+      disposed = true;
       ++version;
       resize.disconnect();
       controls.dispose();

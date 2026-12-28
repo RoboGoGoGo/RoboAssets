@@ -13,6 +13,8 @@ import {
 } from "./kitchen";
 import { kitchenView } from "./kitchenView";
 import "../app/kitchens/kitchens.css";
+import { CameraPanel } from "./CameraPanel";
+import { reachFrames, type Observer } from "./observation";
 
 function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const kind = home ? "residential" : "kitchen";
@@ -41,6 +43,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     (p) => p.template === template && p.size === size,
   )!;
   const arranged = useMemo(() => arrangePlan(plan, recipe), [plan, recipe]);
+  const [observer, setObserver] = useState<Observer>();
+  const [stage, setStage] = useState("Parked");
   const [roof, setRoof] = useState(false);
   const [path, setPath] = useState(false);
   const [storage, setStorage] = useState(false);
@@ -79,6 +83,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     if (!view.current) return;
     let done = false;
     setActions([]);
+    setObserver(undefined);
+    setStage("Parked");
     setAmount(0);
     message("Loading 3D preview…");
     view.current
@@ -86,6 +92,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       .then((keys) => {
         if (done || !keys) return;
         setActions(keys);
+        setObserver(view.current?.observe());
         select(keys.find((k) => k.startsWith("refrigerator")) ?? keys[0]);
         message("");
       })
@@ -96,6 +103,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       done = true;
     };
   }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
+  useEffect(() => view.current?.reach(stage), [stage, observer]);
   useEffect(() => view.current?.pose(action, amount), [action, amount]);
   useEffect(
     () => view.current?.layers(roof, path, storage),
@@ -253,6 +261,29 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </button>
             </div>
           )}
+          {!home && (
+            <div className="kitchen-fields">
+              <label>
+                Panda pose
+                <select
+                  value={stage}
+                  onChange={(e) => setStage(e.target.value)}
+                >
+                  {reachFrames.map((k) => (
+                    <option key={k}>{k}</option>
+                  ))}
+                </select>
+              </label>
+              <button className="btn" onClick={() => setStage("Parked")}>
+                Park robot
+              </button>
+            </div>
+          )}
+          <CameraPanel
+            observer={observer}
+            revision={JSON.stringify([action, amount, stage, storage, roof])}
+            context={{ recipe, stage, action, amount, storage, roof }}
+          />
         </section>
         <aside>
           <form
