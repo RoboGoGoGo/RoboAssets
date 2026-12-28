@@ -68,8 +68,11 @@ DESIGNS = {
 }
 
 
-def build(name):
+def build(name, *, right_hinge=None):
+    """Keep catalog handing unless a room specifies the outer hinge edge."""
     spec = DESIGNS[name]
+    if right_hinge is not None and not spec.split:
+        spec = replace(spec, right=right_hinge)
     w, d, h = spec.width, spec.depth, spec.height
     front = -d / 2
     column = name == "refrigerator_column"

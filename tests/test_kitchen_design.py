@@ -60,6 +60,7 @@ def test_design(number, manifest):
     seed = plan_seed(number)
     room = ra.kitchen(seed)
     assert room.aisle >= 1.2192
+    _check_handing(room)
     assert room.recipe() == ra.kitchen_recipe(seed)
     by_name = {p.name: p for p in room.places}
     assert len(by_name) == len(room.places)
@@ -324,3 +325,71 @@ def test_inventory(household, manifest):
             assert tuple(row["center"]) == place.center
             assert row["yaw"] == place.yaw
     assert all(a < b for a, b in pairwise(counts))
+
+
+def _check_handing(room):
+    # Work in each cabinet's local coordinates, including rotated peninsulas.
+    for kind in ("wall_cabinet", "cabinet"):
+        doors = [p for p in room.places if p.asset.name == kind]
+        paired = None
+        for left, right in pairwise(doors):
+            if left is paired:
+                continue
+            if left.yaw != right.yaw:
+                continue
+            x, y, _ = left.root[:3, :3].T @ np.subtract(right.center, left.center)
+            widths = sum(p.asset.bounds[1, 0] for p in (left, right))
+            if abs(y) > 0.001 or abs(x - widths - 0.019) > 0.001:
+                continue
+            a, b = left.asset.joints[0], right.asset.joints[0]
+            paired = right
+            assert a.pivot[0] < 0 < a.handle[0]
+            assert b.handle[0] < 0 < b.pivot[0]
+            assert 0 < x + b.handle[0] - a.handle[0] < 0.16
+    plan = SCHEDULES[room.template]
+    run = next(s for s in (plan.back, plan.left, plan.right, plan.opposite) if "F" in s)
+    fridge = next(p.asset for p in room.places if p.asset.name.startswith("refrigerator_"))
+    if any(j.name == "door_right" for j in fridge.joints):
+        left, right = fridge.joints[:2]
+        assert left.pivot[0] < left.handle[0] < 0 < right.handle[0] < right.pivot[0]
+        return
+    for j in fridge.joints:
+        if j.name not in ("door", "freezer") or j.pivot is None:
+            continue
+        side = 1 if run.endswith("F") else -1
+        assert j.pivot[0] * side > 0 > j.handle[0] * side
+        opened = j.transform(j.travel) @ [*j.handle, 1]
+        assert opened[1] < j.handle[1] - 0.45 and opened[0] * side > 0
+
+
+def test_townhouse_landing_and_paired_pulls():
+    room = ra.kitchen(
+        706812,
+        template="townhouse_bar",
+        size="standard",
+        stock="breakfast",
+        density="tidy",
+        household=87,
+        placement=19,
+        finishes={
+            "fronts": "white_oak",
+            "uppers": "white_oak",
+            "counter": "quartz",
+            "floor": "limestone",
+            "tile": "mist",
+            "hardware": "black",
+            "appliances": "graphite",
+        },
+    )
+    _check_handing(room)
+    doors = [
+        p.asset.joints[0] for p in room.places if p.asset.name == "wall_cabinet" and p.yaw == 0
+    ]
+    assert [j.handle[0] > 0 for j in doors] == [True, False, True, False]
+
+    fridge = next(p.asset for p in room.places if p.asset.name == "refrigerator_panel_ready")
+    for b in fridge.parts:
+        if b.name.endswith("_pull"):
+            assert b.finish == FINISHES["hardware"]["black"]
+        if b.name.endswith("_panel"):
+            assert b.finish == FINISHES["fronts"]["white_oak"]

@@ -16,6 +16,16 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 ![Thirty standard-size kitchens with different station schedules and finishes](kitchen-layouts.jpg)
 
+## Door swings and landing space
+
+In the [white oak townhouse](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&page=8), pull the refrigerator from the left, beside the counter. Its right hinge lets you move groceries directly to the worktop without reaching around the door. Single-door refrigerators at the opposite end of a run reverse this arrangement. French doors keep both outside hinges. Panel-ready fronts and pulls follow the cabinet and hardware finishes.
+
+Adjacent upper doors meet handle to handle and swing apart. Base cabinets pair independently because drawers, appliances and windows break up the two rows in different places. These views isolate the appliance wall and show several doors open together for inspection.
+
+| Closed | Open |
+| --- | --- |
+| ![Black pulls at the center of each pair and on the left of the fridge](townhouse-closed.webp) | ![Upper doors swung apart and fridge door clear of the worktop](townhouse-open.webp) |
+
 ## What’s in the kitchen
 
 Gallery plans have 120–282 independently placed objects, including the room fixtures and robot. Upper cabinets hold different items by work area. Look above the grinder for cups and biscuits, above the prep counter for baking supplies, and inside the lower cabinets for cookware and pantry staples. Refrigerators have a second row of produce, sauces and drinks. The sink area has a sponge and dishcloth.

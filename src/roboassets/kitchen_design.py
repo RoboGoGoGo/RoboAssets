@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from math import pi, prod
 
-from . import appliances
+from . import appliances, refrigerators
 from .catalog import storage
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
@@ -818,6 +818,30 @@ def _layout(template, index):
 
     def run(keys, x, y, turn=0, *, wall=True, seating=False):
         dx, dy = ((1, 0), (0, 1), (-1, 0), (0, -1))[turn]
+        # A pair starts at the first actual door, not the first station.
+        # Windows, appliances and drawer banks interrupt the run differently
+        # at each height. Pair leaves from left to right as seen from the aisle.
+        uppers = [
+            wall
+            and kind in ("coffee", "prep", "drawers", "store")
+            and "sink" not in keys[max(0, i - 1) : i + 2]
+            for i, kind in enumerate(keys)
+        ]
+        lowers = [kind in ("coffee", "prep", "serve", "store") for kind in keys]
+
+        def handing(mask):
+            result = {}
+            for n, door in enumerate(mask):
+                if not door or n in result:
+                    continue
+                if n + 1 < len(mask) and mask[n + 1]:
+                    result[n], result[n + 1] = "left", "right"
+                else:
+                    # Single pulls face the usable counter, away from a tall end.
+                    result[n] = "left" if n == 0 or keys[n - 1] == "fridge" else "right"
+            return result
+
+        upper_hinges, lower_hinges = handing(uppers), handing(lowers)
         cursor = 0
         for i, kind in enumerate(keys):
             if i:
@@ -900,14 +924,20 @@ def _layout(template, index):
                 ):
                     unit = key
                     if key.startswith("refrigerator_"):
-                        fridge_asset = load(key)
-                        unit = replace(
-                            fridge_asset,
-                            parts=[
-                                replace(b, collision=True, mass=0.092) if "_rack_" in b.name else b
-                                for b in fridge_asset.parts
-                            ],
-                        )
+                        # Put the pull on the landing-counter side and swing
+                        # the leaf toward the outer end of this run.
+                        fridge_asset = refrigerators.build(key, right_hinge=i == len(keys) - 1)
+                        parts = []
+                        for part in fridge_asset.parts:
+                            if "_rack_" in part.name:
+                                part = replace(part, collision=True, mass=0.092)
+                            if key == "refrigerator_panel_ready":
+                                if part.finish.rgb == refrigerators.OAK.rgb:
+                                    part = replace(part, finish=_SLOTS["fronts"])
+                                elif part.finish == refrigerators.BRASS:
+                                    part = replace(part, finish=_SLOTS["hardware"])
+                            parts.append(part)
+                        unit = replace(fridge_asset, parts=parts)
                     put(unit, u / 1000, v / 1000 - (0.36, 0.334, 0.362)[equipment], z / 1000)
                 continue
             if kind in ("sink", "range", "washer"):
@@ -926,7 +956,7 @@ def _layout(template, index):
                     )
                 )
             else:
-                hinge = "left" if i == 0 or i > 0 and keys[i - 1] == "fridge" else "right"
+                hinge = lower_hinges.get(i, "left")
                 case = _case(span, kind, hinge)
                 put(case)
                 if kind != "drawers":
@@ -978,46 +1008,45 @@ def _layout(template, index):
                 put("pbr_hemlagad_saucepan", offset - 0.10575, -DEPTH + 0.443, TOP + 0.0004, 2)
             if wall and kind == "sink":
                 put(_window(), v=0, z=1.41)
+            if uppers[i]:
+                put(
+                    _case(span, "upper", upper_hinges[i]),
+                    v=-0.012 - 7.5 * INCH,
+                    z=UPPER - 0.076,
+                )
+                # A top valance and a task light under the lower shelf.
+                put(
+                    Asset(
+                        "cabinet_trim",
+                        [
+                            _box(
+                                "crown",
+                                (0, -0.204, UPPER + 0.777),
+                                (span, 0.408, 0.03),
+                                "uppers",
+                            ),
+                            _box(
+                                "light_strip",
+                                (0, -0.30, UPPER - 0.005),
+                                (span - 0.09, 0.038, 0.01),
+                                IVORY,
+                            ),
+                            *(
+                                _box(
+                                    f"diffuser_{i + 2}",
+                                    (i * (span - 0.12) / 4, -0.30, UPPER - 0.011),
+                                    (0.042, 0.024, 0.002),
+                                    Finish((255, 240, 199)),
+                                    decor=True,
+                                )
+                                for i in range(-2, 3)
+                            ),
+                        ],
+                    ),
+                    v=0,
+                )
+                _stock_upper(put, kind)
             if wall and kind in ("coffee", "prep", "drawers", "store"):
-                next_to_sink = "sink" in keys[max(0, i - 1) : i + 2]
-                if not next_to_sink:
-                    put(
-                        _case(span, "upper", "left" if i % 2 else "right"),
-                        v=-0.012 - 7.5 * INCH,
-                        z=UPPER - 0.076,
-                    )
-                    # A top valance and a task light under the lower shelf.
-                    put(
-                        Asset(
-                            "cabinet_trim",
-                            [
-                                _box(
-                                    "crown",
-                                    (0, -0.204, UPPER + 0.777),
-                                    (span, 0.408, 0.03),
-                                    "uppers",
-                                ),
-                                _box(
-                                    "light_strip",
-                                    (0, -0.30, UPPER - 0.005),
-                                    (span - 0.09, 0.038, 0.01),
-                                    IVORY,
-                                ),
-                                *(
-                                    _box(
-                                        f"diffuser_{i + 2}",
-                                        (i * (span - 0.12) / 4, -0.30, UPPER - 0.011),
-                                        (0.042, 0.024, 0.002),
-                                        Finish((255, 240, 199)),
-                                        decor=True,
-                                    )
-                                    for i in range(-2, 3)
-                                ),
-                            ],
-                        ),
-                        v=0,
-                    )
-                    _stock_upper(put, kind)
                 put(_outlet(), u=span * 0.31, v=0)
             if kind == "coffee":
                 put("coffee_grinder", -0.157, -0.135, TOP)
