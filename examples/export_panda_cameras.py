@@ -7,6 +7,7 @@ import numpy as np
 
 from roboassets.cameras import camera_mounts
 from roboassets.robots import load_robot
+from roboassets.sensors import member_name
 
 TARGET = Path(__file__).resolve().parents[1] / "studio/data/panda-cameras.json"
 
@@ -36,14 +37,13 @@ def profile():
                 frames[label][key] = (basis @ m @ basis.T).round(10).flatten().tolist()
     mounts = {}
     for cam in camera_mounts(robot.asset):
-        site = next(s for s in robot.asset.sites if s.name == cam.site)
         anchor = basis @ cam.site_frame(robot.asset)
 
         def point(v, w=1, anchor=anchor):
             return (anchor @ [*v, w])[:3].round(10).tolist()
 
         mounts[cam.name] = {
-            "part": site.part,
+            "part": member_name(cam, robot.asset),
             "eye": point(cam.eye_m),
             "aim": point(cam.target_m),
             "up": point(cam.up, 0),

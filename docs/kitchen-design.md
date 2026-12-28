@@ -8,7 +8,7 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 **Show cabinet and fridge contents** hides the hinged cabinet and refrigerator doors, including their racks. Use **Restore doors** to return to the normal view. Changing the fixture or moving the travel slider also restores the doors. This cutaway only changes the preview. The saved kitchen keeps all of its doors.
 
-Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the head and wrist cameras, mug route and grasp poses. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
+Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the Onboard and Wrist cameras, mug route and grasp poses. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
 
 **Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Tap a door or drawer in 3D to open or close it. Drag a handle along its hinge or slide to stop partway. **Fixture** and **Travel** follow the movement. The designer previews one door or drawer at a time. The stovetop controls stay independent. Drag elsewhere to orbit, or hold Shift and drag to pan.
 

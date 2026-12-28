@@ -197,7 +197,7 @@ test("Fixed kitchens carry both cameras through authored poses in the scaled vie
       });
       const grasp = rig.snapshot("cortado_mug");
       assert.deepEqual(grasp.lenses.Station, start.lenses.Station);
-      for (const camera of ["Wrist", "Head"]) {
+      for (const camera of ["Wrist", "Onboard"]) {
         assert.notDeepEqual(grasp.lenses[camera], start.lenses[camera]);
         const { metrics } = sensorFrame(grasp, { ...defaults, camera });
         assert(metrics.pixels > 50 && metrics.gripper > 0);

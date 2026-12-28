@@ -2,7 +2,7 @@
 
 The **VLA cameras** panel opens below the 3D view in [Kitchen designer](http://localhost:3019/kitchens/), [Residential designer](http://localhost:3019/homes/), a [fixed room](http://localhost:3019/?id=home_kitchen) or a [recorded trial](http://localhost:3019/kitchens/tasks/). All cameras appear side by side. Select a tile to adjust that camera while keeping the other views visible. **Show frustum** draws the selected camera’s field of view in the 3D scene.
 
-Rooms open with four external views. Choose **Mobile Panda** under **Add robot** to include the head and wrist views. The audit uses the full demonstration setups.
+Rooms open with four external views. Choose **Mobile Panda** under **Add robot** to include the Onboard and Wrist views. The audit uses the full demonstration setups.
 
 **Demo** opens at 960 × 600 per camera. Choose **VLA** for 320 × 200 per camera, the resolution used by the audit. One switch changes every view and the exported data together.
 
@@ -17,7 +17,7 @@ In the island kitchen below, the upper two rows show a parked Panda and the lowe
 
 ![Six synchronized camera views of an island kitchen before approach and at grasp](camera-views.png)
 
-The four external cameras use the initial scene and selected target. Selecting a new target reframes the front and station cameras. Moving an object leaves the external cameras fixed. The mobile Panda has a virtual chassis-mounted head and a wrist camera. The Cartesian trials use a virtual camera that follows the finger pads, with a higher mount for drawer work. The mounts describe optical viewpoints. No physical camera housings or cables are simulated.
+The four external cameras use the initial scene and selected target. Selecting a new target reframes the front and station cameras. Moving an object leaves the external cameras fixed. The mobile Panda has a virtual **Onboard** camera mounted 0.75 m above the moving torso plate and a **Wrist** camera. The onboard eye reaches about 1.62 m above the floor during a pickup and looks down over the arm. Its Python sensor name is `onboard`, replacing the earlier fixed `head` view. The Cartesian trials use a virtual camera that follows the finger pads, with a higher mount for drawer work. The mounts describe optical viewpoints. No physical camera housings or cables are simulated.
 
 ## Reading the audit
 

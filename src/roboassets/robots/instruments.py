@@ -11,10 +11,18 @@ def _stereo(pitch_mm):
 
 
 INSTALLED = {
-    # Virtual mast fixed to the chassis and an offset wrist camera looking
-    # across the pads. Distances are relative to the named action sites.
+    # The raised virtual camera rides the torso. At working height the eye
+    # sits about 1.62 m above the floor, with the arm entering from the right.
     "mobile_panda": (
-        CameraMount("head", "front", (0.22, 0.23, 1.35), (0, -0.57, 0.74), (0, 0, 1), 72),
+        CameraMount(
+            "onboard",
+            "mount_plate",
+            (0.26, -0.13, 0.75),
+            (0.04, -0.565, 0.165),
+            (0, 0, 1),
+            54,
+            on_part=True,
+        ),
         CameraMount("wrist", "wrist", (0, -0.084, -0.038), (0, 0, -0.102), (0, 1, 0), 78),
     ),
     "parcel_delivery_robot": _stereo(243),

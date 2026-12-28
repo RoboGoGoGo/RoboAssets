@@ -129,13 +129,15 @@ def test_unregistered_joint_tree_and_instruments():
 
 def test_mobile_panda_observations():
     robot = load_robot("mobile_panda")
-    head, wrist = camera_mounts(robot.asset)
-    assert (head.name, wrist.name) == ("head", "wrist")
-    assert camera_mounts(ra.Asset.loads(robot.asset.dumps())) == (head, wrist)
+    onboard, wrist = camera_mounts(robot.asset)
+    assert (onboard.name, wrist.name) == ("onboard", "wrist")
+    assert camera_mounts(ra.Asset.loads(robot.asset.dumps())) == (onboard, wrist)
     for q in ({}, robot.poses["grasp"], robot.poses["lift"]):
-        np.testing.assert_allclose(
-            head.site_frame(robot.asset, robot=robot, positions=q), head.site_frame(robot.asset)
-        )
+        assert onboard.on_part and onboard.site == "mount_plate"
+        pose = onboard.site_frame(robot.asset, robot=robot, positions=q)
+        eye = (pose @ [*onboard.eye_m, 1])[:3]
+        assert eye[2] == pytest.approx(1.4375 + q.get("torso", 0))
+        assert onboard.fovy_deg == 54
         flange = wrist.site_frame(robot.asset, robot=robot, positions=q)
         contacts = robot.interaction_points(q)
         mid = np.mean([contacts["left_contact"], contacts["right_contact"]], axis=0)

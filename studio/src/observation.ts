@@ -285,7 +285,7 @@ export function observe(
                 .multiply(member.matrixWorld)
                 .multiply(rest)
             : base;
-        lenses[key === "head" ? "Head" : "Wrist"] = {
+        lenses[key === "onboard" ? "Onboard" : "Wrist"] = {
           eye: new V(...mount.eye).applyMatrix4(m),
           aim: new V(...mount.aim).applyMatrix4(m),
           up: new V(...mount.up).transformDirection(m),
