@@ -1,3 +1,4 @@
+import { sceneDrag } from "./sceneDrag.ts";
 import { reach, observe } from "./observation.ts";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -32,6 +33,7 @@ export async function buildRoom(
       moving: { node: T.Object3D; rest: T.Matrix4; parent?: T.Matrix4 }[];
     }
   >();
+  const fixtures = new Map<T.Object3D, string>();
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
     const model = models.get(row.model)!.clone();
@@ -80,7 +82,9 @@ export async function buildRoom(
       )
         ? title
         : row.name;
-      actions.set(unit + " / " + joint.name, { joint, moving });
+      const key = unit + " / " + joint.name;
+      actions.set(key, { joint, moving });
+      for (const { node } of moving) fixtures.set(node, key);
     }
     root.add(model);
   }
@@ -102,7 +106,11 @@ export async function buildRoom(
     });
     if (key.startsWith("door")) storageDoors.push(node);
   }
-  function pose(selected: string, amount: number) {
+  let selected = "",
+    amount = 0;
+  function pose(action: string, value: number) {
+    selected = action;
+    amount = value;
     for (const [key, { joint, moving }] of actions) {
       const travel = key === selected ? amount * joint.travel : 0;
       const axis = yup(joint.axis);
@@ -120,6 +128,68 @@ export async function buildRoom(
           .decompose(node.position, node.quaternion, node.scale);
       }
     }
+  }
+  function bindFixtures(
+    canvas: HTMLCanvasElement,
+    camera: T.PerspectiveCamera,
+    change: (key: string, value: number) => void,
+  ) {
+    return sceneDrag(
+      canvas,
+      camera,
+      root,
+      (node) => fixtures.has(node),
+      (hit, rect) => {
+        const key = fixtures.get(hit.object)!;
+        const { joint } = actions.get(key)!;
+        const start = key === selected ? amount : 0;
+        // Project the grabbed point on its real hinge arc or slide, in the
+        // parent frame of the part. This also accounts for rotated cabinets.
+        const parent = hit.object.parent!;
+        const grabbed = parent.worldToLocal(hit.point.clone());
+        const axis = yup(joint.axis);
+        const pivot = joint.pivot && yup(joint.pivot);
+        const project = (fraction: number) => {
+          const travel = (fraction - start) * joint.travel;
+          const point = grabbed.clone();
+          if (pivot) point.sub(pivot).applyAxisAngle(axis, travel).add(pivot);
+          else point.addScaledVector(axis, travel);
+          point.applyMatrix4(parent.matrixWorld).project(camera);
+          return new T.Vector2(
+            (point.x * rect.width) / 2,
+            (-point.y * rect.height) / 2,
+          );
+        };
+        const origin = project(start);
+        const path = Array.from({ length: 101 }, (_, i) =>
+          project(i / 100).sub(origin),
+        );
+        const short = path.every((p) => p.length() < 14);
+        let previous = start;
+        return {
+          tap: () => change(key, start >= 0.5 ? 0 : 1),
+          drag(dx, dy) {
+            // A knob or a slide viewed end-on has very little screen travel.
+            if (short)
+              return change(key, T.MathUtils.clamp(start + dx / 120, 0, 1));
+            const pointer = new T.Vector2(dx, dy);
+            let best = Infinity,
+              value = previous;
+            for (const [i, point] of path.entries()) {
+              const score =
+                point.distanceToSquared(pointer) +
+                16 * (i / 100 - previous) ** 2;
+              if (score < best) {
+                best = score;
+                value = i / 100;
+              }
+            }
+            if (value !== previous) change(key, value);
+            previous = value;
+          },
+        };
+      },
+    );
   }
   const ceiling = root.getObjectByName("ceiling")!;
   ceiling.visible = false;
@@ -151,6 +221,7 @@ export async function buildRoom(
     root,
     patterns,
     actions: [...actions.keys()],
+    bindFixtures,
     pose,
     ceiling,
     route,
@@ -158,7 +229,11 @@ export async function buildRoom(
   };
 }
 
-export function kitchenView(canvas: HTMLCanvasElement) {
+export function kitchenView(
+  canvas: HTMLCanvasElement,
+  onFixture: (key: string, value: number) => void,
+) {
+  let unbind = () => {};
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   const scene = new T.Scene();
   scene.background = new T.Color(0xe9edee);
@@ -232,6 +307,7 @@ export function kitchenView(canvas: HTMLCanvasElement) {
         releaseObject(room.root);
         return;
       }
+      unbind();
       if (group) {
         scene.remove(group);
         releaseObject(group);
@@ -244,6 +320,7 @@ export function kitchenView(canvas: HTMLCanvasElement) {
       room.revealStorage(reveal);
       group = stageObject(room.root, room.patterns).group;
       scene.add(group);
+      unbind = room.bindFixtures(canvas, camera, onFixture);
       if (plan.template !== lastPlan?.template || plan.size !== lastPlan?.size)
         fit();
       lastPlan = plan;
@@ -257,6 +334,7 @@ export function kitchenView(canvas: HTMLCanvasElement) {
     dispose() {
       disposed = true;
       ++version;
+      unbind();
       resize.disconnect();
       controls.dispose();
       if (group) releaseObject(group);

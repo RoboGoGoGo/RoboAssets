@@ -57,7 +57,11 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const [notice, message] = useState("Loading 3D preview…");
   useEffect(() => {
     try {
-      view.current = kitchenView(canvas.current!);
+      view.current = kitchenView(canvas.current!, (key, value) => {
+        select(key);
+        setAmount(value);
+        setStorage(false);
+      });
     } catch {
       message(
         "WebGL 2 is unavailable. You can still save and build this layout in Python.",
@@ -181,7 +185,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           <div className="kitchen-stage">
             <canvas
               ref={canvas}
-              aria-label="3D room. Drag to orbit and scroll to zoom."
+              aria-label="3D room. Tap or drag a fixture to move it. Drag elsewhere to orbit and scroll to zoom."
             />
             <button className="btn" onClick={() => view.current?.fit()}>
               <RotateCcw size={15} />
@@ -189,6 +193,12 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             </button>
             {notice && <span role="status">{notice}</span>}
           </div>
+          {observer && (
+            <p className="scene-help">
+              Tap a door or drawer to open or close it. Drag a fixture to adjust
+              it, or drag elsewhere to orbit.
+            </p>
+          )}
           <div className="kitchen-info">
             <strong>
               {label(template)} · {label(size)}

@@ -10,7 +10,7 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the head and wrist cameras, mug route and grasp poses. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
 
-**Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Select a fixture and drag **Travel** to inspect its movement. Reset it before trying a different operation.
+**Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Tap a door or drawer in 3D to open or close it. Drag a handle along its hinge or slide to stop partway. **Fixture** and **Travel** follow the movement. The designer previews one fixture at a time. Drag elsewhere to orbit, or hold Shift and drag to pan.
 
 **Save recipe** records the seed, layout, size, household, density, stock, placement, finishes and optional robot. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.
 
@@ -118,7 +118,7 @@ Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. Se
 
 ## Contact trials
 
-In Studio, choose **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/tasks/)**. Each recording shows a separate simulated station and uses its own gripper and fixtures. Changing the room or adding a robot in the designer leaves the recordings unchanged. Choose a recording, then play, pause, rewind or jump to a phase. Retrieve a carton of milk, take a fork out of the top drawer, load or unload a ramekin, serve a bagel on a plate, clear a cup to the sink or put a tin in the cupboard. The blue pads are the gripper. Drag to orbit the view.
+In Studio, choose **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/tasks/)**. Each recording shows a separate simulated station and uses its own gripper and fixtures. Changing the room or adding a robot in the designer leaves the recordings unchanged. Choose a recording, then play, pause, rewind or jump to a phase. Retrieve a carton of milk, take a fork out of the top drawer, load or unload a ramekin, serve a bagel on a plate, clear a cup to the sink or put a tin in the cupboard. Drag the blue gripper pads or the object left or right to move through recorded frames. Tap to advance one phase, or drag the background to orbit. The results summarize the full recording.
 
 Install the `tasks` extra and run `python examples/run_kitchen_tasks.py`. With the exchange extra installed, append `--export studio/public/kitchen-tasks.zip` to refresh the replays. Tests include a negative control for every transfer with the fingers held open.
 

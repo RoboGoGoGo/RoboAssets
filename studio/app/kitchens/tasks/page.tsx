@@ -28,7 +28,7 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
       .then((cell) => {
         if (done) return releaseCell(cell);
         cleanup = () => releaseCell(cell);
-        const view = taskView(canvas.current!, cell);
+        const view = taskView(canvas.current!, cell, jump);
         setObserver(observe(cell.group, trial.item, true, view.paint));
         pose.current = (n) => {
           cell.pose(n);
@@ -68,9 +68,19 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
     <div className="kitchen-work">
       <section aria-label={trial.title}>
         <div className="kitchen-stage">
-          <canvas ref={canvas} aria-label={trial.title} />
+          <canvas
+            ref={canvas}
+            aria-label={trial.title}
+            aria-describedby={observer ? "replay-help" : undefined}
+          />
           {message && <span>{message}</span>}
         </div>
+        {observer && (
+          <p id="replay-help" className="scene-help">
+            Drag the blue fingers or object left or right to scrub the
+            recording. Tap to advance one phase. Drag elsewhere to orbit.
+          </p>
+        )}
         <div className="kitchen-info">
           <strong>
             {frame[0]} · {frame[1].toFixed(2)} /{" "}

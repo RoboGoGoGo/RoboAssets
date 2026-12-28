@@ -2,6 +2,7 @@ import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { unzipSync, strFromU8 } from "fflate";
+import { sceneDrag } from "./sceneDrag.ts";
 import { releaseObject } from "./lighting.ts";
 
 type Frame = [
@@ -89,7 +90,9 @@ export async function workcell({ files }: Bundle, t: Trial) {
     group.add(box);
     if (pad) pads.set(name, box);
   }
+  let current = 0;
   function pose(index: number) {
+    current = index;
     const [, , q, x, y, z, w, i, j, k, lx, ly, lz, rx, ry, rz] =
       t.frames[index];
     article.position.copy(vec([x, y, z]));
@@ -108,12 +111,45 @@ export async function workcell({ files }: Bundle, t: Trial) {
     }
   }
   pose(0);
-  return { group, pose, article, moving };
+  function bindReplay(
+    canvas: HTMLCanvasElement,
+    camera: T.PerspectiveCamera,
+    jump: (frame: number) => void,
+  ) {
+    const handles = new Set<T.Object3D>(pads.values());
+    article.traverse((node) => handles.add(node));
+    moving.traverse((node) => handles.add(node));
+    return sceneDrag(
+      canvas,
+      camera,
+      group,
+      (node) => handles.has(node),
+      (_, rect) => {
+        const start = current;
+        jump(start);
+        const last = t.frames.length - 1;
+        return {
+          tap() {
+            const next = t.frames.findIndex(
+              ([phase], i) => i > start && phase !== t.frames[start][0],
+            );
+            jump(next < 0 ? 0 : next);
+          },
+          drag(dx) {
+            const offset = Math.round((dx * last) / (rect.width * 0.7));
+            jump(T.MathUtils.clamp(start + offset, 0, last));
+          },
+        };
+      },
+    );
+  }
+  return { group, pose, article, moving, bindReplay };
 }
 
 export function taskView(
   canvas: HTMLCanvasElement,
   cell: Awaited<ReturnType<typeof workcell>>,
+  jump: (frame: number) => void,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -139,10 +175,12 @@ export function taskView(
   });
   resize.observe(canvas);
   orbit.addEventListener("change", paint);
+  const unbind = cell.bindReplay(canvas, camera, jump);
   return {
     paint,
     dispose() {
       disposed = true;
+      unbind();
       resize.disconnect();
       orbit.dispose();
       renderer.dispose();

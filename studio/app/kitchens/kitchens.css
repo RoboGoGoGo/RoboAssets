@@ -180,3 +180,9 @@
   color: var(--accent);
   background: var(--tint);
 }
+
+.scene-help {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0;
+}

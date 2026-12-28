@@ -1,6 +1,6 @@
 # Residential rooms
 
-Open [Residential rooms](http://localhost:3019/homes/) from Environments. Choose a thumbnail under the designer or select a template and size. A thumbnail loads its pictured recipe. The template and size controls preserve the other choices. Show the ceiling, orbit the room, choose a fixture and drag **Travel**. **Reset fixture** returns it to rest. Select **Save recipe** to keep your changes.
+Open [Residential rooms](http://localhost:3019/homes/) from Environments. Choose a thumbnail under the designer or select a template and size. A thumbnail loads its pictured recipe. The template and size controls preserve the other choices. Tap a door or drawer in the 3D view to toggle it, or drag its handle partway. The **Fixture** and **Travel** controls follow your selection. Drag elsewhere to orbit. **Reset fixture** returns it to rest. Select **Save recipe** to keep your changes.
 
 Rooms open without a robot. Use **Add robot** to place a Mobile Panda, tray service robot or vacuum robot and show the entry route. Use **Remove robot** to keep the furnishings alone. The URL and saved recipe preserve this choice. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.residential`.
 
