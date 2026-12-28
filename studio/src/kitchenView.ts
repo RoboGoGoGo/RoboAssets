@@ -8,6 +8,34 @@ import type { Pattern } from "./finishes.ts";
 import type { Library, Plan, Recipe, Joint } from "./kitchen.ts";
 
 const yup = ([x, y, z]: number[]) => new T.Vector3(x, z, -y);
+function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
+  const ring = new T.Group();
+  ring.position.copy(yup(center));
+  ring.position.y -= 0.003;
+  ring.visible = false;
+  const blue = new T.MeshBasicMaterial({
+    color: 0x207bff,
+    transparent: true,
+    opacity: 0.84,
+    depthWrite: false,
+  });
+  const core = new T.MeshBasicMaterial({ color: 0x86eeff });
+  const jet = new T.ConeGeometry(0.004, 0.014, 7).translate(0, 0.007, 0);
+  const count = radius > 0.04 ? 32 : 24;
+  for (let i = 0; i < count; i++) {
+    const angle = ((i + 0.5) * 2 * Math.PI) / count;
+    const flame = new T.Mesh(jet, blue);
+    const inner = new T.Mesh(jet, core);
+    inner.scale.set(0.5, 0.65, 0.5);
+    flame.add(inner);
+    flame.position.setFromCylindricalCoords(radius + 0.002, angle, 0);
+    flame.rotateY(angle);
+    flame.rotateX(0.48);
+    ring.add(flame);
+  }
+  return ring;
+}
+
 export async function buildRoom(
   lib: Library,
   plan: Plan,
@@ -30,9 +58,11 @@ export async function buildRoom(
     string,
     {
       joint: Joint;
+      flame?: T.Group;
       moving: { node: T.Object3D; rest: T.Matrix4; parent?: T.Matrix4 }[];
     }
   >();
+  const cooking: string[] = [];
   const fixtures = new Map<T.Object3D, string>();
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
@@ -83,7 +113,20 @@ export async function buildRoom(
         ? title
         : row.name;
       const key = unit + " / " + joint.name;
-      actions.set(key, { joint, moving });
+      const flame = joint.burner && flameRing(joint.burner);
+      if (flame) {
+        flame.name = key + " / flame";
+        flame.traverse((node) => {
+          node.userData.instance = row.name;
+        });
+        model.add(flame);
+      }
+      if (joint.name === "lift_lid") {
+        for (const { node } of moving)
+          node.userData.instance = row.name + "_lid";
+      }
+      if (flame || joint.name === "lift_lid") cooking.push(key);
+      actions.set(key, { joint, moving, flame });
       for (const { node } of moving) fixtures.set(node, key);
     }
     root.add(model);
@@ -106,13 +149,20 @@ export async function buildRoom(
     });
     if (key.startsWith("door")) storageDoors.push(node);
   }
-  let selected = "",
-    amount = 0;
-  function pose(action: string, value: number) {
-    selected = action;
-    amount = value;
-    for (const [key, { joint, moving }] of actions) {
-      const travel = key === selected ? amount * joint.travel : 0;
+  let levels: Record<string, number> = {};
+  function pose(
+    action: string,
+    value: number,
+    cookingLevels: Record<string, number> = {},
+  ) {
+    levels = { ...cookingLevels, [action]: value };
+    for (const [key, { joint, moving, flame }] of actions) {
+      const fraction = levels[key] ?? 0;
+      const travel = fraction * joint.travel;
+      if (flame) {
+        flame.visible = fraction > 0;
+        flame.scale.y = 0.28 + 0.72 * fraction;
+      }
       const axis = yup(joint.axis);
       const matrix = new T.Matrix4();
       if (joint.pivot) {
@@ -142,7 +192,7 @@ export async function buildRoom(
       (hit, rect) => {
         const key = fixtures.get(hit.object)!;
         const { joint } = actions.get(key)!;
-        const start = key === selected ? amount : 0;
+        const start = levels[key] ?? 0;
         // Project the grabbed point on its real hinge arc or slide, in the
         // parent frame of the part. This also accounts for rotated cabinets.
         const parent = hit.object.parent!;
@@ -220,7 +270,8 @@ export async function buildRoom(
     reach: reach(root, plan.route),
     root,
     patterns,
-    actions: [...actions.keys()],
+    cooking,
+    actions: [...actions.keys()].filter((key) => !cooking.includes(key)),
     bindFixtures,
     pose,
     ceiling,
@@ -325,10 +376,13 @@ export function kitchenView(
         fit();
       lastPlan = plan;
       draw();
-      return room.actions;
+      return { actions: room.actions, cooking: room.cooking };
     },
-    pose(key: string, t: number) {
-      current?.pose(key, t);
+    isCooking(key: string) {
+      return current?.cooking.includes(key);
+    },
+    pose(key: string, t: number, levels: Record<string, number>) {
+      current?.pose(key, t, levels);
       draw();
     },
     dispose() {

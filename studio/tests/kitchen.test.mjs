@@ -82,6 +82,33 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
           );
         }
       }
+      const burners = room.cooking.filter(
+        (key) => !key.endsWith(" / lift_lid"),
+      );
+      assert.equal(burners.length, 4);
+      const lid = room.cooking.find((key) => key.endsWith(" / lift_lid"));
+      assert(lid);
+      const knob = room.root.getObjectByName("pbr_hemlagad_saucepan.sculpt_12");
+      assert.equal(knob.userData.instance, "pbr_hemlagad_saucepan_lid");
+      const restY = knob.position.y;
+      const flames = burners.map((key) =>
+        room.root.getObjectByName(key + " / flame"),
+      );
+      assert(flames.every((f) => !f.visible));
+      room.pose("oven / door", 1, {
+        [burners[0]]: 1,
+        [burners[1]]: 0.5,
+        [lid]: 1,
+      });
+      assert.deepEqual(
+        flames.map((f) => f.visible),
+        [true, true, false, false],
+      );
+      assert(flames[0].scale.y > flames[1].scale.y);
+      assert(Math.abs(knob.position.y - restY - 0.16) < 1e-7);
+      room.pose("", 0);
+      assert.equal(knob.position.y, restY);
+      assert(flames.every((f) => !f.visible));
       const fridge = p.rows.find((r) => r.name.startsWith("refrigerator_"));
       const doors = [fridge.name, "cabinet", "wall_cabinet"].map((name) =>
         room.root.getObjectByName(name + ".door_panel"),

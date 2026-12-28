@@ -244,6 +244,7 @@ class Visuals:
         self.markings = {}
         self._groups = {}
         self._members = {}
+        self._flames = {}
         self._places = _unique(places)
         skins = {} if skins is None else skins
         if set(skins) - {p.name for p in self._places}:
@@ -255,6 +256,7 @@ class Visuals:
             p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
         }
         from . import captures
+        from .cooking import BURNERS, EFFICIENCY, flame_geometry, is_gas_range
 
         shell_meshes = {}
         for p in self._places:
@@ -323,6 +325,21 @@ class Visuals:
                 )
                 self._groups.setdefault(key, []).append((live, local))
                 self._members[(p.name, part.name)] = [(live, local)]
+
+            if is_gas_range(p.asset):
+                parts = {part.name: part for part in p.asset.parts}
+                for name, (_, rating) in BURNERS.items():
+                    cap = parts["cap_" + name]
+                    key = f"{p.name}.{name}"
+                    port = p.root @ frame(cap.center)
+                    live = self.scene.add(
+                        rg.Mesh(*flame_geometry(cap.size[0])),
+                        rg.Material((38, 151, 255), 0.35),
+                        port.copy(),
+                        instance=self.labels[key],
+                    )
+                    self._flames[key] = (live, port[2, 3], rating * EFFICIENCY)
+                    self._set_flame(key, 0)
 
             if label_resolution and p.asset.markings and p.name not in background:
                 from .printing import mesh
@@ -402,6 +419,11 @@ class Visuals:
         for part, (live, local) in zip(parts, pieces, strict=True):
             np.matmul(poses.get(part.name, root), local, out=live)
 
+    def _set_flame(self, key, level):
+        # Stow the complete ring beneath the solid enamel when unlit.
+        live, z, _ = self._flames[key]
+        live[2, 3] = z - (0.035 if level <= 0 else 0.012 - 0.009 * level)
+
     def set_joint(self, placement, joint, q):
         """Preview one joint without a world. The next simulation update restores its state."""
         place = next((p for p in self._places if p.name == placement), None)
@@ -412,7 +434,10 @@ class Visuals:
         )
         if drive is None:
             raise ValueError("Unknown placement or joint")
-        self._move(f"{placement}.{joint}", place.root @ drive.transform(q))
+        key = f"{placement}.{joint}"
+        self._move(key, place.root @ drive.transform(q))
+        if key in self._flames:
+            self._set_flame(key, q / drive.travel)
 
     def update(self, world, state=None):
         """Use the public observation and alias API. Body poses use principal axes at the center of mass."""
@@ -422,6 +447,9 @@ class Visuals:
             for j in p.asset.joints:
                 key = f"{p.name}.{j.name}"
                 self._move(key, p.root @ j.transform(state[world.key(key, "q")]))
+                if key in self._flames:
+                    watts = state[world.key(f"{p.name}.burner_{j.name}", "watts")]
+                    self._set_flame(key, watts / self._flames[key][2])
             if p.asset.movable:
                 key = f"{p.name}.body"
                 transform = frame(state[world.key(key, "position")])

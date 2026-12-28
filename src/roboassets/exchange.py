@@ -260,6 +260,7 @@ def _glb(model):
     import trimesh as tm
 
     from . import collection, refrigerators, workbench
+    from .cooking import LIDS
     from .drinkware import loop
     from .kitchen_knives import KNIVES
     from .printing import surface, texture
@@ -269,6 +270,8 @@ def _glb(model):
     from .textured_goods import GOODS as TEXTURED
     from .trim import shells
 
+    source = model.name.removesuffix("_lid")
+    recipe_name = source if source in LIDS else model.name
     details = shells(model)
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
@@ -297,10 +300,10 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
-        if model.name in collection.VISUALS:
+        if recipe_name in collection.VISUALS:
             from .collection.visual import visual
 
-            shape = collection.recipe(model.name).shapes[int(p.name.rsplit("_", 1)[1])]
+            shape = collection.recipe(recipe_name).shapes[int(p.name.rsplit("_", 1)[1])]
             mesh, material, uv = visual(shape, p)
             add(mesh, p, p.name, material, uv)
             continue
@@ -436,7 +439,7 @@ def _glb(model):
             ),
             uv,
         )
-    if model.name in collection.VISUALS:
+    if recipe_name in collection.VISUALS:
         from .collection.visual import optical_materials
 
         return scene.export(file_type="glb", tree_postprocessor=optical_materials)

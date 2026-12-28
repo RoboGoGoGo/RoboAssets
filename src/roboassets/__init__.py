@@ -7,6 +7,7 @@ from .assembly import assemble
 from .calibration import calibrate, calibrate_joint, verify_calibration
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .closures import CLOSURES, ScrewCap
+from .cooking import cooking_setup, gas_range, split_lid
 from .coupled import LiquidScene, deformable
 from .devices import Device
 from .dynamics import Drive, Spring, bind_dynamics, simulation_asset
@@ -55,6 +56,9 @@ __all__ = [
     "place_environment",
     "Kitchen",
     "kitchen",
+    "gas_range",
+    "cooking_setup",
+    "split_lid",
     "kitchen_recipe",
     "Residential",
     "residential",

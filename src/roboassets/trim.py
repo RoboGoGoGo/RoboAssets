@@ -333,9 +333,27 @@ def _pressed_front(size, retro):
 
 
 def shells(asset):
+    from .cooking import LIDS
     from .vehicles import ROAD_IDS
     from .workbench import INDEX
 
+    source = asset.name.removesuffix("_lid")
+    if source in LIDS and (
+        source != asset.name or not any(p.name == LIDS[source].knob for p in asset.parts)
+    ):
+        from .collection import recipe
+        from .collection.visual import surface_arrays
+        from .surfaces import ellipsoid
+
+        shapes = recipe(source).shapes
+        result = {}
+        for part in asset.parts:
+            if not part.visible or part.name.startswith("box_"):
+                continue
+            shape = shapes[int(part.name.rsplit("_", 1)[1])]
+            mesh = ellipsoid(part.size) if shape.kind == "oval" else surface_arrays(shape)
+            result[part.name] = (*mesh, part.finish)
+        return result
     design = INDEX.get(asset.name)
     if design and design.shells:
         return design.shells(asset)

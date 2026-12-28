@@ -80,14 +80,13 @@ def _crease_normals(mesh):
     )
 
 
-def _geometry(shape):
-    import trimesh as tm
+_PRIMITIVES = ("wedge", "tube", "oval", "cylinder", "turn", "pour")
 
+
+def surface_arrays(shape):
+    """Use the authored local geometry for both GLB export and native scenes."""
     size = np.array(shape.size)
-    if shape.kind == "box":
-        return housing("box", tuple(size / 1000), "z", shape.data[0] / 1000, compact=True)
-    formed = shape.kind not in ("wedge", "tube", "oval", "cylinder", "turn", "pour")
-    if formed:
+    if shape.kind not in _PRIMITIVES:
         from .forms import geometry
 
         vertices, faces, normals = geometry(shape)
@@ -110,6 +109,8 @@ def _geometry(shape):
     elif shape.kind == "tube":
         vertices, faces, normals = _tube(*shape.data)
     elif shape.kind == "oval":
+        import trimesh as tm
+
         lobes, depth, tilt = shape.data
         level = 3 if max(size) > 30 or lobes else 2
         if shape.material in ("football", "basketball", "baseball", "felt"):
@@ -165,6 +166,17 @@ def _geometry(shape):
     if normals is not None:
         normals = normals / stretch
         normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    return vertices, faces, normals
+
+
+def _geometry(shape):
+    import trimesh as tm
+
+    if shape.kind == "box":
+        return housing(
+            "box", tuple(np.array(shape.size) / 1000), "z", shape.data[0] / 1000, compact=True
+        )
+    vertices, faces, normals = surface_arrays(shape)
     result = tm.Trimesh(vertices=vertices, faces=faces, vertex_normals=normals, process=False)
     if shape.kind == "cushion":
         # Use finite differences around each continuous row of the cover.
@@ -178,9 +190,11 @@ def _geometry(shape):
         return result
     if shape.kind == "towel":
         return result
-    if formed or shape.kind == "pour":
+    if shape.kind not in _PRIMITIVES or shape.kind == "pour":
         return _crease_normals(result)
-    if shape.kind in ("turn", "cylinder") and sides <= 12:
+    if (shape.kind == "turn" and shape.data[2] <= 12) or (
+        shape.kind == "cylinder" and shape.data[1] <= 12
+    ):
         result.unmerge_vertices()
         result.vertex_normals = np.repeat(result.face_normals, 3, axis=0)
     return result

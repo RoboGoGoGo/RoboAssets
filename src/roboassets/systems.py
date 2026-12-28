@@ -16,6 +16,8 @@ def components(place, aliases):
         Vent,
     )
 
+    from .cooking import burner_components, is_gas_range
+
     def bind(name, obj):
         key = f"{place.name}.{name}"
         if key in aliases:
@@ -91,4 +93,7 @@ def components(place, aliases):
         sensor = bind("open", Trigger(door, 0.02, 0.005))
     cutoff = bind("cutoff", Switch("enable", "in", 0.01, trigger=sensor, inverted=True))
     load = bind("load", Resistor("in", "-", 120**2 / watts, thermal=node))
-    return [vent, Circuit(supply, switch, cutoff, load)]
+    components = [vent, Circuit(supply, switch, cutoff, load)]
+    if is_gas_range(place.asset):
+        components.extend(burner_components(place, aliases, bind))
+    return components

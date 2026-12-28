@@ -39,6 +39,7 @@ export type Plan = {
   wash: Record<string, Row[]>;
 };
 export type Joint = {
+  burner?: { center: XYZ; radius: number };
   name: string;
   axis: XYZ;
   pivot: XYZ | null;

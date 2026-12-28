@@ -450,6 +450,8 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
+Try the [four-burner range](http://localhost:3019/kitchens/?seed=276493). Turn a knob or use the sliders, lift the saucepan lid and choose **Reset stove** to return everything to rest. In Python, `ra.cooking_setup(room.places)` adds the [cooking controls and removable lid](docs/kitchen-design.md#stovetop-and-cookware) to a new set of placements. Existing kitchen recipes and default physics layouts keep their original equipment.
+
 [Open 18 residential plans](http://localhost:3019/homes/) across dining rooms, living rooms, bedrooms, bathrooms, laundry rooms and garages. Choose a size and household, vary the finishes and save a recipe for `ra.residential`. In both designers, tap doors and drawers to toggle them or drag a handle to stop partway. See the [room guide and operating limits](docs/residential.md).
 
 **VLA cameras** shows synchronized views side by side in rooms and kitchen trials. Choose **Demo** (960 × 600 by default) or **VLA** (320 × 200) for all cameras. Switch between RGB, depth and instance views. Inspect target visibility while moving doors and the robot, adjust the cameras and export a snapshot with calibration. The [camera guide and audit](docs/vla-cameras.md) include a [six-view example](docs/camera-views.png) and measurements for all 212 environments and seven recorded trials.

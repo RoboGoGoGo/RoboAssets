@@ -52,12 +52,19 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<ReturnType<typeof kitchenView> | null>(null);
   const [actions, setActions] = useState<string[]>([]);
+  const [cooking, setCooking] = useState<Record<string, number>>({});
+  const adjust = (key: string, value: number) =>
+    setCooking((prev) => ({ ...prev, [key]: value }));
   const [action, select] = useState("");
   const [amount, setAmount] = useState(0);
   const [notice, message] = useState("Loading 3D preview…");
   useEffect(() => {
     try {
       view.current = kitchenView(canvas.current!, (key, value) => {
+        if (view.current?.isCooking(key)) {
+          adjust(key, value);
+          return;
+        }
         select(key);
         setAmount(value);
         setStorage(false);
@@ -89,6 +96,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     if (!view.current) return;
     let done = false;
     setActions([]);
+    setCooking({});
     setObserver(undefined);
     setStage("Parked");
     setPath(false);
@@ -96,8 +104,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     message("Loading 3D preview…");
     view.current
       .show(lib, arranged, finishes)
-      .then((keys) => {
-        if (done || !keys) return;
+      .then((room) => {
+        if (done || !room) return;
+        const keys = room.actions;
+        setCooking(Object.fromEntries(room.cooking.map((key) => [key, 0])));
         setActions(keys);
         setObserver(view.current?.observe());
         select(keys.find((k) => k.startsWith("refrigerator")) ?? keys[0]);
@@ -111,7 +121,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
   }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
   useEffect(() => view.current?.reach(stage), [stage, observer]);
-  useEffect(() => view.current?.pose(action, amount), [action, amount]);
+  useEffect(
+    () => view.current?.pose(action, amount, cooking),
+    [action, amount, cooking],
+  );
   useEffect(
     () => view.current?.layers(roof, path, storage),
     [roof, path, storage],
@@ -298,6 +311,46 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </button>
             </div>
           )}
+          {Object.keys(cooking).length > 0 && (
+            <div className="kitchen-fields" role="group" aria-label="Stovetop">
+              {Object.entries(cooking).map(([key, level]) =>
+                key.endsWith(" / lift_lid") ? (
+                  <button
+                    key={key}
+                    className="btn"
+                    onClick={() => adjust(key, level > 0 ? 0 : 1)}
+                  >
+                    {level > 0 ? "Replace lid" : "Lift lid"}
+                  </button>
+                ) : (
+                  <label key={key}>
+                    {label(key.split(" / ")[1])} ·{" "}
+                    {level ? Math.round(level * 100) + "%" : "Off"}
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      value={level}
+                      onChange={(e) => adjust(key, Number(e.target.value))}
+                    />
+                  </label>
+                ),
+              )}
+              <button
+                className="btn"
+                onClick={() =>
+                  setCooking(
+                    Object.fromEntries(
+                      Object.keys(cooking).map((key) => [key, 0]),
+                    ),
+                  )
+                }
+              >
+                Reset stove
+              </button>
+            </div>
+          )}
           {!home && recipe.robot === "mobile_panda" && (
             <div className="kitchen-fields">
               <label>
@@ -318,8 +371,15 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           )}
           <CameraPanel
             observer={observer}
-            revision={JSON.stringify([action, amount, stage, storage, roof])}
-            context={{ recipe, stage, action, amount, storage, roof }}
+            revision={JSON.stringify([
+              action,
+              amount,
+              cooking,
+              stage,
+              storage,
+              roof,
+            ])}
+            context={{ recipe, stage, action, amount, cooking, storage, roof }}
           />
         </section>
         <aside>
@@ -541,7 +601,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
                 kind +
                 '(**json.load(f))\nra.save_layout("room.zip", "' +
                 kind +
-                '", room.places)'}
+                (home
+                  ? '", room.places)'
+                  : '", ra.cooking_setup(room.places))')}
             </pre>
           </details>
         </aside>

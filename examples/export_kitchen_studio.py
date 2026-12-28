@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from roboassets.cooking import BURNERS, LIDS, gas_range
 from roboassets.exchange import _glb
 from roboassets.kitchen_design import (
     _ROLES,
@@ -44,10 +45,11 @@ def export(path, generate, surfaces, count, original, households):
         write("panda.NOTICE.txt", (root / "src/roboassets/data/panda.NOTICE.txt").read_bytes())
 
         def row(p):
-            a = p.asset
-            if a not in assets:
+            source = p.asset
+            if source not in assets:
+                a = gas_range(source) if generate is kitchens and source.name == "oven" else source
                 key = str(len(assets))
-                assets[a] = key
+                assets[source] = key
                 write(key + ".glb", _glb(a))
                 models[key] = {
                     "name": a.name,
@@ -64,7 +66,25 @@ def export(path, generate, surfaces, count, original, households):
                         if a.name not in ROOM_ROBOTS
                     ],
                 }
-            return {"name": p.name, "model": assets[a], "center": p.center, "yaw": p.yaw}
+                controls = models[key]["controls"]
+                if generate is kitchens and a.name == "oven":
+                    parts = {part.name: part for part in a.parts}
+                    for control in controls:
+                        name = control["name"]
+                        if name in BURNERS:
+                            cap = parts["cap_" + name]
+                            control["burner"] = {"center": cap.center, "radius": cap.size[0]}
+                if generate is kitchens and a.name == "pbr_hemlagad_saucepan":
+                    controls.append(
+                        {
+                            "name": "lift_lid",
+                            "axis": (0, 0, 1),
+                            "pivot": None,
+                            "travel": 0.16,
+                            "nodes": LIDS[a.name].nodes,
+                        }
+                    )
+            return {"name": p.name, "model": assets[source], "center": p.center, "yaw": p.yaw}
 
         plans, gallery = generate(row)
         manifest = {
