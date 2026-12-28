@@ -149,12 +149,16 @@ export function observe(
     entries.push({ mesh: node, id: ids.get(name)!, gripper, part });
     if (!node.geometry.boundingBox) node.geometry.computeBoundingBox();
   });
-  const capture = () => {
+  const capture = (interior = false) => {
     root.updateWorldMatrix(true, true);
     const inverse = root.matrixWorld.clone().invert();
     return entries.flatMap(({ mesh, id, gripper, part }) => {
       for (let p: T.Object3D | null = mesh; p && p !== root; p = p.parent)
-        if (!p.visible) return [];
+        if (
+          !p.visible &&
+          !(interior && ["ceiling", "kitchen_enclosure"].includes(p.name))
+        )
+          return [];
       const matrix = inverse.clone().multiply(mesh.matrixWorld);
       const bounds = mesh.geometry.boundingBox!.clone().applyMatrix4(matrix);
       return [{ mesh, id, gripper, matrix, bounds, part }];
@@ -197,7 +201,7 @@ export function observe(
     return { key, mount, member, rest: member?.matrix.clone().invert() };
   });
   function snapshot(request: string): Snapshot {
-    const samples = capture();
+    const samples = capture(names.includes("kitchen_enclosure"));
     const target = reference.has(request) ? request : first;
     const focus = center(reference.get(target)!);
     const lenses: Record<string, Lens> = {};

@@ -69,6 +69,8 @@ def test_design(number, manifest):
     assert len(by_name) == len(room.places)
     assert not by_name.keys() & set(ROOM_ROBOTS)
     assert {
+        "ceiling",
+        "kitchen_enclosure",
         "oven",
         "sink",
         "dishwasher",

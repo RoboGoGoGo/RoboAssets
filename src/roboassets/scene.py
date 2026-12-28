@@ -239,13 +239,17 @@ class Visuals:
     ):
         import robographics as rg
 
+        self._places = _unique(places)
+        if light is None and any(p.name == "kitchen_enclosure" for p in self._places):
+            from .kitchen_design import kitchen_light
+
+            light = kitchen_light(self._places)
         self.scene = rg.Scene(light or rg.Light())
         self.labels = {}
         self.markings = {}
         self._groups = {}
         self._members = {}
         self._flames = {}
-        self._places = _unique(places)
         skins = {} if skins is None else skins
         if set(skins) - {p.name for p in self._places}:
             raise ValueError("Unknown skin placement")

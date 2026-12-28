@@ -10,6 +10,8 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the Onboard and Wrist cameras, mug route and grasp poses. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
 
+Camera observations include the ceiling, the two walls hidden in the orbit view and a short hall beyond the doorway. The windows use opaque blue glazing so RGB, depth and labels agree. In native renders, a warm overhead light casts shadows and cool fill approximates daylight. Studio also places a local light under each wall cabinet. The native renderer approximates their contribution with ambient light.
+
 **Show ceiling** switches to a lower view under the ceiling. **Show route to mug** traces the robot base path with green dots. Tap a door or drawer in 3D to open or close it. Drag a handle along its hinge or slide to stop partway. **Fixture** and **Travel** follow the movement. The designer previews one door or drawer at a time. The stovetop controls stay independent. Drag elsewhere to orbit, or hold Shift and drag to pan.
 
 **Save recipe** records the seed, layout, size, household, density, stock, placement, finishes and optional robot. The address bar also tracks these choices. Loading a seed by itself restores the default choices for that seed. The recipe and URL preserve manual changes.

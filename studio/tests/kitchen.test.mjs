@@ -67,6 +67,10 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       const room = await buildRoom(lib, p, recipe.finishes);
       assert.equal(room.root.children.length, p.rows.length + 1);
       assert.equal(room.ceiling.visible, false);
+      assert.equal(
+        room.root.getObjectByName("kitchen_enclosure").visible,
+        false,
+      );
       assert.equal(room.route.visible, false);
       assert(room.route.children.length > 4);
       const bounds = new Box3().setFromObject(room.root, true);

@@ -560,7 +560,119 @@ def _shell(width, depth, entry, windows, galley, run_width):
         parts.append(
             _box("half_wall", (run_width / 2, -depth - 0.05, 0.51), (run_width, 0.10, 1.02), WALL)
         )
-    return Asset("kitchen_shell", parts)
+    # Butt joints on the structural faces avoid pinholes at room corners.
+    return Asset(
+        "kitchen_shell",
+        [
+            replace(p, bevel=0)
+            if p.name.startswith("wall_")
+            or p.name in {"subfloor", "half_wall", "right_return", "threshold"}
+            else p
+            for p in parts
+        ],
+    )
+
+
+def _enclosure(width, depth, entry, galley, run_width):
+    """Complete the two viewing sides and continue the entry into a small hall.
+
+    Keep this assembly separate so a human can orbit a cutaway while robot
+    cameras and physics still use the full room. Local +Y leads into the hall.
+    """
+    parts = []
+
+    def panel(name, center, size, finish=WALL):
+        parts.append(Part(name, center, size, finish))
+
+    # Close the expansion joint between the top of the subfloor and
+    # the walls. The floorboards stop just short of the room perimeter.
+    for side, x in enumerate((-0.05, width + 0.05)):
+        panel(f"edge_x_{side}", (x, -depth / 2, -0.006), (0.10, depth, 0.012))
+    panel("edge_south", (width / 2, -depth - 0.05, -0.006), (width, 0.10, 0.012))
+    for side, (a, b) in enumerate(((0, entry - 0.54), (entry + 0.54, width))):
+        panel(f"edge_north_{side}", ((a + b) / 2, 0.05, -0.006), (b - a, 0.10, 0.012))
+
+    # Match the short right return and the half-height galley partition.
+    panel("east", (width + 0.05, -(depth + 0.9) / 2, HEIGHT / 2), (0.10, depth - 0.9, HEIGHT))
+    start = run_width if galley else 0
+    if galley:
+        panel(
+            "above_run",
+            (start / 2, -depth - 0.05, (HEIGHT + 1.02) / 2),
+            (start, 0.10, HEIGHT - 1.02),
+        )
+    panel("south", ((width + start) / 2, -depth - 0.05, HEIGHT / 2), (width - start, 0.10, HEIGHT))
+    # A fixed, divided-light sash above the return. The glass is opaque sky
+    # glazing, like the sink window, so depth and RGB terminate on one surface.
+    x = entry if galley else run_width / 2
+    half = 0.50 if galley else 0.87
+    y = -depth
+    panel(
+        "south_glazing",
+        (x, y + 0.008, 1.74),
+        (2 * half, 0.016, 1.04),
+        Finish((177, 211, 225), 0.16, 0.15),
+    )
+    for i, offset in enumerate((-half - 0.02, -half / 3, half / 3, half + 0.02)):
+        panel(f"sash_{i}", (x + offset, y + 0.031, 1.74), (0.044, 0.030, 1.04), TRIM)
+    for i, z in enumerate((1.19, 2.29)):
+        panel(f"window_trim_{i}", (x, y + 0.023, z), (2 * half + 0.12, 0.046, 0.06), TRIM)
+    panel("window_rail", (x, y + 0.060, 1.77), (2 * half + 0.08, 0.028, 0.036), TRIM)
+    panel("window_sill", (x, y + 0.052, 1.145), (2 * half + 0.18, 0.104, 0.03), TRIM)
+    panel(
+        "east_crown",
+        (width - 0.021, -(depth + 0.07) / 2, HEIGHT - 0.055),
+        (0.042, depth - 0.07, 0.11),
+        TRIM,
+    )
+    panel(
+        "south_crown",
+        ((width + 0.028) / 2, y + 0.025, HEIGHT - 0.055),
+        (width - 0.112, 0.050, 0.11),
+        TRIM,
+    )
+    if not galley:
+        panel("south_base", (width / 2, y + 0.009, 0.054), (width, 0.018, 0.108), TRIM)
+    # The existing threshold ends at y=0.11. Leave a clear 1.08 m passage.
+    for side in (-1, 1):
+        panel(f"jamb_floor_{side + 1}", (entry + side * 0.595, 0.105, -0.006), (0.11, 0.01, 0.012))
+    panel("hall_floor", (entry, 0.86, -0.012), (1.30, 1.50, 0.024), _SLOTS["floor"])
+    panel("hall_ceiling", (entry, 0.855, HEIGHT + 0.045), (1.30, 1.51, 0.09), TRIM)
+    panel("hall_end", (entry, 1.66, HEIGHT / 2), (1.50, 0.10, HEIGHT))
+    for i, side in enumerate((-1, 1)):
+        panel(f"hall_wall_{i}", (entry + side * 0.70, 0.855, HEIGHT / 2), (0.10, 1.51, HEIGHT))
+        panel(f"hall_skirt_{i}", (entry + side * 0.64, 0.86, 0.055), (0.02, 1.50, 0.11), TRIM)
+    panel("hall_skirt", (entry, 1.60, 0.055), (1.26, 0.02, 0.11), TRIM)
+    panel("hall_frame", (entry, 1.591, 1.48), (0.72, 0.038, 0.88), INK)
+    panel("hall_mat", (entry, 1.568, 1.48), (0.68, 0.008, 0.84), TRIM)
+    for i, rgb in enumerate(((65, 113, 114), (207, 153, 96), (143, 175, 186))):
+        panel(f"hall_print_{i}", (entry, 1.562, 1.26 + 0.22 * i), (0.52, 0.004, 0.22), Finish(rgb))
+    return Asset("kitchen_enclosure", parts)
+
+
+def kitchen_light(places):
+    """Warm overhead key, cool window fill and bounced light for enclosed kitchens."""
+    import robographics as rg
+
+    ceiling = next((p for p in places if p.name == "ceiling"), None)
+    if ceiling is None:
+        return None
+    slab = next(p for p in ceiling.asset.parts if p.name == "plaster")
+    x, y, z = (ceiling.root @ [*slab.center, 1])[:3]
+    radius = max(slab.half[:2]) + 0.20
+    # Start the directional shadow volume just below the recessed lights.
+    # This keeps the roof visible to the cameras without shading the whole room.
+    return rg.Light(
+        direction=(0, 0, 1),
+        target=(x, y, z - slab.half[2] - 0.035 - 2 * radius),
+        radius=radius,
+        intensity=2.65,
+        color=(1.0, 0.94, 0.85),
+        sky=(0.64, 0.72, 0.82),
+        ground=(0.25, 0.21, 0.17),
+        fill=(0.16, 0.17, 0.19),
+        softness=2.0,
+    )
 
 
 def _ceiling(width, depth, lamps):
@@ -572,6 +684,7 @@ def _ceiling(width, depth, lamps):
             if any((x - a) ** 2 + (y - b) ** 2 < 0.18**2 for a, b, _ in lamps):
                 continue
             parts.append(Part(f"downlight_{i}_{j}", (x, y, HEIGHT - 0.006), (0.074, 0.012), IVORY))
+    parts[0] = replace(parts[0], bevel=0)
     return Asset("ceiling", parts)
 
 
@@ -1211,6 +1324,7 @@ def _layout(template, index):
     windows = [p for p in places if p.asset.name == "sink_window"]
     add(_shell(extent, depth, entry, windows, bool(opposite), width), 0, 0)
     places.insert(0, places.pop())
+    add(_enclosure(extent, depth, entry, bool(opposite), width), 0, 0)
     add(_ceiling(extent, depth, [p.center for p in places if p.asset.name == "pendant"]), 0, 0)
     park = (width / 2, -depth + 0.6) if right_run else (entry, -DEPTH - aisle / 2)
     return tuple(places), aisle, park

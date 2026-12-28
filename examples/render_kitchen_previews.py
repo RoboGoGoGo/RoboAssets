@@ -52,7 +52,9 @@ def main():
                     places = place_environment(ORDER[i])
                 else:
                     room = residential(i) if args.homes else kitchen(plan_seed(i))
-                    places = [p for p in room.places if p.name != "ceiling"]
+                    places = [
+                        p for p in room.places if p.name not in {"ceiling", "kitchen_enclosure"}
+                    ]
                 (Path(work) / f"{i}.glb").write_bytes(scene_glb(places))
             subprocess.run(
                 [

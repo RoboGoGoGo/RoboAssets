@@ -243,6 +243,22 @@ export async function buildRoom(
   }
   const ceiling = root.getObjectByName("ceiling")!;
   ceiling.visible = false;
+  const enclosure = root.getObjectByName("kitchen_enclosure");
+  if (enclosure) enclosure.visible = false;
+  // Task lights move with their cabinet. Work in room metres before staging.
+  root.updateMatrixWorld(true);
+  const strips: T.Mesh[] = [];
+  root.traverse((node) => {
+    if (node instanceof T.Mesh && node.name.endsWith(".light_strip"))
+      strips.push(node);
+  });
+  for (const strip of strips) {
+    const lamp = new T.PointLight(0xffedce, 0.005, 0, 2);
+    new T.Box3().setFromObject(strip).getCenter(lamp.position);
+    lamp.position.y -= 0.025;
+    strip.worldToLocal(lamp.position);
+    strip.add(lamp);
+  }
   const route = new T.Group();
   const material = new T.MeshBasicMaterial({ color: 0x148372 });
   const disc = new T.CircleGeometry(0.038, 16);
