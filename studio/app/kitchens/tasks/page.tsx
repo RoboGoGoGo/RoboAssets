@@ -20,7 +20,7 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
     frame = trial.frames[index];
   const canvas = useRef<HTMLCanvasElement>(null);
   const pose = useRef<(n: number) => void>(() => {});
-  const [message, status] = useState("Loading workcell…");
+  const [message, status] = useState("Loading recording…");
   useEffect(() => {
     let done = false;
     let cleanup = () => {};
@@ -66,23 +66,25 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
   }
   return (
     <div className="kitchen-work">
-      <section>
+      <section aria-label={trial.title}>
         <div className="kitchen-stage">
           <canvas ref={canvas} aria-label={trial.title} />
           {message && <span>{message}</span>}
         </div>
         <div className="kitchen-info">
           <strong>
-            {frame[0]} · {frame[1].toFixed(2)} s
+            {frame[0]} · {frame[1].toFixed(2)} /{" "}
+            {trial.frames[end][1].toFixed(2)} s
           </strong>
           <span>
             {frame[16] ? "Both fingers in contact" : "No two-sided grip"}
           </span>
         </div>
         <label>
-          Replay
+          Playback position
           <input
             type="range"
+            aria-valuetext={`${frame[0]}, ${frame[1].toFixed(2)} seconds`}
             min={0}
             max={end}
             value={index}
@@ -100,13 +102,20 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
             {playing ? "Pause" : "Play"}
           </button>
           <button className="btn" onClick={() => jump(0)}>
-            Reset
+            Rewind
           </button>
+        </div>
+        <div className="kitchen-fields" role="group" aria-label="Jump to phase">
+          <strong>Jump to phase</strong>
           {trial.frames.map(
             ([name], i) =>
-              i > 0 &&
-              trial.frames[i - 1][0] !== name && (
-                <button className="btn" key={i} onClick={() => jump(i)}>
+              (i === 0 || trial.frames[i - 1][0] !== name) && (
+                <button
+                  className="btn"
+                  key={i}
+                  aria-current={frame[0] === name ? "step" : undefined}
+                  onClick={() => jump(i)}
+                >
                   {name}
                 </button>
               ),
@@ -119,27 +128,24 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
         />
       </section>
       <aside>
-        <h2>
-          {trial.success ? "Passed" : "Failed"} · {trial.title}
-        </h2>
+        <h2>{trial.title}</h2>
+        <p>
+          The blue pads are the gripper fingers. They move the object through
+          contact and friction. A separate motor opens any door or drawer.
+        </p>
+        <h2>Recorded result · {trial.success ? "Passed" : "Failed"}</h2>
         <p>Peak lift {(trial.lift * 1000).toFixed(1)} mm</p>
         <p>Two-sided grip while lifted {trial.held.toFixed(2)} s</p>
         <p>Final position error {(trial.error * 1000).toFixed(2)} mm</p>
-        <h2>About this replay</h2>
         <p>
-          Recorded in MuJoCo at a single station. Blue fingers are driven by
-          Cartesian servos. Powered joints open the fixture. The object moves
-          through contact and gravity.
-        </p>
-        <p>
-          Collision shapes simplify the visible meshes. This trial omits the
-          arm, mobile base and surrounding room.
+          These measurements cover the full recording. The simulation uses
+          simplified collision shapes and omits the robot arm and mobile base.
         </p>
       </aside>
     </div>
   );
 }
-export default function Tasks() {
+export default function KitchenReplays() {
   const [bundle, set] = useState<Bundle>(),
     [id, select] = useState("milk"),
     [error, fail] = useState(false);
@@ -157,31 +163,36 @@ export default function Tasks() {
   }, []);
   return (
     <main className="kitchen-designer">
-      <a className="back" href="/kitchens/">
-        ← Kitchen designer
+      <a className="back" href="/?section=downloads">
+        ← Downloads
       </a>
       <header>
-        <h1>Kitchen robot tasks</h1>
+        <div className="replay-intro">
+          <h1>Kitchen gripper replays</h1>
+          <p>
+            Each recording shows a single station simulated in MuJoCo. Playback
+            is independent of your room and robot settings.
+          </p>
+        </div>
         {bundle && (
-          <select
-            aria-label="Task"
-            value={id}
-            onChange={(e) => select(e.target.value)}
-          >
-            {Object.entries(bundle.trials).map(([k, r]) => (
-              <option key={k} value={k}>
-                {r.title}
-              </option>
-            ))}
-          </select>
+          <label className="replay-picker">
+            Recording
+            <select value={id} onChange={(e) => select(e.target.value)}>
+              {Object.entries(bundle.trials).map(([k, r]) => (
+                <option key={k} value={k}>
+                  {r.title}
+                </option>
+              ))}
+            </select>
+          </label>
         )}
       </header>
       {bundle ? (
         <Replay bundle={bundle} id={id} key={id} />
       ) : error ? (
-        "Could not load trials."
+        "Could not load recordings."
       ) : (
-        "Loading trials…"
+        "Loading recordings…"
       )}
     </main>
   );

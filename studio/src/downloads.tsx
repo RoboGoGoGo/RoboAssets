@@ -677,6 +677,16 @@ export function Downloads() {
         </Link>{" "}
         and export from Saved.
       </p>
+      <p>
+        <a className="link-text" href="/kitchens/tasks/">
+          Kitchen gripper replays
+        </a>{" "}
+        · Watch seven recorded MuJoCo simulations or{" "}
+        <a className="link-text" href="/kitchen-tasks.zip" download>
+          download the models and trajectories (ZIP)
+        </a>
+        .
+      </p>
       <div className="download-grid">
         <div className="archives">
           {catalog.downloads.map((pack) => {

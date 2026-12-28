@@ -159,3 +159,24 @@
   height: auto;
   border-radius: 6px;
 }
+
+.replay-intro {
+  flex: 1 1 32rem;
+}
+.replay-intro p {
+  color: var(--muted);
+  margin: 6px 0 0;
+  max-width: 64ch;
+}
+.kitchen-designer .replay-picker {
+  flex: 0 1 20rem;
+  max-width: 100%;
+}
+.replay-picker select {
+  min-width: 0;
+}
+.kitchen-fields .btn[aria-current="step"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--tint);
+}

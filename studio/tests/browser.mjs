@@ -485,6 +485,8 @@ try {
   );
   await link("Environments").click();
   await link("Open Neighborhood market").waitFor();
+  const replayLinks = page.locator('a[href="/kitchens/tasks/"]');
+  assert.equal(await replayLinks.count(), 0);
   const cover = page.locator(".card img").first();
   assert.deepEqual(
     await cover.evaluate(async (i) => {
@@ -505,6 +507,7 @@ try {
     await page.locator(".kitchen-info").innerText(),
     /One-wall · Compact/,
   );
+  assert.equal(await replayLinks.count(), 0);
   const cameras = page.locator(".camera-panel");
   async function checkGrid(width, count = 6) {
     const images = cameras.locator(
@@ -763,6 +766,18 @@ try {
     ]);
     assert.equal(sha256(readFileSync(await result.path())), pack.sha256);
   }
+  await link("Kitchen gripper replays").click();
+  await field("Recording").selectOption("fork");
+  await button("Lift").click();
+  assert.match(
+    await range("Playback position").getAttribute("aria-valuetext"),
+    /^Lift,/,
+  );
+  await button("Rewind").click();
+  assert.equal(await range("Playback position").inputValue(), "0");
+  await page.goto(origin + "/homes/?seed=2");
+  await field("Add robot").waitFor();
+  assert.equal(await replayLinks.count(), 0);
   await page.goto(origin + "/?q=frenchs+mustard");
   await link("Open French's Classic Yellow Mustard").click();
   await page

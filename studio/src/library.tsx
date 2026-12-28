@@ -563,10 +563,6 @@ export function Library() {
                   <a className="link-text" href="/homes/">
                     18 residential plans
                   </a>
-                  {" · "}
-                  <a className="link-text" href="/kitchens/tasks/">
-                    Robot tasks
-                  </a>
                 </>
               )}
               {models &&

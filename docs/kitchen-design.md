@@ -118,7 +118,7 @@ Use `ra.kitchen_recipe(seed)` to inspect choices without constructing meshes. Se
 
 ## Contact trials
 
-Open [Kitchen robot tasks](http://localhost:3019/kitchens/tasks/) to play, pause, scrub or reset seven measured trajectories. Retrieve a carton of milk, take a fork out of the top drawer, load or unload a ramekin, serve a bagel on a plate, clear a cup to the sink or put a tin in the cupboard. The blue pads are the gripper. Drag to orbit the view.
+In Studio, choose **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/tasks/)**. Each recording shows a separate simulated station and uses its own gripper and fixtures. Changing the room or adding a robot in the designer leaves the recordings unchanged. Choose a recording, then play, pause, rewind or jump to a phase. Retrieve a carton of milk, take a fork out of the top drawer, load or unload a ramekin, serve a bagel on a plate, clear a cup to the sink or put a tin in the cupboard. The blue pads are the gripper. Drag to orbit the view.
 
 Install the `tasks` extra and run `python examples/run_kitchen_tasks.py`. With the exchange extra installed, append `--export studio/public/kitchen-tasks.zip` to refresh the replays. Tests include a negative control for every transfer with the fingers held open.
 

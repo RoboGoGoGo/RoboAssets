@@ -163,9 +163,6 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         <a className="btn" href={home ? "/kitchens/" : "/homes/"}>
           {home ? "Kitchen designer" : "Residential rooms"}
         </a>
-        <a className="btn" href="/kitchens/tasks/">
-          Robot tasks
-        </a>
         <button
           className="btn"
           onClick={() =>
