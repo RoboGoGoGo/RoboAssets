@@ -93,3 +93,28 @@ def test_lift_acceleration_can_exceed_the_static_margin():
     assert 0 < fast[280].lift - fast[280].height < trial.jaws.pad_height / 2
     assert fast[280].height == pytest.approx(0.078781, abs=1e-6)
     assert trial.cycle(height=0.16)[280].state == "lost"
+
+
+def test_surface_grasp_release_and_replay():
+    import csv
+    from hashlib import sha256
+    from pathlib import Path
+
+    ledger = Path(__file__).parents[1] / "docs/reviews/surface-grasps.csv"
+    with ledger.open() as file:
+        rows = list(csv.DictReader(file))
+    assert len({r["id"] for r in rows}) == len(rows) == 1707
+    for row in rows:
+        name = row["id"]
+        stock = ra.load(name)
+        fixed = ra.surface_grasp(name)
+        assert replace(fixed, sites=stock.sites) == stock
+        for asset, field in ((stock, "native_sha256"), (fixed, "corrected_sha256")):
+            packet = ra.ggg.dumps(asset, inline=True)
+            assert sha256(packet).hexdigest() == row[field]
+            assert ra.ggg.loads(packet) == asset
+        trial = ra.ParallelGrip().bind(fixed)
+        assert trial.span * 1000 == pytest.approx(float(row["span_mm"]), abs=0.00006)
+        assert float(row["after_mm"]) <= 0.01
+    with pytest.raises(KeyError):
+        ra.surface_grasp("unknown")

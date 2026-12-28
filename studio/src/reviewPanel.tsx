@@ -1,3 +1,4 @@
+import { hasSurfaceGrasp } from "./surfaceGrasps";
 import { useMemo } from "react";
 import { defaultWidth } from "../../browser/designs";
 import checks from "../data/geometry-checks.json";
@@ -121,6 +122,7 @@ export function ElectronicsNote({ item }: { item: Model }) {
 type SurfaceCheck = { gaps?: number[]; collapsed?: number; missing?: boolean };
 const surfaces: Record<string, SurfaceCheck> = { ...checks, ...productChecks };
 export function graspWarning(item: Model) {
+  if (hasSurfaceGrasp(item.name)) return "Using mesh contacts.";
   const gaps = surfaces[item.name]?.gaps ?? notes[item.name]?.gaps;
   if (gaps?.some((x) => x > 1))
     return `Stock grasp point is ${Math.max(...gaps)} mm from the mesh.`;
@@ -134,6 +136,14 @@ export function inspectedProduct(item: Model) {
 
 function GeometryCheck({ item }: { item: Model }) {
   const check = surfaces[item.name];
+  if (hasSurfaceGrasp(item.name))
+    return (
+      <p>
+        Grip test uses mesh contacts within 0.01 mm of the surface. Download
+        Surface GGG to use them in Python. The original GGG retains the stock
+        annotations.
+      </p>
+    );
   if (!check) return null;
   const gaps = check.gaps;
   return (

@@ -46,7 +46,7 @@ def digest(data):
 
 
 @njit(cache=True)
-def contacts(tris):
+def contacts(tris, bounded=False, long_axis_penalty=0.0):
     # Raycast through both horizontal axes. Prefer separated surface contacts near
     # the center of the support envelope. Never place a site in an empty hole.
     best = -1.0e9
@@ -75,9 +75,10 @@ def contacts(tris):
                     hit = (1 - u - v) * t[0, axis] + u * t[1, axis] + v * t[2, axis]
                     lo = min(lo, hit)
                     hi = max(hi, hit)
-                if hi - lo < 0.001:
+                if hi - lo < 0.001 or (bounded and (lo < -1 or hi > 1)):
                     continue
                 score = hi - lo - 0.45 * (abs(x) + abs(y)) - 0.2 * abs(lo + hi)
+                score -= axis * long_axis_penalty
                 if score > best:
                     best = score
                     pair[0, axis] = lo

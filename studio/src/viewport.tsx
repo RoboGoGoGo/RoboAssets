@@ -1,3 +1,4 @@
+import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
@@ -70,7 +71,7 @@ export function Viewport({
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
-        ? gripTarget(asset.model, viewer.proxy, settings.edits)
+        ? gripTarget(surfaceModel(asset.model), viewer.proxy, settings.edits)
         : undefined,
     [asset, viewer, settings.edits],
   );

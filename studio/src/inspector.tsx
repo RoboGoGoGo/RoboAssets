@@ -1,3 +1,4 @@
+import { hasSurfaceGrasp, surfaceGGG } from "./surfaceGrasps";
 import { physicalChanges } from "./edits";
 import type { useFurniture } from "./useFurniture";
 import { motionLabel } from "./furniture";
@@ -556,6 +557,19 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
           {item.kind === "model" ? "GGG" : "Layout JSON"}
         </button>
       </div>
+      {asset.model && hasSurfaceGrasp(asset.model.name) && (
+        <div>
+          <button
+            className="btn"
+            onClick={() =>
+              download(surfaceGGG(asset.native), item.name + ".surface.ggg")
+            }
+          >
+            <Download size={16} />
+            Surface GGG · Grip test contacts
+          </button>
+        </div>
+      )}
       {asset.rig && asset.urdf ? (
         <>
           <div>

@@ -1,0 +1,131 @@
+"""Recheck active grasp findings against installed Studio meshes, in metres."""
+
+import base64
+import csv
+import gzip
+import io
+import json
+import zlib
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from hashlib import sha256
+
+import numpy as np
+import trimesh
+from export_parts import ROOT, contacts
+
+import roboassets as ra
+
+folder = ROOT / "studio/public/catalog"
+packets = folder / "0.21.0"
+
+
+def check(name):
+    row = {
+        "id": name,
+        "before_mm": "",
+        "after_mm": "",
+        "span_mm": "",
+        "glb_sha256": "",
+        "native_sha256": "",
+        "corrected_sha256": "",
+        "result": "",
+    }
+
+    def done(result, pts=None):
+        row["result"] = result
+        return row, pts
+
+    p = json.loads((packets / f"{name}.json").read_bytes())
+    raw = base64.b64decode(p["native"])
+    model = ra.ggg.loads(raw)
+    bodies = [b for b in model.parts if b.collision]
+    if len(bodies) != 1 or not model.movable or model.joints or p.get("rig") or bodies[0].mass <= 0:
+        return done("outside guided grip")
+    part = bodies[0]
+    glb = zlib.decompress(base64.b64decode(p["file"]))
+    row.update(glb_sha256=sha256(glb).hexdigest(), native_sha256=sha256(raw).hexdigest())
+    m = trimesh.load_scene(
+        io.BytesIO(glb), file_type="glb", process=False, skip_materials=True
+    ).to_mesh()
+    m.vertices = m.vertices[:, [0, 2, 1]] * [1, -1, 1]
+    m.update_faces(m.nondegenerate_faces(height=1e-9))
+    mm = m.copy().apply_scale(1000)
+
+    def gap(targets):
+        _, dist, _ = trimesh.proximity.closest_point_naive(mm, np.array(targets) * 1000)
+        return float(dist.max())
+
+    try:
+        stock = ra.ParallelGrip().bind(model)
+    except ValueError:
+        stock = None
+    if stock:
+        row["before_mm"] = round(gap([stock.left, stock.right]), 5)
+        if row["before_mm"] <= 1:
+            return done("stock within 1 mm")
+    v = (m.triangles - part.center) / part.half
+    axes = [1, 0, 2] if part.half[1] < part.half[0] else [0, 1, 2]
+    size_ratio = part.half[axes[0]] / part.half[axes[1]]
+    try:
+        pair = (
+            contacts(v[:, :, axes].copy(), bounded=True, long_axis_penalty=1 - size_ratio)[:, axes]
+            .clip(-1, 1)
+            .round(8)
+        )
+    except ValueError:
+        return done("no through ray")
+    sites = [
+        ra.Site(side, part.name, ("grasp",), tuple(point))
+        for side, point in zip(("grasp_left", "grasp_right"), pair, strict=True)
+    ]
+    corrected = replace(
+        model,
+        sites=tuple(s for s in model.sites if s.name not in ("grasp_left", "grasp_right"))
+        + tuple(sites),
+    )
+    trial = ra.ParallelGrip().bind(corrected)
+    error = gap([trial.left, trial.right])
+    row.update(after_mm=round(error, 6), span_mm=round(trial.span * 1000, 4))
+    if not error <= 0.01:
+        return done("proxy mismatch")
+    saved = ra.ggg.dumps(corrected, inline=True)
+    assert ra.ggg.loads(saved) == corrected
+    row["corrected_sha256"] = sha256(saved).hexdigest()
+    return done("surface pair", [part.name, *pair.tolist()])
+
+
+if __name__ == "__main__":
+    names = set()
+    for f in ("real-products", "remaining-grasps", "ikea-grasps"):
+        with open(ROOT / f"docs/reviews/{f}.csv") as reader:
+            for r in csv.DictReader(reader):
+                if max(float(r.get(side + "_gap_mm") or 0) for side in ("left", "right")) > 1 or (
+                    f == "real-products" and r["pair"] == "missing"
+                ):
+                    names.add(r["id"])
+    active = {
+        i["name"]
+        for i in json.load(gzip.open(folder / "index.gz"))["items"]
+        if i.get("quality", {}).get("status") == "active"
+    }
+    names = sorted(names & active)
+    print(len(names), flush=True)
+    pairs = {}
+    with (
+        ProcessPoolExecutor(6) as pool,
+        open(ROOT / "docs/reviews/surface-grasps.csv", "w") as file,
+    ):
+        for i, (row, pts) in enumerate(pool.map(check, names, chunksize=6)):
+            if not i:
+                out = csv.DictWriter(file, fieldnames=list(row), lineterminator="\n")
+                out.writeheader()
+            out.writerow(row)
+            if pts:
+                pairs[row["id"]] = pts
+            if i % 200 == 0:
+                print(i, len(pairs), flush=True)
+    print(len(pairs))
+    (ROOT / "src/roboassets/data/surface-grasps.json").write_text(
+        json.dumps(pairs, sort_keys=True, separators=(",", ":")) + "\n"
+    )

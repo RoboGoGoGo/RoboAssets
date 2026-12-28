@@ -21,7 +21,7 @@ The default trial uses a maximum opening of 85 mm, 10 N per jaw and an 80 mm lif
 
 ## Find an eligible model
 
-Across both libraries, **14,565 presets** support the guided lift. These counts include each stocked size. A single Studio card can offer several sizes and head choices.
+The original release supplied **14,565 presets** with paired lift sites. Studio now adds 12 pairs to the Active presets below. These counts include each stocked size. A single Studio card can offer several sizes and head choices.
 
 | Studio scope | Free objects with Drop test | Also offer Grip test |
 | --- | ---: | ---: |
@@ -30,6 +30,12 @@ Across both libraries, **14,565 presets** support the guided lift. These counts 
 | Total | 18,853 | 14,565 |
 
 Python lists 18,873 free bodies. Studio treats 20 of those as articulated robot or hand rigs. The remaining free objects need a distinct, level pair of grasp sites for the grip control to appear. A warning about a stock site gives its distance from the released mesh in millimetres.
+
+## Mesh contacts
+
+Studio automatically uses corrected contacts on [1,707 Active presets](reviews/surface-grasps.csv). Of those, 1,695 had at least one stock point more than 1 mm from the mesh and 12 lacked a usable pair. Choose **Surface GGG** for the stock model with corrected sites. **GGG** and `ra.load` preserve the original release. In Python, use `ra.ParallelGrip().bind(ra.surface_grasp("face_cleanser"))` after importing `roboassets as ra`. Names outside this review raise `KeyError`.
+
+[Reproduce the check](../tools/construction/surface_grasps.py) with a prepared Studio catalog, NumPy, trimesh and Numba. It intersects horizontal rays with the released triangles, favors the narrow axis and verifies both resulting sites against the mesh in millimetres. All pairs are within 0.01 mm and 487 fit an 85 mm opening. Width alone cannot establish a stable hold. Mass, friction, the collision envelope and visual geometry are unchanged.
 
 ## Python
 
@@ -90,7 +96,7 @@ The lift models a vertically guided object with a single massive collider and a 
 
 ### Restored product check
 
-Under the default test settings, 1,813 of the [1,829 restored products](reviews/real-products.md) had a usable pair. Of these, 1,097 exceeded the opening, 700 followed the pads, 15 lost contact and one slipped within the pads. Of the 700 that followed, 271 had a recorded gap over 1 mm between a site and the visible mesh. Studio displays a warning for these. The 16 products without a distinct level pair have no grip control.
+Under the default test settings, 1,813 of the [1,829 restored products](reviews/real-products.md) had a usable pair. Of these, 1,097 exceeded the opening, 700 followed the pads, 15 lost contact and one slipped within the pads. Of the 700 that followed, 271 had a recorded gap over 1 mm between a site and the visible mesh. These are baseline results with stock annotations. The mesh update supplies 12 of the 16 missing pairs.
 
 Try the [Dash hand blender](http://127.0.0.1:3019/?id=pbr_dash_chef_series_hand_blender). At the same 10 N per jaw, a 20 mm lift tracks the pads. At 80 mm it slips about 1.22 mm. At 160 mm it loses contact. All three motions take 750 ms, so the longer lifts require more acceleration.
 

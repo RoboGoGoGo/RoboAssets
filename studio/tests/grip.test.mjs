@@ -124,3 +124,30 @@ test("the same static grip slips under greater lift acceleration", () => {
   assert.ok(Math.abs(end(0.08).height - 0.078781) < 1e-6);
   assert.equal(end(0.16).state, "lost");
 });
+
+import { surfaceModel, surfaceGGG } from "../src/surfaceGrasps.ts";
+import pairs from "../../src/roboassets/data/surface-grasps.json" with { type: "json" };
+
+test("mesh contacts support guided lifts and editable GGG without modifying stock", () => {
+  assert.equal(Object.keys(pairs).length, 1707);
+  for (const [name, [part, left, right]] of Object.entries(pairs)) {
+    const { native } = JSON.parse(
+      readFileSync(`public/catalog/${catalog.version}/${name}.json`),
+    );
+    const data = Buffer.from(native, "base64");
+    const { asset: model } = JSON.parse(inflateSync(data.subarray(6)));
+    const fixed = surfaceModel(model);
+    assert.notEqual(fixed, model, name);
+    const proxy = dropProxy(items.get(name), { model: fixed, joints: [] });
+    assert.equal(proxy?.name, part, name);
+    const trial = gripTarget(fixed, proxy);
+    assert.ok(trial?.span > 0, name);
+    assert.deepEqual(
+      fixed.sites.slice(-2).map((s) => s.offset),
+      [left, right],
+    );
+    const text = JSON.parse(new TextDecoder().decode(surfaceGGG(data)));
+    assert.deepEqual(text.inline.asset, JSON.parse(JSON.stringify(fixed)));
+    assert.deepEqual(model, JSON.parse(inflateSync(data.subarray(6))).asset);
+  }
+});

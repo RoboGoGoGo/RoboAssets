@@ -1,9 +1,12 @@
 """Guided vertical lift at a pair of authored grasp sites. SI units throughout."""
 
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, replace
+from functools import lru_cache
+from importlib.resources import files
 from math import dist, isfinite, sqrt
 
-from .model import Asset
+from .model import Asset, Site
 from .scene import Place
 
 _PAIRS = (("grasp_left", "grasp_right"), ("left_side", "right_side"))
@@ -154,3 +157,25 @@ class GripTrial:
                 self.step(gap=gap, lift=height * u * u * (3 - 2 * u), squeeze=50 <= tick <= 280)
             )
         return tuple(frames)
+
+
+@lru_cache(maxsize=1)
+def _surface_pairs():
+    return json.loads(files("roboassets").joinpath("data/surface-grasps.json").read_text("utf8"))
+
+
+def surface_grasp(name: str) -> Asset:
+    """Load a reviewed stock preset with Studio's mesh contacts, or raise KeyError."""
+    from .library import load
+
+    part, left, right = _surface_pairs()[name]
+    asset = load(name)
+    keep = tuple(site for site in asset.sites if site.name not in _PAIRS[0])
+    return replace(
+        asset,
+        sites=(
+            *keep,
+            Site("grasp_left", part, ("grasp",), left),
+            Site("grasp_right", part, ("grasp",), right),
+        ),
+    )
