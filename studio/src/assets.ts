@@ -292,6 +292,11 @@ objects = ra.place_environment(
     widths_mm={"${instance}": ${width}},
 )`;
   }
+  if (item.kind === "model" && item.supplement === "props")
+    return `from roboassets import props
+
+model = props.load("${item.name}")
+obj = props.visual("${item.name}")  # GLB bytes from the local pack`;
   if (item.kind === "model" && item.supplement === "construction")
     return `from roboassets import construction_parts
 

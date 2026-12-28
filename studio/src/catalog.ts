@@ -366,6 +366,27 @@ const overrides: Record<string, Category> = {
 };
 export function category(model: Model): Category {
   const f = model.family;
+  if (model.supplement === "props") {
+    const group = f.slice("props_".length);
+    if (["tables", "shelving", "seating"].includes(group)) return "furniture";
+    if (
+      [
+        "kitchen_wood",
+        "tableware",
+        "glassware",
+        "cookware",
+        "utensils",
+      ].includes(group)
+    )
+      return "kitchen";
+    if (["groceries", "bakery", "packaging"].includes(group))
+      return "groceries";
+    if (["playthings", "animal_figures", "music", "sports"].includes(group))
+      return "leisure";
+    if (group === "hand_tools") return "tools";
+    if (group === "storage") return "storage";
+    return "household";
+  }
   if (model.supplement === "construction") return "hardware";
   if (f.endsWith("_fleet")) return "vehicles";
   if (f.endsWith("_cases")) return "storage";
@@ -508,6 +529,8 @@ export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
 export const holds = {
+  props:
+    "Rigid visual prop with estimated dimensions, mass and material. Its box collider fills openings and gaps.",
   construction:
     "Rigid construction part with estimated mass and a box collider. Openings and sockets are filled in the physics model.",
   furnished: "Furniture includes separate objects or equipment",
@@ -520,6 +543,7 @@ export const holds = {
 } as const;
 export type CatalogStatus = "active" | keyof typeof holds;
 export const reasons = {
+  props: "Everyday props",
   construction: "Construction parts",
   review: "Geometry & product",
   grasp: "Grasp points",

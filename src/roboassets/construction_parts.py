@@ -53,7 +53,11 @@ def load(name):
 
 def visual(name):
     """Read the attributed GLB from a local pack and check its digest."""
-    row = _rows()[name]
+    return _visual(_rows()[name])
+
+
+def _visual(row):
+    name = row["name"]
     root = Path(os.environ.get("ROBOASSETS_PACKS", Path(__file__).resolve().parents[2] / "docs"))
     path = root / f"{row['pack']}-0.21.0.zip"
     if not path.is_file():

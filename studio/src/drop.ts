@@ -33,7 +33,13 @@ export async function simulateDrop(
   const world = new R.World({ x: 0, y: -9.81, z: 0 });
   try {
     world.timestep = 1 / hz;
-    world.lengthUnit = Math.max(...part.size);
+    // On slender boxes, scale contact tolerances to the footprint.
+    // Full height can leave the base rocking. Keep a centimetre floor so
+    // millimetre-thin keys can still reach free-fall speed before impact.
+    world.lengthUnit =
+      c !== undefined && c > 5 * Math.min(a, b)
+        ? Math.max(0.01, Math.min(a, b))
+        : Math.max(...part.size);
     const body = world.createRigidBody(
       R.RigidBodyDesc.dynamic()
         .setTranslation(0, height + reach, 0)

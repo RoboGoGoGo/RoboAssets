@@ -277,6 +277,11 @@ export function ReviewNote({
       )}
       {(active || reason === "review") && <GeometryCheck item={item} />}
       <p>{guidance[reason]}</p>
+      {reason === "props" && item.pack && (
+        <a className="link-text" download href={catalog.base + item.pack}>
+          Download this pack of 45 props
+        </a>
+      )}
       {reason === "construction" && item.pack && (
         <a className="link-text" download href={catalog.base + item.pack}>
           Download this pack of 200 parts

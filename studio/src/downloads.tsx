@@ -725,6 +725,13 @@ export function Downloads() {
           })}
         </div>
         <aside className="guide">
+          <h2>Everyday props</h2>
+          <p>
+            Open an <Link to={{ reuse: "props" }}>Extended prop</Link> for its
+            pack of 45 rigid models, previews, source credits and estimated
+            dimensions.
+          </p>
+          <hr />
           <h2>Construction parts</h2>
           <p>
             Open a <Link to={{ reuse: "construction" }}>construction part</Link>{" "}

@@ -27,10 +27,16 @@ try {
     "Downloads",
   ]);
   await main.getByText("Extended Models", { exact: true }).click();
-  await link("All extended models 13,722").waitFor();
+  await link("All extended models 15,747").waitFor();
   assert.equal(await page.locator("h1").innerText(), "Extended Models");
   await page.waitForTimeout(600);
   await capture("archive");
+  await link("Everyday props 2,025").click();
+  await page.locator(".card h3 a").first().click();
+  await page
+    .getByRole("link", { name: "Download this pack of 45 props" })
+    .waitFor();
+  await main.getByText("Extended Models", { exact: true }).click();
   await link("Construction parts 2,400").click();
   await page.getByRole("searchbox").fill("ldraw_6572");
   await page.locator(".card h3 a").first().click();

@@ -18,8 +18,9 @@ const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
 test("extended counts track filters and every distinct design", () => {
   assert.deepEqual(extendedCounts(browse("extended")), {
-    extended: 13722,
+    extended: 15747,
     construction: 2400,
+    props: 2025,
     review: 123,
     grid: 7700,
     furnished: 401,
@@ -83,8 +84,12 @@ test("Furniture keeps every unoccupied design and archives bundled props", () =>
   const list = (reuse) =>
     c.search({ category: "furniture", reuse }, new Set()).result;
   const extended = list("extended");
-  assert.equal(extended.length, 401);
-  assert.deepEqual(extended, list("furnished"));
+  assert.equal(list("props").length, 317);
+  assert.equal(extended.length, 401 + 317);
+  assert.deepEqual(
+    extended.filter((i) => i.supplement !== "props"),
+    list("furnished"),
+  );
   assert.equal(list().length, 2193);
   const props = new Set([
     "floral_counters",
@@ -96,7 +101,7 @@ test("Furniture keeps every unoccupied design and archives bundled props", () =>
     const bundled = props.has(item.family) || item.name === "tv_stand";
     assert.equal(
       item.quality.status,
-      bundled ? "furnished" : "active",
+      item.supplement === "props" ? "props" : bundled ? "furnished" : "active",
       item.name,
     );
   }

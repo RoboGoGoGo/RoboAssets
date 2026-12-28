@@ -5,6 +5,8 @@ import type { Item, Model, Route } from "./catalog.ts";
 import { holds, normalizeScope } from "./catalog.ts";
 
 export const guidance = {
+  props:
+    "Try a grip, lift or drop with the rigid proxy. Details and controls are fixed. Check scale and support before using the mesh for a task.",
   construction:
     "Inspect the CAD mesh and collision box, or try a drop or grip test. These individual pieces do not simulate snapping or assembled joints.",
   review:

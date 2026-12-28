@@ -13,16 +13,37 @@ export const constructionPacks = Array.from(
   (_, i) => "construction" + String(i + 1).padStart(2, "0"),
 );
 
-export function addConstruction(index, folder, version, write) {
-  const rows = JSON.parse(readFileSync(ledger, "utf8"));
+export const propsLedger = "../src/roboassets/data/props.json";
+export const propsPacks = Array.from(
+  { length: 45 },
+  (_, i) => "props" + String(i + 1).padStart(2, "0"),
+);
+
+export function addSupplements(index, folder, version, write) {
+  add(
+    index,
+    folder,
+    version,
+    write,
+    ledger,
+    constructionPacks,
+    "construction",
+    200,
+  );
+  add(index, folder, version, write, propsLedger, propsPacks, "props", 45);
+}
+
+function add(index, folder, version, write, source, packs, supplement, size) {
+  const props = supplement === "props";
+  const rows = JSON.parse(readFileSync(source, "utf8"));
   const names = new Set(index.map((r) => r.name));
   const entries = [];
-  for (const pack of constructionPacks) {
+  for (const pack of packs) {
     const file = pack + "-" + version + ".zip";
     const bytes = readFileSync("../docs/" + file);
     const members = unzipSync(bytes);
     const batch = rows.filter((row) => row.pack === pack);
-    assert.equal(batch.length, 200);
+    assert.equal(batch.length, size);
     assert.deepEqual(
       JSON.parse(Buffer.from(members["index.json"]).toString()),
       batch,
@@ -30,7 +51,12 @@ export function addConstruction(index, folder, version, write) {
     write(folder + "/" + file, bytes);
     for (const r of batch) {
       const { name, family, title, creator, path } = r;
-      assert(/^ldraw_[0-9]+[a-z]?$/.test(name) && !names.has(name), name);
+      assert(
+        (props ? /^prop_[a-z0-9_]+_[a-f0-9]{8}$/ : /^ldraw_[0-9]+[a-z]?$/).test(
+          name,
+        ) && !names.has(name),
+        name,
+      );
       names.add(name);
       const member = (ext, hash) => {
         const data = Buffer.from(members[name + "." + ext]);
@@ -61,13 +87,13 @@ export function addConstruction(index, folder, version, write) {
         name,
         family,
         title,
-        supplement: "construction",
+        supplement,
         pack: file,
         size: r.size.map((x) => +(x * 1000).toFixed(4)),
         motion: "free",
-        environment: "workshop",
+        environment: props ? "home" : "workshop",
         interactions: ["grasp", "place"],
-        materials: ["plastic"],
+        materials: [props ? r.material : "plastic"],
         mechanisms: [],
         behavior: null,
         components: [],
@@ -76,26 +102,34 @@ export function addConstruction(index, folder, version, write) {
           grade: "Q0",
           kind: "model",
           group: family + "/" + name,
-          definition: "data/construction.json",
+          definition: "data/" + supplement + ".json",
           collection: "simulation",
           product_variants: [],
           references: [],
-          added_batch: pack === "construction12" ? 72 : 71,
-          status: "construction",
+          added_batch: props ? 73 : pack === "construction12" ? 72 : 71,
+          status: supplement,
           mass: r.mass * 1000,
           colliders: 1,
           sites: 2,
           annotation: null,
-          origin: {
-            kind: "adapted",
-            creator,
-            source: "https://library.ldraw.org/library/official/" + path,
-            license: "CC BY 4.0",
-            note:
-              "LDraw · " +
-              creator +
-              ". Converted to metres, triangulated and recolored. The GLB includes contributor credits.",
-          },
+          origin: props
+            ? {
+                kind: "adapted",
+                creator,
+                source: r.source,
+                license: r.license,
+                note: r.original + " · " + r.changes,
+              }
+            : {
+                kind: "adapted",
+                creator,
+                source: "https://library.ldraw.org/library/official/" + path,
+                license: "CC BY 4.0",
+                note:
+                  "LDraw · " +
+                  creator +
+                  ". Converted to metres, triangulated and recolored. The GLB includes contributor credits.",
+              },
         },
       });
     }

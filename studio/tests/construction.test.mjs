@@ -26,7 +26,7 @@ test("construction parts are searchable in Extended and absent from Active", () 
   assert.equal(new Set(parts.map((i) => i.family)).size, 64);
   assert.equal(search("").length, 9463);
   assert(!search("").some((i) => i.supplement === "construction"));
-  const newest = search("?reuse=extended&sort=latest").slice(0, parts.length);
+  const newest = search("?reuse=construction&sort=latest");
   assert.deepEqual(new Set(newest), new Set(parts));
   const additions = search("?reuse=extended&q=construction12");
   assert.equal(additions.length, 200);

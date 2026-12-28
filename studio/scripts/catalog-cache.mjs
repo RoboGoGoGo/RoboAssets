@@ -1,4 +1,9 @@
-import { constructionPacks, ledger } from "./construction.mjs";
+import {
+  constructionPacks,
+  ledger,
+  propsLedger,
+  propsPacks,
+} from "./construction.mjs";
 import {
   workbenchPacks,
   originalPacks,
@@ -20,6 +25,7 @@ export function catalogState(version) {
     "scripts/prepare.mjs",
     "scripts/construction.mjs",
     ledger,
+    propsLedger,
     "public/reviews/striking-studies.zip",
     "scripts/release.mjs",
     "../browser/unpack.mjs",
@@ -37,6 +43,7 @@ export function catalogState(version) {
     `../docs/studio-meshes-${version}.json.gz`,
     ...[
       ...constructionPacks,
+      ...propsPacks,
       "browser",
       "robots",
       "visuals",
@@ -132,13 +139,14 @@ export function workbenchRefresh(stamp, state, folder) {
       JSON.stringify(
         JSON.parse(snapshot).filter(
           ([path]) =>
-            !/^\.\.\/docs\/(workbench[0-9]*|construction[0-9]+|quality|catalog)-[0-9.]+\.zip$/.test(
+            !/^\.\.\/docs\/(workbench[0-9]*|construction[0-9]+|props[0-9]+|quality|catalog)-[0-9.]+\.zip$/.test(
               path,
             ) &&
             ![
               "scripts/catalog-cache.mjs",
               "scripts/construction.mjs",
               ledger,
+              propsLedger,
               "../src/roboassets/data/catalog_status.json",
               "../src/roboassets/data/active_reviews.json",
             ].includes(path),

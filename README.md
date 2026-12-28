@@ -14,7 +14,9 @@
 
 [Operate 828 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
-[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **13,722 entries** in Studio. The [2,400 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the new parts and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
+[Browse 2,025 everyday props](http://localhost:3019/?reuse=props) in 26 families, including cookware, seating, hand tools and animal figures. Try a guided lift or drop and download a pack of 45. [Python examples, credits and collision limits](docs/props.md) cover estimated scale, mass and rigid boxes.
+
+[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **15,747 entries** in Studio. The 2,025 everyday props and [2,400 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the parts, `roboassets.props.names()` for the props and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 Open [Laboratory models](http://127.0.0.1:3019/?lab=all) under **Models** for 137 trials in 131 groups. In local Studio with RoboPhysics, change the inputs of a [cooperative lift](http://127.0.0.1:3019/?lab=team_lift), run from reset and compare the sensor traces. [Downloads](docs/lab-models.md#laboratory-models-in-studio) include the model, task and two offline recordings.
 
@@ -182,7 +184,7 @@ Each preset belongs to one collection. The counts below include Extended Models 
 | --- | --- | ---: | --- |
 | [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. The default [Active view](http://127.0.0.1:3019/?collection=products) groups shared constructions into 5,230 cards. [See how to select a variant](docs/reviews/real-products.md#using-a-model). |
 | [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,088 | Adjustable widths, interchangeable grips, storage cases and configurable trucks. |
-| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 13,569 | 11,169 base models including fixtures, robots and scene props, plus 2,400 [construction parts](docs/construction.md). |
+| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 15,594 | 11,169 base models including fixtures, robots and scene props, plus 2,400 [construction parts](docs/construction.md) and 2,025 [everyday props](docs/props.md). |
 
 ```python
 import roboassets as ra

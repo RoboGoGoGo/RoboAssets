@@ -59,6 +59,8 @@ test("a warm launch requires matching inputs and a complete catalog", (t) => {
   assert(!change("scripts/prepare.mjs"));
   assert(change("../docs/workbench-0.21.0.zip", workbenchRefresh));
   assert(change("../docs/quality-0.21.0.zip", workbenchRefresh));
+  assert(change("../docs/props45-0.21.0.zip", workbenchRefresh));
+  assert(change("../src/roboassets/data/props.json", workbenchRefresh));
   assert(change("../docs/construction12-0.21.0.zip", workbenchRefresh));
   assert(change("../src/roboassets/data/construction.json", workbenchRefresh));
   assert(!change("../docs/construction12-0.21.0.zip", statusRefresh));

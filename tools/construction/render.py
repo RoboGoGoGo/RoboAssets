@@ -41,9 +41,10 @@ def smooth(vertices, ids, count):
 
 
 @njit(cache=True)
-def paint(screen, normals, rgb):
+def paint(screen, normals, rgb, uv=None, atlas=None):
     depth = np.full((720, 960), -1e6, np.float32)
     light = np.zeros((720, 960, 2), np.float32)
+    color = np.empty((720, 960, 3), np.uint8)
     for i, t in enumerate(screen):
         x, y, z = t[0]
         a, b, c = t[1] - t[0]
@@ -65,6 +66,29 @@ def paint(screen, normals, rgb):
                 dist = z + u * c + v * f
                 if dist <= depth[iy, ix]:
                     continue
+                if uv is not None and atlas is not None:
+                    tx = 0
+                    ty = 0
+                    if uv[i, 0, 2] >= 0:
+                        tx = int(
+                            ((1 - u - v) * uv[i, 0, 0] + u * uv[i, 1, 0] + v * uv[i, 2, 0])
+                            % 1
+                            * uv[i, 0, 3]
+                        )
+                        ty = int(uv[i, 0, 2]) + int(
+                            (1 - ((1 - u - v) * uv[i, 0, 1] + u * uv[i, 1, 1] + v * uv[i, 2, 1]))
+                            % 1
+                            * uv[i, 0, 4]
+                        )
+                    for k in range(3):
+                        shade = (
+                            (1 - u - v) * uv[i, 0, 5 + k]
+                            + u * uv[i, 1, 5 + k]
+                            + v * uv[i, 2, 5 + k]
+                        )
+                        if uv[i, 0, 2] >= 0:
+                            shade *= atlas[ty, tx, k] / 255
+                        color[iy, ix, k] = min(255, max(0, shade))
                 depth[iy, ix] = dist
                 n = normals[i]
                 nx = (1 - u - v) * n[0, 0] + u * n[1, 0] + v * n[2, 0]
@@ -96,16 +120,22 @@ def paint(screen, normals, rgb):
                             occlusion += min(1.0, diff / (radius * 2.5)) * 0.024
             for k in range(3):
                 result[iy, ix, k] = min(
-                    255, (rgb[k] * light[iy, ix, 0] + light[iy, ix, 1]) * (1 - occlusion)
+                    255,
+                    (
+                        (rgb[k] if uv is None else color[iy, ix, k]) * light[iy, ix, 0]
+                        + light[iy, ix, 1]
+                    )
+                    * (1 - occlusion),
                 )
             result[iy, ix, 3] = 255
     return result
 
 
-def preview(vertices, normals, color):
+def preview(vertices, normals, color, uv=None, atlas=None, angle=None):
     flat = vertices.reshape(-1, 3)
     # Face the longer horizontal dimension toward the camera.
-    angle = 0.58 if np.ptp(flat[:, 0]) >= np.ptp(flat[:, 1]) else 1.03
+    if angle is None:
+        angle = 0.58 if np.ptp(flat[:, 0]) >= np.ptp(flat[:, 1]) else 1.03
     c, s = np.cos(angle), np.sin(angle)
     h = 0.55
     up = np.sqrt(1 - h * h)
@@ -115,7 +145,11 @@ def preview(vertices, normals, color):
     projected *= min(838 / np.ptp(projected[:, 0]), 610 / np.ptp(projected[:, 1]))
     projected += [480, 360, 0]
     rgba = paint(
-        projected.reshape(-1, 3, 3), (normals @ basis.T).reshape(-1, 3, 3), np.asarray(color)
+        projected.reshape(-1, 3, 3),
+        (normals @ basis.T).reshape(-1, 3, 3),
+        np.asarray(color),
+        uv,
+        atlas,
     )
     img = Image.fromarray(rgba).resize((480, 360), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
