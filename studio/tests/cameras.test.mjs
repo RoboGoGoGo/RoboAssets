@@ -5,11 +5,12 @@ import * as T from "three";
 import {
   observe,
   defaults,
+  resolutions,
   frustumGuide,
   parseSettings,
   neutral,
 } from "../src/observation.ts";
-import { sensorFrame, imagePixels } from "../src/sensorFrame.ts";
+import { cameraGrid, sensorFrame, imagePixels } from "../src/sensorFrame.ts";
 import { buildRoom } from "../src/kitchenView.ts";
 import { readKitchen, decodeKitchen, arrangePlan } from "../src/kitchen.ts";
 import { decodeTrials, workcell } from "../src/kitchenTasks.ts";
@@ -41,6 +42,7 @@ test("Pinhole visibility, occlusion, metric depth and lens collisions", () => {
     return sensorFrame(snapshot, {
       ...defaults,
       camera: "Station",
+      width: resolutions.VLA,
       ...options,
     });
   };
@@ -204,3 +206,78 @@ test("Fixed kitchens carry both cameras through authored poses in the scaled vie
       assembly.dispose();
     }
   }));
+
+test("Camera grid publishes complete Demo and VLA sets, coalesces playback and cancels pending views", () => {
+  const root = new T.Group();
+  const target = new T.Mesh(
+    new T.BoxGeometry(0.25, 0.25, 0.25),
+    new T.MeshStandardMaterial(),
+  );
+  target.name = "mug";
+  root.add(target);
+  const rig = observe(root);
+  const previous = [
+    globalThis.requestAnimationFrame,
+    globalThis.cancelAnimationFrame,
+  ];
+  let id = 0;
+  const calls = new Map();
+  globalThis.requestAnimationFrame = (fn) => {
+    calls.set(++id, fn);
+    return id;
+  };
+  globalThis.cancelAnimationFrame = (key) => calls.delete(key);
+  function tick() {
+    assert.equal(calls.size, 1);
+    const [[key, callback]] = calls;
+    calls.delete(key);
+    callback();
+  }
+  try {
+    assert.equal(defaults.width, 960);
+    assert.deepEqual(resolutions, { Demo: 960, VLA: 320 });
+    for (const width of Object.values(resolutions)) {
+      target.position.x = 0;
+      const results = [];
+      const grid = cameraGrid(rig, { ...defaults, width }, (result) =>
+        results.push(result),
+      );
+      grid.request(0, { pose: "start" });
+      tick();
+      target.position.x = 8;
+      grid.request(1, { pose: "moving" });
+      grid.request(2, { pose: "end" });
+      tick();
+      tick();
+      assert.equal(results.length, 0);
+      tick();
+      const { frames, context } = results[0];
+      assert.equal(context.pose, "start");
+      assert.deepEqual(Object.keys(frames), [
+        "Front left",
+        "Front right",
+        "Overhead",
+        "Station",
+      ]);
+      for (const frame of Object.values(frames)) {
+        assert.equal(frame.calibration.width, width);
+        assert.equal(frame.calibration.height, (width * 5) / 8);
+        assert(frame.metrics.pixels > 0);
+      }
+      for (let i = 0; i < 4; i++) tick();
+      assert.deepEqual(
+        results.map((r) => r.revision),
+        [0, 2],
+      );
+      assert.equal(results[1].frames.Station.metrics.pixels, 0);
+      grid.request(3, {});
+      tick();
+      grid.cancel();
+      assert.equal(calls.size, 0);
+    }
+  } finally {
+    [globalThis.requestAnimationFrame, globalThis.cancelAnimationFrame] =
+      previous;
+    releaseObject(root);
+  }
+});

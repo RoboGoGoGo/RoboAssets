@@ -427,7 +427,7 @@ Use `ra.load(rig.asset.name)` for the assembled rest model. Grasp samples show w
 
 [Open 18 residential plans](http://localhost:3019/homes/) across dining rooms, living rooms, bedrooms, bathrooms, laundry rooms and garages. Choose a size and household, vary the finishes, inspect fixture travel and save a recipe for `ra.residential`. See the [room guide and operating limits](docs/residential.md).
 
-Open **VLA cameras** in a room or kitchen trial to compare synchronized RGB, depth and instance views. Inspect target visibility while moving doors and the robot, adjust the cameras and export a snapshot with calibration. The [camera guide and audit](docs/vla-cameras.md) include a [six-view example](docs/camera-views.png) and measurements for all 212 environments and seven recorded trials.
+**VLA cameras** shows synchronized views side by side in rooms and kitchen trials. Choose **Demo** (960 × 600 by default) or **VLA** (320 × 200) for all cameras. Switch between RGB, depth and instance views. Inspect target visibility while moving doors and the robot, adjust the cameras and export a snapshot with calibration. The [camera guide and audit](docs/vla-cameras.md) include a [six-view example](docs/camera-views.png) and measurements for all 212 environments and seven recorded trials.
 
 [Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Gallery plans have 120–282 objects. Use **Show cabinet and fridge contents** to inspect the groceries, dishes and cookware. Search for equipment such as a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer). Shuffle the layout, household inventory, activity, object positions or seven finishes independently. Choose a stock level from sparse to cluttered. Inspect the mobile Panda’s route to the mug and operate the fixtures. [Replay seven MuJoCo contact trials](http://localhost:3019/kitchens/tasks/) with a Cartesian gripper and powered doors or drawers. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
 
@@ -1673,7 +1673,7 @@ exceptions.
 ### Camera mounts for simulated robots
 
 Use `roboassets.cameras.camera_mounts(asset)` to discover virtual RGB-D sensors.
-The mobile Panda has a virtual chassis-mounted head camera and a wrist camera aimed between the finger pads. Use the robot's current joint positions when resolving the wrist. Both cameras use 320 × 200 pixels. Run `python examples/export_panda_cameras.py` to regenerate the Studio profile after changing the mounts or arm geometry.
+The mobile Panda has a virtual chassis-mounted head camera and a wrist camera aimed between the finger pads. Use the robot's current joint positions when resolving the wrist. Both native cameras use 320 × 200 pixels, matching the Studio **VLA** preset. Run `python examples/export_panda_cameras.py` to regenerate the Studio profile after changing the mounts or arm geometry.
 
 The relay SCARA has a wrist view, the tray service robot has a tray view,
 and the shelf picker has front and wrist views. These profiles are simulation

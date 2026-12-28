@@ -5,6 +5,7 @@ import {
   cameraFor,
   random,
   type Settings,
+  type Observer,
   type Snapshot,
 } from "./observation.ts";
 
@@ -241,6 +242,57 @@ export function sensorFrame(snapshot: Snapshot, settings: Settings) {
 }
 
 export type Capture = ReturnType<typeof sensorFrame>;
+export type GridCapture = {
+  frames: Record<string, Capture>;
+  settings: Settings;
+  context: unknown;
+  revision: unknown;
+  fovs: Record<string, number>;
+};
+
+// Render one lens per animation frame so controls stay interactive. Complete
+// the current pose together, then take the latest requested pose during replay.
+export function cameraGrid(
+  observer: Observer,
+  settings: Settings,
+  publish: (grid: GridCapture) => void,
+) {
+  let pending: { context: unknown; revision: unknown } | undefined;
+  let timer: number | undefined;
+  function begin() {
+    const request = pending!;
+    pending = undefined;
+    const snapshot = observer.snapshot(settings.target);
+    const views = Object.keys(snapshot.lenses);
+    const frames: Record<string, Capture> = {};
+    const fovs: Record<string, number> = {};
+    let index = 0;
+    function next() {
+      const camera = views[index++];
+      fovs[camera] = snapshot.lenses[camera].fov;
+      frames[camera] = sensorFrame(snapshot, { ...settings, camera });
+      if (index < views.length) {
+        timer = requestAnimationFrame(next);
+        return;
+      }
+      timer = pending ? requestAnimationFrame(begin) : undefined;
+      publish({ ...request, frames, settings, fovs });
+    }
+    next();
+  }
+  return {
+    request(revision: unknown, context: unknown) {
+      pending = { revision, context };
+      timer ??= requestAnimationFrame(begin);
+    },
+    cancel() {
+      if (timer !== undefined) cancelAnimationFrame(timer);
+      timer = undefined;
+      pending = undefined;
+    },
+  };
+}
+
 export function imagePixels(frame: Capture, mode: string) {
   if (mode === "RGB") return frame.color;
   const data = new Uint8ClampedArray(frame.color.length);

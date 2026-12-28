@@ -33,10 +33,11 @@ export type Settings = {
   seed: number;
   adjust: Record<string, Adjustment>;
 };
+export const resolutions = { Demo: 960, VLA: 320 } as const;
 export const defaults: Settings = {
   camera: "Station",
   target: "",
-  width: 320,
+  width: resolutions.Demo,
   seed: 0,
   adjust: {},
 };

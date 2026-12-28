@@ -1,4 +1,5 @@
 .camera-panel {
+  container-type: inline-size;
   margin: 16px 0;
   padding: 14px;
   border-radius: 12px;
@@ -17,6 +18,7 @@
   font-size: 13px;
 }
 .camera-panel .sensor-controls,
+.sensor-presets,
 .sensor-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -51,18 +53,54 @@
   background: #daf1e8;
   color: #155343;
 }
+.sensor-presets {
+  align-items: center;
+  font-size: 13px;
+  color: #466267;
+}
+.sensor-presets .btn {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.camera-panel .sensor-presets .btn[aria-pressed="true"] {
+  background: #155343;
+  border-color: #155343;
+  color: white;
+}
 .sensor-grid {
   display: grid;
   gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.sensor-grid.multi {
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+@container (min-width: 680px) {
+  .sensor-grid:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 420px) {
+  .sensor-grid {
+    gap: 6px;
+  }
+  .sensor-grid .sensor-feed :is(span, b, strong) {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+}
+.sensor-feed[aria-pressed="true"] {
+  background: #155343;
+  outline: 2px solid #279673;
+  outline-offset: 1px;
+}
+.sensor-feed:focus-visible {
+  outline: 3px solid #e58536;
 }
 .sensor-feed {
   border-radius: 10px;
   overflow: hidden;
   padding: 0 0 8px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: 3px;
   min-width: 0;
   background: #142d33;
@@ -93,6 +131,17 @@
   margin: 0;
   border-radius: 0;
   border-width: 1px 0 0;
+}
+.viewport:has(> .camera-panel[open]):not(.expanded) {
+  height: auto;
+  position: relative;
+  top: auto;
+}
+.viewport:has(> .camera-panel[open]):not(.expanded) > .stage {
+  flex: none;
+  height: clamp(300px, 58svh, 720px);
+}
+.viewport.expanded > .camera-panel {
   max-height: 54%;
   overflow: auto;
 }

@@ -505,6 +505,27 @@ try {
     await page.locator(".kitchen-info").innerText(),
     /One-wall · Compact/,
   );
+  const cameras = page.locator(".camera-panel");
+  async function checkGrid(width) {
+    const images = cameras.locator(
+      `.sensor-grid[aria-busy=false] canvas[width="${width}"][height="${(width * 5) / 8}"]`,
+    );
+    await images.nth(5).waitFor();
+    assert.equal(await images.count(), 6);
+    const [left, right] = await images.evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().toJSON()),
+    );
+    assert.equal(left.top, right.top);
+    assert(left.right <= right.left);
+  }
+  await checkGrid(960);
+  await cameras.locator(".sensor-feed").filter({ hasText: "Wrist" }).click();
+  await cameras.getByText("Adjust wrist camera").waitFor();
+  await checkGrid(960);
+  await button("VLA · 320 × 200", cameras).click();
+  await checkGrid(320);
+  await button("Demo · 960 × 600", cameras).click();
+  await checkGrid(960);
   await button("Show cabinet and fridge contents").click();
   await noOverflow(page);
   await button("Restore doors").click();

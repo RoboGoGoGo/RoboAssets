@@ -7,7 +7,12 @@ import { decodeKitchen, recipeFor } from "../src/kitchen.ts";
 import { buildRoom } from "../src/kitchenView.ts";
 import { decodeTrials, workcell } from "../src/kitchenTasks.ts";
 import { releaseObject } from "../src/lighting.ts";
-import { observe, defaults, reachFrames } from "../src/observation.ts";
+import {
+  observe,
+  defaults,
+  resolutions,
+  reachFrames,
+} from "../src/observation.ts";
 import { sensorFrame } from "../src/sensorFrame.ts";
 import { createAssembly } from "../src/assembly.ts";
 import { decodeAsset } from "../src/assets.ts";
@@ -21,7 +26,11 @@ globalThis.createImageBitmap = async () => ({
 function measure(scene, observer, pose, target = "", cameras) {
   const snapshot = observer.snapshot(target);
   for (const camera of cameras ?? Object.keys(snapshot.lenses)) {
-    const { metrics } = sensorFrame(snapshot, { ...defaults, camera });
+    const { metrics } = sensorFrame(snapshot, {
+      ...defaults,
+      width: resolutions.VLA,
+      camera,
+    });
     console.log(
       JSON.stringify({
         scene,

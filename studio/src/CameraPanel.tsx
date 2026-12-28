@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { strToU8, zipSync } from "fflate";
 import {
   defaults,
+  resolutions,
   frustumGuide,
   neutral,
   parseSettings,
@@ -10,7 +11,12 @@ import {
   type Observer,
   type Settings,
 } from "./observation.ts";
-import { sensorFrame, imagePixels, type Capture } from "./sensorFrame.ts";
+import {
+  cameraGrid,
+  imagePixels,
+  type Capture,
+  type GridCapture,
+} from "./sensorFrame.ts";
 import "./cameraPanel.css";
 
 function save(name: string, bytes: Uint8Array) {
@@ -59,11 +65,13 @@ function Feed({
   mode,
   name,
   select,
+  selected,
 }: {
   frame: Capture;
   mode: string;
   name: string;
   select: () => void;
+  selected: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -76,7 +84,12 @@ function Feed({
   }, [frame, mode]);
   const m = frame.metrics;
   return (
-    <button type="button" className="sensor-feed" onClick={select}>
+    <button
+      type="button"
+      className="sensor-feed"
+      aria-pressed={selected}
+      onClick={select}
+    >
       <canvas
         ref={canvas}
         width={frame.calibration.width}
@@ -112,61 +125,60 @@ const controls: [keyof Adjustment, string, number, number, number][] = [
 ];
 type Props = { observer?: Observer; revision: unknown; context: unknown };
 export function CameraPanel({ observer, revision, context }: Props) {
-  const [open, toggle] = useState(false),
-    [split, multi] = useState(false),
+  const [open, toggle] = useState(true),
     [guide, show] = useState(false);
   const [mode, channel] = useState("RGB"),
     [config, change] = useState(defaults);
-  const [capture, update] = useState<{
-    frames: Record<string, Capture>;
-    settings: Settings;
-    context: unknown;
-  }>();
+  const [capture, update] = useState<GridCapture>();
   const [error, warn] = useState("");
-  const [options, setOptions] = useState<Record<string, number>>({});
   const active = observer?.targets.includes(config.target)
     ? config.target
     : (observer?.first ?? "");
-  const selected = config.camera;
+  const { width, seed, adjust: offsets } = config;
+  const grid = useRef<ReturnType<typeof cameraGrid> | null>(null);
   useEffect(() => {
-    if (!observer || !open) return;
-    let dispose: (() => void) | undefined;
-    const timer = requestAnimationFrame(() => {
-      const snapshot = observer.snapshot(active);
-      const lenses = snapshot.lenses;
-      if (!lenses[selected]) {
-        change({ ...defaults, target: active });
-        return;
-      }
-      setOptions(
-        Object.fromEntries(Object.entries(lenses).map(([k, l]) => [k, l.fov])),
-      );
-      const captured: Record<string, Capture> = {};
-      for (const camera of split ? Object.keys(lenses) : [selected]) {
-        captured[camera] = sensorFrame(snapshot, { ...config, camera });
-      }
-      // Keep scene metadata with the exact pixels being shown, even if
-      // playback advances before the next animation frame is captured.
-      update({
-        frames: captured,
-        settings: { ...config, target: active },
-        context,
-      });
-      if (guide) {
-        dispose = frustumGuide(observer.root, captured[selected].camera);
-        observer.refresh?.();
-      }
-    });
+    if (!observer || !open) {
+      update(undefined);
+      return;
+    }
+    const renderer = cameraGrid(
+      observer,
+      { ...defaults, target: active, width, seed, adjust: offsets },
+      update,
+    );
+    grid.current = renderer;
     return () => {
-      cancelAnimationFrame(timer);
-      if (dispose) {
-        dispose();
-        observer.refresh?.();
-      }
+      renderer.cancel();
+      grid.current = null;
     };
-  }, [observer, revision, config, open, split, guide, active, selected]);
+  }, [observer, open, active, width, seed, offsets]);
+  useEffect(() => {
+    grid.current?.request(revision, context);
+  }, [observer, open, active, width, seed, offsets, revision]);
+  const options = capture?.fovs ?? {};
+  const selected =
+    capture && !capture.frames[config.camera] ? defaults.camera : config.camera;
+  useEffect(() => {
+    if (!observer || !open || !guide || !capture) return;
+    const dispose = frustumGuide(
+      observer.root,
+      capture.frames[selected].camera,
+    );
+    observer.refresh?.();
+    return () => {
+      dispose();
+      observer.refresh?.();
+    };
+  }, [observer, open, guide, capture, selected]);
   if (!observer) return null;
-  const settings = { ...config, target: active };
+  const settings = { ...config, target: active, camera: selected };
+  const current =
+    capture &&
+    capture.revision === revision &&
+    capture.settings.target === active &&
+    capture.settings.width === width &&
+    capture.settings.seed === seed &&
+    capture.settings.adjust === offsets;
   const targets = new Set([observer.first]);
   if (observer.targets.includes("whole_milk")) targets.add("whole_milk");
   for (const name of observer.targets) targets.add(name);
@@ -187,18 +199,48 @@ export function CameraPanel({ observer, revision, context }: Props) {
       <summary>VLA cameras</summary>
       {open && (
         <>
-          <div className="sensor-controls">
-            <label>
-              Camera
-              <select
-                value={selected}
-                onChange={(e) => edit({ camera: e.target.value })}
+          <div
+            className="sensor-presets"
+            role="group"
+            aria-label="Camera resolution"
+          >
+            {Object.entries(resolutions).map(([name, w]) => (
+              <button
+                className="btn"
+                key={name}
+                type="button"
+                aria-pressed={width === w}
+                onClick={() => edit({ width: w })}
               >
-                {Object.keys(options).map((k) => (
-                  <option key={k}>{k}</option>
-                ))}
-              </select>
-            </label>
+                {name} · {w} × {(w * 5) / 8}
+              </button>
+            ))}
+            {width !== resolutions.Demo && width !== resolutions.VLA && (
+              <span>
+                Loaded · {width} × {(width * 5) / 8}
+              </span>
+            )}
+            <span>
+              {!capture
+                ? "Rendering cameras…"
+                : !current
+                  ? "Updating…"
+                  : `${Object.keys(capture.frames).length} cameras`}
+            </span>
+          </div>
+          <div className="sensor-grid" aria-busy={!current}>
+            {Object.entries(capture?.frames ?? {}).map(([name, frame]) => (
+              <Feed
+                key={name}
+                frame={frame}
+                name={name}
+                mode={mode}
+                selected={name === selected}
+                select={() => edit({ camera: name })}
+              />
+            ))}
+          </div>
+          <div className="sensor-controls">
             <label>
               Target
               <select
@@ -220,28 +262,8 @@ export function CameraPanel({ observer, revision, context }: Props) {
                 ))}
               </select>
             </label>
-            <label>
-              Resolution
-              <select
-                value={config.width}
-                onChange={(e) => edit({ width: +e.target.value })}
-              >
-                {[160, 320, 640, 960].map((w) => (
-                  <option key={w} value={w}>
-                    {w} × {(w * 5) / 8}
-                  </option>
-                ))}
-              </select>
-            </label>
           </div>
           <div className="sensor-buttons">
-            <button
-              className="btn"
-              aria-pressed={split}
-              onClick={() => multi(!split)}
-            >
-              {split ? "Single camera" : "Compare cameras"}
-            </button>
             <button
               className="btn"
               aria-pressed={guide}
@@ -253,25 +275,10 @@ export function CameraPanel({ observer, revision, context }: Props) {
               Reset cameras
             </button>
           </div>
-          <div className={"sensor-grid" + (split ? " multi" : "")}>
-            {Object.entries(capture?.frames ?? {}).map(([name, frame]) => (
-              <Feed
-                key={name}
-                frame={frame}
-                name={name}
-                mode={mode}
-                select={() => {
-                  edit({ camera: name });
-                  multi(false);
-                }}
-              />
-            ))}
-          </div>
           <p>
-            These shaded previews use the same scene pose and simplified
-            material colors. External views stay fixed during motion. Check that
-            both the fingers and target stay visible. Depth is brighter up
-            close.
+            Select a view to adjust its camera or show its frustum. All views
+            share one pose and use simplified material colors. Brighter depth
+            pixels are closer.
           </p>
           <details>
             <summary>Adjust {selected.toLowerCase()} camera</summary>
@@ -375,13 +382,13 @@ export function CameraPanel({ observer, revision, context }: Props) {
             </label>
             <button
               className="btn primary"
-              disabled={!capture?.frames[selected]}
+              disabled={!current}
               onClick={() =>
                 capture &&
-                exportFrames(capture.frames, capture.settings, capture.context)
+                exportFrames(capture.frames, settings, capture.context)
               }
             >
-              Export frames
+              Export all frames
             </button>
           </div>
           {error && <p role="alert">{error}</p>}
