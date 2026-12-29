@@ -55,6 +55,8 @@ Explore 2,000 RoboAssets configurations across 20 families. The 400 desks, washs
 
 Origin describes who built the 3D model. An original model can represent a reference product. Adaptations credit the source of the mesh or robot design. See `ra.quality(name).origin`, the catalog audit or the `origins` field in a saved ZIP for source, license and modification details. Panda models have original geometry and adapted engineering data.
 
+**[RoboCasa365 visual pilot](docs/reviews/robocasa.md)** · 12 utensil previews by RoboAssets from Lightwheel AI models under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source files and license review](docs/reviews/robocasa.csv) cover the wider collection. These previews are outside the Studio catalog.
+
 **[Object library](docs/captures.md)** · [Browse all 1,000](http://127.0.0.1:3019/?reuse=all&sort=latest&q=object%20library) · [Sources and licenses](docs/captures.csv)
 
 850 Google Research scans and 150 Poly Haven props include textured GLBs and estimated rigid box proxies. Some scans show packaged products or separate color variants.
