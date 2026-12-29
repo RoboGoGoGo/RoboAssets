@@ -12,13 +12,14 @@ from export_sets import _verify, add_instance
 
 import roboassets as ra
 from roboassets.exchange import _glb
+from roboassets.kitchen_surfaces import COUNTERTOP
 from roboassets.trim import UPHOLSTERY
 
 
 def build():
     names = set(ra.ROAD_IDS) | UPHOLSTERY
     records = [{"name": key, "file": _glb(ra.load(key))} for key in sorted(names)]
-    for key in ("dishwasher", "microwave"):
+    for key in sorted({"dishwasher", "microwave", "refrigerator"} | COUNTERTOP):
         model = ra.load(key)
         product = ra.product(key)
         records.append(

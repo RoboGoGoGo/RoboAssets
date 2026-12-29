@@ -137,3 +137,29 @@ def test_press_has_ten_mm_lead_and_returns():
     assert d.step(steps=280)["ram.q"] < 0.08
     with pytest.raises(ValueError):
         d.turn(1, key="shaft")
+
+
+def test_espresso_group_lock_and_wand():
+    pytest.importorskip("robophysics")
+    machine = ra.Device("espresso_machine")
+    assert machine.switch()["load.current"] > 0
+    opened = machine.step({"portafilter": 1, "steam_wand": 1}, steps=140)
+    assert opened["portafilter.q"] == pytest.approx(1.05)
+    assert opened["steam_wand.q"] == pytest.approx(0.68)
+    assert not opened["basket_lock.closed"]
+    assert opened["load.current"] == 0 and not machine.running
+    closed = machine.turn(-1, key="portafilter", steps=140)
+    assert closed["portafilter.q"] == 0 and closed["steam_wand.q"] == pytest.approx(0.68)
+    assert closed["basket_lock.closed"] and closed["load.current"] > 0
+    machine.reset()
+    assert machine.step()["steam_wand.q"] == 0
+
+
+def test_toaster_browning_control():
+    pytest.importorskip("robophysics")
+    device = ra.Device("slot_toaster")
+    low = device.switch()
+    high = device.turn(1, steps=150)
+    assert high["dial.q"] == pytest.approx(4.19)
+    assert high["regulator.ohms"] < low["regulator.ohms"]
+    assert high["load.heat_w"] > low["load.heat_w"] > 0

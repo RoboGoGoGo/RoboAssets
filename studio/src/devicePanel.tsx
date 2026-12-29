@@ -305,9 +305,11 @@ export function DevicePanel({
               : "Ready")}
       </p>
       <p>
-        {Object.keys(device.bindings).length > 0
-          ? "Use the buttons or select a control on the model. "
-          : "Panel controls only. "}
+        {device.actions.includes("Colder")
+          ? "Set the temperature here. Select a door or drawer on the model to open it. "
+          : Object.keys(device.bindings).length > 0
+            ? "Use the buttons or select a control on the model. "
+            : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
           : null}

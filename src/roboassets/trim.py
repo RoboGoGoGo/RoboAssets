@@ -362,12 +362,14 @@ def shells(asset):
     design = INDEX.get(asset.name)
     if design and design.shells:
         return design.shells(asset)
-    if asset.name.startswith("refrigerator_") and asset.name != "refrigerator_panel_ready":
-        return {
-            p.name: (*_pressed_front(p.size, asset.name == "refrigerator_retro"), p.finish)
-            for p in asset.parts
-            if p.visible and p.name.endswith("_panel") and p.link != "fixed"
-        }
+    from . import kitchen_surfaces, refrigerators
+
+    if (
+        asset.name in kitchen_surfaces.COUNTERTOP
+        or asset.name == "refrigerator"
+        or asset.name in refrigerators.DESIGNS
+    ):
+        return kitchen_surfaces.shells(asset)
     if asset.name in ROAD_IDS and any(p.name == "roof" and p.visible for p in asset.parts):
         return _road(asset.name, tuple(p for p in asset.parts if p.visible))
     if asset.name in UPHOLSTERY:

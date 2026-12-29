@@ -223,3 +223,16 @@ def test_build_order_and_hierarchy(tmp_path):
         assert c.children("missing") == {}
         assert c.pack_path("a/one") == c.pack_path("a-b")
         assert c.pack_path("a") != c.pack_path("a-b")
+
+
+def test_pinned_countertop_models():
+    # Existing design and reference recipes from 90a0a53 keep their original links.
+    for packet in (
+        "4747470144011000657370726573736f5f6d616368696e65af673d2d682ea67e8e08ddaa7cfb5bb5139395cdd11d9c3541ba227d158f1b2357675eaf",
+        "4747470152011000657370726573736f5f6d616368696e65627daa3eb0483fb001847a0410f764066268eb2405cde921ec5723dd1a074fe61e93ef91",
+        "4747470144010c00736c6f745f746f61737465722b2cf6376cb2f10ca59d6fb79b79060a6d06f6e88b9c22625463cc68e633e43d7ea1e547",
+        "4747470152010c00736c6f745f746f6173746572e774ea7f0a1b1311e0f70907a469a472e647d50c2b6a2b4e3009db3fd20ec99b24a0ec38",
+    ):
+        original = ra.ggg.loads(bytes.fromhex(packet))
+        assert len(original.joints) == 2
+        assert len(ra.load(original.name).joints) > 2

@@ -1716,16 +1716,16 @@
     "source": "https://one.robotics.abb.com/en/robots/p/IRB-660"
   },
   "espresso_machine": {
-    "name": "Bunn Crescendo Espresso Machine",
-    "source": "https://www.webstaurantstore.com/bunn-44300-0201-crescendo-series-espresso-machine-120v/234443000201.html"
+    "name": "Breville Bambino Plus BES500",
+    "source": "https://www.breville.com/en-us/product/bes500"
   },
   "slot_toaster": {
     "name": "Proctor Silex 22215 Two-Slice Toaster",
-    "source": "https://www.webstaurantstore.com/proctor-silex-22215-wide-slot-2-slice-toaster-120v-700w/41222215G.html"
+    "source": "https://www.proctorsilex.com/durable-wide-slot-toaster-22215"
   },
   "rice_cooker": {
-    "name": "Galaxy Electric Rice Cooker",
-    "source": "https://www.webstaurantstore.com/galaxy-60-cup-30-cup-raw-electric-rice-cooker-warmer-120v-1550w/177RCSGB60.html"
+    "name": "Aroma ARC-914SBD Digital Rice Cooker",
+    "source": "https://www.aromaco.com/products/digital-rice-grain-multicooker-arc-914sbd"
   },
   "electric_griddle": {
     "name": "Globe PG36E Electric Griddle",
@@ -1740,8 +1740,8 @@
     "source": "https://www.webstaurantstore.com/bunn-22104-0000-g1-hd-1-lb-black-bulk-coffee-grinder/234221040000.html"
   },
   "stand_mixer": {
-    "name": "Waring Luna WSM10LT Stand Mixer",
-    "source": "https://www.webstaurantstore.com/waring-luna-wsm10lt-10-qt-planetary-stand-mixer-with-guard-timer-and-standard-accessories-120v-3-4-hp/929WSM10LT.html"
+    "name": "KitchenAid Artisan KSM150PSER Stand Mixer",
+    "source": "https://www.kitchenaid.com/p.KSM150PSER.html"
   },
   "air_purifier": {
     "name": "Honeywell Allergen Plus HEPA Air Purifier",
@@ -2280,8 +2280,8 @@
     "source": "https://www.thermofisher.com/order/catalog/product/kr/en/125441"
   },
   "electric_kettle": {
-    "name": "Hamilton Beach 40893 Stainless Steel Electric Kettle",
-    "source": "https://hamiltonbeach.com/1-7-liter-stainless-steel-electric-kettle-40893"
+    "name": "Hamilton Beach 40885 Stainless Steel Electric Kettle",
+    "source": "https://hamiltonbeach.com/stainless-steel-1-7-liter-electric-kettle-40885"
   },
   "induction_hob": {
     "name": "IKEA TILLREDA Portable Induction Cooktop",

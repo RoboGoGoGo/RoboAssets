@@ -8,6 +8,7 @@ from .dynamics import bind_dynamics
 from .model import Asset, Finish, Part
 from .powered import POWERED
 from .reference import reference, reference_id, references
+from .refrigerators import DESIGNS as REFRIGERATORS
 from .scene import Place, make_world
 
 
@@ -19,24 +20,29 @@ class Device:
         if model is not None:
             if options:
                 raise ValueError("Customize the loaded model before constructing a Device")
-            name = model.name if model.name == "dishwasher" else reference_id(model.name)
+            name = (
+                model.name
+                if model.name == "dishwasher" or model.name in REFRIGERATORS
+                else reference_id(model.name)
+            )
             if not model.sites:
                 raise ValueError("A device requires an annotated reference model")
-        if name == "dishwasher" and model is None:
+        fixture = name == "dishwasher" or name in REFRIGERATORS
+        if fixture and model is None:
             from .library import load
             from .variants import customize
 
             model = customize(load(name, fidelity="L2"), **options)
-        if name not in ("smartphone", "laptop", "dishwasher") and name not in references(
-            fidelity="L2"
+        if (
+            not fixture
+            and name not in ("smartphone", "laptop")
+            and name not in references(fidelity="L2")
         ):
             raise ValueError("No reference controller")
         self.name = name
         self.place = Place("device", model if model is not None else reference(name, **options))
         self.drive = bind_dynamics(self.place.asset).drive
-        if (
-            name == "dishwasher" or name in references(fidelity="L2")
-        ) and self.place.asset.fidelity != "L2":
+        if (fixture or name in references(fidelity="L2")) and self.place.asset.fidelity != "L2":
             raise ValueError("A working controller requires L2")
         self.world = make_world([self.place], dt=dt)
         self.keys = {
@@ -54,6 +60,8 @@ class Device:
         self._held = set()
         self._shift = False
         self.screen = self.labels.get("display", "")
+        if self.place.asset.behavior == "refrigerator":
+            self.screen = f"{self.place.state(self.world)['inside.temperature'] - 273.15:.1f} °C"
 
     def _key(self, key):
         if self.name == "keyboard":
@@ -159,7 +167,7 @@ class Device:
                     self.screen = f"{minutes:02}:{seconds:02}"
                 elif not self.running and self.remaining:
                     self.screen = "Paused"
-            if self.name == "refrigerator":
+            if self.place.asset.behavior == "refrigerator":
                 self.screen = f"{read('inside', 'temperature') - 273.15:.1f} °C"
         return self.place.state(self.world)
 
@@ -198,8 +206,12 @@ class Device:
         return self.step({"control": 0})
 
     def turn(self, torque, *, steps=100, key=None):
-        """Apply a torque in N m to a dial or valve, then remove the torque."""
-        controls = [j.name for j in self.place.asset.joints if j.name in ("dial", "valve", "tuner")]
+        """Turn a rotary control or espresso fitting in N m, then remove the torque."""
+        controls = [
+            j.name
+            for j in self.place.asset.joints
+            if j.name in ("dial", "valve", "tuner", "portafilter", "steam_wand")
+        ]
         if key is None and len(controls) == 1:
             key = controls[0]
         if key not in controls:

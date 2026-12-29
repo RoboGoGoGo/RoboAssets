@@ -155,10 +155,14 @@ export async function buildRoom(
     value: number,
     cookingLevels: Record<string, number> = {},
   ) {
-    levels = { ...cookingLevels, [action]: value };
+    levels = { [action]: value, ...cookingLevels };
     if (value && / \/ (upper|lower)_rack$/.test(action)) {
       levels[action.split(" / ")[0] + " / door"] = 1;
     }
+    const toast = levels["slot_toaster / control"];
+    if (toast) levels["slot_toaster / carriage"] = toast;
+    if (levels["espresso_machine / portafilter"] > 0.01)
+      levels["espresso_machine / control"] = 0;
     for (const [key, { joint, moving, flame }] of actions) {
       const fraction = levels[key] ?? 0;
       const travel = fraction * joint.travel;

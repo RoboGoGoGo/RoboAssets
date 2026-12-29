@@ -65,6 +65,10 @@ def _origin(name):
         "microwave": "Screened door, glass tray and physical keypad. Simplified timer and heat load. No food simulation.",
         "dishwasher": "Drop front, two sliding wire racks, spray arm and physical keys. Continuous rack support proxies. Accelerated cycles without water simulation.",
     }.get(name, "")
+    if name == "refrigerator" or name in lib.refrigerators.DESIGNS:
+        note = "Glass shelves with molded supports. Component comparisons only. Fixed shelf positions and simplified cooling."
+    if name == "espresso_machine":
+        note = "Representative countertop machine with captive twist-lock portafilter, pump interlock and pivoting wand. No fluid or steam simulation."
     if name in ("panda_arm", "mobile_panda"):
         note = "Original geometry. Joint and inertial data adapted from RoboPhysics and robosuite (MIT)."
     return Origin(

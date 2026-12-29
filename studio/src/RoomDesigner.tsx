@@ -11,6 +11,8 @@ import {
   type Library,
   type Recipe,
 } from "./kitchen";
+import { kitchenDevices } from "./kitchenDevices";
+import { useKitchenDevice } from "./KitchenDevicePanel";
 import { kitchenView } from "./kitchenView";
 import "../app/kitchens/kitchens.css";
 import { CameraPanel } from "./CameraPanel";
@@ -57,6 +59,12 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     setCooking((prev) => ({ ...prev, [key]: value }));
   const [action, select] = useState("");
   const [amount, setAmount] = useState(0);
+  const devices = useMemo(
+    () => (home ? {} : kitchenDevices(lib, arranged)),
+    [lib, home, arranged],
+  );
+  const fridge = useKitchenDevice(devices.cold, action, amount);
+  const station = useKitchenDevice(devices.counter, action, amount);
   const [notice, message] = useState("Loading 3D preview…");
   useEffect(() => {
     try {
@@ -122,8 +130,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
   useEffect(() => view.current?.reach(stage), [stage, observer]);
   useEffect(
-    () => view.current?.pose(action, amount, cooking),
-    [action, amount, cooking],
+    () =>
+      view.current?.pose(action, amount, { ...cooking, ...station?.levels }),
+    [action, amount, cooking, station?.levels],
   );
   useEffect(
     () => view.current?.layers(roof, path, storage),
@@ -216,7 +225,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             <strong>
               {label(template)} · {label(size)}
             </strong>{" "}
-            {arranged.rows.length} objects · {Math.round(plan.aisle * 1000)} mm
+            {arranged.rows.length} objects · {Math.round(plan.aisle * 1000)} mm{" "}
             {home ? "entry aisle" : "nominal work aisle"}
           </div>
           <div className="kitchen-fields">
@@ -311,6 +320,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </button>
             </div>
           )}
+          {actions.length > 0 && station?.panel}
+          {actions.length > 0 && fridge?.panel}
           {Object.keys(cooking).length > 0 && (
             <div className="kitchen-fields" role="group" aria-label="Stovetop">
               {Object.entries(cooking).map(([key, level]) =>
@@ -375,11 +386,21 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               action,
               amount,
               cooking,
+              station?.levels,
               stage,
               storage,
               roof,
             ])}
-            context={{ recipe, stage, action, amount, cooking, storage, roof }}
+            context={{
+              recipe,
+              stage,
+              action,
+              amount,
+              cooking,
+              station: station?.levels,
+              storage,
+              roof,
+            }}
           />
         </section>
         <aside>

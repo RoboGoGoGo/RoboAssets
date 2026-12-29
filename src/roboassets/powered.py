@@ -37,6 +37,15 @@ def reference_spec(name):
             "ram": "press compress",
         }[link]
         sites.append([link, parts[0][0], actions])
+    if name == "espresso_machine":
+        sites.extend(
+            [
+                ["portafilter", "filter_handle", "grasp turn"],
+                ["steam_wand", "nozzle", "grasp rotate"],
+            ]
+        )
+    elif name == "slot_toaster":
+        sites.append(["dial", "knob", "turn adjust"])
     return {
         "source": name,
         "fidelity": "L2",
@@ -51,8 +60,12 @@ def reference_spec(name):
 def entry(name, record):
     from .library import Entry
 
-    mechanisms = tuple(sorted({"hinge" if row[-1] else "slide" for row in record["drives"]}))
-    has_dial = any(row[0] in ("dial", "valve", "tuner") for row in record["drives"])
+    motions = {"hinge" if row[-1] else "slide" for row in record["drives"]}
+    extra_rotary = name in ("slot_toaster", "espresso_machine")
+    if extra_rotary:
+        motions.add("hinge")
+    mechanisms = tuple(sorted(motions))
+    has_dial = extra_rotary or any(row[0] in ("dial", "valve", "tuner") for row in record["drives"])
     blocks = [*record["parts"], *(b for drive in record["drives"] for b in drive[4])]
     materials = tuple(sorted({_stock(row[1]).material for row in blocks}))
     return Entry(
@@ -78,7 +91,7 @@ def _block(record):
     return c.Block(_stock(stock), *dims, name=name, round_axis=stock.partition(":")[2] or None)
 
 
-def build(name):
+def _frame(name):
     spec = POWERED[name]
     drives = []
     for link, axis, travel, mass, group, pivot in spec["drives"]:
@@ -95,6 +108,74 @@ def build(name):
     model = design.build(name)
     joints = tuple(replace(j, damping=0.0018) if j.name == "shaft" else j for j in model.joints)
     return replace(model, joints=joints)
+
+
+def build(name):
+    from .model import Joint
+
+    model = _frame(name)
+    if name not in ("slot_toaster", "espresso_machine"):
+        return model
+    parts = {p.name: p for p in model.parts}
+    joints = list(model.joints)
+    if name == "espresso_machine":
+        # Unlock towards the user. Both spouts leave the cup with the basket.
+        for key, mass in (
+            ("filter_handle", 0.137),
+            ("collar", 0.24),
+            ("jet0", 0.02),
+            ("jet1", 0.02),
+        ):
+            parts[key] = replace(parts[key], link="portafilter", mass=mass)
+        parts["group"] = replace(
+            parts["group"], center=(0, -0.045, 0.276), size=(0.08, 0.08, 0.038)
+        )
+        parts["collar"] = replace(
+            parts["collar"], center=(0, -0.045, 0.249), size=(0.078, 0.078, 0.016)
+        )
+        grip = (0.105, -0.045, 0.246)
+        parts["filter_handle"] = replace(
+            parts["filter_handle"], center=grip, size=(0.137, 0.025, 0.020)
+        )
+        joints.append(
+            Joint(
+                "portafilter",
+                (0, 0, -1),
+                1.05,
+                grip,
+                (0, -0.045, 0.249),
+                damping=0.08,
+                resistance=0.12,
+            )
+        )
+        for key, mass in (("wand", 0.063), ("nozzle", 0.019)):
+            parts[key] = replace(parts[key], link="steam_wand", mass=mass)
+        joints.append(
+            Joint(
+                "steam_wand",
+                (-1, 0, 0),
+                0.68,
+                parts["nozzle"].center,
+                (-0.087, -0.057, 0.295),
+                damping=0.03,
+                resistance=0.09,
+            )
+        )
+    else:
+        center = (-0.091, -0.104, 0.054)
+        parts["knob"] = replace(parts["knob"], center=center, link="dial", mass=0.018)
+        joints.append(
+            Joint(
+                "dial",
+                (0, -1, 0),
+                4.19,
+                (-0.091, -0.108, 0.065),
+                center,
+                damping=0.012,
+                resistance=0.02,
+            )
+        )
+    return replace(model, parts=tuple(parts.values()), joints=tuple(joints))
 
 
 def circuit(place, aliases, bind):
@@ -131,6 +212,12 @@ def circuit(place, aliases, bind):
     systems = []
     source = "bus"
     resistance = voltage**2 / watts
+    if "portafilter" in {j.name for j in place.asset.joints} and kind == "pump":
+        unlocked = bind("unlocked", Trigger(joint("portafilter"), 0.04, 0.01))
+        branches.append(
+            bind("basket_lock", Switch(source, "locked", 0.01, trigger=unlocked, inverted=True))
+        )
+        source = "locked"
     if spec.guard:
         guard = bind("open", Trigger(joint("lid"), 0.04, 0.01))
         branches.append(

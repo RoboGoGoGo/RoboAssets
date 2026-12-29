@@ -1,5 +1,9 @@
 {
   "family": {
+    "refrigerators": {
+      "name": "GE GFE28GYNFS shelving and drawer construction",
+      "source": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-27-7-Cu-Ft-Fingerprint-Resistant-French-Door-Refrigerator-GFE28GYNFS"
+    },
     "mixing_bowls": {
       "name": "IKEA VISPAD Mixing Bowl Set",
       "source": "https://www.ikea.com/gb/en/p/vispad-mixing-bowl-set-of-2-white-50421791/"
@@ -1442,6 +1446,22 @@
     }
   },
   "design": {
+    "refrigerator": {
+      "name": "GE GTS19KYNRFS glass shelf construction",
+      "source": "https://www.geappliances.com/appliance/GE-19-2-Cu-Ft-Garage-Ready-Top-Freezer-Refrigerator-GTS19KYNRFS"
+    },
+    "refrigerator_column": {
+      "name": "GE GTS19KYNRFS glass shelf construction",
+      "source": "https://www.geappliances.com/appliance/GE-19-2-Cu-Ft-Garage-Ready-Top-Freezer-Refrigerator-GTS19KYNRFS"
+    },
+    "refrigerator_top_freezer": {
+      "name": "GE GTS19KYNRFS glass shelf construction",
+      "source": "https://www.geappliances.com/appliance/GE-19-2-Cu-Ft-Garage-Ready-Top-Freezer-Refrigerator-GTS19KYNRFS"
+    },
+    "refrigerator_french_door": {
+      "name": "GE GFE28GYNFS shelving and drawer construction",
+      "source": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-27-7-Cu-Ft-Fingerprint-Resistant-French-Door-Refrigerator-GFE28GYNFS"
+    },
     "dishwasher": {
       "name": "Bosch SHE3AEM5N 24-inch Front Control Dishwasher",
       "source": "https://www.bosch-home.com/us/en/product/dishwashers/front-controls/SHE3AEM5N"

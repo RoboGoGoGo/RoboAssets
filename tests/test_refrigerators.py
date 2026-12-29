@@ -120,3 +120,45 @@ def test_crowned_panel_normals():
     assert len(faces) > 1000
     front = v[normals[:, 1] < -0.98]
     assert np.ptp(front[:, 1]) > 0.003
+
+
+@pytest.mark.parametrize("name", DESIGNS)
+def test_refrigerator_device(name):
+    pytest.importorskip("robophysics")
+    device = ra.Device(name)
+    assert device.name == name
+    assert device.screen == "12.0 °C"
+    state = device.step(steps=1200)
+    assert state["inside.temperature"] < 285.1
+    assert device.screen == f"{state['inside.temperature'] - 273.15:.1f} °C"
+    device.reset()
+    assert device.screen == "12.0 °C"
+    assert ra.Device(ra.load(name, fidelity="L2")).name == name
+
+
+@pytest.mark.parametrize("name", ["refrigerator", *DESIGNS])
+def test_glass_shelf_support_planes(name):
+    from roboassets.refrigerators import GLASS
+    from roboassets.trim import shells
+
+    model = ra.load(name)
+    surfaces = shells(model)
+    for p in model.parts:
+        if not p.collision or (p.finish != GLASS and not p.name.startswith("shelf")):
+            continue
+        if "bin" in p.name:
+            continue
+        assert surfaces[p.name][3] == GLASS
+        heights = surfaces[p.name][0][:, 2]
+        assert heights.max() == pytest.approx(p.size[2] / 2)
+        assert np.ptp(heights) < p.size[2]
+
+
+def test_custom_kitchen_material_and_scale():
+    from roboassets.trim import shells
+
+    model = ra.load("espresso_machine")
+    custom = ra.customize(model, part="tower", color="#405022", scale=0.9)
+    surface = shells(custom)["tower"]
+    assert surface[3].rgb == (64, 80, 34)
+    np.testing.assert_allclose(surface[0], shells(model)["tower"][0] * 0.9, atol=1e-7)

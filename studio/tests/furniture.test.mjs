@@ -65,3 +65,35 @@ test("Rowan lowers each surface from storage and raises it on return", () => {
     assert.equal(motionLabel(name, true), "Raise");
   }
 });
+
+test("native cold storage and espresso fittings have reversible actions", () => {
+  const manifest = JSON.parse(
+    gunzipSync(readFileSync("public/catalog/index.gz")),
+  );
+  const rows = manifest.items.filter(
+    (item) =>
+      item.family === "refrigerators" ||
+      ["refrigerator", "espresso_machine"].includes(item.name),
+  );
+  assert.equal(rows.length, 12);
+  for (const item of rows) {
+    const packet = JSON.parse(
+      readFileSync(
+        "public/catalog/" + manifest.version + "/" + item.name + ".json",
+      ),
+    );
+    const model = JSON.parse(
+      inflateSync(Buffer.from(packet.native, "base64").subarray(6)),
+    ).asset;
+    const buttons = furnitureControls(item, { ...packet, model });
+    const keys = buttons.map((j) => j.name);
+    assert.deepEqual(
+      keys,
+      item.name === "espresso_machine"
+        ? ["portafilter", "steam_wand"]
+        : model.joints.map((j) => j.name),
+    );
+    for (const key of keys)
+      assert.notEqual(motionLabel(key, true), motionLabel(key, false));
+  }
+});

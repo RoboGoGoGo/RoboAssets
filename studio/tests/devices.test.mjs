@@ -2122,3 +2122,24 @@ test("native kitchen keys move and opening a door interrupts the cycle", () => {
       assert.equal(readout(d, advance(d, on, time, {}), {}), phase);
   }
 });
+
+test("kitchen safety, temperature setting and toast release", () => {
+  const d = device("espresso_machine");
+  const unlocked = { portafilter: 1 };
+  assert.equal(perform(d, ["Pull shot"], unlocked).message, "Lock portafilter");
+  const part = advance(d, perform(d, ["Pull shot"]), 2, { steam_wand: 1 });
+  assert.equal(part.value, 8);
+  assert(!advance(d, part, 1, unlocked).running);
+  const fridge = device("refrigerator_french_door");
+  const cold = advance(fridge, perform(fridge, ["Colder", "Cool"]), 60, {});
+  assert.equal(readout(fridge, cold, {}), "3 °C");
+  for (const key of Object.keys(fridge.joints))
+    assert(advance(fridge, cold, 1, { [key]: 1 }).value > cold.value);
+  const toaster = device("slot_toaster");
+  assert.equal(toaster.bindings.tab, "Toast");
+  const toast = perform(toaster, ["Toast"]);
+  assert.equal(pose(toaster, toast, {}).carriage, 1);
+  const done = advance(toaster, toast, 15, { dial: 1 });
+  assert.equal(pose(toaster, done, {}).carriage ?? 0, 0);
+  assert(done.value > advance(toaster, toast, 15, {}).value);
+});

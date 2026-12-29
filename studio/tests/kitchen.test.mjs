@@ -13,6 +13,7 @@ import { gunzipSync } from "node:zlib";
 import { createCatalog, pageSize } from "../src/catalog.ts";
 import { designerLink, environmentCards } from "../src/kitchenGallery.ts";
 import { checkPreview } from "../scripts/release.mjs";
+import { kitchenDevices } from "../src/kitchenDevices.ts";
 import { buildRoom } from "../src/kitchenView.ts";
 import { releaseObject, stageObject } from "../src/lighting.ts";
 
@@ -155,7 +156,36 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       assert.equal(appliances.length, 1);
       const [device] = appliances;
       const controls = lib.models[device.model].controls;
+      const { counter, cold } = kitchenDevices(lib, p);
+      assert.equal(counter.id, device.name);
+      const changed = arrangePlan(p, { ...recipe, household: 1 });
+      const replacement = changed.rows.find((r) => r.name === device.name);
+      assert.equal(
+        kitchenDevices(lib, changed).counter.id,
+        lib.models[replacement.model].name,
+      );
+      assert(cold.actions.includes("Cool"));
       assert(controls.length >= 2);
+      if (device.name === "espresso_machine") {
+        assert(counter.joints.portafilter && counter.joints.steam_wand);
+        const key = room.root.getObjectByName("espresso_machine.switch");
+        const rest = key.position.clone();
+        room.pose("espresso_machine / portafilter", 1, {
+          "espresso_machine / control": 1,
+        });
+        assert(key.position.distanceTo(rest) < 1e-7);
+      }
+      if (device.name === "slot_toaster") {
+        assert(counter.joints.dial);
+        const tab = room.root.getObjectByName("slot_toaster.tab");
+        const up = tab.position.clone();
+        room.pose("slot_toaster / control", 1);
+        assert(
+          Math.abs(tab.position.distanceTo(up) - counter.joints.carriage) <
+            1e-7,
+        );
+      }
+      room.pose("", 0);
       for (const control of controls) {
         const key = device.name + " / " + control.name;
         const node = room.root.getObjectByName(

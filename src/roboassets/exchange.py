@@ -404,7 +404,9 @@ def _glb(model):
             add(mesh, p, p.name, material, uv)
             continue
         if (
-            model.name in refrigerators.DESIGNS or model.name in workbench.INDEX
+            model.name in {"refrigerator", "espresso_machine"}
+            or model.name in refrigerators.DESIGNS
+            or model.name in workbench.INDEX
         ) and f == refrigerators.GLASS:
             # The cut edges have their own opaque trim and collision support.
             add(

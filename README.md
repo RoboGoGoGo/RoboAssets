@@ -20,7 +20,9 @@
 
 Open [Laboratory models](http://127.0.0.1:3019/?lab=all) under **Models** for 137 trials in 131 groups. In local Studio with RoboPhysics, change the inputs of a [cooperative lift](http://127.0.0.1:3019/?lab=team_lift), run from reset and compare the sensor traces. [Downloads](docs/lab-models.md#laboratory-models-in-studio) include the model, task and two offline recordings.
 
-[Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser and temperature readouts are visual details.
+[Run the espresso machine in a furnished kitchen](http://127.0.0.1:3019/kitchens/?seed=20) or [inspect the group head](http://127.0.0.1:3019/?id=espresso_machine). Turn the portafilter to interrupt the pump, swing the wand and check the tray clearance. All 150 kitchen plans use the revised shelves and countertop fittings. [Construction references, actions and limitations](docs/reviews/appliances.md#refrigerators-and-countertop-appliances).
+
+[Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser remains fixed. Studio shows the cooling response and a 2–8 °C target. Use `ra.Device("refrigerator_french_door")` for the native thermal model.
 
 [Customize size, colors, finishes and contact friction](docs/reviews/customization.md) · [Results for all 13,660 active presets](docs/reviews/customization.csv)
 
@@ -129,7 +131,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 18,853 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,553 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,556 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 

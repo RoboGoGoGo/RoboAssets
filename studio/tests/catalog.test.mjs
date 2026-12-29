@@ -1278,7 +1278,7 @@ test("every published preset has one status and widths inherit their design stat
 test("all IKEA products appear in the active catalog with review metadata", () => {
   const browse = (route) => catalog.search(route, new Set()).result;
   const rows = browse({ q: "ikea", sort: "latest" });
-  assert.equal(rows.length, 3501);
+  assert.equal(rows.length, 3500);
   assert.equal(browse({ q: "ikea assortment" }).length, 2390);
   assert.equal(browse({ q: "ikea", reuse: "archive" }).length, 0);
   assert.equal(browse({ q: "ikea", category: "furniture" }).length, 1068);

@@ -80,7 +80,7 @@ export type Spec = {
   start?: string;
   duration?: number;
   target?: number;
-  guard?: "lid" | "door";
+  guard?: "lid" | "door" | "portafilter";
   emitter?: string;
 };
 
@@ -127,12 +127,14 @@ register(
   { kind: "chill", start: "Cool", target: 4 },
 );
 register("pbr_numrerad_wine", { kind: "chill", start: "Cool", target: 12 });
-register("espresso_machine twin_group_espresso_machine", {
+const shot = {
   kind: "brew",
   start: "Pull shot",
   duration: 10,
   target: 40,
-});
+} as const;
+register("espresso_machine", { ...shot, guard: "portafilter" });
+register("twin_group_espresso_machine", shot);
 register("batch_brewer twin_brewer coffee_station", {
   kind: "brew",
   start: "Brew coffee",
@@ -501,6 +503,14 @@ export function bindDevice(model: Model, hardware: Hardware) {
       add("Tune +", "knob_1");
     }
     if (kind === "brew") add("Empty cup");
+    if (model.name === "slot_toaster") add(start, "tab");
+    if (
+      kind === "chill" &&
+      (model.name === "refrigerator" || model.family === "refrigerators")
+    ) {
+      add("Colder");
+      add("Warmer");
+    }
   }
   bindElectronics(model.name, model.family, kind, hardware, add);
   const visible = hardware.parts.filter((p) => p.visible);
@@ -536,9 +546,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
     }
   }
   const guarded = Object.keys(joints).filter((n) =>
-    spec.guard === "lid"
-      ? n === "lid"
-      : spec.guard === "door" && /^(door|drop)(_|$)/.test(n),
+    spec.guard === "door" ? /^(door|drop)(_|$)/.test(n) : n === spec.guard,
   );
   // A marked display takes priority over part names such as a microphone screen.
   const marked =
@@ -630,6 +638,7 @@ export function initial() {
     max: false,
     peak: 0,
     relative: false,
+    coolingOffset: 0,
     elapsed: 0,
     seconds: 0,
     value: 0,
@@ -885,6 +894,12 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     if (k === "Tare") s.memory = s.value;
     if (k === "Unload") s.value = 0;
     if (k === "Add 100 g") s.value += 100;
+  } else if (d.kind === "chill" && (k === "Colder" || k === "Warmer")) {
+    s.coolingOffset = Math.min(
+      4,
+      Math.max(-2, s.coolingOffset + (k === "Warmer" ? 1 : -1)),
+    );
+    s.message = "Set to " + (d.target! + s.coolingOffset) + " °C";
   } else if (k === "Empty cup") {
     s.value = s.elapsed = 0;
     s.running = false;
@@ -892,7 +907,12 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     s.value = Math.min(205, Math.max(0, s.value + (k === "Tune +" ? 1 : -1)));
   else if (k === d.start || k === "Start") {
     if (blocked(d, q))
-      s.message = d.id === "gas_hob" ? "Open valve" : "Close " + d.guard;
+      s.message =
+        d.id === "gas_hob"
+          ? "Open valve"
+          : d.guard === "portafilter"
+            ? "Lock portafilter"
+            : "Close " + d.guard;
     else if ((d.kind === "microwave" || d.kind === "timer") && !s.seconds)
       s.message = "Set a time";
     else if (!s.running) {
@@ -976,7 +996,7 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
         : "dial" in d.joints
           ? 0.3 + 0.7 * (q.dial ?? 0)
           : 1;
-    const target = open ? 0 : (d.target! - 20) * level;
+    const target = open ? 0 : (d.target! + s.coolingOffset - 20) * level;
     s.value = target + (s.value - target) * Math.exp(-delta / 4);
   }
   s.elapsed += delta;
@@ -1209,7 +1229,7 @@ export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
     out.dash = Number(s.running && s.last === "Dash");
   }
   if (d.joints.control) out.control = Number(s.running);
-  if (d.id === "slot_toaster") out.carriage = Number(s.running);
+  if (d.id === "slot_toaster" && s.running) out.carriage = 1;
   if (d.kind === "linear") out.carriage = s.elapsed / d.duration!;
   if (d.kind === "screw") out.shaft = out.ram = s.elapsed / d.duration!;
   if (d.kind === "motor" && d.joints.shaft) {

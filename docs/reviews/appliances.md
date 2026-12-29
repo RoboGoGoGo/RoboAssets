@@ -27,3 +27,54 @@ Both models have spring keys with 1.8 mm of travel. `Device` reads physical pres
 [Working animation](../appliances.webp) · [Joint and controller tests](../../tests/test_appliances.py) · [Studio cycle tests](../../studio/tests/devices.test.mjs) · [Kitchen assembly tests](../../studio/tests/kitchen.test.mjs)
 
 The current Studio model downloads, configurable kitchens and native catalog use the revised assemblies. Earlier pinned recipes retain their original geometry. The archived offline browser and preassembled room downloads remain release snapshots.
+
+## Refrigerators and countertop appliances
+
+This pass updates 18 existing Active IDs from `90a0a53`. All 18 meshes are original RoboAssets work under [CC BY 4.0](../../LICENSE-CONTENT). The manufacturer pages and supplier photographs are visual references only. The [review ledger](kitchen-appliances.csv) records the source, example photo digest, modeled bounds in millimetres (X width, Y depth, Z height), license and published GLB, GGG and preview digests for each ID. All axes are simulation estimates. Closed Studio previews and open GLB renders were inspected. Exact commercial geometry, materials, ratings and calibration remain unverified.
+
+| [French-door refrigerator](http://localhost:3019/?id=refrigerator_french_door) | [Espresso machine](http://localhost:3019/?id=espresso_machine) |
+| --- | --- |
+| ![Open doors and extended freezer in Studio](refrigerator-open.png) | ![Live Studio shot with the wand swung out](espresso-running.png) |
+
+### Cold storage
+
+![Ten refrigerator designs with their doors and drawers open and closed](../catalog/refrigerators.jpg)
+
+The open and stocked views of the [GE GTS19KYNRFS](https://www.geappliances.com/appliance/GE-19-2-Cu-Ft-Garage-Ready-Top-Freezer-Refrigerator-GTS19KYNRFS) guided the light liner, glass panel edges and runners in the original refrigerator, column and top freezer. The [GE GFE28GYNFS](https://www.geappliances.com/appliance/GE-ENERGY-STAR-27-7-Cu-Ft-Fingerprint-Resistant-French-Door-Refrigerator-GFE28GYNFS) supplied a comparison for the wide shelves, center support and drawer construction. The remaining designs use component comparisons. Their door splits, shelf counts, handle positions and finishes retain the RoboAssets family differences. All 11 remain Q0.
+
+Open each leaf and pull the freezer drawers independently. Shelf tops still match the original placement planes. Molded brackets, back stops, lips and ribs are visual details. The glass is translucent in GLB, opaque in RoboGraphics. Shelf heights, produce inserts and dispenser trim stay fixed. Each fridge has one shared thermal volume. A freezer door or drawer affects that same volume. The separate Studio setpoint is a preview control.
+
+### Countertop station
+
+![Countertop assemblies at rest and at full travel](countertop-motion.jpg)
+
+| ID and visual comparison | Construction, operation and differences |
+| --- | --- |
+| [`espresso_machine` · Breville BES500](https://www.breville.com/en-us/product/bes500) | Steel cup deck, rear reservoir, double spouts and drip grate. The captive basket twists 60° and cuts pump power when unlocked. The wand swings 39° on the left. The reference has its wand on the right and a different button cluster. The native pump transfers simulated volume. The cup and stream are Studio model-view effects. Steam and extraction chemistry are omitted. |
+| [`slot_toaster` · Proctor Silex 22215](https://www.proctorsilex.com/durable-wide-slot-toaster-22215) | Two wire-lined slots, side carriage and browning dial. The front panel and lever placement differ. The dial controls a series resistor in Python. Studio lowers the carriage during a timed toast and releases it afterwards. The native carriage remains independently driven. |
+| [`electric_kettle` · Hamilton Beach 40885](https://hamiltonbeach.com/stainless-steel-1-7-liter-electric-kettle-40885) | Hinged lid, gauge, rounded grip and filter at the pouring lip. The reference photo shows a red shell. Our kettle retains a steel finish, straight-sided spout and separate control base. |
+| [`rice_cooker` · Aroma ARC-914SBD](https://www.aromaco.com/products/digital-rice-grain-multicooker-arc-914sbd) | Open the domed lid to see the dark inner pot and rolled rim. The vent and bowl stay attached. One cook switch replaces the multi-program keypad. |
+| [`stand_mixer` · KitchenAid KSM150PSER](https://www.kitchenaid.com/p.KSM150PSER.html) | The [Empire Red side view](https://www.webstaurantstore.com/kitchenaid-ksm150pser-empire-red-artisan-series-5-qt-countertop-mixer/519KSM150ER.html) guided the red rounded head, metal stripe, wire whisk and steel bowl. The speed control drives the shaft. The column is simplified, the head stays fixed and the bowl has no handle. |
+| [`waffle_iron` · Hamilton Beach 26009MN](https://hamiltonbeach.com/belgian-style-waffle-maker-26009mn) | Hinged upper grid and matching lower pockets. The base retains its red finish and a continuous grid in place of the reference's divided pattern. |
+| [`sandwich_press` · Breville BSG520](https://www.breville.com/en-us/product/bsg520) | The dark ribbed face follows the brushed lid. The hinge is fixed-height and the lower surface is divided. The handle is shorter and top-mounted. |
+
+Use **Stop** to stop a running device and **Reset cycle** in [Kitchen Designer](http://localhost:3019/kitchens/?seed=20) to clear the readout. The countertop model's power switch and moving fittings have native joints. Hollow liners, guard wires and individual ridges use simplified solid contact proxies. Heat cycles model loads and temperatures. Food deformation, liquid pouring and removable inserts are outside these models.
+
+```python
+import roboassets as ra
+
+machine = ra.Device("espresso_machine")
+machine.switch()
+machine.turn(1, key="portafilter", steps=140)
+assert not machine.running
+machine.switch(False)
+machine.turn(-1, key="portafilter", steps=140)
+machine.turn(1, key="steam_wand", steps=140)
+
+fridge = ra.Device("refrigerator_french_door")
+fridge.step({"door_right": 30}, steps=160)
+print(fridge.screen)
+fridge.reset()
+```
+
+The native switch stays latched when the basket unlocks. Switch it off before relocking to keep the pump off. Studio requires a fresh **Pull shot** to resume. Saved kitchen recipes retain their original seeds. Archived fixed scenes keep their pinned versions.

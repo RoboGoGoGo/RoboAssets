@@ -498,6 +498,10 @@ def load(name, *, fidelity="L0"):
         if name in MODULES:
             return build_module(name, fidelity=fidelity)
         if name in powered.POWERED:
+            if name in ("slot_toaster", "espresso_machine"):
+                from .dynamics import Drive
+
+                return replace(load(name), behavior="powered", drive=Drive.from_catalog(name))
             return replace(load(name), behavior="powered")
         if name in DESIGNS:
             if not DESIGNS[name].behavior:

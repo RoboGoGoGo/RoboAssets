@@ -141,6 +141,26 @@ def _resolve(doc):
     else:
         model = _generate(kind, doc[kind], doc.get("params", {}))
     if "sha256" in doc and doc["sha256"] != _digest(model).hex():
+        if kind != "inline" and model.name in ("espresso_machine", "slot_toaster"):
+            from .powered import _frame
+
+            # A pinned record may predate the filter lock, wand and toast dial.
+            old = _frame(model.name)
+            original = {j.name for j in old.joints}
+            old = replace(
+                old,
+                behavior=model.behavior,
+                markings=model.markings,
+                sites=tuple(
+                    site for site in model.sites if site.name in original or site.name == "display"
+                ),
+            )
+            params = doc.get("params", {})
+            old = customize(
+                old, **{k: params[k] for k in ("scale", "color", "finish", "part") if k in params}
+            )
+            if doc["sha256"] == _digest(old).hex():
+                return old
         if kind != "inline" and model.name in ("microwave", "dishwasher"):
             # Preserve pinned recipes from before physical keys and rack slides.
             from .appliances import _old_dishwasher, _old_microwave

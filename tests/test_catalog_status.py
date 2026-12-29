@@ -51,7 +51,7 @@ def test_all_ikea_is_visible_with_prior_reviews_preserved():
     findings = screening_results()
     reviews = json.loads(REVIEWS_FILE.read_text())
     ikea = {e.name for e in ra.search() if e.product and e.product.name.startswith("IKEA ")}
-    assert len(ikea) == 3501
+    assert len(ikea) == 3500
     assert sum(n.startswith("ikea_") for n in ikea) == 2390
     assert {n: reviews[n] for n in ikea if n in reviews} == {
         n: findings[n] for n in ikea if findings[n] != "active"
