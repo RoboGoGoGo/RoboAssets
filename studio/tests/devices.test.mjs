@@ -2082,3 +2082,43 @@ test("Orion coasts according to resistance and preserves travel on braking", () 
   assert.equal(pose(d, stop, {}).crank, 0.75);
   assert.equal(readout(d, stop, {}), "0 RPM");
 });
+
+test("native kitchen keys move and opening a door interrupts the cycle", () => {
+  for (const [name, count] of [
+    ["microwave", 14],
+    ["dishwasher", 5],
+  ]) {
+    const d = device(name);
+    for (let i = 0; i < count; i++) {
+      const key = "key_" + i;
+      assert.ok(d.bindings[key]);
+      assert.equal(d.joints["press_" + key], 0.0018);
+      assert.equal(pose(d, initial(), {}, key)["press_" + key], 1);
+      assert.equal(pose(d, initial(), {}, "")["press_" + key] ?? 0, 0);
+    }
+    const on = perform(d, [name === "microwave" ? "+30 s" : "Quick", d.start]);
+    const active = advance(d, on, 1, {});
+    assert.ok(active.running);
+    assert.ok(
+      pose(d, active, {})[name === "microwave" ? "turntable" : "spray_arm"] > 0,
+    );
+    assert.ok(!advance(d, active, 1, { door: 0.4 }).running);
+    assert.ok(!press(d, active, "Stop", {}).running);
+  }
+  const d = device("dishwasher");
+  assert.equal(perform(d, ["Run wash"], { upper_rack: 1 }).running, false);
+  for (const [key, seconds] of [
+    ["Quick", 30],
+    ["Normal", 60],
+    ["Heavy", 90],
+  ]) {
+    const on = perform(d, [key, "Run wash"]);
+    for (const [time, phase] of [
+      [1, "Wash"],
+      [seconds / 2, "Rinse"],
+      [seconds * 0.9, "Dry"],
+      [seconds, "Clean"],
+    ])
+      assert.equal(readout(d, advance(d, on, time, {}), {}), phase);
+  }
+});

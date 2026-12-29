@@ -1139,6 +1139,30 @@ try {
   }
   await button("Reset device").click();
   assert.equal(await panel.locator("output").textContent(), "00:00");
+  // One sustained physical pulse must deliver only one digit.
+  await page.locator(".joint-test summary").click();
+  await page.locator(".joint-test select").selectOption({ index: 2 });
+  await button("+ Pulse").click();
+  await page
+    .locator(".joint-test output")
+    .filter({ hasText: "2.00 s" })
+    .waitFor();
+  assert.equal(await panel.locator("output").textContent(), "00:01");
+  await visit("dishwasher");
+  await button("Quick").click();
+  await button("Run wash").click();
+  await button("Open Lower rack").click();
+  await panel.getByText("Interlock stopped cycle").waitFor();
+  const lower = page.getByRole("slider", { name: "Lower rack", exact: true });
+  await page.waitForFunction(
+    (node) => node.value === "100",
+    await lower.elementHandle(),
+  );
+  await button("Close Door").click();
+  await page.waitForFunction(
+    (node) => node.value === "0",
+    await lower.elementHandle(),
+  );
   await visit("bench_blender");
   await button("Blend").click();
   const blender = await visual(["vessel", "handle_mount_0.311"]);

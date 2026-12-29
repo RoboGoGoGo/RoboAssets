@@ -136,6 +136,13 @@ def simulation_asset(name):
 
     model = load(name)
     entry = _INDEX.get(name)
-    if (entry and entry.behavior) or name in ("refrigerator", "microwave", "oven", "sink", "lamp"):
+    if (entry and entry.behavior) or name in (
+        "refrigerator",
+        "microwave",
+        "dishwasher",
+        "oven",
+        "sink",
+        "lamp",
+    ):
         return bind_dynamics(load(name, fidelity="L2"))
     return load(name, fidelity="L1") if model.supports_detail else model

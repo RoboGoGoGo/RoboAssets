@@ -203,6 +203,8 @@ def _scissors():
 
 
 def _buttons(model, keyboard):
+    if any(j.name == "press_key_0" for j in model.joints):
+        return model
     parts = []
     joints = list(model.joints)
     for p in model.parts:
@@ -231,16 +233,14 @@ def _buttons(model, keyboard):
 
 
 def _keycaps(model):
+    from .appliances import MICROWAVE_KEYS
+
     lines = ("1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'↵", "⇧ZXCVBNM,./⇧")
     microwave = model.name == "microwave"
     for p in model.parts:
         if p.name.startswith("key_"):
             indices = list(map(int, p.name.split("_")[1:]))
-            text = (
-                ("1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "GO")[indices[0]]
-                if microwave
-                else lines[indices[0]][indices[1]]
-            )
+            text = MICROWAVE_KEYS[indices[0]] if microwave else lines[indices[0]][indices[1]]
             yield Marking(
                 p.name, p.name, text, "front" if microwave else "top", (0.81, 0.81), style="key"
             )

@@ -421,6 +421,7 @@ class Asset:
             required = {
                 "refrigerator": "door",
                 "microwave": "door",
+                "dishwasher": "door",
                 "keyboard": "press_space",
                 "oven": "door",
                 "lamp": "arm",

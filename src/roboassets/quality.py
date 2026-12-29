@@ -61,7 +61,10 @@ def _origin(name):
             "Apache-2.0",
             "Adapted robot design and joint coordinates. Exterior geometry by RoboAssets.",
         )
-    note = ""
+    note = {
+        "microwave": "Screened door, glass tray and physical keypad. Simplified timer and heat load. No food simulation.",
+        "dishwasher": "Drop front, two sliding wire racks, spray arm and physical keys. Continuous rack support proxies. Accelerated cycles without water simulation.",
+    }.get(name, "")
     if name in ("panda_arm", "mobile_panda"):
         note = "Original geometry. Joint and inertial data adapted from RoboPhysics and robosuite (MIT)."
     return Origin(

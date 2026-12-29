@@ -198,6 +198,22 @@ function ConfiguredDetail({ item }: { item: Item }) {
             : "Asset library";
   const actions = useRef<((action: object) => void) | undefined>(undefined);
   function update(patch: Partial<Settings>) {
+    const q = patch.fractions;
+    if (
+      item.name === "dishwasher" &&
+      q &&
+      ((q.lower_rack ?? 0) > 0 || (q.upper_rack ?? 0) > 0) &&
+      q.door !== 1
+    ) {
+      // The horizontal door supports the extended baskets.
+      patch = {
+        ...patch,
+        fractions:
+          q.door !== settings.fractions.door
+            ? { ...q, lower_rack: 0, upper_rack: 0 }
+            : { ...q, door: 1 },
+      };
+    }
     if ("edits" in patch)
       actions.current?.({ kind: "customize", edits: patch.edits ?? null });
     if (patch.fractions)
@@ -706,6 +722,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                   <DevicePanel
                     session={session}
                     reset={() => {
+                      furniture?.stop();
                       session.reset();
                       update({ fractions: {} });
                     }}
@@ -721,6 +738,11 @@ function ConfiguredDetail({ item }: { item: Item }) {
                     model={item}
                     asset={asset}
                     settings={displayed}
+                    manualFractions={
+                      ["microwave", "dishwasher"].includes(item.name)
+                        ? settings.fractions
+                        : undefined
+                    }
                     update={(patch) => {
                       if (patch.fractions) furniture?.stop();
                       if (session && patch.fractions)

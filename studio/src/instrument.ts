@@ -65,6 +65,7 @@ export function instrument(
     const top = h < d;
     if (
       action &&
+      !device.joints["press_" + p.name] &&
       (/^(key_|button_|sculpt_)/.test(p.name) || p.name === "space")
     ) {
       const distance = Math.min(0.001, (top ? h : d) * 0.24);

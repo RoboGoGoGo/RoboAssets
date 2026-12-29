@@ -3,10 +3,11 @@
 import gzip
 import io
 import json
+from dataclasses import asdict
 from importlib.metadata import version
 
 import trimesh
-from export_browser import DOCS, pack
+from export_browser import DOCS, dimensions, encode, joint, pack
 from export_sets import _verify, add_instance
 
 import roboassets as ra
@@ -17,6 +18,19 @@ from roboassets.trim import UPHOLSTERY
 def build():
     names = set(ra.ROAD_IDS) | UPHOLSTERY
     records = [{"name": key, "file": _glb(ra.load(key))} for key in sorted(names)]
+    for key in ("dishwasher", "microwave"):
+        model = ra.load(key)
+        product = ra.product(key)
+        records.append(
+            {
+                "name": key,
+                "file": _glb(model),
+                "native": encode(ra.ggg.dumps(model, inline=True)),
+                "size": dimensions(model.bounds[1] - model.bounds[0]),
+                "product": asdict(product) if product else None,
+                "joints": [joint(model, j) for j in model.joints],
+            }
+        )
     # Rooms already carry the current furniture and vehicle meshes in environments.zip.
     for key in ra.SETS:
         places = ra.place_set(key)

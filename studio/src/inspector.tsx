@@ -79,6 +79,7 @@ function amount(joint: Control, fraction: number) {
     : format(travel * 1000) + " mm";
 }
 export function JointPanel({
+  manualFractions,
   furniture,
   onInspect,
   sewingView,
@@ -88,6 +89,7 @@ export function JointPanel({
   update,
 }: {
   model: Model;
+  manualFractions?: Settings["fractions"];
   furniture: ReturnType<typeof useFurniture>;
   onInspect: () => void;
   sewingView: (scope: "machine" | "needle" | "all") => void;
@@ -98,7 +100,11 @@ export function JointPanel({
   if (!asset.joints.length) return null;
   const paired = model.behavior === "paired";
   const controller = asset.rig?.controller;
-  const fields = controls(asset);
+  const fields = controls(asset).filter(
+    (j) =>
+      !["dishwasher", "microwave"].includes(model.name) ||
+      !j.name.startsWith("press_key_"),
+  );
   const lengthFactor = settings.edits?.scale ?? 1;
   const measure = (j: Control, f: number) =>
     amount(
@@ -348,7 +354,7 @@ export function JointPanel({
           <JointTest
             asset={asset}
             behavior={model.behavior}
-            fractions={settings.fractions}
+            fractions={manualFractions ?? settings.fractions}
             move={(fractions) => update({ fractions })}
           />
         )}
@@ -419,7 +425,10 @@ export function JointPanel({
                 aria-valuetext={reading ?? measure(j, fraction)}
                 onChange={(event) => {
                   const q = Number(event.target.value) / limit;
-                  const fractions = { ...settings.fractions, [j.name]: q };
+                  const fractions = {
+                    ...(manualFractions ?? settings.fractions),
+                    [j.name]: q,
+                  };
                   if (paired) fractions[asset.joints[1].name] = q;
                   update({ fractions });
                 }}

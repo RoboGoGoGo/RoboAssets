@@ -74,7 +74,7 @@ export async function buildRoom(
     model.rotation.y = row.yaw;
     model.traverse((node) => {
       if (!(node instanceof T.Mesh)) return;
-      const part = node.name;
+      const part = node.userData.name ?? node.name;
       parts.set(part, node);
       const name = row.name + "." + part;
       node.name = name;
@@ -156,6 +156,9 @@ export async function buildRoom(
     cookingLevels: Record<string, number> = {},
   ) {
     levels = { ...cookingLevels, [action]: value };
+    if (value && / \/ (upper|lower)_rack$/.test(action)) {
+      levels[action.split(" / ")[0] + " / door"] = 1;
+    }
     for (const [key, { joint, moving, flame }] of actions) {
       const fraction = levels[key] ?? 0;
       const travel = fraction * joint.travel;

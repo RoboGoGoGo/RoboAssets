@@ -4,7 +4,8 @@ import { category, type Item } from "./catalog.ts";
 export function furnitureControls(item: Item, asset?: Asset) {
   if (
     item.kind !== "model" ||
-    category(item) !== "furniture" ||
+    (category(item) !== "furniture" &&
+      !["microwave", "dishwasher"].includes(item.name)) ||
     !asset?.model ||
     asset.rig
   )
@@ -14,7 +15,7 @@ export function furnitureControls(item: Item, asset?: Asset) {
   );
   return asset.joints.filter(
     (j) =>
-      /^(?:(?:left_|right_)?door|(?:pedestal_)?drawer|bin|basket|slider?|desktop|board|rest|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
+      /^(?:(?:left_|right_)?door|upper_rack|lower_rack|(?:pedestal_)?drawer|bin|basket|slider?|desktop|board|rest|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
         j.name,
       ) && j.members.some((m) => visible.has(m)),
   );

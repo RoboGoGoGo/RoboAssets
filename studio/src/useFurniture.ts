@@ -28,27 +28,45 @@ export function useFurniture(
   function toggle(name: string) {
     cancelAnimationFrame(frame.current);
     const { fractions } = settings;
-    const from = fractions[name] ?? 0;
     const to = closing(name) ? 0 : 1;
-    const duration = window.matchMedia("(prefers-reduced-motion: reduce)")
-      .matches
-      ? 0
-      : Math.abs(to - from) * 650;
-    const start = performance.now();
-    setRunning({ name, to });
-    function step() {
-      const elapsed = performance.now() - start;
-      const done = elapsed >= duration;
-      update({
-        fractions: {
-          ...fractions,
-          [name]: done ? to : interpolate(from, to, elapsed / duration),
-        },
-      });
-      if (done) setRunning(undefined);
-      else frame.current = requestAnimationFrame(step);
+    const phases: Record<string, number>[] = [];
+    if (item.name === "dishwasher") {
+      if (name.endsWith("_rack") && to) phases.push({ door: 1 });
+      if (name === "door" && !to) phases.push({ lower_rack: 0, upper_rack: 0 });
     }
-    step();
+    phases.push({ [name]: to });
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    setRunning({ name, to });
+    function move(index: number, pose: Record<string, number>): void {
+      if (index === phases.length) {
+        setRunning(undefined);
+        return;
+      }
+      const target = phases[index];
+      const changes = Object.entries(target);
+      const distance = Math.max(
+        ...changes.map(([key, value]) => Math.abs(value - (pose[key] ?? 0))),
+      );
+      if (!distance) return move(index + 1, pose);
+      const duration = reduced ? 0 : distance * 650;
+      const start = performance.now();
+      function step() {
+        const elapsed = performance.now() - start;
+        const done = elapsed >= duration;
+        const next = { ...pose };
+        for (const [key, value] of changes)
+          next[key] = done
+            ? value
+            : interpolate(pose[key] ?? 0, value, elapsed / duration);
+        update({ fractions: next });
+        if (done) move(index + 1, next);
+        else frame.current = requestAnimationFrame(step);
+      }
+      step();
+    }
+    move(0, fractions);
   }
   function select(part: string) {
     if (

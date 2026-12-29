@@ -14,7 +14,7 @@ from .model import Asset
 from .powered import POWERED
 from .reference import reference, reference_id
 from .softgoods import SOFT
-from .variants import create
+from .variants import create, customize
 
 __all__ = ["Catalog", "build_catalog", "pack", "recipe", "loads", "dumps", "to_text", "save_layout"]
 
@@ -141,6 +141,31 @@ def _resolve(doc):
     else:
         model = _generate(kind, doc[kind], doc.get("params", {}))
     if "sha256" in doc and doc["sha256"] != _digest(model).hex():
+        if kind != "inline" and model.name in ("microwave", "dishwasher"):
+            # Preserve pinned recipes from before physical keys and rack slides.
+            from .appliances import _old_dishwasher, _old_microwave
+            from .reference import _buttons
+
+            old = _old_microwave() if model.name == "microwave" else _old_dishwasher()
+            if kind == "reference" and model.name == "microwave":
+                parts = {p.name for p in old.parts}
+                old = replace(
+                    _buttons(old, False),
+                    sites=tuple(s for s in model.sites if s.part in parts),
+                    markings=tuple(m for m in model.markings if m.part in parts),
+                )
+            params = doc.get("params", {})
+            old = customize(
+                old,
+                **{
+                    key: params[key]
+                    for key in ("scale", "color", "finish", "part")
+                    if key in params
+                },
+            )
+            old = replace(old, behavior=model.behavior)
+            if doc["sha256"] == _digest(old).hex():
+                return old
         # A pinned pre-v7 recipe describes the assembly without instruments.
         if kind != "inline" and model.sensors:
             legacy = replace(model, sensors=())

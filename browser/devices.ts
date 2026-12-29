@@ -464,8 +464,12 @@ export function bindDevice(model: Model, hardware: Hardware) {
       add("Start", "key_0_2");
       add("Clear");
     } else keypad.forEach((k, i) => add(k, "key_" + i));
-    add("+30 s");
-    add("Stop");
+    add("+30 s", "key_12");
+    add("Stop", "key_13");
+  } else if (model.name === "dishwasher" && parts.has("key_4")) {
+    ["Quick", "Normal", "Heavy", start, "Stop"].forEach((key, i) =>
+      add(key, "key_" + i),
+    );
   } else if (kind === "scale") {
     add("Tare", "key_0");
     add("Units", "key_1");
@@ -687,6 +691,8 @@ function calculate(s: State, k: string) {
 }
 export function blocked(d: Device, q: Positions) {
   return (
+    (d.id === "dishwasher" &&
+      ((q.lower_rack ?? 0) > 0 || (q.upper_rack ?? 0) > 0)) ||
     d.guarded.some((n) => (q[n] ?? 0) > 0.01) ||
     (d.id === "gas_hob" && !(q.valve > 0))
   );
@@ -778,7 +784,15 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     }
     return s;
   }
+  if (d.id === "dishwasher" && ["Quick", "Normal", "Heavy"].includes(k)) {
+    if (!s.running) {
+      s.source = k;
+      s.elapsed = 0;
+    }
+    return s;
+  }
   if (k === "Stop") {
+    if (d.id === "dishwasher") s.elapsed = 0;
     s.running = false;
     return s;
   }
@@ -886,7 +900,11 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
         s.message = "Empty cup first";
       else {
         s.running = true;
-        if (d.kind !== "brew") s.elapsed = 0;
+        if (
+          d.kind !== "brew" &&
+          (d.id !== "dishwasher" || s.elapsed >= washTime(s))
+        )
+          s.elapsed = 0;
       }
     }
   } else if (k === "+30 s" || k === "+1 min" || k === "+1 s")
@@ -897,6 +915,9 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
   else if (!s.running)
     s.seconds = Math.min(5999, Math.ceil(s.seconds) * 10 + Number(k));
   return s;
+}
+function washTime(s: State) {
+  return s.source === "Quick" ? 30 : s.source === "Heavy" ? 90 : 60;
 }
 export function advance(d: Device, prev: State, dt: number, q: Positions) {
   if (!Number.isFinite(dt) || dt < 0) throw Error("Invalid time step");
@@ -942,7 +963,7 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
   const remaining = timer
     ? s.seconds
     : d.duration
-      ? d.duration - s.elapsed
+      ? (d.id === "dishwasher" ? washTime(s) : d.duration) - s.elapsed
       : Infinity;
   const delta = Math.min(dt, remaining);
   if (d.kind === "heat" || d.kind === "chill") {
@@ -1061,6 +1082,16 @@ export function readout(d: Device, s: State, q: Positions): string {
     case "brew":
       return Math.round(s.value) + " mL";
     case "wash":
+      if (d.id === "dishwasher" && d.joints.spray_arm) {
+        if (!on)
+          return s.message === "Complete"
+            ? "Clean"
+            : s.elapsed
+              ? "Paused"
+              : s.source || "Normal";
+        const progress = s.elapsed / washTime(s);
+        return progress < 5 / 12 ? "Wash" : progress < 0.75 ? "Rinse" : "Dry";
+      }
       return !on
         ? s.message === "Complete"
           ? "Clean"
@@ -1100,6 +1131,19 @@ export function readout(d: Device, s: State, q: Positions): string {
 }
 export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
+  if (d.id === "microwave" || d.id === "dishwasher") {
+    const key = "press_" + down;
+    if (key in d.joints) out[key] = 1;
+    const rotor = d.id === "microwave" ? "turntable" : "spray_arm";
+    if (rotor in d.joints && s.elapsed > 0 && (s.running || !(rotor in q))) {
+      const t =
+        rotor === "turntable"
+          ? s.elapsed / 10
+          : Math.min(s.elapsed, washTime(s) * 0.75) / 2;
+      out[rotor] = t % 1;
+    }
+    return out;
+  }
   const instrument = instrumentFor(d.id);
   if (instrument) {
     Object.assign(out, instrument.pose?.(s, q));

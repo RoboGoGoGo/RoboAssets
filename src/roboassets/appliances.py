@@ -2,8 +2,8 @@
 
 from math import pi
 
-from .catalog import BRASS, INK, IVORY, STEEL, STONE, TEAL
-from .model import Asset, Finish, Joint, Part
+from .catalog import BRASS, INK, IVORY, RED, STEEL, STONE, TEAL
+from .model import Asset, Finish, Joint, Marking, Part, Site, Spring
 
 _GLASS = Finish((24, 32, 40), 0.13, 0.32)
 _LINER = Finish((98, 110, 118), 0.32, 0.58, "brushed")
@@ -28,7 +28,7 @@ def _display(x, y, z):
     return parts
 
 
-def microwave(*, finish=IVORY):
+def _old_microwave(*, finish=IVORY):
     """Countertop microwave with a left hinge, cavity floor and keypad."""
     parts = [
         Part("floor", (0, 0.014, 0.027), (0.52, 0.372, 0.054), finish, bevel=0.006),
@@ -158,7 +158,7 @@ def oven(*, finish=STEEL):
     return Asset("oven", parts, [door])
 
 
-def dishwasher(*, finish=STEEL):
+def _old_dishwasher(*, finish=STEEL):
     """Drop-down door with detergent dispenser, two fixed dish baskets and a worktop."""
     parts = _base(finish)
     door = _drop_door(parts, finish)
@@ -254,3 +254,408 @@ def sink(*, finish=TEAL):
         ]
     )
     return Asset("sink", parts, [spout])
+
+
+# Preserve the installed footprints, front clearances and hinge/handle frames.
+# See docs/reviews/appliances.md for the photographed construction references.
+_KEY = Finish((38, 49, 60), 0.35)
+_SEAL = Finish((22, 26, 30), 0.73)
+_ENAMEL = Finish((226, 231, 232), 0.27, 0.08)
+_WIRE = Finish((151, 157, 162), 0.31, 0.18)
+_ROLLER = Finish((72, 80, 85), 0.44)
+MICROWAVE_KEYS = ("1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "GO", "+30", "STOP")
+WASH_KEYS = ("Quick", "Normal", "Heavy", "Start", "Stop")
+
+
+def _controls(parts, joints, sites, keys, centers, at, size):
+    marks = [
+        Marking(
+            "display", "display", "00:00" if keys == MICROWAVE_KEYS else "Normal", style="display"
+        )
+    ]
+    for i, (legend, (x, z)) in enumerate(zip(keys, centers, strict=True)):
+        name = f"key_{i}"
+        link = "press_" + name
+        point = (x, at, z)
+        width = 0.038 if keys == MICROWAVE_KEYS and i >= 12 else size[0]
+        finish = TEAL if legend in {"GO", "Start"} else RED if legend in {"STOP", "Stop"} else _KEY
+        parts.append(Part(name, point, (width, 0.004, size[1]), finish, link, 0.006, bevel=0.0017))
+        joints.append(
+            Joint(
+                link,
+                (0, 1, 0),
+                0.0018,
+                point,
+                damping=0.4,
+                resistance=0.012,
+                spring=Spring(520, -0.00015, 1.6),
+            )
+        )
+        sites.append(Site(name, name, ("press",), (0, -1, 0)))
+        marks.append(Marking(name, name, legend, size=(0.81, 0.70), style="key"))
+    return marks
+
+
+def microwave(*, finish=STEEL):
+    """Stainless surround, screened door, ceramic cavity and rotating glass tray."""
+    door = Joint(
+        "door",
+        (0, 0, -1),
+        1.61,
+        (0.105, -0.239, 0.1675),
+        (-0.256, -0.2, 0.1675),
+        damping=0.54,
+        resistance=0.075,
+    )
+    # The support face still sits at 54 mm. Its round shell leaves the
+    # underlying bearing and roller ring visible through the glass.
+    tray = Joint(
+        "turntable",
+        (0, 0, 1),
+        2 * pi,
+        (-0.046, -0.016, 0.042),
+        (-0.046, 0, 0.05),
+        damping=0.07,
+        resistance=0.006,
+    )
+    joints = [door, tray]
+    parts = [
+        Part("base", (0, 0.014, 0.021), (0.52, 0.372, 0.030), finish, bevel=0.004),
+        Part("top", (0, 0.014, 0.298), (0.52, 0.372, 0.034), finish, bevel=0.005),
+        Part("back", (-0.046, 0.189, 0.1585), (0.386, 0.022, 0.245), _ENAMEL, bevel=0.005),
+        Part("left", (-0.249, 0.014, 0.1585), (0.022, 0.372, 0.245), finish),
+        Part("controls", (0.203, 0.001, 0.1585), (0.114, 0.398, 0.245), finish, bevel=0.003),
+        _trim("fascia", (0.203, -0.199, 0.157), (0.108, 0.004, 0.26), _GLASS),
+        _trim("display", (0.203, -0.202, 0.253), (0.087, 0.004, 0.033), _GLASS),
+        _trim("divider", (0.203, -0.2015, 0.228), (0.084, 0.001, 0.0008), STEEL, bevel=0),
+        _trim("liner_left", (-0.237, 0.005, 0.158), (0.002, 0.34, 0.243), _ENAMEL, bevel=0),
+        _trim("liner_right", (0.145, 0.005, 0.158), (0.002, 0.34, 0.243), _ENAMEL, bevel=0),
+        _trim("liner_top", (-0.046, 0.005, 0.280), (0.38, 0.34, 0.002), _ENAMEL, bevel=0),
+        _trim("liner_base", (-0.046, 0.005, 0.037), (0.38, 0.34, 0.002), _ENAMEL, bevel=0),
+        _trim("lamp", (-0.045, 0.066, 0.278), (0.095, 0.044, 0.002), IVORY, bevel=0.0007),
+        Part("bearing", (-0.046, 0, 0.042), (0.018, 0.008), _ROLLER, "turntable", 0.67),
+        Part("floor", (0, 0.014, 0.050), (0.52, 0.372, 0.008), _ENAMEL, visible=False),
+        Part(
+            "glass_tray",
+            (-0.046, 0, 0.050),
+            (0.1575, 0.008),
+            Finish((179, 207, 203), 0.13),
+            "turntable",
+            collision=False,
+            bevel=0.002,
+        ),
+        Part.revolved(
+            "tray_rim",
+            [
+                (0.156, 0.049),
+                (0.1575, 0.051),
+                (0.1575, 0.053),
+                (0.155, 0.054),
+                (0.153, 0.053),
+                (0.153, 0.049),
+                (0.156, 0.049),
+            ],
+            STEEL,
+            "turntable",
+            xy=(-0.046, 0),
+        ),
+        Part.revolved(
+            "rollers",
+            [(0.108, 0.039), (0.108, 0.045), (0.102, 0.045), (0.102, 0.039), (0.108, 0.039)],
+            _ROLLER,
+            xy=(-0.046, 0),
+        ),
+        _trim("tray_index", (0.092, 0, 0.0535), (0.007, 0.016, 0.0012), IVORY, "turntable", 0),
+        # A continuous contact sheet backs a four-sided visual door frame.
+        Part(
+            "panel",
+            (-0.057, -0.186, 0.1675),
+            (0.4, 0.024, 0.262),
+            finish,
+            "door",
+            1.1,
+            visible=False,
+        ),
+        _trim("window", (-0.077, -0.193, 0.164), (0.308, 0.012, 0.194), _GLASS, "door", 0.005),
+        _trim("screen", (-0.077, -0.200, 0.164), (0.296, 0.002, 0.181), INK, "door", 0.0007),
+        Part("pull", door.handle, (0.021, 0.018, 0.205), finish, "door", 0.095, bevel=0.008),
+        _trim("handle_grip", (0.105, -0.231, 0.1675), (0.018, 0.006, 0.181), _SEAL, "door", 0.002),
+    ]
+    for i, (x, z, w, h) in enumerate(
+        [
+            (-0.244, 0.164, 0.026, 0.194),
+            (0.110, 0.164, 0.066, 0.194),
+            (-0.057, 0.047, 0.4, 0.04),
+            (-0.057, 0.281, 0.4, 0.04),
+        ]
+    ):
+        parts.append(_trim(f"frame_{i}", (x, -0.187, z), (w, 0.026, h), finish, "door", 0.003))
+    for i, (x, z, w, h) in enumerate(
+        [
+            (-0.236, 0.164, 0.010, 0.194),
+            (0.104, 0.164, 0.054, 0.194),
+            (-0.055, 0.058, 0.352, 0.018),
+            (-0.055, 0.270, 0.352, 0.018),
+        ]
+    ):
+        parts.append(_trim(f"border_{i}", (x, -0.201, z), (w, 0.003, h), _GLASS, "door"))
+    for i, z in enumerate((0.077, 0.258)):
+        parts.append(
+            _trim(f"mount_{i}", (0.105, -0.216, z), (0.02, 0.031, 0.021), _SEAL, "door", 0.004)
+        )
+    # Compression seal on the back of the door and paired latch tongues.
+    for i, (x, z, w, h) in enumerate(
+        [
+            (-0.244, 0.164, 0.009, 0.204),
+            (0.086, 0.164, 0.009, 0.204),
+            (-0.079, 0.062, 0.339, 0.009),
+            (-0.079, 0.266, 0.339, 0.009),
+        ]
+    ):
+        parts.append(_trim(f"seal_{i}", (x, -0.177, z), (w, 0.009, h), _SEAL, "door", 0.002))
+    for i, z in enumerate((0.088, 0.24)):
+        parts.append(
+            _trim(f"latch_{i}", (0.122, -0.166, z), (0.009, 0.022, 0.014), _SEAL, "door", 0.002)
+        )
+    for i, (x, y) in enumerate([(0, 0.105), (-0.091, -0.0525), (0.091, -0.0525)]):
+        parts.append(_trim(f"roller_{i}", (x - 0.046, y, 0.042), (0.006, 0.008), IVORY))
+    for i, x in enumerate((-0.21, 0.21)):
+        for k, y in enumerate((-0.136, 0.159)):
+            parts.append(Part(f"foot_{i}_{k}", (x, y, 0.003), (0.017, 0.006), _SEAL, bevel=0.001))
+    for i in range(14):
+        parts.append(
+            _trim(
+                f"vent_{i}",
+                (0.2595, 0.010 + i * 0.011, 0.208),
+                (0.002, 0.005, 0.075),
+                _SEAL,
+                bevel=0.0006,
+            )
+        )
+    for i in range(7):
+        parts.append(
+            _trim(
+                f"exhaust_{i}",
+                (-0.15, 0.175, 0.19 + i * 0.008),
+                (0.074, 0.002, 0.003),
+                _LINER,
+                bevel=0.0007,
+            )
+        )
+    sites = [
+        Site("handle", "pull", ("grasp", "pull", "close")),
+        Site("tray", "floor", ("place",), (0, 0, 1)),
+    ]
+    centers = [(0.203 + (i % 3 - 1) * 0.027, 0.204 - (i // 3) * 0.032) for i in range(12)]
+    marks = _controls(
+        parts,
+        joints,
+        sites,
+        MICROWAVE_KEYS,
+        [*centers, (0.181, 0.069), (0.225, 0.069)],
+        -0.203,
+        (0.023, 0.024),
+    )
+    return Asset("microwave", parts, joints, markings=marks, sites=sites)
+
+
+def dishwasher(*, finish=STEEL):
+    """Two independently sliding wire baskets on a stainless tub with a drop front."""
+    parts = [p for p in _base(finish) if not p.name.startswith("indicator_")]
+    door = _drop_door(parts, finish)
+    joints = [door]
+    sites = [Site("handle", "pull", ("grasp", "pull", "close"))]
+    parts.extend(
+        [
+            Part("top", (0, 0, 0.883), (0.6, 0.6, 0.034), STONE, bevel=0.004),
+            _trim("recess", (0, -0.301, 0.825), (0.556, 0.004, 0.055), _SEAL),
+            _trim("gasket", (0, -0.250, 0.467), (0.548, 0.004, 0.620), _SEAL, "door"),
+            _trim("tub_panel", (0, -0.247, 0.467), (0.53, 0.004, 0.599), STEEL, "door"),
+            _trim(
+                "dispenser", (-0.117, -0.239, 0.61), (0.162, 0.012, 0.101), _ROLLER, "door", 0.004
+            ),
+            _trim("detergent_lid", (-0.141, -0.232, 0.61), (0.102, 0.005, 0.091), IVORY, "door"),
+            _trim("catch", (-0.076, -0.232, 0.61), (0.014, 0.005, 0.051), TEAL, "door"),
+            _trim("sump", (0, 0, 0.161), (0.08, 0.006), _ROLLER),
+            _trim("filter", (0, 0, 0.166), (0.052, 0.004), STEEL),
+            _trim("manifold", (0, 0.254, 0.478), (0.048, 0.020, 0.55), _ROLLER, bevel=0.006),
+        ]
+    )
+    for side in (-1, 1):
+        parts.append(
+            _trim(
+                f"channel_{side + 1}",
+                (side * 0.254, -0.243, 0.46),
+                (0.014, 0.004, 0.548),
+                _LINER,
+                "door",
+            )
+        )
+    # A low spray arm clears the basket and door. Its second half follows the same shaft.
+    parts.append(
+        Part(
+            "sprayer", (0, 0, 0.19), (0.402, 0.033, 0.019), _ROLLER, "spray_arm", 0.22, bevel=0.009
+        )
+    )
+    parts.append(_trim("rotor_hub", (0, 0, 0.183), (0.029, 0.030), _ROLLER, "spray_arm"))
+    for k in range(8):
+        side = (-1) ** k
+        parts.append(
+            _trim(
+                f"jet_{k}",
+                (side * (0.052 + 0.043 * (k // 2)), 0.006 * side, 0.2),
+                (0.003, 0.002),
+                INK,
+                "spray_arm",
+                0.0005,
+            )
+        )
+    for i, z in enumerate((0.235, 0.535)):
+        link = ("lower_rack", "upper_rack")[i]
+        # Retain flat support proxies underneath thin wirework for stable contact.
+        parts.append(Part(f"basket_{i}", (0, 0.007, z), (0.534, 0.468, 0.014), _WIRE, link, 0.85))
+        for j, sign in enumerate((-1, 1)):
+            front = 0.007 + sign * 0.229
+            parts.extend(
+                [
+                    Part(
+                        f"side_{i}_{j}",
+                        (sign * 0.262, 0.007, z + 0.054),
+                        (0.01, 0.468, 0.094),
+                        _WIRE,
+                        link,
+                        0.12,
+                    ),
+                    Part(
+                        f"end_{i}_{j}",
+                        (0, front, z + 0.054),
+                        (0.514, 0.01, 0.094),
+                        _WIRE,
+                        link,
+                        0.12,
+                        visible=False,
+                    ),
+                    Part(
+                        f"rim_{i}_{j}",
+                        (0, front, z + 0.097),
+                        (0.524, 0.007, 0.007),
+                        _WIRE,
+                        link,
+                        round_axis="x",
+                        collision=False,
+                    ),
+                    Part(
+                        f"brace_{i}_{j}",
+                        (0, front, z + 0.048),
+                        (0.524, 0.005, 0.005),
+                        _WIRE,
+                        link,
+                        round_axis="x",
+                        collision=False,
+                    ),
+                    _trim(
+                        f"guide_{i}_{j}",
+                        (sign * 0.272, 0.006, z + 0.030),
+                        (0.005, 0.486, 0.034),
+                        _LINER,
+                    ),
+                    _trim(
+                        f"runner_{i}_{j}",
+                        (sign * 0.268, 0.007, z + 0.032),
+                        (0.003, 0.459, 0.013),
+                        STEEL,
+                        link,
+                    ),
+                ]
+            )
+            for k, y in enumerate((-0.143, 0.164)):
+                for label, r, x, color in [
+                    ("wheel", 0.015, 0.264, _ROLLER),
+                    ("axle", 0.007, 0.260, STEEL),
+                ]:
+                    parts.append(
+                        Part(
+                            f"{label}_{i}_{j}_{k}",
+                            (sign * x, y, z + 0.030),
+                            (0.005, 2 * r, 2 * r),
+                            color,
+                            link,
+                            round_axis="x",
+                            collision=False,
+                            bevel=0.001,
+                        )
+                    )
+            for k in range(13):
+                parts.append(
+                    _trim(
+                        f"wire_{i}_{j}_{k}",
+                        (0.042 * (k - 6), front, z + 0.048),
+                        (0.00225, 0.096),
+                        _WIRE,
+                        link,
+                        0.0008,
+                    )
+                )
+        parts.append(
+            _trim(
+                f"rack_handle_{i}",
+                (0, -0.222, z + 0.088),
+                (0.129, 0.012, 0.026),
+                _ROLLER,
+                link,
+                0.005,
+            )
+        )
+        parts.append(
+            _trim(f"inlay_{i}", (0, -0.228, z + 0.088), (0.104, 0.002, 0.011), STEEL, link, 0.0006)
+        )
+        # Keep the central loading zone free. Rear cup prongs are shorter than the plate tines.
+        if i == 0:
+            parts.append(
+                _trim(
+                    "plate_dividers",
+                    (-0.056, -0.140, z + 0.063),
+                    (0.364, 0.132, 0.112),
+                    _WIRE,
+                    link,
+                )
+            )
+            parts.append(
+                _trim("cutlery", (0.189, -0.136, z + 0.073), (0.110, 0.147, 0.132), _ROLLER, link)
+            )
+        else:
+            parts.append(
+                _trim("cup_guides", (0, 0.214, z + 0.038), (0.486, 0.032, 0.062), _WIRE, link)
+            )
+        joints.append(
+            Joint(
+                link,
+                (0, -1, 0),
+                0.364 if i == 0 else 0.32,
+                (0, -0.222, z + 0.088),
+                damping=9,
+                resistance=0.9,
+            )
+        )
+        sites.append(Site(link, f"rack_handle_{i}", ("pull", "push"), (0, -1, 0)))
+    joints.append(
+        Joint(
+            "spray_arm",
+            (0, 0, 1),
+            2 * pi,
+            (0.174, 0, 0.19),
+            (0, 0, 0.19),
+            damping=0.035,
+            resistance=0.002,
+        )
+    )
+    marks = _controls(
+        parts,
+        joints,
+        sites,
+        WASH_KEYS,
+        [(x, 0.825) for x in (-0.229, -0.158, -0.087, 0.132, 0.22)],
+        -0.305,
+        (0.064, 0.029),
+    )
+    return Asset("dishwasher", parts, joints, markings=marks, sites=sites)

@@ -129,7 +129,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 18,853 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,530 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,553 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 
@@ -1024,7 +1024,7 @@ Use `Device.step` for named efforts on any L2 reference. An action site describe
 
 | Try | Physical or interactive features | Scope |
 | --- | --- | --- |
-| `refrigerator`, `microwave`, `faucet` | Cooling, door sensor, 12 spring keys, timed heating and metered flow | Lumped thermal and hydraulic models |
+| `refrigerator`, `microwave`, `faucet` | Cooling, door sensor, 14 spring keys, timed heating and metered flow | Lumped thermal and hydraulic models |
 | `mug`, `frying_pan`, `storage_box` | Hollow interiors, physical handles, mass distribution and a hinged lid | Use L3 for particle transfer in the mug or pan |
 | `milk_carton`, `water_bottle` | Printable packaging, barcode, QR code and grasp points | Rigid sealed packages |
 | `hammer`, `screwdriver`, `wrench`, `scissors` | Tool contact geometry, named working ends, pivoting upper blade | Scissors are bench-mounted. Material cutting and thread engagement require other models. |
@@ -1043,7 +1043,7 @@ print(oven.place.interaction_points(oven.world)["handle"])
 print(oven.place.asset.affordances())
 ```
 
-`Device.press` applies and releases a force. An insufficient force leaves the key inactive. The microwave accepts seconds, `C` clears the timer and `GO` starts it. Opening the door cuts power and pauses the timer. Advance through `Device.step` to process each switch edge. `Device.snapshot()` returns a placement with the latest display text. Use `Visuals.update(device.world)` on its new scene to follow moving links. `Device("keyboard").text` records key events and `Device("smartphone").touch(x, y)` accepts normalized coordinates with the origin at the top left.
+`Device.press` applies and releases a force. An insufficient force leaves the key inactive. The microwave accepts seconds. `+30` adds time, `C` clears the timer, `GO` starts it and `STOP` pauses it. Opening the door cuts power and pauses the timer. Advance through `Device.step` to process each switch edge. `Device.snapshot()` returns a placement with the latest display text. Use `Visuals.update(device.world)` on its new scene to follow moving links. `Device("keyboard").text` records key events and `Device("smartphone").touch(x, y)` accepts normalized coordinates with the origin at the top left.
 
 ### Generate legible packaging and text masks
 
@@ -1457,8 +1457,8 @@ world.step({world.key("station.slide", "effort"): 4.7}, steps=180)
 | Generator | Joint | Supports for `Place.on` |
 | --- | --- | --- |
 | `oven()` | `door` folds down 90 degrees | `tray_0`, `tray_1`, `cooktop` |
-| `dishwasher()` | `door` folds down 90 degrees | `basket_0`, `basket_1`, `top` |
-| `microwave()` | `door` swings left | `floor`, `top` |
+| `dishwasher()` | Drop door, `lower_rack`, `upper_rack`, `spray_arm` and 5 spring keys | `basket_0`, `basket_1`, `top` |
+| `microwave()` | Left hinge, `turntable` and 14 spring keys | `floor`, `top` |
 | `sink()` | `spout` swivels over the basin | `basin` |
 
 ```python
@@ -1472,7 +1472,17 @@ state = world.step({world.key("micro.door", "effort"): 1.5}, steps=200)
 print(state[world.key("micro.door", "q")])
 ```
 
-Run `python examples/appliances.py` to reproduce the animation. The doors and faucet respond to applied torque, damping, dry friction and gravity. Trays and baskets stay in place. The wire baskets use solid wall collision proxies. Windows are opaque. Dials and keypads are decorative. This demo uses mechanical models. See [functional appliances](#functional-appliances) for electrical loads, heating and flow. Wash cycles are outside these models.
+Run `python examples/appliances.py` to reproduce the [door and rack animation](docs/appliances.webp). In Studio, click a pull or use Motion preview to open the door. Select a rack to extend it. Closing the dishwasher retracts the baskets first. Use Operate to press keys and Reset device to return to rest.
+
+```python
+wash = ra.Device("dishwasher")
+wash.press("Quick")
+wash.press("Start")
+print(wash.screen)  # Wash
+wash.press("Stop")
+```
+
+[Appliance references and limitations](docs/reviews/appliances.md) describes the real products, joint travel, rack support proxies and accelerated cycle model. The [functional appliances](#functional-appliances) section covers electrical loads, heating and flow.
 
 ## Place objects on supports
 
@@ -1541,6 +1551,7 @@ print(state[temperature], state[world.key("cold.cooler", "watts")])
 | `refrigerator` | `door.effort`, `inside.temperature`, `cooler.watts` | Thermostat switches cooling on at 279.15 K and off at 276.15 K. Opening the door increases heat exchange. |
 | `oven` | `switch.closed`, `inside.temperature` | Electric heater with 463.15–473.15 K thermostat |
 | `microwave` | `switch.closed`, `door.effort`, `load.current` | Series interlock cuts heating when the door opens |
+| `dishwasher` | `switch.closed`, `door.effort`, `load.current` | Door cutoff and thermal load. Use `Device` for wash programs. |
 | `lamp` | `switch.closed`, `load.current` | Switched resistive load, without automatic scene illumination |
 | `sink` | `tap.opening`, `drain.opening`, `basin.volume`, `basin.spilled` | Finite supply and drain, valve openings from 0 to 1, volumes in m³ |
 | `parallel_gripper`, `pcb_holder` and three other paired fixtures | Drive either joint with `effort` | An ideal transmission matches the fraction of travel on both joints |

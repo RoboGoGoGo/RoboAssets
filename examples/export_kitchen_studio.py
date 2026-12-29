@@ -67,6 +67,10 @@ def export(path, generate, surfaces, count, original, households):
                     ],
                 }
                 controls = models[key]["controls"]
+                for control in controls:
+                    control["nodes"].extend(
+                        "print." + m.name for m in a.markings if m.part in control["nodes"]
+                    )
                 if generate is kitchens and a.name == "oven":
                     parts = {part.name: part for part in a.parts}
                     for control in controls:

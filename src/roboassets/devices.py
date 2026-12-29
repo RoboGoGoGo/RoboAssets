@@ -3,6 +3,7 @@
 from dataclasses import replace
 from math import ceil, cos, pi, sin
 
+from .appliances import WASH_KEYS
 from .dynamics import bind_dynamics
 from .model import Asset, Finish, Part
 from .powered import POWERED
@@ -18,15 +19,24 @@ class Device:
         if model is not None:
             if options:
                 raise ValueError("Customize the loaded model before constructing a Device")
-            name = reference_id(model.name)
+            name = model.name if model.name == "dishwasher" else reference_id(model.name)
             if not model.sites:
                 raise ValueError("A device requires an annotated reference model")
-        if name not in ("smartphone", "laptop") and name not in references(fidelity="L2"):
+        if name == "dishwasher" and model is None:
+            from .library import load
+            from .variants import customize
+
+            model = customize(load(name, fidelity="L2"), **options)
+        if name not in ("smartphone", "laptop", "dishwasher") and name not in references(
+            fidelity="L2"
+        ):
             raise ValueError("No reference controller")
         self.name = name
         self.place = Place("device", model if model is not None else reference(name, **options))
         self.drive = bind_dynamics(self.place.asset).drive
-        if name in references(fidelity="L2") and self.place.asset.fidelity != "L2":
+        if (
+            name == "dishwasher" or name in references(fidelity="L2")
+        ) and self.place.asset.fidelity != "L2":
             raise ValueError("A working controller requires L2")
         self.world = make_world([self.place], dt=dt)
         self.keys = {
@@ -40,6 +50,7 @@ class Device:
         self.text = ""
         self.running = False
         self.remaining = 0.0
+        self.program = "Normal"
         self._held = set()
         self._shift = False
         self.screen = self.labels.get("display", "")
@@ -53,15 +64,35 @@ class Device:
                 self.text += "\n" if char == "↵" else char if self._shift else char.lower()
                 self._shift = False
             return
-        # Microwave keypad positions are physical, independent of translated legends.
+        # Appliance keypad positions are physical, independent of translated legends.
         k = int(key.split("_")[-1])
-        if k == 9:
+        if self.name == "dishwasher":
+            if k < 3 and not self.running:
+                self.program = WASH_KEYS[k]
+                self.remaining = 0
+                self.screen = self.program
+            elif k == 3:
+                self.remaining = self.remaining or self._cycle_duration()
+                self.running = True
+            elif k == 4:
+                self.running = False
+                self.remaining = 0
+                self.screen = self.program
+            return
+        if k == 13:
+            self.running = False
+        elif k == 12:
+            self.remaining = min(5999, self.remaining + 30)
+        elif k == 9:
             self.running = False
             self.remaining = 0.0
         elif k == 11:
             self.running = self.remaining > 0
         elif not self.running:
             self.remaining = min(5999, int(self.remaining) * 10 + (k + 1) % 11)
+
+    def _cycle_duration(self):
+        return {"Quick": 30, "Normal": 60, "Heavy": 90}[self.program]
 
     def touch(self, x, y):
         """Press a normalized screen coordinate, starting at the upper left."""
@@ -88,7 +119,7 @@ class Device:
             self.world.step(actions, steps=steps)
             return self._powered_display()
         for _ in range(steps):
-            if self.name == "microwave":
+            if self.name in ("microwave", "dishwasher"):
                 actions[self.world.key("device.switch", "closed")] = self.running
             state = self.world.step(actions)
 
@@ -102,14 +133,32 @@ class Device:
                     self._key(key)
                 elif depth <= 0.25:
                     self._held.discard(key)
-            if self.name == "microwave":
-                if read("open", "active") or read("door") > 0.02:
+            if self.name in ("microwave", "dishwasher"):
+                extended = (
+                    self.name == "dishwasher"
+                    and max(read("lower_rack"), read("upper_rack")) > 0.001
+                )
+                if extended or read("open", "active") or read("door") > 0.02:
                     self.running = False
                 if self.running and read("load", "current") > 0:
                     self.remaining = max(0.0, self.remaining - self.world.dt)
                     self.running = self.remaining > 1e-9
-                minutes, seconds = divmod(ceil(self.remaining - 1e-9), 60)
-                self.screen = f"{minutes:02}:{seconds:02}"
+                    if self.name == "dishwasher":
+                        left = self.remaining / self._cycle_duration()
+                        self.screen = (
+                            "Wash"
+                            if left > 7 / 12
+                            else "Rinse"
+                            if left > 0.25
+                            else "Dry"
+                            if self.running
+                            else "Clean"
+                        )
+                if self.name == "microwave":
+                    minutes, seconds = divmod(ceil(self.remaining - 1e-9), 60)
+                    self.screen = f"{minutes:02}:{seconds:02}"
+                elif not self.running and self.remaining:
+                    self.screen = "Paused"
             if self.name == "refrigerator":
                 self.screen = f"{read('inside', 'temperature') - 273.15:.1f} °C"
         return self.place.state(self.world)

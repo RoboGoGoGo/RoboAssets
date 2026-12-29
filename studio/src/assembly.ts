@@ -150,12 +150,14 @@ export function createAssembly(
         nodes.get("print." + mark.name)!.visible = false;
         continue;
       }
-      bind(
-        part.name,
-        nodes.get("print." + mark.name)!,
-        part.link,
-        offsets.get(part.name)!,
-      );
+      const print = nodes.get("print." + mark.name)!;
+      // At full appliance scale the 0.12 mm print gap can fall within one
+      // depth-buffer step. Keep the ink visible as the key travels.
+      if (part.link.startsWith("press_key_") && print instanceof T.Mesh) {
+        print.material.polygonOffset = true;
+        print.material.polygonOffsetUnits = -2;
+      }
+      bind(part.name, print, part.link, offsets.get(part.name)!);
     }
   } else {
     // Group transforms are relative to glTF's identity world node. Measure

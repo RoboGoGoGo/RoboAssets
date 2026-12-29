@@ -1,7 +1,7 @@
 import { instrumentFor } from "../../browser/instruments/index.ts";
 import { hatchKeys, slideHatch } from "../../browser/parcelHatch.ts";
 import { cabinetKeys, moveDoor } from "../../browser/keyCabinet.ts";
-import { useEffect, useMemo, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { zipSync, strToU8 } from "fflate";
 import {
   advance,
@@ -34,6 +34,7 @@ export function useDevice(
   const instrument = device && instrumentFor(device.id);
   const [state, set] = useState(initial);
   const [down, hold] = useState("");
+  const held = useRef(new Set<string>());
   useEffect(() => {
     if (!down) return;
     const timer = setTimeout(() => hold(""), 180);
@@ -52,6 +53,8 @@ export function useDevice(
       },
       instrument?.advance ||
         device.rotor ||
+        device.joints.turntable ||
+        device.joints.spray_arm ||
         device.kind === "motor" ||
         device.kind === "turntable" ||
         device.kind === "hatch" ||
@@ -84,6 +87,7 @@ export function useDevice(
   }
   function manual(next: Positions) {
     if (!Object.keys(next).length) {
+      held.current.clear();
       actions.current?.({ kind: "reset" });
       set(initial());
       hold("");
@@ -96,6 +100,18 @@ export function useDevice(
     ) {
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
+    }
+    if (device!.id === "microwave" || device!.id === "dishwasher") {
+      // A physical pulse crosses the same activation threshold as a native key.
+      for (const [part, action] of Object.entries(device!.bindings)) {
+        const joint = "press_" + part;
+        if ((next[joint] ?? 0) <= 0.25) held.current.delete(joint);
+        if (next[joint] >= 0.65 && !held.current.has(joint)) {
+          held.current.add(joint);
+          set((s) => press(device!, s, action, next));
+        }
+      }
+      return;
     }
     // Other sliders include the current spring-key pose while it releases.
     const pressed = (key: string) =>
@@ -216,6 +232,7 @@ export function useDevice(
     run,
     manual,
     reset: () => {
+      held.current.clear();
       actions.current?.({ kind: "reset" });
       set(initial());
       hold("");

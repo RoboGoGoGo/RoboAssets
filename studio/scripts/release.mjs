@@ -328,9 +328,11 @@ export function release(version = releaseVersion()) {
   const meshes = readFileSync(`../docs/studio-meshes-${version}.json.gz`);
   const revised = expand(JSON.parse(gunzipSync(meshes)));
   const byName = new Map(entries.map((row) => [row.name, row]));
-  for (const { name, file } of revised) {
+  for (const { name, file, native, size, product, joints } of revised) {
     assert(byName.has(name), name);
-    byName.get(name).file = file;
+    const row = byName.get(name);
+    row.file = file;
+    if (native) Object.assign(row, { native, size, product, joints });
   }
   const robotArchive = readFileSync(`../docs/robots-${version}.zip`);
   const robots = unzipSync(robotArchive);

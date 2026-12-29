@@ -133,6 +133,20 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
         room.pose(action, 0);
         assert(article.position.distanceTo(rest) < 1e-7);
       }
+      const door = room.root.getObjectByName("dishwasher.panel");
+      const closed = door.position.clone();
+      const upper = room.root.getObjectByName("dishwasher.basket_1");
+      const inside = upper.position.clone();
+      room.pose("dishwasher / upper_rack", 1);
+      assert(door.position.distanceTo(closed) > 0.3);
+      assert(Math.abs(upper.position.distanceTo(inside) - 0.32) < 1e-7);
+      room.pose("dishwasher / upper_rack", 0);
+      assert(door.position.distanceTo(closed) < 1e-7);
+      const legend = room.root.getObjectByName("dishwasher.print.key_0");
+      const legendRest = legend.position.clone();
+      room.pose("dishwasher / press_key_0", 1);
+      assert(Math.abs(legend.position.distanceTo(legendRest) - 0.0018) < 1e-7);
+      room.pose("", 0);
       const appliances = p.rows.filter((row) =>
         /^(slot_toaster|rice_cooker|electric_kettle|stand_mixer|espresso_machine|sandwich_press|waffle_iron)$/.test(
           row.name,

@@ -60,7 +60,9 @@ def components(place, aliases):
             bind("drain", Valve(basin, waste, 0.00016, opening=0, one_way=True)),
         ]
 
-    watts = {"lamp": 9, "refrigerator": 100, "oven": 1900, "microwave": 850}[kind]
+    watts = {"lamp": 9, "refrigerator": 100, "oven": 1900, "microwave": 850, "dishwasher": 1200}[
+        kind
+    ]
     supply = bind("supply", Battery(120, 360000, 0.02))
     if kind == "lamp":
         switch = bind("switch", Switch("+", "in", 0.01))

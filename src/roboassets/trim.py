@@ -333,6 +333,11 @@ def _pressed_front(size, retro):
 
 
 def shells(asset):
+    if asset.name == "dishwasher":
+        from .rack_mesh import baskets
+
+        return baskets(asset)
+
     from .cooking import LIDS
     from .vehicles import ROAD_IDS
     from .workbench import INDEX

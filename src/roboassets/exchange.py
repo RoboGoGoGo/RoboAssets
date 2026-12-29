@@ -420,6 +420,35 @@ def _glb(model):
                 ),
             )
             continue
+        if model.name == "microwave" and p.name in {"window", "screen", "glass_tray"}:
+            from PIL import Image
+
+            # Repeat a perforated shield across the tinted window without
+            # generating thousands of tiny individual holes.
+            uv = image = None
+            color = [104, 165, 164, 125] if p.name == "glass_tray" else [22, 35, 46, 166]
+            if p.name == "screen":
+                y, x = np.indices((32, 32))
+                pixels = np.full((32, 32, 4), (9, 15, 20, 255), dtype=np.uint8)
+                pixels[(x - 15.5) ** 2 + (y - 15.5) ** 2 < 13**2, 3] = 0
+                image = Image.fromarray(pixels)
+                uv = mesh.vertices[:, [0, 2]] / 0.0028
+                color = [255, 255, 255, 255]
+            add(
+                mesh,
+                p,
+                p.name,
+                tm.visual.material.PBRMaterial(
+                    baseColorFactor=color,
+                    baseColorTexture=image,
+                    alphaMode="BLEND",
+                    doubleSided=p.name != "screen",
+                    metallicFactor=0.08,
+                    roughnessFactor=0.16,
+                ),
+                uv,
+            )
+            continue
         color = np.rint((np.array(f.rgb) / 255) ** 2.2 * 255).astype(np.uint8)
         add(
             mesh,

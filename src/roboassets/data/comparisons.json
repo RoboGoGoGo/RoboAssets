@@ -1442,6 +1442,10 @@
     }
   },
   "design": {
+    "dishwasher": {
+      "name": "Bosch SHE3AEM5N 24-inch Front Control Dishwasher",
+      "source": "https://www.bosch-home.com/us/en/product/dishwashers/front-controls/SHE3AEM5N"
+    },
     "can": {
       "name": "Dole Light Pineapple Juice Drink",
       "source": "https://www.target.com/p/-/A-89934269"
