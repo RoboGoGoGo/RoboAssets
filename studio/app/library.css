@@ -1094,3 +1094,47 @@
     font-size: 13px;
   }
 }
+
+.library-facets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: -10px 0 26px;
+}
+.library-facets .collection-tabs {
+  margin: 0;
+}
+.source-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+}
+.source-filter select {
+  min-height: 39px;
+  padding: 0 10px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  max-width: 180px;
+}
+@media (max-width: 900px) {
+  .library-facets {
+    display: grid;
+    margin: 0 0 16px;
+  }
+  .source-filter {
+    margin: 0;
+  }
+  .source-filter select {
+    flex: 1;
+    max-width: none;
+    min-width: 0;
+  }
+}

@@ -43,7 +43,12 @@ import {
   type Route,
   type Sort,
 } from "./catalog";
-import { AppliedFilters, Categories, FilterDialog } from "./filters";
+import {
+  AppliedFilters,
+  Categories,
+  FilterDialog,
+  SourceFilter,
+} from "./filters";
 import { ExportPack, Link, Save, useStudio } from "./ui";
 
 const titles = {
@@ -524,7 +529,12 @@ export function Library() {
           </ExportPack>
         )}
       </div>
-      {models && <CollectionTabs />}
+      {models && (
+        <div className="library-facets">
+          <CollectionTabs />
+          <SourceFilter />
+        </div>
+      )}
       {extended && <ExtendedBar result={result} />}
       <div className="browse">
         {models && (
@@ -538,13 +548,13 @@ export function Library() {
                 <>
                   <strong>{format(cards.length)}</strong>{" "}
                   {cards.length === 1 ? "group" : "groups"} ·{" "}
-                  {format(result.length)} {extended ? "extended" : "active"}{" "}
-                  entries
+                  {format(result.length)}{" "}
+                  {extended ? "extended" : route.source ? "" : "active"} entries
                 </>
               ) : (
                 <>
                   <strong>{format(cards.length)}</strong>{" "}
-                  {models && !route.reuse && "active "}
+                  {models && !route.reuse && !route.source && "active "}
                   {extended && "extended "}
                   {cards.length === 1 ? noun.slice(0, -1) : noun}
                 </>

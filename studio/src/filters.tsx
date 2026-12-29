@@ -29,6 +29,7 @@ import {
   modelFilters,
   motionLabels,
   originLabels,
+  sourceLabels,
   reuseLabels,
   type Category,
   type Filters,
@@ -57,6 +58,7 @@ const icons = {
 const categoryKeys = Object.keys(categories) as Category[];
 const names: Record<Filter, string> = {
   origin: "Model origin",
+  source: "Model source",
   reuse: "Catalog status",
   family: "Family",
   motion: "Motion",
@@ -71,6 +73,8 @@ const names: Record<Filter, string> = {
 function optionName(filter: Filter, id: string) {
   if (filter === "reuse" && Object.hasOwn(reuseLabels, id))
     return reuseLabels[id as keyof typeof reuseLabels];
+  if (filter === "source" && Object.hasOwn(sourceLabels, id))
+    return sourceLabels[id as keyof typeof sourceLabels];
   if (filter === "origin" && Object.hasOwn(originLabels, id))
     return originLabels[id as keyof typeof originLabels];
   if (filter === "feature" && Object.hasOwn(features, id))
@@ -230,6 +234,36 @@ export function AppliedFilters() {
   );
 }
 
+export function SourceFilter() {
+  const { catalog, go, route } = useStudio();
+  return (
+    <label className="source-filter">
+      Source
+      <select
+        aria-label="Model source"
+        value={route.source ?? ""}
+        onChange={(event) =>
+          go(
+            {
+              ...route,
+              source: event.target.value || undefined,
+              page: undefined,
+            },
+            "replace",
+          )
+        }
+      >
+        <option value="">All sources</option>
+        {catalog.sources.map((id) => (
+          <option key={id} value={id}>
+            {sourceLabels[id]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 export function FilterDialog({ close }: { close: () => void }) {
   const { catalog, go, route, saved } = useStudio();
   const [values, setValues] = useState<Filters>(() =>
@@ -237,10 +271,14 @@ export function FilterDialog({ close }: { close: () => void }) {
   );
   const options = {
     ...useMemo(
-      () => catalog.filterOptions(values.reuse),
-      [catalog, values.reuse],
+      () =>
+        catalog.filterOptions(
+          values.reuse || (values.source ? "all" : undefined),
+        ),
+      [catalog, values.reuse, values.source],
     ),
     origin: Object.keys(originLabels),
+    source: catalog.sources as string[],
     reuse: Object.keys(reuseLabels),
     motion: Object.keys(motionLabels),
     feature: Object.keys(features),
@@ -287,7 +325,11 @@ export function FilterDialog({ close }: { close: () => void }) {
                 ) : (
                   <select {...props}>
                     <option value="">
-                      {key === "reuse" ? "Active library" : "All"}
+                      {key === "reuse"
+                        ? values.source
+                          ? "All statuses"
+                          : "Active library"
+                        : "All"}
                     </option>
                     {values[key] && !options[key].includes(values[key]!) && (
                       <option value={values[key]}>

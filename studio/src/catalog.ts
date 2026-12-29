@@ -25,6 +25,32 @@ export const originLabels = {
   created: "Created by RoboAssets",
   adapted: "Adapted from others",
 } as const;
+export const sourceLabels = {
+  roboassets: "RoboAssets",
+  robocasa: "RoboCasa365",
+  lightwheel: "Lightwheel AI",
+  objaverse: "Objaverse",
+  luma: "Luma AI",
+  google: "Google Scanned Objects",
+  polyhaven: "Poly Haven",
+  ldraw: "LDraw",
+  robogogogo: "RoboGoGoGo",
+} as const;
+export type Source = keyof typeof sourceLabels;
+
+// A distributor and an upstream mesh library can both describe the same model.
+// Product brands describe the subject, independently of who made the geometry.
+export function modelSources(model: Model): Source[] {
+  if (model.sources) return model.sources;
+  if (model.supplement === "props") return ["objaverse"];
+  if (model.supplement === "construction") return ["ldraw"];
+  const origin = model.quality?.origin;
+  if (origin?.kind === "created") return ["roboassets"];
+  if (model.quality?.definition === "data/captures.json")
+    return [model.name.startsWith("scan_") ? "google" : "polyhaven"];
+  if (model.name === "rg_mobile_duo") return ["robogogogo"];
+  return [];
+}
 export type ModelOrigin = {
   kind: keyof typeof originLabels;
   creator: string;
@@ -42,6 +68,7 @@ export interface Model extends Base {
   family: string;
   line?: string;
   supplement?: string;
+  sources?: Source[];
   equipment?: { notes: string; active: boolean; finding: string };
   title?: string;
   pack?: string;
@@ -583,6 +610,7 @@ export function inScope(item: Model, scope?: string) {
 export const modelFilters = [
   "reuse",
   "origin",
+  "source",
   "family",
   "motion",
   "mechanism",
@@ -679,6 +707,8 @@ export function readRoute(query: string): Route {
   }
   if (route.origin && !Object.hasOwn(originLabels, route.origin))
     delete route.origin;
+  if (route.source && !Object.hasOwn(sourceLabels, route.source))
+    delete route.source;
   if (route.category && !Object.hasOwn(categories, route.category))
     delete route.category;
   for (const key of ["min", "max"] as const) {
@@ -733,9 +763,10 @@ export const features = {
   distinct_electronics: "Shape-reviewed electronics",
 };
 function matches(item: Model, r: Route) {
-  if (!inScope(item, r.reuse)) return false;
+  if (!inScope(item, r.reuse || (r.source ? "all" : undefined))) return false;
   if (
     (r.collection && item.quality?.collection !== r.collection) ||
+    (r.source && !modelSources(item).some((source) => source === r.source)) ||
     (r.origin && item.quality?.origin?.kind !== r.origin) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
@@ -967,6 +998,9 @@ export function createCatalog(manifest: Manifest) {
     };
   }
   const filters = filterOptions();
+  const sources = Object.keys(sourceLabels).filter((key) =>
+    models.some((model) => modelSources(model).some((id) => id === key)),
+  ) as Source[];
   function search(
     route: Route,
     saved: ReadonlySet<string>,
@@ -1124,6 +1158,7 @@ export function createCatalog(manifest: Manifest) {
     designs,
     widths,
     filters,
+    sources,
     filterOptions,
     search,
     base: `/catalog/${manifest.version}/`,
