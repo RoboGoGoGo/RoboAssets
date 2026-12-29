@@ -71,9 +71,24 @@ export async function collect(
   signal.throwIfAborted();
   const captures = objects.flatMap((id) => {
     const item = catalog.byName.get(id);
-    if (item?.kind === "model" && item.supplement === "props" && item.quality) {
+    if (
+      item?.kind === "model" &&
+      (item.supplement === "props" || item.supplement === "imported") &&
+      item.quality
+    ) {
       const { source, creator, license, note } = item.quality.origin;
-      return [{ id, source, credit: creator, license, changes: note }];
+      return [
+        {
+          id,
+          source,
+          credit: creator,
+          license:
+            item.supplement === "imported" && license === "CC BY 4.0"
+              ? "https://creativecommons.org/licenses/by/4.0/"
+              : license,
+          changes: note,
+        },
+      ];
     }
     if (
       item?.kind === "model" &&

@@ -4,16 +4,20 @@ from dataclasses import dataclass, replace
 from math import isfinite
 from random import Random
 
-from . import catalog
+from . import catalog, imported
 from .library import (
     _INDEX,
     ENTRIES,
+    _imports,
+    _include_imports,
     _matches_product,
     _normalize,
     _scope_ids,
+    _sources,
     _validate_collection,
     load,
     product,
+    search,
 )
 from .model import Finish
 from .modules import build_module
@@ -79,6 +83,9 @@ _SHORT = {line.name: key for key, line in _LINES.items()}
 
 def design_for(name):
     """Resolve a published asset ID to its design without building the model."""
+    if name not in _BY_NAME and name in _imports():
+        entry = _imports()[name]
+        return Template(f"{entry.family}/{name}", entry.family, entry.motion, name)
     return _BY_NAME[name]
 
 
@@ -91,13 +98,14 @@ def designs(
     width_mm=None,
     collection=None,
     scope="all",
+    source=None,
 ):
     """One row per design. A width selects lines that can build that size, including
     intermediate widths. Collections here refer to the design’s default ID.
     Use search(width_mm=...) to look up stocked presets.
     Pass scope="active" for the default Studio library or "extended" for additional models.
     """
-    included = _scope_ids(scope)
+    included = _scope_ids("all" if scope == "installed" else scope)
     _validate_collection(collection)
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
@@ -106,6 +114,7 @@ def designs(
         t
         for t in _TEMPLATES.values()
         if t.default_id in included
+        and (source is None or source in _sources(t.default_id))
         and (family is None or t.family == family)
         and (collection is None or _INDEX[t.default_id].collection == collection)
         and (motion is None or t.motion == motion)
@@ -113,6 +122,24 @@ def designs(
         and (width_mm is None or (t.widths_mm and t.widths_mm[0] <= width_mm <= t.widths_mm[-1]))
         and all(word in t.key or _matches_product(t.default_id, word) for word in terms)
     )
+
+    if width_mm is None and _include_imports(scope, source, terms):
+        entries = search(
+            query,
+            family=family,
+            motion=motion,
+            component=component,
+            collection=collection,
+            scope=scope,
+            source=source,
+        )
+        # Use the same geometry groups as Studio while retaining individual IDs in search.
+        groups = {}
+        for entry in entries:
+            if entry.name in _imports():
+                group = imported.rows()[entry.name]["quality"]["group"]
+                groups.setdefault(group, design_for(entry.name))
+        matches += tuple(groups.values())
 
     if scope == "active":
         # Keep the historical lines addressable and expose all matching sizes
@@ -243,6 +270,10 @@ def create(
         name = design_for(name).key
     template = _TEMPLATES.get(name)
     key = template.default_id if template else name
+    if not template and "/robocasa_" in name:
+        _, _, candidate = name.partition("/")
+        if candidate in _imports() and design_for(candidate).key == name:
+            key = candidate
     if width_mm is not None:
         if name not in _LINES or dimensions or scale != 1:
             raise ValueError("Use width_mm with a product design and no additional scaling")

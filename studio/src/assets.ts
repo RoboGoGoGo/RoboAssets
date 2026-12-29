@@ -7,6 +7,7 @@ import {
   type Catalog,
   type Item,
   type Manifest,
+  type Model,
   type Vec3,
 } from "./catalog.ts";
 
@@ -172,6 +173,17 @@ export function decodeAsset(packet: Packet, item: Item): Asset {
   )
     throw Error("Invalid native asset");
   let joints = packet.joints ?? [];
+  if (item.kind === "model" && item.supplement === "imported" && model) {
+    joints = model.joints.map(({ name, axis, travel, pivot }) => ({
+      name,
+      axis,
+      travel,
+      pivot,
+      members: model.parts
+        .filter((part) => part.link === name)
+        .map((part) => part.name),
+    }));
+  }
   if (packet.rig && model) {
     const owners = new Map<string, string>();
     joints = packet.rig.joints.map((j) => {
@@ -228,9 +240,25 @@ export async function loadManifest(signal: AbortSignal): Promise<Manifest> {
     await (await request("/catalog/index.gz", signal)).arrayBuffer(),
   );
   // Some static hosts add Content-Encoding: gzip for a .gz resource.
-  return parse(data[0] === 0x1f ? gunzipSync(data) : data);
+  const manifest: Manifest = parse(data[0] === 0x1f ? gunzipSync(data) : data);
+  if (
+    process.env.NODE_ENV === "development" &&
+    ["localhost", "127.0.0.1"].includes(globalThis.location?.hostname)
+  ) {
+    const installed: Model[] = await (
+      await request("/api/imports/index.json", signal)
+    ).json();
+    const names = new Set(manifest.items.map((item) => item.name));
+    for (const item of installed) {
+      if (names.has(item.name)) throw Error("Duplicate installed model ID");
+      names.add(item.name);
+      manifest.items.push(item);
+    }
+  }
+  return manifest;
 }
 export function assetBase(catalog: Catalog, item: Item) {
+  if (item.kind === "model" && item.local) return "/api/imports/";
   return item.kind === "model" && item.equipment
     ? "/prototypes/"
     : catalog.base;

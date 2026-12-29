@@ -16,7 +16,7 @@
 
 [Browse 2,025 everyday props](http://localhost:3019/?reuse=props) in 26 families, including cookware, seating, hand tools and animal figures. Try a guided lift or drop and download a pack of 45. [Python examples, credits and collision limits](docs/props.md) cover estimated scale, mass and rigid boxes.
 
-[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **15,747 entries** in Studio. The 2,025 everyday props and [2,400 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the parts, `roboassets.props.names()` for the props and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
+[Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **15,759 entries** in the shared Studio catalog. The 12 RoboCasa365 utensils, 2,025 everyday props and [2,400 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the parts, `roboassets.props.names()` for the props and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 Open [Laboratory models](http://127.0.0.1:3019/?lab=all) under **Models** for 137 trials in 131 groups. In local Studio with RoboPhysics, change the inputs of a [cooperative lift](http://127.0.0.1:3019/?lab=team_lift), run from reset and compare the sensor traces. [Downloads](docs/lab-models.md#laboratory-models-in-studio) include the model, task and two offline recordings.
 
@@ -55,7 +55,7 @@ Explore 2,000 RoboAssets configurations across 20 families. The 400 desks, washs
 
 Origin describes who built the 3D model. An original model can represent a reference product. Adaptations credit the source of the mesh or robot design. See `ra.quality(name).origin`, the catalog audit or the `origins` field in a saved ZIP for source, license and modification details. Panda models have original geometry and adapted engineering data.
 
-**[RoboCasa365 visual pilot](docs/reviews/robocasa.md)** · 12 utensil previews by RoboAssets from Lightwheel AI models under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source files and license review](docs/reviews/robocasa.csv) cover the wider collection. These previews are outside the Studio catalog.
+**[Browse RoboCasa365 in Studio](http://127.0.0.1:3019/?source=robocasa)** · Choose **Source** on the homepage to filter by collection or geometry provider. The [shared pack](docs/imported-0.21.0.zip) includes 12 Lightwheel AI utensils under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A [full local import](docs/reviews/robocasa.md) brings that to 3,784 entries. Check each model's source, license and review notes before reuse. The [inventory](docs/reviews/robocasa.csv) maps the 3,906 source files to catalog IDs or records why they have no standalone model.
 
 **[Object library](docs/captures.md)** · [Browse all 1,000](http://127.0.0.1:3019/?reuse=all&sort=latest&q=object%20library) · [Sources and licenses](docs/captures.csv)
 

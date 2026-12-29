@@ -28,7 +28,7 @@ test("the new prop packs appear in Extended and Latest with direct ID search", (
   assert.equal(new Set(props.map(itemTitle)).size, 2025);
   assert(!search("").some((i) => i.supplement === "props"));
   assert.deepEqual(
-    new Set(search("?reuse=extended&sort=latest").slice(0, 2025)),
+    new Set(search("?reuse=extended&sort=latest").slice(12, 2037)),
     new Set(props),
   );
   const item = props[0];

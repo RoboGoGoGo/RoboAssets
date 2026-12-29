@@ -63,7 +63,8 @@ if (process.argv.includes("--if-needed")) {
         manifest.items
           .filter(
             (m) =>
-              m.quality && !["construction", "props"].includes(m.supplement),
+              m.quality &&
+              !["construction", "props", "imported"].includes(m.supplement),
           )
           .map((m) => [m.name, m.quality]),
       ),
@@ -175,7 +176,10 @@ const models = new Set(
 );
 const index = cached
   ? cached.items.filter(
-      (i) => !["workbench", "construction", "props"].includes(i.supplement),
+      (i) =>
+        !["workbench", "construction", "props", "imported"].includes(
+          i.supplement,
+        ),
     )
   : [];
 const configurations = cached?.configurations ?? [];

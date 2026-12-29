@@ -413,7 +413,23 @@ function ConfiguredDetail({ item }: { item: Item }) {
                       Source
                     </a>
                     {" · "}
-                    {item.quality.origin.license}
+                    {item.sources?.includes("robocasa") ? (
+                      <>
+                        <Link to={{ source: "robocasa" }}>RoboCasa365</Link> ·{" "}
+                        {item.quality.origin.license === "CC BY 4.0" ? (
+                          <a
+                            href="https://creativecommons.org/licenses/by/4.0/"
+                            className="link-text"
+                          >
+                            CC BY 4.0
+                          </a>
+                        ) : (
+                          item.quality.origin.license
+                        )}
+                      </>
+                    ) : (
+                      item.quality.origin.license
+                    )}
                     {item.quality.origin.note && (
                       <>
                         <br />

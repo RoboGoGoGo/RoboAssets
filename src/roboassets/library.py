@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache, partial
 from importlib.resources import files
 
-from . import appliances, catalog, powered, refrigerators, softgoods, workbench, workspace
+from . import appliances, catalog, imported, powered, refrigerators, softgoods, workbench, workspace
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -327,6 +327,8 @@ def _catalog_statuses():
 def catalog_status(name: str) -> str:
     """Return active or the primary review reason for an extended model."""
     if name not in _INDEX:
+        if name in imported.rows():
+            return "imported"
         raise KeyError(name)
     return _catalog_statuses().get(name, "unscreened")
 
@@ -354,7 +356,43 @@ def _scope_ids(scope):
 
 def product(name: str) -> Product | None:
     """Look up a real product reference by stable preset ID. Legacy IDs may lack one."""
+    if name not in _INDEX and name in imported.rows():
+        return None
     return _INDEX[name].product
+
+
+@lru_cache(maxsize=1)
+def _imports():
+    result = {}
+    for name, row in imported.rows().items():
+        if name in _INDEX:
+            raise ValueError(f"Duplicate catalog ID {name}")
+        result[name] = Entry(
+            name,
+            row["family"],
+            row["motion"],
+            row["environment"],
+            tuple(row["interactions"]),
+            tuple(row["materials"]),
+            tuple(row["mechanisms"]),
+        )
+    return result
+
+
+def _include_imports(scope, source, terms):
+    return scope != "active" and (
+        scope == "installed"
+        or source is not None
+        or any(term in ("robocasa", "robocasa365") for term in terms)
+    )
+
+
+def _sources(name):
+    if name in _imports():
+        return imported.rows()[name]["sources"]
+    if name in catalog.captures.MODELS:
+        return ("google",) if name.startswith("scan_") else ("polyhaven",)
+    return ("robogogogo",) if name == "rg_mobile_duo" else ("roboassets",)
 
 
 def search(
@@ -371,19 +409,27 @@ def search(
     component=None,
     collection=None,
     scope="all",
+    source=None,
 ):
-    """Search presets. Studio scopes are "active" and "extended" (formerly "archive")."""
-    included = _scope_ids(scope)
+    """Use installed for release presets plus imports, or select a geometry source."""
+    terms = _normalize(query).split()
+    installed = _include_imports(scope, source, terms)
+    included = _scope_ids("all" if scope == "installed" else scope)
+    entries = ENTRIES
+    if installed:
+        entries = (*ENTRIES, *_imports().values())
+        included = set(included).union(_imports())
+
     _validate_collection(collection)
     if motion is not None and motion not in ("free", "fixed", "articulated"):
         raise ValueError("Choose free, fixed or articulated motion")
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
-    terms = _normalize(query).split()
     return tuple(
         e
-        for e in ENTRIES
+        for e in entries
         if e.name in included
+        and (source is None or source in _sources(e.name))
         and (family is None or e.family == family)
         and (collection is None or e.collection == collection)
         and (motion is None or e.motion == motion)
@@ -399,6 +445,11 @@ def search(
             or term in e.family
             or (term in {"fridge", "fridges"} and e.family == "refrigerators")
             or _matches_product(e.name, term)
+            or (
+                installed
+                and e.name in _imports()
+                and (term == "robocasa365" or term in _normalize(imported.rows()[e.name]["title"]))
+            )
             for term in terms
         )
     )
@@ -407,6 +458,10 @@ def search(
 @lru_cache(maxsize=128)
 def load(name, *, fidelity="L0"):
     """Construct a named default asset on demand, sharing recent immutable results."""
+    if name not in _INDEX and name in imported.rows():
+        if fidelity != "L0":
+            raise ValueError("Imported assets have box proxies only")
+        return imported.load(name)
     if fidelity == "L3":
         if (
             name in catalog.DRINKWARE

@@ -114,7 +114,7 @@ function Footer() {
         <a href={repository}>RoboGoGoGo contributors</a>
       </span>
       <span>
-        <a href="/catalog/LICENSE-CONTENT.txt">Assets CC BY 4.0</a>
+        <a href="/catalog/LICENSE-CONTENT.txt">Original assets CC BY 4.0</a>
         <a href="/catalog/LICENSE.txt">Code Apache 2.0</a>
         <a href="/catalog/notices.txt">Notices</a>
       </span>

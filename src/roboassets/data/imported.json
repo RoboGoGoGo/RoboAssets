@@ -1,0 +1,674 @@
+[
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon001",
+    "title": "Notched serving spoon",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      94.031,
+      319.3501,
+      38.7894
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "7c6534027c8d275ff8ae204729081ab53e1891de80d2311c2517d2e548294048",
+      "ggg": "0c20783ba1a3cd0c168136cd73a62bc0954882e5836efbaf8ca7714fe482c1a4",
+      "webp": "1798052554f1fbf1d65d753540630cbf0f1f9a3d0a61ac3ff177a9dfac78e8a0"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon001",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 116.48009950826595,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon001/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon002",
+    "title": "Round serving spoon",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      92.7561,
+      316.9722,
+      38.9072
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "8d00a878bfc8da0b3e34a7c96c6b54c5d416de293422536ddf2649fd3669748d",
+      "ggg": "ef92c1c7cc1544376ce888cbbea495f758a715f0f050e783a2624aebdadd67b4",
+      "webp": "de0c107bc44ca926c0d83220c04c1351e22942b94e204bfbb49c9f2895dc4543"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon002",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 114.39163260844093,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon002/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon003",
+    "title": "Small spoon with hanging hole",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      41.0419,
+      199.1238,
+      23.2731
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "6ecd5d4e80949010e0d40ffb43d9fce26b4a2c7af093fedeb9d0a0559e440589",
+      "ggg": "2bda46be97626f790efeb92c7db222bdb92a4d3600032371eff8511954974402",
+      "webp": "e64579e009408ffa1edd372893aeab12d49e113e1cf9ea8ed5b892055115cfce"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon003",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 19.01975266587797,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon003/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon004",
+    "title": "Perforated mixing spoon",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      47.7603,
+      244.8625,
+      17.6719
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "3a53d0f8c797b54f16130b6aa30c926234d5b9fb854bab519faac9b583ec8125",
+      "ggg": "5e2ba48edec2d83af990a8d0a7744377b0df4e103018a8264efb54485f27f518",
+      "webp": "b678b54376091c75904f6b8f0611c3e17d12d3f189e0f9ea1873c1006c4de2f1"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon004",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 20.666768306838406,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon004/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon005",
+    "title": "Solid mixing spoon",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      46.7742,
+      242.6452,
+      17.5104
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "0d297c9482ae16b1fb94d1d1e095f93c4d1ba8336876c68db30a130bba5ceb7b",
+      "ggg": "ee2213548504b33716085a992e35d84eadf742096914bb0ad3fc243b48d47024",
+      "webp": "a47acb066c75243cb8198b72ebbeead34c3dc182bb6f4576d433864c9dbc43e2"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon005",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 19.87348996573839,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon005/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon006",
+    "title": "Slotted spoon with pale head",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      50.3576,
+      219.4633,
+      19.342
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "1cd89a91a65df9c669c9e48ab0032729315f54507c5c7430c9549d35b8e72aa5",
+      "ggg": "7c844b6c35c56923335ba4288e2ba1f2558d8f56a2e1d95ed9b7b814e58d99ec",
+      "webp": "001d98ab5595091ad5931a00f6158059a6647ce0e96bdc05d062e24054e0831f"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon006",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 21.376091906153935,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon006/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon007",
+    "title": "Pasta server",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      33.6566,
+      206.5794,
+      20.9228
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "edfb62c4d00bcb2acc04c5f43de0210eeffd19fd313a8c8893b69feff35c2fa9",
+      "ggg": "830d40552ad1fcf11dadba354a00b4197527b03727eef6b574fbc090bfc11ff7",
+      "webp": "6db8447749b2caf38e8a60111150d181a26cad8cf5baa04fcf04d1b2839daf9c"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon007",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 14.547121182477213,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon007/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon008",
+    "title": "Deep ladle",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      51.9156,
+      202.9846,
+      40.1964
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "ef057293027b8eb3cecab6eb5b128bdcf7678314a642d6fb49fc5824e7ea3bc5",
+      "ggg": "513adb5657ed0a61c0f459d59a5a43ffb2a3ffd7bb65eea53987fcc8421c8950",
+      "webp": "81cdd3d687741dbcb9cb12ff864f6d77f1bde9ad451a2eec2a8ddf85309868d8"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon008",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 42.359236840807284,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon008/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon009",
+    "title": "Flat paddle",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      51.3475,
+      216.6437,
+      10.2695
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "2ae3a7224a46b2f72390d3f27f038927c673658d5f201a98e21486fe5ca96d07",
+      "ggg": "09237eeb1a7a9dae9289b87e701edff71c1dc73e2293f963ff03b6dcdb7c1438",
+      "webp": "a2f16d6e0cdbea7af7f69a70b7cee3cacdfbdde7379685440f0784d57226af58"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon009",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 11.423907214545961,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon009/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon010",
+    "title": "Long slotted spoon",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      61.7965,
+      336.3551,
+      9.8401
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "deb0213debe9d671b8ea9335a8907b73f95832f333192fe1892a926eac515d82",
+      "ggg": "24ec711ff299f2bb6d61c83e4f52003c422b20f78ac4df030a80f2eddf014601",
+      "webp": "e45a30b167de88c8603d2b8fe00c9d3abef2effb33294bf561a554e5ae71b926"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon010",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 20.45322325467406,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon010/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon011",
+    "title": "Three-tine server",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      52.2215,
+      352.222,
+      5.8159
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "136f978969b226c8ca186d75a5b628677134f94c137653df432f0a0a230620b5",
+      "ggg": "6e62816d076b6e460bcb8b436d0cc0c25710e7c07194eb21604ed8569dec3ab9",
+      "webp": "8f88257546252d914384fd44b31fc18658da18e1acd77ad17f8038d717f20415"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon011",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 10.697511242605067,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon011/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions. Removed zero-area faces and rebuilt normals."
+      }
+    }
+  },
+  {
+    "kind": "model",
+    "name": "robocasa_lightwheel_wooden_spoon_woodenspoon012",
+    "title": "Slotted turner",
+    "family": "wooden_spoon",
+    "category": "kitchen",
+    "supplement": "imported",
+    "local": false,
+    "sources": [
+      "robocasa",
+      "lightwheel"
+    ],
+    "motion": "free",
+    "environment": "home",
+    "size": [
+      37.7929,
+      241.7579,
+      4.2123
+    ],
+    "materials": [],
+    "mechanisms": [],
+    "interactions": [
+      "place",
+      "grasp"
+    ],
+    "behavior": null,
+    "components": [],
+    "codes": [],
+    "digests": {
+      "glb": "8681241fe595f6a0fea44066d254b70c6bdfd292521b692db424ed24758148a8",
+      "ggg": "5daa364e56f39bd217a37151c28e209dd18714ba878307aec358da1391a5ff69",
+      "webp": "8884492fd2228ae1750eae69ccf80dc02b5e3a6cf49c03bcb1804eb0048893c3"
+    },
+    "quality": {
+      "grade": "Q0",
+      "kind": "model",
+      "group": "wooden_spoon/robocasa_lightwheel_wooden_spoon_woodenspoon012",
+      "definition": "data/imported.json",
+      "collection": "simulation",
+      "product_variants": [],
+      "references": [],
+      "added_batch": 74,
+      "status": "imported",
+      "mass": 3.848665678873058,
+      "colliders": 1,
+      "sites": 2,
+      "annotation": null,
+      "origin": {
+        "kind": "adapted",
+        "creator": "Lightwheel AI",
+        "source": "https://utexas.box.com/s/vckqvvkh1z8t69k8qcpcmee6k66stii4",
+        "license": "CC BY 4.0",
+        "note": "RoboCasa365 \u00b7 objects/lightwheel/wooden_spoon/WoodenSpoon012/model.xml. Converted to metric GLB, cleaned triangles, compressed textures, estimated materials, mass and box collisions."
+      }
+    }
+  }
+]

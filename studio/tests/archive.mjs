@@ -27,7 +27,7 @@ try {
     "Downloads",
   ]);
   await main.getByText("Extended Models", { exact: true }).click();
-  await link("All extended models 15,747").waitFor();
+  await link(/^All extended models (15,759|19,531)$/).waitFor();
   assert.equal(await page.locator("h1").innerText(), "Extended Models");
   await page.waitForTimeout(600);
   await capture("archive");

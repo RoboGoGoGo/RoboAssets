@@ -4,9 +4,31 @@
 
 The [RoboCasa team][terms] publishes assets and datasets under **CC BY 4.0**
 and software under MIT. Each CSV row records the collection license separately
-from the checks still needed for the source item. The inventory describes
-files in a local installation. None of these records adds a design to Active
-or Extended Models.
+from the checks still needed for the source item. Use **Source** on the [Studio homepage](http://127.0.0.1:3019/?source=robocasa)
+to see RoboCasa365 or choose an upstream provider. A model can match both.
+Its card shows the credit and license status. Open it for the source path,
+modifications, limitations and original archive link.
+
+## Catalog coverage
+
+The [bundled download](../imported-0.21.0.zip) contains the 12 utensils
+below. A complete local installation adds 3,772 models to the same catalog.
+All imports are in Extended Models for review. Active counts are unchanged.
+
+| Inventory status | Files | What appears in Studio |
+| --- | ---: | --- |
+| Bundled | 12 | Lightwheel AI utensils in every build |
+| Local import | 3,772 | The other 3,093 registered objects and 679 fixtures in local development |
+| Procedural template | 2 | Counter templates require room dimensions and have no standalone visual mesh |
+| Scene configuration | 120 | Layouts and styles are inputs to room generation and have no standalone model |
+
+The CSV maps each model source to its stable `catalog_id`. The 3,784 IDs
+appear as 3,755 cards after grouping identical ordered triangle coordinates
+rounded to six decimal places. These counts do not establish distinct designs.
+Select [articulated models](http://127.0.0.1:3019/?source=robocasa&motion=articulated)
+to inspect the 500 fixtures with moving parts. The other 179 fixtures are fixed.
+
+## Attribution and limits
 
 | Source | Files | License evidence and outstanding checks |
 | --- | ---: | --- |
@@ -24,7 +46,7 @@ unregistered objects, alternate poses, loose textures and demonstration episodes
 
 ## Utensil previews
 
-**Visual pilot only.** Lightwheel AI created these models, distributed by
+Lightwheel AI created these models, distributed by
 the [RoboCasa team][terms] in the [Lightwheel object archive][source].
 The source path for each ID is
 `objects/lightwheel/wooden_spoon/<ID>/model.xml` under `robocasa/models/assets`.
@@ -34,8 +56,9 @@ RoboAssets applied the registry scale of 0.95, converted Z-up OBJ meshes to
 Y-up GLB, attached the source textures, approximated materials and rendered
 the previews with RoboGraphics. On `WoodenSpoon011` we removed five zero-area
 triangles and rebuilt normals. Sizes are X × Y × Z in the native Z-up frame.
-The local GGG tests used fixed boxes. Grasping and contact with the original
-collision meshes remain unverified.
+The original preview study used fixed boxes. The bundled GGG models are
+movable and include estimated grasp sites. Physical grasping and contact
+with the original collision meshes remain unverified.
 
 | Preview | Source ID and dimensions | Credit and license |
 | --- | --- | --- |
@@ -52,22 +75,77 @@ collision meshes remain unverified.
 | ![Three-tine server](robocasa/WoodenSpoon011.png) | **Three-tine server**<br>`WoodenSpoon011`<br>52.2 × 352.2 × 5.8 mm | Lightwheel AI via [RoboCasa365][source]<br>[CC BY 4.0][by] |
 | ![Slotted turner](robocasa/WoodenSpoon012.png) | **Slotted turner**<br>`WoodenSpoon012`<br>37.8 × 241.8 × 4.2 mm | Lightwheel AI via [RoboCasa365][source]<br>[CC BY 4.0][by] |
 
-When sharing a preview, retain the original ID, Lightwheel AI and RoboCasa
+When sharing a model or preview, retain the original ID, Lightwheel AI and RoboCasa
 credits, [source link][source], [license link][by] and changes above.
 Identify any further changes. Each PNG also carries these credits in its
 metadata.
 
-## Reproduce the inventory
+## Install the local models
 
-Use RoboCasa [revision e1e5355][terms] with its object, fixture and scene
-files installed. Run this from the RoboAssets checkout with the RoboCasa
-Python environment. The script reads local files and the object registry.
+Use RoboCasa [revision e1e5355][terms] with the object, fixture and scene
+files installed. In the RoboCasa Python environment, run these commands
+from the RoboAssets checkout.
 
 ```sh
-mkdir -p build
-python tools/robocasa_inventory.py build/robocasa.csv
-diff -u docs/reviews/robocasa.csv build/robocasa.csv
+mkdir -p build/casa
+python tools/robocasa_inventory.py build/casa/files.csv --registry build/casa/registry.json
+diff -u docs/reviews/robocasa.csv build/casa/files.csv
 ```
+
+Check that the inventory matches. Switch to the RoboAssets Python
+environment and set `ASSETS` to the path of `robocasa/models/assets`.
+Allow about 5 GB for output in `build/casa`. Conversion reads local files.
+Use `--resume` only for a retry with unchanged inputs and converter.
+
+```sh
+python -m pip install -e '.[exchange]' numba
+OPENBLAS_NUM_THREADS=1 python tools/import_robocasa.py "$ASSETS" --workers 4
+python tools/install_imports.py
+```
+
+The installer checks the conversion report, mesh nodes, sizes, attribution
+and SHA-256 hashes before replacing the local index. The two counter
+template messages are expected. Only `tools/install_imports.py --release`
+rebuilds the shared utensil archive and ledger. Keep the remaining files
+local pending individual source and interaction review.
+
+Run Studio on localhost in development mode and reload the homepage.
+Static builds exclude the local index and geometry. In a new Python session,
+use the same IDs with the regular search, load and export functions.
+
+```python
+import roboassets as ra
+
+utensils = ra.search(source="robocasa", family="wooden_spoon")
+model = ra.load(utensils[0].name)
+print(ra.quality(model.name).origin)
+ra.export(model, "utensil.glb")
+fixtures = ra.search(source="robocasa", motion="articulated")
+matches = ra.search("spoon", scope="installed")
+```
+
+Use `scope="installed"` to search the base Python presets and these imports
+together. Unfiltered release counts retain their existing scope. An installed
+wheel outside this checkout needs `ROBOASSETS_PACKS` pointing to the
+directory containing the bundled ZIP.
+
+## Conversion and validation
+
+The importer uses the first registered configuration for each object,
+applies registry scale, centers the base and converts the visual meshes to
+metric GLB. It removes degenerate triangles, estimates materials, compresses
+textures to at most 512 pixels per side and uses average colors on surfaces
+without texture coordinates. Each GLB carries source and change notes.
+Saved Studio ZIPs retain the credits in `object-sources.json`.
+
+GGG uses Z-up box proxies and estimated masses. A movable object uses one
+box with contact sites estimated from the mesh when graspable. A fixture
+uses a box per visual mesh. Openings can be blocked. The importer keeps
+the first control per moving hierarchy and the longer side of travel from
+rest. Continuous knobs preview one turn. It estimates handles and clamps
+negative friction loss to zero. Check the retained joint count on the model.
+Secondary and nested motion, appliance effects and simulator task logic
+are incomplete or absent. Verify clearances and interactions before use.
 
 [terms]: https://github.com/robocasa/robocasa/tree/e1e5355827e76b937255d252d053017e9a225bbd#license
 [by]: https://creativecommons.org/licenses/by/4.0/

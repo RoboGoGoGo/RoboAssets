@@ -3,6 +3,7 @@ import {
   environmentCards,
   type KitchenCard,
 } from "./kitchenGallery";
+import { assetBase } from "./assets";
 import { searchEquipment } from "./prototypes";
 import { searchLabs } from "./labs";
 import { ExtendedBar } from "./reviewPanel";
@@ -180,7 +181,9 @@ export function Card({
             width={model ? 480 : 864}
             height={model ? 360 : 576}
             src={
-              (item.kind === "environment" ? "/room-previews/" : catalog.base) +
+              (item.kind === "environment"
+                ? "/room-previews/"
+                : assetBase(catalog, item)) +
               item.name +
               ".webp"
             }
@@ -190,12 +193,22 @@ export function Card({
         <div className="card-title">
           {item.kind === "model" && item.quality?.origin && (
             <small className={"origin-label " + item.quality.origin.kind}>
-              {item.quality.status !== "active"
-                ? (isExtended(route)
-                    ? reasons[item.quality.status]
-                    : "Extended · " + reasons[item.quality.status]) + " · "
-                : ""}
-              {originLabel(item.quality.origin)}
+              {item.sources?.includes("robocasa") ? (
+                <>
+                  RoboCasa365 · {item.quality.origin.creator}
+                  <br />
+                  {item.quality.origin.license}
+                </>
+              ) : (
+                <>
+                  {item.quality.status !== "active"
+                    ? (isExtended(route)
+                        ? reasons[item.quality.status]
+                        : "Extended · " + reasons[item.quality.status]) + " · "
+                    : ""}
+                  {originLabel(item.quality.origin)}
+                </>
+              )}
             </small>
           )}
           <h3>
@@ -469,6 +482,10 @@ export function Library() {
     () => catalog.search(route, saved),
     [catalog, route, saved],
   );
+  const activeOnly =
+    !route.reuse &&
+    !route.source &&
+    !/\brobocasa(?:365)?(?:\b|_)/i.test(route.q ?? "");
   const grouped = useMemo(
     () =>
       extended || (models && !route.reuse)
@@ -549,12 +566,12 @@ export function Library() {
                   <strong>{format(cards.length)}</strong>{" "}
                   {cards.length === 1 ? "group" : "groups"} ·{" "}
                   {format(result.length)}{" "}
-                  {extended ? "extended" : route.source ? "" : "active"} entries
+                  {extended ? "extended" : activeOnly ? "active" : ""} entries
                 </>
               ) : (
                 <>
                   <strong>{format(cards.length)}</strong>{" "}
-                  {models && !route.reuse && !route.source && "active "}
+                  {models && activeOnly && "active "}
                   {extended && "extended "}
                   {cards.length === 1 ? noun.slice(0, -1) : noun}
                 </>

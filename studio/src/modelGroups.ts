@@ -5,6 +5,8 @@ import type { Item, Model, Route } from "./catalog.ts";
 import { holds, normalizeScope } from "./catalog.ts";
 
 export const guidance = {
+  imported:
+    "Check dimensions and moving parts before simulation. Box contacts can fill openings. The original simulator's task logic is omitted.",
   props:
     "Try a grip, lift or drop with the rigid proxy. Details and controls are fixed. Check scale and support before using the mesh for a task.",
   construction:
@@ -53,7 +55,10 @@ for (const ids of [
 export function modelVariants(item: Item, widths: Map<string, Model[]>) {
   if (item.kind !== "model") return;
   const line = widths.get(item.name);
-  return byVariant.get(line ? defaultWidth(line).name : item.name);
+  return (
+    item.meshVariants ??
+    byVariant.get(line ? defaultWidth(line).name : item.name)
+  );
 }
 
 export function groupModels(results: Item[], widths: Map<string, Model[]>) {

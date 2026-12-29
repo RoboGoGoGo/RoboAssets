@@ -26,6 +26,7 @@ export function catalogState(version) {
     "scripts/construction.mjs",
     ledger,
     propsLedger,
+    "../src/roboassets/data/imported.json",
     "public/reviews/striking-studies.zip",
     "scripts/release.mjs",
     "../browser/unpack.mjs",
@@ -44,6 +45,7 @@ export function catalogState(version) {
     ...[
       ...constructionPacks,
       ...propsPacks,
+      "imported",
       "browser",
       "robots",
       "visuals",
@@ -147,6 +149,7 @@ export function workbenchRefresh(stamp, state, folder) {
               "scripts/construction.mjs",
               ledger,
               propsLedger,
+              "../src/roboassets/data/imported.json",
               "../src/roboassets/data/catalog_status.json",
               "../src/roboassets/data/active_reviews.json",
             ].includes(path),

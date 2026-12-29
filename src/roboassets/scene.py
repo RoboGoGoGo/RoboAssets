@@ -260,6 +260,7 @@ class Visuals:
             p.name: np.linalg.inv(body_frame(p.asset)[0]) for p in self._places if p.asset.movable
         }
         from . import captures
+        from . import imported as installed
         from .cooking import BURNERS, EFFICIENCY, flame_geometry, is_gas_range
 
         shell_meshes = {}
@@ -267,6 +268,22 @@ class Visuals:
             imported = skins.get(p.name)
             if p.name not in background and imported is None and p.asset.name in captures.MODELS:
                 imported = captures.skin(p.asset)
+            if (
+                imported is None
+                and p.asset.name.startswith("robocasa_")
+                and p.asset.name in installed.rows()
+                and p.asset == installed.load(p.asset.name)
+            ):
+                links = {part.name: part.link for part in p.asset.parts}
+                for piece in installed.skin(p.asset).parts:
+                    link = "body" if p.asset.movable else links[piece.name]
+                    key = f"{p.name}.{link}"
+                    ident = self.labels.setdefault(key, len(self.labels) + 1)
+                    live = self.scene.add(
+                        piece.mesh, piece.material, p.root @ piece.local, instance=ident
+                    )
+                    self._groups.setdefault(key, []).append((live, piece.local))
+                continue
             if imported is not None and p.name not in background:
                 if imported.asset != p.asset:
                     raise ValueError("Imported skin and proxy do not match")

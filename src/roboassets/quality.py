@@ -109,6 +109,9 @@ def _configurations():
 
 def configurations(name):
     """Return compatible catalog alternatives, including the input ID."""
+    if name not in lib._INDEX and name in lib.imported.rows():
+        group = lib.imported.rows()[name]["quality"]["group"]
+        return tuple(k for k, v in lib.imported.rows().items() if v["quality"]["group"] == group)
     return _configurations()[_group(design_for(name))]
 
 
@@ -185,6 +188,18 @@ def _definition(t):
 
 def quality(name):
     """Describe the scope of the evidence, retaining component and variant boundaries."""
+    if name not in lib._INDEX and name in lib.imported.rows():
+        row = lib.imported.rows()[name]["quality"]
+        return Quality(
+            row["grade"],
+            row["kind"],
+            row["group"],
+            row["definition"],
+            row["collection"],
+            (),
+            (),
+            Origin(**row["origin"]),
+        )
     t = design_for(name)
     group = _group(t)
     direct = product(name)

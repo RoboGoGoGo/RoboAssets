@@ -31,6 +31,46 @@ export function addSupplements(index, folder, version, write) {
     200,
   );
   add(index, folder, version, write, propsLedger, propsPacks, "props", 45);
+  addImports(index, folder, version, write);
+}
+
+export function addImports(index, folder, version, write) {
+  const archive = readFileSync(`../docs/imported-${version}.zip`);
+  const members = unzipSync(archive);
+  const rows = JSON.parse(
+    readFileSync("../src/roboassets/data/imported.json", "utf8"),
+  );
+  assert.deepEqual(rows, JSON.parse(Buffer.from(members["index.json"])));
+  const names = new Set(index.map((item) => item.name));
+  for (const item of rows) {
+    const { name, digests } = item;
+    assert(
+      !item.local && item.quality.origin.kind === "adapted" && !names.has(name),
+      name,
+    );
+    names.add(name);
+    const readMember = (ext) => {
+      const data = Buffer.from(members[name + "." + ext]);
+      assert.equal(
+        createHash("sha256").update(data).digest("hex"),
+        digests[ext],
+        name,
+      );
+      return data;
+    };
+    const preview = readMember("webp");
+    checkPreview(preview, "model", name);
+    write(folder + "/" + name + ".webp", preview);
+    write(
+      folder + "/" + name + ".json",
+      JSON.stringify({
+        name,
+        file: deflateSync(readMember("glb")).toString("base64"),
+        native: readMember("ggg").toString("base64"),
+      }),
+    );
+    index.push(item);
+  }
 }
 
 function add(index, folder, version, write, source, packs, supplement, size) {

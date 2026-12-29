@@ -36,6 +36,11 @@ import {
 const catalog = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
 );
+const imports = new Map(
+  JSON.parse(readFileSync("../src/roboassets/data/imported.json")).map(
+    (row) => [row.name, row],
+  ),
+);
 const props = new Map(
   JSON.parse(readFileSync("../src/roboassets/data/props.json")).map((r) => [
     r.name,
@@ -58,7 +63,7 @@ const ids = (route) => search(route).map((m) => m.name);
 const releaseOrder = () =>
   ids({ sort: "latest" }).filter(
     (id) =>
-      !["workbench", "construction", "props"].includes(
+      !["workbench", "construction", "props", "imported"].includes(
         byName.get(id).supplement,
       ),
   );
@@ -66,9 +71,9 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("every model, layout and downloadable file resolves in the static export input", () => {
   assert.equal(byName.size, items.length + catalog.configurations.length);
-  assert.equal(models.length, 29859);
-  assert.equal(catalog.filterOptions("all").family.length, 697);
-  assert.equal(catalog.designs.length, 25219);
+  assert.equal(models.length, 29871);
+  assert.equal(catalog.filterOptions("all").family.length, 698);
+  assert.equal(catalog.designs.length, 25231);
   assert.equal(catalog.widths.size, 5800);
   assert.equal(search({ feature: "sized" }).length, 1160);
   assert.equal(search({ section: "environments" }).length, 44);
@@ -374,7 +379,7 @@ test("decode every packet and reconcile native parts, markings, hinges and place
 test("model origin filters by geometry authorship independently of product evidence", () => {
   const created = ids({ origin: "created" });
   const adapted = ids({ origin: "adapted" });
-  assert.equal(adapted.length, 5426);
+  assert.equal(adapted.length, 5438);
   assert.equal(created.length + adapted.length, catalog.designs.length);
   assert.equal(new Set([...created, ...adapted]).size, catalog.designs.length);
   assert(adapted.includes("rg_mobile_duo"));
@@ -814,7 +819,10 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
     new TextDecoder().decode(unzipSync(read(pack.file))["quality.json"]),
   );
   assert.equal(
-    Object.keys(audit.items).length + construction.size + props.size,
+    Object.keys(audit.items).length +
+      construction.size +
+      props.size +
+      imports.size,
     models.length,
   );
   // The published evidence is independent of mutable Studio review decisions.
@@ -826,6 +834,10 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
   );
   for (const model of models) {
     const { status, review, ...evidence } = model.quality;
+    if (imports.has(model.name)) {
+      assert.deepEqual(model, imports.get(model.name));
+      continue;
+    }
     const part = construction.get(model.name) ?? props.get(model.name);
     if (part) {
       assert.equal(status, props.has(model.name) ? "props" : "construction");
@@ -861,7 +873,7 @@ test("collections partition presets while preserving exact ID access and package
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 15594);
+  assert.equal(ids({ collection: "simulation" }).length, 15606);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const [id, collection] of [
     ["mustard_jar_90mm", "parametric"],
@@ -1195,8 +1207,8 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
     assert.equal(result.length, active.size);
     assert(result.every((m) => m.quality.status === "active"));
   }
-  assert.equal(browse({ reuse: "archive" }).total, 15747);
-  assert.equal(browse({ reuse: "exclude" }).total, 13279);
+  assert.equal(browse({ reuse: "archive" }).total, 15759);
+  assert.equal(browse({ reuse: "exclude" }).total, 13291);
   assert.equal(browse(readRoute("?reuse=strict")).total, active.size);
   assert.equal(browse(readRoute("?reuse=unknown")).total, active.size);
   const desk = "spool_tree_supply_sewing_desk";
@@ -1212,6 +1224,7 @@ test("the active catalog excludes held IDs in search, Latest, width lookup and c
 
 test("every published preset has one status and widths inherit their design status", () => {
   const groups = {
+    imported: 12,
     construction: 2400,
     props: 2025,
     grid: 7700,
@@ -1248,11 +1261,13 @@ test("every published preset has one status and widths inherit their design stat
   for (const m of models) {
     assert.equal(
       m.quality.status,
-      props.has(m.name)
-        ? "props"
-        : construction.has(m.name)
-          ? "construction"
-          : statuses[m.name],
+      imports.has(m.name)
+        ? "imported"
+        : props.has(m.name)
+          ? "props"
+          : construction.has(m.name)
+            ? "construction"
+            : statuses[m.name],
       m.name,
     );
     const line = catalog.widths.get(m.name);

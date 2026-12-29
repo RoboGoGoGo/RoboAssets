@@ -251,9 +251,15 @@ def portable_shapes(model, parts):
 
 
 def _glb(model):
-    from . import captures
+    from . import captures, imported
     from .stock.striking import BUILDERS
 
+    if (
+        model.name.startswith("robocasa_")
+        and model.name in imported.rows()
+        and model == imported.load(model.name)
+    ):
+        return imported.member(model.name, "glb")
     if model.name in captures.MODELS:
         return captures.visual(model.name)
 

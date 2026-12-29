@@ -383,7 +383,14 @@ export function JointPanel({
                     .filter((k) => k.name.startsWith("supply_spool_"))
                     .indexOf(j) +
                     1)
-                : label(j.name);
+                : model.supplement === "imported"
+                  ? label(
+                      j.name
+                        .replace(/^j_/, "")
+                        .replace(/^microjoint$/, "door")
+                        .replace(/_joint$/, ""),
+                    )
+                  : label(j.name);
           return (
             <label key={j.name} className="joint">
               <span>

@@ -69,6 +69,10 @@ export interface Model extends Base {
   line?: string;
   supplement?: string;
   sources?: Source[];
+  meshVariants?: string[];
+  local?: boolean;
+  category?: Category;
+  digests?: Record<"glb" | "webp" | "ggg", string>;
   equipment?: { notes: string; active: boolean; finding: string };
   title?: string;
   pack?: string;
@@ -392,6 +396,7 @@ const overrides: Record<string, Category> = {
   mouse: "electronics",
 };
 export function category(model: Model): Category {
+  if (model.category) return model.category;
   const f = model.family;
   if (model.supplement === "props") {
     const group = f.slice("props_".length);
@@ -556,6 +561,8 @@ export type Sort = keyof typeof sorts;
 export type Section =
   "models" | "environments" | "sets" | "downloads" | "saved";
 export const holds = {
+  imported:
+    "Adapted geometry with estimated box contacts. Joint travel and grasp points need physical review.",
   props:
     "Rigid visual prop with estimated dimensions, mass and material. Its box collider fills openings and gaps.",
   construction:
@@ -570,6 +577,7 @@ export const holds = {
 } as const;
 export type CatalogStatus = "active" | keyof typeof holds;
 export const reasons = {
+  imported: "Imported geometry",
   props: "Everyday props",
   construction: "Construction parts",
   review: "Geometry & product",
@@ -918,6 +926,7 @@ function terms(item: Item) {
       ? [
           categories[category(item)],
           item.supplement,
+          ...(item.sources ?? []).map((id) => sourceLabels[id]),
           item.pack?.split("-")[0],
           item.title,
           item.handle,
@@ -960,6 +969,19 @@ export function createCatalog(manifest: Manifest) {
   const byName = new Map(all.map((item) => [item.name, item]));
   const models = manifest.items.filter((m): m is Model => m.kind === "model");
   const { designs, widths } = indexDesigns(models);
+  // Preserve each source ID, but collapse exact mesh matches in browsing.
+  const variants = new Map<string, string[]>();
+  for (const item of models) {
+    if (item.supplement !== "imported" || !item.quality) continue;
+    const key = item.quality.group;
+    const ids = variants.get(key) ?? [];
+    ids.push(item.name);
+    variants.set(key, ids);
+  }
+  for (const ids of variants.values()) {
+    if (ids.length < 2) continue;
+    for (const name of ids) (byName.get(name) as Model).meshVariants = ids;
+  }
 
   const counts = new Map<string, number>();
   const priority = new Map(
@@ -1019,7 +1041,10 @@ export function createCatalog(manifest: Manifest) {
     const armShortcut =
       route.family === "robot_arms" &&
       (!route.category || route.category === "robots");
-    const sharedFilters = armShortcut ? { ...route, family: undefined } : route;
+    const sharedFilters = { ...route };
+    if (armShortcut) delete sharedFilters.family;
+    if (!route.reuse && /\brobocasa(?:365)?\b/.test(query))
+      sharedFilters.reuse = "all";
     // Keep brand comparisons out of ordinary product searches.
     const related = words.includes("related");
     const found = (item: Item) => {

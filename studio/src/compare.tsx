@@ -14,7 +14,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { loadAsset, type Asset } from "./assets";
+import { assetBase, loadAsset, type Asset } from "./assets";
 import {
   dimensions,
   format,
@@ -46,7 +46,7 @@ function Choice({
         aria-label={`Choose ${itemTitle(selected)} ${dimensions(selected)}`}
       >
         <img
-          src={catalog.base + selected.name + ".webp"}
+          src={assetBase(catalog, selected) + selected.name + ".webp"}
           alt=""
           width="72"
           height="54"

@@ -307,7 +307,8 @@ def dumps(model, *, inline=False):
     if not isinstance(model, Asset):
         raise TypeError("Expected an Asset")
     digest = _digest(model)
-    if not inline and not model.sensors:
+    # Optional local imports must remain readable without the source installation.
+    if not inline and not model.sensors and not model.name.startswith("robocasa_"):
         key = reference_id(model.name)
         if (
             key is not None

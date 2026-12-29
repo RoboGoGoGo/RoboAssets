@@ -13,14 +13,17 @@ remain under the software license. Attribute the relevant RoboGoGoGo project
 and contributors, retain the source link and license notice, and identify
 modifications.
 
-## RoboCasa365 previews
+## RoboCasa365 models and previews
 
-The [utensil previews](docs/reviews/robocasa.md#utensil-previews) adapt
+The [utensil pack](docs/imported-0.21.0.zip) and [previews](docs/reviews/robocasa.md#utensil-previews) adapt
 Lightwheel AI models distributed by the [RoboCasa team](https://github.com/robocasa/robocasa#license)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the
 credits, source, license and modification notes in the review when sharing
 them. The wider [inventory](docs/reviews/robocasa.csv) records the RoboCasa
-collection license. Individual third-party terms still apply.
+collection license. Individual third-party terms still apply. The local
+importer preserves a separate status for items with unresolved provenance.
+Check the original item terms before sharing any local conversion. The
+repository's content license only covers the project's own contributions.
 
 ## Construction parts
 
