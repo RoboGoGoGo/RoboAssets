@@ -401,7 +401,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                 {item.quality.origin && (
                   <p className="model-credit">
                     <Link to={{ reuse, origin: item.quality.origin.kind }}>
-                      {originLabel(item.quality.origin)}
+                      {originLabel(item.quality.origin, item.sources)}
                     </Link>
                     {" · "}
                     <a

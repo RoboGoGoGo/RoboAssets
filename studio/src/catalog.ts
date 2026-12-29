@@ -30,7 +30,7 @@ export const sourceLabels = {
   robocasa: "RoboCasa365",
   lightwheel: "Lightwheel AI",
   objaverse: "Objaverse",
-  luma: "Luma AI",
+  luma: "Luma AI (text-to-3D)",
   google: "Google Scanned Objects",
   polyhaven: "Poly Haven",
   ldraw: "LDraw",
@@ -58,9 +58,12 @@ export type ModelOrigin = {
   source: string;
   note: string;
 };
-export function originLabel(origin: ModelOrigin) {
+export function creatorLabel(origin: ModelOrigin, sources?: Source[]) {
+  return sources?.includes("luma") ? sourceLabels.luma : origin.creator;
+}
+export function originLabel(origin: ModelOrigin, sources?: Source[]) {
   return origin.kind === "adapted"
-    ? "Adapted from " + origin.creator
+    ? "Adapted from " + creatorLabel(origin, sources)
     : originLabels.created;
 }
 export interface Model extends Base {
@@ -550,6 +553,9 @@ export function normalize(text: string) {
     .replace(/\b(\d+)\s+ml\b/g, "$1ml")
     .replace(/(\d+)\s+mm\b/g, "$1mm");
 }
+export function searchesImports(query: string) {
+  return /\b(robocasa(?:365)?|luma|text to 3d)\b/.test(normalize(query));
+}
 export const sorts = {
   featured: "Featured",
   latest: "Latest",
@@ -1030,7 +1036,8 @@ export function createCatalog(manifest: Manifest) {
   ) {
     const { section = "models", q = "", sort = "featured" } = route;
     const query = normalize(q);
-    const words = query.split(" ").filter(Boolean);
+    // Keep generation methods together so "textured" cannot match "text-to-3D".
+    const words: string[] = query.match(/\b(?:text|image) to 3d\b|\S+/g) ?? [];
     const result: Item[] = [];
     const products = route.collection === "products";
     const shownProducts = new Set<string>();
@@ -1043,8 +1050,7 @@ export function createCatalog(manifest: Manifest) {
       (!route.category || route.category === "robots");
     const sharedFilters = { ...route };
     if (armShortcut) delete sharedFilters.family;
-    if (!route.reuse && /\brobocasa(?:365)?\b/.test(query))
-      sharedFilters.reuse = "all";
+    if (!route.reuse && searchesImports(query)) sharedFilters.reuse = "all";
     // Keep brand comparisons out of ordinary product searches.
     const related = words.includes("related");
     const found = (item: Item) => {

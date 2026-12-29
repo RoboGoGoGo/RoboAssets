@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { deflateSync, gunzipSync } from "node:zlib";
 import { unzipSync } from "fflate";
-import { createCatalog, readRoute } from "../src/catalog.ts";
+import { createCatalog, readRoute, originLabel } from "../src/catalog.ts";
 import { assetBase, decodeAsset, pythonCode } from "../src/assets.ts";
 import { groupModels } from "../src/modelGroups.ts";
 import { collect } from "../src/pack.ts";
@@ -74,7 +74,16 @@ test(
       search(catalog, "?source=robocasa&motion=articulated").length,
       500,
     );
-    assert.equal(search(catalog, "?source=luma").length, 1589);
+    const generated = search(catalog, "?source=luma");
+    assert.equal(generated.length, 1589);
+    assert.deepEqual(search(catalog, "?q=text-to-3D"), generated);
+    assert.equal(search(catalog, "?source=robocasa&q=image-to-3D").length, 0);
+    for (const item of items) {
+      assert.equal(
+        originLabel(item.quality.origin, item.sources).includes("text-to-3D"),
+        item.name.startsWith("robocasa_aigen_objs_"),
+      );
+    }
     assert.equal(
       search(catalog, "?source=objaverse&reuse=imported").length,
       870,

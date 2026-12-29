@@ -35,8 +35,14 @@ to inspect the 500 fixtures with moving parts. The other 179 fixtures are fixed.
 | [Lightwheel AI objects][source] | 646 | RoboCasa and the [NVIDIA kitchen asset card][nvidia] list CC BY 4.0. Keep creator credits and check individual notices. |
 | [RoboCasa fixture pack][fixtures] | 681 | CC BY 4.0 at collection level. Check component credits. Counts include parts such as handles. |
 | [Objaverse 1.0][objaverse] | 870 | Individual licenses vary. Identify the original artist, source ID and license before redistribution. |
-| [Luma AI generation via RoboCasa][objects] | 1,589 | RoboCasa lists CC BY 4.0. Generation provenance remains to be checked. |
+| [Luma AI text-to-3D via RoboCasa][objects] | 1,589 | RoboCasa lists CC BY 4.0. Check the generation terms before sharing. |
 | [Kitchen layouts and styles][scenes] | 60 + 60 | RoboCasa lists CC BY 4.0. Review referenced textures and models separately. The inventory retains the train and test split. |
+
+The [RoboCasa paper](https://arxiv.org/abs/2406.02523) describes generating
+3D objects from text prompts with Luma AI and using text-to-image tools
+for environment textures. The [Luma AI filter](http://127.0.0.1:3019/?source=luma)
+uses the source registry's `aigen_objs` designation. We have no evidence
+for labeling the other collections as text-to-3D or image-to-3D.
 
 Counts use unique source paths. Of 3,105 registered object files, 29 appear
 in two categories. The CSV preserves both categories separated by a vertical

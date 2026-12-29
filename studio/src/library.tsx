@@ -32,7 +32,9 @@ import {
   format,
   kindLabels,
   itemTitle,
+  creatorLabel,
   originLabel,
+  searchesImports,
   label,
   modelFilters,
   motionLabels,
@@ -195,7 +197,8 @@ export function Card({
             <small className={"origin-label " + item.quality.origin.kind}>
               {item.sources?.includes("robocasa") ? (
                 <>
-                  RoboCasa365 · {item.quality.origin.creator}
+                  RoboCasa365 ·{" "}
+                  {creatorLabel(item.quality.origin, item.sources)}
                   <br />
                   {item.quality.origin.license}
                 </>
@@ -483,9 +486,7 @@ export function Library() {
     [catalog, route, saved],
   );
   const activeOnly =
-    !route.reuse &&
-    !route.source &&
-    !/\brobocasa(?:365)?(?:\b|_)/i.test(route.q ?? "");
+    !route.reuse && !route.source && !searchesImports(route.q ?? "");
   const grouped = useMemo(
     () =>
       extended || (models && !route.reuse)
