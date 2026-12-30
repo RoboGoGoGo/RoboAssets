@@ -36,7 +36,7 @@ export function ProducePanel({
             {slots.map((item) => (
               <option key={item.name} value={item.name}>
                 {kitchenLabel(item.choice.food)} · {item.choice.label} ·{" "}
-                {slots.indexOf(item) + 1}
+                {item.name}
               </option>
             ))}
           </select>
@@ -67,7 +67,7 @@ export function ProducePanel({
           </label>
           <span>
             Ø {choice.grip_width_mm} × {choice.size_mm[2]} mm · {choice.mass_g}{" "}
-            g
+            g (est.)
           </span>
         </div>
       </div>

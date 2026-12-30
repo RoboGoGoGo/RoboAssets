@@ -42,17 +42,53 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const [selection, change] = useState(() =>
     readKitchen(lib, new URLSearchParams(location.search)),
   );
-  const { seed, template, size, finishes } = selection;
+  const {
+    seed,
+    template,
+    size,
+    finishes,
+    stock,
+    placement,
+    household,
+    density,
+    robot,
+  } = selection;
   const plan = lib.plans.find(
     (p) => p.template === template && p.size === size,
   )!;
+  // Only the pinned produce can change without rebuilding moving fixtures.
+  const layout = useMemo(
+    () =>
+      arrangePlan(plan, {
+        seed,
+        template,
+        size,
+        finishes,
+        stock,
+        placement,
+        household,
+        density,
+        robot,
+      }),
+    [
+      plan,
+      seed,
+      template,
+      size,
+      finishes,
+      stock,
+      placement,
+      household,
+      density,
+      robot,
+    ],
+  );
   const { arranged, recipe, slots } = useMemo(() => {
-    const placed = arrangePlan(plan, selection);
-    const slots = home ? [] : produceSlots(lib, placed, selection);
+    const slots = home ? [] : produceSlots(lib, layout, selection);
     const produce = pins(slots);
     const arranged = {
-      ...placed,
-      rows: placed.rows.map((row) =>
+      ...layout,
+      rows: layout.rows.map((row) =>
         Object.hasOwn(produce, row.name)
           ? { ...row, specimen: produce[row.name] }
           : row,
@@ -63,7 +99,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       recipe: home ? selection : { ...selection, produce },
       slots,
     };
-  }, [home, lib, plan, selection]);
+  }, [home, lib, layout, selection]);
   const [observer, setObserver] = useState<Observer>();
   const [stage, setStage] = useState("Parked");
   const hasRoute = !!recipe.robot && (home || recipe.robot === "mobile_panda");
@@ -79,8 +115,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const [action, select] = useState("");
   const [amount, setAmount] = useState(0);
   const devices = useMemo(
-    () => (home ? {} : kitchenDevices(lib, arranged)),
-    [lib, home, arranged],
+    () => (home ? {} : kitchenDevices(lib, layout)),
+    [lib, home, layout],
   );
   const oven = useKitchenDevice(devices.oven, action, amount);
   const sink = useKitchenDevice(devices.sink, action, amount);
@@ -96,7 +132,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     },
     devices.rackStock,
   );
-  const pans = useMemo(() => pansOnHob(lib, arranged), [lib, arranged]);
+  const pans = useMemo(() => pansOnHob(lib, layout), [lib, layout]);
   const fridge = useKitchenDevice(devices.cold, action, amount);
   const station = useKitchenDevice(devices.counter, action, amount, () => {
     focusWash(false);
@@ -115,6 +151,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
   });
   const [notice, message] = useState("Loading 3D preview…");
+  const loaded = useRef<{ layout: typeof layout; recipe: Recipe } | undefined>(
+    undefined,
+  );
   useEffect(() => {
     try {
       view.current = kitchenView(canvas.current!, (key, value) => {
@@ -133,6 +172,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       );
     }
     return () => {
+      loaded.current = undefined;
       view.current?.dispose();
       view.current = null;
     };
@@ -154,6 +194,32 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     history.replaceState(history.state, "", "?" + query);
     if (!view.current) return;
     let done = false;
+    const previous = loaded.current;
+    if (previous?.layout === layout) {
+      // A failed download restores the last displayed recipe, including
+      // its URL and export. Its geometry is still live, so skip reloading.
+      if (selection === previous.recipe) return;
+      message("Updating produce…");
+      view.current
+        .changeProduce(arranged)
+        .then((next) => {
+          if (done || !next) return;
+          loaded.current = { layout, recipe };
+          setObserver(next);
+          message("");
+        })
+        .catch(() => {
+          if (done) return;
+          change(previous.recipe);
+          message(
+            "Could not load the new produce. Kept the previous selection.",
+          );
+        });
+      return () => {
+        done = true;
+      };
+    }
+    loaded.current = undefined;
     setActions([]);
     setCooking({});
     setObserver(undefined);
@@ -165,6 +231,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       .show(lib, arranged, finishes)
       .then((room) => {
         if (done || !room) return;
+        loaded.current = { layout, recipe };
         const keys = room.actions.filter((k) => !(k in dials.current));
         setCooking(Object.fromEntries(room.cooking.map((key) => [key, 0])));
         setActions(keys);
@@ -178,7 +245,18 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     return () => {
       done = true;
     };
-  }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
+  }, [
+    lib,
+    selection,
+    recipe,
+    layout,
+    arranged,
+    seed,
+    template,
+    size,
+    finishes,
+    gallery,
+  ]);
   const placed = sink?.water?.placed;
   useEffect(() => {
     if (placed) {

@@ -135,20 +135,26 @@ export function observe(
     part: string;
   }[] = [];
   const ids = new Map<string, number>();
-  root.traverse((node) => {
-    if (!(node instanceof T.Mesh) || node.userData.guide) return;
-    const full = String(node.userData.name ?? node.name);
-    const name = node.userData.instance || full.split(".")[0] || "fixture";
-    if (!ids.has(name)) {
-      ids.set(name, names.length);
-      names.push(name);
-    }
-    const part = full.split(".").at(-1)!;
-    const gripper =
-      /^(left_pad|right_pad|finger_joint[12]_|pad_left|pad_right)/.test(part);
-    entries.push({ mesh: node, id: ids.get(name)!, gripper, part });
-    if (!node.geometry.boundingBox) node.geometry.computeBoundingBox();
-  });
+  // A specimen swap preserves instance IDs, camera extrinsics and the
+  // original target framing. Refresh only the meshes and their bounds.
+  const reindex = () => {
+    entries.length = 0;
+    root.traverse((node) => {
+      if (!(node instanceof T.Mesh) || node.userData.guide) return;
+      const full = String(node.userData.name ?? node.name);
+      const name = node.userData.instance || full.split(".")[0] || "fixture";
+      if (!ids.has(name)) {
+        ids.set(name, names.length);
+        names.push(name);
+      }
+      const part = full.split(".").at(-1)!;
+      const gripper =
+        /^(left_pad|right_pad|finger_joint[12]_|pad_left|pad_right)/.test(part);
+      entries.push({ mesh: node, id: ids.get(name)!, gripper, part });
+      if (!node.geometry.boundingBox) node.geometry.computeBoundingBox();
+    });
+  };
+  reindex();
   const capture = (interior = false) => {
     root.updateWorldMatrix(true, true);
     const inverse = root.matrixWorld.clone().invert();
@@ -316,7 +322,7 @@ export function observe(
     }
     return { samples, names, lenses, target };
   }
-  return { root, targets, first, snapshot, refresh };
+  return { root, targets, first, snapshot, refresh, reindex };
 }
 export type Observer = ReturnType<typeof observe>;
 

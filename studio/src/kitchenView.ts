@@ -49,6 +49,7 @@ function restShadow(diameter: number) {
   contact.position.set(diameter * 0.055, 0.00018, -diameter * 0.04);
   contact.rotation.x = -Math.PI / 2;
   contact.userData.ground = true;
+  contact.userData.guide = true;
   contact.raycast = () => {};
   return contact;
 }
@@ -81,6 +82,52 @@ function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
   return ring;
 }
 
+// A slot can belong to a moving shelf. Keep its group and transform, and
+// replace just the geometry below it. Decode each placement independently so
+// disposing a skin cannot close a texture still used by another specimen.
+export async function replaceProduce(
+  root: T.Group,
+  plan: Plan,
+  active: () => boolean,
+  load = async (key: string) =>
+    (await new GLTFLoader().loadAsync(produceUrl(key, "glb"))).scene,
+) {
+  const requests = plan.rows.flatMap((row) => {
+    if (!row.specimen) return [];
+    const slot = root.getObjectByName(row.name);
+    if (!slot?.userData.specimen)
+      throw Error("Missing kitchen produce " + row.name);
+    if (slot.userData.specimen === row.specimen) return [];
+    return [{ slot, key: row.specimen }];
+  });
+  const results = await Promise.allSettled(
+    requests.map(({ key }) => load(key)),
+  );
+  const failure = results.find((r) => r.status === "rejected");
+  if (failure || !active()) {
+    for (const result of results)
+      if (result.status === "fulfilled") releaseObject(result.value);
+    if (failure) throw failure.reason;
+    return false;
+  }
+  for (const [index, result] of results.entries()) {
+    if (result.status !== "fulfilled") continue;
+    const { slot, key } = requests[index];
+    const next = result.value;
+    next.traverse((part) => {
+      if (!(part instanceof T.Mesh)) return;
+      part.castShadow = part.receiveShadow = true;
+      part.name = slot.name + "." + (part.userData.name ?? part.name);
+      part.userData.name = part.name;
+    });
+    for (const previous of [...slot.children]) releaseObject(previous);
+    slot.add(...next.children.slice());
+    slot.add(restShadow(produce[key].size_mm[0] / 1000));
+    slot.userData.specimen = key;
+  }
+  return true;
+}
+
 export async function buildRoom(
   lib: Library,
   plan: Plan,
@@ -92,7 +139,7 @@ export async function buildRoom(
   const models = new Map<string, T.Group>();
   const sources = new Map(
     plan.rows.map((row) => [
-      row.specimen ? "fruit." + row.specimen : row.model,
+      row.specimen ? "produce." + row.name : row.model,
       row,
     ]),
   );
@@ -120,11 +167,12 @@ export async function buildRoom(
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
     const model = models
-      .get(row.specimen ? "fruit." + row.specimen : row.model)!
+      .get(row.specimen ? "produce." + row.name : row.model)!
       .clone();
     const { slots, controls, name } = lib.models[row.model];
     const parts = new Map<string, T.Object3D>();
     model.name = row.name;
+    if (row.specimen) model.userData.specimen = row.specimen;
     model.position.copy(yup(row.center));
     model.rotation.y = row.yaw;
     model.traverse((node) => {
@@ -485,6 +533,15 @@ export function kitchenView(
         if (refit) fit();
         else draw();
       }
+    },
+    async changeProduce(plan: Plan) {
+      if (!current || !observer) return;
+      const ticket = ++version;
+      if (!(await replaceProduce(current.root, plan, () => ticket === version)))
+        return;
+      observer.reindex();
+      draw();
+      return { ...observer };
     },
     async show(lib: Library, plan: Plan, choices: Recipe["finishes"]) {
       const ticket = ++version;

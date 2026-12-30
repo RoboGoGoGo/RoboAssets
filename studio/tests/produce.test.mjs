@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import * as T from "three";
+import { observe } from "../src/observation.ts";
+import { replaceProduce } from "../src/kitchenView.ts";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
 import {
   changeFruit,
@@ -75,5 +78,109 @@ test("each download matches its advertised digest and variant", () => {
       assert.equal(hash, sample.sha256[type]);
       assert.equal(query, "v=" + hash.slice(0, 12));
     }
+  }
+});
+
+function specimenGroup(key, name = "") {
+  const g = new T.Group();
+  g.name = name;
+  g.userData.specimen = key;
+  const mesh = new T.Mesh(
+    new T.BoxGeometry(0.04, 0.05, 0.04),
+    new T.MeshBasicMaterial(),
+  );
+  mesh.name = name ? name + ".skin" : "skin";
+  g.add(mesh);
+  return g;
+}
+
+test("swapping one of two identical tomatoes preserves the open drawer, camera and instance masks", async () => {
+  const drawer = new T.Group();
+  const first = specimenGroup("vine", "tomato");
+  const second = specimenGroup("vine", "tomato_2");
+  drawer.add(first, second);
+  first.position.set(0.3, 0.2, 0.01);
+  const old = first.children[0],
+    retained = second.children[0];
+  let released = 0;
+  old.geometry.addEventListener("dispose", () => released++);
+  retained.material.addEventListener("dispose", () =>
+    assert.fail("disposed shared material"),
+  );
+  const camera = observe(drawer);
+  const before = camera.snapshot("tomato");
+  drawer.position.z = 0.2;
+  const loads = [];
+  const plan = {
+    rows: [
+      { name: "tomato", specimen: "roma" },
+      { name: "tomato_2", specimen: "vine" },
+    ],
+  };
+  assert.equal(
+    await replaceProduce(
+      drawer,
+      plan,
+      () => true,
+      async (key) => {
+        loads.push(key);
+        return specimenGroup(key);
+      },
+    ),
+    true,
+  );
+  camera.reindex();
+  const after = camera.snapshot("tomato");
+  assert.deepEqual(loads, ["roma"]);
+  assert.equal(released, 1);
+  assert.equal(first.userData.specimen, "roma");
+  assert.equal(second.children[0], retained);
+  assert.equal(first.parent, drawer);
+  assert.deepEqual(first.position.toArray(), [0.3, 0.2, 0.01]);
+  assert.equal(drawer.position.z, 0.2);
+  assert.deepEqual(after.lenses, before.lenses);
+  assert.deepEqual(after.names, ["background", "tomato", "tomato_2"]);
+  assert.equal(after.samples.length, 2);
+  assert.notEqual(after.samples[0].mesh, old);
+  assert.equal(after.samples[0].mesh.name, "tomato.skin");
+  assert.equal(after.samples[0].id, before.samples[0].id);
+});
+
+test("a stale or failed batch cannot partially update the kitchen", async () => {
+  const root = new T.Group();
+  const first = specimenGroup("vine", "tomato");
+  const second = specimenGroup("vine", "tomato_2");
+  root.add(first, second);
+  const plan = {
+    rows: [
+      { name: "tomato", specimen: "roma" },
+      { name: "tomato_2", specimen: "cherry" },
+    ],
+  };
+  let discarded = 0;
+  async function load(key) {
+    const next = specimenGroup(key);
+    next.children[0].material.addEventListener("dispose", () => discarded++);
+    return next;
+  }
+  const originals = root.children.map((g) => g.children[0]);
+  assert.equal(await replaceProduce(root, plan, () => false, load), false);
+  assert.equal(discarded, 2);
+  await assert.rejects(
+    replaceProduce(
+      root,
+      plan,
+      () => true,
+      async (key) => {
+        if (key === "cherry") throw Error("missing file");
+        return load(key);
+      },
+    ),
+    /missing file/,
+  );
+  assert.equal(discarded, 3);
+  for (const [i, g] of root.children.entries()) {
+    assert.equal(g.children[0], originals[i]);
+    assert.equal(g.userData.specimen, "vine");
   }
 });
