@@ -7,6 +7,7 @@ export type Surface = {
   pattern: string;
 };
 export type Recipe = {
+  produce?: Record<string, string>;
   robot?: string;
   seed: number;
   stock: string;
@@ -17,7 +18,13 @@ export type Recipe = {
   size: string;
   finishes: Record<string, string>;
 };
-type Row = { name: string; model: string; center: XYZ; yaw: number };
+type Row = {
+  name: string;
+  model: string;
+  center: XYZ;
+  yaw: number;
+  specimen?: string;
+};
 export type Plan = {
   template: string;
   size: string;
@@ -142,6 +149,12 @@ export function readKitchen(lib: Library, params: URLSearchParams) {
     (p) => p.template === recipe.template && p.size === recipe.size,
   )!;
   if (robot && Object.hasOwn(plan.robots, robot)) recipe.robot = robot;
+  const produce = Object.fromEntries(
+    [...params]
+      .filter(([key]) => key.startsWith("pick."))
+      .map(([key, value]) => [key.slice(5), value]),
+  );
+  if (Object.keys(produce).length) recipe.produce = produce;
   return recipe;
 }
 

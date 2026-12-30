@@ -308,6 +308,14 @@ class Visuals:
                 ident = self.labels.setdefault(key, len(self.labels) + 1)
                 f = part.finish
                 local = frame(part.center)
+                if p.asset.specimen and part.name in ("skin", "calyx", "stem"):
+                    from .fruit_surface import camera_surface
+
+                    mesh, material = camera_surface(p.asset.specimen, part, p.name in background)
+                    live = self.scene.add(mesh, material, p.root @ local, instance=ident)
+                    self._groups.setdefault(key, []).append((live, local))
+                    self._members[(p.name, part.name)] = [(live, local)]
+                    continue
                 size = part.size
                 bevel = part.bevel
                 profile = skin(part, panels.get(part.name))

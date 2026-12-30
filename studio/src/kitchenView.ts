@@ -10,9 +10,49 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { studioLight, stageObject, releaseObject } from "./lighting.ts";
 import type { Pattern } from "./finishes.ts";
+import { produce, produceUrl } from "./produce.ts";
 import type { Library, Plan, Recipe, Joint } from "./kitchen.ts";
 
 const yup = ([x, y, z]: number[]) => new T.Vector3(x, z, -y);
+// The room shadow map cannot resolve millimetres at a fruit's point of
+// contact. Add short-range occlusion at the support plane, after staging so
+// the helper cannot cast a rectangular shadow. It follows moving shelves.
+function restShadow(diameter: number) {
+  const size = 64;
+  const pixels = new Uint8Array(size * size * 4);
+  for (let k = 0; k < size * size; k++) {
+    const x = (((k % size) + 0.5) * 2) / size - 1;
+    const z = ((Math.floor(k / size) + 0.5) * 2) / size - 1;
+    const r2 = x * x + z * z;
+    const alpha = Math.max(
+      0,
+      0.46 * Math.exp(-4.2 * r2) + 0.38 * Math.exp(-24 * r2) - 0.008,
+    );
+    pixels.set([255, 255, 255, Math.round(255 * alpha)], k * 4);
+  }
+  const map = new T.DataTexture(pixels, size, size);
+  map.magFilter = map.minFilter = T.LinearFilter;
+  map.needsUpdate = true;
+  const contact = new T.Mesh(
+    new T.PlaneGeometry(diameter * 1.65, diameter * 1.65),
+    new T.MeshBasicMaterial({
+      color: 0x21160c,
+      map,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    }),
+  );
+  contact.position.set(diameter * 0.055, 0.00018, -diameter * 0.04);
+  contact.rotation.x = -Math.PI / 2;
+  contact.userData.ground = true;
+  contact.raycast = () => {};
+  return contact;
+}
+
 function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
   const ring = new T.Group();
   ring.position.copy(yup(center));
@@ -50,13 +90,18 @@ export async function buildRoom(
   const root = new T.Group();
   const patterns: Record<string, Pattern> = {};
   const models = new Map<string, T.Group>();
+  const sources = new Map(
+    plan.rows.map((row) => [
+      row.specimen ? "fruit." + row.specimen : row.model,
+      row,
+    ]),
+  );
   await Promise.all(
-    Array.from(new Set(plan.rows.map((r) => r.model)), async (key) => {
-      models.set(
-        key,
-        (await loader.parseAsync(lib.files[key + ".glb"].slice().buffer, ""))
-          .scene,
-      );
+    Array.from(sources, async ([key, row]) => {
+      const gltf = row.specimen
+        ? await loader.loadAsync(produceUrl(row.specimen, "glb"))
+        : await loader.parseAsync(lib.files[key + ".glb"].slice().buffer, "");
+      models.set(key, gltf.scene);
     }),
   );
   const actions = new Map<
@@ -74,7 +119,9 @@ export async function buildRoom(
   const fixtures = new Map<T.Object3D, string>();
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
-    const model = models.get(row.model)!.clone();
+    const model = models
+      .get(row.specimen ? "fruit." + row.specimen : row.model)!
+      .clone();
     const { slots, controls, name } = lib.models[row.model];
     const parts = new Map<string, T.Object3D>();
     model.name = row.name;
@@ -394,6 +441,7 @@ export function kitchenView(
     reveal = false;
   let vesselsVisible = false;
   function fit() {
+    controls.minDistance = 0.24;
     controls.target.set(0, 0, 0);
     camera.position
       .set(showCeiling ? 0.12 : 0.45, showCeiling ? 0.01 : 1.01, 1.35)
@@ -459,6 +507,13 @@ export function kitchenView(
       room.route.visible = showRoute;
       room.revealStorage(reveal);
       group = stageObject(room.root, room.patterns).group;
+      for (const row of plan.rows) {
+        if (!row.specimen) continue;
+        const fruit = room.root.getObjectByName(row.name);
+        if (fruit) {
+          fruit.add(restShadow(produce[row.specimen].size_mm[0] / 1000));
+        }
+      }
       scene.add(group);
       unbind = room.bindFixtures(canvas, camera, onFixture);
       if (plan.template !== lastPlan?.template || plan.size !== lastPlan?.size)
@@ -466,6 +521,44 @@ export function kitchenView(
       lastPlan = plan;
       draw();
       return { actions: room.actions, cooking: room.cooking };
+    },
+    inspectProduce(name: string) {
+      const item = current?.root.getObjectByName(name);
+      if (!current || !item) return;
+      // The staged room is scaled as a unit. Measure the actual object in that
+      // frame, then try several lines of sight around shelves and countertops.
+      const box = new T.Box3();
+      for (const child of item.children) {
+        if (!child.userData.ground) box.expandByObject(child, true);
+      }
+      box.getCenter(controls.target);
+      const size = box.getSize(new T.Vector3());
+      const distance = Math.max(0.075, 4.2 * Math.max(size.x, size.y, size.z));
+      controls.minDistance = 0.042;
+      const obstacles: T.Mesh[] = [];
+      current.root.traverseVisible((child) => {
+        if (child instanceof T.Mesh) obstacles.push(child);
+      });
+      for (const dir of [
+        [0.24, 0.62, 1],
+        [0, 0.08, 1],
+        [-0.66, 0.37, 1],
+        [0.67, 0.47, 1],
+        [0, 1, 0.15],
+      ]) {
+        const aim = new T.Vector3(...dir).transformDirection(item.matrixWorld);
+        camera.position.copy(controls.target).addScaledVector(aim, distance);
+        const ray = new T.Raycaster(
+          camera.position,
+          aim.negate(),
+          camera.near,
+          distance,
+        );
+        const first = ray.intersectObjects(obstacles, false)[0];
+        if (first && first.object.name.startsWith(name + ".")) break;
+      }
+      controls.update();
+      draw();
     },
     inspectDishwasher() {
       const washer = current?.root.getObjectByName("dishwasher");

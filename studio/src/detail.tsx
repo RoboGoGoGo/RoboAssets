@@ -1,3 +1,4 @@
+import { freshSlots } from "./produce";
 import { omitted, roomParts } from "./roomSetup";
 import { FloorPlan } from "./floorPlan";
 import { equipmentMeasurement } from "./measureEquipment";
@@ -514,6 +515,21 @@ function ConfiguredDetail({ item }: { item: Item }) {
                       </a>
                     </p>
                   ))}
+                {Object.hasOwn(freshSlots, item.name) &&
+                  freshSlots[item.name].length > 0 && (
+                    <p>
+                      <a
+                        className="link-text"
+                        href={
+                          "/kitchens/produce/?specimen=" +
+                          freshSlots[item.name][0]
+                        }
+                      >
+                        Compare whole fruit options in 3D{" "}
+                        <ArrowUpRight size={15} />
+                      </a>
+                    </p>
+                  )}
                 {item.quality.product_variants.length > 1 && (
                   <p>
                     Other models of this product{" · "}

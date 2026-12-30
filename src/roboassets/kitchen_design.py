@@ -7,6 +7,7 @@ from math import pi, prod
 from . import appliances, refrigerators
 from .catalog import storage
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
+from .fresh import kitchen_produce, specimen_info
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
 from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory
 from .kitchens import _cold_storage
@@ -97,8 +98,14 @@ class Kitchen:
     density: str
     robot: str | None = None
 
+    @property
+    def produce(self):
+        return {p.name: p.asset.specimen for p in self.places if p.asset.specimen}
+
     def recipe(self):
+        produce = self.produce
         return {
+            **({"produce": produce} if produce else {}),
             **({"robot": self.robot} if self.robot else {}),
             "seed": self.seed,
             "stock": self.stock,
@@ -122,8 +129,12 @@ def kitchen_recipe(
     household=None,
     density=None,
     robot=None,
+    produce=None,
 ):
-    """Generate a replayable kitchen. Seeds 0..VARIATIONS-1 enumerate the full product."""
+    """Resolve a replayable kitchen. Set produce=True to pin compatible fruit per slot.
+
+    A mapping selects exact specimens instead. Omitting it preserves older layouts.
+    """
     if robot is not None and robot not in ROOM_ROBOTS:
         raise ValueError("Unknown room robot")
     if type(seed) is not int or not 0 <= seed < VARIATIONS:
@@ -163,7 +174,7 @@ def kitchen_recipe(
             if role not in FINISHES or name not in FINISHES[role]:
                 raise ValueError(f"Invalid kitchen finish {role}={name}")
             choices[role] = name
-    return {
+    result = {
         **({"robot": robot} if robot else {}),
         "seed": seed,
         "template": template,
@@ -174,6 +185,15 @@ def kitchen_recipe(
         "household": household,
         "density": density,
     }
+    if produce is not None:
+        # A pinned size can differ from the seed's original plan. Resolve
+        # against exactly the inventory that kitchen() will materialize.
+        installed = contents(template, SIZES.index(size), household, density)
+        placed = _arrange(installed, stock, placement)
+        resolved = kitchen_produce(placed, seed, produce)
+        if resolved:
+            result["produce"] = resolved
+    return result
 
 
 def plan_seed(number, cycle=0):
@@ -248,6 +268,7 @@ def kitchen(
     household=None,
     density=None,
     robot=None,
+    produce=None,
 ):
     """Materialize the specified kitchen as editable, independent placements."""
     options = kitchen_recipe(
@@ -260,6 +281,7 @@ def kitchen(
         household=household,
         density=density,
         robot=robot,
+        produce=produce,
     )
     template, size, choices = options["template"], options["size"], options["finishes"]
     palette = {_SLOTS[k]: FINISHES[k][v] for k, v in choices.items()}
@@ -267,7 +289,12 @@ def kitchen(
     places = contents(template, SIZES.index(size), options["household"], options["density"])
     places = _arrange(places, options["stock"], options["placement"])
     updated = []
+    replacements = options.get("produce", {})
     for p in places:
+        if p.name in replacements:
+            row = specimen_info(replacements[p.name])
+            updated.append(replace(p, asset=row.build(as_name=p.asset.name)))
+            continue
         if not any(part.finish in palette for part in p.asset.parts):
             updated.append(p)
             continue

@@ -456,6 +456,10 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
+[Compare whole fruit in 3D](http://localhost:3019/kitchens/produce/?specimen=vine) or [find a Roma tomato on the townhouse cutting board](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma). In **Fresh produce**, choose an object and a replacement, then use **Find in kitchen**. **Shuffle produce** changes the fruit without moving furniture or changing finishes. **Save recipe** keeps the chosen keys.
+
+Use `ra.kitchen(seed, produce=True)` to sample in Python. Filter by ingredient, size, mass or gripper opening with `ra.alternatives("tomato", grasp_mm=(38, 65))`. The [produce guide](docs/fresh.md) explains replay, contact geometry, estimated measurements and limitations. These are variants of whole ingredients. The catalog design count is unchanged.
+
 Try the [four-burner range](http://localhost:3019/kitchens/?seed=276493). Turn a knob or use the sliders, lift the saucepan lid and choose **Reset stove** to return everything to rest. In Python, `ra.cooking_setup(room.places)` adds the [cooking controls and removable lid](docs/kitchen-design.md#stovetop-and-cookware) to a new set of placements. Existing kitchen recipes and default physics layouts keep their original equipment.
 
 [Open 18 residential plans](http://localhost:3019/homes/) across dining rooms, living rooms, bedrooms, bathrooms, laundry rooms and garages. Choose a size and household, vary the finishes and save a recipe for `ra.residential`. In both designers, tap doors and drawers to toggle them or drag a handle to stop partway. See the [room guide and operating limits](docs/residential.md).

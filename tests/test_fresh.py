@@ -1,0 +1,229 @@
+"""A replacement must preserve the task noun, fit, identities and replay geometry."""
+
+import json
+from dataclasses import replace
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+import pytest
+
+import roboassets as ra
+from roboassets.fresh import _FAMILY, _ITEMS, slot_choices
+from roboassets.fruit_surface import surface
+from roboassets.kitchen_design import ORDER, SIZES, plan_seed
+
+STUDIO = Path(__file__).resolve().parents[1] / "studio"
+
+
+def test_food_filters_and_seed_order():
+    tomatoes = ra.alternatives("tomato")
+    assert len(tomatoes) == 12
+    assert all(t.food == "tomato" for t in tomatoes)
+    assert len({t.key for t in _ITEMS}) == len(_ITEMS)
+    assert ra.alternatives("tomato_juice") == ra.alternatives("tomato", state="sliced") == ()
+    assert ra.alternatives("granny_smith") == (ra.specimen_info("green_apple"),)
+    fit = {"grasp_mm": (38, 54), "max_size_mm": [56, 57, 64], "max_mass_g": 85, "color": "red"}
+    subset = ra.alternatives("tomato", **fit)
+    assert {t.key for t in subset} == {"baby_roma", "campari", "roma", "vine"}
+    assert {ra.pick_specimen("tomato", i, slot="pick", **fit) for i in range(4)} == set(subset)
+    assert ra.pick_specimen("salad_tomato", 9, key="vine", **fit).key == "vine"
+    for args in (
+        {"grasp_mm": (63, 44)},
+        {"grasp_mm": (0, float("inf"))},
+        {"max_size_mm": (100, 100)},
+        {"max_mass_g": float("nan")},
+        {"max_mass_g": False},
+        {"key": "green_apple"},
+        {"key": "missing"},
+        {"grasp_mm": (78, 82)},
+        {"key": "roma", "shape": "round"},
+    ):
+        with pytest.raises(ValueError):
+            ra.pick_specimen("tomato", 4, **args)
+
+
+@pytest.mark.parametrize("item", _ITEMS, ids=lambda x: x.key)
+def test_whole_fruit(item):
+    a = item.build()
+    assert a.specimen == item.key and a.fidelity == "L1" and a.movable
+    assert a.parts[0].mass_source.source == "estimated"
+    assert a.parts[0].mass * 1000 == pytest.approx(item.mass_g)
+    assert a.radial.contoured and a.radial.capacity == 0
+    assert np.ptp(a.bounds, axis=0) * 1000 == pytest.approx(item.size_mm)
+    assert a.bounds[0, 2] == pytest.approx(0)
+    assert item.build(fidelity="L0") == replace(a, radial=None)
+    assert ra.Asset.loads(a.dumps()) == a
+    assert ra.ggg.loads(ra.ggg.dumps(a)) == a
+    contact = ra.Place("fruit", a).interaction_points()
+    assert set(contact) == {"left_side", "right_side"}
+    for part in a.parts[1:]:
+        v, f, n, uv, (base, *_) = surface(item.key, part)
+        assert np.all(np.abs(v) <= part.half + 1e-8)
+        assert np.isfinite(v).all() and np.isfinite(n).all()
+        assert np.linalg.norm(n, axis=1) == pytest.approx(np.ones(len(n)))
+        assert uv.shape == (len(v), 2) and base.dtype == np.uint8
+        p, q, r = np.moveaxis(v[f], 1, 0)
+        assert np.all(np.linalg.norm(np.cross(p - q, r - q), axis=1) > 1e-15)
+        if part.name == "skin":
+            for sign, name in ((-1, "left_side"), (1, "right_side")):
+                assert contact[name] * 1000 == pytest.approx(
+                    [sign * item.diameter_mm / 2, 0, item.grip_height_mm]
+                )
+                assert min(np.linalg.norm(v + part.center - contact[name], axis=1)) < 1e-8
+
+
+def test_filled_hulls_are_convex_and_versioned():
+    for rows in (((1, 2, 0), (2, 4, 0)), ((1, 2, 0), (2, 1, 0.5))):
+        with pytest.raises(ValueError):
+            ra.Radial(1, rows)
+    with pytest.raises(ValueError):
+        ra.Radial(0, ((0, 2, 0), (2, 2, 0)))
+    a = ra.specimen_info("campari").build()
+    assert "roboassets/8" in a.dumps()
+    with pytest.raises(ValueError):
+        ra.Asset.loads(a.dumps().replace("roboassets/8", "roboassets/5"))
+    with pytest.raises(ValueError):
+        replace(a, name="lime")
+    with pytest.raises(ValueError):
+        replace(a, specimen="roma")
+    with pytest.raises(ValueError):
+        replace(a, radial=ra.specimen_info("honey").build().radial)
+    assert "specimen" not in ra.load("tomato").dumps()
+
+
+def test_layout_stores_multiple_specimens_of_one_catalog_object(tmp_path):
+    path = tmp_path / "market.zip"
+    places = tuple(
+        ra.Place(f"tomato_{i}", ra.specimen_info(key).build(), (i * 0.2, 0, 0))
+        for i, key in enumerate(("roma", "fluted", "roma"))
+    )
+    ra.save_layout(path, "board", places)
+    with ZipFile(path) as archive:
+        rows = json.loads(archive.read("index.json"))["sets"]["board"]
+        assert len({row["sha256"] for row in rows}) == 2
+        for place, row in zip(places, rows, strict=True):
+            assert row["name"] == place.name and row["asset"] == "tomato"
+            blob = archive.read(f"objects/tomato/{row['sha256']}.ggg")
+            assert sha256(blob).hexdigest() == row["sha256"]
+            assert ra.ggg.loads(blob) == place.asset
+
+
+def test_physical_rest_and_density():
+    pytest.importorskip("robophysics")
+    from roboassets.solids import body_frame
+
+    board = ra.Asset(
+        "board", [ra.Part("top", (0, 0, -0.01), (1, 1, 0.02), ra.Finish((98, 90, 81)))]
+    )
+    for row in _ITEMS:
+        fruit = row.build()
+        pose, shape = body_frame(fruit)
+        assert len(shape.parts) == 1 and np.all(shape.inertia > 0)
+        assert 700 < fruit.parts[0].mass / shape.volume < 1150
+        world = ra.make_world([ra.Place("food", fruit), ra.Place("board", board)], dt=0.002)
+        pos = world.step(steps=75)[world.key("food.body", "position")]
+        assert pos == pytest.approx(pose[:3, 3], abs=0.0001), row.key
+
+
+def test_playback_moves_the_skin_calyx_and_stem_of_only_the_selected_tomato():
+    pytest.importorskip("robophysics")
+    rg = pytest.importorskip("robographics")
+    places = [
+        ra.Place("first", ra.specimen_info("vine").build()),
+        ra.Place("second", ra.specimen_info("roma").build(), (0.1, 0.1, 0)),
+    ]
+    view = ra.Visuals(places)
+    assert set(view.labels) == {"first.body", "second.body"}
+    assert view.labels["first.body"] != view.labels["second.body"]
+    batch = rg.WorldBatch([view.scene])
+    world = ra.make_world(places)
+    start = world.observe()
+    view.update(world, start)
+    baseline = batch.transforms()
+    key = world.key("first.body", "position")
+    moved = {**start, key: start[key] + [0.02, 0, 0.1]}
+    view.update_placements(world, ("first",), moved)
+    shifts = (batch.transforms() - baseline)[:, :3, 3]
+    np.testing.assert_allclose(shifts, [[0.02, 0, 0.1]] * 3 + [[0, 0, 0]], atol=1e-7)
+
+
+def test_studio_artifacts():
+    info = json.loads((STUDIO / "data/produce.json").read_text())
+    assert info["slots"] == {
+        k: [row.key for row in slot_choices(ra.load(k, fidelity="L1"))] for k in _FAMILY
+    }
+    for row in _ITEMS:
+        spec = info["items"][row.key]
+        assert row.metadata().items() <= spec.items()
+        for ext, expected in spec["sha256"].items():
+            data = (STUDIO / f"public/produce/{row.key}.{ext}").read_bytes()
+            assert sha256(data).hexdigest() == expected
+            if ext == "ggg":
+                assert ra.ggg.loads(data) == row.build()
+        for suffix in ("", "-top"):
+            assert (STUDIO / f"public/produce/{row.key}{suffix}.webp").read_bytes()[:4] == b"RIFF"
+
+
+def test_kitchen_choices_and_validation():
+    r = ra.kitchen_recipe(
+        706812,
+        template="townhouse_bar",
+        size="standard",
+        stock="breakfast",
+        density="tidy",
+        household=87,
+        placement=19,
+        produce=True,
+    )
+    room = ra.kitchen(**r)
+    assert room.recipe() == r
+    assert ra.kitchen(**json.loads(json.dumps(r))).places == room.places
+    assert room.produce["tomato"] == "vine"
+    changed = dict(r["produce"], tomato="roma")
+    assert ra.kitchen(**{**r, "produce": changed}).produce == changed
+    for invalid in (
+        {"tomato": "eureka"},
+        {"tomato": "beefsteak"},
+        {"tomato": "missing"},
+        {"unknown": "roma"},
+        {"sink": "honey"},
+        {"tomato": None},
+        "true",
+        1,
+    ):
+        with pytest.raises(ValueError):
+            ra.kitchen(**{**r, "produce": invalid})
+
+
+@pytest.mark.parametrize("size", SIZES)
+def test_size_override_uses_the_installed_household(size):
+    recipe = ra.kitchen_recipe(302 * 751, template="split_level", size=size, produce=True)
+    assert ra.kitchen(**recipe).recipe() == recipe
+    plain = ra.kitchen(**{**recipe, "produce": None})
+    assert set(recipe["produce"]) == {p.name for p in plain.places if slot_choices(p.asset)}
+
+
+def test_stock_substitution_stays_inside_each_slot():
+    for i, (template, size) in enumerate(ORDER):
+        seed = plan_seed(i, (i * 37) % 256)
+        options = {
+            "template": template,
+            "size": SIZES[size],
+            "density": "cluttered",
+            "stock": "produce",
+        }
+        plain = ra.kitchen(seed, **options)
+        fresh = ra.kitchen(seed, **options, produce=True)
+        assert "produce" not in plain.recipe()
+        assert fresh.produce
+        for a, b in zip(plain.places, fresh.places, strict=True):
+            if a.name in fresh.produce:
+                assert a.name == b.name and a.asset.name == b.asset.name
+                assert a.center == b.center and a.yaw == b.yaw
+                assert np.all(a.bounds[0] <= b.bounds[0] + 1e-9)
+                assert np.all(a.bounds[1] >= b.bounds[1] - 1e-9)
+                assert a.bounds[0, 2] == pytest.approx(b.bounds[0, 2])
+            else:
+                assert a == b

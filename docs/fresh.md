@@ -1,0 +1,80 @@
+# Choosing whole produce
+
+![Twelve tomatoes, from cherry to beefsteak, rendered in a single camera frame](fresh.webp)
+
+The front row runs from a 23 mm cherry to a 47 mm Roma. In the back row the
+54 mm vine tomato, salad, fluted, striped and 93 mm beefsteak share one scale.
+
+[Open the comparison in Studio](http://localhost:3019/kitchens/produce/?specimen=vine) to compare shapes at the same scale, inspect an individual fruit, filter for the gripper and download GLB or GGG. In a [furnished kitchen](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma), select **Fresh produce** → **Kitchen object** → **Fits this space**. Use **Find in kitchen** to see the contact with the board. **Fit view** returns to the room.
+
+A placement ID identifies a place in the layout. Its installed asset determines which food belongs there. For example, the stock selector can put a pear at a placement called `apple`. A produce shuffle at that placement can change the pear variety and must keep it a pear. A named cultivar such as `granny_smith` narrows the choice further. The same ingredient can appear at several placements with independent choices.
+
+## Check the shapes
+
+![Original fruit behind new specimens at the same scale](fresh-comparison.webp)
+
+Both rows use the same camera, lighting and support plane. The back row contains the original catalog objects. The near row shows vine tomato, Gala apple, Bartlett pear, Eureka lemon, Persian lime, ruby plum and Hass avocado. [Compare the top views](fresh-comparison-top.webp) to see the tomato calyx, apple recess, pear neck, citrus ends, plum seam and pebbled avocado skin. All dimensions are estimates.
+
+## Generate and replay
+
+```python
+import json
+import roboassets as ra
+
+recipe = ra.kitchen_recipe(
+    706812, template="townhouse_bar", size="standard", stock="breakfast",
+    density="tidy", household=87, placement=19, produce=True,
+)
+assert recipe["produce"]["tomato"] == "vine"
+recipe["produce"]["tomato"] = "roma"
+room = ra.kitchen(**recipe)
+assert room.recipe() == recipe
+saved = json.dumps(room.recipe())
+assert ra.kitchen(**json.loads(saved)).places == room.places
+```
+
+* Studio samples whole produce by default. Its URL and **Save recipe** preserve the choices. A stale URL pin outside the new stock is ignored in the designer. A Python recipe with an unknown, oversized or mismatched pin raises `ValueError`.
+* In Python, `produce=True` chooses from the fruit that fit inside each installed object's footprint and height. Choices preserve the bottom support, placement origin, yaw, carrier and inventory ID. Passing a mapping directly replaces only the named placements. Edit the resolved recipe to keep the other choices.
+* Omit `produce` to retain the original catalog geometry. Older saved recipes have this behavior. For exact reproduction keep the RoboAssets revision with the resolved keys, or use `ra.save_layout(path, "kitchen", room.places)` and retain the corresponding reader. The layout references each native variant by content hash, even for two `tomato` instances.
+* `python examples/generate_kitchens.py out --balanced --count 150 --produce` emits a recipe per layout. Use `--format zip` for native objects or `--format glb` for visuals. Replay a saved Studio file with `python examples/generate_kitchens.py replay --recipe saved.json --format zip`.
+
+## Choose a target for a task
+
+```python
+limits = dict(state="whole", max_size_mm=(56, 57, 64),
+              grasp_mm=(38, 54), max_mass_g=85, color="red")
+options = ra.alternatives("tomato", **limits)
+assert {s.key for s in options} == {"baby_roma", "campari", "roma", "vine"}
+sample = ra.pick_specimen("tomato", 302, slot="pick", key="roma", **limits)
+model = sample.build(as_name="salad_tomato")
+placed = ra.Place("pick", model)
+print(sample.metadata(), placed.interaction_points())
+```
+
+Omit `key` for deterministic sampling. The optional `shape` filter uses the profile names in the [machine-readable index](../studio/data/produce.json). The API returns an empty tuple for unsupported foods or states. Picking from an empty set or pinning a choice outside the limits fails. A sliced tomato, a tin of tomatoes and a whole tomato have different uses. Slot fit alone cannot establish reachability, grasp stability or a safe release into a bowl.
+
+Dimensions and grip coordinates in the index are millimetres, mass is in grams, and Python model coordinates and masses use metres and kilograms. Width is the nominal opposing finger span. Height includes the stem. The two side sites are on the widest ring. The asset uses a rigid convex envelope with 16 sides, defined by a filled radial profile. The dimples, ribs and stalk detail are visual. Stalks cannot support a grasp. The GLB includes a procedural color texture, roughness and a tangent-space normal map. The native camera shares the surface triangles, color and roughness. Studio adds a soft contact shadow at the support plane. No scan, wet friction measurement, elastic deformation, cutting, bruising or liquid absorption is included.
+
+The JSON schema for a keyed model or a filled multi-ring contour is `roboassets/8`. The reader checks the installed key against the appearance, physical dimensions, mass, contact hull and grasp sites. Existing models retain their serialization. GGG stores the native model and the key. A GLB carries the detailed visual mesh. Other exchange formats may simplify the contour into solid bands.
+
+## Evidence and scope
+
+The 30 specimens across seven foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
+
+| Food and keys | Reference for scale | Visual comparison and remaining limitations |
+| --- | --- | --- |
+| Tomato · `cherry`, `grape`, `honey`, `campari`, `cocoa` | [Size classes in Table 1](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2014.00625/full) | Compare [greenhouse cultivars](https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dw1e4b4f63/assets/information/tomatoes-greenhouse-comparison-chart.pdf). The cherry is round, the grape is longer, and the three cocktail tomatoes share a profile. Color and rib depth vary. |
+| Tomato · `baby_roma`, `roma`, `vine`, `salad` | [Processing tomato dimensions](https://krishikosh.egranth.ac.in/server/api/core/bitstreams/e259499b-158a-45a5-b1e6-39de33d01b2f/content#page=46) | [Plum tomato](https://www.johnnyseeds.com/vegetables/tomatoes/paste-tomatoes/granadero-organic-f1-tomato-seed-2584G.51.html) and [San Marzano](https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg). The Romas share a tapered profile with a stem scar. The others have lower shoulders and a calyx. |
+| Tomato · `fluted`, `sunrise`, `beefsteak` | [Large-fruited classes](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2014.00625/full) | Compare the ribbed, striped and pink fruit in the greenhouse chart. Fluting and color breaks are procedural. The 93 mm specimen is excluded from the normal tomato board slot. |
+| Apple · `lunch_apple`, `gala`, `green_apple`, `orchard` | [Apple diameters](https://www.international-agrophysics.org/pdf-106395-37244?filename=Physical+and+chemical.pdf#page=2) | [Gala](https://commons.wikimedia.org/wiki/File:Royal_Gala_apples_-_whole_and_halved.jpg) and [Granny Smith](https://commons.wikimedia.org/wiki/File:Granny_smith_and_cross_section.jpg). Two shoulder profiles, a recessed stalk and skin speckling. |
+| Pear · `red_pear`, `bartlett`, `long_pear` | [ICAR pear dimensions and mass](https://icarcith.easio.in/DownloadAttachments/Annual_Report_2016-1704463280.pdf#page=18) | [Williams pears](https://commons.wikimedia.org/wiki/File:Poires_williams_Vertes_et_Rouges_Savoie.jpg). Two neck profiles. Individual neck curvature is simplified. |
+| Lemon · `eureka`, `lisbon`, `meyer` | [Lemon mass and polar diameter](https://www.iris.unict.it/retrieve/77e04ac0-0c66-4fd1-b672-585cabd1fd51/horticulturae-09-01186-v2.pdf#page=9) | [Lemon fruit](https://commons.wikimedia.org/wiki/File:P1030323.JPG). Blunt, pointed and rounded ends. The models stand on one end. |
+| Lime · `key_lime`, `persian`, `orchard_lime` | [Key lime dimensions](https://or.niscpr.res.in/index.php/JSIR/article/download/3182/1686#page=3) | [Lime reference](https://commons.wikimedia.org/wiki/File:Lime_Blossom.jpg). A small nearly spherical lime and two oval sizes. Rind oil pores use texture detail. |
+| Plum · `prune`, `black_plum`, `ruby_plum` | [Plum mass comparison](https://www.food.actapol.net/pub/2_4_2008.pdf#page=4) | [Whole and cut plum](https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole%2C_halved_and_slice.jpg). The prune plum is longer. The red and black plums share the same crease profile. Surface bloom is painted. |
+| Avocado · `hass`, `fuerte` | [Length, diameter and mass by cultivar](https://iopscience.iop.org/article/10.1088/2515-7620/ac81a4/meta) | [Hass fruit](https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg). Different necks and skin colors. Pebbling is approximate. |
+
+## Recheck a release
+
+Run `python examples/export_fresh.py` to export typed metadata, sizes and SHA-256 digests for each GLB and GGG. Run `python examples/render_fresh.py` with RoboGraphics for front-quarter and high-angle comparisons. Both paths render the same asset and camera. The check compares masks and mean pixel difference. Inspect the two [preview images per key](../studio/public/produce) alongside the references. The automated check establishes renderer agreement only.
+
+Run `python -m pytest tests/test_fresh.py tests/test_kitchen_design.py` for native round trips, support, contact geometry and room clearances. In `studio`, run `node --experimental-strip-types --test tests/produce.test.mjs tests/kitchen.test.mjs` for deterministic placement, download hashes and room controls.

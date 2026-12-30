@@ -21,6 +21,7 @@ from .environments import (
 from .espresso import EspressoScene
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
+from .fresh import Specimen, alternatives, pick_specimen, specimen_info
 from .ggg import save_layout
 from .grip import GripFrame, GripTrial, ParallelGrip, surface_grasp
 from .kitchen_design import Kitchen, kitchen, kitchen_recipe
@@ -145,6 +146,10 @@ __all__ = [
     "lamp",
     "laptop",
     "load",
+    "Specimen",
+    "alternatives",
+    "pick_specimen",
+    "specimen_info",
     "make_world",
     "microwave",
     "monitor",

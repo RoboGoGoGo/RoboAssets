@@ -11,6 +11,8 @@ import {
   type Library,
   type Recipe,
 } from "./kitchen";
+import { pins, produceSlots, slotParams } from "./produce";
+import { ProducePanel } from "./ProducePanel";
 import { kitchenDevices, pansOnHob } from "./kitchenDevices";
 import { useKitchenDevice } from "./KitchenDevicePanel";
 import { kitchenView } from "./kitchenView";
@@ -37,14 +39,31 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       ),
     );
   });
-  const [recipe, change] = useState(() =>
+  const [selection, change] = useState(() =>
     readKitchen(lib, new URLSearchParams(location.search)),
   );
-  const { seed, template, size, finishes } = recipe;
+  const { seed, template, size, finishes } = selection;
   const plan = lib.plans.find(
     (p) => p.template === template && p.size === size,
   )!;
-  const arranged = useMemo(() => arrangePlan(plan, recipe), [plan, recipe]);
+  const { arranged, recipe, slots } = useMemo(() => {
+    const placed = arrangePlan(plan, selection);
+    const slots = home ? [] : produceSlots(lib, placed, selection);
+    const produce = pins(slots);
+    const arranged = {
+      ...placed,
+      rows: placed.rows.map((row) =>
+        Object.hasOwn(produce, row.name)
+          ? { ...row, specimen: produce[row.name] }
+          : row,
+      ),
+    };
+    return {
+      arranged,
+      recipe: home ? selection : { ...selection, produce },
+      slots,
+    };
+  }, [home, lib, plan, selection]);
   const [observer, setObserver] = useState<Observer>();
   const [stage, setStage] = useState("Parked");
   const hasRoute = !!recipe.robot && (home || recipe.robot === "mobile_panda");
@@ -128,6 +147,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       household: String(recipe.household),
       placement: String(recipe.placement),
       ...finishes,
+      ...slotParams(recipe.produce ?? {}),
       ...(recipe.robot ? { robot: recipe.robot } : {}),
       ...gallery,
     });
@@ -653,6 +673,24 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </div>
             </>
           )}{" "}
+          {!!slots.length && (
+            <ProducePanel
+              slots={slots}
+              ready={!notice}
+              inspect={(name) => {
+                const row = arranged.rows.find((r) => r.name === name);
+                const inside =
+                  !!row && row.center[2] < 0.88 && !name.startsWith("wash_");
+                if (inside && !storage) {
+                  setStorage(true);
+                  view.current?.layers(roof, path, true);
+                }
+                view.current?.inspectProduce(name);
+                canvas.current?.scrollIntoView({ block: "nearest" });
+              }}
+              select={(produce) => change({ ...recipe, produce })}
+            />
+          )}
           <header>
             <h2>Materials</h2>
             <button className="btn" onClick={randomize}>

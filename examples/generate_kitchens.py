@@ -46,6 +46,9 @@ def main():
     parser.add_argument("--template", choices=TEMPLATES)
     parser.add_argument("--size", choices=SIZES)
     parser.add_argument("--stock", choices=STOCK)
+    parser.add_argument(
+        "--produce", action="store_true", help="Sample compatible whole fruit and save each choice"
+    )
     parser.add_argument("--household", type=int)
     parser.add_argument("--density", choices=DENSITIES)
     parser.add_argument("--placement", type=int, choices=range(25))
@@ -70,7 +73,7 @@ def main():
     if args.balanced and (pinned or args.seed or args.recipe):
         parser.error("--balanced requires unpinned layouts, starting at zero")
     if args.recipe:
-        if args.count != 1 or args.seed or pinned:
+        if args.count != 1 or args.seed or pinned or args.produce:
             parser.error("Use --recipe on its own with --format and an output directory")
         saved = ra.kitchen_recipe(**json.loads(args.recipe.read_text()))
         seeds = [saved["seed"]]
@@ -91,6 +94,7 @@ def main():
                 stock=args.stock,
                 placement=args.placement,
                 density=args.density,
+                produce=True if args.produce else None,
                 household=args.household,
             )
 
@@ -109,6 +113,7 @@ def main():
                     row["density"],
                     row["household"],
                     *row["finishes"].values(),
+                    tuple(sorted(row.get("produce", {}).items())),
                 )
                 if key not in seen:
                     seen.add(key)

@@ -222,3 +222,42 @@
 .kitchen-fields .dishwasher-panel progress {
   width: 120px;
 }
+
+.produce-panel {
+  min-width: 0;
+}
+.produce-panel .kitchen-fields label {
+  width: 100%;
+}
+.produce-panel select {
+  max-width: 100%;
+}
+.produce-choice {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+}
+.produce-choice label {
+  display: grid;
+  gap: 4px;
+}
+.produce-choice img {
+  background: var(--wash);
+  border-radius: 10px;
+}
+.produce-choice span,
+.produce-panel .link-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.produce-panel .link-text {
+  margin-left: 10px;
+}
+.produce-choice span {
+  color: var(--muted);
+}

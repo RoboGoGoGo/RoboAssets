@@ -1,0 +1,833 @@
+{
+  "items": {
+    "cherry": {
+      "key": "cherry",
+      "label": "Red cherry",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "cherry",
+      "color": "red",
+      "size_mm": [
+        23,
+        23,
+        25
+      ],
+      "mass_g": 6,
+      "grip_width_mm": 23,
+      "grip_height_mm": 11.5,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.25,
+      "sha256": {
+        "glb": "34c86bebedba9f04824e88d2fe5c26fbdb6e6638868a5c9deb5cb12817c7f9cf",
+        "ggg": "271fcb1556dfed886b097b4badfb13dd835b028eace03bbc131cd7704d7a35c4"
+      }
+    },
+    "grape": {
+      "key": "grape",
+      "label": "Red grape",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "grape",
+      "color": "red",
+      "size_mm": [
+        24,
+        24,
+        34
+      ],
+      "mass_g": 11,
+      "grip_width_mm": 24,
+      "grip_height_mm": 17.68,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.28,
+      "sha256": {
+        "glb": "03ed4b6119f54e3fcf8725787963ba20709f12f5b604bd9436c06df9af294ae0",
+        "ggg": "9bff97a17ac1be55ecac2d1ec49653c87750248fc4ef3a21ee9c94921f597435"
+      }
+    },
+    "honey": {
+      "key": "honey",
+      "label": "Golden cocktail",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "cocktail",
+      "color": "gold",
+      "size_mm": [
+        39,
+        39,
+        40
+      ],
+      "mass_g": 29,
+      "grip_width_mm": 39,
+      "grip_height_mm": 18.0,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.28,
+      "sha256": {
+        "glb": "a7de53a0a106343eb563974cab2c632ea531ce7eb2b6e1f35e77ebb1a900e046",
+        "ggg": "1591be7b0c1593e099bb99d7404346aecb578c89ec7682da3ff65181782df1ce"
+      }
+    },
+    "campari": {
+      "key": "campari",
+      "label": "Red cocktail",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "cocktail",
+      "color": "red",
+      "size_mm": [
+        43,
+        43,
+        44
+      ],
+      "mass_g": 39,
+      "grip_width_mm": 43,
+      "grip_height_mm": 20.0,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.26,
+      "sha256": {
+        "glb": "ee3fb4367bdc9a230f1ba36702f5af9d8b3365615c2d2d82565a26dfc146f5cc",
+        "ggg": "5b9f607b5681002fdfd930483367e0fdcc0c73076c9f283838d2232c9623b01f"
+      }
+    },
+    "cocoa": {
+      "key": "cocoa",
+      "label": "Brown cocktail",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "cocktail",
+      "color": "brown",
+      "size_mm": [
+        45,
+        45,
+        43
+      ],
+      "mass_g": 42,
+      "grip_width_mm": 45,
+      "grip_height_mm": 19.5,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.29,
+      "sha256": {
+        "glb": "77337175ebc4522142757873a8f2b2a15b047016d23b6093ca1250aa47d2080b",
+        "ggg": "e2f574b546ec44e50ad5f5d27bea66301a596e2e5b201e08f739f898bece3131"
+      }
+    },
+    "baby_roma": {
+      "key": "baby_roma",
+      "label": "Small plum",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "roma",
+      "color": "red",
+      "size_mm": [
+        39,
+        39,
+        52
+      ],
+      "mass_g": 43,
+      "grip_width_mm": 39,
+      "grip_height_mm": 29.64,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.34,
+      "sha256": {
+        "glb": "4ae4fb3fdfed1b01f5b32d100047de1f87bfad556e75c2135c3f2bfb0a1da974",
+        "ggg": "1da43afce6f59bbd2c72ea34caf8ca6e0c10dfbf85ccecd03f2966c2c766c9c4"
+      }
+    },
+    "roma": {
+      "key": "roma",
+      "label": "Roma",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "roma",
+      "color": "red",
+      "size_mm": [
+        47,
+        47,
+        64
+      ],
+      "mass_g": 78,
+      "grip_width_mm": 47,
+      "grip_height_mm": 36.48,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.33,
+      "sha256": {
+        "glb": "3243e9bf2ea9bb9a8f14f22a4b8c57cc41d6a11a905339dd0d1d92e336e0a8a6",
+        "ggg": "e95e560ad6972f2d1c85320ad290574ee604823960c82c66dbb1a55cc357fe05"
+      }
+    },
+    "vine": {
+      "key": "vine",
+      "label": "Red vine",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "round",
+      "color": "red",
+      "size_mm": [
+        54,
+        54,
+        53
+      ],
+      "mass_g": 71,
+      "grip_width_mm": 54,
+      "grip_height_mm": 23.97,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.25,
+      "sha256": {
+        "glb": "758c1298061466e7bff093f6b754d2de715aba07617789727d751c282c0d45bb",
+        "ggg": "80f5556b6a821def29f760402f50debb590ce59e34f45bd8151ab99e930e863f"
+      }
+    },
+    "salad": {
+      "key": "salad",
+      "label": "Salad",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "round",
+      "color": "red",
+      "size_mm": [
+        60,
+        60,
+        53
+      ],
+      "mass_g": 93,
+      "grip_width_mm": 60,
+      "grip_height_mm": 26.01,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.3,
+      "sha256": {
+        "glb": "82c4b507d37409ca3f9715be2a41a61adfe61d7af11e3500f55277b28108f462",
+        "ggg": "d117754c54c8317145a6f01fdeeb185f3ee34ce6bd9e199a1c53687d5480fd71"
+      }
+    },
+    "fluted": {
+      "key": "fluted",
+      "label": "Fluted heirloom",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "ribbed",
+      "color": "red",
+      "size_mm": [
+        65,
+        65,
+        55
+      ],
+      "mass_g": 109,
+      "grip_width_mm": 65,
+      "grip_height_mm": 25.48,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.31,
+      "sha256": {
+        "glb": "b4554ca09f900255085d05745042b6a4e2edc108d00f2227bf81a8dd215735f7",
+        "ggg": "0ae5205749ed7ed1c1a91e03e6f00738113b9eae5ee1fb1d4d5e02bb115c904a"
+      }
+    },
+    "sunrise": {
+      "key": "sunrise",
+      "label": "Striped slicer",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "slicer",
+      "color": "orange",
+      "size_mm": [
+        74,
+        74,
+        64
+      ],
+      "mass_g": 166,
+      "grip_width_mm": 74,
+      "grip_height_mm": 28.91,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.32,
+      "sha256": {
+        "glb": "899cf973a35198e90c932135f2f07d2d395a8b56a88cfd26244505fddba42d09",
+        "ggg": "1607387ffd96deff612bc9bb157695b679f41bc3368c1039c9d364eaa5f65b2d"
+      }
+    },
+    "beefsteak": {
+      "key": "beefsteak",
+      "label": "Pink beefsteak",
+      "food": "tomato",
+      "state": "whole",
+      "shape": "ribbed",
+      "color": "pink",
+      "size_mm": [
+        93,
+        93,
+        76
+      ],
+      "mass_g": 286,
+      "grip_width_mm": 93,
+      "grip_height_mm": 35.36,
+      "source": "estimated",
+      "aliases": [
+        "tomato",
+        "salad_tomato"
+      ],
+      "roughness": 0.33,
+      "sha256": {
+        "glb": "1153ea2e06fcb5d8f36f3b49526f9b02e4eb653195f5c0891540e39f8deaaee0",
+        "ggg": "570bb5b752e64d6ec301bf7b41e145969dac419786baf6d19da9d2a4771ea801"
+      }
+    },
+    "lunch_apple": {
+      "key": "lunch_apple",
+      "label": "Small red apple",
+      "food": "apple",
+      "state": "whole",
+      "shape": "gala",
+      "color": "red",
+      "size_mm": [
+        61,
+        61,
+        62
+      ],
+      "mass_g": 103,
+      "grip_width_mm": 61,
+      "grip_height_mm": 34.2,
+      "source": "estimated",
+      "aliases": [
+        "apple"
+      ],
+      "roughness": 0.34,
+      "sha256": {
+        "glb": "896aa243869d9c45cabb897f4d5b8f9393049b082347acb30c44ba2933b6d599",
+        "ggg": "7f67dc47d486fb1f5925a018ffef7186c70582ad7def2dd1cbeed77710f3f23c"
+      }
+    },
+    "gala": {
+      "key": "gala",
+      "label": "Striped Gala",
+      "food": "apple",
+      "state": "whole",
+      "shape": "gala",
+      "color": "red",
+      "size_mm": [
+        69,
+        69,
+        68
+      ],
+      "mass_g": 144,
+      "grip_width_mm": 69,
+      "grip_height_mm": 38.4,
+      "source": "estimated",
+      "aliases": [
+        "apple"
+      ],
+      "roughness": 0.36,
+      "sha256": {
+        "glb": "2e0dfab64eaf5a07b24df608e5fc96a2e085bd8ffbf3f89a4e135c36db95181a",
+        "ggg": "4d904612cd3f3612c933c64cfef9530c46e356ac00c641046c79a75dcb2d34a2"
+      }
+    },
+    "green_apple": {
+      "key": "green_apple",
+      "label": "Granny Smith",
+      "food": "apple",
+      "state": "whole",
+      "shape": "pippin",
+      "color": "green",
+      "size_mm": [
+        76,
+        76,
+        79
+      ],
+      "mass_g": 188,
+      "grip_width_mm": 76,
+      "grip_height_mm": 40.32,
+      "source": "estimated",
+      "aliases": [
+        "apple",
+        "granny_smith"
+      ],
+      "roughness": 0.37,
+      "sha256": {
+        "glb": "ec07e7031277c21268a4f7f09a97fdca471e436453e5f6447868ee897844bf59",
+        "ggg": "4ee7a7ed51f3231f4f12cf42c7644b925a6dbf035a3afd9826764b4893e48fe4"
+      }
+    },
+    "orchard": {
+      "key": "orchard",
+      "label": "Golden apple",
+      "food": "apple",
+      "state": "whole",
+      "shape": "pippin",
+      "color": "yellow",
+      "size_mm": [
+        73,
+        73,
+        77
+      ],
+      "mass_g": 166,
+      "grip_width_mm": 73,
+      "grip_height_mm": 39.76,
+      "source": "estimated",
+      "aliases": [
+        "apple"
+      ],
+      "roughness": 0.41,
+      "sha256": {
+        "glb": "4629317fdcc4c29a8bf3203deca2ab80cd494dd6bea46dcc620692d71005edf3",
+        "ggg": "69784bf400c8ca0bd906bf21a34e88994abd4f06898c40bccc044ffe9021b779"
+      }
+    },
+    "red_pear": {
+      "key": "red_pear",
+      "label": "Red Bartlett",
+      "food": "pear",
+      "state": "whole",
+      "shape": "bartlett",
+      "color": "red",
+      "size_mm": [
+        61,
+        61,
+        93
+      ],
+      "mass_g": 133,
+      "grip_width_mm": 61,
+      "grip_height_mm": 26.24,
+      "source": "estimated",
+      "aliases": [
+        "pear"
+      ],
+      "roughness": 0.46,
+      "sha256": {
+        "glb": "fd7829842ea819b137d86e31d9a1197d2272498494ea5e5a24dff8d5d92a0595",
+        "ggg": "6fbf5c01ea10940009ed713ece74888ef9f2240221406fa5673bdc109a13faba"
+      }
+    },
+    "bartlett": {
+      "key": "bartlett",
+      "label": "Yellow Bartlett",
+      "food": "pear",
+      "state": "whole",
+      "shape": "bartlett",
+      "color": "yellow",
+      "size_mm": [
+        69,
+        69,
+        104
+      ],
+      "mass_g": 181,
+      "grip_width_mm": 69,
+      "grip_height_mm": 29.44,
+      "source": "estimated",
+      "aliases": [
+        "pear"
+      ],
+      "roughness": 0.48,
+      "sha256": {
+        "glb": "46a7aa7b629c23e7a078d0c3838dbaa5164842f33e8eabc8293ffe6a98925519",
+        "ggg": "39b40852fb7bb61c43d4159b3dd4f63c309f30f2af3ee4832e6635eb61b7773c"
+      }
+    },
+    "long_pear": {
+      "key": "long_pear",
+      "label": "Conference pear",
+      "food": "pear",
+      "state": "whole",
+      "shape": "conference",
+      "color": "green",
+      "size_mm": [
+        64,
+        64,
+        112
+      ],
+      "mass_g": 160,
+      "grip_width_mm": 64,
+      "grip_height_mm": 28.56,
+      "source": "estimated",
+      "aliases": [
+        "pear",
+        "conference_pear"
+      ],
+      "roughness": 0.54,
+      "sha256": {
+        "glb": "150b82238d435bd77eb0fa0f31a41c40012a965b2f880d1058c41c6316231561",
+        "ggg": "a45be08de7526e1ab65532a2de5cff6fb41cdadc45750e27298a3543185bebf6"
+      }
+    },
+    "eureka": {
+      "key": "eureka",
+      "label": "Eureka lemon",
+      "food": "lemon",
+      "state": "whole",
+      "shape": "lemon",
+      "color": "yellow",
+      "size_mm": [
+        59,
+        59,
+        82
+      ],
+      "mass_g": 126,
+      "grip_width_mm": 59,
+      "grip_height_mm": 41.82,
+      "source": "estimated",
+      "aliases": [
+        "lemon"
+      ],
+      "roughness": 0.41,
+      "sha256": {
+        "glb": "74cde514ba28fd3dd7594e6c8ed92354c988f0197eb276fe3417d9b399934cbc",
+        "ggg": "95616ec1bbc469678b831c18b8f5199fa44c779f5b05f4dcda2e28f65245fa7f"
+      }
+    },
+    "lisbon": {
+      "key": "lisbon",
+      "label": "Lisbon lemon",
+      "food": "lemon",
+      "state": "whole",
+      "shape": "pointed",
+      "color": "yellow",
+      "size_mm": [
+        62,
+        62,
+        91
+      ],
+      "mass_g": 145,
+      "grip_width_mm": 62,
+      "grip_height_mm": 46.41,
+      "source": "estimated",
+      "aliases": [
+        "lemon"
+      ],
+      "roughness": 0.43,
+      "sha256": {
+        "glb": "a71be792bf419dea87689bade1864ee2f7b12fb4ddaf0151a941bdd7d0b12d8e",
+        "ggg": "645f4c33a21aa74b60e41fa77b2ba3b7ce2b9c642534d67b6d171126a62f59ef"
+      }
+    },
+    "meyer": {
+      "key": "meyer",
+      "label": "Meyer lemon",
+      "food": "lemon",
+      "state": "whole",
+      "shape": "meyer",
+      "color": "gold",
+      "size_mm": [
+        56,
+        56,
+        64
+      ],
+      "mass_g": 98,
+      "grip_width_mm": 56,
+      "grip_height_mm": 31.36,
+      "source": "estimated",
+      "aliases": [
+        "lemon"
+      ],
+      "roughness": 0.36,
+      "sha256": {
+        "glb": "f2f5330ea25b705849614cf99303ab836a0d532fa61f4c040a0b792b9703b544",
+        "ggg": "b2d7e4e8036fe25e1f82e2a11f11341bc7081d95da7163d2d9d9702d5b3abe90"
+      }
+    },
+    "key_lime": {
+      "key": "key_lime",
+      "label": "Key lime",
+      "food": "lime",
+      "state": "whole",
+      "shape": "key",
+      "color": "green",
+      "size_mm": [
+        42,
+        42,
+        45
+      ],
+      "mass_g": 43,
+      "grip_width_mm": 42,
+      "grip_height_mm": 22.5,
+      "source": "estimated",
+      "aliases": [
+        "lime"
+      ],
+      "roughness": 0.37,
+      "sha256": {
+        "glb": "4f3e8c74fe06bfd540db376d6eba21e8e3712f99736c2550fe4ed809d9213ef2",
+        "ggg": "6449bd64e9c3e27f9a2e953684aeaeb5da505925a8489ae69befb76653c366f4"
+      }
+    },
+    "persian": {
+      "key": "persian",
+      "label": "Persian lime",
+      "food": "lime",
+      "state": "whole",
+      "shape": "tahiti",
+      "color": "green",
+      "size_mm": [
+        51,
+        51,
+        63
+      ],
+      "mass_g": 80,
+      "grip_width_mm": 51,
+      "grip_height_mm": 30.87,
+      "source": "estimated",
+      "aliases": [
+        "lime"
+      ],
+      "roughness": 0.36,
+      "sha256": {
+        "glb": "61774b02539bfb94acf3c28e536faa4db6b4bae3d31cb14f023fe75d7b7fcbb2",
+        "ggg": "9cbfc16922ea89862c2ed985810dd5c0c6205b4289b120e7f1cb539ff8c7f92a"
+      }
+    },
+    "orchard_lime": {
+      "key": "orchard_lime",
+      "label": "Small green lime",
+      "food": "lime",
+      "state": "whole",
+      "shape": "tahiti",
+      "color": "green",
+      "size_mm": [
+        47,
+        47,
+        55
+      ],
+      "mass_g": 62,
+      "grip_width_mm": 47,
+      "grip_height_mm": 26.95,
+      "source": "estimated",
+      "aliases": [
+        "lime"
+      ],
+      "roughness": 0.4,
+      "sha256": {
+        "glb": "135359b57b5c9dd4bfbabce925138dec9a251250ecf7e8ee5f4c909fbca3d455",
+        "ggg": "6ad4f0627dbb0a7e4537104101a109e8500fffd34496d6fe9974d50830418994"
+      }
+    },
+    "prune": {
+      "key": "prune",
+      "label": "European prune plum",
+      "food": "plum",
+      "state": "whole",
+      "shape": "damson",
+      "color": "purple",
+      "size_mm": [
+        41,
+        41,
+        57
+      ],
+      "mass_g": 50,
+      "grip_width_mm": 41,
+      "grip_height_mm": 29.16,
+      "source": "estimated",
+      "aliases": [
+        "plum"
+      ],
+      "roughness": 0.49,
+      "sha256": {
+        "glb": "b5591ff75b8682a8e0ea1ba3412fdf87dd8796b691bd007e7bfc27abef6461e6",
+        "ggg": "9c38a14c3c7581a07bfe6ee3f3752f36e897a6d878c2227becb832c5228c7093"
+      }
+    },
+    "black_plum": {
+      "key": "black_plum",
+      "label": "Black plum",
+      "food": "plum",
+      "state": "whole",
+      "shape": "plum",
+      "color": "purple",
+      "size_mm": [
+        54,
+        54,
+        52
+      ],
+      "mass_g": 79,
+      "grip_width_mm": 54,
+      "grip_height_mm": 29.12,
+      "source": "estimated",
+      "aliases": [
+        "plum"
+      ],
+      "roughness": 0.39,
+      "sha256": {
+        "glb": "704324ab28a802f9063a6337efc8b71e7de8efd65ce89600485dd02d917966ec",
+        "ggg": "1c4118f6f260ace1b6cb64120c516f55c753955f89ac51f7ece54f29de2b3967"
+      }
+    },
+    "ruby_plum": {
+      "key": "ruby_plum",
+      "label": "Red plum",
+      "food": "plum",
+      "state": "whole",
+      "shape": "plum",
+      "color": "red",
+      "size_mm": [
+        58,
+        58,
+        57
+      ],
+      "mass_g": 93,
+      "grip_width_mm": 58,
+      "grip_height_mm": 30.8,
+      "source": "estimated",
+      "aliases": [
+        "plum"
+      ],
+      "roughness": 0.35,
+      "sha256": {
+        "glb": "59cff6ad011599fd01b3202caccacbb12c0680858acbc7e6a6ffddc3e6daa489",
+        "ggg": "019fbfef09613c5f78f63fa8919c5e6c06e6541079f3b47794fe99f396153303"
+      }
+    },
+    "hass": {
+      "key": "hass",
+      "label": "Hass avocado",
+      "food": "avocado",
+      "state": "whole",
+      "shape": "hass",
+      "color": "brown",
+      "size_mm": [
+        64,
+        64,
+        88
+      ],
+      "mass_g": 162,
+      "grip_width_mm": 64,
+      "grip_height_mm": 37.84,
+      "source": "estimated",
+      "aliases": [
+        "avocado",
+        "hass_avocado"
+      ],
+      "roughness": 0.5,
+      "sha256": {
+        "glb": "3e22ca605b776f4bc18fb72139c205d1bbb21c367bdcfb6323fa0a1dcdc5b2e7",
+        "ggg": "16820851152fecd6919a56ca5ef5d26b6c0037a09ddbee6ad50543ce451805e8"
+      }
+    },
+    "fuerte": {
+      "key": "fuerte",
+      "label": "Fuerte avocado",
+      "food": "avocado",
+      "state": "whole",
+      "shape": "fuerte",
+      "color": "green",
+      "size_mm": [
+        67,
+        67,
+        105
+      ],
+      "mass_g": 205,
+      "grip_width_mm": 67,
+      "grip_height_mm": 36.75,
+      "source": "estimated",
+      "aliases": [
+        "avocado"
+      ],
+      "roughness": 0.44,
+      "sha256": {
+        "glb": "888494f320dff9b17877d8d2348ed83a09562fc77644f8dd90173f638c8e7683",
+        "ggg": "cbd67b0196d7eebab94bc9d5453bd97aacacd600b247ec246bbe03a424cbf522"
+      }
+    }
+  },
+  "slots": {
+    "tomato": [
+      "cherry",
+      "grape",
+      "honey",
+      "campari",
+      "cocoa",
+      "baby_roma",
+      "roma",
+      "vine",
+      "salad",
+      "fluted",
+      "sunrise"
+    ],
+    "salad_tomato": [
+      "cherry",
+      "grape",
+      "honey",
+      "campari",
+      "cocoa",
+      "baby_roma",
+      "vine",
+      "salad"
+    ],
+    "apple": [
+      "lunch_apple",
+      "gala",
+      "green_apple",
+      "orchard"
+    ],
+    "granny_smith": [
+      "green_apple"
+    ],
+    "pear": [
+      "red_pear",
+      "bartlett",
+      "long_pear"
+    ],
+    "conference_pear": [
+      "long_pear"
+    ],
+    "lemon": [
+      "eureka",
+      "lisbon",
+      "meyer"
+    ],
+    "lime": [
+      "key_lime",
+      "persian",
+      "orchard_lime"
+    ],
+    "plum": [
+      "prune",
+      "black_plum",
+      "ruby_plum"
+    ],
+    "avocado": [
+      "hass",
+      "fuerte"
+    ],
+    "hass_avocado": [
+      "hass"
+    ]
+  }
+}

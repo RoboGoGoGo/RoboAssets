@@ -1,0 +1,152 @@
+"""Render the actual downloadable GLBs and verify their registered camera masks."""
+
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import robographics as rg
+from PIL import Image
+
+import roboassets as ra
+from roboassets.fresh import _ITEMS
+
+DIRECTORY = Path(__file__).resolve().parents[1] / "studio/public/produce"
+
+
+def backdrop(scene):
+    scene.add(
+        rg.box((1.0, 1.0, 0.01)),
+        rg.Material((218, 216, 206), 0.68),
+        rg.pose((0, 0, -0.005)),
+        instance=99,
+    )
+
+
+def render(renderer, spec, destination=DIRECTORY):
+    asset = spec.build()
+    model = rg.load_asset(destination / f"{spec.key}.glb")
+    np.testing.assert_allclose(model.bounds, asset.bounds, atol=1e-6)
+    light = rg.Light(
+        direction=(-0.47, -0.63, 1),
+        radius=0.14,
+        intensity=2.7,
+        softness=2.4,
+        fill=(0.21, 0.24, 0.27),
+        reflection=1.12,
+    )
+    scene = rg.Scene(light)
+    for piece in model.parts:
+        scene.add(piece.mesh, piece.material, piece.local, instance=1)
+    native = ra.Visuals([ra.Place("food", asset)], light=light)
+    for stage in (native.scene, scene):
+        backdrop(stage)
+    height = spec.size_mm[2] / 1000
+    center = np.array([0, 0, height * 0.47])
+    scale = max(height, spec.diameter_mm / 1000)
+    for suffix, eye in (("", (0.57, -1, 0.51)), ("-top", (-0.56, 0.38, 1.35))):
+        camera = rg.Camera(
+            tuple(center + np.array(eye) * 0.29),
+            tuple(center),
+            ortho_height=scale * 1.34,
+            exposure=1.15,
+        )
+        frame = renderer.render(scene, camera)
+        reference = renderer.render(native.scene, camera)
+        mask = frame.instance == 1
+        expected = reference.instance == native.labels["food.body"]
+        if not mask.any() or (mask ^ expected).sum() > 0.002 * mask.sum():
+            raise ValueError(f"Registered silhouette mismatch: {spec.key}{suffix}")
+        if np.abs(frame.rgb[mask].astype(float) - reference.rgb[mask]).mean() > 1.5:
+            raise ValueError(f"Camera material mismatch: {spec.key}{suffix}")
+        rgba = np.dstack((frame.rgb, mask.astype(np.uint8) * 255))
+        Image.fromarray(rgba).save(destination / f"{spec.key}{suffix}.webp", quality=94)
+
+
+def area_view(renderer, native, camera):
+    """Average a disk of lighting directions for softer, contact-dependent shadows."""
+    light = native.scene.light
+    x, y, z = light.direction
+    samples = 36
+    result = 0
+    for index in range(samples):
+        angle = index * np.pi * (3 - np.sqrt(5))
+        r = 0.64 * np.sqrt((index + 0.5) / samples)
+        direction = (x + r * np.cos(angle), y + r * np.sin(angle), z)
+        native.scene.light = replace(light, direction=direction)
+        image = renderer.render(native.scene, camera)
+        if not index:
+            assert set(native.labels.values()) <= set(np.unique(image.instance))
+        result = result + (image.rgb.astype(np.float32) / 255.0) ** 2.2
+    native.scene.light = light
+    return Image.fromarray(np.rint(255 * (result / samples) ** (1 / 2.2)).astype(np.uint8))
+
+
+def comparison():
+    """Photograph the twelve tomato choices in a single metric camera frame."""
+    ids = (
+        ("cherry", "grape", "honey", "campari", "cocoa", "baby_roma", "roma"),
+        ("vine", "salad", "fluted", "sunrise", "beefsteak"),
+    )
+    food = []
+    for i, row in enumerate(ids):
+        items = [ra.specimen_info(key) for key in row]
+        gap = (0.403 - sum(s.diameter_mm / 1000 for s in items)) / (len(items) - 1)
+        x = -0.403 / 2
+        for j, item in enumerate(items):
+            r = item.diameter_mm / 2000
+            pos = (x + r, -0.066 + i * 0.130 + 0.004 * np.cos(j * 4), 0)
+            food.append(ra.Place(item.key, item.build(), pos, yaw=0.71 * j))
+            x += 2 * r + gap
+    native = ra.Visuals(
+        food,
+        light=rg.Light(
+            direction=(-0.61, -0.34, 1),
+            intensity=2.3,
+            radius=0.18,
+            softness=1.7,
+            fill=(0.16, 0.195, 0.23),
+            reflection=0.95,
+        ),
+    )
+    backdrop(native.scene)
+    camera = rg.Camera((0, -0.52, 0.70), (0, 0, 0.028), ortho_height=0.233, exposure=1.22)
+    image = area_view(rg.Renderer(1600, 800, shadow_size=2048), native, camera)
+    image.save(DIRECTORY.parents[2] / "docs/fresh.webp", quality=95)
+
+
+def catalog_comparison():
+    """Compare installed objects with compatible replacements at matching scale."""
+    keys = ("vine", "gala", "bartlett", "eureka", "persian", "ruby_plum", "hass")
+    items = []
+    for index, key in enumerate(keys):
+        spec = ra.specimen_info(key)
+        original = ra.load(spec.food, fidelity="L1")
+        x = (index - 3) * 0.098
+        items.append(ra.Place(spec.food, original, (x, 0.096, 0)))
+        items.append(ra.Place(key, spec.build(), (x, -0.096, 0)))
+    native = ra.Visuals(
+        items,
+        light=rg.Light(
+            direction=(-0.34, -0.32, 1),
+            intensity=2.3,
+            radius=0.45,
+            softness=1.7,
+            fill=(0.16, 0.195, 0.23),
+            reflection=0.95,
+        ),
+    )
+    backdrop(native.scene)
+    renderer = rg.Renderer(1540, 740, shadow_size=2048)
+    for suffix, elevation in (("", 0.6), ("-top", 5)):
+        camera = rg.Camera((0, -0.67, elevation), (0, 0, 0.047), ortho_height=0.336, exposure=1.22)
+        view = area_view(renderer, native, camera)
+        view.save(DIRECTORY.parents[2] / f"docs/fresh-comparison{suffix}.webp", quality=95)
+
+
+if __name__ == "__main__":
+    catalog_comparison()
+    comparison()
+    renderer = rg.Renderer(480, 400)
+    for sample in _ITEMS:
+        render(renderer, sample)
+        print(sample.key)

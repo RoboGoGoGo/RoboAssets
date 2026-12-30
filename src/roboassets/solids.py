@@ -98,7 +98,21 @@ def _solid(spec, center, height, attachments=()):
             faces.extend(((a, b, a + n), (b, b + n, a + n)))
 
     z, r, _ = spec.sections[0]
-    if spec.foot:
+    if spec.contoured:
+        # One convex component. Internal caps between rings would introduce
+        # artificial contact edges and double-count the ends in the inertia.
+        n = spec.sides
+        vertices.extend(ring(spec.foot, 0))
+        faces.extend((0, j + 1, j) for j in range(1, n - 1))
+        for z, r, _ in spec.sections:
+            start = len(vertices) - n
+            vertices.extend(ring(r, z))
+            for j in range(n):
+                a, b = start + j, start + (j + 1) % n
+                faces.extend(((a, b, a + n), (b, b + n, a + n)))
+        cap = len(vertices) - n
+        faces.extend((cap, cap + j, cap + j + 1) for j in range(1, n - 1))
+    elif spec.foot:
         loft(ring(spec.foot, 0), ring(r, z))
     last = None
     for z, outer, inner in spec.sections:

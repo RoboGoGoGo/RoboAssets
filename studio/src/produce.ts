@@ -1,0 +1,63 @@
+import inventory from "../data/produce.json" with { type: "json" };
+import type { Library, Plan, Recipe } from "./kitchen.ts";
+
+export type Specimen = (typeof inventory.items)[keyof typeof inventory.items];
+export const produce: Record<string, Specimen> = inventory.items;
+export const freshSlots: Record<string, string[]> = inventory.slots;
+
+export type ProduceSlot = {
+  name: string;
+  source: string;
+  options: string[];
+  choice: Specimen;
+};
+
+export function produceUrl(key: string, format: "ggg" | "glb") {
+  if (!Object.hasOwn(produce, key)) throw RangeError("Unknown fruit");
+  return `/produce/${key}.${format}?v=${produce[key].sha256[format].slice(0, 12)}`;
+}
+
+// Keep this cycle in sync with roboassets.fresh._pick. Overrides are per placement,
+// as the refrigerator, fruit bowl and board may all contain the same ingredient.
+function pick(seed: number, name: string, choices: string[]) {
+  let offset = 0;
+  for (const char of name) offset = (31 * offset + char.charCodeAt(0)) >>> 0;
+  return choices[(seed + offset) % choices.length];
+}
+
+export function produceSlots(lib: Library, plan: Plan, recipe: Recipe) {
+  const slots: ProduceSlot[] = [];
+  for (const row of plan.rows) {
+    const source = lib.models[row.model].name;
+    if (!Object.hasOwn(freshSlots, source)) continue;
+    const options = freshSlots[source];
+    if (!options.length) continue;
+    const pin = recipe.produce?.[row.name];
+    const key =
+      pin && options.includes(pin) ? pin : pick(recipe.seed, row.name, options);
+    slots.push({ name: row.name, source, options, choice: produce[key] });
+  }
+  return slots;
+}
+
+export function pins(slots: ProduceSlot[]) {
+  return Object.fromEntries(slots.map((s) => [s.name, s.choice.key]));
+}
+
+export function changeFruit(slots: ProduceSlot[]) {
+  return Object.fromEntries(
+    slots.map(({ name, options, choice }) => {
+      const other = options.filter((key) => key !== choice.key);
+      return [
+        name,
+        other[Math.floor(Math.random() * other.length)] ?? choice.key,
+      ];
+    }),
+  );
+}
+
+export function slotParams(overrides: Record<string, string>) {
+  return Object.fromEntries(
+    Object.entries(overrides).map(([name, key]) => ["pick." + name, key]),
+  );
+}

@@ -42,6 +42,8 @@ def _losses(a, kind):
         if any(p.bevel or p.finish.pattern != "plain" for p in a.parts):
             yield "Bevels and procedural material patterns are simplified."
     else:
+        if a.specimen:
+            yield "Produce folds, calyx and skin maps require the visual GLB or native renderer."
         if a.markings:
             yield "Printed regions require the visual GLB or native renderer."
         if any(has_dimples(a.name, p) for p in a.parts):
@@ -50,7 +52,9 @@ def _losses(a, kind):
             yield "Surface details such as bevels and procedural finishes are simplified."
         if kind != "mjcf" and any(p.profile for p in a.parts):
             yield "Revolved surfaces use cylinders or segmented vessel walls."
-        if kind != "mjcf" and a.radial:
+        if kind != "mjcf" and a.radial and a.radial.contoured:
+            yield "Filled contact contours are approximated by stacked cylinders."
+        elif kind != "mjcf" and a.radial:
             yield "Radial contact uses a cylindrical base and tangent boxes for hollow walls."
         if kind != "mjcf" and a.compound:
             yield "Compound contact boxes can overlap at seams."
@@ -174,6 +178,23 @@ def _shell(model, proxy, finish):
     spec = model.radial
     x, y, z = proxy.center
     z -= proxy.size[1] / 2
+    if spec.contoured:
+        # Portable primitive formats approximate the changing diameter with
+        # contiguous disks instead of vessel walls around a hollow centre.
+        lower, radius = 0, spec.foot
+        for i, (upper, r, _) in enumerate(spec.sections):
+            yield (
+                Part(
+                    f"radial_band_{i}",
+                    (x, y, z + (upper + lower) / 2),
+                    (max(radius, r), upper - lower),
+                    finish,
+                    friction=proxy.friction,
+                ),
+                None,
+            )
+            lower, radius = upper, r
+        return
     base, outer, _ = spec.sections[0]
     if spec.foot:
         yield (
@@ -306,6 +327,12 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
+        if model.specimen and p.name in ("skin", "calyx", "stem"):
+            from .fruit_surface import glb_surface
+
+            mesh, material, uv = glb_surface(model.specimen, p)
+            add(mesh, p, p.name, material, uv)
+            continue
         if recipe_name in collection.VISUALS:
             from .collection.visual import visual
 

@@ -216,6 +216,10 @@ def _shape(kind, points, normals):
         factor = 1 - depth * wave * np.minimum(1, 5 * (1 - r) + np.sin(2 * a) ** 2)
         return np.column_stack((x * factor, y * factor, z))
 
+    deform(points, normals, bend, radius)
+
+
+def deform(points, normals, bend, radius):
     # Transform the smooth lathe normals by the inverse transpose. This also
     # keeps duplicated meridian vertices identically shaded at the UV seam.
     eps = 1e-5 * radius

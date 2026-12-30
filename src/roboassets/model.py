@@ -203,6 +203,7 @@ class Joint:
 class Radial:
     """Polygonal base followed by annular walls. All dimensions in metres.
 
+    Rows with zero inner radius form one closed, convex solid.
     A zero foot and first height specify an open through bore. In that case
     inner radii are measured to the flats of the regular polygon so a shaft
     of the nominal size can fit along the entire axis.
@@ -230,11 +231,25 @@ class Radial:
                 )
             if any(i >= r * math.cos(math.pi / self.sides) for _, r, i in rows):
                 raise ValueError("Bore crosses the outer wall")
+        filled = bool(self.foot) and all(inner == 0 for _, _, inner in rows)
+        if not filled and len(rows) == 1:
+            raise ValueError("Open walls need two sections")
         last = 0 if self.foot else -1
+        radius, slope = self.foot, math.inf
         for z, outer, inner in rows:
-            if z <= last or not 0 <= inner < outer or (inner == 0) != (len(rows) == 1):
+            if z <= last or not 0 <= inner < outer or (inner == 0) != filled:
                 raise ValueError("Expected increasing height and valid wall radii")
+            if filled:
+                tangent = (outer - radius) / (z - last)
+                if tangent > slope + 1e-9:
+                    raise ValueError("A filled radial profile must be convex")
+                radius, slope = outer, tangent
             last = z
+
+    @property
+    def contoured(self):
+        """Several solid rings, as distinct from a hollow vessel or one frustum."""
+        return len(self.sections) > 1 and self.sections[0][2] == 0
 
     @property
     def capacity(self):
@@ -337,6 +352,7 @@ class Asset:
     attachments: tuple = ()
     drive: Drive | None = None
     sensors: tuple = ()
+    specimen: str | None = None
 
     def __post_init__(self):
         _name(self.name)
@@ -359,6 +375,19 @@ class Asset:
                     raise ValueError(f"Invalid {field} or duplicate names")
             object.__setattr__(self, field, items)
         object.__setattr__(self, "sensors", tuple(self.sensors))
+        if self.specimen is not None:
+            from .fresh import specimen_info
+            from .fruit_shape import components
+
+            info = specimen_info(self.specimen)
+            parts, sites, hull = components(info)
+            if (
+                self.name not in info.aliases
+                or self.parts != parts
+                or self.sites != sites
+                or self.radial not in (None, hull)
+            ):
+                raise ValueError("Specimen does not match the food or skin geometry")
         if self.sensors:
             from .sensors import validate_mounts
 
@@ -576,6 +605,10 @@ class Asset:
             spec["sensors"] = [mount_record(m) for m in self.sensors]
         else:
             del spec["sensors"]
+        if self.specimen is None:
+            del spec["specimen"]
+        if self.specimen is not None or (self.radial and self.radial.contoured):
+            version = "roboassets/8"
         return json.dumps({"schema": version, "asset": spec}, sort_keys=True, allow_nan=False)
 
     @classmethod
@@ -589,14 +622,15 @@ class Asset:
             "roboassets/5",
             "roboassets/6",
             "roboassets/7",
+            "roboassets/8",
         ):
             raise ValueError("Unknown asset version")
         spec = doc["asset"]
         version = int(doc["schema"][-1])
         dynamics = "drive" in spec or any("spring" in j for j in spec["joints"])
-        if ("sensors" in spec) != (version == 7):
+        if version < 8 and ("sensors" in spec) != (version == 7):
             raise ValueError("Sensor declarations require roboassets/7")
-        if version == 7:
+        if "sensors" in spec:
             from .sensors import parse_mount
 
             if not isinstance(spec["sensors"], list) or not spec["sensors"]:
@@ -626,9 +660,14 @@ class Asset:
         if "behavior" in spec and version < 3:
             raise ValueError("Behavior requires roboassets/3")
         if "radial" in spec:
-            if version not in (3, 5, 6, 7):
+            if version not in (3, 5, 6, 7, 8):
                 raise ValueError("Radial shapes require roboassets/3")
             spec["radial"] = Radial(**spec["radial"])
+        if "specimen" in spec:
+            _name(spec["specimen"])
+        contoured = "radial" in spec and spec["radial"].contoured
+        if (contoured or "specimen" in spec) != (version == 8):
+            raise ValueError("Specimens and filled contours require roboassets/8")
         parts = []
         for row in spec.pop("parts"):
             if "profile" in row and doc["schema"] == "roboassets/1":
