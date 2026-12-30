@@ -1,4 +1,5 @@
 import { waterMoving, waterActions } from "../../browser/water";
+import { EspressoPanel } from "./EspressoPanel";
 import { SinkPanel } from "./SinkPanel";
 import { instrumentFor } from "../../browser/instruments/index.ts";
 import { hatchKeys, slideHatch } from "../../browser/parcelHatch.ts";
@@ -8,6 +9,7 @@ import { zipSync, strToU8 } from "fflate";
 import {
   advance,
   bindDevice,
+  coffeeActions,
   cells,
   initial,
   pose,
@@ -256,6 +258,7 @@ export function useDevice(
     fractions,
     feedback: {
       text,
+      coffee: device.id === "espresso_machine" ? state.coffee : undefined,
       water: device.kind === "water" ? state.water : undefined,
       down,
       on:
@@ -278,9 +281,11 @@ export function useDevice(
 type Session = NonNullable<ReturnType<typeof useDevice>>;
 export function DevicePanel({
   session,
+  moveTank,
   reset,
 }: {
   session: Session;
+  moveTank: () => void;
   reset: () => void;
 }) {
   const { device, state, run, feedback } = session;
@@ -299,6 +304,10 @@ export function DevicePanel({
       <div className="robot-poses">
         {device.actions
           .filter((k) => device.kind !== "water" || !waterActions.includes(k))
+          .filter(
+            (k) =>
+              device.id !== "espresso_machine" || !coffeeActions.includes(k),
+          )
           .map((k) => (
             <button
               type="button"
@@ -322,6 +331,14 @@ export function DevicePanel({
           run={run}
         />
       )}
+      {device.id === "espresso_machine" && (
+        <EspressoPanel
+          coffee={state.coffee}
+          travel={session.fractions.water_tank ?? 0}
+          run={run}
+          moveTank={moveTank}
+        />
+      )}
       <p role="status">
         {state.message ||
           (state.running
@@ -331,13 +348,15 @@ export function DevicePanel({
               : "Ready")}
       </p>
       <p>
-        {device.kind === "water"
-          ? "Turn the taps or choose Run water. Swing the spout to change where the water lands. "
-          : device.actions.includes("Colder")
-            ? "Set the temperature here. Select a door or drawer on the model to open it. "
-            : Object.keys(device.bindings).length > 0
-              ? "Use the buttons or select a control on the model. "
-              : "Panel controls only. "}
+        {device.id === "espresso_machine"
+          ? "Lock the portafilter and center the cup for a 40 mL shot. Remove the tank to refill it. "
+          : device.kind === "water"
+            ? "Turn the taps or choose Run water. Swing the spout to change where the water lands. "
+            : device.actions.includes("Colder")
+              ? "Set the temperature here. Select a door or drawer on the model to open it. "
+              : Object.keys(device.bindings).length > 0
+                ? "Use the buttons or select a control on the model. "
+                : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
           : null}

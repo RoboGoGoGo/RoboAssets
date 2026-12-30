@@ -197,6 +197,34 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       assert(controls.length >= 2);
       if (device.name === "espresso_machine") {
         assert(counter.joints.portafilter && counter.joints.steam_wand);
+        assert.equal(counter.joints.water_tank, 0.19);
+        const tank = room.machine.getObjectByName("espresso_machine.tank");
+        const tankStart = tank.position.clone();
+        const fill = room.machine.getObjectByName("tank_water");
+        const cup = room.machine.getObjectByName("demitasse");
+        const jet = room.machine.getObjectByName("pour_0.016");
+        const crema = room.machine.getObjectByName("crema");
+        room.pose("espresso_machine / water_tank", 1, {
+          "espresso_machine / control": 1,
+        });
+        assert(Math.abs(tank.position.x - tankStart.x + 0.19) < 1e-7);
+        assert(Math.abs(fill.position.x + 0.19) < 1e-7);
+        assert(!jet.parent.visible);
+        room.pose("", 0, {
+          "espresso_machine / control": 1,
+          "espresso_machine / millilitres": 15,
+          "espresso_machine / reservoir": 985,
+        });
+        assert(jet.parent.visible && cup.visible && crema.visible);
+        assert(Math.abs(fill.scale.y * 0.114 * 0.036 - 985e-6) < 1e-9);
+        room.pose("", 0, {
+          "espresso_machine / cupX": -1,
+          "espresso_machine / control": 1,
+        });
+        assert(!cup.visible && !jet.parent.visible && !crema.visible);
+        room.pose("", 0);
+        assert(cup.visible && !crema.visible);
+        assert(tank.position.distanceTo(tankStart) < 1e-7);
         const key = room.root.getObjectByName("espresso_machine.switch");
         const rest = key.position.clone();
         room.pose("espresso_machine / portafilter", 1, {

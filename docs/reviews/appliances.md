@@ -50,7 +50,7 @@ Open each leaf and pull the freezer drawers independently. Shelf tops still matc
 
 | ID and visual comparison | Construction, operation and differences |
 | --- | --- |
-| [`espresso_machine` · Breville BES500](https://www.breville.com/en-us/product/bes500) | Steel cup deck, rear reservoir, double spouts and drip grate. The captive basket twists 60° and cuts pump power when unlocked. The wand swings 39° on the left. The reference has its wand on the right and a different button cluster. The native pump transfers simulated volume. The cup and stream are Studio model-view effects. Steam and extraction chemistry are omitted. |
+| [`espresso_machine` · Breville BES500](https://www.breville.com/en-us/product/bes500) | Steel cup deck, rear reservoir, double spouts and drip grate. The captive basket twists 60° and cuts pump power when unlocked. The wand swings 39° on the left. The reference has its wand on the right and a different button cluster. The [pump and removable tank](#espresso-machine) feed two streams. Steam and extraction chemistry are omitted. |
 | [`slot_toaster` · Proctor Silex 22215](https://www.proctorsilex.com/durable-wide-slot-toaster-22215) | Two wire-lined slots, side carriage and browning dial. The front panel and lever placement differ. The dial controls a series resistor in Python. Studio lowers the carriage during a timed toast and releases it afterwards. The native carriage remains independently driven. |
 | [`electric_kettle` · Hamilton Beach 40885](https://hamiltonbeach.com/stainless-steel-1-7-liter-electric-kettle-40885) | Hinged lid, gauge, rounded grip and filter at the pouring lip. The reference photo shows a red shell. Our kettle retains a steel finish, straight-sided spout and separate control base. |
 | [`rice_cooker` · Aroma ARC-914SBD](https://www.aromaco.com/products/digital-rice-grain-multicooker-arc-914sbd) | Open the domed lid to see the dark inner pot and rolled rim. The vent and bowl stay attached. One cook switch replaces the multi-program keypad. |
@@ -58,7 +58,7 @@ Open each leaf and pull the freezer drawers independently. Shelf tops still matc
 | [`waffle_iron` · Hamilton Beach 26009MN](https://hamiltonbeach.com/belgian-style-waffle-maker-26009mn) | Hinged upper grid and matching lower pockets. The base retains its red finish and a continuous grid in place of the reference's divided pattern. |
 | [`sandwich_press` · Breville BSG520](https://www.breville.com/en-us/product/bsg520) | The dark ribbed face follows the brushed lid. The hinge is fixed-height and the lower surface is divided. The handle is shorter and top-mounted. |
 
-Use **Stop** to stop a running device and **Reset cycle** in [Kitchen Designer](http://localhost:3019/kitchens/?seed=20) to clear the readout. The countertop model's power switch and moving fittings have native joints. Hollow liners, guard wires and individual ridges use simplified solid contact proxies. Heat cycles model loads and temperatures. Food deformation, liquid pouring and removable inserts are outside these models.
+Use **Stop** to stop a running device and **Reset cycle** in [Kitchen Designer](http://localhost:3019/kitchens/?seed=20) to clear the readout. The countertop model's power switch and moving fittings have native joints. Hollow liners, guard wires and individual ridges use simplified solid contact proxies. Heat cycles model loads and temperatures. Food deformation and coffee extraction chemistry are outside these models.
 
 ```python
 import roboassets as ra
@@ -78,6 +78,14 @@ fridge.reset()
 ```
 
 The native switch stays latched when the basket unlocks. Switch it off before relocking to keep the pump off. Studio requires a fresh **Pull shot** to resume. Saved kitchen recipes retain their original seeds. Archived fixed scenes keep their pinned versions.
+
+## Espresso machine
+
+This revision updates the existing Active `espresso_machine` from `d94219e`. The [Breville Bambino Plus BES500](https://www.breville.com/en-us/product/bes500) is a visual comparison. The controls, left-hand wand and side withdrawal are RoboAssets design choices. Dimensions, mass, flow and sensor thresholds are estimates. The 124 × 44 mm open cartridge has a 1 L usable capacity. Its grip, posts, walls and foot slide 190 mm to the left, clear of the upper cabinet. The tank stays on this guided path and uses a solid contact envelope. Refill adds water to the reservoir directly.
+
+The [native trial](../../README.md#pull-an-espresso-shot) checks the free cup against both outlet positions and models delivered liquid as water particles. It uses a flat support at grate height and a 1.30 scale `porcelain_demitasse`. The tray slots and surrounding machine housing do not participate in particle collisions. Cup shape, offset and grid spacing can affect capture. The native controller reports pump delivery separately from actual capture. Studio uses guided tray positions, a simplified handle, a 4 mL/s flow estimate and the interior profile to compute the surface height.
+
+![Two dispensing streams in a furnished kitchen](espresso-kitchen.png)
 
 ## Range and sink
 

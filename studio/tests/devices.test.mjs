@@ -113,6 +113,39 @@ test("timing, automatic cutoffs, cooling and switching", () => {
   assert(!perform(gas, ["Heat"]).running);
   assert(perform(gas, ["Heat"], { valve: 0.5 }).running);
 });
+test("espresso follows the cup, cartridge and remaining dose", () => {
+  const d = device("espresso_machine");
+  const out = { water_tank: 1 };
+  let s = perform(d, ["Pull shot"]);
+  s = advance(d, s, 3, {});
+  assert.equal(s.coffee.reservoir, 988);
+  const pause = advance(d, s, 2, { water_tank: 0.08 });
+  assert(!pause.running && pause.value === 12);
+  assert.equal(press(d, pause, "Refill tank", {}).coffee.reservoir, 988);
+  assert(!press(d, pause, "Pull shot", out).running);
+  for (const action of ["Remove cup", "Move cup aside"]) {
+    s = press(d, s, action, {});
+    assert(!s.running && s.value === 12);
+    assert(!press(d, s, "Pull shot", {}).running);
+    s = press(d, s, "Place cup", {});
+  }
+  s = press(d, s, "Empty tank", out);
+  assert(!press(d, s, "Pull shot", {}).running);
+  s = press(d, s, "Refill tank", out);
+  assert.equal(s.coffee.reservoir, 1000);
+  s = advance(d, press(d, s, "Pull shot", {}), 25, {});
+  assert.equal(s.coffee.reservoir, 972);
+  assert.equal(s.value, 40);
+  assert(!s.running);
+  s = press(d, s, "Empty cup", {});
+  for (let i = 0; i < 25; i++) {
+    s = advance(d, press(d, s, "Pull shot", {}), 20, {});
+    assert.equal(s.value, i === 24 ? 12 : 40);
+    assert(!s.running);
+    s = press(d, s, "Empty cup", {});
+  }
+  assert(!s.coffee.reservoir && !press(d, s, "Pull shot", {}).running);
+});
 test("dispense, stop, resume, empty, tare and reset", () => {
   const d = device("espresso_machine");
   const part = advance(d, perform(d, ["Pull shot"]), 3, {});

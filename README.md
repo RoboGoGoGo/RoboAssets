@@ -22,7 +22,7 @@ Open [Laboratory models](http://127.0.0.1:3019/?lab=all) under **Models** for 13
 
 [Open the oven racks](http://localhost:3019/?id=oven) · [Mix hot and cold water](http://localhost:3019/?id=sink) · [Operate the range and sink in a kitchen](docs/kitchen-design.md#oven-and-sink-controls)
 
-[Run the espresso machine in a furnished kitchen](http://127.0.0.1:3019/kitchens/?seed=20) or [inspect the group head](http://127.0.0.1:3019/?id=espresso_machine). Turn the portafilter to interrupt the pump, swing the wand and check the tray clearance. All 150 kitchen plans use the revised shelves and countertop fittings. [Construction references, actions and limitations](docs/reviews/appliances.md#refrigerators-and-countertop-appliances).
+[Run the espresso machine in a furnished kitchen](http://127.0.0.1:3019/kitchens/?seed=20) or [inspect the group head](http://127.0.0.1:3019/?id=espresso_machine). Select **Inspect machine** in the kitchen, then **Pull shot**. Move the cup aside to pause or slide the tank out for a refill. [Simulate both jets in Python](#pull-an-espresso-shot). All 150 kitchen plans use the revised shelves and countertop fittings. [Construction references, actions and limitations](docs/reviews/appliances.md#refrigerators-and-countertop-appliances).
 
 [Browse ten refrigerators](http://127.0.0.1:3019/?category=kitchen&family=refrigerators) and move each door and freezer drawer in Studio. From the front, four models have a [left handle](http://127.0.0.1:3019/?family=refrigerators&q=left+handle), two have a [right handle](http://127.0.0.1:3019/?family=refrigerators&q=right+handle) and four have [paired handles](http://127.0.0.1:3019/?family=refrigerators&q=paired+handles). The [refrigerator pack](docs/refrigerators-0.21.0.zip) includes textured GLBs, joint definitions, previews and native GGG files. These are original appliance designs. Use `ra.search(family="refrigerators")` and `ra.load("refrigerator_french_door", fidelity="L2")` in Python. Every opening exchanges heat with one shared thermal volume. The dispenser remains fixed. Studio shows the cooling response and a 2–8 °C target. Use `ra.Device("refrigerator_french_door")` for the native thermal model.
 
@@ -857,10 +857,42 @@ assert iron.step({"lid": 3}, steps=75)["load.current"] == 0
 | Gas hob | An electric enable circuit, rotary valve, finite fuel energy, visible flame height and pan temperature |
 | Kettle, toaster, waffle iron, induction hob, griddle, sandwich press, soup warmer, solder station | Resistive heating, losses and thermostat cycling. The griddle and soup warmer have power dials |
 | Blender, coffee grinder, stand mixer, milk frother, turntable, motorized slider, screw press | Shaft speed or displacement under load. Blender, grinder and waffle iron lids interlock with power |
-| Espresso machine | Motor-driven pump, tank volumes and flow into a virtual cup |
+| Espresso machine | Motor-driven pump, removable tank, cup interlock and 40 mL meter |
 | Radio, lantern, beacon, dimmer, tester, bench supply, Morse key | Tuner frequency, lens color, loaded voltage or a spring-return contact. Hold the key with `device.step({"control": 5}, steps=25)` |
 
 The circuits use estimated loads and finite battery supplies. Independent forward rotors wrap after each revolution. The screw uses an ideal transmission with end stops. The blower cools one assigned thermal mass. It does not solve a room air field or remove contaminants. Flame geometry follows burner output. The energy model omits combustion chemistry, smoke and fire spread. Heat goes into an internal thermal mass. Placing a separate food asset nearby will not cook it. Grinding, blending, broadcast reception, sound and illumination of the surrounding scene are outside these models. Use the faucet below for water in flight.
+
+### Pull an espresso shot
+
+`ra.Device("espresso_machine")` is the fast controller. Its `cup_present` input defaults to true. Set it from an external sensor, or use `ra.EspressoScene` for live rim detection and particle contacts. Both use the same native pump. The maintained switch stays latched across interruptions, so switch off before servicing the machine.
+
+```python
+import roboassets as ra
+
+machine = ra.Device("espresso_machine")
+machine.switch()
+machine.step(steps=500)
+machine.switch(False)
+machine.step({"water_tank": 22}, steps=180)    # slide left with 22 N
+machine.step({"water_tank": 0})
+machine.refill()                               # top up to 1 L
+machine.step({"water_tank": -22}, steps=180)
+machine.step({"water_tank": 0})
+machine.empty_cup()
+```
+
+The particle simulation runs slower than real time. A shelf or counter placement supplies the machine pose. Only the machine and the vessel appear in this scene.
+
+```python
+fixture = next(p for p in ra.kitchen(20).places if p.name == "espresso_machine")
+scene = ra.EspressoScene(machine=fixture)
+scene.step(control=4, steps=25)                # push the switch
+shot = scene.step(steps=5500)                 # allow the final drops to land
+print(shot["cup_present"], shot["vessels"]["cup"] * 1e6, "mL caught")
+print(shot["delivered"] * 1e6, "mL metered", shot["outside"] * 1e6, "mL outside")
+```
+
+Use `cup=ra.Place(...)` to supply a different L3 receiver on the tray plane, 40 mm above the machine base. Both jets must clear the live rim of an upright cup. Grasp or move it using the same `grip`, `forces` and `torques` inputs as the sink. The meter includes liquid in flight. `pending` is the volume below one particle. Call `scene.reset()` to start a fresh trial. See the [physical approximations](docs/reviews/appliances.md#espresso-machine).
 
 ### Compress food and lift clothing
 

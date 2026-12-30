@@ -247,12 +247,23 @@ def countertop(asset):
             finish=cold.TRIM,
         )
         put("tower", _round(size("tower"), 0.016), finish=cold.STEEL)
-        put(
-            "tank",
-            _round(size("tank"), 0.009),
-            _block((0.153, 0.046, 0.008), (0, 0, 0.124), 0.003),
-            finish=cold.GLASS,
-        )
+        if "tank_grip" in parts:
+            put(
+                "tank",
+                _block((0.124, 0.044, 0.006), (0, 0, -0.1245), 0.002),
+                *(_block((0.005, 0.044, 0.249), (s * 0.0595, 0, 0.003), 0.002) for s in (-1, 1)),
+                *(_block((0.114, 0.004, 0.249), (0, s * 0.020, 0.003)) for s in (-1, 1)),
+                finish=cold.GLASS,
+            )
+            for key in ("tank_foot", "tank_socket", "tank_grip", "tank_post0", "tank_post1"):
+                put(key, _round(size(key), 0.004), finish=cold.TRIM)
+        else:
+            put(
+                "tank",
+                _round(size("tank"), 0.009),
+                _block((0.153, 0.046, 0.008), (0, 0, 0.124), 0.003),
+                finish=cold.GLASS,
+            )
         put(
             "group",
             _lathe(

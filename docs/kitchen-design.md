@@ -6,7 +6,11 @@ Page 2 features 24 different templates across all five sizes. The filtered galle
 
 **Random kitchen** changes the whole recipe. **Shuffle layout**, **Shuffle inventory**, **Shuffle setup**, **Move objects** and **Shuffle finishes** change one aspect at a time. The counter setups are everyday, breakfast, produce, baking, cooking and cleanup. Each changes the supplies by the coffee station and what is in the sink. The 25 placements combine five mug positions with five tomato and lemon arrangements on the counter and cutting board.
 
-In [kitchen 20](http://localhost:3019/kitchens/?seed=20), press **Pull shot**, select **Espresso machine / portafilter** under **Fixture**, and increase **Travel**. The pump stops and the cup reading holds. Reset the fixture to lock the filter, then resume the shot or empty the cup. The station controls follow the installed appliance when you shuffle the household. Try [kitchen 0](http://localhost:3019/kitchens/?seed=0) for the toaster. The browning dial affects the heat level and starting a cycle lowers the carriage.
+In [kitchen 20](http://localhost:3019/kitchens/?seed=20), choose **Inspect machine** and **Pull shot**. Move the **Portafilter** slider or select **Move cup aside** to stop the pump. Return the slider to zero and choose **Place cup** if needed. **Pull shot** resumes the remaining dose up to 40 mL. **Empty cup** clears the shot.
+
+Select **Remove tank** to slide the reservoir out to the left. **Empty tank** and **Refill tank** work only at full travel. Choose **Seat tank** before brewing. The pump requires water, a seated tank, a locked portafilter and a cup under both spouts. The **Steam wand** slider swings the wand without generating steam.
+
+The station controls follow the installed appliance when you shuffle the household. Try [kitchen 0](http://localhost:3019/kitchens/?seed=0) for the toaster. The browning dial affects the heat level and starting a cycle lowers the carriage.
 
 **Cool** runs the fridge. Open a door or drawer to raise the temperature. **Colder** and **Warmer** adjust the Studio target between 2 and 8 °C. **Reset cycle** clears a device's operating state. **Reset fixture** restores the selected joint. These are accelerated previews. Saved recipes retain the installed equipment and start at rest. See the [native controls and limitations](reviews/appliances.md#refrigerators-and-countertop-appliances).
 

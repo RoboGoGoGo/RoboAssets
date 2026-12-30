@@ -1,8 +1,10 @@
 import { waterMoving, waterActions } from "../../browser/water";
+import { EspressoPanel } from "./EspressoPanel";
 import { SinkPanel } from "./SinkPanel";
 import { useEffect, useMemo, useState } from "react";
 import {
   advance,
+  coffeeActions,
   initial,
   pose,
   press,
@@ -16,11 +18,14 @@ export function useKitchenDevice(
   device: Device | undefined,
   action: string,
   amount: number,
+  inspect?: () => void,
 ) {
   const [state, set] = useState(initial);
   const [knobs, turn] = useState<Positions>({});
-  const controls =
-    device?.id === "sink"
+  const espresso = device?.id === "espresso_machine";
+  const controls = espresso
+    ? ["water_tank", "portafilter", "steam_wand"]
+    : device?.id === "sink"
       ? ["hot", "cold"]
       : device?.id === "oven"
         ? ["temperature", "timer"]
@@ -77,22 +82,29 @@ export function useKitchenDevice(
   // Only update the 3D pose when a moving control changes. A running
   // compressor or volume reading can refresh the panel independently.
   const positionState =
-    device?.kind === "motor" || device?.kind === "water" ? state : undefined;
+    espresso || device?.kind === "motor" || device?.kind === "water"
+      ? state
+      : undefined;
   const running = state.running;
   const levels = useMemo(() => {
     const output: Positions = {};
-    if (device?.id === "oven" || device?.id === "sink") {
+    if (espresso || device?.id === "oven" || device?.id === "sink") {
       for (const [name, value] of Object.entries(knobs))
         output[prefix + name] = value;
     }
     if (
       device &&
-      (running || device.kind === "water") &&
+      (running || espresso || device.kind === "water") &&
       device.kind !== "chill"
     ) {
       const current = positionState ?? { ...initial(), running };
       for (const [name, value] of Object.entries(pose(device, current, q)))
         output[prefix + name] = value;
+      if (espresso) {
+        output[prefix + "millilitres"] = current.value;
+        output[prefix + "reservoir"] = current.coffee.reservoir;
+        output[prefix + "cupX"] = current.coffee.cupX ?? -1;
+      }
       if (device.kind === "water") {
         output[prefix + "flow"] =
           (output[prefix + "hot"] ?? 0) + (output[prefix + "cold"] ?? 0);
@@ -100,7 +112,7 @@ export function useKitchenDevice(
       }
     }
     return output;
-  }, [device, running, positionState, q, prefix, knobs]);
+  }, [device, running, positionState, q, prefix, knobs, espresso]);
   if (!device) return;
   return {
     levels,
@@ -113,7 +125,9 @@ export function useKitchenDevice(
     ),
     panel: (
       <div
-        className="kitchen-fields"
+        className={
+          espresso ? "kitchen-fields espresso-controls" : "kitchen-fields"
+        }
         role="group"
         aria-label={kitchenLabel(device.id)}
       >
@@ -122,6 +136,11 @@ export function useKitchenDevice(
           {readout(device, state, q)}
           {state.message && " · " + state.message}
         </span>
+        {espresso && (
+          <button className="btn" onClick={inspect}>
+            Inspect machine
+          </button>
+        )}
         {controls.map((key) => (
           <label key={key}>
             {kitchenLabel(key)}
@@ -139,25 +158,39 @@ export function useKitchenDevice(
             />
           </label>
         ))}
-        {device.actions
-          .filter((k) => device.kind !== "water" || !waterActions.includes(k))
-          .map((key) => (
-            <button
-              key={key}
-              className="btn"
-              disabled={
-                key === "Stop"
-                  ? !state.running
-                  : key === device.start && state.running
-              }
-              onClick={() => {
-                if (device.kind === "water" && key === "Stop") turn({});
-                set((s) => press(device, s, key, q));
-              }}
-            >
-              {key}
-            </button>
-          ))}
+        <div
+          className={espresso ? "espresso-shot" : undefined}
+          style={espresso ? undefined : { display: "contents" }}
+        >
+          {device.actions
+            .filter((k) => device.kind !== "water" || !waterActions.includes(k))
+            .filter((k) => !espresso || !coffeeActions.includes(k))
+            .map((key) => (
+              <button
+                key={key}
+                className="btn"
+                disabled={
+                  key === "Stop"
+                    ? !state.running
+                    : key === device.start && state.running
+                }
+                onClick={() => {
+                  if (device.kind === "water" && key === "Stop") turn({});
+                  set((s) => press(device, s, key, q));
+                }}
+              >
+                {key}
+              </button>
+            ))}
+        </div>
+        {espresso && (
+          <EspressoPanel
+            coffee={state.coffee}
+            travel={q.water_tank ?? 0}
+            run={(key) => set((s) => press(device, s, key, q))}
+            moveTank={(v) => adjust("water_tank", v)}
+          />
+        )}
         {device.kind === "water" && (
           <SinkPanel
             water={state.water}

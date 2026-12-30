@@ -67,12 +67,15 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const sink = useKitchenDevice(devices.sink, action, amount);
   const pans = useMemo(() => pansOnHob(lib, arranged), [lib, arranged]);
   const fridge = useKitchenDevice(devices.cold, action, amount);
-  const station = useKitchenDevice(devices.counter, action, amount);
+  const station = useKitchenDevice(devices.counter, action, amount, () => {
+    view.current?.inspectMachine();
+    canvas.current?.scrollIntoView({ block: "start" });
+  });
   // The scene lives across renders. Mesh drags and sliders use the same
   // current dial state, including the other tap when adjusting a mix.
   const dials = useRef<Record<string, (value: number) => void>>({});
   useEffect(() => {
-    dials.current = { ...sink?.dials, ...oven?.dials };
+    dials.current = { ...station?.dials, ...sink?.dials, ...oven?.dials };
   });
   const [notice, message] = useState("Loading 3D preview…");
   useEffect(() => {
@@ -247,6 +250,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             </button>
             {notice && <span role="status">{notice}</span>}
           </div>
+          {actions.length > 0 &&
+            devices.counter?.id === "espresso_machine" &&
+            station?.panel}
           {actions.length > 0 && sink?.panel}
           {observer && (
             <p className="scene-help">
@@ -353,7 +359,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </button>
             </div>
           )}
-          {actions.length > 0 && station?.panel}
+          {actions.length > 0 &&
+            devices.counter?.id !== "espresso_machine" &&
+            station?.panel}
           {actions.length > 0 && fridge?.panel}
           {actions.length > 0 && oven?.panel}
           {Object.keys(cooking).length > 0 && (

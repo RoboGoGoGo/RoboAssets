@@ -155,6 +155,32 @@ def _resolve(doc):
         if kind != "inline" and model.name in ("espresso_machine", "slot_toaster"):
             from .powered import _frame
 
+            if model.name == "espresso_machine":
+                from .powered import build
+
+                old = build(model.name, fixed_tank=True)
+                old = replace(
+                    old,
+                    behavior=model.behavior,
+                    drive=model.drive,
+                    markings=model.markings,
+                    sites=tuple(
+                        s
+                        for s in model.sites
+                        if s.name not in {"water_tank", "left_outlet", "right_outlet"}
+                    ),
+                )
+                old = customize(
+                    old,
+                    **{
+                        k: v
+                        for k, v in doc.get("params", {}).items()
+                        if k in ("scale", "color", "finish", "part")
+                    },
+                )
+                if doc["sha256"] == _digest(old).hex():
+                    return old
+
             # A pinned record may predate the filter lock, wand and toast dial.
             old = _frame(model.name)
             original = {j.name for j in old.joints}

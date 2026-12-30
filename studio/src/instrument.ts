@@ -1,11 +1,12 @@
 import type { Water } from "../../browser/water.ts";
 import * as T from "three";
-import type { Device } from "../../browser/devices.ts";
+import type { Device, Coffee } from "../../browser/devices.ts";
 import type { Asset } from "./assets";
 import { vector } from "./geometry.ts";
 
 export type Feedback = {
   water?: Water;
+  coffee?: Coffee;
   text: string;
   on: boolean;
   brightness?: number;

@@ -1,4 +1,5 @@
 import type { Water } from "../../browser/water.ts";
+import { applianceDetails } from "./applianceDetails.ts";
 import { sinkWater } from "./sinkWater.ts";
 import { sceneDrag } from "./sceneDrag.ts";
 import { reach, observe } from "./observation.ts";
@@ -65,6 +66,8 @@ export async function buildRoom(
     }
   >();
   const cooking: string[] = [];
+  let espresso: ReturnType<typeof applianceDetails>;
+  let machine: T.Group | undefined;
   let water: ReturnType<typeof sinkWater> | undefined;
   const fixtures = new Map<T.Object3D, string>();
   const storageDoors: T.Object3D[] = [];
@@ -94,6 +97,10 @@ export async function buildRoom(
           patterns[name] = finish.pattern as Pattern;
       }
     });
+    if (name === "espresso_machine") {
+      machine = model;
+      espresso = applianceDetails(name, model, parts);
+    }
     if (name === "sink") water = sinkWater(model);
     for (const joint of controls) {
       const moving = joint.nodes.map((key) => {
@@ -172,8 +179,21 @@ export async function buildRoom(
     );
     const toast = levels["slot_toaster / control"];
     if (toast) levels["slot_toaster / carriage"] = toast;
-    if (levels["espresso_machine / portafilter"] > 0.01)
-      levels["espresso_machine / control"] = 0;
+    if (espresso) {
+      const portafilter = levels["espresso_machine / portafilter"] ?? 0;
+      const water_tank = levels["espresso_machine / water_tank"] ?? 0;
+      const cupX = levels["espresso_machine / cupX"] ?? 0;
+      const reservoir = levels["espresso_machine / reservoir"] ?? 1000;
+      if (portafilter > 0.01 || water_tank > 0.01 || cupX !== 0 || !reservoir)
+        levels["espresso_machine / control"] = 0;
+      espresso.update(
+        !!levels["espresso_machine / control"],
+        levels["espresso_machine / millilitres"] ?? 0,
+        { water_tank, portafilter },
+        undefined,
+        { cupX: cupX < 0 ? null : cupX, reservoir },
+      );
+    }
     for (const [key, { joint, moving, flame }] of actions) {
       const fraction = levels[key] ?? 0;
       const travel = fraction * joint.travel;
@@ -301,6 +321,7 @@ export async function buildRoom(
     for (const node of storageDoors) node.visible = !reveal;
   }
   return {
+    machine,
     reach: reach(root, plan.route),
     root,
     patterns,
@@ -414,6 +435,14 @@ export function kitchenView(
       lastPlan = plan;
       draw();
       return { actions: room.actions, cooking: room.cooking };
+    },
+    inspectMachine() {
+      const machine = current?.machine;
+      if (!machine) return;
+      machine.localToWorld(controls.target.set(-0.04, 0.18, 0));
+      machine.localToWorld(camera.position.set(-0.47, 0.48, 0.76));
+      controls.update();
+      draw();
     },
     isCooking(key: string) {
       return current?.cooking.includes(key);

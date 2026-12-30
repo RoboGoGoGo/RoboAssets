@@ -70,7 +70,7 @@ def _origin(name):
     if name == "refrigerator" or name in lib.refrigerators.DESIGNS:
         note = "Glass shelves with molded supports. Component comparisons only. Fixed shelf positions and simplified cooling."
     if name == "espresso_machine":
-        note = "Representative countertop machine with captive twist-lock portafilter, pump interlock and pivoting wand. No fluid or steam simulation."
+        note = "Representative machine with a 1 L slide-out tank, captive twist-lock portafilter and pivoting wand. Metered 40 mL shots with cup and tank interlocks. Guided tank travel. No steam or extraction chemistry."
     if name in ("panda_arm", "mobile_panda"):
         note = "Original geometry. Joint and inertial data adapted from RoboPhysics and robosuite (MIT)."
     return Origin(

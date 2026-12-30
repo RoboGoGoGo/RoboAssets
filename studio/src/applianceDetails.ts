@@ -1,3 +1,4 @@
+import { cupUnderJets, type Coffee } from "../../browser/devices.ts";
 import type { Water } from "../../browser/water.ts";
 import { sinkWater } from "./sinkWater.ts";
 import * as T from "three";
@@ -13,7 +14,7 @@ export function applianceDetails(
   const details = new T.Group();
   details.name = "appliance_detail";
   const replaced = new Set<string>();
-  let flow: T.Group | undefined, coffee: T.Mesh | undefined;
+
   function add(
     name: string,
     geometry: T.BufferGeometry,
@@ -147,52 +148,60 @@ export function applianceDetails(
       color: 0xfaf6ed,
       roughness: 0.21,
     });
-    add(
+    const cup = add(
       "demitasse",
       new T.LatheGeometry(
         [
           [0, 0],
-          [0.028, 0],
-          [0.03, 0.002],
-          [0.031, 0.009],
-          [0.035, 0.04],
-          [0.037, 0.066],
-          [0.036, 0.068],
-          [0.034, 0.068],
-          [0.033, 0.067],
-          [0.031, 0.04],
-          [0.027, 0.009],
-          [0.026, 0.007],
-          [0, 0.007],
+          [0.018, 0],
+          [0.021, 0.006],
+          [0.024, 0.01],
+          [0.027, 0.015],
+          [0.028, 0.021],
+          [0.028, 0.0525],
+          [0.0265, 0.054],
+          [0.025, 0.0525],
+          [0.0245, 0.046],
+          [0.024, 0.021],
+          [0.022, 0.015],
+          [0.018, 0.01],
+          [0.013, 0.006],
+          [0, 0.006],
         ].map(([x, y]) => new T.Vector2(x, y)),
         80,
       ),
       porcelain,
       0,
       0.04,
-      0.065,
+      0.055,
     );
-    add(
+    const handle = add(
       "cup_handle",
-      new T.TorusGeometry(0.017, 0.004, 12, 48, Math.PI * 1.2),
+      new T.TorusGeometry(0.011, 0.0038, 12, 48, Math.PI * 1.2),
       porcelain,
-      0.036,
-      0.077,
-      0.065,
-    ).rotation.z = -Math.PI * 0.6;
-    coffee = add(
+      0.03,
+      0.072,
+      0.055,
+    );
+    // The native trial uses the 1.30 scale porcelain demitasse.
+    const cupScale = 1.3;
+    cup.scale.setScalar(cupScale);
+    handle.scale.setScalar(cupScale);
+    handle.position.y = 0.04 + 0.032 * cupScale;
+    handle.rotation.z = -Math.PI * 0.6;
+    const coffee = add(
       "crema",
-      new T.CylinderGeometry(0.03, 0.03, 0.002, 64),
+      new T.CylinderGeometry(1, 1, 0.001, 64),
       new T.MeshStandardMaterial({ color: 0xae612e, roughness: 0.46 }),
       0,
       0.049,
-      0.065,
+      0.055,
     );
-    flow = new T.Group();
+    const flow = new T.Group();
     details.add(flow);
-    for (const x of [-0.016, 0.016]) {
+    for (const x of [-0.0155, 0.0155]) {
       const stream = add(
-        "pour_" + x,
+        x < 0 ? "pour_-0.016" : "pour_0.016",
         new T.CylinderGeometry(0.0018, 0.0012, 1, 12),
         new T.MeshStandardMaterial({ color: 0x68290b, roughness: 0.18 }),
         x,
@@ -201,6 +210,55 @@ export function applianceDetails(
       );
       flow.add(stream);
     }
+    const reservoir = add(
+      "tank_water",
+      new T.BoxGeometry(0.113, 1, 0.035),
+      new T.MeshStandardMaterial({
+        color: 0x379ab3,
+        transparent: true,
+        opacity: 0.74,
+        roughness: 0.14,
+      }),
+      0,
+      0,
+      -0.16,
+    );
+    root.add(details);
+    return {
+      details,
+      replaced,
+      update(
+        on: boolean,
+        volume: number,
+        q: Record<string, number>,
+        _water?: Water,
+        state: Coffee = { cupX: 0, reservoir: 1000 },
+      ) {
+        const x = state.cupX ?? 0;
+        cup.visible = handle.visible = state.cupX !== null;
+        handle.position.x = x + 0.03 * cupScale;
+        cup.position.x = coffee.position.x = x;
+        coffee.visible = cup.visible && volume > 0;
+        const { height, radius } = espressoSurface(volume / cupScale ** 3);
+        coffee.position.y = 0.04 + height * cupScale;
+        coffee.scale.set(radius * cupScale, 1, radius * cupScale);
+        flow.visible =
+          on &&
+          cupUnderJets(state) &&
+          (q.water_tank ?? 0) <= 0.01 &&
+          (q.portafilter ?? 0) <= 0.01 &&
+          state.reservoir > 0;
+        flow.position.y = coffee.position.y;
+        flow.scale.y = 0.214 - flow.position.y;
+        reservoir.visible = state.reservoir > 0;
+        reservoir.scale.y = (state.reservoir * 1e-6) / (0.114 * 0.036);
+        reservoir.position.set(
+          -0.19 * (q.water_tank ?? 0),
+          0.08 + reservoir.scale.y / 2,
+          -0.16,
+        );
+      },
+    };
   } else if (id === "oven") {
     const zones = ["front_left", "front_right", "rear_left", "rear_right"].map(
       (key, i) => {
@@ -270,14 +328,35 @@ export function applianceDetails(
   return {
     details,
     replaced,
-    update(on: boolean, volume: number) {
-      if (flow && coffee) {
-        coffee.visible = volume > 0;
-        coffee.position.y = 0.049 + Math.min(40, volume) * 0.00039;
-        flow.visible = on;
-        flow.position.y = coffee.position.y;
-        flow.scale.y = 0.215 - flow.position.y;
-      }
-    },
+    update() {},
   };
+}
+
+// Integrate the native porcelain_demitasse interior as stacked frustums.
+// Use millimetres and cubic millimetres until converting to scene metres.
+function espressoSurface(ml: number) {
+  let left = ml * 1000,
+    z = 6,
+    r = 13;
+  for (const [top, rim] of [
+    [10, 18],
+    [15, 22],
+    [21, 24],
+    [46, 24.5],
+    [54, 25],
+  ]) {
+    const slope = (rim - r) / (top - z);
+    const capacity = (Math.PI * (top - z) * (r * r + r * rim + rim * rim)) / 3;
+    if (left <= capacity) {
+      const radius = Math.cbrt(r ** 3 + (3 * slope * left) / Math.PI);
+      return {
+        height: (z + (radius - r) / slope) / 1000,
+        radius: radius / 1000,
+      };
+    }
+    left -= capacity;
+    z = top;
+    r = rim;
+  }
+  return { height: z / 1000, radius: r / 1000 };
 }

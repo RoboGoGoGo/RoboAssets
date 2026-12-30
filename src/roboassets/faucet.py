@@ -12,6 +12,8 @@ from .scene import Place, make_world
 class FaucetScene:
     """Apply valve torque to emit water into a grid containing movable L3 vessels."""
 
+    liquid_color = (37, 153, 209)
+
     def __init__(
         self,
         places=None,
@@ -135,7 +137,7 @@ class _FaucetView:
         self.labels["water"] = max(self.labels.values()) + 1
         self.markers = []
         self.drop = rg.sphere(sim.liquid.dx * 0.32, 12)
-        self.material = rg.Material((37, 153, 209), 0.14, 0.2)
+        self.material = rg.Material(sim.liquid_color, 0.14, 0.2)
         self.update()
 
     def update(self):

@@ -13606,7 +13606,7 @@ electric_kettle,electric_kettle,appliances,articulated,powered,2,pass,,kitchen,s
 slot_toaster,slot_toaster,appliances,articulated,powered,2,pass,,kitchen,simulation,7884,1,6,0,0,0,heat,2,1
 waffle_iron,waffle_iron,appliances,articulated,powered,2,pass,,kitchen,simulation,8700,1,6,0,0,0,heat,2,1
 induction_hob,induction_hob,appliances,articulated,powered,1,pass,,kitchen,simulation,9336,1,5,0,0,0,heat,2,1
-espresso_machine,espresso_machine,appliances,articulated,powered,2,pass,,kitchen,simulation,9288,1,6,0,0,0,brew,3,1
+espresso_machine,espresso_machine,appliances,articulated,powered,5,pass,,kitchen,simulation,59712,1,9,0,0,0,brew,8,1
 bench_blender,bench_blender,appliances,articulated,powered,3,pass,,kitchen,simulation,5352,1,6,0,0,0,motor,2,1
 cooling_fan,cooling_fan,appliances,articulated,powered,3,pass,,kitchen,simulation,9204,1,6,0,0,0,motor,2,1
 rice_cooker,rice_cooker,appliances,articulated,powered,2,pass,,kitchen,simulation,3636,1,7,0,0,0,heat,2,1

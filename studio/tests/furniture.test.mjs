@@ -90,7 +90,7 @@ test("native cold storage and espresso fittings have reversible actions", () => 
     assert.deepEqual(
       keys,
       item.name === "espresso_machine"
-        ? ["portafilter", "steam_wand"]
+        ? ["water_tank", "portafilter", "steam_wand"]
         : model.joints.map((j) => j.name),
     );
     for (const key of keys)

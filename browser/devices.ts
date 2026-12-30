@@ -514,6 +514,8 @@ export function bindDevice(model: Model, hardware: Hardware) {
     }
     if (kind === "water") for (const key of waterActions) add(key);
     if (kind === "brew") add("Empty cup");
+    if (model.name === "espresso_machine")
+      for (const k of coffeeActions) add(k);
     if (model.name === "slot_toaster") add(start, "tab");
     if (
       kind === "chill" &&
@@ -630,6 +632,7 @@ export type Device = NonNullable<ReturnType<typeof bindDevice>>;
 export function initial() {
   return {
     water: drySink(),
+    coffee: { reservoir: 1000, cupX: 0 as number | null },
     running: false,
     port: 0,
     starboard: 0,
@@ -710,6 +713,27 @@ function calculate(s: State, k: string) {
   }
   return s;
 }
+export const coffeeActions = [
+  "Remove cup",
+  "Move cup aside",
+  "Place cup",
+  "Refill tank",
+  "Empty tank",
+];
+export type Coffee = State["coffee"];
+export function cupUnderJets(c: Coffee) {
+  // The tray holds the 65 mm opening 10 mm forward of the spout pair.
+  return (
+    c.cupX !== null && Math.hypot(Math.abs(c.cupX) + 0.0155, 0.01) <= 0.0305
+  );
+}
+function coffeeGuard(s: State, q: Positions) {
+  if ((q.water_tank ?? 0) > 0.01) return "Seat the tank";
+  if (!s.coffee.reservoir) return "Refill the tank";
+  if (!cupUnderJets(s.coffee)) return "Place the cup under both spouts";
+  return "";
+}
+
 export function blocked(d: Device, q: Positions) {
   return (
     ((d.id === "dishwasher" || d.id === "oven") &&
@@ -811,6 +835,21 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
       s.elapsed = 0;
     }
     return s;
+  }
+  if (d.id === "espresso_machine") {
+    if (coffeeActions.includes(k)) {
+      const coffee = { ...s.coffee };
+      if (k === "Refill tank" || k === "Empty tank") {
+        if ((q.water_tank ?? 0) < 0.999)
+          return { ...s, message: "Remove the tank first" };
+        coffee.reservoir = k === "Refill tank" ? 1000 : 0;
+      } else
+        coffee.cupX =
+          k === "Remove cup" ? null : k === "Move cup aside" ? 0.055 : 0;
+      return { ...s, coffee, running: false };
+    }
+    if (k === d.start && coffeeGuard(s, q))
+      return { ...s, running: false, message: coffeeGuard(s, q) };
   }
   if (d.kind === "water" && waterActions.includes(k)) {
     const { water, message } = waterCommand(prev.water, k);
@@ -995,6 +1034,29 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
     };
   }
   if (!prev.running) return prev;
+  if (d.id === "espresso_machine") {
+    const reason =
+      coffeeGuard(prev, q) || (blocked(d, q) ? "Lock portafilter" : "");
+    if (reason) return { ...prev, running: false, message: reason };
+    const rate = d.target! / d.duration!;
+    const dose = Math.min(
+      rate * dt,
+      d.target! - prev.value,
+      prev.coffee.reservoir,
+    );
+    const value = prev.value + dose;
+    const reservoir = prev.coffee.reservoir - dose;
+    const message =
+      value >= d.target! ? "Complete" : reservoir <= 0 ? "Refill the tank" : "";
+    return {
+      ...prev,
+      value,
+      elapsed: value / rate,
+      coffee: { ...prev.coffee, reservoir },
+      running: !message,
+      message,
+    };
+  }
   const instrument = instrumentFor(d.id);
   if (instrument?.advance) return instrument.advance(prev, dt, q);
   if (d.kind === "hatch") return moveHatch(prev, dt);

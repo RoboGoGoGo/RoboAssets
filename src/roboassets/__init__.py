@@ -18,6 +18,7 @@ from .environments import (
     place_truck,
     robot_setups,
 )
+from .espresso import EspressoScene
 from .exchange import Report, export, import_asset, import_mesh
 from .faucet import FaucetScene
 from .ggg import save_layout
@@ -121,6 +122,7 @@ __all__ = [
     "Marking",
     "Site",
     "LiquidScene",
+    "EspressoScene",
     "FaucetScene",
     "SinkScene",
     "open_saucepan",

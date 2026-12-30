@@ -729,6 +729,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                 )}
                 {session && ready && (
                   <DevicePanel
+                    moveTank={() => furniture?.toggle("water_tank")}
                     session={session}
                     reset={() => {
                       furniture?.stop();

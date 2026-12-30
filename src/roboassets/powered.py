@@ -42,6 +42,9 @@ def reference_spec(name):
             [
                 ["portafilter", "filter_handle", "grasp turn"],
                 ["steam_wand", "nozzle", "grasp rotate"],
+                ["water_tank", "tank_grip", "grasp slide refill"],
+                ["left_outlet", "jet0", "dispense", [0, 0, -1]],
+                ["right_outlet", "jet1", "dispense", [0, 0, -1]],
             ]
         )
     elif name == "slot_toaster":
@@ -78,6 +81,7 @@ def entry(name, record):
             "switch",
             _VERBS[record["kind"]],
             *(("turn",) if has_dial else ()),
+            *(("slide", "refill") if name == "espresso_machine" else ()),
             *(("cool",) if "fan" in record else ()),
         ),
         materials,
@@ -110,7 +114,7 @@ def _frame(name):
     return replace(model, joints=joints)
 
 
-def build(name):
+def build(name, *, fixed_tank=False):
     from .model import Joint
 
     model = _frame(name)
@@ -119,6 +123,35 @@ def build(name):
     parts = {p.name: p for p in model.parts}
     joints = list(model.joints)
     if name == "espresso_machine":
+        if not fixed_tank:
+            # Open-top cartridge. The runner ends at the left edge of the
+            # machine, leaving the detached tank upright on the counter.
+            parts["tank"] = replace(
+                parts["tank"],
+                center=(0, 0.160, 0.2015),
+                size=(0.124, 0.044, 0.255),
+                link="water_tank",
+                mass=0.18,
+            )
+
+            def trim(key, center, size, mass):
+                parts[key] = replace(
+                    parts["base"],
+                    name=key,
+                    center=center,
+                    size=size,
+                    link="water_tank" if mass else "fixed",
+                    mass=mass,
+                    bevel=min(size) * 0.23,
+                )
+
+            trim("tank_foot", (0, 0.16, 0.037), (0.124, 0.044, 0.074), 0.088)
+            trim("tank_socket", (0.071, 0.155, 0.052), (0.018, 0.04, 0.042), 0)
+            grip = (-0.051, 0.16, 0.35)
+            trim("tank_grip", grip, (0.013, 0.044, 0.010), 0.012)
+            for i, y in enumerate((0.141, 0.179)):
+                trim(f"tank_post{i}", (-0.051, y, 0.337), (0.013, 0.006, 0.016), 0.005)
+            joints.append(Joint("water_tank", (-1, 0, 0), 0.190, grip, damping=5, resistance=2))
         # Unlock towards the user. Both spouts leave the cup with the basket.
         for key, mass in (
             ("filter_handle", 0.137),
@@ -218,6 +251,14 @@ def circuit(place, aliases, bind):
             bind("basket_lock", Switch(source, "locked", 0.01, trigger=unlocked, inverted=True))
         )
         source = "locked"
+    cartridge = any(j.name == "water_tank" for j in place.asset.joints)
+    if cartridge:
+        removed = bind("removed", Trigger(joint("water_tank"), 0.002, 0.0005))
+        branches.append(
+            bind("tank_lock", Switch(source, "docked", 0.01, trigger=removed, inverted=True))
+        )
+        branches.append(bind("cup_lock", Switch("docked", "ready", 0.01, closed=True)))
+        source = "ready"
     if spec.guard:
         guard = bind("open", Trigger(joint("lid"), 0.04, 0.01))
         branches.append(
@@ -262,10 +303,20 @@ def circuit(place, aliases, bind):
                 )
             )
         if kind == "pump":
-            tank = bind("reservoir", Tank(0.010, 0.0015, volume=0.001))
-            cup = bind("drink", Tank(0.004, 0.0004, elevation=0.14, overflow=True))
+            if cartridge:
+                # The pressure model uses a fixed reference head at the outlet.
+                # The metering chamber stops accepting water at one 40 mL shot.
+                tank = bind(
+                    "reservoir", Tank(0.114 * 0.036, 0.001, volume=0.001, mount=joint("water_tank"))
+                )
+                cup = bind("drink", Tank(0.004, 40e-6, elevation=0.25))
+            else:
+                tank = bind("reservoir", Tank(0.010, 0.0015, volume=0.001))
+                cup = bind("drink", Tank(0.004, 0.0004, elevation=0.14, overflow=True))
             pump = bind("pump", Pump(drive, 28, efficiency=0.66))
-            systems.append(bind("brew", Valve(tank, cup, 1.8e-6, pump=pump)))
+            systems.append(
+                bind("brew", Valve(tank, cup, 0.46e-6 if cartridge else 1.8e-6, pump=pump))
+            )
     else:
         load = Resistor(source, "-", resistance)
     branches.append(bind("load", load))

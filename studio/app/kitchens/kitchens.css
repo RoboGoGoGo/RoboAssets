@@ -190,3 +190,25 @@
   font-size: 14px;
   margin: 10px 0;
 }
+
+.espresso-controls {
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e0e4eb;
+}
+.espresso-shot,
+.espresso-controls .espresso-supplies {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.espresso-controls .espresso-supplies {
+  gap: 12px 24px;
+  font-size: 14px;
+}
+.espresso-controls .robot-poses {
+  margin: 5px 0 0;
+}
+.espresso-controls > button:last-child {
+  align-self: flex-end;
+}

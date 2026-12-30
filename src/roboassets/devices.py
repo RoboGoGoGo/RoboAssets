@@ -52,6 +52,8 @@ class Device:
 
     def reset(self):
         self.world.reset()
+        if self.name == "espresso_machine":
+            self.cup_present = True
         self.text = ""
         self.running = False
         self.remaining = 0.0
@@ -140,6 +142,30 @@ class Device:
                 f"{flow * 60000:.1f} L/min · {self.outlet_temperature:.0f} °C" if flow else "OFF"
             )
             return state
+        if "device.cup_lock" in self.world.aliases:
+            # Close the hydraulic path as well as cutting motor power. A
+            # coasting rotor must not siphon from a disconnected cartridge.
+            def key(part, field):
+                return self.world.key("device." + part, field)
+
+            state = self.world.observe()
+            for _ in range(steps):
+                ready = (
+                    self.cup_present
+                    and state[key("reservoir", "volume")] > 0
+                    and state[key("drink", "volume")] < 40e-6
+                )
+                actions[key("cup_lock", "closed")] = ready
+                actions[key("brew", "opening")] = float(
+                    ready
+                    and state[key("water_tank", "q")] < 0.002
+                    and state[key("portafilter", "q")] < 0.04
+                    and state[key("switch", "closed")]
+                    and state[key("basket_lock", "closed")]
+                    and state[key("tank_lock", "closed")]
+                )
+                state = self.world.step(actions)
+            return self._powered_display()
         if self.drive:
             # These controls live entirely in the physical circuit.
             self.world.step(actions, steps=steps)
@@ -214,6 +240,22 @@ class Device:
     def _powered_display(self):
         status = self.place.state(self.world)
         self.running = bool(status["switch.closed"] and abs(status["load.current"]) > 1e-8)
+        if "cup_lock.closed" in status:
+            reason = (
+                "Seat tank"
+                if status["water_tank.q"] >= 0.002
+                else "Place cup"
+                if not self.cup_present
+                else "Refill tank"
+                if not status["reservoir.volume"]
+                else "Shot ready"
+                if status["drink.volume"] >= 40e-6
+                else ""
+            )
+            if reason:
+                self.running = False
+                self.screen = reason
+                return status
         self.screen = "OFF"
         if self.running:
             kind = self.drive.kind
@@ -237,6 +279,30 @@ class Device:
             elif kind == "meter":
                 self.screen = f"{status['load.voltage']:.2f} V"
         return status
+
+    def refill(self, litres=1.0):
+        """Top up the disconnected espresso tank by up to litres, capped at 1 L."""
+        if "device.cup_lock" not in self.world.aliases or not 0 < litres <= 1:
+            raise ValueError("Expected an espresso cartridge and up to one litre")
+        slide = next(j for j in self.place.asset.joints if j.name == "water_tank")
+        state = self.world.state_dict()
+        if state["state"][self.world.key("device.water_tank", "q")] < slide.travel - 0.0005:
+            raise ValueError("Slide the tank fully out first")
+        key = self.world.key("device.reservoir", "volume")
+        state["state"][key] = min(0.001, state["state"][key] + litres / 1000)
+        self.world.restore(state)
+        return self._powered_display()
+
+    def empty_cup(self):
+        """Remove the metered shot with the maintained switch off."""
+        if "device.cup_lock" not in self.world.aliases:
+            raise ValueError("Expected an espresso cartridge")
+        state = self.world.state_dict()
+        if state["state"][self.world.key("device.switch", "closed")]:
+            raise ValueError("Switch off before emptying the cup")
+        state["state"][self.world.key("device.drink", "volume")] = 0.0
+        self.world.restore(state)
+        return self._powered_display()
 
     def switch(self, on=True):
         """Move a maintained switch through its travel, then remove the force."""
