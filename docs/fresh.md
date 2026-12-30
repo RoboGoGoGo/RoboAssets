@@ -15,6 +15,10 @@ A placement ID identifies a place in the layout. Its installed asset determines 
 
 Both rows use the same camera, lighting and support plane. The back row contains the original catalog objects. The near row shows vine tomato, Gala apple, Bartlett pear, Eureka lemon, Persian lime, ruby plum and Hass avocado. [Compare the top views](fresh-comparison-top.webp) to see the tomato calyx, apple recess, pear neck, citrus ends, plum seam and pebbled avocado skin. All dimensions are estimates.
 
+![Standard grocery bulbs behind seven whole alternatives](bulbs.webp)
+
+The near row shows white and purple-striped garlic, a globe and a flattened red onion, then long, semi-long and round shallots. The back row shows the catalog originals. The cut necks and root stubs move with each bulb. They are visual details. Individual cloves do not detach.
+
 ## Generate and replay
 
 ```python
@@ -34,7 +38,7 @@ assert ra.kitchen(**json.loads(saved)).places == room.places
 ```
 
 * Studio samples whole produce by default. Its URL and **Save recipe** preserve the choices. A stale URL pin outside the new stock is ignored in the designer. A Python recipe with an unknown, oversized or mismatched pin raises `ValueError`.
-* In Python, `produce=True` chooses from the fruit that fit inside each installed object's footprint and height. Choices preserve the bottom support, placement origin, yaw, carrier and inventory ID. Passing a mapping directly replaces only the named placements. Edit the resolved recipe to keep the other choices.
+* In Python, `produce=True` chooses from the specimens that fit inside each installed object's footprint and height. Choices preserve the bottom support, placement origin, yaw, carrier and inventory ID. Passing a mapping directly replaces only the named placements. Edit the resolved recipe to keep the other choices.
 * Omit `produce` to retain the original catalog geometry. Older saved recipes have this behavior. For exact reproduction keep the RoboAssets revision with the resolved keys, or use `ra.save_layout(path, "kitchen", room.places)` and retain the corresponding reader. The layout references each native variant by content hash, even for two `tomato` instances.
 * `python examples/generate_kitchens.py out --balanced --count 150 --produce` emits a recipe per layout. Use `--format zip` for native objects or `--format glb` for visuals. Replay a saved Studio file with `python examples/generate_kitchens.py replay --recipe saved.json --format zip`.
 
@@ -59,7 +63,7 @@ The JSON schema for a keyed model or a filled multi-ring contour is `roboassets/
 
 ## Evidence and scope
 
-The 30 specimens across seven foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
+The 37 specimens across ten foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
 
 | Food and keys | Reference for scale | Visual comparison and remaining limitations |
 | --- | --- | --- |
@@ -72,6 +76,9 @@ The 30 specimens across seven foods are variations. They add zero catalog design
 | Lime · `key_lime`, `persian`, `orchard_lime` | [Key lime dimensions](https://or.niscpr.res.in/index.php/JSIR/article/download/3182/1686#page=3) | [Lime reference](https://commons.wikimedia.org/wiki/File:Lime_Blossom.jpg). A small nearly spherical lime and two oval sizes. Rind oil pores use texture detail. |
 | Plum · `prune`, `black_plum`, `ruby_plum` | [Plum mass comparison](https://www.food.actapol.net/pub/2_4_2008.pdf#page=4) | [Whole and cut plum](https://commons.wikimedia.org/wiki/File:Plums_African_Rose_-_whole%2C_halved_and_slice.jpg). The prune plum is longer. The red and black plums share the same crease profile. Surface bloom is painted. |
 | Avocado · `hass`, `fuerte` | [Length, diameter and mass by cultivar](https://iopscience.iop.org/article/10.1088/2515-7620/ac81a4/meta) | [Hass fruit](https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg). Different necks and skin colors. Pebbling is approximate. |
+| Garlic · `white_garlic`, `purple_stripe` | [Bulb morphometry in Slovenia](https://dirros.openscience.si/Dokument.php?id=31442&lang=slv#page=1) | [Pale hardneck](https://www.johnnyseeds.com/vegetables/garlic/german-extra-hardy-certified-naturally-grown-garlic-bulbs-3535CNG.html) and [purple stripes](https://www.johnnyseeds.com/vegetables/garlic/chesnok-red-certified-naturally-grown-garlic-bulbs-3536.html) informed the shoulder grooves and streaks. The outer tunic covers one rigid volume. |
+| Red onion · `red_globe`, `red_flat` | [Table 2, Kapıdağ red onions](https://dergipark.org.tr/tr/download/article-file/4786242#page=4) | Compare [dry red skin and cut neck](https://www.johnnyseeds.com/vegetables/onions/full-size-onions/redwing-f1-onion-seed-2137.53.html). The shorter, wider onion extends beyond the study's shape range. |
+| Shallot · `long_shallot`, `copper_shallot`, `button_shallot` | [Bulb sizes by variety in Table 2](https://onlinelibrary.wiley.com/doi/10.1155/sci5/8328535) | [OECD long, semi-long and round examples](https://www.oecd.org/content/dam/oecd/en/publications/reports/2014/12/shallots_g1g42638/9789264213265-en-fr.pdf#page=39) and [elongated reddish skin](https://www.johnnyseeds.com/vegetables/shallots/conservor-f1-shallot-seed-2703.html) inform the silhouette and neck direction. Trimming and size vary. |
 
 ## Recheck a release
 

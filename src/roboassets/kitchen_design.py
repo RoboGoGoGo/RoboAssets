@@ -131,7 +131,7 @@ def kitchen_recipe(
     robot=None,
     produce=None,
 ):
-    """Resolve a replayable kitchen. Set produce=True to pin compatible fruit per slot.
+    """Resolve a replayable kitchen. Set produce=True to pin compatible produce per slot.
 
     A mapping selects exact specimens instead. Omitting it preserves older layouts.
     """

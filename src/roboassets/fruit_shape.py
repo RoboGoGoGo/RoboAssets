@@ -9,6 +9,13 @@ from .model import Asset, Finish, Part, Radial, Site
 # from the blossom scar to the stem. Re-entrant dimples stay out of contact.
 # fmt: off
 _SHAPES = {
+    "hardneck": ((0, 4), (19, 3), (32, 0), (53, 1), (72, 8), (87, 19), (97, 32), (100, 45), (98, 57), (90, 69), (77, 80), (62, 87), (42, 92), (25, 96), (15, 100), (0, 98)),
+    "striped_garlic": ((0, 6), (18, 4), (37, 0), (54, 1), (72, 6), (88, 15), (98, 28), (100, 41), (97, 55), (92, 65), (84, 73), (70, 81), (50, 89), (31, 95), (16, 100), (0, 98)),
+    "onion": ((0, 4), (16, 1), (21, 0), (38, 2), (59, 9), (77, 19), (91, 32), (98, 44), (100, 54), (98, 64), (91, 75), (79, 84), (64, 91), (47, 95), (27, 98), (17, 100), (0, 98)),
+    "flattened": ((0, 5), (15, 2), (24, 0), (38, 1), (56, 5), (76, 13), (90, 24), (97, 36), (100, 49), (98, 62), (91, 74), (79, 83), (63, 89), (39, 94), (23, 97), (14, 100), (0, 99)),
+    "elongated": ((0, 2), (18, 0), (34, 2), (56, 6), (74, 12), (91, 21), (98, 29), (100, 36), (96, 46), (86, 56), (70, 66), (56, 74), (39, 83), (23, 94), (17, 100), (0, 98)),
+    "teardrop": ((0, 3), (17, 0), (32, 1), (52, 6), (74, 15), (89, 24), (97, 34), (100, 42), (97, 51), (89, 60), (72, 70), (53, 78), (36, 86), (24, 93), (18, 100), (0, 98)),
+    "button": ((0, 4), (22, 0), (39, 2), (63, 9), (85, 21), (96, 35), (100, 47), (97, 60), (87, 73), (70, 85), (47, 93), (28, 97), (18, 100), (0, 98)),
     "cherry": ((0, 1), (18, 0), (34, 2), (58, 8), (82, 20), (96, 35), (100, 50), (96, 65), (84, 79), (64, 91), (39, 98), (21, 100), (0, 97)),
     "grape": ((0, 0), (21, 0), (46, 4), (71, 11), (90, 24), (98, 39), (100, 52), (96, 69), (80, 85), (62, 94), (39, 99), (24, 100), (0, 98)),
     "cocktail": ((0, 2), (21, 0), (38, 2), (62, 9), (84, 21), (97, 37), (100, 50), (96, 66), (83, 82), (65, 93), (46, 99), (33, 100), (18, 98), (0, 94)),
@@ -66,8 +73,9 @@ def components(spec):
     radius, grip = max(points)
     h = spec.body_mm / 1000
     surface = Finish(spec.rgb, spec.roughness)
-    weight = Reading(spec.mass_g / 1000, reference="Representative whole fruit, docs/fresh.md")
-    material = Material("fruit_skin", Reading(0.55, reference="Dry finger contact estimate"))
+    kind = "bulb" if spec.bulb else "fruit"
+    weight = Reading(spec.mass_g / 1000, reference=f"Representative whole {kind}, docs/fresh.md")
+    material = Material(f"{kind}_skin", Reading(0.55, reference="Dry finger contact estimate"))
     proxy = Part(
         "proxy",
         (0, 0, h / 2),
@@ -85,7 +93,8 @@ def components(spec):
     if spec.crown_mm:
         vine = spec.food == "tomato"
         tip = h + spec.crown_mm / 1000
-        base = points[-1][1] - 0.00085
+        # Bury the flared end of the dry collar in the shoulders.
+        base = h * 0.895 if spec.bulb else points[-1][1] - 0.00085
         if vine:
             parts.append(
                 Part(
@@ -98,12 +107,25 @@ def components(spec):
                 )
             )
         color = (85, 113, 35) if vine else (96, 69, 40)
+        if spec.bulb:
+            color = (209, 188, 151) if spec.food == "garlic" else (153, 104, 64)
         parts.append(
             Part(
                 "stem",
                 (0, 0, (base + tip) / 2),
-                (radius * 0.19, tip - base),
+                (radius * (0.54 if spec.bulb else 0.19), tip - base),
                 Finish(color, 0.77),
+                "body",
+                collision=False,
+            )
+        )
+    if spec.bulb:
+        parts.append(
+            Part(
+                "roots",
+                (0, 0, 0.05 * h),
+                (radius * 0.53, h * 0.10),
+                Finish((154, 117, 73), 0.83),
                 "body",
                 collision=False,
             )

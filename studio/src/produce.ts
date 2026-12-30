@@ -13,7 +13,8 @@ export type ProduceSlot = {
 };
 
 export function produceUrl(key: string, format: "ggg" | "glb") {
-  if (!Object.hasOwn(produce, key)) throw RangeError("Unknown fruit");
+  if (!Object.hasOwn(produce, key))
+    throw RangeError("Unknown produce specimen");
   return `/produce/${key}.${format}?v=${produce[key].sha256[format].slice(0, 12)}`;
 }
 

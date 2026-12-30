@@ -27,6 +27,7 @@ test("match Python by placement, keeping each shelf and board choice independent
   const slots = stock();
   const expected = {
     tomato: "vine",
+    shallot: "long_shallot",
     lemon: "meyer",
     apple: "long_pear",
     tomato_2: "cocoa",

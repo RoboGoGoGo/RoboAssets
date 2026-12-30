@@ -308,7 +308,7 @@ class Visuals:
                 ident = self.labels.setdefault(key, len(self.labels) + 1)
                 f = part.finish
                 local = frame(part.center)
-                if p.asset.specimen and part.name in ("skin", "calyx", "stem"):
+                if p.asset.specimen and part.name in ("skin", "calyx", "stem", "roots"):
                     from .fruit_surface import camera_surface
 
                     mesh, material = camera_surface(p.asset.specimen, part, p.name in background)

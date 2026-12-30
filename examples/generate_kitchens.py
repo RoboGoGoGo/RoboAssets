@@ -47,7 +47,9 @@ def main():
     parser.add_argument("--size", choices=SIZES)
     parser.add_argument("--stock", choices=STOCK)
     parser.add_argument(
-        "--produce", action="store_true", help="Sample compatible whole fruit and save each choice"
+        "--produce",
+        action="store_true",
+        help="Sample compatible whole produce and save each choice",
     )
     parser.add_argument("--household", type=int)
     parser.add_argument("--density", choices=DENSITIES)

@@ -1,4 +1,4 @@
-"""Whole fruit alternatives. The slot identifies the object, the specimen its realization.
+"""Whole produce alternatives. The slot identifies the object, the specimen its realization.
 
 Dimensions describe representative specimens, in millimetres, with the stem up.
 They are author estimates, not measurements of individual fruit. See docs/fresh.md.
@@ -12,6 +12,9 @@ from numbers import Real
 # These are aliases for the same whole ingredient. Slices, packages, purees,
 # other fruits in the same storage bin and attached greenhouse fruit are distinct.
 _FOODS = {
+    "garlic": ("garlic",),
+    "red_onion": ("red_onion",),
+    "shallot": ("shallot",),
     "tomato": ("tomato", "salad_tomato"),
     "apple": ("apple", "granny_smith"),
     "pear": ("pear", "conference_pear"),
@@ -40,6 +43,10 @@ class Specimen:
     roughness: float
     ribs: int = 0
     depth: float = 0
+
+    @property
+    def bulb(self):
+        return self.food in ("garlic", "red_onion", "shallot")
 
     @property
     def aliases(self):
@@ -115,6 +122,13 @@ _ITEMS = (
     Specimen("ruby_plum", "Red plum", "plum", "plum", "red", 58, 55, 2, 93, (146, 32, 49), .35),
     Specimen("hass", "Hass avocado", "avocado", "hass", "brown", 64, 88, 0, 162, (60, 43, 34), .5),
     Specimen("fuerte", "Fuerte avocado", "avocado", "fuerte", "green", 67, 105, 0, 205, (74, 111, 36), .44),
+    Specimen("white_garlic", "White hardneck", "garlic", "hardneck", "ivory", 53, 41, 15, 46, (226, 218, 193), .61, 6, .125),
+    Specimen("purple_stripe", "Purple stripe", "garlic", "striped_garlic", "purple", 45, 35, 12, 29, (228, 210, 192), .62, 9, .11),
+    Specimen("red_globe", "Red globe", "red_onion", "onion", "red", 65, 62, 9, 131, (137, 47, 60), .44, 6, .017),
+    Specimen("red_flat", "Flat red onion", "red_onion", "flattened", "purple", 73, 52, 11, 126, (111, 37, 66), .42, 7, .021),
+    Specimen("long_shallot", "Long rose shallot", "shallot", "elongated", "rose", 30, 54, 13, 21, (172, 78, 60), .52, 3, .044),
+    Specimen("copper_shallot", "Copper shallot", "shallot", "teardrop", "copper", 32, 44, 12, 19, (179, 93, 51), .49, 4, .038),
+    Specimen("button_shallot", "Round shallot", "shallot", "button", "gold", 31, 30, 7, 14, (183, 104, 54), .48, 5, .022),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

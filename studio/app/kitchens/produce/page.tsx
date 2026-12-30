@@ -203,7 +203,7 @@ export default function Page() {
             </div>
           </dl>
           <p>
-            {choice.shape} · {choice.color} · Whole fruit ·{" "}
+            {kitchenLabel(choice.shape)} · {choice.color} · Whole ·{" "}
             <code>{choice.key}</code>
           </p>
           <p>

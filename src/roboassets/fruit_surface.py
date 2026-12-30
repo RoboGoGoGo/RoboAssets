@@ -43,6 +43,13 @@ def _skin(spec, part, coarse):
         free = np.minimum(1, 6 * np.maximum(0, 1 - radius) + np.sin(2 * angle) ** 2)
         ripple = 0.5 + 0.5 * np.cos(spec.ribs * angle + 0.76 * t + 0.33 * np.sin(3 * angle))
         grooves = spec.depth * ripple**2 * (0.4 + 0.6 * t)
+        if spec.bulb:
+            grooves += 0.004 * (1 + np.cos(41 * angle + 1.7 * t)) * t
+            if spec.food == "garlic":
+                grooves += 0.085 * ripple**4 * (1.0 - t)
+            if spec.food == "shallot":
+                grooves += 0.042 * (1 + np.cos(2 * angle + _angle(spec) + 1.2 * t)) * t
+                grooves += 0.057 * (1 + np.cos(angle + _angle(spec))) * t**2
         if spec.food == "plum":
             grooves += 0.068 * np.exp(26 * (np.cos(angle + 1.32 - 0.42 * t) - 1))
         if spec.food == "avocado":
@@ -117,6 +124,43 @@ def _paint(spec, color, distance, path):
         tint += russet[..., None] * [-42, -73, -19]
         shade -= 0.33 * (pore + grain > 2.55)
         relief += 0.13 * russet
+    elif spec.bulb:
+        # Long fibres follow the outer tunic. The short vein fields are
+        # smoother toward the collar where the dried skin gathers and twists.
+        grain_long = noise(136, 4)
+        grain_wide = noise(36, 3)
+        seam = np.cos(3 * angle + 0.54 * level + 0.13 * cloud + _angle(spec))
+        split = np.exp(190 * (seam - 1)) * np.clip((level - 0.18) * 1.7, 0, 1)
+        shade += 0.048 * grain_long + 0.036 * grain_wide - 0.17 * split
+        relief += 0.13 * grain_long + 0.06 * grain_wide + 0.18 * split
+        roughness += 0.047 * grain_wide + 0.08 * split
+        if spec.food == "garlic":
+            stripe = np.clip(
+                0.28 * grain_wide
+                + 0.20 * grain_long
+                + 0.12 * cloud
+                + 0.068 * speck
+                + 0.078 * grain
+                + 0.25,
+                0,
+                1,
+            )
+            if spec.key == "purple_stripe":
+                tint += stripe[..., None] * [-80, -142, -100]
+            else:
+                tint += stripe[..., None] * [0, -14, -36]
+            fold = np.cos(spec.ribs * angle + 0.76 * level + 0.33 * np.sin(3 * angle))
+            shade -= 0.13 * np.exp(3 * (fold - 1))
+        else:
+            edge = np.clip(0.22 * cloud + 0.15 * grain_wide + 0.56 * level**2, 0, 0.9)
+            tint += edge[..., None] * [31, 20, 5]
+            bald = np.clip((0.22 - level) * 4 + 0.13 * grain_wide + 0.08 * cloud, 0, 1)
+            tint += bald[..., None] * [48, 51, 21]
+            fleck = np.clip(0.8 * speck + 0.3 * grain_wide + 0.23 * pore - 1.4, 0, 1)
+            tint += fleck[..., None] * [51, 45, 23]
+            shade -= 0.18 * np.clip(pore + speck - 2.25, 0, 1)
+        dry = np.clip((level - 0.865) * 5.1 + 0.045 * grain_long + 0.05 * cloud, 0, 1)
+        tint += dry[..., None] * (np.array([192, 144, 98]) - tint)
     elif spec.food == "plum":
         bloom = np.clip(0.24 + 0.17 * cloud + 0.09 * speck + 0.029 * grain, 0, 1)
         tint += bloom[..., None] * [40, 50, 63]
@@ -132,6 +176,8 @@ def _paint(spec, color, distance, path):
     scar = np.where(top, 0.088, 0.038)
     if spec.food in ("lemon", "lime"):
         scar = np.where(top, 0.03, 0.082)
+    if spec.bulb:
+        scar = np.where(top, 0.094, 0.29 if spec.food == "garlic" else 0.17)
     patch = rho < scar * (1 + 0.08 * speck)
     tint[patch] = (148, 103, 55)
     shade -= 0.21 * np.exp(-rho * 8) + 0.065 * patch
@@ -150,6 +196,106 @@ def _paint(spec, color, distance, path):
 def _angle(spec):
     """A repeatable azimuth, independent of sampler order and process hash seeds."""
     return tau * crc32(spec.key.encode()) / 2**32
+
+
+def _neck(spec, part):
+    """Trimmed sheath with a flared collar, crimped rim and pale cut core."""
+    radius, h = part.size
+    garlic = spec.food == "garlic"
+    meridian = (
+        (0, 0),
+        (0.54, 0),
+        (0.44, 0.09),
+        (0.34, 0.22),
+        (0.29, 0.46),
+        (0.26, 0.70),
+        (0.249, 0.86),
+        (0.26, 1.0),
+        (0.216, 0.98),
+        (0.188, 0.91),
+        (0.14, 0.95),
+        (0, 0.96),
+    )
+    points, faces, normals, uv, _, _ = unwrap(
+        tuple((x * radius, (z - 0.5) * h) for x, z in meridian), 48
+    )
+    phase = _angle(spec)
+
+    def bend(p):
+        x, y, z = p.T
+        t = z / h + 0.5
+        a = np.arctan2(y, x)
+        rho = np.hypot(x, y) / radius
+        flutes = np.cos(9 * a + phase + 0.75 * t) + 0.5 * np.sin(17 * a - 1.5 * t)
+        width = 1 + (0.08 if garlic else 0.17) * flutes * (0.5 + 0.5 * t)
+        tilt = (0.25 if garlic else 0.46) * radius * np.maximum(0, t) ** 1.45
+        cut = (0.138 if garlic else 0.25) * h * t**5 * rho * (1 + np.sin(5 * a + phase) * 0.8)
+        return np.column_stack(
+            (width * x + tilt * np.cos(phase), width * y + tilt * np.sin(phase), z - cut)
+        )
+
+    deform(points, normals, bend, radius)
+    # Trim the cut plane to the authored height, keeping the collar embedded.
+    points[:, 2] = (points[:, 2] + h / 2) * h / (points[:, 2].max() + h / 2) - h / 2
+    v, u = np.mgrid[0:96, 0:128]
+    a = u * tau / 128
+    grain = np.sin(27 * a + v * 0.017) + np.cos(13 * a - v * 0.026) + np.sin(5 * a + phase)
+    grain += 0.17 * np.sin(23 * a + v * 0.81)
+    color = np.array(part.finish.rgb)
+    base = color + np.clip((v - 59) / 31, 0, 1)[..., None] * (np.asarray(spec.rgb) - color)
+    base[v < 15] = (187, 156, 105) if garlic else (110, 67, 40)
+    base *= (1.0 + 0.09 * grain)[..., None]
+    return points, faces, normals, uv, (np.uint8(np.clip(base, 0, 255)), None, None)
+
+
+def _roots(spec, part):
+    """Dry root stubs fold out from the basal plate along the support plane."""
+    radius, h = part.size
+    garlic = spec.food == "garlic"
+    count = 31 if garlic else 17
+    phase = _angle(spec)
+    vertices, faces, ns, coords = [], [], [], []
+    for i in range(count):
+        theta = tau * i / count + phase + 0.09 * np.sin(9 * i)
+        direction = np.array([np.cos(theta), np.sin(theta)])
+        lateral = np.array([-direction[1], direction[0]])
+        r = (0.027 if garlic else 0.018) * radius * (1 + 0.34 * np.sin(5 * i + phase))
+        length = 0.48 + 0.46 * (0.5 + 0.5 * np.cos(10 * i + phase))
+        shape = (
+            (0, 0),
+            (0.46, 0.1),
+            (0.56, 0.22),
+            (0.66, 0.46),
+            (0.97, 0.68),
+            (1.2, 0.89),
+            (1.2, 1),
+            (0, 1),
+        )
+        p, f, n, uv, _, _ = unwrap(tuple((w * r, (t - 0.5) * h * 0.68) for w, t in shape), 6)
+
+        def bend(xyz, i=i, length=length, direction=direction, lateral=lateral):
+            t = xyz[:, 2] / (h * 0.68) + 0.5
+            z = h * (-0.39 + t * 0.80 + 0.074 * np.sin(7 * t + 2 * i))
+            axis = radius * (length - (length - 0.25) * np.maximum(0, t) ** 0.79)
+            offset = radius * 0.085 * np.sin(9 * t + 6 * i)
+            xy = xyz[:, :2] + axis[:, None] * direction + offset[:, None] * lateral
+            return np.column_stack((xy, z))
+
+        deform(p, n, bend, r)
+        faces.append(f + len(p) * i)
+        vertices.append(p)
+        ns.append(n)
+        coords.append(uv)
+    v, u = np.mgrid[0:48, 0:32]
+    fiber = 0.84 + 0.09 * np.cos(5 * u * tau / 32 + 0.21 * v) + 0.004 * v
+    rgb = fiber[..., None] * np.array(part.finish.rgb)
+    return (
+        np.vstack(vertices),
+        np.vstack(faces),
+        np.vstack(ns),
+        np.vstack(coords),
+        (np.uint8(rgb), None, None),
+    )
 
 
 def _stalk(spec, part):
@@ -252,7 +398,9 @@ def surface(key, part, coarse=False):
     if part.name == "skin":
         return _skin(spec, part, coarse)
     if part.name == "stem":
-        return _stalk(spec, part)
+        return _neck(spec, part) if spec.bulb else _stalk(spec, part)
+    if part.name == "roots":
+        return _roots(spec, part)
     if part.name == "calyx":
         return _calyx(spec, part)
     raise ValueError("Unknown produce surface")

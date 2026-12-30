@@ -1,4 +1,4 @@
-"""Export independently cacheable GLB and native kitchen specimens for Studio."""
+"""Export GLB and native whole produce models for Studio."""
 
 import json
 from hashlib import sha256

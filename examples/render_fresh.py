@@ -143,7 +143,39 @@ def catalog_comparison():
         view.save(DIRECTORY.parents[2] / f"docs/fresh-comparison{suffix}.webp", quality=95)
 
 
+def bulbs_comparison():
+    """Keep the crop alternatives and original grocery models in one metric view."""
+    family = ("garlic", "red_onion", "shallot")
+    places = [
+        ra.Place(food, ra.load(food, fidelity="L1"), (x, 0.085, 0))
+        for food, x in zip(family, (-0.157, 0, 0.145), strict=True)
+    ]
+    items = [s for s in _ITEMS if s.bulb]
+    gap = (0.43 - sum(s.diameter_mm / 1000 for s in items)) / (len(items) - 1)
+    x = -0.215
+    for i, s in enumerate(items):
+        r = s.diameter_mm / 2000
+        places.append(ra.Place(s.key, s.build(), (x + r, -0.066, 0), yaw=i * 0.57))
+        x += 2 * r + gap
+    native = ra.Visuals(
+        places,
+        light=rg.Light(
+            direction=(-0.48, -0.32, 1),
+            intensity=2.4,
+            radius=0.32,
+            softness=1.5,
+            fill=(0.14, 0.19, 0.22),
+            reflection=1.05,
+        ),
+    )
+    backdrop(native.scene)
+    camera = rg.Camera((0, -0.53, 0.456), (0, 0.003, 0.037), ortho_height=0.215, exposure=1.13)
+    view = area_view(rg.Renderer(1600, 720, shadow_size=2048), native, camera)
+    view.save(DIRECTORY.parents[2] / "docs/bulbs.webp", quality=95)
+
+
 if __name__ == "__main__":
+    bulbs_comparison()
     catalog_comparison()
     comparison()
     renderer = rg.Renderer(480, 400)

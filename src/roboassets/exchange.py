@@ -327,7 +327,7 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
-        if model.specimen and p.name in ("skin", "calyx", "stem"):
+        if model.specimen and p.name in ("skin", "calyx", "stem", "roots"):
             from .fruit_surface import glb_surface
 
             mesh, material, uv = glb_surface(model.specimen, p)

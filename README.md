@@ -456,7 +456,7 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
-[Compare whole fruit in 3D](http://localhost:3019/kitchens/produce/?specimen=vine) or [find a Roma tomato on the townhouse cutting board](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma). In **Fresh produce**, choose an object and a replacement, then use **Find in kitchen**. **Shuffle produce** changes the fruit without moving furniture or changing finishes. **Save recipe** keeps the chosen keys.
+[Compare 37 whole produce options in 3D](http://localhost:3019/kitchens/produce/?specimen=vine) or [find a Roma tomato on the townhouse cutting board](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma). In **Fresh produce**, choose an object and a replacement, then use **Find in kitchen**. **Shuffle produce** changes the fruit and vegetables without moving furniture or changing finishes. **Save recipe** keeps the chosen keys.
 
 Use `ra.kitchen(seed, produce=True)` to sample in Python. Filter by ingredient, size, mass or gripper opening with `ra.alternatives("tomato", grasp_mm=(38, 65))`. The [produce guide](docs/fresh.md) explains replay, contact geometry, estimated measurements and limitations. These are variants of whole ingredients. The catalog design count is unchanged.
 

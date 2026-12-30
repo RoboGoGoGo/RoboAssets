@@ -45,7 +45,7 @@ def test_food_filters_and_seed_order():
 
 
 @pytest.mark.parametrize("item", _ITEMS, ids=lambda x: x.key)
-def test_whole_fruit(item):
+def test_whole_produce(item):
     a = item.build()
     assert a.specimen == item.key and a.fidelity == "L1" and a.movable
     assert a.parts[0].mass_source.source == "estimated"

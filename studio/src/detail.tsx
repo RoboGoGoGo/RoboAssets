@@ -525,8 +525,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                           freshSlots[item.name][0]
                         }
                       >
-                        Compare whole fruit options in 3D{" "}
-                        <ArrowUpRight size={15} />
+                        Compare produce options in 3D <ArrowUpRight size={15} />
                       </a>
                     </p>
                   )}
