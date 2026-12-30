@@ -53,7 +53,7 @@ def main():
                 if args.rooms:
                     places = place_environment(ORDER[i])
                 else:
-                    room = residential(i) if args.homes else kitchen(plan_seed(i))
+                    room = residential(i) if args.homes else kitchen(plan_seed(i), produce=True)
                     places = [
                         p for p in room.places if p.name not in {"ceiling", "kitchen_enclosure"}
                     ]
@@ -91,7 +91,7 @@ def render(source, output):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 5
+    scene.cycles.samples = 16
     scene.cycles.use_denoising = True
     scene.render.resolution_x = 864
     scene.render.resolution_y = 576
