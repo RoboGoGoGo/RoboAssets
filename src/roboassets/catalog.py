@@ -4,7 +4,7 @@ from . import captures, collection, elements, softgoods
 from .assembly import assemble
 from .consumer import VESSELS
 from .drinkware import DRINKWARE
-from .finishes import BRASS, CITRUS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
+from .finishes import BRASS, CITRUS, INK, IVORY, MAPLE, OAK, RAIL, RED, STEEL, STONE, TEAL
 from .household import GOODS, household
 from .inventory import DESIGNS
 from .kitchen_knives import KNIVES
@@ -187,7 +187,7 @@ def item(kind="can", *, finish=None):
     if kind in RECIPES:
         return build_item(kind, finish)
     if finish is None:
-        finish = TEAL
+        finish = MAPLE if kind == "cutting_board" else TEAL
     if kind in GOODS:
         return household(kind, finish)
     if kind == "fruit":

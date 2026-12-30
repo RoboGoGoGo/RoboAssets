@@ -1446,6 +1446,10 @@
     }
   },
   "design": {
+    "cutting_board": {
+      "name": "J.K. Adams small reversible maple prep board J-TWO-1208/C",
+      "source": "https://www.jkadams.com/products/small-maple-reversible-prep-board-12x8"
+    },
     "oven": {
       "name": "GE JGSS66SELSS oven racks and gas range",
       "source": "https://www.geappliances.com/appliance/GE-30-Slide-In-Front-Control-Gas-Range-JGSS66SELSS"

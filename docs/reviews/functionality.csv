@@ -22,7 +22,7 @@ remote,remote,household,free,,0,pass,,household,simulation,5820,1,5,0,0,0,,0,0
 phone,phone,household,free,,0,pass,,household,simulation,1188,1,3,0,0,0,,0,0
 sponge,sponge,household,free,,0,pass,,household,products,600,1,2,0,0,0,,0,0
 parcel,parcel,household,free,,0,pass,,household,simulation,468,1,4,0,0,0,,0,0
-cutting_board,cutting_board,household,free,,0,pass,,household,products,1500,1,3,0,0,0,,0,0
+cutting_board,cutting_board,household,free,,0,pass,,household,simulation,972,0,1,1,0,0,,0,0
 cortado_mug,cortado_mug,drinkware,free,,0,pass,,kitchen,simulation,4544,0,1,0,0,0,,0,0
 porcelain_demitasse,porcelain_demitasse,drinkware,free,,0,pass,,kitchen,simulation,4736,0,1,0,0,0,,0,0
 stoneware_diner_mug,stoneware_diner_mug,drinkware,free,,0,pass,,kitchen,products,4544,0,1,0,0,0,,0,0
@@ -12365,13 +12365,13 @@ spica_spoke_gauge,spica_spoke_gauge,workshop_tools,articulated,,1,pass,,tools,si
 altair_dynamo_light,altair_dynamo_light,electronics,articulated,,3,pass,,electronics,simulation,35898,1,10,3,2,0,bottleDynamo,4,6
 orion_hand_cycle,orion_hand_cycle,electronics,articulated,,4,pass,,electronics,simulation,27616,1,15,8,4,0,crankCycle,4,6
 refrigerator_column,refrigerator_column,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,35520,1,13,4,4,0,chill,2,0
-refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,42120,1,11,2,2,0,chill,2,0
+refrigerator_top_freezer,refrigerator_top_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,84120,1,11,2,2,0,chill,4,0
 refrigerator_bottom_freezer,refrigerator_bottom_freezer,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,40716,1,12,3,3,0,chill,2,0
-refrigerator_french_door,refrigerator_french_door,refrigerators,articulated,refrigerator,3,pass,,kitchen,simulation,59664,1,11,2,2,0,chill,2,0
+refrigerator_french_door,refrigerator_french_door,refrigerators,articulated,refrigerator,3,pass,,kitchen,simulation,123708,1,11,2,2,0,chill,4,0
 refrigerator_four_door,refrigerator_four_door,refrigerators,articulated,refrigerator,4,pass,,kitchen,simulation,69048,1,9,2,2,0,chill,2,0
 refrigerator_side_by_side,refrigerator_side_by_side,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,55104,1,11,2,2,0,chill,2,0
 refrigerator_retro,refrigerator_retro,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,37320,1,9,2,2,0,chill,2,0
-refrigerator_panel_ready,refrigerator_panel_ready,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,30000,1,11,4,4,0,chill,2,0
+refrigerator_panel_ready,refrigerator_panel_ready,refrigerators,articulated,refrigerator,2,pass,,kitchen,simulation,77592,1,11,4,4,0,chill,4,0
 refrigerator_undercounter,refrigerator_undercounter,refrigerators,articulated,refrigerator,1,pass,,kitchen,simulation,28656,1,12,2,2,0,chill,2,0
 refrigerator_multi_zone,refrigerator_multi_zone,refrigerators,articulated,refrigerator,4,pass,,kitchen,simulation,61140,1,10,3,3,0,chill,2,0
 cabinet,cabinet,fixtures,articulated,,1,pass,,furniture,simulation,4692,1,8,0,0,0,,0,0
@@ -12382,7 +12382,7 @@ organizer,organizer,fixtures,fixed,,0,pass,,furniture,simulation,3372,1,3,0,0,0,
 rack,rack,fixtures,fixed,,0,pass,,furniture,simulation,22240,1,4,0,0,0,,0,0
 sideboard,sideboard,fixtures,articulated,,3,pass,,furniture,products,12060,1,8,0,0,0,,0,0
 oven,oven,fixtures,articulated,,9,pass,,kitchen,simulation,74100,1,5,0,0,0,heat,2,0
-microwave,microwave,fixtures,articulated,,1,pass,,kitchen,simulation,10224,1,7,0,0,0,microwave,14,12
+microwave,microwave,fixtures,articulated,,16,pass,,kitchen,simulation,25050,1,28,16,0,0,microwave,14,14
 dishwasher,dishwasher,fixtures,articulated,,9,pass,,kitchen,simulation,89100,1,18,6,0,0,wash,11,5
 sink,sink,fixtures,articulated,,3,pass,,kitchen,simulation,24120,1,5,0,0,0,water,13,0
 desk,desk,fixtures,articulated,,1,pass,,furniture,simulation,3036,1,3,0,0,0,,0,0
@@ -13603,7 +13603,7 @@ robot_cell_plinth,robot_cell_plinth,cell_equipment,fixed,,0,pass,,machinery,simu
 operator_pedestal,operator_pedestal,cell_equipment,fixed,,0,pass,,machinery,simulation,14676,1,10,0,0,0,,0,0
 cell_screen,cell_screen,cell_equipment,fixed,,0,pass,,machinery,simulation,12852,1,4,0,0,0,,0,0
 electric_kettle,electric_kettle,appliances,articulated,powered,2,pass,,kitchen,simulation,6636,1,6,0,0,0,heat,2,1
-slot_toaster,slot_toaster,appliances,articulated,powered,2,pass,,kitchen,simulation,7884,1,6,0,0,0,heat,2,1
+slot_toaster,slot_toaster,appliances,articulated,powered,3,pass,,kitchen,simulation,30924,1,8,0,0,0,heat,2,2
 waffle_iron,waffle_iron,appliances,articulated,powered,2,pass,,kitchen,simulation,8700,1,6,0,0,0,heat,2,1
 induction_hob,induction_hob,appliances,articulated,powered,1,pass,,kitchen,simulation,9336,1,5,0,0,0,heat,2,1
 espresso_machine,espresso_machine,appliances,articulated,powered,5,pass,,kitchen,simulation,59712,1,9,0,0,0,brew,8,1

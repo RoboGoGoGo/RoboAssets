@@ -8,7 +8,7 @@ The default model library contains **9,463 entries in 465 families**. Studio gro
 
 Studio also counts [17 active kitchen mechanisms](http://localhost:3019/?equipment=all) and [4 equipment previews](http://localhost:3019/?reuse=extended&equipment=all) separately. Each [review record](equipment.csv) identifies the closest comparison and the reason for activation or continued review.
 
-All 6,177 [Real Products](http://127.0.0.1:3019/?collection=products) IDs are Active. The [inspection of the 1,829 restored products](real-products.md) covers preview comparisons, native reset, grasp measurements and device controls. Individual issues remain visible.
+All 6,176 [Real Products](http://127.0.0.1:3019/?collection=products) IDs are Active. The [inspection of the 1,829 restored products](real-products.md) covers preview comparisons, native reset, grasp measurements and device controls. Individual issues remain visible.
 
 All [3,500 IKEA references](http://127.0.0.1:3019/?q=ikea) are active, including the [2,390-product assortment](http://127.0.0.1:3019/?q=ikea+assortment). Visibility is separate from review status. The [retained findings](../../src/roboassets/data/active_reviews.json) for 2,708 IKEA designs include 2,317 geometry or recipe reviews, 187 grasp flags, 133 photo reviews and 71 preview matches. Studio shows these on the detail page and stores them in saved pack metadata. Use `ra.catalog_review(name)` to retrieve the primary finding for an active or extended entry.
 

@@ -61,6 +61,12 @@ Dimensions and grip coordinates in the index are millimetres, mass is in grams, 
 
 The JSON schema for a keyed model or a filled multi-ring contour is `roboassets/8`. The reader checks the installed key against the appearance, physical dimensions, mass, contact hull and grasp sites. Existing models retain their serialization. GGG stores the native model and the key. A GLB carries the detailed visual mesh. Other exchange formats may simplify the contour into solid bands.
 
+## Check the support surface
+
+![Vine tomato, ruby plum and Bartlett pear at the same scale on the kitchen board](produce-board.webp)
+
+The kitchen `cutting_board` has a continuous top at 19 mm. Its rounded edge, four glued strips and end grain follow the [J.K. Adams reversible maple prep board](https://www.jkadams.com/products/small-maple-reversible-prep-board-12x8). This is a related design reference. The simulated board retains the existing 316 × 204 × 19 mm envelope and estimated 590 g mass. The reference measures 12 × 8 × ¾ inches. Both sides are flat and the L1 contact model approximates the bevel with three convex sections. An explicit custom finish replaces the maple. The surface supports rigid placement and grasping. Cutting and deformation are outside this simulation.
+
 ## Evidence and scope
 
 The 37 specimens across ten foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.

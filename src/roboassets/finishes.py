@@ -3,6 +3,7 @@
 from .model import Finish
 
 TEAL = Finish((24, 83, 87), 0.34, 0.16)
+MAPLE = Finish((220, 180, 135), 0.52, 0, "oak")
 OAK = Finish((180, 121, 71), 0.46, 0, "oak")
 RAIL = Finish((183, 126, 73), 0.46, 0, "oak_cross")
 STONE = Finish((217, 213, 201), 0.34, 0, "stone")

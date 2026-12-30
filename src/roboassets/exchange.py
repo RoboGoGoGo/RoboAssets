@@ -10,6 +10,7 @@ import numpy as np
 
 from .model import Asset, Part
 from .solids import body_frame
+from .surface_maps import surface_key
 from .surfaces import has_dimples
 
 _FORMATS = {
@@ -327,10 +328,10 @@ def _glb(model):
         kind, size, axis = primitive(p, False)
         profile = skin(p, panels.get(p.name))
         f = p.finish
-        if model.specimen and p.name in ("skin", "calyx", "stem", "roots"):
-            from .fruit_surface import glb_surface
+        if mapped := surface_key(model, p):
+            from .surface_maps import glb_surface
 
-            mesh, material, uv = glb_surface(model.specimen, p)
+            mesh, material, uv = glb_surface(mapped, p)
             add(mesh, p, p.name, material, uv)
             continue
         if recipe_name in collection.VISUALS:

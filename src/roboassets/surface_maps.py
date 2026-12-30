@@ -249,3 +249,52 @@ def textured_mesh(part):
     )
     mesh = tm.Trimesh(vertices=points, faces=faces, vertex_normals=normals, process=False)
     return mesh, material, uv
+
+
+def surface_key(asset, part):
+    """Mapped surfaces use identical geometry and base colour for GLB and RGB-D."""
+    if asset.specimen and part.name in ("skin", "calyx", "stem", "roots"):
+        return asset.specimen
+    if asset.name == "cutting_board" and part.name == "slab":
+        from .finishes import MAPLE
+
+        if part.finish == MAPLE:
+            return "cutting_board"
+    return None
+
+
+def _surface(key, part, coarse=False):
+    if key == "cutting_board":
+        from .prep_board import surface
+
+        return surface(part)
+    from .fruit_surface import surface
+
+    return surface(key, part, coarse)
+
+
+def glb_surface(key, part):
+    import trimesh as tm
+    from PIL import Image
+
+    p, f, n, uv, (base, normal, roughness) = _surface(key, part)
+    material = tm.visual.material.PBRMaterial(
+        name=f"{key}_{part.name}",
+        baseColorTexture=Image.fromarray(base),
+        normalTexture=None if normal is None else Image.fromarray(normal),
+        metallicRoughnessTexture=None if roughness is None else Image.fromarray(roughness),
+        metallicFactor=0,
+        roughnessFactor=part.finish.roughness / (0.8 if roughness is not None else 1),
+    )
+    return tm.Trimesh(vertices=p.copy(), faces=f, vertex_normals=n, process=False), material, uv
+
+
+@lru_cache(maxsize=96)
+def camera_surface(key, part, coarse):
+    import robographics as rg
+
+    p, f, n, uv, (base, _, roughness) = _surface(key, part, coarse)
+    coords = np.column_stack((uv[:, 0], 1 - uv[:, 1]))
+    mesh = rg.Mesh(p, f, n, uv=coords, texture=base, metallic_roughness=roughness)
+    gloss = part.finish.roughness / (0.8 if roughness is not None else 1)
+    return mesh, rg.Material((255, 255, 255), gloss)

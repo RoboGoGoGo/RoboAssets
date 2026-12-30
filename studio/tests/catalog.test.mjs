@@ -867,13 +867,13 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
 
 test("collections partition presets while preserving exact ID access and package choices", () => {
   const products = search({ collection: "products" });
-  assert.equal(products.length, 6173);
+  assert.equal(products.length, 6172);
   assert.equal(
     new Set(products.map((m) => m.quality.product_variants[0])).size,
     products.length,
   );
   assert(products.every((m) => m.product && m.quality.grade === "Q1"));
-  assert.equal(ids({ collection: "simulation" }).length, 15606);
+  assert.equal(ids({ collection: "simulation" }).length, 15607);
   assert.equal(ids({ collection: "parametric" }).length, 3448);
   for (const [id, collection] of [
     ["mustard_jar_90mm", "parametric"],

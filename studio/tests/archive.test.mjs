@@ -179,7 +179,8 @@ test("all inspected products are active and each shared construction has a varia
   assert.deepEqual(active, browse("all", "products"));
   // The collection view also merges packaging for the same SKU.
   const products = browse().filter((m) => m.quality.collection === "products");
-  assert.equal(products.length, 6177);
+  assert.equal(products.length, 6176);
+  assert(!products.some((m) => m.name === "cutting_board"));
   const { cards, counts } = groupModels(products, c.widths);
   assert.equal(counts.size, 123);
   const keys = cards.flatMap(

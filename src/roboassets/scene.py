@@ -9,6 +9,7 @@ import numpy as np
 from .drinkware import loop
 from .model import Asset, _vec, frame
 from .solids import body_frame
+from .surface_maps import surface_key
 
 
 @dataclass(frozen=True)
@@ -308,10 +309,10 @@ class Visuals:
                 ident = self.labels.setdefault(key, len(self.labels) + 1)
                 f = part.finish
                 local = frame(part.center)
-                if p.asset.specimen and part.name in ("skin", "calyx", "stem", "roots"):
-                    from .fruit_surface import camera_surface
+                if mapped := surface_key(p.asset, part):
+                    from .surface_maps import camera_surface
 
-                    mesh, material = camera_surface(p.asset.specimen, part, p.name in background)
+                    mesh, material = camera_surface(mapped, part, p.name in background)
                     live = self.scene.add(mesh, material, p.root @ local, instance=ident)
                     self._groups.setdefault(key, []).append((live, local))
                     self._members[(p.name, part.name)] = [(live, local)]

@@ -76,7 +76,11 @@ def test_inspected_products_are_available_with_original_findings():
     with (ROOT / "docs/reviews/real-products.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     products = {e.name: e for e in ra.search(collection="products", scope="active")}
-    assert len(products) == 6177 and not ra.search(collection="products", scope="archive")
+    assert len(products) == 6176 and not ra.search(collection="products", scope="archive")
+    # The rigid generic board had been linked to a package of thin plastic mats.
+    assert "cutting_board" not in products
+    assert ra.quality("cutting_board").references[0].scope == "design"
+    assert any(r.name == "cutting_board" for r in ra.search(scope="active"))
     assert len(rows) == len({r["id"] for r in rows}) == 1829
     for r in rows:
         entry = products[r["id"]]

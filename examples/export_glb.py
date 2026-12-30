@@ -13,6 +13,7 @@ import trimesh
 import roboassets as ra
 from roboassets.exchange import _glb
 from roboassets.series import MODULES, RECIPES
+from roboassets.trim import shells
 
 
 def _convert(entry):
@@ -23,9 +24,20 @@ def _convert(entry):
         raise ValueError(f"Lost geometry in {entry.name}")
     if not np.isfinite(scene.bounds).all() or np.any(scene.extents <= 0):
         raise ValueError(f"Invalid bounds for {entry.name}")
-    visible = [p for p in model.parts if p.visible]
-    x, y, z = np.min([p.center - p.half for p in visible], axis=0)
-    xmax, ymax, zmax = np.max([p.center + p.half for p in visible], axis=0)
+    # Custom shells can extend beyond their contact boxes, for example the
+    # domed espresso head, or sit inside them like the cylindrical oven pull.
+    details = shells(model)
+    bounds = []
+    for part in model.parts:
+        if not part.visible:
+            continue
+        if part.name in details:
+            vertices = details[part.name][0]
+            bounds.append((part.center + vertices.min(axis=0), part.center + vertices.max(axis=0)))
+        else:
+            bounds.append((part.center - part.half, part.center + part.half))
+    x, y, z = np.min([lo for lo, _ in bounds], axis=0)
+    xmax, ymax, zmax = np.max([hi for _, hi in bounds], axis=0)
     expected = [[x, z, -ymax], [xmax, zmax, -y]]
     np.testing.assert_allclose(scene.bounds, expected, atol=0.0001, err_msg=entry.name)
     return data

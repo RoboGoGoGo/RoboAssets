@@ -174,7 +174,41 @@ def bulbs_comparison():
     view.save(DIRECTORY.parents[2] / "docs/bulbs.webp", quality=95)
 
 
+def prep_scene():
+    """Show three specimens on the same kitchen support plane, at full scale."""
+    board = ra.load("cutting_board", fidelity="L1")
+    top = float(board.bounds[1, 2])
+    food = [ra.Place("board", board)]
+    for key, x, y in (
+        ("vine", 0.085, 0.017),
+        ("ruby_plum", -0.086, -0.009),
+        ("bartlett", -0.009, 0.034),
+    ):
+        food.append(ra.Place(key, ra.specimen_info(key).build(), (x, y, top)))
+    scene = ra.Visuals(
+        food,
+        light=rg.Light(
+            direction=(-0.6, -0.52, 1),
+            radius=0.22,
+            intensity=2.38,
+            softness=1.6,
+            fill=(0.21, 0.24, 0.27),
+            reflection=1.1,
+        ),
+    )
+    scene.scene.add(
+        rg.box((1, 1, 0.01)),
+        rg.Material((140, 148, 139), 0.68),
+        rg.pose((0, 0, -0.005)),
+        instance=99,
+    )
+    camera = rg.Camera((0.185, -0.52, 0.37), (0, 0, 0.041), ortho_height=0.285, exposure=1.13)
+    view = area_view(rg.Renderer(1296, 912, shadow_size=2048), scene, camera)
+    view.save(DIRECTORY.parents[2] / "docs/produce-board.webp", quality=95)
+
+
 if __name__ == "__main__":
+    prep_scene()
     bulbs_comparison()
     catalog_comparison()
     comparison()

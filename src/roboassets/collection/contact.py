@@ -18,6 +18,7 @@ def sectioned(name, part):
             "pbr_beef_steak",
         }
     return (name, part.name) in {
+        ("cutting_board", "slab"),
         ("pbr_spring_washer", "washer_0"),
         ("pbr_compression_spring", "tube_0"),
         ("pbr_folded_towel", "towel_0"),
@@ -26,7 +27,14 @@ def sectioned(name, part):
 
 
 def _sections(name):
-    if name in ("pbr_spring_washer", "pbr_compression_spring"):
+    if name == "cutting_board":
+        # Approximate the 1.6 mm eased perimeter, preserving the uninterrupted
+        # top plane and the bottom support for both sides of the board.
+        edge = 0.8 / 19
+        yield (0, 0, 0), (1, 1, 1 - 2 * edge)
+        for sign in (-1, 1):
+            yield (0, 0, sign * (1 - edge) / 2), (1 - 1.6 / 316, 1 - 1.6 / 204, edge)
+    elif name in ("pbr_spring_washer", "pbr_compression_spring"):
         # Preserve the central opening. Coordinates are fractions of full size.
         inside = 0.29 if name == "pbr_spring_washer" else 0.37
         depth = 0.5 - inside

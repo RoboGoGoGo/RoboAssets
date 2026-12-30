@@ -2,7 +2,7 @@
 
 [Active products](http://127.0.0.1:3019/?collection=products) · [Per-ID measurements and hashes](real-products.csv) · [Device and mesh checks](functionality.csv) · [Variant groups](../../studio/data/product-groups.json)
 
-All 6,177 Real Products IDs are visible in Active. This restores 1,829 existing records. Each retains its original review reason, including 1,119 geometry or product findings, 685 grasp findings and 25 preview comparisons. These reasons describe the primary finding. Several issues can occur together.
+All 6,176 Real Products IDs are visible in Active. This restores 1,829 existing records. Each retains its original review reason, including 1,119 geometry or product findings, 685 grasp findings and 25 preview comparisons. These reasons describe the primary finding. Several issues can occur together.
 
 ## Using a model
 

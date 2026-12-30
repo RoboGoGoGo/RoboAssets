@@ -10784,7 +10784,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `phone` | 74 × 152 × 10 | 180 | free | — | — |
 | `sponge` | 106 × 70 × 36 | 26 | free | — | [up&up Non-Scratch Scrub Multi-Surface Sponge](https://www.target.com/p/-/A-90429481) |
 | `parcel` | 211 × 153 × 102 | 580 | free | — | — |
-| `cutting_board` | 316 × 204 × 19 | 590 | free | — | [July Home Flexible Cutting Board](https://www.target.com/p/-/A-89782942) |
+| `cutting_board` | 316 × 204 × 19 | 590 | free | — | — |
 
 ## drinkware
 

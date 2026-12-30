@@ -43,3 +43,25 @@ def test_glb_uses_part_local_shells(name):
         np.testing.assert_allclose(surface.vertices, vertices, atol=1e-6)
         surface.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=8)
         assert surface.is_volume and surface.area_faces.min() > 0, key
+
+
+@pytest.mark.parametrize(
+    "name,detail",
+    [
+        ("oven", "pull"),
+        ("espresso_machine", "head"),
+        ("slot_toaster", "knob"),
+    ],
+)
+def test_export_checks_visual_shell_extents(name, detail):
+    tm = pytest.importorskip("trimesh")
+    from examples.export_glb import _convert
+
+    asset = ra.load(name)
+    entry = next(row for row in ra.search() if row.name == name)
+    scene = tm.load_scene(io.BytesIO(_convert(entry)), file_type="glb", process=False)
+    part = next(part for part in asset.parts if part.name == detail)
+    points = shells(asset)[detail][0]
+    assert not np.allclose(np.ptp(points, axis=0), part.size)
+    _, mesh = scene.graph[detail]
+    np.testing.assert_allclose(scene.geometry[mesh].vertices, points, atol=1e-6)

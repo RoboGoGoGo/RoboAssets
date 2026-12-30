@@ -188,9 +188,9 @@ Each preset belongs to one collection. The counts below include Extended Models 
 
 | Studio collection | Python key | Presets | Contents |
 | --- | --- | ---: | --- |
-| [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,177 | Direct examples with names and sources. The default [Active view](http://127.0.0.1:3019/?collection=products) groups shared constructions into 5,230 cards. [See how to select a variant](docs/reviews/real-products.md#using-a-model). |
+| [Real Products](http://127.0.0.1:3019/?reuse=all&collection=products) | `products` | 6,176 | Direct examples with names and sources. The default [Active view](http://127.0.0.1:3019/?collection=products) groups shared constructions into 5,230 cards. [See how to select a variant](docs/reviews/real-products.md#using-a-model). |
 | [Parametric Assets](http://127.0.0.1:3019/?reuse=all&collection=parametric) | `parametric` | 8,088 | Adjustable widths, interchangeable grips, storage cases and configurable trucks. |
-| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 15,594 | 11,169 base models including fixtures, robots and scene props, plus 2,400 [construction parts](docs/construction.md) and 2,025 [everyday props](docs/props.md). |
+| [Simulation Components](http://127.0.0.1:3019/?reuse=all&collection=simulation) | `simulation` | 15,595 | 11,170 base models including fixtures, robots and scene props, plus 2,400 [construction parts](docs/construction.md) and 2,025 [everyday props](docs/props.md). |
 
 ```python
 import roboassets as ra
@@ -275,7 +275,7 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.
 
-6,282 designs have direct product examples, including all 356 models from the retail supplement. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
+6,281 designs have direct product examples, including all 356 models from the retail supplement. Search by product name in Studio, `ra.search()` or `ra.designs()`. The [catalog](docs/catalog.md) links each name to its source. The names identify real examples of the modeled products. Shapes, dimensions and printed markings are approximate. A reference alone does not establish the identity of a photographed object. Older presets without a mapping return `None` for the product.
 
 ### Check the evidence for a model
 
@@ -283,9 +283,9 @@ The [catalog audit](docs/quality-0.21.0.zip) covers the 25,434 base presets acro
 
 | Evidence | Designs at default width | Presets |
 | --- | ---: | ---: |
-| Q1 · Direct product example | 6,282 | 6,282 |
-| Q0 · Related example only | 3,639 | 8,279 |
-| Q0 · No external source | 10,873 | 10,873 |
+| Q1 · Direct product example | 6,281 | 6,281 |
+| Q0 · Related example only | 3,653 | 8,293 |
+| Q0 · No external source | 10,860 | 10,860 |
 
 A [comparison](src/roboassets/data/comparisons.json) can describe a family, component, specimen or default size. For example, the 90 mm mustard jar has a direct product example. Its four other widths only point back to that example. Each assembled truck lists the chassis and body separately. The custom adapters use project-specific pin layouts. A manufacturer selling a similar connector cannot validate those layouts.
 

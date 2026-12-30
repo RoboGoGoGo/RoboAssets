@@ -1,6 +1,6 @@
 """Loose household goods. Design measurements below are millimetres, masses are kg."""
 
-from .finishes import BRASS, INK, IVORY, OAK, RAIL, RED, STEEL, STONE, TEAL
+from .finishes import BRASS, INK, IVORY, OAK, RED, STEEL, TEAL
 from .model import Asset, Finish, Part, Site
 
 # Each free object has one enclosing collision shape. Visual contours, latches,
@@ -356,8 +356,6 @@ def household(kind, finish):
         for i in range(12):
             detail(f"bar_{i}", (36 + i * 3.6, -33, 101.8), (1 + i % 3 * 0.7, 19, 0.4), INK)
     elif kind == "cutting_board":
-        detail("board", (0, 0, 9), (316, 204, 18), RAIL, 8)
-        for i in range(3):
-            detail(f"inlay_{i}", (18, 58 * (i - 1), 18), (256, 4, 2), finish, 0.8)
-        detail("grip", (-125, 0, 18), (23, 76, 2), STONE, 0.9)
+        # The entire working face is flush with the rigid contact envelope.
+        detail("slab", (0, 0, size[2] / 2), size, finish, 1.6)
     return Asset(kind, parts)
