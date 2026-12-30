@@ -462,9 +462,24 @@ class Visuals:
 
     def update(self, world, state=None):
         """Use the public observation and alias API. Body poses use principal axes at the center of mass."""
+        self._update(self._places, world, state)
+
+    def update_placements(self, world, names, state=None):
+        """Update a subset of an initialized scene, leaving other placements untouched.
+
+        Use update() first to apply the full reset. For recorded trajectories
+        with fixed scenery, pass every placement that can move at any tick.
+        """
+        selected = frozenset(names)
+        places = tuple(p for p in self._places if p.name in selected)
+        if len(places) != len(selected):
+            raise ValueError("Unknown visual placement")
+        self._update(places, world, state)
+
+    def _update(self, places, world, state):
         if state is None:
             state = world.observe()
-        for p in self._places:
+        for p in places:
             for j in p.asset.joints:
                 key = f"{p.name}.{j.name}"
                 self._move(key, p.root @ j.transform(state[world.key(key, "q")]))
