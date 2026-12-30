@@ -1,3 +1,4 @@
+import { racks, type Rack } from "../../browser/wash.ts";
 import { bindDevice, type Device } from "../../browser/devices.ts";
 import type { Library, Plan } from "./kitchen.ts";
 
@@ -9,13 +10,25 @@ export function kitchenDevices(lib: Library, plan: Plan) {
     counter?: Device;
     oven?: Device;
     sink?: Device;
+    dishwasher?: Device;
+    rackStock?: Rack[];
   } = {};
   for (const row of plan.rows) {
     const { name, controls } = lib.models[row.model];
+    if (name === "dishwasher")
+      devices.rackStock = racks.filter((r) =>
+        plan.inventory.some(
+          ({ base, carrier }) =>
+            carrier?.[0] === row.name &&
+            carrier[1] === r &&
+            plan.rows.some((item) => item.name === base.name),
+        ),
+      );
     const cold = name.startsWith("refrigerator_");
     // A separate coffee grinder can share the counter with the station.
     if (
       !cold &&
+      name !== "dishwasher" &&
       name !== "sink" &&
       name !== "oven" &&
       !(
@@ -38,7 +51,11 @@ export function kitchenDevices(lib: Library, plan: Plan) {
     );
     if (device)
       devices[
-        name === "sink" || name === "oven" ? name : cold ? "cold" : "counter"
+        name === "dishwasher" || name === "sink" || name === "oven"
+          ? name
+          : cold
+            ? "cold"
+            : "counter"
       ] = device;
   }
   return devices;

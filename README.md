@@ -1538,12 +1538,22 @@ print(state[world.key("micro.door", "q")])
 Run `python examples/appliances.py` to reproduce the [door and rack animation](docs/appliances.webp). In Studio, click a pull or use Motion preview to open the door. Select a rack to extend it. Closing the dishwasher retracts the baskets first. Use Operate to press keys and Reset device to return to rest.
 
 ```python
-wash = ra.Device("dishwasher")
-wash.press("Quick")
-wash.press("Start")
-print(wash.screen)  # Wash
-wash.press("Stop")
+unit = ra.Device("dishwasher", dt=0.005)
+unit.step({"door": 24}, steps=200)
+unit.step({"lower_rack": 14, "upper_rack": 14}, steps=120)
+unit.wash.load("plate")
+unit.wash.load("cup")
+unit.step({"lower_rack": -14, "upper_rack": -14}, steps=120)
+unit.step({"door": -24}, steps=200)
+unit.step({"door": 0, "lower_rack": 0, "upper_rack": 0})
+unit.press("Quick")
+unit.press("Start")
+print(unit.screen, len(unit.wash.jets()))  # Wash 8
+unit.step(steps=6000)
+print(unit.screen, unit.wash.dishes["plate"].clean)  # Clean True
 ```
+
+In the [Studio dishwasher](http://127.0.0.1:3019/?id=dishwasher), extend each rack and load it. Choose **Close door**, **Quick** and **Run wash**. The cutaway shows the spray with the door physically closed. Opening the door pauses the timer. Extend the baskets after drying to unload. In [kitchen 20](http://127.0.0.1:3019/kitchens/?seed=20), choose **Inspect dishwasher** to use the same controls with the installed dishes.
 
 [Appliance references and limitations](docs/reviews/appliances.md) describes the real products, joint travel, rack support proxies and accelerated cycle model. The [functional appliances](#functional-appliances) section covers electrical loads, heating and flow.
 

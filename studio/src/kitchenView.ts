@@ -1,3 +1,5 @@
+import { dishwasherDetails } from "./dishwasherDetails.ts";
+import type { Rack, WashView } from "../../browser/wash.ts";
 import type { Water } from "../../browser/water.ts";
 import { applianceDetails } from "./applianceDetails.ts";
 import { sinkWater } from "./sinkWater.ts";
@@ -160,12 +162,28 @@ export async function buildRoom(
     });
     if (key.startsWith("door")) storageDoors.push(node);
   }
+  const dishwasher = instances.get("dishwasher");
+  const stock: Record<Rack, T.Object3D[]> = { lower_rack: [], upper_rack: [] };
+  for (const { base, carrier } of plan.inventory) {
+    const article = instances.get(base.name);
+    if (
+      article &&
+      carrier?.[0] === "dishwasher" &&
+      (carrier[1] === "lower_rack" || carrier[1] === "upper_rack")
+    )
+      stock[carrier[1]].push(article);
+  }
+  const wash =
+    dishwasher &&
+    actions.has("dishwasher / door") &&
+    dishwasherDetails(dishwasher, stock);
   let levels: Record<string, number> = {};
   function pose(
     action: string,
     value: number,
     cookingLevels: Record<string, number> = {},
     waterState?: Water,
+    washState?: WashView,
   ) {
     levels = { [action]: value, ...cookingLevels };
     if (value && / \/ (upper|lower)_rack$/.test(action)) {
@@ -177,6 +195,19 @@ export async function buildRoom(
       levels["sink / litres"] ?? 0,
       waterState,
     );
+    if (wash) {
+      const interior = wash(
+        {
+          door: levels["dishwasher / door"],
+          lower_rack: levels["dishwasher / lower_rack"],
+          upper_rack: levels["dishwasher / upper_rack"],
+          spray_arm: levels["dishwasher / spray_arm"],
+        },
+        washState,
+      );
+      for (const { node } of actions.get("dishwasher / door")!.moving)
+        node.visible = !interior;
+    }
     const toast = levels["slot_toaster / control"];
     if (toast) levels["slot_toaster / carriage"] = toast;
     if (espresso) {
@@ -436,6 +467,14 @@ export function kitchenView(
       draw();
       return { actions: room.actions, cooking: room.cooking };
     },
+    inspectDishwasher() {
+      const washer = current?.root.getObjectByName("dishwasher");
+      if (!washer) return;
+      washer.localToWorld(controls.target.set(0, 0.45, 0.12));
+      washer.localToWorld(camera.position.set(0.35, 0.96, 1.85));
+      controls.update();
+      draw();
+    },
     inspectMachine() {
       const machine = current?.machine;
       if (!machine) return;
@@ -452,8 +491,9 @@ export function kitchenView(
       t: number,
       levels: Record<string, number>,
       waterState?: Water,
+      washState?: WashView,
     ) {
-      current?.pose(key, t, levels, waterState);
+      current?.pose(key, t, levels, waterState, washState);
       if (current && vesselsVisible !== !!waterState?.placed) {
         vesselsVisible = !!waterState?.placed;
         const sink = current.root.getObjectByName("sink");

@@ -1402,3 +1402,20 @@
 .plan-key span:last-child::before {
   background: #27364d;
 }
+.dishwasher-panel {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.dishwasher-panel progress {
+  display: block;
+  width: 100%;
+  accent-color: #087e80;
+}
+.dishwasher-panel .robot-poses {
+  margin: 8px 0 4px;
+}
+.dishwasher-panel p {
+  color: var(--muted);
+  margin: 6px 0 0;
+}

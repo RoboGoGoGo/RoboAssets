@@ -110,6 +110,7 @@ export function releaseObject(object: T.Object3D) {
   const textures = new Set<T.Texture>();
   object.traverse((node) => {
     if (node instanceof T.Mesh || node instanceof T.Line) {
+      if (node instanceof T.InstancedMesh) node.dispose();
       node.geometry.dispose();
       for (const m of Array.isArray(node.material)
         ? node.material

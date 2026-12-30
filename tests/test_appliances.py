@@ -202,3 +202,84 @@ def test_door_clears_body_and_stowed_racks(name):
                 # The flexible seal meets the tub lip over the final 2 degrees.
                 assert (part.name, body[i].name) == ("gasket", "floor") and angle < 0.035
                 assert not part.collision
+
+
+def test_guided_dishes_follow_racks_and_receive_only_powered_stages():
+    unit = ra.Device("dishwasher", dt=0.005)
+    unit.step({"spray_arm": 0.03})
+    assert unit.step()["spray_arm.effort"] == pytest.approx(0.03)
+    unit.reset()
+    wash = unit.wash
+
+    def pose(**q):
+        world = unit.world
+        state = world.state_dict()
+        for name, value in q.items():
+            state["state"][world.key("device." + name, "q")] = value
+        world.restore(state)
+        unit.step()
+
+    with pytest.raises(ValueError, match="lower_rack"):
+        wash.load("plate")
+    pose(door=pi / 2, lower_rack=0.364, upper_rack=0.32)
+    for dish in ("plate", "cup"):
+        wash.load(dish)
+    for k in np.linspace(1, 0, 6):
+        pose(lower_rack=0.364 * k, upper_rack=0.32 * k)
+        plate, cup = wash.placements()
+        np.testing.assert_allclose(
+            plate.bounds[0], [-0.237, 0.104 - 0.364 * k - 0.106, 0.242], atol=1e-8
+        )
+        np.testing.assert_allclose(
+            cup.bounds[0], [0.064, 0.065 - 0.32 * k - 0.042, 0.542], atol=1e-8
+        )
+    pose(door=0)
+    unit.press("Quick")
+    unit.press("Start")
+    state = unit.step(steps=80)
+    assert state["spray_arm.q"] > 0.2
+    assert len(wash.jets()) == 8
+    jets = [p for p in unit.snapshot().asset.parts if p.name.startswith("spray_")]
+    assert len(jets) == 8 and not any(p.collision for p in jets)
+    for a, b in wash.jets():
+        assert a[2] == pytest.approx(0.201)
+        assert a[2] < b[2] <= 0.765
+    pose(door=pi / 2, upper_rack=0.32)
+    assert unit.screen == "Paused" and not wash.jets()
+    partial = wash.unload("cup")
+    assert 0 < partial.washed < 1 and partial.wet == 1 and not partial.rinsed
+    before = unit.remaining
+    unit.step(steps=15)
+    assert before == unit.remaining
+    pose(door=0, upper_rack=0)
+    unit.press("Start")
+    unit.step(steps=2600)
+    assert unit.screen == "Rinse" and wash.jets()
+    assert wash.dishes["cup"] == partial
+    unit.step(steps=2000)
+    assert unit.screen == "Dry" and not wash.jets()
+    assert wash.dishes["plate"].clean and 0 < wash.dishes["plate"].wet < 1
+    unit.step(steps=1500)
+    assert unit.screen == "Clean" and not unit.running
+    assert unit.remaining == 0
+    assert wash.dishes["plate"].wet == pytest.approx(0, abs=1e-8)
+    pose(door=pi / 2, lower_rack=0.364)
+    assert wash.unload("plate").clean
+    assert wash.placements()[0].bounds[0, 2] == pytest.approx(0.9)
+    unit.press("Start")
+    assert not unit.running and not wash.jets()
+    unit.reset()
+    assert not any(d.loaded or d.clean for d in unit.wash.dishes.values())
+
+
+def test_dishwasher_power_loss_interrupts_spray():
+    unit = ra.Device("dishwasher")
+    unit.press("Start")
+    assert unit.wash.spraying
+    state = unit.world.state_dict()
+    state["state"][unit.world.key("device.supply", "charge")] = 0
+    unit.world.restore(state)
+    before = unit.remaining
+    unit.step(steps=3)
+    assert unit.screen == "Paused" and unit.remaining == before
+    assert not unit.wash.jets()

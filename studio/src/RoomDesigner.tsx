@@ -65,9 +65,22 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   );
   const oven = useKitchenDevice(devices.oven, action, amount);
   const sink = useKitchenDevice(devices.sink, action, amount);
+  const [inspectWash, focusWash] = useState(false);
+  const washer = useKitchenDevice(
+    devices.dishwasher,
+    action,
+    amount,
+    () => {
+      focusWash(true);
+      view.current?.inspectDishwasher();
+      canvas.current?.scrollIntoView({ block: "start" });
+    },
+    devices.rackStock,
+  );
   const pans = useMemo(() => pansOnHob(lib, arranged), [lib, arranged]);
   const fridge = useKitchenDevice(devices.cold, action, amount);
   const station = useKitchenDevice(devices.counter, action, amount, () => {
+    focusWash(false);
     view.current?.inspectMachine();
     canvas.current?.scrollIntoView({ block: "start" });
   });
@@ -75,7 +88,12 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   // current dial state, including the other tap when adjusting a mix.
   const dials = useRef<Record<string, (value: number) => void>>({});
   useEffect(() => {
-    dials.current = { ...station?.dials, ...sink?.dials, ...oven?.dials };
+    dials.current = {
+      ...washer?.dials,
+      ...station?.dials,
+      ...sink?.dials,
+      ...oven?.dials,
+    };
   });
   const [notice, message] = useState("Loading 3D preview…");
   useEffect(() => {
@@ -143,7 +161,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
   const placed = sink?.water?.placed;
   useEffect(() => {
-    if (placed) canvas.current?.scrollIntoView({ block: "start" });
+    if (placed) {
+      focusWash(false);
+      canvas.current?.scrollIntoView({ block: "start" });
+    }
   }, [placed]);
   useEffect(() => view.current?.reach(stage), [stage, observer]);
   useEffect(
@@ -156,8 +177,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           ...station?.levels,
           ...oven?.levels,
           ...sink?.levels,
+          ...washer?.levels,
         },
         sink?.water,
+        washer?.wash,
       ),
     [
       action,
@@ -167,6 +190,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       oven?.levels,
       sink?.levels,
       sink?.water,
+      washer?.levels,
+      washer?.wash,
     ],
   );
   useEffect(
@@ -250,10 +275,12 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             </button>
             {notice && <span role="status">{notice}</span>}
           </div>
+          {actions.length > 0 && inspectWash && washer?.panel}
           {actions.length > 0 &&
             devices.counter?.id === "espresso_machine" &&
             station?.panel}
           {actions.length > 0 && sink?.panel}
+          {actions.length > 0 && !inspectWash && washer?.panel}
           {observer && (
             <p className="scene-help">
               Tap a door or drawer to open or close it. Drag a fixture to adjust
@@ -434,6 +461,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               oven?.levels,
               sink?.levels,
               sink?.water,
+              washer?.levels,
+              washer?.wash,
               stage,
               storage,
               roof,

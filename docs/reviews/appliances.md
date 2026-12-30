@@ -20,9 +20,25 @@ Select **Open Lower rack** or **Open Upper rack** in Studio. The front folds dow
 
 **Quick**, **Normal** and **Heavy** select accelerated 30, 60 and 90 second programs. **Run wash** starts or resumes. Opening the door pauses the program. **Stop** cancels it. Wire floors and walls use continuous contact proxies for stable placement on `basket_0` and `basket_1`. The dividers and cutlery caddy are visual details. The dispenser lid and rollers stay fixed to their parent parts.
 
+[Load the standalone dishwasher](http://127.0.0.1:3019/?id=dishwasher) by extending a rack and choosing **Load lower rack** for the plate or **Load upper rack** for the cup. The worktop holds unloaded articles. Each rack keeps its own wash, rinse and wetness estimates. Unloading preserves those values. A dish that misses part of a stage can finish with a **Partial** result. Reset restores the original soiled articles. [Furnished kitchens](../kitchen-design.md#dishwasher-controls) use the existing stock when available.
+
+![Studio dishwasher operating in cutaway view](dishwasher-wash.png)
+
+The operating views update the existing Active `dishwasher` from `4783c2c`. Native and Studio checks covered rest, both extended racks, closed-door spray, interruption, resumption and clean unloading. The released geometry and preview are unchanged. The control audit now lists all nine native joints and five mesh keys. The design remains a generic comparison with the Bosch reference. Its fascia, handle, worktop and load positions differ from the reference photos.
+
+| Verified dishwasher artifact | SHA-256 |
+| --- | --- |
+| GLB | `57e44118f43977c594c3990ecfa3c6f21797158e7066530551d7669f1c814e2c` |
+| GGG | `7a1ac9634e2de4ca462ee00f9b354be27a8f98808d0aab598f376fac947bc414` |
+| WebP preview | `27a3e2754e9952cb7ba61579ddd4d5a6a5a673bd3964af73f1b4139c98443f7b` |
+
 ## Simulation scope
 
-Both models have spring keys with 1.8 mm of travel. `Device` reads physical press and release thresholds, runs the timer and switches a lumped electrical and thermal load with a door cutoff. Studio animates the turntable or wash arm during operation. Native `turntable` and `spray_arm` joints each accept one revolution of manual travel. The models do not simulate water jets, detergent, drying, food temperature or cleaning performance.
+Both models have spring keys with 1.8 mm of travel. `Device` reads physical press and release thresholds, runs the timer and switches a lumped electrical and thermal load with a door cutoff. Studio animates the microwave turntable. Its native joint accepts one revolution of manual travel. Food temperature is omitted.
+
+The dishwasher arm reverses within its one-turn hinge range. The controller estimates eight vertical jets from nozzle positions and clips them at the tub ceiling or a dish footprint. Spray runs for the wash and rinse stages, then stops for the last quarter of the program. Exposure and drying are fractions of powered stage time. Detergent chemistry, splash contacts, drainage, air flow and measured cleaning performance are outside this model.
+
+In Python, `unit = ra.Device("dishwasher")` exposes `unit.wash.load("plate")` and `unit.wash.load("cup")`. Use `unload` with the same names. Both operations require at least 99% door travel and 95% travel of the corresponding rack. Inspect `unit.wash.dishes` for condition, `unit.wash.jets()` for outlet and endpoint pairs in metres, and `unit.wash.placements()` for guided poses. The visual water columns in `unit.snapshot()` have no collision. For free-body manipulation, see the [gripper trials](../kitchen-design.md).
 
 [Working animation](../appliances.webp) · [Joint and controller tests](../../tests/test_appliances.py) · [Studio cycle tests](../../studio/tests/devices.test.mjs) · [Kitchen assembly tests](../../studio/tests/kitchen.test.mjs)
 

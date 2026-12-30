@@ -65,7 +65,7 @@ def _origin(name):
         "oven": "Two sliding wire racks with solid support proxies, temperature and timer dials and four hob controls. Gas conversion in furnished kitchens.",
         "sink": "Two quarter-turn valves, swivel spout and strainer. Estimated inlet temperatures and hydraulic flow. No spray or splashing.",
         "microwave": "Screened door, glass tray and physical keypad. Simplified timer and heat load. No food simulation.",
-        "dishwasher": "Drop front, two sliding wire racks, spray arm and physical keys. Continuous rack support proxies. Accelerated cycles without water simulation.",
+        "dishwasher": "Drop front, two sliding wire racks, spray arm and physical keys. Guided rack loading, rotating spray and accelerated wash, rinse and dry estimates. Continuous rack supports. No detergent or fluid solver.",
     }.get(name, "")
     if name == "refrigerator" or name in lib.refrigerators.DESIGNS:
         note = "Glass shelves with molded supports. Component comparisons only. Fixed shelf positions and simplified cooling."

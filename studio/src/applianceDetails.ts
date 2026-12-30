@@ -1,5 +1,7 @@
 import { cupUnderJets, type Coffee } from "../../browser/devices.ts";
 import type { Water } from "../../browser/water.ts";
+import { dishwasherDetails } from "./dishwasherDetails.ts";
+import type { WashView } from "../../browser/wash.ts";
 import { sinkWater } from "./sinkWater.ts";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -10,6 +12,7 @@ export function applianceDetails(
   id: string,
   root: T.Object3D,
   nodes: Map<string, T.Object3D>,
+  doorParts: string[] = [],
 ) {
   const details = new T.Group();
   details.name = "appliance_detail";
@@ -301,6 +304,24 @@ export function applianceDetails(
           ring.visible = q[key] > 0;
           (ring.material as T.Material).opacity = 0.7 * (q[key] ?? 0);
         }
+      },
+    };
+  } else if (id === "dishwasher") {
+    const show = dishwasherDetails(details);
+    root.add(details);
+    return {
+      details,
+      replaced,
+      update(
+        _on: boolean,
+        _volume: number,
+        q: Record<string, number>,
+        _water?: Water,
+        _coffee?: Coffee,
+        wash?: WashView,
+      ) {
+        replaced.clear();
+        if (show(q, wash)) for (const name of doorParts) replaced.add(name);
       },
     };
   } else if (id === "sink") {

@@ -1,4 +1,12 @@
 import {
+  emptyWash,
+  handleLoad,
+  racks,
+  washActions,
+  washInterval,
+  washTime,
+} from "./wash.ts";
+import {
   advanceWater,
   drySink,
   waterActions,
@@ -478,6 +486,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
     add("+30 s", "key_12");
     add("Stop", "key_13");
   } else if (model.name === "dishwasher" && parts.has("key_4")) {
+    for (const action of washActions) add(action);
     ["Quick", "Normal", "Heavy", start, "Stop"].forEach((key, i) =>
       add(key, "key_" + i),
     );
@@ -632,6 +641,7 @@ export type Device = NonNullable<ReturnType<typeof bindDevice>>;
 export function initial() {
   return {
     water: drySink(),
+    wash: emptyWash(),
     coffee: { reservoir: 1000, cupX: 0 as number | null },
     running: false,
     port: 0,
@@ -829,6 +839,8 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     }
     return s;
   }
+  if (d.id === "dishwasher" && washActions.includes(k))
+    return { ...s, ...handleLoad(s.wash, k, q) };
   if (d.id === "dishwasher" && ["Quick", "Normal", "Heavy"].includes(k)) {
     if (!s.running) {
       s.source = k;
@@ -991,9 +1003,6 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     s.seconds = Math.min(5999, Math.ceil(s.seconds) * 10 + Number(k));
   return s;
 }
-function washTime(s: State) {
-  return s.source === "Quick" ? 30 : s.source === "Heavy" ? 90 : 60;
-}
 export function faucet(q: Positions) {
   const hot = q.hot ?? 0;
   // Run water defaults to the cold tap until a mix is selected.
@@ -1118,6 +1127,14 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
     const target = open ? 0 : (setting + s.coolingOffset - 20) * level;
     s.value = target + (s.value - target) * Math.exp(-delta / 4);
   }
+  if (d.id === "dishwasher") {
+    const seconds = washTime(s);
+    s.wash = washInterval(
+      s.wash,
+      s.elapsed / seconds,
+      (s.elapsed + delta) / seconds,
+    );
+  }
   s.elapsed += delta;
   electronicTick(d, s, delta);
   if (timer) s.seconds = Math.max(0, s.seconds - delta);
@@ -1235,8 +1252,14 @@ export function readout(d: Device, s: State, q: Positions): string {
     case "wash":
       if (d.id === "dishwasher" && d.joints.spray_arm) {
         if (!on)
-          return s.message === "Complete"
-            ? "Clean"
+          return s.elapsed >= washTime(s) - 1e-8
+            ? racks.some(
+                (r) =>
+                  s.wash[r].loaded &&
+                  Math.min(s.wash[r].washed, s.wash[r].rinsed) < 0.999999,
+              )
+              ? "Partial"
+              : "Clean"
             : s.elapsed
               ? "Paused"
               : s.source || "Normal";
@@ -1309,8 +1332,9 @@ export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
       const t =
         rotor === "turntable"
           ? s.elapsed / 10
-          : Math.min(s.elapsed, washTime(s) * 0.75) / 2;
-      out[rotor] = t % 1;
+          : 1 -
+            Math.abs(1 - ((Math.min(s.elapsed, washTime(s) * 0.75) / 2) % 2));
+      out[rotor] = rotor === "turntable" ? t % 1 : t;
     }
     return out;
   }

@@ -2205,3 +2205,43 @@ test("independent sink taps mix, fill and stop", () => {
   assert.equal(pose(d, full, q).hot, 0);
   assert.equal(press(d, full, "Empty basin", q).value, 0);
 });
+
+test("dishwasher tracks interrupted loads and stages across long and short steps", () => {
+  const d = device("dishwasher");
+  const open = { door: 1, lower_rack: 1, upper_rack: 1 };
+  const start = initial();
+  for (const q of [
+    {},
+    { door: 1 },
+    { upper_rack: 1 },
+    { door: 1, upper_rack: 0.5 },
+  ])
+    assert(!press(d, start, "Load upper rack", q).wash.upper_rack.loaded);
+  const one = press(d, start, "Load lower rack", open);
+  const loaded = press(d, one, "Load upper rack", open);
+  assert(!start.wash.lower_rack.loaded);
+  const on = press(d, press(d, loaded, "Quick", {}), "Run wash", {});
+  const partial = advance(d, on, 6.25, {});
+  assert.equal(partial.wash.upper_rack.washed, 0.5);
+  const paused = advance(d, partial, 20, open);
+  assert.equal(paused.elapsed, 6.25);
+  assert(!paused.running);
+  const removed = press(d, paused, "Unload upper rack", open);
+  const rinse = advance(d, press(d, removed, "Run wash", {}), 10, {});
+  assert.equal(readout(d, rinse, {}), "Rinse");
+  assert.equal(rinse.wash.upper_rack.washed, 0.5);
+  assert.equal(rinse.wash.upper_rack.rinsed, 0);
+  const late = press(d, advance(d, rinse, 0, open), "Load upper rack", open);
+  const done = advance(d, press(d, late, "Run wash", {}), 60, {});
+  assert.equal(readout(d, done, {}), "Partial");
+  assert.equal(done.wash.lower_rack.wet, 0);
+  assert.equal(done.wash.lower_rack.rinsed, 1);
+  assert.equal(done.wash.upper_rack.washed, 0.5);
+  const repeated = advance(d, press(d, done, "Run wash", {}), 30, {});
+  assert.equal(readout(d, repeated, {}), "Clean");
+  assert.deepEqual(repeated.wash, advance(d, on, 30, {}).wash);
+  const stop = press(d, partial, "Stop", {});
+  assert(
+    !stop.running && stop.elapsed === 0 && stop.wash.upper_rack.washed === 0.5,
+  );
+});

@@ -1,3 +1,4 @@
+import { washView } from "../../browser/wash.ts";
 import { advance, initial, press } from "../../browser/devices.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -157,7 +158,37 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       assert.equal(appliances.length, 1);
       const [device] = appliances;
       const controls = lib.models[device.model].controls;
-      const { counter, cold, oven, sink } = kitchenDevices(lib, p);
+      const { counter, cold, oven, sink, dishwasher, rackStock } =
+        kitchenDevices(lib, p);
+      const loaded = initial();
+      for (const rack of rackStock) loaded.wash[rack].loaded = true;
+      const active = advance(
+        dishwasher,
+        press(dishwasher, loaded, "Run wash", {}),
+        2,
+        {},
+      );
+      const spray = room.root.getObjectByName("wash_spray");
+      room.pose("", 0, {}, undefined, washView(active));
+      assert(!door.visible && spray.visible && spray.count === 256);
+      room.pose("dishwasher / upper_rack", 1, {}, undefined, washView(active));
+      assert(door.visible && !spray.visible);
+      const out = press(dishwasher, loaded, "Unload upper rack", {
+        door: 1,
+        upper_rack: 1,
+      });
+      room.pose("dishwasher / upper_rack", 1, {}, undefined, washView(out));
+      const articles = p.inventory
+        .filter(
+          (i) =>
+            i.carrier?.[0] === "dishwasher" && i.carrier[1] === "upper_rack",
+        )
+        .map((i) => room.root.getObjectByName(i.base.name))
+        .filter(Boolean);
+      assert(articles.every((a) => !a.visible));
+      room.pose("", 0);
+      assert(articles.every((a) => a.visible));
+      assert(!spray.visible && door.visible);
       assert(oven.actions.includes("Preheat"));
       assert(sink.actions.includes("Run water"));
       assert.deepEqual(Object.keys(pansOnHob(lib, p)).sort(), [

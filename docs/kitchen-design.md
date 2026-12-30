@@ -57,6 +57,12 @@ The independent valve joints are `front_left`, `rear_left`, `rear_right` and `fr
 
 The saucepan lid is an independent rigid body named `pbr_hemlagad_saucepan_lid`. Its knob has `left_side` and `right_side` grasp sites. Use `pan, lid = ra.split_lid(place)` for a separate saucepan or enameled Dutch oven. Stored cookware stays assembled. The split preserves the total mass with estimated lid masses of 210 g and 1.45 kg respectively. The lid uses a polygonal contact shape. The pan uses a closed box and the burner grates share a flat support collider. Heat stays in the zone when cookware moves. The model omits combustion chemistry, liquid transfer, heating food and cutting. A robot still needs a controller to manipulate the equipment.
 
+## Dishwasher controls
+
+In [kitchen 20](http://localhost:3019/kitchens/?seed=20), choose **Inspect dishwasher** to frame the appliance. Extend either rack to unload or reload its dishes as a group. The kitchen keeps unloaded articles off scene and shows their condition under **Outside**. A rack without installed dishes uses a guided plate or cup. Reset returns the kitchen to its initial load.
+
+Select **Close door** to retract both racks and close the front. Choose **Quick** and **Run wash** for a 30-second cycle. **Show exterior** restores the front during the cycle. **Show interior** reveals the arm and jets without opening the latch. Opening the door or pulling out a rack pauses the cycle. Close the door and choose **Run wash** to resume, or **Stop** to cancel. Progress is local to this session.
+
 ## Oven and sink controls
 
 In a furnished kitchen, choose either oven rack under the fixture selector and move the travel slider. The door opens to give the shelf clearance. Return the shelf before selecting **Preheat**. The two oven sliders set temperature and cycle length. The stovetop reports whether each burner has a pan.

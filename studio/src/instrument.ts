@@ -1,3 +1,4 @@
+import type { WashView } from "../../browser/wash.ts";
 import type { Water } from "../../browser/water.ts";
 import * as T from "three";
 import type { Device, Coffee } from "../../browser/devices.ts";
@@ -6,6 +7,7 @@ import { vector } from "./geometry.ts";
 
 export type Feedback = {
   water?: Water;
+  wash?: WashView;
   coffee?: Coffee;
   text: string;
   on: boolean;

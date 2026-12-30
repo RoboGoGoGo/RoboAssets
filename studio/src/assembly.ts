@@ -218,7 +218,14 @@ export function createAssembly(
     seam.frustumCulled = false;
     group.add(seam);
   }
-  const supplement = device && applianceDetails(asset.name, root, nodes);
+  const supplement =
+    device &&
+    applianceDetails(
+      asset.name,
+      root,
+      nodes,
+      native?.parts.filter((p) => p.link === "door").map((p) => p.name),
+    );
   const panel = device && instrument(device, asset, root, nodes, offsets, bind);
   // Capture isolated emitter materials before applying user finishes.
   for (const part of native?.parts ?? [])
@@ -247,6 +254,7 @@ export function createAssembly(
         pose.fractions,
         pose.feedback?.water,
         pose.feedback?.coffee,
+        pose.feedback?.wash,
       );
     }
     const f = pose.fractions;

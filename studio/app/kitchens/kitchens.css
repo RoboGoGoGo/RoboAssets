@@ -212,3 +212,13 @@
 .espresso-controls > button:last-child {
   align-self: flex-end;
 }
+.kitchen-fields .dishwasher-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  width: 100%;
+}
+.kitchen-fields .dishwasher-panel progress {
+  width: 120px;
+}

@@ -1,3 +1,5 @@
+import { washActions, washView } from "../../browser/wash";
+import { DishwasherPanel } from "./DishwasherPanel";
 import { waterMoving, waterActions } from "../../browser/water";
 import { EspressoPanel } from "./EspressoPanel";
 import { SinkPanel } from "./SinkPanel";
@@ -258,6 +260,7 @@ export function useDevice(
     fractions,
     feedback: {
       text,
+      wash: device.id === "dishwasher" ? washView(state) : undefined,
       coffee: device.id === "espresso_machine" ? state.coffee : undefined,
       water: device.kind === "water" ? state.water : undefined,
       down,
@@ -282,10 +285,12 @@ type Session = NonNullable<ReturnType<typeof useDevice>>;
 export function DevicePanel({
   session,
   moveTank,
+  moveRack,
   reset,
 }: {
   session: Session;
   moveTank: () => void;
+  moveRack: (name: string) => void;
   reset: () => void;
 }) {
   const { device, state, run, feedback } = session;
@@ -303,6 +308,7 @@ export function DevicePanel({
       <output data-running={state.running}>{feedback.text}</output>
       <div className="robot-poses">
         {device.actions
+          .filter((k) => device.id !== "dishwasher" || !washActions.includes(k))
           .filter((k) => device.kind !== "water" || !waterActions.includes(k))
           .filter(
             (k) =>
@@ -316,7 +322,8 @@ export function DevicePanel({
               onClick={() => run(k)}
               disabled={
                 k === "Stop"
-                  ? !state.running
+                  ? !state.running &&
+                    !(device.id === "dishwasher" && feedback.text === "Paused")
                   : state.running && (k === device.start || k === "Start")
               }
             >
@@ -324,6 +331,14 @@ export function DevicePanel({
             </button>
           ))}
       </div>
+      {device.id === "dishwasher" && (
+        <DishwasherPanel
+          state={state}
+          q={session.fractions}
+          run={run}
+          toggle={moveRack}
+        />
+      )}
       {device.kind === "water" && (
         <SinkPanel
           water={state.water}

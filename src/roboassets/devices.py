@@ -11,6 +11,7 @@ from .powered import POWERED
 from .reference import reference, reference_id, references
 from .refrigerators import DESIGNS as REFRIGERATORS
 from .scene import Place, make_world
+from .wash import Dishwasher
 
 _FIXTURES = {"oven", "sink", "dishwasher", *REFRIGERATORS}
 
@@ -52,6 +53,9 @@ class Device:
 
     def reset(self):
         self.world.reset()
+        if self.name == "dishwasher":
+            self.wash = Dishwasher(self)
+            self._driving_arm = False
         if self.name == "espresso_machine":
             self.cup_present = True
         self.text = ""
@@ -170,7 +174,19 @@ class Device:
             # These controls live entirely in the physical circuit.
             self.world.step(actions, steps=steps)
             return self._powered_display()
+        if self.name == "dishwasher":
+            arm = self.world.key("device.spray_arm", "effort")
+            auto = arm not in actions
+            if not auto:
+                self._driving_arm = False
         for _ in range(steps):
+            if self.name == "dishwasher" and auto and (self.wash.spraying or self._driving_arm):
+                # The native hinge is bounded to one turn. Reverse on each
+                # sweep, releasing motor torque immediately at the cutoff.
+                elapsed = self._cycle_duration() - self.remaining
+                direction = 1 if elapsed % 4 < 2 else -1
+                self._driving_arm = self.wash.spraying
+                actions[arm] = direction * (0.035 * pi + 0.002) if self._driving_arm else 0.0
             if self.name == "oven":
                 if self.running and self.remaining > 0:
                     self.remaining = max(0, self.remaining - self.world.dt)
@@ -214,11 +230,22 @@ class Device:
                 )
                 if extended or read("open", "active") or read("door") > 0.02:
                     self.running = False
+                if (
+                    self.name == "dishwasher"
+                    and read("switch", "closed")
+                    and read("load", "current") <= 0
+                ):
+                    self.running = False
                 if self.running and read("load", "current") > 0:
-                    self.remaining = max(0.0, self.remaining - self.world.dt)
+                    previous = self.remaining
+                    self.remaining = max(0.0, previous - self.world.dt)
                     self.running = self.remaining > 1e-9
                     if self.name == "dishwasher":
-                        left = self.remaining / self._cycle_duration()
+                        if not self.running:
+                            self.remaining = 0
+                        duration = self._cycle_duration()
+                        left = self.remaining / duration
+                        self.wash._expose(1 - previous / duration, 1 - left)
                         self.screen = (
                             "Wash"
                             if left > 7 / 12
@@ -228,6 +255,10 @@ class Device:
                             if self.running
                             else "Clean"
                         )
+                        if not self.running and any(
+                            d.loaded and not d.clean for d in self.wash.dishes.values()
+                        ):
+                            self.screen = "Partial"
                 if self.name == "microwave":
                     minutes, seconds = divmod(ceil(self.remaining - 1e-9), 60)
                     self.screen = f"{minutes:02}:{seconds:02}"
@@ -365,12 +396,24 @@ class Device:
         return self.step({"press_" + key: 0}, steps=n)
 
     def snapshot(self):
-        """Refresh the displayed text, illumination and burner geometry."""
+        """Refresh the displayed text, illumination, burner and spray geometry."""
         a = self.place.asset
         marks = tuple(
             replace(m, text=self.screen) if m.name == "display" else m for m in a.markings
         )
         parts = a.parts
+        if self.name == "dishwasher":
+            columns = tuple(
+                Part(
+                    f"spray_{i}",
+                    (x, y, (z + top) / 2),
+                    (0.0025, top - z),
+                    Finish((105, 204, 244), 0.16),
+                    collision=False,
+                )
+                for i, ((x, y, z), (_, _, top)) in enumerate(self.wash.jets())
+            )
+            parts = (*parts, *columns)
         spec = POWERED.get(self.name, {})
         lamp = spec.get("lamp")
         if lamp and self.running and self.drive.kind == "light":

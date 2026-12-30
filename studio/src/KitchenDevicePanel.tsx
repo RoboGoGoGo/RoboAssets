@@ -1,3 +1,5 @@
+import { washView, washActions, racks, type Rack } from "../../browser/wash";
+import { DishwasherPanel } from "./DishwasherPanel";
 import { waterMoving, waterActions } from "../../browser/water";
 import { EspressoPanel } from "./EspressoPanel";
 import { SinkPanel } from "./SinkPanel";
@@ -19,8 +21,21 @@ export function useKitchenDevice(
   action: string,
   amount: number,
   inspect?: () => void,
+  rackStock?: Rack[],
 ) {
-  const [state, set] = useState(initial);
+  const washer = device?.id === "dishwasher";
+  function fresh() {
+    const s = initial();
+    for (const r of rackStock ?? []) s.wash[r].loaded = true;
+    return s;
+  }
+  const [state, set] = useState(fresh);
+  const [down, hold] = useState("");
+  useEffect(() => {
+    if (!down) return;
+    const timer = setTimeout(() => hold(""), 180);
+    return () => clearTimeout(timer);
+  }, [down, state.count]);
   const [knobs, turn] = useState<Positions>({});
   const espresso = device?.id === "espresso_machine";
   const controls = espresso
@@ -38,16 +53,32 @@ export function useKitchenDevice(
     [joint, position, knobs],
   );
   function reset() {
-    set(initial());
+    set(fresh());
+    hold("");
     turn({});
   }
-  useEffect(reset, [device]);
+  useEffect(reset, [device, rackStock]);
+  function run(key: string) {
+    if (!device) return;
+    if (device.kind === "water" && key === "Stop") turn({});
+    if (washer)
+      hold(
+        Object.keys(device.bindings).find((k) => device.bindings[k] === key) ??
+          "",
+      );
+    set((s) => press(device, s, key, q));
+  }
   function adjust(key: string, value: number) {
     const current =
       device?.kind === "water"
         ? { hot: levels[prefix + "hot"], cold: levels[prefix + "cold"] }
         : knobs;
     const next: Positions = { ...current, [key]: value };
+    if (washer) {
+      if (key.endsWith("_rack") && value) next.door = 1;
+      if (key === "door" && value < 1) next.lower_rack = next.upper_rack = 0;
+      set((s) => advance(device, s, 0, next));
+    }
     turn(next);
     if (device?.kind === "water")
       set((s) =>
@@ -69,7 +100,7 @@ export function useKitchenDevice(
     tick();
     const timer = setInterval(
       tick,
-      pouring
+      pouring || washer
         ? 40
         : device.kind === "water"
           ? 120
@@ -78,27 +109,29 @@ export function useKitchenDevice(
             : 250,
     );
     return () => clearInterval(timer);
-  }, [device, q, moving, pouring]);
+  }, [device, q, moving, pouring, washer]);
   // Only update the 3D pose when a moving control changes. A running
   // compressor or volume reading can refresh the panel independently.
   const positionState =
-    espresso || device?.kind === "motor" || device?.kind === "water"
+    washer || espresso || device?.kind === "motor" || device?.kind === "water"
       ? state
       : undefined;
   const running = state.running;
   const levels = useMemo(() => {
     const output: Positions = {};
-    if (espresso || device?.id === "oven" || device?.id === "sink") {
+    if (washer || espresso || device?.id === "oven" || device?.id === "sink") {
       for (const [name, value] of Object.entries(knobs))
         output[prefix + name] = value;
     }
     if (
       device &&
-      (running || espresso || device.kind === "water") &&
+      (washer || running || espresso || device.kind === "water") &&
       device.kind !== "chill"
     ) {
       const current = positionState ?? { ...initial(), running };
-      for (const [name, value] of Object.entries(pose(device, current, q)))
+      for (const [name, value] of Object.entries(
+        pose(device, current, q, down),
+      ))
         output[prefix + name] = value;
       if (espresso) {
         output[prefix + "millilitres"] = current.value;
@@ -112,15 +145,37 @@ export function useKitchenDevice(
       }
     }
     return output;
-  }, [device, running, positionState, q, prefix, knobs, espresso]);
+  }, [
+    device,
+    running,
+    positionState,
+    q,
+    prefix,
+    knobs,
+    espresso,
+    washer,
+    down,
+  ]);
   if (!device) return;
   return {
     levels,
+    wash: washer ? washView(state, readout(device, state, q)) : undefined,
     water: device.kind === "water" ? state.water : undefined,
     dials: Object.fromEntries(
-      controls.map((key) => [
+      (washer
+        ? [
+            "door",
+            ...racks,
+            ...Object.keys(device.bindings).map((k) => "press_" + k),
+          ]
+        : controls
+      ).map((key) => [
         prefix + key,
-        (value: number) => adjust(key, value),
+        (value: number) => {
+          if (washer && key.startsWith("press_")) {
+            if (value >= 0.65) run(device.bindings[key.slice(6)]);
+          } else adjust(key, value);
+        },
       ]),
     ),
     panel: (
@@ -136,9 +191,9 @@ export function useKitchenDevice(
           {readout(device, state, q)}
           {state.message && " · " + state.message}
         </span>
-        {espresso && (
+        {(espresso || washer) && (
           <button className="btn" onClick={inspect}>
-            Inspect machine
+            {washer ? "Inspect dishwasher" : "Inspect machine"}
           </button>
         )}
         {controls.map((key) => (
@@ -164,6 +219,7 @@ export function useKitchenDevice(
         >
           {device.actions
             .filter((k) => device.kind !== "water" || !waterActions.includes(k))
+            .filter((k) => !washer || !washActions.includes(k))
             .filter((k) => !espresso || !coffeeActions.includes(k))
             .map((key) => (
               <button
@@ -171,18 +227,24 @@ export function useKitchenDevice(
                 className="btn"
                 disabled={
                   key === "Stop"
-                    ? !state.running
+                    ? !state.running &&
+                      !(washer && readout(device, state, q) === "Paused")
                     : key === device.start && state.running
                 }
-                onClick={() => {
-                  if (device.kind === "water" && key === "Stop") turn({});
-                  set((s) => press(device, s, key, q));
-                }}
+                onClick={() => run(key)}
               >
                 {key}
               </button>
             ))}
         </div>
+        {washer && (
+          <DishwasherPanel
+            state={state}
+            q={q}
+            run={run}
+            toggle={(name) => adjust(name, q[name] >= 0.5 ? 0 : 1)}
+          />
+        )}
         {espresso && (
           <EspressoPanel
             coffee={state.coffee}
