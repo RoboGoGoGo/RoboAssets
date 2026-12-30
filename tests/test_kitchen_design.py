@@ -52,6 +52,30 @@ def test_recipe_space():
     assert all(seeds)
 
 
+@pytest.mark.parametrize("template,index", ORDER)
+def test_espresso_tank_clearance(template, index):
+    """Even a household that replaces the stock appliance can refill the tank."""
+    station = SCHEDULES[template].appliance
+    inventory = {s.choices[0].name: s.choices for s in slots(template, index)}
+    choice = next(
+        i for i, p in enumerate(inventory[station]) if p.asset.name == "espresso_machine"
+    )
+    machine = inventory[station][choice]
+    places = [
+        options[choice if name in (station, "station_tool_0", "station_tool_1") else 0]
+        for name, options in inventory.items()
+    ]
+    obstacles = _obstacles(places, machine.name)
+    tank = next(j for j in machine.asset.joints if j.name == "water_tank")
+    # A linear slide on one axis. Test the entire swept box, including both stops.
+    travel = np.array(tank.axis) * tank.travel
+    rotation = machine.root[:3, :3]
+    for part in machine.asset.parts:
+        if part.link == tank.name:
+            center = machine.center + rotation @ (part.center + travel / 2)
+            assert not _hits(obstacles, rotation, center, part.half + abs(travel) / 2)
+
+
 @pytest.fixture(scope="module")
 def manifest():
     with ZipFile(ROOT / "studio/public/kitchens.zip") as archive:

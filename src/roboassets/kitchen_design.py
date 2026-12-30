@@ -1213,8 +1213,11 @@ def _layout(template, index):
                 elif not counts.get(spec.appliance):
                     # Reserve the first wall drawer bank for the household appliance.
                     put(spec.appliance, -0.043, -0.243, TOP)
-                    put("olive_oil", 0.168, -0.117, TOP)
-                    put("salt_jar", 0.168, -0.235, TOP)
+                    # Leave room for the espresso tank on the opposite side
+                    # even when the household changes the installed appliance.
+                    side = 0.187 if span < 0.50 else 0.168
+                    put("olive_oil", side, -0.117, TOP)
+                    put("salt_jar", side, -0.235, TOP)
                     _counter_tools(put, spec.appliance)
                     for j in (0, 1):
                         places[-2 + j] = replace(places[-2 + j], name=f"station_tool_{j}")
@@ -1358,7 +1361,15 @@ def slots(template, index):
     device = next(p for p in base if p.name == spec.appliance)
     station = {device.name: [], "station_tool_0": [], "station_tool_1": []}
     for key in dict.fromkeys([spec.appliance, *(plan.appliance for plan in PLANS.values())]):
-        station[device.name].append(replace(device, asset=article(key)))
+        installed = replace(device, asset=article(key))
+        if key == "espresso_machine":
+            # A fully extended tank reaches 252 mm left of the machine.
+            # Keep the whole tank on the drawer counter with a 4 mm margin.
+            half = next(p.asset.bounds[1, 0] for p in base if p.asset.name == "drawers")
+            dx = max(0, 0.043 + 0.252 + 0.004 - half)
+            if dx:
+                installed = replace(installed, center=(device.root @ [dx, 0, 0, 1])[:3])
+        station[device.name].append(installed)
         tools = []
 
         def tool(item, u, v, z, yaw=0, tools=tools):
