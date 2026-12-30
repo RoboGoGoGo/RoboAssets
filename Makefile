@@ -28,7 +28,7 @@ run:
 	@echo "Open http://127.0.0.1:$(PORT)/ after SSH connects. Keep this terminal open."
 	@ssh -o ExitOnForwardFailure=yes -N -L "127.0.0.1:$(PORT):127.0.0.1:$(PORT)" -- "$(REMOTE)"
 else
-run: setup
+run:
 	@node studio/scripts/running.mjs "$(PORT)"
 endif
 

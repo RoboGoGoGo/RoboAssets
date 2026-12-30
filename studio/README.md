@@ -97,7 +97,7 @@ Open [Robot hands](http://127.0.0.1:3019/?category=hands) to inspect nine indepe
 
 ## Run locally
 
-Use Node.js 22.13 or later and npm. Run `make run` in RoboAssets or `make roboassets/run` from the micro-repo root. Make installs the locked dependencies on the first run. The command returns once Studio is ready. Stop the background server with `make stop` or `make roboassets/stop` from the micro-repo root. If you set `PORT=3020`, use it for both commands. For live logs, use `make foreground` or `make dev` and stop with Ctrl+C. Use `make help` or `make roboassets/help` for the full command list.
+Use Node.js 22.13 or later and npm. Run `make run` in RoboAssets or `make roboassets/run` from the micro-repo root. The command returns your prompt immediately. The background process installs any missing dependencies, prepares the catalog and starts Studio. First startup and catalog rebuilds can take several minutes. Run the same command again to reuse a starting or running server. Stop the background server with `make stop` or `make roboassets/stop` from the micro-repo root. If you set `PORT=3020`, use it for both commands. For live logs, use `make foreground` or `make dev` and stop with Ctrl+C. Use `make help` or `make roboassets/help` for the full command list.
 
 To run without Make, start in the RoboAssets checkout and use
 
@@ -111,7 +111,7 @@ Open [127.0.0.1:3019](http://127.0.0.1:3019). JavaScript is required. If WebGL 2
 
 If startup reports missing previews, restore `docs/studio-previews-0.21.0.zip` from the matching checkout. The release includes this file so normal startup needs no rendering. The [release guide](#release-inputs) explains how to rebuild it locally with Chromium.
 
-If `make run` reports that Studio could not start, check `studio/generated/studio-3019.log` from the RoboAssets checkout. For a managed server with an outdated catalog, run `make stop` and then `make run`. If another application owns the port, use `make run PORT=3020` and open [127.0.0.1:3020](http://127.0.0.1:3020). The links in this guide use the default port.
+For startup progress or errors, check `studio/generated/studio-3019.log` from the RoboAssets checkout. For a managed server with an outdated catalog, run `make stop` and then `make run`. If another application owns the port, use `make run PORT=3020` and open [127.0.0.1:3020](http://127.0.0.1:3020). The links in this guide use the default port.
 
 ## Test a grip
 

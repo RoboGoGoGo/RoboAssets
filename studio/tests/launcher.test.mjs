@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { once } from "node:events";
 import {
+  appendFileSync,
   copyFileSync,
+  existsSync,
+  readFileSync,
   mkdirSync,
   renameSync,
   mkdtempSync,
@@ -14,6 +17,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
 
 test("make run returns, reuses Studio and releases the port on stop", async (t) => {
   // Keep the real checkout's Next lock and any active Studio out of the test.
@@ -44,14 +48,43 @@ test("make run returns, reuses Studio and releases the port on stop", async (t) 
   ])
     mkdirSync(join(cwd, "studio", dir), { recursive: true });
   copyFileSync("../Makefile", join(cwd, "Makefile"));
+  // Even installation on a clean checkout must leave the terminal free.
+  appendFileSync(
+    join(cwd, "Makefile"),
+    "\nsetup: hold-setup\nhold-setup:\n\t@cd studio && node scripts/hold.mjs\n",
+  );
+  writeFileSync(
+    join(cwd, "studio/scripts/hold.mjs"),
+    `
+    import { writeFileSync, existsSync } from "node:fs";
+    import { setTimeout } from "node:timers/promises";
+    writeFileSync("setup-started", "");
+    while (!existsSync("setup-done")) await setTimeout(20);
+  `,
+  );
   for (const file of ["running.mjs", "control-socket.mjs"])
     copyFileSync("scripts/" + file, join(cwd, "studio/scripts", file));
-  for (const file of [
-    "package-lock.json",
-    "node_modules/.package-lock.json",
-    "scripts/prepare.mjs",
-  ])
+  for (const file of ["package-lock.json", "node_modules/.package-lock.json"])
     writeFileSync(join(cwd, "studio", file), "");
+  // Only the command *after* make run can release preparation. A foreground
+  // prepare or a background process holding the output pipe would time out.
+  writeFileSync(
+    join(cwd, "studio/scripts/prepare.mjs"),
+    `
+    import { appendFileSync, existsSync } from "node:fs";
+    import { setTimeout } from "node:timers/promises";
+    appendFileSync("attempts", "x");
+    while (!existsSync("release")) await setTimeout(20);
+    `,
+  );
+  const waitFor = async (check) => {
+    for (let i = 0; i < 200; i++) {
+      if (await check()) return;
+      await delay(25);
+    }
+    assert.fail("Studio did not reach expected startup phase");
+  };
+  const attempts = join(cwd, "studio/attempts");
   writeFileSync(join(cwd, "studio/public/catalog/index.gz"), "test catalog");
   writeFileSync(
     join(cwd, "studio/node_modules/next/dist/bin/next"),
@@ -74,10 +107,21 @@ test("make run returns, reuses Studio and releases the port on stop", async (t) 
   dead.close();
   await once(dead, "close");
   try {
-    assert.match(make("run"), /is ready/);
+    assert.match(make("run"), /in the background/);
+    await waitFor(() => existsSync(join(cwd, "studio/setup-started")));
+    assert.match(make("run"), /already running/);
+    writeFileSync(join(cwd, "studio/setup-done"), "");
+    await waitFor(() => existsSync(attempts));
+    assert.match(make("run"), /already running/);
+    assert.match(make("stop"), /Stopped/);
+    assert.match(make("run"), /in the background/);
+    await waitFor(() => readFileSync(attempts, "utf8") === "xx");
+    writeFileSync(join(cwd, "studio/release"), "");
+    await waitFor(() => pid().catch(() => false));
     const first = await pid();
     assert.match(make("run"), /already running/);
     assert.equal(await pid(), first);
+    assert.equal(readFileSync(attempts, "utf8"), "xx");
     assert.match(make("stop"), /Stopped/);
     await assert.rejects(pid);
     assert.match(make("stop"), /No managed/);

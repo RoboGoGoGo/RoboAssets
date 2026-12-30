@@ -1,11 +1,10 @@
 // Keep "make run" independent of the terminal. A checkout-local socket lets
 // "make stop" reach only our own child, even if a port or PID gets reused.
 import { managedStudio } from "./control-socket.mjs";
-import { execFileSync, spawn } from "node:child_process";
+import { fork, spawn } from "node:child_process";
 import { once } from "node:events";
-import { closeSync, mkdirSync, openSync, readFileSync } from "node:fs";
+import { closeSync, mkdirSync, openSync } from "node:fs";
 import { connect, createServer } from "node:net";
-import { setTimeout as delay } from "node:timers/promises";
 
 process.chdir(import.meta.dirname + "/..");
 const port = Number(process.argv[2]);
@@ -17,40 +16,58 @@ const origin = `http://127.0.0.1:${port}`;
 const socket = `generated/studio-${port}.sock`;
 const log = `generated/studio-${port}.log`;
 
-async function running(index) {
-  try {
-    const response = await fetch(origin + "/catalog/index.gz", {
-      signal: AbortSignal.timeout(1500),
-      redirect: "error",
-    });
-    return (
-      response.ok && index.equals(Buffer.from(await response.arrayBuffer()))
-    );
-  } catch {
-    return false;
-  }
-}
-
 async function serve() {
+  let task;
+  let stopping = false;
+  const stopTask = () => {
+    if (stopping) return;
+    stopping = true;
+    if (task?.pid && task.exitCode === null && task.signalCode === null) {
+      // The setup step can have its own npm subprocesses.
+      if (process.platform === "win32") task.kill();
+      else process.kill(-task.pid, "SIGTERM");
+    }
+  };
   const control = createServer({ allowHalfOpen: true }, (client) => {
     client.on("error", () => client.destroy());
     client.once("data", (command) => {
       if (command.toString() !== "stop") return client.destroy();
-      next.once("exit", () => client.end("stopped"));
-      next.kill();
+      if (task) task.once("exit", () => client.end("stopped"));
+      else client.end("stopped");
+      stopTask();
     });
   });
   try {
     await once(control.listen(socket), "listening");
   } catch (error) {
     if (error.code !== "EADDRINUSE") throw error;
-    // Another "make run" won the race. Its launcher owns this socket.
-    process.exitCode = 75;
+    // Another "make run" won the race.
+    process.send("existing");
     return;
   }
-  const next = spawn(
-    process.execPath,
-    [
+  process.on("SIGTERM", stopTask);
+  async function run(command, args) {
+    if (stopping) return;
+    task = spawn(command, args, {
+      detached: process.platform !== "win32",
+      stdio: "inherit",
+    });
+    const [code, signal] = await once(task, "exit");
+    task = undefined;
+    if (!stopping && code !== 0)
+      throw new Error(`${command} failed (${signal ?? code}).`);
+  }
+  try {
+    // Acknowledge the manager, not the potentially minutes-long catalog build.
+    process.send("starting");
+    console.log(
+      new Date().toISOString(),
+      "Starting RoboAssets Studio at",
+      origin,
+    );
+    await run("make", ["-C", "..", "setup"]);
+    await run(process.execPath, ["scripts/prepare.mjs", "--if-needed"]);
+    await run(process.execPath, [
       "node_modules/next/dist/bin/next",
       "dev",
       "--webpack",
@@ -58,12 +75,10 @@ async function serve() {
       "127.0.0.1",
       "-p",
       String(port),
-    ],
-    { stdio: "inherit" },
-  );
-  process.on("SIGTERM", () => next.kill());
-  await once(next, "exit");
-  control.close();
+    ]);
+  } finally {
+    control.close();
+  }
 }
 
 async function stop() {
@@ -87,52 +102,37 @@ async function stop() {
 }
 
 async function start() {
-  console.log("Checking the RoboAssets catalog for", origin);
-  execFileSync(process.execPath, ["scripts/prepare.mjs", "--if-needed"], {
-    stdio: "inherit",
-  });
-  const index = readFileSync("public/catalog/index.gz");
-  if (await running(index)) {
-    console.log("RoboAssets Studio is already running at", origin);
-    return;
-  }
   mkdirSync("generated", { recursive: true });
-  if (await managedStudio(socket)) return waitForCatalog(index);
-  const fd = openSync(log, "a");
-  const child = spawn(
-    process.execPath,
-    [import.meta.filename, String(port), "--serve"],
-    {
-      detached: true,
-      stdio: ["ignore", fd, fd],
-    },
-  );
-  closeSync(fd);
-  console.log("Starting RoboAssets Studio at", origin);
-  await waitForCatalog(index, child);
-}
-
-async function waitForCatalog(index, child) {
-  const deadline = Date.now() + 30000;
-  while (
-    (!child ||
-      child.exitCode === 75 ||
-      (child.exitCode === null && child.signalCode === null)) &&
-    Date.now() < deadline
-  ) {
-    if (await running(index)) {
-      child?.unref();
-      console.log("RoboAssets Studio is ready at", origin);
-      return;
+  if (await managedStudio(socket)) {
+    console.log("RoboAssets Studio is already running or starting at", origin);
+  } else {
+    const fd = openSync(log, "a");
+    let child;
+    try {
+      child = fork(import.meta.filename, [String(port), "--serve"], {
+        detached: true,
+        stdio: ["ignore", fd, fd, "ipc"],
+      });
+    } finally {
+      closeSync(fd);
     }
-    await delay(100);
-  }
-  if (!child || child.exitCode === 75)
-    throw new Error(
-      `Studio already has a listener at ${socket}, but ${origin} did not serve the current catalog. See studio/${log}. To restart, use make stop PORT=${port} then make run PORT=${port} in RoboAssets.`,
+    const status = await new Promise((resolve, reject) => {
+      child.once("error", reject);
+      child.once("exit", () =>
+        reject(new Error(`Could not start Studio. See studio/${log}`)),
+      );
+      child.once("message", resolve);
+    });
+    child.disconnect();
+    child.unref();
+    console.log(
+      status === "existing"
+        ? "RoboAssets Studio is already running or starting at"
+        : "Starting RoboAssets Studio in the background at",
+      origin,
     );
-  child.kill();
-  throw new Error(`Could not start Studio at ${origin}. See studio/${log}`);
+  }
+  console.log(`Startup log: studio/${log}`);
 }
 
 try {
