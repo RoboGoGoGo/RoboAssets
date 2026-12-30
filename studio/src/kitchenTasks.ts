@@ -37,6 +37,7 @@ export type Trial = {
   lift: number;
   error: number;
   held: number;
+  door_angle_at_rest?: number | null;
   success: boolean;
 };
 export function decodeTrials(bytes: Uint8Array) {
@@ -143,7 +144,14 @@ export async function workcell({ files }: Bundle, t: Trial) {
       },
     );
   }
-  return { group, pose, article, moving, bindReplay };
+  return {
+    group,
+    pose,
+    article,
+    moving,
+    bindReplay,
+    loading: t.door_angle_at_rest != null,
+  };
 }
 
 export function taskView(
@@ -160,8 +168,15 @@ export function taskView(
   light.position.set(-2, 4, 3);
   scene.add(cell.group, light, new T.HemisphereLight(0xffffff, 0xe4e9fc, 2.1));
   const orbit = new OrbitControls(camera, canvas);
-  orbit.target.set(-0.17, 0.8, 0.44);
-  camera.position.set(-1.32, 1.72, 2.95);
+  if (cell.loading) {
+    // A right-hand view separates the landing pad from the door swing.
+    const counter = cell.group.getObjectByName("landing")!.position.y < 0.1;
+    orbit.target.set(-0.2, counter ? 0.13 : 0.59, 0.42);
+    camera.position.set(1.06, counter ? 1.32 : 1.64, counter ? 2.39 : 2.95);
+  } else {
+    orbit.target.set(-0.17, 0.8, 0.44);
+    camera.position.set(-1.32, 1.72, 2.95);
+  }
   orbit.update();
   let disposed = false;
   function paint() {

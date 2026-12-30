@@ -141,9 +141,16 @@ function Replay({ bundle, id }: { bundle: Bundle; id: string }) {
         <h2>{trial.title}</h2>
         <p>
           The blue pads are the gripper fingers. They move the object through
-          contact and friction. A separate motor opens any door or drawer.
+          contact and friction. A separate motor moves the door or drawer.
         </p>
         <h2>Recorded result · {trial.success ? "Passed" : "Failed"}</h2>
+        {trial.door_angle_at_rest != null && (
+          <p>
+            Final door angle{" "}
+            {((trial.door_angle_at_rest * 180) / Math.PI).toFixed(2)}° from
+            closed
+          </p>
+        )}
         <p>Peak lift {(trial.lift * 1000).toFixed(1)} mm</p>
         <p>Two-sided grip while lifted {trial.held.toFixed(2)} s</p>
         <p>Final position error {(trial.error * 1000).toFixed(2)} mm</p>

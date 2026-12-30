@@ -681,7 +681,7 @@ export function Downloads() {
         <a className="link-text" href="/kitchens/tasks/">
           Kitchen gripper replays
         </a>{" "}
-        · Watch seven recorded MuJoCo simulations or{" "}
+        · Watch nine recorded MuJoCo simulations or{" "}
         <a className="link-text" href="/kitchen-tasks.zip" download>
           download the models and trajectories (ZIP)
         </a>

@@ -14,7 +14,7 @@ test("All measured transports load, open, lift, release and reset", async () => 
   });
   try {
     const bundle = decodeTrials(readFileSync("public/kitchen-tasks.zip"));
-    assert.equal(Object.keys(bundle.trials).length, 7);
+    assert.equal(Object.keys(bundle.trials).length, 9);
     for (const t of Object.values(bundle.trials)) {
       const cell = await workcell(bundle, t);
       const start = cell.article.position.clone();
@@ -26,7 +26,12 @@ test("All measured transports load, open, lift, release and reset", async () => 
       }
       assert(!t.frames.at(-1)[16]);
       assert(cell.article.position.distanceTo(start) > 0.4);
-      if (t.axis) assert(cell.moving.position.length() > 0.2);
+      if (t.door_angle_at_rest != null) {
+        assert(t.door_angle_at_rest < 0.01);
+        assert(cell.moving.position.length() < 0.01);
+        cell.pose(t.frames.findIndex((f) => f[0] === "Release"));
+        assert(cell.moving.position.length() > 0.2);
+      } else if (t.axis) assert(cell.moving.position.length() > 0.2);
       cell.pose(0);
       assert(cell.article.position.equals(start));
       assert(cell.moving.position.length() < 1e-5);

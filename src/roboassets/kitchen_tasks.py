@@ -16,12 +16,24 @@ class Task:
     fixture: str
     surface: str
     reverse: bool = False
+    close: bool = False
 
 
 TASKS = {
     "milk": Task("Retrieve milk", "whole_milk", "refrigerator_top_freezer", "shelf_1"),
     "fork": Task("Take a fork from the drawer", "dinner_fork", "drawers", "drawer_2_bottom"),
-    "load": Task("Load the dishwasher", "ramekin", "dishwasher", "basket_1", True),
+    "load": Task(
+        "Load and close the dishwasher",
+        "ramekin",
+        "dishwasher",
+        "basket_1",
+        reverse=True,
+        close=True,
+    ),
+    "oven": Task("Load and close the oven", "ramekin", "oven", "tray_1", reverse=True, close=True),
+    "microwave": Task(
+        "Load and close the microwave", "ramekin", "microwave", "floor", reverse=True, close=True
+    ),
     "unload": Task("Unload the dishwasher", "ramekin", "dishwasher", "basket_1"),
     "breakfast": Task("Serve a bagel", "pbr_bagel", "breakfast", "plate", True),
     "clear": Task("Clear a cup from the table", "tea_cup", "table", "tabletop"),
@@ -96,6 +108,9 @@ def _scene(task):
     # A separate landing surface leaves the door arc and approach clear.
     sink = fixture == "table"
     landing = 0.6944 if sink else 0.9144
+    if fixture == "microwave":
+        # Both the countertop and the microwave feet share the station origin.
+        landing = 0.0
     box(world, "landing", (-0.56, -0.92, landing - 0.025), (0.40, 0.46, 0.05))
     if sink:
         for side in (-1, 1):
@@ -109,6 +124,8 @@ def _scene(task):
     item = load(task.item)
     w, d, h = item.bounds[1] - item.bounds[0]
     near = np.array([0, -0.1, top + h / 2])
+    if fixture == "microwave":
+        near[:2] = (-0.046, 0)
     far = np.array([-0.56, -0.92, landing + h / 2])
     start, end = (far, near) if task.reverse else (near, far)
     payload = ET.SubElement(world, "body", name="payload", pos=_vec(start))
@@ -176,13 +193,13 @@ def trial(key, *, grip=True):
     collision = set()
     ids = [model.geom(n).id for n in ("article", "pad_left", "pad_right")]
 
-    def move(label, p, width, steps):
+    def move(label, p, width, steps, *, closing=False):
         nonlocal peak, held
         goal = target(p, width)
         before = data.ctrl.copy()
         after = before.copy()
         if joint:
-            after[0] = joint.travel
+            after[0] = 0 if closing else joint.travel
         after[-6:] = goal
         for i in range(steps):
             t = (i + 1) / steps
@@ -198,6 +215,10 @@ def trial(key, *, grip=True):
                     contacts.add(a)
                 elif a in ids[1:] or b in ids[1:]:
                     collision.add((model.geom(a).name, model.geom(b).name))
+            if closing:
+                for other in contacts:
+                    if model.geom_bodyid[other] == model.body("moving").id:
+                        collision.add(("article", model.geom(other).name))
             both = all(n in contacts for n in ids[1:])
             peak = max(peak, payload.xpos[2])
             if both and payload.xpos[2] > start[2] + 0.02:
@@ -222,26 +243,36 @@ def trial(key, *, grip=True):
 
     move("Open" if joint else "Settle", waiting, open_width, 1400 if joint else 320)
 
-    def waypoints(point):
-        if point[0] != 0 or drawer or task.fixture in ("table", "breakfast"):
+    def waypoints(point, on_landing):
+        if on_landing or drawer or task.fixture in ("table", "breakfast"):
             return [np.array([*point[:2], high])]
         raised = point + [0, 0, 0.038 if task.fixture != "dishwasher" else 0.112]
         return [above, np.array([0, -0.92, raised[2]]), raised]
 
-    for pt in waypoints(start):
+    approach = waypoints(start, task.reverse)
+    transfer = waypoints(end, not task.reverse)
+    for pt in approach:
         move("Approach", pt, open_width, 880)
     move("Align", start, open_width, 680)
     move("Grip", start, hold, 320)
-    for pt in reversed(waypoints(start)):
+    for pt in reversed(approach):
         move("Lift", pt, hold, 840)
-    for pt in waypoints(end):
+    for pt in transfer:
         move("Transfer", pt, hold, 960)
     move("Lower", end, hold, 880)
     move("Release", end, open_width, 320)
-    move("Withdraw", waypoints(end)[-1], open_width, 720)
-    move("Rest", waypoints(end)[-1], open_width, 480)
-    error = float(np.linalg.norm(payload.xpos - end))
     travel = float(data.qpos[0] / joint.travel) if joint else None
+    if task.close:
+        for pt in reversed(transfer):
+            move("Withdraw", pt, open_width, 720)
+        move("Clear door", waiting, open_width, 800)
+        move("Close", waiting, open_width, 1400, closing=True)
+        move("Rest", waiting, open_width, 480, closing=True)
+    else:
+        move("Withdraw", transfer[-1], open_width, 720)
+        move("Rest", transfer[-1], open_width, 480)
+    final_gap = abs(float(data.qpos[0])) if task.close else None
+    error = float(np.linalg.norm(payload.xpos - end))
     support = model.geom(task.surface if task.reverse else "landing").id
     settled = (
         any(set(pair) == {support, ids[0]} for pair in data.contact.geom)
@@ -253,6 +284,7 @@ def trial(key, *, grip=True):
         and held >= 10
         and not collision
         and (travel is None or travel > 0.97)
+        and (final_gap is None or final_gap < 0.01)
     )
     return {
         "title": task.title,
@@ -261,6 +293,7 @@ def trial(key, *, grip=True):
         "error": round(error, 5),
         "held": held * 0.01,
         "travel": travel,
+        "door_angle_at_rest": final_gap,
         "settled": bool(settled),
         "collision": sorted(collision),
         "frames": frames,

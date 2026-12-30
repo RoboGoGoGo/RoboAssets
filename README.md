@@ -452,7 +452,7 @@ poses = ra.room_poses("home_kitchen", robot="preset")
 
 ### Recorded examples
 
-Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/tasks/)** to watch seven recorded MuJoCo simulations or download the models and trajectories. Each example uses an isolated station with a Cartesian gripper. Your room and robot selections apply only to the designer.
+Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/tasks/)** to watch nine recorded MuJoCo simulations or download the models and trajectories. Each example uses an isolated station with a Cartesian gripper. Your room and robot selections apply only to the designer.
 
 ### Generate a kitchen
 
@@ -460,7 +460,7 @@ Try the [four-burner range](http://localhost:3019/kitchens/?seed=276493). Turn a
 
 [Open 18 residential plans](http://localhost:3019/homes/) across dining rooms, living rooms, bedrooms, bathrooms, laundry rooms and garages. Choose a size and household, vary the finishes and save a recipe for `ra.residential`. In both designers, tap doors and drawers to toggle them or drag a handle to stop partway. See the [room guide and operating limits](docs/residential.md).
 
-**VLA cameras** shows synchronized views side by side in rooms and kitchen trials. Choose **Demo** (960 × 600 by default) or **VLA** (320 × 200) for all cameras. Switch between RGB, depth and instance views. Inspect target visibility while moving doors and the robot, adjust the cameras and export a snapshot with calibration. The [camera guide and audit](docs/vla-cameras.md) include a [six-view example](docs/camera-views.png) and measurements for all 212 environments and seven recorded trials.
+**VLA cameras** shows synchronized views side by side in rooms and kitchen trials. Choose **Demo** (960 × 600 by default) or **VLA** (320 × 200) for all cameras. Switch between RGB, depth and instance views. Inspect target visibility while moving doors and the robot, adjust the cameras and export a snapshot with calibration. The [camera guide and audit](docs/vla-cameras.md) include a [six-view example](docs/camera-views.png) and measurements for all 212 environments and nine recorded trials.
 
 [Browse 150 kitchen plans in Environments](http://localhost:3019/?section=environments&q=kitchen+plans). The [Kitchen designer](http://localhost:3019/kitchens/?seed=276493) combines 30 US and Canadian residential templates with five sizes. Gallery plans have 119–281 objects. Use **Show cabinet and fridge contents** to inspect the groceries, dishes and cookware. Search for equipment such as a [stand mixer](http://localhost:3019/?section=environments&q=kitchen+plans+stand+mixer). Shuffle the layout, household inventory, activity, object positions or seven finishes independently. Choose a stock level from sparse to cluttered. Operate the fixtures or add Mobile Panda to inspect its route to the mug. [Download 10,000 reproducible furnished recipes](docs/kitchen-recipes.zip) or [generate GLB and native simulation layouts](docs/kitchen-design.md).
 
