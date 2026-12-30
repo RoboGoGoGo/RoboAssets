@@ -4,12 +4,15 @@ from dataclasses import replace
 from math import ceil, cos, pi, sin
 
 from .appliances import WASH_KEYS
+from .cooking import BURNERS
 from .dynamics import bind_dynamics
 from .model import Asset, Finish, Part
 from .powered import POWERED
 from .reference import reference, reference_id, references
 from .refrigerators import DESIGNS as REFRIGERATORS
 from .scene import Place, make_world
+
+_FIXTURES = {"oven", "sink", "dishwasher", *REFRIGERATORS}
 
 
 class Device:
@@ -20,14 +23,10 @@ class Device:
         if model is not None:
             if options:
                 raise ValueError("Customize the loaded model before constructing a Device")
-            name = (
-                model.name
-                if model.name == "dishwasher" or model.name in REFRIGERATORS
-                else reference_id(model.name)
-            )
+            name = model.name if model.name in _FIXTURES else reference_id(model.name)
             if not model.sites:
                 raise ValueError("A device requires an annotated reference model")
-        fixture = name == "dishwasher" or name in REFRIGERATORS
+        fixture = name in _FIXTURES
         if fixture and model is None:
             from .library import load
             from .variants import customize
@@ -60,6 +59,14 @@ class Device:
         self._held = set()
         self._shift = False
         self.screen = self.labels.get("display", "")
+        if self.name == "oven":
+            self._timer = 0.0
+            self._demand = False
+            self.setpoint = 80.0
+            self.screen = "20 °C"
+        if self.name == "sink":
+            self.outlet_temperature = None
+            self.screen = "OFF"
         if self.place.asset.behavior == "refrigerator":
             self.screen = f"{self.place.state(self.world)['inside.temperature'] - 273.15:.1f} °C"
 
@@ -122,11 +129,29 @@ class Device:
         actions = {
             self.world.key("device." + key, "effort"): v for key, v in (efforts or {}).items()
         }
+        if self.name == "sink":
+            self.world.step(actions, steps=steps)
+            state = self.place.state(self.world)
+            hot, cold = state["hot_water.flow"], state["cold_water.flow"]
+            flow = hot + cold
+            self.running = flow > 0
+            self.outlet_temperature = (55 * hot + 15 * cold) / flow if flow else None
+            self.screen = (
+                f"{flow * 60000:.1f} L/min · {self.outlet_temperature:.0f} °C" if flow else "OFF"
+            )
+            return state
         if self.drive:
             # These controls live entirely in the physical circuit.
             self.world.step(actions, steps=steps)
             return self._powered_display()
         for _ in range(steps):
+            if self.name == "oven":
+                if self.running and self.remaining > 0:
+                    self.remaining = max(0, self.remaining - self.world.dt)
+                    if self.remaining <= 1e-9:
+                        self.remaining = 0.0
+                        self.running = False
+                actions[self.world.key("device.switch", "closed")] = self.running and self._demand
             if self.name in ("microwave", "dishwasher"):
                 actions[self.world.key("device.switch", "closed")] = self.running
             state = self.world.step(actions)
@@ -134,6 +159,21 @@ class Device:
             def read(alias, field="q", state=state):
                 return state[self.world.key("device." + alias, field)]
 
+            if self.name == "oven":
+                temperature = read("inside", "temperature") - 273.15
+                self.setpoint = 80 + 120 * read("temperature") / (1.5 * pi)
+                dial = read("timer") / (1.5 * pi)
+                if abs(dial - self._timer) > 1e-5:
+                    self._timer = dial
+                    self.remaining = 60 * dial
+                if read("door") > 0.02 or max(read("lower_rack"), read("upper_rack")) > 0.001:
+                    self.running = False
+                self._demand = temperature < self.setpoint - (0 if self._demand else 3)
+                self.screen = (
+                    f"{temperature:.0f} °C · {ceil(self.remaining)} s"
+                    if self.remaining
+                    else f"{temperature:.0f} °C"
+                )
             for key, travel in self.keys.items():
                 depth = read("press_" + key) / travel
                 if depth >= 0.65 and key not in self._held:
@@ -200,6 +240,17 @@ class Device:
 
     def switch(self, on=True):
         """Move a maintained switch through its travel, then remove the force."""
+        if self.name == "oven":
+            state = self.place.state(self.world)
+            self.running = bool(
+                on
+                and state["door.q"] <= 0.02
+                and max(state["lower_rack.q"], state["upper_rack.q"]) <= 0.001
+            )
+            if self.running:
+                self.remaining = 60 * self._timer
+                self._demand = True
+            return self.step()
         if not self.drive or self.drive.kind == "pulse":
             raise ValueError("Expected a maintained switch")
         self.step({"control": 4 if on else -4}, steps=max(1, ceil(0.04 / self.world.dt)))
@@ -210,7 +261,20 @@ class Device:
         controls = [
             j.name
             for j in self.place.asset.joints
-            if j.name in ("dial", "valve", "tuner", "portafilter", "steam_wand")
+            if j.name
+            in (
+                "dial",
+                "valve",
+                "tuner",
+                "portafilter",
+                "steam_wand",
+                "temperature",
+                "timer",
+                "hot",
+                "cold",
+                "spout",
+                *BURNERS,
+            )
         ]
         if key is None and len(controls) == 1:
             key = controls[0]

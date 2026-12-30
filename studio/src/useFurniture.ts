@@ -30,7 +30,7 @@ export function useFurniture(
     const { fractions } = settings;
     const to = closing(name) ? 0 : 1;
     const phases: Record<string, number>[] = [];
-    if (item.name === "dishwasher") {
+    if (item.name === "dishwasher" || item.name === "oven") {
       if (name.endsWith("_rack") && to) phases.push({ door: 1 });
       if (name === "door" && !to) phases.push({ lower_rack: 0, upper_rack: 0 });
     }

@@ -1,6 +1,6 @@
 # Functionality and scene capture
 
-[Open the 828 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
+[Open the 829 devices](http://127.0.0.1:3019/?feature=operate) · [Per-preset audit](functionality.csv) · [Action definitions](device-controls.jsonl)
 
 ## What was checked
 
@@ -11,14 +11,14 @@ The screen covers the 9,463 active designs and every one of their 13,660 publish
 | Free body | 7,412 | 10,969 | Drop 10 mm at 0.27 rad yaw, check displacement and reset |
 | Fixed scene | 327 | 647 | Build colliders and step a world with a separate moving probe |
 | Articulated | 1,724 | 2,044 | Drive each joint to its limit, reverse and reset |
-| Studio device actions | 828 | 1,192 | Exercise each declared input and check finite output and normalized pose |
+| Studio device actions | 829 | 1,193 | Exercise each declared input and check finite output and normalized pose |
 | At least one selectable control on the mesh | 331 | 607 | Resolve the binding against the released mesh nodes |
-| Panel inputs only | 497 | 585 | Task state can change without a physical button |
+| Panel inputs only | 498 | 586 | Task state can change without a physical button |
 | Native catalog behavior flag | 79 | 103 | Run the separate L2 behavior tests |
 
-The last four rows overlap the motion groups. All 5,804 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
+The last four rows overlap the motion groups. All 5,814 native joints completed travel. Six vertical desktops needed a test force that accounted for their weight. An initial fixed 100 N effort was insufficient. The final check adds the moving link's weight on upward slides. [GÅRDSMÄSTARE](http://127.0.0.1:3019/?id=ikea_30540728) drifted 1.107 mm sideways on landing, then stabilized. The CSV retains that warning. Fixed scene assembly checks do not test contact at each surface. The checks do not certify grasps, clearances under simultaneous motion, durability or task success.
 
-Studio has device actions on 736 of 903 Electronics designs and 70 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every extended device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
+Studio has device actions on 736 of 903 Electronics designs and 71 of 1,517 Kitchen & dining designs. The [electronics review](electronics.md) also covers every extended device. The remaining 167 and 1,447 active designs respectively include passive items and equipment awaiting controls. A blank operation leaves the item's device functionality unverified. Motion, robot rigs, vehicle controls and other existing mechanisms are independent. Filtering on **Device controls** selects this task model. **Powered** selects the native powered family.
 
 ## Guided lift and device actions
 

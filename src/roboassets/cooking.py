@@ -22,7 +22,11 @@ EFFICIENCY = 0.45
 
 
 def is_gas_range(asset):
-    return asset.behavior == "oven" and BURNERS.keys() <= {j.name for j in asset.joints}
+    return (
+        asset.behavior == "oven"
+        and any(p.name == "cap_front_left" for p in asset.parts)
+        and BURNERS.keys() <= {j.name for j in asset.joints}
+    )
 
 
 def gas_range(asset=None):
@@ -36,10 +40,13 @@ def gas_range(asset=None):
     parts = [
         p
         for p in asset.parts
-        if not p.name.startswith(("ring_", "zone_", "dial_", "mark_")) and p.name != "surface"
+        if not p.name.startswith(("ring_", "zone_", "dial_", "mark_"))
+        and p.name != "surface"
+        and p.link not in BURNERS
+        and p.name not in {name + "_seat" for name in BURNERS}
     ]
-    joints = list(asset.joints)
-    sites = list(asset.sites)
+    joints = [j for j in asset.joints if j.name not in BURNERS]
+    sites = [s for s in asset.sites if s.name not in BURNERS and not s.name.startswith("pan_")]
     slab = old["cooktop"]
     top = slab.center[2] + slab.half[2]
     parts.append(
@@ -83,7 +90,7 @@ def gas_range(asset=None):
                     )
                 )
         # The handle is off-axis so a tangential grasp can turn the dial.
-        cx, _, cz = old[f"dial_{i}"].center
+        cx, _, cz = old[f"dial_{zone if 'temperature_knob' in old else i}"].center
         pivot = (cx, -0.319, cz)
         travel = 1.5 * pi
         joints.append(
@@ -309,3 +316,74 @@ def cooking_setup(places):
     if len({p.name for p in result}) != len(result):
         raise ValueError("Duplicate cooking placement name")
     return tuple(result)
+
+
+def radiant_components(place, aliases, bind):
+    """Separate electrical loads for the four radiant controls."""
+    from robophysics.functional import (
+        Battery,
+        Circuit,
+        Conductor,
+        Resistor,
+        Rheostat,
+        Switch,
+        ThermalMass,
+        Trigger,
+    )
+
+    supply = bind("hob_supply", Battery(240, 360000, 0.02))
+    loads = []
+    losses = []
+    for name, (_, rating) in BURNERS.items():
+        joint = aliases[f"{place.name}.{name}"]
+        node = bind("zone_" + name, ThermalMass(1300, 293.15))
+        on = bind("open_" + name, Trigger(joint, 0.01, 0.005))
+        resistance = 240**2 / rating
+        loads.extend(
+            [
+                bind("enable_" + name, Switch("+", name, 0.01, trigger=on)),
+                bind("level_" + name, Rheostat(name, "out_" + name, 0.01, joint, resistance * 2)),
+                bind("element_" + name, Resistor("out_" + name, "-", resistance, thermal=node)),
+            ]
+        )
+        losses.append(bind("loss_" + name, Conductor(node, 293.15, 6)))
+    return [Circuit(supply, *loads), *losses]
+
+
+# Signed offsets to vessel center, excluding the long handle.
+PAN_OFFSETS = {
+    "pbr_frying_pan": -0.087,
+    "pbr_cast_iron_skillet": -0.07,
+    "pbr_hemlagad_saucepan": -0.10575,
+    "pbr_enameled_dutch_oven": 0,
+}
+
+
+def pans_on_hob(places, world=None):
+    """Return seated vessel names per zone for one range. Use live body poses if supplied."""
+    from .solids import body_frame
+
+    places = tuple(places)
+    ranges = [p for p in places if p.asset.name == "oven"]
+    if len(ranges) != 1:
+        raise ValueError("Expected one range")
+    seats = ranges[0].interaction_points()
+    result = {}
+    for p in places:
+        if p.asset.name not in PAN_OFFSETS:
+            continue
+        root = p.root
+        if world is not None:
+            s = p.state(world)
+            body = np.eye(4)
+            body[:3, 3] = s["body.position"]
+            body[:3, :3] = s["body.rotation"]
+            root = body @ np.linalg.inv(body_frame(p.asset)[0])
+        if root[2, 2] < 0.98:
+            continue
+        base = (root @ [PAN_OFFSETS[p.asset.name], 0, 0, 1])[:3]
+        for name in BURNERS:
+            delta = base - seats["pan_" + name]
+            if abs(delta[2]) <= 0.006 and np.linalg.norm(delta[:2]) <= 0.055:
+                result[name] = p.name
+    return result

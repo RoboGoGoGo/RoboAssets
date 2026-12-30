@@ -16,7 +16,7 @@ def components(place, aliases):
         Vent,
     )
 
-    from .cooking import burner_components, is_gas_range
+    from .cooking import BURNERS, burner_components, is_gas_range, radiant_components
 
     def bind(name, obj):
         key = f"{place.name}.{name}"
@@ -55,10 +55,22 @@ def components(place, aliases):
         source = bind("supply", Tank(0.20, 0.08, volume=0.06, pressure=100000))
         basin = bind("basin", Tank(0.12, 0.016, overflow=True))
         waste = bind("waste", Tank(0.5, 0.12, elevation=-0.5))
-        return [
+        valves = [
             bind("tap", Valve(source, basin, 0.000014, opening=0, one_way=True)),
             bind("drain", Valve(basin, waste, 0.00016, opening=0, one_way=True)),
         ]
+
+        # Preserve the old external tap input for saved controllers. The two
+        # levers share the same finite supply and meter separate inlet flows.
+        for name in ("hot", "cold"):
+            joint = aliases.get(f"{place.name}.{name}")
+            if joint is not None:
+                valves.append(
+                    bind(
+                        name + "_water", Valve(source, basin, 0.0000065, handle=joint, one_way=True)
+                    )
+                )
+        return valves
 
     watts = {"lamp": 9, "refrigerator": 100, "oven": 1900, "microwave": 850, "dishwasher": 1200}[
         kind
@@ -98,4 +110,6 @@ def components(place, aliases):
     components = [vent, Circuit(supply, switch, cutoff, load)]
     if is_gas_range(place.asset):
         components.extend(burner_components(place, aliases, bind))
+    elif kind == "oven" and BURNERS.keys() <= {j.name for j in place.asset.joints}:
+        components.extend(radiant_components(place, aliases, bind))
     return components

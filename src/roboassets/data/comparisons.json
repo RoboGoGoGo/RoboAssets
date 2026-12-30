@@ -1446,6 +1446,10 @@
     }
   },
   "design": {
+    "oven": {
+      "name": "GE JGSS66SELSS oven racks and gas range",
+      "source": "https://www.geappliances.com/appliance/GE-30-Slide-In-Front-Control-Gas-Range-JGSS66SELSS"
+    },
     "refrigerator": {
       "name": "GE GTS19KYNRFS glass shelf construction",
       "source": "https://www.geappliances.com/appliance/GE-19-2-Cu-Ft-Garage-Ready-Top-Freezer-Refrigerator-GTS19KYNRFS"

@@ -250,7 +250,16 @@ function ConfiguredDetail({ item }: { item: Item }) {
     equipment &&
     asset &&
     equipmentMeasurement(asset, displayed.fractions, settings.edits?.scale);
-  const furniture = useFurniture(item, asset, settings, update);
+  const furniture = useFurniture(
+    item,
+    asset,
+    item.name === "sink" ? displayed : settings,
+    (patch) => {
+      if (item.name === "sink" && patch.fractions)
+        session?.manual(patch.fractions);
+      update(patch);
+    },
+  );
   function select(name: string) {
     if (furniture?.select(name)) return;
     const key = session?.device.bindings[name];

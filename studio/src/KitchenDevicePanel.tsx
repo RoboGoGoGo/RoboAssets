@@ -16,14 +16,37 @@ export function useKitchenDevice(
   amount: number,
 ) {
   const [state, set] = useState(initial);
+  const [knobs, turn] = useState<Positions>({});
+  const controls =
+    device?.id === "sink"
+      ? ["hot", "cold"]
+      : device?.id === "oven"
+        ? ["temperature", "timer"]
+        : [];
   const prefix = device?.id + " / ";
   const joint = action.startsWith(prefix) ? action.slice(prefix.length) : "";
   const position = joint ? amount : 0;
   const q = useMemo<Positions>(
-    () => (joint ? { [joint]: position } : {}),
-    [joint, position],
+    () => (joint ? { [joint]: position, ...knobs } : knobs),
+    [joint, position, knobs],
   );
-  useEffect(() => set(initial()), [device]);
+  function reset() {
+    set(initial());
+    turn({});
+  }
+  useEffect(reset, [device]);
+  function adjust(key: string, value: number) {
+    const current =
+      device?.kind === "water"
+        ? { hot: levels[prefix + "hot"], cold: levels[prefix + "cold"] }
+        : knobs;
+    const next: Positions = { ...current, [key]: value };
+    turn(next);
+    if (device?.kind === "water")
+      set((s) =>
+        press(device, s, next.hot || next.cold ? "Run water" : "Stop", next),
+      );
+  }
   useEffect(() => {
     if (!device || !state.running) return;
     let last = performance.now();
@@ -39,20 +62,40 @@ export function useKitchenDevice(
   }, [device, q, state.running]);
   // Only update the 3D pose when a moving control changes. A running
   // compressor or volume reading can refresh the panel independently.
-  const positionState = device?.kind === "motor" ? state : undefined;
+  const positionState =
+    device?.kind === "motor" || device?.kind === "water" ? state : undefined;
   const running = state.running;
   const levels = useMemo(() => {
     const output: Positions = {};
-    if (device && running && device.kind !== "chill") {
+    if (device?.id === "oven" || device?.id === "sink") {
+      for (const [name, value] of Object.entries(knobs))
+        output[prefix + name] = value;
+    }
+    if (
+      device &&
+      (running || device.kind === "water") &&
+      device.kind !== "chill"
+    ) {
       const current = positionState ?? { ...initial(), running };
       for (const [name, value] of Object.entries(pose(device, current, q)))
         output[prefix + name] = value;
+      if (device.kind === "water") {
+        output[prefix + "flow"] =
+          (output[prefix + "hot"] ?? 0) + (output[prefix + "cold"] ?? 0);
+        output[prefix + "litres"] = current.value;
+      }
     }
     return output;
-  }, [device, running, positionState, q, prefix]);
+  }, [device, running, positionState, q, prefix, knobs]);
   if (!device) return;
   return {
     levels,
+    dials: Object.fromEntries(
+      controls.map((key) => [
+        prefix + key,
+        (value: number) => adjust(key, value),
+      ]),
+    ),
     panel: (
       <div
         className="kitchen-fields"
@@ -64,6 +107,23 @@ export function useKitchenDevice(
           {readout(device, state, q)}
           {state.message && " · " + state.message}
         </span>
+        {controls.map((key) => (
+          <label key={key}>
+            {kitchenLabel(key)}
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.01}
+              value={
+                device.kind === "water"
+                  ? (levels[prefix + key] ?? 0)
+                  : (q[key] ?? 0)
+              }
+              onChange={(e) => adjust(key, Number(e.target.value))}
+            />
+          </label>
+        ))}
         {device.actions.map((key) => (
           <button
             key={key}
@@ -73,12 +133,15 @@ export function useKitchenDevice(
                 ? !state.running
                 : key === device.start && state.running
             }
-            onClick={() => set((s) => press(device, s, key, q))}
+            onClick={() => {
+              if (device.kind === "water" && key === "Stop") turn({});
+              set((s) => press(device, s, key, q));
+            }}
           >
             {key}
           </button>
         ))}
-        <button className="btn" onClick={() => set(initial())}>
+        <button className="btn" onClick={reset}>
           Reset cycle
         </button>
       </div>

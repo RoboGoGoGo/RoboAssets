@@ -373,7 +373,10 @@ def _appliance(kind):
     for b in asset.parts:
         x, y, z = b.center
         dims = b.size
-        if len(dims) == 3:
+        if kind == "sink" and (b.link in {"hot", "cold"} or b.name.startswith("tap_")):
+            parts.append(b)
+            continue
+        if len(dims) == 3 and not b.round_axis and not b.name.endswith("_index"):
             dims = (dims[0] * factor, *dims[1:])
         color = _SLOTS["counter"] if b.finish == STONE else b.finish
         parts.append(replace(b, center=(x * factor, y, z), size=dims, finish=color))
@@ -389,25 +392,6 @@ def _appliance(kind):
                 )
             )
         for i, side in enumerate((-1, 1)):
-            parts.append(
-                Part(
-                    f"lever_{i}",
-                    (side * 0.165, 0.205, 0.958),
-                    (0.075, 0.014, 0.010),
-                    STEEL,
-                    collision=False,
-                    bevel=0.003,
-                )
-            )
-            parts.append(
-                Part(
-                    f"temp_{i}",
-                    (side * 0.133, 0.205, 0.964),
-                    (0.004, 0.002),
-                    Finish(((181, 50, 42), (39, 105, 164))[i]),
-                    collision=False,
-                )
-            )
             parts.append(
                 _box(
                     f"panel_{i}",
@@ -426,6 +410,17 @@ def _appliance(kind):
                     decor=True,
                 )
             )
+    if kind == "range":
+        # Relocate knob axes with their shafts, keeping the round grips circular.
+        def widen(j):
+            dx = (j.pivot[0] if j.pivot else j.handle[0]) * (factor - 1)
+            return replace(
+                j,
+                handle=(j.handle[0] + dx, *j.handle[1:]),
+                pivot=(j.pivot[0] + dx, *j.pivot[1:]) if j.pivot else None,
+            )
+
+        return replace(asset, parts=parts, joints=tuple(map(widen, asset.joints)))
     return replace(asset, parts=parts)
 
 

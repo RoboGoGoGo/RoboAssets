@@ -13,7 +13,7 @@ import { gunzipSync } from "node:zlib";
 import { createCatalog, pageSize } from "../src/catalog.ts";
 import { designerLink, environmentCards } from "../src/kitchenGallery.ts";
 import { checkPreview } from "../scripts/release.mjs";
-import { kitchenDevices } from "../src/kitchenDevices.ts";
+import { kitchenDevices, pansOnHob } from "../src/kitchenDevices.ts";
 import { buildRoom } from "../src/kitchenView.ts";
 import { releaseObject, stageObject } from "../src/lighting.ts";
 
@@ -156,7 +156,18 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       assert.equal(appliances.length, 1);
       const [device] = appliances;
       const controls = lib.models[device.model].controls;
-      const { counter, cold } = kitchenDevices(lib, p);
+      const { counter, cold, oven, sink } = kitchenDevices(lib, p);
+      assert(oven.actions.includes("Preheat"));
+      assert(sink.actions.includes("Run water"));
+      assert.deepEqual(Object.keys(pansOnHob(lib, p)).sort(), [
+        "front_left",
+        "rear_right",
+      ]);
+      const stream = room.root.getObjectByName("faucet_stream");
+      room.pose("sink / spout", 1, { "sink / flow": 1, "sink / litres": 4 });
+      assert(stream.visible && stream.position.x > 0.18);
+      room.pose("", 0);
+      assert(!stream.visible);
       assert.equal(counter.id, device.name);
       const changed = arrangePlan(p, { ...recipe, household: 1 });
       const replacement = changed.rows.find((r) => r.name === device.name);

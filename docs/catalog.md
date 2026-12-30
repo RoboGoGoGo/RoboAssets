@@ -20515,10 +20515,10 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `organizer` | 480 × 304 × 95 | — | fixed | — | — |
 | `rack` | 960 × 425 × 1440 | — | fixed | — | — |
 | `sideboard` | 1080 × 634 × 900 | — | articulated | drawer, left_door, right_door | [IKEA SKRUVBY Sideboard](https://www.ikea.com/us/en/p/skruvby-sideboard-white-60568725/) |
-| `oven` | 600 × 673 × 900 | — | articulated | door | — |
+| `oven` | 600 × 673 × 900 | — | articulated | door, lower_rack, upper_rack, front_left, rear_left, rear_right, front_right, temperature, timer | — |
 | `microwave` | 520 × 448 × 315 | — | articulated | door, turntable, press_key_0, press_key_1, press_key_2, press_key_3, press_key_4, press_key_5, press_key_6, press_key_7, press_key_8, press_key_9, press_key_10, press_key_11, press_key_12, press_key_13 | [Toshiba EM131A5C-SS Countertop Microwave Oven](https://www.toshiba-lifestyle.com/us/all-cooking-appliances/microwave-ovens/1-2-cu-ft-microwave-oven-with-smart-humidity-sensor-em131a5c-ss) |
 | `dishwasher` | 600 × 673 × 900 | — | articulated | door, lower_rack, upper_rack, spray_arm, press_key_0, press_key_1, press_key_2, press_key_3, press_key_4 | — |
-| `sink` | 660 × 600 × 1186 | — | articulated | spout | — |
+| `sink` | 660 × 600 × 1186 | — | articulated | spout, hot, cold | — |
 | `desk` | 1600 × 770 × 750 | — | articulated | slide | — |
 | `lamp` | 186 × 342 × 440 | — | articulated | arm | — |
 | `chair` | 474 × 478 × 867 | — | fixed | — | — |

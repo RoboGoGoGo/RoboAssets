@@ -422,6 +422,20 @@ def _glb(model):
                 ),
             )
             continue
+        if model.name == "oven" and p.name == "screen" and "temperature_knob" in parts:
+            add(
+                mesh,
+                p,
+                p.name,
+                tm.visual.material.PBRMaterial(
+                    baseColorFactor=[32, 44, 52, 128],
+                    alphaMode="BLEND",
+                    doubleSided=True,
+                    metallicFactor=0.07,
+                    roughnessFactor=0.14,
+                ),
+            )
+            continue
         if model.name == "microwave" and p.name in {"window", "screen", "glass_tray"}:
             from PIL import Image
 

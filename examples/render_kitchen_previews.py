@@ -43,6 +43,8 @@ def main():
             )
         )
     args.output.mkdir(parents=True, exist_ok=True)
+    # Reuse shared appliance and pantry geometry across this gallery.
+    meshes = {}
     plans = args.plans or list(range(len(ORDER)))
     for start in range(0, len(plans), 6):
         with TemporaryDirectory() as work:
@@ -55,7 +57,11 @@ def main():
                     places = [
                         p for p in room.places if p.name not in {"ceiling", "kitchen_enclosure"}
                     ]
-                (Path(work) / f"{i}.glb").write_bytes(scene_glb(places))
+                if not args.homes and not args.rooms:
+                    from roboassets.cooking import cooking_setup
+
+                    places = cooking_setup(places)
+                (Path(work) / f"{i}.glb").write_bytes(scene_glb(places, meshes=meshes))
             subprocess.run(
                 [
                     args.blender,

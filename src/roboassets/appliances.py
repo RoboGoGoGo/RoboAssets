@@ -117,7 +117,7 @@ def _drop_door(parts, finish):
     return door
 
 
-def oven(*, finish=STEEL):
+def _old_oven(*, finish=STEEL):
     """Freestanding range with two trays, a drop-down door and four cooking zones."""
     parts = _base(finish)
     door = _drop_door(parts, finish)
@@ -207,7 +207,7 @@ def _old_dishwasher(*, finish=STEEL):
     return Asset("dishwasher", parts, [door])
 
 
-def sink(*, finish=TEAL):
+def _old_sink(*, finish=TEAL):
     """Utility sink with an open steel basin and a faucet that swivels over it."""
     parts = [
         Part("base", (0, 0, 0.336), (0.636, 0.566, 0.672), finish, bevel=0.006),
@@ -659,3 +659,138 @@ def dishwasher(*, finish=STEEL):
         (0.064, 0.029),
     )
     return Asset("dishwasher", parts, joints, markings=marks, sites=sites)
+
+
+def oven(*, finish=STEEL):
+    """Four radiant zones, two independently sliding shelves and a timed oven."""
+    from .cooking import BURNERS
+
+    old = _old_oven(finish=finish)
+    parts = [
+        p for p in old.parts if not p.name.startswith(("dial_", "mark_", "tray_", "indicator_"))
+    ]
+    joints = list(old.joints)
+    sites = [Site("door", "pull", ("pull", "push"))]
+    for i, key in enumerate(("lower_rack", "upper_rack")):
+        z = 0.32 + 0.22 * i
+        name = f"tray_{i}"
+        parts.append(Part(name, (0, 0.01, z), (0.522, 0.46, 0.014), STEEL, key, 0.85, bevel=0.003))
+        joints.append(Joint(key, (0, -1, 0), 0.32, (-0.215, -0.209, z), damping=9, resistance=0.9))
+        sites.extend(
+            [
+                Site(key, name, ("pull", "push"), (-0.215 / 0.261, -0.219 / 0.23, 0)),
+                Site(name, name, ("place",), (0, 0, 1)),
+            ]
+        )
+    # Separate the four hob knobs from the two smaller oven controls.
+    for key, x in zip(
+        (*BURNERS, "temperature", "timer"), (-0.235, -0.16, 0.16, 0.235, -0.085, 0.085), strict=True
+    ):
+        radius = 0.022 if key in BURNERS else 0.018
+        center = (x, -0.319, 0.825)
+        name = f"dial_{BURNERS[key][0]}" if key in BURNERS else key + "_knob"
+        parts.extend(
+            (
+                Part(
+                    name,
+                    center,
+                    (radius * 2, 0.028, radius * 2),
+                    STEEL,
+                    key,
+                    0.055,
+                    round_axis="y",
+                    bevel=0.003,
+                ),
+                _trim(
+                    key + "_index",
+                    (x, -0.334, 0.825 + 0.55 * radius),
+                    (0.003, 0.002, 0.7 * radius),
+                    INK,
+                    key,
+                    0.0005,
+                ),
+                Part(
+                    key + "_seat",
+                    (x, -0.302, 0.825),
+                    (2 * radius + 0.009, 0.004, 2 * radius + 0.009),
+                    INK,
+                    round_axis="y",
+                    collision=False,
+                    bevel=0.001,
+                ),
+            )
+        )
+        joints.append(
+            Joint(
+                key,
+                (0, 1, 0),
+                1.5 * pi,
+                (x, -0.33, 0.825 + 0.75 * radius),
+                center,
+                damping=0.003,
+                resistance=0.015,
+            )
+        )
+        sites.append(Site(key, name, ("turn",), (0, -1, 0.75)))
+    for key, (i, _) in BURNERS.items():
+        x, y, _ = next(p.center for p in parts if p.name == f"zone_{i}")
+        sites.append(Site("pan_" + key, "cooktop", ("place",), (x / 0.3, y / 0.3, 1)))
+    for sign in (-1, 1):
+        for i in range(5):
+            parts.append(
+                _trim(
+                    f"runner_{int(sign > 0)}_{i}",
+                    (sign * 0.271, 0.015, 0.235 + 0.11 * i),
+                    (0.007, 0.442, 0.01),
+                    _LINER,
+                    bevel=0.003,
+                )
+            )
+    parts.append(_trim("vent", (0, -0.301, 0.766), (0.534, 0.006, 0.012), INK, "door"))
+    return Asset("oven", parts, joints, sites=sites)
+
+
+def sink(*, finish=TEAL):
+    """Deck-mounted mixer with two quarter-turn levers on 203 mm centers."""
+    old = _old_sink(finish=finish)
+    parts = [p for p in old.parts if not p.name.startswith(("tap_", "button_"))]
+    joints = list(old.joints)
+    sites = [
+        Site("spout", "neck", ("turn",)),
+        Site("outlet", "aerator", ("fill",), (0, 0, -1)),
+        Site("basin", "basin", ("place",), (0, 0, 1)),
+    ]
+    for i, side in enumerate((-1, 1)):
+        key = "hot" if not i else "cold"
+        x = side * 0.1015
+        pivot = (x, 0.205, 0.982)
+        grip = (x + side * 0.057, 0.205, 0.982)
+        parts.extend(
+            (
+                Part(f"tap_{i}", (x, 0.205, 0.932), (0.024, 0.064), STEEL, bevel=0.003),
+                Part(f"hub_{i}", pivot, (0.017, 0.036), STEEL, key, 0.065, bevel=0.004),
+                Part(
+                    f"lever_{i}",
+                    (x + side * 0.042, 0.205, 0.982),
+                    (0.056, 0.016, 0.014),
+                    STEEL,
+                    key,
+                    0.048,
+                    bevel=0.006,
+                ),
+                _trim(
+                    f"temp_{i}",
+                    (x, 0.205, 1.001),
+                    (0.008, 0.002),
+                    RED if not i else Finish((20, 87, 166), 0.22),
+                    key,
+                    0,
+                ),
+            )
+        )
+        joints.append(
+            Joint(key, (0, 0, -side), pi / 2, grip, pivot, damping=0.012, resistance=0.025)
+        )
+        sites.append(Site(key, f"lever_{i}", ("turn",), (side * 0.015 / 0.028, 0, 0)))
+    parts.append(_trim("strainer", (0, 0.066, 0.6947), (0.029, 0.0005), STEEL, bevel=0))
+    return Asset("sink", parts, joints, sites=sites)

@@ -78,3 +78,19 @@ fridge.reset()
 ```
 
 The native switch stays latched when the basket unlocks. Switch it off before relocking to keep the pump off. Studio requires a fresh **Pull shot** to resume. Saved kitchen recipes retain their original seeds. Archived fixed scenes keep their pinned versions.
+
+## Range and sink
+
+The existing Active fixtures [oven](http://localhost:3019/?id=oven) and [sink](http://localhost:3019/?id=sink) have new mechanisms and original meshes under [CC BY 4.0](../../LICENSE-CONTENT). This revision adds no catalog IDs. The product references below document construction and proportions. The product photos and drawings are not bundled.
+
+| Oven with upper shelf extended | Sink with both valves open |
+| --- | --- |
+| ![Open glass door, wire rack and rails](oven-live.png) | ![Stream from the swung spout](sink-live.png) |
+
+The [GE JGSS66SELSS range](https://www.geappliances.com/appliance/GE-30-Slide-In-Front-Control-Gas-Range-JGSS66SELSS) informed the wire shelves, enamel cavity and front controls. Both racks travel 320 mm and retain continuous support surfaces for stable contacts with dishes. The window uses a continuous collision panel. The original 600 mm range has four radiant elements. The wider kitchen installation has four gas burners and omits the reference griddle. The fan cover and rails are fixed. The knobs turn through 270°. Set the oven to 80–200 °C and use a short 0–60 second simulation timer. Zero leaves the heater untimed. The controller stops heating when the door or either shelf opens. Studio uses accelerated heating. Neither model simulates cooking food.
+
+The faucet follows the [Delta Windemere 21996LF drawing](https://s1.img-b.com/faucet.com/mediabase/specifications/delta/120009/delta-21996lf-specification-sheet.pdf) with 203 mm between valves and 70 mm levers. The sink keeps its 216 mm outlet reach and 1.05 radian swing for existing tasks. The side sprayer is omitted. Hot and cold feeds use nominal 55 °C and 15 °C supply temperatures. The native model uses valve flows and a finite supply. Studio estimates flow from lever angles and stops at 16 L. The stream and water surface are visual approximations without splashing, spray or fluid contact with objects.
+
+![Radiant range, gas conversion and sink at rest and full travel](range-and-sink.jpg)
+
+The kitchen tests check rack travel, seating of cookware and fixture clearances. The Studio tests exercise the installed controls and vessel positions in all 150 plans. These are simulated checks without physical product validation.

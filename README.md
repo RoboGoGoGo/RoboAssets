@@ -12,13 +12,15 @@
 
 [Electronics review](docs/reviews/electronics.md) · [736 active devices with controls](http://localhost:3019/?category=electronics&feature=operate) · [2 devices in Extended Models for close-up review](http://localhost:3019/?category=electronics&reuse=extended&feature=electronics_review)
 
-[Operate 828 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
+[Operate 829 designs](http://127.0.0.1:3019/?feature=operate) · [Capture before and after images with actions and camera data](docs/reviews/functionality.md) · [Audit all active presets](docs/reviews/functionality.csv)
 
 [Browse 2,025 everyday props](http://localhost:3019/?reuse=props) in 26 families, including cookware, seating, hand tools and animal figures. Try a guided lift or drop and download a pack of 45. [Python examples, credits and collision limits](docs/props.md) cover estimated scale, mass and rigid boxes.
 
 [Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **15,759 entries** in the shared Studio catalog. The 12 RoboCasa365 utensils, 2,025 everyday props and [2,400 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the parts, `roboassets.props.names()` for the props and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
 Open [Laboratory models](http://127.0.0.1:3019/?lab=all) under **Models** for 137 trials in 131 groups. In local Studio with RoboPhysics, change the inputs of a [cooperative lift](http://127.0.0.1:3019/?lab=team_lift), run from reset and compare the sensor traces. [Downloads](docs/lab-models.md#laboratory-models-in-studio) include the model, task and two offline recordings.
+
+[Open the oven racks](http://localhost:3019/?id=oven) · [Mix hot and cold water](http://localhost:3019/?id=sink) · [Operate the range and sink in a kitchen](docs/kitchen-design.md#oven-and-sink-controls)
 
 [Run the espresso machine in a furnished kitchen](http://127.0.0.1:3019/kitchens/?seed=20) or [inspect the group head](http://127.0.0.1:3019/?id=espresso_machine). Turn the portafilter to interrupt the pump, swing the wand and check the tray clearance. All 150 kitchen plans use the revised shelves and countertop fittings. [Construction references, actions and limitations](docs/reviews/appliances.md#refrigerators-and-countertop-appliances).
 
@@ -131,7 +133,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 18,853 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,556 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,566 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 

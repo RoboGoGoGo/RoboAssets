@@ -9,7 +9,14 @@ from roboassets.kitchen_design import ORDER, plan_seed
 
 
 def test_cooking_is_opt_in_and_preserves_the_original_layout():
-    assert [j.name for j in ra.oven().joints] == ["door"]
+    assert [j.name for j in ra.oven().joints] == [
+        "door",
+        "lower_rack",
+        "upper_rack",
+        *BURNERS,
+        "temperature",
+        "timer",
+    ]
     for number in range(len(ORDER)):
         room = ra.kitchen(plan_seed(number))
         original = {p.name: p for p in room.places}
@@ -36,6 +43,8 @@ def test_knobs_clear_panel_and_each_other_through_travel():
         assert ra.Asset.loads(asset.dumps()) == asset
         dials = [p for p in asset.parts if p.collision and p.link in BURNERS]
         for joint in asset.joints[1:]:
+            if joint.name not in BURNERS:
+                continue
             dial = next(p for p in dials if p.link == joint.name)
             for angle in np.linspace(0, joint.travel, 37):
                 pose = joint.transform(angle)
@@ -120,3 +129,99 @@ def test_two_burners_and_lid_render_independently():
     w.reset()
     view.update(w)
     assert all(live[2, 3] + 0.014 < z for live, z, _ in view._flames.values())
+
+
+def test_mixing_taps_and_swinging_spout_are_independent():
+    pytest.importorskip("robophysics")
+    sink = ra.Device("sink")
+    hot = sink.turn(0.15, key="hot", steps=110)
+    assert sink.outlet_temperature == pytest.approx(55)
+    assert hot["hot_water.flow"] > 0 and hot["cold_water.flow"] == 0
+    mixed = sink.turn(0.15, key="cold", steps=110)
+    assert sink.outlet_temperature == pytest.approx(35)
+    assert mixed["basin.volume"] > hot["basin.volume"]
+    assert sink.turn(0.4, key="spout", steps=350)["spout.q"] == pytest.approx(1.05)
+    sink.turn(-0.15, key="hot", steps=110)
+    assert sink.outlet_temperature == pytest.approx(15)
+    stopped = sink.turn(-0.15, key="cold", steps=110)
+    assert sink.outlet_temperature is None
+    assert sink.step(steps=50)["basin.volume"] == stopped["basin.volume"]
+
+
+def test_radiant_elements_oven_timer_and_racks():
+    pytest.importorskip("robophysics")
+    oven = ra.Device("oven")
+    for key in BURNERS:
+        active = oven.turn(0.15, key=key, steps=110)
+        assert active["element_" + key + ".heat_w"] > 1500
+        assert active["load.current"] == 0
+        oven.turn(-0.15, key=key, steps=110)
+    oven.turn(0.15, key="temperature", steps=110)
+    assert oven.setpoint == pytest.approx(200)
+    oven.turn(0.025, key="timer", steps=3)
+    oven.step(steps=30)
+    assert 0 < oven.remaining < 4
+    start = oven.switch()
+    assert start["load.current"] > 0
+    end = oven.step(steps=int(oven.remaining / oven.world.dt) + 2)
+    assert not oven.running and end["load.current"] == 0
+    assert end["inside.temperature"] > start["inside.temperature"]
+    oven.step({"door": 35}, steps=400)
+    for name in ("lower_rack", "upper_rack"):
+        assert oven.step({name: 25}, steps=200)[name + ".q"] == pytest.approx(0.32)
+        assert oven.switch()["load.current"] == 0
+        assert oven.step({name: -25}, steps=200)[name + ".q"] == pytest.approx(0)
+
+
+def test_pan_detection_tracks_lift_off():
+    pytest.importorskip("robophysics")
+    places = ra.cooking_setup(ra.kitchen(0).places)
+    assert set(ra.pans_on_hob(places)) == {"front_left", "rear_right"}
+    hob, pan = [
+        next(p for p in places if p.name == name) for name in ("oven", "pbr_hemlagad_saucepan")
+    ]
+    w = ra.make_world([hob, pan])
+    assert ra.pans_on_hob([hob, pan], w) == {"rear_right": pan.name}
+    w.step({"forces": np.array([[0, 0, pan.asset.parts[0].mass * 24]])}, steps=30)
+    assert not ra.pans_on_hob([hob, pan], w)
+
+
+@pytest.mark.parametrize(
+    "recipe",
+    [
+        "47474701440104006f76656e4f9f11c8f788f5188b2ad07e0f51872d7d2150eb686d7d40df30211e5a9257ab595c8315",
+        "474747014401040073696e6bb1e55d621f42323399fb84f16ff34a60a9cabf8a592b75b196b3c5d4bfc8965f72c4985f",
+    ],
+)
+def test_original_single_joint_recipes_still_decode(recipe):
+    assert len(ra.ggg.loads(bytes.fromhex(recipe)).joints) == 1
+
+
+def test_open_door_window_matches_the_pinned_rack_scene():
+    from dataclasses import replace
+
+    from roboassets.range_mesh import oven
+
+    asset = ra.oven()
+    pose = asset.joints[0].transform(np.pi / 2)
+    rot = pose[:3, :3]
+    frozen = replace(
+        asset,
+        parts=[
+            replace(
+                p,
+                center=tuple((pose @ [*p.center, 1])[:3]),
+                size=tuple(abs(rot) @ p.size),
+                link="fixed",
+                mass=0.0,
+            )
+            if p.link == "door"
+            else p
+            for p in asset.parts
+        ],
+        joints=asset.joints[1:],
+        sites=[],
+    )
+    closed, opened = oven(asset), oven(frozen)
+    for name in ("panel", "inner", "window", "lining"):
+        np.testing.assert_allclose(opened[name][0], closed[name][0] @ rot.T, atol=1e-8)

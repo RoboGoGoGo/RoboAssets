@@ -53,6 +53,29 @@ The independent valve joints are `front_left`, `rear_left`, `rear_right` and `fr
 
 The saucepan lid is an independent rigid body named `pbr_hemlagad_saucepan_lid`. Its knob has `left_side` and `right_side` grasp sites. Use `pan, lid = ra.split_lid(place)` for a separate saucepan or enameled Dutch oven. Stored cookware stays assembled. The split preserves the total mass with estimated lid masses of 210 g and 1.45 kg respectively. The lid uses a polygonal contact shape. The pan uses a closed box and the burner grates share a flat support collider. Heat stays in the zone when cookware moves. The model omits combustion chemistry, liquid transfer, heating food and cutting. A robot still needs a controller to manipulate the equipment.
 
+## Oven and sink controls
+
+In a furnished kitchen, choose either oven rack under the fixture selector and move the travel slider. The door opens to give the shelf clearance. Return the shelf before selecting **Preheat**. The two oven sliders set temperature and cycle length. The stovetop reports whether each burner has a pan. Use **Hot** and **Cold** independently, swivel the spout under the fixture selector, then choose **Stop** or **Empty basin**. [See the construction references and simulation limits](reviews/appliances.md#range-and-sink).
+
+Use the same sites and joint names in Python. `pans_on_hob` checks seating within 55 mm horizontally and 6 mm vertically. Supply a live world to detect a vessel being lifted or tilted.
+
+```python
+import roboassets as ra
+
+places = ra.cooking_setup(ra.kitchen(20).places)
+print(ra.pans_on_hob(places))
+oven = ra.Device("oven")
+oven.turn(0.15, key="temperature", steps=110)
+oven.turn(0.15, key="timer", steps=110)
+oven.switch()
+print(oven.step(steps=50)["inside.temperature"])  # kelvin
+oven.switch(False)
+sink = ra.Device("sink")
+sink.turn(0.15, key="hot", steps=110)
+sink.turn(0.15, key="cold", steps=110)
+print(sink.screen)
+```
+
 ## Door swings and landing space
 
 In the [white oak townhouse](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&page=8), pull the refrigerator from the left, beside the counter. Its right hinge lets you move groceries directly to the worktop without reaching around the door. Single-door refrigerators at the opposite end of a run reverse this arrangement. French doors keep both outside hinges. Panel-ready fronts and pulls follow the cabinet and hardware finishes.

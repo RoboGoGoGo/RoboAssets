@@ -36,10 +36,10 @@ test("active filter and every operating profile have executable controls", () =>
   const cards = catalog.search({ feature: "operate" }, new Set()).result;
   assert.equal(
     models.filter((m) => m.quality.status === "active").length,
-    1192,
+    1193,
   );
-  assert.equal(models.length, 2559);
-  assert.equal(cards.length, 828);
+  assert.equal(models.length, 2560);
+  assert.equal(cards.length, 829);
   assert(cards.every((m) => operation(m)));
   for (const item of models) {
     const d = device(item.name);
@@ -2142,4 +2142,33 @@ test("kitchen safety, temperature setting and toast release", () => {
   const done = advance(toaster, toast, 15, { dial: 1 });
   assert.equal(pose(toaster, done, {}).carriage ?? 0, 0);
   assert(done.value > advance(toaster, toast, 15, {}).value);
+});
+
+test("oven heat follows its dial, stops on time and blocks extended racks", () => {
+  const d = device("oven");
+  const q = { temperature: 0.5, timer: 0.5 };
+  const on = perform(d, ["Preheat"], q);
+  const done = advance(d, on, 60, q);
+  assert(!done.running);
+  assert.equal(done.elapsed, 30);
+  assert.match(readout(d, done, q), /^140 °C/);
+  assert(!advance(d, on, 1, { lower_rack: 1 }).running);
+  assert(!perform(d, ["Preheat"], { upper_rack: 1 }).running);
+  assert(advance(d, on, 70, {}).running);
+});
+test("independent sink taps mix, fill and stop", () => {
+  const d = device("sink");
+  const q = { hot: 1, cold: 1 };
+  const on = perform(d, ["Run water"]);
+  assert.equal(pose(d, on, {}).cold, 1);
+  assert.match(readout(d, on, {}), /15 °C/);
+  assert.match(readout(d, on, { hot: 1 }), /55 °C/);
+  assert.match(readout(d, on, q), /35 °C/);
+  const filled = advance(d, on, 60, q);
+  assert.equal(filled.value, 6.9);
+  const full = advance(d, filled, 120, q);
+  assert(!full.running);
+  assert.equal(full.value, 16);
+  assert.equal(pose(d, full, q).hot, 0);
+  assert.equal(press(d, full, "Empty basin", q).value, 0);
 });

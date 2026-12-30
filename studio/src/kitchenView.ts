@@ -1,3 +1,4 @@
+import { sinkWater } from "./applianceDetails.ts";
 import { sceneDrag } from "./sceneDrag.ts";
 import { reach, observe } from "./observation.ts";
 import * as T from "three";
@@ -63,6 +64,7 @@ export async function buildRoom(
     }
   >();
   const cooking: string[] = [];
+  let water: ReturnType<typeof sinkWater> | undefined;
   const fixtures = new Map<T.Object3D, string>();
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
@@ -91,6 +93,7 @@ export async function buildRoom(
           patterns[name] = finish.pattern as Pattern;
       }
     });
+    if (name === "sink") water = sinkWater(model);
     for (const joint of controls) {
       const moving = joint.nodes.map((key) => {
         const node = parts.get(key);
@@ -159,6 +162,11 @@ export async function buildRoom(
     if (value && / \/ (upper|lower)_rack$/.test(action)) {
       levels[action.split(" / ")[0] + " / door"] = 1;
     }
+    water?.(
+      levels["sink / spout"] ?? 0,
+      levels["sink / flow"] ?? 0,
+      levels["sink / litres"] ?? 0,
+    );
     const toast = levels["slot_toaster / control"];
     if (toast) levels["slot_toaster / carriage"] = toast;
     if (levels["espresso_machine / portafilter"] > 0.01)

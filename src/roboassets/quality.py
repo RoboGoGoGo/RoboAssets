@@ -62,6 +62,8 @@ def _origin(name):
             "Adapted robot design and joint coordinates. Exterior geometry by RoboAssets.",
         )
     note = {
+        "oven": "Two sliding wire racks with solid support proxies, temperature and timer dials and four hob controls. Gas conversion in furnished kitchens.",
+        "sink": "Two quarter-turn valves, swivel spout and strainer. Estimated inlet temperatures and hydraulic flow. No spray or splashing.",
         "microwave": "Screened door, glass tray and physical keypad. Simplified timer and heat load. No food simulation.",
         "dishwasher": "Drop front, two sliding wire racks, spray arm and physical keys. Continuous rack support proxies. Accelerated cycles without water simulation.",
     }.get(name, "")
@@ -251,6 +253,14 @@ def quality(name):
     else:
         related("specimen", name)
         related("design", t.default_id)
+        if name == "sink":
+            add(
+                "component",
+                Product(
+                    "Delta Windemere 21996LF two-handle kitchen faucet",
+                    "https://s1.img-b.com/faucet.com/mediabase/specifications/delta/120009/delta-21996lf-specification-sheet.pdf",
+                ),
+            )
         if t.components:
             related("component", t.components[0])
         if not refs:

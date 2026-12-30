@@ -19,7 +19,7 @@ from roboassets.trim import UPHOLSTERY
 def build():
     names = set(ra.ROAD_IDS) | UPHOLSTERY
     records = [{"name": key, "file": _glb(ra.load(key))} for key in sorted(names)]
-    for key in sorted({"dishwasher", "microwave", "refrigerator"} | COUNTERTOP):
+    for key in sorted({"dishwasher", "microwave", "refrigerator", "oven", "sink"} | COUNTERTOP):
         model = ra.load(key)
         product = ra.product(key)
         records.append(

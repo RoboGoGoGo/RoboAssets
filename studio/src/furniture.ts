@@ -7,6 +7,8 @@ export function furnitureControls(item: Item, asset?: Asset) {
     (category(item) !== "furniture" &&
       item.family !== "refrigerators" &&
       ![
+        "oven",
+        "sink",
         "microwave",
         "dishwasher",
         "refrigerator",
@@ -25,13 +27,16 @@ export function furnitureControls(item: Item, asset?: Asset) {
   );
   return asset.joints.filter(
     (j) =>
-      /^(?:(?:left_|right_)?door|door_right|freezer(?:_right)?|portafilter|steam_wand|upper_rack|lower_rack|(?:pedestal_)?drawer|bin|basket|slider?|desktop|board|rest|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
+      /^(?:(?:left_|right_)?door|door_right|freezer(?:_right)?|portafilter|steam_wand|spout|cold|hot|upper_rack|lower_rack|(?:pedestal_)?drawer|bin|basket|slider?|desktop|board|rest|tilt|lift|lid|drop|open|pullout|pull)(?:_\d+)*$/.test(
         j.name,
       ) && j.members.some((m) => visible.has(m)),
   );
 }
 
 export function motionLabel(name: string, closing: boolean) {
+  if (name === "hot" || name === "cold")
+    return closing ? "Turn off" : "Turn on";
+  if (name === "spout") return closing ? "Return" : "Swing";
   if (name === "portafilter") return closing ? "Lock" : "Unlock";
   if (name === "steam_wand") return closing ? "Return" : "Swing out";
   if (name === "board" || name === "rest") return closing ? "Raise" : "Lower";

@@ -18,14 +18,15 @@ from roboassets.kitchen_design import (
 )
 
 
-def scene_glb(places):
+def scene_glb(places, *, meshes=None):
     import trimesh
     from export_sets import _verify, add_instance
 
     from roboassets.exchange import _glb
 
     scene = trimesh.Scene()
-    meshes = {}
+    if meshes is None:
+        meshes = {}
     for p in places:
         if p.asset not in meshes:
             meshes[p.asset] = _glb(p.asset)

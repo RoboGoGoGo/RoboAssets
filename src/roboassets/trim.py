@@ -333,6 +333,10 @@ def _pressed_front(size, retro):
 
 
 def shells(asset):
+    if asset.name in ("oven", "sink", "sink_spout"):
+        from . import range_mesh
+
+        return range_mesh.oven(asset) if asset.name == "oven" else range_mesh.sink(asset)
     if asset.name == "dishwasher":
         from .rack_mesh import baskets
 

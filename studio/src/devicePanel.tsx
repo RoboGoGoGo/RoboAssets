@@ -101,6 +101,16 @@ export function useDevice(
       if (next.control >= 0.5 && !state.running) run(device!.start);
       if (next.control < 0.5 && state.running) run("Stop");
     }
+    if (device!.kind === "water") {
+      if (
+        (next.hot ?? 0) !== (fractions.hot ?? 0) ||
+        (next.cold ?? 0) !== (fractions.cold ?? 0)
+      ) {
+        const on = !!(next.hot || next.cold);
+        if (on !== state.running) run(on ? "Run water" : "Stop");
+      }
+      return;
+    }
     if (device!.id === "microwave" || device!.id === "dishwasher") {
       // A physical pulse crosses the same activation threshold as a native key.
       for (const [part, action] of Object.entries(device!.bindings)) {

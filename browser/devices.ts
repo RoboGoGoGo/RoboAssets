@@ -46,6 +46,7 @@ type Kind =
   | ElectronicKind
   | "heat"
   | "motor"
+  | "water"
   | "brew"
   | "wash"
   | "chill"
@@ -112,6 +113,7 @@ register(
   "microwave pbr_gatebo_air_fryer pbr_askebo_built_in pbr_solnebo_microwave pbr_tillreda_microwave pbr_ygsbo_convection",
   { kind: "microwave", guard: "door" },
 );
+register("sink", { kind: "water", start: "Run water" });
 register("oven pbr_orminge_gas pbr_snesslinge_gas pbr_snesslinge_ceramic", {
   kind: "heat",
   start: "Preheat",
@@ -485,6 +487,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
     [
       "radio",
       "light",
+      "water",
       "brew",
       "motor",
       "chill",
@@ -502,6 +505,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
       add("Tune −", "knob_0");
       add("Tune +", "knob_1");
     }
+    if (kind === "water") add("Empty basin");
     if (kind === "brew") add("Empty cup");
     if (model.name === "slot_toaster") add(start, "tab");
     if (
@@ -700,7 +704,7 @@ function calculate(s: State, k: string) {
 }
 export function blocked(d: Device, q: Positions) {
   return (
-    (d.id === "dishwasher" &&
+    ((d.id === "dishwasher" || d.id === "oven") &&
       ((q.lower_rack ?? 0) > 0 || (q.upper_rack ?? 0) > 0)) ||
     d.guarded.some((n) => (q[n] ?? 0) > 0.01) ||
     (d.id === "gas_hob" && !(q.valve > 0))
@@ -800,6 +804,7 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     }
     return s;
   }
+  if (k === "Empty basin") return { ...s, value: 0 };
   if (k === "Stop") {
     if (d.id === "dishwasher") s.elapsed = 0;
     s.running = false;
@@ -939,6 +944,20 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
 function washTime(s: State) {
   return s.source === "Quick" ? 30 : s.source === "Heavy" ? 90 : 60;
 }
+export function faucet(q: Positions) {
+  const hot = q.hot ?? 0;
+  // Run water defaults to the cold tap until a mix is selected.
+  const cold = hot || q.cold ? (q.cold ?? 0) : 1;
+  return {
+    rate: 3.45 * (hot + cold),
+    temperature: (55 * hot + 15 * cold) / (hot + cold),
+    cold,
+  };
+}
+function ovenTarget(q: Positions) {
+  return 80 + 120 * (q.temperature ?? 0);
+}
+
 export function advance(d: Device, prev: State, dt: number, q: Positions) {
   if (!Number.isFinite(dt) || dt < 0) throw Error("Invalid time step");
   if (!prev.running) return prev;
@@ -980,11 +999,14 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
   }
   const timer =
     d.kind === "telegraph" || d.kind === "microwave" || d.kind === "timer";
-  const remaining = timer
-    ? s.seconds
-    : d.duration
-      ? (d.id === "dishwasher" ? washTime(s) : d.duration) - s.elapsed
-      : Infinity;
+  const remaining =
+    d.id === "oven" && q.timer > 0
+      ? Math.max(0, 60 * q.timer - s.elapsed)
+      : timer
+        ? s.seconds
+        : d.duration
+          ? (d.id === "dishwasher" ? washTime(s) : d.duration) - s.elapsed
+          : Infinity;
   const delta = Math.min(dt, remaining);
   if (d.kind === "heat" || d.kind === "chill") {
     const open =
@@ -996,12 +1018,20 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
         : "dial" in d.joints
           ? 0.3 + 0.7 * (q.dial ?? 0)
           : 1;
-    const target = open ? 0 : (d.target! + s.coolingOffset - 20) * level;
+    const setting = d.id === "oven" ? ovenTarget(q) : d.target!;
+    const target = open ? 0 : (setting + s.coolingOffset - 20) * level;
     s.value = target + (s.value - target) * Math.exp(-delta / 4);
   }
   s.elapsed += delta;
   electronicTick(d, s, delta);
   if (timer) s.seconds = Math.max(0, s.seconds - delta);
+  if (d.kind === "water") {
+    s.value = Math.min(16, s.value + (faucet(q).rate * delta) / 60);
+    if (s.value >= 16) {
+      s.running = false;
+      s.message = "Basin full";
+    }
+  }
   if (d.kind === "brew")
     s.value = d.target! * Math.min(1, s.elapsed / d.duration!);
   if (remaining - delta < 1e-8) {
@@ -1099,6 +1129,17 @@ export function readout(d: Device, s: State, q: Positions): string {
       return [Math.floor(Math.ceil(s.seconds) / 60), Math.ceil(s.seconds) % 60]
         .map((n) => String(n).padStart(2, "0"))
         .join(":");
+    case "water": {
+      const { rate, temperature } = faucet(q);
+      return (
+        (on
+          ? rate.toFixed(1) + " L/min · " + Math.round(temperature) + " °C"
+          : "Off") +
+        " · " +
+        s.value.toFixed(2) +
+        " L"
+      );
+    }
     case "brew":
       return Math.round(s.value) + " mL";
     case "wash":
@@ -1125,6 +1166,20 @@ export function readout(d: Device, s: State, q: Positions): string {
       return on ? (87.5 + s.value / 10).toFixed(1) + " MHz" : "OFF";
     case "chill":
     case "heat": {
+      if (d.id === "oven") {
+        const seconds = Math.ceil(
+          Math.max(0, 60 * (q.timer ?? 0) - (on ? s.elapsed : 0)),
+        );
+        return (
+          (on || s.message === "Complete"
+            ? Math.round(20 + s.value) + " °C"
+            : "Off") +
+          " · Set " +
+          Math.round(ovenTarget(q)) +
+          " °C · " +
+          (seconds ? seconds + " s" : "Untimed")
+        );
+      }
       return !on && s.message !== "Complete"
         ? "OFF"
         : Math.round(20 + s.value) + " °C";
@@ -1151,6 +1206,11 @@ export function readout(d: Device, s: State, q: Positions): string {
 }
 export function pose(d: Device, s: State, q: Positions, down = ""): Positions {
   const out = { ...q };
+  if (d.kind === "water") {
+    out.cold = s.running ? faucet(q).cold : 0;
+    out.hot = s.running ? (q.hot ?? 0) : 0;
+    return out;
+  }
   if (d.id === "microwave" || d.id === "dishwasher") {
     const key = "press_" + down;
     if (key in d.joints) out[key] = 1;

@@ -241,7 +241,11 @@ export function createAssembly(
     const detailed = pose.mode === "solid" && !pose.isolate && !pose.explode;
     if (supplement) {
       supplement.details.visible = detailed;
-      supplement.update(!!pose.feedback?.on, pose.feedback?.value ?? 0);
+      supplement.update(
+        !!pose.feedback?.on,
+        pose.feedback?.value ?? 0,
+        pose.fractions,
+      );
     }
     const f = pose.fractions;
     if (seam) {

@@ -11,7 +11,7 @@ import {
   type Library,
   type Recipe,
 } from "./kitchen";
-import { kitchenDevices } from "./kitchenDevices";
+import { kitchenDevices, pansOnHob } from "./kitchenDevices";
 import { useKitchenDevice } from "./KitchenDevicePanel";
 import { kitchenView } from "./kitchenView";
 import "../app/kitchens/kitchens.css";
@@ -63,12 +63,22 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     () => (home ? {} : kitchenDevices(lib, arranged)),
     [lib, home, arranged],
   );
+  const oven = useKitchenDevice(devices.oven, action, amount);
+  const sink = useKitchenDevice(devices.sink, action, amount);
+  const pans = useMemo(() => pansOnHob(lib, arranged), [lib, arranged]);
   const fridge = useKitchenDevice(devices.cold, action, amount);
   const station = useKitchenDevice(devices.counter, action, amount);
+  // The scene lives across renders. Mesh drags and sliders use the same
+  // current dial state, including the other tap when adjusting a mix.
+  const dials = useRef<Record<string, (value: number) => void>>({});
+  useEffect(() => {
+    dials.current = { ...sink?.dials, ...oven?.dials };
+  });
   const [notice, message] = useState("Loading 3D preview…");
   useEffect(() => {
     try {
       view.current = kitchenView(canvas.current!, (key, value) => {
+        if (dials.current[key]) return dials.current[key](value);
         if (view.current?.isCooking(key)) {
           adjust(key, value);
           return;
@@ -114,7 +124,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       .show(lib, arranged, finishes)
       .then((room) => {
         if (done || !room) return;
-        const keys = room.actions;
+        const keys = room.actions.filter((k) => !(k in dials.current));
         setCooking(Object.fromEntries(room.cooking.map((key) => [key, 0])));
         setActions(keys);
         setObserver(view.current?.observe());
@@ -131,8 +141,13 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   useEffect(() => view.current?.reach(stage), [stage, observer]);
   useEffect(
     () =>
-      view.current?.pose(action, amount, { ...cooking, ...station?.levels }),
-    [action, amount, cooking, station?.levels],
+      view.current?.pose(action, amount, {
+        ...cooking,
+        ...station?.levels,
+        ...oven?.levels,
+        ...sink?.levels,
+      }),
+    [action, amount, cooking, station?.levels, oven?.levels, sink?.levels],
   );
   useEffect(
     () => view.current?.layers(roof, path, storage),
@@ -322,6 +337,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           )}
           {actions.length > 0 && station?.panel}
           {actions.length > 0 && fridge?.panel}
+          {actions.length > 0 && oven?.panel}
+          {actions.length > 0 && sink?.panel}
           {Object.keys(cooking).length > 0 && (
             <div className="kitchen-fields" role="group" aria-label="Stovetop">
               {Object.entries(cooking).map(([key, level]) =>
@@ -337,6 +354,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
                   <label key={key}>
                     {label(key.split(" / ")[1])} ·{" "}
                     {level ? Math.round(level * 100) + "%" : "Off"}
+                    {" · "}
+                    {pans[key.split(" / ")[1]] ? "Pan" : "Empty"}
                     <input
                       type="range"
                       min={0}
@@ -387,6 +406,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               amount,
               cooking,
               station?.levels,
+              oven?.levels,
+              sink?.levels,
               stage,
               storage,
               roof,
@@ -398,6 +419,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               amount,
               cooking,
               station: station?.levels,
+              oven: oven?.levels,
+              sink: sink?.levels,
               storage,
               roof,
             }}

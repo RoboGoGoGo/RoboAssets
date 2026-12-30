@@ -141,6 +141,17 @@ def _resolve(doc):
     else:
         model = _generate(kind, doc[kind], doc.get("params", {}))
     if "sha256" in doc and doc["sha256"] != _digest(model).hex():
+        if kind == "design" and model.name in ("oven", "sink"):
+            from .appliances import _old_oven, _old_sink
+
+            frame = _old_oven() if model.name == "oven" else _old_sink()
+            params = doc.get("params", {})
+            old = customize(
+                replace(frame, behavior=model.behavior),
+                **{k: params[k] for k in ("scale", "color", "finish", "part") if k in params},
+            )
+            if doc["sha256"] == _digest(old).hex():
+                return old
         if kind != "inline" and model.name in ("espresso_machine", "slot_toaster"):
             from .powered import _frame
 

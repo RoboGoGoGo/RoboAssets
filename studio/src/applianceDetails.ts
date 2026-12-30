@@ -199,6 +199,60 @@ export function applianceDetails(
       );
       flow.add(stream);
     }
+  } else if (id === "oven") {
+    const zones = ["front_left", "front_right", "rear_left", "rear_right"].map(
+      (key, i) => {
+        // The two 0.2 mm decals can share a depth-buffer step with the glass.
+        for (const [prefix, units] of [
+          ["ring_", -2],
+          ["zone_", -4],
+        ] as const) {
+          const layer = nodes.get(prefix + i);
+          if (layer instanceof T.Mesh) {
+            layer.material = layer.material.clone();
+            layer.material.polygonOffset = true;
+            layer.material.polygonOffsetUnits = units;
+          }
+        }
+        const radius = i === 1 || i === 2 ? 0.082 : 0.109;
+        const ring = add(
+          key + "_heat",
+          new T.RingGeometry(0.03, radius, 64),
+          new T.MeshBasicMaterial({
+            color: 0xff4217,
+            transparent: true,
+            polygonOffset: true,
+            polygonOffsetUnits: -6,
+          }),
+          i % 2 ? 0.145 : -0.145,
+          0.901,
+          i > 1 ? -0.143 : 0.143,
+        );
+        ring.rotation.x = -Math.PI / 2;
+        return { key, ring };
+      },
+    );
+    root.add(details);
+    return {
+      details,
+      replaced,
+      update(_on: boolean, _value: number, q: Record<string, number>) {
+        for (const { key, ring } of zones) {
+          ring.visible = q[key] > 0;
+          (ring.material as T.Material).opacity = 0.7 * (q[key] ?? 0);
+        }
+      },
+    };
+  } else if (id === "sink") {
+    const water = sinkWater(details);
+    root.add(details);
+    return {
+      details,
+      replaced,
+      update(on: boolean, value: number, q: Record<string, number>) {
+        water(q.spout ?? 0, on ? (q.hot ?? 0) + (q.cold ?? 0) : 0, value);
+      },
+    };
   } else return;
   root.add(details);
   return {
@@ -213,5 +267,38 @@ export function applianceDetails(
         flow.scale.y = 0.215 - flow.position.y;
       }
     },
+  };
+}
+
+// The outlet swings about the deck post. Volume is in litres.
+export function sinkWater(parent: T.Object3D) {
+  const water = new T.MeshPhysicalMaterial({
+    color: 0x84cee5,
+    roughness: 0.1,
+    transparent: true,
+    opacity: 0.48,
+    depthWrite: false,
+  });
+  const stream = new T.Mesh(new T.CylinderGeometry(0.009, 0.006, 1, 16), water);
+  const surface = new T.Mesh(new T.BoxGeometry(0.5, 1, 0.33), water);
+  stream.name = "faucet_stream";
+  surface.name = "basin_water";
+  parent.add(stream, surface);
+  stream.visible = surface.visible = false;
+  return (spout: number, rate: number, litres: number) => {
+    surface.visible = litres > 0;
+    const depth = litres / 182;
+    surface.scale.y = depth;
+    surface.position.set(0, 0.6944 + depth / 2, 0.04);
+    stream.visible = rate > 0;
+    const radius = Math.sqrt(rate);
+    const angle = 1.05 * spout;
+    const height = 1.1025 - 0.6944 - depth;
+    stream.scale.set(radius, height, radius);
+    stream.position.set(
+      0.216 * Math.sin(angle),
+      1.1025 - height / 2,
+      0.216 * Math.cos(angle) - 0.205,
+    );
   };
 }
