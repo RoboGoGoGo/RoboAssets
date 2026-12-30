@@ -7,6 +7,7 @@ export type Surface = {
   pattern: string;
 };
 export type Recipe = {
+  swaps?: Record<string, string>;
   produce?: Record<string, string>;
   robot?: string;
   seed: number;
@@ -24,6 +25,7 @@ type Row = {
   center: XYZ;
   yaw: number;
   specimen?: string;
+  swappable?: boolean;
 };
 export type Plan = {
   template: string;
@@ -42,6 +44,7 @@ export type Plan = {
     options?: Row[];
     offset?: number;
     carrier?: [string, string];
+    support?: [string, string];
   }[];
   wash: Record<string, Row[]>;
 };
@@ -149,12 +152,17 @@ export function readKitchen(lib: Library, params: URLSearchParams) {
     (p) => p.template === recipe.template && p.size === recipe.size,
   )!;
   if (robot && Object.hasOwn(plan.robots, robot)) recipe.robot = robot;
-  const produce = Object.fromEntries(
-    [...params]
-      .filter(([key]) => key.startsWith("pick."))
-      .map(([key, value]) => [key.slice(5), value]),
-  );
-  if (Object.keys(produce).length) recipe.produce = produce;
+  for (const [prefix, field] of [
+    ["pick.", "produce"],
+    ["swap.", "swaps"],
+  ] as const) {
+    const pins = Object.fromEntries(
+      [...params]
+        .filter(([key]) => key.startsWith(prefix))
+        .map(([key, value]) => [key.slice(prefix.length), value]),
+    );
+    if (Object.keys(pins).length) recipe[field] = pins;
+  }
   return recipe;
 }
 

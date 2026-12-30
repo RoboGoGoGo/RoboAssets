@@ -1,0 +1,31 @@
+{
+  "seed": 706812,
+  "template": "townhouse_bar",
+  "size": "standard",
+  "finishes": {
+    "fronts": "white_oak",
+    "uppers": "white_oak",
+    "counter": "quartz",
+    "floor": "limestone",
+    "tile": "mist",
+    "hardware": "black",
+    "appliances": "graphite"
+  },
+  "stock": "breakfast",
+  "placement": 19,
+  "household": 87,
+  "density": "tidy",
+  "produce": {
+    "tomato": "roma",
+    "lemon": "meyer",
+    "shallot": "long_shallot",
+    "apple": "ruby_plum",
+    "tomato_2": "cocoa",
+    "lemon_2": "lisbon"
+  },
+  "swaps": {
+    "drawers__drawer_2_bottom__m124_m80": "dinner_fork",
+    "soup_tin": "lentil_soup_tin",
+    "apple": "plum"
+  }
+}

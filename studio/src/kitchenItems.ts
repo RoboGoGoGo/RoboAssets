@@ -1,0 +1,124 @@
+import metadata from "../data/kitchen-items.json" with { type: "json" };
+import type { Library, Plan } from "./kitchen.ts";
+
+type Article = {
+  model: string;
+  family: string;
+  size_mm: number[];
+  size_source: string;
+  mass_g: number;
+  mass_source: string;
+  movable: boolean;
+  materials: string[];
+  interactions: string[];
+  example?: { name: string; source: string };
+};
+export const kitchenItems: Record<string, Article> = metadata;
+
+export type ItemSlot = {
+  name: string;
+  installed: string;
+  original: string;
+  options: string[];
+  carrier?: [string, string];
+  support?: [string, string];
+};
+
+// The supporting surface follows the floor plan. The same jar may move
+// between a pantry and an upper cupboard when the layout is shuffled.
+export function locationName({ name, support }: ItemSlot) {
+  if (!support) return name;
+  const [owner, part] = support;
+  if (part === "cap" || part === "top")
+    return owner.includes("table") ? "Dining table" : "Counter";
+  const ordinal = Number(part.split("_").at(-1)) + 1;
+  if (owner === "dishwasher")
+    return part === "basket_0"
+      ? "Lower dishwasher rack"
+      : "Upper dishwasher rack";
+  if (owner.startsWith("drawers")) {
+    const drawer = ["Bottom", "Middle", "Top"][Number(part.split("_")[1])];
+    return (
+      drawer +
+      " drawer" +
+      (owner.match(/_([0-9]+)$/)?.[1] ? " · " + owner.split("_").at(-1) : "")
+    );
+  }
+  if (owner.startsWith("refrigerator")) {
+    if (part.startsWith("door")) {
+      const side = part.startsWith("door_right")
+        ? "right "
+        : owner.includes("french_door")
+          ? "left "
+          : "";
+      return "Fridge " + side + "door · rack " + ordinal;
+    }
+    if (part.startsWith("drawer")) return "Freezer drawer";
+    if (part === "ceiling_partition") return "Freezer";
+    return part.startsWith("shelf")
+      ? "Fridge · shelf " + ordinal
+      : "Fridge · bottom";
+  }
+  const kind = owner.startsWith("larder")
+    ? "Pantry"
+    : owner.startsWith("wall_")
+      ? "Upper cabinet"
+      : "Base cabinet";
+  const unit = owner.match(/_(\d+)$/)?.[1] ?? "1";
+  return (
+    kind + " " + unit + (part === "base" ? " · bottom" : " · shelf " + ordinal)
+  );
+}
+
+export function behindDoors(item: ItemSlot) {
+  if (!item.support || item.carrier) return false;
+  const [owner, part] = item.support;
+  return (
+    owner.startsWith("refrigerator") ||
+    owner.startsWith("larder") ||
+    (owner.includes("cabinet") && part !== "cap")
+  );
+}
+
+// The inventory already has the authored offset and yaw of every option.
+// Match by the stable model name. Numeric mesh IDs are local to each release.
+export function stockRoom(
+  lib: Library,
+  layout: Plan,
+  requested: Record<string, string> = {},
+) {
+  const items: ItemSlot[] = [];
+  const swaps: Record<string, string> = {};
+  const inventory = new Map(layout.inventory.map((s) => [s.base.name, s]));
+  const rows = layout.rows.map((row) => {
+    const slot = inventory.get(row.name);
+    const choices = slot?.options;
+    if (!choices || choices.length < 2 || row.name.startsWith("station_tool_"))
+      return row;
+    const options = choices.map((p) => lib.models[p.model].name);
+    if (!options.every((key) => Object.hasOwn(kitchenItems, key))) return row;
+    const original = lib.models[row.model].name;
+    if (!options.includes(original)) return row;
+    const ix = Object.hasOwn(requested, row.name)
+      ? options.indexOf(requested[row.name])
+      : -1;
+    const installed = ix < 0 ? original : options[ix];
+    if (ix >= 0) swaps[row.name] = installed;
+    items.push({
+      name: row.name,
+      original,
+      installed,
+      options,
+      carrier: slot.carrier,
+      support: slot.support,
+    });
+    return { ...(ix < 0 ? row : choices[ix]), swappable: true };
+  });
+  return { plan: { ...layout, rows }, items, swaps };
+}
+
+export function swapParams(swaps: Record<string, string> = {}) {
+  return Object.fromEntries(
+    Object.entries(swaps).map(([k, v]) => ["swap." + k, v]),
+  );
+}

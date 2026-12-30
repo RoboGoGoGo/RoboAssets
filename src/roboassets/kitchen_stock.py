@@ -1,11 +1,12 @@
 """Kitchen storage, compatible substitutions and independent inventory controls."""
 
+from collections import defaultdict
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from math import pi
 from zlib import crc32
 
-from .library import load
+from .library import _INDEX, load
 from .scene import Place
 
 DENSITIES = ("sparse", "tidy", "everyday", "busy", "cluttered")
@@ -151,6 +152,73 @@ class Slot:
 
     def pick(self, household):
         return self.choices[(household + self.offset if household else 0) % len(self.choices)]
+
+    @property
+    def swappable(self):
+        """Only independent loose objects. A station and its two tools form one kit."""
+        return (
+            len(self.choices) > 1
+            and not self.choices[0].name.startswith("station_tool_")
+            and all(p.asset.movable and not p.asset.joints for p in self.choices)
+        )
+
+
+def supports(inventory, extra=()):
+    """Map each loose item to the supporting part in the closed layout.
+
+    A placement name identifies the slot across plans. Its support can change
+    with the layout, e.g. a spice jar on a pantry or wall cupboard shelf.
+    """
+    tops = defaultdict(list)
+    for slot in inventory:
+        if len(slot.choices) != 1:
+            continue
+        owner = slot.choices[0]
+        rotation = owner.root[:3, :3]
+        for part in owner.asset.parts:
+            x, y, z = rotation @ part.center + owner.center
+            w, d, h = abs(rotation) @ part.half
+            tops[round(z + h, 5)].append((x, y, w, d, owner.name, part))
+    result = {}
+    loose = [slot.choices[0] for slot in inventory if slot.swappable]
+    for place in (*loose, *extra):
+        x, y, z = place.center
+        matches = [
+            (owner, part)
+            for u, v, w, d, owner, part in tops[round(z, 5)]
+            if abs(x - u) < w and abs(y - v) < d
+        ]
+        # Prefer the visible shelf. In the sink the physical basin sits
+        # slightly above its decorative liner to keep the drain clear.
+        visible = [(owner, part) for owner, part in matches if part.visible]
+        matches = visible or matches
+        if len(matches) != 1:
+            raise ValueError(f"Cannot identify the supporting surface for {place.name!r}")
+        owner, part = matches[0]
+        result[place.name] = owner, part.name
+    return result
+
+
+def item_info(asset):
+    """Describe one full-size catalog object in its local axes."""
+    entry = _INDEX[asset.name]
+    lo, hi = asset.bounds
+    return {
+        "model": asset.name,
+        "family": entry.family,
+        "size_mm": [round(float(d) * 1000, 2) for d in hi - lo],
+        "size_source": "model_bounds",
+        "mass_g": round(sum(p.mass for p in asset.parts) * 1000, 2),
+        "mass_source": "estimated",
+        "movable": bool(asset.movable),
+        "interactions": list(entry.interactions),
+        "materials": list(entry.materials),
+        **(
+            {"example": {"name": entry.product.name, "source": entry.product.source}}
+            if entry.product
+            else {}
+        ),
+    }
 
 
 def _storage(p):

@@ -24,7 +24,7 @@ from .faucet import FaucetScene
 from .fresh import Specimen, alternatives, pick_specimen, specimen_info
 from .ggg import save_layout
 from .grip import GripFrame, GripTrial, ParallelGrip, surface_grasp
-from .kitchen_design import Kitchen, kitchen, kitchen_recipe
+from .kitchen_design import Kitchen, kitchen, kitchen_options, kitchen_recipe
 from .kits import dock
 from .library import (
     COLLECTIONS,
@@ -63,6 +63,7 @@ __all__ = [
     "cooking_setup",
     "pans_on_hob",
     "split_lid",
+    "kitchen_options",
     "kitchen_recipe",
     "Residential",
     "residential",

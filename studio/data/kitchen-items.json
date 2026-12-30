@@ -1,0 +1,6641 @@
+{
+  "almond_drink": {
+    "model": "almond_drink",
+    "family": "chilled_groceries",
+    "size_mm": [
+      75.0,
+      74.0,
+      245.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1030.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "almond_milk_60mm": {
+    "model": "almond_milk_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      65.0,
+      203.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 719.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "apple": {
+    "model": "apple",
+    "family": "produce",
+    "size_mm": [
+      82.0,
+      82.0,
+      84.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 192.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "apple_juice": {
+    "model": "apple_juice",
+    "family": "cartons",
+    "size_mm": [
+      69.0,
+      67.0,
+      179.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 552.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "apricot": {
+    "model": "apricot",
+    "family": "produce",
+    "size_mm": [
+      42.0,
+      42.0,
+      43.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 39.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Apricots",
+      "source": "https://thegreengrocer.co.uk/product/apricots/"
+    }
+  },
+  "avocado": {
+    "model": "avocado",
+    "family": "produce",
+    "size_mm": [
+      76.0,
+      76.0,
+      109.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 193.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "baking_mix": {
+    "model": "baking_mix",
+    "family": "pantry_boxes",
+    "size_mm": [
+      138.0,
+      52.0,
+      179.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 474.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Betty Crocker Bisquick Original",
+      "source": "https://www.bettycrocker.com/products/bisquick/bisquick-original"
+    }
+  },
+  "baking_soda": {
+    "model": "baking_soda",
+    "family": "dry_groceries",
+    "size_mm": [
+      74.0,
+      51.0,
+      138.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 246.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "Arm & Hammer Pure Baking Soda",
+      "source": "https://www.target.com/p/-/A-15133726"
+    }
+  },
+  "baking_soda_box": {
+    "model": "baking_soda_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      89.0,
+      53.0,
+      122.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 474.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Arm & Hammer Pure Baking Soda",
+      "source": "https://www.armandhammer.com/en/aah/website/home/baking-soda/baking-soda-products/pure-baking-soda/baking-soda-box-8-oz"
+    }
+  },
+  "barbecue_squeeze_bottle": {
+    "model": "barbecue_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      68.0,
+      68.0,
+      209.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 553.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Sweet Baby Ray's Original Barbecue Sauce",
+      "source": "https://www.sweetbabyrays.com/sauces/barbecue-sauces/original-barbecue-sauce"
+    }
+  },
+  "beans_tin": {
+    "model": "beans_tin",
+    "family": "tins",
+    "size_mm": [
+      72.0,
+      72.0,
+      114.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 454.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Bush's Original Baked Beans",
+      "source": "https://www.target.com/p/-/A-13599080"
+    }
+  },
+  "beetroot": {
+    "model": "beetroot",
+    "family": "produce",
+    "size_mm": [
+      68.0,
+      68.0,
+      79.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 131.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Beetroot Bunch (one trimmed root)",
+      "source": "https://thegreengrocer.co.uk/product/beetroot-bunch/"
+    }
+  },
+  "berry_juice": {
+    "model": "berry_juice",
+    "family": "cartons",
+    "size_mm": [
+      62.0,
+      60.0,
+      144.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 316.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "black_beans_tin": {
+    "model": "black_beans_tin",
+    "family": "tins",
+    "size_mm": [
+      73.0,
+      73.0,
+      109.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 448.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Goya Black Beans",
+      "source": "https://www.goya.com/en/products/black-beans-can/"
+    }
+  },
+  "blanda_bamboo": {
+    "model": "blanda_bamboo",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      280.0,
+      280.0,
+      127.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 820.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA BLANDA MATT serving bowl, bamboo, 11\"",
+      "source": "https://www.ikea.com/us/en/p/blanda-matt-serving-bowl-bamboo-60214343/"
+    }
+  },
+  "bowl": {
+    "model": "bowl",
+    "family": "household",
+    "size_mm": [
+      176.0,
+      176.0,
+      72.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 310.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Threshold Porcelain Dinner Bowl",
+      "source": "https://www.target.com/p/-/A-15420016"
+    }
+  },
+  "bread_mix_85mm": {
+    "model": "bread_mix_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      65.0,
+      170.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 284.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "breakfast_tea": {
+    "model": "breakfast_tea",
+    "family": "dry_groceries",
+    "size_mm": [
+      150.0,
+      85.0,
+      118.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 140.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "brown_sugar": {
+    "model": "brown_sugar",
+    "family": "dry_groceries",
+    "size_mm": [
+      100.0,
+      74.0,
+      180.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 520.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Good & Gather Dark Brown Sugar",
+      "source": "https://www.target.com/p/-/A-78494767"
+    }
+  },
+  "butter_dish": {
+    "model": "butter_dish",
+    "family": "food_storage",
+    "size_mm": [
+      204.0,
+      98.0,
+      13.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 285.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "place",
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "ceramic"
+    ],
+    "example": {
+      "name": "American Metalcraft MELBPH Butter Dish",
+      "source": "https://www.webstaurantstore.com/american-metalcraft-melbph-1-oz-melamine-butter-dish/124MELBPH.html"
+    }
+  },
+  "butter_spreader": {
+    "model": "butter_spreader",
+    "family": "cutlery",
+    "size_mm": [
+      24.0,
+      202.0,
+      14.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 63.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "slide"
+    ],
+    "materials": [
+      "brass",
+      "steel",
+      "wood"
+    ],
+    "example": {
+      "name": "Choice Stainless Steel Butter Spreader",
+      "source": "https://www.webstaurantstore.com/choice-stainless-steel-butter-spreader/176CBS13.html"
+    }
+  },
+  "buttermilk_60mm": {
+    "model": "buttermilk_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      64.0,
+      182.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 646.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "butternut_squash": {
+    "model": "butternut_squash",
+    "family": "produce",
+    "size_mm": [
+      108.0,
+      108.0,
+      210.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1010.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Butternut Squash",
+      "source": "https://thegreengrocer.co.uk/product/butternut-squash/"
+    }
+  },
+  "cake_flour": {
+    "model": "cake_flour",
+    "family": "dry_groceries",
+    "size_mm": [
+      136.0,
+      84.0,
+      211.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1020.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Swans Down Cake Flour",
+      "source": "https://www.target.com/p/-/A-14778284"
+    }
+  },
+  "camp_cup": {
+    "model": "camp_cup",
+    "family": "drinkware",
+    "size_mm": [
+      90.0,
+      90.0,
+      85.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 94.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Grizzly Double Wall Camp Cup",
+      "source": "https://www.webstaurantstore.com/grizzly-11-oz-double-wall-brushed-stainless-steel-grip-camp-cup/4654450196.html"
+    }
+  },
+  "cantaloupe": {
+    "model": "cantaloupe",
+    "family": "fresh_produce",
+    "size_mm": [
+      125.0,
+      125.0,
+      132.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 895.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Cantaloupe Melon",
+      "source": "https://thegreengrocer.co.uk/product/cantaloupe-melon/"
+    }
+  },
+  "caramel_squeeze_bottle": {
+    "model": "caramel_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      53.0,
+      53.0,
+      196.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 356.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Ghirardelli Premium Caramel Sauce",
+      "source": "https://www.ghirardelli.com/ghirardelli-premium-caramel-sauce"
+    }
+  },
+  "casserole": {
+    "model": "casserole",
+    "family": "serving",
+    "size_mm": [
+      303.0,
+      170.0,
+      77.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1240.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "carry",
+      "fill"
+    ],
+    "materials": [
+      "ceramic",
+      "polymer"
+    ],
+    "example": {
+      "name": "Lodge Enameled Cast Iron Casserole",
+      "source": "https://catalog.webstaurantstore.com/lodge-ec3cc33-3-6-qt-caribbean-blue-color-enamel-casserole/530EC3CC33.html"
+    }
+  },
+  "cheddar_block": {
+    "model": "cheddar_block",
+    "family": "chilled_groceries",
+    "size_mm": [
+      173.0,
+      89.0,
+      65.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 482.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Kerrygold Sharp Cheddar",
+      "source": "https://www.target.com/p/-/A-95106236"
+    }
+  },
+  "cheese_plane": {
+    "model": "cheese_plane",
+    "family": "cutlery",
+    "size_mm": [
+      76.0,
+      267.0,
+      23.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 116.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "slide"
+    ],
+    "materials": [
+      "steel",
+      "wood"
+    ],
+    "example": {
+      "name": "Franmara Cheese Slicer",
+      "source": "https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html"
+    }
+  },
+  "chestnut_mushroom": {
+    "model": "chestnut_mushroom",
+    "family": "produce",
+    "size_mm": [
+      48.0,
+      48.0,
+      38.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 28.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Chestnut Mushrooms",
+      "source": "https://thegreengrocer.co.uk/product/chestnut-mushrooms/"
+    }
+  },
+  "chicken_soup_tin": {
+    "model": "chicken_soup_tin",
+    "family": "tins",
+    "size_mm": [
+      74.0,
+      74.0,
+      112.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 451.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Campbell's Condensed Chicken Noodle Soup",
+      "source": "https://www.campbells.com/products/condensed/chicken-noodle-soup/"
+    }
+  },
+  "chickpea_tin_76mm": {
+    "model": "chickpea_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      116.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 419.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "chili_oil_50mm": {
+    "model": "chili_oil_50mm",
+    "family": "bottles",
+    "size_mm": [
+      50.0,
+      50.0,
+      166.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 221.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "chili_tin_76mm": {
+    "model": "chili_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      124.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 460.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "chocolate_milk": {
+    "model": "chocolate_milk",
+    "family": "cartons",
+    "size_mm": [
+      58.0,
+      56.0,
+      141.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 284.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "McArthur Chocolate Milk",
+      "source": "https://www.target.com/p/-/A-94768579"
+    }
+  },
+  "chocolate_packet": {
+    "model": "chocolate_packet",
+    "family": "counter_packages",
+    "size_mm": [
+      185.0,
+      82.0,
+      14.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 95.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "polymer",
+      "steel",
+      "textile"
+    ]
+  },
+  "chocolate_squeeze_bottle": {
+    "model": "chocolate_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      78.0,
+      78.0,
+      215.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 663.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Hershey's Simply 5 Chocolate Syrup",
+      "source": "https://www.hersheyland.com/products/hersheys-simply-5-chocolate-syrup-21-8-oz-bottle.html"
+    }
+  },
+  "cinnamon_jar": {
+    "model": "cinnamon_jar",
+    "family": "jars",
+    "size_mm": [
+      45.0,
+      45.0,
+      107.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 118.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Spice Islands Ground Saigon Cinnamon",
+      "source": "https://spiceislands.com/product/ground-saigon-cinnamon/"
+    }
+  },
+  "cocoa_box": {
+    "model": "cocoa_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      104.0,
+      58.0,
+      138.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 311.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Swiss Miss Milk Chocolate Hot Cocoa",
+      "source": "https://www.swissmiss.com/classics/milk-chocolate"
+    }
+  },
+  "cocoa_tin": {
+    "model": "cocoa_tin",
+    "family": "tins",
+    "size_mm": [
+      92.0,
+      92.0,
+      117.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 321.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Valrhona Cocoa Powder",
+      "source": "https://www.valrhona.com/en/our-products/for-professionals/chocolate-co/100-cocoa/cocoa-powder/cocoa-powder"
+    }
+  },
+  "coconut_milk_60mm": {
+    "model": "coconut_milk_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      65.0,
+      171.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 596.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "coconut_tin_76mm": {
+    "model": "coconut_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      119.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 439.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "coffee_beaker": {
+    "model": "coffee_beaker",
+    "family": "drinkware",
+    "size_mm": [
+      89.0,
+      89.0,
+      121.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 246.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Bodum Spare Glass Beaker 01-1504-10-230",
+      "source": "https://www.bodum.com/us/en/01-1504-10-230-spare-beaker"
+    }
+  },
+  "coffee_can": {
+    "model": "coffee_can",
+    "family": "tins",
+    "size_mm": [
+      102.0,
+      102.0,
+      139.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 414.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Café Bustelo Ground Espresso Coffee",
+      "source": "https://www.cafebustelo.com/coffee/ground/espresso-style-can"
+    }
+  },
+  "coffee_jar_76mm": {
+    "model": "coffee_jar_76mm",
+    "family": "jars",
+    "size_mm": [
+      76.0,
+      76.0,
+      156.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 277.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "coffee_pods_85mm": {
+    "model": "coffee_pods_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      80.0,
+      127.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 124.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "coffee_tin": {
+    "model": "coffee_tin",
+    "family": "tins",
+    "size_mm": [
+      128.0,
+      128.0,
+      155.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 613.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "illy Classico Ground Espresso Coffee",
+      "source": "https://testwww.illy.com/en-us/coffee/ground-espresso-moka-coffee/ground-espresso-classico-coffee-medium-roast-4-4oz-can/8872ST.html"
+    }
+  },
+  "cold_brew_glass": {
+    "model": "cold_brew_glass",
+    "family": "drinkware",
+    "size_mm": [
+      75.0,
+      75.0,
+      152.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 282.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "pour"
+    ],
+    "materials": [
+      "glass"
+    ]
+  },
+  "conference_pear": {
+    "model": "conference_pear",
+    "family": "fresh_produce",
+    "size_mm": [
+      68.0,
+      68.0,
+      129.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 183.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Conference Pear",
+      "source": "https://thegreengrocer.co.uk/product/conference-pear/"
+    }
+  },
+  "corn_flakes_85mm": {
+    "model": "corn_flakes_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      56.0,
+      232.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 202.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "corn_tin": {
+    "model": "corn_tin",
+    "family": "tins",
+    "size_mm": [
+      74.0,
+      74.0,
+      88.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 357.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Del Monte White Whole Kernel Corn",
+      "source": "https://www.delmonte.com/products/vegetables/corn/whitewholekernelcorn"
+    }
+  },
+  "cornstarch": {
+    "model": "cornstarch",
+    "family": "pantry_boxes",
+    "size_mm": [
+      96.0,
+      62.0,
+      151.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 425.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Argo Corn Starch",
+      "source": "https://www.walmart.com/ip/2311290180"
+    }
+  },
+  "crackers": {
+    "model": "crackers",
+    "family": "pantry_boxes",
+    "size_mm": [
+      109.0,
+      55.0,
+      187.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 252.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Ritz Original Crackers",
+      "source": "https://www.snackworks.com/products/ritz-original-crackers-snacks-for-kids-and-adults-lunch-snacks-34-oz/"
+    }
+  },
+  "cranberry_carton_60mm": {
+    "model": "cranberry_carton_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      63.0,
+      212.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 709.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "cream_carton": {
+    "model": "cream_carton",
+    "family": "cartons",
+    "size_mm": [
+      68.0,
+      68.0,
+      130.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 295.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "cup": {
+    "model": "cup",
+    "family": "household",
+    "size_mm": [
+      84.0,
+      84.0,
+      108.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 190.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "curry_paste_jar": {
+    "model": "curry_paste_jar",
+    "family": "jars",
+    "size_mm": [
+      63.0,
+      63.0,
+      84.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 265.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Thai Kitchen Gluten Free Red Curry Paste",
+      "source": "https://www.mccormick.com/products/thai-kitchen-r-gluten-free-red-curry-paste-4-oz"
+    }
+  },
+  "daggaster_bowl": {
+    "model": "daggaster_bowl",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      140.0,
+      140.0,
+      56.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 280.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA DAGGASTER bowl, dotted/gray, 5 ½\"",
+      "source": "https://www.ikea.com/us/en/p/daggaster-bowl-dotted-gray-90623546/"
+    }
+  },
+  "dinner_fork": {
+    "model": "dinner_fork",
+    "family": "cutlery",
+    "size_mm": [
+      26.0,
+      205.0,
+      7.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 58.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "lift"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Choice Dominion Dinner Fork",
+      "source": "https://www.webstaurantstore.com/choice-dominion-7-18-0-stainless-steel-dinner-fork-case/267020005.html"
+    }
+  },
+  "dinner_plate": {
+    "model": "dinner_plate",
+    "family": "dishes",
+    "size_mm": [
+      264.0,
+      264.0,
+      28.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 552.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Threshold Legacy Heirloom Dinner Plate",
+      "source": "https://www.target.com/p/-/A-94893609"
+    }
+  },
+  "dish_soap": {
+    "model": "dish_soap",
+    "family": "dispensers",
+    "size_mm": [
+      86.0,
+      86.0,
+      239.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 792.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Dealworthy Liquid Dish Soap",
+      "source": "https://www.target.com/p/-/A-90538592"
+    }
+  },
+  "dishwashing_liquid_bottle": {
+    "model": "dishwashing_liquid_bottle",
+    "family": "bottles",
+    "size_mm": [
+      63.0,
+      63.0,
+      219.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 527.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Dawn Original Dish Soap",
+      "source": "https://dawn-dish.com/en-us/products/dawn-ultra/"
+    }
+  },
+  "divided_bento": {
+    "model": "divided_bento",
+    "family": "food_storage",
+    "size_mm": [
+      198.0,
+      132.0,
+      62.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 215.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "fill",
+      "insert",
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "polymer"
+    ]
+  },
+  "eggplant": {
+    "model": "eggplant",
+    "family": "produce",
+    "size_mm": [
+      81.0,
+      81.0,
+      184.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 303.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "espresso_cup": {
+    "model": "espresso_cup",
+    "family": "drinkware",
+    "size_mm": [
+      61.0,
+      61.0,
+      58.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 99.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Libbey 13245220 Espresso Cup",
+      "source": "https://www.webstaurantstore.com/libbey-13245220-2-75-oz-espresso-cup-case/55113245220.html"
+    }
+  },
+  "evaporated_milk_tin": {
+    "model": "evaporated_milk_tin",
+    "family": "tins",
+    "size_mm": [
+      74.0,
+      74.0,
+      91.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 412.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Carnation Evaporated Milk",
+      "source": "https://www.verybestbaking.com/carnation/products/nestle-carnation-evaporated-milk/"
+    }
+  },
+  "fig": {
+    "model": "fig",
+    "family": "produce",
+    "size_mm": [
+      48.0,
+      48.0,
+      56.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 48.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Fresh Figs",
+      "source": "https://thegreengrocer.co.uk/product/fresh-figs/"
+    }
+  },
+  "foam_soap": {
+    "model": "foam_soap",
+    "family": "dispensers",
+    "size_mm": [
+      81.0,
+      81.0,
+      177.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 401.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "fresh_ravioli": {
+    "model": "fresh_ravioli",
+    "family": "chilled_groceries",
+    "size_mm": [
+      205.0,
+      159.0,
+      61.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 299.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "polymer"
+    ]
+  },
+  "frozen_pizza": {
+    "model": "frozen_pizza",
+    "family": "chilled_groceries",
+    "size_mm": [
+      287.0,
+      288.0,
+      52.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 478.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "Counter Frozen Pepperoni Pizza",
+      "source": "https://www.target.com/p/-/A-1011305833"
+    }
+  },
+  "fruit_tin_76mm": {
+    "model": "fruit_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      144.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 536.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "garlic": {
+    "model": "garlic",
+    "family": "produce",
+    "size_mm": [
+      55.0,
+      55.0,
+      57.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 52.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer White Garlic Bulb",
+      "source": "https://thegreengrocer.co.uk/product/white-garlic-bulb/"
+    }
+  },
+  "gelatin_box": {
+    "model": "gelatin_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      28.0,
+      73.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 97.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Knox Original Unflavored Gelatine",
+      "source": "https://smartlabel.kraftheinz.com/KNOX/product/00043000048689"
+    }
+  },
+  "granny_smith": {
+    "model": "granny_smith",
+    "family": "fresh_produce",
+    "size_mm": [
+      77.0,
+      77.0,
+      81.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 173.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Granny Smith Apple",
+      "source": "https://thegreengrocer.co.uk/product/granny-smith-apple/"
+    }
+  },
+  "granola_box_85mm": {
+    "model": "granola_box_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      54.0,
+      187.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 192.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "green_olives_jar": {
+    "model": "green_olives_jar",
+    "family": "jars",
+    "size_mm": [
+      61.0,
+      61.0,
+      157.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 463.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Goya Manzanilla Spanish Olives Stuffed with Minced Pimientos",
+      "source": "https://www.goya.com/en/products/manzanilla-olives-stuffed-with-minced-pimientos/"
+    }
+  },
+  "green_peas_tin": {
+    "model": "green_peas_tin",
+    "family": "tins",
+    "size_mm": [
+      75.0,
+      75.0,
+      105.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 418.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Del Monte Sweet Peas",
+      "source": "https://www.delmonte.com/products/vegetables/peas/sweet-peas"
+    }
+  },
+  "hand_wash": {
+    "model": "hand_wash",
+    "family": "dispensers",
+    "size_mm": [
+      78.0,
+      78.0,
+      184.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 483.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Method Foaming Hand Wash",
+      "source": "https://www.target.com/p/-/A-94931631"
+    }
+  },
+  "hass_avocado": {
+    "model": "hass_avocado",
+    "family": "fresh_produce",
+    "size_mm": [
+      76.0,
+      76.0,
+      104.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 209.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Hass Avocado",
+      "source": "https://thegreengrocer.co.uk/product/hass-avocado/"
+    }
+  },
+  "hazelnut_spread_jar": {
+    "model": "hazelnut_spread_jar",
+    "family": "jars",
+    "size_mm": [
+      86.0,
+      86.0,
+      113.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 519.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Nutella Hazelnut Spread",
+      "source": "https://www.nutella.com/int/en/products/nutella"
+    }
+  },
+  "herb_stripper": {
+    "model": "herb_stripper",
+    "family": "food_prep",
+    "size_mm": [
+      179.0,
+      56.0,
+      10.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 55.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "strip"
+    ],
+    "materials": [
+      "polymer",
+      "steel"
+    ]
+  },
+  "herbal_tea_85mm": {
+    "model": "herbal_tea_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      68.0,
+      108.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 77.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "honey_dipper": {
+    "model": "honey_dipper",
+    "family": "prep_utensils",
+    "size_mm": [
+      165.0,
+      27.0,
+      27.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 22.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "wood"
+    ],
+    "example": {
+      "name": "Choice 6.5 inch Wood Honey Dipper",
+      "source": "https://www.webstaurantstore.com/choice-6-1-2-wood-honey-dipper/176951535.html"
+    }
+  },
+  "honey_jar": {
+    "model": "honey_jar",
+    "family": "jars",
+    "size_mm": [
+      84.0,
+      84.0,
+      114.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 563.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Bonne Maman Honey",
+      "source": "https://bonnemaman.us/products/honey-1oz"
+    }
+  },
+  "honey_squeeze_bottle": {
+    "model": "honey_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      65.0,
+      65.0,
+      173.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 513.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Nate's 100% Pure Raw & Unfiltered Honey",
+      "source": "https://nateshoney.com/products/raw-unfiltered-honey/"
+    }
+  },
+  "hot_sauce": {
+    "model": "hot_sauce",
+    "family": "bottles",
+    "size_mm": [
+      44.0,
+      44.0,
+      174.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 190.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Tabasco Original Red Sauce",
+      "source": "https://www.tabasco.com/products/hot-sauces/original-red-sauce/"
+    }
+  },
+  "ice_cream_tub": {
+    "model": "ice_cream_tub",
+    "family": "chilled_groceries",
+    "size_mm": [
+      214.0,
+      137.0,
+      134.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 720.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "polymer"
+    ]
+  },
+  "ice_cube_tray": {
+    "model": "ice_cube_tray",
+    "family": "serving",
+    "size_mm": [
+      244.0,
+      107.0,
+      37.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 178.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "fill",
+      "sort"
+    ],
+    "materials": [
+      "polymer"
+    ]
+  },
+  "iced_coffee": {
+    "model": "iced_coffee",
+    "family": "beverage_packs",
+    "size_mm": [
+      133.0,
+      134.0,
+      119.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1086.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "steel"
+    ],
+    "example": {
+      "name": "Starbucks Unsweetened Medium Roast Iced Coffee",
+      "source": "https://www.target.com/p/-/A-15605615"
+    }
+  },
+  "instant_coffee_jar": {
+    "model": "instant_coffee_jar",
+    "family": "jars",
+    "size_mm": [
+      91.0,
+      91.0,
+      176.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 518.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Nescafé Classic Instant Coffee",
+      "source": "https://www.nescafe.com/coffees/classic"
+    }
+  },
+  "instant_yeast": {
+    "model": "instant_yeast",
+    "family": "dry_groceries",
+    "size_mm": [
+      73.0,
+      30.0,
+      126.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 74.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "Hanna's Gourmet Instant Dry Yeast",
+      "source": "https://www.target.com/p/-/A-1004616453"
+    }
+  },
+  "jam_jar": {
+    "model": "jam_jar",
+    "family": "jars",
+    "size_mm": [
+      77.0,
+      77.0,
+      98.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 422.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Smucker's Concord Grape Jam",
+      "source": "https://www.smuckers.com/fruit-spreads/jam/concord-grape-jam"
+    }
+  },
+  "jelly_box": {
+    "model": "jelly_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      70.0,
+      26.0,
+      84.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 103.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Jell-O Strawberry Gelatin Dessert Mix",
+      "source": "https://www.kraftheinz.com/jell-o/products/00043000200018-strawberry-gelatin-dessert-mix"
+    }
+  },
+  "juice_bottle": {
+    "model": "juice_bottle",
+    "family": "bottles",
+    "size_mm": [
+      92.0,
+      92.0,
+      235.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 962.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Ocean Spray Original Cranberry Juice Cocktail",
+      "source": "https://www.oceanspray.com/products/cranberry-juice-cocktail-64-oz"
+    }
+  },
+  "juice_cup": {
+    "model": "juice_cup",
+    "family": "drinkware",
+    "size_mm": [
+      73.0,
+      73.0,
+      107.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 129.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Libbey Heavy Base Juice Glass",
+      "source": "https://shop.libbey.com/collections/heavy-base/products/libbey-heavy-base-juice-glasses-set-of-8"
+    }
+  },
+  "juice_pouch": {
+    "model": "juice_pouch",
+    "family": "counter_packages",
+    "size_mm": [
+      103.0,
+      45.0,
+      180.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 219.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "polymer",
+      "textile"
+    ]
+  },
+  "juicing_orange": {
+    "model": "juicing_orange",
+    "family": "produce",
+    "size_mm": [
+      68.0,
+      68.0,
+      68.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 143.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Juicing Oranges",
+      "source": "https://thegreengrocer.co.uk/product/juicing-oranges/"
+    }
+  },
+  "kefir": {
+    "model": "kefir",
+    "family": "chilled_groceries",
+    "size_mm": [
+      73.0,
+      72.0,
+      195.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 530.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "Lifeway Raspberry Lowfat Kefir",
+      "source": "https://www.target.com/p/-/A-46774664"
+    }
+  },
+  "ketchup": {
+    "model": "ketchup",
+    "family": "bottles",
+    "size_mm": [
+      71.0,
+      71.0,
+      221.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 530.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Heinz Tomato Ketchup",
+      "source": "https://smartlabel.kraftheinz.com/HEINZ/product/00013000004664"
+    }
+  },
+  "ketchup_squeeze_bottle": {
+    "model": "ketchup_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      62.0,
+      62.0,
+      204.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 406.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Heinz Tomato Ketchup",
+      "source": "https://www.heinz.com/products/00013000001038-tomato-ketchup"
+    }
+  },
+  "kitchen_towel": {
+    "model": "kitchen_towel",
+    "family": "linens",
+    "size_mm": [
+      192.0,
+      136.0,
+      28.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 119.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "textile"
+    ]
+  },
+  "kiwi": {
+    "model": "kiwi",
+    "family": "produce",
+    "size_mm": [
+      53.0,
+      53.0,
+      64.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 87.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Kiwi Fruit",
+      "source": "https://thegreengrocer.co.uk/product/kiwi-fruit/"
+    }
+  },
+  "kohlrabi": {
+    "model": "kohlrabi",
+    "family": "produce",
+    "size_mm": [
+      90.0,
+      90.0,
+      79.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 253.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Kohlrabi",
+      "source": "https://thegreengrocer.co.uk/product/kohlrabi/"
+    }
+  },
+  "lasagna_box": {
+    "model": "lasagna_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      101.0,
+      52.0,
+      274.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 506.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Barilla Oven-Ready Lasagne",
+      "source": "https://www.barilla.com/en-ca/products/pasta/classic-blue-box/oven-ready-lasagne"
+    }
+  },
+  "latte_bowl": {
+    "model": "latte_bowl",
+    "family": "drinkware",
+    "size_mm": [
+      120.0,
+      120.0,
+      68.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 295.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "pour"
+    ],
+    "materials": [
+      "ceramic"
+    ]
+  },
+  "latte_cup": {
+    "model": "latte_cup",
+    "family": "drinkware",
+    "size_mm": [
+      99.0,
+      99.0,
+      108.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 292.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "International Tableware Roma Latte Cup",
+      "source": "https://catalog.webstaurantstore.com/international-tableware-822-01-16-oz-ivory-american-white-stoneware-latte-cup-case/393LATTE01.html"
+    }
+  },
+  "lemon_zester": {
+    "model": "lemon_zester",
+    "family": "food_prep",
+    "size_mm": [
+      32.0,
+      194.0,
+      16.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 78.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "slide"
+    ],
+    "materials": [
+      "polymer",
+      "steel"
+    ]
+  },
+  "lemonade_carton_60mm": {
+    "model": "lemonade_carton_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      66.0,
+      187.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 676.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "lentil_soup_tin": {
+    "model": "lentil_soup_tin",
+    "family": "tins",
+    "size_mm": [
+      83.0,
+      83.0,
+      116.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 561.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Progresso Vegetable Classics Lentil Soup",
+      "source": "https://www.progresso.com/products/vegetable-classic-lentil"
+    }
+  },
+  "lime": {
+    "model": "lime",
+    "family": "produce",
+    "size_mm": [
+      54.0,
+      54.0,
+      67.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 77.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "lunchbox": {
+    "model": "lunchbox",
+    "family": "household",
+    "size_mm": [
+      186.0,
+      128.0,
+      78.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 320.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "macaroni_box": {
+    "model": "macaroni_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      104.0,
+      43.0,
+      183.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 246.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Kraft Original Mac & Cheese",
+      "source": "https://www.kraftheinz.com/kraft-mac-and-cheese/products/00021000057849-original-mac-cheese-macaroni-and-cheese-dinner"
+    }
+  },
+  "marmalade_jar_76mm": {
+    "model": "marmalade_jar_76mm",
+    "family": "jars",
+    "size_mm": [
+      76.0,
+      76.0,
+      94.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 331.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "matcha_chawan": {
+    "model": "matcha_chawan",
+    "family": "drinkware",
+    "size_mm": [
+      130.0,
+      130.0,
+      76.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 392.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "pour"
+    ],
+    "materials": [
+      "ceramic"
+    ],
+    "example": {
+      "name": "Ippodo Cream Mino-yaki Matcha Tea Bowl",
+      "source": "https://ippodotea.com/collections/all/products/matcha-tea-bowl-cream"
+    }
+  },
+  "matcha_tin_76mm": {
+    "model": "matcha_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      90.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 118.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "mayonnaise_squeeze_bottle": {
+    "model": "mayonnaise_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      74.0,
+      74.0,
+      191.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 476.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Kewpie Mayonnaise",
+      "source": "https://www.kewpieshop.com/pages/kewpie-mayonnaise"
+    }
+  },
+  "mercer_m35112": {
+    "model": "mercer_m35112",
+    "family": "prep_utensils",
+    "size_mm": [
+      51.0,
+      254.0,
+      16.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 88.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Mercer Culinary M35112 Hell's Tools 10\" High Temperature Silicone Spatula",
+      "source": "https://www.webstaurantstore.com/mercer-culinary-m35112-hells-tools-10-high-temperature-silicone-spatula/470M35112.html"
+    }
+  },
+  "mustard_jar_76mm": {
+    "model": "mustard_jar_76mm",
+    "family": "jars",
+    "size_mm": [
+      76.0,
+      76.0,
+      91.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 317.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "mustard_squeeze_bottle": {
+    "model": "mustard_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      55.0,
+      55.0,
+      181.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 287.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "French's Classic Yellow Mustard",
+      "source": "https://www.mccormick.com/products/frenchs-classic-yellow-mustard-squeeze-table-top-8-oz"
+    }
+  },
+  "napkin": {
+    "model": "napkin",
+    "family": "linens",
+    "size_mm": [
+      164.0,
+      160.0,
+      18.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 67.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "textile"
+    ]
+  },
+  "noodle_box_85mm": {
+    "model": "noodle_box_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      48.0,
+      163.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 166.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "nut_butter": {
+    "model": "nut_butter",
+    "family": "jars",
+    "size_mm": [
+      91.0,
+      91.0,
+      129.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 563.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Justin's Classic Almond Butter",
+      "source": "https://www.justins.com/products/classic-almond-butter/"
+    }
+  },
+  "oat_milk": {
+    "model": "oat_milk",
+    "family": "cartons",
+    "size_mm": [
+      76.0,
+      71.0,
+      238.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1090.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "Good & Gather Oat Milk",
+      "source": "https://www.target.com/p/-/A-94772533"
+    }
+  },
+  "olive_oil": {
+    "model": "olive_oil",
+    "family": "bottles",
+    "size_mm": [
+      78.0,
+      78.0,
+      301.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 920.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Bertolli Rich Taste Extra Virgin Olive Oil",
+      "source": "https://bertolli.com/oils-and-vinegars/extra-virgin-olive-oil/"
+    }
+  },
+  "olives_tin": {
+    "model": "olives_tin",
+    "family": "tins",
+    "size_mm": [
+      65.0,
+      65.0,
+      144.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 410.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Lindsay Black Ripe Pitted Olives",
+      "source": "https://www.ilovelindsay.com/products/black-ripe-olives/black-ripe-olives"
+    }
+  },
+  "orange_juice": {
+    "model": "orange_juice",
+    "family": "cartons",
+    "size_mm": [
+      88.0,
+      88.0,
+      257.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1520.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "oxo_11280100": {
+    "model": "oxo_11280100",
+    "family": "prep_utensils",
+    "size_mm": [
+      57.0,
+      318.0,
+      21.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 124.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "ceramic"
+    ],
+    "example": {
+      "name": "OXO Good Grips 12 1/2\" High Heat Beige Silicone Spatula 11280100",
+      "source": "https://catalog.webstaurantstore.com/oxo-good-grips-12-1-2-high-heat-beige-silicone-spatula-11280100/29711280100.html"
+    }
+  },
+  "oxo_11281100": {
+    "model": "oxo_11281100",
+    "family": "prep_utensils",
+    "size_mm": [
+      68.0,
+      381.0,
+      24.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 171.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "ceramic"
+    ],
+    "example": {
+      "name": "OXO Good Grips 15\" High Heat Beige Silicone Spatula 11281100",
+      "source": "https://www.webstaurantstore.com/oxo-good-grips-15-high-heat-beige-silicone-spatula-11281100/29711281100.html"
+    }
+  },
+  "oxo_y_peeler": {
+    "model": "oxo_y_peeler",
+    "family": "prep_utensils",
+    "size_mm": [
+      76.0,
+      152.0,
+      25.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 72.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "rubber",
+      "steel"
+    ],
+    "example": {
+      "name": "OXO Good Grips Y Peeler",
+      "source": "https://www.oxo.com/y-peeler.html"
+    }
+  },
+  "passion_fruit": {
+    "model": "passion_fruit",
+    "family": "produce",
+    "size_mm": [
+      51.0,
+      51.0,
+      57.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 58.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Passion Fruit",
+      "source": "https://thegreengrocer.co.uk/product/passion-fruit/"
+    }
+  },
+  "pasta_box": {
+    "model": "pasta_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      86.0,
+      45.0,
+      272.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 534.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Barilla Spaghetti",
+      "source": "https://www.barilla.com/es-es/productos/pasta/clasica/spaghetti"
+    }
+  },
+  "pasta_plate": {
+    "model": "pasta_plate",
+    "family": "dishes",
+    "size_mm": [
+      233.0,
+      233.0,
+      47.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 539.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "IKEA STOCKHOLM 2025 Deep Plate",
+      "source": "https://www.ikea.com/us/en/p/stockholm-2025-deep-plate-bowl-white-80592423/"
+    }
+  },
+  "pasta_sauce": {
+    "model": "pasta_sauce",
+    "family": "jars",
+    "size_mm": [
+      82.0,
+      82.0,
+      157.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 672.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Rao's Homemade Marinara Sauce",
+      "source": "https://raos.com/sauces/marinara-sauce/"
+    }
+  },
+  "pasta_server": {
+    "model": "pasta_server",
+    "family": "cutlery",
+    "size_mm": [
+      56.0,
+      307.0,
+      34.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 98.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "scoop",
+      "drain"
+    ],
+    "materials": [
+      "polymer",
+      "steel"
+    ]
+  },
+  "pbr_aftonhaj_shaker": {
+    "model": "pbr_aftonhaj_shaker",
+    "family": "food_keepers",
+    "size_mm": [
+      38.0,
+      38.0,
+      76.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 65.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA AFTONHAJ Salt & pepper shaker",
+      "source": "https://www.ikea.com/us/en/p/aftonhaj-salt-pepper-shaker-set-of-2-stainless-steel-beech-walnut-00623744/"
+    }
+  },
+  "pbr_aftonhaj_swing_tin": {
+    "model": "pbr_aftonhaj_swing_tin",
+    "family": "food_keepers",
+    "size_mm": [
+      127.51,
+      127.51,
+      128.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 440.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA AFTONHAJ Jar with lid",
+      "source": "https://www.ikea.com/us/en/p/aftonhaj-jar-with-lid-stainless-steel-60623736/"
+    }
+  },
+  "pbr_balloon_whisk": {
+    "model": "pbr_balloon_whisk",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      69.28,
+      295.62,
+      69.28
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 110.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OXO 11-inch Balloon Whisk",
+      "source": "https://www.oxo.com/11-in-balloon-whisk.html"
+    }
+  },
+  "pbr_banana": {
+    "model": "pbr_banana",
+    "family": "market_food",
+    "size_mm": [
+      209.0,
+      47.0,
+      92.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 172.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Banana",
+      "source": "https://thegreengrocer.co.uk/product/bananas/"
+    }
+  },
+  "pbr_beef_steak": {
+    "model": "pbr_beef_steak",
+    "family": "market_food",
+    "size_mm": [
+      175.0,
+      113.0,
+      34.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 347.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Walmart Choice Angus Ribeye Steak",
+      "source": "https://www.walmart.com/ip/5001801215"
+    }
+  },
+  "pbr_bell_pepper": {
+    "model": "pbr_bell_pepper",
+    "family": "market_food",
+    "size_mm": [
+      84.0,
+      86.0,
+      113.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 176.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Red Pepper",
+      "source": "https://thegreengrocer.co.uk/product/red-pepper/"
+    }
+  },
+  "pbr_blomning_coffee_tin": {
+    "model": "pbr_blomning_coffee_tin",
+    "family": "food_keepers",
+    "size_mm": [
+      102.0,
+      102.0,
+      96.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 130.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA BLOMNING Tin with lid",
+      "source": "https://www.ikea.com/us/en/p/blomning-tin-with-lid-off-white-for-coffee-tea-80609027/"
+    }
+  },
+  "pbr_broccoli": {
+    "model": "pbr_broccoli",
+    "family": "market_food",
+    "size_mm": [
+      147.58,
+      144.51,
+      147.05
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 316.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Broccoli",
+      "source": "https://thegreengrocer.co.uk/product/calabrese-broccoli/"
+    }
+  },
+  "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink": {
+    "model": "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink",
+    "family": "packaged_groceries",
+    "size_mm": [
+      90.3,
+      90.3,
+      103.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 437.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Burlap & Barrel Cinnamon Cardamom & Ginger Spiced Sprinkles",
+      "source": "https://www.burlapandbarrel.com/products/cinnamon-cardamom-ginger-spiced-sprinkles"
+    }
+  },
+  "pbr_burlap_barrel_cinnamon_extract": {
+    "model": "pbr_burlap_barrel_cinnamon_extract",
+    "family": "packaged_groceries",
+    "size_mm": [
+      92.5,
+      92.5,
+      163.6
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 643.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Burlap & Barrel Cinnamon Extract",
+      "source": "https://www.burlapandbarrel.com/products/cinnamon-extract"
+    }
+  },
+  "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey": {
+    "model": "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey",
+    "family": "packaged_groceries",
+    "size_mm": [
+      90.3,
+      90.3,
+      103.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 437.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Burlap & Barrel Cinnamon & Vanilla Spiced Honey",
+      "source": "https://www.burlapandbarrel.com/products/cinnamon-vanilla-spiced-honey"
+    }
+  },
+  "pbr_burlap_barrel_pumpkin_spice_sugar": {
+    "model": "pbr_burlap_barrel_pumpkin_spice_sugar",
+    "family": "packaged_groceries",
+    "size_mm": [
+      90.3,
+      90.3,
+      103.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 437.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Burlap & Barrel Pumpkin Spice Sugar",
+      "source": "https://www.burlapandbarrel.com/products/pumpkin-spice-sugar"
+    }
+  },
+  "pbr_butter_stick": {
+    "model": "pbr_butter_stick",
+    "family": "market_food",
+    "size_mm": [
+      150.0,
+      54.0,
+      33.31
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 113.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Land O’Lakes Salted Butter (one stick)",
+      "source": "https://www.landolakes.com/products/butter-spreads/salted-butter/"
+    }
+  },
+  "pbr_carrot": {
+    "model": "pbr_carrot",
+    "family": "market_food",
+    "size_mm": [
+      209.3,
+      42.0,
+      38.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 95.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Carrot (one from pack)",
+      "source": "https://thegreengrocer.co.uk/product/carrot-pack/"
+    }
+  },
+  "pbr_cast_iron_skillet": {
+    "model": "pbr_cast_iron_skillet",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      472.0,
+      264.0,
+      90.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 2450.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Lodge Classic Cast Iron Skillet",
+      "source": "https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet"
+    }
+  },
+  "pbr_cauliflower": {
+    "model": "pbr_cauliflower",
+    "family": "market_food",
+    "size_mm": [
+      165.25,
+      162.87,
+      165.05
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 780.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Cauliflower",
+      "source": "https://thegreengrocer.co.uk/product/cauliflower/"
+    }
+  },
+  "pbr_cheese_wedge": {
+    "model": "pbr_cheese_wedge",
+    "family": "market_food",
+    "size_mm": [
+      133.0,
+      78.61,
+      40.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 228.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Président Plain Brie Wedge",
+      "source": "https://presidentcheese.com/products/brie-cheese/president-cut-wrap-brie-wedge-plain/"
+    }
+  },
+  "pbr_cholula_cochinita_pibil_cooking_sauce": {
+    "model": "pbr_cholula_cochinita_pibil_cooking_sauce",
+    "family": "packaged_groceries",
+    "size_mm": [
+      51.3,
+      51.3,
+      187.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 310.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Cholula Cochinita Pibil Cooking Sauce",
+      "source": "https://www.mccormick.com/products/cholula-cochinita-pibil-cooking-sauce"
+    }
+  },
+  "pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz": {
+    "model": "pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      41.3,
+      41.3,
+      162.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 262.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Cholula Mild Guajillo Hot Sauce, 5.0 fl oz",
+      "source": "https://www.mccormick.com/products/cholula-mild-guajillo-hot-sauce-5-0-fl-oz"
+    }
+  },
+  "pbr_cholula_mild_salsa_12_0_oz": {
+    "model": "pbr_cholula_mild_salsa_12_0_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      80.6,
+      80.6,
+      111.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 479.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Cholula Mild Salsa, 12.0 oz",
+      "source": "https://www.mccormick.com/products/cholula-mild-salsa-12-0-oz"
+    }
+  },
+  "pbr_citronhaj_oil_pourer": {
+    "model": "pbr_citronhaj_oil_pourer",
+    "family": "food_keepers",
+    "size_mm": [
+      40.0,
+      40.0,
+      156.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 105.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA CITRONHAJ Oil/vinegar bottle",
+      "source": "https://www.ikea.com/us/en/p/citronhaj-oil-vinegar-bottle-clear-glass-stainless-steel-60578343/"
+    }
+  },
+  "pbr_citronhaj_spice_bottle": {
+    "model": "pbr_citronhaj_spice_bottle",
+    "family": "food_keepers",
+    "size_mm": [
+      40.4,
+      40.4,
+      119.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 105.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA CITRONHAJ Salt and pepper shakers",
+      "source": "https://www.ikea.com/us/en/p/citronhaj-salt-and-pepper-shakers-clear-glass-stainless-steel-10578345/"
+    }
+  },
+  "pbr_citronhaj_spice_jar": {
+    "model": "pbr_citronhaj_spice_jar",
+    "family": "food_keepers",
+    "size_mm": [
+      76.0,
+      76.0,
+      124.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 225.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA CITRONHAJ Spice jar",
+      "source": "https://www.ikea.com/us/en/p/citronhaj-spice-jar-clear-glass-stainless-steel-70578347/"
+    }
+  },
+  "pbr_citronhaj_spice_mill": {
+    "model": "pbr_citronhaj_spice_mill",
+    "family": "cook_and_serve",
+    "size_mm": [
+      54.0,
+      54.0,
+      161.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 180.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA CITRONHAJ Spice mill",
+      "source": "https://www.ikea.com/us/en/p/citronhaj-spice-mill-clear-glass-stainless-steel-50578348/"
+    }
+  },
+  "pbr_citronhaj_sugar_pourer": {
+    "model": "pbr_citronhaj_sugar_pourer",
+    "family": "food_keepers",
+    "size_mm": [
+      68.4,
+      68.4,
+      157.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 230.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA CITRONHAJ Sugar shaker",
+      "source": "https://www.ikea.com/us/en/p/citronhaj-sugar-shaker-clear-glass-stainless-steel-30578349/"
+    }
+  },
+  "pbr_coconut": {
+    "model": "pbr_coconut",
+    "family": "market_food",
+    "size_mm": [
+      122.0,
+      119.0,
+      141.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 749.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Walmart Fresh Coconut",
+      "source": "https://business.walmart.com/ip/Fresh-Coconut-Each-1-Count/51259381"
+    }
+  },
+  "pbr_cucumber": {
+    "model": "pbr_cucumber",
+    "family": "market_food",
+    "size_mm": [
+      289.0,
+      51.0,
+      45.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 314.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Cucumber",
+      "source": "https://thegreengrocer.co.uk/product/cucumber/"
+    }
+  },
+  "pbr_eklatera_black_jar": {
+    "model": "pbr_eklatera_black_jar",
+    "family": "food_keepers",
+    "size_mm": [
+      103.22,
+      103.22,
+      151.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 415.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA EKLATERA Jar with lid",
+      "source": "https://www.ikea.com/us/en/p/eklatera-jar-with-lid-black-30333125/"
+    }
+  },
+  "pbr_enameled_dutch_oven": {
+    "model": "pbr_enameled_dutch_oven",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      364.25,
+      272.48,
+      163.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 5340.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Le Creuset Round Dutch Oven",
+      "source": "https://www.lecreuset.com/signature-round-dutch-oven-4-1-2-qt-thyme/21177024173051.html"
+    }
+  },
+  "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0": {
+    "model": "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0",
+    "family": "packaged_groceries",
+    "size_mm": [
+      42.6,
+      42.6,
+      157.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 262.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Frank's RedHot Original Cayenne Pepper Hot Sauce, 5.0 fl oz",
+      "source": "https://www.mccormick.com/products/franks-redhot-original-cayenne-pepper-hot-sauce-5-fl-oz"
+    }
+  },
+  "pbr_garlic_press": {
+    "model": "pbr_garlic_press",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      42.0,
+      186.0,
+      72.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 285.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OXO Garlic Press",
+      "source": "https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html"
+    }
+  },
+  "pbr_ginger": {
+    "model": "pbr_ginger",
+    "family": "market_food",
+    "size_mm": [
+      137.0,
+      92.0,
+      38.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 96.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Ginger",
+      "source": "https://thegreengrocer.co.uk/product/ginger/"
+    }
+  },
+  "pbr_guldfisk_spice_jar": {
+    "model": "pbr_guldfisk_spice_jar",
+    "family": "cook_and_serve",
+    "size_mm": [
+      56.0,
+      56.0,
+      74.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 50.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA GULDFISK Spice jar",
+      "source": "https://www.ikea.com/us/en/p/guldfisk-spice-jar-clear-glass-stainless-steel-80578356/"
+    }
+  },
+  "pbr_havsgadda_ribbed_bowl": {
+    "model": "pbr_havsgadda_ribbed_bowl",
+    "family": "dining_service",
+    "size_mm": [
+      116.05,
+      116.05,
+      52.29
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 180.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA HAVSGÄDDA Bowl",
+      "source": "https://www.ikea.com/us/en/p/havsgaedda-bowl-stripe-pattern-pink-20607408/"
+    }
+  },
+  "pbr_ikea_365_ihardig_pepper_mill": {
+    "model": "pbr_ikea_365_ihardig_pepper_mill",
+    "family": "food_keepers",
+    "size_mm": [
+      50.0,
+      50.0,
+      127.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 205.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA 365+ IHÄRDIG Spice mill",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-ihaerdig-spice-mill-black-60578183/"
+    }
+  },
+  "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda": {
+    "model": "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda",
+    "family": "packaged_groceries",
+    "size_mm": [
+      60.4,
+      60.4,
+      134.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Jones Soda POP Jones Mixed Berry & Kiwi Prebiotic Soda 12-pack",
+      "source": "https://www.jonesSoda.com/products/new-pop-jones-mixed-berry-kiwi-prebiotic-soda"
+    }
+  },
+  "pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12": {
+    "model": "pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12",
+    "family": "packaged_groceries",
+    "size_mm": [
+      60.4,
+      60.4,
+      134.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Jones Soda POP Jones Orange & Cream Prebiotic Soda 12-pack",
+      "source": "https://www.jonesSoda.com/products/new-pop-jones-orange-cream-prebiotic-soda"
+    }
+  },
+  "pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda": {
+    "model": "pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda",
+    "family": "packaged_groceries",
+    "size_mm": [
+      60.2,
+      60.2,
+      135.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Jones Soda POP Jones Pineapple Ginger Prebiotic Soda 12-pack",
+      "source": "https://www.jonesSoda.com/products/new-pop-jones-pineapple-ginger-prebiotic-soda"
+    }
+  },
+  "pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot": {
+    "model": "pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot",
+    "family": "packaged_groceries",
+    "size_mm": [
+      60.4,
+      60.4,
+      134.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Jones Soda POP Jones Strawberry Passionfruit Prebiotic Soda 12-pack",
+      "source": "https://www.jonesSoda.com/products/new-pop-jones-strawberry-passionfruit-prebiotic-soda"
+    }
+  },
+  "pbr_kitchen_shears": {
+    "model": "pbr_kitchen_shears",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      97.0,
+      203.5,
+      14.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 154.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OXO Good Grips Kitchen and Herb Scissors",
+      "source": "https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html"
+    }
+  },
+  "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {
+    "model": "pbr_lawry_s_hot_seasoned_salt_3_5_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      46.4,
+      46.4,
+      119.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 119.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Lawry's Hot Seasoned Salt, 3.5 oz",
+      "source": "https://www.mccormick.com/products/lawrys-hot-seasoned-salt-3-5-oz"
+    }
+  },
+  "pbr_lawry_s_salt_free_17_seasoning_20_0_oz": {
+    "model": "pbr_lawry_s_salt_free_17_seasoning_20_0_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      72.2,
+      72.2,
+      205.3
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 630.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Lawry's Salt Free 17 Seasoning, 20.0 oz",
+      "source": "https://www.mccormick.com/products/lawrys-salt-free-17-seasoning-20-oz"
+    }
+  },
+  "pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz": {
+    "model": "pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      72.2,
+      72.2,
+      205.3
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 630.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Lawry's Salt Free Garlic & Herb Seasoning, 20.0 oz",
+      "source": "https://www.mccormick.com/products/lawrys-salt-free-garlic-herb-seasoning-20-oz"
+    }
+  },
+  "pbr_lawry_s_seasoned_pepper_10_3_oz": {
+    "model": "pbr_lawry_s_seasoned_pepper_10_3_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      60.2,
+      60.2,
+      165.3
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 330.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Lawry's Seasoned Pepper, 10.3 oz",
+      "source": "https://www.mccormick.com/products/lawrys-seasoned-pepper-10-3-oz"
+    }
+  },
+  "pbr_mango": {
+    "model": "pbr_mango",
+    "family": "market_food",
+    "size_mm": [
+      89.0,
+      76.0,
+      130.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 348.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Mango",
+      "source": "https://thegreengrocer.co.uk/product/mango/"
+    }
+  },
+  "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz": {
+    "model": "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      32.1,
+      32.1,
+      92.4
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 49.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Black Peppercorn Grinder, 1.24 oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-black-peppercorn-grinder-1-24-oz"
+    }
+  },
+  "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz": {
+    "model": "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      67.5,
+      67.5,
+      192.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 506.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Ground Ancho Chile Pepper, 16.0 oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-ground-ancho-chile-pepper-16-oz"
+    }
+  },
+  "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz": {
+    "model": "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      64.7,
+      64.7,
+      185.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 444.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Ground Cayenne Pepper, 14.0 oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-ground-cayenne-pepper-14-oz"
+    }
+  },
+  "pbr_mccormick_culinary_imitation_banana_extract_16_0_fl": {
+    "model": "pbr_mccormick_culinary_imitation_banana_extract_16_0_fl",
+    "family": "packaged_groceries",
+    "size_mm": [
+      68.7,
+      68.7,
+      201.1
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 602.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Imitation Banana Extract, 16.0 fl oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-imitation-banana-extract-16-fl-oz"
+    }
+  },
+  "pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl": {
+    "model": "pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl",
+    "family": "packaged_groceries",
+    "size_mm": [
+      68.0,
+      68.0,
+      203.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 602.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Imitation Coconut Extract, 16.0 fl oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-imitation-coconut-extract-16-fl-oz"
+    }
+  },
+  "pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl": {
+    "model": "pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl",
+    "family": "packaged_groceries",
+    "size_mm": [
+      68.4,
+      68.4,
+      202.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 602.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Imitation Vanilla Flavor, 16.0 fl oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-imitation-vanilla-flavor-16-fl-oz"
+    }
+  },
+  "pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz": {
+    "model": "pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      68.1,
+      68.1,
+      202.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 602.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Pure Anise Extract, 16.0 fl oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-pure-anise-extract-16-fl-oz"
+    }
+  },
+  "pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz": {
+    "model": "pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      68.6,
+      68.6,
+      201.4
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 602.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Pure Orange Extract, 16.0 fl oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-pure-orange-extract-16-fl-oz"
+    }
+  },
+  "pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz": {
+    "model": "pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      68.6,
+      68.6,
+      201.4
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 602.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Pure Vanilla Extract, 16.0 fl oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-pure-vanilla-extract-16-fl-oz"
+    }
+  },
+  "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz": {
+    "model": "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      37.7,
+      37.7,
+      108.4
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 77.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Culinary Sea Salt Grinder, 2.12 oz",
+      "source": "https://www.mccormick.com/products/mccormick-culinary-sea-salt-grinder-2-12-oz"
+    }
+  },
+  "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz": {
+    "model": "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      41.1,
+      41.1,
+      103.6
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 88.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "McCormick Gourmet Fleur de Sel Salt, 2.5 oz",
+      "source": "https://www.mccormick.com/products/mccormick-gourmet-fleur-de-sel-salt-2-50-oz"
+    }
+  },
+  "pbr_momofuku_chili_crunch_sauce": {
+    "model": "pbr_momofuku_chili_crunch_sauce",
+    "family": "packaged_groceries",
+    "size_mm": [
+      87.1,
+      87.1,
+      147.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 544.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Momofuku Chili Crunch Sauce",
+      "source": "https://shop.momofuku.com/products/chili-crunch-sauce"
+    }
+  },
+  "pbr_momofuku_miso_ginger_sauce": {
+    "model": "pbr_momofuku_miso_ginger_sauce",
+    "family": "packaged_groceries",
+    "size_mm": [
+      87.1,
+      87.1,
+      147.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 544.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Momofuku Miso Ginger Sauce",
+      "source": "https://shop.momofuku.com/products/miso-ginger-sauce"
+    }
+  },
+  "pbr_momofuku_momoyaki_sauce": {
+    "model": "pbr_momofuku_momoyaki_sauce",
+    "family": "packaged_groceries",
+    "size_mm": [
+      87.1,
+      87.1,
+      147.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 544.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Momofuku Momoyaki Sauce",
+      "source": "https://shop.momofuku.com/products/momoyaki-sauce"
+    }
+  },
+  "pbr_momofuku_sweet_sour_sauce": {
+    "model": "pbr_momofuku_sweet_sour_sauce",
+    "family": "packaged_groceries",
+    "size_mm": [
+      87.1,
+      87.1,
+      147.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 544.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Momofuku Sweet & Sour Sauce",
+      "source": "https://shop.momofuku.com/products/sweet-and-sour-sauce"
+    }
+  },
+  "pbr_momofuku_sweet_spicy_sauce": {
+    "model": "pbr_momofuku_sweet_spicy_sauce",
+    "family": "packaged_groceries",
+    "size_mm": [
+      87.1,
+      87.1,
+      147.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 544.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Momofuku Sweet & Spicy Sauce",
+      "source": "https://shop.momofuku.com/products/sweet-and-spicy-sauce"
+    }
+  },
+  "pbr_old_bay_hot_sauce_5_0_oz": {
+    "model": "pbr_old_bay_hot_sauce_5_0_oz",
+    "family": "packaged_groceries",
+    "size_mm": [
+      41.6,
+      41.6,
+      161.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 262.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLD BAY Hot Sauce, 5.0 oz",
+      "source": "https://www.mccormick.com/products/old-bay-hot-sauce-5-oz"
+    }
+  },
+  "pbr_olipop_caramel_apple": {
+    "model": "pbr_olipop_caramel_apple",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.6,
+      65.6,
+      123.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Caramel Apple",
+      "source": "https://drinkolipop.com/products/caramel-apple"
+    }
+  },
+  "pbr_olipop_cherry_cola": {
+    "model": "pbr_olipop_cherry_cola",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.5,
+      65.5,
+      123.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Cherry Cola",
+      "source": "https://drinkolipop.com/products/cherry-cola-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_citrus_rush": {
+    "model": "pbr_olipop_citrus_rush",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.5,
+      65.5,
+      123.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Citrus Rush",
+      "source": "https://drinkolipop.com/products/citrus-rush-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_classic_grape": {
+    "model": "pbr_olipop_classic_grape",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.9,
+      65.9,
+      123.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Classic Grape",
+      "source": "https://drinkolipop.com/products/classic-grape-minis"
+    }
+  },
+  "pbr_olipop_classic_root_beer": {
+    "model": "pbr_olipop_classic_root_beer",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.5,
+      65.5,
+      124.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Classic Root Beer",
+      "source": "https://drinkolipop.com/products/classic-root-beer-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_cream_soda": {
+    "model": "pbr_olipop_cream_soda",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.5,
+      65.5,
+      123.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Cream Soda",
+      "source": "https://drinkolipop.com/products/cream-soda-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_crisp_apple": {
+    "model": "pbr_olipop_crisp_apple",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.9,
+      65.9,
+      123.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Crisp Apple",
+      "source": "https://drinkolipop.com/products/crisp-apple-minis"
+    }
+  },
+  "pbr_olipop_ginger_ale": {
+    "model": "pbr_olipop_ginger_ale",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.9,
+      65.9,
+      123.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Ginger Ale",
+      "source": "https://drinkolipop.com/products/ginger-ale-minis"
+    }
+  },
+  "pbr_olipop_lemon_lime": {
+    "model": "pbr_olipop_lemon_lime",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.6,
+      65.6,
+      123.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Lemon Lime",
+      "source": "https://drinkolipop.com/products/lemon-lime-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_orange_cream": {
+    "model": "pbr_olipop_orange_cream",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.9,
+      65.9,
+      123.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Orange Cream",
+      "source": "https://drinkolipop.com/products/orange-cream-minis"
+    }
+  },
+  "pbr_olipop_pomegranate_sparkle": {
+    "model": "pbr_olipop_pomegranate_sparkle",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.5,
+      65.5,
+      123.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Pomegranate Sparkle",
+      "source": "https://drinkolipop.com/products/pomegranate-sparkle-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_raspberry_sherbet": {
+    "model": "pbr_olipop_raspberry_sherbet",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.5,
+      65.5,
+      124.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Raspberry Sherbet",
+      "source": "https://drinkolipop.com/products/raspberry-sherbet-6g-fiber-prebiotic-soda"
+    }
+  },
+  "pbr_olipop_strawberry_vanilla": {
+    "model": "pbr_olipop_strawberry_vanilla",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.9,
+      65.9,
+      123.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Strawberry Vanilla",
+      "source": "https://drinkolipop.com/products/strawberry-vanilla-minis"
+    }
+  },
+  "pbr_olipop_vintage_cola": {
+    "model": "pbr_olipop_vintage_cola",
+    "family": "packaged_groceries",
+    "size_mm": [
+      65.9,
+      65.9,
+      123.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OLIPOP Vintage Cola",
+      "source": "https://drinkolipop.com/products/vintage-cola-minis"
+    }
+  },
+  "pbr_plats_steel_shaker": {
+    "model": "pbr_plats_steel_shaker",
+    "family": "food_keepers",
+    "size_mm": [
+      25.0,
+      25.0,
+      76.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 40.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA PLATS Salt & pepper shaker",
+      "source": "https://www.ikea.com/us/en/p/plats-salt-pepper-shaker-set-of-2-stainless-steel-00578218/"
+    }
+  },
+  "pbr_potato": {
+    "model": "pbr_potato",
+    "family": "market_food",
+    "size_mm": [
+      114.0,
+      78.0,
+      69.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 285.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Yorkshire Greengrocer Washed White Potato",
+      "source": "https://thegreengrocer.co.uk/product/washed-white-potatoes/"
+    }
+  },
+  "pbr_raaka_apple_chai": {
+    "model": "pbr_raaka_apple_chai",
+    "family": "packaged_groceries",
+    "size_mm": [
+      70.0,
+      12.8,
+      169.1
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Apple Chai",
+      "source": "https://www.raakachocolate.com/products/apple-chai"
+    }
+  },
+  "pbr_raaka_bananas_foster": {
+    "model": "pbr_raaka_bananas_foster",
+    "family": "packaged_groceries",
+    "size_mm": [
+      71.3,
+      12.9,
+      166.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Bananas Foster",
+      "source": "https://www.raakachocolate.com/products/bananas-foster"
+    }
+  },
+  "pbr_raaka_bourbon_cask_aged": {
+    "model": "pbr_raaka_bourbon_cask_aged",
+    "family": "packaged_groceries",
+    "size_mm": [
+      71.3,
+      12.9,
+      165.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Bourbon Cask Aged",
+      "source": "https://www.raakachocolate.com/products/bourbon-cask-aged-2"
+    }
+  },
+  "pbr_raaka_double_chocolate_chip": {
+    "model": "pbr_raaka_double_chocolate_chip",
+    "family": "packaged_groceries",
+    "size_mm": [
+      69.1,
+      12.7,
+      171.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Double Chocolate Chip",
+      "source": "https://www.raakachocolate.com/products/double-chocolate-chip"
+    }
+  },
+  "pbr_raaka_maple_date_oat": {
+    "model": "pbr_raaka_maple_date_oat",
+    "family": "packaged_groceries",
+    "size_mm": [
+      69.5,
+      12.8,
+      170.3
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Maple Date Oat",
+      "source": "https://www.raakachocolate.com/products/maple-date-oat"
+    }
+  },
+  "pbr_raaka_raspberry_waffle_crunch": {
+    "model": "pbr_raaka_raspberry_waffle_crunch",
+    "family": "packaged_groceries",
+    "size_mm": [
+      71.1,
+      12.9,
+      166.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Raspberry Waffle Crunch",
+      "source": "https://www.raakachocolate.com/products/raspberry-waffle-crunch"
+    }
+  },
+  "pbr_raaka_strawberry_cream": {
+    "model": "pbr_raaka_strawberry_cream",
+    "family": "packaged_groceries",
+    "size_mm": [
+      70.6,
+      12.8,
+      167.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 73.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Raaka Strawberry & Cream",
+      "source": "https://www.raakachocolate.com/products/strawberry-cream-white-chocolate"
+    }
+  },
+  "pbr_steel_wok": {
+    "model": "pbr_steel_wok",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      522.0,
+      314.0,
+      132.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1380.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "IKEA 365+ Wok",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/"
+    }
+  },
+  "pbr_sweet_corn": {
+    "model": "pbr_sweet_corn",
+    "family": "market_food",
+    "size_mm": [
+      49.0,
+      49.0,
+      199.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 240.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Walmart Fresh Sweet Corn (one cob)",
+      "source": "https://www.walmart.com/ip/51259410"
+    }
+  },
+  "pbr_sweet_potato": {
+    "model": "pbr_sweet_potato",
+    "family": "market_food",
+    "size_mm": [
+      174.0,
+      82.0,
+      78.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 328.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Walmart Whole Sweet Potato",
+      "source": "https://www.walmart.com/ip/44390964"
+    }
+  },
+  "pbr_swivel_peeler": {
+    "model": "pbr_swivel_peeler",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      28.8,
+      220.5,
+      28.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 82.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "OXO Good Grips Swivel Peeler",
+      "source": "https://www.oxo.com/swivel-peeler-349.html"
+    }
+  },
+  "pbr_whole_chicken": {
+    "model": "pbr_whole_chicken",
+    "family": "market_food",
+    "size_mm": [
+      223.0,
+      261.0,
+      151.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1580.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Tyson Whole Chicken",
+      "source": "https://business.walmart.com/ip/Tyson-All-Natural-Fresh-Premium-Young-Whole-Chicken-5-0-6-5-lb/19400244"
+    }
+  },
+  "pbr_whole_fish": {
+    "model": "pbr_whole_fish",
+    "family": "market_food",
+    "size_mm": [
+      303.2,
+      145.0,
+      54.12
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 534.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "example": {
+      "name": "Great Value Fresh Whole Tilapia",
+      "source": "https://www.walmart.com/ip/743729207"
+    }
+  },
+  "peach": {
+    "model": "peach",
+    "family": "produce",
+    "size_mm": [
+      76.0,
+      76.0,
+      77.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 155.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "peach_nectar_60mm": {
+    "model": "peach_nectar_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      67.0,
+      209.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 762.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "peach_tin_76mm": {
+    "model": "peach_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      112.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 409.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "peanut_butter_jar": {
+    "model": "peanut_butter_jar",
+    "family": "jars",
+    "size_mm": [
+      82.0,
+      82.0,
+      124.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 533.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Jif Creamy Peanut Butter",
+      "source": "https://www.jif.com/products/creamy/creamy-peanut-butter"
+    }
+  },
+  "pear": {
+    "model": "pear",
+    "family": "produce",
+    "size_mm": [
+      78.0,
+      78.0,
+      119.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 183.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "pepper_jar": {
+    "model": "pepper_jar",
+    "family": "jars",
+    "size_mm": [
+      49.0,
+      49.0,
+      115.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 148.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Spice Islands Fine Grind Black Pepper",
+      "source": "https://spiceislands.com/product/fine-grind-black-pepper/"
+    }
+  },
+  "persimmon": {
+    "model": "persimmon",
+    "family": "produce",
+    "size_mm": [
+      84.0,
+      84.0,
+      68.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 175.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "pesto_jar_76mm": {
+    "model": "pesto_jar_76mm",
+    "family": "jars",
+    "size_mm": [
+      76.0,
+      76.0,
+      87.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 269.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "picardie_1038": {
+    "model": "picardie_1038",
+    "family": "table_glassware",
+    "size_mm": [
+      90.0,
+      90.0,
+      94.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 225.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Duralex Picardie 10.38 oz. Stackable Glass Tumbler",
+      "source": "https://www.webstaurantstore.com/duralex-1028ab06-picardie-10-875-oz-glass-tumbler-case/3921028AB06.html"
+    }
+  },
+  "picardie_3": {
+    "model": "picardie_3",
+    "family": "table_glassware",
+    "size_mm": [
+      65.0,
+      65.0,
+      67.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 108.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Duralex Picardie 3 oz. Stackable Glass Tumbler",
+      "source": "https://catalog.webstaurantstore.com/duralex-1023ab06-picardie-3-125-oz-glass-tumbler-case/3921023AB06.html"
+    }
+  },
+  "picardie_438": {
+    "model": "picardie_438",
+    "family": "table_glassware",
+    "size_mm": [
+      70.0,
+      70.0,
+      72.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 138.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Duralex Picardie 4.38 oz. Stackable Glass Tumbler",
+      "source": "https://www.webstaurantstore.com/duralex-1024ab06-picardie-4-625-oz-glass-tumbler-pack/9991024AB06.html"
+    }
+  },
+  "picardie_675": {
+    "model": "picardie_675",
+    "family": "table_glassware",
+    "size_mm": [
+      81.0,
+      81.0,
+      84.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 170.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Duralex Picardie 6.75 oz. Stackable Glass Tumbler",
+      "source": "https://www.webstaurantstore.com/duralex-1026ab06-picardie-7-75-oz-glass-tumbler-case/3921026AB06.html"
+    }
+  },
+  "picardie_gray": {
+    "model": "picardie_gray",
+    "family": "table_glassware",
+    "size_mm": [
+      87.0,
+      87.0,
+      90.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 214.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Duralex Picardie 8.38 oz. Stackable Gray Glass Tumbler",
+      "source": "https://www.webstaurantstore.com/duralex-1027hb06-picardie-gris-8-75-oz-stackable-gray-glass-tumbler-case/3921027HB06.html"
+    }
+  },
+  "picardie_highball": {
+    "model": "picardie_highball",
+    "family": "table_glassware",
+    "size_mm": [
+      94.0,
+      94.0,
+      145.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 370.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Duralex Picardie 16.88 oz. Stackable Fully Tempered Highball Glass",
+      "source": "https://catalog.webstaurantstore.com/duralex-1030ab06-picardie-17-625-oz-glass-tumbler-case/3921030AB06.html"
+    }
+  },
+  "pickle_jar": {
+    "model": "pickle_jar",
+    "family": "jars",
+    "size_mm": [
+      94.0,
+      94.0,
+      168.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 811.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Vlasic Kosher Dill Spears",
+      "source": "https://www.vlasic.com/pickles/kosher-dill-spears"
+    }
+  },
+  "pickled_onions_jar": {
+    "model": "pickled_onions_jar",
+    "family": "jars",
+    "size_mm": [
+      85.0,
+      85.0,
+      153.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 692.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Haywards Traditional Pickled Onions",
+      "source": "https://www.tesco.com/shop/en-GB/products/291456793"
+    }
+  },
+  "pie_server": {
+    "model": "pie_server",
+    "family": "cutlery",
+    "size_mm": [
+      66.0,
+      268.0,
+      11.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 83.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "lift"
+    ],
+    "materials": [
+      "leather",
+      "steel"
+    ],
+    "example": {
+      "name": "Choice Pie Server",
+      "source": "https://www.webstaurantstore.com/choice-6-pie-server-with-black-nylon-handle/4076PSBK.html"
+    }
+  },
+  "pineapple_juice": {
+    "model": "pineapple_juice",
+    "family": "chilled_groceries",
+    "size_mm": [
+      86.0,
+      80.0,
+      224.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1020.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "Simply Pineapple Juice Drink",
+      "source": "https://www.target.com/p/-/A-87395786"
+    }
+  },
+  "pineapple_tin": {
+    "model": "pineapple_tin",
+    "family": "tins",
+    "size_mm": [
+      87.0,
+      87.0,
+      114.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 588.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Dole Tropical Gold Pineapple Chunks in 100% Juice",
+      "source": "https://www.dolesunshine.com/us/en/products/tropical-gold-chunks/"
+    }
+  },
+  "pizza_wheel": {
+    "model": "pizza_wheel",
+    "family": "prep_utensils",
+    "size_mm": [
+      101.6,
+      242.0,
+      34.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 207.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "rubber",
+      "steel"
+    ],
+    "example": {
+      "name": "OXO Good Grips 4 inch Pizza Wheel",
+      "source": "https://www.oxo.com/4-in-pizza-wheel.html"
+    }
+  },
+  "plate": {
+    "model": "plate",
+    "family": "household",
+    "size_mm": [
+      212.0,
+      212.0,
+      18.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 290.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "plum": {
+    "model": "plum",
+    "family": "produce",
+    "size_mm": [
+      59.0,
+      59.0,
+      66.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 82.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "pomegranate": {
+    "model": "pomegranate",
+    "family": "produce",
+    "size_mm": [
+      88.0,
+      88.0,
+      93.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 298.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Pomegranate",
+      "source": "https://thegreengrocer.co.uk/product/pomegranate/"
+    }
+  },
+  "porcelain_demitasse": {
+    "model": "porcelain_demitasse",
+    "family": "drinkware",
+    "size_mm": [
+      56.0,
+      79.0,
+      54.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 102.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "fill",
+      "pour",
+      "hook"
+    ],
+    "materials": [
+      "ceramic"
+    ]
+  },
+  "pudding_mix_box": {
+    "model": "pudding_mix_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      110.0,
+      35.0,
+      89.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 187.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Jell-O Chocolate Instant Pudding & Pie Filling Mix",
+      "source": "https://www.kraftheinz.com/jell-o/products/00043000204313-chocolate-instant-pudding-pie-filling-mix"
+    }
+  },
+  "radish": {
+    "model": "radish",
+    "family": "produce",
+    "size_mm": [
+      32.0,
+      32.0,
+      41.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 18.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Radish",
+      "source": "https://thegreengrocer.co.uk/product/radish/"
+    }
+  },
+  "ramekin": {
+    "model": "ramekin",
+    "family": "dishes",
+    "size_mm": [
+      94.0,
+      94.0,
+      52.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 167.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Le Creuset Straight Wall Ramekin",
+      "source": "https://www.lecreuset.com/straight-wall-ramekin-7-fl-oz-oyster/70403120444000.html"
+    }
+  },
+  "red_onion": {
+    "model": "red_onion",
+    "family": "produce",
+    "size_mm": [
+      76.0,
+      76.0,
+      73.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 168.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Red Onions",
+      "source": "https://thegreengrocer.co.uk/product/red-onions/"
+    }
+  },
+  "relish_jar_76mm": {
+    "model": "relish_jar_76mm",
+    "family": "jars",
+    "size_mm": [
+      76.0,
+      76.0,
+      108.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 378.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "rice_bowl": {
+    "model": "rice_bowl",
+    "family": "dishes",
+    "size_mm": [
+      122.0,
+      122.0,
+      65.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 244.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "IKEA GLADELIG Bowl",
+      "source": "https://www.ikea.com/us/en/p/gladelig-bowl-gray-80600748/"
+    }
+  },
+  "rice_box": {
+    "model": "rice_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      111.0,
+      74.0,
+      195.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 793.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Minute Instant Premium White Rice",
+      "source": "https://minuterice.com/products/premium-rice-instant/"
+    }
+  },
+  "rice_cereal_85mm": {
+    "model": "rice_cereal_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      61.0,
+      222.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 215.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "rice_milk_60mm": {
+    "model": "rice_milk_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      63.0,
+      178.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 594.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "rubbermaid_fg1962": {
+    "model": "rubbermaid_fg1962",
+    "family": "prep_utensils",
+    "size_mm": [
+      49.0,
+      241.0,
+      17.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 76.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Rubbermaid FG1962000000 9 1/2\" Red High Temperature Silicone Spatula",
+      "source": "https://www.webstaurantstore.com/rubbermaid-fg1962000000-color-coded-9-1-2-red-high-temperature-silicone-spatula/690FG19620RD.html"
+    }
+  },
+  "salad_bowl": {
+    "model": "salad_bowl",
+    "family": "dishes",
+    "size_mm": [
+      242.0,
+      242.0,
+      106.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 705.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "IKEA MÄVINN Salad Bowl",
+      "source": "https://www.ikea.com/us/en/p/maevinn-salad-bowl-ceramic-00619964/"
+    }
+  },
+  "salad_dressing_50mm": {
+    "model": "salad_dressing_50mm",
+    "family": "bottles",
+    "size_mm": [
+      50.0,
+      50.0,
+      162.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 188.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "salad_paddle": {
+    "model": "salad_paddle",
+    "family": "cutlery",
+    "size_mm": [
+      74.0,
+      281.5,
+      20.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 94.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "scoop"
+    ],
+    "materials": [
+      "wood"
+    ]
+  },
+  "salad_tomato": {
+    "model": "salad_tomato",
+    "family": "produce",
+    "size_mm": [
+      60.0,
+      60.0,
+      54.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 85.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Salad Tomato (one from pack)",
+      "source": "https://thegreengrocer.co.uk/product/salad-tomato-pack/"
+    }
+  },
+  "salmon_tin_76mm": {
+    "model": "salmon_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      65.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 209.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "salsa_jar_76mm": {
+    "model": "salsa_jar_76mm",
+    "family": "jars",
+    "size_mm": [
+      76.0,
+      76.0,
+      125.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 445.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "salt_box": {
+    "model": "salt_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      94.0,
+      61.0,
+      155.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 781.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Diamond Crystal Kosher Salt",
+      "source": "https://www.diamondcrystalsalt.com/product/kosher-salt"
+    }
+  },
+  "salt_jar": {
+    "model": "salt_jar",
+    "family": "jars",
+    "size_mm": [
+      65.0,
+      65.0,
+      112.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 251.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Le Saunier de Camargue Fleur de Sel",
+      "source": "https://gourmet.galerieslafayette.com/p/fleur-de-sel-pot-en-verre/"
+    }
+  },
+  "sample_cup": {
+    "model": "sample_cup",
+    "family": "drinkware",
+    "size_mm": [
+      52.0,
+      52.0,
+      61.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 31.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Choice 2 oz. Clear Plastic Portion Cup",
+      "source": "https://www.webstaurantstore.com/choice-2-oz-clear-plastic-souffle-cup-portion-cup-pack/999P2C.html"
+    }
+  },
+  "sardine_tin_76mm": {
+    "model": "sardine_tin_76mm",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      41.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 113.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "satsuma": {
+    "model": "satsuma",
+    "family": "produce",
+    "size_mm": [
+      66.0,
+      66.0,
+      48.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 96.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Satsumas",
+      "source": "https://thegreengrocer.co.uk/product/satsumas/"
+    }
+  },
+  "sauce_dish": {
+    "model": "sauce_dish",
+    "family": "dishes",
+    "size_mm": [
+      86.0,
+      86.0,
+      25.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 85.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "IKEA FÖSSTA Sauce Dish",
+      "source": "https://www.ikea.com/us/en/p/foessta-sauce-dish-yellow-pink-70640151/"
+    }
+  },
+  "saucepan": {
+    "model": "saucepan",
+    "family": "serving",
+    "size_mm": [
+      350.0,
+      164.0,
+      94.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 832.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "carry",
+      "fill"
+    ],
+    "materials": [
+      "rubber",
+      "steel"
+    ]
+  },
+  "saucer": {
+    "model": "saucer",
+    "family": "dishes",
+    "size_mm": [
+      138.0,
+      138.0,
+      19.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 161.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "10 Strawberry Street Ricard Demitasse Saucer",
+      "source": "https://catalog.webstaurantstore.com/10-strawberry-street-rpm-428-s-ricard-4-7-8-white-porcelain-demitasse-saucer-case/850RPM428S.html"
+    }
+  },
+  "serving_bowl": {
+    "model": "serving_bowl",
+    "family": "dishes",
+    "size_mm": [
+      278.0,
+      278.0,
+      118.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 931.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "IKEA OFTAST Serving Bowl",
+      "source": "https://www.ikea.com/us/en/p/oftast-serving-bowl-white-20439392/"
+    }
+  },
+  "sesame_oil_50mm": {
+    "model": "sesame_oil_50mm",
+    "family": "bottles",
+    "size_mm": [
+      50.0,
+      50.0,
+      193.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 280.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "shallot": {
+    "model": "shallot",
+    "family": "produce",
+    "size_mm": [
+      32.0,
+      32.0,
+      69.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 32.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer Shallot Net (one from net)",
+      "source": "https://thegreengrocer.co.uk/product/shallot-net/"
+    }
+  },
+  "side_plate": {
+    "model": "side_plate",
+    "family": "dishes",
+    "size_mm": [
+      163.0,
+      163.0,
+      21.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 192.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "IKEA FORELLTETRA Side Plate",
+      "source": "https://www.ikea.com/us/en/p/forelltetra-side-plate-white-10622640/"
+    }
+  },
+  "slotted_spatula": {
+    "model": "slotted_spatula",
+    "family": "cutlery",
+    "size_mm": [
+      82.0,
+      330.0,
+      19.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 124.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "turn",
+      "lift"
+    ],
+    "materials": [
+      "polymer",
+      "rubber",
+      "steel"
+    ],
+    "example": {
+      "name": "Cambro SPASL14 Slotted Spatula",
+      "source": "https://www.webstaurantstore.com/cambro-spasl14-14-black-high-heat-slotted-turner/214SPASL14BK.html"
+    }
+  },
+  "smoothie_cup": {
+    "model": "smoothie_cup",
+    "family": "drinkware",
+    "size_mm": [
+      104.0,
+      104.0,
+      178.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 153.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "soda_cup": {
+    "model": "soda_cup",
+    "family": "drinkware",
+    "size_mm": [
+      98.0,
+      98.0,
+      165.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 121.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Choice 16 oz. Red Plastic Cup",
+      "source": "https://www.webstaurantstore.com/choice-16-oz-red-plastic-cup-pack/999CC16R.html"
+    }
+  },
+  "sorbet_bars": {
+    "model": "sorbet_bars",
+    "family": "chilled_groceries",
+    "size_mm": [
+      194.0,
+      95.0,
+      150.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 452.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "soup_bowl": {
+    "model": "soup_bowl",
+    "family": "dishes",
+    "size_mm": [
+      177.0,
+      177.0,
+      77.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 410.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Threshold Porcelain Noodle Bowl",
+      "source": "https://www.target.com/p/-/A-82304090"
+    }
+  },
+  "soup_mix_85mm": {
+    "model": "soup_mix_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      41.0,
+      134.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 96.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "soup_tin": {
+    "model": "soup_tin",
+    "family": "tins",
+    "size_mm": [
+      76.0,
+      76.0,
+      111.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 452.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Campbell's Vegetable Soup",
+      "source": "https://www.campbells.com/products/condensed/vegetable-soup/"
+    }
+  },
+  "soy_milk": {
+    "model": "soy_milk",
+    "family": "cartons",
+    "size_mm": [
+      73.0,
+      69.0,
+      204.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 812.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ],
+    "example": {
+      "name": "MALK Organic Unsweetened Soy Milk",
+      "source": "https://www.target.com/p/-/A-94727852"
+    }
+  },
+  "soy_sauce": {
+    "model": "soy_sauce",
+    "family": "bottles",
+    "size_mm": [
+      58.0,
+      58.0,
+      186.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 328.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Kikkoman Soy Sauce",
+      "source": "https://kikkomanusa.com/products/soy-sauce-non-gmo/"
+    }
+  },
+  "spice_jar": {
+    "model": "spice_jar",
+    "family": "jars",
+    "size_mm": [
+      46.0,
+      46.0,
+      103.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 126.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "McCormick Ground Cumin",
+      "source": "https://www.mccormick.com/products/mccormick-ground-cumin-1-5-oz"
+    }
+  },
+  "sriracha_squeeze_bottle": {
+    "model": "sriracha_squeeze_bottle",
+    "family": "bottles",
+    "size_mm": [
+      71.0,
+      71.0,
+      244.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 688.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Huy Fong Sriracha Hot Chili Sauce",
+      "source": "https://www.huyfong.com/services/english-2/"
+    }
+  },
+  "steamer_basket": {
+    "model": "steamer_basket",
+    "family": "food_storage",
+    "size_mm": [
+      220.0,
+      170.0,
+      70.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 420.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "place",
+      "stack"
+    ],
+    "materials": [
+      "steel",
+      "wood"
+    ],
+    "example": {
+      "name": "Monix 013227 Steamer Basket",
+      "source": "https://www.webstaurantstore.com/monix-013227-stainless-steel-steamer-basket/980013227.html"
+    }
+  },
+  "steamer_pan": {
+    "model": "steamer_pan",
+    "family": "food_storage",
+    "size_mm": [
+      300.0,
+      170.0,
+      90.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 920.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "fill"
+    ],
+    "materials": [
+      "steel",
+      "wood"
+    ],
+    "example": {
+      "name": "Town 34612 Aluminum Steamer Water Pan",
+      "source": "https://www.webstaurantstore.com/town-34612-10-qt-aluminum-steamer-water-pan/88534612.html"
+    }
+  },
+  "strawberry_jam_jar": {
+    "model": "strawberry_jam_jar",
+    "family": "jars",
+    "size_mm": [
+      78.0,
+      78.0,
+      97.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 466.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "glass"
+    ],
+    "example": {
+      "name": "Bonne Maman Strawberry Preserves",
+      "source": "https://bonnemaman.us/products/strawberry-preserves"
+    }
+  },
+  "sugar_box": {
+    "model": "sugar_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      90.0,
+      38.0,
+      176.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 514.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Domino Granulated Sugar",
+      "source": "https://www.dominosugar.com/products/granulated-sugar"
+    }
+  },
+  "sugar_jar": {
+    "model": "sugar_jar",
+    "family": "jars",
+    "size_mm": [
+      112.0,
+      112.0,
+      163.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 844.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Kilner Round Clip Top Jar",
+      "source": "https://www.kilnerjar.co.uk/products/clip-top-jars/0025495-clip-top-round-jar-035-litre/"
+    }
+  },
+  "tea_box": {
+    "model": "tea_box",
+    "family": "pantry_boxes",
+    "size_mm": [
+      142.0,
+      71.0,
+      86.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 164.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "example": {
+      "name": "Twinings English Breakfast Black Tea",
+      "source": "https://twiningsusa.com/collections/tea-bags/products/english-breakfast"
+    }
+  },
+  "tea_cloth": {
+    "model": "tea_cloth",
+    "family": "linens",
+    "size_mm": [
+      177.0,
+      112.0,
+      19.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 77.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "textile"
+    ]
+  },
+  "tea_cup": {
+    "model": "tea_cup",
+    "family": "drinkware",
+    "size_mm": [
+      88.0,
+      88.0,
+      72.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 146.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Acopa Heika Tea Cup",
+      "source": "https://www.webstaurantstore.com/acopa-heika-5-oz-black-matte-textured-stoneware-tea-cup-case/303FUSSAKE5.html"
+    }
+  },
+  "tea_tin": {
+    "model": "tea_tin",
+    "family": "tins",
+    "size_mm": [
+      94.0,
+      94.0,
+      145.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 290.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Harney & Sons English Breakfast Tea",
+      "source": "https://www.harney.com/products/english-breakfast"
+    }
+  },
+  "teriyaki_sauce_50mm": {
+    "model": "teriyaki_sauce_50mm",
+    "family": "bottles",
+    "size_mm": [
+      50.0,
+      50.0,
+      175.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 253.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "toast_tongs": {
+    "model": "toast_tongs",
+    "family": "cutlery",
+    "size_mm": [
+      55.0,
+      203.5,
+      14.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 67.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp"
+    ],
+    "materials": [
+      "rubber",
+      "wood"
+    ]
+  },
+  "tofu_pack": {
+    "model": "tofu_pack",
+    "family": "chilled_groceries",
+    "size_mm": [
+      149.0,
+      117.0,
+      75.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 413.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "polymer"
+    ]
+  },
+  "tomato_juice": {
+    "model": "tomato_juice",
+    "family": "cartons",
+    "size_mm": [
+      65.0,
+      65.0,
+      155.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 407.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "tomato_soup_tin": {
+    "model": "tomato_soup_tin",
+    "family": "tins",
+    "size_mm": [
+      66.0,
+      66.0,
+      101.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 349.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "steel"
+    ],
+    "example": {
+      "name": "Campbell's Condensed Tomato Soup",
+      "source": "https://www.campbells.com/products/condensed/tomato-soup/"
+    }
+  },
+  "tumbler": {
+    "model": "tumbler",
+    "family": "household",
+    "size_mm": [
+      92.0,
+      92.0,
+      144.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 280.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": []
+  },
+  "tuna_tin": {
+    "model": "tuna_tin",
+    "family": "tins",
+    "size_mm": [
+      86.0,
+      86.0,
+      41.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 197.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "StarKist Chunk Light Tuna in Water",
+      "source": "https://starkist.com/product/chunk-light-tuna-in-water-can/"
+    }
+  },
+  "vegetable_stock_60mm": {
+    "model": "vegetable_stock_60mm",
+    "family": "cartons",
+    "size_mm": [
+      60.0,
+      65.0,
+      221.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 782.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper",
+      "polymer"
+    ]
+  },
+  "vinegar": {
+    "model": "vinegar",
+    "family": "bottles",
+    "size_mm": [
+      66.0,
+      66.0,
+      247.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 630.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Heinz Distilled White Vinegar",
+      "source": "https://www.heinz.com/products/00013000008549-distilled-white-vinegar"
+    }
+  },
+  "vollrath_52023": {
+    "model": "vollrath_52023",
+    "family": "prep_utensils",
+    "size_mm": [
+      68.0,
+      343.0,
+      21.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 138.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "example": {
+      "name": "Vollrath 52023 13 1/2\" High Heat Silicone Spatula",
+      "source": "https://www.webstaurantstore.com/vollrath-52023-13-1-2-high-temperature-silicone-spatula/92252023.html"
+    }
+  },
+  "wafer_box_85mm": {
+    "model": "wafer_box_85mm",
+    "family": "pantry_boxes",
+    "size_mm": [
+      85.0,
+      49.0,
+      178.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 130.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "paper"
+    ]
+  },
+  "water_goblet": {
+    "model": "water_goblet",
+    "family": "drinkware",
+    "size_mm": [
+      82.0,
+      82.0,
+      149.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 221.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "Nachtmann Noblesse Water Goblet",
+      "source": "https://www.webstaurantstore.com/nachtmann-n102085-noblesse-7-75-oz-water-goblet-case/551N102085.html"
+    }
+  },
+  "white_grapefruit": {
+    "model": "white_grapefruit",
+    "family": "produce",
+    "size_mm": [
+      96.0,
+      96.0,
+      84.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 362.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "sort"
+    ],
+    "materials": [],
+    "example": {
+      "name": "The Yorkshire Greengrocer White Grapefruit",
+      "source": "https://thegreengrocer.co.uk/product/white-grapefruit/"
+    }
+  }
+}

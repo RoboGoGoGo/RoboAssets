@@ -1,15 +1,15 @@
 """Seeded North American kitchen layouts. Local X follows a run, -Y faces the cook."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from math import pi, prod
 
 from . import appliances, refrigerators
 from .catalog import storage
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
-from .fresh import kitchen_produce, specimen_info
+from .fresh import kitchen_produce, slot_choices, specimen_info
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
-from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory
+from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory, item_info, supports
 from .kitchens import _cold_storage
 from .library import load
 from .model import Asset, Finish, Part
@@ -97,6 +97,7 @@ class Kitchen:
     household: int
     density: str
     robot: str | None = None
+    swaps: dict[str, str] = field(default_factory=dict)
 
     @property
     def produce(self):
@@ -106,6 +107,7 @@ class Kitchen:
         produce = self.produce
         return {
             **({"produce": produce} if produce else {}),
+            **({"swaps": dict(self.swaps)} if self.swaps else {}),
             **({"robot": self.robot} if self.robot else {}),
             "seed": self.seed,
             "stock": self.stock,
@@ -130,10 +132,12 @@ def kitchen_recipe(
     density=None,
     robot=None,
     produce=None,
+    swaps=None,
 ):
     """Resolve a replayable kitchen. Set produce=True to pin compatible produce per slot.
 
-    A mapping selects exact specimens instead. Omitting it preserves older layouts.
+    Use swaps={placement: catalog_id} to set individual loose objects before
+    resolving produce. A produce mapping then pins particular specimens.
     """
     if robot is not None and robot not in ROOM_ROBOTS:
         raise ValueError("Unknown room robot")
@@ -185,10 +189,14 @@ def kitchen_recipe(
         "household": household,
         "density": density,
     }
+    if swaps is not None and not isinstance(swaps, dict):
+        raise ValueError("Expected a placement-to-model mapping for swaps")
+    if swaps:
+        result["swaps"] = dict(swaps)
+    if swaps or produce is not None:
+        # Use the actual size, stock and density, including explicit overrides.
+        installed = contents(template, SIZES.index(size), household, density, swaps)
     if produce is not None:
-        # A pinned size can differ from the seed's original plan. Resolve
-        # against exactly the inventory that kitchen() will materialize.
-        installed = contents(template, SIZES.index(size), household, density)
         placed = _arrange(installed, stock, placement)
         resolved = kitchen_produce(placed, seed, produce)
         if resolved:
@@ -269,6 +277,7 @@ def kitchen(
     density=None,
     robot=None,
     produce=None,
+    swaps=None,
 ):
     """Materialize the specified kitchen as editable, independent placements."""
     options = kitchen_recipe(
@@ -282,11 +291,14 @@ def kitchen(
         density=density,
         robot=robot,
         produce=produce,
+        swaps=swaps,
     )
     template, size, choices = options["template"], options["size"], options["finishes"]
     palette = {_SLOTS[k]: FINISHES[k][v] for k, v in choices.items()}
     _, aisle, park = _layout(template, SIZES.index(size))
-    places = contents(template, SIZES.index(size), options["household"], options["density"])
+    places = contents(
+        template, SIZES.index(size), options["household"], options["density"], options.get("swaps")
+    )
     places = _arrange(places, options["stock"], options["placement"])
     updated = []
     replacements = options.get("produce", {})
@@ -317,6 +329,7 @@ def kitchen(
         options["household"],
         options["density"],
         robot,
+        options.get("swaps", {}),
     )
 
 
@@ -1419,6 +1432,59 @@ def slots(template, index):
     )
 
 
-def contents(template, index, household, density):
+def contents(template, index, household, density, swaps=None):
     level = DENSITIES.index(density)
-    return tuple(s.pick(household) for s in slots(template, index) if s.minimum <= level)
+    if not swaps:
+        return tuple(s.pick(household) for s in slots(template, index) if s.minimum <= level)
+    pending = dict(swaps)
+    result = []
+    for slot in slots(template, index):
+        if slot.minimum > level:
+            continue
+        place = slot.pick(household)
+        if place.name in pending:
+            key = pending.pop(place.name)
+            # Use the complete authored placement. A different utensil may need
+            # to turn round, and a jar can sit slightly farther along the shelf.
+            choice = next((p for p in slot.choices if p.asset.name == key), None)
+            if not slot.swappable or choice is None:
+                raise ValueError(f"{key!r} is not an independent choice for {place.name!r}")
+            place = choice
+        result.append(place)
+    if pending:
+        raise ValueError(f"Unknown or empty kitchen placement {next(iter(pending))!r}")
+    return tuple(result)
+
+
+def kitchen_options(seed=0, **options):
+    """List compatible stock models and fresh specimens at each occupied placement.
+
+    Choices describe full catalog models. Specimens are the varieties that fit
+    the installed model. The origin and yaw refer to the closed kitchen.
+    """
+    recipe = kitchen_recipe(seed, **options)
+    template, index = recipe["template"], SIZES.index(recipe["size"])
+    positions = slots(template, index)
+    stock = contents(template, index, recipe["household"], recipe["density"], recipe.get("swaps"))
+    placed = _arrange(stock, recipe["stock"], recipe["placement"])
+    loose = {s.choices[0].name: s for s in positions if s.swappable}
+    # Tomatoes can sit on the board or directly on the counter. Check the
+    # actual position after placement, even for a fixed type of food.
+    fruit = {p.name: choices for p in placed if (choices := slot_choices(p.asset))}
+    surfaces = supports(positions, (p for p in placed if p.name in fruit and p.name not in loose))
+    result = {}
+    for p in placed:
+        slot = loose.get(p.name)
+        if not slot and p.name not in fruit:
+            continue
+        result[p.name] = {
+            "installed": p.asset.name,
+            "specimen": recipe.get("produce", {}).get(p.name),
+            "support": list(surfaces[p.name]),
+            "carrier": list(slot.carrier) if slot and slot.carrier else None,
+            "origin_m": list(map(float, p.center)),
+            "yaw_rad": float(p.yaw),
+            "choices": [item_info(q.asset) for q in slot.choices] if slot else [],
+            "specimens": [s.metadata() for s in fruit.get(p.name, ())],
+        }
+    return result

@@ -9,8 +9,9 @@ import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { studioLight, stageObject, releaseObject } from "./lighting.ts";
-import type { Pattern } from "./finishes.ts";
+import { applyFinishes, type Pattern } from "./finishes.ts";
 import { produce, produceUrl } from "./produce.ts";
+import { contactPlane, stockShadow } from "./kitchenContact.ts";
 import type { Library, Plan, Recipe, Joint } from "./kitchen.ts";
 
 const yup = ([x, y, z]: number[]) => new T.Vector3(x, z, -y);
@@ -30,27 +31,8 @@ function restShadow(diameter: number) {
     );
     pixels.set([255, 255, 255, Math.round(255 * alpha)], k * 4);
   }
-  const map = new T.DataTexture(pixels, size, size);
-  map.magFilter = map.minFilter = T.LinearFilter;
-  map.needsUpdate = true;
-  const contact = new T.Mesh(
-    new T.PlaneGeometry(diameter * 1.65, diameter * 1.65),
-    new T.MeshBasicMaterial({
-      color: 0x21160c,
-      map,
-      transparent: true,
-      depthWrite: false,
-      toneMapped: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1,
-    }),
-  );
+  const contact = contactPlane(pixels, size, size, (diameter * 1.65) / size);
   contact.position.set(diameter * 0.055, 0.00018, -diameter * 0.04);
-  contact.rotation.x = -Math.PI / 2;
-  contact.userData.ground = true;
-  contact.userData.guide = true;
-  contact.raycast = () => {};
   return contact;
 }
 
@@ -82,26 +64,48 @@ function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
   return ring;
 }
 
-// A slot can belong to a moving shelf. Keep its group and transform, and
-// replace just the geometry below it. Decode each placement independently so
-// disposing a skin cannot close a texture still used by another specimen.
-export async function replaceProduce(
+// Each swappable instance owns its mesh and textures. A drawer can contain two
+// copies of an item, and replacing one must leave the other one's maps intact.
+type Row = Plan["rows"][number];
+const sourceKey = (row: Row) =>
+  row.specimen || row.swappable ? "item." + row.name : row.model;
+function loadItem(
+  lib: Library,
+  loader: GLTFLoader,
+  key: string,
+  fresh: boolean,
+) {
+  return (
+    fresh
+      ? loader.loadAsync(produceUrl(key, "glb"))
+      : loader.parseAsync(lib.files[key + ".glb"].slice().buffer, "")
+  ).then((result) => result.scene);
+}
+
+// Prepare all changes before touching the live scene. The group belongs to its
+// carrier, so apply the new article's offset in the original closed-door frame.
+export async function replaceItems(
   root: T.Group,
   plan: Plan,
   active: () => boolean,
-  load = async (key: string) =>
-    (await new GLTFLoader().loadAsync(produceUrl(key, "glb"))).scene,
+  load: (key: string, fresh: boolean) => Promise<T.Group>,
 ) {
   const requests = plan.rows.flatMap((row) => {
-    if (!row.specimen) return [];
+    if (!row.specimen && !row.swappable) return [];
     const slot = root.getObjectByName(row.name);
-    if (!slot?.userData.specimen)
-      throw Error("Missing kitchen produce " + row.name);
-    if (slot.userData.specimen === row.specimen) return [];
-    return [{ slot, key: row.specimen }];
+    if (!slot || (!slot.userData.origin && !slot.userData.specimen))
+      throw Error("Missing kitchen item " + row.name);
+    if (
+      slot.userData.specimen === row.specimen &&
+      slot.userData.model === row.model
+    )
+      return [];
+    return [{ slot, row }];
   });
   const results = await Promise.allSettled(
-    requests.map(({ key }) => load(key)),
+    requests.map(async ({ row }) =>
+      load(row.specimen ?? row.model, !!row.specimen),
+    ),
   );
   const failure = results.find((r) => r.status === "rejected");
   if (failure || !active()) {
@@ -110,20 +114,43 @@ export async function replaceProduce(
     if (failure) throw failure.reason;
     return false;
   }
-  for (const [index, result] of results.entries()) {
+  for (const [i, result] of results.entries()) {
     if (result.status !== "fulfilled") continue;
-    const { slot, key } = requests[index];
+    const { slot, row } = requests[i];
     const next = result.value;
-    next.traverse((part) => {
-      if (!(part instanceof T.Mesh)) return;
-      part.castShadow = part.receiveShadow = true;
-      part.name = slot.name + "." + (part.userData.name ?? part.name);
-      part.userData.name = part.name;
+    next.traverse((node) => {
+      if (!(node instanceof T.Mesh)) return;
+      node.castShadow = node.receiveShadow = true;
+      node.name = slot.name + "." + (node.userData.name ?? node.name);
+      node.userData.name = node.name;
     });
-    for (const previous of [...slot.children]) releaseObject(previous);
-    slot.add(...next.children.slice());
-    slot.add(restShadow(produce[key].size_mm[0] / 1000));
-    slot.userData.specimen = key;
+    if (!row.specimen) applyFinishes(next, {});
+    const origin = slot.userData.origin as Row | undefined;
+    if (origin) {
+      next.position
+        .copy(yup(row.center))
+        .sub(yup(origin.center))
+        .applyAxisAngle(new T.Vector3(0, 1, 0), -origin.yaw);
+      next.rotation.y = row.yaw - origin.yaw;
+    }
+    if (slot.userData.rack) {
+      const size = new T.Box3()
+        .setFromObject(next, true)
+        .getSize(new T.Vector3());
+      slot.userData.rack.radius = Math.min(size.x, size.z) / 2;
+    }
+    for (const old of [...slot.children]) releaseObject(old);
+    slot.add(next);
+    if (row.specimen) {
+      const shadow = restShadow(produce[row.specimen].size_mm[0] / 1000);
+      shadow.position.add(next.position);
+      slot.add(shadow);
+    } else if (!slot.userData.rack) {
+      const shadow = stockShadow(slot);
+      if (shadow) slot.add(shadow);
+    }
+    slot.userData.specimen = row.specimen;
+    slot.userData.model = row.model;
   }
   return true;
 }
@@ -137,18 +164,13 @@ export async function buildRoom(
   const root = new T.Group();
   const patterns: Record<string, Pattern> = {};
   const models = new Map<string, T.Group>();
-  const sources = new Map(
-    plan.rows.map((row) => [
-      row.specimen ? "produce." + row.name : row.model,
-      row,
-    ]),
-  );
+  const sources = new Map(plan.rows.map((row) => [sourceKey(row), row]));
   await Promise.all(
     Array.from(sources, async ([key, row]) => {
-      const gltf = row.specimen
-        ? await loader.loadAsync(produceUrl(row.specimen, "glb"))
-        : await loader.parseAsync(lib.files[key + ".glb"].slice().buffer, "");
-      models.set(key, gltf.scene);
+      models.set(
+        key,
+        await loadItem(lib, loader, row.specimen ?? row.model, !!row.specimen),
+      );
     }),
   );
   const actions = new Map<
@@ -166,13 +188,15 @@ export async function buildRoom(
   const fixtures = new Map<T.Object3D, string>();
   const storageDoors: T.Object3D[] = [];
   for (const row of plan.rows) {
-    const model = models
-      .get(row.specimen ? "produce." + row.name : row.model)!
-      .clone();
+    const model = models.get(sourceKey(row))!.clone();
     const { slots, controls, name } = lib.models[row.model];
     const parts = new Map<string, T.Object3D>();
     model.name = row.name;
-    if (row.specimen) model.userData.specimen = row.specimen;
+    if (row.swappable || row.specimen) {
+      model.userData.origin = row;
+      model.userData.model = row.model;
+      model.userData.specimen = row.specimen;
+    }
     model.position.copy(yup(row.center));
     model.rotation.y = row.yaw;
     model.traverse((node) => {
@@ -534,10 +558,18 @@ export function kitchenView(
         else draw();
       }
     },
-    async changeProduce(plan: Plan) {
+    async changeItems(lib: Library, plan: Plan) {
       if (!current || !observer) return;
       const ticket = ++version;
-      if (!(await replaceProduce(current.root, plan, () => ticket === version)))
+      const loader = new GLTFLoader();
+      if (
+        !(await replaceItems(
+          current.root,
+          plan,
+          () => ticket === version,
+          (key, fresh) => loadItem(lib, loader, key, fresh),
+        ))
+      )
         return;
       observer.reindex();
       draw();
@@ -565,11 +597,13 @@ export function kitchenView(
       room.revealStorage(reveal);
       group = stageObject(room.root, room.patterns).group;
       for (const row of plan.rows) {
-        if (!row.specimen) continue;
-        const fruit = room.root.getObjectByName(row.name);
-        if (fruit) {
-          fruit.add(restShadow(produce[row.specimen].size_mm[0] / 1000));
-        }
+        if (!row.specimen && !row.swappable) continue;
+        const item = room.root.getObjectByName(row.name);
+        if (!item || item.userData.rack) continue;
+        const shadow = row.specimen
+          ? restShadow(produce[row.specimen].size_mm[0] / 1000)
+          : stockShadow(item);
+        if (shadow) item.add(shadow);
       }
       scene.add(group);
       unbind = room.bindFixtures(canvas, camera, onFixture);
@@ -579,7 +613,7 @@ export function kitchenView(
       draw();
       return { actions: room.actions, cooking: room.cooking };
     },
-    inspectProduce(name: string) {
+    inspectItem(name: string) {
       const item = current?.root.getObjectByName(name);
       if (!current || !item) return;
       // The staged room is scaled as a unit. Measure the actual object in that

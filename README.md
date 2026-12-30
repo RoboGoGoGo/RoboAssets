@@ -456,6 +456,8 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
+[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 311 existing catalog objects can be selected individually. A replacement uses its original size and follows its supporting shelf or joint.
+
 [Compare 37 whole produce options in 3D](http://localhost:3019/kitchens/produce/?specimen=vine) or [find a Roma tomato on the townhouse cutting board](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma). In **Fresh produce**, choose an object and a replacement, then use **Find in kitchen**. **Shuffle produce** changes the fruit and vegetables without moving furniture or changing finishes. **Save recipe** keeps the chosen keys.
 
 Use `ra.kitchen(seed, produce=True)` to sample in Python. Filter by ingredient, size, mass or gripper opening with `ra.alternatives("tomato", grasp_mm=(38, 65))`. The [produce guide](docs/fresh.md) explains replay, contact geometry, estimated measurements and limitations. These are variants of whole ingredients. The catalog design count is unchanged.

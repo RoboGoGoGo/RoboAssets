@@ -47,6 +47,13 @@ def main():
     parser.add_argument("--size", choices=SIZES)
     parser.add_argument("--stock", choices=STOCK)
     parser.add_argument(
+        "--swap",
+        metavar="SLOT=MODEL",
+        action="append",
+        default=[],
+        help="Replace one loose object before sampling produce. Repeat for other placements.",
+    )
+    parser.add_argument(
         "--produce",
         action="store_true",
         help="Sample compatible whole produce and save each choice",
@@ -67,6 +74,7 @@ def main():
         or args.robot
         or args.size
         or args.finish
+        or args.swap
         or args.stock
         or args.placement is not None
         or args.household is not None
@@ -85,6 +93,12 @@ def main():
         seeds = range(args.seed, args.seed + args.count)
     try:
         fixed = dict(pair.split("=", 1) for pair in args.finish)
+        swaps = {}
+        for raw in args.swap:
+            slot, _, model = raw.partition("=")
+            if not slot.isidentifier() or not model.isidentifier() or slot in swaps:
+                parser.error("Expected one --swap SLOT=MODEL per placement")
+            swaps[slot] = model
 
         def recipe(seed):
             return ra.kitchen_recipe(
@@ -96,6 +110,7 @@ def main():
                 stock=args.stock,
                 placement=args.placement,
                 density=args.density,
+                swaps=swaps,
                 produce=True if args.produce else None,
                 household=args.household,
             )
@@ -116,6 +131,7 @@ def main():
                     row["household"],
                     *row["finishes"].values(),
                     tuple(sorted(row.get("produce", {}).items())),
+                    tuple(sorted(row.get("swaps", {}).items())),
                 )
                 if key not in seen:
                     seen.add(key)

@@ -9,6 +9,8 @@ The front row runs from a 23 mm cherry to a 47 mm Roma. In the back row the
 
 A placement ID identifies a place in the layout. Its installed asset determines which food belongs there. For example, the stock selector can put a pear at a placement called `apple`. A produce shuffle at that placement can change the pear variety and must keep it a pear. A named cultivar such as `granny_smith` narrows the choice further. The same ingredient can appear at several placements with independent choices.
 
+Use [Swap an object](kitchen-swaps.md) to replace the installed model first. The Python equivalent is `swaps={"apple": "plum"}`. Use `ra.kitchen_options(**recipe)["tomato"]["specimens"]` to inspect all compatible tomato shapes, dimensions and estimated masses for one board.
+
 ## Check the shapes
 
 ![Original fruit behind new specimens at the same scale](fresh-comparison.webp)

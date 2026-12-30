@@ -84,7 +84,14 @@ export function dishwasherDetails(
       const bounds = new T.Box3().setFromObject(article, true);
       const center = root.worldToLocal(bounds.getCenter(new T.Vector3()));
       const size = bounds.getSize(new T.Vector3());
-      return { x: center.x, z: center.z, radius: Math.min(size.x, size.z) / 2 };
+      // Swaps on the rack keep their authored centre but can change radius.
+      const footprint = {
+        x: center.x,
+        z: center.z,
+        radius: Math.min(size.x, size.z) / 2,
+      };
+      article.userData.rack = footprint;
+      return footprint;
     });
   });
   const screens =

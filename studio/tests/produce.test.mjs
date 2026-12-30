@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as T from "three";
 import { observe } from "../src/observation.ts";
-import { replaceProduce } from "../src/kitchenView.ts";
+import { replaceItems } from "../src/kitchenView.ts";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
 import {
   changeFruit,
@@ -118,7 +118,7 @@ test("swapping one of two identical tomatoes preserves the open drawer, camera a
     ],
   };
   assert.equal(
-    await replaceProduce(
+    await replaceItems(
       drawer,
       plan,
       () => true,
@@ -164,10 +164,10 @@ test("a stale or failed batch cannot partially update the kitchen", async () => 
     return next;
   }
   const originals = root.children.map((g) => g.children[0]);
-  assert.equal(await replaceProduce(root, plan, () => false, load), false);
+  assert.equal(await replaceItems(root, plan, () => false, load), false);
   assert.equal(discarded, 2);
   await assert.rejects(
-    replaceProduce(
+    replaceItems(
       root,
       plan,
       () => true,

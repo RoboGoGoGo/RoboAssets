@@ -1,0 +1,237 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import * as T from "three";
+import {
+  arrangePlan,
+  decodeKitchen,
+  readKitchen,
+  recipeFor,
+} from "../src/kitchen.ts";
+import {
+  kitchenItems,
+  locationName,
+  behindDoors,
+  stockRoom,
+  swapParams,
+} from "../src/kitchenItems.ts";
+import { produceSlots } from "../src/produce.ts";
+import { replaceItems } from "../src/kitchenView.ts";
+import { stockShadow } from "../src/kitchenContact.ts";
+const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
+
+test("every independent option resolves to one existing full-size mesh", () => {
+  const models = new Set();
+  let positions = 0,
+    rotations = 0;
+  for (const p of lib.plans) {
+    const recipe = { ...recipeFor(lib, p.seed), density: "cluttered" };
+    const layout = arrangePlan(p, recipe);
+    const { items } = stockRoom(lib, layout);
+    const requested = Object.fromEntries(
+      items.map(({ name, options }) => [name, options.at(-1)]),
+    );
+    const final = stockRoom(lib, layout, requested);
+    assert.deepEqual(final.swaps, requested);
+    positions += items.length;
+    const rows = new Map(final.plan.rows.map((row) => [row.name, row]));
+    for (const { name, options } of items) {
+      assert(!name.startsWith("station_tool_"));
+      const slot = p.inventory.find((s) => s.base.name === name);
+      assert(slot.support?.length === 2);
+      const unit = items.find((s) => s.name === name);
+      assert(!/NaN|undefined/.test(locationName(unit)));
+      assert(rows.has(slot.support[0]));
+      if (slot.carrier) {
+        assert.equal(slot.carrier[0], slot.support[0]);
+        assert(!behindDoors(unit));
+      }
+      if (new Set(slot.options.map((s) => s.yaw)).size > 1) rotations++;
+      assert.equal(options.length, new Set(options).size);
+      for (const key of options) {
+        assert(kitchenItems[key].size_mm.every((v) => v > 0));
+        assert(kitchenItems[key].mass_g > 0);
+        assert.equal(kitchenItems[key].mass_source, "estimated");
+        assert.equal(kitchenItems[key].size_source, "model_bounds");
+        assert(kitchenItems[key].movable);
+        models.add(key);
+      }
+      assert.deepEqual(rows.get(name), {
+        ...slot.options.at(-1),
+        swappable: true,
+      });
+    }
+  }
+  assert.equal(positions, 15695);
+  assert.equal(rotations, 80);
+  assert.deepEqual(models, new Set(Object.keys(kitchenItems)));
+  assert.equal(models.size, 311);
+});
+
+test("resolve stock before produce and ignore stale links", () => {
+  const params = new URLSearchParams(
+    "seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&swap.apple=plum&pick.apple=ruby_plum&swap.station_tool_0=apple&swap.gone=apple&swap.oven=pear&swap.__proto__=apple&swap.garlic=plate",
+  );
+  const recipe = readKitchen(lib, params);
+  const plan = lib.plans.find(
+    (p) => p.template === recipe.template && p.size === recipe.size,
+  );
+  const layout = arrangePlan(plan, recipe);
+  const plain = stockRoom(lib, layout);
+  const changed = stockRoom(lib, layout, recipe.swaps);
+  assert.deepEqual(changed.swaps, { apple: "plum" });
+  assert.deepEqual(swapParams(changed.swaps), { "swap.apple": "plum" });
+  assert.equal(plain.items.length, 69);
+  const at = (name) => plain.items.find((s) => s.name === name);
+  assert.equal(locationName(at("apple")), "Fridge · bottom");
+  assert.equal(locationName(at("soup_tin")), "Upper cabinet 3 · shelf 2");
+  assert.equal(locationName(at("dish_soap")), "Counter");
+  assert.equal(
+    locationName(at("drawers__drawer_2_bottom__m124_m80")),
+    "Top drawer",
+  );
+  assert(behindDoors(at("pbr_carrot")));
+  assert(!behindDoors(at("dish_soap")));
+  assert.equal(
+    plain.items.find((i) => i.name === "apple").installed,
+    "conference_pear",
+  );
+  assert.equal(changed.items.find((i) => i.name === "apple").installed, "plum");
+  const apple = produceSlots(lib, changed.plan, recipe).find(
+    (s) => s.name === "apple",
+  );
+  assert.equal(apple.choice.key, "ruby_plum");
+  assert.deepEqual(
+    plain.plan.rows.filter((r) => r.name !== "apple"),
+    changed.plan.rows.filter((r) => r.name !== "apple"),
+  );
+  assert.deepEqual(stockRoom(lib, layout).plan, plain.plan);
+});
+
+test("replacement preserves moving carrier and applies each authored transform only once", async () => {
+  const root = new T.Group(),
+    drawer = new T.Group(),
+    slot = new T.Group();
+  const origin = {
+    name: "utensil",
+    model: "1",
+    center: [1.5, 0.8, 0.25],
+    yaw: Math.PI / 2,
+    swappable: true,
+  };
+  const other = {
+    ...origin,
+    model: "2",
+    center: [1.497, 0.8, 0.25],
+    yaw: Math.PI * 1.5,
+  };
+  const mesh = () =>
+    new T.Mesh(
+      new T.BoxGeometry(0.043, 0.02, 0.19),
+      new T.MeshStandardMaterial(),
+    );
+  const load = async (key, fresh) => {
+    assert.equal(fresh, false);
+    const group = new T.Group(),
+      child = mesh();
+    child.name = "handle";
+    group.add(child);
+    return group;
+  };
+  const point = (p) => new T.Vector3(p.center[0], p.center[2], -p.center[1]);
+  slot.name = "utensil";
+  slot.userData = { origin, model: "1" };
+  slot.position.copy(point(origin));
+  slot.rotation.y = origin.yaw;
+  root.add(drawer);
+  drawer.add(slot);
+  slot.add(mesh());
+  drawer.position.z = 0.33;
+  drawer.rotation.y = -0.47;
+  drawer.updateMatrixWorld(true);
+  for (const row of [other, origin, other]) {
+    assert(await replaceItems(root, { rows: [row] }, () => true, load));
+    const handle = slot.getObjectByName("utensil.handle");
+    assert(handle);
+    assert.equal(slot.parent, drawer);
+    assert(
+      handle
+        .getWorldPosition(new T.Vector3())
+        .distanceTo(drawer.localToWorld(point(row))) < 1e-9,
+    );
+    assert(
+      handle
+        .getWorldDirection(new T.Vector3())
+        .distanceTo(
+          new T.Vector3(0, 0, 1).applyAxisAngle(
+            new T.Vector3(0, 1, 0),
+            row.yaw + drawer.rotation.y,
+          ),
+        ) < 1e-9,
+    );
+    assert.equal(drawer.position.z, 0.33);
+  }
+});
+
+test("a torn two-object change cannot discard the current stock", async () => {
+  const root = new T.Group();
+  const rows = ["first", "second"].map((name) => {
+    const group = new T.Group();
+    group.name = name;
+    const origin = {
+      name,
+      swappable: true,
+      center: [0, 0, 0],
+      yaw: 0,
+      model: "old",
+    };
+    group.userData = { origin, model: "old" };
+    group.add(new T.Group());
+    root.add(group);
+    return { ...origin, model: name === "first" ? "new" : "bad" };
+  });
+  const old = root.children.map((g) => g.children[0]);
+  await assert.rejects(
+    replaceItems(
+      root,
+      { rows },
+      () => true,
+      async (key) => {
+        if (key === "bad") throw Error("unavailable");
+        return new T.Group();
+      },
+    ),
+    /unavailable/,
+  );
+  assert(
+    root.children.every(
+      (g, i) => g.userData.model === "old" && g.children[0] === old[i],
+    ),
+  );
+});
+
+test("shelf contact follows the underside without darkening air under a raised handle", () => {
+  const shelf = new T.Group(),
+    item = new T.Group();
+  shelf.position.set(0.4, 1.1, 0.2);
+  shelf.rotation.y = 1.57;
+  shelf.scale.setScalar(0.36);
+  shelf.add(item);
+  const body = new T.Mesh(new T.BoxGeometry(0.04, 0.09, 0.04));
+  const grip = new T.Mesh(new T.BoxGeometry(0.04, 0.017, 0.03));
+  body.position.set(-0.02, 0.045, 0);
+  grip.position.set(0.02, 0.075, 0);
+  item.add(body, grip);
+  const shadow = stockShadow(item);
+  assert(shadow?.userData.ground && shadow.userData.guide);
+  const { data, width, height } = shadow.material.map.image;
+  const at = (x, y) => data[(Math.floor(y) * width + Math.floor(x)) * 4 + 3];
+  assert(at(width * 0.3, height / 2) > 100);
+  assert.equal(at(width * 0.7, height / 2), 0);
+  assert.equal(at(0, 0), 0);
+  assert.equal(shadow.castShadow, false);
+  assert.equal(shadow.material.depthWrite, false);
+  assert(shadow.position.y < 0.0002);
+  item.remove(body);
+  assert.equal(stockShadow(item), undefined);
+});

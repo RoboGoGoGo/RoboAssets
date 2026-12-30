@@ -13,6 +13,8 @@ import {
 } from "./kitchen";
 import { pins, produceSlots, slotParams } from "./produce";
 import { ProducePanel } from "./ProducePanel";
+import { stockRoom, swapParams, behindDoors } from "./kitchenItems";
+import { ItemPanel } from "./ItemPanel";
 import { kitchenDevices, pansOnHob } from "./kitchenDevices";
 import { useKitchenDevice } from "./KitchenDevicePanel";
 import { kitchenView } from "./kitchenView";
@@ -56,7 +58,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   const plan = lib.plans.find(
     (p) => p.template === template && p.size === size,
   )!;
-  // Only the pinned produce can change without rebuilding moving fixtures.
+  // Independent items and their skins can change without rebuilding moving fixtures.
   const layout = useMemo(
     () =>
       arrangePlan(plan, {
@@ -83,12 +85,15 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       robot,
     ],
   );
-  const { arranged, recipe, slots } = useMemo(() => {
-    const slots = home ? [] : produceSlots(lib, layout, selection);
+  const { arranged, recipe, slots, items } = useMemo(() => {
+    const stock = home
+      ? { plan: layout, items: [], swaps: {} }
+      : stockRoom(lib, layout, selection.swaps);
+    const slots = home ? [] : produceSlots(lib, stock.plan, selection);
     const produce = pins(slots);
     const arranged = {
-      ...layout,
-      rows: layout.rows.map((row) =>
+      ...stock.plan,
+      rows: stock.plan.rows.map((row) =>
         Object.hasOwn(produce, row.name)
           ? { ...row, specimen: produce[row.name] }
           : row,
@@ -96,7 +101,14 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
     return {
       arranged,
-      recipe: home ? selection : { ...selection, produce },
+      recipe: home
+        ? selection
+        : {
+            ...selection,
+            produce,
+            swaps: Object.keys(stock.swaps).length ? stock.swaps : undefined,
+          },
+      items: stock.items,
       slots,
     };
   }, [home, lib, layout, selection]);
@@ -188,6 +200,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       placement: String(recipe.placement),
       ...finishes,
       ...slotParams(recipe.produce ?? {}),
+      ...swapParams(recipe.swaps),
       ...(recipe.robot ? { robot: recipe.robot } : {}),
       ...gallery,
     });
@@ -199,9 +212,11 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       // A failed download restores the last displayed recipe, including
       // its URL and export. Its geometry is still live, so skip reloading.
       if (selection === previous.recipe) return;
-      message("Updating produce…");
+      const itemChange =
+        JSON.stringify(recipe.swaps) !== JSON.stringify(previous.recipe.swaps);
+      message(itemChange ? "Changing item…" : "Updating produce…");
       view.current
-        .changeProduce(arranged)
+        .changeItems(lib, arranged)
         .then((next) => {
           if (done || !next) return;
           loaded.current = { layout, recipe };
@@ -212,7 +227,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           if (done) return;
           change(previous.recipe);
           message(
-            "Could not load the new produce. Kept the previous selection.",
+            itemChange
+              ? "Could not load that item. Kept the previous selection."
+              : "Could not load the new produce. Kept the previous selection.",
           );
         });
       return () => {
@@ -296,6 +313,33 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     () => view.current?.layers(roof, path, storage),
     [roof, path, storage],
   );
+  function inspectItem(name: string) {
+    const row = arranged.rows.find((r) => r.name === name);
+    const item = items.find((s) => s.name === name);
+    const carrier = item?.carrier;
+    const cutaway = !carrier && !!row && !name.startsWith("wash_");
+    if (carrier) {
+      const key = carrier.join(" / ");
+      if (dials.current[key]) dials.current[key](1);
+      else {
+        select(key);
+        setAmount(1);
+      }
+    }
+    // Find hidden stock through the doors. Keep the carpentry intact when the
+    // requested item is already on an exposed countertop or cutting board.
+    const inside = item?.support
+      ? behindDoors(item)
+      : cutaway && !!row && (row.center[2] < 0.88 || row.center[2] > 1.08);
+    if (carrier || inside) {
+      setStorage(inside);
+      view.current?.layers(roof, path, inside);
+    }
+    requestAnimationFrame(() => {
+      view.current?.inspectItem(name);
+      canvas.current?.scrollIntoView({ block: "nearest" });
+    });
+  }
   function randomize() {
     const index = lib.plans.indexOf(plan);
     const step =
@@ -751,21 +795,20 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </div>
             </>
           )}{" "}
+          {!!items.length && (
+            <ItemPanel
+              items={items}
+              recipe={recipe}
+              inspect={inspectItem}
+              busy={!!notice}
+              change={change}
+            />
+          )}
           {!!slots.length && (
             <ProducePanel
               slots={slots}
               ready={!notice}
-              inspect={(name) => {
-                const row = arranged.rows.find((r) => r.name === name);
-                const inside =
-                  !!row && row.center[2] < 0.88 && !name.startsWith("wash_");
-                if (inside && !storage) {
-                  setStorage(true);
-                  view.current?.layers(roof, path, true);
-                }
-                view.current?.inspectProduce(name);
-                canvas.current?.scrollIntoView({ block: "nearest" });
-              }}
+              inspect={inspectItem}
               select={(produce) => change({ ...recipe, produce })}
             />
           )}

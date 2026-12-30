@@ -26,6 +26,7 @@ from roboassets.kitchen_design import (
     plan_seed,
     slots,
 )
+from roboassets.kitchen_stock import supports
 
 TARGET = Path(__file__).resolve().parents[1] / "studio/public/kitchens.zip"
 
@@ -119,7 +120,9 @@ def kitchens(row):
         seed = plan_seed(number)
         _, aisle, park = _layout(template, index)
         base = contents(template, index, 0, "everyday")
-        choices = {s.choices[0].name: s for s in slots(template, index)}
+        positions = slots(template, index)
+        surfaces = supports(positions)
+        choices = {s.choices[0].name: s for s in positions}
         full = _arrange(contents(template, index, 0, "cluttered"), "everyday", 0)
         inventory = []
         for item in full:
@@ -132,6 +135,8 @@ def kitchens(row):
                     record["minimum"] = slot.minimum
                 if slot.carrier:
                     record["carrier"] = slot.carrier
+                if item.name in surfaces:
+                    record["support"] = surfaces[item.name]
             inventory.append(record)
         places = _arrange(base, "everyday", 0)
         shell = next(p.asset for p in places if p.name == "kitchen_shell")

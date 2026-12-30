@@ -261,3 +261,30 @@
 .produce-choice span {
   color: var(--muted);
 }
+.stock-panel label {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+}
+.stock-panel select,
+.stock-panel input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.stock-panel p,
+.stock-panel .link-text {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stock-panel p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+.stock-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
