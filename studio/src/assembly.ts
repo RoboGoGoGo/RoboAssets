@@ -245,6 +245,7 @@ export function createAssembly(
         !!pose.feedback?.on,
         pose.feedback?.value ?? 0,
         pose.fractions,
+        pose.feedback?.water,
       );
     }
     const f = pose.fractions;

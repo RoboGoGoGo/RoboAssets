@@ -55,7 +55,16 @@ The saucepan lid is an independent rigid body named `pbr_hemlagad_saucepan_lid`.
 
 ## Oven and sink controls
 
-In a furnished kitchen, choose either oven rack under the fixture selector and move the travel slider. The door opens to give the shelf clearance. Return the shelf before selecting **Preheat**. The two oven sliders set temperature and cycle length. The stovetop reports whether each burner has a pan. Use **Hot** and **Cold** independently, swivel the spout under the fixture selector, then choose **Stop** or **Empty basin**. [See the construction references and simulation limits](reviews/appliances.md#range-and-sink).
+In a furnished kitchen, choose either oven rack under the fixture selector and move the travel slider. The door opens to give the shelf clearance. Return the shelf before selecting **Preheat**. The two oven sliders set temperature and cycle length. The stovetop reports whether each burner has a pan.
+
+In the **Sink** controls, select **Set out vessels** to see the cup, bowl and pot up close. The panel shows which opening is under the spout.
+
+1. Choose **Run water** or move the **Hot** and **Cold** handles independently. Watch the volume and mixed temperature for each vessel. Choose **Stop** to shut off the tap.
+2. Use **Move pot to center** to fill the pot directly or swivel the spout toward the bowl with the fixture slider. Moving a vessel preserves its contents.
+3. With the cup in the center, use **Pour into bowl** or **Pour into pot**. Choose **Stop pour** to keep part of the water in the cup.
+4. Missed water and overflow collect in the basin. **Empty vessels** transfers their contents into the basin. **Open drain** drains it over time. **Empty basin** clears it immediately. Use **Remove vessels** when all three are empty to return to the room view.
+
+Studio estimates flow and uses guided motions. For particle contacts and movable receivers, use the [native sink example](../README.md#fill-and-pour-at-the-kitchen-mixer). [See the construction references and simulation limits](reviews/appliances.md#range-and-sink).
 
 Use the same sites and joint names in Python. `pans_on_hob` checks seating within 55 mm horizontally and 6 mm vertically. Supply a live world to detect a vessel being lifted or tilted.
 

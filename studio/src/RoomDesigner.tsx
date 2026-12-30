@@ -138,16 +138,33 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       done = true;
     };
   }, [lib, recipe, arranged, seed, template, size, finishes, gallery]);
+  const placed = sink?.water?.placed;
+  useEffect(() => {
+    if (placed) canvas.current?.scrollIntoView({ block: "start" });
+  }, [placed]);
   useEffect(() => view.current?.reach(stage), [stage, observer]);
   useEffect(
     () =>
-      view.current?.pose(action, amount, {
-        ...cooking,
-        ...station?.levels,
-        ...oven?.levels,
-        ...sink?.levels,
-      }),
-    [action, amount, cooking, station?.levels, oven?.levels, sink?.levels],
+      view.current?.pose(
+        action,
+        amount,
+        {
+          ...cooking,
+          ...station?.levels,
+          ...oven?.levels,
+          ...sink?.levels,
+        },
+        sink?.water,
+      ),
+    [
+      action,
+      amount,
+      cooking,
+      station?.levels,
+      oven?.levels,
+      sink?.levels,
+      sink?.water,
+    ],
   );
   useEffect(
     () => view.current?.layers(roof, path, storage),
@@ -230,6 +247,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             </button>
             {notice && <span role="status">{notice}</span>}
           </div>
+          {actions.length > 0 && sink?.panel}
           {observer && (
             <p className="scene-help">
               Tap a door or drawer to open or close it. Drag a fixture to adjust
@@ -338,7 +356,6 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           {actions.length > 0 && station?.panel}
           {actions.length > 0 && fridge?.panel}
           {actions.length > 0 && oven?.panel}
-          {actions.length > 0 && sink?.panel}
           {Object.keys(cooking).length > 0 && (
             <div className="kitchen-fields" role="group" aria-label="Stovetop">
               {Object.entries(cooking).map(([key, level]) =>
@@ -408,6 +425,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               station?.levels,
               oven?.levels,
               sink?.levels,
+              sink?.water,
               stage,
               storage,
               roof,
@@ -421,6 +439,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               station: station?.levels,
               oven: oven?.levels,
               sink: sink?.levels,
+              water: sink?.water,
               storage,
               roof,
             }}

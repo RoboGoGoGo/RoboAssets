@@ -1,3 +1,5 @@
+import { waterMoving, waterActions } from "../../browser/water";
+import { SinkPanel } from "./SinkPanel";
 import { instrumentFor } from "../../browser/instruments/index.ts";
 import { hatchKeys, slideHatch } from "../../browser/parcelHatch.ts";
 import { cabinetKeys, moveDoor } from "../../browser/keyCabinet.ts";
@@ -40,8 +42,11 @@ export function useDevice(
     const timer = setTimeout(() => hold(""), 180);
     return () => clearTimeout(timer);
   }, [down, state.count]);
+  const moving =
+    state.running || (device?.kind === "water" && waterMoving(state.water));
+  const pouring = !!state.water.pour;
   useEffect(() => {
-    if (!device || !state.running) return;
+    if (!device || !moving) return;
     set((s) => advance(device, s, 0, q));
     let last = performance.now();
     const timer = setInterval(
@@ -51,7 +56,8 @@ export function useDevice(
         last = now;
         set((s) => advance(device, s, dt, q));
       },
-      instrument?.advance ||
+      pouring ||
+        instrument?.advance ||
         device.rotor ||
         device.joints.turntable ||
         device.joints.spray_arm ||
@@ -64,7 +70,7 @@ export function useDevice(
         : 150,
     );
     return () => clearInterval(timer);
-  }, [device, instrument, state.running, q]);
+  }, [device, instrument, moving, pouring, q]);
   const fractions = useMemo(
     () => (device ? pose(device, state, q, down) : q),
     [device, state, q, down],
@@ -250,6 +256,7 @@ export function useDevice(
     fractions,
     feedback: {
       text,
+      water: device.kind === "water" ? state.water : undefined,
       down,
       on:
         instrument?.illuminated?.(state) ??
@@ -290,22 +297,31 @@ export function DevicePanel({
       </div>
       <output data-running={state.running}>{feedback.text}</output>
       <div className="robot-poses">
-        {device.actions.map((k) => (
-          <button
-            type="button"
-            className="btn"
-            key={k}
-            onClick={() => run(k)}
-            disabled={
-              k === "Stop"
-                ? !state.running
-                : state.running && (k === device.start || k === "Start")
-            }
-          >
-            {k}
-          </button>
-        ))}
+        {device.actions
+          .filter((k) => device.kind !== "water" || !waterActions.includes(k))
+          .map((k) => (
+            <button
+              type="button"
+              className="btn"
+              key={k}
+              onClick={() => run(k)}
+              disabled={
+                k === "Stop"
+                  ? !state.running
+                  : state.running && (k === device.start || k === "Start")
+              }
+            >
+              {k}
+            </button>
+          ))}
       </div>
+      {device.kind === "water" && (
+        <SinkPanel
+          water={state.water}
+          spout={session.fractions.spout ?? 0}
+          run={run}
+        />
+      )}
       <p role="status">
         {state.message ||
           (state.running
@@ -315,11 +331,13 @@ export function DevicePanel({
               : "Ready")}
       </p>
       <p>
-        {device.actions.includes("Colder")
-          ? "Set the temperature here. Select a door or drawer on the model to open it. "
-          : Object.keys(device.bindings).length > 0
-            ? "Use the buttons or select a control on the model. "
-            : "Panel controls only. "}
+        {device.kind === "water"
+          ? "Turn the taps or choose Run water. Swing the spout to change where the water lands. "
+          : device.actions.includes("Colder")
+            ? "Set the temperature here. Select a door or drawer on the model to open it. "
+            : Object.keys(device.bindings).length > 0
+              ? "Use the buttons or select a control on the model. "
+              : "Panel controls only. "}
         {device.rotor
           ? "Blade motion is a visual preview. The physical mesh stays rigid. "
           : null}

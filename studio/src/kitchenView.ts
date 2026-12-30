@@ -1,4 +1,5 @@
-import { sinkWater } from "./applianceDetails.ts";
+import type { Water } from "../../browser/water.ts";
+import { sinkWater } from "./sinkWater.ts";
 import { sceneDrag } from "./sceneDrag.ts";
 import { reach, observe } from "./observation.ts";
 import * as T from "three";
@@ -157,6 +158,7 @@ export async function buildRoom(
     action: string,
     value: number,
     cookingLevels: Record<string, number> = {},
+    waterState?: Water,
   ) {
     levels = { [action]: value, ...cookingLevels };
     if (value && / \/ (upper|lower)_rack$/.test(action)) {
@@ -166,6 +168,7 @@ export async function buildRoom(
       levels["sink / spout"] ?? 0,
       levels["sink / flow"] ?? 0,
       levels["sink / litres"] ?? 0,
+      waterState,
     );
     const toast = levels["slot_toaster / control"];
     if (toast) levels["slot_toaster / carriage"] = toast;
@@ -337,6 +340,7 @@ export function kitchenView(
   let showCeiling = false,
     showRoute = false,
     reveal = false;
+  let vesselsVisible = false;
   function fit() {
     controls.target.set(0, 0, 0);
     camera.position
@@ -394,6 +398,8 @@ export function kitchenView(
         scene.remove(group);
         releaseObject(group);
       }
+      if (vesselsVisible) fit();
+      vesselsVisible = false;
       current = room;
       // Calibrate before applying any cutaway left on from a previous recipe.
       observer = observe(room.root, "", false, draw);
@@ -412,8 +418,22 @@ export function kitchenView(
     isCooking(key: string) {
       return current?.cooking.includes(key);
     },
-    pose(key: string, t: number, levels: Record<string, number>) {
-      current?.pose(key, t, levels);
+    pose(
+      key: string,
+      t: number,
+      levels: Record<string, number>,
+      waterState?: Water,
+    ) {
+      current?.pose(key, t, levels, waterState);
+      if (current && vesselsVisible !== !!waterState?.placed) {
+        vesselsVisible = !!waterState?.placed;
+        const sink = current.root.getObjectByName("sink");
+        if (vesselsVisible && sink) {
+          sink.localToWorld(controls.target.set(0, 0.87, 0.035));
+          sink.localToWorld(camera.position.set(0.15, 1.94, 0.76));
+          controls.update();
+        } else fit();
+      }
       draw();
     },
     dispose() {

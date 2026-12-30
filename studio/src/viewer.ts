@@ -483,7 +483,26 @@ export async function createViewer(
       }
     }
     controls.autoRotate = next.rotate;
-    if (!prev || switchDrive || switchTrial)
+    if (next.feedback?.water?.placed && !prev?.feedback?.water?.placed) {
+      const target = controls.target
+        .set(0, 0.89, 0.015)
+        .applyMatrix4(group.matrixWorld);
+      const distance =
+        (0.4 * scale) /
+        (Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect));
+      camera.position
+        .copy(target)
+        .addScaledVector(new T.Vector3(0.16, 1, 0.55).normalize(), distance);
+      camera.near = Math.min(0.002, distance / 500);
+      camera.updateProjectionMatrix();
+      controls.update();
+      autoFit = false;
+    } else if (
+      !prev ||
+      switchDrive ||
+      switchTrial ||
+      (prev.feedback?.water?.placed && !next.feedback?.water?.placed)
+    )
       fit(hero, next.follow ? "selection" : "all");
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
       fit(direction(), focused);

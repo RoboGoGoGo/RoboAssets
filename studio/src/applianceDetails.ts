@@ -1,3 +1,5 @@
+import type { Water } from "../../browser/water.ts";
+import { sinkWater } from "./sinkWater.ts";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -249,8 +251,18 @@ export function applianceDetails(
     return {
       details,
       replaced,
-      update(on: boolean, value: number, q: Record<string, number>) {
-        water(q.spout ?? 0, on ? (q.hot ?? 0) + (q.cold ?? 0) : 0, value);
+      update(
+        on: boolean,
+        value: number,
+        q: Record<string, number>,
+        state?: Water,
+      ) {
+        water(
+          q.spout ?? 0,
+          on ? (q.hot ?? 0) + (q.cold ?? 0) : 0,
+          value,
+          state,
+        );
       },
     };
   } else return;
@@ -267,38 +279,5 @@ export function applianceDetails(
         flow.scale.y = 0.215 - flow.position.y;
       }
     },
-  };
-}
-
-// The outlet swings about the deck post. Volume is in litres.
-export function sinkWater(parent: T.Object3D) {
-  const water = new T.MeshPhysicalMaterial({
-    color: 0x84cee5,
-    roughness: 0.1,
-    transparent: true,
-    opacity: 0.48,
-    depthWrite: false,
-  });
-  const stream = new T.Mesh(new T.CylinderGeometry(0.009, 0.006, 1, 16), water);
-  const surface = new T.Mesh(new T.BoxGeometry(0.5, 1, 0.33), water);
-  stream.name = "faucet_stream";
-  surface.name = "basin_water";
-  parent.add(stream, surface);
-  stream.visible = surface.visible = false;
-  return (spout: number, rate: number, litres: number) => {
-    surface.visible = litres > 0;
-    const depth = litres / 182;
-    surface.scale.y = depth;
-    surface.position.set(0, 0.6944 + depth / 2, 0.04);
-    stream.visible = rate > 0;
-    const radius = Math.sqrt(rate);
-    const angle = 1.05 * spout;
-    const height = 1.1025 - 0.6944 - depth;
-    stream.scale.set(radius, height, radius);
-    stream.position.set(
-      0.216 * Math.sin(angle),
-      1.1025 - height / 2,
-      0.216 * Math.cos(angle) - 0.205,
-    );
   };
 }

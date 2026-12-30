@@ -1,4 +1,11 @@
 import {
+  advanceWater,
+  drySink,
+  waterActions,
+  waterCommand,
+  waterMoving,
+} from "./water.ts";
+import {
   instruments,
   instrumentFor,
   type InstrumentKind,
@@ -505,7 +512,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
       add("Tune −", "knob_0");
       add("Tune +", "knob_1");
     }
-    if (kind === "water") add("Empty basin");
+    if (kind === "water") for (const key of waterActions) add(key);
     if (kind === "brew") add("Empty cup");
     if (model.name === "slot_toaster") add(start, "tab");
     if (
@@ -622,6 +629,7 @@ export function bindDevice(model: Model, hardware: Hardware) {
 export type Device = NonNullable<ReturnType<typeof bindDevice>>;
 export function initial() {
   return {
+    water: drySink(),
     running: false,
     port: 0,
     starboard: 0,
@@ -804,7 +812,10 @@ export function press(d: Device, prev: State, k: string, q: Positions): State {
     }
     return s;
   }
-  if (k === "Empty basin") return { ...s, value: 0 };
+  if (d.kind === "water" && waterActions.includes(k)) {
+    const { water, message } = waterCommand(prev.water, k);
+    return { ...s, water, message, value: water.basin.volume };
+  }
   if (k === "Stop") {
     if (d.id === "dishwasher") s.elapsed = 0;
     s.running = false;
@@ -960,6 +971,29 @@ function ovenTarget(q: Positions) {
 
 export function advance(d: Device, prev: State, dt: number, q: Positions) {
   if (!Number.isFinite(dt) || dt < 0) throw Error("Invalid time step");
+  if (d.kind === "water" && (prev.running || waterMoving(prev.water))) {
+    const { rate, temperature } = faucet(q);
+    const water = advanceWater(
+      prev.water,
+      dt,
+      q.spout ?? 0,
+      prev.running ? rate : 0,
+      temperature,
+    );
+    const full = water.basin.volume >= 16;
+    return {
+      ...prev,
+      water,
+      value: water.basin.volume,
+      elapsed: prev.elapsed + dt,
+      running: prev.running && !full,
+      message: full
+        ? "Basin full"
+        : prev.message === "Basin full"
+          ? ""
+          : prev.message,
+    };
+  }
   if (!prev.running) return prev;
   const instrument = instrumentFor(d.id);
   if (instrument?.advance) return instrument.advance(prev, dt, q);
@@ -1025,13 +1059,6 @@ export function advance(d: Device, prev: State, dt: number, q: Positions) {
   s.elapsed += delta;
   electronicTick(d, s, delta);
   if (timer) s.seconds = Math.max(0, s.seconds - delta);
-  if (d.kind === "water") {
-    s.value = Math.min(16, s.value + (faucet(q).rate * delta) / 60);
-    if (s.value >= 16) {
-      s.running = false;
-      s.message = "Basin full";
-    }
-  }
   if (d.kind === "brew")
     s.value = d.target! * Math.min(1, s.elapsed / d.duration!);
   if (remaining - delta < 1e-8) {
@@ -1135,9 +1162,10 @@ export function readout(d: Device, s: State, q: Positions): string {
         (on
           ? rate.toFixed(1) + " L/min · " + Math.round(temperature) + " °C"
           : "Off") +
-        " · " +
+        " · Basin " +
         s.value.toFixed(2) +
-        " L"
+        " L" +
+        (s.value ? " · " + Math.round(s.water.basin.temperature) + " °C" : "")
       );
     }
     case "brew":

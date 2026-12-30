@@ -1,3 +1,5 @@
+import { waterMoving, waterActions } from "../../browser/water";
+import { SinkPanel } from "./SinkPanel";
 import { useEffect, useMemo, useState } from "react";
 import {
   advance,
@@ -47,8 +49,11 @@ export function useKitchenDevice(
         press(device, s, next.hot || next.cold ? "Run water" : "Stop", next),
       );
   }
+  const moving =
+    state.running || (device?.kind === "water" && waterMoving(state.water));
+  const pouring = !!state.water.pour;
   useEffect(() => {
-    if (!device || !state.running) return;
+    if (!device || !moving) return;
     let last = performance.now();
     const tick = () => {
       const now = performance.now();
@@ -57,9 +62,18 @@ export function useKitchenDevice(
       set((s) => advance(device, s, dt, q));
     };
     tick();
-    const timer = setInterval(tick, device.kind === "motor" ? 80 : 250);
+    const timer = setInterval(
+      tick,
+      pouring
+        ? 40
+        : device.kind === "water"
+          ? 120
+          : device.kind === "motor"
+            ? 80
+            : 250,
+    );
     return () => clearInterval(timer);
-  }, [device, q, state.running]);
+  }, [device, q, moving, pouring]);
   // Only update the 3D pose when a moving control changes. A running
   // compressor or volume reading can refresh the panel independently.
   const positionState =
@@ -90,6 +104,7 @@ export function useKitchenDevice(
   if (!device) return;
   return {
     levels,
+    water: device.kind === "water" ? state.water : undefined,
     dials: Object.fromEntries(
       controls.map((key) => [
         prefix + key,
@@ -124,23 +139,32 @@ export function useKitchenDevice(
             />
           </label>
         ))}
-        {device.actions.map((key) => (
-          <button
-            key={key}
-            className="btn"
-            disabled={
-              key === "Stop"
-                ? !state.running
-                : key === device.start && state.running
-            }
-            onClick={() => {
-              if (device.kind === "water" && key === "Stop") turn({});
-              set((s) => press(device, s, key, q));
-            }}
-          >
-            {key}
-          </button>
-        ))}
+        {device.actions
+          .filter((k) => device.kind !== "water" || !waterActions.includes(k))
+          .map((key) => (
+            <button
+              key={key}
+              className="btn"
+              disabled={
+                key === "Stop"
+                  ? !state.running
+                  : key === device.start && state.running
+              }
+              onClick={() => {
+                if (device.kind === "water" && key === "Stop") turn({});
+                set((s) => press(device, s, key, q));
+              }}
+            >
+              {key}
+            </button>
+          ))}
+        {device.kind === "water" && (
+          <SinkPanel
+            water={state.water}
+            spout={q.spout ?? 0}
+            run={(key) => set((s) => press(device, s, key, q))}
+          />
+        )}
         <button className="btn" onClick={reset}>
           Reset cycle
         </button>

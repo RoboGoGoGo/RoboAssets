@@ -1,3 +1,4 @@
+import { advance, initial, press } from "../../browser/devices.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -168,6 +169,23 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       assert(stream.visible && stream.position.x > 0.18);
       room.pose("", 0);
       assert(!stream.visible);
+      let mix = press(sink, initial(), "Set out vessels", {});
+      mix = advance(sink, press(sink, mix, "Run water", {}), 1, {
+        hot: 1,
+        cold: 1,
+      });
+      room.pose("", 0, { "sink / flow": 2 }, mix.water);
+      const filled = room.root.getObjectByName("cup_water");
+      assert(filled.visible && filled.parent.parent.visible && stream.visible);
+      assert.equal(mix.water.cup.temperature, 35);
+      mix = press(sink, mix, "Stop", {});
+      mix = advance(sink, press(sink, mix, "Pour into bowl", {}), 1.3, {});
+      room.pose("", 0, {}, mix.water);
+      assert(room.root.getObjectByName("cup_stream").visible);
+      assert(room.root.getObjectByName("bowl_water").visible);
+      assert(!stream.visible);
+      room.pose("", 0);
+      assert(!filled.parent.parent.visible);
       assert.equal(counter.id, device.name);
       const changed = arrangePlan(p, { ...recipe, household: 1 });
       const replacement = changed.rows.find((r) => r.name === device.name);

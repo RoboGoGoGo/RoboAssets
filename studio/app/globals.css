@@ -578,3 +578,26 @@ footer span:last-child {
     font-size: 11.5px;
   }
 }
+
+.sink-volumes {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sink-volumes > div {
+  display: grid;
+  grid-template-columns: 3em minmax(40px, 1fr) 9.5em;
+  align-items: center;
+  gap: 8px;
+}
+.sink-volumes span:first-child {
+  text-transform: capitalize;
+}
+.sink-volumes meter {
+  width: 100%;
+}
+.sink-volumes span:last-child {
+  text-align: right;
+}

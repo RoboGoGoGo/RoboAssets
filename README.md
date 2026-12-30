@@ -891,6 +891,8 @@ The [garment patterns](src/roboassets/data/clothing.json) define fabric regions 
 
 [![Kitchen mixer filling a cup, followed by a pour into a loose bowl](docs/sink-transfer.webp)](examples/sink_transfer.py)
 
+In [Studio](http://127.0.0.1:3019/?id=sink), choose **Set out vessels**, **Run water**, then **Stop**. Choose **Pour into bowl** or **Pour into pot** to tip the cup. The [kitchen controls](docs/kitchen-design.md#oven-and-sink-controls) also let you fill the pot directly, mix the taps and drain spills. Studio estimates volumes from the flow and uses a guided pour.
+
 Use `ra.SinkScene()` for the native two-handle kitchen sink. It places a cup under the outlet by default. Pass `sink=next(p for p in ra.kitchen(20).places if p.name == "sink")` for an installed fixture. The scene isolates the sink and the supplied L3 vessels. For cookware, `ra.open_saucepan()` adapts the existing HEMLAGAD pan to an open L3 receiver. Its origin is the centre of the pan bottom. The radial profile approximates the 4 mm shell and the two main grip segments have box contacts. The lid is removed.
 
 ```python
