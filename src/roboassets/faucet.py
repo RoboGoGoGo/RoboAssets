@@ -86,21 +86,26 @@ class FaucetScene:
             self.flow = state["flow.flow"]
             # Basin is the cumulative meter of the upstream hydraulic model.
             delta = state["basin.volume"] - self.delivered
-            start = self.delivered
-            for sub in range(1, substeps + 1):
-                self.delivered = start + delta * (sub / substeps)
-                count = int(self.delivered / self.volume) - self.emitted
-                if count > 0:
-                    self._inject(count)
-                self.liquid.step(self.dt / substeps, forces=forces, torques=torques)
-                # Separated droplets stretch their spacing, not their reference
-                # mass. Limit accumulated tensile strain of sparse surface points.
-                if self.emitted:
-                    ratio = self.liquid.water.ratio
-                    self.dilation_corrections += int(np.count_nonzero(ratio > 1.08))
-                    np.minimum(ratio, 1.08, out=ratio)
-            self.time += self.dt
+            self._advance(delta, substeps, forces, torques)
         return self.volumes()
+
+    def _advance(self, delta, substeps, forces, torques, grip=None):
+        start = self.delivered
+        for sub in range(1, substeps + 1):
+            self.delivered = start + delta * (sub / substeps)
+            count = int(self.delivered / self.volume) - self.emitted
+            if count > 0:
+                self._inject(count)
+            if grip is not None:
+                grip(self.liquid.bodies, self.time + (sub - 1) * self.dt / substeps)
+            self.liquid.step(self.dt / substeps, forces=forces, torques=torques)
+            # Separated droplets stretch their spacing, not their reference
+            # mass. Limit accumulated tensile strain of sparse surface points.
+            if self.liquid.water is not None:
+                ratio = self.liquid.water.ratio
+                self.dilation_corrections += int(np.count_nonzero(ratio > 1.08))
+                np.minimum(ratio, 1.08, out=ratio)
+        self.time += self.dt
 
     def volumes(self):
         """Volume balance in cubic metres, including droplets and sub-particle remainder."""
@@ -144,11 +149,10 @@ class _FaucetView:
             self.view._move(
                 p.name + ".body", rg.pose(body.position - rotation @ body.solid.center, rotation)
             )
-        while len(self.markers) < sim.emitted:
+        count = len(sim.liquid.water.x) if sim.liquid.water is not None else 0
+        while len(self.markers) < count:
             self.markers.append(
                 self.scene.add(self.drop, self.material, instance=self.labels["water"])
             )
         for i, m in enumerate(self.markers):
-            m[:3, 3] = (
-                sim.liquid.water.x[i] + sim.liquid.origin if i < sim.emitted else (0, 0, -1e4)
-            )
+            m[:3, 3] = sim.liquid.water.x[i] + sim.liquid.origin if i < count else (0, 0, -1e4)

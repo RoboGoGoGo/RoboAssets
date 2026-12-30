@@ -113,19 +113,24 @@ class LiquidScene:
             return slice(0, len(positions))
         return self.water.emit(positions, velocity)
 
+    def particle_masks(self):
+        """Partition particle indices by vessel, including a mask for the rest."""
+        points = self.water.x + self.origin if self.water is not None else np.empty((0, 3))
+        remaining = np.ones(len(points), bool)
+        masks = {}
+        for p, body in zip(self.places, self.bodies, strict=True):
+            mask = remaining & _inside(p.asset.radial, _local(body, points))
+            masks[p.name] = mask
+            remaining[mask] = False
+        return masks, remaining
+
     def volumes(self):
         """Return (volume by placement name, outside volume) in cubic metres."""
-        if self.water is None:
-            return {p.name: 0.0 for p in self.places}, 0.0
-        points = self.water.x + self.origin
-        remaining = np.ones(len(points), bool)
-        held = {}
-        for p, body in zip(self.places, self.bodies, strict=True):
-            local = _local(body, points)
-            mask = remaining & _inside(p.asset.radial, local)
-            held[p.name] = np.count_nonzero(mask) * self.water.volume
-            remaining[mask] = False
-        return held, np.count_nonzero(remaining) * self.water.volume
+        masks, remaining = self.particle_masks()
+        volume = self.water.volume if self.water is not None else 0.0
+        return {
+            name: np.count_nonzero(mask) * volume for name, mask in masks.items()
+        }, np.count_nonzero(remaining) * volume
 
     def step(self, dt=None, *, forces=None, torques=None):
         from robophysics.rigid import step_bodies

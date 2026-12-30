@@ -887,7 +887,32 @@ The [food profiles](src/roboassets/data/food.json) define layers in millimetres,
 
 The [garment patterns](src/roboassets/data/clothing.json) define fabric regions and gaps. Each dot is empty. Adjacent fabric cells share nodes across color boundaries. These are single flat panels with stretch and bending constraints. Pockets, cuffs and zippers are markings. The default sheet has no self-contact or sewn interior. Each increase of five in `resolution` adds a subdivision per fabric cell. For both solvers, `with_surfaces=True` returns triangles grouped by finish. Use the current `body.x` with those indices to [render motion](examples/softgoods.py). A rigid export preserves the rest appearance and a box collider. The native solver uses the installed design data and object ID.
 
-### Run water into a cup
+### Fill and pour at the kitchen mixer
+
+[![Kitchen mixer filling a cup, followed by a pour into a loose bowl](docs/sink-transfer.webp)](examples/sink_transfer.py)
+
+Use `ra.SinkScene()` for the native two-handle kitchen sink. It places a cup under the outlet by default. Pass `sink=next(p for p in ra.kitchen(20).places if p.name == "sink")` for an installed fixture. The scene isolates the sink and the supplied L3 vessels. For cookware, `ra.open_saucepan()` adapts the existing HEMLAGAD pan to an open L3 receiver. Its origin is the centre of the pan bottom. The radial profile approximates the 4 mm shell and the two main grip segments have box contacts. The lid is removed.
+
+```python
+import roboassets as ra
+
+sink = ra.SinkScene()
+sink.step(hot=0.15, cold=0.15, steps=100)    # N m on each handle
+sink.step(steps=170)                         # leave both open
+sink.step(hot=-0.15, cold=-0.15, steps=100)
+result = sink.step(steps=110)                # let the last drops fall
+print(result["vessels"]["cup"] * 1e6, "mL", result["temperatures"]["cup"], "°C")
+sink.step(spout=0.6, steps=200)              # swing clear of the cup
+sink.step(cold=0.15, steps=150)
+sink.step(cold=-0.15, steps=100)
+print(sink.step(drain=1, steps=200)["drained"] * 1e6, "mL drained")
+```
+
+Run `python examples/sink_transfer.py` with RoboPhysics and its fast extra. Add `--preview docs/sink-transfer.webp` to render a slow-motion replay. With 12 mm grid spacing, the mixed jet delivered 62.45 mL, of which 62.42 mL settled in the cup. A prescribed grip lifted and tipped it, leaving 62.21 mL in a freely moving bowl. Transfer depends on the resolution, timestep and path. The grip supplies the cup trajectory and velocity. No robot arm or hand is simulated.
+
+`volumes()` reports cubic metres. Add `vessels`, `outside` (including water in flight), `basin`, `drained`, `spilled` and `pending` (less than one particle) to recover `delivered`. The fixture circuit is the upstream meter for the same water. Particles carry nominal inlet temperatures of 15 and 55 °C. Vessel temperatures are volume-weighted readings without heat exchange. Misses reaching the floor enter a 16 L reservoir within the basin footprint or count as spills outside it. Overflow counts as spillage. The drain fraction controls an estimated 300 mL/s maximum. Pooled water has no buoyancy or splash-back. The rectangular grid does not model the sink walls or faucet as rigid collision shapes. Keep moving vessels inside the grid and clear of the fixture.
+
+### Single-valve faucet
 
 [![Water emitted by a simulated faucet, with live flow rate and water volumes](docs/faucet.webp)](examples/faucet.py)
 

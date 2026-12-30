@@ -44,6 +44,7 @@ from .residential import Residential, residential
 from .room_poses import room_poses
 from .scene import Place, Visuals, make_world
 from .sets import DISPLAYS, SETS, place_set
+from .sink_scene import SinkScene, open_saucepan
 from .variants import Template, create, customize, design_for, designs, sample
 from .vehicles import ROAD_IDS, Vehicle
 from .workspace import chair, chest, desk, lamp, laptop, monitor
@@ -121,6 +122,8 @@ __all__ = [
     "Site",
     "LiquidScene",
     "FaucetScene",
+    "SinkScene",
+    "open_saucepan",
     "deformable",
     "Material",
     "Reading",
