@@ -34,9 +34,17 @@ class Place:
 
     @property
     def bounds(self):
+        root = self.root
+        rotation = root[:3, :3]
+        if self.asset.attachments and abs(rotation[0, 0] * rotation[0, 1]) > 1e-10:
+            # An oblique handle does not occupy the far corners of a box
+            # enclosing the complete vessel. Rotate its members separately.
+            mid = np.array([p.center for p in self.asset.parts]) @ rotation.T + self.center
+            radius = np.array([p.half for p in self.asset.parts]) @ abs(rotation.T)
+            return np.stack([(mid - radius).min(axis=0), (mid + radius).max(axis=0)])
         lo, hi = self.asset.bounds
-        mid = self.root @ np.r_[(lo + hi) / 2, 1]
-        radius = abs(self.root[:3, :3]) @ ((hi - lo) / 2)
+        mid = root @ np.r_[(lo + hi) / 2, 1]
+        radius = abs(rotation) @ ((hi - lo) / 2)
         return np.stack([mid[:3] - radius, mid[:3] + radius])
 
     @property

@@ -8,6 +8,7 @@ import numpy as np
 
 from .appliances import _GLASS, _trim, oven
 from .catalog import INK, IVORY, STEEL
+from .collection.pans import PANS
 from .model import Asset, Joint, Part, Radial, Site
 from .scene import Place
 
@@ -352,8 +353,7 @@ def radiant_components(place, aliases, bind):
 
 # Signed offsets to vessel center, excluding the long handle.
 PAN_OFFSETS = {
-    "pbr_frying_pan": -0.087,
-    "pbr_cast_iron_skillet": -0.07,
+    **{key: -pan.offset / 1000 for key, pan in PANS.items()},
     "pbr_hemlagad_saucepan": -0.10575,
     "pbr_enameled_dutch_oven": 0,
 }

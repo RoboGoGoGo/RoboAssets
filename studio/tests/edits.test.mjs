@@ -52,6 +52,8 @@ test("Studio edits preserve the native geometry and links of every active preset
       }
       parts++;
     }
+    if (item.name === "cutting_board" || item.name === "microwave")
+      assert(texture, item.name);
     if (texture) textured++;
     const original = source.parts.find((p) => p.collision);
     const edits = {
@@ -93,6 +95,6 @@ test("Studio edits preserve the native geometry and links of every active preset
     count++;
   }
   assert.equal(count, 13660);
-  assert.equal(parts, 310541);
-  assert.equal(textured, 6562);
+  assert.equal(parts, 310672);
+  assert.equal(textured, 6564);
 });

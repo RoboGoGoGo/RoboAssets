@@ -15,6 +15,7 @@ import {
   stockRoom,
   swapParams,
 } from "../src/kitchenItems.ts";
+import { pansOnHob } from "../src/kitchenDevices.ts";
 import { produceSlots } from "../src/produce.ts";
 import { replaceItems } from "../src/kitchenView.ts";
 import { stockShadow } from "../src/kitchenContact.ts";
@@ -51,7 +52,10 @@ test("every independent option resolves to one existing full-size mesh", () => {
       for (const key of options) {
         assert(kitchenItems[key].size_mm.every((v) => v > 0));
         assert(kitchenItems[key].mass_g > 0);
-        assert.equal(kitchenItems[key].mass_source, "estimated");
+        assert.equal(
+          kitchenItems[key].mass_source,
+          key === "pbr_cast_iron_skillet" ? "product_spec" : "estimated",
+        );
         assert.equal(kitchenItems[key].size_source, "model_bounds");
         assert(kitchenItems[key].movable);
         models.add(key);
@@ -62,10 +66,35 @@ test("every independent option resolves to one existing full-size mesh", () => {
       });
     }
   }
-  assert.equal(positions, 15695);
+  assert.equal(positions, 15845);
   assert.equal(rotations, 80);
   assert.deepEqual(models, new Set(Object.keys(kitchenItems)));
-  assert.equal(models.size, 311);
+  assert.equal(models.size, 312);
+});
+
+test("a replacement bowl stays over the front left burner in every layout", () => {
+  for (const p of lib.plans) {
+    const layout = arrangePlan(p, recipeFor(lib, p.seed));
+    const slot = stockRoom(lib, layout).items.find(
+      (item) => locationName(item) === "Front left burner",
+    );
+    assert.equal(slot.options.length, 3);
+    for (const key of slot.options) {
+      const { plan } = stockRoom(lib, layout, { [slot.name]: key });
+      const model =
+        lib.models[plan.rows.find((r) => r.name === slot.name).model];
+      assert.equal(model.name, key);
+      const pan = kitchenItems[key].cookware;
+      assert.equal(model.burner_x_m, pan.burner_x_m);
+      assert(
+        pan.depth_mm < pan.rim_height_mm &&
+          pan.flat_diameter_mm < pan.opening_mm,
+      );
+      const pans = pansOnHob(lib, plan);
+      assert.equal(pans.front_left, slot.name);
+      assert(pans.rear_right && pans.rear_right !== slot.name);
+    }
+  }
 });
 
 test("resolve stock before produce and ignore stale links", () => {
@@ -81,7 +110,7 @@ test("resolve stock before produce and ignore stale links", () => {
   const changed = stockRoom(lib, layout, recipe.swaps);
   assert.deepEqual(changed.swaps, { apple: "plum" });
   assert.deepEqual(swapParams(changed.swaps), { "swap.apple": "plum" });
-  assert.equal(plain.items.length, 69);
+  assert.equal(plain.items.length, 70);
   const at = (name) => plain.items.find((s) => s.name === name);
   assert.equal(locationName(at("apple")), "Fridge · bottom");
   assert.equal(locationName(at("soup_tin")), "Upper cabinet 3 · shelf 2");

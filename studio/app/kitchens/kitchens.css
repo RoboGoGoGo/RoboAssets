@@ -83,7 +83,7 @@
   flex: 1;
   min-width: min(100%, 128px);
 }
-.kitchen-designer :is(select, input[type="number"]) {
+.kitchen-designer :is(select, input[type="number"], input[type="search"]) {
   width: 100%;
   border: 1px solid #ced4db;
   border-radius: 8px;

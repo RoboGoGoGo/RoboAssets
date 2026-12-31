@@ -13285,10 +13285,10 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_silicone_spatula` | 56 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |
 | `pbr_serving_tongs` | 78 × 251 × 34 | 151 | free | — | kitchen | grasp, place | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
 | `pbr_measuring_spoons` | 150 × 138 × 21 | 102 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Measuring Spoon Set](https://www.oxo.com/stainless-steel-measuring-spoons.html) |
-| `pbr_cast_iron_skillet` | 472 × 264 × 90 | 2450 | free | — | kitchen | grasp, place | — | [Lodge Classic Cast Iron Skillet](https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet) |
-| `pbr_steel_wok` | 522 × 314 × 132 | 1380 | free | — | kitchen | grasp, place | — | [IKEA 365+ Wok](https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/) |
+| `pbr_cast_iron_skillet` | 409 × 271 × 51 | 2427 | free | — | kitchen | grasp, place | — | [Lodge Classic Cast Iron Skillet](https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet) |
+| `pbr_steel_wok` | 580 × 320 × 120 | 1140 | free | — | kitchen | grasp, place | — | [IKEA 365+ Wok](https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/) |
 | `pbr_enameled_dutch_oven` | 364 × 272 × 163 | 5340 | free | — | kitchen | grasp, place | — | [Le Creuset Round Dutch Oven](https://www.lecreuset.com/signature-round-dutch-oven-4-1-2-qt-thyme/21177024173051.html) |
-| `pbr_frying_pan` | 462 × 288 × 86 | 860 | free | — | kitchen | grasp, place | — | [IKEA 365+ Frying Pan](https://www.ikea.com/us/en/p/ikea-365-frying-pan-stainless-steel-non-stick-coating-60580708/) |
+| `pbr_frying_pan` | 560 × 320 × 78 | 1320 | free | — | kitchen | grasp, place | — | [IKEA 365+ Frying Pan](https://www.ikea.com/us/en/p/ikea-365-frying-pan-stainless-steel-non-stick-coating-60580708/) |
 | `pbr_pressure_cooker` | 415 × 234 × 208 | 3080 | free | — | kitchen | grasp, place | — | [Presto 6-Quart Stainless Steel Pressure Cooker](https://www.gopresto.com/product/6-quart-stainless-steel-pressure-cooker-01365) |
 | `pbr_electric_kettle` | 286 × 180 × 248 | 1090 | free | — | kitchen | grasp, place | — | [Hamilton Beach 41065 Electric Kettle](https://hamiltonbeach.com/1-liter-electric-kettle-gray-and-stainless-41065) |
 | `pbr_french_press` | 157 × 100 × 262 | 530 | free | — | kitchen | grasp, place | — | [BODUM CHAMBORD French Press](https://www.bodum.com/pt/pt/1928-16tr-10-chambord) |

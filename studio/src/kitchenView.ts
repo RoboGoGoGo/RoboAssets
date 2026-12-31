@@ -500,8 +500,20 @@ export function kitchenView(
   controls.minDistance = 0.24;
   controls.maxDistance = 9;
   let disposed = false;
+  // A swap, a control update and a resize may all land in the same frame.
+  // Only a scene edit needs to rerender the fixed light's shadow map.
+  let pending: number | undefined;
+  renderer.shadowMap.autoUpdate = false;
+  const redrawCamera = () => {
+    if (disposed || pending !== undefined) return;
+    pending = requestAnimationFrame(() => {
+      pending = undefined;
+      renderer.render(scene, camera);
+    });
+  };
   const draw = () => {
-    if (!disposed) renderer.render(scene, camera);
+    renderer.shadowMap.needsUpdate = true;
+    redrawCamera();
   };
   let current: Awaited<ReturnType<typeof buildRoom>> | undefined;
   let observer: ReturnType<typeof observe> | undefined;
@@ -522,7 +534,7 @@ export function kitchenView(
     controls.update();
     draw();
   }
-  controls.addEventListener("change", draw);
+  controls.addEventListener("change", redrawCamera);
   const resize = new ResizeObserver(() => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
@@ -532,7 +544,7 @@ export function kitchenView(
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     if (Math.abs(old - camera.aspect) > 0.18) fit();
-    else draw();
+    else redrawCamera();
   });
   resize.observe(canvas);
   fit();
@@ -613,7 +625,7 @@ export function kitchenView(
       draw();
       return { actions: room.actions, cooking: room.cooking };
     },
-    inspectItem(name: string) {
+    inspectItem(name: string, onBurner = false) {
       const item = current?.root.getObjectByName(name);
       if (!current || !item) return;
       // The staged room is scaled as a unit. Measure the actual object in that
@@ -624,13 +636,25 @@ export function kitchenView(
       }
       box.getCenter(controls.target);
       const size = box.getSize(new T.Vector3());
-      const distance = Math.max(0.075, 4.2 * Math.max(size.x, size.y, size.z));
+      // The full span of a pan includes its long handle. Keep the camera in
+      // the aisle, looking into the bowl below the extractor hood.
+      const span = Math.max(size.x, size.y, size.z);
+      const distance = onBurner
+        ? Math.max(1.95, 2.25 / camera.aspect) * span
+        : Math.max(0.075, 4.2 * span);
       controls.minDistance = 0.042;
       const obstacles: T.Mesh[] = [];
       current.root.traverseVisible((child) => {
         if (child instanceof T.Mesh) obstacles.push(child);
       });
       for (const dir of [
+        ...(onBurner
+          ? [
+              [-0.38, 1.08, 1],
+              [0.38, 0.9, 1],
+              [0, 0.78, 1],
+            ]
+          : []),
         [0.24, 0.62, 1],
         [0, 0.08, 1],
         [-0.66, 0.37, 1],
@@ -643,13 +667,14 @@ export function kitchenView(
           camera.position,
           aim.negate(),
           camera.near,
-          distance,
+          // The centre of an open pan is air. Continue to its cooking floor.
+          onBurner ? distance + span / 2 : distance,
         );
         const first = ray.intersectObjects(obstacles, false)[0];
         if (first && first.object.name.startsWith(name + ".")) break;
       }
       controls.update();
-      draw();
+      redrawCamera();
     },
     inspectDishwasher() {
       const washer = current?.root.getObjectByName("dishwasher");
@@ -657,7 +682,7 @@ export function kitchenView(
       washer.localToWorld(controls.target.set(0, 0.45, 0.12));
       washer.localToWorld(camera.position.set(0.35, 0.96, 1.85));
       controls.update();
-      draw();
+      redrawCamera();
     },
     inspectMachine() {
       const machine = current?.machine;
@@ -665,7 +690,7 @@ export function kitchenView(
       machine.localToWorld(controls.target.set(-0.04, 0.18, 0));
       machine.localToWorld(camera.position.set(-0.47, 0.48, 0.76));
       controls.update();
-      draw();
+      redrawCamera();
     },
     isCooking(key: string) {
       return current?.cooking.includes(key);
@@ -691,6 +716,7 @@ export function kitchenView(
     },
     dispose() {
       disposed = true;
+      if (pending !== undefined) cancelAnimationFrame(pending);
       ++version;
       unbind();
       resize.disconnect();

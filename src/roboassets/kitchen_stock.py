@@ -3,9 +3,10 @@
 from collections import defaultdict
 from dataclasses import dataclass, replace
 from functools import lru_cache
-from math import pi
+from math import dist, pi
 from zlib import crc32
 
+from .collection.pans import PANS, SKILLET
 from .library import _INDEX, load
 from .scene import Place
 
@@ -183,6 +184,8 @@ def supports(inventory, extra=()):
     loose = [slot.choices[0] for slot in inventory if slot.swappable]
     for place in (*loose, *extra):
         x, y, z = place.center
+        if place.asset.name in PANS:
+            x, y, z = (place.root @ [-PANS[place.asset.name].offset / 1000, 0, 0, 1])[:3]
         matches = [
             (owner, part)
             for u, v, w, d, owner, part in tops[round(z, 5)]
@@ -199,20 +202,42 @@ def supports(inventory, extra=()):
     return result
 
 
+def _grip(asset):
+    """Only publish a span when the model actually declares opposing grasp sites."""
+    names = {site.name for site in asset.sites if "grasp" in site.actions}
+    if not {"left_side", "right_side"} <= names:
+        return {}
+    points = Place("item", asset).interaction_points()
+    left, right = points["left_side"], points["right_side"]
+    return {
+        "grip_width_mm": round(dist(left, right) * 1000, 3),
+        "grip_height_mm": round(float(left[2] + right[2]) * 500, 3),
+        "grip_points_mm": [[round(float(x) * 1000, 3) for x in point] for point in (left, right)],
+    }
+
+
 def item_info(asset):
     """Describe one full-size catalog object in its local axes."""
     entry = _INDEX[asset.name]
     lo, hi = asset.bounds
+    pan = PANS.get(asset.name)
+    materials = list(entry.materials)
+    if pan:
+        materials = (
+            ["seasoned cast iron"] if pan is SKILLET else ["stainless steel", "non-stick coating"]
+        )
     return {
         "model": asset.name,
         "family": entry.family,
         "size_mm": [round(float(d) * 1000, 2) for d in hi - lo],
         "size_source": "model_bounds",
         "mass_g": round(sum(p.mass for p in asset.parts) * 1000, 2),
-        "mass_source": "estimated",
+        "mass_source": "product_spec" if pan is SKILLET else "estimated",
         "movable": bool(asset.movable),
         "interactions": list(entry.interactions),
-        "materials": list(entry.materials),
+        "materials": materials,
+        **_grip(asset),
+        **({"cookware": pan.metadata()} if pan else {}),
         **(
             {"example": {"name": entry.product.name, "source": entry.product.source}}
             if entry.product
@@ -293,13 +318,22 @@ def inventory(places):
     result = []
     for p in places:
         key = p.asset.name
-        options = _ALTERNATIVES.get(key, "")
-        # Keep the installed stove, dining place settings and task handles intact.
-        if (key == "pbr_cast_iron_skillet" and p.center[2] > 0.8) or (
-            key == "plate" and p.center[2] > 0.7
-        ):
-            options = ""
         offset = crc32(p.name.encode()) % 1024
+        if key in PANS and p.center[2] > 0.8:
+            # Pin the base of the bowl to the burner. A handle changes the
+            # assembly origin, so each alternative needs its own transform.
+            pans = [p]
+            for name, pan in PANS.items():
+                if name != key:
+                    dx = (pan.offset - PANS[key].offset) / 1000
+                    center = (p.root @ [dx, 0, 0, 1])[:3]
+                    pans.append(replace(p, asset=article(name), center=center))
+            result.append(Slot(tuple(pans), offset=offset))
+            continue
+        options = _ALTERNATIVES.get(key, "")
+        # Keep complete dining place settings intact.
+        if key == "plate" and p.center[2] > 0.7:
+            options = ""
         level = 0
         if options or key in (
             "pbr_stamling_dish_rack",

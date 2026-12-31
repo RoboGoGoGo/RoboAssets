@@ -336,7 +336,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       view.current?.layers(roof, path, inside);
     }
     requestAnimationFrame(() => {
-      view.current?.inspectItem(name);
+      view.current?.inspectItem(name, item?.support?.[0] === "oven");
       canvas.current?.scrollIntoView({ block: "nearest" });
     });
   }
@@ -901,7 +901,10 @@ export function RoomDesigner({ home }: { home: boolean }) {
   const [failed, fail] = useState(false);
   useEffect(() => {
     const cancel = new AbortController();
-    fetch(home ? "/homes.zip" : "/kitchens.zip", { signal: cancel.signal })
+    fetch(home ? "/homes.zip" : "/kitchens.zip", {
+      signal: cancel.signal,
+      cache: "no-cache",
+    })
       .then((response) => response.arrayBuffer())
       .then((bytes) => load(decodeKitchen(new Uint8Array(bytes))))
       .catch(() => {

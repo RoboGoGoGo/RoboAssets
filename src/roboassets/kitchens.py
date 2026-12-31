@@ -1,6 +1,7 @@
 """Domestic kitchen layouts in millimetres, with independent counter modules."""
 
 from . import refrigerators
+from .collection.pans import PANS
 from .robot_rooms import shell
 from .robots import RIGS
 
@@ -51,8 +52,7 @@ def _cooktop(x, y, front, rear):
     """Centre each vessel on a large ring, with handles pointing across the hob."""
     # Body centre relative to the complete model, including the handle.
     offsets = {
-        "pbr_frying_pan": 87,
-        "pbr_cast_iron_skillet": 70,
+        **{key: pan.offset for key, pan in PANS.items()},
         "pbr_hemlagad_saucepan": 105.75,
         "pbr_enameled_dutch_oven": 0,
     }
@@ -165,7 +165,8 @@ _ISLAND = (
     ("pasta_box", -1605, 2080, 96, 0),
     ("pasta_sauce", -1460, 2090, 96, 0),
     ("soup_tin", -1350, 2090, 96, 0),
-    ("pbr_steel_wok", 2390, 2180, 96, 0),
+    # A 580 mm wok clears the side panels diagonally, with the grip at the back.
+    ("pbr_steel_wok", 2427, 2253, 96, 0.5),
     ("soup_bowl", 2260, 2145, 490, 0),
     ("soup_bowl", 2505, 2145, 490, 0),
     ("plate", -145, -660, 490, 2),
@@ -306,7 +307,7 @@ _GALLEY = (
     ("bowl", 645, -1710, 96, 2),
     ("pbr_frying_pan", -130, 2175, 96, 0),
     ("pbr_hemlagad_saucepan", -130, 2100, 490, 2),
-    ("pbr_steel_wok", 1880, 2180, 96, 2),
+    ("pbr_steel_wok", 1843, 2169, 96, 2.5),
     ("tea_tin", 1750, 2110, 490, 0),
     ("sugar_jar", 1910, 2110, 490, 0),
     ("tea_cup", -905, 2090, 490, 0),
@@ -409,7 +410,7 @@ _CORNER = (
     ("bowl", -3050, -295, 490, 1),
     ("pbr_cast_iron_skillet", -3130, -415, 96, 1),
     ("pbr_enameled_dutch_oven", -1140, 2150, 96, 0),
-    ("pbr_steel_wok", -3150, 2180, 96, 0),
+    ("pbr_steel_wok", -3113, 2233, 96, 0.5),
     ("soup_bowl", -1270, 2100, 490, 0),
     ("soup_bowl", -1020, 2100, 490, 0),
     ("tea_tin", -3265, -540, 900, 1),

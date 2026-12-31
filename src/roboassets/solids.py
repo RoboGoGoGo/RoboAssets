@@ -25,6 +25,10 @@ _VESSELS = {
 def detailed(asset, *, recipe=None):
     if not asset.movable:
         raise ValueError("L1 requires a free body")
+    from .collection import pans
+
+    if asset.name in pans.PANS:
+        return pans.detailed(asset)
     if asset.name in TURNINGS:
         return replace(asset, radial=TURNINGS[asset.name].radial)
     if asset.name in DRINKWARE:

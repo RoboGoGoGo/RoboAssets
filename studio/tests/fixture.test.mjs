@@ -59,6 +59,8 @@ test("every non-rig joint responds to its suggested effort and stays within its 
     if (item.motion !== "articulated") continue;
     const asset = load(item);
     if (asset.rig) continue;
+    if (item.name === "espresso_machine")
+      assert(asset.model.joints.some((j) => j.name === "water_tank"));
     presets++;
     if (item.quality.definition === "collection/operate.py")
       operateJoints += asset.model.joints.length;
@@ -92,5 +94,5 @@ test("every non-rig joint responds to its suggested effort and stays within its 
   assert.equal(craftJoints, 2460);
   assert.equal(operateJoints, 6800);
   assert.equal(presets, 5904);
-  assert.equal(count, 18566);
+  assert.equal(count, 18567);
 });

@@ -4,6 +4,7 @@
 
 * To try a different **tomato**, expand **Fresh produce**. Choose the tomato, select a variety and use **Find in kitchen**. This board has room for 11 of the 12 tomatoes. [Compare all 12 at the same scale](http://localhost:3019/kitchens/produce/?specimen=roma).
 * To change a **different kind of object**, expand **Swap an object**. Search by location or item, such as `fridge`, `top drawer` or `lentil`. Choose a placement, then the replacement. **Find item** opens the moving carrier or reveals the interior. **Restore item** returns that placement to the household selection.
+* To change the **front pan**, search for `burner` under **Swap an object**. A skillet, a frying pan and a wok fit the same burner. The [pan measurements](cookware.md) distinguish full size including the handle from usable cooking depth.
 * Use **Save recipe** for a reusable JSON file. The URL also records explicit choices. A placement has a stable ID even when the object changes. In this example the slot called `apple` on the bottom fridge shelf normally contains a Conference pear. It now holds a ruby plum.
 
 ## Inspect available objects
@@ -26,7 +27,18 @@ print([m["model"] for m in shelf["choices"] if m["size_mm"][2] <= 90])
 
 `choices` describes models that fit this particular position. An empty list means the placement keeps its catalog model. `specimens` lists the whole produce that fits the installed model, with physical and appearance metadata for each fruit. A choice of model can change the list of specimens. `support` gives the supporting object and surface. `carrier` identifies a movable joint where applicable. The closed layout uses metres for `origin_m` and radians for `yaw_rad`.
 
-The [stock index](../studio/data/kitchen-items.json) covers 311 existing models. The 150 kitchen plans have 15,695 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 69 positions with alternatives and six produce placements. Two of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+The [stock index](../studio/data/kitchen-items.json) covers 312 existing models. The 150 kitchen plans have 15,845 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 70 positions with alternatives and six produce placements. Two of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+
+A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 121 models that declare two opposed grasp sites also supply `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
+
+```python
+# Keep only declared handholds within this gripper's span and payload limits.
+candidates = {
+    slot: [m for m in spec["choices"]
+           if 15 <= m.get("grip_width_mm", 0) <= 70 and m["mass_g"] <= 400]
+    for slot, spec in options.items()
+}
+```
 
 ## Pin or sample
 

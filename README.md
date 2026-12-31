@@ -133,7 +133,7 @@ Open the [500 mL lab bottle](http://127.0.0.1:3019/?id=nalgene_2104_0016) in Stu
 
 The browser uses Rapier with the asset’s estimated mass, friction and primitive collision shape. The test is available on all 18,853 free-body presets, including road vehicles with their wheels held fixed.
 
-Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,566 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
+Open the [laptop](http://127.0.0.1:3019/?id=laptop) and expand **Joint physics** under **Motion preview**. Set the lid halfway open and press **Release** to watch gravity pull it closed. Use **+ Pulse** to apply opening torque. The [joint test](studio/README.md#test-a-hinge-or-slide) supports 18,567 hinges and slides on 5,904 presets. Fixed models stay anchored. Articulated robot and hand rigs retain their kinematic previews.
 
 ### Assemble a custom room
 
@@ -458,7 +458,9 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 [Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 98 kitchen collection models, including produce, cookware and groceries.
 
-[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 311 existing catalog objects can be selected individually. A replacement uses its original size and follows its supporting shelf or joint.
+[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 312 existing catalog objects can be selected individually. A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 121 models with paired grasp sites.
+
+[Compare the three pans](docs/cookware.md). The front left burner accepts a cast iron skillet, frying pan or wok. Swapping one places the bowl over the burner and retains its handle clearance. See the L1 cooking depth, interior diameter, measured model bounds and reference sources in the [cookware review](docs/reviews/cookware.csv).
 
 [Compare 37 whole produce options in 3D](http://localhost:3019/kitchens/produce/?specimen=vine) or [find a Roma tomato on the townhouse cutting board](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma). In **Fresh produce**, choose an object and a replacement, then use **Find in kitchen**. **Shuffle produce** changes the fruit and vegetables without moving furniture or changing finishes. **Save recipe** keeps the chosen keys.
 

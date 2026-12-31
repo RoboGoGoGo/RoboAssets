@@ -287,3 +287,21 @@ def test_retail_downloads():
             assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", name
             assert int.from_bytes(image[4:8], "little") + 8 == len(image), name
         assert sorted(archive.namelist()) == sorted(expected)
+
+
+def test_offline_compression_preserves_slices_and_standalone_files():
+    from examples.export_browser import compact, encode
+
+    raw = b"native camera surface" * 128
+    large = b"asset contact mesh" * 18000
+    library = {
+        "buffers": [encode(zlib.compress(raw)), encode(zlib.compress(b"small"))],
+        "items": [
+            {"file": [0, 0, len(raw)], "shared": []},
+            {"file": encode(zlib.compress(large)), "shared": []},
+        ],
+    }
+    compact(library, 1)
+    buffers = [zlib.decompress(b64decode(buf)) for buf in library["buffers"]]
+    assert buffers == [raw, b"small"]
+    assert [_glb(row, buffers) for row in library["items"]] == [raw, large]

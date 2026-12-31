@@ -66,14 +66,8 @@ export function pansOnHob(lib: Library, plan: Plan) {
   const range = plan.rows.find((r) => r.name === "oven");
   const pans: Record<string, string> = {};
   if (!range) return pans;
-  const offsets: Record<string, number> = {
-    pbr_frying_pan: -0.087,
-    pbr_cast_iron_skillet: -0.07,
-    pbr_hemlagad_saucepan: -0.10575,
-    pbr_enameled_dutch_oven: 0,
-  };
   for (const row of plan.rows) {
-    const offset = offsets[lib.models[row.model].name];
+    const offset = lib.models[row.model].burner_x_m;
     if (offset === undefined) continue;
     const dx = row.center[0] + Math.cos(row.yaw) * offset - range.center[0];
     const dy = row.center[1] + Math.sin(row.yaw) * offset - range.center[1];

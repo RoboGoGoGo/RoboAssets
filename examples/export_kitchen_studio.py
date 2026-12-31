@@ -3,9 +3,10 @@
 import json
 from dataclasses import asdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from roboassets.cooking import BURNERS, LIDS, gas_range
+from roboassets.cooking import BURNERS, LIDS, PAN_OFFSETS, gas_range
 from roboassets.exchange import _glb
 from roboassets.kitchen_design import (
     _ROLES,
@@ -33,6 +34,17 @@ TARGET = Path(__file__).resolve().parents[1] / "studio/public/kitchens.zip"
 
 def export(path, generate, surfaces, count, original, households):
     """Share a mesh once across all plans and household choices."""
+    # A live Studio should always be able to read a complete archive, even
+    # if export is interrupted while writing the shared library.
+    path = Path(path)
+    with TemporaryDirectory(dir=path.parent) as staging:
+        candidate = Path(staging) / path.name
+        gallery = _export(candidate, generate, surfaces, count, original, households)
+        candidate.replace(path)
+    return gallery
+
+
+def _export(path, generate, surfaces, count, original, households):
     assets = {}
     models = {}
     with ZipFile(path, "w") as archive:
@@ -67,6 +79,8 @@ def export(path, generate, surfaces, count, original, households):
                         if a.name not in ROOM_ROBOTS
                     ],
                 }
+                if generate is kitchens and a.name in PAN_OFFSETS:
+                    models[key]["burner_x_m"] = PAN_OFFSETS[a.name]
                 controls = models[key]["controls"]
                 for control in controls:
                     control["nodes"].extend(

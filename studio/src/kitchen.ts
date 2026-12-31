@@ -63,7 +63,12 @@ export type Library = {
   original: number;
   models: Record<
     string,
-    { name: string; slots: Record<string, string>; controls: Joint[] }
+    {
+      name: string;
+      slots: Record<string, string>;
+      controls: Joint[];
+      burner_x_m?: number;
+    }
   >;
   plans: Plan[];
   finishes: Record<string, Record<string, Surface>>;

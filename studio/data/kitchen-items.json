@@ -96,6 +96,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 42.0,
+    "grip_height_mm": 22.0,
+    "grip_points_mm": [
+      [
+        -21.0,
+        0.0,
+        22.0
+      ],
+      [
+        21.0,
+        0.0,
+        22.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Apricots",
       "source": "https://thegreengrocer.co.uk/product/apricots/"
@@ -251,6 +265,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 68.0,
+    "grip_height_mm": 45.0,
+    "grip_points_mm": [
+      [
+        -34.0,
+        0.0,
+        45.0
+      ],
+      [
+        34.0,
+        0.0,
+        45.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Beetroot Bunch (one trimmed root)",
       "source": "https://thegreengrocer.co.uk/product/beetroot-bunch/"
@@ -318,6 +346,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 280.0,
+    "grip_height_mm": 124.0,
+    "grip_points_mm": [
+      [
+        -140.0,
+        0.0,
+        124.0
+      ],
+      [
+        140.0,
+        0.0,
+        124.0
+      ]
+    ],
     "example": {
       "name": "IKEA BLANDA MATT serving bowl, bamboo, 11\"",
       "source": "https://www.ikea.com/us/en/p/blanda-matt-serving-bowl-bamboo-60214343/"
@@ -497,6 +539,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 108.0,
+    "grip_height_mm": 42.0,
+    "grip_points_mm": [
+      [
+        -54.0,
+        0.0,
+        42.0
+      ],
+      [
+        54.0,
+        0.0,
+        42.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Butternut Squash",
       "source": "https://thegreengrocer.co.uk/product/butternut-squash/"
@@ -563,6 +619,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 125.0,
+    "grip_height_mm": 66.0,
+    "grip_points_mm": [
+      [
+        -62.5,
+        0.0,
+        66.0
+      ],
+      [
+        62.5,
+        0.0,
+        66.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Cantaloupe Melon",
       "source": "https://thegreengrocer.co.uk/product/cantaloupe-melon/"
@@ -684,6 +754,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 48.0,
+    "grip_height_mm": 21.0,
+    "grip_points_mm": [
+      [
+        -24.0,
+        0.0,
+        21.0
+      ],
+      [
+        24.0,
+        0.0,
+        21.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Chestnut Mushrooms",
       "source": "https://thegreengrocer.co.uk/product/chestnut-mushrooms/"
@@ -1048,6 +1132,20 @@
     ],
     "materials": [
       "glass"
+    ],
+    "grip_width_mm": 74.0,
+    "grip_height_mm": 128.0,
+    "grip_points_mm": [
+      [
+        -37.0,
+        0.0,
+        128.0
+      ],
+      [
+        37.0,
+        0.0,
+        128.0
+      ]
     ]
   },
   "conference_pear": {
@@ -1067,6 +1165,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 68.0,
+    "grip_height_mm": 30.0,
+    "grip_points_mm": [
+      [
+        -34.0,
+        0.0,
+        30.0
+      ],
+      [
+        34.0,
+        0.0,
+        30.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Conference Pear",
       "source": "https://thegreengrocer.co.uk/product/conference-pear/"
@@ -1257,6 +1369,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 140.0,
+    "grip_height_mm": 54.0,
+    "grip_points_mm": [
+      [
+        -70.0,
+        0.0,
+        54.0
+      ],
+      [
+        70.0,
+        0.0,
+        54.0
+      ]
+    ],
     "example": {
       "name": "IKEA DAGGASTER bowl, dotted/gray, 5 ½\"",
       "source": "https://www.ikea.com/us/en/p/daggaster-bowl-dotted-gray-90623546/"
@@ -1445,6 +1571,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 48.0,
+    "grip_height_mm": 15.0,
+    "grip_points_mm": [
+      [
+        -24.0,
+        0.0,
+        15.0
+      ],
+      [
+        24.0,
+        0.0,
+        15.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Fresh Figs",
       "source": "https://thegreengrocer.co.uk/product/fresh-figs/"
@@ -1545,6 +1685,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 55.0,
+    "grip_height_mm": 18.0,
+    "grip_points_mm": [
+      [
+        -27.5,
+        0.0,
+        18.0
+      ],
+      [
+        27.5,
+        0.0,
+        18.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer White Garlic Bulb",
       "source": "https://thegreengrocer.co.uk/product/white-garlic-bulb/"
@@ -1591,6 +1745,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 77.0,
+    "grip_height_mm": 46.0,
+    "grip_points_mm": [
+      [
+        -38.5,
+        0.0,
+        46.0
+      ],
+      [
+        38.5,
+        0.0,
+        46.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Granny Smith Apple",
       "source": "https://thegreengrocer.co.uk/product/granny-smith-apple/"
@@ -1700,6 +1868,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 76.0,
+    "grip_height_mm": 39.0,
+    "grip_points_mm": [
+      [
+        -38.0,
+        0.0,
+        39.0
+      ],
+      [
+        38.0,
+        0.0,
+        39.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Hass Avocado",
       "source": "https://thegreengrocer.co.uk/product/hass-avocado/"
@@ -2092,6 +2274,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 68.0,
+    "grip_height_mm": 35.0,
+    "grip_points_mm": [
+      [
+        -34.0,
+        0.0,
+        35.0
+      ],
+      [
+        34.0,
+        0.0,
+        35.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Juicing Oranges",
       "source": "https://thegreengrocer.co.uk/product/juicing-oranges/"
@@ -2204,6 +2400,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 53.0,
+    "grip_height_mm": 35.0,
+    "grip_points_mm": [
+      [
+        -26.5,
+        0.0,
+        35.0
+      ],
+      [
+        26.5,
+        0.0,
+        35.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Kiwi Fruit",
       "source": "https://thegreengrocer.co.uk/product/kiwi-fruit/"
@@ -2227,6 +2437,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 90.0,
+    "grip_height_mm": 38.0,
+    "grip_points_mm": [
+      [
+        -45.0,
+        0.0,
+        38.0
+      ],
+      [
+        45.0,
+        0.0,
+        38.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Kohlrabi",
       "source": "https://thegreengrocer.co.uk/product/kohlrabi/"
@@ -2275,6 +2499,20 @@
     ],
     "materials": [
       "ceramic"
+    ],
+    "grip_width_mm": 116.0,
+    "grip_height_mm": 50.0,
+    "grip_points_mm": [
+      [
+        -58.0,
+        0.0,
+        50.0
+      ],
+      [
+        58.0,
+        0.0,
+        50.0
+      ]
     ]
   },
   "latte_cup": {
@@ -2374,7 +2612,21 @@
     "mass_source": "estimated",
     "movable": true,
     "interactions": [],
-    "materials": []
+    "materials": [],
+    "grip_width_mm": 54.0,
+    "grip_height_mm": 26.13,
+    "grip_points_mm": [
+      [
+        -27.0,
+        0.0,
+        26.13
+      ],
+      [
+        27.0,
+        0.0,
+        26.13
+      ]
+    ]
   },
   "lunchbox": {
     "model": "lunchbox",
@@ -2449,6 +2701,20 @@
     ],
     "materials": [
       "ceramic"
+    ],
+    "grip_width_mm": 130.0,
+    "grip_height_mm": 54.0,
+    "grip_points_mm": [
+      [
+        -65.0,
+        0.0,
+        54.0
+      ],
+      [
+        65.0,
+        0.0,
+        54.0
+      ]
     ],
     "example": {
       "name": "Ippodo Cream Mino-yaki Matcha Tea Bowl",
@@ -2796,6 +3062,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 51.0,
+    "grip_height_mm": 29.0,
+    "grip_points_mm": [
+      [
+        -25.5,
+        0.0,
+        29.0
+      ],
+      [
+        25.5,
+        0.0,
+        29.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Passion Fruit",
       "source": "https://thegreengrocer.co.uk/product/passion-fruit/"
@@ -2901,6 +3181,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 38.0,
+    "grip_height_mm": 46.5,
+    "grip_points_mm": [
+      [
+        -19.0,
+        0.0,
+        46.5
+      ],
+      [
+        19.0,
+        0.0,
+        46.5
+      ]
+    ],
     "example": {
       "name": "IKEA AFTONHAJ Salt & pepper shaker",
       "source": "https://www.ikea.com/us/en/p/aftonhaj-salt-pepper-shaker-set-of-2-stainless-steel-beech-walnut-00623744/"
@@ -2923,6 +3217,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 127.512,
+    "grip_height_mm": 57.5,
+    "grip_points_mm": [
+      [
+        -63.756,
+        0.0,
+        57.5
+      ],
+      [
+        63.756,
+        0.0,
+        57.5
+      ]
+    ],
     "example": {
       "name": "IKEA AFTONHAJ Jar with lid",
       "source": "https://www.ikea.com/us/en/p/aftonhaj-jar-with-lid-stainless-steel-60623736/"
@@ -2945,6 +3253,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 26.0,
+    "grip_height_mm": 34.64,
+    "grip_points_mm": [
+      [
+        -13.0,
+        -65.31,
+        34.64
+      ],
+      [
+        13.0,
+        -65.31,
+        34.64
+      ]
+    ],
     "example": {
       "name": "OXO 11-inch Balloon Whisk",
       "source": "https://www.oxo.com/11-in-balloon-whisk.html"
@@ -2967,6 +3289,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 209.0,
+    "grip_height_mm": 46.0,
+    "grip_points_mm": [
+      [
+        -104.5,
+        0.0,
+        46.0
+      ],
+      [
+        104.5,
+        0.0,
+        46.0
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Banana",
       "source": "https://thegreengrocer.co.uk/product/bananas/"
@@ -2989,6 +3325,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 175.0,
+    "grip_height_mm": 17.0,
+    "grip_points_mm": [
+      [
+        -87.5,
+        0.0,
+        17.0
+      ],
+      [
+        87.5,
+        0.0,
+        17.0
+      ]
+    ],
     "example": {
       "name": "Walmart Choice Angus Ribeye Steak",
       "source": "https://www.walmart.com/ip/5001801215"
@@ -3011,6 +3361,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 84.0,
+    "grip_height_mm": 46.5,
+    "grip_points_mm": [
+      [
+        -42.0,
+        0.0,
+        46.5
+      ],
+      [
+        42.0,
+        0.0,
+        46.5
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Red Pepper",
       "source": "https://thegreengrocer.co.uk/product/red-pepper/"
@@ -3033,6 +3397,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 102.0,
+    "grip_height_mm": 41.5,
+    "grip_points_mm": [
+      [
+        -51.0,
+        0.0,
+        41.5
+      ],
+      [
+        51.0,
+        0.0,
+        41.5
+      ]
+    ],
     "example": {
       "name": "IKEA BLOMNING Tin with lid",
       "source": "https://www.ikea.com/us/en/p/blomning-tin-with-lid-off-white-for-coffee-tea-80609027/"
@@ -3055,6 +3433,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 53.536,
+    "grip_height_mm": 55.925,
+    "grip_points_mm": [
+      [
+        -11.712,
+        13.748,
+        55.925
+      ],
+      [
+        41.824,
+        13.748,
+        55.925
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Broccoli",
       "source": "https://thegreengrocer.co.uk/product/calabrese-broccoli/"
@@ -3077,6 +3469,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 86.941,
+    "grip_height_mm": 41.84,
+    "grip_points_mm": [
+      [
+        -43.47,
+        0.0,
+        41.84
+      ],
+      [
+        43.47,
+        0.0,
+        41.84
+      ]
+    ],
     "example": {
       "name": "Burlap & Barrel Cinnamon Cardamom & Ginger Spiced Sprinkles",
       "source": "https://www.burlapandbarrel.com/products/cinnamon-cardamom-ginger-spiced-sprinkles"
@@ -3099,6 +3505,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 91.424,
+    "grip_height_mm": 73.213,
+    "grip_points_mm": [
+      [
+        -45.712,
+        0.0,
+        73.213
+      ],
+      [
+        45.712,
+        0.0,
+        73.213
+      ]
+    ],
     "example": {
       "name": "Burlap & Barrel Cinnamon Extract",
       "source": "https://www.burlapandbarrel.com/products/cinnamon-extract"
@@ -3121,6 +3541,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 86.941,
+    "grip_height_mm": 41.84,
+    "grip_points_mm": [
+      [
+        -43.47,
+        0.0,
+        41.84
+      ],
+      [
+        43.47,
+        0.0,
+        41.84
+      ]
+    ],
     "example": {
       "name": "Burlap & Barrel Cinnamon & Vanilla Spiced Honey",
       "source": "https://www.burlapandbarrel.com/products/cinnamon-vanilla-spiced-honey"
@@ -3143,6 +3577,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 86.941,
+    "grip_height_mm": 41.84,
+    "grip_points_mm": [
+      [
+        -43.47,
+        0.0,
+        41.84
+      ],
+      [
+        43.47,
+        0.0,
+        41.84
+      ]
+    ],
     "example": {
       "name": "Burlap & Barrel Pumpkin Spice Sugar",
       "source": "https://www.burlapandbarrel.com/products/pumpkin-spice-sugar"
@@ -3165,6 +3613,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 15.375,
+    "grip_height_mm": 16.81,
+    "grip_points_mm": [
+      [
+        -60.5,
+        0.0,
+        16.81
+      ],
+      [
+        -45.125,
+        0.0,
+        16.81
+      ]
+    ],
     "example": {
       "name": "Land O’Lakes Salted Butter (one stick)",
       "source": "https://www.landolakes.com/products/butter-spreads/salted-butter/"
@@ -3187,6 +3649,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 195.0,
+    "grip_height_mm": 19.0,
+    "grip_points_mm": [
+      [
+        -104.65,
+        0.0,
+        19.0
+      ],
+      [
+        90.35,
+        0.0,
+        19.0
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Carrot (one from pack)",
       "source": "https://thegreengrocer.co.uk/product/carrot-pack/"
@@ -3196,19 +3672,46 @@
     "model": "pbr_cast_iron_skillet",
     "family": "kitchen_essentials",
     "size_mm": [
-      472.0,
-      264.0,
-      90.0
+      409.4,
+      271.3,
+      50.8
     ],
     "size_source": "model_bounds",
-    "mass_g": 2450.0,
-    "mass_source": "estimated",
+    "mass_g": 2427.0,
+    "mass_source": "product_spec",
     "movable": true,
     "interactions": [
       "grasp",
       "place"
     ],
-    "materials": [],
+    "materials": [
+      "seasoned cast iron"
+    ],
+    "grip_width_mm": 28.0,
+    "grip_height_mm": 45.2,
+    "grip_points_mm": [
+      [
+        122.3,
+        -14.0,
+        45.2
+      ],
+      [
+        122.3,
+        14.0,
+        45.2
+      ]
+    ],
+    "cookware": {
+      "sku": "L8SK3",
+      "burner_x_m": -0.0427,
+      "diameter_mm": 260,
+      "opening_mm": 250.8,
+      "rim_height_mm": 50.8,
+      "floor_height_mm": 5.2,
+      "flat_diameter_mm": 192,
+      "depth_mm": 45.6,
+      "interior_ml": 1860
+    },
     "example": {
       "name": "Lodge Classic Cast Iron Skillet",
       "source": "https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet"
@@ -3231,6 +3734,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 70.807,
+    "grip_height_mm": 83.826,
+    "grip_points_mm": [
+      [
+        -53.704,
+        23.893,
+        83.826
+      ],
+      [
+        17.103,
+        23.893,
+        83.826
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Cauliflower",
       "source": "https://thegreengrocer.co.uk/product/cauliflower/"
@@ -3253,6 +3770,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 132.0,
+    "grip_height_mm": 20.0,
+    "grip_points_mm": [
+      [
+        -66.5,
+        0.0,
+        20.0
+      ],
+      [
+        65.5,
+        0.0,
+        20.0
+      ]
+    ],
     "example": {
       "name": "Président Plain Brie Wedge",
       "source": "https://presidentcheese.com/products/brie-cheese/president-cut-wrap-brie-wedge-plain/"
@@ -3275,6 +3806,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 50.703,
+    "grip_height_mm": 86.376,
+    "grip_points_mm": [
+      [
+        -25.352,
+        0.0,
+        86.376
+      ],
+      [
+        25.352,
+        0.0,
+        86.376
+      ]
+    ],
     "example": {
       "name": "Cholula Cochinita Pibil Cooking Sauce",
       "source": "https://www.mccormick.com/products/cholula-cochinita-pibil-cooking-sauce"
@@ -3297,6 +3842,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 40.82,
+    "grip_height_mm": 75.244,
+    "grip_points_mm": [
+      [
+        -20.41,
+        0.0,
+        75.244
+      ],
+      [
+        20.41,
+        0.0,
+        75.244
+      ]
+    ],
     "example": {
       "name": "Cholula Mild Guajillo Hot Sauce, 5.0 fl oz",
       "source": "https://www.mccormick.com/products/cholula-mild-guajillo-hot-sauce-5-0-fl-oz"
@@ -3319,6 +3878,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 77.602,
+    "grip_height_mm": 45.236,
+    "grip_points_mm": [
+      [
+        -38.801,
+        0.0,
+        45.236
+      ],
+      [
+        38.801,
+        0.0,
+        45.236
+      ]
+    ],
     "example": {
       "name": "Cholula Mild Salsa, 12.0 oz",
       "source": "https://www.mccormick.com/products/cholula-mild-salsa-12-0-oz"
@@ -3341,6 +3914,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 40.0,
+    "grip_height_mm": 55.5,
+    "grip_points_mm": [
+      [
+        -20.0,
+        0.0,
+        55.5
+      ],
+      [
+        20.0,
+        0.0,
+        55.5
+      ]
+    ],
     "example": {
       "name": "IKEA CITRONHAJ Oil/vinegar bottle",
       "source": "https://www.ikea.com/us/en/p/citronhaj-oil-vinegar-bottle-clear-glass-stainless-steel-60578343/"
@@ -3363,6 +3950,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 38.0,
+    "grip_height_mm": 52.5,
+    "grip_points_mm": [
+      [
+        -19.0,
+        0.0,
+        52.5
+      ],
+      [
+        19.0,
+        0.0,
+        52.5
+      ]
+    ],
     "example": {
       "name": "IKEA CITRONHAJ Salt and pepper shakers",
       "source": "https://www.ikea.com/us/en/p/citronhaj-salt-and-pepper-shakers-clear-glass-stainless-steel-10578345/"
@@ -3385,6 +3986,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 76.0,
+    "grip_height_mm": 55.0,
+    "grip_points_mm": [
+      [
+        -38.0,
+        0.0,
+        55.0
+      ],
+      [
+        38.0,
+        0.0,
+        55.0
+      ]
+    ],
     "example": {
       "name": "IKEA CITRONHAJ Spice jar",
       "source": "https://www.ikea.com/us/en/p/citronhaj-spice-jar-clear-glass-stainless-steel-70578347/"
@@ -3407,6 +4022,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 50.0,
+    "grip_height_mm": 56.5,
+    "grip_points_mm": [
+      [
+        -25.0,
+        0.0,
+        56.5
+      ],
+      [
+        25.0,
+        0.0,
+        56.5
+      ]
+    ],
     "example": {
       "name": "IKEA CITRONHAJ Spice mill",
       "source": "https://www.ikea.com/us/en/p/citronhaj-spice-mill-clear-glass-stainless-steel-50578348/"
@@ -3429,6 +4058,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.0,
+    "grip_height_mm": 57.0,
+    "grip_points_mm": [
+      [
+        -32.0,
+        0.0,
+        57.0
+      ],
+      [
+        32.0,
+        0.0,
+        57.0
+      ]
+    ],
     "example": {
       "name": "IKEA CITRONHAJ Sugar shaker",
       "source": "https://www.ikea.com/us/en/p/citronhaj-sugar-shaker-clear-glass-stainless-steel-30578349/"
@@ -3451,6 +4094,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 122.0,
+    "grip_height_mm": 70.5,
+    "grip_points_mm": [
+      [
+        -61.0,
+        0.0,
+        70.5
+      ],
+      [
+        61.0,
+        0.0,
+        70.5
+      ]
+    ],
     "example": {
       "name": "Walmart Fresh Coconut",
       "source": "https://business.walmart.com/ip/Fresh-Coconut-Each-1-Count/51259381"
@@ -3473,6 +4130,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 286.0,
+    "grip_height_mm": 22.5,
+    "grip_points_mm": [
+      [
+        -144.5,
+        0.0,
+        22.5
+      ],
+      [
+        141.5,
+        0.0,
+        22.5
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Cucumber",
       "source": "https://thegreengrocer.co.uk/product/cucumber/"
@@ -3495,6 +4166,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 103.224,
+    "grip_height_mm": 69.5,
+    "grip_points_mm": [
+      [
+        -51.612,
+        0.0,
+        69.5
+      ],
+      [
+        51.612,
+        0.0,
+        69.5
+      ]
+    ],
     "example": {
       "name": "IKEA EKLATERA Jar with lid",
       "source": "https://www.ikea.com/us/en/p/eklatera-jar-with-lid-black-30333125/"
@@ -3517,6 +4202,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 262.0,
+    "grip_height_mm": 59.0,
+    "grip_points_mm": [
+      [
+        -131.0,
+        0.0,
+        59.0
+      ],
+      [
+        131.0,
+        0.0,
+        59.0
+      ]
+    ],
     "example": {
       "name": "Le Creuset Round Dutch Oven",
       "source": "https://www.lecreuset.com/signature-round-dutch-oven-4-1-2-qt-thyme/21177024173051.html"
@@ -3539,9 +4238,73 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 42.105,
+    "grip_height_mm": 72.889,
+    "grip_points_mm": [
+      [
+        -21.052,
+        0.0,
+        72.889
+      ],
+      [
+        21.052,
+        0.0,
+        72.889
+      ]
+    ],
     "example": {
       "name": "Frank's RedHot Original Cayenne Pepper Hot Sauce, 5.0 fl oz",
       "source": "https://www.mccormick.com/products/franks-redhot-original-cayenne-pepper-hot-sauce-5-fl-oz"
+    }
+  },
+  "pbr_frying_pan": {
+    "model": "pbr_frying_pan",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      560.0,
+      320.0,
+      78.06
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1320.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "stainless steel",
+      "non-stick coating"
+    ],
+    "grip_width_mm": 30.0,
+    "grip_height_mm": 60.182,
+    "grip_points_mm": [
+      [
+        164.5,
+        -15.0,
+        60.182
+      ],
+      [
+        164.5,
+        15.0,
+        60.182
+      ]
+    ],
+    "cookware": {
+      "sku": "605.807.08",
+      "burner_x_m": -0.08,
+      "diameter_mm": 320,
+      "opening_mm": 312,
+      "rim_height_mm": 60,
+      "floor_height_mm": 5,
+      "flat_diameter_mm": 222,
+      "depth_mm": 55,
+      "interior_ml": 3257
+    },
+    "example": {
+      "name": "IKEA 365+ Frying Pan",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-frying-pan-stainless-steel-non-stick-coating-60580708/"
     }
   },
   "pbr_garlic_press": {
@@ -3561,6 +4324,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 24.0,
+    "grip_height_mm": 56.0,
+    "grip_points_mm": [
+      [
+        -12.0,
+        -26.5,
+        56.0
+      ],
+      [
+        12.0,
+        -26.5,
+        56.0
+      ]
+    ],
     "example": {
       "name": "OXO Garlic Press",
       "source": "https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html"
@@ -3583,6 +4360,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 137.0,
+    "grip_height_mm": 19.0,
+    "grip_points_mm": [
+      [
+        -68.5,
+        1.5,
+        19.0
+      ],
+      [
+        68.5,
+        1.5,
+        19.0
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Ginger",
       "source": "https://thegreengrocer.co.uk/product/ginger/"
@@ -3605,6 +4396,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 52.0,
+    "grip_height_mm": 31.0,
+    "grip_points_mm": [
+      [
+        -26.0,
+        0.0,
+        31.0
+      ],
+      [
+        26.0,
+        0.0,
+        31.0
+      ]
+    ],
     "example": {
       "name": "IKEA GULDFISK Spice jar",
       "source": "https://www.ikea.com/us/en/p/guldfisk-spice-jar-clear-glass-stainless-steel-80578356/"
@@ -3627,6 +4432,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 116.052,
+    "grip_height_mm": 25.5,
+    "grip_points_mm": [
+      [
+        -58.026,
+        0.0,
+        25.5
+      ],
+      [
+        58.026,
+        0.0,
+        25.5
+      ]
+    ],
     "example": {
       "name": "IKEA HAVSGÄDDA Bowl",
       "source": "https://www.ikea.com/us/en/p/havsgaedda-bowl-stripe-pattern-pink-20607408/"
@@ -3649,6 +4468,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 50.0,
+    "grip_height_mm": 33.5,
+    "grip_points_mm": [
+      [
+        -25.0,
+        0.0,
+        33.5
+      ],
+      [
+        25.0,
+        0.0,
+        33.5
+      ]
+    ],
     "example": {
       "name": "IKEA 365+ IHÄRDIG Spice mill",
       "source": "https://www.ikea.com/us/en/p/ikea-365-ihaerdig-spice-mill-black-60578183/"
@@ -3671,6 +4504,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 59.856,
+    "grip_height_mm": 65.763,
+    "grip_points_mm": [
+      [
+        -29.928,
+        0.0,
+        65.763
+      ],
+      [
+        29.928,
+        0.0,
+        65.763
+      ]
+    ],
     "example": {
       "name": "Jones Soda POP Jones Mixed Berry & Kiwi Prebiotic Soda 12-pack",
       "source": "https://www.jonesSoda.com/products/new-pop-jones-mixed-berry-kiwi-prebiotic-soda"
@@ -3693,6 +4540,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 59.856,
+    "grip_height_mm": 65.763,
+    "grip_points_mm": [
+      [
+        -29.928,
+        0.0,
+        65.763
+      ],
+      [
+        29.928,
+        0.0,
+        65.763
+      ]
+    ],
     "example": {
       "name": "Jones Soda POP Jones Orange & Cream Prebiotic Soda 12-pack",
       "source": "https://www.jonesSoda.com/products/new-pop-jones-orange-cream-prebiotic-soda"
@@ -3715,6 +4576,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 59.658,
+    "grip_height_mm": 65.91,
+    "grip_points_mm": [
+      [
+        -29.829,
+        0.0,
+        65.91
+      ],
+      [
+        29.829,
+        0.0,
+        65.91
+      ]
+    ],
     "example": {
       "name": "Jones Soda POP Jones Pineapple Ginger Prebiotic Soda 12-pack",
       "source": "https://www.jonesSoda.com/products/new-pop-jones-pineapple-ginger-prebiotic-soda"
@@ -3737,6 +4612,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 59.856,
+    "grip_height_mm": 65.763,
+    "grip_points_mm": [
+      [
+        -29.928,
+        0.0,
+        65.763
+      ],
+      [
+        29.928,
+        0.0,
+        65.763
+      ]
+    ],
     "example": {
       "name": "Jones Soda POP Jones Strawberry Passionfruit Prebiotic Soda 12-pack",
       "source": "https://www.jonesSoda.com/products/new-pop-jones-strawberry-passionfruit-prebiotic-soda"
@@ -3759,6 +4648,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 51.0,
+    "grip_height_mm": 7.0,
+    "grip_points_mm": [
+      [
+        -2.5,
+        -60.25,
+        7.0
+      ],
+      [
+        48.5,
+        -60.25,
+        7.0
+      ]
+    ],
     "example": {
       "name": "OXO Good Grips Kitchen and Herb Scissors",
       "source": "https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html"
@@ -3781,6 +4684,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 44.674,
+    "grip_height_mm": 43.726,
+    "grip_points_mm": [
+      [
+        -22.337,
+        0.0,
+        43.726
+      ],
+      [
+        22.337,
+        0.0,
+        43.726
+      ]
+    ],
     "example": {
       "name": "Lawry's Hot Seasoned Salt, 3.5 oz",
       "source": "https://www.mccormick.com/products/lawrys-hot-seasoned-salt-3-5-oz"
@@ -3803,6 +4720,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 69.514,
+    "grip_height_mm": 92.152,
+    "grip_points_mm": [
+      [
+        -34.757,
+        0.0,
+        92.152
+      ],
+      [
+        34.757,
+        0.0,
+        92.152
+      ]
+    ],
     "example": {
       "name": "Lawry's Salt Free 17 Seasoning, 20.0 oz",
       "source": "https://www.mccormick.com/products/lawrys-salt-free-17-seasoning-20-oz"
@@ -3825,6 +4756,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 69.514,
+    "grip_height_mm": 92.152,
+    "grip_points_mm": [
+      [
+        -34.757,
+        0.0,
+        92.152
+      ],
+      [
+        34.757,
+        0.0,
+        92.152
+      ]
+    ],
     "example": {
       "name": "Lawry's Salt Free Garlic & Herb Seasoning, 20.0 oz",
       "source": "https://www.mccormick.com/products/lawrys-salt-free-garlic-herb-seasoning-20-oz"
@@ -3847,6 +4792,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 57.961,
+    "grip_height_mm": 74.197,
+    "grip_points_mm": [
+      [
+        -28.98,
+        0.0,
+        74.197
+      ],
+      [
+        28.98,
+        0.0,
+        74.197
+      ]
+    ],
     "example": {
       "name": "Lawry's Seasoned Pepper, 10.3 oz",
       "source": "https://www.mccormick.com/products/lawrys-seasoned-pepper-10-3-oz"
@@ -3869,6 +4828,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 89.0,
+    "grip_height_mm": 64.0,
+    "grip_points_mm": [
+      [
+        -44.5,
+        0.0,
+        64.0
+      ],
+      [
+        44.5,
+        0.0,
+        64.0
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Mango",
       "source": "https://thegreengrocer.co.uk/product/mango/"
@@ -3891,6 +4864,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 30.906,
+    "grip_height_mm": 33.952,
+    "grip_points_mm": [
+      [
+        -15.453,
+        0.0,
+        33.952
+      ],
+      [
+        15.453,
+        0.0,
+        33.952
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Black Peppercorn Grinder, 1.24 oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-black-peppercorn-grinder-1-24-oz"
@@ -3913,6 +4900,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.989,
+    "grip_height_mm": 86.272,
+    "grip_points_mm": [
+      [
+        -32.495,
+        0.0,
+        86.272
+      ],
+      [
+        32.495,
+        0.0,
+        86.272
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Ground Ancho Chile Pepper, 16.0 oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-ground-ancho-chile-pepper-16-oz"
@@ -3935,6 +4936,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 62.293,
+    "grip_height_mm": 83.13,
+    "grip_points_mm": [
+      [
+        -31.147,
+        0.0,
+        83.13
+      ],
+      [
+        31.147,
+        0.0,
+        83.13
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Ground Cayenne Pepper, 14.0 oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-ground-cayenne-pepper-14-oz"
@@ -3957,6 +4972,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 67.901,
+    "grip_height_mm": 89.995,
+    "grip_points_mm": [
+      [
+        -33.951,
+        0.0,
+        89.995
+      ],
+      [
+        33.951,
+        0.0,
+        89.995
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Imitation Banana Extract, 16.0 fl oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-imitation-banana-extract-16-fl-oz"
@@ -3979,6 +5008,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 67.209,
+    "grip_height_mm": 90.935,
+    "grip_points_mm": [
+      [
+        -33.605,
+        0.0,
+        90.935
+      ],
+      [
+        33.605,
+        0.0,
+        90.935
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Imitation Coconut Extract, 16.0 fl oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-imitation-coconut-extract-16-fl-oz"
@@ -4001,6 +5044,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 67.605,
+    "grip_height_mm": 90.398,
+    "grip_points_mm": [
+      [
+        -33.802,
+        0.0,
+        90.398
+      ],
+      [
+        33.802,
+        0.0,
+        90.398
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Imitation Vanilla Flavor, 16.0 fl oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-imitation-vanilla-flavor-16-fl-oz"
@@ -4023,6 +5080,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 67.308,
+    "grip_height_mm": 90.711,
+    "grip_points_mm": [
+      [
+        -33.654,
+        0.0,
+        90.711
+      ],
+      [
+        33.654,
+        0.0,
+        90.711
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Pure Anise Extract, 16.0 fl oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-pure-anise-extract-16-fl-oz"
@@ -4045,6 +5116,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 67.802,
+    "grip_height_mm": 90.129,
+    "grip_points_mm": [
+      [
+        -33.901,
+        0.0,
+        90.129
+      ],
+      [
+        33.901,
+        0.0,
+        90.129
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Pure Orange Extract, 16.0 fl oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-pure-orange-extract-16-fl-oz"
@@ -4067,6 +5152,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 67.802,
+    "grip_height_mm": 90.129,
+    "grip_points_mm": [
+      [
+        -33.901,
+        0.0,
+        90.129
+      ],
+      [
+        33.901,
+        0.0,
+        90.129
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Pure Vanilla Extract, 16.0 fl oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-pure-vanilla-extract-16-fl-oz"
@@ -4089,6 +5188,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 36.298,
+    "grip_height_mm": 39.831,
+    "grip_points_mm": [
+      [
+        -18.149,
+        0.0,
+        39.831
+      ],
+      [
+        18.149,
+        0.0,
+        39.831
+      ]
+    ],
     "example": {
       "name": "McCormick Culinary Sea Salt Grinder, 2.12 oz",
       "source": "https://www.mccormick.com/products/mccormick-culinary-sea-salt-grinder-2-12-oz"
@@ -4111,6 +5224,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 39.571,
+    "grip_height_mm": 46.502,
+    "grip_points_mm": [
+      [
+        -19.786,
+        0.0,
+        46.502
+      ],
+      [
+        19.786,
+        0.0,
+        46.502
+      ]
+    ],
     "example": {
       "name": "McCormick Gourmet Fleur de Sel Salt, 2.5 oz",
       "source": "https://www.mccormick.com/products/mccormick-gourmet-fleur-de-sel-salt-2-50-oz"
@@ -4133,6 +5260,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 83.86,
+    "grip_height_mm": 66.297,
+    "grip_points_mm": [
+      [
+        -41.93,
+        0.0,
+        66.297
+      ],
+      [
+        41.93,
+        0.0,
+        66.297
+      ]
+    ],
     "example": {
       "name": "Momofuku Chili Crunch Sauce",
       "source": "https://shop.momofuku.com/products/chili-crunch-sauce"
@@ -4155,6 +5296,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 83.86,
+    "grip_height_mm": 66.297,
+    "grip_points_mm": [
+      [
+        -41.93,
+        0.0,
+        66.297
+      ],
+      [
+        41.93,
+        0.0,
+        66.297
+      ]
+    ],
     "example": {
       "name": "Momofuku Miso Ginger Sauce",
       "source": "https://shop.momofuku.com/products/miso-ginger-sauce"
@@ -4177,6 +5332,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 83.86,
+    "grip_height_mm": 66.297,
+    "grip_points_mm": [
+      [
+        -41.93,
+        0.0,
+        66.297
+      ],
+      [
+        41.93,
+        0.0,
+        66.297
+      ]
+    ],
     "example": {
       "name": "Momofuku Momoyaki Sauce",
       "source": "https://shop.momofuku.com/products/momoyaki-sauce"
@@ -4199,6 +5368,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 83.86,
+    "grip_height_mm": 66.297,
+    "grip_points_mm": [
+      [
+        -41.93,
+        0.0,
+        66.297
+      ],
+      [
+        41.93,
+        0.0,
+        66.297
+      ]
+    ],
     "example": {
       "name": "Momofuku Sweet & Sour Sauce",
       "source": "https://shop.momofuku.com/products/sweet-and-sour-sauce"
@@ -4221,6 +5404,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 83.86,
+    "grip_height_mm": 66.297,
+    "grip_points_mm": [
+      [
+        -41.93,
+        0.0,
+        66.297
+      ],
+      [
+        41.93,
+        0.0,
+        66.297
+      ]
+    ],
     "example": {
       "name": "Momofuku Sweet & Spicy Sauce",
       "source": "https://shop.momofuku.com/products/sweet-and-spicy-sauce"
@@ -4243,6 +5440,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 41.116,
+    "grip_height_mm": 74.736,
+    "grip_points_mm": [
+      [
+        -20.558,
+        0.0,
+        74.736
+      ],
+      [
+        20.558,
+        0.0,
+        74.736
+      ]
+    ],
     "example": {
       "name": "OLD BAY Hot Sauce, 5.0 oz",
       "source": "https://www.mccormick.com/products/old-bay-hot-sauce-5-oz"
@@ -4265,6 +5476,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.009,
+    "grip_height_mm": 60.393,
+    "grip_points_mm": [
+      [
+        -32.505,
+        0.0,
+        60.393
+      ],
+      [
+        32.505,
+        0.0,
+        60.393
+      ]
+    ],
     "example": {
       "name": "OLIPOP Caramel Apple",
       "source": "https://drinkolipop.com/products/caramel-apple"
@@ -4287,6 +5512,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.91,
+    "grip_height_mm": 60.491,
+    "grip_points_mm": [
+      [
+        -32.455,
+        0.0,
+        60.491
+      ],
+      [
+        32.455,
+        0.0,
+        60.491
+      ]
+    ],
     "example": {
       "name": "OLIPOP Cherry Cola",
       "source": "https://drinkolipop.com/products/cherry-cola-6g-fiber-prebiotic-soda"
@@ -4309,6 +5548,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.91,
+    "grip_height_mm": 60.491,
+    "grip_points_mm": [
+      [
+        -32.455,
+        0.0,
+        60.491
+      ],
+      [
+        32.455,
+        0.0,
+        60.491
+      ]
+    ],
     "example": {
       "name": "OLIPOP Citrus Rush",
       "source": "https://drinkolipop.com/products/citrus-rush-6g-fiber-prebiotic-soda"
@@ -4331,6 +5584,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.306,
+    "grip_height_mm": 60.149,
+    "grip_points_mm": [
+      [
+        -32.653,
+        0.0,
+        60.149
+      ],
+      [
+        32.653,
+        0.0,
+        60.149
+      ]
+    ],
     "example": {
       "name": "OLIPOP Classic Grape",
       "source": "https://drinkolipop.com/products/classic-grape-minis"
@@ -4353,6 +5620,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.91,
+    "grip_height_mm": 60.539,
+    "grip_points_mm": [
+      [
+        -32.455,
+        0.0,
+        60.539
+      ],
+      [
+        32.455,
+        0.0,
+        60.539
+      ]
+    ],
     "example": {
       "name": "OLIPOP Classic Root Beer",
       "source": "https://drinkolipop.com/products/classic-root-beer-6g-fiber-prebiotic-soda"
@@ -4375,6 +5656,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.91,
+    "grip_height_mm": 60.491,
+    "grip_points_mm": [
+      [
+        -32.455,
+        0.0,
+        60.491
+      ],
+      [
+        32.455,
+        0.0,
+        60.491
+      ]
+    ],
     "example": {
       "name": "OLIPOP Cream Soda",
       "source": "https://drinkolipop.com/products/cream-soda-6g-fiber-prebiotic-soda"
@@ -4397,6 +5692,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.306,
+    "grip_height_mm": 60.149,
+    "grip_points_mm": [
+      [
+        -32.653,
+        0.0,
+        60.149
+      ],
+      [
+        32.653,
+        0.0,
+        60.149
+      ]
+    ],
     "example": {
       "name": "OLIPOP Crisp Apple",
       "source": "https://drinkolipop.com/products/crisp-apple-minis"
@@ -4419,6 +5728,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.306,
+    "grip_height_mm": 60.149,
+    "grip_points_mm": [
+      [
+        -32.653,
+        0.0,
+        60.149
+      ],
+      [
+        32.653,
+        0.0,
+        60.149
+      ]
+    ],
     "example": {
       "name": "OLIPOP Ginger Ale",
       "source": "https://drinkolipop.com/products/ginger-ale-minis"
@@ -4441,6 +5764,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.009,
+    "grip_height_mm": 60.442,
+    "grip_points_mm": [
+      [
+        -32.505,
+        0.0,
+        60.442
+      ],
+      [
+        32.505,
+        0.0,
+        60.442
+      ]
+    ],
     "example": {
       "name": "OLIPOP Lemon Lime",
       "source": "https://drinkolipop.com/products/lemon-lime-6g-fiber-prebiotic-soda"
@@ -4463,6 +5800,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.306,
+    "grip_height_mm": 60.149,
+    "grip_points_mm": [
+      [
+        -32.653,
+        0.0,
+        60.149
+      ],
+      [
+        32.653,
+        0.0,
+        60.149
+      ]
+    ],
     "example": {
       "name": "OLIPOP Orange Cream",
       "source": "https://drinkolipop.com/products/orange-cream-minis"
@@ -4485,6 +5836,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.91,
+    "grip_height_mm": 60.491,
+    "grip_points_mm": [
+      [
+        -32.455,
+        0.0,
+        60.491
+      ],
+      [
+        32.455,
+        0.0,
+        60.491
+      ]
+    ],
     "example": {
       "name": "OLIPOP Pomegranate Sparkle",
       "source": "https://drinkolipop.com/products/pomegranate-sparkle-6g-fiber-prebiotic-soda"
@@ -4507,6 +5872,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 64.91,
+    "grip_height_mm": 60.539,
+    "grip_points_mm": [
+      [
+        -32.455,
+        0.0,
+        60.539
+      ],
+      [
+        32.455,
+        0.0,
+        60.539
+      ]
+    ],
     "example": {
       "name": "OLIPOP Raspberry Sherbet",
       "source": "https://drinkolipop.com/products/raspberry-sherbet-6g-fiber-prebiotic-soda"
@@ -4529,6 +5908,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.306,
+    "grip_height_mm": 60.149,
+    "grip_points_mm": [
+      [
+        -32.653,
+        0.0,
+        60.149
+      ],
+      [
+        32.653,
+        0.0,
+        60.149
+      ]
+    ],
     "example": {
       "name": "OLIPOP Strawberry Vanilla",
       "source": "https://drinkolipop.com/products/strawberry-vanilla-minis"
@@ -4551,6 +5944,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 65.306,
+    "grip_height_mm": 60.149,
+    "grip_points_mm": [
+      [
+        -32.653,
+        0.0,
+        60.149
+      ],
+      [
+        32.653,
+        0.0,
+        60.149
+      ]
+    ],
     "example": {
       "name": "OLIPOP Vintage Cola",
       "source": "https://drinkolipop.com/products/vintage-cola-minis"
@@ -4573,6 +5980,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 25.0,
+    "grip_height_mm": 38.0,
+    "grip_points_mm": [
+      [
+        -12.5,
+        0.0,
+        38.0
+      ],
+      [
+        12.5,
+        0.0,
+        38.0
+      ]
+    ],
     "example": {
       "name": "IKEA PLATS Salt & pepper shaker",
       "source": "https://www.ikea.com/us/en/p/plats-salt-pepper-shaker-set-of-2-stainless-steel-00578218/"
@@ -4595,6 +6016,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 114.0,
+    "grip_height_mm": 34.5,
+    "grip_points_mm": [
+      [
+        -57.0,
+        0.0,
+        34.5
+      ],
+      [
+        57.0,
+        0.0,
+        34.5
+      ]
+    ],
     "example": {
       "name": "Yorkshire Greengrocer Washed White Potato",
       "source": "https://thegreengrocer.co.uk/product/washed-white-potatoes/"
@@ -4617,6 +6052,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 69.761,
+    "grip_height_mm": 84.74,
+    "grip_points_mm": [
+      [
+        -35.0,
+        0.05,
+        84.74
+      ],
+      [
+        34.761,
+        0.05,
+        84.74
+      ]
+    ],
     "example": {
       "name": "Raaka Apple Chai",
       "source": "https://www.raakachocolate.com/products/apple-chai"
@@ -4639,6 +6088,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 71.057,
+    "grip_height_mm": 83.187,
+    "grip_points_mm": [
+      [
+        -35.65,
+        0.05,
+        83.187
+      ],
+      [
+        35.407,
+        0.05,
+        83.187
+      ]
+    ],
     "example": {
       "name": "Raaka Bananas Foster",
       "source": "https://www.raakachocolate.com/products/bananas-foster"
@@ -4661,6 +6124,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 71.057,
+    "grip_height_mm": 83.086,
+    "grip_points_mm": [
+      [
+        -35.65,
+        0.05,
+        83.086
+      ],
+      [
+        35.407,
+        0.05,
+        83.086
+      ]
+    ],
     "example": {
       "name": "Raaka Bourbon Cask Aged",
       "source": "https://www.raakachocolate.com/products/bourbon-cask-aged-2"
@@ -4683,6 +6160,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 68.864,
+    "grip_height_mm": 85.792,
+    "grip_points_mm": [
+      [
+        -34.55,
+        0.049,
+        85.792
+      ],
+      [
+        34.314,
+        0.049,
+        85.792
+      ]
+    ],
     "example": {
       "name": "Raaka Double Chocolate Chip",
       "source": "https://www.raakachocolate.com/products/double-chocolate-chip"
@@ -4705,6 +6196,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 69.263,
+    "grip_height_mm": 85.341,
+    "grip_points_mm": [
+      [
+        -34.75,
+        0.05,
+        85.341
+      ],
+      [
+        34.513,
+        0.05,
+        85.341
+      ]
+    ],
     "example": {
       "name": "Raaka Maple Date Oat",
       "source": "https://www.raakachocolate.com/products/maple-date-oat"
@@ -4727,6 +6232,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 70.857,
+    "grip_height_mm": 83.437,
+    "grip_points_mm": [
+      [
+        -35.55,
+        0.05,
+        83.437
+      ],
+      [
+        35.307,
+        0.05,
+        83.437
+      ]
+    ],
     "example": {
       "name": "Raaka Raspberry Waffle Crunch",
       "source": "https://www.raakachocolate.com/products/raspberry-waffle-crunch"
@@ -4749,6 +6268,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 70.359,
+    "grip_height_mm": 84.038,
+    "grip_points_mm": [
+      [
+        -35.3,
+        0.05,
+        84.038
+      ],
+      [
+        35.059,
+        0.05,
+        84.038
+      ]
+    ],
     "example": {
       "name": "Raaka Strawberry & Cream",
       "source": "https://www.raakachocolate.com/products/strawberry-cream-white-chocolate"
@@ -4758,19 +6291,47 @@
     "model": "pbr_steel_wok",
     "family": "kitchen_essentials",
     "size_mm": [
-      522.0,
-      314.0,
-      132.0
+      580.0,
+      320.0,
+      119.7
     ],
     "size_source": "model_bounds",
-    "mass_g": 1380.0,
+    "mass_g": 1140.0,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
       "grasp",
       "place"
     ],
-    "materials": [],
+    "materials": [
+      "stainless steel",
+      "non-stick coating"
+    ],
+    "grip_width_mm": 30.0,
+    "grip_height_mm": 106.069,
+    "grip_points_mm": [
+      [
+        165.5,
+        -15.0,
+        106.069
+      ],
+      [
+        165.5,
+        15.0,
+        106.069
+      ]
+    ],
+    "cookware": {
+      "sku": "705.807.17",
+      "burner_x_m": -0.088,
+      "diameter_mm": 320,
+      "opening_mm": 312,
+      "rim_height_mm": 110,
+      "floor_height_mm": 5,
+      "flat_diameter_mm": 132,
+      "depth_mm": 105,
+      "interior_ml": 5920
+    },
     "example": {
       "name": "IKEA 365+ Wok",
       "source": "https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/"
@@ -4793,6 +6354,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 49.0,
+    "grip_height_mm": 107.0,
+    "grip_points_mm": [
+      [
+        -24.5,
+        0.0,
+        107.0
+      ],
+      [
+        24.5,
+        0.0,
+        107.0
+      ]
+    ],
     "example": {
       "name": "Walmart Fresh Sweet Corn (one cob)",
       "source": "https://www.walmart.com/ip/51259410"
@@ -4815,6 +6390,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 174.0,
+    "grip_height_mm": 39.0,
+    "grip_points_mm": [
+      [
+        -87.0,
+        0.0,
+        39.0
+      ],
+      [
+        87.0,
+        0.0,
+        39.0
+      ]
+    ],
     "example": {
       "name": "Walmart Whole Sweet Potato",
       "source": "https://www.walmart.com/ip/44390964"
@@ -4837,6 +6426,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 28.0,
+    "grip_height_mm": 14.4,
+    "grip_points_mm": [
+      [
+        -14.0,
+        -34.75,
+        14.4
+      ],
+      [
+        14.0,
+        -34.75,
+        14.4
+      ]
+    ],
     "example": {
       "name": "OXO Good Grips Swivel Peeler",
       "source": "https://www.oxo.com/swivel-peeler-349.html"
@@ -4859,6 +6462,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 158.0,
+    "grip_height_mm": 75.5,
+    "grip_points_mm": [
+      [
+        -79.0,
+        28.5,
+        75.5
+      ],
+      [
+        79.0,
+        28.5,
+        75.5
+      ]
+    ],
     "example": {
       "name": "Tyson Whole Chicken",
       "source": "https://business.walmart.com/ip/Tyson-All-Natural-Fresh-Premium-Young-Whole-Chicken-5-0-6-5-lb/19400244"
@@ -4881,6 +6498,20 @@
       "place"
     ],
     "materials": [],
+    "grip_width_mm": 264.0,
+    "grip_height_mm": 27.062,
+    "grip_points_mm": [
+      [
+        -150.402,
+        -4.5,
+        27.062
+      ],
+      [
+        113.598,
+        -4.5,
+        27.062
+      ]
+    ],
     "example": {
       "name": "Great Value Fresh Whole Tilapia",
       "source": "https://www.walmart.com/ip/743729207"
@@ -5350,7 +6981,21 @@
     "mass_source": "estimated",
     "movable": true,
     "interactions": [],
-    "materials": []
+    "materials": [],
+    "grip_width_mm": 59.0,
+    "grip_height_mm": 25.74,
+    "grip_points_mm": [
+      [
+        -29.5,
+        0.0,
+        25.74
+      ],
+      [
+        29.5,
+        0.0,
+        25.74
+      ]
+    ]
   },
   "pomegranate": {
     "model": "pomegranate",
@@ -5370,6 +7015,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 88.0,
+    "grip_height_mm": 42.0,
+    "grip_points_mm": [
+      [
+        -44.0,
+        0.0,
+        42.0
+      ],
+      [
+        44.0,
+        0.0,
+        42.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Pomegranate",
       "source": "https://thegreengrocer.co.uk/product/pomegranate/"
@@ -5395,6 +7054,20 @@
     ],
     "materials": [
       "ceramic"
+    ],
+    "grip_width_mm": 56.0,
+    "grip_height_mm": 32.0,
+    "grip_points_mm": [
+      [
+        -28.0,
+        0.0,
+        32.0
+      ],
+      [
+        28.0,
+        0.0,
+        32.0
+      ]
     ]
   },
   "pudding_mix_box": {
@@ -5439,6 +7112,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 32.0,
+    "grip_height_mm": 20.0,
+    "grip_points_mm": [
+      [
+        -16.0,
+        0.0,
+        20.0
+      ],
+      [
+        16.0,
+        0.0,
+        20.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Radish",
       "source": "https://thegreengrocer.co.uk/product/radish/"
@@ -5481,6 +7168,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 76.0,
+    "grip_height_mm": 25.0,
+    "grip_points_mm": [
+      [
+        -38.0,
+        0.0,
+        25.0
+      ],
+      [
+        38.0,
+        0.0,
+        25.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Red Onions",
       "source": "https://thegreengrocer.co.uk/product/red-onions/"
@@ -5678,6 +7379,20 @@
       "grasp"
     ],
     "materials": [],
+    "grip_width_mm": 60.0,
+    "grip_height_mm": 21.06,
+    "grip_points_mm": [
+      [
+        -30.0,
+        0.0,
+        21.06
+      ],
+      [
+        30.0,
+        0.0,
+        21.06
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Salad Tomato (one from pack)",
       "source": "https://thegreengrocer.co.uk/product/salad-tomato-pack/"
@@ -5808,6 +7523,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 66.0,
+    "grip_height_mm": 23.0,
+    "grip_points_mm": [
+      [
+        -33.0,
+        0.0,
+        23.0
+      ],
+      [
+        33.0,
+        0.0,
+        23.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Satsumas",
       "source": "https://thegreengrocer.co.uk/product/satsumas/"
@@ -5924,6 +7653,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 32.0,
+    "grip_height_mm": 21.0,
+    "grip_points_mm": [
+      [
+        -16.0,
+        0.0,
+        21.0
+      ],
+      [
+        16.0,
+        0.0,
+        21.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer Shallot Net (one from net)",
       "source": "https://thegreengrocer.co.uk/product/shallot-net/"
@@ -6633,6 +8376,20 @@
       "sort"
     ],
     "materials": [],
+    "grip_width_mm": 96.0,
+    "grip_height_mm": 38.0,
+    "grip_points_mm": [
+      [
+        -48.0,
+        0.0,
+        38.0
+      ],
+      [
+        48.0,
+        0.0,
+        38.0
+      ]
+    ],
     "example": {
       "name": "The Yorkshire Greengrocer White Grapefruit",
       "source": "https://thegreengrocer.co.uk/product/white-grapefruit/"

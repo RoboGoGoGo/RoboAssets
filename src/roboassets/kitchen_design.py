@@ -6,6 +6,7 @@ from math import pi, prod
 
 from . import appliances, refrigerators
 from .catalog import storage
+from .collection.pans import PANS
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
 from .fresh import kitchen_produce, slot_choices, specimen_info
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
@@ -1139,7 +1140,9 @@ def _layout(template, index):
                         put("sugar_jar", 0.10, -0.41, level)
                         put("pbr_enameled_dutch_oven", z=0.096)
                     elif kind == "prep":
-                        put("pbr_steel_wok", z=0.096)
+                        # The wok is longer than the cabinet's clear width.
+                        # Centre the diagonal footprint, including the helper.
+                        put("pbr_steel_wok", 0.037, -DEPTH / 2 + 0.043, 0.096, yaw=0.5)
                         put("pasta_box", -0.175, -0.129, level)
                         put("pasta_sauce", -0.042, -0.146, level)
                         put("corn_tin", 0.084, -0.148, level)
@@ -1170,10 +1173,8 @@ def _layout(template, index):
                     v=-0.19,
                 )
                 offset = 0.145 * sizes["range"] / 0.60
-                if equipment == 0:
-                    put("pbr_cast_iron_skillet", 0.070 - offset, -DEPTH + 0.157, TOP + 0.0004)
-                else:
-                    put("pbr_frying_pan", 0.087 - offset, -DEPTH + 0.157, TOP + 0.0004)
+                pan = "pbr_cast_iron_skillet" if equipment == 0 else "pbr_frying_pan"
+                put(pan, PANS[pan].offset / 1000 - offset, -DEPTH + 0.157, TOP + 0.0004)
                 put("pbr_hemlagad_saucepan", offset - 0.10575, -DEPTH + 0.443, TOP + 0.0004, 2)
             if wall and kind == "sink":
                 put(_window(), v=0, z=1.41)
@@ -1460,7 +1461,8 @@ def kitchen_options(seed=0, **options):
     """List compatible stock models and fresh specimens at each occupied placement.
 
     Choices describe full catalog models. Specimens are the varieties that fit
-    the installed model. The origin and yaw refer to the closed kitchen.
+    the installed model. Each model has its own origin and yaw in the closed
+    kitchen, including the adjustment for a longer handle or different grip.
     """
     recipe = kitchen_recipe(seed, **options)
     template, index = recipe["template"], SIZES.index(recipe["size"])
@@ -1484,7 +1486,16 @@ def kitchen_options(seed=0, **options):
             "carrier": list(slot.carrier) if slot and slot.carrier else None,
             "origin_m": list(map(float, p.center)),
             "yaw_rad": float(p.yaw),
-            "choices": [item_info(q.asset) for q in slot.choices] if slot else [],
+            "choices": [
+                {
+                    **item_info(q.asset),
+                    "origin_m": list(map(float, q.center)),
+                    "yaw_rad": float(q.yaw),
+                }
+                for q in slot.choices
+            ]
+            if slot
+            else [],
             "specimens": [s.metadata() for s in fruit.get(p.name, ())],
         }
     return result

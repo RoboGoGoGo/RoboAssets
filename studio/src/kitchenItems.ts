@@ -8,10 +8,24 @@ type Article = {
   size_source: string;
   mass_g: number;
   mass_source: string;
+  grip_width_mm?: number;
+  grip_height_mm?: number;
+  grip_points_mm?: number[][];
   movable: boolean;
   materials: string[];
   interactions: string[];
   example?: { name: string; source: string };
+  cookware?: {
+    sku: string;
+    burner_x_m: number;
+    diameter_mm: number;
+    opening_mm: number;
+    rim_height_mm: number;
+    floor_height_mm: number;
+    flat_diameter_mm: number;
+    depth_mm: number;
+    interior_ml: number;
+  };
 };
 export const kitchenItems: Record<string, Article> = metadata;
 
@@ -29,6 +43,7 @@ export type ItemSlot = {
 export function locationName({ name, support }: ItemSlot) {
   if (!support) return name;
   const [owner, part] = support;
+  if (owner === "oven" && part === "zone_0") return "Front left burner";
   if (part === "cap" || part === "top")
     return owner.includes("table") ? "Dining table" : "Counter";
   const ordinal = Number(part.split("_").at(-1)) + 1;

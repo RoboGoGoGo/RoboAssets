@@ -1,5 +1,6 @@
 """Bundle the built viewer, renders and downloadable models as one offline HTML file."""
 
+import argparse
 import base64
 import io
 import json
@@ -77,6 +78,52 @@ def pack(records):
     if page:
         buffers.append(encode(zlib.compress(page, 9)))
     return {"items": records, "buffers": buffers}
+
+
+def _compact_chunk(encoded):
+    """Optimize the zipped cost of a base64 page, including the outer deflate pass."""
+    if len(encoded) < 140:
+        return encoded
+    raw = zlib.decompress(base64.b64decode(encoded))
+
+    # A shorter inner stream can remove patterns that the final ZIP exploits.
+    # Different windows help with the repeated values in dense mesh attributes.
+    def cost(chunk):
+        return len(zlib.compress(chunk.encode(), 6))
+
+    candidates = [
+        (1, 15, 8, 0),
+        (6, 15, 8, 0),
+        (9, 15, 8, zlib.Z_FILTERED),
+        (9, 15, 8, zlib.Z_FIXED),
+        *((9, 15, mem, 0) for mem in (4, 6, 7, 9)),
+        *((9, window, 8, 0) for window in (10, 12, 13, 14)),
+        *((level, 15, 8, 0) for level in (2, 3, 4, 5, 7, 8)),
+    ]
+    selected, score = encoded, cost(encoded)
+    for level, window, mem, strategy in candidates:
+        codec = zlib.compressobj(level, zlib.DEFLATED, window, mem, strategy)
+        chunk = encode(codec.compress(raw) + codec.flush())
+        if chunk != encoded and len(chunk) <= 1.4 * len(encoded) and (size := cost(chunk)) < score:
+            selected, score = chunk, size
+    return selected
+
+
+def compact(library, workers):
+    """Spend more CPU at release time, keeping downloads and mesh precision intact."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    # Small GLBs reference slices of a shared page. Larger records carry a
+    # compressed file directly. Shared page offsets stay in uncompressed bytes.
+    buffers = library["buffers"]
+    files = [row for row in library["items"] if isinstance(row["file"], str)]
+    payloads = [*buffers, *(row["file"] for row in files)]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        result = pool.map(_compact_chunk, payloads, chunksize=16)
+        for i in range(len(buffers)):
+            buffers[i] = next(result)
+        for row, compressed in zip(files, result, strict=True):
+            row["file"] = compressed
 
 
 def preview(image):
@@ -164,7 +211,7 @@ def layout_record(kind, name, places, rows, archive, image):
         "size": dimensions(bounds[:, 1].max(0) - bounds[:, 0].min(0)),
         "image": preview(image),
         "file": archive.read(f"sets/{name}.glb"),
-        "native": encode(json.dumps(native, indent=2).encode()),
+        "native": encode(json.dumps(native, separators=(",", ":")).encode()),
     }
 
 
@@ -263,8 +310,20 @@ def dimensions(extent):
 
 
 def main():
-    records = package()
-    data = json.dumps(pack(records), separators=(",", ":")).replace("<", "\\u003c")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--compact",
+        type=int,
+        metavar="WORKERS",
+        help="Optimize the offline ZIP using this many parallel workers",
+    )
+    args = parser.parse_args()
+    if args.compact is not None and args.compact < 1:
+        parser.error("--compact needs at least one worker")
+    library = pack(package())
+    if args.compact is not None:
+        compact(library, args.compact)
+    data = json.dumps(library, separators=(",", ":")).replace("<", "\\u003c")
     (BUILD / "library.json").write_text(data)
     bundle()
 
@@ -285,7 +344,9 @@ def bundle():
             archive.writestr(ZipInfo(name), (ROOT / name).read_bytes(), compress_type=ZIP_DEFLATED)
         for notice in ("mobile_dual_arm.NOTICE.txt", "panda.NOTICE.txt"):
             archive.writestr(ZipInfo(notice), (ROOT / "src/roboassets/data" / notice).read_bytes())
-        archive.writestr(ZipInfo("RoboAssets.html"), html.encode(), compress_type=ZIP_DEFLATED)
+        archive.writestr(
+            ZipInfo("RoboAssets.html"), html.encode(), compress_type=ZIP_DEFLATED, compresslevel=9
+        )
 
 
 if __name__ == "__main__":

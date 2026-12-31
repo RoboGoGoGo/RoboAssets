@@ -466,6 +466,7 @@ def kitchen_surfaces(asset):
     """Resolve unmodified, part-local kitchen geometry, including separate lids."""
     from ..cooking import LIDS
     from . import DESIGNS, recipe
+    from .pans import PANS, recorded_pan
 
     name = asset.name.removesuffix("_lid")
     if name not in LIDS:
@@ -476,7 +477,8 @@ def kitchen_surfaces(asset):
         and name not in ("pbr_stamling_dish_rack", "pbr_yamazaki_paper_towel_dispenser_steel_wood")
     ):
         return {}
-    shapes = recipe(name).shapes
+    recorded = name in PANS and not asset.radial and asset.parts == recorded_pan(name)[0]
+    shapes = recorded_pan(name)[1] if recorded else recipe(name).shapes
     result = {}
     for part in asset.parts:
         if not part.visible:
@@ -496,19 +498,21 @@ def kitchen_surfaces(asset):
             )
         ):
             return {}
-        result[part.name] = (name, int(index))
+        result[part.name] = (name, int(index), recorded)
     return result
 
 
 @lru_cache(maxsize=384)
-def camera_primitive(name, index, part):
+def camera_primitive(name, index, recorded, part):
     """Use exactly the same part mesh, material and UVs as the GLB exporter."""
     import robographics as rg
     import trimesh as tm
 
     from . import recipe
+    from .pans import recorded_pan
 
-    mesh, material, uv = visual(recipe(name).shapes[index], part)
+    shapes = recorded_pan(name)[1] if recorded else recipe(name).shapes
+    mesh, material, uv = visual(shapes[index], part)
     mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
     return rg.mesh_from_trimesh(mesh)
 

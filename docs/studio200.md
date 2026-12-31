@@ -4,6 +4,10 @@
 
 [Compare all 198 revised models](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-comparison.pdf) · [Read the original photorealism audit](studio200-audit.md)
 
+## Current cookware
+
+The [skillet, frying pan and wok](cookware.md) have revised measurements, finishes, handles and L1 interiors. Their [current geometry checks](reviews/cookware.csv) and [photographic references](reviews/cookware-references.csv) supplement the historical audit below. Catalog IDs and order are unchanged.
+
 ## Visual revisions
 
 Both revisions preserve all 200 IDs and the inventory order. **198 models received individual visual changes** across eight categories. The two Classic knives remain unchanged. The [35-page comparison](studio200-comparison.pdf) pairs the original preview on the left with the latest Studio render on the right. Pages 34 and 35 add Blender renders from behind or below for twelve models. These renders show differences between revisions. Photographic fidelity remains unverified.

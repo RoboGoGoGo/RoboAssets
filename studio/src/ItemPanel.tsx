@@ -4,6 +4,7 @@ import { kitchenLabel as label, type Recipe } from "./kitchen";
 import { kitchenItems, locationName, type ItemSlot } from "./kitchenItems";
 import { produce } from "./produce";
 
+const mm = (n: number) => +n.toFixed(1);
 const title = (key: string) => label(key.replace(/^pbr_/, ""));
 
 export function ItemPanel({
@@ -29,7 +30,13 @@ export function ItemPanel({
       locationName(s),
       ...s.options.flatMap((model) => {
         const m = kitchenItems[model];
-        return [model, m.example?.name, m.family, ...m.materials];
+        return [
+          model,
+          m.example?.name,
+          m.cookware?.sku,
+          m.family,
+          ...m.materials,
+        ];
       }),
     ]
       .join(" ")
@@ -42,6 +49,7 @@ export function ItemPanel({
   const info = item && kitchenItems[item.installed];
   const key = item && recipe.produce?.[item.name];
   const current = key ? produce[key] : info;
+  const pan = info?.cookware;
 
   function replaceItem(key?: string) {
     const swaps = { ...recipe.swaps };
@@ -99,8 +107,26 @@ export function ItemPanel({
           </label>
           <p>
             {key ? produce[key].label + " · " : ""}
-            {current.size_mm.join(" × ")} mm · {current.mass_g} g (est.)
+            {current.size_mm.map(mm).join(" × ")} mm · {current.mass_g} g
+            {info.mass_source === "product_spec" ? "" : " (est.)"}
           </p>
+          {current.grip_width_mm !== undefined &&
+            current.grip_height_mm !== undefined && (
+              <p>
+                Grasp sites · {mm(current.grip_width_mm)} mm apart,{" "}
+                {mm(current.grip_height_mm)} mm high
+              </p>
+            )}
+          {pan && (
+            <p>
+              {pan.sku} · {info.materials.join(", ")}
+              <br />
+              {pan.opening_mm} mm opening · {pan.depth_mm} mm deep
+              <br />
+              {pan.flat_diameter_mm} mm flat surface · ~{pan.interior_ml} ml to
+              rim
+            </p>
+          )}
           <p>
             Slot <code>{item.name}</code>
           </p>

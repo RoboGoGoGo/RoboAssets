@@ -293,57 +293,9 @@ def build(m, key):
             )
             m.loop(s, x, -r - 91, r, 11, 13, 2)
     elif key in ("cast_iron_skillet", "steel_wok", "frying_pan"):
-        r, h, foot, mat, m.mass = {
-            "cast_iron_skillet": (130, 52, 104, "iron", 2450),
-            "steel_wok": (155, 94, 64, s, 1380),
-            "frying_pan": (142, 47, 107, "blackmetal", 860),
-        }[key]
-        m.turn(
-            mat,
-            0,
-            0,
-            0,
-            [
-                (0, 0),
-                (foot, 0),
-                (foot + 7, 4),
-                (0.83 * r, 0.42 * h),
-                (r, h - 5),
-                (r, h),
-                (r - 4, h),
-                (r - 6, h - 6),
-                (0.83 * r - 4, 0.42 * h),
-                (foot, 6),
-                (0, 6),
-            ],
-        )
-        m.loop(mat, 0, 0, h, 2 * r, 2 * r, 2)
-        for a in (-1, 1):
-            m.oval(mat, r - 6, 13 * a, h * 0.66, 18, 24, 22)
-            if mat != "iron":
-                m.cylinder(s, r - 7, 13 * a, h * 0.66, 4.6, 23, "x")
-                m.oval(s, r - 18, 13 * a, h * 0.66, 4, 10, 10)
-        m.tube(mat, 11, (r - 14, 0, h * 0.64), (r + 36, 0, h + 6))
-        i = m.tube(
-            k if mat != "iron" else mat,
-            [13, 15, 13],
-            (r + 21, 0, h + 3),
-            (r + 84, 0, h + 17),
-            (r + 141, 0, h + 25),
-        )
-        m.grasp(i, "y")
-        m.loop(mat, r + 155, 0, h + 25, 32, 20, 5)
-        if mat == "iron":
-            m.plate(mat, [(r - 8, -24), (r + 44, -13), (r + 44, 13), (r - 8, 24)], h + 2, 9, edge=2)
-        else:
-            m.cylinder(s, r + 32, 0, h + 6, 14, 11, "x")
-            if mat == "blackmetal":
-                for rr in (43, 64, 84, 99):
-                    m.ring(s, 0, 0, -0.65, rr, 1, rr - 2)
-        if mat != "blackmetal":
-            m.loop(mat, -r, 0, h - 5, 58, 90, 7)
-        else:
-            m.cylinder(s, 0, 0, 1, foot, 3)
+        from . import pans
+
+        pans.build(m, key)
     elif key in ("enameled_dutch_oven", "pressure_cooker"):
         pressure = key == "pressure_cooker"
         mat, h, r, m.mass = (s, 160, 112, 3080) if pressure else ("enamel", 118, 131, 5340)

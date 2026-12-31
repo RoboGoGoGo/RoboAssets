@@ -51,6 +51,9 @@ def test_change_one_ingredient_then_pin_the_specimen():
     assert {v["food"] for v in row["specimens"]} == {"plum"}
     assert row["origin_m"] == list(changed[0].center)
     assert row["yaw_rad"] == changed[0].yaw
+    picked = next(m for m in row["choices"] if m["model"] == "plum")
+    assert picked["origin_m"] == row["origin_m"]
+    assert picked["yaw_rad"] == row["yaw_rad"]
     assert ra.kitchen(**saved) == after
 
 
@@ -101,11 +104,15 @@ def test_catalog_and_every_plan_agree():
 
     released = json.loads(DESTINATION.read_bytes())
     assert released == kitchen_items()
-    assert len(released) == 311
+    assert len(released) == 312
     for key, item in released.items():
         assert key == item["model"] and min(item["size_mm"]) > 0 and item["mass_g"] > 0
-        assert item["movable"] and item["mass_source"] == "estimated"
+        assert item["movable"]
+        expected = "product_spec" if key == "pbr_cast_iron_skillet" else "estimated"
+        assert item["mass_source"] == expected
         assert item["size_source"] == "model_bounds"
+    assert sum("grip_width_mm" in item for item in released.values()) == 121
+    assert "grip_width_mm" not in released["dinner_fork"]
     from roboassets.kitchen_stock import supports
 
     for template, index in ORDER:

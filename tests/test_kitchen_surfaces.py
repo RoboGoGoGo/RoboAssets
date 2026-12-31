@@ -97,3 +97,33 @@ def test_all_detail_moves_with_only_the_animated_lid_or_vegetable():
     np.testing.assert_allclose(batch.transforms(), expected, atol=2e-7)
     view.update(world, state)
     np.testing.assert_array_equal(batch.transforms(), initial)
+
+
+@pytest.mark.parametrize(
+    "name,signature",
+    [
+        (
+            "pbr_cast_iron_skillet",
+            "c916d4e73b0760384b1dcb92034d9f88309341815ed6138a72a31750ccb1b385",
+        ),
+        ("pbr_frying_pan", "527e407dac14c9bb6501a6360bce2a108164a113b9ab1b32181ac82b5f0525a6"),
+        ("pbr_steel_wok", "8aabbbfa2833254e02e5536b425c1e238adc91b6959ae078e0ca5dc2d1cc1d0c"),
+    ],
+)
+def test_saved_parts_select_the_recorded_surface(name, signature):
+    # Recorded with fa371fc. Mixing an old and new model with the same ID
+    # must work independently of which one populated the mesh cache first.
+    from roboassets.collection.pans import recorded_pan
+
+    parts, _ = recorded_pan(name)
+    saved = ra.Asset.loads(ra.Asset(name, parts).dumps())
+    current = article(name)
+    for obj in (current, saved, current):
+        view = ra.Visuals([ra.Place("pan", obj)], kitchen_detail=True, label_resolution=0)
+        assert view.kitchen_detail
+        if view.placement_signature:
+            assert (view.placement_signature == signature) == (obj is saved)
+
+    custom = list(parts)
+    custom[1] = replace(custom[1], center=(0, 0, 0.2))
+    assert not kitchen_surfaces(replace(saved, parts=tuple(custom)))
