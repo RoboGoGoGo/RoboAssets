@@ -12,7 +12,9 @@ from zipfile import ZipFile
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCAL = ROOT / "build/casa"
+# Wheels used by simulators can share the conversion output with Studio.
+# Resolve once so the index and its checked members use the same directory.
+LOCAL = Path(os.environ.get("ROBOASSETS_ROBOCASA") or ROOT / "build/casa").resolve()
 
 
 @lru_cache(maxsize=1)
@@ -40,6 +42,40 @@ def member(name, ext):
     if sha256(data).hexdigest() != row["digests"][ext]:
         raise ValueError(f"Checksum mismatch for {filename}")
     return data
+
+
+def layout_credits(definitions):
+    """Use the same model IDs, attribution and review warnings as Studio ZIPs."""
+    origins, sources = {}, []
+    for key, variants in definitions.items():
+        if not key.startswith("robocasa_"):
+            continue
+        entry = rows().get(key)
+        if entry is None:
+            continue
+        origin = entry["quality"]["origin"]
+        digest = entry["digests"]["ggg"]
+        if set(variants) != {digest}:
+            origin = {
+                **origin,
+                "note": origin["note"]
+                + " Layout includes a definition differing from the catalog.",
+            }
+        origins[key] = origin
+        license = origin["license"]
+        sources.append(
+            {
+                "id": key,
+                "credit": origin["creator"],
+                "source": origin["source"],
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+                if license == "CC BY 4.0"
+                else license,
+                "changes": origin["note"],
+                "catalog_ggg_sha256": digest,
+            }
+        )
+    return origins, sources
 
 
 def load(name):

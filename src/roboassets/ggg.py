@@ -419,6 +419,7 @@ def save_layout(path, name, places):
     from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
     from .dynamics import bind_dynamics
+    from .imported import layout_credits
     from .scene import Place
     from .scene import _unique as unique_placements
 
@@ -446,11 +447,19 @@ def save_layout(path, name, places):
                 "sha256": digest,
             }
         )
-    index = _json({"units": "metres, radians", "coordinates": "Z up", "sets": {name: rows}})
+    layout = {"units": "metres, radians", "coordinates": "Z up", "sets": {name: rows}}
+    origins, sources = layout_credits(definitions)
+    if origins:
+        layout["origins"] = origins
+    index = _json(layout)
     if len(index) > 8 << 20:
         raise ValueError("Layout index exceeds 8 MiB")
     with ZipFile(path, "x") as archive:
         archive.writestr(ZipInfo("index.json"), index, compress_type=ZIP_DEFLATED)
+        if sources:
+            archive.writestr(
+                ZipInfo("object-sources.json"), _json(sources), compress_type=ZIP_DEFLATED
+            )
         for key, variants in definitions.items():
             for digest, record in variants.items():
                 # Preserve the original path for unambiguous catalog IDs.

@@ -1,6 +1,10 @@
 """The same model IDs work in Studio, portable files and Python."""
 
 import json
+import os
+import subprocess
+import sys
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
@@ -54,7 +58,65 @@ def test_bundled_entries(tmp_path):
             assert ra.import_asset(path) == asset
 
 
-def test_local_models_when_installed():
+def test_layout_keeps_one_credit_for_repeated_utensils(tmp_path):
+    key = "robocasa_lightwheel_wooden_spoon_woodenspoon001"
+    model = ra.load(key)
+    original = imported.rows()[key]
+    for modified in (False, True):
+        other = model
+        if modified:
+            (part,) = model.parts
+            other = replace(model, parts=(replace(part, mass=0.09),))
+        path = tmp_path / f"utensils-{modified}.zip"
+        ra.save_layout(
+            path,
+            "home",
+            [
+                ra.Place("one", model),
+                ra.Place("two", other, (1, 0, 0)),
+                ra.Place("cup", ra.load("cup"), (2, 0, 0)),
+            ],
+        )
+        with ZipFile(path) as archive:
+            index = json.loads(archive.read("index.json"))
+            (credit,) = json.loads(archive.read("object-sources.json"))
+        assert list(index["origins"]) == [key]
+        origin = index["origins"][key]
+        assert origin["note"].startswith(original["quality"]["origin"]["note"])
+        assert ("differing from the catalog" in origin["note"]) == modified
+        assert credit["id"] == key
+        assert credit["credit"] == origin["creator"] == "Lightwheel AI"
+        assert credit["source"] == origin["source"]
+        assert credit["license"] == "https://creativecommons.org/licenses/by/4.0/"
+        assert credit["changes"] == origin["note"]
+        assert credit["catalog_ggg_sha256"] == index["sets"]["home"][0]["sha256"]
+
+
+def test_import_directory_can_be_shared_with_a_wheel(tmp_path):
+    key = "robocasa_local_test"
+    record = ra.ggg.dumps(replace(ra.load("cup"), name=key), inline=True)
+    folder = tmp_path / "conversion"
+    (folder / "models").mkdir(parents=True)
+    (folder / "models" / f"{key}.ggg").write_bytes(record)
+    row = dict(imported.rows()["robocasa_lightwheel_wooden_spoon_woodenspoon001"])
+    row.update(name=key, local=True, digests={"ggg": sha256(record).hexdigest()})
+    (folder / "index.json").write_text(json.dumps([row]))
+    # The package reads its import paths at startup. A later chdir must not
+    # switch the source of the files underneath the cached index.
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from roboassets import imported; import os; os.chdir('conversion'); "
+            f"assert imported.load('{key}').name == '{key}'",
+        ],
+        cwd=tmp_path,
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "ROBOASSETS_ROBOCASA": folder.name},
+        check=True,
+    )
+
+
+def test_local_models_when_installed(tmp_path):
     if not (imported.LOCAL / "index.json").is_file():
         pytest.skip("Local geometry not installed")
     items = ra.search(source="robocasa")
@@ -68,6 +130,14 @@ def test_local_models_when_installed():
         assert ra.load(name).movable
         assert "unverified" in ra.quality(name).origin.license
         assert name in {x.name for x in ra.search(source=provider)}
+        path = tmp_path / f"{provider}.zip"
+        ra.save_layout(path, "kitchen", [ra.Place("apple", ra.load(name))])
+        with ZipFile(path) as archive:
+            origin = json.loads(archive.read("index.json"))["origins"][name]
+            (credit,) = json.loads(archive.read("object-sources.json"))
+        assert credit["license"] == origin["license"] == ra.quality(name).origin.license
+        assert credit["id"] == name
+        assert "Local import" in credit["changes"]
     model = ra.load("robocasa_microwaves_microwave011")
     assert len(model.joints) == 2
     door = model.joints[0]

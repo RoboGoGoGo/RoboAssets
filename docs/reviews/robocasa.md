@@ -119,6 +119,18 @@ Run Studio on localhost in development mode and reload the homepage.
 Static builds exclude the local index and geometry. In a new Python session,
 use the same IDs with the regular search, load and export functions.
 
+A separate Python installation, including a simulator's virtual environment,
+can use the same converted models. Set these paths from the RoboAssets
+checkout before importing the package. The first points to the shared ZIPs.
+The second points to the trusted local conversion directory containing
+`index.json` and `models/`. Omit the second for the shared collection alone
+when using a wheel.
+
+```sh
+export ROBOASSETS_PACKS="$PWD/docs"
+export ROBOASSETS_ROBOCASA="$PWD/build/casa"
+```
+
 ```python
 import roboassets as ra
 
@@ -142,7 +154,13 @@ applies registry scale, centers the base and converts the visual meshes to
 metric GLB. It removes degenerate triangles, estimates materials, compresses
 textures to at most 512 pixels per side and uses average colors on surfaces
 without texture coordinates. Each GLB carries source and change notes.
-Saved Studio ZIPs retain the credits in `object-sources.json`.
+Studio downloads and `ra.save_layout` ZIPs include credits for installed
+imports in `object-sources.json` and the `origins` section of `index.json`.
+Python layouts store inline physics definitions. Camera renders still
+require the matching installed mesh and the RoboGraphics assets extra.
+The catalog GGG checksum in the credits identifies the source definition
+even when a layout contains modified copies. Keep the credits and describe
+any further changes when sharing a layout.
 
 GGG uses Z-up box proxies and estimated masses. A movable object uses one
 box with contact sites estimated from the mesh when graspable. A fixture
