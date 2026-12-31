@@ -293,8 +293,12 @@ def glb_surface(key, part):
 def camera_surface(key, part, coarse):
     import robographics as rg
 
-    p, f, n, uv, (base, _, roughness) = _surface(key, part, coarse)
+    p, f, n, uv, (base, normal, roughness) = _surface(key, part, coarse)
     coords = np.column_stack((uv[:, 0], 1 - uv[:, 1]))
-    mesh = rg.Mesh(p, f, n, uv=coords, texture=base, metallic_roughness=roughness)
+    maps = {"texture": base, "metallic_roughness": roughness}
+    # Keep the color and roughness path available to earlier camera runtimes.
+    if normal is not None and getattr(rg.Mesh, "supports_normal_maps", False):
+        maps["normal_map"] = normal
+    mesh = rg.Mesh(p, f, n, uv=coords, **maps)
     gloss = part.finish.roughness / (0.8 if roughness is not None else 1)
     return mesh, rg.Material((255, 255, 255), gloss)

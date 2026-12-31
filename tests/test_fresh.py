@@ -149,6 +149,36 @@ def test_playback_moves_the_skin_calyx_and_stem_of_only_the_selected_tomato():
     np.testing.assert_allclose(shifts, [[0.02, 0, 0.1]] * 3 + [[0, 0, 0]], atol=1e-7)
 
 
+@pytest.mark.parametrize("mapped", [True, False])
+def test_skin_camera_negotiates_supported_material_maps(mapped, monkeypatch):
+    """An older camera package still receives the previous mesh and textures."""
+    import sys
+    from types import SimpleNamespace
+
+    from roboassets.surface_maps import camera_surface
+
+    def mesh(p, f, n, **maps):
+        return maps
+
+    if mapped:
+        mesh.supports_normal_maps = True
+    camera = SimpleNamespace(Mesh=mesh, Material=lambda color, gloss: gloss)
+    monkeypatch.setitem(sys.modules, "robographics", camera)
+    item = ra.specimen_info("persian")
+    part = next(p for p in item.build().parts if p.name == "skin")
+    _, _, _, uv, (color, normal, roughness) = surface(item.key, part)
+    assert normal is not None and np.ptp(normal[..., 0]) > 0
+    maps, gloss = camera_surface.__wrapped__(item.key, part, False)
+    np.testing.assert_array_equal(maps["texture"], color)
+    np.testing.assert_array_equal(maps["metallic_roughness"], roughness)
+    np.testing.assert_allclose(maps["uv"], np.column_stack([uv[:, 0], 1 - uv[:, 1]]))
+    assert gloss == pytest.approx(part.finish.roughness / 0.8)
+    if mapped:
+        np.testing.assert_array_equal(maps["normal_map"], normal)
+    else:
+        assert "normal_map" not in maps
+
+
 def test_studio_artifacts():
     info = json.loads((STUDIO / "data/produce.json").read_text())
     assert info["slots"] == {
