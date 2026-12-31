@@ -64,3 +64,20 @@ RoboScenario accepts this saved recipe with `--kitchen`. For example, run `./rob
 The room uses each model at its authored size and pose. A longer utensil may turn around in its drawer. Equipment and its matching tools remain together. The stock index lists local bounding dimensions in millimetres, estimated mass in grams, materials, interaction tags and product examples where available. Product examples guide appearance. A listing alone cannot certify dimensions or performance. See the [fruit measurements and limitations](fresh.md) for specimen choices.
 
 The kitchen preview uses a soft contact shadow under loose objects on solid surfaces. The shadow stays out of camera labels, picking and collision geometry. It does not change the exported geometry or the robot renderer. Placement compatibility covers storage at reset. Grasp width, mass, reach, clearance through the motion and the controller's ability to handle the object require separate task checks.
+
+## Kitchen cameras
+
+![The earlier camera geometry above the matching detailed models for a pepper, cucumber, carrot, soda can and skillet](kitchen-cameras.webp)
+
+The two renders use the same camera, scale, light and placements. The upper view shows the earlier camera shapes. The lower view shows the meshes and material maps from the kitchen GLBs. The openings in the skillet handles, the pepper lobes and the printed sleeve now appear in the native camera. RGB, depth and visible object boundaries follow the detailed geometry. Physical contacts still use the original simulation shapes. A visible hole alone does not establish a new grasp or passage for a tool.
+
+Use [RoboGraphics with mesh and placement support](https://github.com/RoboGoGoGo/RoboGraphics/tree/ba0237c5afe82da71cb5bf94c960acb0a330a03a) and its `assets` extra. The default camera uses the detailed surfaces when available. Pass `kitchen_detail=True` to require the camera dependencies. Explicit background proxies, unrecognized custom shapes and older camera installations keep the simpler geometry. `kitchen_detail=False` restores the previous mesh grouping for historical trajectories.
+
+```python
+view = ra.Visuals(ra.kitchen(**recipe).places, kitchen_detail=True)
+print(view.kitchen_detail, view.placement_signature)
+```
+
+Save the signature at setup and check it before applying recorded poses to a rebuilt scene. A different mesh grouping can change the order of the pose matrices even when the part count and labels match. Retain the package revisions for exact rendering.
+
+Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 98 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.

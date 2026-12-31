@@ -224,7 +224,14 @@ def _unique(places, *, allow_empty=False):
 
 
 class Visuals:
-    """Render labels identify moving links. Fixed trim shares the case label."""
+    """Render labels identify moving links. Fixed trim shares the case label.
+
+    Kitchen collection meshes use the GLB surfaces when the renderer and
+    exchange extras support them. Pass kitchen_detail=True to require them or
+    False to recover the placement order of older recordings.
+    """
+
+    KITCHEN_DETAIL = "kitchen/1"
 
     def __init__(
         self,
@@ -237,8 +244,25 @@ class Visuals:
         seed=0,
         background=(),
         skins=None,
+        kitchen_detail=None,
     ):
+        from importlib.util import find_spec
+
         import robographics as rg
+
+        if kitchen_detail is not None and type(kitchen_detail) is not bool:
+            raise ValueError("Expected a boolean kitchen_detail setting")
+        available = (
+            hasattr(rg, "mesh_from_trimesh")
+            and find_spec("trimesh") is not None
+            and find_spec("PIL") is not None
+        )
+        if kitchen_detail and not available:
+            raise ValueError(
+                "Kitchen detail requires RoboGraphics with mesh_from_trimesh and [assets]"
+            )
+        detailed = available if kitchen_detail is None else kitchen_detail
+        self.kitchen_detail = False
 
         self._places = _unique(places)
         if light is None and any(p.name == "kitchen_enclosure" for p in self._places):
@@ -262,9 +286,13 @@ class Visuals:
         }
         from . import captures
         from . import imported as installed
+        from .collection.visual import camera_primitive, kitchen_surfaces
         from .cooking import BURNERS, EFFICIENCY, flame_geometry, is_gas_range
 
         shell_meshes = {}
+        # The renderer batches by mesh identity. Reuse instances within this
+        # scene even when another scene evicts a shared cache entry.
+        primitives = {}
         for p in self._places:
             imported = skins.get(p.name)
             if p.name not in background and imported is None and p.asset.name in captures.MODELS:
@@ -300,7 +328,8 @@ class Visuals:
             from .surfaces import has_dimples
             from .trim import shells
 
-            details = {} if p.name in background else shells(p.asset)
+            authored = kitchen_surfaces(p.asset) if detailed and p.name not in background else {}
+            details = {} if authored or p.name in background else shells(p.asset)
             panels = casings(p.asset.name)
             for part in p.asset.parts:
                 if not part.visible:
@@ -309,10 +338,17 @@ class Visuals:
                 ident = self.labels.setdefault(key, len(self.labels) + 1)
                 f = part.finish
                 local = frame(part.center)
-                if mapped := surface_key(p.asset, part):
-                    from .surface_maps import camera_surface
+                if authored or (mapped := surface_key(p.asset, part)):
+                    if authored:
+                        token = (*authored[part.name], part)
+                        if token not in primitives:
+                            primitives[token] = camera_primitive(*token)
+                        mesh, material = primitives[token]
+                        self.kitchen_detail = True
+                    else:
+                        from .surface_maps import camera_surface
 
-                    mesh, material = camera_surface(mapped, part, p.name in background)
+                        mesh, material = camera_surface(mapped, part, p.name in background)
                     live = self.scene.add(mesh, material, p.root @ local, instance=ident)
                     self._groups.setdefault(key, []).append((live, local))
                     self._members[(p.name, part.name)] = [(live, local)]
@@ -391,6 +427,10 @@ class Visuals:
                     )
                     self._groups[key].append((live, local))
                     self._members[(p.name, part.name)].append((live, local))
+
+        self.placement_signature = (
+            self.scene.placement_signature() if hasattr(self.scene, "placement_signature") else None
+        )
 
     def annotations(self, frame):
         """Visible label rectangles [left, top, right, bottom), clipped by actual occlusion."""

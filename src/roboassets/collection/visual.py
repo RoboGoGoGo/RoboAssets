@@ -462,6 +462,57 @@ def visual(shape, part):
     return mesh, material, uv
 
 
+def kitchen_surfaces(asset):
+    """Resolve unmodified, part-local kitchen geometry, including separate lids."""
+    from ..cooking import LIDS
+    from . import DESIGNS, recipe
+
+    name = asset.name.removesuffix("_lid")
+    if name not in LIDS:
+        name = asset.name
+    design = DESIGNS.get(name)
+    if design is None or (
+        design[1] != "kitchen"
+        and name not in ("pbr_stamling_dish_rack", "pbr_yamazaki_paper_towel_dispenser_steel_wood")
+    ):
+        return {}
+    shapes = recipe(name).shapes
+    result = {}
+    for part in asset.parts:
+        if not part.visible:
+            continue
+        # A saved custom definition may reuse an ID with different dimensions.
+        # Avoid stretching the authored shape or mixing editions of a model.
+        kind, _, index = part.name.rpartition("_")
+        if not index.isdecimal() or int(index) >= len(shapes):
+            return {}
+        shape = shapes[int(index)]
+        if (
+            kind != shape.kind
+            or len(part.size) != 3
+            or any(
+                abs(mm / 1000 - metres) > 1e-7
+                for mm, metres in zip(shape.size, part.size, strict=True)
+            )
+        ):
+            return {}
+        result[part.name] = (name, int(index))
+    return result
+
+
+@lru_cache(maxsize=384)
+def camera_primitive(name, index, part):
+    """Use exactly the same part mesh, material and UVs as the GLB exporter."""
+    import robographics as rg
+    import trimesh as tm
+
+    from . import recipe
+
+    mesh, material, uv = visual(recipe(name).shapes[index], part)
+    mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
+    return rg.mesh_from_trimesh(mesh)
+
+
 def optical_materials(tree):
     """Transmit light through the glass while leaving LCDs and prints opaque."""
     for material in tree.get("materials", []):
