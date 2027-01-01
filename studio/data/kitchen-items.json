@@ -6086,7 +6086,7 @@
   },
   "pbr_ginger": {
     "model": "pbr_ginger",
-    "object_type": null,
+    "object_type": "ginger",
     "family": "market_food",
     "size_mm": [
       137.0,

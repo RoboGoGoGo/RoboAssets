@@ -5,6 +5,7 @@ export type Loft = {
   axis: string;
   sides: number;
   rings_mm: number[][];
+  branches_mm?: number[][][];
 };
 export type Specimen =
   (typeof inventory.items)[keyof typeof inventory.items] & { loft?: Loft };

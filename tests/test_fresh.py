@@ -202,7 +202,7 @@ def test_physical_rest_and_density():
     for row in _ITEMS:
         fruit = row.build()
         pose, shape = body_frame(fruit)
-        count = len(list(row.loft.pieces())) if row.loft else 1
+        count = sum(1 for _, pieces in row.loft.sweeps(row) for _ in pieces) if row.loft else 1
         assert len(shape.parts) == count and np.all(shape.inertia > 0)
         if row.food == "bell_pepper":
             # The convex collision shape spans the deep spaces between lobes.
@@ -271,6 +271,33 @@ def test_banana_collision_leaves_room_under_both_ends(item):
     ends = item.loft.coordinates(item)[[0, -1]]
     chord_height = ends[:, :, 2].max(axis=1).mean() * 1000
     assert distance(0, chord_height) > 4
+
+
+@pytest.mark.parametrize("item", ra.alternatives("ginger"), ids=lambda s: s.key)
+def test_ginger_shoots_join_the_root_and_clear_the_grip(item):
+    from roboassets.produce_loft import SIDES
+
+    body = item.loft.coordinates(item) * 1000
+    center, _ = item.loft.grip(item)
+    for branch, part in zip(item.loft.branches, item.build().parts[2:], strict=True):
+        # Every vertex of the collision joint must sit inside the parent's
+        # flat face. The overlapping visual join is not a second solid.
+        side = SIDES // 4 * branch.sign
+        rings = branch.coordinates(item, SIDES) * 1000
+        x, y, z = rings[0].T
+
+        def edge(index, dim, points=x):
+            return np.interp(points, body[:, 0, 0], body[:, index, dim])
+
+        np.testing.assert_allclose(y, edge(side, 1), atol=1e-8)
+        a, b = edge(side - 1, 2), edge(side + 1, 2)
+        assert np.all(z > np.minimum(a, b) + 2)
+        assert np.all(z < np.maximum(a, b) - 2)
+        # A 12 mm pad on either side can reach the grasp points.
+        assert np.min(abs(rings[:, :, 0] - center)) > 6
+        for coarse in (True, False):
+            skin = surface(item.key, part, coarse)[0] + part.center
+            assert np.min(abs(skin[:, 0] * 1000 - center)) > 6
 
 
 def test_bent_mango_exchange_keeps_the_sections_and_their_offsets(tmp_path):

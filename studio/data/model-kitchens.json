@@ -754,11 +754,6 @@
     "slot": "drawers_2__drawer_1_bottom__82_m73",
     "density": "everyday"
   },
-  "pbr_ginger": {
-    "seed": 12738,
-    "slot": "pbr_carrot",
-    "density": "everyday"
-  },
   "pbr_gladelig_blue_mug": {
     "seed": 353067,
     "slot": "cortado_mug",

@@ -53,7 +53,8 @@ class Specimen:
     @property
     def size_mm(self):
         width = self.loft.x_mm if self.loft else self.diameter_mm
-        return (width, self.diameter_mm, self.body_mm + self.crown_mm)
+        depth = self.loft.width(self) if self.loft else self.diameter_mm
+        return (width, depth, self.body_mm + self.crown_mm)
 
     @property
     def grip_height_mm(self):
@@ -187,6 +188,9 @@ _ITEMS = (
     Specimen("yellow_banana", "Yellow banana", "banana", "arched_banana", "yellow", 38, 78, 0, 153, (243, 191, 38), 0.42),
     Specimen("baby_banana", "Baby banana", "banana", "small_banana", "gold", 31, 46, 0, 55, (237, 202, 85), 0.51),
     Specimen("red_banana", "Red banana", "banana", "thick_banana", "red", 46, 67, 0, 174, (139, 68, 49), 0.44),
+    Specimen("ginger_hand", "Mature ginger hand", "ginger", "branched_hand", "tan", 32, 36, 0, 120, (193, 151, 103), 0.63),
+    Specimen("young_ginger", "Young ginger", "ginger", "pink_rhizome", "cream", 27, 31, 0, 72, (230, 208, 154), 0.44),
+    Specimen("ginger_knuckle", "Ginger knuckle", "ginger", "short_rhizome", "gold", 37, 33, 0, 55, (202, 167, 110), 0.56),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

@@ -239,9 +239,10 @@ def portable_shapes(model, parts):
         from .fresh import specimen_info
 
         spec = specimen_info(model.specimen)
-        rings = spec.loft.coordinates(spec)
-        for i in range(len(rings) - 1):
-            section = rings[i : i + 2]
+        sections = (
+            rings[i : i + 2] for rings, _ in spec.loft.sweeps(spec) for i in range(len(rings) - 1)
+        )
+        for i, section in enumerate(sections):
             lo, hi = section.min(axis=(0, 1)), section.max(axis=(0, 1))
             piece = Part(
                 f"section_{i}",

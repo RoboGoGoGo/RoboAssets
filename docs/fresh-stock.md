@@ -125,3 +125,17 @@ The [shop photograph](https://thegreengrocer.co.uk/product/cucumber/) shows long
 | `red_banana` | 158 × 46 × 67 | 46 | 174 g | [Red banana](https://www.melissas.com/products/red-bananas) with a thick neck, copper-red skin and olive blossom end |
 
 The [mixed bunches](https://www.melissas.com/products/banana-sampler) informed the relative size, skin tone and curvature of each type. Each model is one unpeeled fruit. The segmented L1 body leaves space under the tips and above the inner curve. An 8 mm bead fits below both ends on the board and halfway along a straight line between the tops of the two ends. The L0 box fills that space.
+
+## Ginger
+
+[Inspect in Models](http://localhost:3019/?id=pbr_ginger) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=ginger_hand) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=437486&stock=produce&density=cluttered&swap.pbr_carrot=pbr_ginger&pick.pbr_carrot=ginger_hand&focus=pbr_carrot)
+
+![Mature branched ginger, a young hand with three pink shoots and a single trimmed knuckle](reviews/ginger.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `ginger_hand` | 126 × 84 × 36 | 32 | 120 g | [Mature ginger](https://thegreengrocer.co.uk/product/ginger/) with a cut yellow face, paired stubs and uneven scar bands. |
+| `young_ginger` | 102 × 75 × 31 | 27 | 72 g | [Young ginger](https://importfood.com/products/fresh-thai-produce/item/fresh-hawaiian-ginger-10-oz-via-priority-mail) with ivory skin, angled new growth and pink tips. |
+| `ginger_knuckle` | 79 × 37 × 33 | 37 | 55 g | [A single knuckle](https://thegreengrocer.co.uk/product/ginger/) with a gentle bend, rounded tip and narrower cut end. |
+
+The main root rests on a shallow flat. The two hands have separate collision shapes for the shoots. A 12 mm pad can pass between them at the marked grip. Use the full width including shoots for a shelf and the narrower central span for the jaws. The visible surfaces overlap at the joins, so the review records the volume of their union. The shoots stay attached during handling.

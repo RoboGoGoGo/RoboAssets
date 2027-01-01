@@ -12,6 +12,7 @@ from functools import lru_cache
 import numpy as np
 
 from .fruit_skin import smooth
+from .produce_branch import Branch, convex_bands
 
 SIDES = 16
 
@@ -24,6 +25,7 @@ class Loft:
     # radius). Z-up profiles shift in X, counter-top profiles run along X
     # and shift in Z. The Y diameter is the span between opposing fingers.
     rows: tuple
+    branches: tuple[Branch, ...] = ()
 
     def __post_init__(self):
         positions, radii, _ = zip(*self.rows, strict=True)
@@ -36,6 +38,17 @@ class Loft:
             or max(radii) != 100
         ):
             raise ValueError("Invalid produce loft")
+
+        if self.branches:
+            ends = [
+                max((b.length for b in self.branches if b.sign == sign), default=0)
+                for sign in (-1, 1)
+            ]
+            if self.axis != "x" or ends[0] != ends[1]:
+                raise ValueError("Lateral growths must be centered in the footprint")
+
+    def width(self, spec):
+        return spec.diameter_mm + 2 * max((b.length for b in self.branches), default=0)
 
     def axes(self, spec):
         """Lengths of the long axis and the transverse axis that can bend, in mm."""
@@ -50,7 +63,11 @@ class Loft:
         return center, scale
 
     def grip(self, spec):
-        pos, radius, shift = next(row for row in self.rows if row[1] == 100)
+        wide = (row for row in self.rows if row[1] == 100)
+        # Avoid the side shoots by gripping the central knuckle.
+        pos, radius, shift = (
+            min(wide, key=lambda p: abs(p[0] - 50)) if self.branches else next(wide)
+        )
         offset, _ = self.transverse(spec, radius, shift)
         z = spec.body_mm
         if self.axis == "z":
@@ -75,6 +92,7 @@ class Loft:
         return {
             "axis": self.axis,
             "sides": SIDES,
+            **({"branches_mm": [list(map(list,b.rings(spec))) for b in self.branches]} if self.branches else {}),
             "rings_mm": [[round(x, 8) for x in row] for row in self.rings(spec)],
         }
 
@@ -83,11 +101,18 @@ class Loft:
         a = np.arange(SIDES) * (2 * np.pi / SIDES)
         x, z, side, grip = np.asarray(self.rings(spec)).T[:, :, None]
         delta = side * np.cos(a)
+        across = np.sin(a)
+        if self.branches:
+            # Three vertices at each side make a flat seat for a lateral graft.
+            flat = np.cos(2 * np.pi / SIDES)
+            across = np.clip(across / flat, -1, 1)
+            # Broad bases keep uneven side growths from rolling a root.
+            delta = side * np.where(delta < 0, np.minimum(1, np.cos(a)/flat), np.cos(a))
         return (
             np.stack(
                 (
                     x + (delta if self.axis == "z" else 0 * delta),
-                    grip * np.sin(a),
+                    grip * across,
                     z + (delta if self.axis == "x" else 0 * delta),
                 ),
                 axis=-1,
@@ -99,13 +124,13 @@ class Loft:
         # Join adjacent bands whenever the two extreme longitudinal profiles
         # stay convex. Every intermediate direction is a weighted average.
         station, r, c = np.array(self.rows, dtype=float).T
-        edges = np.stack((r + c, r - c))
-        slopes = np.diff(edges) / np.diff(station)
-        breaks = np.flatnonzero((np.diff(slopes) > 1e-10).any(axis=0)) + 1
-        start = 0
-        for end in (*breaks, len(self.rows) - 1):
-            yield slice(start, end + 1)
-            start = end
+        yield from convex_bands(station, c[:, None], r)
+
+    def sweeps(self, spec):
+        """Independent runs of adjacent rings in metres."""
+        yield self.coordinates(spec), self.pieces()
+        for branch in self.branches:
+            yield branch.coordinates(spec, SIDES), branch.pieces()
 
     def profile(self, spec):
         """Circular meridian before bending, centred on the visual part."""
@@ -145,11 +170,11 @@ def solid(key):
     from .fresh import specimen_info
 
     spec = specimen_info(key)
-    rings = spec.loft.coordinates(spec)
     vertices, faces = [], []
-    for piece in spec.loft.pieces():
+    blocks = (rings[piece] for rings, slices in spec.loft.sweeps(spec) for piece in slices)
+    for block in blocks:
         start = len(vertices)
-        for i, ring in enumerate(rings[piece]):
+        for i, ring in enumerate(block):
             if i:
                 base = len(vertices) - SIDES
                 for j in range(SIDES):
@@ -183,5 +208,22 @@ LOFTS = {
     "arched_banana": Loft(198, "x", ((0, 12, 133), (1.2, 17, 132), (2, 22, 128), (4, 48, 111), (8, 69, 86), (13, 81, 59), (20, 90, 33), (28, 96, 12), (37, 99, 1), (44, 100, 0), (51, 98, -2), (61, 98, 7), (70, 96, 28), (77, 94, 56), (82, 89, 85), (86, 78, 117), (89, 61, 149), (91, 43, 181), (94, 40, 215), (97, 40, 249), (99, 42, 267), (100, 39, 270))),
     "small_banana": Loft(112, "x", ((0, 11, 57), (2, 18, 57), (4, 41, 53), (9, 69, 43), (16, 86, 26), (25, 96, 11), (36, 99, 0), (44, 100, -1), (52, 98, -3), (63, 98, 2), (71, 96, 13), (78, 87, 31), (84, 72, 56), (88, 52, 82), (91, 36, 105), (96, 30, 139), (99, 38, 158), (100, 36, 163))),
     "thick_banana": Loft(158, "x", ((0, 9, 78), (1.5, 19, 75), (3, 46, 71), (7, 69, 58), (13, 84, 42), (21, 92, 22), (30, 98, 6), (39, 100, 0), (48, 99, -1), (59, 98, -2), (69, 95, 9), (78, 91, 28), (85, 83, 60), (90, 65, 94), (93, 42, 117), (97, 31, 145), (99, 37, 159), (100, 35, 166))),
+    "branched_hand": Loft(
+        126, "x", ((0, 72, 34), (3, 76, 27), (9, 78, 16), (17, 86, 3), (23, 100, 0), (33, 100, 0), (39, 82, -7), (45, 91, -4), (50, 100, 0), (57, 99, 2), (62, 95, 3), (68, 100, 0), (72, 100, 0), (78, 95, 0), (82, 100, 5), (89, 100, 5), (94, 87, 12), (98, 61, 21), (100, 32, 26)),
+        (
+            Branch(-28, 17, 1, 0.89, ((0, 5, 0, 0), (3, 13, -2, 0), (7, 14, -4, 0), (12, 15, -5, 1), (17, 13, -8, 3), (21, 13, -11, 5), (25, 11, -14, 5), (26, 10, -15, 6))),
+            Branch(25, 17, -1, 0.94, ((0, 2.28, 0, 0), (3, 11, -1, 0), (8, 13, -2, -1), (12, 11, -3, -1), (15, 12, -5, 1), (19, 10, -6, 3), (23, 9, -7, 6), (26, 7, -8, 7))),
+            Branch(44.5, 18, -1, 1.06, ((0, 4, 0, 0), (3, 9, 2, 1), (6, 10, 3, 2), (9, 9, 5, 3), (13, 7, 7, 6), (15, 4, 9, 8))),
+        ),
+    ),
+    "pink_rhizome": Loft(
+        102, "x", ((0, 52, 12), (6, 68, 7), (13, 100, 1), (23, 100, 1), (31, 91, 4), (35, 84, 0), (43, 95, -2), (50, 100, 3), (56, 91, 1), (62, 83, -4), (72, 100, 1), (82, 100, 1), (87, 86, 5), (92, 55, 15), (97, 33, 23), (100, 13, 40)),
+        (
+            Branch(-31.5, 15, 1, 0.91, ((0, 3, 0, 0), (2, 10, 0, 0), (6, 12, 1, 0), (11, 11, 3, 1), (16, 10, 6, 2), (20, 7, 7, 5), (23, 4, 9, 8), (24, 1, 10, 9))),
+            Branch(27, 15, 1, 0.79, ((0, 4, 0, 0), (3, 10, 0, 2), (8, 11, 3, 4), (10, 9, 6, 5), (13, 5, 11, 5), (14, 1, 12, 5))),
+            Branch(-31, 15, -1, 0.94, ((0, 3, 0, 0), (3, 9, 1, 0), (6, 11, 2, 0), (12, 9, 6, -1), (16, 9, 8, -2), (21, 7, 10, -3), (24, 3, 12, -5))),
+        ),
+    ),
+    "short_rhizome": Loft(79, "x", ((0, 67, 26), (4, 73, 24), (10, 78, 16), (19, 92, 9), (26, 97, 4), (33, 84, -3), (41, 93, -7), (48, 100, 0), (59, 97, -3), (67, 81, -8), (75, 77, -4), (83, 73, 8), (91, 60, 28), (97, 46, 48), (100, 23, 55))),
 }
 # fmt: on

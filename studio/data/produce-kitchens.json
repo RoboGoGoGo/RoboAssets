@@ -236,5 +236,12 @@
     "density": "cluttered",
     "slot": "pbr_cucumber",
     "swap": false
+  },
+  "ginger": {
+    "seed": 437486,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_carrot",
+    "swap": true
   }
 }

@@ -129,7 +129,15 @@ def components(spec):
     h = spec.body_mm / 1000
     surface = Finish(spec.rgb, spec.roughness)
     kind = "bulb" if spec.bulb else "fruit"
-    if spec.food in ("radish", "beetroot", "kohlrabi", "potato", "carrot", "sweet_potato"):
+    if spec.food in (
+        "radish",
+        "beetroot",
+        "kohlrabi",
+        "potato",
+        "ginger",
+        "carrot",
+        "sweet_potato",
+    ):
         kind = "vegetable"
     if spec.food == "chestnut_mushroom":
         kind = "mushroom"
@@ -138,7 +146,8 @@ def components(spec):
     if spec.loft:
         size = tuple(d / 1000 for d in spec.size_mm)
         x, z = spec.loft.grip(spec)
-        skin = Part("skin", (0, 0, h / 2), size, surface, "body", collision=False)
+        core = (size[0], spec.diameter_mm / 1000, size[2])
+        skin = Part("skin", (0, 0, h / 2), core, surface, "body", collision=False)
         sites = tuple(
             Site(
                 key + "_side",
@@ -173,6 +182,7 @@ def components(spec):
     )
     parts = [proxy, skin]
     if spec.loft:
+        parts.extend(b.skin(spec, i, surface) for i, b in enumerate(spec.loft.branches))
         return tuple(parts), sites, hull
     if spec.food in _CROWNS:
         width, bottom, color = _CROWNS[spec.food]

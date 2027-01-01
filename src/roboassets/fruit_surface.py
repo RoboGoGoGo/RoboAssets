@@ -18,6 +18,7 @@ from . import (
     eggplant_surface,
     fig_surface,
     fruit_skin,
+    ginger_surface,
     kiwi_surface,
     mango_surface,
     melon_surface,
@@ -50,6 +51,7 @@ class _Surface:
 
 
 _SURFACES = {
+    "ginger": _Surface(ginger_surface.bend, ginger_surface.skin, texture_size=(512, 512)),
     "banana": _Surface(banana_surface.bend, banana_surface.skin, texture_size=(768, 416)),
     "cucumber": _Surface(cucumber_surface.bend, cucumber_surface.skin, texture_size=(800, 384)),
     "carrot": _Surface(carrot_surface.bend, carrot_surface.skin, texture_size=(704, 384)),
@@ -223,6 +225,13 @@ def surface(key, part, coarse=False):
     phase = tau * crc32(spec.key.encode()) / 2**32
     if part.name == "skin":
         return _skin(recipe, spec, part, phase, coarse)
+    if spec.loft and spec.loft.branches and part.name.startswith("branch_"):
+        index = int(part.name.split("_")[1])
+        branch = spec.loft.branches[index]
+        phase += 2.4 * (index + 1)
+        *mesh, distance, path = ginger_surface.finger(branch, spec, part, phase, coarse)
+        bud = _Surface(ginger_surface.bend, ginger_surface.bud, texture_size=(224, 384))
+        return (*mesh, _paint(bud, spec, part.finish.rgb, distance, path, phase))
     if part.name not in recipe.parts:
         raise ValueError(f"Unknown {spec.food} surface {part.name!r}")
     return recipe.parts[part.name](spec, part, phase)

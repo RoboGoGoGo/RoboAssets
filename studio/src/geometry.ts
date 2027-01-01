@@ -26,29 +26,55 @@ export function motionMatrix(joint: Joint, fraction: number) {
 // by the native solver. Adjacent pieces share their end faces.
 function loftGeometry(part: Part, loft: Loft) {
   const { sides, axis, rings_mm: rings } = loft;
-  const vertices = [];
-  const faces = [];
-  for (const [i, [x, z, side, grip]] of rings.entries()) {
-    for (let j = 0; j < sides; j++) {
-      const angle = (2 * Math.PI * j) / sides;
-      const delta = side * Math.cos(angle);
-      const mx = x + (axis === "z" ? delta : 0);
-      const mz = z + (axis === "x" ? delta : 0);
-      vertices.push(
-        mx / 1000 - part.center[0],
-        mz / 1000 - part.center[2],
-        part.center[1] - (grip * Math.sin(angle)) / 1000,
-      );
-      if (i > 0) {
-        const a = (i - 1) * sides + j;
-        const b = (i - 1) * sides + ((j + 1) % sides);
-        faces.push(a, b, a + sides, b, b + sides, a + sides);
+  const vertices: number[] = [];
+  const faces: number[] = [];
+  function sweep(
+    rows: number[][],
+    sample: (ring: number[], cos: number, sin: number) => Vec3,
+  ) {
+    const start = vertices.length / 3;
+    for (const [i, ring] of rows.entries()) {
+      for (let j = 0; j < sides; j++) {
+        const angle = (2 * Math.PI * j) / sides;
+        const [x, y, z] = sample(ring, Math.cos(angle), Math.sin(angle));
+        vertices.push(
+          x / 1000 - part.center[0],
+          z / 1000 - part.center[2],
+          part.center[1] - y / 1000,
+        );
+        if (i > 0) {
+          const a = start + (i - 1) * sides + j;
+          const b = start + (i - 1) * sides + ((j + 1) % sides);
+          faces.push(a, b, a + sides, b, b + sides, a + sides);
+        }
       }
     }
+    const last = start + (rows.length - 1) * sides;
+    for (let j = 1; j < sides - 1; j++)
+      faces.push(start, start + j + 1, start + j, last, last + j, last + j + 1);
   }
-  const last = (rings.length - 1) * sides;
-  for (let j = 1; j < sides - 1; j++)
-    faces.push(0, j + 1, j, last, last + j, last + j + 1);
+  sweep(rings, ([x, z, side, grip], cos, sin) => {
+    // Lateral branches grow out of a flat seat on the main body.
+    const across = loft.branches_mm
+      ? T.MathUtils.clamp(sin / Math.cos((2 * Math.PI) / sides), -1, 1)
+      : sin;
+    const down =
+      loft.branches_mm && cos > 0
+        ? Math.min(1, cos / Math.cos((2 * Math.PI) / sides))
+        : cos;
+    return [
+      x + (axis === "z" ? side * cos : 0),
+      grip * across,
+      z + (axis === "x" ? side * down : 0),
+    ];
+  });
+  for (const branch of loft.branches_mm ?? []) {
+    sweep(branch, ([x, y, z, rx, rz], cos, sin) => [
+      x + rx * cos,
+      y,
+      z + rz * sin,
+    ]);
+  }
   const mesh = new T.BufferGeometry();
   mesh.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
   mesh.setIndex(faces);

@@ -72,7 +72,7 @@ def render(renderer, spec, destination=DIRECTORY, *, review_dir=None):
     check_views(
         destination,
         light,
-        (("", (0.57, -1, 0.51)), ("-top", (-0.56, 0.38, 1.35))),
+        (("", (-0.53, -1, 0.92) if spec.food=="ginger" else (0.57, -1, 0.51)), ("-top", (-0.56, 0.38, 1.35))),
         floor=True,
         distance=0.29,
         margin=1.34,
