@@ -321,6 +321,19 @@ def test_backed_peeler_uses_the_same_handle_and_edge_in_both_modes():
     assert data["surface"] == hashlib.sha256(_glb(ra.load_variant("carrot", "bolero"))).hexdigest()
 
 
+@pytest.mark.parametrize("yaw", [0.0, np.pi / 4, 1.88])
+def test_backed_peeler_lands_on_the_palm_without_twisting(yaw):
+    pytest.importorskip("robophysics")
+    tool = ra.simulation_asset(swivel_peeler.OXO)
+    pose = ra.Place("tool", tool, (0, 0, 0.01), yaw=yaw)
+    world = ra.make_world([pose])
+    start = pose.interaction_points(world)
+    world.step(steps=240)
+    # The eyer is 127 mm from the pinch. It amplifies a tilt at the grip.
+    for key, point in pose.interaction_points(world).items():
+        np.testing.assert_allclose(point - start[key], [0, 0, -0.01], atol=2e-6)
+
+
 def test_backed_peeler_seats_the_pins_without_blocking_the_eyer_or_slot():
     tm, all_parts, j = shaft_clearance(swivel_peeler.OXO, 0.00028)
     root = swivel_peeler.ROOT

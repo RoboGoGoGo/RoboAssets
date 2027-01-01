@@ -65,7 +65,8 @@ GRIP = soft_grip.Mold(
     land=(34, 38, 40, 52, 56, LAND, 70, 72),
     shoulder=(104.76, 105.92, 106.46, 106.82, 107),
     chamfer=((10.25, 11.22), (12.23, 9.97)),
-    taper=(30, 40, 53, 56, LAND, 70, 73, 85, 94, 100, 101.76, 103, 105, 107),
+    # A single underside from 40 to 69 mm avoids duplicate floor contacts.
+    taper=(30, 40, 69, 70, 72, 73, 85, 94, 100, 101.76, 103, 105, 107),
     floor=-12.7,
 )
 
@@ -282,7 +283,7 @@ def _triangles(tiles):
 
 def blocks():
     """Keep the grip hole, blade slot and eyer open at the working fidelity."""
-    for group in soft_grip.blocks(GRIP):
+    for group in soft_grip.blocks(GRIP, pad=LAND):
         yield group.reshape(-1, 3) - ROOT, 0
     rail = _back(True)
     for i in range(len(rail) - 1):

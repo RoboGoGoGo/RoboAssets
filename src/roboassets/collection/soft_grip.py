@@ -162,7 +162,7 @@ def _taper(mold, y):
         yield rings[i : i + 2]
 
 
-def blocks(mold=Y_GRIP):
+def blocks(mold=Y_GRIP, *, pad=None):
     """Open peg passage and continuous pad contact across the fin crests."""
     yield from _taper(mold, [0, 0.18, 0.88, 2.53, 4.25, 7.1, 10, mold.eye - BORE])
     for side in (-1, 1):
@@ -183,7 +183,23 @@ def blocks(mold=Y_GRIP):
         rings = np.array(rings)
         for i in range(len(rings) - 1):
             yield rings[i : i + 2]
-    yield from _taper(mold, [mold.eye + BORE, *mold.taper])
+    for pair in _taper(mold, [mold.eye + BORE, *mold.taper]):
+        if pad is None or not pair[0, 0, 1] < pad < pair[1, 0, 1]:
+            yield pair
+            continue
+        # The straight grip has a uniform cross section across the palm.
+        # Leave the flat underside continuous and subdivide just the sides
+        # to distribute the load across the two 12 mm finger pads.
+        bottom = pair.shape[1] // 2
+        yield pair[:, bottom - 2 : bottom + 3]
+        sides = np.concatenate((pair[:, : bottom - 1], pair[:, bottom + 2 :]), axis=1)
+        previous = sides[0]
+        for y in (pad - 6, pad - 3, pad, pad + 3):
+            ring = previous.copy()
+            ring[:, 1] = y
+            yield np.stack((previous, ring))
+            previous = ring
+        yield np.stack((previous, sides[1]))
 
 
 def emboss(index, mold=Y_GRIP):

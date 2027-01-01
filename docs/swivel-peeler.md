@@ -31,7 +31,7 @@ The grip has 13 flexible-looking ribs on either side, a recessed hanging hole an
 
 ## Handling and use
 
-- **GGG** gives the complete rigid tool with 642 convex contact pieces at L1. A 10 mm peg fits the hanging hole. A 47 × 4.71 × 5.6 mm gauge clears the blade slot and a 7 mm ball enters the eyer. In a free lift, two 12 mm pads raised the handle 79.89 mm and set it down within 0.05 mm of its starting location. There was no welded grip.
+- **GGG** gives the complete rigid tool with 646 convex contact pieces at L1. A 10 mm peg fits the hanging hole. A 47 × 4.71 × 5.6 mm gauge clears the blade slot and a 7 mm ball enters the eyer. In a free lift, two 12 mm pads raised the handle 79.93 mm and set it down within 0.03 mm of its starting location. There was no welded grip. The contact mesh keeps the flat underside continuous under the pads. Across 13 starting angles, the largest position error on any site after a 10 mm drop was under 0.001 mm.
 - **Swivel GGG** fixes the handle and gives the blade a passive 25° joint at L2. Across 51 poses, the blade and pins stayed at least 0.286 mm from the frame. Grip ribs are rigid and the eyer has a contact point. The fixture omits eye removal.
 
 **Peel test** guides the inverted handle through a 33 mm stroke. MuJoCo solves the passive joint and 31 bends in a pre-cut 11 × 40 × 0.7 mm skin strip at 10 kHz. The blade moved from 16.1° to 8.3° from its first stop, the tip of the strip rose 6.46 mm, and maximum simulated overlap was 0.030 mm. [All 20 friction and stiffness trials](reviews/swivel-peeler-trials.csv) completed the stroke.
