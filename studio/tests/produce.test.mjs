@@ -5,6 +5,7 @@ import { test } from "node:test";
 import * as T from "three";
 import { observe } from "../src/observation.ts";
 import { replaceItems } from "../src/kitchenView.ts";
+import { stockRoom } from "../src/kitchenItems.ts";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
 import {
   changeFruit,
@@ -23,7 +24,8 @@ function stock(extra = "") {
   const plan = lib.plans.find(
     (p) => p.template === selection.template && p.size === selection.size,
   );
-  return produceSlots(lib, arrangePlan(plan, selection), selection);
+  const layout = stockRoom(lib, arrangePlan(plan, selection), selection.swaps);
+  return produceSlots(lib, layout.plan, selection);
 }
 
 test("match Python by placement, keeping each shelf and board choice independent", () => {
@@ -35,6 +37,8 @@ test("match Python by placement, keeping each shelf and board choice independent
     apple: "long_pear",
     tomato_2: "cocoa",
     lemon_2: "lisbon",
+    shallot_2: "globe_radish",
+    apple_2: "winter_satsuma",
   };
   assert.deepEqual(pins(slots), expected);
   assert.equal(slots.find((s) => s.name === "apple").choice.food, "pear");
@@ -42,6 +46,14 @@ test("match Python by placement, keeping each shelf and board choice independent
   assert.deepEqual(selected, { ...expected, tomato: "roma" });
   const encoded = new URLSearchParams(slotParams(selected));
   assert.deepEqual(pins(stock(encoded.toString())), selected);
+  const swapped = pins(
+    stock("swap.apple=kiwi&pick.apple=gold_kiwi&pick.apple_2=ueno"),
+  );
+  assert.deepEqual(swapped, {
+    ...expected,
+    apple: "gold_kiwi",
+    apple_2: "ueno",
+  });
   const shuffled = changeFruit(slots);
   for (const { name, options } of slots) {
     assert.ok(options.includes(shuffled[name]));

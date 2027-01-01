@@ -13,9 +13,9 @@ from roboassets.fresh import _ITEMS
 DIRECTORY = Path(__file__).resolve().parents[1] / "studio/public/produce"
 
 
-def backdrop(scene):
+def backdrop(scene, depth=1.0):
     scene.add(
-        rg.box((1.0, 1.0, 0.01)),
+        rg.box((1.0, depth, 0.01)),
         rg.Material((218, 216, 206), 0.68),
         rg.pose((0, 0, -0.005)),
         instance=99,
@@ -174,6 +174,62 @@ def bulbs_comparison():
     view.save(DIRECTORY.parents[2] / "docs/bulbs.webp", quality=95)
 
 
+def market_comparison():
+    """Compare both replacements with the installed item in one metric view."""
+    groups = {
+        "citrus": ("juicing_orange", "satsuma", "white_grapefruit", "cantaloupe", "pomegranate"),
+        "fruit": ("apricot", "peach", "fig", "passion_fruit", "kiwi", "persimmon"),
+        "roots": ("radish", "beetroot", "kohlrabi", "chestnut_mushroom"),
+        "squash": ("eggplant", "butternut_squash"),
+    }
+    for label, names in groups.items():
+        # Align each variety with its original. The two tall groups need the
+        # full side profile, so stand those side by side in a single row.
+        items = []
+        single = label == "squash"
+        row_gap = 0.194 if label == "citrus" else 0.139
+        dx, gap, height = 0, 0.019, 0
+        for name in names:
+            original = ra.load(name, fidelity="L1")
+            models = [original, *(s.build() for s in _ITEMS if s.food == name)]
+            sizes = np.array([np.ptp(m.bounds, axis=0) for m in models])
+            height = max(height, max(sizes[:, 2]))
+            for i, model in enumerate(models):
+                width = sizes[i, 0] if single else max(sizes[:, 0])
+                y = 0 if single else (1 - i) * row_gap
+                x = dx + width / 2
+                items.append(ra.Place(model.specimen or name, model, (x, y, 0)))
+                if single or i == len(models) - 1:
+                    dx += width + gap
+            if single:
+                dx += gap
+        midpoint = (dx - gap * (1 + single)) / 2
+        items = [replace(p, center=(p.center[0] - midpoint, *p.center[1:])) for p in items]
+        native = ra.Visuals(
+            items,
+            light=rg.Light(
+                direction=(-0.38, -0.34, 1),
+                intensity=2.4,
+                radius=0.31,
+                softness=1.6,
+                fill=(0.17, 0.20, 0.22),
+                reflection=1.03,
+            ),
+        )
+        backdrop(native.scene, depth=3.0 if single else 1.0)
+        center = height * 0.47
+        extent = 0.272 if single else 1.68 * row_gap + max(0.125, height * 1.32)
+        camera = rg.Camera(
+            (0, -0.58, center + (0.148 if single else 0.657)),
+            (0, 0, center),
+            ortho_height=extent,
+            exposure=1.14,
+        )
+        renderer = rg.Renderer(1600, round(1600 * extent / (2 * midpoint + 0.05)), shadow_size=2048)
+        view = area_view(renderer, native, camera)
+        view.save(DIRECTORY.parents[2] / f"docs/market-{label}.webp", quality=95)
+
+
 def prep_scene():
     """Show three specimens on the same kitchen support plane, at full scale."""
     board = ra.load("cutting_board", fidelity="L1")
@@ -209,6 +265,7 @@ def prep_scene():
 
 if __name__ == "__main__":
     prep_scene()
+    market_comparison()
     bulbs_comparison()
     catalog_comparison()
     comparison()

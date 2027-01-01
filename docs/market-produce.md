@@ -1,0 +1,78 @@
+# Whole produce at kitchen scale
+
+[Open the stocked kitchen](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&swap.apple=kiwi&pick.apple=gold_kiwi&pick.tomato=roma&swap.soup_tin=lentil_soup_tin&swap.drawers__drawer_2_bottom__m124_m80=dinner_fork&swap.pbr_frying_pan=pbr_steel_wok&swap.pbr_steel_wok=pbr_klippfisk_saucepan&swap.pbr_cast_iron_skillet=pbr_vardagen_casserole&swap.drawers__drawer_1_bottom__m86_0=pbr_silicone_spatula&swap.shallot=chestnut_mushroom&pick.shallot=brown_cap&pick.apple_2=ueno&pick.shallot_2=white_tip) or load [the same recipe](../examples/townhouse-market.json) in Python. In **Fresh produce**, select a kitchen object and use **Find in kitchen**. A gold kiwi sits on the bottom refrigerator shelf, an open chestnut mushroom on a counter and a Roma tomato on the board. In **Swap an object** a single change can also replace the stock model, such as kiwi with peach.
+
+The [full catalog](../studio/data/produce.json) has 71 whole specimens across 27 foods. The 34 choices here cover 17 additional foods. All 25 stock models in the `produce` family and all four in `fresh_produce` now have a compatible specimen. A named cultivar can have just one eligible specimen. The separate `market_food` collection includes items such as broccoli and bananas with their own shapes and handling constraints.
+
+```python
+from pathlib import Path
+import json
+import roboassets as ra
+
+recipe = json.loads(Path("examples/townhouse-market.json").read_text())
+info = ra.kitchen_options(**recipe)
+print(info["apple"]["installed"])  # kiwi
+print([s["key"] for s in info["apple"]["specimens"]])
+
+# Switch the fridge ingredient, then select a specimen that fits the new ingredient.
+swaps = {**recipe["swaps"], "apple": "peach"}
+produce = {**recipe["produce"], "apple": "white_peach"}
+changed = ra.kitchen_recipe(**{**recipe, "swaps": swaps, "produce": produce})
+assert changed["produce"]["tomato"] == "roma"
+room = ra.kitchen(**changed)
+assert room.recipe() == changed
+```
+
+Use `produce=True` to sample instead of providing the keys. Keep the resolved recipe and the asset revision for replay. A slot is named for its original position and may hold a different ingredient. Kitchen swaps do not automatically qualify new task targets. See [filtering by grip and mass](fresh.md#choose-a-target-for-a-task) and [kitchen fit checks](kitchen-swaps.md#what-fit-means).
+
+## Compare original and replacement
+
+Each photo uses a fixed camera, common lighting and one support plane. The first three photos show the original grocery models in the back row and both alternatives in front. Compare sizes within each photo. The dimensions below are estimated **diameter × total height** in millimetres, including any tip above the body.
+
+### Citrus, cantaloupes and pomegranates
+
+![Original citrus, melon and pomegranate behind two complete rows of replacements](market-citrus.webp)
+
+| Ingredient | Middle row | Front row | Reference and visual cues |
+| --- | --- | --- | --- |
+| Juicing orange | `valencia` 62 × 67 | `salustiana` 67 × 64 | [Valencia](https://citrusvariety.ucr.edu/crc3031) and [Salustiana](https://citrusvariety.ucr.edu/crc3868) informed the different shoulder height, peel pores and leaf button. |
+| Satsuma | `ueno` 63 × 44 | `winter_satsuma` 65 × 48 | [Ueno](https://citrusvariety.ucr.edu/crc4223) and [Lange](https://citrusvariety.ucr.edu/ippn108) informed the flattened rind and broader lobes. |
+| White grapefruit | `marsh` 95 × 82 | `pale_grapefruit` 88 × 84 | [Marsh](https://citrusvariety.ucr.edu/crc1565) and [Frost Marsh](https://citrusvariety.ucr.edu/crc3184) informed the pale, freckled skin. Check citrus diameters against the [UNECE size bands](https://unece.org/fileadmin/DAM/trade/agr/standard/standard/fresh/FFV-Std/English/14_CitrusFruit.pdf#page=8). |
+| Cantaloupe | `netted_melon` 124 × 126 | `petit_gris` 114 × 111 | [Sugar Cube](https://www.johnnyseeds.com/vegetables/melons/cantaloupe-muskmelon/sugar-cube-f1-melon-seed-4399.54.html) informed the dense, raised cork pattern. [Petit Gris fruit](https://www.threshseed.com/products/petite-gris-de-rennes) has a golden cast and light ribs. [Harvest mass](https://www.marysheirloomseeds.com/products/petit-gris-de-rennes-melon) guided the smaller fruit. |
+| Pomegranate | `ruby_pomegranate` 87 × 92 | `dark_pomegranate` 77 × 83 | [Fruit size by harvest](https://hrcak.srce.hr/en/file/476705#page=4) provided a scale reference. The hollow flowers have different tooth counts. The smaller fruit is below the cited annual means. |
+
+### Stone fruit, figs, passion fruit, kiwis and persimmons
+
+![Two rows of fruit on the same plane as the six original grocery items](market-fruit.webp)
+
+| Ingredient | Middle row | Front row | Reference and visual cues |
+| --- | --- | --- | --- |
+| Apricot | `blush_apricot` 40 × 42 | `gold_apricot` 42 × 37 | [Apricot sizing](https://unece.org/fileadmin/DAM/trade/agr/standard/standard/fresh/FFV-Std/English/02_Apricots.pdf#page=5) and whole fruit photographs guided the seam between the cheeks and the shallow stem socket. |
+| Peach | `yellow_peach` 72 × 73 | `white_peach` 66 × 60 | [Peach diameter checks](https://www.ams.usda.gov/sites/default/files/media/Peach_Inspection_Instructions%5B1%5D.pdf#page=16). The seam indents the shoulder. Diffuse flecks approximate fuzz. |
+| Fig | `mission_fig` 41 × 54 | `green_fig` 47 × 49 | [Whole fig mass and proportions](https://krishikosh.egranth.ac.in/server/api/core/bitstreams/8b891a64-a536-4f3a-979a-5ce75b4925f8/content#page=56). A long dark neck contrasts with a broad, round green fruit. The cultivar names are descriptive. |
+| Passion fruit | `purple_passion` 48 × 56 | `ripe_passion` 50 × 51 | [UC Davis dimensions](https://postharvest.ucdavis.edu/ar/produce-facts-sheets/passion-fruit). One exterior has raised folds and creases, the other is smoother. Both are rigid. |
+| Kiwi | `green_kiwi` 51 × 63 | `gold_kiwi` 48 × 64 | [Hayward measurements](https://pubmed.ncbi.nlm.nih.gov/17710584/) and [green and gold kiwi skins](https://www.zespri.com/en-US/blogdetail/green-vs-gold-kiwifruit). Hair and lenticels use surface maps. |
+| Persimmon | `fuyu` 81 × 63 | `flat_persimmon` 76 × 53 | [Flat and round fruit types](https://ask.ifas.ufl.edu/publication/hs1493). Four curled sepals and a dry cut stalk meet the shoulder. |
+
+### Roots, swollen stems and mushrooms
+
+![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)
+
+| Ingredient | Middle row | Front row | Reference and visual cues |
+| --- | --- | --- | --- |
+| Radish | `globe_radish` 31 × 39 | `white_tip` 24 × 41 | [Market radishes](https://www.johnnyseeds.com/growers-library/vegetables/radishes/radishes-key-growing-information.html). The roots are trimmed and the white tip has a longer taper. |
+| Beetroot | `red_beet` 66 × 77 | `gold_beet` 61 × 69 | [Harvest diameters](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/harvesting-and-storing-home-garden-vegetables) and [golden beet photographs](https://www.johnnyseeds.com/vegetables/beets/specialty-beets/touchstone-gold-beet-seed-2818.html). The roots retain skin scars and cut petioles. |
+| Kohlrabi | `green_kohlrabi` 86 × 78 | `violet_kohlrabi` 80 × 79 | [Harvest size](https://cales.arizona.edu/crops/public/docs/Azkohlrabi.pdf#page=3). The swollen stem has cut stalks on the shoulders as well as the top. |
+| Chestnut mushroom | `brown_button` 36 × 33 | `brown_cap` 47 × 37 | [UC Davis cap sizes](https://postharvest.ucdavis.edu/produce-facts-sheets/mushroom). Compare the closed rim with the exposed underside. Gills use a map. The contact hull fills the undercut. |
+
+### Eggplants and winter squash
+
+![The original eggplant beside two replacements, followed by the original squash and two replacements](market-squash.webp)
+
+Here the original starts each group of three. The two eggplants are `aubergine` (80 × 162) and `violet_eggplant` (55 × 176). Compare the shoulder taper and the length of the calyx with these [variety photographs](https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dwd42f7747/assets/information/eggplant-varieties-comparison-chart.pdf#page=1). The two squash are `butternut` (107 × 210) and `honeynut` (87 × 161). The second has a narrower neck, orange skin and residual green streaks. [Honeynut weight and photographs](https://www.johnnyseeds.com/vegetables/squash/winter-squash/honeynut-organic-butternut-squash-seed-3365G.51.html) informed its size and color.
+
+## What was verified
+
+* The [individual records](reviews/market-produce.csv) include reference IDs, mass, hand contact span and height, filled collision volume, triangle count and SHA-256 digests. The [photo index](reviews/market-photos.csv) identifies reference pages and the exact images inspected. Photographs served as family or cultivar references only. All models and textures are procedural.
+* Each replacement fits its own source model at native scale. The 34 exported GLBs were checked for closed shells, attachment, local dimensions, support height and matching native camera views. The paired GGG files round-trip. The [release checks](fresh.md#recheck-a-release) cover the two camera angles and stable placement in RoboPhysics.
+* All dimensions, masses and contact parameters are estimates. The grip width spans opposite sides at the broadest cross-section. Stem details are visual. Collision uses a rigid convex envelope. The tests do not establish how real produce rolls, deforms, cuts or bruises, or whether a given robot can lift it.

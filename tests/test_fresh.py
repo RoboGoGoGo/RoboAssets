@@ -13,8 +13,41 @@ import roboassets as ra
 from roboassets.fresh import _FAMILY, _ITEMS, slot_choices
 from roboassets.fruit_surface import surface
 from roboassets.kitchen_design import ORDER, SIZES, plan_seed
+from roboassets.surface_maps import surface_key
 
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
+
+
+def test_whole_foods_cover_the_stock_index():
+    items = json.loads((STUDIO / "data/kitchen-items.json").read_text())
+    for model, info in items.items():
+        if info["family"] in ("produce", "fresh_produce"):
+            assert slot_choices(ra.load(model, fidelity="L1")), model
+    # A meridian can describe several varieties of one crop. It must not
+    # accidentally replace a different food when their everyday names overlap.
+    families = {}
+    for sample in _ITEMS:
+        assert families.setdefault(sample.shape, sample.food) == sample.food
+
+
+def test_market_recipe_keeps_old_pins_and_installs_only_the_requested_food():
+    folder = STUDIO.parent / "examples"
+    old = json.loads((folder / "townhouse-stock.json").read_text())
+    # Expanding the catalog cannot silently add the new second-shelf fruit
+    # to a kitchen with six explicitly named specimens.
+    assert len(old["produce"]) == 6
+    original = ra.kitchen(**old)
+    assert {p.name: p.asset.specimen for p in original.places if p.asset.specimen} == old["produce"]
+    saved = json.loads((folder / "townhouse-market.json").read_text())
+    room = ra.kitchen(**saved)
+    assert room.recipe() == saved
+    assert len(saved["produce"]) == 8
+    assert {p.name: p.asset.specimen for p in room.places if p.asset.specimen} == saved["produce"]
+    assert saved["produce"]["apple"] == "gold_kiwi"
+    assert saved["produce"]["shallot"] == "brown_cap"
+    options = ra.kitchen_options(**saved)
+    assert {s["key"] for s in options["apple"]["specimens"]} == {"gold_kiwi", "green_kiwi"}
+    assert options["apple"]["installed"] == "kiwi"
 
 
 def test_food_filters_and_seed_order():
@@ -58,8 +91,12 @@ def test_whole_produce(item):
     assert ra.ggg.loads(ra.ggg.dumps(a)) == a
     contact = ra.Place("fruit", a).interaction_points()
     assert set(contact) == {"left_side", "right_side"}
+    assert surface_key(a, a.parts[0]) is None
+    vertices = []
     for part in a.parts[1:]:
+        assert surface_key(a, part) == item.key
         v, f, n, uv, (base, *_) = surface(item.key, part)
+        vertices.append(v + part.center)
         assert np.all(np.abs(v) <= part.half + 1e-8)
         assert np.isfinite(v).all() and np.isfinite(n).all()
         assert np.linalg.norm(n, axis=1) == pytest.approx(np.ones(len(n)))
@@ -72,6 +109,8 @@ def test_whole_produce(item):
                     [sign * item.diameter_mm / 2, 0, item.grip_height_mm]
                 )
                 assert min(np.linalg.norm(v + part.center - contact[name], axis=1)) < 1e-8
+    points = np.vstack(vertices)
+    np.testing.assert_allclose([points.min(0), points.max(0)], a.bounds, atol=1e-6)
 
 
 def test_filled_hulls_are_convex_and_versioned():

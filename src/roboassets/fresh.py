@@ -22,6 +22,23 @@ _FOODS = {
     "lime": ("lime",),
     "plum": ("plum",),
     "avocado": ("avocado", "hass_avocado"),
+    "juicing_orange": ("juicing_orange",),
+    "satsuma": ("satsuma",),
+    "white_grapefruit": ("white_grapefruit",),
+    "apricot": ("apricot",),
+    "peach": ("peach",),
+    "fig": ("fig",),
+    "passion_fruit": ("passion_fruit",),
+    "kiwi": ("kiwi",),
+    "persimmon": ("persimmon",),
+    "pomegranate": ("pomegranate",),
+    "eggplant": ("eggplant",),
+    "butternut_squash": ("butternut_squash",),
+    "beetroot": ("beetroot",),
+    "radish": ("radish",),
+    "kohlrabi": ("kohlrabi",),
+    "chestnut_mushroom": ("chestnut_mushroom",),
+    "cantaloupe": ("cantaloupe",),
 }
 _FAMILY = {alias: family for family, aliases in _FOODS.items() for alias in aliases}
 # A named cultivar is a narrower request than the generic ingredient.
@@ -129,6 +146,40 @@ _ITEMS = (
     Specimen("long_shallot", "Long rose shallot", "shallot", "elongated", "rose", 30, 54, 13, 21, (172, 78, 60), .52, 3, .044),
     Specimen("copper_shallot", "Copper shallot", "shallot", "teardrop", "copper", 32, 44, 12, 19, (179, 93, 51), .49, 4, .038),
     Specimen("button_shallot", "Round shallot", "shallot", "button", "gold", 31, 30, 7, 14, (183, 104, 54), .48, 5, .022),
+    Specimen("valencia", "Oval Valencia orange", "juicing_orange", "valencia", "orange", 62, 66, 1, 123, (243, 125, 10), .39, 9, .011),
+    Specimen("salustiana", "Round sweet orange", "juicing_orange", "salustiana", "gold", 67, 63, 1, 137, (245, 152, 21), .36, 10, .009),
+    Specimen("ueno", "Low Ueno satsuma", "satsuma", "ueno", "orange", 63, 43, 1, 82, (239, 122, 10), .38, 10, .022),
+    Specimen("winter_satsuma", "Full satsuma", "satsuma", "mandarin", "orange", 65, 47, 1, 95, (245, 137, 13), .31, 11, .017),
+    Specimen("marsh", "Yellow Marsh grapefruit", "white_grapefruit", "marsh", "yellow", 95, 81, 1, 347, (228, 202, 77), .42, 12, .008),
+    Specimen("pale_grapefruit", "Pale white grapefruit", "white_grapefruit", "grapefruit", "cream", 88, 83, 1, 301, (239, 204, 133), .44, 9, .009),
+    Specimen("blush_apricot", "Blushed apricot", "apricot", "apricot", "orange", 40, 42, 0, 34, (250, 159, 59), .57),
+    Specimen("gold_apricot", "Round apricot", "apricot", "round_apricot", "gold", 42, 37, 0, 32, (244, 179, 58), .54),
+    Specimen("yellow_peach", "Yellow peach", "peach", "peach", "red", 72, 73, 0, 185, (250, 177, 60), .6),
+    Specimen("white_peach", "Cream peach", "peach", "white_peach", "pink", 66, 60, 0, 130, (248, 215, 162), .65),
+    Specimen("mission_fig", "Dark fig", "fig", "mission", "purple", 41, 51, 3, 33, (68, 40, 66), .5, 8, .046),
+    Specimen("green_fig", "Green fig", "fig", "adriatic", "green", 47, 45, 4, 45, (164, 174, 60), .53, 9, .04),
+    Specimen("purple_passion", "Smooth passion fruit", "passion_fruit", "passion", "purple", 48, 56, 0, 53, (104, 46, 68), .37),
+    Specimen("ripe_passion", "Wrinkled passion fruit", "passion_fruit", "ripe_passion", "purple", 50, 51, 0, 49, (81, 35, 61), .49, 8, .024),
+    Specimen("green_kiwi", "Fuzzy kiwifruit", "kiwi", "hayward", "brown", 51, 63, 0, 88, (154, 105, 63), .77),
+    Specimen("gold_kiwi", "Gold kiwifruit", "kiwi", "gold_kiwi", "gold", 48, 64, 0, 77, (174, 130, 61), .45),
+    Specimen("fuyu", "Fuyu persimmon", "persimmon", "fuyu", "orange", 81, 58, 5, 201, (232, 89, 14), .3, 4, .046),
+    Specimen("flat_persimmon", "Flat persimmon", "persimmon", "flat_kaki", "orange", 76, 49, 4, 147, (244, 128, 18), .29, 4, .073),
+    Specimen("ruby_pomegranate", "Red pomegranate", "pomegranate", "pomegranate", "red", 87, 80, 12, 292, (164, 30, 42), .35, 6, .046),
+    Specimen("dark_pomegranate", "Dark pomegranate", "pomegranate", "dark_pomegranate", "burgundy", 77, 74, 9, 215, (74, 22, 32), .3, 5, .035),
+    Specimen("aubergine", "Black eggplant", "eggplant", "aubergine", "purple", 80, 141, 21, 374, (44, 23, 48), .22, 4, .03),
+    Specimen("violet_eggplant", "Long violet eggplant", "eggplant", "long_eggplant", "violet", 55, 158, 18, 239, (104, 39, 116), .25, 5, .022),
+    Specimen("butternut", "Butternut squash", "butternut_squash", "butternut", "tan", 107, 199, 11, 934, (211, 164, 100), .55, 9, .014),
+    Specimen("honeynut", "Honeynut squash", "butternut_squash", "honeynut", "ochre", 87, 151, 10, 486, (206, 117, 40), .51, 8, .021),
+    Specimen("red_beet", "Red beet", "beetroot", "beet", "burgundy", 66, 67, 10, 145, (110, 42, 51), .64, 7, .041),
+    Specimen("gold_beet", "Golden beet", "beetroot", "gold_beet", "ochre", 61, 57, 12, 101, (191, 97, 27), .62, 6, .035),
+    Specimen("globe_radish", "Red globe radish", "radish", "radish", "red", 31, 32, 7, 14, (207, 33, 58), .34, 5, .02),
+    Specimen("white_tip", "White-tip radish", "radish", "white_tip", "pink", 24, 35, 6, 11, (222, 43, 72), .37, 5, .014),
+    Specimen("green_kohlrabi", "Green kohlrabi", "kohlrabi", "green_kohlrabi", "green", 86, 67, 11, 266, (181, 203, 107), .48, 7, .032),
+    Specimen("violet_kohlrabi", "Purple kohlrabi", "kohlrabi", "violet_kohlrabi", "purple", 80, 70, 9, 218, (113, 61, 112), .44, 8, .035),
+    Specimen("brown_button", "Closed chestnut mushroom", "chestnut_mushroom", "closed_cap", "tan", 36, 33, 0, 15, (171, 123, 84), .63),
+    Specimen("brown_cap", "Open chestnut mushroom", "chestnut_mushroom", "open_cap", "brown", 47, 37, 0, 27, (126, 78, 52), .59),
+    Specimen("netted_melon", "Netted cantaloupe", "cantaloupe", "netted_melon", "tan", 124, 126, 0, 932, (165, 151, 82), .67, 10, .012),
+    Specimen("petit_gris", "Petit Gris cantaloupe", "cantaloupe", "ribbed_melon", "yellow", 114, 111, 0, 724, (215, 154, 43), .46, 10, .038),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}
@@ -207,7 +258,7 @@ def slot_choices(asset):
     return _fits(asset)
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=64)
 def _fits(asset):
     low, high = asset.bounds
     size = [round(float(v) * 1000, 6) for v in high - low]

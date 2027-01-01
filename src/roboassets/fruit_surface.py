@@ -50,6 +50,21 @@ def _skin(spec, part, coarse):
             if spec.food == "shallot":
                 grooves += 0.042 * (1 + np.cos(2 * angle + _angle(spec) + 1.2 * t)) * t
                 grooves += 0.057 * (1 + np.cos(angle + _angle(spec))) * t**2
+        if spec.food in ("peach", "apricot"):
+            # A single suture between the two cheeks. Pull in both the skin
+            # and the shoulder, leaving the contact meridian untouched.
+            crease = np.cos(angle + 1.30 - 0.38 * t)
+            grooves += 0.064 * np.exp(41 * (crease - 1)) + 0.026 * (1 + np.cos(2 * angle + 0.9))
+            z -= h * 0.045 * np.exp(13 * (crease - 1)) * t**5 * radius * free
+        if spec.food == "kiwi":
+            grooves += 0.048 * np.sin(angle) ** 2 + 0.006 * (1 + np.cos(angle * 12 + t * 5))
+        if spec.shape == "ripe_passion":
+            pleat = np.sin(10 * angle + 12 * t + 2 * np.sin(3 * angle - t * 9))
+            grooves += 0.037 * (1 + pleat) * (0.57 + 0.43 * np.cos(8 * angle - t * 18))
+        if spec.food == "eggplant":
+            grooves += (0.046 if spec.shape == "long_eggplant" else 0.017) * (
+                1 + np.sin(angle + t * 6)
+            )
         if spec.food == "plum":
             grooves += 0.068 * np.exp(26 * (np.cos(angle + 1.32 - 0.42 * t) - 1))
         if spec.food == "avocado":
@@ -166,11 +181,18 @@ def _paint(spec, color, distance, path):
         tint += bloom[..., None] * [40, 50, 63]
         roughness += 0.15 * bloom
         shade -= 0.15 * np.exp(48 * (np.cos(angle + 1.32 - 0.42 * level) - 1))
-    else:
+    elif spec.food == "avocado":
         bumps = np.tanh(pore * 0.8 + 0.65 * speck)
         relief += (0.49 if spec.shape == "hass" else 0.20) * bumps + 0.09 * grain
         shade += 0.14 * bumps + 0.10 * speck
         tint += (pore > 1.94)[..., None] * [31, 26, 5]
+    else:
+        _market_skin(
+            spec,
+            (level, rho, angle, v < distance[np.argmax(radius)]),
+            (cloud, speck, pore, grain, noise),
+            (tint, shade, roughness, relief),
+        )
     # Stem socket and blossom scar. The calyx sits inside the upper depression.
     top = v > 0.5
     scar = np.where(top, 0.088, 0.038)
@@ -178,6 +200,16 @@ def _paint(spec, color, distance, path):
         scar = np.where(top, 0.03, 0.082)
     if spec.bulb:
         scar = np.where(top, 0.094, 0.29 if spec.food == "garlic" else 0.17)
+    if spec.food == "cantaloupe":
+        scar = np.where(top, 0.119, 0.058)
+    elif spec.food == "chestnut_mushroom":
+        scar = 0
+    elif spec.food == "kiwi":
+        scar = np.where(top, 0.18, 0.063)
+    elif spec.food in ("beetroot", "radish", "kohlrabi"):
+        scar = np.where(top, 0.16, 0.09)
+    elif spec.food == "butternut_squash":
+        scar = np.where(top, 0.13, 0.12)
     patch = rho < scar * (1 + 0.08 * speck)
     tint[patch] = (148, 103, 55)
     shade -= 0.21 * np.exp(-rho * 8) + 0.065 * patch
@@ -191,6 +223,171 @@ def _paint(spec, color, distance, path):
         np.uint8(np.clip(np.rint(x), 0, 255))
         for x in (shade[..., None] * tint, 127.5 * (1 + normals), 255 * metal_rough)
     )
+
+
+def _market_skin(spec, coordinates, fields, maps):
+    """Paint the local surface. Field frequencies wrap once around the fruit."""
+    z, r, a, below = coordinates
+    cloud, fleck, grain, dust, noise = fields
+    tint, shade, roughness, relief = maps
+
+    def glaze(amount, rgb):
+        tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
+
+    if spec.food in ("juicing_orange", "satsuma", "white_grapefruit"):
+        # Citrus oil glands are small pits bordered by a softer, shiny rim.
+        pits = np.clip(grain - 0.55, 0, 1)
+        ridge = (0.5 + 0.5 * np.cos(a * spec.ribs + 0.36 * cloud)) ** 4
+        relief += 0.16 * grain - 0.49 * pits**2 + 0.039 * dust + 0.12 * ridge * z**3
+        shade += 0.032 * fleck - 0.078 * pits - 0.064 * ridge * z**4
+        roughness += 0.14 * pits
+        glaze(0.46 * z**9 * (1 + 0.27 * cloud), (139, 148, 33))
+        glaze(0.32 * (grain > 1.84), (252, 223, 115))
+        if spec.food == "white_grapefruit":
+            glaze((dust > 2.27) * np.maximum(fleck, 0), (139, 69, 24))
+            glaze(0.13 * np.maximum(0, np.sin(a + 1.12) + cloud * 0.4), (244, 127, 76))
+        if spec.food == "satsuma":
+            glaze(0.14 * cloud - 0.08 * fleck, (233, 84, 0))
+    elif spec.food == "cantaloupe":
+        # The pale cork forms a network of fine fissures raised above the rind.
+        # Two crossing fields break up the long vertical ridges near the poles.
+        rib = np.exp(17 * (np.cos(a * spec.ribs + 0.76 * z + 0.33 * np.sin(3 * a)) - 1))
+        if spec.shape == "netted_melon":
+            longitudinal = noise(79, 21) + 0.14 * grain
+            transverse = noise(36, 49) - 0.11 * dust
+            line = np.minimum(abs(longitudinal), abs(transverse) + 0.067 * fleck)
+            cork = np.clip(1.39 - 5.1 * line, 0, 1) * np.minimum(1, r * 3.8)
+            glaze(0.34 * cloud + 0.28 * fleck, (108, 113, 62))
+            glaze(cork, (239, 211, 155))
+            relief += 0.61 * cork + 0.10 * grain
+            shade += 0.057 * dust
+        else:
+            patches = 0.63 * cloud + 0.41 * fleck + 0.15 * grain
+            glaze(patches - 0.85 + z**8 * 0.98, (93, 115, 48))
+            glaze(0.62 * rib + 0.2 * patches, (217, 195, 93))
+            glaze((grain > 1.76) * 0.66, (114, 78, 24))
+            glaze((dust < -1.73) * 0.65, (244, 220, 162))
+            shade -= 0.087 * rib
+            relief += 0.074 * grain + 0.052 * fleck - 0.19 * rib
+    elif spec.food in ("peach", "apricot"):
+        # Blush follows exposure around the stone. Pale flecks and a diffuse
+        # fuzz break up the red cheek without changing the measured radius.
+        seam = np.exp(41 * (np.cos(a + 1.30 - 0.38 * z) - 1))
+        amount = (
+            0.25 + 0.66 * np.cos(a + 0.54) + 0.27 * z + 0.16 * cloud + 0.08 * fleck + 0.06 * grain
+        )
+        if spec.food == "apricot":
+            amount *= 0.44 if spec.key == "blush_apricot" else 0.11
+        red = (198, 43, 49) if spec.key == "white_peach" else (183, 34, 28)
+        glaze(amount, red)
+        glaze(0.17 * np.maximum(dust - 0.54, 0), (249, 218, 172))
+        roughness += 0.14 + 0.026 * dust
+        shade += 0.02 * dust - 0.108 * seam
+        relief += 0.055 * dust + 0.057 * seam
+    elif spec.food == "fig":
+        veins = noise(98, 4) + 0.47 * noise(162, 8)
+        stem_color = (137, 145, 47) if spec.key == "mission_fig" else (101, 135, 32)
+        glaze(z**4 * (1 + 0.22 * veins), stem_color)
+        glaze(0.17 * veins + 0.07 * cloud, (215, 185, 118))
+        glaze((grain > 1.52) * 0.56, (241, 211, 144))
+        relief += 0.09 * veins + 0.029 * grain
+        shade += 0.05 * veins - 0.11 * (1 - z) ** 4
+        glaze((1 - z) ** 12, (124, 57, 62))
+    elif spec.food == "passion_fruit":
+        creases = np.exp(-7 * (noise(25, 13) + 0.2 * fleck) ** 2)
+        if spec.shape == "ripe_passion":
+            shade -= 0.21 * creases
+            relief -= 0.86 * creases
+            roughness += 0.05 * creases
+        glaze((grain > 1.34) * 0.64, (211, 169, 127))
+        glaze(0.16 * fleck + 0.1 * cloud, (155, 102, 76))
+        relief += 0.082 * grain
+    elif spec.food == "kiwi":
+        # Matt, streaked hairs on the green variety. A golden fruit has
+        # a smoother cuticle and dark lenticels around the shoulder.
+        hair = noise(345, 71)
+        fuzzy = spec.shape == "hayward"
+        glaze(np.maximum(hair, 0) * (0.23 if fuzzy else 0.06), (235, 192, 131))
+        glaze((grain > 1.28) * 0.65, (95, 56, 29))
+        shade += 0.044 * hair + 0.029 * fleck + 0.038 * dust
+        roughness += 0.06 * hair
+        relief += 0.13 * grain + (0.16 if fuzzy else 0.035) * hair
+    elif spec.food == "persimmon":
+        glaze(z**6 * (0.8 + 0.24 * cloud), (247, 178, 57))
+        glaze(0.23 * cloud, (205, 64, 4))
+        flecks = (dust > 2.34) * np.maximum(0.2, z**4 + 0.5 * fleck)
+        glaze(flecks, (92, 51, 23))
+        relief += 0.05 * grain
+        roughness += 0.074 * fleck
+    elif spec.food == "pomegranate":
+        stipple = noise(74, 40) + 0.4 * grain
+        glaze(
+            0.085 + 0.129 * cloud + 0.096 * stipple,
+            (231, 147, 70) if spec.color == "red" else (131, 54, 38),
+        )
+        glaze(0.28 * (dust > 1.61), (245, 209, 146))
+        shade += 0.037 * grain + 0.034 * stipple
+        relief += 0.075 * grain + 0.044 * stipple
+        roughness += 0.13 * np.maximum(0, z - 0.4)
+    elif spec.food == "eggplant":
+        stripes = noise(54, 5) + 0.34 * noise(118, 8)
+        glaze(0.09 * stripes + 0.17 * z**3, (173, 91, 153))
+        glaze(z**10 * (1 + 0.21 * stripes), (177, 185, 114))
+        glaze(0.53 * (dust > 2.79), (213, 180, 146))
+        shade += 0.018 * stripes
+        roughness -= 0.07 * r
+    elif spec.food == "butternut_squash":
+        streak = noise(94, 5) + 0.34 * fleck
+        shade += 0.043 * streak
+        relief += 0.07 * streak + 0.04 * grain
+        glaze(0.28 * fleck + 0.12 * grain - 0.28, (242, 211, 153))
+        glaze(np.maximum(z**9, (1 - z) ** 8) * (0.37 + 0.19 * streak), (128, 102, 53))
+        if spec.key == "honeynut":
+            glaze(z**5 * (0.37 * streak + 0.38 * cloud), (75, 89, 35))
+    elif spec.food in ("beetroot", "radish", "kohlrabi"):
+        bands = np.cos(96 * z + 1.7 * cloud + 0.58 * fleck)
+        scratches = np.exp(14 * (bands - 1)) * np.maximum(fleck + 0.39, 0)
+        if spec.food == "beetroot":
+            glaze(0.19 * fleck + 0.13 * grain + 0.19, (117, 82, 54))
+            glaze(0.26 * scratches, (221, 165, 107))
+            glaze(0.7 * (1 - z) ** 6 + 0.09 * noise(51, 8), (113, 59, 42))
+            relief += 0.23 * fleck + 0.14 * grain + 0.26 * scratches
+            shade += 0.078 * grain + 0.15 * scratches
+        elif spec.food == "radish":
+            boundary = 0.42 if spec.key == "white_tip" else 0.12
+            glaze((boundary - z) * 10 + 0.46 * cloud + 0.17 * fleck, (245, 235, 209))
+            glaze(0.13 * scratches, (248, 185, 147))
+            glaze(z**9 * (0.63 + 0.27 * fleck), (111, 37, 58))
+            relief += 0.087 * scratches + 0.045 * grain
+            shade += 0.023 * fleck + 0.032 * grain
+        else:
+            violet = spec.color == "purple"
+            glaze(
+                0.11 * fleck + 0.07 * noise(101, 7) + 0.31 * z**4,
+                (173, 124, 159) if violet else (219, 230, 141),
+            )
+            glaze(np.maximum(0, 0.6 * cloud + 0.26 * fleck - 0.35) * z**8, (158, 162, 99))
+            glaze(0.36 * scratches + 0.18 * (1 - z) ** 3, (199, 151, 83))
+            relief += 0.084 * fleck + 0.12 * scratches
+    elif spec.food == "chestnut_mushroom":
+        stem = below & (r < 0.36)
+        collar = below & ~stem
+        fibers = noise(146, 12)
+        glaze(stem.astype(float), (230, 215, 186))
+        shade += 0.075 * fibers * stem
+        relief += 0.17 * fibers * stem
+        if spec.shape == "open_cap":
+            gills = np.cos(a * 104 + 0.34 * fleck)
+            glaze(collar.astype(float), (80, 47, 38))
+            shade += 0.34 * gills * collar
+            relief += 0.52 * gills * collar
+        else:
+            glaze(0.92 * collar, (185, 145, 108))
+        glaze(np.maximum(0, 0.3 * fleck + 0.11 * grain - 0.25) * ~below, (233, 201, 166))
+        shade += 0.026 * grain + 0.054 * fleck
+        relief += 0.087 * grain
+    else:
+        raise ValueError(f"Missing produce material for {spec.food!r}")
 
 
 def _angle(spec):
@@ -399,6 +596,10 @@ def surface(key, part, coarse=False):
         return _skin(spec, part, coarse)
     if part.name == "stem":
         return _neck(spec, part) if spec.bulb else _stalk(spec, part)
+    if part.name == "crown":
+        from .fruit_crowns import crown
+
+        return crown(spec, part, _angle(spec))
     if part.name == "roots":
         return _roots(spec, part)
     if part.name == "calyx":

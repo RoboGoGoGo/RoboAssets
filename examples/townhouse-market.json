@@ -1,0 +1,38 @@
+{
+  "produce": {
+    "tomato": "roma",
+    "lemon": "meyer",
+    "shallot": "brown_cap",
+    "apple": "gold_kiwi",
+    "tomato_2": "cocoa",
+    "lemon_2": "lisbon",
+    "shallot_2": "white_tip",
+    "apple_2": "ueno"
+  },
+  "swaps": {
+    "apple": "kiwi",
+    "soup_tin": "lentil_soup_tin",
+    "drawers__drawer_2_bottom__m124_m80": "dinner_fork",
+    "pbr_frying_pan": "pbr_steel_wok",
+    "pbr_steel_wok": "pbr_klippfisk_saucepan",
+    "pbr_cast_iron_skillet": "pbr_vardagen_casserole",
+    "drawers__drawer_1_bottom__m86_0": "pbr_silicone_spatula",
+    "shallot": "chestnut_mushroom"
+  },
+  "seed": 706812,
+  "stock": "breakfast",
+  "placement": 19,
+  "density": "tidy",
+  "household": 87,
+  "template": "townhouse_bar",
+  "size": "standard",
+  "finishes": {
+    "fronts": "white_oak",
+    "uppers": "white_oak",
+    "counter": "quartz",
+    "floor": "limestone",
+    "tile": "mist",
+    "hardware": "black",
+    "appliances": "graphite"
+  }
+}

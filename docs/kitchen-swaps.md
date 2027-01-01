@@ -29,7 +29,7 @@ print([m["model"] for m in shelf["choices"] if m["size_mm"][2] <= 90])
 
 `choices` describes models that fit this particular position. An empty list means the placement keeps its catalog model. `specimens` lists the whole produce that fits the installed model, with physical and appearance metadata for each fruit. A choice of model can change the list of specimens. `support` gives the supporting object and surface. `carrier` identifies a movable joint where applicable. The closed layout uses metres for `origin_m` and radians for `yaw_rad`.
 
-The [stock index](../studio/data/kitchen-items.json) covers 319 selectable catalog models and six more retained for replay. The 150 kitchen plans have 15,845 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 70 positions with alternatives and six produce placements. Two of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+The [stock index](../studio/data/kitchen-items.json) covers 319 selectable catalog models and six more retained for replay. The 150 kitchen plans have 15,845 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 70 positions with alternatives and eight produce placements. Four of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
 
 A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 134 models that declare two opposed grasp sites also supply `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
 
@@ -45,7 +45,7 @@ candidates = {
 ## Pin or sample
 
 ```python
-# Change only the board tomato and retain the other five choices.
+# Change the board tomato and retain the five other pins in the saved recipe.
 changed = {**recipe, "produce": {**recipe["produce"], "tomato": "vine"}}
 room = ra.kitchen(**changed)
 assert room.recipe() == changed

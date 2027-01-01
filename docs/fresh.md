@@ -13,6 +13,10 @@ Use [Swap an object](kitchen-swaps.md) to replace the installed model first. The
 
 ## Check the shapes
 
+![Generic fruit behind its alternatives in a shared camera view](market-fruit.webp)
+
+[Compare all 34 additional specimens with the stock models](market-produce.md). The four sheets share scale within each image. The guide includes the reference photographs, proportions, remaining limitations and a [townhouse recipe](../examples/townhouse-market.json) with eight produce selections.
+
 ![Original fruit behind new specimens at the same scale](fresh-comparison.webp)
 
 Both rows use the same camera, lighting and support plane. The back row contains the original catalog objects. The near row shows vine tomato, Gala apple, Bartlett pear, Eureka lemon, Persian lime, ruby plum and Hass avocado. [Compare the top views](fresh-comparison-top.webp) to see the tomato calyx, apple recess, pear neck, citrus ends, plum seam and pebbled avocado skin. All dimensions are estimates.
@@ -75,7 +79,7 @@ The kitchen `cutting_board` has a continuous top at 19 mm. Its rounded edge, fou
 
 ## Evidence and scope
 
-The 37 specimens across ten foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
+The 71 specimens across 27 foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
 
 | Food and keys | Reference for scale | Visual comparison and remaining limitations |
 | --- | --- | --- |

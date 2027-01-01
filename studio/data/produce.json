@@ -939,6 +939,856 @@
         "glb": "1505b857a5cb4c5478251cdda2af89eadde668c0b75e7c05d5b065be52198dc8",
         "ggg": "adc32e6d204f0bcaba121e0778ab74c087a5b81cf5da7830914c046e63487e8b"
       }
+    },
+    "valencia": {
+      "key": "valencia",
+      "label": "Oval Valencia orange",
+      "food": "juicing_orange",
+      "state": "whole",
+      "shape": "valencia",
+      "color": "orange",
+      "size_mm": [
+        62,
+        62,
+        67
+      ],
+      "mass_g": 123,
+      "grip_width_mm": 62,
+      "grip_height_mm": 34.32,
+      "source": "estimated",
+      "aliases": [
+        "juicing_orange"
+      ],
+      "roughness": 0.39,
+      "sha256": {
+        "glb": "348c5ce5840cce75b1069ec1b5cd54850f7c2d2a549a245c46e24845deff4539",
+        "ggg": "bf17fd475e8a356002f66349d4b3c43d2f322740073f332781027ada791c2048"
+      }
+    },
+    "salustiana": {
+      "key": "salustiana",
+      "label": "Round sweet orange",
+      "food": "juicing_orange",
+      "state": "whole",
+      "shape": "salustiana",
+      "color": "gold",
+      "size_mm": [
+        67,
+        67,
+        64
+      ],
+      "mass_g": 137,
+      "grip_width_mm": 67,
+      "grip_height_mm": 29.61,
+      "source": "estimated",
+      "aliases": [
+        "juicing_orange"
+      ],
+      "roughness": 0.36,
+      "sha256": {
+        "glb": "570fe02f52bef66e4e2c1f01d5c1254e86c8a322cb1351e1b54d372806a4be9f",
+        "ggg": "40dba55e0bb8f9f73cbb0083bc162a36d55268d69f1e03696a6780cb796ddfec"
+      }
+    },
+    "ueno": {
+      "key": "ueno",
+      "label": "Low Ueno satsuma",
+      "food": "satsuma",
+      "state": "whole",
+      "shape": "ueno",
+      "color": "orange",
+      "size_mm": [
+        63,
+        63,
+        44
+      ],
+      "mass_g": 82,
+      "grip_width_mm": 63,
+      "grip_height_mm": 19.35,
+      "source": "estimated",
+      "aliases": [
+        "satsuma"
+      ],
+      "roughness": 0.38,
+      "sha256": {
+        "glb": "677161c20aad2b3bd7517112e9a2d3d7dc7e7e5cb643fbe1816e05bc0e8cafb2",
+        "ggg": "bf3ead42d77fff98b0629381d537cdfeeafa4ad098c57b352be26d8bb267e99b"
+      }
+    },
+    "winter_satsuma": {
+      "key": "winter_satsuma",
+      "label": "Full satsuma",
+      "food": "satsuma",
+      "state": "whole",
+      "shape": "mandarin",
+      "color": "orange",
+      "size_mm": [
+        65,
+        65,
+        48
+      ],
+      "mass_g": 95,
+      "grip_width_mm": 65,
+      "grip_height_mm": 22.56,
+      "source": "estimated",
+      "aliases": [
+        "satsuma"
+      ],
+      "roughness": 0.31,
+      "sha256": {
+        "glb": "b5c8cde4b5d84e5724278bd68ac3a9b81eb0188e3cc8d71442827ca9e802ecb1",
+        "ggg": "45628a7344be2aa957cd56e6f8e7c2bb007ea1d73a4377bb489f711d0ade1588"
+      }
+    },
+    "marsh": {
+      "key": "marsh",
+      "label": "Yellow Marsh grapefruit",
+      "food": "white_grapefruit",
+      "state": "whole",
+      "shape": "marsh",
+      "color": "yellow",
+      "size_mm": [
+        95,
+        95,
+        82
+      ],
+      "mass_g": 347,
+      "grip_width_mm": 95,
+      "grip_height_mm": 38.07,
+      "source": "estimated",
+      "aliases": [
+        "white_grapefruit"
+      ],
+      "roughness": 0.42,
+      "sha256": {
+        "glb": "e7642ffc03ce912137d335b7b03955bee1f022458393fe7e7b17794b31069ea4",
+        "ggg": "0e7ddf6e362eefb3f233e329ea6f163e13e67faa6d3f0ddd38cd6ae1e72d1022"
+      }
+    },
+    "pale_grapefruit": {
+      "key": "pale_grapefruit",
+      "label": "Pale white grapefruit",
+      "food": "white_grapefruit",
+      "state": "whole",
+      "shape": "grapefruit",
+      "color": "cream",
+      "size_mm": [
+        88,
+        88,
+        84
+      ],
+      "mass_g": 301,
+      "grip_width_mm": 88,
+      "grip_height_mm": 38.18,
+      "source": "estimated",
+      "aliases": [
+        "white_grapefruit"
+      ],
+      "roughness": 0.44,
+      "sha256": {
+        "glb": "681812b2a1a099b21e1c67ab3df888fbba68500b68dd3c56f53bf79ba8759ede",
+        "ggg": "ec811873762221241ac580943daa0ca795942ae8471e12b9be6c82dad7c7adb9"
+      }
+    },
+    "blush_apricot": {
+      "key": "blush_apricot",
+      "label": "Blushed apricot",
+      "food": "apricot",
+      "state": "whole",
+      "shape": "apricot",
+      "color": "orange",
+      "size_mm": [
+        40,
+        40,
+        42
+      ],
+      "mass_g": 34,
+      "grip_width_mm": 40,
+      "grip_height_mm": 23.1,
+      "source": "estimated",
+      "aliases": [
+        "apricot"
+      ],
+      "roughness": 0.57,
+      "sha256": {
+        "glb": "52bad680dad92f3c7711bceabed854a0e8b587d0d481095d04ffa9004dbcf17d",
+        "ggg": "1b3f5d544e4519976750c4e21952218d8c59f97ff97f1876f0d75bd961c93f4c"
+      }
+    },
+    "gold_apricot": {
+      "key": "gold_apricot",
+      "label": "Round apricot",
+      "food": "apricot",
+      "state": "whole",
+      "shape": "round_apricot",
+      "color": "gold",
+      "size_mm": [
+        42,
+        42,
+        37
+      ],
+      "mass_g": 32,
+      "grip_width_mm": 42,
+      "grip_height_mm": 18.87,
+      "source": "estimated",
+      "aliases": [
+        "apricot"
+      ],
+      "roughness": 0.54,
+      "sha256": {
+        "glb": "0617ba200d8c05f8df777c131039b8588a5231c07f9bafdb12cf429cc34f123d",
+        "ggg": "cc5df510e0616fa7a2249d004a2070fb160b3d44aae4dea458f5a4fd1cddb110"
+      }
+    },
+    "yellow_peach": {
+      "key": "yellow_peach",
+      "label": "Yellow peach",
+      "food": "peach",
+      "state": "whole",
+      "shape": "peach",
+      "color": "red",
+      "size_mm": [
+        72,
+        72,
+        73
+      ],
+      "mass_g": 185,
+      "grip_width_mm": 72,
+      "grip_height_mm": 42.34,
+      "source": "estimated",
+      "aliases": [
+        "peach"
+      ],
+      "roughness": 0.6,
+      "sha256": {
+        "glb": "e4966b392f483764550a18af08ffe7942d1491735f0213fc19af5977b209627b",
+        "ggg": "f7b3c8936172852bd41c6dddd4350cb51f0d0cab4d6428e8acc4a33881b6baeb"
+      }
+    },
+    "white_peach": {
+      "key": "white_peach",
+      "label": "Cream peach",
+      "food": "peach",
+      "state": "whole",
+      "shape": "white_peach",
+      "color": "pink",
+      "size_mm": [
+        66,
+        66,
+        60
+      ],
+      "mass_g": 130,
+      "grip_width_mm": 66,
+      "grip_height_mm": 30.6,
+      "source": "estimated",
+      "aliases": [
+        "peach"
+      ],
+      "roughness": 0.65,
+      "sha256": {
+        "glb": "d78f8de4bab91b7239729ea9324d9510e02f80c179c8d76e3dfdfcd1e8bf745a",
+        "ggg": "928298d3f3a2ee29744224c014f6a34e3b1d27399ee778f9c0ea7b90706f33d8"
+      }
+    },
+    "mission_fig": {
+      "key": "mission_fig",
+      "label": "Dark fig",
+      "food": "fig",
+      "state": "whole",
+      "shape": "mission",
+      "color": "purple",
+      "size_mm": [
+        41,
+        41,
+        54
+      ],
+      "mass_g": 33,
+      "grip_width_mm": 41,
+      "grip_height_mm": 19.89,
+      "source": "estimated",
+      "aliases": [
+        "fig"
+      ],
+      "roughness": 0.5,
+      "sha256": {
+        "glb": "acbc93e99ed1cb07790a5d0a9b10754c7b7fb00c2e113701223c8743fbabc2c8",
+        "ggg": "80386aac31bc859578d8410f4cd82b888e3c38a955859e9f09040fc7b1b49871"
+      }
+    },
+    "green_fig": {
+      "key": "green_fig",
+      "label": "Green fig",
+      "food": "fig",
+      "state": "whole",
+      "shape": "adriatic",
+      "color": "green",
+      "size_mm": [
+        47,
+        47,
+        49
+      ],
+      "mass_g": 45,
+      "grip_width_mm": 47,
+      "grip_height_mm": 18.9,
+      "source": "estimated",
+      "aliases": [
+        "fig"
+      ],
+      "roughness": 0.53,
+      "sha256": {
+        "glb": "1c19f823057b68cd3168e127fc9c27616e6cdd3fa2a180c94dc8e19724eb025a",
+        "ggg": "5ad80ded3efb1daf9a411ad47f9ebff5fa2ea0f76f263f8eb0c1bc82cac914d2"
+      }
+    },
+    "purple_passion": {
+      "key": "purple_passion",
+      "label": "Smooth passion fruit",
+      "food": "passion_fruit",
+      "state": "whole",
+      "shape": "passion",
+      "color": "purple",
+      "size_mm": [
+        48,
+        48,
+        56
+      ],
+      "mass_g": 53,
+      "grip_width_mm": 48,
+      "grip_height_mm": 28.56,
+      "source": "estimated",
+      "aliases": [
+        "passion_fruit"
+      ],
+      "roughness": 0.37,
+      "sha256": {
+        "glb": "b9302c2c401ecb45e08afc46a347ea74336aea4ef505778d881f4c15164b6333",
+        "ggg": "f21f859a6be6827df7d6e4abaaa7d6c21ffd9dbcafe30d8419bdaa3f8f9750a5"
+      }
+    },
+    "ripe_passion": {
+      "key": "ripe_passion",
+      "label": "Wrinkled passion fruit",
+      "food": "passion_fruit",
+      "state": "whole",
+      "shape": "ripe_passion",
+      "color": "purple",
+      "size_mm": [
+        50,
+        50,
+        51
+      ],
+      "mass_g": 49,
+      "grip_width_mm": 50,
+      "grip_height_mm": 23.97,
+      "source": "estimated",
+      "aliases": [
+        "passion_fruit"
+      ],
+      "roughness": 0.49,
+      "sha256": {
+        "glb": "4b253eae50f246cc445552bf25def77313917442de3282ba09de3a58e4b8fdb6",
+        "ggg": "e381bdc7c3284ca6f637129e5fa6752e0b0078a6a3129fa48a38f21cd39093d7"
+      }
+    },
+    "green_kiwi": {
+      "key": "green_kiwi",
+      "label": "Fuzzy kiwifruit",
+      "food": "kiwi",
+      "state": "whole",
+      "shape": "hayward",
+      "color": "brown",
+      "size_mm": [
+        51,
+        51,
+        63
+      ],
+      "mass_g": 88,
+      "grip_width_mm": 51,
+      "grip_height_mm": 32.13,
+      "source": "estimated",
+      "aliases": [
+        "kiwi"
+      ],
+      "roughness": 0.77,
+      "sha256": {
+        "glb": "7fff5dc776783f11f7f99e98619e5debe270c82cd8dd55b13f1cfbb30d854127",
+        "ggg": "8fa348e75ed4b48c836b7400329a1d10bb484a0c28bf6f1dcc073f5a9947200a"
+      }
+    },
+    "gold_kiwi": {
+      "key": "gold_kiwi",
+      "label": "Gold kiwifruit",
+      "food": "kiwi",
+      "state": "whole",
+      "shape": "gold_kiwi",
+      "color": "gold",
+      "size_mm": [
+        48,
+        48,
+        64
+      ],
+      "mass_g": 77,
+      "grip_width_mm": 48,
+      "grip_height_mm": 35.2,
+      "source": "estimated",
+      "aliases": [
+        "kiwi"
+      ],
+      "roughness": 0.45,
+      "sha256": {
+        "glb": "d7226af3062dae2a992913f70f47f4c2ca2c9c832781b4fe9185dff2e3cac191",
+        "ggg": "2a2f236ad7791fe6b4b041e7f10dad49a9f2e2c0872e5ba37715fbcede7a0d13"
+      }
+    },
+    "fuyu": {
+      "key": "fuyu",
+      "label": "Fuyu persimmon",
+      "food": "persimmon",
+      "state": "whole",
+      "shape": "fuyu",
+      "color": "orange",
+      "size_mm": [
+        81,
+        81,
+        63
+      ],
+      "mass_g": 201,
+      "grip_width_mm": 81,
+      "grip_height_mm": 29.58,
+      "source": "estimated",
+      "aliases": [
+        "persimmon"
+      ],
+      "roughness": 0.3,
+      "sha256": {
+        "glb": "146ab7422d7291d02df7189de170df6aeb42411b64d959f2b735ec9cc0b71a98",
+        "ggg": "599cf52f17bd0c94ae37e875383e1ddfa88698416854248f68428341893b5d03"
+      }
+    },
+    "flat_persimmon": {
+      "key": "flat_persimmon",
+      "label": "Flat persimmon",
+      "food": "persimmon",
+      "state": "whole",
+      "shape": "flat_kaki",
+      "color": "orange",
+      "size_mm": [
+        76,
+        76,
+        53
+      ],
+      "mass_g": 147,
+      "grip_width_mm": 76,
+      "grip_height_mm": 26.46,
+      "source": "estimated",
+      "aliases": [
+        "persimmon"
+      ],
+      "roughness": 0.29,
+      "sha256": {
+        "glb": "ba5a86d71197272506eb5c10c46ad813b4d7e261813f33fda7338f9ed52bb97c",
+        "ggg": "ee68a480f3e0696a5e229ee057e1609b3ec2a60b2cea8e2f2350485f2120ee93"
+      }
+    },
+    "ruby_pomegranate": {
+      "key": "ruby_pomegranate",
+      "label": "Red pomegranate",
+      "food": "pomegranate",
+      "state": "whole",
+      "shape": "pomegranate",
+      "color": "red",
+      "size_mm": [
+        87,
+        87,
+        92
+      ],
+      "mass_g": 292,
+      "grip_width_mm": 87,
+      "grip_height_mm": 37.6,
+      "source": "estimated",
+      "aliases": [
+        "pomegranate"
+      ],
+      "roughness": 0.35,
+      "sha256": {
+        "glb": "3d34de05700a4e6a40f816605275160060915815309c4463b2a4b48bdcf3b3b0",
+        "ggg": "4d181c07bfb3065882c89c7ae3733dd0f9d663601c527037efea67e8b319fb09"
+      }
+    },
+    "dark_pomegranate": {
+      "key": "dark_pomegranate",
+      "label": "Dark pomegranate",
+      "food": "pomegranate",
+      "state": "whole",
+      "shape": "dark_pomegranate",
+      "color": "burgundy",
+      "size_mm": [
+        77,
+        77,
+        83
+      ],
+      "mass_g": 215,
+      "grip_width_mm": 77,
+      "grip_height_mm": 41.44,
+      "source": "estimated",
+      "aliases": [
+        "pomegranate"
+      ],
+      "roughness": 0.3,
+      "sha256": {
+        "glb": "69b4840aa1af0f5fadb23eead1be779388ed1015007ce75d94e2288871fe3d38",
+        "ggg": "520aed40f718a8d76c50713d04b12f7e2a80e36c5c7922b764605e200ffc6381"
+      }
+    },
+    "aubergine": {
+      "key": "aubergine",
+      "label": "Black eggplant",
+      "food": "eggplant",
+      "state": "whole",
+      "shape": "aubergine",
+      "color": "purple",
+      "size_mm": [
+        80,
+        80,
+        162
+      ],
+      "mass_g": 374,
+      "grip_width_mm": 80,
+      "grip_height_mm": 46.53,
+      "source": "estimated",
+      "aliases": [
+        "eggplant"
+      ],
+      "roughness": 0.22,
+      "sha256": {
+        "glb": "8bc1ff5914d2ce231a106c24521944c071f6f3354af15faf5097c7f4d8d9355e",
+        "ggg": "9ba927d4db5f3fad565728ce4d7cb43dc2f7bcdb65f7b8a805391ee937453650"
+      }
+    },
+    "violet_eggplant": {
+      "key": "violet_eggplant",
+      "label": "Long violet eggplant",
+      "food": "eggplant",
+      "state": "whole",
+      "shape": "long_eggplant",
+      "color": "violet",
+      "size_mm": [
+        55,
+        55,
+        176
+      ],
+      "mass_g": 239,
+      "grip_width_mm": 55,
+      "grip_height_mm": 48.98,
+      "source": "estimated",
+      "aliases": [
+        "eggplant"
+      ],
+      "roughness": 0.25,
+      "sha256": {
+        "glb": "981fd617b0d35973502f9be5064cbf9468f912d2b93331bf8b8f124a032ae533",
+        "ggg": "c6141af3eba15ba57d92f232b92eca0e227671080fa3829a74d8449eaf747c06"
+      }
+    },
+    "butternut": {
+      "key": "butternut",
+      "label": "Butternut squash",
+      "food": "butternut_squash",
+      "state": "whole",
+      "shape": "butternut",
+      "color": "tan",
+      "size_mm": [
+        107,
+        107,
+        210
+      ],
+      "mass_g": 934,
+      "grip_width_mm": 107,
+      "grip_height_mm": 39.8,
+      "source": "estimated",
+      "aliases": [
+        "butternut_squash"
+      ],
+      "roughness": 0.55,
+      "sha256": {
+        "glb": "cbde3a88e0665f020a3d1086a83f01336234c641e6e36876f0fe61f41d471cf8",
+        "ggg": "7a2bf118c09c923e7f4a7e13dbca54e48392b9b1d68780372141c4dc94e21847"
+      }
+    },
+    "honeynut": {
+      "key": "honeynut",
+      "label": "Honeynut squash",
+      "food": "butternut_squash",
+      "state": "whole",
+      "shape": "honeynut",
+      "color": "ochre",
+      "size_mm": [
+        87,
+        87,
+        161
+      ],
+      "mass_g": 486,
+      "grip_width_mm": 87,
+      "grip_height_mm": 37.75,
+      "source": "estimated",
+      "aliases": [
+        "butternut_squash"
+      ],
+      "roughness": 0.51,
+      "sha256": {
+        "glb": "b214963dfedced401ed0ae074fa93c94eccf5380b62a64dea39c421d04470b40",
+        "ggg": "2409c903958cf0386f6e1d11b7563e8349755e7d16b24b8974880b3eff3f063c"
+      }
+    },
+    "red_beet": {
+      "key": "red_beet",
+      "label": "Red beet",
+      "food": "beetroot",
+      "state": "whole",
+      "shape": "beet",
+      "color": "burgundy",
+      "size_mm": [
+        66,
+        66,
+        77
+      ],
+      "mass_g": 145,
+      "grip_width_mm": 66,
+      "grip_height_mm": 40.2,
+      "source": "estimated",
+      "aliases": [
+        "beetroot"
+      ],
+      "roughness": 0.64,
+      "sha256": {
+        "glb": "e1df0ea3c04d73f7aa9444b3ef098c86c329c91c8f32f8bc2de1a0a17df7d4e8",
+        "ggg": "26c67c4098faf2992d7a06e8d2d4180a6b3dda4022c4133bcd841e00f4f4815c"
+      }
+    },
+    "gold_beet": {
+      "key": "gold_beet",
+      "label": "Golden beet",
+      "food": "beetroot",
+      "state": "whole",
+      "shape": "gold_beet",
+      "color": "ochre",
+      "size_mm": [
+        61,
+        61,
+        69
+      ],
+      "mass_g": 101,
+      "grip_width_mm": 61,
+      "grip_height_mm": 33.06,
+      "source": "estimated",
+      "aliases": [
+        "beetroot"
+      ],
+      "roughness": 0.62,
+      "sha256": {
+        "glb": "814c7fbe2ea878fc1e252d0c4d9641704c34b726e1e4beef613f099ee1eff816",
+        "ggg": "72092309b12d7f3de79a09cd801e766755c0f8e5817dc73f58b918e9f640cf14"
+      }
+    },
+    "globe_radish": {
+      "key": "globe_radish",
+      "label": "Red globe radish",
+      "food": "radish",
+      "state": "whole",
+      "shape": "radish",
+      "color": "red",
+      "size_mm": [
+        31,
+        31,
+        39
+      ],
+      "mass_g": 14,
+      "grip_width_mm": 31,
+      "grip_height_mm": 18.56,
+      "source": "estimated",
+      "aliases": [
+        "radish"
+      ],
+      "roughness": 0.34,
+      "sha256": {
+        "glb": "d3a3b38de6d90e685f1c54f288565d65241a4fae4e585e64a3de7b1ace2348f3",
+        "ggg": "67b24ee1ebcab1d5f668ebd804fd761e1fe4a4907fc1b51fd14fa8ee7bc76b99"
+      }
+    },
+    "white_tip": {
+      "key": "white_tip",
+      "label": "White-tip radish",
+      "food": "radish",
+      "state": "whole",
+      "shape": "white_tip",
+      "color": "pink",
+      "size_mm": [
+        24,
+        24,
+        41
+      ],
+      "mass_g": 11,
+      "grip_width_mm": 24,
+      "grip_height_mm": 21.7,
+      "source": "estimated",
+      "aliases": [
+        "radish"
+      ],
+      "roughness": 0.37,
+      "sha256": {
+        "glb": "cf92464ffe613c17603a90edff462f0bb0fc65b9cd1eb4fd15dbfae032eaab0e",
+        "ggg": "1dacac90ba3be080acb972f8c2b395f3bf4c7bcdbaef01dd71054a84c6f7a29e"
+      }
+    },
+    "green_kohlrabi": {
+      "key": "green_kohlrabi",
+      "label": "Green kohlrabi",
+      "food": "kohlrabi",
+      "state": "whole",
+      "shape": "green_kohlrabi",
+      "color": "green",
+      "size_mm": [
+        86,
+        86,
+        78
+      ],
+      "mass_g": 266,
+      "grip_width_mm": 86,
+      "grip_height_mm": 34.84,
+      "source": "estimated",
+      "aliases": [
+        "kohlrabi"
+      ],
+      "roughness": 0.48,
+      "sha256": {
+        "glb": "1ccf7dd88949dbae9c25ebb44212ce6e43f20c15db085469f601e6852bab4c6f",
+        "ggg": "d87f776284b52f9360a149fa59a6f1f1b528996168fd3ea94368f2bc45827aef"
+      }
+    },
+    "violet_kohlrabi": {
+      "key": "violet_kohlrabi",
+      "label": "Purple kohlrabi",
+      "food": "kohlrabi",
+      "state": "whole",
+      "shape": "violet_kohlrabi",
+      "color": "purple",
+      "size_mm": [
+        80,
+        80,
+        79
+      ],
+      "mass_g": 218,
+      "grip_width_mm": 80,
+      "grip_height_mm": 42.7,
+      "source": "estimated",
+      "aliases": [
+        "kohlrabi"
+      ],
+      "roughness": 0.44,
+      "sha256": {
+        "glb": "337961e8d546c459c2b09d01ec8cc2c40853b1e105ff24aed67dd37ef0520c99",
+        "ggg": "595d92c6a4c0e51186b8b2f80779538d325dfd4630368ef220470718cfc117c7"
+      }
+    },
+    "brown_button": {
+      "key": "brown_button",
+      "label": "Closed chestnut mushroom",
+      "food": "chestnut_mushroom",
+      "state": "whole",
+      "shape": "closed_cap",
+      "color": "tan",
+      "size_mm": [
+        36,
+        36,
+        33
+      ],
+      "mass_g": 15,
+      "grip_width_mm": 36,
+      "grip_height_mm": 19.47,
+      "source": "estimated",
+      "aliases": [
+        "chestnut_mushroom"
+      ],
+      "roughness": 0.63,
+      "sha256": {
+        "glb": "7d85791a9ba477d1482414f3552a0c0e31c5fb000b141767b2c2cabf1300a5ef",
+        "ggg": "2d80b572ce1b7f1bb2c78ced5dbbf28829dd66c1c7c43c80c0c4ef5fcf571b01"
+      }
+    },
+    "brown_cap": {
+      "key": "brown_cap",
+      "label": "Open chestnut mushroom",
+      "food": "chestnut_mushroom",
+      "state": "whole",
+      "shape": "open_cap",
+      "color": "brown",
+      "size_mm": [
+        47,
+        47,
+        37
+      ],
+      "mass_g": 27,
+      "grip_width_mm": 47,
+      "grip_height_mm": 17.02,
+      "source": "estimated",
+      "aliases": [
+        "chestnut_mushroom"
+      ],
+      "roughness": 0.59,
+      "sha256": {
+        "glb": "15f358095bd48bab91b6e67c52e256602550c6a0f9bb79ac42ebd660dd77bb0c",
+        "ggg": "e259204c7371aa2f1c9986630807b983ecb9c9742679517ce68548667710db08"
+      }
+    },
+    "netted_melon": {
+      "key": "netted_melon",
+      "label": "Netted cantaloupe",
+      "food": "cantaloupe",
+      "state": "whole",
+      "shape": "netted_melon",
+      "color": "tan",
+      "size_mm": [
+        124,
+        124,
+        126
+      ],
+      "mass_g": 932,
+      "grip_width_mm": 124,
+      "grip_height_mm": 64.26,
+      "source": "estimated",
+      "aliases": [
+        "cantaloupe"
+      ],
+      "roughness": 0.67,
+      "sha256": {
+        "glb": "ef96ca617ef6b542b28ffdb1d6dfc1e5765322ed4158782f73db05e5537e36c0",
+        "ggg": "648d821cd80a867be8a4dab2f6972a461b93c00dca962eb901611c95e014639f"
+      }
+    },
+    "petit_gris": {
+      "key": "petit_gris",
+      "label": "Petit Gris cantaloupe",
+      "food": "cantaloupe",
+      "state": "whole",
+      "shape": "ribbed_melon",
+      "color": "yellow",
+      "size_mm": [
+        114,
+        114,
+        111
+      ],
+      "mass_g": 724,
+      "grip_width_mm": 114,
+      "grip_height_mm": 56.61,
+      "source": "estimated",
+      "aliases": [
+        "cantaloupe"
+      ],
+      "roughness": 0.46,
+      "sha256": {
+        "glb": "8e0a80f1c458005ed6e78b01f4de3abb79c5cbac901f696aa7fc1d92cbd87943",
+        "ggg": "7eacd2f3fb8e8b8660c95f4b0d32f89845ba2b4827a6a81300c84e9a7a40a523"
+      }
     }
   },
   "slots": {
@@ -1016,6 +1866,74 @@
     ],
     "hass_avocado": [
       "hass"
+    ],
+    "juicing_orange": [
+      "valencia",
+      "salustiana"
+    ],
+    "satsuma": [
+      "ueno",
+      "winter_satsuma"
+    ],
+    "white_grapefruit": [
+      "marsh",
+      "pale_grapefruit"
+    ],
+    "apricot": [
+      "blush_apricot",
+      "gold_apricot"
+    ],
+    "peach": [
+      "yellow_peach",
+      "white_peach"
+    ],
+    "fig": [
+      "mission_fig",
+      "green_fig"
+    ],
+    "passion_fruit": [
+      "purple_passion",
+      "ripe_passion"
+    ],
+    "kiwi": [
+      "green_kiwi",
+      "gold_kiwi"
+    ],
+    "persimmon": [
+      "fuyu",
+      "flat_persimmon"
+    ],
+    "pomegranate": [
+      "ruby_pomegranate",
+      "dark_pomegranate"
+    ],
+    "eggplant": [
+      "aubergine",
+      "violet_eggplant"
+    ],
+    "butternut_squash": [
+      "butternut",
+      "honeynut"
+    ],
+    "beetroot": [
+      "red_beet",
+      "gold_beet"
+    ],
+    "radish": [
+      "globe_radish",
+      "white_tip"
+    ],
+    "kohlrabi": [
+      "green_kohlrabi",
+      "violet_kohlrabi"
+    ],
+    "chestnut_mushroom": [
+      "brown_button",
+      "brown_cap"
+    ],
+    "cantaloupe": [
+      "netted_melon",
+      "petit_gris"
     ]
   }
 }

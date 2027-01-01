@@ -253,7 +253,7 @@ def textured_mesh(part):
 
 def surface_key(asset, part):
     """Mapped surfaces use identical geometry and base colour for GLB and RGB-D."""
-    if asset.specimen and part.name in ("skin", "calyx", "stem", "roots"):
+    if asset.specimen and part.visible:
         return asset.specimen
     if asset.name == "cutting_board" and part.name == "slab":
         from .finishes import MAPLE
