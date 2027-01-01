@@ -16,6 +16,7 @@ from roboassets.collection.tool_contact import (
     POTATO_PEELER,
     TEA_INFUSER,
     TOOLS,
+    Y_PEELER,
     contact_mesh,
     recorded,
     scale,
@@ -150,7 +151,7 @@ def test_handle_eye_bowl_and_closed_surfaces(name):
         assert not group.in_collision_single(peg)
 
 
-@pytest.mark.parametrize("name", sorted(TOOLS - {FRANMARA}))
+@pytest.mark.parametrize("name", sorted(TOOLS - {FRANMARA, Y_PEELER}))
 def test_pinned_tube_tools_use_their_own_recipe(name):
     for fidelity in ("L0", "L1"):
         old = replace(recorded(name).asset(name), compound=fidelity == "L1")

@@ -1,4 +1,6 @@
 import * as T from "three";
+import { TessellateModifier } from "three/addons/modifiers/TessellateModifier.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import trials from "../data/peel-tests.json" with { type: "json" };
 import type { Asset, Joint } from "./assets";
 import { noise } from "./finishes.ts";
@@ -34,6 +36,7 @@ export function peelMotion(t: PeelTest, frame: number) {
   const handle = new T.Matrix4()
     .makeTranslation(c)
     .multiply(new T.Matrix4().makeRotationZ(-angle - level))
+    .multiply(new T.Matrix4().makeRotationY(t.yaw))
     .multiply(
       new T.Matrix4().makeTranslation(vector(t.pivot as Vec3).negate()),
     );
@@ -65,25 +68,45 @@ export function skinProfile(t: PeelTest, frame: number) {
   return points;
 }
 
-// Shape only the top of this test copy of the potato to the solver's
+// Shape only the top of this test copy of the produce to the solver's
 // support. The separate skin keeps the UVs of its original patch.
 function shapeTrack(test: PeelTest, skin: T.Mesh) {
+  if (test.produce === "cucumber") {
+    // The long fruit has some axial edges over 13 mm. Shorten them on
+    // this replay copy so the curved guide stays under the entire strip.
+    const source = skin.geometry;
+    const fine = new TessellateModifier(0.005, 6).modify(source);
+    skin.geometry = mergeVertices(fine, 1e-7);
+    fine.dispose();
+    source.dispose();
+  }
   const g = skin.geometry;
   const v = g.getAttribute("position");
   // The GLB stores centered Z-up vertices under a rotated and translated node.
   skin.updateWorldMatrix(true, false);
   const point = new T.Vector3();
   const inverse = skin.matrixWorld.clone().invert();
+  // The long cucumber slopes gently beyond the draw. Continue the guide
+  // past the exposed end so the rear lip clears the untouched skin.
+  const cucumber = test.produce === "cucumber";
+  const [startX, endX, startZ, endZ] = cucumber
+    ? [0.029, 0.044, 0.007, 0.014]
+    : [0.024, 0.034, 0.008, 0.016];
   for (let i = 0; i < v.count; i++) {
     point.fromBufferAttribute(v, i).applyMatrix4(skin.matrixWorld);
     const { y, z } = point;
     const x = point.x - test.center[0];
-    if (y < 0.04 || Math.abs(x) > 0.034 || Math.abs(z) > 0.016) continue;
+    if (
+      y < (cucumber ? 0.028 : 0.04) ||
+      Math.abs(x) > endX ||
+      Math.abs(z) > endZ
+    )
+      continue;
     const surface =
       test.center[2] + Math.sqrt(test.radius ** 2 - x ** 2) - 0.000035;
     const blend =
-      (1 - T.MathUtils.smoothstep(Math.abs(x), 0.024, 0.034)) *
-      (1 - T.MathUtils.smoothstep(Math.abs(z), 0.008, 0.016));
+      (1 - T.MathUtils.smoothstep(Math.abs(x), startX, endX)) *
+      (1 - T.MathUtils.smoothstep(Math.abs(z), startZ, endZ));
     point.y = T.MathUtils.lerp(y, surface, blend);
     point.applyMatrix4(inverse);
     v.setXYZ(i, point.x, point.y, point.z);
@@ -97,12 +120,12 @@ function shapeTrack(test: PeelTest, skin: T.Mesh) {
   return (x: number, z: number) => {
     ray.ray.origin.set(x, 0.09, z);
     const uv = ray.intersectObject(skin, false)[0]?.uv;
-    if (!uv) throw Error("Missing potato skin coordinates");
+    if (!uv) throw Error("Missing produce skin coordinates");
     return uv.toArray();
   };
 }
 
-function cutSurface() {
+function cutSurface(cucumber: boolean) {
   // Close-up scale on an 11 × 40 mm strip. Small pores and shallow knife marks.
   const w = 256,
     h = 72;
@@ -119,7 +142,9 @@ function cutSurface() {
       const pore = 17 * T.MathUtils.smoothstep(noise(u, v, 122, 32), 0.3, 0.47);
       const d = grain + streaks - pore;
       pixels.set(
-        [Math.min(255, 241 + d), 220 + d, 161 + d, 255],
+        cucumber
+          ? [181 + d + 24 * v, 216 + d, 146 + d, 255]
+          : [Math.min(255, 241 + d), 220 + d, 161 + d, 255],
         4 * (y * w + x),
       );
     }
@@ -133,19 +158,19 @@ function cutSurface() {
     map,
     bumpMap: map,
     bumpScale: 0.000045,
-    roughness: 0.62,
+    roughness: cucumber ? 0.38 : 0.62,
   });
 }
 
-export function makePeel(test: PeelTest, potato: T.Object3D) {
-  const skin = potato.getObjectByName("skin");
+export function makePeel(test: PeelTest, food: T.Object3D) {
+  const skin = food.getObjectByName("skin");
   if (!(skin instanceof T.Mesh) || Array.isArray(skin.material))
-    throw Error("Missing potato surface");
+    throw Error("Missing produce surface");
   const sample = shapeTrack(test, skin);
   const root = new T.Group();
   root.visible = false;
-  root.add(potato);
-  const flesh = cutSurface();
+  root.add(food);
+  const flesh = cutSurface(test.produce === "cucumber");
   const count = test.samples[0].length - 4;
   const base: number[] = [],
     inside = [],

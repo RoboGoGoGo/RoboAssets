@@ -437,7 +437,8 @@ export async function createViewer(
         target
           .set(peeling.center[0], peeling.center[2] + peeling.radius + 0.003, 0)
           .applyMatrix4(group.matrixWorld);
-        distance = (0.043 * scale) / (tan * Math.min(1, camera.aspect));
+        const half = peeling.yaw ? 0.052 : 0.043;
+        distance = (half * scale) / (tan * Math.min(1, camera.aspect));
       }
       const tool = toolTest(item.name, asset.model);
       if (tool?.joint.pivot) {
@@ -727,11 +728,11 @@ export async function createViewer(
         glb = sample.glb;
         attach = (glass) => assembly.addSqueeze(squeezing, glass, sample.tea);
       } else if (peeling) {
-        const tuber = produce[peeling.potato];
-        if (tuber?.sha256.glb !== peeling.surface)
-          throw Error("Changed potato surface");
-        glb = (await loadSpecimen(tuber, signal)).glb;
-        attach = (potato) => assembly.addPeel(peeling, potato);
+        const specimen = produce[peeling.specimen];
+        if (specimen?.sha256.glb !== peeling.surface)
+          throw Error("Changed produce surface");
+        glb = (await loadSpecimen(specimen, signal)).glb;
+        attach = (food) => assembly.addPeel(peeling, food);
       } else return false;
       const { scene: fixture } = await new GLTFLoader().parseAsync(
         new Uint8Array(glb).buffer,

@@ -12,7 +12,7 @@ Select a [balloon whisk](whisks.md) by size or grip width. Its `wires` metadata 
 
 Use `tea_infuser` for the [IDEALISK spring infuser](infuser.md). The free model fits two utensil drawers. The L2 model adds two moving baskets, a sliding spring eye and paired handles. The example uses a full-size `drinking_glass` variant to catch the load.
 
-Use `peeler` for three tools that share counter and drawer positions. The [VARDAGEN model](peeler.md) includes the pull direction, slot dimensions, spindle position and estimated travel.
+Use `peeler` for three tools that share counter and drawer positions. The [OXO Y peeler](y-peeler.md) and [VARDAGEN](peeler.md) include the pull direction, slot dimensions, spindle position and estimated travel. Each has its own guided draw.
 
 The [cheese planes](cheese-planes.md) share a drawer slot. Compare their blade openings, handle widths and contact with a pre-cut strip.
 

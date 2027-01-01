@@ -524,3 +524,44 @@ def saw(length, teeth, height, end_height, depth, gauge):
             ]
         )
     return _strip(rings, ends=True)
+
+
+def _through_eye(points, i, cy, bore, bevel, surface, *, blends=0):
+    """Bridge the 16 axial sections at an eye in a 48-sided grip with a chamfered bore."""
+    v, f = _strip(points, ends=True)
+    j = i + 16
+    cells = np.arange(len(points) * 48).reshape(len(points), 48)
+    keep = np.ones((len(points) - 1, 48), dtype=bool)
+    trim = 8
+    for mid in (0, 24):
+        keep[i:j, (mid + np.arange(-trim, trim)) % 48] = False
+    shell = (v, f[np.r_[np.repeat(keep.ravel(), 2), np.ones(96, bool)]])
+    # Both rectangles run counterclockwise as viewed from above.
+    sections = []
+    for side, mid in ((1, 0), (-1, 24)):
+        index = (mid + side * np.arange(-trim, trim + 1)) % 48
+        edge = v[
+            np.r_[
+                cells[i, index[:-1]],
+                cells[i:j, index[-1]],
+                cells[j, index[:0:-1]],
+                cells[j:i:-1, index[0]],
+            ]
+        ]
+        angles = np.arctan2(edge[:, 1] - cy, edge[:, 0])
+        rings = [edge]
+        for expansion, inset in bevel:
+            xx = (bore + expansion) * np.cos(angles)
+            yy = cy + (bore + expansion) * np.sin(angles)
+            if blends and len(rings) == 1:
+                # Follow the rounded grip up to the edge of a wide countersink.
+                for t in np.linspace(0, 1, blends + 2)[1:-1]:
+                    x = (1 - t) * edge[:, 0] + t * xx
+                    y = (1 - t) * edge[:, 1] + t * yy
+                    rings.append(np.column_stack((x, y, surface(x, y, side))))
+            zz = surface(xx, yy, side) - side * inset
+            rings.append(np.column_stack((xx, yy, zz)))
+        sections.append(rings)
+    v, f = _join((shell, _strip(sections[0] + sections[1][::-1])))
+    used, faces = np.unique(f, return_inverse=True)
+    return v[used], faces.reshape(-1, 3)

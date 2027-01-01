@@ -21,7 +21,7 @@ export function ToolPanel({
 }) {
   const [playing, setPlaying] = useState(false);
   const lever = "joint" in test;
-  const peel = "potato" in test;
+  const peel = "specimen" in test;
   const squeeze = "glass" in test;
   const name = squeeze
     ? "Squeeze test"
@@ -70,7 +70,7 @@ export function ToolPanel({
           {lever
             ? "Spring return"
             : peel
-              ? "Pre-cut potato skin"
+              ? `Pre-cut ${test.produce} skin`
               : squeeze
                 ? "Dry tea clumps"
                 : "Pre-cut strip"}{" "}

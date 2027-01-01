@@ -494,8 +494,9 @@
     "family": "prep_utensils",
     "environment": "kitchen",
     "shape": "peeler",
+    "previous": [["oxo_y_peeler", "rubber", 72, 76, 152, 25]],
     "rows": [
-      ["oxo_y_peeler", "rubber", 72, 76, 152, 25]
+      ["oxo_y_peeler", "rubber", 64, 76, 127, 25]
     ]
   },
   {

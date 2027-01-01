@@ -19347,7 +19347,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `honey_dipper` | 165 × 27 × 27 | 22 | free | — | kitchen | grasp, place | — | [Choice 6.5 inch Wood Honey Dipper](https://www.webstaurantstore.com/choice-6-1-2-wood-honey-dipper/176951535.html) |
 | `pizza_wheel` | 102 × 242 × 34 | 207 | free | — | kitchen | grasp, place | — | [OXO Good Grips 4 inch Pizza Wheel](https://www.oxo.com/4-in-pizza-wheel.html) |
 | `steel_meat_tenderizer` | 254 × 76 × 30 | 368 | free | — | kitchen | grasp, place | — | [OXO Steel Meat Tenderizer](https://www.oxo.com/shop/kitchenware/tools-gadgets/meat-seafood-tools/steel-meat-tenderizer.html) |
-| `oxo_y_peeler` | 76 × 152 × 25 | 72 | free | — | kitchen | grasp, place | — | [OXO Good Grips Y Peeler](https://www.oxo.com/y-peeler.html) |
+| `oxo_y_peeler` | 76 × 127 × 25 | 64 | free | — | kitchen | grasp, place, peel, core | — | [OXO Good Grips Y Peeler](https://www.oxo.com/y-peeler.html) |
 | `mercer_m35112` | 51 × 254 × 16 | 88 | free | — | kitchen | grasp, place | — | [Mercer Culinary M35112 Hell's Tools 10" High Temperature Silicone Spatula](https://www.webstaurantstore.com/mercer-culinary-m35112-hells-tools-10-high-temperature-silicone-spatula/470M35112.html) |
 | `vollrath_52023` | 68 × 343 × 21 | 138 | free | — | kitchen | grasp, place | — | [Vollrath 52023 13 1/2" High Heat Silicone Spatula](https://www.webstaurantstore.com/vollrath-52023-13-1-2-high-temperature-silicone-spatula/92252023.html) |
 | `rubbermaid_fg1962` | 49 × 241 × 17 | 76 | free | — | kitchen | grasp, place | — | [Rubbermaid FG1962000000 9 1/2" Red High Temperature Silicone Spatula](https://www.webstaurantstore.com/rubbermaid-fg1962000000-color-coded-9-1-2-red-high-temperature-silicone-spatula/690FG19620RD.html) |

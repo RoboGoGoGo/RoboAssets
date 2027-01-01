@@ -4,6 +4,8 @@
 
 ![Earlier whisk-shaped model and new VARDAGEN peeler at the same scale, enlarged side profile and three frames of the peel test](reviews/peeler.webp)
 
+For a transverse blade and a wider grip, [compare the OXO Y peeler on a cucumber](y-peeler.md).
+
 ## Choose by object type
 
 ```python
@@ -28,7 +30,7 @@ Each peeler fits 45 prep counters and two positions in each of 335 drawer units 
 - The two grip points span 22.84 mm across the handle, 75 mm from the butt. The `edge` and `tip` sites locate the working end. Two moving pads lifted the free tool 79.99 mm and returned it within 0.04 mm of its starting position. The native drop test releases from 10 mm.
 - **GGG** gives a free tool with a fixed blade and 1,164 convex contact pieces at L1. **Swivel GGG** gives a fixed handle with one passive joint at L2. The pin and blade rotate together. The fixture tests one direction, from 0 to 25°. The smallest visible running gaps were 0.25 mm at the spindle and 0.72 mm at the blade over 51 poses. The simplified fixture contacts leave the slot open. A 4.7 × 47 mm gauge passes through both the free contact envelope and the visible slot.
 
-The [three reference views](reviews/peeler-photos.csv) cover the overall shape, handle and in-hand orientation. The fitted front silhouette overlaps the photo mask by 81.3% and its filled outline by 96.8%. White reflections obscure a blade lip and the inside of the handle. The [review record](reviews/peeler.csv) includes the file checksums. The six native camera views matched the corresponding GLB renders.
+The [three VARDAGEN reference views](reviews/peeler-photos.csv) cover the overall shape, handle and in-hand orientation. The fitted front silhouette overlaps the photo mask by 81.3% and its filled outline by 96.8%. White reflections obscure a blade lip and the inside of the handle. The [review record](reviews/peeler.csv) includes the file checksums. The six native camera views matched the corresponding GLB renders.
 
 ## Guided draw
 
@@ -36,4 +38,4 @@ The [example](../examples/guide_peel.py) loads the L2 tool. A level guide moves 
 
 The selected run drew 33 mm in 0.65 s. The blade turned from 20.9° to 4.9°. Peak tip rise was 8.69 mm and maximum contact penetration was 0.029 mm. The peak simulated guide force of 0.045 N applies only to this separated strip. All 20 combinations of five guide stiffnesses and four friction coefficients completed the draw. The fixture omits fracture, adhesion, eye removal and motion of the potato. Neither the extra spring nor the guide is part of the ordinary model.
 
-Run `python examples/guide_peel.py` to regenerate the 87-frame replay and the fixed-handle file. Use `python -m pytest tests/test_peeler.py` to check the slot, bearing clearance, native travel, reset and guided draw.
+Run `python examples/guide_peel.py` to regenerate both 87-frame replays and their fixed-handle files. Use `python -m pytest tests/test_peeler.py` to check the slot, bearing clearance, native travel, reset and guided draw.

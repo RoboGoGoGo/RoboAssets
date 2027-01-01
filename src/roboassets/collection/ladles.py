@@ -6,7 +6,7 @@ from functools import lru_cache
 import numpy as np
 
 from ..flatware import _curve
-from .forms import _join, _strip
+from .forms import _join, _strip, _through_eye
 from .parts import Model
 
 
@@ -381,44 +381,17 @@ def _grip(d):
         u = np.clip((y - d.grip_start - 17.5) / 2.5, 0, 11)
         x *= 1 - 0.128 * np.sin(u[:, None] * np.pi) ** 2 * np.sin(t) ** 4
     points = np.stack((x, np.broadcast_to(y[:, None], x.shape), z), axis=-1)
-    v, f = _strip(points, ends=True)
-    i = np.searchsorted(y, cy - gap)
-    j = i + 16
-    cells = np.arange(len(y) * 48).reshape(len(y), 48)
-    keep = np.ones((len(y) - 1, 48), dtype=bool)
-    trim = 8
-    for mid in (0, 24):
-        keep[i:j, (mid + np.arange(-trim, trim)) % 48] = False
-    shell = (v, f[np.r_[np.repeat(keep.ravel(), 2), np.ones(96, bool)]])
-    # Both rectangles run counterclockwise as viewed from above.
-    sections = []
-    for side, mid in ((1, 0), (-1, 24)):
-        index = (mid + side * np.arange(-trim, trim + 1)) % 48
-        edge = v[
-            np.r_[
-                cells[i, index[:-1]],
-                cells[i:j, index[-1]],
-                cells[j, index[:0:-1]],
-                cells[j:i:-1, index[0]],
-            ]
-        ]
-        angles = np.arctan2(edge[:, 1] - cy, edge[:, 0])
-        rings = [edge]
-        bevel = (
-            ((2, 0), (0.94, 0.46), (0.43, 1.3), (0, 2.7))
-            if d.name == OXO
-            else ((0.7, 0), (0.25, 0.12), (0, 0.48), (0, 1.4))
-        )
-        for expansion, inset in bevel:
-            xx = (d.bore + expansion) * np.cos(angles)
-            yy = cy + (d.bore + expansion) * np.sin(angles)
-            ww, hh = _radii(d, yy)
-            zz = _slope(d, yy) + side * (hh * np.sqrt(1 - (xx / ww) ** 2) - inset)
-            rings.append(np.column_stack((xx, yy, zz)))
-        sections.append(rings)
-    v, f = _join((shell, _strip(sections[0] + sections[1][::-1])))
-    used, faces = np.unique(f, return_inverse=True)
-    return v[used], faces.reshape(-1, 3)
+    bevel = (
+        ((2, 0), (0.94, 0.46), (0.43, 1.3), (0, 2.7))
+        if d.name == OXO
+        else ((0.7, 0), (0.25, 0.12), (0, 0.48), (0, 1.4))
+    )
+
+    def surface(xx, yy, side):
+        ww, hh = _radii(d, yy)
+        return _slope(d, yy) + side * (hh * np.sqrt(1 - (xx / ww) ** 2))
+
+    return _through_eye(points, np.searchsorted(y, cy - gap), cy, d.bore, bevel, surface)
 
 
 @lru_cache(maxsize=4)

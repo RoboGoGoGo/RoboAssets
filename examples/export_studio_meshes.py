@@ -16,6 +16,7 @@ from export_sets import _verify, add_instance
 import roboassets as ra
 from roboassets.collection import DESIGNS
 from roboassets.collection.tool_contact import TOOLS
+from roboassets.consumer import CONSUMER
 from roboassets.exchange import _glb
 from roboassets.glassware import PICARDIE
 from roboassets.kitchen_surfaces import COUNTERTOP
@@ -55,7 +56,7 @@ def build(only=None):
     ]
     equipment = {"dishwasher", "microwave", "refrigerator", "oven", "sink"} | COUNTERTOP
     # Core tools are already included at L1 in the offline browser.
-    detailed = PICARDIE.keys() | (TOOLS & DESIGNS.keys())
+    detailed = PICARDIE.keys() | (TOOLS & (DESIGNS.keys() | CONSUMER))
     if only and (unknown := set(only) - (names | equipment | detailed)):
         raise ValueError(f"Not in the Studio mesh overlay {sorted(unknown)}")
     for key in sorted(equipment | detailed):

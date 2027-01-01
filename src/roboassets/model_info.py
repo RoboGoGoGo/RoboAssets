@@ -3,7 +3,7 @@
 from math import dist
 
 from . import captures
-from .collection import dough_whisk, infuser
+from .collection import dough_whisk, infuser, y_peeler
 from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
@@ -197,6 +197,7 @@ def item_info(asset):
             if factor is not None and asset.name == infuser.IDEALISK
             else {}
         ),
+        **(y_peeler.metadata(factor) if factor is not None and asset.name == y_peeler.OXO else {}),
         **(peeler_info(factor) if factor is not None and asset.name == POTATO_PEELER else {}),
         **(scoop_info(asset.name, factor) if factor is not None and asset.name in SCOOPS else {}),
         **(

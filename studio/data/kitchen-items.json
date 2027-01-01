@@ -4603,39 +4603,77 @@
     "family": "prep_utensils",
     "size_mm": [
       76.0,
-      152.0,
+      127.0,
       25.0
     ],
     "size_source": "model_bounds",
-    "mass_g": 72.0,
+    "mass_g": 64.0,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "peel",
+      "core"
     ],
     "materials": [
-      "rubber",
-      "steel"
+      "elastomer",
+      "rigid polymer",
+      "stainless steel"
     ],
     "grip_sites": [
       "grasp_left",
       "grasp_right"
     ],
-    "grip_width_mm": 25.0,
+    "grip_width_mm": 35.94,
     "grip_height_mm": 12.5,
     "grip_points_mm": [
       [
-        -12.5,
-        -28.88,
+        -21.55,
+        -17.0,
         12.5
       ],
       [
-        12.5,
-        -28.88,
+        14.39,
+        -17.0,
         12.5
       ]
     ],
+    "shape": "Y-shaped peeler with a transverse swivel blade and a cupped potato eyer",
+    "eye_mm": 11.1,
+    "blade": {
+      "width_mm": 14.44,
+      "slot_mm": [
+        4.98,
+        48.36
+      ],
+      "center_mm": [
+        -3.58,
+        59.522,
+        4.669
+      ],
+      "pull_axis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "mechanism": {
+      "joint": "swivel",
+      "fidelity": "L2",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pivot_mm": [
+        -3.58,
+        56.54,
+        6.62
+      ],
+      "travel_rad": 0.4363323129985824,
+      "spring_return": false
+    },
     "example": {
       "name": "OXO Good Grips Y Peeler",
       "source": "https://www.oxo.com/y-peeler.html"

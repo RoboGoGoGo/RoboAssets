@@ -134,6 +134,8 @@ def _definition(t):
 
     if name == lib.TEA_INFUSER:
         return "collection/infuser.py"
+    if name == lib.Y_PEELER:
+        return "collection/y_peeler.py"
     if name == lib.POTATO_PEELER:
         return "collection/peeler.py"
     if name in lib.WHISKS:

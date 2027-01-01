@@ -5,6 +5,7 @@ import pytest
 
 import roboassets as ra
 from roboassets.consumer import BORES, CONSUMER, VESSELS
+from roboassets.glassware import PICARDIE
 
 
 def test_assortment():
@@ -14,10 +15,12 @@ def test_assortment():
     old_sources = {
         e.product.source for e in ra.search(collection="products") if e.name not in CONSUMER
     }
+    definitions = dict.fromkeys(PICARDIE, "glassware.py")
+    definitions["oxo_y_peeler"] = "collection/y_peeler.py"
     for item in items:
         assert item.product.source not in old_sources
         assert ra.design_for(item.name).preset_ids == (item.name,)
-        assert ra.quality(item.name).definition == "data/consumer.json"
+        assert ra.quality(item.name).definition == definitions.get(item.name, "data/consumer.json")
         model = ra.simulation_asset(item.name)
         assert model.fidelity == "L1"
         assert ra.ggg.loads(ra.ggg.dumps(model, inline=True)) == model

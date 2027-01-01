@@ -11,10 +11,11 @@ from .ladles import LADLES
 from .peeler import VARDAGEN as POTATO_PEELER
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
 from .whisks import WHISKS
+from .y_peeler import OXO as Y_PEELER
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
 WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | {POTATO_PEELER, TEA_INFUSER}
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | {POTATO_PEELER, TEA_INFUSER, Y_PEELER}
 
 
 def is_recorded(asset):
@@ -85,6 +86,10 @@ def recorded(name):
 
 def recorded_asset(name, *, reference=False):
     """Rebuild an earlier grip definition only for exact checksum comparison."""
+    if name == Y_PEELER:
+        from ..consumer import PREVIOUS_PRODUCTS
+
+        return PREVIOUS_PRODUCTS[name].build(name)
     if name == FRANMARA:
         from dataclasses import replace
 
@@ -100,7 +105,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == TEA_INFUSER:
+    if name == Y_PEELER:
+        from .y_peeler import blocks
+
+        yield from blocks()
+    elif name == TEA_INFUSER:
         from .infuser import blocks
 
         yield from blocks()
@@ -139,16 +148,17 @@ def _faces(n):
 
 
 def _prism_faces(p):
-    """Use the outward diagonal if a wall bends between two triangular layers."""
-    f = _faces(3)
-    for i in range(3):
-        j = (i + 1) % 3
-        # The remaining outer vertex of the prism is always inside.
+    """Use the outward diagonal if a wall bends between two planar layers."""
+    n = len(p) // 2
+    f = _faces(n)
+    for i in range(n):
+        j = (i + 1) % n
+        # The next vertex of the same end face is always inside the prism.
         a, b, c = p[f[i]]
         normal = np.cross(b - a, c - a)
-        if ((p[i + 3] - a) @ normal) * ((p[(j + 1) % 3] - a) @ normal) < 0:
-            f[i] = [i, j, i + 3]
-            f[i + 3] = [j, j + 3, i + 3]
+        if ((p[i + n] - a) @ normal) * ((p[(j + 1) % n] - a) @ normal) < 0:
+            f[i] = [i, j, i + n]
+            f[i + n] = [j, j + n, i + n]
     return f
 
 
@@ -160,7 +170,9 @@ def contact_mesh(name):
     start = 0
     for pts, _ in _blocks(name):
         faces = (
-            _prism_faces(pts) if name == POTATO_PEELER and len(pts) == 6 else _faces(len(pts) // 2)
+            _prism_faces(pts)
+            if name == Y_PEELER or (name == POTATO_PEELER and len(pts) == 6)
+            else _faces(len(pts) // 2)
         )
         # Left and right of the eye are mirror images.
         a, b, c = pts[faces[0]]
@@ -217,6 +229,10 @@ def scale(asset):
         from .infuser import squeeze_rig
 
         return 1.0 if asset == squeeze_rig() else None
+    if asset.name == Y_PEELER and asset.behavior == "swivel":
+        from .y_peeler import swivel_rig
+
+        return 1.0 if asset == swivel_rig() else None
     if asset.behavior == "swivel":
         from .peeler import swivel_rig
 

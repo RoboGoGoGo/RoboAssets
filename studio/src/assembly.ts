@@ -432,8 +432,8 @@ export function createAssembly(
       squeeze = makeSqueeze(test, glass, tea);
       group.add(squeeze.root);
     },
-    addPeel(test: PeelTest, potato: T.Object3D) {
-      peel = makePeel(test, potato);
+    addPeel(test: PeelTest, food: T.Object3D) {
+      peel = makePeel(test, food);
       group.add(peel.root);
     },
     get sample() {

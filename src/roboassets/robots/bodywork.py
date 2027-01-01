@@ -135,6 +135,7 @@ def skin(part, panel):
 
 def casings(name):
     """Resolve authored profiles without changing names in the inline collision model."""
+    from ..consumer import PREVIOUS_PRODUCTS
     from ..inventory import DESIGNS
     from . import robot_design
 
@@ -145,6 +146,13 @@ def casings(name):
         design = design_for_size(name)
     if not design:
         return {}
+    # Earlier inline tools retain their panel names. Only an existing part
+    # with a matching envelope can use a panel, as checked by skin().
+    old = PREVIOUS_PRODUCTS.get(name)
+    return (_panels(old) if old else {}) | _panels(design)
+
+
+def _panels(design):
     prefix = "body" if design.grams else "fixed"
     # Design.build numbers members across the whole asset, including moving
     # groups. Preserve the oriented surface of a cable or wheel on a hinge.

@@ -13,6 +13,7 @@ from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
 from .collection.peeler import VARDAGEN as POTATO_PEELER
 from .collection.whisks import WHISKS
+from .collection.y_peeler import OXO as Y_PEELER
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -510,6 +511,10 @@ def load(name, *, fidelity="L0"):
             from .collection.infuser import squeeze_rig
 
             return squeeze_rig()
+        if name == Y_PEELER:
+            from .collection.y_peeler import swivel_rig
+
+            return swivel_rig()
         if name == POTATO_PEELER:
             from .collection.peeler import swivel_rig
 

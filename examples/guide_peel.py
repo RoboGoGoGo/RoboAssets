@@ -1,8 +1,9 @@
-"""Guided potato peeler with a pre-cut strip. No fracture model."""
+"""Guided straight and transverse peelers with a pre-cut strip. No fracture model."""
 
 import hashlib
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
@@ -10,17 +11,14 @@ from xml.etree import ElementTree as ET
 import numpy as np
 
 import roboassets as ra
-from roboassets.collection import peeler as tool
+from roboassets.collection import peeler as straight
+from roboassets.collection import y_peeler as cross
 from roboassets.exchange import _glb
 from roboassets.ggg import dumps
 
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
-POTATO = "russet_burbank"
 
 DT = 0.0001
-R = 0.115
-CX = -0.007
-CZ = 0.0583 - R
 WIDTH = 0.011
 PITCH = 0.00125
 LINKS = 32
@@ -29,8 +27,64 @@ TIP = 0.00020
 OFFSET = 0.00299
 SWIVEL = 0.2
 BEND = 0.0005
-START = -0.020 / R
 ADD = ET.SubElement
+
+
+@dataclass(frozen=True)
+class Guide:
+    name: str
+    kind: str
+    specimen: str
+    radius: float
+    x: float
+    crown: float
+    pivot: tuple
+    yaw: float = 0.0
+    pitch: float = 0.0
+
+    @property
+    def center(self):
+        return [self.x, 0, self.crown - self.radius]
+
+    @property
+    def start(self):
+        return -0.020 / self.radius
+
+    def arc(self, height):
+        return 2 * math.atan2(0.5 * PITCH, self.radius + height / 2 + 0.00001)
+
+    def lips(self):
+        """Exact central contact surfaces on both sides of the slot."""
+        if self.name == cross.OXO:
+            for quad in cross._blade(False):
+                if quad[..., 0].min() < 0 < quad[..., 0].max():
+                    yield (quad.reshape(-1, 3) - cross.ROOT) * 0.001
+        else:
+            for quad in straight._blade(False):
+                if quad[..., 1].min() < straight.BLADE_CENTER < quad[..., 1].max():
+                    yield (quad.reshape(-1, 3) - straight.ROOT) * 0.001
+
+
+POTATO = Guide(
+    straight.VARDAGEN,
+    "potato",
+    "russet_burbank",
+    0.115,
+    -0.007,
+    0.0583,
+    tuple((np.array([0, straight.BLADE_CENTER, 0]) - straight.ROOT) * 0.001),
+)
+CUCUMBER = Guide(
+    cross.OXO,
+    "cucumber",
+    "telegraph",
+    0.205,
+    -0.002,
+    0.042,
+    tuple((cross.PIVOT - cross.ROOT) * 0.001),
+    -math.pi / 2,
+    float(cross.PITCH),
+)
 
 
 def vec(values):
@@ -41,19 +95,15 @@ def circle(a, r):
     return np.array([r * math.sin(a), 0, r * math.cos(a)])
 
 
-def arc(height):
-    return 2 * math.atan2(0.5 * PITCH, R + height / 2 + 0.00001)
-
-
-def lip_sections():
-    """Extrude the exact meshes in the central, constant part of each cutting lip."""
-    for quad in tool._blade(False):
-        if quad[..., 1].min() < tool.BLADE_CENTER < quad[..., 1].max():
-            yield (quad.reshape(-1, 3) - tool.ROOT) * 0.001
-
-
 def fixture(
-    thickness_mm=0.70, friction=0.17, limit=2.0, stiffness=0.004, tilt=SWIVEL, offset=OFFSET
+    thickness_mm=0.70,
+    friction=0.17,
+    limit=2.0,
+    stiffness=0.004,
+    tilt=SWIVEL,
+    offset=OFFSET,
+    *,
+    guide=POTATO,
 ):
     """Complete MJCF of one guided draw. Only the separated strip deforms."""
     if not 0.45 <= thickness_mm <= 0.75 or not 0 < friction <= 1:
@@ -63,29 +113,29 @@ def fixture(
     height = thickness_mm * 0.001
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "swivel.xml"
-        ra.export(ra.load(tool.VARDAGEN, fidelity="L2"), path)
+        ra.export(ra.load(guide.name, fidelity="L2"), path)
         root = ET.parse(path).getroot()
     root.find("compiler").set("inertiafromgeom", "auto")
     ADD(root, "option", integrator="implicitfast", timestep=str(DT), impratio="10", cone="elliptic")
     world = root.find("worldbody")
     handle, blade = world.findall("body")
     world.remove(blade)
-    # An external guide follows the potato. The spring loading the blade
+    # An external guide follows the produce. The spring loading the blade
     # belongs to the test fixture, not the free model of the peeler.
-    bend = arc(height)
-    entry = START + LINKS * bend - 0.001 / R
-    radius = R + offset
-    center = np.array([CX, 0, CZ])
-    pivot = np.array([0, tool.BLADE_CENTER, 0]) - tool.ROOT
-    handle.set(
-        "pos",
-        vec(
-            center
-            + circle(entry, radius)
-            - np.array([pivot[2] * math.sin(entry), pivot[1], pivot[2] * math.cos(entry)]) * 0.001
-        ),
-    )
-    handle.set("euler", vec([0, entry, 0]))
+    bend = guide.arc(height)
+    entry = guide.start + LINKS * bend - 0.001 / guide.radius
+    radius = guide.radius + offset
+    center = np.array(guide.center)
+    pivot = np.array(guide.pivot)
+    # Yaw maps the tool's pull direction to world -X. Keep the blade pivot
+    # on the same arc for the side grip and the trailing handle of the Y peeler.
+    axis = np.array([-1, 0, 0]) if guide.yaw else np.array([0, 1, 0])
+    px, py, pz = pivot
+    if guide.yaw:
+        px, py = py, -px
+    base = circle(entry, pz) + np.array([px * math.cos(entry), py, -px * math.sin(entry)])
+    handle.set("pos", vec(center + circle(entry, radius) - base))
+    handle.set("euler", vec([0, entry, guide.yaw]))
     handle.set("gravcomp", "1")
     blade.set("gravcomp", "1")
     ADD(
@@ -93,27 +143,40 @@ def fixture(
         "joint",
         name="draw",
         type="hinge",
-        axis="0 -1 0",
-        pos=vec([0, 0, -radius + pivot[2] * 0.001]),
+        axis=vec(-axis),
+        pos=vec(pivot - [0, 0, radius]),
         damping=".003",
         limited="true",
-        range=vec([0, STROKE / R]),
+        range=vec([0, STROKE / guide.radius]),
         solreflimit=".001 1",
     )
-    ADD(handle, "joint", name="level", type="hinge", axis="0 1 0", pos=vec(pivot * 0.001))
+    ADD(handle, "joint", name="level", type="hinge", axis=vec(axis), pos=vec(pivot))
     eq = ADD(root, "equality")
     ADD(
         eq,
         "joint",
         joint1="level",
         joint2="draw",
-        polycoef=vec([-entry, 1, 0, 0, 0]),
+        polycoef=vec([guide.pitch - entry, 1, 0, 0, 0]),
         solref=".0006 1",
         solimp=".999 .9999 .00001",
     )
-    ADD(
-        handle, "inertial", mass=".014", pos="0 -.035 .00845", diaginertia=".000012 .000002 .000013"
-    )
+    if guide.name == cross.OXO:
+        ADD(
+            handle,
+            "inertial",
+            mass=".06096",
+            pos="-.0035 -.008 .0117",
+            diaginertia=".000060 .000010 .000068",
+        )
+    else:
+        ADD(
+            handle,
+            "inertial",
+            mass=".014",
+            pos="0 -.035 .00845",
+            diaginertia=".000012 .000002 .000013",
+        )
     handle.append(blade)
     ADD(root, "tendon")
     # A torsion fixture on the arbor encourages the lip to follow the surface.
@@ -122,7 +185,7 @@ def fixture(
         "fixed",
         name="pressure",
         stiffness=str(stiffness),
-        springlength=str(tilt),
+        springlength=str(tilt + guide.pitch),
         damping=".00007",
     )
     ADD(elastic, "joint", joint="level", coef="1")
@@ -131,7 +194,7 @@ def fixture(
         for g in part.findall("geom"):
             if g.get("group") == "3":
                 part.remove(g)
-    for i, pts in enumerate(lip_sections()):
+    for i, pts in enumerate(guide.lips()):
         key = f"lip{i}"
         ADD(root.find("asset"), "mesh", name=key, vertex=vec(pts.ravel()))
         ADD(
@@ -152,17 +215,17 @@ def fixture(
         "position",
         name="guide",
         joint="draw",
-        kp=str(18000 * R**2),
-        kv=str(75 * R**2),
+        kp=str(18000 * guide.radius**2),
+        kv=str(75 * guide.radius**2),
         forcelimited="true",
-        forcerange=vec([-limit * R, limit * R]),
+        forcerange=vec([-limit * guide.radius, limit * guide.radius]),
     )
     pts = np.array(
         [
-            circle(START + i * bend, r) + [0, y, 0]
+            circle(guide.start + i * bend, r) + [0, y, 0]
             for y in (-0.007, 0.007)
             for i in range(-2, LINKS + 3)
-            for r in (R, R - 0.006)
+            for r in (guide.radius, guide.radius - 0.006)
         ]
     )
     ADD(root.find("asset"), "mesh", name="track", vertex=vec(pts.ravel()))
@@ -182,10 +245,10 @@ def fixture(
     )
     parent = world
     for i in range(LINKS):
-        a = START + 0.5 * bend
+        a = guide.start + 0.5 * bend
         origin = (
             center
-            + circle(a, R + height * 0.5 + 0.00001)
+            + circle(a, guide.radius + height * 0.5 + 0.00001)
             + np.array([-0.5 * PITCH * math.cos(a), 0, 0.5 * PITCH * math.sin(a)])
         )
         body = ADD(
@@ -226,15 +289,24 @@ def fixture(
 
 
 def simulate(
-    thickness_mm=0.70, friction=0.17, limit=2.0, stiffness=0.004, tilt=SWIVEL, offset=OFFSET
+    thickness_mm=0.70,
+    friction=0.17,
+    limit=2.0,
+    stiffness=0.004,
+    tilt=SWIVEL,
+    offset=OFFSET,
+    *,
+    guide=POTATO,
 ):
     """Measure draw, tool force, swivel, tip rise and link angles every 10 ms."""
     import mujoco as mj
 
-    m = mj.MjModel.from_xml_string(fixture(thickness_mm, friction, limit, stiffness, tilt, offset))
+    m = mj.MjModel.from_xml_string(
+        fixture(thickness_mm, friction, limit, stiffness, tilt, offset, guide=guide)
+    )
     d = mj.MjData(m)
     d.qpos[1] = m.eq_data[0, 0]
-    d.qpos[2] = tilt - d.qpos[1]
+    d.qpos[2] = tilt + guide.pitch - d.qpos[1]
     d.qpos[LINKS - 1] = -TIP / (3 * PITCH)
     tip = m.geom(f"piece{LINKS - 1}").id
     samples = []
@@ -242,23 +314,23 @@ def simulate(
     for i in range(round(0.86 / DT) + 1):
         t = i * DT
         u = min(1.0, max(0.0, (t - 0.10) / 0.65))
-        d.ctrl[0] = STROKE / R * 0.5 * (1 - math.cos(math.pi * u))
+        d.ctrl[0] = STROKE / guide.radius * 0.5 * (1 - math.cos(math.pi * u))
         mj.mj_step1(m, d)
         if i == 0 and min(d.contact.dist, default=0) < -1e-8:
             raise ValueError("Strip starts in contact")
         low = min(low, min(d.contact.dist, default=0.0))
         x, _, z = d.geom_xpos[tip]
-        h = math.hypot(x - CX, z - CZ) - R - thickness_mm * 0.0005
+        h = math.hypot(x - guide.x, z - guide.center[2]) - guide.radius - thickness_mm * 0.0005
         rise = max(rise, h)
         if i % round(0.01 / DT) == 0:
             q = d.qpos.copy()
         mj.mj_step2(m, d)
-        force = float(d.actuator_force[0] / R)
+        force = float(d.actuator_force[0] / guide.radius)
         peak = max(peak, abs(force))
         if i % round(0.01 / DT) == 0:
             samples.append(
                 [
-                    round(float(q[0]) * R * 1000, 5),
+                    round(float(q[0]) * guide.radius * 1000, 5),
                     round(force, 5),
                     round(float(q[2]), 6),
                     round(h * 1000, 4),
@@ -268,17 +340,18 @@ def simulate(
             )
     if any(w.number for w in d.warning):
         raise RuntimeError("Unstable draw")
-    bend = arc(thickness_mm * 0.001)
-    entry = START + LINKS * bend - 0.001 / R
+    bend = guide.arc(thickness_mm * 0.001)
+    entry = guide.start + LINKS * bend - 0.001 / guide.radius
     return {
         "dt": 0.01,
-        "pivot": [float(x * 0.001) for x in np.array([0, tool.BLADE_CENTER, 0]) - tool.ROOT],
-        "center": [CX, 0, CZ],
-        "radius": R,
+        "pivot": list(guide.pivot),
+        "yaw": guide.yaw,
+        "center": guide.center,
+        "radius": guide.radius,
         "offset": offset,
         "angle": entry,
         "step": bend,
-        "start": START,
+        "start": guide.start,
         "width": WIDTH,
         "pitch": PITCH,
         "height": thickness_mm * 0.001,
@@ -290,21 +363,21 @@ def simulate(
     }
 
 
-def build():
+def record(guide):
     from export_browser import joint
 
-    key = tool.VARDAGEN
+    key = guide.name
     free = ra.simulation_asset(key)
     rig = ra.load(key, fidelity="L2")
     if _glb(rig) != _glb(free):
         raise ValueError("Grip and swivel modes need identical visible parts")
     native = dumps(rig)
-    result = simulate()
+    result = simulate(guide=guide)
     swing = [row[2] for row in result["samples"]]
     if (
         abs(result["samples"][-1][0] - STROKE * 1000) > 0.01
-        or not 0 < min(swing) < max(swing) < tool.ANGLE
-        or max(swing) - min(swing) < 0.25
+        or not 0 < min(swing) < max(swing) < rig.joints[0].travel
+        or max(swing) - min(swing) < 0.8 * STROKE / guide.radius
         or result["tipMm"] < 5
         or result["peakN"] >= 1.99
         or result["penetrationMm"] > 0.05
@@ -314,17 +387,23 @@ def build():
         {
             "swivel": joint(rig, rig.joints[0]),
             "sha256": hashlib.sha256(native).hexdigest(),
-            "potato": POTATO,
-            "surface": hashlib.sha256(_glb(ra.load_variant("potato", POTATO))).hexdigest(),
+            "produce": guide.kind,
+            "specimen": guide.specimen,
+            "surface": hashlib.sha256(
+                _glb(ra.load_variant(guide.kind, guide.specimen))
+            ).hexdigest(),
         }
     )
     dest = STUDIO / "public/tools"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / (key + ".ggg")).write_bytes(native)
-    (STUDIO / "data/peel-tests.json").write_text(
-        json.dumps({key: result}, separators=(",", ":")) + "\n"
-    )
     print(key, {k: v for k, v in result.items() if k != "samples"})
+    return result
+
+
+def build():
+    trials = {g.name: record(g) for g in (POTATO, CUCUMBER)}
+    (STUDIO / "data/peel-tests.json").write_text(json.dumps(trials, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

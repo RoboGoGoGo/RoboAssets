@@ -595,7 +595,7 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
               item.name +
               ("glass" in tool
                 ? ".squeeze.ggg"
-                : "potato" in tool
+                : "specimen" in tool
                   ? ".swivel.ggg"
                   : ".lever.ggg")
             }
@@ -603,7 +603,8 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
             <Download size={16} />
             {"glass" in tool
               ? "Squeeze GGG · Fixed pivot"
-              : ("potato" in tool ? "Swivel" : "Lever") + " GGG · Fixed handle"}
+              : ("specimen" in tool ? "Swivel" : "Lever") +
+                " GGG · Fixed handle"}
           </a>
         </div>
       )}

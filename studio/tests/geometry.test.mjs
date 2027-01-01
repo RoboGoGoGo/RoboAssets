@@ -186,109 +186,126 @@ test("IDEALISK moves only the lever group and resets to its stock pose", async (
   assembly.dispose();
 });
 
-test("VARDAGEN swivels around its arbor and lifts the skin of the catalog Russet", async () => {
-  const name = "ikea_00578322";
-  const { asset, assembly } = await instantiate(name);
-  const t = peelTest(name, asset.model);
-  assert(!peelTest(name, { ...asset.model, sites: [] }));
-  assert(!peelTest(name, { ...asset.model, compound: false }));
-  const bytes = new Uint8Array(
-    readFileSync("public/produce/" + t.potato + ".glb"),
-  );
-  assert.equal(createHash("sha256").update(bytes).digest("hex"), t.surface);
-  const loader = new GLTFLoader().register(() => ({
-    name: "geometryOnly",
-    loadTexture: async () => new T.Texture(),
-  }));
-  const { scene } = await loader.parseAsync(bytes.buffer, "");
-  assembly.addPeel(t, scene);
-  const strip = assembly.group.getObjectByName("precut_skin");
-  const cut = assembly.group.getObjectByName("exposed_flesh");
-  // The prepared upper surface must lie immediately under the whole track.
-  assembly.group.updateMatrixWorld(true);
-  const ray = new T.Raycaster();
-  for (let i = 0; i <= 32; i++) {
-    for (const z of [-0.004, 0, 0.004]) {
-      const a = t.start + i * t.step;
-      const v = new T.Vector3(
-        t.center[0] + t.radius * Math.sin(a),
-        t.center[2] + t.radius * Math.cos(a),
-        z,
-      );
-      const start = assembly.group.localToWorld(
-        v.clone().add(new T.Vector3(0, 0.003, 0)),
-      );
-      ray.set(start, new T.Vector3(0, -1, 0));
-      const hit = ray.intersectObject(scene)[0];
-      const gap = v.y - assembly.group.worldToLocal(hit.point).y;
-      assert(gap > 0 && gap < 0.00008, "Skin gap in mm " + gap * 1000);
+for (const [name, specimen, count, blade] of [
+  ["ikea_00578322", "russet_burbank", 3, "sculpt_2"],
+  ["oxo_y_peeler", "telegraph", 13, "sculpt_6"],
+])
+  test(`${name} draws a strip of skin from ${specimen} around its pivot`, async () => {
+    const { asset, assembly } = await instantiate(name);
+    const t = peelTest(name, asset.model);
+    assert.equal(t.specimen, specimen);
+    assert(!peelTest(name, { ...asset.model, sites: [] }));
+    assert(!peelTest(name, { ...asset.model, compound: false }));
+    const bytes = new Uint8Array(
+      readFileSync("public/produce/" + t.specimen + ".glb"),
+    );
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), t.surface);
+    const loader = new GLTFLoader().register(() => ({
+      name: "geometryOnly",
+      loadTexture: async () => new T.Texture(),
+    }));
+    const { scene } = await loader.parseAsync(bytes.buffer, "");
+    assembly.addPeel(t, scene);
+    const strip = assembly.group.getObjectByName("precut_skin");
+    const cut = assembly.group.getObjectByName("exposed_flesh");
+    // The prepared upper surface must lie immediately under the whole track.
+    assembly.group.updateMatrixWorld(true);
+    const ray = new T.Raycaster();
+    for (let i = 0; i <= 32; i++) {
+      for (const z of [-0.004, 0, 0.004]) {
+        const a = t.start + i * t.step;
+        const v = new T.Vector3(
+          t.center[0] + t.radius * Math.sin(a),
+          t.center[2] + t.radius * Math.cos(a),
+          z,
+        );
+        const start = assembly.group.localToWorld(
+          v.clone().add(new T.Vector3(0, 0.003, 0)),
+        );
+        ray.set(start, new T.Vector3(0, -1, 0));
+        const hit = ray.intersectObject(scene)[0];
+        const gap = v.y - assembly.group.worldToLocal(hit.point).y;
+        assert(gap > 0 && gap < 0.00008, "Skin gap in mm " + gap * 1000);
+      }
     }
-  }
-  assert.equal(strip.parent.visible, false);
-  const verts = strip.geometry.getAttribute("position");
-  const uv = strip.geometry.getAttribute("uv");
-  const parts = [...assembly.names]
-    .filter(([node]) => node.visible)
-    .map(([node, key]) => [key, node, node.matrix.clone()]);
-  assert.equal(parts.length, 3);
-  const pivot = vector(t.pivot),
-    c = vector(t.center);
-  const tip = interactionPoints(asset.model).findIndex((s) => s.name === "tip");
-  const point = assembly.group.worldToLocal(assembly.markers[tip].clone());
-  let peak = 0;
-  assert.equal(t.samples.length, 87);
-  for (const [frame, [mm, , turn, lift]] of t.samples.entries()) {
-    assembly.apply({ ...rest, toolFrame: frame });
-    assert(strip.parent.visible);
-    const angle = t.angle - (0.001 * mm) / t.radius;
-    const axis = c
-      .clone()
-      .add(
-        new T.Vector3(Math.sin(angle), Math.cos(angle), 0).multiplyScalar(
-          t.radius + t.offset,
-        ),
-      );
-    for (const [key, node, original] of parts) {
-      const transform = node.matrix.clone().multiply(original.clone().invert());
-      near(pivot.clone().applyMatrix4(transform).distanceTo(axis), 0);
-      const x = new T.Vector3(1, 0, 0).transformDirection(transform);
-      const moving = t.swivel.members.includes(key);
-      near(Math.atan2(x.y, x.x), moving ? -turn : 0, 0.00004);
-      if (key === "sculpt_2") {
-        const current = point
+    assert.equal(strip.parent.visible, false);
+    const verts = strip.geometry.getAttribute("position");
+    const uv = strip.geometry.getAttribute("uv");
+    const parts = [...assembly.names]
+      .filter(([node]) => node.visible)
+      .map(([node, key]) => [key, node, node.matrix.clone()]);
+    assert.equal(parts.length, count);
+    const pivot = vector(t.pivot),
+      c = vector(t.center);
+    const tip = interactionPoints(asset.model).findIndex(
+      (s) => s.name === "edge",
+    );
+    const point = assembly.group.worldToLocal(assembly.markers[tip].clone());
+    let peak = 0;
+    assert.equal(t.samples.length, 87);
+    for (const [frame, [mm, , turn, lift]] of t.samples.entries()) {
+      assembly.apply({ ...rest, toolFrame: frame });
+      assert(strip.parent.visible);
+      const angle = t.angle - (0.001 * mm) / t.radius;
+      const axis = c
+        .clone()
+        .add(
+          new T.Vector3(Math.sin(angle), Math.cos(angle), 0).multiplyScalar(
+            t.radius + t.offset,
+          ),
+        );
+      for (const [key, node, original] of parts) {
+        const transform = node.matrix
           .clone()
-          .applyMatrix4(transform)
-          .applyMatrix4(assembly.group.matrixWorld);
-        near(current.distanceTo(assembly.markers[tip]), 0);
+          .multiply(original.clone().invert());
+        near(pivot.clone().applyMatrix4(transform).distanceTo(axis), 0);
+        const direction = t.yaw
+          ? new T.Vector3(0, 0, -1)
+          : new T.Vector3(1, 0, 0);
+        const x = direction.transformDirection(transform);
+        const moving = t.swivel.members.includes(key);
+        near(x.z, 0);
+        near(
+          Math.atan2(x.y, x.x),
+          (moving ? -turn : 0) - angle - t.samples[frame][4],
+          0.00004,
+        );
+        if (key === blade) {
+          const current = point
+            .clone()
+            .applyMatrix4(transform)
+            .applyMatrix4(assembly.group.matrixWorld);
+          near(current.distanceTo(assembly.markers[tip]), 0);
+        }
+      }
+      const path = skinProfile(t, frame);
+      const last = path.at(-1),
+        prev = path.at(-2);
+      const rise =
+        Math.hypot((last.x + prev.x) / 2 - c.x, (last.y + prev.y) / 2 - c.y) -
+        t.radius -
+        t.height / 2;
+      near(lift, rise * 1000, 0.0001);
+      peak = Math.max(peak, lift);
+      for (const [i, p] of path.entries()) {
+        const q = new T.Vector3().fromBufferAttribute(verts, i * 2);
+        assert(q.z <= t.width / 2 && q.z > 0.0015);
+        near(q.z, cut.geometry.getAttribute("position").getZ(i * 2));
+        near(Math.hypot(q.x - p.x, q.y - p.y), t.height / 2);
+        if (i) {
+          near(Math.hypot(p.x - path[i - 1].x, p.y - path[i - 1].y), t.pitch);
+          // The texture should not wrap across a seam on the visible skin.
+          assert(Math.abs(uv.getX(2 * i) - uv.getX(2 * i - 2)) < 0.1);
+        }
       }
     }
-    const path = skinProfile(t, frame);
-    const last = path.at(-1),
-      prev = path.at(-2);
-    const rise =
-      Math.hypot((last.x + prev.x) / 2 - c.x, (last.y + prev.y) / 2 - c.y) -
-      t.radius -
-      t.height / 2;
-    near(lift, rise * 1000, 0.0001);
-    peak = Math.max(peak, lift);
-    for (const [i, p] of path.entries()) {
-      const q = new T.Vector3().fromBufferAttribute(verts, i * 2);
-      assert(q.z <= t.width / 2 && q.z > 0.0015);
-      near(q.z, cut.geometry.getAttribute("position").getZ(i * 2));
-      near(Math.hypot(q.x - p.x, q.y - p.y), t.height / 2);
-      if (i) {
-        near(Math.hypot(p.x - path[i - 1].x, p.y - path[i - 1].y), t.pitch);
-        // The texture should not wrap across a seam on the visible skin.
-        assert(Math.abs(uv.getX(2 * i) - uv.getX(2 * i - 2)) < 0.1);
-      }
-    }
-  }
-  near(peak, t.tipMm, 0.03);
-  assembly.apply(rest);
-  assert(!strip.parent.visible);
-  for (const [, node, original] of parts) assert(node.matrix.equals(original));
-  assembly.dispose();
-});
+    near(peak, t.tipMm, 0.03);
+    assembly.apply(rest);
+    assert(!strip.parent.visible);
+    for (const [, node, original] of parts)
+      assert(node.matrix.equals(original));
+    assembly.dispose();
+  });
 
 test("the plane draws across a fixed strip and returns to its initial pose on exit", async () => {
   for (const name of ["cheese_plane", "pbr_koncis_cheese_plane"]) {
@@ -842,8 +859,10 @@ test("IDEALISK keeps its three pivots aligned through a two-pad squeeze", async 
       near(axis.clone().applyMatrix4(transform(id)).distanceTo(anchor), 0);
       // The two swaged heads have different depths. Test the pin axis
       // 7.45 mm toward the handle and 11.98 mm from the centre line.
-      const rivet=axis.clone().addScaledVector(vector(t.links.coil.axis),.00745);
-      rivet.x+=id==="sculpt_5"?-.01198:.01198;
+      const rivet = axis
+        .clone()
+        .addScaledVector(vector(t.links.coil.axis), 0.00745);
+      rivet.x += id === "sculpt_5" ? -0.01198 : 0.01198;
       near(
         rivet
           .clone()

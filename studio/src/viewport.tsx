@@ -436,7 +436,7 @@ export function Viewport({
                 className="btn"
                 disabled={loadingTool}
                 onClick={async () => {
-                  if ("potato" in tool || "glass" in tool) {
+                  if ("specimen" in tool || "glass" in tool) {
                     setLoadingTool(true);
                     setRetryTool(false);
                     try {
@@ -460,9 +460,9 @@ export function Viewport({
                   });
                 }}
               >
-                {"potato" in tool
+                {"specimen" in tool
                   ? loadingTool
-                    ? "Loading potato…"
+                    ? `Loading ${tool.produce}…`
                     : retryTool
                       ? "Retry peel test"
                       : "Peel test"

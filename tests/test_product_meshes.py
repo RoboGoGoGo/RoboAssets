@@ -13,6 +13,7 @@ import pytest
 
 import roboassets as ra
 from roboassets.collection import craft, daily, habitat, living, operate, originals
+from roboassets.collection.y_peeler import OXO as Y_PEELER
 from roboassets.glassware import PICARDIE
 from roboassets.grip import _PAIRS
 from roboassets.series import MODULES, RECIPES
@@ -202,6 +203,8 @@ def test_watertight_parts_and_connected_links(model_files, series_names, family)
 
 
 def test_retail_grasps_and_shells(model_files):
+    from roboassets.exchange import _glb
+
     for path, archive in model_files.items():
         if Path(archive.filename).name.startswith("retail-"):
             name = Path(path).stem
@@ -209,8 +212,6 @@ def test_retail_grasps_and_shells(model_files):
             # each mesh. The new glass has a different wall and grasp height.
             model = ra.load(name)
             if name in PICARDIE:
-                from roboassets.exchange import _glb
-
                 current = trimesh.load_scene(
                     io.BytesIO(_glb(model)), file_type="glb", process=False
                 )
@@ -218,11 +219,22 @@ def test_retail_grasps_and_shells(model_files):
                 assert not _connected(current, [p.name for p in model.parts if p.visible]), name
                 model = ra.ggg.loads(archive.read(path.removesuffix(".glb") + ".ggg"))
                 assert model.name == name
-            scene = trimesh.load_scene(
-                io.BytesIO(archive.read(path)), file_type="glb", process=False
-            )
+            data = archive.read(path)
+            scene = trimesh.load_scene(io.BytesIO(data), file_type="glb", process=False)
             _check_grasps(scene, model)
-            assert not _connected(scene, [p.name for p in model.parts if p.visible]), model.name
+            if name != Y_PEELER:
+                assert not _connected(scene, [p.name for p in model.parts if p.visible]), name
+            else:
+                # The blade runs freely between the bearings. Use the native
+                # link membership for the same GLB even in the rigid archive.
+                model = ra.load(name, fidelity="L2")
+                assert _glb(model) == data
+                for pin, bearing in (("sculpt_5", "sculpt_2"), ("sculpt_7", "sculpt_3")):
+                    gap = fcl.distance(_surface(scene, pin)[0], _surface(scene, bearing)[0])
+                    assert 0.20 < gap < 0.22
+                for link in ("fixed", "swivel"):
+                    names = [p.name for p in model.parts if p.visible and p.link == link]
+                    assert not _connected(scene, names), (name, link)
 
 
 def test_revised_studio_shells_stay_connected():

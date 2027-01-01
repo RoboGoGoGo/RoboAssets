@@ -122,14 +122,20 @@ class _Round(c.Design):
         return replace(model, parts=(replace(proxy, size=(max(w, d) / 2, h)), *parts))
 
 
-def _read():
+def _read(*, previous=False):
+    from .collection import y_peeler
+
     designs, vessels, bores = {}, {}, {}
     path = files("roboassets").joinpath("data", "consumer.json")
     for group in json.loads(path.read_text(encoding="utf8")):
         family, env, shape = group["family"], group["environment"], group["shape"]
-        for name, material, grams, *args in group["rows"]:
+        rows = group.get("previous", ()) if previous else group["rows"]
+        for name, material, grams, *args in rows:
             if not name.isidentifier() or name in designs or name in vessels or grams <= 0:
                 raise ValueError(f"Invalid consumer product {name}")
+            if name == y_peeler.OXO and not previous:
+                designs[name] = y_peeler.design(grams, args)
+                continue
             stock = _STOCK[material]
             if name in PICARDIE:
                 stock = replace(stock, finish=PICARDIE[name].finish)
@@ -170,6 +176,7 @@ def _read():
 
 
 PRODUCTS, VESSELS, BORES = _read()
+PREVIOUS_PRODUCTS = _read(previous=True)[0]
 CONSUMER = PRODUCTS.keys() | VESSELS.keys()
 
 
