@@ -964,11 +964,9 @@ function materialTags(item: Model) {
   if (item.supplement === "spaces200") return "textured pbr spaces 200";
   if (item.supplement === "home200") return "textured pbr home 200";
   // The two Studio 200 knives also belong to the retail supplement.
-  if (
-    definition === "kitchen_knives.py" ||
-    definition?.startsWith("collection/")
-  )
+  if (definition === "kitchen_knives.py" || item.supplement === "studio200")
     return "textured pbr studio200";
+  if (definition?.startsWith("collection/")) return "textured pbr";
   return "";
 }
 
@@ -985,7 +983,10 @@ function terms(item: Item) {
           item.family === "refrigerators"
             ? "fridge refrigerator cold storage textured pbr"
             : "",
-          item.quality?.definition === "data/consumer.json"
+          // A repaired product keeps its original release group when its
+          // geometry moves out of the shared consumer template.
+          item.supplement === "retail expansion" &&
+          item.quality?.added_batch === 19
             ? "everyday products consumer218"
             : "",
           materialTags(item),

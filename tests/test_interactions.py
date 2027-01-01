@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
+from roboassets.collection.tool_contact import TOOLS
 from roboassets.inventory import DESIGNS
 from roboassets.robots import RIGS, load_robot
 from roboassets.room_details import WORKTOP_SPACERS
@@ -39,6 +40,13 @@ def test_task_search():
         if d.behavior:
             a = ra.load(name, fidelity="L2")
             assert a.behavior == d.behavior
+            assert ra.Asset.loads(a.dumps()) == a
+        elif name in TOOLS and (fixture := ra.model_info(name).get("mechanism")):
+            # A portable product can also have a clamped test fixture. Its
+            # default design remains a free object with no fixed mechanism.
+            a = ra.load(name, fidelity=fixture["fidelity"])
+            assert a.fidelity == "L2" and not a.movable and ra.load(name).movable
+            assert fixture["joint"] in {j.name for j in a.joints}
             assert ra.Asset.loads(a.dumps()) == a
         else:
             with pytest.raises(ValueError):

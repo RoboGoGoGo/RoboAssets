@@ -985,6 +985,13 @@ test("consumer products appear by name and category", () => {
   const added = search({ collection: "products", q: "consumer218" });
   assert(added.every((item) => matches.includes(item.name)));
   assert.equal(added.length, 218);
+  const consumer = JSON.parse(
+    readFileSync("../src/roboassets/data/consumer.json"),
+  );
+  assert.deepEqual(
+    new Set(added.map((item) => item.name)),
+    new Set(consumer.flatMap((group) => group.rows.map(([name]) => name))),
+  );
   assert.equal(new Set(added.map((item) => item.family)).size, 28);
   for (const [q, section, name] of [
     ["Exodia", "electronics", "exodia_usb_drive"],
@@ -1107,7 +1114,9 @@ for (const [batch, offset, count, includes] of [
 
 test("textured models carry their material maps in the Studio GLB", () => {
   const goods = search({ q: "textured pbr", collection: "products" });
-  assert.equal(goods.length, 4610);
+  assert.equal(goods.length, 4612);
+  for (const name of ["cheese_plane", "oxo_y_peeler"])
+    assert(goods.some((item) => item.name === name));
   assert.equal(new Set(goods.map(category)).size, 9);
   for (const item of goods) {
     const { glb } = decodeAsset(packet(item.name), item);
