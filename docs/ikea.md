@@ -127,7 +127,7 @@ SHA-256 `b4d2f2aeef0e4937f0f826d5f7f6ff00c81c8a1b5287a9965821c893cffad7cd`
 
 ![Utensils, laundry and toys](ikea/ikea09.jpg)
 
-SHA-256 `69ef0bd60a10b5638a9b4e6710af2a4486cf922bf270e9bf68e843630ba47346`
+SHA-256 `72f5a51d8233c78069dbeed71689e5e4469fb2d099d13a92dcb9e06f4593a3e4`
 
 ## ikea10
 

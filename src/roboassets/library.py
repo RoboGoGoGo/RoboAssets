@@ -11,9 +11,13 @@ from . import appliances, catalog, imported, powered, refrigerators, softgoods, 
 from .collection.cheese_planes import PLANES
 from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
+from .collection.ladles import LADLES
 from .collection.peelers import EYE_REMOVERS, PEELERS
+from .collection.scoops import IDEALISK as RELEASE_SCOOP
+from .collection.scoops import SCOOPS
 from .collection.whisks import WHISKS
 from .furniture import FIXTURES, build_fixture
+from .glassware import PICARDIE
 from .inventory import DESIGNS
 from .kits import KITS
 from .modules import MODULES, build_module
@@ -180,6 +184,12 @@ def _entries():
         if name in catalog.collection.DESIGNS:
             family, setting, _, _ = catalog.collection.DESIGNS[name]
             actions = ("grasp", "place")
+            if name in LADLES:
+                actions += ("fill", "pour")
+            if name in SCOOPS:
+                actions += ("scoop",)
+                if name == RELEASE_SCOOP:
+                    actions += ("eject",)
             if name in PLANES:
                 actions += ("slide",)
             if name in WHISKS:
@@ -216,9 +226,10 @@ def _entries():
             continue
         if name in catalog.VESSELS:
             family, environment, _, stock = catalog.VESSELS[name]
-            yield Entry(
-                name, family, "free", environment, ("grasp", "fill", "place"), (stock.material,)
-            )
+            actions = ("grasp", "fill", "place")
+            if name in PICARDIE:
+                actions += ("pour",)
+            yield Entry(name, family, "free", environment, actions, (stock.material,))
             continue
         if name in catalog.DRINKWARE:
             spec = catalog.DRINKWARE[name]

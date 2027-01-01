@@ -5,6 +5,9 @@
       "label": "Red cherry",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "cherry",
       "color": "red",
       "size_mm": [
@@ -31,6 +34,9 @@
       "label": "Red grape",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "grape",
       "color": "red",
       "size_mm": [
@@ -57,6 +63,9 @@
       "label": "Golden cocktail",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "cocktail",
       "color": "gold",
       "size_mm": [
@@ -83,6 +92,9 @@
       "label": "Red cocktail",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "cocktail",
       "color": "red",
       "size_mm": [
@@ -109,6 +121,9 @@
       "label": "Brown cocktail",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "cocktail",
       "color": "brown",
       "size_mm": [
@@ -135,6 +150,9 @@
       "label": "Small plum",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "roma",
       "color": "red",
       "size_mm": [
@@ -161,6 +179,9 @@
       "label": "Roma",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "roma",
       "color": "red",
       "size_mm": [
@@ -187,6 +208,9 @@
       "label": "Red vine",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "round",
       "color": "red",
       "size_mm": [
@@ -213,6 +237,9 @@
       "label": "Salad",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "round",
       "color": "red",
       "size_mm": [
@@ -239,6 +266,9 @@
       "label": "Fluted heirloom",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "ribbed",
       "color": "red",
       "size_mm": [
@@ -265,6 +295,9 @@
       "label": "Striped slicer",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "slicer",
       "color": "orange",
       "size_mm": [
@@ -291,6 +324,9 @@
       "label": "Pink beefsteak",
       "food": "tomato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "ribbed",
       "color": "pink",
       "size_mm": [
@@ -317,6 +353,9 @@
       "label": "Small red apple",
       "food": "apple",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "gala",
       "color": "red",
       "size_mm": [
@@ -342,6 +381,9 @@
       "label": "Striped Gala",
       "food": "apple",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "gala",
       "color": "red",
       "size_mm": [
@@ -367,6 +409,9 @@
       "label": "Granny Smith",
       "food": "apple",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "pippin",
       "color": "green",
       "size_mm": [
@@ -393,6 +438,9 @@
       "label": "Golden apple",
       "food": "apple",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "pippin",
       "color": "yellow",
       "size_mm": [
@@ -418,6 +466,9 @@
       "label": "Red Bartlett",
       "food": "pear",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "bartlett",
       "color": "red",
       "size_mm": [
@@ -443,6 +494,9 @@
       "label": "Yellow Bartlett",
       "food": "pear",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "bartlett",
       "color": "yellow",
       "size_mm": [
@@ -468,6 +522,9 @@
       "label": "Conference pear",
       "food": "pear",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "conference",
       "color": "green",
       "size_mm": [
@@ -494,6 +551,9 @@
       "label": "Eureka lemon",
       "food": "lemon",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "lemon",
       "color": "yellow",
       "size_mm": [
@@ -519,6 +579,9 @@
       "label": "Lisbon lemon",
       "food": "lemon",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "pointed",
       "color": "yellow",
       "size_mm": [
@@ -544,6 +607,9 @@
       "label": "Meyer lemon",
       "food": "lemon",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "meyer",
       "color": "gold",
       "size_mm": [
@@ -569,6 +635,9 @@
       "label": "Key lime",
       "food": "lime",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "key",
       "color": "green",
       "size_mm": [
@@ -594,6 +663,9 @@
       "label": "Persian lime",
       "food": "lime",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tahiti",
       "color": "green",
       "size_mm": [
@@ -619,6 +691,9 @@
       "label": "Small green lime",
       "food": "lime",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tahiti",
       "color": "green",
       "size_mm": [
@@ -644,6 +719,9 @@
       "label": "European prune plum",
       "food": "plum",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "damson",
       "color": "purple",
       "size_mm": [
@@ -669,6 +747,9 @@
       "label": "Black plum",
       "food": "plum",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "plum",
       "color": "purple",
       "size_mm": [
@@ -694,6 +775,9 @@
       "label": "Red plum",
       "food": "plum",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "plum",
       "color": "red",
       "size_mm": [
@@ -719,6 +803,9 @@
       "label": "Hass avocado",
       "food": "avocado",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "hass",
       "color": "brown",
       "size_mm": [
@@ -745,6 +832,9 @@
       "label": "Fuerte avocado",
       "food": "avocado",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "fuerte",
       "color": "green",
       "size_mm": [
@@ -770,6 +860,9 @@
       "label": "White hardneck",
       "food": "garlic",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "hardneck",
       "color": "ivory",
       "size_mm": [
@@ -795,6 +888,9 @@
       "label": "Purple stripe",
       "food": "garlic",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "striped_garlic",
       "color": "purple",
       "size_mm": [
@@ -820,6 +916,9 @@
       "label": "Red globe",
       "food": "red_onion",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "onion",
       "color": "red",
       "size_mm": [
@@ -845,6 +944,9 @@
       "label": "Flat red onion",
       "food": "red_onion",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "flattened",
       "color": "purple",
       "size_mm": [
@@ -870,6 +972,9 @@
       "label": "Long rose shallot",
       "food": "shallot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "elongated",
       "color": "rose",
       "size_mm": [
@@ -895,6 +1000,9 @@
       "label": "Copper shallot",
       "food": "shallot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "teardrop",
       "color": "copper",
       "size_mm": [
@@ -920,6 +1028,9 @@
       "label": "Round shallot",
       "food": "shallot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "button",
       "color": "gold",
       "size_mm": [
@@ -945,6 +1056,9 @@
       "label": "Oval Valencia orange",
       "food": "juicing_orange",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "valencia",
       "color": "orange",
       "size_mm": [
@@ -970,6 +1084,9 @@
       "label": "Round sweet orange",
       "food": "juicing_orange",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "salustiana",
       "color": "gold",
       "size_mm": [
@@ -995,6 +1112,9 @@
       "label": "Low Ueno satsuma",
       "food": "satsuma",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "ueno",
       "color": "orange",
       "size_mm": [
@@ -1020,6 +1140,9 @@
       "label": "Full satsuma",
       "food": "satsuma",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "mandarin",
       "color": "orange",
       "size_mm": [
@@ -1045,6 +1168,9 @@
       "label": "Yellow Marsh grapefruit",
       "food": "white_grapefruit",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "marsh",
       "color": "yellow",
       "size_mm": [
@@ -1070,6 +1196,9 @@
       "label": "Pale white grapefruit",
       "food": "white_grapefruit",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "grapefruit",
       "color": "cream",
       "size_mm": [
@@ -1095,6 +1224,9 @@
       "label": "Blushed apricot",
       "food": "apricot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "apricot",
       "color": "orange",
       "size_mm": [
@@ -1120,6 +1252,9 @@
       "label": "Round apricot",
       "food": "apricot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "round_apricot",
       "color": "gold",
       "size_mm": [
@@ -1145,6 +1280,9 @@
       "label": "Yellow peach",
       "food": "peach",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "peach",
       "color": "red",
       "size_mm": [
@@ -1170,6 +1308,9 @@
       "label": "Cream peach",
       "food": "peach",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "white_peach",
       "color": "pink",
       "size_mm": [
@@ -1195,6 +1336,9 @@
       "label": "Dark fig",
       "food": "fig",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "mission",
       "color": "purple",
       "size_mm": [
@@ -1220,6 +1364,9 @@
       "label": "Green fig",
       "food": "fig",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "adriatic",
       "color": "green",
       "size_mm": [
@@ -1245,6 +1392,9 @@
       "label": "Smooth passion fruit",
       "food": "passion_fruit",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "passion",
       "color": "purple",
       "size_mm": [
@@ -1270,6 +1420,9 @@
       "label": "Wrinkled passion fruit",
       "food": "passion_fruit",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "ripe_passion",
       "color": "purple",
       "size_mm": [
@@ -1295,6 +1448,9 @@
       "label": "Fuzzy kiwifruit",
       "food": "kiwi",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "hayward",
       "color": "brown",
       "size_mm": [
@@ -1320,6 +1476,9 @@
       "label": "Gold kiwifruit",
       "food": "kiwi",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "gold_kiwi",
       "color": "gold",
       "size_mm": [
@@ -1345,6 +1504,9 @@
       "label": "Fuyu persimmon",
       "food": "persimmon",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "fuyu",
       "color": "orange",
       "size_mm": [
@@ -1370,6 +1532,9 @@
       "label": "Flat persimmon",
       "food": "persimmon",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "flat_kaki",
       "color": "orange",
       "size_mm": [
@@ -1395,6 +1560,9 @@
       "label": "Red pomegranate",
       "food": "pomegranate",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "pomegranate",
       "color": "red",
       "size_mm": [
@@ -1420,6 +1588,9 @@
       "label": "Dark pomegranate",
       "food": "pomegranate",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "dark_pomegranate",
       "color": "burgundy",
       "size_mm": [
@@ -1445,6 +1616,9 @@
       "label": "Black eggplant",
       "food": "eggplant",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "aubergine",
       "color": "purple",
       "size_mm": [
@@ -1470,6 +1644,9 @@
       "label": "Long violet eggplant",
       "food": "eggplant",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "long_eggplant",
       "color": "violet",
       "size_mm": [
@@ -1495,6 +1672,9 @@
       "label": "Butternut squash",
       "food": "butternut_squash",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "butternut",
       "color": "tan",
       "size_mm": [
@@ -1520,6 +1700,9 @@
       "label": "Honeynut squash",
       "food": "butternut_squash",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "honeynut",
       "color": "ochre",
       "size_mm": [
@@ -1545,6 +1728,9 @@
       "label": "Red beet",
       "food": "beetroot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "beet",
       "color": "burgundy",
       "size_mm": [
@@ -1570,6 +1756,9 @@
       "label": "Golden beet",
       "food": "beetroot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "gold_beet",
       "color": "ochre",
       "size_mm": [
@@ -1595,6 +1784,9 @@
       "label": "Red globe radish",
       "food": "radish",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "radish",
       "color": "red",
       "size_mm": [
@@ -1620,6 +1812,9 @@
       "label": "White-tip radish",
       "food": "radish",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "white_tip",
       "color": "pink",
       "size_mm": [
@@ -1645,6 +1840,9 @@
       "label": "Green kohlrabi",
       "food": "kohlrabi",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "green_kohlrabi",
       "color": "green",
       "size_mm": [
@@ -1670,6 +1868,9 @@
       "label": "Purple kohlrabi",
       "food": "kohlrabi",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "violet_kohlrabi",
       "color": "purple",
       "size_mm": [
@@ -1695,6 +1896,9 @@
       "label": "Closed chestnut mushroom",
       "food": "chestnut_mushroom",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "closed_cap",
       "color": "tan",
       "size_mm": [
@@ -1720,6 +1924,9 @@
       "label": "Open chestnut mushroom",
       "food": "chestnut_mushroom",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "open_cap",
       "color": "brown",
       "size_mm": [
@@ -1745,6 +1952,9 @@
       "label": "Netted cantaloupe",
       "food": "cantaloupe",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "netted_melon",
       "color": "tan",
       "size_mm": [
@@ -1770,6 +1980,9 @@
       "label": "Petit Gris cantaloupe",
       "food": "cantaloupe",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "ribbed_melon",
       "color": "yellow",
       "size_mm": [
@@ -1795,6 +2008,9 @@
       "label": "Red block bell pepper",
       "food": "bell_pepper",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "block_bell",
       "color": "red",
       "size_mm": [
@@ -1820,6 +2036,9 @@
       "label": "Squat green bell pepper",
       "food": "bell_pepper",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "wide_bell",
       "color": "green",
       "size_mm": [
@@ -1845,6 +2064,9 @@
       "label": "Long yellow bell pepper",
       "food": "bell_pepper",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "long_bell",
       "color": "yellow",
       "size_mm": [
@@ -1870,6 +2092,9 @@
       "label": "Rounded orange bell pepper",
       "food": "bell_pepper",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tapered_bell",
       "color": "orange",
       "size_mm": [
@@ -1895,6 +2120,9 @@
       "label": "Honey mango",
       "food": "mango",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "honey_mango",
       "color": "gold",
       "size_mm": [
@@ -2004,6 +2232,9 @@
       "label": "Tommy Atkins mango",
       "food": "mango",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tommy_mango",
       "color": "red",
       "size_mm": [
@@ -2113,6 +2344,9 @@
       "label": "Keitt mango",
       "food": "mango",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "keitt_mango",
       "color": "green",
       "size_mm": [
@@ -2222,6 +2456,9 @@
       "label": "Russet Burbank potato",
       "food": "potato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "long_russet",
       "color": "tan",
       "size_mm": [
@@ -2337,6 +2574,9 @@
       "label": "Yukon Gold potato",
       "food": "potato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "oval_gold",
       "color": "gold",
       "size_mm": [
@@ -2446,6 +2686,9 @@
       "label": "Red Norland potato",
       "food": "potato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "round_norland",
       "color": "red",
       "size_mm": [
@@ -2555,6 +2798,9 @@
       "label": "Covington sweet potato",
       "food": "sweet_potato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "blocky_covington",
       "color": "rose",
       "size_mm": [
@@ -2676,6 +2922,9 @@
       "label": "Carolina Ruby sweet potato",
       "food": "sweet_potato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tapered_ruby",
       "color": "red",
       "size_mm": [
@@ -2803,6 +3052,9 @@
       "label": "Purple Splendor sweet potato",
       "food": "sweet_potato",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "broad_purple",
       "color": "purple",
       "size_mm": [
@@ -2918,6 +3170,9 @@
       "label": "Bolero carrot",
       "food": "carrot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "blunt_nantes",
       "color": "orange",
       "size_mm": [
@@ -3063,6 +3318,9 @@
       "label": "Royal Chantenay carrot",
       "food": "carrot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "wide_chantenay",
       "color": "deep orange",
       "size_mm": [
@@ -3202,6 +3460,9 @@
       "label": "Cosmic Purple carrot",
       "food": "carrot",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "slender_danvers",
       "color": "purple",
       "size_mm": [
@@ -3335,6 +3596,9 @@
       "label": "Telegraph Improved cucumber",
       "food": "cucumber",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "english_long",
       "color": "dark green",
       "size_mm": [
@@ -3462,6 +3726,9 @@
       "label": "Marketmore 76 cucumber",
       "food": "cucumber",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "garden_slicing",
       "color": "green",
       "size_mm": [
@@ -3583,6 +3850,9 @@
       "label": "Picolino cucumber",
       "food": "cucumber",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "snacking",
       "color": "green",
       "size_mm": [
@@ -3704,6 +3974,9 @@
       "label": "Yellow banana",
       "food": "banana",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "arched_banana",
       "color": "yellow",
       "size_mm": [
@@ -3867,6 +4140,9 @@
       "label": "Baby banana",
       "food": "banana",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "small_banana",
       "color": "gold",
       "size_mm": [
@@ -4006,6 +4282,9 @@
       "label": "Red banana",
       "food": "banana",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "thick_banana",
       "color": "red",
       "size_mm": [
@@ -4145,6 +4424,9 @@
       "label": "Mature ginger hand",
       "food": "ginger",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "branched_hand",
       "color": "tan",
       "size_mm": [
@@ -4452,6 +4734,9 @@
       "label": "Young ginger",
       "food": "ginger",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "pink_rhizome",
       "color": "cream",
       "size_mm": [
@@ -4734,6 +5019,9 @@
       "label": "Ginger knuckle",
       "food": "ginger",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "short_rhizome",
       "color": "gold",
       "size_mm": [
@@ -4855,6 +5143,9 @@
       "label": "Gold Standard yellow sweet corn",
       "food": "sweet_corn",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tapered_ear",
       "color": "yellow",
       "size_mm": [
@@ -4880,6 +5171,9 @@
       "label": "Temptress bicolor sweet corn",
       "food": "sweet_corn",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "filled_ear",
       "color": "bicolor",
       "size_mm": [
@@ -4905,6 +5199,9 @@
       "label": "Diamond Mine white sweet corn",
       "food": "sweet_corn",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "pearl_ear",
       "color": "white",
       "size_mm": [
@@ -4930,6 +5227,9 @@
       "label": "Brown coconut",
       "food": "coconut",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "hard_shell",
       "color": "brown",
       "size_mm": [
@@ -4955,6 +5255,9 @@
       "label": "Diamond-cut young coconut",
       "food": "coconut",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "diamond_husk",
       "color": "ivory",
       "size_mm": [
@@ -4980,6 +5283,9 @@
       "label": "Round shaved coconut",
       "food": "coconut",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "round_husk",
       "color": "cream",
       "size_mm": [
@@ -5005,6 +5311,9 @@
       "label": "Calabrese broccoli",
       "food": "broccoli",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "open_calabrese",
       "color": "green",
       "size_mm": [
@@ -5120,6 +5429,9 @@
       "label": "Green Magic broccoli",
       "food": "broccoli",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "tight_crown",
       "color": "blue-green",
       "size_mm": [
@@ -5235,6 +5547,9 @@
       "label": "Purple Magic broccoli",
       "food": "broccoli",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "purple_dome",
       "color": "violet",
       "size_mm": [
@@ -5350,6 +5665,9 @@
       "label": "White cauliflower",
       "food": "cauliflower",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "wrapped_curd",
       "color": "ivory",
       "size_mm": [
@@ -5375,6 +5693,9 @@
       "label": "Cheddar orange cauliflower",
       "food": "cauliflower",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "loose_curd",
       "color": "orange",
       "size_mm": [
@@ -5400,6 +5721,9 @@
       "label": "Graffiti purple cauliflower",
       "food": "cauliflower",
       "state": "whole",
+      "interactions": [
+        "grasp"
+      ],
       "shape": "dome_curd",
       "color": "purple",
       "size_mm": [

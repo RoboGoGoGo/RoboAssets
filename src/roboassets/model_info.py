@@ -21,31 +21,46 @@ from .object_types import DETAILS, PRODUCE, models_for, object_type
 from .selection import check_seed, fit_test, pick
 
 
-def variants_for(name, *, max_size_mm=None, grasp_mm=None, max_mass_g=None, include_extended=False):
+def variants_for(
+    name,
+    *,
+    max_size_mm=None,
+    grasp_mm=None,
+    max_mass_g=None,
+    interaction=None,
+    include_extended=False,
+):
     """Return compatible variant keys for an object type or one of its IDs.
 
     Produce uses whole specimen keys. Other groups use catalog IDs, active by
     default. A requested grip interval excludes missing contact pairs and scans
     with box proxies. Local-axis limits never rotate or rescale the asset.
+    An interaction requires an exact action tag on the selected variant.
     """
     kind = object_type(name) or name
     if kind in PRODUCE:
         return tuple(
             row.key
             for row in alternatives(
-                name, max_size_mm=max_size_mm, grasp_mm=grasp_mm, max_mass_g=max_mass_g
+                name,
+                max_size_mm=max_size_mm,
+                grasp_mm=grasp_mm,
+                max_mass_g=max_mass_g,
+                interaction=interaction,
             )
         )
-    fits = fit_test(max_size_mm, grasp_mm, max_mass_g)
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction)
     keys = tuple(
         key for key in models_for(kind) if include_extended or catalog_status(key) == "active"
     )
-    if max_size_mm is None and grasp_mm is None and max_mass_g is None:
+    if max_size_mm is None and grasp_mm is None and max_mass_g is None and interaction is None:
         return keys
 
     def compatible(key):
         info = model_info(key)
-        return fits(info["size_mm"], info.get("grip_width_mm"), info["mass_g"])
+        return fits(
+            info["size_mm"], info.get("grip_width_mm"), info["mass_g"], info["interactions"]
+        )
 
     return tuple(key for key in keys if compatible(key))
 
@@ -90,7 +105,7 @@ def model_info(name, *, variant=None):
             state="whole",
             size_source="estimated",
             materials=[p.material.name for p in asset.parts if p.material],
-            interactions=["grasp"],
+            interactions=list(spec.interactions),
         )
         # A catalog example for a generic base is not evidence for a particular fruit.
         info.pop("example", None)
@@ -168,6 +183,10 @@ def item_info(asset):
     pan = PANS.get(asset.name)
     glass = PICARDIE.get(asset.name)
     factor = scale(asset) if asset.name in TOOLS else None
+    actions = list(entry.interactions)
+    # Only the stock size of the lever scoop has an articulated release rig.
+    if "eject" in actions and asset.name in SCOOPS and factor != 1:
+        actions.remove("eject")
     materials = list(DETAILS.get(asset.name, {}).get("materials", entry.materials))
     if pan:
         materials = (
@@ -182,7 +201,7 @@ def item_info(asset):
         "mass_g": round(sum(p.mass for p in asset.parts) * 1000, 2),
         "mass_source": "product_spec" if pan is SKILLET else "estimated",
         "movable": bool(asset.movable),
-        "interactions": list(entry.interactions),
+        "interactions": actions,
         "materials": materials,
         **({"scan": _scan_info(asset.name)} if asset.name in captures.MODELS else _grip(asset)),
         **_package_info(asset.name),

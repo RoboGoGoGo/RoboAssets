@@ -87,6 +87,22 @@ Size limits apply in local width, depth and height order in millimetres. The inc
 
 Save the requested name, chosen key and asset revision to reproduce the result. A seed and ASCII placement ID select deterministically from the qualifying list, which may grow. An exact key for another type raises an error. Whole specimens default to L1 with their own contact hull. Catalog variants use the native model default for fidelity. For reviewed models, `ra.load_variant`, `ra.model_info`, the kitchen and Studio prefer [mesh contacts](grip.md#mesh-contacts). The `grip_sites` pair names the sites that determine the grip width. Use **Surface GGG** or `ra.surface_grasp` to load the same pair. Plain **GGG** and `ra.load` preserve the original asset. `ra.load("tomato")` continues to load the original catalog model.
 
+## Require an action
+
+Use the same action names as `ra.search(interaction=...)`. The filter tests each model's own `interactions`. A missing tag leaves that model out. Whole produce currently advertises `grasp`. A tool with `peel` can have a blade without a potato eyer. Require `core` to select one of the four peelers with an eyer.
+
+```python
+assert ra.variants_for("peeler", interaction="core", grasp_mm=(30, 33)) == (
+    "pbr_swivel_peeler",
+)
+scoop = ra.pick_variant("ice_cream_scoop", seed=8, interaction="eject")
+assert scoop == "ikea_80584512"
+lever = ra.load_variant("ice_cream_scoop", scoop, fidelity="L2")
+assert lever.joints[0].name == "eject"
+```
+
+Both [scoops](scoops.md) support `scoop`. Only the stock-size IDEALISK has a working ejector. L1 gives the movable tool for pickup. L2 gives the fixed-handle mechanism for pressing and releasing. Action tags describe a model's available uses across fidelities. They do not check reachability or guarantee a successful motion.
+
 ## In a room
 
 Use **View in kitchen** on a stock model such as the [blue mug](http://localhost:3019/?id=pbr_gladelig_blue_mug) or the [fork](http://localhost:3019/?id=dinner_fork). Studio opens a furnished room and pins that exact ID at a compatible placement. **View in Models** opens the selected item in another tab, keeping the kitchen untouched. A fresh item opens on its selected variety.

@@ -30,6 +30,7 @@ class Specimen:
     roughness: float
     ribs: int = 0
     depth: float = 0
+    interactions = ("grasp",)
 
     @property
     def bulb(self):
@@ -71,6 +72,7 @@ class Specimen:
             "label": self.label,
             "food": self.food,
             "state": "whole",
+            "interactions": list(self.interactions),
             "shape": self.shape,
             "color": self.color,
             "size_mm": list(self.size_mm),
@@ -216,16 +218,24 @@ def specimen_info(key):
 
 
 def alternatives(
-    food, *, state="whole", max_size_mm=None, grasp_mm=None, max_mass_g=None, color=None, shape=None
+    food,
+    *,
+    state="whole",
+    max_size_mm=None,
+    grasp_mm=None,
+    max_mass_g=None,
+    color=None,
+    shape=None,
+    interaction=None,
 ):
     """List same-food candidates that fit the slot and parallel gripper, without scaling."""
-    fits = fit_test(max_size_mm, grasp_mm, max_mass_g)
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction)
     return tuple(
         row
         for row in _ITEMS
         if state == "whole"
         and (food == row.food or food in row.aliases)
-        and fits(row.size_mm, row.diameter_mm, row.mass_g)
+        and fits(row.size_mm, row.diameter_mm, row.mass_g, row.interactions)
         and (color is None or row.color == color)
         and (shape is None or row.shape == shape)
     )

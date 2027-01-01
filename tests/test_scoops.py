@@ -189,6 +189,8 @@ def test_handle_and_bore_resize_with_the_movable_tool(name):
         assert trial.cycle()[280].height == pytest.approx(0.08, abs=1e-4)
         assert info["eye_mm"] == pytest.approx(stock["eye_mm"] * factor, abs=0.005)
         assert bool(info.get("mechanism")) == (name == IDEALISK and factor == 1)
+        assert ("eject" in info["interactions"]) == bool(info.get("mechanism"))
+        assert "scoop" in info["interactions"]
 
 
 @pytest.mark.parametrize(

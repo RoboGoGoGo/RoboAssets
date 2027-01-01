@@ -51,6 +51,7 @@ export function ItemPanel({
           m.brand,
           m.shape,
           m.label,
+          ...m.interactions,
           ...m.materials,
         ];
       }),

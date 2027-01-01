@@ -174,6 +174,51 @@ def test_kitchen_sampling_preserves_pins_and_fails_on_an_impossible_request():
             ra.kitchen_variants(base, **invalid)
 
 
+def test_action_must_belong_to_the_actual_choice():
+    assert ra.variants_for("ice_cream_scoop", interaction="scoop") == (
+        "ikea_80584512",
+        "ikea_80620341",
+    )
+    assert ra.variants_for("ice_cream_scoop", interaction="eject") == ("ikea_80584512",)
+    assert ra.pick_variant("ikea_80620341", 133, interaction="eject") == "ikea_80584512"
+    assert "ikea_80584512" in {entry.name for entry in ra.search(interaction="eject")}
+    assert ra.variants_for("ice_cream_scoop", interaction="eject", max_mass_g=50) == ()
+    with pytest.raises(ValueError, match="No compatible"):
+        ra.pick_variant("ice_cream_scoop", 0, interaction="ej")
+    assert len(ra.variants_for("peeler", interaction="peel")) == 5
+    assert ra.variants_for("peeler", interaction="core", grasp_mm=(30, 33)) == (
+        "pbr_swivel_peeler",
+    )
+    assert "ikea_40578259" not in ra.variants_for("peeler", interaction="core")
+    assert len(ra.variants_for("soup_ladle", interaction="pour")) == 3
+    assert (
+        sum(k.startswith("picardie") for k in ra.variants_for("drinking_glass", interaction="pour"))
+        == 6
+    )
+    assert ra.variants_for("tomato", interaction="grasp") == ra.variants_for("tomato")
+    assert ra.variants_for("tomato", interaction="pour") == ()
+    assert ra.alternatives("tomato", interaction="cut") == ()
+    for bad in ("", " ", 7, ["peel"]):
+        with pytest.raises(ValueError, match="interaction"):
+            ra.variants_for("tomato", interaction=bad)
+        with pytest.raises(ValueError, match="interaction"):
+            ra.variants_for("unknown", interaction=bad)
+
+
+def test_kitchen_action_follows_installed_type_and_respects_pins():
+    k = "drawers_2__drawer_1_bottom__82_m73"
+    room = ra.kitchen_recipe(seed=320043, density="everyday", swaps={k: "ikea_80620341"})
+    assert ra.kitchen_variants(room, interaction="eject") == {k: ("ikea_80584512",)}
+    assert ra.sample_variants(room, seed=2, interaction="eject") == room
+    updated = ra.sample_variants(room, seed=2, slots=k, interaction="eject")
+    assert updated == {**room, "swaps": {k: "ikea_80584512"}}
+    assert ra.kitchen_variants(room, interaction="eject", max_mass_g=50) == {}
+    with pytest.raises(ValueError, match="No compatible"):
+        ra.sample_variants(room, slots=k, seed=3, interaction="pour")
+    with pytest.raises(ValueError, match="interaction"):
+        ra.kitchen_variants(room, interaction=True)
+
+
 def test_variant_lookup_resolves_the_exact_model_outside_a_room():
     registry = json.loads(files("roboassets").joinpath("data/object_types.json").read_text())
     for group in registry["produce"]:

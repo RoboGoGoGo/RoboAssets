@@ -159,23 +159,44 @@ export type Limits = {
   maxGrip?: number;
   maxMass?: number;
   size?: (number | undefined)[];
+  interaction?: string;
 };
 
-export function validLimits({ minGrip, maxGrip, maxMass, size }: Limits) {
+export function validLimits({
+  minGrip,
+  maxGrip,
+  maxMass,
+  size,
+  interaction,
+}: Limits) {
   return (
+    (interaction === undefined ||
+      (typeof interaction === "string" && interaction.trim().length > 0)) &&
     [minGrip, maxGrip, maxMass, ...(size ?? [])].every(
       (n) => n === undefined || (Number.isFinite(n) && n >= 0),
-    ) && (minGrip ?? 0) <= (maxGrip ?? Infinity)
+    ) &&
+    (minGrip ?? 0) <= (maxGrip ?? Infinity)
   );
+}
+
+export function availableActions(rows: VariantSlot[]) {
+  const actions = new Set<string>();
+  for (const slot of rows)
+    for (const id of slot.options) {
+      const info = slot.fruit ? produce[id] : kitchenItems[id];
+      for (const action of info.interactions) actions.add(action);
+    }
+  return [...actions].sort();
 }
 
 // Match selection.fit_test in Python, including missing grip pairs on scans.
 export function fittingKeys(slot: VariantSlot, limits: Limits) {
-  const { minGrip, maxGrip, maxMass, size } = limits;
+  const { minGrip, maxGrip, maxMass, size, interaction } = limits;
   return slot.options.filter((id) => {
     const info = slot.fruit ? produce[id] : kitchenItems[id];
     const span = info.grip_width_mm;
     return (
+      (interaction === undefined || info.interactions.includes(interaction)) &&
       (size ?? []).every((n, i) => n === undefined || info.size_mm[i] <= n) &&
       ((minGrip === undefined && maxGrip === undefined) ||
         (span !== undefined &&
@@ -211,6 +232,8 @@ export function readSettings(params: URLSearchParams): VariantSettings {
   const scope = params.get("vary") ?? "";
   const slot = params.get("slot") ?? params.get("focus") ?? "tomato";
   const values: Record<string, string> = {};
+  const interaction = params.get("interaction");
+  if (interaction) values.interaction = interaction;
   for (const [key] of limitFields) {
     const value = params.get(key);
     if (value && Number.isFinite(Number(value)))
@@ -231,6 +254,7 @@ export function settingsParams({
   return {
     slot,
     ...(scope === "all" ? {} : { vary: scope }),
+    ...(values.interaction ? { interaction: values.interaction } : {}),
     ...Object.fromEntries(
       limitFields
         .filter(([key]) => values[key])

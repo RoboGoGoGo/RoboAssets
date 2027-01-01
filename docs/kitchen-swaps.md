@@ -21,6 +21,24 @@ To keep the object type, use [variants](object-types.md) or select **Next dish s
 * Blank limits are unrestricted. Size uses millimetres along the model's local axes. Grip limits require two opposing contacts. Masses are generally estimates. A selected object outside a new limit stays visible until replaced. Unmatched and pinned placements stay unchanged. Check the actual reach, pad clearance and forces for a robot.
 * The independent variant seed cycles through qualified choices in a repeatable order. Changing it leaves the room seed alone. A shared link retains the scope, physical limits, seed and pins. **Save recipe** writes the actual placement IDs and choices, so [Python replay](object-types.md#check-the-fit-before-sampling) needs no editor settings.
 
+## Keep a tool's function
+
+Under **Model variants → Shuffle options → Required action**, choose an action to narrow the available variants. Try [a peeler with a potato eyer](http://localhost:3019/kitchens/?seed=6648&density=everyday&slot=pbr_swivel_peeler&interaction=core). All five peelers can peel and four can remove eyes.
+
+Try [a scoop in a utensil drawer](http://localhost:3019/kitchens/?seed=320043&density=everyday&swap.drawers_2__drawer_1_bottom__82_m73=ikea_80620341&slot=drawers_2__drawer_1_bottom__82_m73&interaction=eject). The molded UPPFYLLD is marked **outside limits**. Choose IDEALISK manually or unpin the scoop and shuffle. The filter never discards a pinned object automatically. Shared links remember the filter. A saved recipe contains the resulting models and placements.
+
+```python
+import roboassets as ra
+
+drawer = "drawers_2__drawer_1_bottom__82_m73"
+room = ra.kitchen_recipe(320043, density="everyday", swaps={drawer: "ikea_80620341"})
+assert ra.kitchen_variants(room, interaction="eject") == {drawer: ("ikea_80584512",)}
+shot = ra.sample_variants(room, seed=8, slots=drawer, interaction="eject")
+assert shot["swaps"][drawer] == "ikea_80584512"
+```
+
+For an explicit slot, an unsupported action raises `ValueError`. In a whole-room shuffle, a placement without a match keeps its current object. See the [action and fidelity notes](object-types.md#require-an-action) for the differences between free pickup and mechanism tests.
+
 ## How Studio loads a choice
 
 The kitchen library keeps the placements, controls and small meshes together. Large loose models that exactly match a released product load by catalog ID when selected. The current library shares 57 meshes across Models and Kitchens, in addition to the 33 optional scans. This reduced `kitchens.zip` from 74.2 to 32.7 MB. Each visible instance still has its own geometry and materials, so replacing one mug leaves the other intact.

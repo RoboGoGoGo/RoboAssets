@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
-import { stockRoom, swapParams } from "../src/kitchenItems.ts";
+import { stockRoom, stockTitle, swapParams } from "../src/kitchenItems.ts";
 import { pins, produceSlots, slotParams } from "../src/produce.ts";
 import {
+  availableActions,
   editParams,
   eligibleSlots,
   fittingKeys,
@@ -26,8 +27,8 @@ import {
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
 const room =
   "seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19";
-function kitchen(extra = "") {
-  const params = new URLSearchParams(room + "&" + extra);
+function kitchen(extra = "", base = room) {
+  const params = new URLSearchParams(base + "&" + extra);
   const edit = readEdit(readKitchen(lib, params), params);
   const plan = lib.plans.find(
     (p) => p.template === edit.template && p.size === edit.size,
@@ -155,9 +156,70 @@ test("choose a subset, retain pins and reload the exact choices without freezing
   assert.equal(noPins.list().length, 86);
 });
 
+test("require a supported action alongside the size and grip limits", () => {
+  assert.equal(stockTitle("ikea_80584512"), "IKEA IDEALISK Ice-cream scoop");
+  assert.equal(stockTitle("ikea_40578259"), "IKEA UPPFYLLD Peeler");
+  assert.equal(stockTitle("oxo_y_peeler"), "OXO Good Grips Y Peeler");
+  const { rows, list } = kitchen();
+  const peeler = rows.find((s) => s.type === "peeler");
+  assert.deepEqual(availableActions([peeler]), [
+    "core",
+    "grasp",
+    "peel",
+    "place",
+  ]);
+  assert.deepEqual(
+    fittingKeys(peeler, { interaction: "peel" }),
+    peeler.options,
+  );
+  assert.deepEqual(
+    fittingKeys(peeler, { interaction: "core" }),
+    peeler.options.slice(0, 4),
+  );
+  assert.deepEqual(
+    fittingKeys(peeler, { interaction: "core", minGrip: 30, maxGrip: 33 }),
+    ["pbr_swivel_peeler"],
+  );
+  const tomato = rows.find((s) => s.name === "tomato");
+  assert.deepEqual(
+    fittingKeys(tomato, { interaction: "grasp" }),
+    tomato.options,
+  );
+  assert.deepEqual(fittingKeys(tomato, { interaction: "pour" }), []);
+  assert.deepEqual(list("all", "", { interaction: "unknown" }), []);
+  assert.deepEqual(list("produce", "", { interaction: "core" }), []);
+  const params = new URLSearchParams(
+    "slot=tomato&interaction=grasp&maxMass=86",
+  );
+  assert.deepEqual(
+    settingsParams(readSettings(params)),
+    Object.fromEntries(params),
+  );
+  const drawer = "drawers_2__drawer_1_bottom__82_m73";
+  const swapped = kitchen(
+    "swap." + drawer + "=ikea_80620341",
+    "seed=320043&density=everyday",
+  );
+  const scoop = swapped.rows.find((s) => s.name === drawer);
+  assert.deepEqual(fittingKeys(scoop, { interaction: "eject" }), [
+    "ikea_80584512",
+  ]);
+  assert.deepEqual(
+    fittingKeys(scoop, { interaction: "eject", maxMass: 50 }),
+    [],
+  );
+  assert.deepEqual(
+    swapped.list("selected", drawer, { interaction: "eject" }),
+    [],
+  );
+});
+
 test("reject unusable limits and seeds", () => {
   const { recipe, list } = kitchen();
   for (const limits of [
+    { interaction: "" },
+    { interaction: "  " },
+    { interaction: 4 },
     { minGrip: 50, maxGrip: 0 },
     { maxMass: NaN },
     { size: [0, -1, 0] },

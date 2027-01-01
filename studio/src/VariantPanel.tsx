@@ -11,6 +11,7 @@ import {
 import { kitchenLabel } from "./kitchen";
 import { kitchenItems, locationName, stockTitle } from "./kitchenItems";
 import {
+  availableActions,
   eligibleSlots,
   fittingKeys,
   keepItem,
@@ -103,12 +104,14 @@ export function VariantPanel({
     return values[key] ? Number(values[key]) : undefined;
   }
   const limits: Limits = {
+    interaction: values.interaction || undefined,
     minGrip: limit("minGrip"),
     maxGrip: limit("maxGrip"),
     maxMass: limit("maxMass"),
     size: [limit("maxX"), limit("maxY"), limit("maxZ")],
   };
   const labels = useMemo(() => placements(rows), [rows]);
+  const actions = useMemo(() => availableActions(rows), [rows]);
   const current = rows.find((s) => s.name === slot) ?? rows[0];
   if (!current) return null;
   const { name, fruit, item, current: id } = current;
@@ -118,6 +121,21 @@ export function VariantPanel({
   const valid = validLimits(limits);
   const choices = valid ? fittingKeys(current, limits) : [];
   const eligible = eligibleSlots(rows, kept, scope, name, limits);
+  function requireAction(interaction: string) {
+    const next = { ...limits, interaction: interaction || undefined };
+    // Keep manual inspection independent of the shuffle pins. Move to a
+    // suitable placement only when the user asks for a different action.
+    const matching = eligibleSlots(rows, [], scope, name, next);
+    const target =
+      matching.find((s) => s.name === name) ??
+      matching.find((s) => !kept.includes(s.name)) ??
+      matching[0];
+    update({
+      ...settings,
+      slot: interaction && target ? target.name : name,
+      values: { ...values, interaction },
+    });
+  }
   const canChange = eligible.some((s) =>
     s.options.some((k) => k !== s.current),
   );
@@ -265,6 +283,9 @@ export function VariantPanel({
               ? "No grip pair"
               : mm(info.grip_width_mm) + " mm grip"}
           </span>
+          {info.interactions.length > 0 && (
+            <span>{info.interactions.map(kitchenLabel).join(" · ")}</span>
+          )}
           {!choices.length && <span>No match at this placement.</span>}
         </div>
       </div>
@@ -339,6 +360,25 @@ export function VariantPanel({
           Each object keeps its type and location. Leave a limit blank to skip
           it. Grip limits require two contact points.
         </p>
+        <label>
+          Required action
+          <select
+            value={values.interaction ?? ""}
+            onChange={(event) => requireAction(event.target.value)}
+          >
+            <option value="">Any action</option>
+            {values.interaction && !actions.includes(values.interaction) && (
+              <option disabled value={values.interaction}>
+                {values.interaction} (unavailable)
+              </option>
+            )}
+            {actions.map((action) => (
+              <option key={action} value={action}>
+                {kitchenLabel(action)}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="variant-limits">
           {limitFields.map(([key, label]) => (
             <label key={key}>
@@ -395,8 +435,10 @@ export function VariantPanel({
       <p className="variant-status" role="status">
         {!valid
           ? "Use positive or zero limits with the minimum grip at or below the maximum."
-          : scope === "selected" && locked
-            ? "Unpin this object to shuffle it."
+          : locked &&
+              (scope === "selected" ||
+                (!canChange && choices.some((k) => k !== id)))
+            ? "Unpin this object to shuffle it, or choose a variant directly."
             : !canChange
               ? "No other variants match. Check the pins and shuffle options."
               : eligible.length +

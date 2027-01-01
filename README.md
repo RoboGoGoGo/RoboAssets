@@ -301,6 +301,8 @@ Open [Tomato in Models](http://localhost:3019/?id=tomato) and switch between twe
 
 Use `ra.variants_for("tomato")` to list all twelve varieties independently of any scene. `ra.load_variant("tomato", "roma")` builds one with its own geometry, mass and grasp points. [Filter or sample the same way for mugs, sponges and other object types](docs/object-types.md#choose-a-variant-without-a-scene).
 
+When a model needs a particular function, [require an action](docs/object-types.md#require-an-action). For example, `ra.variants_for("ice_cream_scoop", interaction="eject")` returns only the lever scoop. [Kitchen shuffles](docs/kitchen-swaps.md#keep-a-tools-function) accept the same filter alongside size, grip and mass limits.
+
 ## Real product names
 
 Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.

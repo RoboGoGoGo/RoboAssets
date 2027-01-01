@@ -3164,7 +3164,9 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "fill",
+      "pour"
     ],
     "materials": [
       "stainless steel",
@@ -3292,7 +3294,9 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "scoop",
+      "eject"
     ],
     "materials": [
       "stainless steel",
@@ -3345,7 +3349,8 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "scoop"
     ],
     "materials": [
       "ABS plastic"
@@ -6861,7 +6866,9 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "fill",
+      "pour"
     ],
     "materials": [
       "stainless steel",
@@ -9819,7 +9826,9 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "fill",
+      "pour"
     ],
     "materials": [
       "stainless steel",
@@ -10610,7 +10619,8 @@
     "interactions": [
       "grasp",
       "fill",
-      "place"
+      "place",
+      "pour"
     ],
     "materials": [
       "glass"
@@ -10659,7 +10669,8 @@
     "interactions": [
       "grasp",
       "fill",
-      "place"
+      "place",
+      "pour"
     ],
     "materials": [
       "glass"
@@ -10708,7 +10719,8 @@
     "interactions": [
       "grasp",
       "fill",
-      "place"
+      "place",
+      "pour"
     ],
     "materials": [
       "glass"
@@ -10757,7 +10769,8 @@
     "interactions": [
       "grasp",
       "fill",
-      "place"
+      "place",
+      "pour"
     ],
     "materials": [
       "glass"
@@ -10806,7 +10819,8 @@
     "interactions": [
       "grasp",
       "fill",
-      "place"
+      "place",
+      "pour"
     ],
     "materials": [
       "glass"
@@ -10855,7 +10869,8 @@
     "interactions": [
       "grasp",
       "fill",
-      "place"
+      "place",
+      "pour"
     ],
     "materials": [
       "glass"

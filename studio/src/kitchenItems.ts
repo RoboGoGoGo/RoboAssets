@@ -8,10 +8,16 @@ import {
 
 export const kitchenItems = stockInfo;
 
-export const stockTitle = (id: string) =>
-  kitchenItems[id].scan
-    ? kitchenItems[id].scan.name + " · Scan"
-    : kitchenLabel(id.replace(/^pbr_/, ""));
+export function stockTitle(id: string) {
+  const { scan, example } = kitchenItems[id];
+  if (scan) return scan.name + " · Scan";
+  // A product number alone gives little guidance in a list of similar tools.
+  // Keep the brand, line and tool name. The reference still has the full SKU.
+  if (id.startsWith("ikea_") && example)
+    return example.name.split(" · ")[0].split(", ").slice(0, 2).join(" ");
+  if (example && /^(IKEA|OXO) /.test(example.name)) return example.name;
+  return kitchenLabel(id.replace(/^pbr_/, ""));
+}
 
 export type ItemSlot = {
   name: string;

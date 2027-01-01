@@ -521,7 +521,14 @@ try {
   assert.deepEqual(await savedKitchen(), limited);
   await variants.locator(".kitchen-fields select").selectOption("tomato");
   await variants.locator("summary").click();
-  await variants.locator(".variant-settings select").selectOption("selected");
+  await variants.getByLabel("Vary").selectOption("selected");
+  const required = variants.getByLabel("Required action");
+  await required.selectOption("peel");
+  assert(await variant.isDisabled());
+  assert(await button("Shuffle variants").isDisabled());
+  await required.selectOption("grasp");
+  assert.equal(new URL(page.url()).searchParams.get("interaction"), "grasp");
+  assert(await variant.isEnabled());
   await button("Shuffle variants").click();
   await kitchenReady();
   assert.deepEqual(await savedKitchen(), {
