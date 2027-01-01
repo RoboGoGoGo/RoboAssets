@@ -452,6 +452,26 @@ try {
     /id=pbr_gladelig_blue_mug/,
   );
   await download("Download GGG", "pbr_gladelig_blue_mug.ggg");
+  const mugCount = await strip.locator("a").count();
+  await link("Compare sizes", page.locator(".object-picker")).click();
+  const sameType = page.getByLabel("Mug models only");
+  await sameType.waitFor();
+  assert(await sameType.isChecked());
+  const alternatives = page.locator(".choose-row button");
+  assert.equal(await alternatives.count(), mugCount - 1);
+  await sameType.uncheck();
+  assert((await alternatives.count()) > mugCount);
+  await sameType.check();
+  await page.getByLabel("Search comparison models").fill("dinera");
+  await alternatives.first().click();
+  await page.locator('.drawing[data-status="ready"]').waitFor();
+  assert.equal(await page.locator(".compare-titles h2").count(), 2);
+  assert.equal(
+    await page.locator(".comparison-data dt").getByText("Grip span").count(),
+    2,
+  );
+  await page.locator(".compare-page a.back").click();
+  await ready("pbr_gladelig_blue_mug");
   await noOverflow();
   await link("View in kitchen").click();
   const placed = page.locator(".stock-panel[open]");

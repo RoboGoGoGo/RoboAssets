@@ -6,7 +6,9 @@ A task can ask for a tomato. The exact variety, model ID, size and contacts belo
 
 Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). Open the [Cortado mug](http://localhost:3019/?id=cortado_mug) and choose another thumbnail under the dimensions. Swipe or use the arrows to see more. Each selection opens that model's own ID, controls and downloads. The thumbnails show rounded width, depth and height in millimetres. The size panel shows the selected model at higher precision.
 
-The group link opens all the associated IDs. The strip marks models under review as **Extended**. Groups with two to four entries also offer **Compare sizes**. Catalog status, product identity, design, preset and download ID stay independent.
+The group link opens the associated IDs. The strip marks models under review as **Extended**. Select **Compare sizes** in the strip for a drawing at the same scale. Groups of two to four open together. In larger groups the current model stays selected and the picker lists other models of that type. Add or replace models to compare up to four, or clear the type checkbox to search the wider catalog. [Try mugs](http://localhost:3019/?id=cortado_mug&object=mug&reuse=all&compare=cortado_mug).
+
+The drawing lists grip span when a reviewed pair is available. A dash means no pair is published. Search, the saved-model filter and the type checkbox work together. Shared comparisons retain the selected IDs, type, catalog scope and projection. A shared object type does not establish that the same grasp or placement will work.
 
 Select a [balloon whisk](whisks.md) by size or grip width. Its `wires` metadata describes the loop count, wire diameter, length, shaft direction and crown position. Use `dough_whisk` for the [VARDAGEN spiral whisk](dough-whisk.md). Its `mix` site is on the outer hoop.
 

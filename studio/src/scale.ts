@@ -1,4 +1,27 @@
-import type { Catalog, Model } from "./catalog";
+import { inScope, type Catalog, type Model } from "./catalog.ts";
+import { objectModels } from "./objectTypes.ts";
+
+// Offer the type filter only when it contains another selectable model.
+// A comparison that already includes the whole group can still add other tools.
+export function comparisonGroup(
+  catalog: Catalog,
+  selected: Model[],
+  type?: string,
+  scope?: string,
+) {
+  if (
+    type &&
+    objectModels(type).some((id) => {
+      const item = catalog.byName.get(id);
+      return (
+        item?.kind === "model" &&
+        !selected.includes(item) &&
+        inScope(item, scope)
+      );
+    })
+  )
+    return type;
+}
 
 export type Plane = "front" | "side" | "top";
 export function selectedModels(catalog: Catalog, names: string) {

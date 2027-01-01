@@ -25,7 +25,15 @@ import {
   motionLabels,
   type Model,
 } from "./catalog";
-import { drawing, selectedModels, type Drawing, type Plane } from "./scale";
+import {
+  comparisonGroup,
+  drawing,
+  selectedModels,
+  type Drawing,
+  type Plane,
+} from "./scale";
+import { modelInfo } from "./modelInfo";
+import { objectType } from "./objectTypes";
 import { Copy, Dialog, ExportPack, Link, Save, useStudio } from "./ui";
 
 function Choice({
@@ -38,14 +46,18 @@ function Choice({
   choose: (model: Model) => void;
 }) {
   const [selected, setSelected] = useState(model);
+  const grip = modelInfo[selected.name]?.grip_width_mm;
+  const spec = [
+    dimensions(selected),
+    grip != null && format(grip) + " mm grip",
+    selected.quality?.status !== "active" && "Extended",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const { catalog } = useStudio();
   return (
     <div className="choose-row">
-      <button
-        type="button"
-        onClick={() => choose(selected)}
-        aria-label={`Choose ${itemTitle(selected)} ${dimensions(selected)}`}
-      >
+      <button type="button" onClick={() => choose(selected)}>
         <img
           src={assetBase(catalog, selected) + selected.name + ".webp"}
           alt=""
@@ -54,8 +66,9 @@ function Choice({
           loading="lazy"
         />
         <span>
-          {widths && selected.line ? label(selected.line) : itemTitle(selected)}
-          <small>{dimensions(selected)}</small>
+          <span className="sr-only">Choose </span>
+          {itemTitle(selected)}
+          <small>{spec}</small>
         </span>
         <Plus size={17} />
       </button>
@@ -90,11 +103,15 @@ function PickModel({
   const { catalog, saved, route } = useStudio();
   const [query, setQuery] = useState("");
   const [savedOnly, setSavedOnly] = useState(false);
+  const group = comparisonGroup(catalog, models, route.object, route.reuse);
+  const [sameType, setSameType] = useState(true);
+  const object = sameType ? group : undefined;
   const choices = useMemo(() => {
     const list = catalog
       .search(
         {
           q: query,
+          object,
           reuse: route.reuse,
           section: savedOnly ? "saved" : "models",
         },
@@ -112,7 +129,7 @@ function PickModel({
       list.sort((a, b) => rank(a) - rank(b));
     }
     return list.slice(0, 60);
-  }, [catalog, saved, models, query, savedOnly, route.reuse]);
+  }, [catalog, saved, models, query, savedOnly, route.reuse, object]);
   return (
     <Dialog label={replace ? "Replace model" : "Add a model"} close={close}>
       <label className="search small">
@@ -121,11 +138,23 @@ function PickModel({
           autoFocus
           aria-label="Search comparison models"
           type="search"
-          placeholder="Search models or product codes…"
+          placeholder={
+            object ? "Search these models…" : "Search models or codes…"
+          }
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
       </label>
+      {group && (
+        <label className="only-saved">
+          <input
+            type="checkbox"
+            checked={sameType}
+            onChange={(e) => setSameType(e.target.checked)}
+          />
+          {label(group)} models only
+        </label>
+      )}
       {!!saved.size && (
         <label className="only-saved">
           <input
@@ -136,7 +165,10 @@ function PickModel({
           Saved models only
         </label>
       )}
-      <div className="choose-list" key={JSON.stringify([query, savedOnly])}>
+      <div
+        className="choose-list"
+        key={JSON.stringify([query, savedOnly, object])}
+      >
         {choices.map((model) => (
           <Choice
             key={model.name}
@@ -146,7 +178,11 @@ function PickModel({
                 ? undefined
                 : catalog.widths
                     .get(model.name)
-                    ?.filter((m) => !models.includes(m))
+                    ?.filter(
+                      (m) =>
+                        !models.includes(m) &&
+                        (!object || objectType(m.name) === object),
+                    )
             }
             choose={choose}
           />
@@ -158,6 +194,7 @@ function PickModel({
 }
 
 function ModelDrawing({ models, plane }: { models: Model[]; plane: Plane }) {
+  const hasGrips = models.some((m) => modelInfo[m.name]?.grip_width_mm != null);
   const { catalog } = useStudio();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState<{ width: number; height: number }>();
@@ -254,6 +291,7 @@ function ModelDrawing({ models, plane }: { models: Model[]; plane: Plane }) {
       </div>
       <div className="comparison-data">
         {models.map((model, i) => {
+          const grip = modelInfo[model.name]?.grip_width_mm;
           const mass = assets[i]?.model?.parts.reduce(
             (sum, p) => sum + p.mass,
             0,
@@ -280,6 +318,12 @@ function ModelDrawing({ models, plane }: { models: Model[]; plane: Plane }) {
                     : "—"}
                 </dd>
               </div>
+              {hasGrips && (
+                <div>
+                  <dt>Grip span</dt>
+                  <dd>{grip == null ? "—" : format(grip) + " mm"}</dd>
+                </div>
+              )}
               <div>
                 <dt>Joints</dt>
                 <dd>{assets[i]?.joints.length ?? "—"}</dd>
@@ -334,7 +378,12 @@ export function Compare() {
             <Copy
               share
               title="Copy share link"
-              value={href({ compare: ids.join(","), plane: route.plane })}
+              value={href({
+                compare: ids.join(","),
+                plane: route.plane,
+                object: route.object,
+                reuse: route.object ? route.reuse : undefined,
+              })}
             >
               Share
             </Copy>

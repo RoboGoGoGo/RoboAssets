@@ -1,5 +1,6 @@
 import { roomParts } from "../src/roomSetup.ts";
-import { drawing, selectedModels } from "../src/scale.ts";
+import { comparisonGroup, drawing, selectedModels } from "../src/scale.ts";
+import { objectModels } from "../src/objectTypes.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -508,6 +509,20 @@ test("custom packages contain original models once, complete layouts and attribu
     collect(catalog, selected, controller.signal, () => {}),
     { name: "AbortError" },
   );
+});
+
+test("comparison offers another model of the selected type within the current catalog scope", () => {
+  const current = selectedModels(catalog, "cortado_mug");
+  assert.equal(comparisonGroup(catalog, current, "mug"), "mug");
+  assert.equal(comparisonGroup(catalog, current, "unknown"), undefined);
+  assert.equal(comparisonGroup(catalog, current), undefined);
+  const type = "breakfast_cereal";
+  const all = objectModels(type).map((id) => catalog.byName.get(id));
+  const active = all.filter((item) => item.quality.status === "active");
+  assert(active.length > 4 && active.length < all.length);
+  assert.equal(comparisonGroup(catalog, active, type), undefined);
+  assert.equal(comparisonGroup(catalog, active, type, "all"), type);
+  assert.equal(comparisonGroup(catalog, all, type, "all"), undefined);
 });
 
 test("comparison uses equal millimetres and the right axes at every viewport width", () => {

@@ -21,14 +21,19 @@ export function ObjectPicker({ model }: { model: Model }) {
       <Link className="link-text" to={group}>
         {label(type)} · {models.length} models <ArrowUpRight size={14} />
       </Link>
-      {models.length <= 4 && (
-        <Link
-          className="link-text"
-          to={{ ...group, compare: models.map((m) => m.name).join(",") }}
-        >
-          Compare sizes
-        </Link>
-      )}
+      <Link
+        className="link-text"
+        to={{
+          ...group,
+          id: model.name,
+          compare:
+            models.length > 4
+              ? model.name
+              : models.map((m) => m.name).join(","),
+        }}
+      >
+        Compare sizes
+      </Link>
     </>
   );
   // A named cultivar and a whole specimen have different IDs and downloads.
