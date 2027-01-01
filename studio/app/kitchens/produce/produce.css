@@ -2,6 +2,7 @@
   width: min(1440px, 100% - 2 * var(--gutter));
   margin: 25px auto 62px;
 }
+.place-produce,
 .produce-page header,
 .produce-page .back,
 .produce-stage > div {
@@ -24,6 +25,7 @@
 .produce-page h2 {
   font-size: 21px;
 }
+.place-produce span,
 .produce-page p,
 .produce-page .back,
 .produce-page dt,
@@ -149,7 +151,8 @@
   .produce-compare > section:first-child {
     position: static;
   }
-  .produce-page h1 {
+  .produce-page h1,
+  .produce-compare h2 {
     width: 100%;
   }
   .produce-page dd {

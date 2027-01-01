@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as T from "three";
 import { observe } from "../src/observation.ts";
+import { compareLink, kitchenLink, originRoom } from "../src/produceLinks.ts";
 import { replaceItems } from "../src/kitchenView.ts";
 import { stockRoom } from "../src/kitchenItems.ts";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
@@ -20,7 +21,10 @@ const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
 const recipe =
   "seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19";
 function stock(extra = "") {
-  const selection = readKitchen(lib, new URLSearchParams(recipe + "&" + extra));
+  return stockFromParams(new URLSearchParams(recipe + "&" + extra));
+}
+function stockFromParams(params) {
+  const selection = readKitchen(lib, params);
   const plan = lib.plans.find(
     (p) => p.template === selection.template && p.size === selection.size,
   );
@@ -195,4 +199,67 @@ test("a stale or failed batch cannot partially update the kitchen", async () => 
     assert.equal(g.children[0], originals[i]);
     assert.equal(g.userData.specimen, "vine");
   }
+});
+
+test("every sample link resolves to the actual full-size specimen in the room", () => {
+  const homes = new Set();
+  const unavailable = [];
+  for (const item of Object.values(produce)) {
+    const link = kitchenLink(item, null);
+    if (!link) {
+      unavailable.push(item.key);
+      continue;
+    }
+    assert.equal(link.current, false);
+    const params = new URL(link.href, "http://localhost").searchParams;
+    const selection = readKitchen(lib, params);
+    homes.add(selection.template);
+    const slot = params.get("focus");
+    assert.equal(params.get("pick." + slot), item.key);
+    const options = stockFromParams(params);
+    assert.equal(options.find((s) => s.name === slot)?.choice.key, item.key);
+  }
+  assert.deepEqual(unavailable, ["beefsteak"]);
+  assert.equal(homes.size, 27);
+});
+
+test("return from comparison with the chosen stock and all other pins intact", () => {
+  const prior =
+    recipe +
+    "&swap.apple=plum&pick.apple=black_plum&pick.tomato=roma&fronts=white_oak&robot=mobile_panda";
+  const slot = stock("swap.apple=plum&pick.apple=black_plum").find(
+    (s) => s.name === "apple",
+  );
+  const link = compareLink(prior, slot, [
+    "plum",
+    "kiwi",
+    "apple",
+    "granny_smith",
+  ]);
+  const params = new URL(link, "http://localhost").searchParams;
+  assert.equal(params.get("specimen"), "black_plum");
+  const from = originRoom(params);
+  for (const [key, source] of [
+    ["ruby_plum", "plum"],
+    ["gold_kiwi", "kiwi"],
+    ["green_apple", "apple"],
+  ]) {
+    const chosen = kitchenLink(produce[key], from);
+    assert.equal(chosen.current, true);
+    const target = new URL(chosen.href, "http://localhost").searchParams;
+    const expected = new URLSearchParams(prior);
+    expected.set("swap.apple", source);
+    expected.set("pick.apple", key);
+    expected.set("focus", "apple");
+    assert.deepEqual([...target], [...expected]);
+    assert.equal(pins(stockFromParams(target)).apple, key);
+    assert.equal(pins(stockFromParams(target)).tomato, "roma");
+  }
+  assert(!kitchenLink(produce.vine, from).current);
+  assert.equal(kitchenLink(produce.beefsteak, from), null);
+  params.set("models", "__proto__");
+  assert.equal(originRoom(params), null);
+  params.set("models", "kiwi");
+  params.set("slot", "../apple");
+  assert.equal(originRoom(params), null);
 });

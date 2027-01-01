@@ -11,6 +11,25 @@ A placement ID identifies a place in the layout. Its installed asset determines 
 
 Use [Swap an object](kitchen-swaps.md) to replace the installed model first. The Python equivalent is `swaps={"apple": "plum"}`. Use `ra.kitchen_options(**recipe)["tomato"]["specimens"]` to inspect all compatible tomato shapes, dimensions and estimated masses for one board.
 
+## Start with the specimen
+
+Open [a golden kiwi](http://localhost:3019/kitchens/produce/?specimen=gold_kiwi) and choose **View in sample kitchen**. The designer frames a compatible spot. To keep your existing kitchen, start from **Fresh produce**, choose a placement, open **Compare sizes in 3D**, then choose **Use in this kitchen**. When a choice only fits elsewhere the link opens a sample room. The 93 mm beefsteak exceeds the existing stock envelope and remains available for inspection and download.
+
+```python
+import json
+from pathlib import Path
+import roboassets as ra
+
+recipe = json.loads(Path("examples/townhouse-market.json").read_text())
+for item in ra.specimen_slots(recipe, "white_peach"):
+    print(item["slot"], item["support"], item["model"])
+edited = ra.swap_specimen(recipe, "white_peach", slot="apple")
+assert edited["produce"]["tomato"] == recipe["produce"]["tomato"]
+assert edited["swaps"]["apple"] == "peach"
+```
+
+Without a slot, the function prefers an existing match, then a place where the ingredient can stay the same. A missing fit raises a value error. Keep the returned recipe to reproduce the change.
+
 ## Check the shapes
 
 ![Generic fruit behind its alternatives in a shared camera view](market-fruit.webp)

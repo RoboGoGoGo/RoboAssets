@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Download, RotateCcw } from "lucide-react";
+import { ArrowLeft, Download, LocateFixed, RotateCcw } from "lucide-react";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -9,6 +9,7 @@ import { stageObject, studioLight, releaseObject } from "../../../src/lighting";
 import { contactShadow } from "../../../src/ground";
 import { kitchenLabel } from "../../../src/kitchen";
 import { produce, produceUrl, type Specimen } from "../../../src/produce";
+import { kitchenLink, originRoom } from "../../../src/produceLinks";
 import "./produce.css";
 
 const items = Object.values(produce);
@@ -126,21 +127,38 @@ function SpecimenStage({ choice }: { choice: Specimen }) {
 }
 
 export default function Page() {
-  const [choice, select] = useState<Specimen>(produce.vine);
+  const [choice, select] = useState<Specimen | null>(null);
   const [width, setWidth] = useState(0);
+  const [from, setFrom] = useState<ReturnType<typeof originRoom>>(null);
   useEffect(() => {
-    const key = new URLSearchParams(location.search).get("specimen");
-    if (key && Object.hasOwn(produce, key)) select(produce[key]);
+    const params = new URLSearchParams(location.search);
+    setFrom(originRoom(params));
+    const key = params.get("specimen");
+    select(key && Object.hasOwn(produce, key) ? produce[key] : produce.vine);
   }, []);
   function show(item: Specimen) {
     select(item);
-    history.replaceState(history.state, "", "?specimen=" + item.key);
+    const params = new URLSearchParams(location.search);
+    params.set("specimen", item.key);
+    history.replaceState(history.state, "", "?" + params);
   }
+  // Read the URL before exposing an actionable card or kitchen link.
+  if (!choice)
+    return (
+      <main className="produce-page">
+        <h1>Fresh produce</h1>
+        <p role="status">Loading produce…</p>
+      </main>
+    );
+  const placement = kitchenLink(choice, from);
   const family = items.filter((s) => s.food === choice.food);
   const fits = (s: Specimen) => !width || s.grip_width_mm <= width;
   return (
     <main className="produce-page">
-      <a href="/kitchens/" className="back">
+      <a
+        href={from ? "/kitchens/?" + from.query : "/kitchens/"}
+        className="back"
+      >
         <ArrowLeft size={16} /> Kitchen designer
       </a>
       <header>
@@ -166,7 +184,7 @@ export default function Page() {
             value={width}
             onChange={(e) => setWidth(Number(e.target.value))}
           >
-            {[0, 40, 50, 60, 70, 80].map((n) => (
+            {[0, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120].map((n) => (
               <option key={n} value={n}>
                 {n ? n + " mm" : "Any width"}
               </option>
@@ -186,6 +204,24 @@ export default function Page() {
               <Download size={15} /> GGG
             </a>
           </header>
+          <div className="place-produce">
+            {placement ? (
+              <a className="btn" href={placement.href}>
+                <LocateFixed size={15} />{" "}
+                {placement.current
+                  ? "Use in this kitchen"
+                  : "View in sample kitchen"}
+              </a>
+            ) : (
+              <span>No kitchen position fits this size.</span>
+            )}
+            {from && placement && (
+              <span>
+                {placement.current ? "Placement " : "Unavailable at "}
+                <code>{from.slot}</code>
+              </span>
+            )}
+          </div>
           <dl>
             <div>
               <dt>Width × height</dt>

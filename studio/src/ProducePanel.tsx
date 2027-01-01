@@ -2,21 +2,30 @@ import { useState } from "react";
 import { ArrowUpRight, LocateFixed, Shuffle } from "lucide-react";
 import { changeFruit, pins, produce, type ProduceSlot } from "./produce";
 import { kitchenLabel } from "./kitchen";
+import { compareLink } from "./produceLinks";
+import type { ItemSlot } from "./kitchenItems";
 
 export function ProducePanel({
   slots,
+  items,
+  initialSlot,
+  query,
   select,
   inspect,
   ready,
 }: {
   slots: ProduceSlot[];
+  items: ItemSlot[];
+  initialSlot: string | null;
+  query: string;
   inspect: (slot: string) => void;
   ready: boolean;
   select: (pins: Record<string, string>) => void;
 }) {
-  const [slot, setSlot] = useState("tomato");
+  const [slot, setSlot] = useState(initialSlot ?? "tomato");
   const current = slots.find((item) => item.name === slot) ?? slots[0];
   const { choice, name, options } = current;
+  const alternatives = items.find((row) => row.name === name)?.options;
   return (
     <section className="produce-panel" aria-label="Fresh produce">
       <header>
@@ -81,7 +90,7 @@ export function ProducePanel({
       </button>
       <a
         className="link-text"
-        href={`/kitchens/produce/?specimen=${choice.key}`}
+        href={compareLink(query, current, alternatives)}
         target="_blank"
         rel="noopener noreferrer"
       >

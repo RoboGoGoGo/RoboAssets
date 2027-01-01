@@ -1457,11 +1457,19 @@ def contents(template, index, household, density, swaps=None):
     return tuple(result)
 
 
+def _stock_choice(place):
+    info = item_info(place.asset)
+    if choices := slot_choices(place.asset):
+        info["specimen_keys"] = [choice.key for choice in choices]
+    return {**info, "origin_m": list(map(float, place.center)), "yaw_rad": float(place.yaw)}
+
+
 def kitchen_options(seed=0, **options):
     """List compatible stock models and fresh specimens at each occupied placement.
 
     Choices describe full catalog models. Specimens are the varieties that fit
-    the installed model. Each model has its own origin and yaw in the closed
+    the installed model. Each stock alternative lists its fitting specimen_keys
+    when available. Each model has its own origin and yaw in the closed
     kitchen, including the adjustment for a longer handle or different grip.
     """
     recipe = kitchen_recipe(seed, **options)
@@ -1486,16 +1494,59 @@ def kitchen_options(seed=0, **options):
             "carrier": list(slot.carrier) if slot and slot.carrier else None,
             "origin_m": list(map(float, p.center)),
             "yaw_rad": float(p.yaw),
-            "choices": [
-                {
-                    **item_info(q.asset),
-                    "origin_m": list(map(float, q.center)),
-                    "yaw_rad": float(q.yaw),
-                }
-                for q in slot.options(p.asset.name)
-            ]
-            if slot
-            else [],
+            "choices": [_stock_choice(q) for q in slot.options(p.asset.name)] if slot else [],
             "specimens": [s.metadata() for s in fruit.get(p.name, ())],
         }
     return result
+
+
+def specimen_slots(recipe, key):
+    """Return eligible placements for one specimen, in order of least change.
+
+    Each result names the actual support, required catalog model and any
+    moving carrier. A model change is only possible at an independent slot.
+    """
+    spec = specimen_info(key)
+    matches = []
+    for name, item in kitchen_options(**recipe).items():
+        model = item["installed"]
+        if not any(row["key"] == key for row in item["specimens"]):
+            # Prefer a generic ingredient. A named cultivar may be narrower.
+            choices = {
+                row["model"] for row in item["choices"] if key in row.get("specimen_keys", ())
+            }
+            model = next((alias for alias in spec.aliases if alias in choices), None)
+            if model is None:
+                continue
+        matches.append(
+            {
+                "slot": name,
+                "model": model,
+                "installed": item["installed"],
+                "specimen": item["specimen"],
+                "support": item["support"],
+                "carrier": item["carrier"],
+            }
+        )
+    return tuple(
+        sorted(matches, key=lambda m: (m["specimen"] != key, m["installed"] != m["model"]))
+    )
+
+
+def swap_specimen(recipe, key, *, slot=None):
+    """Return a resolved kitchen recipe with a single whole ingredient replaced.
+
+    With no slot, keep a match that is already present, then prefer an existing
+    ingredient over changing the stock model. Ties follow the kitchen inventory.
+    """
+    original = kitchen_recipe(**recipe)
+    choices = specimen_slots(original, key)
+    match = next((s for s in choices if slot is None or s["slot"] == slot), None)
+    if match is None:
+        where = "in this kitchen" if slot is None else f"at {slot!r}"
+        raise ValueError(f"{key!r} does not fit {where}")
+    name = match["slot"]
+    if match["model"] != match["installed"]:
+        original.setdefault("swaps", {})[name] = match["model"]
+    original.setdefault("produce", {})[name] = key
+    return kitchen_recipe(**original)

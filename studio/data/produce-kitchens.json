@@ -1,0 +1,191 @@
+{
+  "butternut_squash": {
+    "seed": 456,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_broccoli",
+    "swap": true
+  },
+  "cantaloupe": {
+    "seed": 283536,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_broccoli",
+    "swap": true
+  },
+  "tomato": {
+    "seed": 288208,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "tomato",
+    "swap": false
+  },
+  "apple": {
+    "seed": 292887,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "apple",
+    "swap": true
+  },
+  "pear": {
+    "seed": 297567,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "coffee_supply_0",
+    "swap": false
+  },
+  "lemon": {
+    "seed": 302245,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "lemon",
+    "swap": false
+  },
+  "lime": {
+    "seed": 306924,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "coffee_supply_2",
+    "swap": false
+  },
+  "plum": {
+    "seed": 311603,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "apple_2",
+    "swap": true
+  },
+  "avocado": {
+    "seed": 316282,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "coffee_supply_1",
+    "swap": false
+  },
+  "garlic": {
+    "seed": 8451,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "garlic",
+    "swap": false
+  },
+  "red_onion": {
+    "seed": 9356,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "red_onion",
+    "swap": true
+  },
+  "shallot": {
+    "seed": 330169,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "garlic",
+    "swap": false
+  },
+  "juicing_orange": {
+    "seed": 334849,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "apple",
+    "swap": true
+  },
+  "satsuma": {
+    "seed": 339527,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "apple",
+    "swap": true
+  },
+  "white_grapefruit": {
+    "seed": 344206,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_bell_pepper",
+    "swap": true
+  },
+  "apricot": {
+    "seed": 348885,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "shallot",
+    "swap": true
+  },
+  "peach": {
+    "seed": 353564,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "apple",
+    "swap": true
+  },
+  "fig": {
+    "seed": 358243,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "garlic",
+    "swap": true
+  },
+  "passion_fruit": {
+    "seed": 16446,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "shallot",
+    "swap": true
+  },
+  "kiwi": {
+    "seed": 17351,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "apple_2",
+    "swap": true
+  },
+  "persimmon": {
+    "seed": 372130,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "avocado",
+    "swap": true
+  },
+  "pomegranate": {
+    "seed": 376810,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_bell_pepper",
+    "swap": false
+  },
+  "eggplant": {
+    "seed": 381488,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_bell_pepper",
+    "swap": true
+  },
+  "beetroot": {
+    "seed": 386167,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "avocado",
+    "swap": true
+  },
+  "radish": {
+    "seed": 390850,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "garlic",
+    "swap": true
+  },
+  "kohlrabi": {
+    "seed": 395525,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_bell_pepper",
+    "swap": true
+  },
+  "chestnut_mushroom": {
+    "seed": 400205,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "garlic",
+    "swap": true
+  }
+}

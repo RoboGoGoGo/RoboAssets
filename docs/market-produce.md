@@ -14,10 +14,9 @@ info = ra.kitchen_options(**recipe)
 print(info["apple"]["installed"])  # kiwi
 print([s["key"] for s in info["apple"]["specimens"]])
 
-# Switch the fridge ingredient, then select a specimen that fits the new ingredient.
-swaps = {**recipe["swaps"], "apple": "peach"}
-produce = {**recipe["produce"], "apple": "white_peach"}
-changed = ra.kitchen_recipe(**{**recipe, "swaps": swaps, "produce": produce})
+# Find compatible placements before choosing the fridge shelf.
+print(ra.specimen_slots(recipe, "white_peach"))
+changed = ra.swap_specimen(recipe, "white_peach", slot="apple")
 assert changed["produce"]["tomato"] == "roma"
 room = ra.kitchen(**changed)
 assert room.recipe() == changed

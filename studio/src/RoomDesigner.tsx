@@ -41,6 +41,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       ),
     );
   });
+  const [focus, setFocus] = useState(() =>
+    new URLSearchParams(location.search).get("focus"),
+  );
+  const pendingFocus = useRef(focus);
   const [selection, change] = useState(() =>
     readKitchen(lib, new URLSearchParams(location.search)),
   );
@@ -189,22 +193,31 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       view.current = null;
     };
   }, []);
+  const roomQuery = useMemo(
+    () =>
+      new URLSearchParams({
+        seed: String(seed),
+        template,
+        size,
+        stock: recipe.stock,
+        density: recipe.density,
+        household: String(recipe.household),
+        placement: String(recipe.placement),
+        ...finishes,
+        ...slotParams(recipe.produce ?? {}),
+        ...swapParams(recipe.swaps),
+        ...(recipe.robot ? { robot: recipe.robot } : {}),
+        ...gallery,
+      }).toString(),
+    [seed, template, size, finishes, recipe, gallery],
+  );
   useEffect(() => {
-    const query = new URLSearchParams({
-      seed: String(seed),
-      template,
-      size,
-      stock: recipe.stock,
-      density: recipe.density,
-      household: String(recipe.household),
-      placement: String(recipe.placement),
-      ...finishes,
-      ...slotParams(recipe.produce ?? {}),
-      ...swapParams(recipe.swaps),
-      ...(recipe.robot ? { robot: recipe.robot } : {}),
-      ...gallery,
-    });
+    const query = new URLSearchParams(roomQuery);
+    if (focus && slots.some((row) => row.name === focus))
+      query.set("focus", focus);
     history.replaceState(history.state, "", "?" + query);
+  }, [roomQuery, focus, slots]);
+  useEffect(() => {
     if (!view.current) return;
     let done = false;
     const previous = loaded.current;
@@ -255,6 +268,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         setObserver(view.current?.observe());
         select(keys.find((k) => k.startsWith("refrigerator")) ?? keys[0]);
         message("");
+        const slot = pendingFocus.current;
+        pendingFocus.current = null;
+        if (slot && slots.some((s) => s.name === slot)) inspectItem(slot);
       })
       .catch(() => {
         if (!done) message("Could not load the 3D preview.");
@@ -314,6 +330,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     [roof, path, storage],
   );
   function inspectItem(name: string) {
+    setFocus(name);
     const row = arranged.rows.find((r) => r.name === name);
     const item = items.find((s) => s.name === name);
     const carrier = item?.carrier;
@@ -415,7 +432,13 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               ref={canvas}
               aria-label="3D room. Tap or drag a fixture to move it. Drag elsewhere to orbit and scroll to zoom."
             />
-            <button className="btn" onClick={() => view.current?.fit()}>
+            <button
+              className="btn"
+              onClick={() => {
+                setFocus(null);
+                view.current?.fit();
+              }}
+            >
               <RotateCcw size={15} />
               Fit view
             </button>
@@ -811,6 +834,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           {!!slots.length && (
             <ProducePanel
               slots={slots}
+              items={items}
+              initialSlot={focus}
+              query={roomQuery}
               ready={!notice}
               inspect={inspectItem}
               select={(produce) => change({ ...recipe, produce })}
