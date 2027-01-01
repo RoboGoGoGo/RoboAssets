@@ -96,6 +96,75 @@ def test_variant_follows_the_installed_model_instead_of_the_placement_name():
     shot = ra.sample_variants(base, seed=42, slots="apple")
     assert shot["swaps"] == {"apple": "plum"}
     assert ra.specimen_info(shot["produce"]["apple"]).food == "plum"
+    assert ra.kitchen_variants(base)["apple"] == ra.variants_for("plum")
+
+
+def _breakfast():
+    return ra.kitchen_recipe(
+        706812,
+        template="townhouse_bar",
+        size="standard",
+        stock="breakfast",
+        density="everyday",
+        household=87,
+        placement=19,
+    )
+
+
+def test_kitchen_variants_apply_limits_to_actual_models_after_room_fit():
+    base = _breakfast()
+    options = ra.kitchen_variants(base)
+    assert "beefsteak" in ra.variants_for("tomato")
+    assert "beefsteak" not in options["tomato"]
+    assert options["apple"] == ("long_pear",)
+    assert len(options["cortado_mug"]) == 15
+    limits = {"grasp_mm": (0, 85), "max_mass_g": 500}
+    fits = ra.kitchen_variants(base, **limits)
+    assert fits["cortado_mug"] == ra.variants_for("mug", **limits)
+    assert len(fits["cortado_mug"]) == 8
+    assert "sponge" not in fits
+    for name, keys in fits.items():
+        assert keys == tuple(k for k in options[name] if k in keys)
+    assert ra.kitchen_variants(base, max_size_mm=(106, 70, 36))["sponge"] == ("sponge",)
+    assert ra.kitchen_variants(base, grasp_mm=(39, 65), max_mass_g=80)["tomato"] == (
+        "honey",
+        "campari",
+        "cocoa",
+        "baby_roma",
+        "roma",
+        "vine",
+    )
+    assert ra.kitchen_variants(base, max_mass_g=0) == {}
+
+
+def test_kitchen_sampling_preserves_pins_and_fails_on_an_impossible_request():
+    base = _breakfast()
+    original = json.loads(json.dumps(base))
+    limits = {"grasp_mm": (0, 85), "max_mass_g": 100}
+    eligible = ra.kitchen_variants(base, **limits)
+    assert eligible["cortado_mug"] == ("pbr_camping_mug",)
+    shot = ra.sample_variants(base, seed=17, **limits)
+    chosen = {**shot["produce"], **shot["swaps"]}
+    assert chosen.keys() == eligible.keys()
+    assert all(key in eligible[name] for name, key in chosen.items())
+    assert shot == ra.sample_variants(base, seed=17, slots=list(reversed(eligible)), **limits)
+    assert base == original
+    assert ra.kitchen(**shot).recipe() == shot
+    pinned = {**base, "produce": {"tomato": "sunrise"}, "swaps": {"cortado_mug": "cortado_mug"}}
+    protected = ra.sample_variants(pinned, seed=17, **limits)
+    assert protected["produce"]["tomato"] == "sunrise"
+    assert protected["swaps"]["cortado_mug"] == "cortado_mug"
+    reroll = ra.sample_variants(pinned, seed=17, slots=["cortado_mug", "tomato"], **limits)
+    assert reroll["swaps"] == {"cortado_mug": "pbr_camping_mug"}
+    assert reroll["produce"] == {"tomato": shot["produce"]["tomato"]}
+    with pytest.raises(ValueError, match="variant.*sponge"):
+        ra.sample_variants(base, seed=1, slots=["tomato", "sponge"], **limits)
+    assert ra.sample_variants(base, seed=1, max_mass_g=0) == base
+    for invalid in [{"max_mass_g": float("nan")}, {"grasp_mm": (85, 40)}, {"max_size_mm": [0]}]:
+        with pytest.raises(ValueError):
+            ra.sample_variants(base, seed=1, slots=[], **invalid)
+        with pytest.raises(ValueError):
+            ra.kitchen_variants(base, **invalid)
 
 
 def test_variant_lookup_resolves_the_exact_model_outside_a_room():

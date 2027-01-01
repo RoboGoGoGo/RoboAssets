@@ -17,6 +17,7 @@ from .model import Asset, Finish, Part
 from .model_info import item_info
 from .object_types import object_type
 from .scene import Place
+from .selection import fit_test
 from .selection import pick as _pick
 
 INCH = 0.0254
@@ -1573,15 +1574,48 @@ def swap_specimen(recipe, key, *, slot=None):
     return kitchen_recipe(**original)
 
 
-def sample_variants(recipe, *, seed, slots=None):
-    """Vary visible objects without changing their meaning or the layout seed.
+def _variant_choices(item, fits):
+    """Use the installed object and the slot's qualified order, never its name."""
+    if choices := item["specimens"]:
+        key = "key"
+    else:
+        kind = item["object_type"]
+        choices = [row for row in item["choices"] if kind and row["object_type"] == kind]
+        if len(choices) < 2:
+            return ()
+        key = "model"
+    return tuple(
+        row[key] for row in choices if fits(row["size_mm"], row.get("grip_width_mm"), row["mass_g"])
+    )
 
-    By default leave pinned placements alone. Supply placement names to reroll
-    just those, even if pinned. For VLA workpieces apply task-specific grasp
-    and payload checks separately. A visual variant can have a rigid proxy.
+
+def kitchen_variants(recipe, *, max_size_mm=None, grasp_mm=None, max_mass_g=None):
+    """List compatible keys per placement for the current kitchen, including pins.
+
+    Whole foods use specimen keys. Other objects use catalog IDs for the
+    installed type, where a same-type substitution exists. Apply optional
+    local size, opposing grip and mass limits *after* checking the fit in
+    the room. Omit placements with no match. A single key can remain.
+    """
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g)
+    return {
+        name: keys
+        for name, item in kitchen_options(**recipe).items()
+        if (keys := _variant_choices(item, fits))
+    }
+
+
+def sample_variants(recipe, *, seed, slots=None, max_size_mm=None, grasp_mm=None, max_mass_g=None):
+    """Vary objects without changing their meaning or the layout seed.
+
+    By default leave pinned and unmatched placements alone. Name placements
+    to resample even if pinned, raising if any requested placement has no
+    match. The limits apply to the choices, not to the entire room. They
+    screen dimensions, grips and mass, but do not certify a robot motion.
     """
     if type(seed) is not int or seed < 0:
         raise ValueError("Expected a non-negative variant seed")
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g)
     result = kitchen_recipe(**recipe)
     items = kitchen_options(**result)
     if slots is None:
@@ -1593,18 +1627,12 @@ def sample_variants(recipe, *, seed, slots=None):
         if name not in items:
             raise ValueError(f"Unknown or empty placement {name!r}")
         item = items[name]
-        if choices := item["specimens"]:
-            result.setdefault("produce", {})[name] = _pick(choices, seed, name)["key"]
-            continue
-        variants = [
-            choice["model"]
-            for choice in item["choices"]
-            if item["object_type"] and choice["object_type"] == item["object_type"]
-        ]
-        if len(variants) > 1:
-            result.setdefault("swaps", {})[name] = _pick(variants, seed, name)
+        choices = _variant_choices(item, fits)
+        if choices:
+            field = "produce" if item["specimens"] else "swaps"
+            result.setdefault(field, {})[name] = _pick(choices, seed, name)
         elif slots is not None:
-            raise ValueError(f"No other variant fits {name!r}")
+            raise ValueError(f"No compatible variant fits {name!r}")
     return kitchen_recipe(**result)
 
 

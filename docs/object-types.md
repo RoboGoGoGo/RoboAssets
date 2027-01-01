@@ -89,7 +89,30 @@ for seed in range(3):
     assert ra.kitchen(**shot).recipe() == shot
 ```
 
-Start each sample from the same base. The variant seed leaves the kitchen seed unchanged. Omit `slots` to sample unpinned eligible placements. Name a specific placement to vary it even if pinned. The returned recipe stores exact choices in `swaps` and `produce`. Use the recipe and matching asset revision for replay. A task controller must still check the target's grip, mass and motion. [RoboScenario](https://github.com/RoboGoGoGo/RoboScenario/blob/main/docs/produce.md) applies its own target constraints.
+Start each sample from the same base. The variant seed leaves the kitchen seed unchanged. The returned recipe stores exact choices in `swaps` and `produce`. Use the recipe and matching asset revision for replay.
+
+### Check the fit before sampling
+
+Use `kitchen_variants` to inspect the choices in each occupied space, including pinned placements. A tomato on this board has 11 choices. The larger beefsteak is available in Models. At the coffee counter, an 85 mm grip and 500 g mass limit allow eight of the 15 mugs.
+
+```python
+import roboassets as ra
+
+base = ra.kitchen_recipe(
+    706812, template="townhouse_bar", size="standard", stock="breakfast",
+    density="everyday", household=87, placement=19,
+)
+limits = {"grasp_mm": (0, 85), "max_mass_g": 500}
+fits = ra.kitchen_variants(base, **limits)
+print(fits["tomato"], fits["cortado_mug"])
+shot = ra.sample_variants(base, seed=17, slots=["tomato", "cortado_mug"], **limits)
+assert shot["swaps"]["cortado_mug"] in fits["cortado_mug"]
+assert ra.kitchen(**shot).recipe() == shot
+```
+
+Optional `max_size_mm=(x, y, z)` checks local dimensions. Grip limits require a pair of opposing sites, which excludes scans with box proxies. The checks apply to newly chosen objects. Confirm pad clearance, force and reach for the actual robot.
+
+Omit `slots` to vary unpinned placements with at least one match. Unmatched items stay as they are. Name specific placements to vary them even if pinned. A named placement with no match raises `ValueError`. A fully resolved kitchen loaded from Studio already has explicit produce keys, so pass the placement names to vary those again.
 
 See [mug placement and grip limits](kitchen-swaps.md#mugs) for the same selection in a kitchen.
 
