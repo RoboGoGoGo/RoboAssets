@@ -58,6 +58,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Marsh and pale grapefruit</summary>
+
+![Yellow and cream grapefruit with two different shoulder profiles](reviews/white_grapefruit.webp)
+
+[Inspect in Models](http://localhost:3019/?id=white_grapefruit). The 95 mm yellow Marsh has a lower shoulder. The paler 88 mm fruit is rounder, with a faint blush and small marks in the rind. Both need a wider opening than 85 mm. The 105 and 98 mm guided trials respectively allowed 5 mm of space on each side.
+
+</details>
+
 ### Stone fruit, figs, passion fruit, kiwis and persimmons
 
 ![Two rows of fruit on the same plane as the six original grocery items](market-fruit.webp)

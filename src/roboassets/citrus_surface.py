@@ -344,3 +344,56 @@ def satsuma_skin(spec, phase, coordinates, fields, maps):
         radius=0.31 if early else 0.34,
         depth=0.95,
     )
+
+
+def grapefruit(points, spec, size, phase):
+    """The Marsh has a flattened top, the pale fruit a slightly higher cheek."""
+    radius, h = size
+    x, y, z = points.T
+    r, a, t = np.hypot(x, y) / radius, np.arctan2(y, x), z / h + 0.5
+    free = 1 - np.exp(-12 * (1 - r) - 0.94 * np.sin(2 * a) ** 2)
+    groove = _creases(spec, phase, a, t)
+    ripple = 0.5 + 0.5 * np.sin(3 * a + phase + 1.2 * t)
+    side = 0.5 + 0.5 * np.cos(2 * a - 3.7 * t + phase)
+    lean = np.cos(a + phase + 0.85 * t)
+    slope = 0.021 if spec.key == "marsh" else 0.039
+    scale = 1 - free * (
+        0.014 * ripple + 0.016 * side + 0.013 * (1 + lean) + spec.depth * groove * t**4
+    )
+    z = z - h * t**4 * free * r * (0.014 * groove + slope * (1 + lean))
+    return np.column_stack((x * scale, y * scale, z))
+
+
+def grapefruit_skin(spec, phase, coordinates, fields, maps):
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    yellow = spec.key == "marsh"
+    side = 0.5 + 0.5 * np.cos(a + phase + 1.8 * z)
+    tint[:] = (232, 177, 47) if yellow else (235, 156, 69)
+    mix(
+        0.27 + 0.44 * side + 0.14 * cloud + 0.078 * speck,
+        (251, 211, 78) if yellow else (248, 203, 145),
+    )
+    if yellow:
+        mix((z**6 + 0.13) * (0.41 + 0.22 * cloud + 0.16 * pore), (157, 168, 49))
+    else:
+        mix(0.31 * (1 - side) ** 3 + 0.085 * cloud, (234, 123, 69))
+    _peel(
+        spec,
+        phase,
+        coordinates,
+        fields,
+        maps,
+        count=14900,
+        radius=0.324 if yellow else 0.363,
+        depth=0.77,
+    )
+    specks, stain = spots(spec, r, 1700 if yellow else 2350, 0.46)
+    rusty = np.clip(0.5 * noise(19, 14) + 0.35 * speck + 0.36, 0, 1)
+    mix(rusty * (0.16 * stain + 0.35 * specks), (131, 73, 19))
+    mix(0.19 * noise(65, 52, planar=True) - 0.13, (248, 225, 172))
+    shade -= 0.008 * cloud + 0.021 * speck
+    relief += 0.075 * stain + 0.062 * specks
+    roughness += 0.05 + 0.07 * stain

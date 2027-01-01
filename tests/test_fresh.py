@@ -35,6 +35,7 @@ REVIEWED = (
     "butternut_squash",
     "juicing_orange",
     "satsuma",
+    "white_grapefruit",
 )
 
 
