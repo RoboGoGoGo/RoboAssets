@@ -6,6 +6,7 @@ from zlib import crc32
 
 import numpy as np
 
+from . import tomato_surface
 from .fresh import specimen_info
 from .surface_maps import deform, unwrap
 
@@ -42,7 +43,18 @@ def _skin(spec, part, coarse):
         # Preserve the left/right contact locations and the two support planes.
         free = np.minimum(1, 6 * np.maximum(0, 1 - radius) + np.sin(2 * angle) ** 2)
         ripple = 0.5 + 0.5 * np.cos(spec.ribs * angle + 0.76 * t + 0.33 * np.sin(3 * angle))
-        grooves = spec.depth * ripple**2 * (0.4 + 0.6 * t)
+        folds = (
+            tomato_surface.lobes(spec, angle, t, _angle(spec))
+            if spec.food == "tomato"
+            else ripple**2
+        )
+        grooves = spec.depth * folds * (0.4 + 0.6 * t)
+        if spec.food == "tomato":
+            # Unequal shoulder growth while retaining the grip and foot.
+            a = angle + _angle(spec)
+            grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
+            if spec.shape in ("grape", "roma"):
+                grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
         if spec.bulb:
             grooves += 0.004 * (1 + np.cos(41 * angle + 1.7 * t)) * t
             if spec.food == "garlic":
@@ -70,7 +82,7 @@ def _skin(spec, part, coarse):
         if spec.food == "avocado":
             grooves += 0.009 * (1 + np.sin(angle * 32 + 9 * t) * np.cos(97 * t + angle * 7))
         d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
-        z = z - h * spec.depth * 0.61 * ripple**2 * t**5 * radius * free
+        z = z - h * spec.depth * 0.61 * folds * t**5 * radius * free
         # Keep the blossom end and the highest point at their authored heights.
         return np.column_stack((x * (1 - d), y * (1 - d), z))
 
@@ -108,19 +120,13 @@ def _paint(spec, color, distance, path):
     relief = 0.023 * pore + 0.012 * grain
     shade = 1 + 0.033 * cloud + 0.014 * speck + 0.012 * grain
     if spec.food == "tomato":
-        # Chlorophyll at the shoulders, a pale stalk scar, striations and a
-        # waxier equator. A ripe skin still has small variations across lobes.
-        veins = noise(68, 6)
-        blush = np.clip(level**5 * (0.58 + 0.12 * cloud + 0.072 * veins), 0, 1)
-        shoulders = (136, 129, 38) if spec.color == "brown" else (255, 133, 40)
-        tint += blush[..., None] * (np.array(shoulders) - tint)
-        if spec.key == "sunrise":
-            stripes = noise(50, 5) + 0.43 * noise(122, 11)
-            tint += np.clip(stripes, -0.7, 1.4)[..., None] * [8, 50, 9]
-        tint += (pore > 2.05)[..., None] * [7, 12, 5]
-        shade += 0.017 * veins * level - 0.07 * np.exp(-rho * 5)
-        roughness += 0.072 - 0.041 * rho + 0.025 * cloud
-        relief += 0.009 * veins
+        tomato_surface.skin(
+            spec,
+            _angle(spec),
+            (level, rho, angle),
+            (cloud, speck, pore, grain, noise),
+            (tint, shade, roughness, relief),
+        )
     elif spec.food in ("lime", "lemon"):
         oil = np.clip(pore - 0.35, 0, 1)
         tint += cloud[..., None] * [6, 5, 0]
@@ -196,7 +202,9 @@ def _paint(spec, color, distance, path):
     # Stem socket and blossom scar. The calyx sits inside the upper depression.
     top = v > 0.5
     scar = np.where(top, 0.088, 0.038)
-    if spec.food in ("lemon", "lime"):
+    if spec.food == "tomato":
+        scar = 0  # Both ends have a textured scar above.
+    elif spec.food in ("lemon", "lime"):
         scar = np.where(top, 0.03, 0.082)
     if spec.bulb:
         scar = np.where(top, 0.094, 0.29 if spec.food == "garlic" else 0.17)
@@ -515,6 +523,13 @@ def _stalk(spec, part):
         t = z / h + 0.5
         angle = _angle(spec) + 0.28 * t
         lean = radius * t**2 * (0.54 + 0.16 * np.sin(angle))
+        if spec.food == "tomato":
+            # A ridged pedicel with a bent axis. The cut end retains its
+            # original height, and the flared base remains inside the skin.
+            theta = np.arctan2(y, x) + angle
+            scale = 1.1 + 0.081 * np.sin(5 * theta) + 0.046 * np.cos(7 * theta)
+            x, y = x * scale, y * scale
+            lean += radius * 0.16 * np.sin(np.pi * t) * np.cos(angle * 3)
         return np.column_stack((x + lean * np.cos(angle), y + lean * np.sin(angle), z))
 
     deform(points, normals, bend, radius)
@@ -522,71 +537,11 @@ def _stalk(spec, part):
     stripe = 0.09 * np.sin(15 * u * tau / 64 + v * 0.04) - v * 0.004
     rgb = (1 + stripe[..., None]) * np.array(part.finish.rgb)
     rgb[:5] = (155, 125, 61)
+    if spec.food == "tomato":
+        fleck = np.random.default_rng(crc32(spec.key.encode())).normal(size=u.shape)
+        rgb *= (0.85 + 0.082 * fleck)[..., None]
+        rgb[:3] += [52, 39, 19]
     return points, faces, normals, uv, (np.uint8(rgb), None, None)
-
-
-def _calyx(spec, part):
-    """Curled, tapered sepals follow the shoulder with a folded midrib and lifted tips."""
-    from .fruit_shape import profile
-
-    radius = spec.diameter_mm / 2000
-    shape = profile(spec)
-    rim = shape[shape.index(max(shape)) :][::-1]
-    r, z = np.asarray(rim).T
-    count = min(7, max(5, spec.ribs))
-    phase = _angle(spec)
-    template = (
-        (0, 0),
-        (0.041, 0.05),
-        (0.076, 0.19),
-        (0.084, 0.34),
-        (0.065, 0.5),
-        (0.049, 0.65),
-        (0.035, 0.79),
-        (0.02, 0.91),
-        (0, 1),
-    )
-    points, triangles, ns, coords = [], [], [], []
-    for index in range(count):
-        a = tau * index / count + phase + 0.13 * np.sin(index * 17 + phase)
-        axis = np.array([np.cos(a), np.sin(a), 0])
-        side = np.array([-axis[1], axis[0], 0])
-        reach = (0.77 + 0.18 * np.sin(phase * 3 + index * 8)) * part.size[0]
-        p, f, n, uv, _, _ = unwrap(template, 12)
-
-        def curve(q, axis=axis, side=side, reach=reach, i=index):
-            x, y, t = q.T
-            along = t * reach
-            width = 0.91 + 0.25 * np.cos(phase + i * 5)
-            curl = np.sin(i * 7 + phase) * (0.16 * t**3 - 0.035 * t)
-            across = (width * x + curl) * radius
-            xyz = np.outer(along, axis) + np.outer(across, side)
-            ground = np.interp(along, r, z)
-            tip = (0.39 + 0.35 * np.sin(i * 3.6 + phase)) * spec.crown_mm / 1000
-            arch = 0.00027 + 0.00068 * np.sin(t * np.pi) + tip * t**4
-            roll = 0.33 * x * np.cos(phase * 2 + i * 3) * t
-            fold = (0.18 * y - 0.39 * np.abs(x) + roll) * radius
-            xyz[:, 2] = ground + arch + fold - part.center[2]
-            return xyz
-
-        deform(p, n, curve, 1)
-        triangles.append(f + len(p) * index)
-        ns.append(n)
-        points.append(p)
-        coords.append(uv)
-    v, u = np.mgrid[0:48, 0:64]
-    vein = np.exp(-(((u - 16) / 2) ** 2))
-    rgb = (1.08 - v[..., None] * 0.005) * np.array(part.finish.rgb)
-    rgb += vein[..., None] * [42, 36, 13]
-    rgb += np.sin(phase) * np.array([12, 7, -4])
-    rgb += (3 * np.sin(u * tau / 4 + 0.3 * v))[..., None]
-    return (
-        np.vstack(points),
-        np.vstack(triangles),
-        np.vstack(ns),
-        np.vstack(coords),
-        (np.uint8(rgb), None, None),
-    )
 
 
 @lru_cache(maxsize=128)
@@ -603,5 +558,5 @@ def surface(key, part, coarse=False):
     if part.name == "roots":
         return _roots(spec, part)
     if part.name == "calyx":
-        return _calyx(spec, part)
+        return tomato_surface.calyx(spec, part, _angle(spec))
     raise ValueError("Unknown produce surface")

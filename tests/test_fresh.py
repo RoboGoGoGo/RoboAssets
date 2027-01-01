@@ -296,3 +296,28 @@ def test_stock_substitution_stays_inside_each_slot():
                 assert a.bounds[0, 2] == pytest.approx(b.bounds[0, 2])
             else:
                 assert a == b
+
+
+@pytest.mark.parametrize("item", ra.alternatives("tomato"), ids=lambda s: s.key)
+def test_tomato_sepal_folds_skin_and_guided_grasp(item):
+    asset = item.build()
+    for part in asset.parts[1:]:
+        for coarse in (True, False):
+            xyz, faces, normals, _, _ = surface(item.key, part, coarse)
+            # A tightly curled tip can turn back through the blade. Both
+            # camera meshes must keep the authored outward orientation.
+            a, b, c = np.moveaxis(xyz[faces], 1, 0)
+            outward = np.cross(b - a, c - a)
+            assert np.all((outward * normals[faces].mean(axis=1)).sum(axis=1) > 0)
+            assert np.all(np.abs(xyz) <= part.half + 1e-9)
+    grip = ra.ParallelGrip().bind(asset)
+    assert grip.span * 1000 == pytest.approx(item.diameter_mm)
+    assert grip.left[2] * 1000 == pytest.approx(item.grip_height_mm)
+    frames = grip.cycle()
+    if item.diameter_mm > 85:
+        assert all(frame.state == "blocked" and frame.height == 0 for frame in frames)
+    else:
+        assert frames[280].state == "holding"
+        assert frames[280].height == pytest.approx(0.08)
+        assert frames[-1].state == "released" and frames[-1].height == 0
+    assert grip.reset() == frames[0]

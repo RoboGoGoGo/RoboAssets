@@ -11,6 +11,14 @@ A placement ID identifies a place in the layout. Its installed asset determines 
 
 Use [Swap an object](kitchen-swaps.md) to replace the installed model first. The Python equivalent is `swaps={"apple": "plum"}`. Use `ra.kitchen_options(**recipe)["tomato"]["specimens"]` to inspect all compatible tomato shapes, dimensions and estimated masses for one board.
 
+## Tomato review
+
+The [twelve inspection records](reviews/tomatoes.csv) give each tomato's estimated size, mass, grip span, grip height and volume. Each row includes the hashes of both downloads and both previews. The [photo index](reviews/tomato-photos.csv) identifies the reference materials. The [greenhouse comparison chart](https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dw1e4b4f63/assets/information/tomatoes-greenhouse-comparison-chart.pdf) informed the folded calyx and shoulder variation. The [plum tomato reference](https://www.johnnyseeds.com/vegetables/tomatoes/paste-tomatoes/granadero-organic-f1-tomato-seed-2584G.51.html) shows the softer highlights and deep red skin of a ripe tomato. All surfaces are procedural. The photos remain with their publishers.
+
+The twelve updated GLBs and camera surfaces share the original native dimensions, contact hulls, masses, grip points and GGG bytes. To reproduce older pixels, keep the matching renderer and asset revisions. Each exported shell was checked for closed geometry and outward winding. The visible fruit body differs from its convex collision volume by less than 10%. The collider fills the deepest grooves and excludes the stem.
+
+The 85 mm guided lift held and released eleven varieties at 80 mm lift. It blocked the 93 mm beefsteak. This is a friction and span check at two known sites. A robot still needs room to approach, ground clearance for the pads and an appropriate force for the fruit.
+
 ## Start with the specimen
 
 Open [a golden kiwi](http://localhost:3019/kitchens/produce/?specimen=gold_kiwi) and choose **View in sample kitchen**. The designer frames a compatible spot. To keep your existing kitchen, start from **Fresh produce**, choose a placement, open **Compare sizes in 3D**, then choose **Use in this kitchen**. When a choice only fits elsewhere the link opens a sample room. The 93 mm beefsteak exceeds the existing stock envelope and remains available for inspection and download.
