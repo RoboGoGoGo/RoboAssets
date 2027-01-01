@@ -82,6 +82,25 @@ def test_preview_dismissal_does_not_clear_unrelated_flags():
     assert ra.catalog_status("cloth_grille_monitor_amp") == "grid"
 
 
+def test_grasp_review_measures_both_site_names_and_vertical_spans():
+    from examples.screen_catalog import read
+    from roboassets.grip import _opposing_grasp
+
+    rows = {row["id"]: row for row in read("remaining-grasps.csv")}
+    assert len(rows) == 7665
+    assert sum(bool(r["span_mm"]) for r in rows.values()) == 5593
+    assert rows["pbr_serving_tongs"]["left_gap_mm"] == "15.639"
+    for name, span in (("oxo_y_peeler", 35.94), ("oxo_dough_cutter", 29.0)):
+        row = rows[name]
+        assert float(row["span_mm"]) == span
+        assert float(row["left_gap_mm"]) == float(row["right_gap_mm"]) == 0
+        with ZipFile(ROOT / "docs" / row["archive"]) as archive:
+            data = archive.read(next(n for n in archive.namelist() if n.endswith(f"/{name}.glb")))
+        assert row["glb_sha256"] == sha256(data).hexdigest()
+        grasp = _opposing_grasp(ra.simulation_asset(name))
+        assert (grasp is None) == (name == "oxo_dough_cutter")
+
+
 def test_all_preview_digests_follow_the_released_studio_packs():
     from examples.audit_reuse import released_previews
     from examples.screen_catalog import REVIEWS, preview_history, read

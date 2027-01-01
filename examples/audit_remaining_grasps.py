@@ -1,4 +1,4 @@
-"""Check paired lateral sites on every free preset outside the reuse queues."""
+"""Measure both named grasp site pairs, including vertical spans."""
 
 import csv
 import io
@@ -13,6 +13,7 @@ import trimesh
 from audit_ikea_grasps import DOCS, measure
 
 import roboassets as ra
+from roboassets.grip import _PAIRS
 
 
 def main():
@@ -41,14 +42,18 @@ def main():
         with ZipFile(path) as archive:
             for member, name in group:
                 sites = ra.Place("item", ra.simulation_asset(name)).interaction_points()
-                if not {"left_side", "right_side"} <= sites.keys():
+                # Use the same pair priority as ParallelGrip. This surface check
+                # also applies to opposing sites at different heights.
+                keys = next(((a, b) for a, b in _PAIRS if a in sites and b in sites), None)
+                if not keys:
                     out.writerow([name, "", "", "", "", ""])
                     continue
                 data = archive.read(member)
                 mesh = trimesh.load_scene(
                     io.BytesIO(data), file_type="glb", process=False
                 ).to_mesh()
-                values = measure(sites, mesh)
+                left, right = keys
+                values = measure({"left_side": sites[left], "right_side": sites[right]}, mesh)
                 if not np.isfinite(values).all():
                     raise ValueError(name)
                 out.writerow([name, *np.round(values, 3), path.name, sha256(data).hexdigest()])
