@@ -6,6 +6,8 @@ from .fruit_skin import pigment, spots
 
 # Angle and twist of the suture along the fruit, radial depth, shoulder sag.
 _CHEEKS = {
+    "yellow_peach": (1.16, 0.31, 0.158, 0.173),
+    "white_peach": (0.84, -0.25, 0.154, 0.185),
     "blush_apricot": (0.84, 0.17, 0.117, 0.111),
     "gold_apricot": (1.41, -0.32, 0.086, 0.107),
     "prune": (1.19, 0.24, 0.075, 0.028),
@@ -134,3 +136,37 @@ def apricot_skin(spec, phase, coordinates, fields, maps):
     mix(0.14 * grain - 0.094, (253, 218, 153))
     shade += 0.013 * grain - 0.014 * cloud
     _velvet(spec, phase, coordinates, fields, maps, amount=0.235)
+
+
+def peach_skin(spec, phase, coordinates, fields, maps):
+    """Red color breaks around the crease with finer flecks along the sides."""
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    white = spec.key == "white_peach"
+    tint[:] = (245, 207, 152) if white else (247, 158, 53)
+    mix(0.39 + 0.19 * cloud + 0.076 * speck, (255, 233, 202) if white else (255, 190, 84))
+    seam = np.cos(_suture(spec, a, z))
+    stripe = noise(72, 9) + 0.43 * noise(123, 16)
+    exposure = np.cos(a + 0.88 + 0.38 * phase - 0.96 * z)
+    flush = 0.22 * cloud + 0.09 * speck + 0.043 * pore + 0.031 * stripe
+    if white:
+        blush = 0.55 + 0.44 * exposure + 0.25 * (1 - z) + flush
+        mix(blush, (236, 123, 111))
+        mix(0.85 * (blush - 0.32) + 0.044 * stripe, (173, 52, 51))
+        mix(0.24 * speck + 0.12 * pore - 0.16, (255, 213, 173))
+    else:
+        blush = 0.64 + 0.435 * exposure + 0.13 * z + flush
+        mix(blush, (230, 81, 45))
+        mix(1.27 * (blush - 0.57) + 0.053 * stripe, (149, 30, 46))
+        mix(0.13 * speck + 0.12 * pore - 0.12, (254, 176, 96))
+    mix(
+        z**9 * (0.44 + 0.19 * speck) + 0.19 * np.exp(39 * (seam - 1)),
+        (246, 203, 116) if not white else (251, 222, 173),
+    )
+    dot, halo = spots(spec, r, 4200, 0.175)
+    mix(0.47 * dot + 0.11 * halo, (255, 235, 194))
+    shade += 0.021 * grain - 0.013 * cloud + 0.011 * stripe
+    relief += 0.037 * stripe + 0.048 * pore
+    _velvet(spec, phase, coordinates, fields, maps, amount=0.29)

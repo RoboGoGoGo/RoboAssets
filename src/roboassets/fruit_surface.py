@@ -39,6 +39,7 @@ _SURFACES = {
     "juicing_orange": (citrus_surface.orange, citrus_surface.orange_skin),
     "lemon": (citrus_surface.bend, citrus_surface.skin),
     "lime": (citrus_surface.bend, citrus_surface.skin),
+    "peach": (stone_surface.bend, stone_surface.peach_skin),
     "apricot": (stone_surface.bend, stone_surface.apricot_skin),
     "plum": (stone_surface.bend, stone_surface.plum_skin),
     "avocado": (avocado_surface.bend, avocado_surface.skin),
@@ -87,12 +88,6 @@ def _skin(spec, part, coarse):
             grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
             if spec.shape in ("grape", "roma"):
                 grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
-        if spec.food == "peach":
-            # A single suture between the two cheeks. Pull in both the skin
-            # and the shoulder, leaving the contact meridian untouched.
-            crease = np.cos(angle + 1.30 - 0.38 * t)
-            grooves += 0.064 * np.exp(41 * (crease - 1)) + 0.026 * (1 + np.cos(2 * angle + 0.9))
-            z -= h * 0.045 * np.exp(13 * (crease - 1)) * t**5 * radius * free
         if spec.food == "kiwi":
             grooves += 0.048 * np.sin(angle) ** 2 + 0.006 * (1 + np.cos(angle * 12 + t * 5))
         if spec.shape == "ripe_passion":
@@ -198,20 +193,7 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food == "peach":
-        # Blush follows exposure around the stone. Pale flecks and a diffuse
-        # fuzz break up the red cheek without changing the measured radius.
-        seam = np.exp(41 * (np.cos(a + 1.30 - 0.38 * z) - 1))
-        amount = (
-            0.25 + 0.66 * np.cos(a + 0.54) + 0.27 * z + 0.16 * cloud + 0.08 * fleck + 0.06 * grain
-        )
-        red = (198, 43, 49) if spec.key == "white_peach" else (183, 34, 28)
-        glaze(amount, red)
-        glaze(0.17 * np.maximum(dust - 0.54, 0), (249, 218, 172))
-        roughness += 0.14 + 0.026 * dust
-        shade += 0.02 * dust - 0.108 * seam
-        relief += 0.055 * dust + 0.057 * seam
-    elif spec.food == "fig":
+    if spec.food == "fig":
         veins = noise(98, 4) + 0.47 * noise(162, 8)
         stem_color = (137, 145, 47) if spec.key == "mission_fig" else (101, 135, 32)
         glaze(z**4 * (1 + 0.22 * veins), stem_color)

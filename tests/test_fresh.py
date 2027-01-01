@@ -39,6 +39,7 @@ REVIEWED = (
     "cantaloupe",
     "pomegranate",
     "apricot",
+    "peach",
 )
 
 

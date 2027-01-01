@@ -107,6 +107,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Yellow and white peaches</summary>
+
+![Two peaches with different heights and different suture directions](reviews/peach.webp)
+
+[Inspect in Models](http://localhost:3019/?id=peach). [Redhaven](https://www.davewilson.com/nurseries/products/fruit-trees/peach-yellow/redhaven/) and [White Lady](https://www.davewilson.com/nurseries/products/fruit-trees/peach-white/white_lady/) show how the surface color varies. One peach has a deep red patch over yellow, the other a softer pink flush over cream. The single seam turns in opposite directions on the two fruits. Both keep a small flat patch at the blossom end to rest on the counter.
+
+</details>
+
 ### Roots, swollen stems and mushrooms
 
 ![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)
