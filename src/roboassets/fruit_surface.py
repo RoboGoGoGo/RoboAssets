@@ -12,6 +12,7 @@ from . import (
     citrus_surface,
     fruit_skin,
     pome_surface,
+    root_surface,
     stone_surface,
     tomato_surface,
 )
@@ -30,6 +31,7 @@ _SURFACES = {
     "garlic": (bulb_surface.garlic, bulb_surface.garlic_skin),
     "red_onion": (bulb_surface.onion, bulb_surface.onion_skin),
     "shallot": (bulb_surface.shallot, bulb_surface.shallot_skin),
+    "radish": (root_surface.radish, root_surface.radish_skin),
 }
 
 
@@ -54,7 +56,11 @@ def _smooth(profile):
 
 def _skin(spec, part, coarse):
     r, h = part.size
-    profile = citrus_surface.profile(spec, part) if spec.food in _SOUR_CITRUS else part.profile
+    profile = part.profile
+    if spec.food in _SOUR_CITRUS:
+        profile = citrus_surface.profile(spec, part)
+    elif spec.food == "radish":
+        profile = root_surface.profile(spec, part)
     if not coarse:
         profile = _smooth(profile)
     xyz, faces, normals, uv, distance, path = unwrap(profile, 36 if coarse else 96)
@@ -170,7 +176,7 @@ def _paint(spec, color, distance, path):
         scar = 0
     elif spec.food == "kiwi":
         scar = np.where(top, 0.18, 0.063)
-    elif spec.food in ("beetroot", "radish", "kohlrabi"):
+    elif spec.food in ("beetroot", "kohlrabi"):
         scar = np.where(top, 0.16, 0.09)
     elif spec.food == "butternut_squash":
         scar = np.where(top, 0.13, 0.12)
@@ -308,7 +314,7 @@ def _market_skin(spec, coordinates, fields, maps):
         glaze(np.maximum(z**9, (1 - z) ** 8) * (0.37 + 0.19 * streak), (128, 102, 53))
         if spec.key == "honeynut":
             glaze(z**5 * (0.37 * streak + 0.38 * cloud), (75, 89, 35))
-    elif spec.food in ("beetroot", "radish", "kohlrabi"):
+    elif spec.food in ("beetroot", "kohlrabi"):
         bands = np.cos(96 * z + 1.7 * cloud + 0.58 * fleck)
         scratches = np.exp(14 * (bands - 1)) * np.maximum(fleck + 0.39, 0)
         if spec.food == "beetroot":
@@ -317,13 +323,6 @@ def _market_skin(spec, coordinates, fields, maps):
             glaze(0.7 * (1 - z) ** 6 + 0.09 * noise(51, 8), (113, 59, 42))
             relief += 0.23 * fleck + 0.14 * grain + 0.26 * scratches
             shade += 0.078 * grain + 0.15 * scratches
-        elif spec.food == "radish":
-            boundary = 0.42 if spec.key == "white_tip" else 0.12
-            glaze((boundary - z) * 10 + 0.46 * cloud + 0.17 * fleck, (245, 235, 209))
-            glaze(0.13 * scratches, (248, 185, 147))
-            glaze(z**9 * (0.63 + 0.27 * fleck), (111, 37, 58))
-            relief += 0.087 * scratches + 0.045 * grain
-            shade += 0.023 * fleck + 0.032 * grain
         else:
             violet = spec.color == "purple"
             glaze(
@@ -414,6 +413,8 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
+        if spec.food == "radish":
+            return root_surface.crown(spec, part, _angle(spec))
         from .fruit_crowns import crown
 
         return crown(spec, part, _angle(spec))

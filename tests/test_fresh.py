@@ -17,7 +17,18 @@ from roboassets.kitchen_design import ORDER, SIZES, plan_seed
 from roboassets.surface_maps import surface_key
 
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
-REVIEWED = ("apple", "pear", "lemon", "lime", "plum", "avocado", "garlic", "red_onion", "shallot")
+REVIEWED = (
+    "apple",
+    "pear",
+    "lemon",
+    "lime",
+    "plum",
+    "avocado",
+    "garlic",
+    "red_onion",
+    "shallot",
+    "radish",
+)
 
 
 def test_whole_foods_cover_the_stock_index():

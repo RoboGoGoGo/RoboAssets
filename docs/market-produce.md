@@ -64,6 +64,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 | Kohlrabi | `green_kohlrabi` 86 × 78 | `violet_kohlrabi` 80 × 79 | [Harvest size](https://cales.arizona.edu/crops/public/docs/Azkohlrabi.pdf#page=3). The swollen stem has cut stalks on the shoulders as well as the top. |
 | Chestnut mushroom | `brown_button` 36 × 33 | `brown_cap` 47 × 37 | [UC Davis cap sizes](https://postharvest.ucdavis.edu/produce-facts-sheets/mushroom). Compare the closed rim with the exposed underside. Gills use a map. The contact hull fills the undercut. |
 
+<details>
+<summary>Radishes with clipped leaves and root tips</summary>
+
+![Red globe and white-tip radishes under one camera](reviews/radish.webp)
+
+[Inspect in Models](http://localhost:3019/?id=radish). The [round type](https://www.johnnyseeds.com/vegetables/radishes/round-radishes/rover-f1-radish-seed-664.59.html) has six pale-centered stalks, while the oval root has five. Its irregular white band uses a [French Breakfast radish](https://www.johnnyseeds.com/vegetables/radishes/long-french-radishes/french-breakfast-organic-radish-seed-4088G.html) as a color reference. Both are posed upright on a small trimmed tip. The lower cheek of the round model is fuller than the smooth contact proxy. Its visible volume is about 5% larger.
+
+</details>
+
 ### Eggplants and winter squash
 
 ![The original eggplant beside two replacements, followed by the original squash and two replacements](market-squash.webp)
