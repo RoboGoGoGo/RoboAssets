@@ -3,22 +3,19 @@ import { ArrowUpRight, LocateFixed, Pin, RotateCcw } from "lucide-react";
 import { modelLink } from "./modelLinks";
 import { capacity } from "./modelInfo";
 import { PackageSummary } from "./PackageSummary";
-import { kitchenLabel as label, type Recipe } from "./kitchen";
+import { kitchenLabel as label } from "./kitchen";
+import { replaceStock, restock, type KitchenEdit } from "./kitchenVariants";
 import {
   kitchenItems,
   locationName,
   sampleScans,
   sameTypeOptions,
+  stockTitle as title,
   type ItemSlot,
 } from "./kitchenItems";
 import { produce } from "./produce";
 
 const mm = (n: number) => +n.toFixed(1);
-const title = (key: string) =>
-  kitchenItems[key].scan
-    ? kitchenItems[key].scan.name + " · Scan"
-    : label(key.replace(/^pbr_/, ""));
-
 export function ItemPanel({
   items,
   initialSlot,
@@ -29,10 +26,10 @@ export function ItemPanel({
 }: {
   items: ItemSlot[];
   initialSlot: string | null;
-  recipe: Recipe;
+  recipe: KitchenEdit;
   inspect: (name: string) => void;
   busy: boolean;
-  change: (next: Recipe) => void;
+  change: (next: KitchenEdit) => void;
 }) {
   const [selected, setSelected] = useState(initialSlot ?? "");
   const [filter, setFilter] = useState("");
@@ -64,7 +61,10 @@ export function ItemPanel({
     return term.split(/\s+/).every((word) => text.includes(word));
   });
   const item = matching.find((s) => s.name === selected) ?? matching[0];
-  const count = Object.keys(recipe.swaps ?? {}).length;
+  const kept = new Set(recipe.editor?.kept);
+  const count = Object.keys(recipe.swaps ?? {}).filter((name) =>
+    kept.has(name),
+  ).length;
   const info = item && kitchenItems[item.installed];
   const key = item && recipe.produce?.[item.name];
   const current = key ? produce[key] : info;
@@ -81,14 +81,14 @@ export function ItemPanel({
     );
   }
 
-  const scans = sampleScans(items, recipe);
+  const scans = sampleScans(items, {
+    ...restock(recipe),
+    produce: recipe.produce,
+  });
   const scanSlots = Object.keys(scans);
 
   function replaceItem(key?: string) {
-    const swaps = { ...recipe.swaps };
-    if (key) swaps[item.name] = key;
-    else delete swaps[item.name];
-    change({ ...recipe, swaps });
+    change(replaceStock(recipe, { [item.name]: key }));
   }
   return (
     <details
@@ -111,7 +111,7 @@ export function ItemPanel({
           onClick={() => {
             setFilter("");
             setSelected(scanSlots[0]);
-            change({ ...recipe, swaps: { ...recipe.swaps, ...scans } });
+            change(replaceStock(recipe, scans));
           }}
         >
           Add {scanSlots.length} {scanSlots.length === 1 ? "scan" : "scans"}
@@ -245,7 +245,7 @@ export function ItemPanel({
             >
               View in Models <ArrowUpRight size={15} />
             </a>
-            {Object.hasOwn(recipe.swaps ?? {}, item.name) ? (
+            {kept.has(item.name) && recipe.swaps?.[item.name] ? (
               <button
                 className="btn"
                 disabled={busy}
@@ -270,11 +270,18 @@ export function ItemPanel({
       ) : (
         <p>No matching placement in this household.</p>
       )}
-      {count > 0 && (
+      {!!recipe.swaps && (
         <button
           className="link-text"
           disabled={busy}
-          onClick={() => change({ ...recipe, swaps: undefined })}
+          onClick={() =>
+            change({
+              ...recipe,
+              swaps: undefined,
+              produce: undefined,
+              editor: undefined,
+            })
+          }
         >
           Restore household choices
         </button>

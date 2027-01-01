@@ -13,7 +13,6 @@ import { replaceItems } from "../src/kitchenView.ts";
 import { stockRoom } from "../src/kitchenItems.ts";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
 import {
-  changeFruit,
   pins,
   produce,
   produceSlots,
@@ -162,11 +161,6 @@ test("match Python by placement, keeping each shelf and board choice independent
     apple: "gold_kiwi",
     apple_2: "ueno",
   });
-  const shuffled = changeFruit(slots);
-  for (const { name, options } of slots) {
-    assert.ok(options.includes(shuffled[name]));
-    if (options.length > 1) assert.notEqual(shuffled[name], expected[name]);
-  }
 });
 
 test("an incompatible URL pin cannot replace an ingredient or escape its slot", () => {

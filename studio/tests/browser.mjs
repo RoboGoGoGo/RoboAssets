@@ -461,6 +461,49 @@ try {
   assert.equal(await model.getAttribute("href"), "/?id=" + changed);
   await button("Restore item").click({ timeout: 45000 });
   assert.equal(await cup.inputValue(), "cortado_mug");
+  const example =
+    "/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&slot=cortado_mug&maxGrip=85&maxMass=500";
+  await page.goto(origin + example);
+  const variants = page.locator(".produce-panel");
+  const variant = variants.locator(".produce-choice select");
+  const kitchenReady = () =>
+    page
+      .locator(".kitchen-stage [role=status]")
+      .waitFor({ state: "hidden", timeout: 45000 });
+  await variants.waitFor({ timeout: 45000 });
+  await kitchenReady();
+  assert.equal(await variant.locator("option").count(), 8);
+  await variants.locator("summary").click();
+  await variants.locator("[name=variants]").fill("17");
+  await button("Apply seed").click();
+  await kitchenReady();
+  const savedKitchen = async () =>
+    JSON.parse(await download("Save recipe", "kitchen_706812.json"));
+  const limited = await savedKitchen();
+  assert.equal(limited.swaps.cortado_mug, "pbr_skuggstubb_mug");
+  assert.equal(limited.produce.tomato, "roma");
+  assert(!("editor" in limited));
+  await button("Pin variant").click();
+  await kitchenReady();
+  await page.reload();
+  await variants.waitFor({ timeout: 45000 });
+  await kitchenReady();
+  assert.equal(await variant.locator("option").count(), 8);
+  assert.equal(
+    await button("Pinned", variants).getAttribute("aria-pressed"),
+    "true",
+  );
+  assert.deepEqual(await savedKitchen(), limited);
+  await variants.locator(".kitchen-fields select").selectOption("tomato");
+  await variants.locator("summary").click();
+  await variants.locator(".variant-settings select").selectOption("selected");
+  await button("Shuffle variants").click();
+  await kitchenReady();
+  assert.deepEqual(await savedKitchen(), {
+    ...limited,
+    produce: { ...limited.produce, tomato: "vine" },
+  });
+  await noOverflow();
   await view("sponge");
   assert.equal(await strip.locator("a").count(), 3);
   await strip.locator('a[href*="id=scan_big_o_sponges"]').click();

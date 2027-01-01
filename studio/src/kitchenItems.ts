@@ -1,7 +1,17 @@
 import { stockInfo } from "./modelInfo.ts";
-import type { Library, Plan, Recipe } from "./kitchen.ts";
+import {
+  kitchenLabel,
+  type Library,
+  type Plan,
+  type Recipe,
+} from "./kitchen.ts";
 
 export const kitchenItems = stockInfo;
+
+export const stockTitle = (id: string) =>
+  kitchenItems[id].scan
+    ? kitchenItems[id].scan.name + " · Scan"
+    : kitchenLabel(id.replace(/^pbr_/, ""));
 
 export type ItemSlot = {
   name: string;

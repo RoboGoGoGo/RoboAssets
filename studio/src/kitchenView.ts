@@ -620,6 +620,9 @@ export function kitchenView(
       )
         return;
       observer.reindex();
+      // Follow a focused placement through a change in size or setback.
+      // OrbitControls clears focus once the user moves the camera manually.
+      if (focused) inspectItem(focused.name, focused.fixture);
       draw();
       return { ...observer };
     },

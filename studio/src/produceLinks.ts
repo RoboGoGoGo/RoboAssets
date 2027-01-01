@@ -57,6 +57,13 @@ function focus(
 ) {
   if (swap) params.set("swap." + slot, swap);
   params.set("pick." + slot, key);
+  // Keep an explicit choice from the comparison page on the next shuffle.
+  if (params.has("keep")) {
+    const kept = new Set(params.get("keep")!.split(",").filter(Boolean));
+    kept.add(slot);
+    params.set("keep", [...kept].join(","));
+  }
+  if (params.has("slot")) params.set("slot", slot);
   params.set("focus", slot);
   return "/kitchens/?" + params;
 }

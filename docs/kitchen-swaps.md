@@ -4,16 +4,25 @@ To keep the object type, use [variants](object-types.md) or select **Next dish s
 
 [Open the townhouse with a Roma tomato, a plum, a lentil soup tin and a dinner fork](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&swap.apple=plum&pick.apple=ruby_plum&pick.tomato=roma&swap.soup_tin=lentil_soup_tin&swap.drawers__drawer_2_bottom__m124_m80=dinner_fork). Start Studio with `make run` from the repository root.
 
-* To try a different **tomato**, expand **Fresh produce**. Choose the tomato, select a variety and use **Find in kitchen**. This board has room for 11 of the 12 tomatoes. [Compare all 12 at the same scale](http://localhost:3019/kitchens/produce/?specimen=roma).
+* To try a different **tomato**, use **Model variants**. Choose the tomato, select a variety and use **Find in kitchen**. This board has room for 11 of the 12 tomatoes. [Compare all 12 at the same scale](http://localhost:3019/kitchens/produce/?specimen=roma).
 * To change a **different kind of object**, expand **Swap an object**. Search by location or item, such as `fridge`, `top drawer` or `lentil`. Choose a placement, then the replacement. **Find item** opens the moving carrier or reveals the interior. **Restore item** returns that placement to the household selection.
 * To change the **front pan**, search for `burner` under **Swap an object**. A skillet, a frying pan and a wok fit the same burner. The [pan measurements](cookware.md) distinguish full size including the handle from usable cooking depth.
 * Use **Save recipe** for a reusable JSON file. The URL also records explicit choices. A placement has a stable ID even when the object changes. In this example the slot called `apple` on the bottom fridge shelf normally contains a Conference pear. It now holds a ruby plum.
 
-**Pin item** keeps a household model in its placement while you shuffle inventory. Selecting any model from **Fits this placement** pins it, even if it matches the household choice. **Restore item** clears just that pin. **Restore household choices** clears all object pins. Produce variety is a separate setting.
+**Pin item** keeps a household model in its placement while you shuffle inventory. Selecting any model from **Fits this placement** pins it, even if it matches the household choice. **Restore item** clears just that pin. **Restore household choices** clears model overrides, pins and produce choices.
+
+## Shuffle within each type
+
+[Inspect the coffee counter with an 85 mm grip and a 500 g limit](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&focus=cortado_mug&maxGrip=85&maxMass=500). In **Model variants**, the dropdown offers eight mugs at this placement. Under **Shuffle options**, enter variant seed `17` and use **Apply seed**. This places the red SKUGGSTUBB mug at the counter and a Roma tomato on the first cutting board.
+
+* Choose **Kitchen object** to inspect a placement. **Fits this space** matches its current object type and physical limits. A new design may need its own origin, setback or handle angle. Other placements keep their positions.
+* **Shuffle variants** varies unpinned objects. Under **Shuffle options** choose all, fresh produce, other objects or just the selection. Type and location stay fixed. **Shuffle inventory** can change both the kind of object and the model. **Pin variant** keeps a specific choice through both operations where the placement still accepts it.
+* Blank limits are unrestricted. Size uses millimetres along the model's local axes. Grip limits require two opposing contacts. Masses are generally estimates. A selected object outside a new limit stays visible until replaced. Unmatched and pinned placements stay unchanged. Check the actual reach, pad clearance and forces for a robot.
+* The independent variant seed cycles through qualified choices in a repeatable order. Changing it leaves the room seed alone. A shared link retains the scope, physical limits, seed and pins. **Save recipe** writes the actual placement IDs and choices, so [Python replay](object-types.md#check-the-fit-before-sampling) needs no editor settings.
 
 ## Inspect available objects
 
-From [Models](http://localhost:3019/), **View in kitchen** places the model in an example room. From **Swap an object** or **Fresh produce**, **View in Models** opens the current selection. **Find item** locates it after opening its drawer, rack or door. The inspection camera tries several lines of sight, fits the complete model and widens the view on narrow screens. This affects the interactive preview only. The camera settings for robot observations stay unchanged.
+From [Models](http://localhost:3019/), **View in kitchen** places the model in an example room. From **Swap an object** or **Model variants**, **View in Models** opens the current selection. **Find item** locates it after opening its drawer, rack or door. The inspection camera tries several lines of sight, fits the complete model and widens the view on narrow screens. This affects the interactive preview only. The camera settings for robot observations stay unchanged.
 
 The chocolate bars now face out from the refrigerator door liner so a person can read the wrapper when the door opens. Rebuilding a recipe from an earlier version turns these packets 180° in place. For the previous orientation, use the earlier asset revision or a scene with saved poses.
 

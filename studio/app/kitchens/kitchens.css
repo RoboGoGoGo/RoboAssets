@@ -246,6 +246,8 @@
 .produce-choice img {
   background: var(--wash);
   border-radius: 10px;
+  object-fit: contain;
+  width: 100%;
 }
 .produce-choice span,
 .produce-panel .link-text {
@@ -260,6 +262,47 @@
 }
 .produce-choice span {
   color: var(--muted);
+}
+.produce-panel .btn[aria-pressed="true"] {
+  color: white;
+  background: #176457;
+  border-color: #176457;
+}
+.kitchen-designer .variant-settings {
+  padding-bottom: 0;
+  font-size: 14px;
+}
+.variant-settings summary {
+  margin-bottom: 12px;
+}
+.variant-settings p,
+.variant-status {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.variant-limits {
+  display: grid;
+  gap: 12px 8px;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+.variant-settings .variant-limits label {
+  font-size: 13px;
+  min-width: 0;
+}
+.variant-settings input {
+  min-width: 0;
+}
+.variant-settings form {
+  margin-top: 14px;
+}
+@media (max-width: 420px) {
+  .produce-choice {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 9px;
+  }
 }
 .stock-panel label {
   display: grid;

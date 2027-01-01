@@ -45,6 +45,7 @@ export function varietyTitle(choice: Specimen) {
 export type ProduceSlot = {
   name: string;
   source: string;
+  location?: string;
   options: string[];
   choice: Specimen;
 };
@@ -57,7 +58,7 @@ export function produceUrl(key: string, format: "ggg" | "glb") {
 
 // Keep this cycle in sync with roboassets.selection.pick. Overrides are per placement,
 // as the refrigerator, fruit bowl and board may all contain the same ingredient.
-function pick(seed: number, name: string, choices: string[]) {
+export function pick(seed: number, name: string, choices: string[]) {
   let offset = 0;
   for (const char of name) offset = (31 * offset + char.charCodeAt(0)) >>> 0;
   return choices[(seed + offset) % choices.length];
@@ -73,25 +74,24 @@ export function produceSlots(lib: Library, plan: Plan, recipe: Recipe) {
     const pin = recipe.produce?.[row.name];
     const key =
       pin && options.includes(pin) ? pin : pick(recipe.seed, row.name, options);
-    slots.push({ name: row.name, source, options, choice: produce[key] });
+    const name = row.name;
+    // Fixed produce can sit on a cutting board or directly on the counter.
+    // Read its height from the selected position in the authored plan.
+    const base = plan.positions[0][name];
+    const location = name.startsWith("wash_")
+      ? "Sink"
+      : name.startsWith("coffee_supply_")
+        ? "Coffee counter"
+        : base && row.center[2] > base[2]
+          ? "Cutting board"
+          : "Counter";
+    slots.push({ name, source, options, choice: produce[key], location });
   }
   return slots;
 }
 
 export function pins(slots: ProduceSlot[]) {
   return Object.fromEntries(slots.map((s) => [s.name, s.choice.key]));
-}
-
-export function changeFruit(slots: ProduceSlot[]) {
-  return Object.fromEntries(
-    slots.map(({ name, options, choice }) => {
-      const other = options.filter((key) => key !== choice.key);
-      return [
-        name,
-        other[Math.floor(Math.random() * other.length)] ?? choice.key,
-      ];
-    }),
-  );
 }
 
 export function slotParams(overrides: Record<string, string>) {

@@ -12,7 +12,18 @@ import {
   type Recipe,
 } from "./kitchen";
 import { pins, produceSlots, slotParams } from "./produce";
-import { ProducePanel } from "./ProducePanel";
+import { VariantPanel } from "./VariantPanel";
+import {
+  editParams,
+  readEdit,
+  readSettings,
+  replaceStock,
+  resolvedEdit,
+  restock,
+  savedRecipe,
+  settingsParams,
+  type KitchenEdit,
+} from "./kitchenVariants";
 import { stockRoom, swapParams, behindDoors } from "./kitchenItems";
 import { ItemPanel } from "./ItemPanel";
 import { kitchenDevices, pansOnHob } from "./kitchenDevices";
@@ -45,8 +56,17 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     new URLSearchParams(location.search).get("focus"),
   );
   const pendingFocus = useRef(focus);
-  const [selection, change] = useState(() =>
-    readKitchen(lib, new URLSearchParams(location.search)),
+  const [settings, setSettings] = useState(() =>
+    readSettings(new URLSearchParams(location.search)),
+  );
+  const [selection, change] = useState<KitchenEdit>(() => {
+    const params = new URLSearchParams(location.search);
+    const initial = readKitchen(lib, params);
+    return home ? initial : readEdit(initial, params);
+  });
+  const catalog = useMemo(
+    () => Object.values(lib.models).find((m) => m.catalog)?.catalog,
+    [lib],
   );
   const {
     seed,
@@ -105,13 +125,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
     return {
       arranged,
-      recipe: home
-        ? selection
-        : {
-            ...selection,
-            produce,
-            swaps: Object.keys(stock.swaps).length ? stock.swaps : undefined,
-          },
+      recipe: home ? selection : resolvedEdit(selection, stock.swaps, produce),
       items: stock.items,
       slots,
     };
@@ -171,9 +185,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
   });
   const [notice, message] = useState("Loading 3D preview…");
-  const loaded = useRef<{ layout: typeof layout; recipe: Recipe } | undefined>(
-    undefined,
-  );
+  const loaded = useRef<
+    { layout: typeof layout; recipe: KitchenEdit } | undefined
+  >(undefined);
   useEffect(() => {
     try {
       view.current = kitchenView(canvas.current!, (key, value) => {
@@ -209,11 +223,13 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         placement: String(recipe.placement),
         ...finishes,
         ...slotParams(recipe.produce ?? {}),
+        ...(!home && editParams(recipe)),
+        ...(!home && settingsParams(settings)),
         ...swapParams(recipe.swaps),
         ...(recipe.robot ? { robot: recipe.robot } : {}),
         ...gallery,
       }).toString(),
-    [seed, template, size, finishes, recipe, gallery],
+    [seed, template, size, finishes, recipe, gallery, home, settings],
   );
   useEffect(() => {
     const query = new URLSearchParams(roomQuery);
@@ -349,6 +365,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   }, [find]);
   function inspectItem(name: string) {
     setFocus(name);
+    setSettings((previous) => ({ ...previous, slot: name }));
     const row = arranged.rows.find((r) => r.name === name);
     const item = items.find((s) => s.name === name);
     const carrier = item?.carrier;
@@ -431,7 +448,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         >
           <Shuffle size={16} /> Random {home ? "room" : "kitchen"}
         </button>
-        <button className="btn primary" onClick={() => save(recipe)}>
+        <button
+          className="btn primary"
+          onClick={() => save(savedRecipe(recipe))}
+        >
           <Download size={16} />
           Save recipe
         </button>
@@ -619,9 +639,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               <button
                 className="btn"
                 onClick={() => {
-                  const swaps = { ...recipe.swaps };
-                  delete swaps.cortado_mug;
-                  change({ ...recipe, swaps });
+                  change(replaceStock(recipe, { cortado_mug: undefined }));
                 }}
               >
                 Restore Cortado mug
@@ -663,7 +681,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               roof,
             ])}
             context={{
-              recipe,
+              recipe: savedRecipe(recipe),
               stage,
               action,
               amount,
@@ -736,7 +754,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               className="btn"
               onClick={() =>
                 change({
-                  ...recipe,
+                  ...restock(recipe),
                   household:
                     (recipe.household +
                       1 +
@@ -754,7 +772,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               <select
                 value={recipe.household}
                 onChange={(e) =>
-                  change({ ...recipe, household: Number(e.target.value) })
+                  change({
+                    ...restock(recipe),
+                    household: Number(e.target.value),
+                  })
                 }
               >
                 {Array.from({ length: lib.households }, (_, i) => (
@@ -858,15 +879,18 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               change={change}
             />
           )}
-          {!!slots.length && (
-            <ProducePanel
+          {!home && (
+            <VariantPanel
               slots={slots}
               items={items}
-              initialSlot={focus}
+              settings={settings}
+              update={setSettings}
+              catalog={catalog}
               query={roomQuery}
+              recipe={recipe}
               ready={!notice}
               inspect={inspectItem}
-              select={(produce) => change({ ...recipe, produce })}
+              change={change}
             />
           )}
           <header>
