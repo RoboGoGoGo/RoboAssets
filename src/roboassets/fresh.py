@@ -6,10 +6,9 @@ They are author estimates, not measurements of individual fruit. See docs/fresh.
 
 from dataclasses import dataclass
 from functools import lru_cache
-from math import isfinite
-from numbers import Real
 
 from .object_types import PRODUCE as _FOODS
+from .selection import check_seed, fit_test, pick
 
 _FAMILY = {alias: family for family, aliases in _FOODS.items() for alias in aliases}
 # A named cultivar is a narrower request than the generic ingredient.
@@ -163,37 +162,17 @@ def specimen_info(key):
     return _INDEX[key]
 
 
-def _limits(values, length):
-    if (
-        not isinstance(values, (tuple, list))
-        or len(values) != length
-        or any(
-            isinstance(n, bool) or not isinstance(n, Real) or not isfinite(n) or n < 0
-            for n in values
-        )
-    ):
-        raise ValueError("Expected finite non-negative dimensions")
-    return tuple(values)
-
-
 def alternatives(
     food, *, state="whole", max_size_mm=None, grasp_mm=None, max_mass_g=None, color=None, shape=None
 ):
     """List same-food candidates that fit the slot and parallel gripper, without scaling."""
-    envelope = _limits(max_size_mm, 3) if max_size_mm is not None else None
-    grip = _limits(grasp_mm, 2) if grasp_mm is not None else None
-    if grip and grip[0] > grip[1]:
-        raise ValueError("Invalid grasp interval")
-    if max_mass_g is not None:
-        _limits([max_mass_g], 1)
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g)
     return tuple(
         row
         for row in _ITEMS
         if state == "whole"
         and food in row.aliases
-        and (not envelope or all(a <= b for a, b in zip(row.size_mm, envelope, strict=True)))
-        and (not grip or grip[0] <= row.diameter_mm <= grip[1])
-        and (max_mass_g is None or row.mass_g <= max_mass_g)
+        and fits(row.size_mm, row.diameter_mm, row.mass_g)
         and (color is None or row.color == color)
         and (shape is None or row.shape == shape)
     )
@@ -201,8 +180,7 @@ def alternatives(
 
 def pick_specimen(food, seed, *, slot="", key=None, **limits):
     """Deterministic choice per placement. A pinned choice must still fit."""
-    if type(seed) is not int or seed < 0 or not isinstance(slot, str) or not slot.isascii():
-        raise ValueError("Expected a non-negative integer seed and ASCII placement ID")
+    check_seed(seed, slot)
     choices = alternatives(food, **limits)
     if key is not None:
         selected = specimen_info(key)
@@ -211,15 +189,7 @@ def pick_specimen(food, seed, *, slot="", key=None, **limits):
         return selected
     if not choices:
         raise ValueError(f"No compatible {food!r} specimen at {slot!r}")
-    return _pick(choices, seed, slot)
-
-
-def _pick(choices, seed, slot):
-    # Specified explicitly so Studio can reproduce the choice without a Python PRNG.
-    offset = 0
-    for c in slot:
-        offset = (31 * offset + ord(c)) & 0xFFFFFFFF
-    return choices[(seed + offset) % len(choices)]
+    return pick(choices, seed, slot)
 
 
 def slot_choices(asset):
@@ -247,7 +217,7 @@ def kitchen_produce(places, seed, selection):
         choices = slot_choices(p.asset)
         if selection is True:
             if choices:
-                resolved[p.name] = _pick(choices, seed, p.name).key
+                resolved[p.name] = pick(choices, seed, p.name).key
         else:
             chosen = specimen_info(selection[p.name])
             if chosen not in choices:

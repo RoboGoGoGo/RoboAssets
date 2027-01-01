@@ -4,14 +4,84 @@ from math import dist
 
 from . import captures
 from .collection.pans import PANS, SKILLET
-from .library import _INDEX, load
-from .object_types import DETAILS, object_type
+from .fresh import alternatives, specimen_info
+from .library import _INDEX, catalog_status, load
+from .object_types import DETAILS, PRODUCE, models_for, object_type
 from .scene import Place
+from .selection import check_seed, fit_test, pick
 
 
-def model_info(name):
-    """Describe the default catalog model, without constructing a room."""
-    return item_info(load(name))
+def variants_for(name, *, max_size_mm=None, grasp_mm=None, max_mass_g=None, include_extended=False):
+    """Return compatible variant keys for an object type or one of its IDs.
+
+    Produce uses whole specimen keys. Other groups use catalog IDs, active by
+    default. A requested grip interval excludes missing contact pairs and scans
+    with box proxies. Local-axis limits never rotate or rescale the asset.
+    """
+    kind = object_type(name) or name
+    if kind in PRODUCE:
+        return tuple(
+            row.key
+            for row in alternatives(
+                name, max_size_mm=max_size_mm, grasp_mm=grasp_mm, max_mass_g=max_mass_g
+            )
+        )
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g)
+    keys = tuple(
+        key for key in models_for(kind) if include_extended or catalog_status(key) == "active"
+    )
+    if max_size_mm is None and grasp_mm is None and max_mass_g is None:
+        return keys
+
+    def compatible(key):
+        info = model_info(key)
+        return fits(info["size_mm"], info.get("grip_width_mm"), info["mass_g"])
+
+    return tuple(key for key in keys if compatible(key))
+
+
+def pick_variant(name, seed, *, slot="", **limits):
+    """Resolve one reproducible key. Store it with the requested name for replay."""
+    check_seed(seed, slot)
+    choices = variants_for(name, **limits)
+    if not choices:
+        raise ValueError(f"No compatible variant of {name!r} at {slot!r}")
+    return pick(choices, seed, slot)
+
+
+def load_variant(name, key, *, fidelity=None):
+    """Build an exact variant, keeping catalog IDs intact and cultivar requests narrow."""
+    kind = object_type(name) or name
+    if kind in PRODUCE:
+        return specimen_info(key).build(
+            as_name=name, fidelity="L1" if fidelity is None else fidelity
+        )
+    if key not in models_for(kind):
+        raise ValueError(f"Variant {key!r} is incompatible with {name!r}")
+    return load(key) if fidelity is None else load(key, fidelity=fidelity)
+
+
+def model_info(name, *, variant=None):
+    """Describe the actual selection, without constructing a room."""
+    if variant is None:
+        return item_info(load(name))
+    asset = load_variant(name, variant)
+    info = item_info(asset)
+    info["variant"] = variant
+    if asset.specimen:
+        spec = specimen_info(variant)
+        info.update(
+            label=spec.label,
+            shape=spec.shape,
+            color=spec.color,
+            state="whole",
+            size_source="estimated",
+            materials=[p.material.name for p in asset.parts if p.material],
+            interactions=["grasp"],
+        )
+        # A catalog example for a generic base is not evidence for a particular fruit.
+        info.pop("example", None)
+    return info
 
 
 def _scan_info(key):

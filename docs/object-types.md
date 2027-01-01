@@ -18,6 +18,29 @@ assert ra.object_type("salad_tomato") == "tomato"
 assert ra.model_alternatives("tomato") == ("salad_tomato",)
 ```
 
+## Choose a variant without a scene
+
+`variants_for` accepts an object type or a member ID. A whole food resolves to specimen keys. Other types resolve to catalog IDs, with Extended models available through `include_extended=True`. Explicit IDs remain loadable. An unrecognized group returns no choices. Asking for a specific cultivar, such as `granny_smith`, keeps that restriction.
+
+```python
+import roboassets as ra
+
+print(ra.variants_for("tomato"))  # All 12, including the 93 mm beefsteak
+key = ra.pick_variant("tomato", seed=17, slot="board",
+                      max_size_mm=(75, 75, 70), grasp_mm=(38, 65), max_mass_g=110)
+fruit = ra.load_variant("tomato", key)
+assert fruit.name == "tomato" and fruit.specimen == key
+print(ra.model_info("tomato", variant=key)["grip_points_mm"])
+
+for key in ra.variants_for("mug", grasp_mm=(5, 85)):
+    mug = ra.load_variant("mug", key)
+    print(mug.name, ra.model_info("mug", variant=key)["size_mm"])
+```
+
+Size limits apply in local width, depth and height order in millimetres. The inclusive grip interval tests the distance between two declared contacts, which may be on a handle. Objects lacking a pair and scans with only a box proxy are excluded when filtering on grip. A payload limit in grams requires a positive mass. These checks alone cannot establish reach, grasp stability or collision clearance.
+
+Save the requested name, chosen key and asset revision to reproduce the result. A seed and ASCII placement ID select deterministically from the qualifying list, which may grow. An exact key for another type raises an error. Whole specimens default to L1 with their own contact hull. Catalog variants use the native model default. `ra.load("tomato")` continues to load the original catalog model.
+
 ## In a room
 
 [Focus on a sponge in Studio](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Expand **Swap an object** and use **Next dish sponge variant**. Kitchen Designer offers the full-size models that fit at this placement. **Restore item** returns to the household model. **Fresh produce** switches varieties, including tomatoes on the cutting board. **Save recipe** preserves the exact choices.

@@ -48,7 +48,7 @@ from .library import (
 )
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
-from .model_info import model_info
+from .model_info import load_variant, model_info, pick_variant, variants_for
 from .object_types import model_alternatives, models_for, object_type
 from .observations import Observation, ObservationLibrary, build_collection
 from .quality import Quality, configurations, quality
@@ -113,6 +113,9 @@ __all__ = [
     "COLLECTIONS",
     "product_variants",
     "model_info",
+    "variants_for",
+    "pick_variant",
+    "load_variant",
     "model_alternatives",
     "models_for",
     "object_type",

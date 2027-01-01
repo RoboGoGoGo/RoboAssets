@@ -64,3 +64,81 @@ def test_variant_follows_the_installed_model_instead_of_the_placement_name():
     shot = ra.sample_variants(base, seed=42, slots="apple")
     assert shot["swaps"] == {"apple": "plum"}
     assert ra.specimen_info(shot["produce"]["apple"]).food == "plum"
+
+
+def test_variant_lookup_resolves_the_exact_model_outside_a_room():
+    registry = json.loads(files("roboassets").joinpath("data/object_types.json").read_text())
+    for group in registry["produce"]:
+        keys = ra.variants_for(group)
+        assert keys and keys == tuple(sample.key for sample in ra.alternatives(group))
+        for key in keys:
+            sample = ra.specimen_info(key)
+            actual = ra.load_variant(group, key)
+            assert actual.specimen == key
+            assert actual == sample.build()
+            assert actual == ra.ggg.loads(ra.ggg.dumps(actual))
+            info = ra.model_info(group, variant=key)
+            assert info["model"] == info["object_type"] == group
+            assert info["label"] == sample.label
+            assert info["size_mm"] == list(sample.size_mm)
+            assert info["size_source"] == info["mass_source"] == "estimated"
+            assert info["mass_g"] == sample.mass_g
+            assert info["grip_width_mm"] == sample.diameter_mm
+            assert info["grip_height_mm"] == sample.grip_height_mm
+            assert info["state"] == "whole"
+            assert "example" not in info
+    for group, ids in registry["objects"].items():
+        assert ra.variants_for(group, include_extended=True) == tuple(ids)
+        assert ra.variants_for(group) == tuple(k for k in ids if ra.catalog_status(k) == "active")
+        for key in ids:
+            assert ra.load_variant(group, key) == ra.load(key)
+            assert ra.model_info(group, variant=key) == {**ra.model_info(key), "variant": key}
+    assert ra.variants_for("sponge") == ra.variants_for("dish_sponge")
+    assert ra.variants_for("granny_smith") == ("green_apple",)
+    assert ra.load_variant("salad_tomato", "roma").name == "salad_tomato"
+    assert ra.load_variant("tomato", "vine", fidelity="L0").radial is None
+    assert ra.load("tomato").specimen is None
+    assert ra.variants_for("tomato_juice") == ()
+
+
+def test_variant_filters_use_each_objects_actual_grip_and_mass():
+    assert len(ra.variants_for("tomato")) == 12
+    assert "beefsteak" not in ra.variants_for("tomato", grasp_mm=(0, 85))
+    assert ra.variants_for("dish_sponge", grasp_mm=(0, 120)) == ("pbr_svampig_sponge",)
+    assert ra.variants_for("sponge", max_mass_g=15) == ("pbr_svampig_sponge",)
+    assert ra.variants_for("sponge", max_size_mm=[106, 70, 36]) == ("sponge",)
+    assert not ra.variants_for("sponge", grasp_mm=(0, 85))
+    assert not ra.variants_for("mug", max_mass_g=0)
+    for key in ra.variants_for("mug", grasp_mm=(5, 85)):
+        assert not key.startswith("scan_")
+        assert 5 <= ra.model_info(key)["grip_width_mm"] <= 85
+    for seed in range(12):
+        key = ra.pick_variant("tomato", seed, slot="board", max_mass_g=110)
+        assert key == ra.pick_specimen("tomato", seed, slot="board", max_mass_g=110).key
+        assert key == ra.pick_variant("tomato", seed, slot="board", max_mass_g=110)
+    assert {ra.pick_variant("dish_sponge", i) for i in range(3)} == set(
+        ra.models_for("dish_sponge")
+    )
+
+
+@pytest.mark.parametrize("group", ["mug", "tomato", "unknown"])
+def test_variant_rejects_invalid_requests(group):
+    for args in [
+        {"max_mass_g": float("inf")},
+        {"max_mass_g": False},
+        {"grasp_mm": (40, 20)},
+        {"max_size_mm": [5, 5]},
+        {"max_size_mm": [5, 5, -1]},
+    ]:
+        with pytest.raises(ValueError):
+            ra.variants_for(group, **args)
+    with pytest.raises(ValueError):
+        ra.pick_variant(group, True)
+    with pytest.raises(ValueError):
+        ra.pick_variant(group, 4, slot="🍅")
+    with pytest.raises(ValueError, match="No compatible"):
+        ra.pick_variant(group, 2, max_size_mm=[0, 0, 0])
+    with pytest.raises(ValueError):
+        ra.load_variant(group, "green_apple")
+    with pytest.raises(ValueError):
+        ra.load_variant("granny_smith", "gala")

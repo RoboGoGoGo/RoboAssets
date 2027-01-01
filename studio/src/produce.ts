@@ -18,7 +18,7 @@ export function produceUrl(key: string, format: "ggg" | "glb") {
   return `/produce/${key}.${format}?v=${produce[key].sha256[format].slice(0, 12)}`;
 }
 
-// Keep this cycle in sync with roboassets.fresh._pick. Overrides are per placement,
+// Keep this cycle in sync with roboassets.selection.pick. Overrides are per placement,
 // as the refrigerator, fruit bowl and board may all contain the same ingredient.
 function pick(seed: number, name: string, choices: string[]) {
   let offset = 0;

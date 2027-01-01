@@ -8,7 +8,7 @@ from . import appliances, refrigerators
 from .catalog import storage
 from .collection.pans import PANS
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
-from .fresh import _pick, kitchen_produce, slot_choices, specimen_info
+from .fresh import kitchen_produce, slot_choices, specimen_info
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
 from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory, supports
 from .kitchens import _cold_storage
@@ -17,6 +17,7 @@ from .model import Asset, Finish, Part
 from .model_info import item_info
 from .object_types import object_type
 from .scene import Place
+from .selection import pick as _pick
 
 INCH = 0.0254
 DEPTH = 24 * INCH
