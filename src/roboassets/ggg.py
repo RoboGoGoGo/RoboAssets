@@ -144,9 +144,8 @@ def _resolve(doc):
         from .collection import tool_contact
 
         if kind != "inline" and model.name in tool_contact.TOOLS:
-            # Pinned tools from the first kitchen collection had tube stems.
             params = doc.get("params", {})
-            old = tool_contact.recorded(model.name).asset(model.name)
+            old = tool_contact.recorded_asset(model.name, reference=kind == "reference")
             old = customize(
                 replace(old, compound=model.compound),
                 **{k: params[k] for k in ("scale", "color", "finish", "part") if k in params},

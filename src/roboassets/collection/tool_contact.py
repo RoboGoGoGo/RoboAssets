@@ -4,21 +4,33 @@ from functools import lru_cache
 
 import numpy as np
 
+from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .ladles import LADLES
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
 
-TOOLS = frozenset(LADLES) | set(SCOOPS)
+GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES)
 
 
 def is_recorded(asset):
     """Recognize the tube stems in the original catalog and pinned recipes."""
-    return asset.name in TOOLS and any(p.name == "tube_2" for p in asset.parts)
+    return asset.name in TOOLS and any(
+        p.name == ("tube_1" if asset.name == KONCIS else "tube_2") for p in asset.parts
+    )
 
 
 @lru_cache(maxsize=8)
 def recorded(name):
     from . import ladles
 
+    if name == KONCIS:
+        from . import baking
+        from .parts import Model
+
+        m = Model()
+        baking.build(m, "koncis_cheese_plane")
+        m.mass = 50
+        return m
     if name in LADLES or name == IDEALISK:
         return ladles.recorded(name)
     if name == UPPFYLLD:
@@ -38,8 +50,28 @@ def recorded(name):
     raise KeyError(name)
 
 
+def recorded_asset(name, *, reference=False):
+    """Rebuild an earlier grip definition only for exact checksum comparison."""
+    if name == FRANMARA:
+        from dataclasses import replace
+
+        from ..inventory import _collection
+        from ..model import Site
+
+        old = _collection("implements", previous=True)[name].build(name)
+        if reference:
+            sites = (Site("grip", "body_0", ("grasp", "lift")), Site("blade", "body_6", ("slide",)))
+            old = replace(old, sites=sites)
+        return old
+    return recorded(name).asset(name)
+
+
 def _blocks(name):
-    if name in SCOOPS:
+    if name in PLANES:
+        from .cheese_planes import blocks
+
+        yield from blocks(name)
+    elif name in SCOOPS:
         from .scoop_contact import blocks
 
         yield from blocks(name)

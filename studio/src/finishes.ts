@@ -7,7 +7,7 @@ const pixels = new Map<Tile, Uint8Array>();
 
 // Periodic value noise. The lattice wraps before interpolation so the mip chain
 // can repeat in both directions without a seam.
-function noise(u: number, v: number, w: number, h: number) {
+export function noise(u: number, v: number, w: number, h: number) {
   const x = u * w,
     y = v * h;
   const i = Math.floor(x),

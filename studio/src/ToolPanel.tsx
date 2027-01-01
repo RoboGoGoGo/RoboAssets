@@ -1,17 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, X } from "lucide-react";
 import { plateRise, type ToolTest } from "./toolTests";
+import type { SlideTest } from "./slideTest";
+
+function formatForce(newtons: number) {
+  const value = newtons.toFixed(2);
+  return value === "-0.00" ? "0.00" : value;
+}
 
 export function ToolPanel({
   test,
   frame,
   show,
 }: {
-  test: ToolTest;
+  test: ToolTest | SlideTest;
   frame: number;
   show: (frame?: number) => void;
 }) {
   const [playing, setPlaying] = useState(false);
+  const lever = "joint" in test;
+  const name = lever ? "Lever test" : "Slide test";
+  const exit = "Exit " + name.toLowerCase();
+  const reset = "Reset " + name.toLowerCase();
   const last = test.samples.length - 1;
   const render = useRef(show);
   const offset = useRef(0);
@@ -43,14 +53,14 @@ export function ToolPanel({
     setPlaying(!playing);
   };
   return (
-    <div className="drop-panel tool-panel" role="group" aria-label="Lever test">
+    <div className="drop-panel tool-panel" role="group" aria-label={name}>
       <div>
-        <strong>Lever test</strong>
-        <span>Spring return · ¼ speed</span>
+        <strong>{name}</strong>
+        <span>{lever ? "Spring return" : "Pre-cut strip"} · ¼ speed</span>
         <button
           className="icon"
-          aria-label="Exit lever test"
-          title="Exit lever test"
+          aria-label={exit}
+          title={exit}
           onClick={() => show()}
         >
           <X size={17} />
@@ -63,12 +73,14 @@ export function ToolPanel({
             ? "Pause"
             : frame > 0 && frame < last
               ? "Resume"
-              : "Press & release"}
+              : lever
+                ? "Press & release"
+                : "Pull plane"}
         </button>
         <button
           className="icon"
-          aria-label="Reset lever test"
-          title="Reset lever test"
+          aria-label={reset}
+          title={reset}
           onClick={() => move(0)}
         >
           <RotateCcw size={16} />
@@ -77,12 +89,16 @@ export function ToolPanel({
           type="range"
           min={0}
           max={last}
-          aria-label="Lever test time"
+          aria-label={name + " time"}
           value={frame}
           aria-valuetext={(frame * test.dt).toFixed(2) + " seconds"}
           onChange={(e) => move(Number(e.target.value))}
         />
-        <output>Plate lift {plateRise(test, frame).toFixed(1)} mm</output>
+        <output>
+          {lever
+            ? `Plate lift ${plateRise(test, frame).toFixed(1)} mm`
+            : `Pull ${test.samples[frame][0].toFixed(1)} mm · ${formatForce(test.samples[frame][1])} N`}
+        </output>
       </div>
     </div>
   );

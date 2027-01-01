@@ -1,4 +1,5 @@
 import { toolTest, leverMotion } from "./toolTests.ts";
+import { makeStrip, slideTest } from "./slideTest.ts";
 import { editableSurfaces } from "./surfaces.ts";
 import type { Edits } from "./edits.ts";
 import { applianceDetails } from "./applianceDetails.ts";
@@ -217,6 +218,9 @@ export function createAssembly(
     }),
   );
   // Test pieces stay outside the selectable and downloadable model tree.
+  const slide = slideTest(asset.name, native);
+  const strip = slide && makeStrip(slide);
+  if (strip) group.add(strip.root);
   const samples = new Map(
     Object.entries(asset.rig?.samples ?? {}).map(([name, spec]) => {
       const mesh = testPiece(spec);
@@ -265,6 +269,8 @@ export function createAssembly(
     if (pose.edits) metalDetail?.(true);
     surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
+    const draw = strip?.apply(pose.toolFrame);
+    if (draw && slide) group.position.y += slide.support[2] * scale * k;
     const lever =
       tool && pose.toolFrame !== undefined
         ? leverMotion(tool, pose.toolFrame)
@@ -363,6 +369,7 @@ export function createAssembly(
         node.matrix.elements[14] += offset.z * pose.explode;
       }
       node.matrix.premultiply(transforms.get(link) ?? identity);
+      if (draw) node.matrix.premultiply(draw);
       if (lever && !collider && tool?.joint.members.includes(key))
         node.matrix.premultiply(lever);
       if (sewing && key.startsWith("machine_"))
@@ -400,6 +407,7 @@ export function createAssembly(
       const offset = offsets.get(site.part);
       if (offset) point.addScaledVector(offset, pose.explode);
       point.applyMatrix4(transforms.get(site.link) ?? identity);
+      if (draw) point.applyMatrix4(draw);
       if (sewing && site.part.startsWith("machine_"))
         point.applyMatrix4(machine);
       point.applyMatrix4(group.matrixWorld);

@@ -493,14 +493,17 @@ def kitchen_surfaces(asset):
     if name not in LIDS:
         name = asset.name
     design = DESIGNS.get(name)
-    if design is None or (
-        design[1] != "kitchen"
-        and name
-        not in (
-            "pbr_camping_mug",
-            "pbr_stamling_dish_rack",
-            "pbr_svampig_sponge",
-            "pbr_yamazaki_paper_towel_dispenser_steel_wood",
+    if name not in tool_contact.TOOLS and (
+        design is None
+        or (
+            design[1] != "kitchen"
+            and name
+            not in (
+                "pbr_camping_mug",
+                "pbr_stamling_dish_rack",
+                "pbr_svampig_sponge",
+                "pbr_yamazaki_paper_towel_dispenser_steel_wood",
+            )
         )
     ):
         return {}

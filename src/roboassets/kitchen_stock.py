@@ -7,7 +7,7 @@ from math import pi
 from zlib import crc32
 
 from .collection.pans import PANS
-from .collection.tool_contact import TOOLS
+from .collection.tool_contact import GRIP_POSITIVE_Y
 from .grip import _variant_contacts
 from .kitchen_scans import mug_yaw, scan_choices
 from .library import load
@@ -252,7 +252,7 @@ def _storage(p):
             # The ladles and scoops point along +Y. Turn their grips towards
             # the drawer front like the spatulas and whisk in the same tray.
             return tuple(
-                Place(label, article(k), point, p.yaw + yaw + (pi if k in TOOLS else 0))
+                Place(label, article(k), point, p.yaw + yaw + (pi if k in GRIP_POSITIVE_Y else 0))
                 for k in names.split()
             )
 
@@ -272,7 +272,14 @@ def _storage(p):
         yield on("drawer_2_bottom", -0.124, -0.08, "dinner_fork butter_spreader lemon_zester")
         yield on("drawer_2_bottom", -0.050, -0.08, "butter_spreader dinner_fork toast_tongs", 1)
         yield on("drawer_2_bottom", 0.035, -0.08, "oxo_y_peeler rubbermaid_fg1962 mercer_m35112", 2)
-        yield on("drawer_2_bottom", 0.125, -0.08, "cheese_plane pie_server salad_paddle", 3)
+        yield on(
+            "drawer_2_bottom",
+            0.125,
+            -0.08,
+            "cheese_plane pie_server salad_paddle",
+            3,
+            variants=model_alternatives("cheese_plane"),
+        )
         yield on("drawer_2_bottom", 0, 0.158, "herb_stripper honey_dipper chocolate_packet", 4)
         yield on(
             "drawer_1_bottom",

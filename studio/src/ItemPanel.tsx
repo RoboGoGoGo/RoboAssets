@@ -184,6 +184,12 @@ export function ItemPanel({
             {info.mass_source === "product_spec" ? "" : " (est.)"}
           </p>
           {info.interior_ml && <p>{capacity(info)}</p>}
+          {info.blade && (
+            <p>
+              {info.blade.width_mm} mm blade · {info.blade.drop_mm} mm below the
+              sole
+            </p>
+          )}
           <PackageSummary info={info} />
           {current.grip_width_mm !== undefined &&
             current.grip_height_mm !== undefined && (

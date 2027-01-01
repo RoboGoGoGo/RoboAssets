@@ -79,13 +79,20 @@ def _motion(spec):
     )
 
 
-def _collection(key):
+def _collection(key, *, previous=False):
     path = files("roboassets").joinpath("data", key + ".json")
     result = {}
     for group in json.loads(path.read_text(encoding="utf-8")):
         add = register(result, group["environment"], group["family"])
         for model in group["models"]:
             name = model["id"]
+            if model.get("formed"):
+                from .collection import cheese_planes
+
+                if not previous:
+                    result[name] = cheese_planes.design(name)
+                    continue
+                model = model["previous"]
             if model.get("pressed"):
                 result[name] = flatware.design(name)
             elif "socket" in model:

@@ -20,6 +20,7 @@ import { collider, motionMatrix, vector } from "../src/geometry.ts";
 import { capacity, modelInfo } from "../src/modelInfo.ts";
 import { posedPoints, preset, sampleAt } from "../src/pose.ts";
 import { leverMotion, plateRise, toolTest } from "../src/toolTests.ts";
+import { slideTest, stripProfile } from "../src/slideTest.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
 const all = [...catalog.items, ...catalog.configurations];
@@ -177,6 +178,73 @@ test("IDEALISK moves only the lever group and resets to its stock pose", async (
   for (const [node, key, matrix] of originals)
     assert(node.matrix.equals(matrix), key);
   assembly.dispose();
+});
+
+test("the plane draws across a fixed strip and returns to its initial pose on exit", async () => {
+  for (const name of ["cheese_plane", "pbr_koncis_cheese_plane"]) {
+    const { asset, assembly } = await instantiate(name);
+    const model = asset.model;
+    const test = slideTest(name, model);
+    assert.equal(slideTest(name, { ...model, sites: [] }), undefined);
+    assert.equal(slideTest(name, { ...model, compound: false }), undefined);
+    const strip = assembly.group.getObjectByName("precut_strip");
+    assert.equal(strip.parent.visible, false);
+    const originals = [...assembly.names]
+      .filter(([node]) => node.visible)
+      .map(([node]) => [node, node.matrix.clone()]);
+    const blade = interactionPoints(model).findIndex((s) => s.name === "blade");
+    assert.equal(originals.length, 2);
+    const marker = assembly.markers[blade].clone();
+    const start = assembly.group.position.clone();
+    const vertices = strip.geometry.getAttribute("position");
+    let peak = 0;
+    assert.equal(test.samples.length, 87);
+    for (const [frame, [mm, force]] of test.samples.entries()) {
+      assembly.apply({ ...rest, toolFrame: frame });
+      assert(strip.parent.visible);
+      assert(Math.abs(force) <= test.peakN + 0.00001);
+      assert(mm >= 0 && mm < 32.01);
+      const sections = stripProfile(test, frame);
+      assert.equal(sections.length, 25);
+      near(sections[0].y, test.y);
+      near(sections[0].z, test.height / 2 + 0.00001);
+      for (let i = 1; i < sections.length; i++) {
+        near(
+          Math.hypot(
+            sections[i].y - sections[i - 1].y,
+            sections[i].z - sections[i - 1].z,
+          ),
+          test.pitch,
+          1e-10,
+        );
+      }
+      peak = Math.max(peak, sections.at(-1).z);
+      for (const [node, original] of originals) {
+        assert(
+          node.matrix.equals(
+            original
+              .clone()
+              .premultiply(new T.Matrix4().makeTranslation(0, 0, mm / 1000)),
+          ),
+        );
+      }
+      near(assembly.markers[blade].z - marker.z, (mm / 1000) * assembly.scale);
+      near(assembly.bounds.min.y, assembly.base);
+      for (let i = 0; i < vertices.count; i++) {
+        assert(Number.isFinite(vertices.getZ(i)));
+        assert(vertices.getY(i) > -0.00005);
+      }
+    }
+    assert(peak > test.height);
+    near(test.samples.at(-1)[0], test.stroke * 1000, 0.002);
+    assembly.apply(rest);
+    assert(!strip.parent.visible);
+    assert(start.equals(assembly.group.position));
+    assert(marker.equals(assembly.markers[blade]));
+    for (const [node, original] of originals)
+      assert(node.matrix.equals(original));
+    assembly.dispose();
+  }
 });
 
 test("all road models have paired wheels and reversible steering", () => {

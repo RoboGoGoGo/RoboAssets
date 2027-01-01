@@ -143,7 +143,10 @@ def test_contact_and_reset(name):
     assert model.fidelity == "L1"
     obj = ra.Place("sample", model, (0, 0, 0.01))
     start = obj.interaction_points()
-    assert set(start) == {"left_side", "right_side"}
+    expected = {"left_side", "right_side"}
+    if name == "pbr_koncis_cheese_plane":
+        expected.add("blade")
+    assert set(start) == expected
     world = ra.make_world([obj])
     world.step(steps=150)
     after = obj.interaction_points(world)

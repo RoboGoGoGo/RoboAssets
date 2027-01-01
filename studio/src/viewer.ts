@@ -1,4 +1,5 @@
 import { toolTest } from "./toolTests";
+import { slideTest } from "./slideTest";
 import { observe } from "./observation";
 import { bindDevice } from "../../browser/devices.ts";
 import * as T from "three";
@@ -358,11 +359,34 @@ export async function createViewer(
       ? ((scope === "machine" ? 0.43 : 0.115) * scale) /
         (tan * Math.min(camera.aspect, 1))
       : 0.01;
+    const frame = current?.toolFrame;
+    const slide =
+      frame === undefined ? undefined : slideTest(item.name, asset.model);
+    const blade =
+      slide && asset.model?.sites?.find((s) => s.name === "blade")?.part;
+    const draw =
+      slide && frame !== undefined ? slide.samples[frame][0] * 0.001 : 0;
+    if (slide) {
+      const length = (slide.samples[0].length - 1) * slide.pitch;
+      target
+        .set(0, slide.height, -slide.y - length + slide.stroke / 2)
+        .applyMatrix4(group.matrixWorld);
+      distance = (0.046 * scale) / (tan * Math.min(1, camera.aspect));
+    }
     const point = new T.Vector3();
+    const fillX = tracking ? 0.48 : sample ? 0.52 : slide ? 0.9 : 0.81;
+    function include() {
+      const needed = Math.max(
+        Math.abs(point.dot(right)) / (camera.aspect * fillX),
+        Math.abs(point.dot(up)) / fillY,
+      );
+      distance = Math.max(distance, point.dot(forward) + needed / tan);
+    }
     if (!needle)
       group.traverseVisible((node) => {
         if (
           !(node instanceof T.Mesh) ||
+          (slide && names.has(node) && names.get(node) !== blade) ||
           (sample && node !== sample) ||
           (selection && names.get(node) !== current?.selected)
         )
@@ -373,12 +397,14 @@ export async function createViewer(
             .fromBufferAttribute(vertices, i)
             .applyMatrix4(node.matrixWorld)
             .sub(target);
-          const needed = Math.max(
-            Math.abs(point.dot(right)) /
-              (camera.aspect * (tracking ? 0.48 : sample ? 0.52 : 0.81)),
-            Math.abs(point.dot(up)) / fillY,
-          );
-          distance = Math.max(distance, point.dot(forward) + needed / tan);
+          // Frame the moving head at both ends of its stroke. Leave
+          // the support at rest and let the long handle extend offscreen.
+          if (slide && names.get(node) === blade) {
+            point.z -= scale * draw;
+            include();
+            point.z += scale * slide.stroke;
+          }
+          include();
         }
       });
     if (current?.gripping && sweep) {

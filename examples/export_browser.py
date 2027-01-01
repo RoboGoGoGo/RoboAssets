@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 import roboassets as ra
+from roboassets.collection.tool_contact import TOOLS
 from roboassets.flatware import PRESSED
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -283,6 +284,7 @@ def package():
                     fidelity = (
                         "L1"
                         if entry.name in PRESSED
+                        or entry.name in TOOLS
                         or entry.family in ("turned_parts", "castors", "spools")
                         else "L0"
                     )

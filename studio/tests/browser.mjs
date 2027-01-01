@@ -974,6 +974,23 @@ try {
   await leverTime.waitFor({ state: "detached" });
   await view("ikea_80620341");
   assert.equal(await button("Lever test").count(), 0);
+  for (const id of ["cheese_plane", "pbr_koncis_cheese_plane"]) {
+    await view(id);
+    await button("Slide test").click();
+    const slideTime = range("Slide test time");
+    assert.equal(await slideTime.inputValue(), "0");
+    await button("Pull plane").click();
+    await page
+      .locator(".tool-panel output")
+      .filter({ hasText: "32.0 mm · 0.00 N" })
+      .waitFor();
+    await button("Reset slide test").click();
+    assert.equal(await slideTime.inputValue(), "0");
+    await noOverflow();
+    await audit("Slide test");
+    await button("Exit slide test").click();
+    await slideTime.waitFor({ state: "detached" });
+  }
   await view("rubber_mallet_280mm");
   await button("Grip test").click();
   const gripTime = range("Grip test time");

@@ -138,7 +138,10 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import ladles, scoops
+    from . import cheese_planes, ladles, scoops
+
+    if name in cheese_planes.PLANES:
+        return cheese_planes.recipe(name)
 
     if name in ladles.LADLES:
         return ladles.recipe(name)

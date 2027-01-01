@@ -14240,7 +14240,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_idealisk_box_grater` | 126 × 98 × 202 | 205 | free | — | kitchen | grasp, place | — | [IKEA IDEALISK Grater](https://www.ikea.com/us/en/p/idealisk-grater-stainless-steel-10578171/) |
 | `pbr_vardagen_rasp` | 42 × 24 × 330 | 105 | free | — | kitchen | grasp, place | — | [IKEA VARDAGEN Zester with handle](https://www.ikea.com/us/en/p/vardagen-zester-with-handle-stainless-steel-beech-70581477/) |
 | `pbr_idealisk_potato_press` | 246 × 84 × 147 | 360 | free | — | kitchen | grasp, place | — | [IKEA IDEALISK Potato press](https://www.ikea.com/us/en/p/idealisk-potato-press-stainless-steel-90578172/) |
-| `pbr_koncis_cheese_plane` | 72 × 18 × 229 | 50 | free | — | kitchen | grasp, place | — | [IKEA KONCIS Cheese slicer](https://www.ikea.com/us/en/p/koncis-cheese-slicer-stainless-steel-50596494/) |
+| `pbr_koncis_cheese_plane` | 76.64 × 230 × 30.93 | 54 | free | — | kitchen | grasp, place, slide | — | [IKEA KONCIS Cheese slicer](https://www.ikea.com/us/en/p/koncis-cheese-slicer-stainless-steel-50596494/) |
 | `pbr_adelsten_mortar` | 171 × 153 × 172 | 2500 | free | — | kitchen | grasp, place | — | [IKEA ÄDELSTEN Mortar and pestel](https://www.ikea.com/us/en/p/aedelsten-mortar-and-pestel-marble-black-60201251/) |
 
 ## cooking_tools
@@ -18363,7 +18363,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `slotted_spatula` | 82 × 330 × 19 | 124 | free | — | kitchen | turn, lift | — | [Cambro SPASL14 Slotted Spatula](https://www.webstaurantstore.com/cambro-spasl14-14-black-high-heat-slotted-turner/214SPASL14BK.html) |
 | `pasta_server` | 56 × 307 × 34 | 98 | free | — | kitchen | scoop, drain | — | — |
 | `toast_tongs` | 55 × 204 × 14 | 67 | free | — | kitchen | grasp | — | — |
-| `cheese_plane` | 76 × 267 × 23 | 116 | free | — | kitchen | slide | — | [Franmara Cheese Slicer](https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html) |
+| `cheese_plane` | 78.7 × 215.9 × 18.51 | 71 | free | — | kitchen | slide, grasp | — | [Franmara Cheese Slicer](https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html) |
 | `pie_server` | 66 × 268 × 11 | 83 | free | — | kitchen | lift | — | [Choice Pie Server](https://www.webstaurantstore.com/choice-6-pie-server-with-black-nylon-handle/4076PSBK.html) |
 | `butter_spreader` | 20 × 165 × 8 | 28 | free | — | kitchen | slide, grasp | — | [Acopa Edgewood Butter Spreader](https://www.webstaurantstore.com/acopa-edgewood-6-1-2-18-0-stainless-steel-heavy-weight-butter-spreader-case/267320009.html) |
 | `salad_paddle` | 74 × 282 × 20 | 94 | free | — | kitchen | scoop | — | — |

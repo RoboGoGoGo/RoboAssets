@@ -325,6 +325,11 @@ def reference(
     ]
     if name in flatware.PRESSED:
         sites.extend(model.sites)
+    if name == "cheese_plane":
+        # Use the measured grip center and the actual edge of the formed blade.
+        left, right, blade = model.sites
+        middle = tuple((a + b) * 0.5 for a, b in zip(left.offset, right.offset, strict=True))
+        sites = [replace(sites[0], offset=middle), blade, left, right]
     if name in ("keyboard", "microwave", "laptop"):
         caps = list(_keycaps(model))
         marks.extend(caps)

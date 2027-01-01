@@ -44,16 +44,19 @@
       },
       {
         "id": "cheese_plane",
-        "grams": 116,
-        "actions": ["slide"],
-        "parts": [
-          ["box", "wood", 27, 123, 23, 0, -57],
-          ["box", "steel", 18, 68, 5, 0, 33, 9],
-          ["box", "steel", 76, 16, 4, 0, 70, 9],
-          ["row", "x", 2, 68.0, ["box", "steel", 8, 24, 4, 0.0, 89, 9]],
-          ["box", "steel", 76, 49, 4, 0, 124, 9],
-          ["box", "steel", 61, 6, 4, 0, 104, 13]
-        ]
+        "formed": true,
+        "previous": {
+          "grams": 116,
+          "actions": ["slide"],
+          "parts": [
+            ["box", "wood", 27, 123, 23, 0, -57],
+            ["box", "steel", 18, 68, 5, 0, 33, 9],
+            ["box", "steel", 76, 16, 4, 0, 70, 9],
+            ["row", "x", 2, 68.0, ["box", "steel", 8, 24, 4, 0.0, 89, 9]],
+            ["box", "steel", 76, 49, 4, 0, 124, 9],
+            ["box", "steel", 61, 6, 4, 0, 104, 13]
+          ]
+        }
       },
       {
         "id": "pie_server",

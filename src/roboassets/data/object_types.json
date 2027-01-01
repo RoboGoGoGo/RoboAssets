@@ -130,6 +130,10 @@
       "cheddar_block",
       "pbr_cheese_wedge"
     ],
+    "cheese_plane": [
+      "cheese_plane",
+      "pbr_koncis_cheese_plane"
+    ],
     "chocolate_drink_mix": [
       "cocoa_box",
       "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister",

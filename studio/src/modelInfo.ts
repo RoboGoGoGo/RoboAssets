@@ -12,6 +12,13 @@ export type ModelInfo = {
   nominal_ml?: number;
   interior_ml?: number;
   eye_mm?: number;
+  blade?: {
+    width_mm: number;
+    drop_mm: number;
+    slot_mm: number[];
+    center_mm: number[];
+    pull_axis: number[];
+  };
   mechanism?: {
     joint: string;
     fidelity: string;

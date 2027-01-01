@@ -960,24 +960,61 @@
   },
   "cheese_plane": {
     "model": "cheese_plane",
-    "object_type": null,
+    "object_type": "cheese_plane",
     "family": "cutlery",
     "size_mm": [
-      76.0,
-      267.0,
-      23.0
+      78.7,
+      215.9,
+      18.51
     ],
     "size_source": "model_bounds",
-    "mass_g": 116.0,
+    "mass_g": 71.0,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
-      "slide"
+      "slide",
+      "grasp"
     ],
     "materials": [
-      "steel",
-      "wood"
+      "stainless steel"
     ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 15.36,
+    "grip_height_mm": 10.938,
+    "grip_points_mm": [
+      [
+        -7.68,
+        7.85,
+        10.938
+      ],
+      [
+        7.68,
+        7.85,
+        10.938
+      ]
+    ],
+    "shape": "Twin picking points and an oval swaged grip",
+    "blade": {
+      "width_mm": 45.6,
+      "drop_mm": 2.12,
+      "slot_mm": [
+        53.2,
+        3.4
+      ],
+      "center_mm": [
+        0,
+        51.7,
+        0
+      ],
+      "pull_axis": [
+        0,
+        -1,
+        0
+      ]
+    },
     "example": {
       "name": "Franmara Cheese Slicer",
       "source": "https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html"
@@ -6970,6 +7007,69 @@
     "example": {
       "name": "IKEA KNORRHANE Deep spoon for cooking",
       "source": "https://www.ikea.com/us/en/p/knorrhane-deep-spoon-for-cooking-dark-gray-brown-red-brown-30599672/"
+    }
+  },
+  "pbr_koncis_cheese_plane": {
+    "model": "pbr_koncis_cheese_plane",
+    "object_type": "cheese_plane",
+    "family": "bake_and_prep",
+    "size_mm": [
+      76.64,
+      230.0,
+      30.93
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 54.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "slide"
+    ],
+    "materials": [
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 20.64,
+    "grip_height_mm": 19.834,
+    "grip_points_mm": [
+      [
+        -10.32,
+        -1.0,
+        19.834
+      ],
+      [
+        10.32,
+        -1.0,
+        19.834
+      ]
+    ],
+    "shape": "Rounded nose and cylindrical grip with rolled ends",
+    "blade": {
+      "width_mm": 47.8,
+      "drop_mm": 2.32,
+      "slot_mm": [
+        56.8,
+        5.7
+      ],
+      "center_mm": [
+        0,
+        55.05,
+        0
+      ],
+      "pull_axis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "example": {
+      "name": "IKEA KONCIS Cheese slicer",
+      "source": "https://www.ikea.com/us/en/p/koncis-cheese-slicer-stainless-steel-50596494/"
     }
   },
   "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {

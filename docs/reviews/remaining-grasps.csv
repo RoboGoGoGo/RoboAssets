@@ -278,7 +278,7 @@ check_in_screen,,,,,
 checked_suitcase,,,,,
 cheddar_block,,,,,
 cheese_board_290mm,,,,,
-cheese_plane,,,,,
+cheese_plane,15.36,0.0,0.0,visuals-0.21.0.zip,4e99f35d288b4b52904013fdbc351ee55f42b08e9444f8ead29f310c6fe2d096
 cheeseburger,,,,,
 chemical_drum_300mm,,,,,
 cherry_punnet_148mm,,,,,
@@ -6344,7 +6344,7 @@ pbr_jordmanen_wire_hooks,98.4,0.0,0.0,objects200-0.21.0.zip,eb55db3b9dd2eafd50ea
 pbr_klippfisk_saucepan,190.0,6.599,6.599,objects200-0.21.0.zip,16970f38f96d13b973eaa48efd0cc1a33c925b930dbfe027cb96ddb649a8c74b
 pbr_klockis_cube_clock,70.0,0.0,0.0,objects200-0.21.0.zip,73d03a42545722b649f770d4b00353330c6c180e445e0959136ea3dceab14bd1
 pbr_knorrhane_turner,90.0,0.932,0.932,objects200-0.21.0.zip,2812cd91109fe2327a7c2e5c120564b8a602ece6d238bff264986b085ddc71be
-pbr_koncis_cheese_plane,18.0,0.0,0.0,objects200-0.21.0.zip,bb4cdbe8509b14680c64c7962a02ef590ac5082278cfbb1e99dbca8f03602b7c
+pbr_koncis_cheese_plane,20.64,0.0,0.0,objects200-0.21.0.zip,646a1405daaf21a6198cdbfcab163ef3e302545a3d66c431ac67e26a8857042a
 pbr_koncis_steel_turner,12.0,2.179,2.179,objects200-0.21.0.zip,5862081887792e6d17cd83851034e5f5465f4ef26940ae42332019732e2a4747
 pbr_krispig_cake_carrier,354.0,8.073,8.073,objects200-0.21.0.zip,e6469326b51cf64b91c529ede579f497c3793d406743b2f0368816fed0a9875c
 pbr_kulglass_lamp_speaker,280.976,6.532,6.532,objects200-0.21.0.zip,bf128beada5c8d7daed6d32f696806e8f86707b65761cfe1226f47de2179f955

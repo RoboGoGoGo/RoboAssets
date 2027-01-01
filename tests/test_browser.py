@@ -204,7 +204,7 @@ def test_offline_downloads():
             if entry.name in defaults:
                 assert b64decode(row["image"])[8:12] == b"WEBP"
             through = entry.family in ("turned_parts", "spools", "castors")
-            precise = through or entry.name in ("dinner_fork", "butter_spreader")
+            precise = through or entry.name in ("dinner_fork", "butter_spreader", "cheese_plane")
             asset = ra.load(entry.name, fidelity="L1" if precise else "L0")
             if through:
                 assert asset.radial.foot == 0

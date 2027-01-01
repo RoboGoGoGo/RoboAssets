@@ -829,6 +829,11 @@
     "slot": "slotted_spatula",
     "density": "everyday"
   },
+  "pbr_koncis_cheese_plane": {
+    "seed": 334964,
+    "slot": "drawers_2__drawer_2_bottom__125_m80",
+    "density": "busy"
+  },
   "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {
     "seed": 3268,
     "slot": "cinnamon_jar",

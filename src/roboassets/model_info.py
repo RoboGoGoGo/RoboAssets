@@ -3,6 +3,7 @@
 from math import dist
 
 from . import captures
+from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
 from .collection.pans import PANS, SKILLET
@@ -188,6 +189,11 @@ def item_info(asset):
             else {}
         ),
         **(scoop_info(asset.name, factor) if factor is not None and asset.name in SCOOPS else {}),
+        **(
+            PLANES[asset.name].metadata(factor)
+            if factor is not None and asset.name in PLANES
+            else {}
+        ),
         **({"cookware": pan.metadata()} if pan else {}),
         **(glass.metadata(asset.radial or load(asset.name, fidelity="L1").radial) if glass else {}),
         **(

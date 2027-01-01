@@ -14,6 +14,7 @@ from export_browser import DOCS, dimensions, encode, joint, pack
 from export_sets import _verify, add_instance
 
 import roboassets as ra
+from roboassets.collection import DESIGNS
 from roboassets.collection.tool_contact import TOOLS
 from roboassets.exchange import _glb
 from roboassets.glassware import PICARDIE
@@ -53,7 +54,8 @@ def build(only=None):
         if not only or key in only
     ]
     equipment = {"dishwasher", "microwave", "refrigerator", "oven", "sink"} | COUNTERTOP
-    detailed = PICARDIE.keys() | TOOLS
+    # Core tools are already included at L1 in the offline browser.
+    detailed = PICARDIE.keys() | (TOOLS & DESIGNS.keys())
     if only and (unknown := set(only) - (names | equipment | detailed)):
         raise ValueError(f"Not in the Studio mesh overlay {sorted(unknown)}")
     for key in sorted(equipment | detailed):

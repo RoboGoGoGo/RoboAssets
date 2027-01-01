@@ -275,6 +275,8 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 
+[Compare two cheese planes](docs/cheese-planes.md) and watch a pre-cut strip pass through the blade opening on [Franmara](http://localhost:3019/?id=cheese_plane) and [KONCIS](http://localhost:3019/?id=pbr_koncis_cheese_plane).
+
 [Compare two ice cream scoops](docs/scoops.md) in the same drawer. Try the spring release on [IDEALISK](http://localhost:3019/?id=ikea_80584512) or grip the hollow handle on [UPPFYLLD](http://localhost:3019/?id=ikea_80620341).
 
 [Choose a soup ladle](docs/ladles.md) by grip width or length. The three models share drawer positions and have hollow bowls for the [water transfer example](examples/serve_ladle.py).

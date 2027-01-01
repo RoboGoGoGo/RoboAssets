@@ -345,7 +345,7 @@ def _glb(model):
     recipe_name = source if source in LIDS else model.name
     recipe_shapes = None
     factor = 1.0
-    if recipe_name in collection.VISUALS:
+    if recipe_name in collection.VISUALS or recipe_name in tool_contact.TOOLS:
         if tool_contact.is_recorded(model):
             recipe_shapes = tool_contact.recorded(recipe_name).shapes
         elif recipe_name in tool_contact.TOOLS:

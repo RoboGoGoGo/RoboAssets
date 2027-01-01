@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
+from roboassets.collection.cheese_planes import FRANMARA, PLANES
 from roboassets.collection.ladle_contact import Cavity
 from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
 from roboassets.collection.scoops import SCOOPS
@@ -139,7 +140,7 @@ def test_handle_eye_bowl_and_closed_surfaces(name):
         assert not group.in_collision_single(peg)
 
 
-@pytest.mark.parametrize("name", sorted(TOOLS))
+@pytest.mark.parametrize("name", sorted(TOOLS - {FRANMARA}))
 def test_pinned_tube_tools_use_their_own_recipe(name):
     for fidelity in ("L0", "L1"):
         old = replace(recorded(name).asset(name), compound=fidelity == "L1")
@@ -170,8 +171,11 @@ def test_native_landing_and_reset(name):
         np.testing.assert_allclose(point, start[k])
 
 
-@pytest.mark.parametrize("names, initial", [(tuple(LADLES), 7), (SCOOPS, 4)])
-def test_drawer_travel_faces_and_original_choices(names, initial):
+@pytest.mark.parametrize(
+    "names, initial, direction, gap",
+    [(tuple(LADLES), 7, -1, 0.0319), (SCOOPS, 4, -1, 0.0319), (tuple(PLANES), 3, 1, 0.0126)],
+)
+def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap):
     from roboassets.kitchen_design import ORDER, slots
 
     def frame(p, owner):
@@ -182,7 +186,7 @@ def test_drawer_travel_faces_and_original_choices(names, initial):
         return np.array([center - half, center + half])
 
     def separated(a, b):
-        return np.maximum(a[0] - b[1], b[0] - a[1]).max() >= 0.0319
+        return np.maximum(a[0] - b[1], b[0] - a[1]).max() >= gap
 
     count = 0
     for pair in ORDER:
@@ -209,7 +213,7 @@ def test_drawer_travel_faces_and_original_choices(names, initial):
             for p in tools:
                 count += 1
                 np.testing.assert_allclose(
-                    (owner.root[:3, :3].T @ p.root[:3, 1]), [0, -1, 0], atol=1e-9
+                    (owner.root[:3, :3].T @ p.root[:3, 1]), [0, direction, 0], atol=1e-9
                 )
                 base = frame(p, owner)
                 opened = base + np.asarray(j.axis) * j.travel

@@ -3,6 +3,7 @@ import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
 import { toolTest } from "./toolTests";
+import { slideTest } from "./slideTest";
 import { ToolPanel } from "./ToolPanel";
 import { GripPanel } from "./gripPanel";
 import { graspWarning } from "./reviewPanel";
@@ -73,7 +74,9 @@ export function Viewport({
   onFailure,
 }: ViewProps) {
   const { catalog } = useStudio();
-  const tool = item.kind === "model" && toolTest(item.name, asset?.model);
+  const tool =
+    item.kind === "model" &&
+    (toolTest(item.name, asset?.model) ?? slideTest(item.name, asset?.model));
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
@@ -437,7 +440,7 @@ export function Viewport({
                   });
                 }}
               >
-                Lever test
+                {"joint" in tool ? "Lever test" : "Slide test"}
               </button>
             )}
             {grip && (

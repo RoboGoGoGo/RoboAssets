@@ -13,7 +13,7 @@
   "slotted_spatula": {"source":"slotted_spatula","fidelity":"L1","sites":[["grip","body_0","grasp lift"],["blade","body_5","turn lift"]]},
   "pasta_server": {"source":"pasta_server","fidelity":"L1","sites":[["grip","body_0","grasp lift"],["bowl","body_2","scoop drain"]]},
   "toast_tongs": {"source":"toast_tongs","fidelity":"L1","sites":[["grip","body_1","grasp lift"],["jaw","body_3","grasp"]]},
-  "cheese_plane": {"source":"cheese_plane","fidelity":"L1","sites":[["grip","body_0","grasp lift"],["blade","body_6","slide"]]},
+  "cheese_plane": {"source":"cheese_plane","fidelity":"L1","sites":[["grip","sculpt_0","grasp lift"],["blade","sculpt_1","slide"]]},
   "pie_server": {"source":"pie_server","fidelity":"L1","sites":[["grip","body_0","grasp lift"],["blade","body_3","lift"]]},
   "butter_spreader": {"source":"butter_spreader","fidelity":"L1","sites":[["grip","body_0","grasp lift",[0,0.56394244,0.97396488]],["blade","body_1","slide",[0.16958955,0.09401943,-0.49527835]]]},
   "salad_paddle": {"source":"salad_paddle","fidelity":"L1","sites":[["grip","body_0","grasp lift"],["bowl","body_1","scoop"]]},
