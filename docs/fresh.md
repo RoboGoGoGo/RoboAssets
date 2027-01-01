@@ -59,6 +59,12 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 [Compare the two avocados](http://localhost:3019/?id=avocado). The darker, broad Hass has patches of coarse pebbled peel and a short neck. The Fuerte tapers towards a bent green neck with a smaller grain and yellow speckles. Both have a tilted cork scar. The [UC Riverside variety collection](https://avocado.ucr.edu/variety-list) and [California Avocado Commission](https://californiaavocado.com/avocado101/avocado-varieties/) supplied visual references for the whole fruit. There is no cut interior. Each smooth contact hull is slightly fuller than the rendered fruit.
 
+## Garlic review
+
+![White hardneck garlic beside a smaller purple-striped bulb](reviews/garlic.webp)
+
+[Inspect both bulbs](http://localhost:3019/?id=garlic). The [white hardneck](https://www.johnnyseeds.com/vegetables/garlic/german-extra-hardy-certified-naturally-grown-garlic-bulbs-3535CNG.html) has six broad lobes. The [purple stripe](https://territorialseed.com/products/persian-star-garlic) has nine slimmer lobes beneath its streaked wrapper. Each cut neck leans differently. The fine dry stubs curve under the basal plate and stay above the support plane. Both bulbs move as single rigid objects. The grip encloses the wrapper, and cloves stay attached.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.

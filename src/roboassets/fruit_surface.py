@@ -8,6 +8,7 @@ import numpy as np
 
 from . import (
     avocado_surface,
+    bulb_surface,
     citrus_surface,
     fruit_skin,
     pome_surface,
@@ -26,6 +27,7 @@ _SURFACES = {
     "lime": (citrus_surface.bend, citrus_surface.skin),
     "plum": (stone_surface.bend, stone_surface.plum_skin),
     "avocado": (avocado_surface.bend, avocado_surface.skin),
+    "garlic": (bulb_surface.garlic, bulb_surface.garlic_skin),
 }
 
 
@@ -80,8 +82,6 @@ def _skin(spec, part, coarse):
                 grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
         if spec.bulb:
             grooves += 0.004 * (1 + np.cos(41 * angle + 1.7 * t)) * t
-            if spec.food == "garlic":
-                grooves += 0.085 * ripple**4 * (1.0 - t)
             if spec.food == "shallot":
                 grooves += 0.042 * (1 + np.cos(2 * angle + _angle(spec) + 1.2 * t)) * t
                 grooves += 0.057 * (1 + np.cos(angle + _angle(spec))) * t**2
@@ -165,31 +165,13 @@ def _paint(spec, color, distance, path):
         shade += 0.048 * grain_long + 0.036 * grain_wide - 0.17 * split
         relief += 0.13 * grain_long + 0.06 * grain_wide + 0.18 * split
         roughness += 0.047 * grain_wide + 0.08 * split
-        if spec.food == "garlic":
-            stripe = np.clip(
-                0.28 * grain_wide
-                + 0.20 * grain_long
-                + 0.12 * cloud
-                + 0.068 * speck
-                + 0.078 * grain
-                + 0.25,
-                0,
-                1,
-            )
-            if spec.key == "purple_stripe":
-                tint += stripe[..., None] * [-80, -142, -100]
-            else:
-                tint += stripe[..., None] * [0, -14, -36]
-            fold = np.cos(spec.ribs * angle + 0.76 * level + 0.33 * np.sin(3 * angle))
-            shade -= 0.13 * np.exp(3 * (fold - 1))
-        else:
-            edge = np.clip(0.22 * cloud + 0.15 * grain_wide + 0.56 * level**2, 0, 0.9)
-            tint += edge[..., None] * [31, 20, 5]
-            bald = np.clip((0.22 - level) * 4 + 0.13 * grain_wide + 0.08 * cloud, 0, 1)
-            tint += bald[..., None] * [48, 51, 21]
-            fleck = np.clip(0.8 * speck + 0.3 * grain_wide + 0.23 * pore - 1.4, 0, 1)
-            tint += fleck[..., None] * [51, 45, 23]
-            shade -= 0.18 * np.clip(pore + speck - 2.25, 0, 1)
+        edge = np.clip(0.22 * cloud + 0.15 * grain_wide + 0.56 * level**2, 0, 0.9)
+        tint += edge[..., None] * [31, 20, 5]
+        bald = np.clip((0.22 - level) * 4 + 0.13 * grain_wide + 0.08 * cloud, 0, 1)
+        tint += bald[..., None] * [48, 51, 21]
+        fleck = np.clip(0.8 * speck + 0.3 * grain_wide + 0.23 * pore - 1.4, 0, 1)
+        tint += fleck[..., None] * [51, 45, 23]
+        shade -= 0.18 * np.clip(pore + speck - 2.25, 0, 1)
         dry = np.clip((level - 0.865) * 5.1 + 0.045 * grain_long + 0.05 * cloud, 0, 1)
         tint += dry[..., None] * (np.array([192, 144, 98]) - tint)
     else:
@@ -204,8 +186,8 @@ def _paint(spec, color, distance, path):
     scar = np.where(top, 0.088, 0.038)
     if spec.food == "tomato" or spec.food in _SURFACES:
         scar = 0  # Both ends have a textured scar above.
-    if spec.bulb:
-        scar = np.where(top, 0.094, 0.29 if spec.food == "garlic" else 0.17)
+    if spec.bulb and spec.food not in _SURFACES:
+        scar = np.where(top, 0.094, 0.17)
     if spec.food == "cantaloupe":
         scar = np.where(top, 0.119, 0.058)
     elif spec.food == "chestnut_mushroom":
@@ -404,7 +386,6 @@ def _angle(spec):
 def _neck(spec, part):
     """Trimmed sheath with a flared collar, crimped rim and pale cut core."""
     radius, h = part.size
-    garlic = spec.food == "garlic"
     meridian = (
         (0, 0),
         (0.54, 0),
@@ -430,9 +411,9 @@ def _neck(spec, part):
         a = np.arctan2(y, x)
         rho = np.hypot(x, y) / radius
         flutes = np.cos(9 * a + phase + 0.75 * t) + 0.5 * np.sin(17 * a - 1.5 * t)
-        width = 1 + (0.08 if garlic else 0.17) * flutes * (0.5 + 0.5 * t)
-        tilt = (0.25 if garlic else 0.46) * radius * np.maximum(0, t) ** 1.45
-        cut = (0.138 if garlic else 0.25) * h * t**5 * rho * (1 + np.sin(5 * a + phase) * 0.8)
+        width = 1 + 0.17 * flutes * (0.5 + 0.5 * t)
+        tilt = 0.46 * radius * np.maximum(0, t) ** 1.45
+        cut = 0.25 * h * t**5 * rho * (1 + np.sin(5 * a + phase) * 0.8)
         return np.column_stack(
             (width * x + tilt * np.cos(phase), width * y + tilt * np.sin(phase), z - cut)
         )
@@ -446,7 +427,7 @@ def _neck(spec, part):
     grain += 0.17 * np.sin(23 * a + v * 0.81)
     color = np.array(part.finish.rgb)
     base = color + np.clip((v - 59) / 31, 0, 1)[..., None] * (np.asarray(spec.rgb) - color)
-    base[v < 15] = (187, 156, 105) if garlic else (110, 67, 40)
+    base[v < 15] = (110, 67, 40)
     base *= (1.0 + 0.09 * grain)[..., None]
     return points, faces, normals, uv, (np.uint8(np.clip(base, 0, 255)), None, None)
 
@@ -454,15 +435,14 @@ def _neck(spec, part):
 def _roots(spec, part):
     """Dry root stubs fold out from the basal plate along the support plane."""
     radius, h = part.size
-    garlic = spec.food == "garlic"
-    count = 31 if garlic else 17
+    count = 17
     phase = _angle(spec)
     vertices, faces, ns, coords = [], [], [], []
     for i in range(count):
         theta = tau * i / count + phase + 0.09 * np.sin(9 * i)
         direction = np.array([np.cos(theta), np.sin(theta)])
         lateral = np.array([-direction[1], direction[0]])
-        r = (0.027 if garlic else 0.018) * radius * (1 + 0.34 * np.sin(5 * i + phase))
+        r = 0.018 * radius * (1 + 0.34 * np.sin(5 * i + phase))
         length = 0.48 + 0.46 * (0.5 + 0.5 * np.cos(10 * i + phase))
         shape = (
             (0, 0),
@@ -550,12 +530,16 @@ def surface(key, part, coarse=False):
     if part.name == "stem":
         if spec.food in ("apple", "pear", "plum"):
             return fruit_skin.stalk(spec, part, _angle(spec))
+        if spec.food == "garlic":
+            return bulb_surface.neck(spec, part, _angle(spec))
         return _neck(spec, part) if spec.bulb else _stalk(spec, part)
     if part.name == "crown":
         from .fruit_crowns import crown
 
         return crown(spec, part, _angle(spec))
     if part.name == "roots":
+        if spec.food == "garlic":
+            return bulb_surface.roots(spec, part, _angle(spec))
         return _roots(spec, part)
     if part.name == "calyx":
         return tomato_surface.calyx(spec, part, _angle(spec))
