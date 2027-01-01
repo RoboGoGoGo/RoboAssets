@@ -12,6 +12,7 @@ from . import (
     citrus_surface,
     eggplant_surface,
     fruit_skin,
+    melon_surface,
     mushroom_surface,
     pome_surface,
     root_surface,
@@ -25,6 +26,7 @@ from .surface_maps import deform, unwrap
 _SOUR_CITRUS = ("lemon", "lime")
 # Shape and paint have to agree about the location of each stalk and seam.
 _SURFACES = {
+    "cantaloupe": (melon_surface.bend, melon_surface.skin),
     "chestnut_mushroom": (mushroom_surface.bend, mushroom_surface.skin),
     "butternut_squash": (squash_surface.bend, squash_surface.skin),
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
@@ -158,7 +160,7 @@ def _paint(spec, color, distance, path):
     else:
         _market_skin(
             spec,
-            (level, rho, angle, v < distance[np.argmax(radius)]),
+            (level, rho, angle),
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
@@ -167,9 +169,7 @@ def _paint(spec, color, distance, path):
     scar = np.where(top, 0.088, 0.038)
     if spec.food == "tomato" or spec.food in _SURFACES:
         scar = 0  # Both ends have a textured scar above.
-    if spec.food == "cantaloupe":
-        scar = np.where(top, 0.119, 0.058)
-    elif spec.food == "kiwi":
+    if spec.food == "kiwi":
         scar = np.where(top, 0.18, 0.063)
     patch = rho < scar * (1 + 0.08 * speck)
     tint[patch] = (148, 103, 55)
@@ -188,35 +188,14 @@ def _paint(spec, color, distance, path):
 
 def _market_skin(spec, coordinates, fields, maps):
     """Paint the local surface. Field frequencies wrap once around the fruit."""
-    z, r, a, below = coordinates
+    z, r, a = coordinates
     cloud, fleck, grain, dust, noise = fields
     tint, shade, roughness, relief = maps
 
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food == "cantaloupe":
-        # The pale cork forms a network of fine fissures raised above the rind.
-        # Two crossing fields break up the long vertical ridges near the poles.
-        rib = np.exp(17 * (np.cos(a * spec.ribs + 0.76 * z + 0.33 * np.sin(3 * a)) - 1))
-        if spec.shape == "netted_melon":
-            longitudinal = noise(79, 21) + 0.14 * grain
-            transverse = noise(36, 49) - 0.11 * dust
-            line = np.minimum(abs(longitudinal), abs(transverse) + 0.067 * fleck)
-            cork = np.clip(1.39 - 5.1 * line, 0, 1) * np.minimum(1, r * 3.8)
-            glaze(0.34 * cloud + 0.28 * fleck, (108, 113, 62))
-            glaze(cork, (239, 211, 155))
-            relief += 0.61 * cork + 0.10 * grain
-            shade += 0.057 * dust
-        else:
-            patches = 0.63 * cloud + 0.41 * fleck + 0.15 * grain
-            glaze(patches - 0.85 + z**8 * 0.98, (93, 115, 48))
-            glaze(0.62 * rib + 0.2 * patches, (217, 195, 93))
-            glaze((grain > 1.76) * 0.66, (114, 78, 24))
-            glaze((dust < -1.73) * 0.65, (244, 220, 162))
-            shade -= 0.087 * rib
-            relief += 0.074 * grain + 0.052 * fleck - 0.19 * rib
-    elif spec.food in ("peach", "apricot"):
+    if spec.food in ("peach", "apricot"):
         # Blush follows exposure around the stone. Pale flecks and a diffuse
         # fuzz break up the red cheek without changing the measured radius.
         seam = np.exp(41 * (np.cos(a + 1.30 - 0.38 * z) - 1))

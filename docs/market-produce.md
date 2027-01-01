@@ -67,6 +67,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Netted and smooth-skinned cantaloupes</summary>
+
+![Tan cork netting on the larger melon and pale ribs on the smaller one](reviews/cantaloupe.webp)
+
+[Inspect in Models](http://localhost:3019/?id=cantaloupe). The larger fruit has a continuous network of pale cork over its tan rind. The normal map carries the fine height changes. The smaller yellow-ripe Petit Gris has broader ribs and green patches by the stem. Both are whole melons. The 124 and 114 mm widths need wide jaws for a side grasp.
+
+</details>
+
 ### Stone fruit, figs, passion fruit, kiwis and persimmons
 
 ![Two rows of fruit on the same plane as the six original grocery items](market-fruit.webp)
