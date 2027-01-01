@@ -148,9 +148,11 @@ function cutSurface(kind: string) {
       pixels.set(
         cucumber
           ? [181 + d + 24 * v, 216 + d, 146 + d, 255]
-          : kind === "carrot"
-            ? [Math.min(255, 239 + d), 121 + d + 14 * v, 42 + d, 255]
-            : [Math.min(255, 241 + d), 220 + d, 161 + d, 255],
+          : kind === "sweet_potato"
+            ? [Math.min(255, 238 + d), 138 + d + 17 * v, 54 + d, 255]
+            : kind === "carrot"
+              ? [Math.min(255, 239 + d), 121 + d + 14 * v, 42 + d, 255]
+              : [Math.min(255, 241 + d), 220 + d, 161 + d, 255],
         4 * (y * w + x),
       );
     }

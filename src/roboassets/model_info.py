@@ -3,14 +3,13 @@
 from math import dist
 
 from . import captures
-from .collection import dough_whisk, infuser, swivel_peeler, y_peeler
+from .collection import dough_whisk, infuser
 from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
 from .collection.pans import PANS, SKILLET
 from .collection.parts import STOCK
-from .collection.peeler import VARDAGEN as POTATO_PEELER
-from .collection.peeler import peeler_info
+from .collection.peelers import PEELERS
 from .collection.scoops import SCOOPS, scoop_info
 from .collection.tool_contact import TOOLS, scale
 from .collection.whisks import WHISKS
@@ -198,12 +197,10 @@ def item_info(asset):
             else {}
         ),
         **(
-            swivel_peeler.metadata(factor)
-            if factor is not None and asset.name == swivel_peeler.OXO
+            PEELERS[asset.name].metadata(factor)
+            if factor is not None and asset.name in PEELERS
             else {}
         ),
-        **(y_peeler.metadata(factor) if factor is not None and asset.name == y_peeler.OXO else {}),
-        **(peeler_info(factor) if factor is not None and asset.name == POTATO_PEELER else {}),
         **(scoop_info(asset.name, factor) if factor is not None and asset.name in SCOOPS else {}),
         **(
             PLANES[asset.name].metadata(factor)

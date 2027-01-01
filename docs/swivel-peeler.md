@@ -4,6 +4,8 @@
 
 ![Old and revised OXO models at the same scale, an enlarged side profile and three stages of the carrot draw](reviews/swivel-peeler.webp)
 
+The [VÄRDEFULL](vardefull-peeler.md) also has a rear rail, but its cutting face sits on the side of the handle.
+
 ## Select and place
 
 ```python

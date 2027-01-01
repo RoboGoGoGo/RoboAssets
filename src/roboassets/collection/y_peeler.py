@@ -11,7 +11,7 @@ from ..model import Asset, Joint, Part, Site
 from . import soft_grip
 from .forms import _strip, _turn, _walls
 from .parts import Model
-from .peeler import _wall, oxo_pressing
+from .peeler import _wall, curved_pressing
 
 OXO = "oxo_y_peeler"
 ROOT = np.array([3.58, 63.5, -12.5])
@@ -156,7 +156,7 @@ def at_rest(points):
 
 
 def _blade(coarse):
-    return oxo_pressing(
+    return curved_pressing(
         coarse,
         opening=OPEN,
         shoulder=25.46,

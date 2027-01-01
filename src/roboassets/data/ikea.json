@@ -1589,7 +1589,7 @@
   "ikea_00081534": ["cooking_tools", "kitchen", "detail_opener", 53, 178, 32, 168, "steel"],
   "ikea_20578364": ["kitchen_essentials", "kitchen", "pbr_kitchen_shears", 96.762, 203.0, 14.464, 72, "b1b5a5"],
   "ikea_70578210": ["cooking_tools", "kitchen", "detail_grater", 114, 184, 51, 147, "white"],
-  "ikea_90578191": ["kitchen_essentials", "kitchen", "pbr_swivel_peeler", 23.249, 178.0, 23.249, 48, "2e2d2f"],
+  "ikea_90578191": ["kitchen_essentials", "kitchen", "vardefull_peeler", 25.2, 170.0, 20.0, 48, "2e2d2f"],
   "ikea_50471564": ["cooking_tools", "kitchen", "detail_slicer", 111, 279, 37, 241, "black"],
   "ikea_00578322": ["bake_and_prep", "kitchen", "vardagen_peeler", 27.32, 180.0, 16.9, 26, "steel"],
   "ikea_20578260": ["cooking_tools", "kitchen", "pbr_havstulpan_pizza_cutter", 178.0, 43.149, 396.085, 48, "efefeb"],

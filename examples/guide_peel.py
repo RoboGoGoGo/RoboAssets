@@ -13,6 +13,7 @@ import numpy as np
 import roboassets as ra
 from roboassets.collection import peeler as straight
 from roboassets.collection import swivel_peeler as backed
+from roboassets.collection import vardefull as offset_frame
 from roboassets.collection import y_peeler as cross
 from roboassets.exchange import _glb
 from roboassets.ggg import dumps
@@ -42,7 +43,7 @@ class Guide:
     pivot: tuple
     yaw: float = 0.0
     pitch: float = 0.0
-    face_up: bool = False
+    roll: float = 0.0
 
     @property
     def center(self):
@@ -61,11 +62,12 @@ class Guide:
             for quad in cross._blade(False):
                 if quad[..., 0].min() < 0 < quad[..., 0].max():
                     yield (quad.reshape(-1, 3) - cross.ROOT) * 0.001
-        elif self.name == backed.OXO:
-            mid = backed.PIVOT[1]
-            for quad in backed._blade(False):
+        elif self.name in (backed.OXO, offset_frame.VARDEFULL):
+            tool = backed if self.name == backed.OXO else offset_frame
+            mid = tool.PIVOT[1]
+            for quad in tool._blade(False):
                 if quad[..., 1].min() < mid < quad[..., 1].max():
-                    yield (quad.reshape(-1, 3) - backed.ROOT) * 0.001
+                    yield (quad.reshape(-1, 3) - tool.ROOT) * 0.001
         else:
             for quad in straight._blade(False):
                 if quad[..., 1].min() < straight.BLADE_CENTER < quad[..., 1].max():
@@ -102,7 +104,19 @@ CARROT = Guide(
     0.029,
     tuple((backed.PIVOT - backed.ROOT) * 0.001),
     pitch=float(backed.PITCH),
-    face_up=True,
+    roll=math.pi,
+)
+
+SWEET_POTATO = Guide(
+    offset_frame.VARDEFULL,
+    "sweet_potato",
+    "covington",
+    0.159,
+    -0.004,
+    0.069,
+    tuple((offset_frame.PIVOT - offset_frame.ROOT) * 0.001),
+    pitch=float(offset_frame.PITCH),
+    roll=-math.pi / 2,
 )
 
 
@@ -150,12 +164,13 @@ def fixture(
     # on the same arc for the side grip and the trailing handle of the Y peeler.
     axis = np.array([-1, 0, 0]) if guide.yaw else np.array([0, 1, 0])
     px, py, pz = pivot
-    # Turn the straight OXO over so the polished working face is down.
-    roll = math.pi if guide.face_up else 0.0
-    if guide.face_up:
-        px, pz = -px, -pz
+    # The grip turns around its length to put a top or side edge on
+    # the produce. Transform the guide radius back into handle axes too.
     if guide.yaw:
         px, py = py, -px
+    roll = guide.roll
+    c, s = round(math.cos(roll), 14), round(math.sin(roll), 14)
+    px, pz = c * px + s * pz, c * pz - s * px
     base = circle(entry, pz) + np.array([px * math.cos(entry), py, -px * math.sin(entry)])
     handle.set("pos", vec(center + circle(entry, radius) - base))
     handle.set("euler", vec([0, entry + roll, guide.yaw]))
@@ -167,7 +182,7 @@ def fixture(
         name="draw",
         type="hinge",
         axis=vec(-axis),
-        pos=vec(pivot - [0, 0, -radius if guide.face_up else radius]),
+        pos=vec(pivot - [-s * radius, 0, c * radius]),
         damping=".003",
         limited="true",
         range=vec([0, STROKE / guide.radius]),
@@ -199,6 +214,14 @@ def fixture(
             mass=".07904",
             pos="0 -.028 .01235",
             diaginertia=".000135 .000008 .000139",
+        )
+    elif guide.name == offset_frame.VARDEFULL:
+        ADD(
+            handle,
+            "inertial",
+            mass=".045526",
+            pos=".0025 -.015 .010",
+            diaginertia=".000068 .000003 .000070",
         )
     else:
         ADD(
@@ -377,7 +400,7 @@ def simulate(
         "dt": 0.01,
         "pivot": list(guide.pivot),
         "yaw": guide.yaw,
-        "roll": math.pi if guide.face_up else 0.0,
+        "roll": guide.roll,
         "center": guide.center,
         "radius": guide.radius,
         "offset": offset,
@@ -434,7 +457,7 @@ def record(guide):
 
 
 def build():
-    trials = {g.name: record(g) for g in (POTATO, CUCUMBER, CARROT)}
+    trials = {g.name: record(g) for g in (POTATO, CUCUMBER, CARROT, SWEET_POTATO)}
     (STUDIO / "data/peel-tests.json").write_text(json.dumps(trials, separators=(",", ":")) + "\n")
 
 

@@ -49,6 +49,7 @@ test("match the kitchen sampler in Python using the installed type and the avail
     "oxo_y_peeler",
     "pbr_swivel_peeler",
     "ikea_00578322",
+    "ikea_90578191",
   ]);
   assert.equal(slot("apple").type, "pear");
   assert.deepEqual(slot("apple").options, ["long_pear"]);

@@ -36,6 +36,13 @@ def test_registry_is_unambiguous_and_resolves_across_families():
     assert ra.model_alternatives("tomato_juice") == ()
 
 
+def test_public_catalog_reflects_the_named_models_and_actions():
+    from examples.sync_model_index import INDEX, updates
+
+    stale = [name for name, _, _ in updates(INDEX.read_text("utf-8"))]
+    assert not stale, f"Run python examples/sync_model_index.py for {stale}"
+
+
 def test_all_grouped_models_have_studio_metadata_without_duplicating_kitchen_stock():
     from examples.export_kitchen_items import DESTINATION, OTHER_MODELS, catalog_items
     from roboassets.grip import _variant_contacts

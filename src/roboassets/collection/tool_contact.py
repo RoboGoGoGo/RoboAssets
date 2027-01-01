@@ -9,19 +9,16 @@ from .dough_whisk import VARDAGEN as DOUGH_WHISK
 from .infuser import IDEALISK as TEA_INFUSER
 from .ladles import LADLES
 from .peeler import VARDAGEN as POTATO_PEELER
+from .peelers import PEELERS
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
 from .swivel_peeler import OXO as SWIVEL_PEELER
+from .vardefull import VARDEFULL
 from .whisks import WHISKS
 from .y_peeler import OXO as Y_PEELER
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
 WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
-TOOLS = (
-    GRIP_POSITIVE_Y
-    | frozenset(PLANES)
-    | WHISK_TOOLS
-    | {POTATO_PEELER, TEA_INFUSER, Y_PEELER, SWIVEL_PEELER}
-)
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | frozenset(PEELERS) | {TEA_INFUSER}
 
 
 def is_recorded(asset):
@@ -35,6 +32,13 @@ def is_recorded(asset):
 def recorded(name):
     from . import ladles
 
+    if name == VARDEFULL:
+        from . import ikea
+
+        old = ikea.Variant(
+            "kitchen_essentials", "kitchen", SWIVEL_PEELER, 23.249, 178, 23.249, 48, "2e2d2f"
+        )
+        return ikea.fit(old, recorded(old.basis))
     if name == TEA_INFUSER:
         from . import ikea
 
@@ -111,20 +115,10 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == SWIVEL_PEELER:
-        from .swivel_peeler import blocks
-
-        yield from blocks()
-    elif name == Y_PEELER:
-        from .y_peeler import blocks
-
-        yield from blocks()
+    if name in PEELERS:
+        yield from PEELERS[name].blocks()
     elif name == TEA_INFUSER:
         from .infuser import blocks
-
-        yield from blocks()
-    elif name == POTATO_PEELER:
-        from .peeler import blocks
 
         yield from blocks()
     elif name == DOUGH_WHISK:
@@ -181,7 +175,7 @@ def contact_mesh(name):
     for pts, _ in _blocks(name):
         faces = (
             _prism_faces(pts)
-            if name in {Y_PEELER, SWIVEL_PEELER} or (name == POTATO_PEELER and len(pts) == 6)
+            if name in PEELERS and (name != POTATO_PEELER or len(pts) == 6)
             else _faces(len(pts) // 2)
         )
         # Left and right of the eye are mirror images.
@@ -239,18 +233,9 @@ def scale(asset):
         from .infuser import squeeze_rig
 
         return 1.0 if asset == squeeze_rig() else None
-    if asset.name == SWIVEL_PEELER and asset.behavior == "swivel":
-        from .swivel_peeler import swivel_rig
-
-        return 1.0 if asset == swivel_rig() else None
-    if asset.name == Y_PEELER and asset.behavior == "swivel":
-        from .y_peeler import swivel_rig
-
-        return 1.0 if asset == swivel_rig() else None
     if asset.behavior == "swivel":
-        from .peeler import swivel_rig
-
-        return 1.0 if asset == swivel_rig() else None
+        peeler = PEELERS.get(asset.name)
+        return 1.0 if peeler and asset == peeler.swivel_rig() else None
     if asset.behavior == "ejector":
         from .scoops import release_rig
 

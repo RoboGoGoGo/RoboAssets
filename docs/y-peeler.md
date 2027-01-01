@@ -19,7 +19,7 @@ info = ra.model_info(ids[0])
 print(info["grip_points_mm"], info["blade"], info["mechanism"])
 ```
 
-The three peelers fit 45 counter positions and 670 drawer positions across 150 kitchen plans. The Y peeler has at least 12.65 mm clearance from neighboring drawer items and 32 mm from drawer walls, including the opening path. Its closest counter neighbor is a cutting board 46 mm away. These gaps use the object envelopes. They exclude the robot and its approach.
+The four peelers fit 45 counter positions and 670 drawer positions across 150 kitchen plans. The Y peeler has at least 12.65 mm clearance from neighboring drawer items and 32 mm from drawer walls, including the opening path. Its closest counter neighbor is a cutting board 46 mm away. These gaps use the object envelopes. They exclude the robot and its approach.
 
 ## Construction and fit
 

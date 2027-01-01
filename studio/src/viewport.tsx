@@ -462,7 +462,7 @@ export function Viewport({
               >
                 {"specimen" in tool
                   ? loadingTool
-                    ? `Loading ${tool.produce}…`
+                    ? `Loading ${tool.produce.replaceAll("_", " ")}…`
                     : retryTool
                       ? "Retry peel test"
                       : "Peel test"

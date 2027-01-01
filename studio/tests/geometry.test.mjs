@@ -190,6 +190,7 @@ for (const [name, specimen, count, blade] of [
   ["ikea_00578322", "russet_burbank", 3, "sculpt_2"],
   ["oxo_y_peeler", "telegraph", 13, "sculpt_6"],
   ["pbr_swivel_peeler", "bolero", 13, "sculpt_6"],
+  ["ikea_90578191", "covington", 7, "sculpt_5"],
 ])
   test(`${name} draws a strip of skin from ${specimen} around its pivot`, async () => {
     const { asset, assembly } = await instantiate(name);
@@ -262,7 +263,7 @@ for (const [name, specimen, count, blade] of [
         near(pivot.clone().applyMatrix4(transform).distanceTo(axis), 0);
         const direction = t.yaw
           ? new T.Vector3(0, 0, -1)
-          : new T.Vector3(t.roll ? -1 : 1, 0, 0);
+          : new T.Vector3(Math.cos(t.roll), Math.sin(t.roll), 0);
         const x = direction.transformDirection(transform);
         const moving = t.swivel.members.includes(key);
         near(x.z, 0);

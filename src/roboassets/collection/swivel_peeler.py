@@ -9,7 +9,7 @@ from ..model import Asset, Joint, Part, Site
 from . import soft_grip
 from .forms import _strip, _turn, _walls
 from .parts import Model
-from .peeler import ANGLE, EDGE, _wall, oxo_pressing
+from .peeler import ANGLE, EDGE, _wall, curved_pressing
 
 OXO = "pbr_swivel_peeler"
 MASS = 82
@@ -184,7 +184,7 @@ def at_rest(points):
 
 
 def _blade(coarse):
-    return oxo_pressing(
+    return curved_pressing(
         coarse,
         opening=OPEN,
         shoulder=HEAD - 1.37,

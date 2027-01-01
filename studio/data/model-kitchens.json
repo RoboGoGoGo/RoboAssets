@@ -409,6 +409,11 @@
     "slot": "drawers_2__drawer_1_bottom__82_m73",
     "density": "everyday"
   },
+  "ikea_90578191": {
+    "seed": 6648,
+    "slot": "pbr_swivel_peeler",
+    "density": "everyday"
+  },
   "instant_coffee_jar": {
     "seed": 294440,
     "slot": "coffee_tin",

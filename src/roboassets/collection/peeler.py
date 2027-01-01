@@ -66,7 +66,7 @@ def _tiles(grid):
             yield np.stack((row[j], next_row[j], next_row[j + 1], row[j + 1]))
 
 
-def oxo_pressing(coarse, *, opening, shoulder, half_width, at_rest, pivot, normal):
+def curved_pressing(coarse, *, opening, shoulder, half_width, at_rest, pivot, normal):
     """Folded end bridges, rounded slot corners and two ground edges."""
     n = 3 if coarse else 11
     radius = 2.01
@@ -390,7 +390,7 @@ def swivel_rig():
     return Asset(VARDAGEN, parts, [j], behavior="swivel", sites=free.sites)
 
 
-def peeler_info(factor):
+def metadata(factor):
     """Reference-size spindle and edge dimensions in the catalog coordinate system."""
     info = {
         "shape": "Slotted swivel blade with a tapered tip and a folded steel handle",

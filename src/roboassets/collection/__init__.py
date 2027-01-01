@@ -138,26 +138,13 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import (
-        cheese_planes,
-        dough_whisk,
-        infuser,
-        ladles,
-        peeler,
-        scoops,
-        swivel_peeler,
-        whisks,
-        y_peeler,
-    )
+    from . import cheese_planes, dough_whisk, infuser, ladles, scoops, swivel_peeler, whisks
+    from .peelers import PEELERS
 
-    if name == swivel_peeler.OXO:
-        return swivel_peeler.recipe()
-    if name == y_peeler.OXO:
-        return y_peeler.recipe()
+    if name in PEELERS:
+        return PEELERS[name].recipe()
     if name == infuser.IDEALISK:
         return infuser.recipe()
-    if name == peeler.VARDAGEN:
-        return peeler.recipe()
 
     if name == dough_whisk.VARDAGEN:
         return dough_whisk.recipe()

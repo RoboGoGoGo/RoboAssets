@@ -1,10 +1,10 @@
 # VARDAGEN potato peeler
 
-[Inspect the free tool](http://localhost:3019/?id=ikea_00578322) or [swap the three peelers on a prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). Choose **Peel test** and **Draw peeler**. Scrub the time slider to inspect how the skin passes through the slot. The orange control at the bottom is the timeline. The blade angle is measured relative to the handle.
+[Inspect the free tool](http://localhost:3019/?id=ikea_00578322) or [swap the four peelers on a prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). Choose **Peel test** and **Draw peeler**. Scrub the time slider to inspect how the skin passes through the slot. The orange control at the bottom is the timeline. The blade angle is measured relative to the handle.
 
 ![Earlier whisk-shaped model and new VARDAGEN peeler at the same scale, enlarged side profile and three frames of the peel test](reviews/peeler.webp)
 
-Compare the [OXO swivel peeler on a carrot](swivel-peeler.md) or try the [transverse OXO Y peeler on a cucumber](y-peeler.md).
+Compare the [OXO swivel peeler on a carrot](swivel-peeler.md), the [side-facing VÄRDEFULL on a sweet potato](vardefull-peeler.md) or try the [transverse OXO Y peeler on a cucumber](y-peeler.md).
 
 ## Choose by object type
 

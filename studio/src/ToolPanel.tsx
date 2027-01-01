@@ -70,7 +70,7 @@ export function ToolPanel({
           {lever
             ? "Spring return"
             : peel
-              ? `Pre-cut ${test.produce} skin`
+              ? `Pre-cut ${test.produce.replaceAll("_", " ")} skin`
               : squeeze
                 ? "Dry tea clumps"
                 : "Pre-cut strip"}{" "}

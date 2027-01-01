@@ -3295,6 +3295,88 @@
       "source": "https://www.ikea.com/us/en/p/uppfylld-ice-cream-scoop-light-turquoise-80620341/"
     }
   },
+  "ikea_90578191": {
+    "model": "ikea_90578191",
+    "object_type": "peeler",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      25.2,
+      170.0,
+      20.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 48.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "peel",
+      "core"
+    ],
+    "materials": [
+      "thermoplastic elastomer",
+      "polypropylene",
+      "chrome-plated aluminium",
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 25.2,
+    "grip_height_mm": 10.0,
+    "grip_points_mm": [
+      [
+        -12.6,
+        -18.0,
+        10.0
+      ],
+      [
+        12.6,
+        -18.0,
+        10.0
+      ]
+    ],
+    "shape": "Side-facing swivel blade with a pointed scoop and a swept grip",
+    "blade": {
+      "width_mm": 14.94,
+      "slot_mm": [
+        4.98,
+        43.72
+      ],
+      "center_mm": [
+        -7.891,
+        47.02,
+        7.017
+      ],
+      "pull_axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "mechanism": {
+      "joint": "swivel",
+      "fidelity": "L2",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_mm": [
+        -5.94,
+        47.02,
+        10.0
+      ],
+      "travel_rad": 0.4363323129985824,
+      "spring_return": false
+    },
+    "example": {
+      "name": "IKEA 365+ VÄRDEFULL, Potato peeler, black · 90578191",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-vaerdefull-potato-peeler-black-90578191/"
+    }
+  },
   "instant_coffee_jar": {
     "model": "instant_coffee_jar",
     "object_type": "packaged_coffee",
