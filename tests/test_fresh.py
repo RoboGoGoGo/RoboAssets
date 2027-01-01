@@ -29,6 +29,7 @@ REVIEWED = (
     "shallot",
     "radish",
     "beetroot",
+    "kohlrabi",
 )
 
 

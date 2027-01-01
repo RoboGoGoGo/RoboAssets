@@ -4,6 +4,7 @@ from math import tau
 
 import numpy as np
 
+from .fruit_shape import profile as meridian
 from .fruit_skin import pigment
 from .surface_maps import deform, unwrap
 
@@ -134,6 +135,109 @@ def beet_skin(spec, phase, coordinates, fields, maps):
     roughness += 0.14 * scar + 0.12 * grit + 0.064 * cloud
 
 
+def _stalk_sites(spec, phase):
+    """Attachment azimuth, height on the swollen stem and amount of trimmed stalk left."""
+    green = spec.key == "green_kohlrabi"
+    heights = (0.94, 0.88, 0.81, 0.76, 0.67, 0.55, 0.44, 0.34, 0.29)
+    for i, t in enumerate(heights):
+        a = phase + i * 2.39 + 0.16 * np.sin(i + phase)
+        yield a, t, i < (3 if green else 4)
+
+
+def kohlrabi(points, spec, size, phase):
+    """Longitudinal ribs and shallow dimples where older leaf stalks were trimmed."""
+    radius, height = size
+    x, y, z = points.T
+    a, t = np.arctan2(y, x), z / height + 0.5
+    r = np.hypot(x, y) / radius
+    free = 1 - np.exp(-9 * (1 - r) - 0.97 * np.sin(2 * a) ** 2)
+    fold = (0.5 + 0.5 * np.cos(spec.ribs * a + phase + np.cos(3 * a) - t)) ** 2
+    scale = 1 - free * (spec.depth * fold + 0.014 * (1 + np.cos(a - 3 * t)))
+    for angle, h, _ in _stalk_sites(spec, phase):
+        radial = np.exp(24 * (np.cos(a - angle) - 1))
+        scale -= 0.046 * free * radial * np.exp(-53 * (h - t) ** 2)
+    z = z - height * t**5 * r * free * (0.041 * fold + 0.021 * (1 + np.cos(a + phase)))
+    return np.column_stack((x * scale, y * scale, z))
+
+
+def kohlrabi_skin(spec, phase, coordinates, fields, maps):
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    violet = spec.key == "violet_kohlrabi"
+    strip = noise(104, 8)
+    wax = np.clip(0.22 + 0.125 * cloud + 0.093 * speck + 0.066 * strip + 0.078 * grain, 0, 1)
+    tone = 0.42 + 0.26 * np.cos(a + phase) + 0.19 * z + 0.08 * cloud + 0.044 * speck
+    if violet:
+        tint[:] = (80, 23, 72)
+        mix(tone, (141, 47, 102))
+        mix(wax * 0.38, (178, 157, 193))
+        mix((1 - z) ** 4, (101, 35, 69))
+    else:
+        tint[:] = (156, 184, 79)
+        mix(tone, (214, 226, 133))
+        mix(wax * 0.36, (224, 224, 181))
+        mix(0.7 * (1 - z) ** 3, (203, 190, 91))
+    for angle, h, attached in _stalk_sites(spec, phase):
+        # Older breaks are horizontal corky crescents. The upper cuts
+        # retain a halo of pale skin under their clipped petioles.
+        d = a - angle
+        # The edges of each removed leaf leave two short tapering
+        # lines leading up the shoulder from the break.
+        above = z - h
+        reach = np.clip(7.5 * (0.22 + 0.061 * np.cos(angle) - above), 0, 1)
+        reach *= np.clip(50 * above, 0, 1)
+        spread = 0.064 + 1.57 * above + 0.022 * cloud + 0.004 * speck
+        paths = np.exp(-910 * (np.cos(d - 0.49 * above) - np.cos(spread)) ** 2)
+        paths *= reach * np.clip(3.8 * above + 0.11 * speck, 0, 1)
+        mix(0.47 * paths, (84, 22, 60) if violet else (123, 154, 55))
+        relief -= 0.41 * paths
+        along = (z - h) * (spec.body_mm / 1.56)
+        across = 2 * np.sin(d * 0.5) * r * spec.diameter_mm / 7.4
+        border = np.hypot(along + 0.37 * across**2, across)
+        border += 0.15 * speck + 0.061 * pore
+        mark = np.clip(1.2 - border, 0, 1)
+        ring = np.exp(-4 * (border - 1.06) ** 2)
+        mix(ring * 0.47, (178, 94, 123) if violet else (151, 158, 75))
+        mix(mark, (158, 108, 78) if not attached else (176, 170, 101))
+        mix(mark * (0.62 + 0.36 * grain), (231, 207, 150))
+        relief += 0.37 * ring - 0.14 * mark
+        roughness += 0.15 * mark
+    cut = (v < 0.5) & (r < (0.19 + 0.015 * speck))
+    mix(cut, (163, 117, 58))
+    mix(cut * (0.54 + 0.26 * pore + 0.18 * grain), (235, 219, 147))
+    relief += 0.12 * cut + 0.049 * strip + 0.065 * speck + 0.063 * pore
+    roughness += 0.13 * wax
+    shade += 0.009 * speck + 0.015 * strip - 0.015 * cloud
+
+
+def _kohlrabi_stalks(spec, phase):
+    radius = spec.diameter_mm / 2000
+    h, tip = spec.body_mm / 1000, spec.crown_mm / 1000
+    for i in range(4 if spec.key == "green_kohlrabi" else 3):
+        a = phase + i * 2.39 + 0.84
+        d = (0.13 if i else 0.036) * radius
+        start = (np.cos(a) * d, np.sin(a) * d, 0.89 * h)
+        end = h + tip * (1 if i == 0 else 0.59 + 0.24 * np.sin(3.9 * i))
+        width = radius * (0.083 + 0.025 * np.cos(3 * a))
+        yield _petiole(start, a, width, end - start[2], 0.079 * radius, 0.24 * np.cos(a))
+    # Run the bases inside the swollen stem and clear the changing
+    # shoulder at the cut. Keep even the outer edges within the grip.
+    outline = meridian(spec)
+    upper = np.array(outline[outline.index(max(outline)) : -1])
+    for a, t, attached in _stalk_sites(spec, phase):
+        if not attached:
+            continue
+        d = np.interp(h * t, upper[:, 1], upper[:, 0])
+        inset = d - 0.15 * radius
+        start = (np.cos(a) * inset, np.sin(a) * inset, h * (t - 0.105))
+        width = radius * (0.112 + 0.021 * np.sin(4.5 * a))
+        reach = min(0.918 * radius - inset, radius * (0.218 + 0.035 * np.sin(a)))
+        height = (0.194 + 0.025 * np.cos(3 * a)) * h
+        yield _petiole(start, a, width, height, reach, 0.18 * np.sin(a))
+
+
 def _beet_stalks(spec, phase):
     radius = spec.diameter_mm / 2000
     height, tip = spec.body_mm / 1000, spec.crown_mm / 1000
@@ -201,7 +305,8 @@ def _radish_stalks(spec, phase):
 
 def crown(spec, part, phase):
     """Join the cut petioles into the original rigid crown part."""
-    pieces = _radish_stalks(spec, phase) if spec.food == "radish" else _beet_stalks(spec, phase)
+    grow = {"radish": _radish_stalks, "beetroot": _beet_stalks, "kohlrabi": _kohlrabi_stalks}
+    pieces = grow[spec.food](spec, phase)
     points, faces, normals, uv = zip(*pieces, strict=True)
     offsets = np.cumsum([0] + [len(p) for p in points[:-1]])
     triangles = np.vstack([f + start for f, start in zip(faces, offsets, strict=True)])
@@ -224,6 +329,12 @@ def crown(spec, part, phase):
         tint[:] = (117, 158, 27)
         mix(0.64 * (1 - t) + 0.19 * np.cos(a), (202, 190, 42))
         mix(t > 0.84, (221, 213, 96))
+    elif spec.food == "kohlrabi":
+        violet = spec.key == "violet_kohlrabi"
+        tint[:] = (96, 36, 79) if violet else (131, 168, 70)
+        mix(0.38 * (1 - t) + 0.24 * np.cos(a), (160, 70, 111) if violet else (204, 214, 114))
+        mix(t > 0.84, (177, 90, 147) if violet else (173, 191, 111))
+        mix(t > 0.87, (237, 228, 187))
     color = tint * (0.93 + vein + 0.05 * grain)[..., None]
     return (
         np.vstack(points) - part.center,

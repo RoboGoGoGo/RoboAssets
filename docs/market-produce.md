@@ -82,6 +82,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Green and violet kohlrabi</summary>
+
+![Two trimmed kohlrabi with staggered petioles, leaf scars and exposed pith](reviews/kohlrabi.webp)
+
+[Inspect in Models](http://localhost:3019/?id=kohlrabi). The [Terek](https://www.johnnyseeds.com/vegetables/kohlrabi/fresh-market-kohlrabi/terek-f1-kohlrabi-seed-3302.html) and [Kolibri](https://www.johnnyseeds.com/vegetables/kohlrabi/fresh-market-kohlrabi/kolibri-organic-f1-kohlrabi-seed-320G.56.html) photos show where leaf stalks attach. Both representative stems have clipped tops, offset side stalks and older scars lower down. The green one needs at least 86 mm across the middle. The violet one fits the 85 mm check gripper.
+
+</details>
+
 ### Eggplants and winter squash
 
 ![The original eggplant beside two replacements, followed by the original squash and two replacements](market-squash.webp)

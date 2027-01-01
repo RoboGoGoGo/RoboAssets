@@ -134,32 +134,6 @@ def _flower(spec, size, angle):
     return p, f, n, uv
 
 
-def _stubs(spec, radius, h, tip, phase):
-    # A cluster of severed leaf stalks. Kohlrabi has additional stumps
-    # running down the swollen stem, just above the maximum diameter.
-    garden = spec.food == "kohlrabi"
-    r = radius * (0.093 if garden else 0.109)
-    for i in range(8 if garden else 6):
-        a = phase + i * 2.4
-        distance = 0.0 if i == 0 else radius * (0.184 + 0.046 * np.cos(a * 3))
-        start = (np.cos(a) * distance, np.sin(a) * distance, h * 0.887)
-        end = h + tip * (1 if not i else 0.65 + 0.29 * np.sin(7.8 * i))
-        yield _stem(r, end - start[2], start, a, radius * (0.036 if not i else 0.146), 5)
-    if garden:
-        for i in range(7):
-            a = phase + i * 2.4
-            distance = radius * (0.54 + 0.085 * np.sin(a * 1.6))
-            start = (np.cos(a) * distance, np.sin(a) * distance, h * 0.61)
-            yield _stem(
-                radius * 0.108,
-                h * (0.28 + 0.043 * np.cos(2 * a)),
-                start,
-                a,
-                radius * (0.35 + 0.09 * np.sin(2 * a)),
-                4,
-            )
-
-
 def crown(spec, part, angle):
     radius = spec.diameter_mm / 2000
     size, _ = part.size
@@ -167,8 +141,6 @@ def crown(spec, part, angle):
     pieces = []
     if spec.food == "pomegranate":
         pieces.append(_flower(spec, size, angle))
-    elif spec.food in ("beetroot", "radish", "kohlrabi"):
-        pieces.extend(_stubs(spec, radius, h, tip, angle))
     else:
         if spec.food not in ("fig", "butternut_squash"):
             pieces.append(_leaf_cap(spec, size, angle))
