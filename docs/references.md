@@ -43,13 +43,13 @@ An action describes the purpose of a part. Task success depends on the environme
 | `butterhead_lettuce` | L1 | — | `grip` (grasp, lift) |
 | `espresso_tamper` | L1 | — | `grip` (grasp, lift), `palm` (press) |
 | `sampler_test_weight` | L1 | — | `grip` (grasp, lift) |
-| `dinner_fork` | L1 | — | `grip` (grasp, lift), `tines` (lift) |
+| `dinner_fork` | L1 | — | `grip` (grasp, lift), `tines` (lift), `grasp_left` and `grasp_right` (grasp) |
 | `slotted_spatula` | L1 | — | `grip` (grasp, lift), `blade` (turn, lift) |
 | `pasta_server` | L1 | — | `grip` (grasp, lift), `bowl` (scoop, drain) |
 | `toast_tongs` | L1 | — | `grip` (grasp, lift), `jaw` (grasp) |
 | `cheese_plane` | L1 | — | `grip` (grasp, lift), `blade` (slide) |
 | `pie_server` | L1 | — | `grip` (grasp, lift), `blade` (lift) |
-| `butter_spreader` | L1 | — | `grip` (grasp, lift), `blade` (slide) |
+| `butter_spreader` | L1 | — | `grip` (grasp, lift), `blade` (slide), `grasp_left` and `grasp_right` (grasp) |
 | `salad_paddle` | L1 | — | `grip` (grasp, lift), `bowl` (scoop) |
 | `box_grater` | L1 | — | `grip` (grasp, lift), `face` (grasp) |
 | `rolling_pin` | L1 | — | `grip` (grasp, lift), `roller` (push) |

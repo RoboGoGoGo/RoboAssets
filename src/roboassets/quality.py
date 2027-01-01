@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from importlib.resources import files
 
+from . import flatware
 from . import library as lib
 from .consumer import CONSUMER
 from .library import Product, product
@@ -182,6 +183,8 @@ def _definition(t):
         return "data/inserts.json"
     if t.widths_mm:
         return "data/modules.json" if name in lib.MODULES else "data/products.json"
+    if name in flatware.PRESSED:
+        return "flatware.py"
     if name in lib.DESIGNS:
         return "inventory.py"
     if name in lib.powered.POWERED:

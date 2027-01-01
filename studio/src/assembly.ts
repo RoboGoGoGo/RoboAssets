@@ -5,7 +5,12 @@ import type { Device } from "../../browser/devices.ts";
 import { instrument, type Feedback } from "./instrument.ts";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { interactionPoints, type Asset, type Sample } from "./assets.ts";
+import {
+  flatware,
+  interactionPoints,
+  type Asset,
+  type Sample,
+} from "./assets.ts";
 import { collider, vector } from "./geometry.ts";
 import { produce } from "./produce.ts";
 import { releaseObject, stageObject } from "./lighting.ts";
@@ -147,7 +152,8 @@ export function createAssembly(
           collider(
             part,
             part.size.length === 2 ? native.radial : undefined,
-            specimen?.loft,
+            specimen?.loft ??
+              (native.compound ? flatware[native.name] : undefined),
           ),
           materials.get(part.link),
         );

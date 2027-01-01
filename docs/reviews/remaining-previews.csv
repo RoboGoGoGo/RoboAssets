@@ -1,12 +1,6 @@
 first,second,mask_iou,aspect_factor,median_rgb_distance
 can,exhaust_filter_75mm,0.986455,1.0,7.348
 sponge,replenishment_bin,0.988586,1.00813,17.72
-picardie_675,picardie_1038,0.989754,1.0,1.0
-picardie_675,picardie_gray,0.989258,1.0,0.0
-picardie_675,picardie_3,0.996933,1.0,1.0
-picardie_1038,picardie_gray,0.99639,1.0,1.0
-picardie_1038,picardie_3,0.988747,1.0,0.0
-picardie_gray,picardie_3,0.991304,1.0,1.0
 saucer,ring_catchall_170mm,0.985608,1.022472,2.449
 saucer,ring_catchall_195mm,0.989333,1.011236,2.449
 saucer,ring_catchall_220mm,0.994108,1.0,2.449
@@ -220,7 +214,7 @@ ikea_s39472616,ikea_s79506167,0.996638,1.0,3.0
 ikea_s39472616,ikea_s29624111,0.988107,1.011765,3.0
 ikea_s99506562,ikea_s89508689,0.997183,1.0,3.742
 ikea_s99506562,ikea_s69506511,0.985539,1.0,1.0
-refrigerator_four_door,cloth_grille_monitor_amp,0.986449,1.0,10.488
+refrigerator_four_door,cloth_grille_monitor_amp,0.985981,1.0,10.488
 start_button_85mm,reset_button_100mm,0.988277,1.0,8.062
 mail_sorter,wide_tallboy,0.987539,1.025,13.153
 plain_wall,utility_wall,0.986849,1.011236,0.0

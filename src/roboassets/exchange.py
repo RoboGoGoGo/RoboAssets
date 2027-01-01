@@ -232,6 +232,8 @@ def _shell(model, proxy, finish):
 
 def portable_shapes(model, parts):
     """Yield part, physical flag, primitive and optional XYZ angles for URDF, SDF and USD."""
+    from . import flatware
+
     detailed = model.radial is not None or model.compound
     if detailed:
         proxy = next(p for p in parts if p.collision)
@@ -276,7 +278,11 @@ def portable_shapes(model, parts):
         # Drawing any of them as a primitive cylinder would seal the bore.
         annulus = through and p.profile and p.center[:2] == proxy.center[:2]
         if p.visible and p is not shell and not covered and not annulus:
-            yield p, False, primitive(p, False), None
+            # A single bounding box would fill the arch under the handle and
+            # leave the entire length of each tine touching the table.
+            visuals = flatware.contacts(model.name, p) if model.name in flatware.PRESSED else (p,)
+            for piece in visuals:
+                yield piece, False, primitive(piece, False), None
         if not detailed and p.collision:
             yield p, True, primitive(p, True), None
         elif (model.compound and p.visible) or p.name in model.attachments:

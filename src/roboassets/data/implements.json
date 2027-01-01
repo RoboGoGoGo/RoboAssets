@@ -5,15 +5,7 @@
     "models": [
       {
         "id": "dinner_fork",
-        "grams": 58,
-        "actions": ["lift"],
-        "parts": [
-          ["box", "steel", 17, 124, 5, 0, -26],
-          ["box", "steel", 10, 63, 4, 0, 43],
-          ["box", "steel", 26, 13, 4, 0, 73],
-          ["row", "x", 4, 7.0, ["box", "steel", 4, 38, 4, 0.0, 98]],
-          ["box", "iron", 10, 107, 2, 0, -27, 5]
-        ]
+        "pressed": true
       },
       {
         "id": "slotted_spatula",
@@ -78,13 +70,7 @@
       },
       {
         "id": "butter_spreader",
-        "grams": 63,
-        "actions": ["slide"],
-        "parts": [
-          ["box", "steel", 24, 106, 4, 0, 47, 4],
-          ["box", "wood", 20, 102, 12, 0, -51],
-          ["row", "y", 2, 61.0, ["box", "brass", 6, 6, 2, 0, -51.0, 12]]
-        ]
+        "pressed": true
       },
       {
         "id": "salad_paddle",

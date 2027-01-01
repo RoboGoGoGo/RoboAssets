@@ -1,0 +1,7 @@
+first,second,mask_iou,aspect_factor,median_rgb_distance,review_revision
+picardie_675,picardie_1038,0.989754,1.0,1.0,4cc2660d31d612663e9b94908d4810bef1a12590
+picardie_675,picardie_gray,0.989258,1.0,0.0,4cc2660d31d612663e9b94908d4810bef1a12590
+picardie_675,picardie_3,0.996933,1.0,1.0,4cc2660d31d612663e9b94908d4810bef1a12590
+picardie_1038,picardie_gray,0.99639,1.0,1.0,4cc2660d31d612663e9b94908d4810bef1a12590
+picardie_1038,picardie_3,0.988747,1.0,0.0,4cc2660d31d612663e9b94908d4810bef1a12590
+picardie_gray,picardie_3,0.991304,1.0,1.0,4cc2660d31d612663e9b94908d4810bef1a12590

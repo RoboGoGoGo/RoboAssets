@@ -204,7 +204,8 @@ def test_offline_downloads():
             if entry.name in defaults:
                 assert b64decode(row["image"])[8:12] == b"WEBP"
             through = entry.family in ("turned_parts", "spools", "castors")
-            asset = ra.load(entry.name, fidelity="L1" if through else "L0")
+            precise = through or entry.name in ("dinner_fork", "butter_spreader")
+            asset = ra.load(entry.name, fidelity="L1" if precise else "L0")
             if through:
                 assert asset.radial.foot == 0
             if entry.name in robots:
@@ -287,6 +288,22 @@ def test_retail_downloads():
             assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", name
             assert int.from_bytes(image[4:8], "little") + 8 == len(image), name
         assert sorted(archive.namelist()) == sorted(expected)
+
+
+def test_published_flatware_matches_review_and_native_models():
+    from roboassets.flatware import PRESSED
+
+    with (
+        (DOCS / "reviews/flatware.csv").open(encoding="utf8") as source,
+        ZipFile(DOCS / f"visuals-{VERSION}.zip") as visuals,
+    ):
+        reviews = {row["id"]: row for row in csv.DictReader(source)}
+        assert reviews.keys() == PRESSED.keys()
+        for name, row in reviews.items():
+            mesh = visuals.read(f"cutlery/{name}.glb")
+            native = ra.ggg.dumps(ra.simulation_asset(name), inline=True)
+            assert sha256(mesh).hexdigest() == row["glb_sha256"]
+            assert sha256(native).hexdigest() == row["native_l1_sha256"]
 
 
 def test_retail_glasses_match_review_and_studio():

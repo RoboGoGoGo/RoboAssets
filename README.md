@@ -275,6 +275,8 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 
+[Compare the dinner fork and butter spreader](docs/flatware.md) at one scale. Both have a shaped handle with paired contact points. The drawer example uses the fork's curved profile and open tine gaps.
+
 Inspect the [Picardie drinking glasses](docs/glassware.md) at a common scale. Each size has an open collision shape, grip points and separate values for the rated and simulated capacity.
 
 In **Models → Filters → Object type**, see [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse) across product families. In Python, use `ra.models_for("dish_sponge")` and `ra.model_info("sponge")`. [Choose variants for a specific scene](docs/object-types.md) while keeping the task and layout fixed.
@@ -313,7 +315,7 @@ Run `python -m roboassets quality family_sedan` for a JSON record with evidence 
 
 The audit distinguishes supplier dimensions from estimates. All moving masses are estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
 
-Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 15,629 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
+Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 13,767 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
 
 For a render check, run `python examples/benchmark_catalog.py before.csv` and then `python examples/benchmark_catalog.py after.csv --baseline before.csv` under the same driver and load. The script checks for empty or clipped frames and compares the median and 90th percentile across all presets. Its default tolerance is 5%. It times RoboGraphics at 320 × 240, independently of Studio’s WebGL viewer.
 

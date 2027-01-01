@@ -1,5 +1,7 @@
 import { omitted, roomGeometry } from "./roomSetup.ts";
 import { modelInfo } from "./modelInfo.ts";
+import stamps from "../data/flatware.json" with { type: "json" };
+import type { Stamp } from "./geometry.ts";
 import { gunzipSync, unzlibSync } from "fflate";
 import { objectType } from "./objectTypes.ts";
 import { produceUrl, specimenModel, type Specimen } from "./produce.ts";
@@ -13,6 +15,8 @@ import {
   type Model,
   type Vec3,
 } from "./catalog.ts";
+
+export const flatware: Record<string, Stamp> = stamps;
 
 export type Joint = {
   name: string;
@@ -381,6 +385,13 @@ vehicle = ra.Vehicle(ra.Place("road", model))
 pose = vehicle.drive(4.0, steering=0.35)
 print(pose.center, pose.yaw)`;
   if (item.kind === "model" && item.line) return widthCode(item, width);
+  if (item.kind === "model" && Object.hasOwn(flatware, item.name))
+    return `import roboassets as ra
+
+model = ra.load("${item.name}", fidelity="L1")
+trial = ra.ParallelGrip().bind(model)
+frames = trial.cycle()
+print(trial.span, frames[280].height)`;
   if (item.kind === "model" && modelInfo[item.name]?.nominal_ml)
     return `import roboassets as ra
 

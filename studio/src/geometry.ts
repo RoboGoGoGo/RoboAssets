@@ -24,19 +24,20 @@ export function motionMatrix(joint: Joint, fraction: number) {
 
 // The exported rings describe the exterior of the same convex pieces used
 // by the native solver. Adjacent pieces share their end faces.
-function loftGeometry(part: Part, loft: Loft) {
-  const { sides, axis, rings_mm: rings } = loft;
+export type Stamp = { strips_mm: number[][][] };
+function loftGeometry(part: Part, loft: Loft | Stamp) {
+  const sides = "strips_mm" in loft ? 4 : loft.sides;
   const vertices: number[] = [];
   const faces: number[] = [];
   function sweep(
     rows: number[][],
-    sample: (ring: number[], cos: number, sin: number) => Vec3,
+    sample: (ring: number[], cos: number, sin: number, index: number) => Vec3,
   ) {
     const start = vertices.length / 3;
     for (const [i, ring] of rows.entries()) {
       for (let j = 0; j < sides; j++) {
         const angle = (2 * Math.PI * j) / sides;
-        const [x, y, z] = sample(ring, Math.cos(angle), Math.sin(angle));
+        const [x, y, z] = sample(ring, Math.cos(angle), Math.sin(angle), j);
         vertices.push(
           x / 1000 - part.center[0],
           z / 1000 - part.center[2],
@@ -53,27 +54,39 @@ function loftGeometry(part: Part, loft: Loft) {
     for (let j = 1; j < sides - 1; j++)
       faces.push(start, start + j + 1, start + j, last, last + j, last + j + 1);
   }
-  sweep(rings, ([x, z, side, grip], cos, sin) => {
-    // Lateral branches grow out of a flat seat on the main body.
-    const across = loft.branches_mm
-      ? T.MathUtils.clamp(sin / Math.cos((2 * Math.PI) / sides), -1, 1)
-      : sin;
-    const down =
-      loft.branches_mm && cos > 0
-        ? Math.min(1, cos / Math.cos((2 * Math.PI) / sides))
-        : cos;
-    return [
-      x + (axis === "z" ? side * cos : 0),
-      grip * across,
-      z + (axis === "x" ? side * down : 0),
-    ];
-  });
-  for (const branch of loft.branches_mm ?? []) {
-    sweep(branch, ([x, y, z, rx, rz], cos, sin) => [
-      x + rx * cos,
-      y,
-      z + rz * sin,
-    ]);
+  if ("strips_mm" in loft) {
+    // Follow each neck, blade and tine separately. The top and bottom
+    // need different heights at each station along the curved handle.
+    for (const strip of loft.strips_mm)
+      sweep(strip, ([left, y, low, right, high], _cos, _sin, i) => [
+        i < 2 ? left : right,
+        y,
+        i === 1 || i === 2 ? high : low,
+      ]);
+  } else {
+    const { axis, rings_mm: rings } = loft;
+    sweep(rings, ([x, z, side, grip], cos, sin) => {
+      // Lateral branches grow out of a flat seat on the main body.
+      const across = loft.branches_mm
+        ? T.MathUtils.clamp(sin / Math.cos((2 * Math.PI) / sides), -1, 1)
+        : sin;
+      const down =
+        loft.branches_mm && cos > 0
+          ? Math.min(1, cos / Math.cos((2 * Math.PI) / sides))
+          : cos;
+      return [
+        x + (axis === "z" ? side * cos : 0),
+        grip * across,
+        z + (axis === "x" ? side * down : 0),
+      ];
+    });
+    for (const branch of loft.branches_mm ?? []) {
+      sweep(branch, ([x, y, z, rx, rz], cos, sin) => [
+        x + rx * cos,
+        y,
+        z + rz * sin,
+      ]);
+    }
   }
   const mesh = new T.BufferGeometry();
   mesh.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
@@ -82,7 +95,7 @@ function loftGeometry(part: Part, loft: Loft) {
   return mesh;
 }
 
-export function collider(part: Part, hull?: Radial, loft?: Loft) {
+export function collider(part: Part, hull?: Radial, loft?: Loft | Stamp) {
   if (loft) return loftGeometry(part, loft);
   // Radial parts rest on z=0. The assembly positions the mesh at the proxy
   // centre. Return down the inside of a vessel so the mouth stays open.

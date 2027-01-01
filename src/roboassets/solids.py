@@ -151,16 +151,19 @@ def body_frame(asset):
 
         solid = loft_solid(asset.specimen)
     elif asset.compound:
+        from . import flatware
         from .collection.contact import contact_parts
 
-        solid = _box_union(
-            tuple(
-                (piece.center, piece.size)
-                for p in asset.parts
-                if p.visible
-                for piece in contact_parts(asset.name, p)
+        solid = flatware.solid(asset) if asset.name in flatware.PRESSED else None
+        if solid is None:
+            solid = _box_union(
+                tuple(
+                    (piece.center, piece.size)
+                    for p in asset.parts
+                    if p.visible
+                    for piece in contact_parts(asset.name, p)
+                )
             )
-        )
     elif asset.radial is not None:
         solid = _solid(
             asset.radial,

@@ -49,6 +49,12 @@ def test_model_examples_fit_and_replay_without_rescaling():
         assert room.recipe() == recipe
         placement = next(place for place in room.places if place.name == slot)
         assert placement.asset.name == key and not placement.asset.specimen
+        if key in ("dinner_fork", "butter_spreader", "soup_bowl"):
+            support = slot.rsplit("__", 1)[0] + "__"
+            occupants = [p.asset.name for p in room.places if p.name.startswith(support)]
+            assert occupants.count(key) == 1
+            if key in ("dinner_fork", "butter_spreader"):
+                assert {"dinner_fork", "butter_spreader"} <= set(occupants)
         np.testing.assert_allclose(placement.asset.bounds, ra.load(key).bounds, atol=1e-12, rtol=0)
         source = ra.model_info(key)
         if (seed, density) not in options_by_room:

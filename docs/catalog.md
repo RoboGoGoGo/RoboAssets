@@ -18359,13 +18359,13 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `dinner_fork` | 26 × 205 × 7 | 58 | free | — | kitchen | lift | — | [Choice Dominion Dinner Fork](https://www.webstaurantstore.com/choice-dominion-7-18-0-stainless-steel-dinner-fork-case/267020005.html) |
+| `dinner_fork` | 24 × 178 × 18 | 21 | free | — | kitchen | lift, grasp | — | [Choice Dominion Dinner Fork](https://www.webstaurantstore.com/choice-dominion-7-18-0-stainless-steel-dinner-fork-case/267020005.html) |
 | `slotted_spatula` | 82 × 330 × 19 | 124 | free | — | kitchen | turn, lift | — | [Cambro SPASL14 Slotted Spatula](https://www.webstaurantstore.com/cambro-spasl14-14-black-high-heat-slotted-turner/214SPASL14BK.html) |
 | `pasta_server` | 56 × 307 × 34 | 98 | free | — | kitchen | scoop, drain | — | — |
 | `toast_tongs` | 55 × 204 × 14 | 67 | free | — | kitchen | grasp | — | — |
 | `cheese_plane` | 76 × 267 × 23 | 116 | free | — | kitchen | slide | — | [Franmara Cheese Slicer](https://www.webstaurantstore.com/franmara-1066-8-1-2-stainless-steel-cheese-plane/2081066.html) |
 | `pie_server` | 66 × 268 × 11 | 83 | free | — | kitchen | lift | — | [Choice Pie Server](https://www.webstaurantstore.com/choice-6-pie-server-with-black-nylon-handle/4076PSBK.html) |
-| `butter_spreader` | 24 × 202 × 14 | 63 | free | — | kitchen | slide | — | [Choice Stainless Steel Butter Spreader](https://www.webstaurantstore.com/choice-stainless-steel-butter-spreader/176CBS13.html) |
+| `butter_spreader` | 20 × 165 × 8 | 28 | free | — | kitchen | slide, grasp | — | [Acopa Edgewood Butter Spreader](https://www.webstaurantstore.com/acopa-edgewood-6-1-2-18-0-stainless-steel-heavy-weight-butter-spreader-case/267320009.html) |
 | `salad_paddle` | 74 × 282 × 20 | 94 | free | — | kitchen | scoop | — | — |
 
 ## food_prep

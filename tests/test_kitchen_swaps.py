@@ -115,8 +115,9 @@ def test_catalog_and_every_plan_agree():
         expected = "product_spec" if key == "pbr_cast_iron_skillet" else "estimated"
         assert item["mass_source"] == expected
         assert item["size_source"] == "model_bounds"
-    assert sum("grip_width_mm" in item for item in released.values()) == 235
-    assert "grip_width_mm" not in released["dinner_fork"]
+    assert sum("grip_width_mm" in item for item in released.values()) == 237
+    assert released["dinner_fork"]["grip_width_mm"] == 6.96
+    assert released["butter_spreader"]["grip_width_mm"] == 5.96
     from roboassets.kitchen_stock import supports
 
     for template, index in ORDER:

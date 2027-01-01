@@ -10,12 +10,23 @@ import {
   modelVariants,
 } from "../src/modelGroups.ts";
 import { defaultWidth } from "../../browser/designs.ts";
+import { inModelStrip } from "../src/objectTypes.ts";
 const c = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
 );
 const notes = JSON.parse(readFileSync("data/archive-evidence.json"));
 const browse = (reuse, collection) =>
   c.search({ reuse, collection }, new Set()).result;
+test("only hide a review selector fully covered by the model strip", () => {
+  const name = "picardie_gray";
+  const entries = modelVariants(c.byName.get(name), c.widths);
+  assert.equal(entries.length, 4);
+  assert(inModelStrip(name, entries));
+  assert(!inModelStrip(name, [...entries, "dinner_fork"]));
+  assert(!inModelStrip("tomato", ["tomato", "pbr_tomato"]));
+  assert(!inModelStrip("unlisted", ["missing"]));
+});
+
 test("extended counts track filters and every distinct design", () => {
   assert.deepEqual(extendedCounts(browse("extended")), {
     extended: 15759,

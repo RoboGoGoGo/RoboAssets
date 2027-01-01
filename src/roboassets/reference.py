@@ -5,7 +5,7 @@ from dataclasses import replace
 from functools import lru_cache
 from importlib.resources import files
 
-from . import softgoods
+from . import flatware, softgoods
 from .finishes import BRASS, INK, IVORY, OAK, RED, STEEL, TEAL
 from .model import Asset, Joint, Marking, Part, Radial, Site
 from .powered import POWERED, reference_spec
@@ -323,6 +323,8 @@ def reference(
     sites = [
         Site(key, part, actions.split(), *offset) for key, part, actions, *offset in spec["sites"]
     ]
+    if name in flatware.PRESSED:
+        sites.extend(model.sites)
     if name in ("keyboard", "microwave", "laptop"):
         caps = list(_keycaps(model))
         marks.extend(caps)

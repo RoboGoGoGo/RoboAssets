@@ -7,9 +7,9 @@ from collections import defaultdict
 from zipfile import ZipFile
 
 if __package__:
-    from .screen_catalog import REVIEWS, ROOT, STATUS, read
+    from .screen_catalog import REVIEWS, ROOT, STATUS, preview_history, read
 else:
-    from screen_catalog import REVIEWS, ROOT, STATUS, read
+    from screen_catalog import REVIEWS, ROOT, STATUS, preview_history, read
 
 
 def build():
@@ -22,11 +22,14 @@ def build():
     defaults = {row["id"]: row["default_id"] for row in rows}
     notes = defaultdict(dict)
     daily = {r["id"]: r for r in read("../daily-review.csv")}
+    surfaces = {r["id"]: r for r in read("single-surfaces.csv")}
     for row in rows:
         name = row["default_id"]
         if status[name] != "review" or row["id"] != name:
             continue
         note = notes[name]
+        if name in surfaces:
+            note["finding"] = surfaces[name]["finding"]
         if name in daily:
             note["finding"] = daily[name]["reason_for_review"]
         if int(row["recipe_count"] or 0) > 1:
@@ -41,11 +44,11 @@ def build():
     dismissed = {
         (r["first"], r["second"]) for r in read("preview-dismissals.csv") if r["distinction"]
     }
-    for reason, file, metric in [
-        ("preview", "remaining-previews.csv", "mask_iou"),
-        ("review", "capture-pairs.csv", "surface_iou"),
+    for reason, comparisons, metric in [
+        ("preview", preview_history(), "mask_iou"),
+        ("review", read("capture-pairs.csv"), "surface_iou"),
     ]:
-        for row in read(file):
+        for row in comparisons:
             a, b = row["first"], row["second"]
             if reason == "preview" and (a, b) in dismissed:
                 continue
@@ -53,6 +56,8 @@ def build():
                 name = defaults[preset]
                 if status[name] == reason and float(row[metric]) > notes[name].get("iou", 0):
                     notes[name].update(preset=preset, peer=peer, iou=float(row[metric]))
+                    if row.get("review_revision"):
+                        notes[name]["reviewRevision"] = row["review_revision"]
 
     for row in read("remaining-grasps.csv") + read("ikea-grasps.csv"):
         name = defaults[row["id"]]

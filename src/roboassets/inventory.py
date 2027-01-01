@@ -9,6 +9,7 @@ from . import (
     construction,
     everyday,
     fixture_grid,
+    flatware,
     food_storage,
     mechanisms,
     production,
@@ -85,7 +86,9 @@ def _collection(key):
         add = register(result, group["environment"], group["family"])
         for model in group["models"]:
             name = model["id"]
-            if "socket" in model:
+            if model.get("pressed"):
+                result[name] = flatware.design(name)
+            elif "socket" in model:
                 stock, depth, *slots = model["socket"]
                 mechanisms.socket(add, name, _STOCK[stock], depth, *slots)
             elif "enclosure" in model:

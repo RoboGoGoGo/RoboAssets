@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image
 
 import roboassets as ra
+from roboassets.flatware import PRESSED
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -278,9 +279,12 @@ def package():
                         i = cells[entry.name]
                         x, y = (i % cols) * 240, (i // cols) * 233
                         poster["image"] = preview(sheet.crop((x, y, x + 240, y + 200)))
-                    # Preserve a usable through bore in the downloaded native file.
+                    # Keep through bores and thin flatware usable on download.
                     fidelity = (
-                        "L1" if entry.family in ("turned_parts", "castors", "spools") else "L0"
+                        "L1"
+                        if entry.name in PRESSED
+                        or entry.family in ("turned_parts", "castors", "spools")
+                        else "L0"
                     )
                     model = ra.load(entry.name, fidelity=fidelity)
                     design = ra.design_for(entry.name)

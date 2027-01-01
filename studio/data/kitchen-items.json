@@ -656,25 +656,42 @@
     "object_type": null,
     "family": "cutlery",
     "size_mm": [
-      24.0,
-      202.0,
-      14.0
+      20.37,
+      165.1,
+      8.39
     ],
     "size_source": "model_bounds",
-    "mass_g": 63.0,
+    "mass_g": 27.8,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
-      "slide"
+      "slide",
+      "grasp"
     ],
     "materials": [
-      "brass",
-      "steel",
-      "wood"
+      "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 5.96,
+    "grip_height_mm": 6.6,
+    "grip_points_mm": [
+      [
+        -0.731,
+        -10.55,
+        6.6
+      ],
+      [
+        5.229,
+        -10.55,
+        6.6
+      ]
     ],
     "example": {
-      "name": "Choice Stainless Steel Butter Spreader",
-      "source": "https://www.webstaurantstore.com/choice-stainless-steel-butter-spreader/176CBS13.html"
+      "name": "Acopa Edgewood Butter Spreader",
+      "source": "https://www.webstaurantstore.com/acopa-edgewood-6-1-2-18-0-stainless-steel-heavy-weight-butter-spreader-case/267320009.html"
     }
   },
   "buttermilk_60mm": {
@@ -1961,19 +1978,38 @@
     "object_type": null,
     "family": "cutlery",
     "size_mm": [
-      26.0,
-      205.0,
-      7.0
+      23.6,
+      177.8,
+      17.92
     ],
     "size_source": "model_bounds",
-    "mass_g": 58.0,
+    "mass_g": 20.7,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
-      "lift"
+      "lift",
+      "grasp"
     ],
     "materials": [
       "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 6.96,
+    "grip_height_mm": 6.167,
+    "grip_points_mm": [
+      [
+        -3.48,
+        1.1,
+        6.167
+      ],
+      [
+        3.48,
+        1.1,
+        6.167
+      ]
     ],
     "example": {
       "name": "Choice Dominion Dinner Fork",

@@ -1,4 +1,5 @@
 import { ObjectPicker } from "./objectPicker";
+import { inModelStrip } from "./objectTypes";
 import { capacity, modelInfo } from "./modelInfo";
 import { PackageSummary } from "./PackageSummary";
 import { modelKitchen } from "./modelLinks";
@@ -562,22 +563,23 @@ function ConfiguredDetail({ item }: { item: Item }) {
                       </a>
                     </p>
                   )}
-                {item.quality.product_variants.length > 1 && (
-                  <p>
-                    Other models of this product{" · "}
-                    {item.quality.product_variants
-                      .filter((id) => id !== item.name)
-                      .map((id) => (
-                        <Link
-                          className="link-text"
-                          key={id}
-                          to={{ ...route, id }}
-                        >
-                          {label(id)}
-                        </Link>
-                      ))}
-                  </p>
-                )}
+                {item.quality.product_variants.length > 1 &&
+                  !inModelStrip(item.name, item.quality.product_variants) && (
+                    <p>
+                      Other models of this product{" · "}
+                      {item.quality.product_variants
+                        .filter((id) => id !== item.name)
+                        .map((id) => (
+                          <Link
+                            className="link-text"
+                            key={id}
+                            to={{ ...route, id }}
+                          >
+                            {label(id)}
+                          </Link>
+                        ))}
+                    </p>
+                  )}
                 {item.quality.specification ? (
                   <p>
                     {item.quality.specification.material} ·{" "}

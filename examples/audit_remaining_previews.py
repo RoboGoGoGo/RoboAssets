@@ -8,25 +8,16 @@ from hashlib import sha256
 from zipfile import ZipFile
 
 import numpy as np
-from audit_visuals import ROOT, VERSION, feature
+from audit_reuse import released_previews
+from audit_visuals import ROOT, feature
 
 
 def previews(rows):
-    # Use release hashes to select the same preview if several archives contain an ID.
-    pending = {r["id"]: r["preview_sha256"] for r in rows}
-    for path in sorted((ROOT / "docs").glob(f"*-{VERSION}.zip")):
-        with ZipFile(path) as archive:
-            for member in archive.namelist():
-                if not member.endswith(".webp"):
-                    continue
-                name = member.split("/")[-1][:-5]
-                if name in pending:
-                    data = archive.read(member)
-                    if sha256(data).hexdigest() == pending[name]:
-                        del pending[name]
-                        yield name, data
-    if pending:
-        raise ValueError(f"Missing {len(pending)} previews, first {next(iter(pending))}")
+    expected = {r["id"]: r["preview_sha256"] for r in rows}
+    for name, data in released_previews(expected):
+        if sha256(data).hexdigest() != expected[name]:
+            raise ValueError(f"Stale preview for {name}. Run examples/audit_reuse.py")
+        yield name, data
 
 
 def extract(pair):

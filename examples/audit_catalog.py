@@ -6,6 +6,7 @@ import io
 import json
 from collections import Counter, defaultdict
 from dataclasses import asdict
+from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -13,12 +14,37 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import numpy as np
 
 import roboassets as ra
+from roboassets.collection import VISUALS, recipe
 from roboassets.presets import LAB_BOTTLES
 from roboassets.reference import reference_id
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = version("roboassets")
 ARCHIVE = ROOT / f"docs/quality-{VERSION}.zip"
+
+
+def single_surface(shape):
+    """Compare visible geometry hidden behind a one-box collision record."""
+    kind = shape.kind
+    if kind == "oval":
+        # The parametric surface is determined by lobe count, depth and tilt.
+        return ((kind, shape.data[0]),), np.array(shape.data[1:], dtype=float)
+    if kind == "box":
+        return ((kind,),), shape.data[0] / np.array(shape.size)
+    if kind == "produce":
+        from roboassets.collection.produce import _surface
+
+        u, a = np.meshgrid(np.linspace(-1, 1, 49), np.arange(32) * np.pi / 16)
+        vertices = np.stack(_surface(shape.data[0], u, a), axis=-1).reshape(-1, 3)
+        topology = kind
+    else:
+        from roboassets.collection.visual import surface_arrays
+
+        vertices, faces, _ = surface_arrays(shape)
+        # Compare corresponding vertices only for matching connectivity.
+        topology = sha256(np.asarray(faces, dtype="<i4").tobytes()).digest()
+    values = (vertices - vertices.min(axis=0)) / np.ptp(vertices, axis=0)
+    return ((kind, topology),), values.round(5).ravel()
 
 
 def geometry(asset):
@@ -53,6 +79,9 @@ def geometry(asset):
         return span, collision, ("capture",), np.frombuffer(signature, dtype=np.uint8).astype(float)
     visible.sort()
     layout = tuple(row[:3] for row in visible)
+    if layout == ((3, "", ()),) and asset.name in VISUALS:
+        (shape,) = recipe(asset.name).shapes
+        return span, collision, *single_surface(shape)
     values = np.round([v for row in visible for vec in row[3:] for v in vec], 5)
     return span, collision, layout, values
 
@@ -271,7 +300,8 @@ In quality.json, added_batch orders designs by first catalog appearance, newest 
 Definition paths are relative to src/roboassets. Use ra.load(id) for the base shape.
 Groups retain all preset IDs. They share a width series or the first module in an assembly.
 Similar pairs share primitive types and profiles with normalized positions and half extents
-within 0.015 on each axis. Review them visually. This test cannot establish interchangeability.
+within 0.015 on each axis. Single sculpted surfaces use normalized vertices of matching
+topology or sampled profiles. Review candidates visually before substituting a model.
 A review flag is a reason to inspect a model, not a finding that the model is invalid.
 """,
         "LICENSE": (ROOT / "LICENSE").read_text(),

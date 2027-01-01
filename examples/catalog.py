@@ -209,7 +209,9 @@ def main():
                             floor,
                             model,
                             opened=e.family.endswith("_cases") and bool(model.joints),
-                            fit=family in RECIPES.facets or family in MODULES.facets,
+                            fit=family in RECIPES.facets
+                            or family in MODULES.facets
+                            or e.name in ("dinner_fork", "butter_spreader"),
                         ),
                     )
                 )

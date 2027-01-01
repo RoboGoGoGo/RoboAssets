@@ -1,0 +1,63 @@
+id,previous_peer,current_peers,max_normalized_delta,group,finding
+ikea_10642332,ikea_00461379,ikea_30497923|ikea_30602306|ikea_40602320|ikea_80417311,0.0,1,"Round foot and sloping walls repeat across bowls and inverted food covers. Check cover orientation, shape and set count separately."
+ikea_30497923,ikea_00461379,ikea_10642332|ikea_30602306|ikea_40602320|ikea_80417311,0.0,1,"Round foot and sloping walls repeat across bowls and inverted food covers. Check cover orientation, shape and set count separately."
+ikea_30602306,ikea_00461379,ikea_10642332|ikea_30497923|ikea_40602320|ikea_80417311,0.0,1,"Round foot and sloping walls repeat across bowls and inverted food covers. Check cover orientation, shape and set count separately."
+ikea_40602320,ikea_00461379,ikea_10642332|ikea_30497923|ikea_30602306|ikea_80417311,0.0,1,"Round foot and sloping walls repeat across bowls and inverted food covers. Check cover orientation, shape and set count separately."
+ikea_80417311,ikea_00461379,ikea_10642332|ikea_30497923|ikea_30602306|ikea_40602320,0.0,1,"Round foot and sloping walls repeat across bowls and inverted food covers. Check cover orientation, shape and set count separately."
+ikea_30637725,ikea_00461379,ikea_50630577|ikea_70583711|ikea_80623405|ikea_90638430,0.0,2,Two round lobes and a narrow mouth repeat on vases and a watering insert. Check the insert stem and each vase profile.
+ikea_50630577,ikea_00461379,ikea_30637725|ikea_70583711|ikea_80623405|ikea_90638430,0.0,2,Two round lobes and a narrow mouth repeat on vases and a watering insert. Check the insert stem and each vase profile.
+ikea_70583711,ikea_00461379,ikea_30637725|ikea_50630577|ikea_80623405|ikea_90638430,0.0,2,Two round lobes and a narrow mouth repeat on vases and a watering insert. Check the insert stem and each vase profile.
+ikea_80623405,ikea_00461379,ikea_30637725|ikea_50630577|ikea_70583711|ikea_90638430,0.0,2,Two round lobes and a narrow mouth repeat on vases and a watering insert. Check the insert stem and each vase profile.
+ikea_90638430,ikea_00461379,ikea_30637725|ikea_50630577|ikea_70583711|ikea_80623405,0.0,2,Two round lobes and a narrow mouth repeat on vases and a watering insert. Check the insert stem and each vase profile.
+ikea_20617389,ikea_00461379,ikea_50343005|ikea_50594503|ikea_80585026,0.0,3,Shallow rim and flat center repeat on full size dinner plates and a coaster. Check the coaster lip and table set counts.
+ikea_50343005,ikea_00461379,ikea_20617389|ikea_50594503|ikea_80585026,0.0,3,Shallow rim and flat center repeat on full size dinner plates and a coaster. Check the coaster lip and table set counts.
+ikea_50594503,ikea_00461379,ikea_20617389|ikea_50343005|ikea_80585026,0.0,3,Shallow rim and flat center repeat on full size dinner plates and a coaster. Check the coaster lip and table set counts.
+ikea_80585026,ikea_00461379,ikea_20617389|ikea_50343005|ikea_50594503,0.0,3,Shallow rim and flat center repeat on full size dinner plates and a coaster. Check the coaster lip and table set counts.
+ikea_10531070,ikea_00461379,ikea_50633095|ikea_80531081,0.0,4,Rounded rectangular baking dishes and a shallow tray share the corners. Check the tray edge and the bowl depths.
+ikea_50633095,ikea_00461379,ikea_10531070|ikea_80531081,0.0,4,Rounded rectangular baking dishes and a shallow tray share the corners. Check the tray edge and the bowl depths.
+ikea_80531081,ikea_00461379,ikea_10531070|ikea_50633095,0.0,4,Rounded rectangular baking dishes and a shallow tray share the corners. Check the tray edge and the bowl depths.
+ikea_30598984,ikea_00461379,ikea_60604894|ikea_70612445,0.0,5,Hook sweep repeats at different widths. Check mounting points and the opening of the hanger connector.
+ikea_60604894,ikea_00461379,ikea_30598984|ikea_70612445,0.0,5,Hook sweep repeats at different widths. Check mounting points and the opening of the hanger connector.
+ikea_70612445,ikea_00461379,ikea_30598984|ikea_60604894,0.0,5,Hook sweep repeats at different widths. Check mounting points and the opening of the hanger connector.
+ikea_00461379,ikea_00567597,ikea_50620093,0.0,6,Both KALAS tumblers have the same flutes and dimensions. Each image represents one finish in a mixed set.
+ikea_50620093,ikea_00461379,ikea_00461379,0.0,6,Both KALAS tumblers have the same flutes and dimensions. Each image represents one finish in a mixed set.
+ikea_00567597,ikea_00461379,ikea_70313106,0.0,7,Both VARDAGEN glasses have the same panelled sides and dimensions. The difference is tint.
+ikea_70313106,ikea_00461379,ikea_00567597,0.0,7,Both VARDAGEN glasses have the same panelled sides and dimensions. The difference is tint.
+ikea_10570660,ikea_00461379,ikea_30592430,0.0,8,The flat serving plate and the wood tray share rounded corners and a raised rim. Check the rolled edges.
+ikea_30592430,ikea_00461379,ikea_10570660,0.0,8,The flat serving plate and the wood tray share rounded corners and a raised rim. Check the rolled edges.
+ikea_30607733,ikea_00461379,ikea_40621366,0.0,9,Two shallow dishes share a sloped rim. Check the transition from curved wall to flat center.
+ikea_40621366,ikea_00461379,ikea_30607733,0.0,9,Two shallow dishes share a sloped rim. Check the transition from curved wall to flat center.
+ikea_40605903,ikea_00461379,ikea_80605901,0.0,10,The two candle holders have simple vertical walls. Check the thickness and base separately.
+ikea_80605901,ikea_00461379,ikea_40605903,0.0,10,The two candle holders have simple vertical walls. Check the thickness and base separately.
+ikea_50645526,ikea_00461379,ikea_70645525,0.0,11,Two SVARTHÄTTA pots share circular bands and a foot ring at different sizes.
+ikea_70645525,ikea_00461379,ikea_50645526,0.0,11,Two SVARTHÄTTA pots share circular bands and a foot ring at different sizes.
+ikea_70278358,ikea_00461379,ikea_80092109,0.01352,12,Two clear tumblers have nearly matching tapers. Check the base step and rim on each.
+ikea_80092109,ikea_00461379,ikea_70278358,0.01352,12,Two clear tumblers have nearly matching tapers. Check the base step and rim on each.
+ikea_10289307,ikea_00461379,,,,Fluted pan with a broad base. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_20590506,ikea_00461379,,,,Turned candle holder with a narrow waist. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_20592440,ikea_00461379,,,,Tall cylindrical tumbler with a raised foot. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_30596720,ikea_00461379,,,,Straight glass with fine vertical ribs. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_40309304,ikea_00461379,,,,Stemless glass with shoulders. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_40567109,ikea_00461379,,,,Double ended glass holder. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_40618335,ikea_00461379,,,,Thick walled tumbler. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_50258323,ikea_00461379,,,,Glass with a slanted shoulder. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_50583712,ikea_00461379,,,,Four lobed vase. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_60175092,ikea_00461379,,,,Narrow straight vase. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_60592990,ikea_00461379,,,,Stacked cylinder. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_70586154,ikea_00461379,,,,Faceted glass with a small foot. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_70599585,ikea_00461379,,,,Fluted dark mold. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_70638228,ikea_00461379,,,,Oblong tapered planter. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_80094014,ikea_00461379,,,,Stepped nesting glass. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_80521930,ikea_00461379,,,,Funnel with a long spout. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_80573226,ikea_00461379,,,,Hexagonal felt pad. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+ikea_90596171,ikea_00461379,,,,Shouldered stoneware jar. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_baguette,ikea_00461379,,,,Scored baguette. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_banana,ikea_00461379,,,,Curved banana. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_beef_steak,ikea_00461379,,,,Ribeye steak. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_compression_spring,ikea_00461379,,,,Coil spring. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_croissant,ikea_00461379,,,,Layered crescent pastry. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_folded_towel,ikea_00461379,,,,Folded towel. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_potato,ikea_00461379,,,,Dimpled potato. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_spring_washer,ikea_00461379,,,,Split spring washer. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_sweet_potato,ikea_00461379,,,,Tapered sweet potato. The earlier match came from one bounding box. Comparing surface geometry cleared that match.
+pbr_tennis_ball,ikea_00461379,,,,Felt tennis ball. The earlier match came from one bounding box. Comparing surface geometry cleared that match.

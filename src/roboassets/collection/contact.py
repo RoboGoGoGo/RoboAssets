@@ -5,6 +5,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from .. import flatware
+
 
 def sectioned(name, part):
     # A saved older assembly can share a design ID. Match the new surface as well.
@@ -73,6 +75,8 @@ def _sections(name):
 
 
 def contact_parts(name, part):
+    if name in flatware.PRESSED:
+        return flatware.contacts(name, part)
     if not sectioned(name, part):
         return (part,)
     return _partition(name, part)

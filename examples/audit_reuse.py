@@ -19,6 +19,48 @@ GRIDS = {36: originals, 37: living, 38: habitat, 39: craft, 40: operate}
 STANDALONE = {"mount_socket", "slide_rail"}
 
 
+def released_previews(names):
+    """Read the same model previews as Studio without requiring a generated catalog."""
+    release = version("roboassets")
+    base = DOCS / f"studio-previews-{release}.zip"
+    details = DOCS / f"studio-details-{release}.zip"
+    tools = DOCS.parent / "studio/public/reviews/striking-studies.zip"
+    meshes = DOCS / f"studio-meshes-{release}.json.gz"
+    revision = sha256(meshes.read_bytes()).hexdigest().encode()
+    with ZipFile(base) as archive:
+        revised = (
+            "meshes.sha256" not in archive.namelist()
+            or archive.read("meshes.sha256").strip() != revision
+        )
+    if revised:
+        with ZipFile(details) as archive:
+            if archive.read("meshes.sha256").strip() != revision:
+                raise ValueError("Rebuild Studio's revised previews before auditing")
+
+    # A few products also ship with rooms. The packaged product, revised
+    # mesh and replacement tool images take precedence in that order.
+    packs = sorted(set(DOCS.glob(f"*-{release}.zip")) - {base, details})
+    paths = [base, *packs, *([details] if revised else []), tools]
+    sources = {}
+    for path in paths:
+        with ZipFile(path) as archive:
+            for member in archive.namelist():
+                if not member.endswith(".webp"):
+                    continue
+                key = Path(member).stem
+                if key in names:
+                    sources[key] = (path, member)
+    if missing := set(names) - sources.keys():
+        raise ValueError(f"Missing previews for {len(missing)} IDs, including {min(missing)}")
+    by_pack = {}
+    for key, (path, member) in sources.items():
+        by_pack.setdefault(path, []).append((key, member))
+    for path, entries in by_pack.items():
+        with ZipFile(path) as archive:
+            for key, member in entries:
+                yield key, archive.read(member)
+
+
 def grid_positions():
     positions = {}
     for batch, module in GRIDS.items():
@@ -82,6 +124,19 @@ def audit():
                     raise ValueError(f"Check repeated ID, preview or layout for {name}")
                 digests.add(digest)
                 coverage[name] = {"default_id": name, "manual_flag": "", "preview_sha256": digest}
+    # Preserve the original review of single-box models even where the
+    # comparison of actual surfaces has retired the old peer.
+    with (OUT / "single-surfaces.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            name = row["id"]
+            if bool(row["current_peers"]) != (name in matches):
+                raise ValueError(f"Recheck the sculpted surface for {name}")
+            if name not in matches:
+                coverage[name]["manual_flag"] = "previous box match"
+    # The older review records preserve their classifications and reasons.
+    # Hash the actual downloads after all subsequent replacements.
+    for name, data in released_previews(coverage):
+        coverage[name]["preview_sha256"] = sha256(data).hexdigest()
     designs = {t.default_id: t for t in ra.designs()}
     if (
         len(defaults) != len(inventory)

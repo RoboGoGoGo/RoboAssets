@@ -1,6 +1,9 @@
 import csv
+import io
 import json
+from hashlib import sha256
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
@@ -79,11 +82,27 @@ def test_preview_dismissal_does_not_clear_unrelated_flags():
     assert ra.catalog_status("cloth_grille_monitor_amp") == "grid"
 
 
+def test_all_preview_digests_follow_the_released_studio_packs():
+    from examples.audit_reuse import released_previews
+    from examples.screen_catalog import REVIEWS, preview_history, read
+
+    with ZipFile(REVIEWS / "reuse.zip") as archive:
+        rows = csv.DictReader(io.StringIO(archive.read("reuse.csv").decode()))
+        expected = {row["id"]: row["preview_sha256"] for row in rows}
+    actual = {name: sha256(data).hexdigest() for name, data in released_previews(expected)}
+    assert actual == expected
+    assert len(preview_history()) == len(read("remaining-previews.csv")) + 6
+    assert not any("picardie" in r["first"] for r in read("remaining-previews.csv"))
+
+
 def test_archive_review_notes_match_the_published_audits():
     from examples.archive_evidence import build
 
     notes = json.loads((ROOT / "studio/data/archive-evidence.json").read_text())
     assert notes == build()
+    assert "peer" not in notes["pbr_banana"]
+    assert "bounding box" in notes["pbr_banana"]["finding"]
+    assert notes["picardie_gray"]["reviewRevision"].startswith("4cc2660")
     assert notes["pbr_serving_tongs"]["gaps"] == [15.639, 0.839]
     assert "front-opening oven" in notes["pbr_dash_pizza_griddle"]["finding"]
 

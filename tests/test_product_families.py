@@ -42,6 +42,42 @@ def test_repeated_layouts_match_the_published_review():
     assert repeated == reviewed
 
 
+def test_single_surfaces_use_the_authored_shape():
+    from examples.audit_catalog import geometry, neighbors
+
+    # A slab, spring and fruit all have one visible record. Two KALAS
+    # finishes should match, unlike their unrelated neighbours.
+    groups = defaultdict(list)
+    for name in (
+        "cutting_board",
+        "pbr_compression_spring",
+        "pbr_banana",
+        "pbr_potato",
+        "pbr_sweet_potato",
+        "ikea_00461379",
+        "ikea_50620093",
+    ):
+        _, _, layout, coordinates = geometry(ra.load(name))
+        groups[layout].append((name, coordinates))
+    assert list(neighbors(groups)) == [("ikea_00461379", "ikea_50620093", 0.0)]
+    review = Path(__file__).parents[1] / "docs" / "reviews" / "single-surfaces.csv"
+    with review.open(encoding="utf8") as stream:
+        checked = {r["id"]: r for r in csv.DictReader(stream)}
+    audit = review.parents[1] / f"quality-{version('roboassets')}.zip"
+    found = defaultdict(dict)
+    with ZipFile(audit) as archive:
+        for pair in csv.DictReader(io.StringIO(archive.read("similar.csv").decode())):
+            a, b = pair["first"], pair["second"]
+            if a in checked or b in checked:
+                found[a][b] = found[b][a] = float(pair["max_normalized_delta"])
+    assert (len(checked), len(found)) == (62, 34)
+    for key, row in checked.items():
+        assert row["current_peers"] == "|".join(sorted(found[key]))
+        assert row["finding"]
+        if found[key]:
+            assert float(row["max_normalized_delta"]) == max(found[key].values())
+
+
 def test_distinct_designs_and_action_tags():
     count = 0
     originals = set()

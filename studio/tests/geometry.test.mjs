@@ -38,6 +38,41 @@ function load(name) {
     item.kind === "environment" ? { ...item, robot: "preset" } : item,
   );
 }
+test("stamped utensils preserve their raised grips and the open gaps between fork tines", async () => {
+  for (const name of ["dinner_fork", "butter_spreader"]) {
+    const { asset, assembly } = await instantiate(name);
+    const { model } = asset;
+    assert(model.compound);
+    assert.match(pythonCode(all.find((m) => m.name === name)), /fidelity="L1"/);
+    const proxy = model.parts.find((p) => p.collision);
+    const info = modelInfo[name];
+    assert.equal(info.grip_points_mm.length, 2);
+    assembly.apply({ ...rest, mode: "collision" });
+    const [piece] = [...assembly.names].find(
+      ([mesh, id]) => mesh.visible && id === proxy.name,
+    );
+    const mesh = new T.Mesh(piece.geometry);
+    mesh.position.copy(vector(proxy.center));
+    mesh.updateMatrixWorld();
+    const hit = (origin, axis) =>
+      new T.Raycaster(vector(origin), vector(axis)).intersectObject(mesh)[0];
+    for (const [x, y, z] of info.grip_points_mm) {
+      assert(z > 6);
+      const sign = Math.sign(x);
+      const point = hit([0.04 * sign, y / 1000, z / 1000], [-sign, 0, 0]);
+      near(point.point.x, x / 1000, 0.000002);
+      assert(!hit([0.04 * sign, y / 1000, 0.002], [-sign, 0, 0]));
+    }
+    if (name === "dinner_fork") {
+      for (const x of [-0.009, -0.003, 0.003, 0.009])
+        assert(hit([x, 0.075, 0.04], [0, 0, -1]));
+      for (const x of [-0.006, 0, 0.006])
+        assert(!hit([x, 0.075, 0.04], [0, 0, -1]));
+    }
+    mesh.material.dispose();
+    assembly.dispose();
+  }
+});
 test("each released Picardie has a hollow collider, matching capacity and translucent skin", () => {
   const glasses = Object.values(modelInfo).filter(
     (m) => m.design === "picardie",

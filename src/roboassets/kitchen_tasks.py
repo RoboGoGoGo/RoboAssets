@@ -49,6 +49,42 @@ def _fixture(fixture):
     return _case(0.61, fixture, "left") if fixture in ("cabinet", "drawers") else load(fixture)
 
 
+@dataclass(frozen=True)
+class _Pinch:
+    span: float
+    pad: tuple[float, float, float]
+    offset: tuple[float, float, float] = (0, 0, 0)
+    compression: float = 0.003
+
+
+def _fork(root, payload, item):
+    """Carry on the handle. The wider tines and the curved neck stay clear."""
+    from .exchange import mass_properties
+    from .grip import ParallelGrip
+    from .robot_xml import _convex_contacts, tensor
+
+    origin = item.bounds.mean(axis=0)
+    mass, center, inertia = mass_properties(item, item.parts)
+    ET.SubElement(
+        payload,
+        "inertial",
+        mass=str(mass),
+        pos=_vec(center - origin),
+        fullinertia=_vec(tensor(inertia)),
+    )
+    _convex_contacts(
+        item,
+        ET.SubElement(root, "asset"),
+        payload,
+        origin=origin,
+        solref=".003 1",
+        solimp=".95 .99 .0002",
+    )
+    grip = ParallelGrip().bind(item)
+    offset = np.mean((grip.left, grip.right), axis=0) - origin
+    return _Pinch(grip.span, (0.004, 0.012, 0.012), tuple(offset), 0.0012)
+
+
 def _scene(task):
     root = ET.Element("mujoco")
     ET.SubElement(root, "compiler", angle="radian")
@@ -121,7 +157,8 @@ def _scene(task):
                 (0.015, 0.46, 0.20),
             )
 
-    item = load(task.item)
+    fork = task.item == "dinner_fork"
+    item = load(task.item, fidelity="L1" if fork else "L0")
     w, d, h = item.bounds[1] - item.bounds[0]
     near = np.array([0, -0.1, top + h / 2])
     if fixture == "microwave":
@@ -130,19 +167,19 @@ def _scene(task):
     start, end = (far, near) if task.reverse else (near, far)
     payload = ET.SubElement(world, "body", name="payload", pos=_vec(start))
     ET.SubElement(payload, "freejoint", name="free")
-    shape = (
-        ("box", _vec((w / 2, d / 2, h / 2)))
-        if task.item in ("whole_milk", "dinner_fork")
-        else ("cylinder", _vec((w / 2, h / 2)))
-    )
-    ET.SubElement(
-        payload,
-        "geom",
-        name="article",
-        type=shape[0],
-        size=shape[1],
-        mass=str(sum(b.mass for b in item.parts)),
-    )
+    if fork:
+        pinch = _fork(root, payload, item)
+    else:
+        pinch = _Pinch(w, (0.016, 0.032, min(0.048, h * 0.68)))
+        carton = task.item == "whole_milk"
+        ET.SubElement(
+            payload,
+            "geom",
+            name="article",
+            type="box" if carton else "cylinder",
+            size=_vec((w / 2, d / 2, h / 2) if carton else (w / 2, h / 2)),
+            mass=str(sum(b.mass for b in item.parts)),
+        )
     for side in ("pad_left", "pad_right"):
         pad = ET.SubElement(world, "body", name=side, gravcomp="1")
         for axis, vector in zip("xyz", np.eye(3), strict=True):
@@ -155,31 +192,32 @@ def _scene(task):
             pad,
             side,
             (0, 0, 0),
-            (0.016, 0.032, min(0.048, h * 0.68)),
+            pinch.pad,
             mass=".10",
             condim="4",
-            friction="1.6 .006 .001",
+            friction=".8 .002 .0001" if fork else "1.6 .006 .001",
             solref=".003 1",
         )
-    return ET.tostring(root, encoding="unicode"), joint, start, end, w, h
+    return ET.tostring(root, encoding="unicode"), joint, start, end, pinch, h
 
 
 def trial(key, *, grip=True):
     import mujoco as mj
 
     task = TASKS[key]
-    xml, joint, start, end, w, h = _scene(task)
+    xml, joint, start, end, pinch, _ = _scene(task)
     model = mj.MjModel.from_xml_string(xml)
     data = mj.MjData(model)
     drawer = task.fixture == "drawers"
     if drawer:
         start[1] -= joint.travel
-    open_width = w + 0.04
-    hold = w - 0.003 if grip else open_width
+    open_width = pinch.span + 0.04
+    hold = pinch.span - pinch.compression if grip else open_width
 
     def target(point, width):
-        delta = np.array([width / 2 + 0.008, 0, 0])
-        return np.r_[point - delta, point + delta]
+        center = point + pinch.offset
+        delta = np.array([(width + pinch.pad[0]) / 2, 0, 0])
+        return np.r_[center - delta, center + delta]
 
     high = max(start[2], end[2]) + 0.16
     above = np.array([0, -0.92, high])
@@ -191,7 +229,8 @@ def trial(key, *, grip=True):
     peak = start[2]
     held = 0
     collision = set()
-    ids = [model.geom(n).id for n in ("article", "pad_left", "pad_right")]
+    articles = set(np.flatnonzero(model.geom_bodyid == model.body("payload").id))
+    pads = {model.geom(n).id for n in ("pad_left", "pad_right")}
 
     def move(label, p, width, steps, *, closing=False):
         nonlocal peak, held
@@ -209,17 +248,17 @@ def trial(key, *, grip=True):
                 continue
             contacts = set()
             for a, b in data.contact.geom:
-                if a == ids[0]:
+                if a in articles:
                     contacts.add(b)
-                elif b == ids[0]:
+                elif b in articles:
                     contacts.add(a)
-                elif a in ids[1:] or b in ids[1:]:
+                elif a in pads or b in pads:
                     collision.add((model.geom(a).name, model.geom(b).name))
             if closing:
                 for other in contacts:
                     if model.geom_bodyid[other] == model.body("moving").id:
                         collision.add(("article", model.geom(other).name))
-            both = all(n in contacts for n in ids[1:])
+            both = pads <= contacts
             peak = max(peak, payload.xpos[2])
             if both and payload.xpos[2] > start[2] + 0.02:
                 held += 1
@@ -275,7 +314,7 @@ def trial(key, *, grip=True):
     error = float(np.linalg.norm(payload.xpos - end))
     support = model.geom(task.surface if task.reverse else "landing").id
     settled = (
-        any(set(pair) == {support, ids[0]} for pair in data.contact.geom)
+        any(support in pair and articles.intersection(pair) for pair in data.contact.geom)
         and np.linalg.norm(data.joint("free").qvel) < 0.02
     )
     success = bool(

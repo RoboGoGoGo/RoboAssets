@@ -1,4 +1,5 @@
 import { hasSurfaceGrasp } from "./surfaceGrasps";
+import { inModelStrip } from "./objectTypes";
 import { useMemo } from "react";
 import { defaultWidth } from "../../browser/designs";
 import checks from "../data/geometry-checks.json";
@@ -25,6 +26,7 @@ type Note = {
   peer?: string;
   delta?: number;
   iou?: number;
+  reviewRevision?: string;
   gaps?: number[];
   recipeCount?: number;
   finding?: string;
@@ -185,7 +187,8 @@ export function ReviewNote({
       aria-label={active ? "Product review" : "Extended model review"}
     >
       <h2>
-        {active ? "Active" : "Extended"} · {reasons[reason]}
+        {active ? "Active" : "Extended"} ·{" "}
+        {note?.reviewRevision ? "Earlier preview comparison" : reasons[reason]}
       </h2>
       {active && (
         <p>
@@ -195,7 +198,7 @@ export function ReviewNote({
             : "No simulated device controls."}
         </p>
       )}
-      {variants && (
+      {variants && (widths || !inModelStrip(item.name, variants)) && (
         <label className="field">
           {active ? "Product variant" : "Model variant"} · {variants.length}{" "}
           entries
@@ -222,7 +225,11 @@ export function ReviewNote({
           </select>
         </label>
       )}
-      <p>{note?.finding || holds[reason]}</p>
+      <p>
+        {note?.reviewRevision
+          ? "Earlier previews were similar. These images show the updated models."
+          : note?.finding || holds[reason]}
+      </p>
       {note?.recipeCount && (
         <p>{format(note.recipeCount)} models share this construction method.</p>
       )}
@@ -247,7 +254,11 @@ export function ReviewNote({
         <>
           <p>
             {note.iou !== undefined
-              ? (reason === "preview" ? "Preview silhouette" : "Scan surface") +
+              ? (note.reviewRevision
+                  ? "Original preview silhouette"
+                  : reason === "preview"
+                    ? "Preview silhouette"
+                    : "Scan surface") +
                 " overlap " +
                 format(note.iou * 100) +
                 "%"
@@ -276,7 +287,7 @@ export function ReviewNote({
         </>
       )}
       {(active || reason === "review") && <GeometryCheck item={item} />}
-      <p>{guidance[reason]}</p>
+      {!note?.reviewRevision && <p>{guidance[reason]}</p>}
       {reason === "props" && item.pack && (
         <a className="link-text" download href={catalog.base + item.pack}>
           Download this pack of 45 props

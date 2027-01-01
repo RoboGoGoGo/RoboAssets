@@ -22,6 +22,20 @@ def read(name):
 REVIEWS_FILE = STATUS.with_name("active_reviews.json")
 
 
+def preview_history():
+    """Reproduce the review decisions, keeping superseded comparisons identifiable."""
+    current = read("remaining-previews.csv")
+    replaced = read("replaced-previews.csv")
+    reviewed = {r["id"] for r in read("real-products.csv") if r["reason"] == "preview"}
+    seen = {frozenset((r["first"], r["second"])) for r in current}
+    for row in replaced:
+        pair = frozenset((row["first"], row["second"]))
+        if len(pair) != 2 or pair in seen or not pair <= reviewed or not row["review_revision"]:
+            raise ValueError(f"Check replaced preview evidence for {sorted(pair)}")
+        seen.add(pair)
+    return current + replaced
+
+
 def screening_results():
     with ZipFile(REVIEWS / "reuse.zip") as archive:
         rows = list(csv.DictReader(io.StringIO(archive.read("reuse.csv").decode())))
@@ -38,7 +52,7 @@ def screening_results():
     dismissed = {
         (r["first"], r["second"]) for r in read("preview-dismissals.csv") if r["distinction"]
     }
-    for row in read("remaining-previews.csv"):
+    for row in preview_history():
         pair = (row["first"], row["second"])
         if pair in dismissed:
             dismissed.remove(pair)

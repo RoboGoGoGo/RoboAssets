@@ -334,6 +334,10 @@ def _pressed_front(size, retro):
 
 
 def shells(asset):
+    from . import flatware
+
+    if asset.name in flatware.PRESSED:
+        return flatware.shells(asset)
     if asset.name in PICARDIE:
         return {
             p.name: (*fluted_mesh(p.profile), p.finish)

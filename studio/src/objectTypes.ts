@@ -17,3 +17,14 @@ export const objectDetails = (id: string) =>
   Object.hasOwn(details, id) ? details[id] : undefined;
 export const objectModels = (type: string) =>
   Object.hasOwn(groups, type) ? groups[type] : [];
+
+// A produce group links to whole specimens with separate keys and downloads.
+export function inModelStrip(id: string, choices: readonly string[]) {
+  const type = objectType(id);
+  return (
+    !!type &&
+    Object.hasOwn(registry.objects, type) &&
+    objectModels(type).length > 1 &&
+    choices.every((name) => objectType(name) === type)
+  );
+}

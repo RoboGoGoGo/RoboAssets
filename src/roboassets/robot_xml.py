@@ -26,7 +26,30 @@ def _rgba(p):
     return vec([*(np.array(p.finish.rgb) / 255), 1])
 
 
+def _convex_contacts(asset, meshes, body, *, origin=None, **attrs):
+    """Write the native collision pieces relative to the chosen body origin."""
+    _, solid = body_frame(asset)
+    friction = next(p.friction for p in asset.parts if p.collision)
+    center = solid.center if origin is None else solid.center - origin
+    for i, (vertices, *_) in enumerate(solid.parts):
+        name = f"convex_{i}"
+        node(meshes, "mesh", name=name, vertex=vec((vertices @ solid.axes.T + center).ravel()))
+        node(
+            body,
+            "geom",
+            type="mesh",
+            mesh=name,
+            group="3",
+            rgba="0 0 0 0",
+            friction=vec((friction, 0.005, 0.0001)),
+            **attrs,
+        )
+
+
 def _mjcf(a):
+    from . import flatware
+
+    stamped = flatware.shells(a) if a.name in flatware.PRESSED else {}
     root = ET.Element("mujoco", model=a.name)
     node(root, "compiler", angle="radian", inertiafromgeom="false")
     meshes = node(root, "asset")
@@ -66,8 +89,10 @@ def _mjcf(a):
                     if collision
                     else {"rgba": _rgba(p), "contype": "0", "conaffinity": "0", "group": "2"}
                 )
-                if (p.profile or a.specimen) and not collision:
-                    if a.specimen:
+                if (p.profile or a.specimen or p.name in stamped) and not collision:
+                    if p.name in stamped:
+                        vertices, faces, normals, _ = stamped[p.name]
+                    elif a.specimen:
                         from .fruit_surface import surface
 
                         vertices, faces, normals, *_ = surface(a.specimen, p, coarse=True)
@@ -101,22 +126,7 @@ def _mjcf(a):
                     **attrs,
                 )
         if precise:
-            _, solid = body_frame(a)
-            friction = next(p.friction for p in parts if p.collision)
-            for i, (v, *_) in enumerate(solid.parts):
-                name = f"convex_{i}"
-                node(
-                    meshes, "mesh", name=name, vertex=vec((v @ solid.axes.T + solid.center).ravel())
-                )
-                node(
-                    body,
-                    "geom",
-                    type="mesh",
-                    mesh=name,
-                    group="3",
-                    rgba="0 0 0 0",
-                    friction=vec((friction, 0.005, 0.0001)),
-                )
+            _convex_contacts(a, meshes, body)
         for site in a.sites:
             p = next((p for p in parts if p.name == site.part), None)
             if p:

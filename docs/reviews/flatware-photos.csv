@@ -1,0 +1,7 @@
+id,sku,photo,sha256,scope,fit,silhouette_iou
+dinner_fork,267020005,https://www.webstaurantstore.com/images/products/extra_large/369489/2378224.jpg,1d921d9bad58050b8511040dff6aa967d1dff9912e517b05e46b413ed5660374,individual,direct,0.94111
+dinner_fork,267020005,https://cdnimg.webstaurantstore.com/images/products/extra_large/369489/2378225.jpg,7e7679037763c4bf16ed85947109e27a64283a28d662435b35387d58b0f1f595,individual,direct,0.90998
+butter_spreader,267320009,https://cdnimg.webstaurantstore.com/images/products/xxl/359915/2560002.jpg,08c8d6de55b12ef92177a2e7095f16797f8ccbe109a7659ad8afff65e60a4010,individual,mirrored,0.94898
+butter_spreader,267320009,https://cdnimg.webstaurantstore.com/images/products/xxl/359915/2571006.jpg,67d168cc5072ea202f8488b789dc38add1919fc7d87e5a11e721ead160ee14c7,individual,,
+butter_spreader,267320009,https://cdnimg.webstaurantstore.com/images/products/xxl/359915/2571101.jpg,8a39b364193a2c84ef468410d23443559471f730bbb64783ed48fba9f098014e,within product line,,
+butter_spreader,267320009,https://cdnimg.webstaurantstore.com/images/products/xxl/359915/2568681.jpg,628fdbf21421d7cd0b0acba3cd54ec05cfb048cdac61489d7efecde01d6f5310,within product line,,
