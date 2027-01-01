@@ -9246,7 +9246,7 @@
   },
   "pbr_sweet_corn": {
     "model": "pbr_sweet_corn",
-    "object_type": null,
+    "object_type": "sweet_corn",
     "family": "market_food",
     "size_mm": [
       49.0,

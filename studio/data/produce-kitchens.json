@@ -243,5 +243,12 @@
     "density": "cluttered",
     "slot": "pbr_carrot",
     "swap": true
+  },
+  "sweet_corn": {
+    "seed": 442165,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "avocado",
+    "swap": false
   }
 }

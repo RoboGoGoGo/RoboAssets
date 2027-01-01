@@ -4849,6 +4849,81 @@
         "glb": "f9e0fab244d9322759da037ef72dbf4ea3e26b7ed35f14244a0eefba48b98c15",
         "ggg": "65af2f02b26c40f3c762bcaaad2e6f2c1bebe263168fc7ad6a61a5c67f9240d6"
       }
+    },
+    "gold_standard": {
+      "key": "gold_standard",
+      "label": "Gold Standard yellow sweet corn",
+      "food": "sweet_corn",
+      "state": "whole",
+      "shape": "tapered_ear",
+      "color": "yellow",
+      "size_mm": [
+        46,
+        46,
+        199
+      ],
+      "mass_g": 239,
+      "grip_width_mm": 46,
+      "grip_height_mm": 69.65,
+      "source": "estimated",
+      "aliases": [
+        "pbr_sweet_corn"
+      ],
+      "roughness": 0.26,
+      "sha256": {
+        "glb": "af6bafb0570cda7dd859e0be0f61904d837af254168423f29abd5f39c89b309a",
+        "ggg": "0660b7f1d032a571837765e586555fe593df9ded6fa9f1a3f5cdbf278a951e95"
+      }
+    },
+    "temptress": {
+      "key": "temptress",
+      "label": "Temptress bicolor sweet corn",
+      "food": "sweet_corn",
+      "state": "whole",
+      "shape": "filled_ear",
+      "color": "bicolor",
+      "size_mm": [
+        48,
+        48,
+        194
+      ],
+      "mass_g": 277,
+      "grip_width_mm": 48,
+      "grip_height_mm": 73.72,
+      "source": "estimated",
+      "aliases": [
+        "pbr_sweet_corn"
+      ],
+      "roughness": 0.25,
+      "sha256": {
+        "glb": "91645d8e40bb22c9a3eb1b94dbbefccdf4f9c34efdcf923c189b8245b663d89b",
+        "ggg": "da07c5169a9b7ee00984aaa7558227d547d0d353acfa207615673a231a61a907"
+      }
+    },
+    "diamond_mine": {
+      "key": "diamond_mine",
+      "label": "Diamond Mine white sweet corn",
+      "food": "sweet_corn",
+      "state": "whole",
+      "shape": "pearl_ear",
+      "color": "white",
+      "size_mm": [
+        47,
+        47,
+        197
+      ],
+      "mass_g": 252,
+      "grip_width_mm": 47,
+      "grip_height_mm": 51.22,
+      "source": "estimated",
+      "aliases": [
+        "pbr_sweet_corn"
+      ],
+      "roughness": 0.22,
+      "sha256": {
+        "glb": "6b49de0f9857a944a2b2cd4a2b1f4d18c3756d90d6fdc9776b8c347cf1661464",
+        "ggg": "0dfca378ac69ba49b7f1065eed5f9889ee39b3633991d1ccb95cf3bab12b4dfd"
+      }
     }
   },
   "slots": {
@@ -5035,6 +5110,11 @@
       "ginger_hand",
       "young_ginger",
       "ginger_knuckle"
+    ],
+    "pbr_sweet_corn": [
+      "gold_standard",
+      "temptress",
+      "diamond_mine"
     ]
   }
 }

@@ -32,6 +32,7 @@ from . import (
     root_surface,
     squash_surface,
     stone_surface,
+    sweet_corn_surface,
     sweet_potato_surface,
     tomato_surface,
 )
@@ -51,6 +52,9 @@ class _Surface:
 
 
 _SURFACES = {
+    "sweet_corn": _Surface(
+        sweet_corn_surface.bend, sweet_corn_surface.skin, texture_size=(896, 512)
+    ),
     "ginger": _Surface(ginger_surface.bend, ginger_surface.skin, texture_size=(512, 512)),
     "banana": _Surface(banana_surface.bend, banana_surface.skin, texture_size=(768, 416)),
     "cucumber": _Surface(cucumber_surface.bend, cucumber_surface.skin, texture_size=(800, 384)),
@@ -148,6 +152,8 @@ def _skin(recipe, spec, part, phase, coarse):
     if not coarse:
         profile = fruit_skin.smooth(profile)
     sides = 36 if coarse else 96
+    if spec.food == "sweet_corn":
+        profile, sides = sweet_corn_surface.grid(spec, profile, coarse)
     if spec.key == "ripe_passion":
         # Sample the folded rind with enough points between adjacent creases.
         profile = fruit_skin.smooth(profile)

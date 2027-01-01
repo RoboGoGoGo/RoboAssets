@@ -139,3 +139,17 @@ The [mixed bunches](https://www.melissas.com/products/banana-sampler) informed t
 | `ginger_knuckle` | 79 × 37 × 33 | 37 | 55 g | [A single knuckle](https://thegreengrocer.co.uk/product/ginger/) with a gentle bend, rounded tip and narrower cut end. |
 
 The main root rests on a shallow flat. The two hands have separate collision shapes for the shoots. A 12 mm pad can pass between them at the marked grip. Use the full width including shoots for a shelf and the narrower central span for the jaws. The visible surfaces overlap at the joins, so the review records the volume of their union. The shoots stay attached during handling.
+
+## Sweet corn
+
+[Inspect in Models](http://localhost:3019/?id=pbr_sweet_corn) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=gold_standard) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=442165&stock=produce&density=cluttered&pick.avocado=gold_standard&focus=avocado)
+
+![Yellow, bicolor and white ears shucked and shown to scale](reviews/sweet_corn.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `gold_standard` | 46 × 46 × 199 | 46 | 239 g | [Gold Standard](https://www.crookham.com/products/US/sweet-corn-fresh-market) has 18 yellow rows and tapers early toward a small tip. |
+| `temptress` | 48 × 48 × 194 | 48 | 277 g | [Temptress](https://www.crookham.com/products/US/sweet-corn-fresh-market) has a blunt end and 16 rows with white kernels distributed among the yellow. |
+| `diamond_mine` | 47 × 47 × 197 | 47 | 252 g | [Diamond Mine](https://www.crookham.com/products/US/sweet-corn-fresh-market) has 16 close-set white rows and a longer stalk remnant. |
+
+The [grower’s variety table](https://www.crookham.com/products/us/data-sweet-corn-fresh-market) gives typical diameters, lengths and row counts. We modeled shucked ears near the listed 20 cm length with a trimmed stalk for an upright resting pose. The grooves deform the mesh in both camera resolutions. The gripper sees the outer envelope, and individual kernels remain attached.

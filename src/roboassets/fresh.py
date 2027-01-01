@@ -191,6 +191,9 @@ _ITEMS = (
     Specimen("ginger_hand", "Mature ginger hand", "ginger", "branched_hand", "tan", 32, 36, 0, 120, (193, 151, 103), 0.63),
     Specimen("young_ginger", "Young ginger", "ginger", "pink_rhizome", "cream", 27, 31, 0, 72, (230, 208, 154), 0.44),
     Specimen("ginger_knuckle", "Ginger knuckle", "ginger", "short_rhizome", "gold", 37, 33, 0, 55, (202, 167, 110), 0.56),
+    Specimen("gold_standard", "Gold Standard yellow sweet corn", "sweet_corn", "tapered_ear", "yellow", 46, 199, 0, 239, (249, 188, 39), 0.26, 18),
+    Specimen("temptress", "Temptress bicolor sweet corn", "sweet_corn", "filled_ear", "bicolor", 48, 194, 0, 277, (248, 192, 40), 0.25, 16),
+    Specimen("diamond_mine", "Diamond Mine white sweet corn", "sweet_corn", "pearl_ear", "white", 47, 197, 0, 252, (235, 227, 197), 0.22, 16),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

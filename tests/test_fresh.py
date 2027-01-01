@@ -300,6 +300,19 @@ def test_ginger_shoots_join_the_root_and_clear_the_grip(item):
             assert np.min(abs(skin[:, 0] * 1000 - center)) > 6
 
 
+@pytest.mark.parametrize("item", ra.alternatives("sweet_corn"), ids=lambda s: s.key)
+def test_corn_kernel_rows_reach_the_grip_in_both_camera_meshes(item):
+    skin = item.build().parts[1]
+    for coarse in (True, False):
+        points = (surface(item.key, skin, coarse)[0] + skin.center) * 1000
+        # Ignore the duplicated meridian at the end of this UV ring.
+        ring = points[abs(points[:, 2] - item.grip_height_mm) < 1e-5][:-1]
+        r = np.linalg.norm(ring[:, :2], axis=1)
+        grooves = (r < np.roll(r, 1)) & (r <= np.roll(r, -1))
+        assert np.count_nonzero(grooves) == item.ribs
+        assert 0.95 < np.ptp(r) < 1.5
+
+
 def test_bent_mango_exchange_keeps_the_sections_and_their_offsets(tmp_path):
     pytest.importorskip("robophysics")
     spec = ra.specimen_info("ataulfo")

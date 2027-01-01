@@ -1089,11 +1089,6 @@
     "slot": "sponge",
     "density": "everyday"
   },
-  "pbr_sweet_corn": {
-    "seed": 340927,
-    "slot": "avocado",
-    "density": "everyday"
-  },
   "pbr_swivel_peeler": {
     "seed": 320043,
     "slot": "drawers_2__drawer_1_bottom__82_m73",
