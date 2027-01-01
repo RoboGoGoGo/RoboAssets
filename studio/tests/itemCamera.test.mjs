@@ -70,7 +70,8 @@ function checkView(root, item, fixture, aspect) {
   }
   // The door guard stays in the scene in front of the bottom of the wrapper.
   assert(
-    pixels > 0 && visible / pixels >= 0.75,
+    pixels > 0 &&
+      visible / pixels >= (item.userData.carrier === "door" ? 0.75 : 0.99),
     item.name + " visible " + visible + "/" + pixels,
   );
 }
@@ -138,6 +139,9 @@ test("Find item keeps the selected model visible inside its real compartment", a
     for (const id of [
       "dinner_fork",
       "bowl",
+      "ketchup",
+      "iced_coffee",
+      "corn_flakes_85mm",
       "ice_cube_tray",
       "almond_milk_60mm",
       "pbr_olipop_lemon_lime",

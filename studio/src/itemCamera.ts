@@ -146,6 +146,22 @@ export function frameKitchenItem(
     }
   }
 
+  if (shelf && !storageDoor(carrier)) {
+    // A low neighbor can sit between every pair of inset corners. Check
+    // across the bottom of the object as well as up its exposed sides.
+    for (const offset of [-0.48, -0.24, 0, 0.24, 0.48]) {
+      for (const z of [-0.48, -0.24, 0, 0.24, 0.48]) {
+        probes.push(new T.Vector3(offset, -0.48, z).multiply(size).add(target));
+      }
+      for (const end of [-0.48, 0.48]) {
+        probes.push(
+          new T.Vector3(end, offset, 0).multiply(size).add(target),
+          new T.Vector3(0, offset, end).multiply(size).add(target),
+        );
+      }
+    }
+  }
+
   const blockers = obstacles(root, item, target, span);
   const hit = new T.Vector3();
   const ray = new T.Raycaster();
@@ -167,7 +183,18 @@ export function frameKitchenItem(
     [0, 0.045, 1],
   ];
   let best = Infinity;
-  for (const [i, dir] of [...views, ...close].entries()) {
+  // On a crowded shelf a closer wide-angle lens can fit between items.
+  // Leave door-rack labels facing the viewer from the aisle.
+  const wide =
+    shelf && !storageDoor(carrier)
+      ? [
+          [0, 0.37, 1],
+          [0, 0.74, 1],
+          [0, 1, 0.24],
+        ]
+      : [];
+  for (const [i, dir] of [...views, ...close, ...wide].entries()) {
+    const zoom = i < views.length + close.length ? 1 : 0.58;
     const aim = new T.Vector3(...dir);
     if (storageDoor(carrier) && aim.y > aim.z) continue;
     aim.transformDirection((fixture ?? item).matrixWorld);
@@ -184,7 +211,8 @@ export function frameKitchenItem(
           Math.abs(c.dot(up)),
         );
         return (
-          c.dot(aim) + Math.max(camera.near + 0.003, projected / (fill * tan))
+          c.dot(aim) +
+          Math.max(camera.near + 0.003, (zoom * projected) / (fill * tan))
         );
       }),
     );
@@ -226,7 +254,7 @@ export function frameKitchenItem(
     const width = Math.max(
       ...corners.map((c) => Math.abs(c.dot(right)) / (distance - c.dot(aim))),
     );
-    camera.zoom = Math.min(1, (0.8 * tan * camera.aspect) / width);
+    camera.zoom = Math.min(zoom, (0.8 * tan * camera.aspect) / width);
     best = score;
     if (best === 0) break;
   }
