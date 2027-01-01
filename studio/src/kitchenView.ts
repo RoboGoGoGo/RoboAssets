@@ -535,6 +535,7 @@ export function kitchenView(
   let focused: { name: string; fixture?: string } | undefined;
   function resetLens() {
     focused = undefined;
+    camera.near = 0.02;
     camera.zoom = 1;
     camera.updateProjectionMatrix();
   }

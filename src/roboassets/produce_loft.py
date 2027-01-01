@@ -122,10 +122,14 @@ class Loft:
         # different rings. Retain the two finger sites and support plane.
         x, y, z = points.T
         length, _ = self.axes(spec)
-        pos, r, c = np.asarray(smooth(self.rows)).T
+        pos, _, c = np.asarray(smooth(self.rows)).T
         along = (station * 1000 / length + 0.5) * 100
         shift = np.interp(along, pos, c)
-        center, scale = self.transverse(spec, np.interp(along, pos, r), shift)
+        # The two cap centres affect the cubic tangents of the first
+        # and last rings. Use the actual meridian when limiting the bend.
+        path = ((0, 0), *((t, r) for t, r, _ in self.rows), (100, 0))
+        stations, radii = np.asarray(smooth(path))[3:-3].T
+        center, scale = self.transverse(spec, np.interp(along, stations, radii), shift)
         side = x * (200 * scale / spec.diameter_mm)
         if self.axis == "z":
             return np.column_stack((center / 1000 + side, y, z))
@@ -176,5 +180,8 @@ LOFTS = {
     "english_long": Loft(273, "x", ((0, 15, 10), (1, 51, 9), (3, 76, 7), (8, 90, 4), (15, 94, 2), (27, 97, -1), (39, 99, -1), (50, 100, 0), (64, 98, -2), (74, 96, -2), (84, 91, 2), (91, 85, 9), (96, 71, 12), (98, 49, 14), (99, 19, 14), (100, 11, 15))),
     "garden_slicing": Loft(209, "x", ((0, 12, 5), (2, 49, 4), (5, 70, 3), (10, 84, 1), (19, 96, 0), (33, 99, -1), (45, 100, 0), (56, 96, -4), (68, 94, -6), (78, 93, -6), (86, 87, -7), (93, 72, -8), (97, 49, -9), (98, 26, -10), (100, 9, -12))),
     "snacking": Loft(117, "x", ((0, 9, 12), (2, 47, 11), (6, 74, 6), (13, 91, 3), (25, 98, 1), (36, 100, 0), (47, 99, -1), (59, 97, -3), (73, 93, -6), (82, 85, -8), (90, 77, -11), (95, 61, -14), (98, 38, -16), (99, 18, -18), (100, 13, -16))),
+    "arched_banana": Loft(198, "x", ((0, 12, 133), (1.2, 17, 132), (2, 22, 128), (4, 48, 111), (8, 69, 86), (13, 81, 59), (20, 90, 33), (28, 96, 12), (37, 99, 1), (44, 100, 0), (51, 98, -2), (61, 98, 7), (70, 96, 28), (77, 94, 56), (82, 89, 85), (86, 78, 117), (89, 61, 149), (91, 43, 181), (94, 40, 215), (97, 40, 249), (99, 42, 267), (100, 39, 270))),
+    "small_banana": Loft(112, "x", ((0, 11, 57), (2, 18, 57), (4, 41, 53), (9, 69, 43), (16, 86, 26), (25, 96, 11), (36, 99, 0), (44, 100, -1), (52, 98, -3), (63, 98, 2), (71, 96, 13), (78, 87, 31), (84, 72, 56), (88, 52, 82), (91, 36, 105), (96, 30, 139), (99, 38, 158), (100, 36, 163))),
+    "thick_banana": Loft(158, "x", ((0, 9, 78), (1.5, 19, 75), (3, 46, 71), (7, 69, 58), (13, 84, 42), (21, 92, 22), (30, 98, 6), (39, 100, 0), (48, 99, -1), (59, 98, -2), (69, 95, 9), (78, 91, 28), (85, 83, 60), (90, 65, 94), (93, 42, 117), (97, 31, 145), (99, 37, 159), (100, 35, 166))),
 }
 # fmt: on

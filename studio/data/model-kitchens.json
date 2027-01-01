@@ -599,11 +599,6 @@
     "slot": "slotted_spatula",
     "density": "everyday"
   },
-  "pbr_banana": {
-    "seed": 12738,
-    "slot": "pbr_carrot",
-    "density": "everyday"
-  },
   "pbr_batikbotia_mug": {
     "seed": 353067,
     "slot": "cortado_mug",

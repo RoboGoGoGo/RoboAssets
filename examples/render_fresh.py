@@ -38,8 +38,9 @@ def render(renderer, spec, destination=DIRECTORY, *, review_dir=None):
     height = spec.size_mm[2] / 1000
     center = np.array([0, 0, height * 0.47])
     scale = max(spec.size_mm) / 1000
-    # A single long root can use the full width of the landscape thumbnail.
-    if spec.size_mm[0] > 2.5 * max(spec.size_mm[1:]):
+    # Use the width of the landscape thumbnail for long produce. Studio
+    # compares the thumbnails at a common scale within each family.
+    if all(s.size_mm[0] > 2.25 * max(s.size_mm[1:]) for s in ra.alternatives(spec.food)):
         scale *= 0.78
 
     def check_views(directory, light, views, *, floor, distance, margin):

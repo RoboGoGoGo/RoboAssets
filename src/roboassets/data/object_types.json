@@ -683,6 +683,9 @@
       "avocado",
       "hass_avocado"
     ],
+    "banana": [
+      "pbr_banana"
+    ],
     "beetroot": [
       "beetroot"
     ],

@@ -251,6 +251,28 @@ def test_elliptical_contacts_distinguish_grip_from_length(item):
         assert item.key not in ra.variants_for(item.food, max_size_mm=size)
 
 
+@pytest.mark.parametrize("item", ra.alternatives("banana"), ids=lambda s: s.key)
+def test_banana_collision_leaves_room_under_both_ends(item):
+    pytest.importorskip("robophysics")
+    from roboassets.solids import body_frame
+
+    pose, hull = body_frame(item.build())
+
+    # An 8 mm bead on the board clears both tips. A single convex hull of
+    # the entire body would fill the inside of the bend above the middle.
+    def distance(fraction, height):
+        world = np.array([fraction * item.size_mm[0], 0, height]) / 1000
+        local = pose[:3, :3].T @ (world - pose[:3, 3])
+        return hull.distance(local)[0] * 1000
+
+    for end in (-0.45, 0.45):
+        assert distance(end, 4) > 4
+    assert distance(0.03, 4) < 0
+    ends = item.loft.coordinates(item)[[0, -1]]
+    chord_height = ends[:, :, 2].max(axis=1).mean() * 1000
+    assert distance(0, chord_height) > 4
+
+
 def test_bent_mango_exchange_keeps_the_sections_and_their_offsets(tmp_path):
     pytest.importorskip("robophysics")
     spec = ra.specimen_info("ataulfo")

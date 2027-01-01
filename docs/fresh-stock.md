@@ -111,3 +111,17 @@ The sellers’ descriptions give length ranges or typical lengths. Width, height
 | `picolino` | 117 × 34 × 33 | 34 | 79 g | [Picolino](https://www.johnnyseeds.com/featured/greenhouse-performers/greenhouse-cucumbers/picolino-organic-f1-cucumber-seed-3542G.html?cgid=greenhouse-cucumbers) with a compact body, a clipped stem and a light blossom end |
 
 The [shop photograph](https://thegreengrocer.co.uk/product/cucumber/) shows longer fruit for comparison. All three fall within the growers’ stated length ranges. Other measurements are estimates. Even though the longest is more than twice the length of the shortest, they all fit the same full-size shelf placement. Surface bumps and peel ribs are visual details.
+
+## Bananas
+
+[Inspect in Models](http://localhost:3019/?id=pbr_banana) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=yellow_banana) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=432807&stock=produce&density=cluttered&pick.pbr_cucumber=yellow_banana&focus=pbr_cucumber)
+
+![Three curved whole bananas on the same plane](reviews/banana.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `yellow_banana` | 198 × 38 × 78 | 38 | 153 g | [Yellow banana](https://thegreengrocer.co.uk/product/bananas/) with a raised stalk, five twisted facets and dry blossom cap |
+| `baby_banana` | 112 × 31 × 46 | 31 | 55 g | [Baby banana](https://www.melissas.com/products/baby-bananas) with a short lower arc, golden skin and more pronounced freckles |
+| `red_banana` | 158 × 46 × 67 | 46 | 174 g | [Red banana](https://www.melissas.com/products/red-bananas) with a thick neck, copper-red skin and olive blossom end |
+
+The [mixed bunches](https://www.melissas.com/products/banana-sampler) informed the relative size, skin tone and curvature of each type. Each model is one unpeeled fruit. The segmented L1 body leaves space under the tips and above the inner curve. An 8 mm bead fits below both ends on the board and halfway along a straight line between the tops of the two ends. The L0 box fills that space.

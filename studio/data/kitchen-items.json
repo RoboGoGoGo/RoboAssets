@@ -4576,7 +4576,7 @@
   },
   "pbr_banana": {
     "model": "pbr_banana",
-    "object_type": null,
+    "object_type": "banana",
     "family": "market_food",
     "size_mm": [
       209.0,

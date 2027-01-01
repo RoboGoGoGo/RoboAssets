@@ -108,6 +108,9 @@ export function frameKitchenItem(
   box.getCenter(target);
   const size = box.getSize(new T.Vector3());
   const span = Math.max(size.x, size.y, size.z);
+  // The room is normalized before inspection. A fixed room-scale near
+  // plane can slice away several centimetres of a neighboring object.
+  camera.near = Math.min(0.02, Math.max(0.0008, span * 0.06));
   const carrier = item.userData.carrier ?? "";
   const hob = fixture?.name === "oven";
   const shelf = !!fixture && !hob;
@@ -123,21 +126,38 @@ export function frameKitchenItem(
     target,
     ...corners.map((c) => target.clone().addScaledVector(c, 0.9)),
   ];
+  const low = size.y < 0.26 * span;
   for (const axis of ["x", "y", "z"] as const) {
     if (size[axis] < 0.3 * span) continue;
-    for (const sign of [-1, 1]) {
+    // Thin produce can disappear behind another fruit between the corners.
+    const samples =
+      low && size[axis] === span
+        ? [-0.39, -0.29, -0.19, -0.09, 0.09, 0.19, 0.29, 0.39]
+        : [-0.22, 0.22];
+    for (const offset of samples) {
       const point = target.clone();
-      point[axis] += sign * 0.22 * size[axis];
+      point[axis] += offset * size[axis];
       probes.push(point);
+      if (low && size[axis] === span) {
+        const lower = point.clone();
+        lower.y -= 0.36 * size.y;
+        probes.push(lower);
+      }
     }
   }
 
   const blockers = obstacles(root, item, target, span);
   const hit = new T.Vector3();
   const ray = new T.Raycaster();
-  ray.near = camera.near;
+  // A camera inside an adjacent apple only sees the backs of its faces.
+  // Check both sides, including the space before the near plane, without
+  // changing the materials a user sees in the room.
+  const blocker = new T.Mesh(
+    undefined,
+    new T.MeshBasicMaterial({ side: T.DoubleSide }),
+  );
   const tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
-  const views = directions(carrier, shelf, hob, size.y < 0.26 * span);
+  const views = directions(carrier, shelf, hob, low);
   // When large foreground items block the aisle, try a close view into
   // the compartment. Fit all corners including handles at their true scale.
   const close = [
@@ -169,7 +189,15 @@ export function frameKitchenItem(
       }),
     );
     const eye = target.clone().addScaledVector(aim, distance);
-    let score = 0;
+    // Give the lens room at the edge of the frame, too. An enclosing
+    // cabinet can contain both points in its box, so test it by ray.
+    let score = blockers.some(
+      ({ bounds }) =>
+        !bounds.containsPoint(target) &&
+        bounds.distanceToPoint(eye) < camera.near * 1.6,
+    )
+      ? 1.5
+      : 0;
     for (const point of probes) {
       if (score >= best) break;
       ray.ray.origin.copy(eye);
@@ -177,13 +205,17 @@ export function frameKitchenItem(
       ray.far = ray.ray.direction.length();
       ray.ray.direction.normalize();
       if (
-        blockers.some(
-          ({ mesh, bounds }) =>
-            ray.ray.intersectBox(bounds, hit) &&
-            (bounds.containsPoint(eye) ||
-              hit.distanceToSquared(eye) < ray.far ** 2) &&
-            ray.intersectObject(mesh, false).length,
-        )
+        blockers.some(({ mesh, bounds }) => {
+          if (!ray.ray.intersectBox(bounds, hit)) return false;
+          if (
+            !bounds.containsPoint(eye) &&
+            hit.distanceToSquared(eye) >= ray.far ** 2
+          )
+            return false;
+          blocker.geometry = mesh.geometry;
+          blocker.matrixWorld.copy(mesh.matrixWorld);
+          return ray.intersectObject(blocker, false).length > 0;
+        })
       )
         score += point === target ? 4 : 1;
     }
