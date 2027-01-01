@@ -14225,7 +14225,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_idealisk_sifter` | 158 × 109 × 94 | 105 | free | — | kitchen | grasp, place | — | [IKEA IDEALISK Flour sifter](https://www.ikea.com/us/en/p/idealisk-flour-sifter-stainless-steel-30578132/) |
 | `pbr_baktider_muffin_pan` | 344 × 228 × 32 | 180 | free | — | kitchen | grasp, place | — | [IKEA BAKTIDER Muffin mold](https://www.ikea.com/us/en/p/baktider-muffin-mold-light-beige-10633078/) |
 | `pbr_svartabborre_tray_stand` | 270 × 254 × 330 | 1265 | free | — | kitchen | grasp, place | — | [IKEA SVARTABBORRE Baking sheet rack](https://www.ikea.com/us/en/p/svartabborre-baking-sheet-rack-foldable-black-70599482/) |
-| `pbr_vardagen_dough_whisk` | 97 × 24 × 261 | 105 | free | — | kitchen | grasp, place | — | [IKEA VARDAGEN Dough whisk](https://www.ikea.com/us/en/p/vardagen-dough-whisk-stainless-steel-beech-40601165/) |
+| `pbr_vardagen_dough_whisk` | 96.89 × 259.64 × 30.31 | 91 | free | — | kitchen | grasp, place, mix | — | [IKEA VARDAGEN Dough whisk](https://www.ikea.com/us/en/p/vardagen-dough-whisk-stainless-steel-beech-40601165/) |
 | `pbr_koncis_whisk` | 76.78 × 303.98 × 75.38 | 78 | free | — | kitchen | grasp, place, whisk | — | [IKEA KONCIS Whisk](https://www.ikea.com/us/en/p/koncis-whisk-stainless-steel-50578193/) |
 | `pbr_bandslatting_proofing_basket` | 228 × 228 × 103 | 180 | free | — | kitchen | grasp, place | — | [IKEA BANDSLÄTTING Bread basket](https://www.ikea.com/us/en/p/bandslaetting-bread-basket-rattan-60603489/) |
 | `pbr_lyckad_loaf_dish` | 288 × 185 × 65 | 1240 | free | — | kitchen | grasp, place | — | [IKEA LYCKAD Baking/serving dish](https://www.ikea.com/us/en/p/lyckad-baking-serving-dish-set-of-2-light-beige-red-brown-10607951/) |

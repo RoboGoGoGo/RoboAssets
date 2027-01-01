@@ -5,12 +5,14 @@ from functools import lru_cache
 import numpy as np
 
 from .cheese_planes import FRANMARA, KONCIS, PLANES
+from .dough_whisk import VARDAGEN as DOUGH_WHISK
 from .ladles import LADLES
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
 from .whisks import WHISKS
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | frozenset(WHISKS)
+WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS
 
 
 def is_recorded(asset):
@@ -24,7 +26,7 @@ def is_recorded(asset):
 def recorded(name):
     from . import ladles
 
-    if name in WHISKS:
+    if name in WHISK_TOOLS:
         from . import baking, kitchen
         from .objects200 import MASS
         from .parts import Model
@@ -81,7 +83,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name in WHISKS:
+    if name == DOUGH_WHISK:
+        from .dough_whisk import blocks
+
+        yield from blocks()
+    elif name in WHISKS:
         from .whisks import blocks
 
         yield from blocks(name)

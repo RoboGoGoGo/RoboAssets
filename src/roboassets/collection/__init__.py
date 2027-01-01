@@ -138,7 +138,10 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import cheese_planes, ladles, scoops, whisks
+    from . import cheese_planes, dough_whisk, ladles, scoops, whisks
+
+    if name == dough_whisk.VARDAGEN:
+        return dough_whisk.recipe()
 
     if name in whisks.WHISKS:
         return whisks.recipe(name)
@@ -169,7 +172,7 @@ def recipe(name):
 
             cls = Access if variant.basis in ACCESS200 else Cabinet
             return ikea.fixture(name, cls, ARTICULATED[name][2])
-        if variant.basis in whisks.WHISKS:
+        if variant.basis in whisks.WHISKS or variant.basis == dough_whisk.VARDAGEN:
             # These presets were fitted to the original upright envelopes.
             from .tool_contact import recorded
 

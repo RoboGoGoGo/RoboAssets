@@ -89,6 +89,7 @@ export function waterSurface(
     | "quantum"
     | "particles"
     | "levels"
+    | "fluid"
     | "changedSides"
   >,
 ) {
@@ -136,8 +137,8 @@ export function waterSurface(
           new Float32Array(capacity * 3),
           3,
         ).setUsage(T.DynamicDrawUsage),
-        left: new T.Color(0x185ba0),
-        right: new T.Color(0x7ce8e1),
+        left: new T.Color(data.fluid === "batter" ? 0xffe2a4 : 0x185ba0),
+        right: new T.Color(data.fluid === "batter" ? 0x77331f : 0x7ce8e1),
       }
     : undefined;
   if (tracer) geometry.setAttribute("color", tracer.colors);

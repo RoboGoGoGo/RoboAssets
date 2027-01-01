@@ -52,11 +52,12 @@ export async function createWaterView(
     new T.MeshPhysicalMaterial({
       color: data.changedSides ? 0xffffff : 0x7cd2ec,
       vertexColors: !!data.changedSides,
-      roughness: 0.105,
-      transmission: data.changedSides ? 0.33 : 0.53,
+      roughness: data.fluid === "batter" ? 0.36 : 0.105,
+      transmission:
+        data.fluid === "batter" ? 0 : data.changedSides ? 0.33 : 0.53,
       thickness: 0.028,
       ior: 1.333,
-      envMapIntensity: 1.42,
+      envMapIntensity: data.fluid === "batter" ? 0.88 : 1.42,
     }),
   );
   water.frustumCulled = false;

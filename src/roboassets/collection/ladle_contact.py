@@ -72,9 +72,9 @@ def _taper(d, y, *, heel=False, collar=False):
         yield rings[i : i + 2]
 
 
-def _grip(d):
+def _grip(d, *, collar=True):
     cy = d.length - d.eye
-    if d.name == VARDAGEN:
+    if collar and d.name == VARDAGEN:
         yield from _taper(d, d.grip_start + np.array([-12, 0]), collar=True)
     radius = d.bore - (1 if d.name == HJALTE else 0)
     yield from _taper(

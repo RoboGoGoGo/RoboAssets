@@ -1,4 +1,4 @@
-"""Build the on-demand Studio replays from solved water and rigid-body positions."""
+"""Build the on-demand Studio replays from solved fluid and rigid-body positions."""
 
 import argparse
 import hashlib
@@ -16,11 +16,11 @@ from whisk_water import BOWL, changed_sides, whisk
 import roboassets as ra
 from roboassets.collection.ladle_contact import Cavity
 from roboassets.collection.ladles import LADLES
-from roboassets.collection.whisks import WHISKS
+from roboassets.collection.tool_contact import DOUGH_WHISK, WHISK_TOOLS
 from roboassets.exchange import _glb
 from roboassets.glassware import PICARDIE
 
-MODELS = (*LADLES, *PICARDIE, *WHISKS)
+MODELS = (*LADLES, *PICARDIE, *sorted(WHISK_TOOLS))
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
 STEP = 0.02
 QUANTUM = 0.00025
@@ -43,7 +43,7 @@ def capture(name):
         held, outside = scene.volumes()
         volume.append([*held.values(), outside])
 
-    simulate = whisk if name in WHISKS else serve if name in LADLES else pour
+    simulate = whisk if name in WHISK_TOOLS else serve if name in LADLES else pour
     scene = simulate(name, record)
     keys = [*scene.volumes()[0], "outside"]
     return {"time": time, "x": x, "poses": poses, "volume": volume, "keys": keys}
@@ -53,7 +53,7 @@ def archive(name, *, time, x, poses, volume, keys):
     """Quantize the positions, keeping the measured volumes separate and exact."""
     if name not in MODELS:
         raise ValueError(f"No guided water test for {name!r}")
-    if name in WHISKS:
+    if name in WHISK_TOOLS:
         held, n = "whisk", 131
         actors = {"bowl": BOWL, held: name}
     elif name in LADLES:
@@ -90,7 +90,7 @@ def archive(name, *, time, x, poses, volume, keys):
     ):
         raise ValueError("Particle counts and recorded volumes disagree")
     ul = ul.astype("int64")
-    if name in WHISKS:
+    if name in WHISK_TOOLS:
         if tuple(keys) != ("bowl", "outside") or ul[0, 0] == 0:
             raise ValueError("Expected a filled mixing bowl")
     elif ul[-1, list(keys).index("receiver")] == 0:
@@ -114,8 +114,10 @@ def archive(name, *, time, x, poses, volume, keys):
         "quantum": QUANTUM,
         "particles": q.shape[1],
     }
-    if name in WHISKS:
+    if name in WHISK_TOOLS:
         meta["changedSides"] = changed_sides(x, poses).round(2).tolist()
+    if name == DOUGH_WHISK:
+        meta["fluid"] = "batter"
     if name in LADLES:
         cavity = Cavity(ra.simulation_asset(name))
         meta["cavity"] = {
@@ -153,7 +155,13 @@ def publish(name, raw, studio=STUDIO):
     target = directory / (name + ".zip")
     target.write_bytes(raw)
     data[name] = {
-        "action": "Whisk" if name in WHISKS else "Serve" if name in LADLES else "Pour",
+        "action": "Mix"
+        if name == DOUGH_WHISK
+        else "Whisk"
+        if name in WHISK_TOOLS
+        else "Serve"
+        if name in LADLES
+        else "Pour",
         "sha256": hashlib.sha256(raw).hexdigest(),
     }
     index.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")

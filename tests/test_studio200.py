@@ -148,6 +148,8 @@ def test_contact_and_reset(name):
         expected.add("blade")
     if name in {"pbr_balloon_whisk", "pbr_koncis_whisk"}:
         expected.add("crown")
+    if name == "pbr_vardagen_dough_whisk":
+        expected.add("hoop")
     assert set(start) == expected
     world = ra.make_world([obj])
     world.step(steps=150)

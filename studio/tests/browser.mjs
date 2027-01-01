@@ -945,11 +945,13 @@ try {
     ["ikea_40581474", "Serve", "109.375"],
     ["picardie_highball", "Pour", "225.125"],
     ["pbr_koncis_whisk", "Whisk", "41.5%"],
+    ["pbr_vardagen_dough_whisk", "Mix", "14.6%"],
   ]) {
     await view(id, water);
     const archive = "/water/" + id + ".zip";
     assert.ok(!paths.includes(archive));
-    await button(action + " water", water).click();
+    const fluid = action === "Mix" ? "batter" : "water";
+    await button(action + " " + fluid, water).click();
     const time = range("Replay time", water);
     assert.equal(await time.inputValue(), "0");
     assert.ok(paths.includes(archive));
@@ -958,10 +960,10 @@ try {
     assert.ok(
       (await water.locator(".water-volumes").innerText()).includes(final),
     );
-    await button("Reset water replay", water).click();
+    await button("Reset " + fluid + " replay", water).click();
     assert.equal(await time.inputValue(), "0");
     await noOverflow(water);
-    await audit(action + " water", water);
+    await audit(action + " " + fluid, water);
     await water.keyboard.press("Escape");
     await time.waitFor({ state: "detached" });
     await water.setViewportSize({ width: 352, height: 758 });

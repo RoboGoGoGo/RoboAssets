@@ -43,6 +43,43 @@ def _join(strips):
     return vertices, mapping.ravel()[np.vstack(indices)]
 
 
+def _turn(profile, sides):
+    y, r = np.asarray(profile).T
+    phase = np.arange(sides) * (2 * np.pi / sides)
+    x = r[:, None] * np.cos(phase)
+    return np.stack((x, np.broadcast_to(y[:, None], x.shape), -r[:, None] * np.sin(phase)), axis=-1)
+
+
+def _wire(t, diameter, normal, coarse, *, closed=False):
+    """Round sections perpendicular to a bent centerline."""
+    direction = np.diff(t, axis=0)
+    direction /= np.linalg.norm(direction, axis=1)[:, None]
+    tangent = np.vstack((direction[0], direction[:-1] + direction[1:], direction[-1]))
+    if closed:
+        tangent[0] = tangent[-1] = direction[0] + direction[-1]
+    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+    u = np.cross(tangent, normal)
+    u /= np.linalg.norm(u, axis=1)[:, None]
+    v = np.cross(tangent, u)
+    angle = np.linspace(0, 2 * np.pi, 8 if coarse else 16, endpoint=False)
+    if coarse and not closed:
+        # Intersect successive cylinders at the plane bisecting each bend.
+        # Passing the rim to the next segment keeps every side exactly planar.
+        rim = (np.cos(angle)[:, None] * u[0] + np.sin(angle)[:, None] * v[0]) * diameter * 0.5
+        rings = [t[0] + rim]
+        for p, axis, mid in zip(t[1:], direction, tangent[1:], strict=True):
+            rim -= np.outer(rim @ mid, axis) / (axis @ mid)
+            rings.append(p + rim)
+            j = len(rings) - 1
+            if j < len(direction):
+                out = direction[j]
+                rim -= np.outer(rim @ out, out)
+        return np.asarray(rings)
+    return t[:, None, :] + diameter * 0.5 * (
+        np.cos(angle)[None, :, None] * u[:, None, :] + np.sin(angle)[None, :, None] * v[:, None, :]
+    )
+
+
 def _rim(n):
     a = np.arange(4 * n) * np.pi / (2 * n) - 3 * np.pi / 4
     circle = np.column_stack([np.cos(a), np.sin(a)])

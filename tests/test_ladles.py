@@ -11,7 +11,14 @@ from roboassets.collection.cheese_planes import FRANMARA, PLANES
 from roboassets.collection.ladle_contact import Cavity
 from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
 from roboassets.collection.scoops import SCOOPS
-from roboassets.collection.tool_contact import TOOLS, contact_mesh, recorded, scale, shells
+from roboassets.collection.tool_contact import (
+    DOUGH_WHISK,
+    TOOLS,
+    contact_mesh,
+    recorded,
+    scale,
+    shells,
+)
 from roboassets.collection.visual import kitchen_surfaces
 from roboassets.collection.whisks import WHISKS
 from roboassets.exchange import portable_shapes
@@ -179,6 +186,7 @@ def test_native_landing_and_reset(name):
         (SCOOPS, 4, -1, 0.0319),
         (tuple(PLANES), 3, 1, 0.0126),
         (tuple(WHISKS), 4, 1, 0.006),
+        ((DOUGH_WHISK,), 4, 1, 0.028),
     ],
 )
 def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap):

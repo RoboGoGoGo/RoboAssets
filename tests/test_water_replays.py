@@ -11,13 +11,13 @@ import pytest
 
 import roboassets as ra
 from roboassets.collection.ladles import LADLES
-from roboassets.collection.whisks import WHISKS
+from roboassets.collection.tool_contact import DOUGH_WHISK, WHISK_TOOLS
 from roboassets.glassware import PICARDIE
 from roboassets.solids import body_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 WATER = ROOT / "studio" / "public" / "water"
-MODELS = (*PICARDIE, *LADLES, *WHISKS)
+MODELS = (*PICARDIE, *LADLES, *sorted(WHISK_TOOLS))
 
 
 def _record(name):
@@ -33,13 +33,20 @@ def test_water_replay_catalog_matches_the_reviewed_meshes():
         ("glassware", "model", "model_sha256"),
         ("ladles", "id", "glb_sha256"),
         ("whisks", "id", "glb_sha256"),
+        ("dough-whisk", "id", "glb_sha256"),
     ]:
         with (ROOT / "docs/reviews" / (file + ".csv")).open() as f:
             models.update({row[key]: row[digest] for row in csv.DictReader(f)})
     for name, info in release.items():
         data = _record(name)
         assert info["action"] == (
-            "Whisk" if name in WHISKS else "Serve" if name in LADLES else "Pour"
+            "Mix"
+            if name == DOUGH_WHISK
+            else "Whisk"
+            if name in WHISK_TOOLS
+            else "Serve"
+            if name in LADLES
+            else "Pour"
         )
         assert info["sha256"] == hashlib.sha256((WATER / (name + ".zip")).read_bytes()).hexdigest()
         assert data["model"] == name and data["mesh"] == models[name]
@@ -49,7 +56,7 @@ def test_water_replay_catalog_matches_the_reviewed_meshes():
 def test_replay_particles_and_transfer(name):
     data = _record(name)
     assert data["step"] == 0.02 and data["quantum"] == 0.00025
-    count = 131 if name in WHISKS else 181 if name in LADLES else 166
+    count = 131 if name in WHISK_TOOLS else 181 if name in LADLES else 166
     vessels = set(data["bodies"]) - {"whisk"}
     assert set(data["columns"]) == {*vessels, "outside"}
     assert len(data["volume"]) == len(data["levels"]) == len(data["poses"]) == count
@@ -66,7 +73,7 @@ def test_replay_particles_and_transfer(name):
     assert np.all(v >= 0) and np.all(v % 125 == 0)
     assert np.all(v.sum(1) == data["particles"] * 125)
     amounts = dict(zip(data["columns"], v.T, strict=True))
-    if name in WHISKS:
+    if name in WHISK_TOOLS:
         assert data["held"] == "whisk" and data["bodies"] == ["bowl", "whisk"]
         assert np.all(amounts["bowl"] == 955_000) and not amounts["outside"].any()
         # Independently re-count tracer particles in the bowl's local frame.
@@ -78,7 +85,9 @@ def test_replay_particles_and_transfer(name):
         opposite = np.mean(signs[:, tracked] * signs[0, tracked] < 0, axis=1) * 100
         # Replay positions are quantized to 0.25 mm. The readout is sampled before rounding.
         np.testing.assert_allclose(data["changedSides"], opposite, atol=0.35, rtol=0)
-        assert data["changedSides"][0] == 0 and max(data["changedSides"]) > 35
+        assert data.get("fluid", "water") == ("batter" if name == DOUGH_WHISK else "water")
+        assert data["changedSides"][0] == 0
+        assert max(data["changedSides"]) > (5 if name == DOUGH_WHISK else 35)
         return
     held = amounts[data["held"]]
     received = amounts["receiver"]

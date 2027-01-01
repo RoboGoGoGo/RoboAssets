@@ -90,7 +90,9 @@ for (const name of Object.keys(index)) {
     if (data.held === "whisk") {
       assert.equal(data.changedSides.length, data.frames);
       assert.equal(data.changedSides[0], 0);
-      assert.ok(data.changedSides.at(-1) > 25);
+      const batter = name === "pbr_vardagen_dough_whisk";
+      assert.equal(data.fluid === "batter", batter);
+      assert.ok(data.changedSides.at(-1) > (batter ? 10 : 25));
       assert.ok(
         data.volume.every((v) => v[data.columns.indexOf("bowl")] === amount),
       );

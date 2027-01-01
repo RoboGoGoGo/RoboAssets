@@ -19,6 +19,10 @@
     "action": "Serve",
     "sha256": "f3d6f370ed55446b37348fbc04ad9e83845d3d130b16f57cee6291270f22fa34"
   },
+  "pbr_vardagen_dough_whisk": {
+    "action": "Mix",
+    "sha256": "fbba04548765540fdb7f14b7c88cb211633f5d34b311912199be82c5e5afe7e2"
+  },
   "picardie_1038": {
     "action": "Pour",
     "sha256": "29c0ecf63bf270e760e552a5927efc91e5de71fd4e9dd728c169b0aa579bfa7d"

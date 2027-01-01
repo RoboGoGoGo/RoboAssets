@@ -10,6 +10,8 @@ Open the [OXO](http://localhost:3019/?id=pbr_balloon_whisk) or [KONCIS](http://l
 
 The [comparison with a still bowl](whisks.md#water-motion) uses the same starting fill. A rigid wire cage drives this motion. The grid is too coarse to resolve flow around a single wire. The test measures bulk movement and cannot predict aeration, whisk efficiency or performance in batter.
 
+Choose **Mix batter** on [VARDAGEN](http://localhost:3019/?id=pbr_vardagen_dough_whisk) to see the same guided motion in a more viscous liquid. The [batter trial](dough-whisk.md) uses constant viscosity. The cream and brown colors mark the two initial halves of a single fluid.
+
 ## What arrived in the receiving bowl
 
 All volumes below are in mL. The starting value counts water in the source bowl or glass before the lift. Each ladle starts empty. These are model results for one path per object. They are sensitive to both the shape and the motion.
@@ -50,7 +52,7 @@ Use `all` for the three ladles or the six glasses. The [whisk example](../exampl
 
 ## Rebuild a replay
 
-Install the Studio dependencies and use a Node release that supports `--experimental-strip-types`. The following command overwrites that model's zip and updates the [manifest](../studio/data/water.json). It runs the solver and can take several minutes. Use `all` to regenerate all eleven.
+Install the Studio dependencies and use a Node release that supports `--experimental-strip-types`. The following command overwrites that model's zip and updates the [manifest](../studio/data/water.json). It runs the solver and can take several minutes. Use `all` to regenerate the eleven water trials and one batter trial.
 
 ```sh
 python examples/export_water.py ikea_40581474

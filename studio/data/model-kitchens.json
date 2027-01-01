@@ -1114,6 +1114,11 @@
     "slot": "pbr_cast_iron_skillet",
     "density": "everyday"
   },
+  "pbr_vardagen_dough_whisk": {
+    "seed": 294490,
+    "slot": "pbr_balloon_whisk",
+    "density": "everyday"
+  },
   "pbr_whole_chicken": {
     "seed": 22968,
     "slot": "refrigerator_top_freezer__ceiling_partition__m145_0",

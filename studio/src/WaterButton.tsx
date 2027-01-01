@@ -1,4 +1,5 @@
 import {
+  Blend,
   Droplets,
   LoaderCircle,
   Pause,
@@ -33,8 +34,8 @@ export function WaterButton(props: Props) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
-        <Droplets size={16} />
-        {demo.action} water
+        {demo.action === "Mix" ? <Blend size={16} /> : <Droplets size={16} />}
+        {demo.action} {demo.action === "Mix" ? "batter" : "water"}
       </button>
       {open && <Replay {...props} close={() => setOpen(false)} />}
     </>
@@ -42,6 +43,10 @@ export function WaterButton(props: Props) {
 }
 
 function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
+  const operation = waterDemo(name)?.action;
+  const fluid = operation === "Mix" ? "batter" : "water";
+  const tool =
+    operation === "Serve" ? "ladle" : operation === "Pour" ? "glass" : "whisk";
   const dialog = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [control, setControl] = useState<WaterController>();
@@ -58,7 +63,7 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
       if (signal.aborted) return;
       controller.abort();
       setControl(undefined);
-      setError("Water replay unavailable. Reload this model and try again.");
+      setError("Replay unavailable. Reload this model and try again.");
     }
     target.addEventListener("webglcontextlost", fail, { signal });
     import("./waterView")
@@ -103,27 +108,21 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
         <div>
           <strong id="water-title">{title}</strong>
           <span>
-            Water simulation · Guided{" "}
-            {capture?.held ??
-              (waterDemo(name)?.action === "Whisk"
-                ? "whisk"
-                : waterDemo(name)?.action === "Serve"
-                  ? "ladle"
-                  : "glass")}{" "}
-            · Half speed
+            {fluid === "batter" ? "Batter approximation" : "Water simulation"} ·
+            Guided {capture?.held ?? tool} · Half speed
           </span>
         </div>
         <button
           type="button"
           className="icon"
-          aria-label="Close water replay"
+          aria-label={`Close ${fluid} replay`}
           onClick={close}
         >
           <X size={19} />
         </button>
       </div>
       <div className="water-view">
-        <canvas ref={canvas} aria-label={"3D water replay for " + title} />
+        <canvas ref={canvas} aria-label={`3D ${fluid} replay for ${title}`} />
         {control ? (
           <button
             className="btn"
@@ -138,7 +137,7 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
             {error || (
               <>
                 <LoaderCircle className="spin" size={17} />
-                Loading water simulation…
+                Loading {fluid} simulation…
               </>
             )}
           </span>
@@ -153,7 +152,7 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
               aria-label={
                 done && !playing
                   ? "Replay from start"
-                  : action + " water replay"
+                  : `${action} ${fluid} replay`
               }
               title={action}
             >
@@ -163,7 +162,7 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
               className="icon"
               onClick={() => control.seek(0)}
               title="Return to start"
-              aria-label="Reset water replay"
+              aria-label={`Reset ${fluid} replay`}
             >
               <RotateCcw size={17} />
             </button>
@@ -205,9 +204,11 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
             )}
           </dl>
           <p className="water-note">
-            {capture.changedSides
-              ? "Blue and turquoise mark where the water started. Changed sides counts particles now in the opposite half of the bowl. Drag to orbit or zoom."
-              : "Drag to orbit and zoom to inspect. Outside includes droplets in the air. Volumes use the recorded particles. The blue surface is smoothed for visibility."}
+            {capture.fluid === "batter"
+              ? "Cream and brown mark the starting halves. Changed sides counts particles now across the center. This model uses constant viscosity. Drag to orbit or zoom."
+              : capture.changedSides
+                ? "Blue and turquoise mark where the water started. Changed sides counts particles now in the opposite half of the bowl. Drag to orbit or zoom."
+                : "Drag to orbit and zoom to inspect. Outside includes droplets in the air. Volumes use the recorded particles. The blue surface is smoothed for visibility."}
           </p>
         </>
       )}

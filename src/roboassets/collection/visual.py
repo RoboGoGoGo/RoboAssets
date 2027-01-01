@@ -226,6 +226,13 @@ def tiles(kind):
         grain = noise(5, 137)
         shade = 0.063 * grain + 0.065 * cloud - 0.11 * np.maximum(0, np.sin(veins)) ** 8
         height = 0.055 * grain
+    elif kind == "beech":
+        # Small, elongated rays and close longitudinal grain on the turned grip.
+        flecks = np.clip((noise(86, 164) - 1.57) * 2.6, 0, 1)
+        fiber = noise(8, 214)
+        band = noise(4, 22)
+        shade = 0.046 * fiber + 0.037 * band + 0.016 * cloud + 0.018 * fine - 0.37 * flecks
+        height = 0.026 * fiber + 0.01 * grit - 0.07 * flecks
     elif kind in ("veneer", "softwood", "heartwood"):
         # Gently bend the annual rings along the cut, then layer finer fibers
         # across them. Periodic fields keep adjacent UV tiles continuous.
@@ -405,7 +412,7 @@ def visual(shape, part):
     ids, axis = keys.T
     p = mesh.vertices[ids]
     uv = np.take_along_axis(p, np.array(((1, 2), (0, 2), (0, 1)))[axis], axis=1)
-    if kind in ("wood", "veneer", "softwood", "heartwood"):
+    if kind in ("wood", "veneer", "softwood", "heartwood", "beech"):
         # Run the grain down the long axis of rails, legs and handles.
         axes = np.array(((1, 2), (0, 2), (0, 1)))[axis]
         along = np.argmax(shape.size)

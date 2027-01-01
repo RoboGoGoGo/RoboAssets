@@ -56,6 +56,22 @@ def test_evidence_for_every_published_id():
         assert set(ra.configurations(next(iter(ids)))) == ids
 
 
+def test_kitchen_model_definitions_link_to_the_current_construction():
+    from roboassets.collection import cheese_planes, dough_whisk, ladles, whisks
+    from roboassets.glassware import PICARDIE
+
+    groups = {
+        "collection/cheese_planes.py": cheese_planes.PLANES,
+        "collection/dough_whisk.py": (dough_whisk.VARDAGEN,),
+        "collection/whisks.py": whisks.WHISKS,
+        "collection/ladles.py": ladles.LADLES,
+        "glassware.py": PICARDIE,
+    }
+    for source, names in groups.items():
+        for name in names:
+            assert ra.quality(name).definition == source
+
+
 def test_related_models_do_not_inherit_a_retail_identity():
     assert ra.quality("mustard_jar_90mm").grade == "Q1"
     for name in ra.configurations("mustard_jar_90mm"):

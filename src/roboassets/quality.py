@@ -10,6 +10,7 @@ from . import flatware
 from . import library as lib
 from .collection.ladles import LADLES
 from .consumer import CONSUMER
+from .glassware import PICARDIE
 from .library import Product, product
 from .variants import design_for, designs
 
@@ -131,6 +132,14 @@ def _definition(t):
     name = t.default_id
     from .collection.scoops import IDEALISK, UPPFYLLD
 
+    if name in lib.WHISKS:
+        return "collection/whisks.py"
+    if name == lib.DOUGH_WHISK:
+        return "collection/dough_whisk.py"
+    if name in lib.PLANES:
+        return "collection/cheese_planes.py"
+    if name in PICARDIE:
+        return "glassware.py"
     if name == UPPFYLLD:
         return "collection/uppfylld.py"
     if name == IDEALISK:

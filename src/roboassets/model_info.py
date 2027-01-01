@@ -3,6 +3,7 @@
 from math import dist
 
 from . import captures
+from .collection import dough_whisk
 from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
@@ -198,6 +199,11 @@ def item_info(asset):
         **(
             WHISKS[asset.name].metadata(factor)
             if factor is not None and asset.name in WHISKS
+            else {}
+        ),
+        **(
+            dough_whisk.metadata(factor)
+            if factor is not None and asset.name == dough_whisk.VARDAGEN
             else {}
         ),
         **({"cookware": pan.metadata()} if pan else {}),

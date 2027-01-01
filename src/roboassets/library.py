@@ -9,6 +9,7 @@ from importlib.resources import files
 
 from . import appliances, catalog, imported, powered, refrigerators, softgoods, workbench, workspace
 from .collection.cheese_planes import PLANES
+from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.whisks import WHISKS
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
@@ -181,6 +182,8 @@ def _entries():
                 actions += ("slide",)
             if name in WHISKS:
                 actions += ("whisk",)
+            if name == DOUGH_WHISK:
+                actions += ("mix",)
             yield Entry(name, family, "free", setting, actions)
             continue
         if name in catalog.KNIVES:

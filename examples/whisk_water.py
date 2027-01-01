@@ -1,4 +1,4 @@
-"""Guide an L1 balloon whisk through water in a free L3 bowl."""
+"""Guide a balloon whisk through water or a dough whisk through model batter."""
 
 import argparse
 import math
@@ -6,9 +6,13 @@ import math
 import numpy as np
 
 import roboassets as ra
+from roboassets.collection import dough_whisk
+from roboassets.collection.tool_contact import WHISK_TOOLS
 from roboassets.collection.whisks import OXO, WHISKS, _crown, _rest
 
 BOWL = "whisking_bowl_220mm"
+# A single apparent viscosity at a reference shear rate. See docs/dough-whisk.md.
+BATTER_VISCOSITY = 3.47 / 1000  # m²/s at the solver density of 1,000 kg/m³
 
 
 def _ease(t, start, end):
@@ -44,9 +48,13 @@ def _path(t):
 
 
 def _guide(name):
-    d = WHISKS[name]
-    tip = _crown(d) * 0.001
-    resting = _rest(d)[0]
+    if name == dough_whisk.VARDAGEN:
+        tip = dough_whisk.crown() * 0.001
+        resting = dough_whisk._rest()[0]
+    else:
+        d = WHISKS[name]
+        tip = _crown(d) * 0.001
+        resting = _rest(d)[0]
 
     def hold(bodies, t):
         whisk = bodies[1]
@@ -63,9 +71,11 @@ def _guide(name):
     return hold
 
 
-def setup(name):
-    if name is not None and name not in WHISKS:
-        raise ValueError("Expected a balloon whisk")
+def setup(name, *, batter_control=False):
+    if name is not None and name not in WHISK_TOOLS:
+        raise ValueError("Expected a whisk with wire contacts")
+    if batter_control and name is not None:
+        raise ValueError("Use the control only for an undisturbed bowl")
     places = [ra.Place("bowl", ra.load(BOWL, fidelity="L3"))]
     if name is not None:
         places.append(ra.Place("whisk", ra.simulation_asset(name), (0, 0, 0.14)))
@@ -79,6 +89,8 @@ def setup(name):
     )
     scene.water.mesh_margin = 0.0012
     scene.water.tensile_limit = 735.0
+    if name == dough_whisk.VARDAGEN or batter_control:
+        scene.water.viscosity = BATTER_VISCOSITY
     # A matched run without the tool measures motion from settling alone.
     if name is None:
         return scene, None
@@ -87,9 +99,9 @@ def setup(name):
     return scene, hold
 
 
-def whisk(name, record=None):
+def whisk(name, record=None, *, batter_control=False):
     """Trace a 2.6 s guided whisking motion. Pass None for an undisturbed bowl."""
-    scene, hold = setup(name)
+    scene, hold = setup(name, batter_control=batter_control)
     initial = scene.volumes()[0]["bowl"]
     dt = 0.0002
     if record:
@@ -124,7 +136,9 @@ def changed_sides(points, poses):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", nargs="?", choices=[*WHISKS, "control"], default=OXO)
+    parser.add_argument(
+        "name", nargs="?", choices=[*sorted(WHISK_TOOLS), "control", "batter_control"], default=OXO
+    )
     args = parser.parse_args()
     snapshots, poses = [], []
 
@@ -136,6 +150,10 @@ if __name__ == "__main__":
         r = b.rotation @ b.solid.axes.T
         poses.append([np.c_[r, b.position - r @ b.solid.center]])
 
-    result = whisk(None if args.name == "control" else args.name, observe)
+    result = whisk(
+        args.name if args.name in WHISK_TOOLS else None,
+        observe,
+        batter_control=args.name == "batter_control",
+    )
     print(f"Changed sides {changed_sides(snapshots, poses)[-1]:.1f}%")
     print(f"Outside {result.volumes()[1] * 1e6:.3f} mL")

@@ -6,7 +6,7 @@ Choose [OXO Good Grips](http://localhost:3019/?id=pbr_balloon_whisk) or [IKEA KO
 
 ## Choose by fit
 
-The two existing IDs share the object type `balloon_whisk`. A dough whisk serves a different purpose. The length along the shaft differs slightly from the resting footprint because a whisk rests at an angle.
+The two existing IDs share the object type `balloon_whisk`. The [VARDAGEN dough whisk](dough-whisk.md) has a separate type and a guided batter test. The length along the shaft differs slightly from the resting footprint because a whisk rests at an angle.
 
 | Model | Shaft to tip | Resting bounds in mm | Estimated mass | Grip span | Grip center above counter |
 | --- | ---: | --- | ---: | ---: | ---: |

@@ -7,7 +7,7 @@ import numpy as np
 
 from ..flatware import _curve
 from ..model import Site
-from .forms import _strip, _walls
+from .forms import _strip, _turn, _walls
 from .parts import Model
 
 OXO = "pbr_balloon_whisk"
@@ -136,13 +136,6 @@ _TUBE = (
     (122.32, 9.27),
 )
 _PLUG = ((122.24, 9.19), (122.5, 9.42), (123.28, 9.42), (123.86, 9.21), (124.2, 9.04))
-
-
-def _turn(profile, sides):
-    y, r = np.asarray(profile).T
-    phase = np.arange(sides) * (2 * np.pi / sides)
-    x = r[:, None] * np.cos(phase)
-    return np.stack((x, np.broadcast_to(y[:, None], x.shape), -r[:, None] * np.sin(phase)), axis=-1)
 
 
 def _handle(d, coarse):

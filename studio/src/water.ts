@@ -9,6 +9,7 @@ type Capture = {
   mesh: string;
   held: "glass" | "ladle" | "whisk";
   changedSides?: number[];
+  fluid?: "batter";
   bodies: string[];
   profiles: [number, number][][];
   columns: string[];
@@ -44,7 +45,7 @@ export async function decodeWater(
 ) {
   const demo = waterDemo(name);
   if (!demo || (await digest(raw)) !== demo.sha256)
-    throw Error("Water replay does not match this catalog.");
+    throw Error("Liquid replay does not match this catalog.");
   const files = unzipSync(raw);
   const data: Capture = JSON.parse(strFromU8(files["scene.json"]));
   if (data.model !== name || (await digest(mesh)) !== data.mesh)
@@ -57,10 +58,11 @@ export async function decodeWater(
   if (
     delta.byteLength !== frames * count * 2 ||
     data.volume.length !== frames ||
+    (demo.action === "Mix") !== (data.fluid === "batter") ||
     (data.held === "whisk" && data.changedSides?.length !== frames) ||
     data.levels.length !== frames
   )
-    throw Error("Incomplete water recording.");
+    throw Error("Incomplete liquid recording.");
   const absolute = new Int16Array(
     delta.buffer,
     delta.byteOffset,
@@ -89,7 +91,7 @@ export async function loadWater(
   signal: AbortSignal,
 ) {
   const demo = waterDemo(name);
-  if (!demo) throw Error("No water replay for this model.");
+  if (!demo) throw Error("No liquid replay for this model.");
   const req = await fetch(
     "/water/" + name + ".zip?v=" + demo.sha256.slice(0, 12),
     { signal },

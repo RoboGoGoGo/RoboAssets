@@ -277,6 +277,8 @@ Try the [package selector](docs/object-types.md#packaged-groceries) across 200 e
 
 Compare the [two balloon whisks](docs/whisks.md) at the [same prep counter](http://localhost:3019/kitchens/?seed=294490&density=everyday&swap.pbr_balloon_whisk=pbr_koncis_whisk&focus=pbr_balloon_whisk). Open [OXO](http://localhost:3019/?id=pbr_balloon_whisk) or [KONCIS](http://localhost:3019/?id=pbr_koncis_whisk) and select **Whisk water** to follow the movement of 955 mL in a mixing bowl.
 
+Use [VARDAGEN](http://localhost:3019/?id=pbr_vardagen_dough_whisk) for a [dough whisk](docs/dough-whisk.md). Choose **Mix batter** to follow the motion of a thicker liquid, or [place it on the counter](http://localhost:3019/kitchens/?seed=294490&density=everyday&swap.pbr_balloon_whisk=pbr_vardagen_dough_whisk&focus=pbr_balloon_whisk). The dough whisk has its own object type and stays out of balloon whisk samples.
+
 [Compare two cheese planes](docs/cheese-planes.md) and watch a pre-cut strip pass through the blade opening on [Franmara](http://localhost:3019/?id=cheese_plane) and [KONCIS](http://localhost:3019/?id=pbr_koncis_cheese_plane).
 
 [Compare two ice cream scoops](docs/scoops.md) in the same drawer. Try the spring release on [IDEALISK](http://localhost:3019/?id=ikea_80584512) or grip the hollow handle on [UPPFYLLD](http://localhost:3019/?id=ikea_80620341).

@@ -9854,6 +9854,67 @@
       "source": "https://www.ikea.com/us/en/p/vardagen-pot-with-lid-enamelled-cast-iron-light-pink-50645319/"
     }
   },
+  "pbr_vardagen_dough_whisk": {
+    "model": "pbr_vardagen_dough_whisk",
+    "object_type": "dough_whisk",
+    "family": "bake_and_prep",
+    "size_mm": [
+      96.89,
+      259.64,
+      30.31
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 91.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "mix"
+    ],
+    "materials": [
+      "stainless steel",
+      "oiled beech"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 20.08,
+    "grip_height_mm": 10.421,
+    "grip_points_mm": [
+      [
+        -6.029,
+        -2.053,
+        10.421
+      ],
+      [
+        14.051,
+        -2.053,
+        10.421
+      ]
+    ],
+    "shape": "Twin spiral with an offset hoop and a turned beech grip",
+    "wires": {
+      "loops": 3,
+      "diameter_mm": 2.78,
+      "length_mm": 260.0,
+      "crown_mm": [
+        0.0,
+        129.822,
+        2.717
+      ],
+      "axis": [
+        0.0,
+        0.9984118,
+        -0.05633715
+      ]
+    },
+    "example": {
+      "name": "IKEA VARDAGEN Dough whisk",
+      "source": "https://www.ikea.com/us/en/p/vardagen-dough-whisk-stainless-steel-beech-40601165/"
+    }
+  },
   "pbr_whole_chicken": {
     "model": "pbr_whole_chicken",
     "object_type": null,
