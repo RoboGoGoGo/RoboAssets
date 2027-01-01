@@ -1,12 +1,15 @@
 import { useMemo } from "react";
-import { ArrowUpRight, LocateFixed, Pin, Shuffle } from "lucide-react";
-import { kitchenLabel } from "./kitchen";
+import { createPortal } from "react-dom";
 import {
-  kitchenItems,
-  locationName,
-  stockTitle,
-  type ItemSlot,
-} from "./kitchenItems";
+  ArrowUpRight,
+  ChevronRight,
+  LocateFixed,
+  Pin,
+  Shuffle,
+  X,
+} from "lucide-react";
+import { kitchenLabel } from "./kitchen";
+import { kitchenItems, locationName, stockTitle } from "./kitchenItems";
 import {
   eligibleSlots,
   fittingKeys,
@@ -19,13 +22,12 @@ import {
   sampleVariants,
   validLimits,
   validSeed,
-  variantSlots,
   type KitchenEdit,
   type Limits,
   type Scope,
   type VariantSlot,
 } from "./kitchenVariants";
-import { produce, varietyPreview, type ProduceSlot } from "./produce";
+import { produce, varietyPreview } from "./produce";
 import { compareLink } from "./produceLinks";
 import { modelLink } from "./modelLinks";
 
@@ -69,8 +71,9 @@ function compare(slot: VariantSlot) {
 
 const mm = (n: number) => +n.toFixed(2);
 export function VariantPanel({
-  slots,
-  items,
+  rows,
+  quickHost,
+  dismiss,
   settings,
   update,
   catalog,
@@ -80,8 +83,9 @@ export function VariantPanel({
   inspect,
   ready,
 }: {
-  slots: ProduceSlot[];
-  items: ItemSlot[];
+  rows: VariantSlot[];
+  quickHost: HTMLDivElement | null;
+  dismiss: () => void;
   settings: VariantSettings;
   update: (next: VariantSettings) => void;
   catalog?: string;
@@ -104,7 +108,6 @@ export function VariantPanel({
     maxMass: limit("maxMass"),
     size: [limit("maxX"), limit("maxY"), limit("maxZ")],
   };
-  const rows = useMemo(() => variantSlots(items, slots), [items, slots]);
   const labels = useMemo(() => placements(rows), [rows]);
   const current = rows.find((s) => s.name === slot) ?? rows[0];
   if (!current) return null;
@@ -127,6 +130,25 @@ export function VariantPanel({
     change({ ...recipe, [field]: { ...recipe[field], [name]: key } });
   };
 
+  const selector = (
+    <select
+      value={id}
+      disabled={!ready || !choices.length}
+      onChange={(e) => manual(e.target.value)}
+    >
+      {!choices.includes(id) && (
+        <option value={id} disabled>
+          {optionName(current, id)} (outside limits)
+        </option>
+      )}
+      {choices.map((key) => (
+        <option key={key} value={key}>
+          {optionName(current, key)}
+        </option>
+      ))}
+    </select>
+  );
+  const nextChoice = choices[(choices.indexOf(id) + 1) % choices.length];
   function shuffle() {
     let next = sampleVariants(recipe, eligible, (seed + 1) >>> 0);
     // The starting household or a manual selection may already match the next seed.
@@ -141,6 +163,52 @@ export function VariantPanel({
 
   return (
     <section className="produce-panel" aria-label="Model variants">
+      {quickHost &&
+        name === slot &&
+        createPortal(
+          <div
+            className="scene-variant"
+            role="group"
+            aria-label="Selected kitchen object"
+          >
+            {preview && <img src={preview} alt="" width={64} height={54} />}
+            <label>
+              {labels.find((s) => s.name === name)?.label} · {choices.length}{" "}
+              {choices.length === 1 ? "choice" : "choices"}
+              {selector}
+            </label>
+            <button
+              type="button"
+              className="btn"
+              disabled={!ready || !nextChoice || nextChoice === id}
+              onClick={() => manual(nextChoice)}
+              title="Next variant"
+              aria-label="Next variant"
+            >
+              <ChevronRight size={18} />
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={!ready}
+              onClick={() => inspect(name)}
+              title="Frame selected object"
+              aria-label="Frame selected object"
+            >
+              <LocateFixed size={18} />
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={dismiss}
+              title="Dismiss selection"
+              aria-label="Dismiss selection"
+            >
+              <X size={18} />
+            </button>
+          </div>,
+          quickHost,
+        )}
       <header>
         <h2>Model variants</h2>
         <button
@@ -185,22 +253,7 @@ export function VariantPanel({
         <div>
           <label>
             Fits this space · {choices.length}
-            <select
-              value={id}
-              disabled={!ready || !choices.length}
-              onChange={(e) => manual(e.target.value)}
-            >
-              {!choices.includes(id) && (
-                <option value={id} disabled>
-                  {optionName(current, id)} (outside limits)
-                </option>
-              )}
-              {choices.map((key) => (
-                <option key={key} value={key}>
-                  {optionName(current, key)}
-                </option>
-              ))}
-            </select>
+            {selector}
           </label>
           <span>
             {info.size_mm.map(mm).join(" × ")} mm · {info.mass_g} g

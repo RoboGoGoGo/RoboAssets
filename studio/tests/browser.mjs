@@ -503,6 +503,19 @@ try {
     ...limited,
     produce: { ...limited.produce, tomato: "vine" },
   });
+  await variants.getByRole("button", { name: "Find in kitchen" }).click();
+  const quick = page.locator(".scene-variant");
+  await button("Dismiss selection", quick).click();
+  await page.locator(".kitchen-stage canvas").click();
+  assert.equal(await quick.locator("select").inputValue(), "vine");
+  await button("Next variant", quick).click();
+  await kitchenReady();
+  assert.equal(await variant.inputValue(), "salad");
+  assert.deepEqual(await savedKitchen(), {
+    ...limited,
+    produce: { ...limited.produce, tomato: "salad" },
+  });
+  await button("Dismiss selection", quick).click();
   await noOverflow();
   await view("sponge");
   assert.equal(await strip.locator("a").count(), 3);

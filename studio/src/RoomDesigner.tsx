@@ -22,6 +22,7 @@ import {
   restock,
   savedRecipe,
   settingsParams,
+  variantSlots,
   type KitchenEdit,
 } from "./kitchenVariants";
 import { stockRoom, swapParams, behindDoors } from "./kitchenItems";
@@ -185,21 +186,41 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
   });
   const [notice, message] = useState("Loading 3D preview…");
+  const variants = useMemo(() => variantSlots(items, slots), [items, slots]);
+  const selectable = useRef(new Set<string>());
+  const [quickItem, setQuickItem] = useState<string | null>(null);
+  const [quickHost, setQuickHost] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    selectable.current = new Set(notice ? [] : variants.map((s) => s.name));
+  }, [variants, notice]);
+  useEffect(() => setQuickItem(null), [layout]);
   const loaded = useRef<
     { layout: typeof layout; recipe: KitchenEdit } | undefined
   >(undefined);
   useEffect(() => {
     try {
-      view.current = kitchenView(canvas.current!, (key, value) => {
-        if (dials.current[key]) return dials.current[key](value);
-        if (view.current?.isCooking(key)) {
-          adjust(key, value);
-          return;
-        }
-        select(key);
-        setAmount(value);
-        setStorage(false);
-      });
+      view.current = kitchenView(
+        canvas.current!,
+        (key, value) => {
+          if (dials.current[key]) return dials.current[key](value);
+          if (view.current?.isCooking(key)) {
+            adjust(key, value);
+            return;
+          }
+          select(key);
+          setAmount(value);
+          setStorage(false);
+        },
+        (name) => {
+          if (!selectable.current.has(name)) return;
+          return () => {
+            if (!selectable.current.has(name)) return;
+            setSettings((s) => ({ ...s, slot: name }));
+            setQuickItem(name);
+            setFocus((old) => (old === name ? name : null));
+          };
+        },
+      );
     } catch {
       message(
         "WebGL 2 is unavailable. You can still save and build this layout in Python.",
@@ -365,6 +386,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   }, [find]);
   function inspectItem(name: string) {
     setFocus(name);
+    setQuickItem(name);
     setSettings((previous) => ({ ...previous, slot: name }));
     const row = arranged.rows.find((r) => r.name === name);
     const item = items.find((s) => s.name === name);
@@ -461,12 +483,17 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           <div className="kitchen-stage">
             <canvas
               ref={canvas}
-              aria-label="3D room. Tap or drag a fixture to move it. Drag elsewhere to orbit and scroll to zoom."
+              aria-label={
+                home
+                  ? "3D room. Tap or drag a fixture to move it. Drag elsewhere to orbit and scroll to zoom."
+                  : "3D kitchen. Tap an object to see variants. Tap or drag a fixture to move it. Drag elsewhere to orbit and scroll to zoom."
+              }
             />
             <button
               className="btn"
               onClick={() => {
                 setFocus(null);
+                setQuickItem(null);
                 view.current?.fit();
               }}
             >
@@ -475,18 +502,20 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             </button>
             {notice && <span role="status">{notice}</span>}
           </div>
+          {!home && <div ref={setQuickHost} />}
+          {observer && (
+            <p className="scene-help">
+              {!home && "Tap a supported item to choose its variant. "}
+              Tap a door or drawer to open or close it. Drag a fixture to adjust
+              it, or drag elsewhere to orbit.
+            </p>
+          )}
           {actions.length > 0 && inspectWash && washer?.panel}
           {actions.length > 0 &&
             devices.counter?.id === "espresso_machine" &&
             station?.panel}
           {actions.length > 0 && sink?.panel}
           {actions.length > 0 && !inspectWash && washer?.panel}
-          {observer && (
-            <p className="scene-help">
-              Tap a door or drawer to open or close it. Drag a fixture to adjust
-              it, or drag elsewhere to orbit.
-            </p>
-          )}
           <div className="kitchen-info">
             <strong>
               {label(template)} · {label(size)}
@@ -881,8 +910,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           )}
           {!home && (
             <VariantPanel
-              slots={slots}
-              items={items}
+              rows={variants}
+              quickHost={quickItem === settings.slot ? quickHost : null}
+              dismiss={() => setQuickItem(null)}
               settings={settings}
               update={setSettings}
               catalog={catalog}

@@ -62,6 +62,39 @@
   padding: 14px;
   border-radius: 10px;
 }
+.scene-variant {
+  display: grid;
+  align-items: end;
+  grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
+  gap: 7px;
+  margin: 12px 0;
+}
+.scene-variant img {
+  background: var(--wash);
+  border-radius: 8px;
+  object-fit: contain;
+  align-self: center;
+}
+.kitchen-designer .scene-variant label,
+.scene-variant select {
+  min-width: 0;
+  text-wrap: balance;
+}
+.scene-variant .btn {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+}
+@media (max-width: 560px) {
+  .scene-variant {
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    gap: 4px;
+  }
+  .scene-variant img {
+    display: none;
+  }
+}
 .kitchen-info {
   color: var(--muted);
   font-size: 14px;

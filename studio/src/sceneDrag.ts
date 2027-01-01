@@ -13,6 +13,7 @@ export function sceneDrag(
   root: T.Object3D,
   interactive: (node: T.Object3D) => boolean,
   begin: (hit: T.Intersection, rect: DOMRect) => Gesture,
+  tapTarget?: (node: T.Object3D) => (() => void) | undefined,
 ) {
   const ray = new T.Raycaster();
   const controller = new AbortController();
@@ -20,6 +21,10 @@ export function sceneDrag(
   let active:
     | { id: number; x: number; y: number; gesture: Gesture; moved: boolean }
     | undefined;
+  // A tap on a loose item can select it. Let OrbitControls handle the same
+  // press so that dragging over an item never traps the camera.
+  let pending:
+    { id: number; x: number; y: number; select: () => void } | undefined;
   function pick(e: PointerEvent) {
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -35,9 +40,13 @@ export function sceneDrag(
       if (n instanceof T.Mesh && !n.userData.guide) meshes.push(n);
     });
     const hit = ray.intersectObjects(meshes, false)[0];
-    if (hit && interactive(hit.object)) return { hit, rect };
+    if (!hit) return;
+    if (interactive(hit.object)) return { hit, rect, select: undefined };
+    const select = tapTarget?.(hit.object);
+    if (select) return { hit, rect, select };
   }
   function down(e: PointerEvent) {
+    pending = undefined;
     if (active) {
       // A second touch cancels the pending tap.
       if (e.pointerId !== active.id) clear();
@@ -48,6 +57,15 @@ export function sceneDrag(
       return;
     const target = pick(e);
     if (!target) return;
+    if (target.select) {
+      pending = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        select: target.select,
+      };
+      return;
+    }
     e.stopImmediatePropagation();
     canvas.setPointerCapture(e.pointerId);
     canvas.style.cursor = "grabbing";
@@ -60,9 +78,16 @@ export function sceneDrag(
     };
   }
   function move(e: PointerEvent) {
+    if (
+      pending?.id === e.pointerId &&
+      Math.hypot(e.clientX - pending.x, e.clientY - pending.y) >= 5
+    )
+      pending = undefined;
     if (!active) {
-      if (!e.buttons && e.pointerType === "mouse")
-        canvas.style.cursor = pick(e) ? "grab" : "";
+      if (!e.buttons && e.pointerType === "mouse") {
+        const target = pick(e);
+        canvas.style.cursor = target?.select ? "pointer" : target ? "grab" : "";
+      }
       return;
     }
     if (active.id !== e.pointerId) return;
@@ -73,6 +98,7 @@ export function sceneDrag(
     active.gesture.drag(dx, dy);
   }
   function clear() {
+    pending = undefined;
     const old = active;
     active = undefined;
     canvas.style.cursor = "";
@@ -80,6 +106,16 @@ export function sceneDrag(
       canvas.releasePointerCapture(old.id);
   }
   function end(e: PointerEvent) {
+    if (pending?.id === e.pointerId) {
+      const tap = pending;
+      pending = undefined;
+      if (
+        e.type === "pointerup" &&
+        Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 5
+      )
+        tap.select();
+      return;
+    }
     if (active?.id !== e.pointerId) return;
     const old = active;
     if (e.type === "pointercancel") e.stopImmediatePropagation();

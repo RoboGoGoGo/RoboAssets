@@ -6,6 +6,7 @@ import { decodeKitchen, recipeFor, arrangePlan } from "../src/kitchen.ts";
 import { buildRoom } from "../src/kitchenView.ts";
 import { decodeTrials, workcell, releaseCell } from "../src/kitchenTasks.ts";
 import { releaseObject } from "../src/lighting.ts";
+import { sceneDrag } from "../src/sceneDrag.ts";
 
 function imageLoader(t) {
   const { self, createImageBitmap } = globalThis;
@@ -32,7 +33,7 @@ class Canvas extends EventTarget {
   releasePointerCapture() {
     this.captured = undefined;
   }
-  send(type, dx = 0, dy = 0) {
+  send(type, dx = 0, dy = 0, options = {}) {
     this.dispatchEvent(
       Object.assign(new Event(type), {
         clientX: 425 + dx,
@@ -41,10 +42,79 @@ class Canvas extends EventTarget {
         isPrimary: true,
         button: 0,
         pointerType: "mouse",
+        ...options,
       }),
     );
   }
 }
+
+test("stock taps respect occlusion, leave orbit available and cancel on motion or a second touch", () => {
+  const root = new T.Group();
+  const article = new T.Mesh(new T.BoxGeometry(0.1, 0.1, 0.1));
+  const door = article.clone();
+  door.position.z = 0.2;
+  root.add(article, door);
+  const camera = aim(article, new T.Vector3(0, 0, 1));
+  const canvas = new Canvas();
+  let orbit = 0,
+    taps = 0,
+    joints = 0;
+  const unbind = sceneDrag(
+    canvas,
+    camera,
+    root,
+    (node) => !!node.userData.pull,
+    () => ({
+      drag: () => {},
+      tap: () => joints++,
+    }),
+    (node) => (node === article ? () => taps++ : undefined),
+  );
+  canvas.addEventListener("pointerdown", () => orbit++);
+  const tap = () => {
+    canvas.send("pointerdown");
+    canvas.send("pointerup");
+  };
+  tap();
+  assert.equal(taps, 0);
+  door.userData.pull = true;
+  tap();
+  assert.equal(joints, 1);
+  assert.equal(taps, 0);
+  door.visible = false;
+  canvas.send("pointermove");
+  assert.equal(canvas.style.cursor, "pointer");
+  tap();
+  assert.equal(taps, 1);
+  assert.equal(orbit, 2);
+  canvas.send("pointerdown");
+  canvas.send("pointermove", 12);
+  canvas.send("pointerup");
+  assert.equal(orbit, 3);
+  for (const end of ["pointercancel", "lostpointercapture"]) {
+    canvas.send("pointerdown");
+    canvas.send(end);
+    canvas.send("pointerup");
+  }
+  canvas.send("pointerdown");
+  canvas.send("pointerup", 9);
+  canvas.send("pointerdown", 0, 0, { pointerType: "touch" });
+  canvas.send("pointerdown", 0, 0, {
+    pointerType: "touch",
+    pointerId: 2,
+    isPrimary: false,
+  });
+  canvas.send("pointerup");
+  canvas.send("pointerup", 0, 0, { pointerId: 2 });
+  assert.equal(taps, 1);
+  assert.equal(canvas.captured, undefined);
+  canvas.send("pointerdown");
+  unbind();
+  canvas.send("pointerup");
+  assert.equal(taps, 1);
+  article.geometry.dispose();
+  article.material.dispose();
+});
 
 function aim(node, offset) {
   node.updateWorldMatrix(true, true);

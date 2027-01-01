@@ -379,6 +379,7 @@ export async function buildRoom(
     canvas: HTMLCanvasElement,
     camera: T.PerspectiveCamera,
     change: (key: string, value: number) => void,
+    selectItem?: ItemTap,
   ) {
     return sceneDrag(
       canvas,
@@ -434,6 +435,12 @@ export async function buildRoom(
             previous = value;
           },
         };
+      },
+      (node) => {
+        // A replacement can have a different mesh hierarchy. Its placement
+        // group keeps the same name, including when it rides a sliding rack.
+        for (let item: T.Object3D | null = node; item; item = item.parent)
+          if (item.userData.origin) return selectItem?.(item.name);
       },
     );
   }
@@ -493,9 +500,12 @@ export async function buildRoom(
   };
 }
 
+type ItemTap = (name: string) => (() => void) | undefined;
+
 export function kitchenView(
   canvas: HTMLCanvasElement,
   onFixture: (key: string, value: number) => void,
+  selectItem?: ItemTap,
 ) {
   let unbind = () => {};
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
@@ -565,9 +575,16 @@ export function kitchenView(
     controls.update();
     draw();
   }
-  controls.addEventListener("change", redrawCamera);
+  let navigating = false;
   controls.addEventListener("start", () => {
-    focused = undefined;
+    navigating = true;
+  });
+  controls.addEventListener("end", () => {
+    navigating = false;
+  });
+  controls.addEventListener("change", () => {
+    if (navigating) focused = undefined;
+    redrawCamera();
   });
   const resize = new ResizeObserver(() => {
     const { clientWidth: w, clientHeight: h } = canvas;
@@ -655,7 +672,7 @@ export function kitchenView(
         if (shadow) item.add(shadow);
       }
       scene.add(group);
-      unbind = room.bindFixtures(canvas, camera, onFixture);
+      unbind = room.bindFixtures(canvas, camera, onFixture, selectItem);
       if (
         plan.template !== lastPlan?.template ||
         plan.size !== lastPlan?.size ||
