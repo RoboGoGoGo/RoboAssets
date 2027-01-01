@@ -222,5 +222,12 @@
     "density": "cluttered",
     "slot": "pbr_cucumber",
     "swap": false
+  },
+  "cucumber": {
+    "seed": 428128,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_cucumber",
+    "swap": false
   }
 }

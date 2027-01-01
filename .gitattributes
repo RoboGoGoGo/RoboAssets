@@ -1,0 +1,2 @@
+# Compressed native assets must preserve every byte on checkout.
+*.ggg binary

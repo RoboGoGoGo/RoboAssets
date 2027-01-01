@@ -5738,7 +5738,7 @@
   },
   "pbr_cucumber": {
     "model": "pbr_cucumber",
-    "object_type": null,
+    "object_type": "cucumber",
     "family": "market_food",
     "size_mm": [
       289.0,

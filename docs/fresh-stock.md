@@ -97,3 +97,17 @@ NC State’s variety photographs show whole and cut roots. These are whole roots
 | `cosmic_purple` | 182 × 31 × 29 | 31 | 64 g | [Cosmic Purple](https://www.westcoastseeds.com/products/cosmic-purple) with a dark shoulder and a long, slender Danvers tip |
 
 The sellers’ descriptions give length ranges or typical lengths. Width, height and mass are estimates. The [packed carrot photograph](https://thegreengrocer.co.uk/product/carrot-pack/) shows the trimmed state. The models include the cut leaf bases, pale transverse ridges and curved root tips. The grip point follows the shoulder along each root. All three stayed in position on a level board and passed a guided lift. A guided test does not simulate twisting in the fingers.
+
+## Cucumbers
+
+[Inspect in Models](http://localhost:3019/?id=pbr_cucumber) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=telegraph) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=428128&stock=produce&density=cluttered&pick.pbr_cucumber=telegraph&focus=pbr_cucumber)
+
+![Long greenhouse, field and mini cucumbers on one scale](reviews/cucumber.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `telegraph` | 273 × 43 × 42 | 43 | 321 g | [Telegraph Improved](https://territorialseed.com/products/cucumber-telegraph-improved) with long, shallow ridges and dark green skin |
+| `marketmore_76` | 209 × 49 × 45 | 49 | 279 g | [Marketmore 76](https://www.westcoastseeds.com/products/slicing-marketmore) with a thicker middle, pale stripes and small raised bumps |
+| `picolino` | 117 × 34 × 33 | 34 | 79 g | [Picolino](https://www.johnnyseeds.com/featured/greenhouse-performers/greenhouse-cucumbers/picolino-organic-f1-cucumber-seed-3542G.html?cgid=greenhouse-cucumbers) with a compact body, a clipped stem and a light blossom end |
+
+The [shop photograph](https://thegreengrocer.co.uk/product/cucumber/) shows longer fruit for comparison. All three fall within the growers’ stated length ranges. Other measurements are estimates. Even though the longest is more than twice the length of the shortest, they all fit the same full-size shelf placement. Surface bumps and peel ribs are visual details.

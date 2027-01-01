@@ -724,11 +724,6 @@
     "slot": "pbr_enameled_dutch_oven_2",
     "density": "everyday"
   },
-  "pbr_cucumber": {
-    "seed": 16069,
-    "slot": "pbr_cucumber",
-    "density": "everyday"
-  },
   "pbr_dinera_mug": {
     "seed": 353067,
     "slot": "cortado_mug",
