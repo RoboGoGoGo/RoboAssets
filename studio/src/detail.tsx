@@ -1,5 +1,6 @@
 import { objectType, objectModels } from "./objectTypes";
-import { freshSlots } from "./produce";
+import { freshSlots, varieties } from "./produce";
+import { VarietyDetail } from "./varietyDetail";
 import { omitted, roomParts } from "./roomSetup";
 import { FloorPlan } from "./floorPlan";
 import { equipmentMeasurement } from "./measureEquipment";
@@ -31,6 +32,7 @@ import {
   originLabel,
   label,
   motionLabels,
+  modelVariety,
   sectionFor,
   reuseLabels,
   type Item,
@@ -145,6 +147,23 @@ export function Detail({ item }: { item: Item }) {
     () => (robot ? { ...item, robot } : item),
     [item, robot],
   );
+  if (item.kind === "model") {
+    const choice = modelVariety(item.name, route);
+    if (choice)
+      return <VarietyDetail key={choice.key} model={item} choice={choice} />;
+    if (route.variant && route.variant !== "base")
+      return (
+        <div className="empty">
+          <h1>Variety unavailable</h1>
+          <p>
+            There is no {label(item.name).toLowerCase()} variety with that key.
+          </p>
+          <Link className="btn primary" to={{ id: item.name }}>
+            See available varieties
+          </Link>
+        </div>
+      );
+  }
   return <ConfiguredDetail key={robot ?? "room"} item={configured} />;
 }
 
@@ -201,12 +220,14 @@ function ConfiguredDetail({ item }: { item: Item }) {
     ...route,
     section: route.section ?? sectionFor(parent ?? item),
     id: parent?.name,
+    variant: undefined,
     instance: parent ? route.instance : undefined,
     robot: parent ? route.robot : undefined,
     from: undefined,
   };
   const share = href({
     id: item.name,
+    variant: varieties(item.name).length ? "base" : undefined,
     reuse,
     robot: item.kind === "environment" ? item.robot : undefined,
     instance: layout && settings.selected ? settings.selected : undefined,
@@ -548,12 +569,12 @@ function ConfiguredDetail({ item }: { item: Item }) {
                     <p>
                       <a
                         className="link-text"
-                        href={
-                          "/kitchens/produce/?specimen=" +
-                          freshSlots[item.name][0]
-                        }
+                        href={href({
+                          id: objectType(item.name),
+                          variant: freshSlots[item.name][0],
+                        })}
                       >
-                        Compare produce options in 3D <ArrowUpRight size={15} />
+                        Inspect whole varieties in 3D <ArrowUpRight size={15} />
                       </a>
                     </p>
                   )}

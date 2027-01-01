@@ -11,7 +11,7 @@ export function hasSurfaceGrasp(name: string) {
 }
 
 export function surfaceModel(model: Model): Model {
-  if (!hasSurfaceGrasp(model.name)) return model;
+  if (model.specimen || !hasSurfaceGrasp(model.name)) return model;
   const [part, left, right] = pairs[model.name];
   return {
     ...model,

@@ -10,6 +10,7 @@ import "./globals.css";
 import "./library.css";
 import "./laboratory.css";
 import "./detail.css";
+import "./varieties.css";
 import "./compare.css";
 
 export const metadata: Metadata = {

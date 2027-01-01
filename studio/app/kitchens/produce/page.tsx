@@ -8,7 +8,12 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { stageObject, studioLight, releaseObject } from "../../../src/lighting";
 import { contactShadow } from "../../../src/ground";
 import { kitchenLabel } from "../../../src/kitchen";
-import { produce, produceUrl, type Specimen } from "../../../src/produce";
+import {
+  produce,
+  produceUrl,
+  varietyPreview,
+  type Specimen,
+} from "../../../src/produce";
 import { kitchenLink, originRoom } from "../../../src/produceLinks";
 import "./produce.css";
 
@@ -109,7 +114,7 @@ function SpecimenStage({ choice }: { choice: Specimen }) {
     <div className="produce-stage">
       <canvas ref={canvas} aria-label={choice.label + " in 3D"} />
       {state === "Still preview" && (
-        <img src={`/produce/${choice.key}.webp`} alt={choice.label} />
+        <img src={varietyPreview(choice)} alt={choice.label} />
       )}
       <div>
         <span role="status">{state}</span>
@@ -156,10 +161,15 @@ export default function Page() {
   return (
     <main className="produce-page">
       <a
-        href={from ? "/kitchens/?" + from.query : "/kitchens/"}
+        href={
+          from
+            ? "/kitchens/?" + from.query
+            : "/?id=" + choice.food + "&variant=" + choice.key
+        }
         className="back"
       >
-        <ArrowLeft size={16} /> Kitchen designer
+        <ArrowLeft size={16} />{" "}
+        {from ? "Kitchen designer" : "Inspect in Models"}
       </a>
       <header>
         <h1>Fresh produce</h1>
@@ -268,7 +278,7 @@ export default function Page() {
                 <div>
                   <img
                     alt=""
-                    src={`/produce/${s.key}.webp`}
+                    src={varietyPreview(s)}
                     style={{
                       width:
                         (100 * Math.max(...s.size_mm)) /

@@ -47,6 +47,7 @@ const views: Record<CameraView, string> = {
 };
 type ViewProps = {
   item: Item;
+  preview?: string;
   asset?: Asset;
   settings: Settings;
   update: (patch: Partial<Settings>) => void;
@@ -58,6 +59,7 @@ type ViewProps = {
 };
 export function Viewport({
   item,
+  preview,
   asset,
   settings,
   update,
@@ -162,11 +164,12 @@ export function Viewport({
           <div className="preview">
             <img
               src={
+                preview ??
                 (item.kind === "environment" && !item.robot
                   ? "/room-previews/"
                   : assetBase(catalog, item)) +
-                item.name +
-                ".webp"
+                  item.name +
+                  ".webp"
               }
               alt={itemTitle(item)}
             />
@@ -399,7 +402,7 @@ export function Viewport({
           <GripPanel
             viewer={viewer}
             target={grip}
-            warning={graspWarning(item)}
+            warning={asset?.model?.specimen ? "" : graspWarning(item)}
             exit={() => update({ gripping: false })}
           />
         ) : ready && settings.dropping && viewer.proxy ? (

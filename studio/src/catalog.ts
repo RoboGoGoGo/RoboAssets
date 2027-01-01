@@ -1,4 +1,5 @@
 import { objectType, objectDetails } from "./objectTypes.ts";
+import { varieties, type Specimen } from "./produce.ts";
 import { roomParts } from "./roomSetup.ts";
 import { prototypeFor } from "./prototypes.ts";
 import reviewedShapes from "../data/electronics-shapes.json" with { type: "json" };
@@ -645,6 +646,7 @@ export type Route = Filters & {
   section?: Section;
   collection?: Collection;
   id?: string;
+  variant?: string;
   lab?: string;
   equipment?: "all";
   discipline?: string;
@@ -685,6 +687,9 @@ export function readRoute(query: string): Route {
     if (val) route[key] = val;
   }
   if (route.reuse) route.reuse = normalizeScope(route.reuse);
+  const variant = p.get("variant");
+  if (route.id && variant && !route.compare && varieties(route.id).length)
+    route.variant = variant;
   if (route.reuse && !Object.hasOwn(reuseLabels, route.reuse))
     delete route.reuse;
   const fixture = route.id ? prototypeFor(route.id) : undefined;
@@ -763,6 +768,41 @@ export function sectionFor(item: Item): Section {
     : item.kind === "set"
       ? "sets"
       : "environments";
+}
+
+const covers = new Set(["vine", "gala", "bartlett", "persian", "ruby_plum"]);
+function varietyTerms(s: Specimen) {
+  return normalize([s.key, s.label, s.shape, s.color].join(" "));
+}
+
+// Cards and the opening view should show the same variety. Preserve exact
+// catalog IDs when inspecting a placed, saved, size-filtered or product model.
+export function modelVariety(id: string, route: Route) {
+  const choices = varieties(id);
+  if (!choices.length || route.variant === "base") return;
+  if (route.variant) return choices.find((s) => s.key === route.variant);
+  if (
+    route.from ||
+    route.section === "saved" ||
+    route.min ||
+    route.max ||
+    route.collection === "products" ||
+    route.sort === "small" ||
+    route.sort === "large"
+  )
+    return;
+  const query = normalize(route.q ?? "")
+    .split(" ")
+    .filter((w) => w && !normalize(id).includes(w));
+  if (query.length) {
+    const match =
+      choices.find((s) => query.join(" ") === normalize(s.key)) ??
+      choices.find((s) =>
+        query.every((word) => varietyTerms(s).includes(word)),
+      );
+    if (match) return match;
+  }
+  return choices.find((s) => covers.has(s.key)) ?? choices[0];
 }
 export function supportsPreset(r: Model) {
   return !!r.mount || r.components.length > 0 || !!r.line;
@@ -1073,7 +1113,7 @@ export function createCatalog(manifest: Manifest) {
       const evidence = item.kind === "model" ? item.quality : undefined;
       if (related && !(evidence?.grade === "Q0" && evidence.references.length))
         return false;
-      return words.every((term) => {
+      const matchesTerm = (term: string) => {
         // The polar arm code also occurs inside the PURRPINGLA product name.
         if (term === "rrp" || /^\d+ml$/.test(term))
           return text.get(item)!.split(" ").includes(term);
@@ -1088,7 +1128,17 @@ export function createCatalog(manifest: Manifest) {
               normalize(ref.name).includes(term),
             ))
         );
-      });
+      };
+      if (words.every(matchesTerm)) return true;
+      // All variant-specific words must describe a single specimen.
+      return (
+        item.kind === "model" &&
+        varieties(item.name).some((s) =>
+          words.every(
+            (word) => matchesTerm(word) || varietyTerms(s).includes(word),
+          ),
+        )
+      );
     };
     const accepts = (model: Model) =>
       found(model) && matches(model, sharedFilters);

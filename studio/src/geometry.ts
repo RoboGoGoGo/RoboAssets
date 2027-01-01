@@ -1,5 +1,5 @@
 import * as T from "three";
-import type { Joint, Part } from "./assets";
+import type { Joint, Part, Radial } from "./assets";
 import type { Vec3 } from "./catalog";
 
 // Geometry is already glTF Y-up. Only native points, axes and pivots
@@ -21,7 +21,22 @@ export function motionMatrix(joint: Joint, fraction: number) {
     .multiply(new T.Matrix4().makeTranslation(center.negate()));
 }
 
-export function collider(part: Part) {
+export function collider(part: Part, hull?: Radial) {
+  // Whole produce has a single convex solid at the origin. The assembly
+  // positions this mesh at the proxy centre, so use local heights here.
+  if (hull?.foot && hull.sections.every((s) => s[2] === 0)) {
+    const point = (radius: number, height: number) =>
+      new T.Vector2(radius, height - part.center[2]);
+    return new T.LatheGeometry(
+      [
+        point(0, 0),
+        point(hull.foot, 0),
+        ...hull.sections.map(([height, radius]) => point(radius, height)),
+        point(0, hull.sections.at(-1)![0]),
+      ],
+      hull.sides,
+    );
+  }
   const [a, b, c] = part.size;
   if (c !== undefined) return new T.BoxGeometry(a, c, b);
   if (b !== undefined) return new T.CylinderGeometry(a, a, b, 32);

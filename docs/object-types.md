@@ -8,6 +8,10 @@ Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?ob
 
 The [shared index](../src/roboassets/data/object_types.json) initially covers 157 catalog IDs in 45 types. This includes 27 whole foods. Their 71 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
 
+[Tomato](http://localhost:3019/?object=tomato) has two catalog IDs and twelve selectable whole varieties. Search for [Roma tomato](http://localhost:3019/?q=roma+tomato), open the card and select a thumbnail. The three-dimensional view, estimated dimensions, mass, contact hull and downloads all follow that choice. **Compare sizes** shows the family at one scale. **Share** copies a link with the exact key. **View in kitchen** appears only when an example placement fits.
+
+Generic produce pages open a representative variety. **Original model** returns to the unmodified catalog entry, where size and material edits are available. The address `?id=tomato&variant=base` always selects the catalog tomato. The two downloads for [the red vine variety](http://localhost:3019/?id=tomato&variant=vine) carry the key `vine`. GGG is the native model and GLB is the textured visual. The guided grip test uses declared sites and nominal friction. The vertical drop test uses the rigid proxy.
+
 ```python
 import roboassets as ra
 

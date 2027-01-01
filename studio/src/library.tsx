@@ -4,6 +4,8 @@ import {
   type KitchenCard,
 } from "./kitchenGallery";
 import { assetBase } from "./assets";
+import { varieties, varietyPreview } from "./produce";
+import { VarietyPicker } from "./varietyPicker";
 import { searchEquipment } from "./prototypes";
 import { searchLabs } from "./labs";
 import { ExtendedBar } from "./reviewPanel";
@@ -37,6 +39,7 @@ import {
   searchesImports,
   label,
   modelFilters,
+  modelVariety,
   motionLabels,
   pageSize,
   sorts,
@@ -168,6 +171,7 @@ export function Card({
       route.sort === "large" ||
       /\d/.test(route.q ?? ""));
   const product = route.collection === "products" && model && item.product;
+  const choice = model && modelVariety(item.name, to ?? route);
   const title = product
     ? product.name
     : model && item.line && !exact
@@ -183,11 +187,13 @@ export function Card({
             width={model ? 480 : 864}
             height={model ? 360 : 576}
             src={
-              (item.kind === "environment"
-                ? "/room-previews/"
-                : assetBase(catalog, item)) +
-              item.name +
-              ".webp"
+              choice
+                ? varietyPreview(choice)
+                : (item.kind === "environment"
+                    ? "/room-previews/"
+                    : assetBase(catalog, item)) +
+                  item.name +
+                  ".webp"
             }
             alt=""
           />
@@ -216,7 +222,11 @@ export function Card({
           )}
           <h3>
             <Link
-              to={to ?? { ...route, id: item.name }}
+              to={
+                choice
+                  ? { ...(to ?? route), id: item.name, variant: choice.key }
+                  : (to ?? { ...route, id: item.name })
+              }
               aria-label={`Open ${title}`}
             >
               {title}
@@ -241,17 +251,19 @@ export function Card({
                     : `${sizes[0].size[0]}–${sizes[sizes.length - 1].size[0]} mm`}
                 </span>
               )}
-              {variants
-                ? `${variants} matching variants`
-                : product
-                  ? label(item.name)
-                  : subtitle(item)}
+              {choice
+                ? `${varieties(item.name).length} varieties · ${choice.label}`
+                : variants
+                  ? `${variants} matching variants`
+                  : product
+                    ? label(item.name)
+                    : subtitle(item)}
             </span>
           )}
         </div>
         <span className="card-size">
           {request && "Preview "}
-          {dimensions(item)}
+          {choice ? choice.size_mm.join(" × ") + " mm" : dimensions(item)}
         </span>
         <span className={"tag " + (model ? item.motion : item.kind)}>
           <span className={"dot " + (model ? item.motion : item.kind)} />
@@ -617,6 +629,12 @@ export function Library() {
             />
           </div>
           {models && <AppliedFilters />}
+          {models &&
+            route.object &&
+            page === 1 &&
+            shown.some(
+              (item) => item.kind === "model" && item.name === route.object,
+            ) && <VarietyPicker food={route.object} />}
           {cards.length ? (
             <div
               className={route.view === "list" ? "cards rows" : "cards grid"}

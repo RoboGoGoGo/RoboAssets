@@ -11,6 +11,7 @@ import {
   category,
   featured,
   href,
+  modelVariety,
   readRoute,
   supportsPreset,
   variants,
@@ -1432,4 +1433,31 @@ test("object types span families without merging designs or admitting lookalikes
   assert(
     ids({ object: "stapler", reuse: "all" }).includes("prop_vintage_stapler"),
   );
+});
+
+test("varieties resolve by key or search without changing the catalog ID", () => {
+  const pinned = readRoute("?id=tomato&variant=roma");
+  assert.equal(href(pinned), "/?id=tomato&variant=roma");
+  assert.equal(modelVariety("tomato", pinned).key, "roma");
+  assert.equal(modelVariety("tomato", {}).key, "vine");
+  assert.equal(
+    modelVariety("tomato", { q: "pink beefsteak tomato" }).key,
+    "beefsteak",
+  );
+  assert.equal(modelVariety("tomato", { q: "Roma tomato" }).key, "roma");
+  assert.equal(modelVariety("tomato", { variant: "base" }), undefined);
+  assert.equal(modelVariety("apple", pinned), undefined);
+  for (const route of [
+    { from: "farm" },
+    { section: "saved" },
+    { max: "82" },
+    { sort: "small" },
+  ])
+    assert.equal(modelVariety("tomato", route), undefined);
+  assert.equal(readRoute("?variant=vine").variant, undefined);
+  assert.equal(readRoute("?id=sponge&variant=vine").variant, undefined);
+  assert(ids({ q: "roma tomato" }).includes("tomato"));
+  assert(ids({ q: "fluted heirloom tomato" }).includes("tomato"));
+  assert(!ids({ q: "brown heirloom tomato" }).includes("tomato"));
+  assert(!ids({ q: "fluted tomato" }).includes("salad_tomato"));
 });

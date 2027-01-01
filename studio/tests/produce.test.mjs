@@ -3,6 +3,10 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as T from "three";
+import { dropProxy, loadSpecimen } from "../src/assets.ts";
+import { collider } from "../src/geometry.ts";
+import { gripTarget, simulateGrip } from "../src/grip.ts";
+import { surfaceModel } from "../src/surfaceGrasps.ts";
 import { observe } from "../src/observation.ts";
 import { compareLink, kitchenLink, originRoom } from "../src/produceLinks.ts";
 import { replaceItems } from "../src/kitchenView.ts";
@@ -15,9 +19,84 @@ import {
   produceSlots,
   produceUrl,
   slotParams,
+  varieties,
+  varietyPreview,
+  varietyTitle,
 } from "../src/produce.ts";
 
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
+
+test("Models shows whole specimens independently of any stock envelope", async (t) => {
+  assert.equal(varieties("tomato").length, 12);
+  assert(varieties("tomato").includes(produce.beefsteak));
+  assert.deepEqual(varieties("__proto__"), []);
+  assert.equal(varietyTitle(produce.vine), "Red vine tomato");
+  assert.equal(varietyTitle(produce.gold_kiwi), "Gold kiwifruit");
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (url) => new Response(readFileSync("public" + url.split("?")[0])),
+  );
+  const { signal } = new AbortController();
+  for (const s of Object.values(produce)) {
+    assert(varieties(s.food).includes(s));
+    assert(readFileSync("public" + varietyPreview(s).split("?")[0]).length);
+    const asset = await loadSpecimen(s, signal);
+    assert.equal(asset.name, s.food);
+    assert.equal(asset.model.specimen, s.key);
+    const part = dropProxy({ kind: "model", motion: "free" }, asset);
+    assert.equal(surfaceModel(asset.model), asset.model);
+    const target = gripTarget(asset.model, part);
+    assert(Math.abs(target.span * 1000 - s.grip_width_mm) < 1e-6);
+    assert(Math.abs(target.left[2] * 1000 - s.grip_height_mm) < 1e-6);
+    assert(Math.abs(target.mass * 1000 - s.mass_g) < 1e-6);
+    const geometry = collider(part, asset.model.radial);
+    assert.equal(geometry.type, "LatheGeometry");
+    geometry.computeBoundingBox();
+    const bbox = geometry.boundingBox;
+    assert(Math.abs(bbox.min.y + part.center[2]) < 1e-7);
+    assert(Math.abs(bbox.max.x * 2000 - s.grip_width_mm) < 0.001);
+    assert(Math.abs(bbox.max.y - bbox.min.y - part.size[1]) < 1e-7);
+    geometry.dispose();
+    const run = simulateGrip(target, {
+      opening: 0.085,
+      force: 10,
+      padFriction: 0.8,
+      height: 0.08,
+    });
+    assert.equal(run.fits, s.grip_width_mm <= 85);
+    if (run.fits) {
+      assert.equal(run.frames[280].state, "holding");
+      assert.equal(run.frames.at(-1).state, "released");
+    }
+  }
+});
+
+test("a stale model or a mismatched native payload cannot masquerade as another variety", async (t) => {
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (url) =>
+      new Response(
+        readFileSync(
+          "public/produce/roma." + url.split("?")[0].split(".").at(-1),
+        ),
+      ),
+  );
+  const controller = new AbortController();
+  await assert.rejects(
+    loadSpecimen(produce.vine, controller.signal),
+    /Mismatched produce/,
+  );
+  await assert.rejects(
+    loadSpecimen({ ...produce.roma, food: "apple" }, controller.signal),
+    /Mismatched produce variety/,
+  );
+  controller.abort();
+  await assert.rejects(loadSpecimen(produce.roma, controller.signal), {
+    name: "AbortError",
+  });
+});
 const recipe =
   "seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19";
 function stock(extra = "") {

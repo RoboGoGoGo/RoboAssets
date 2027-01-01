@@ -7,6 +7,7 @@ import {
   format,
   href,
   label,
+  modelVariety,
   readRoute,
   sectionFor,
   type Catalog,
@@ -20,6 +21,7 @@ import { Laboratory } from "../src/laboratory";
 import { labById } from "../src/labs";
 import { Library } from "../src/library";
 import { Detail } from "../src/detail";
+import { varietyTitle } from "../src/produce";
 import { Compare } from "../src/compare";
 import { Downloads } from "../src/downloads";
 import {
@@ -160,11 +162,14 @@ function Studio({ catalog }: { catalog: Catalog }) {
     };
   }, [catalog]);
   useEffect(() => {
+    const choice = item && modelVariety(item.name, route);
     document.title =
       (route.compare
         ? "Compare sizes"
         : item
-          ? label(item.name)
+          ? choice
+            ? varietyTitle(choice)
+            : label(item.name)
           : route.equipment
             ? "Kitchen equipment"
             : route.lab

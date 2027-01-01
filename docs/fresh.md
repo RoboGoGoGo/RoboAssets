@@ -21,6 +21,8 @@ The 85 mm guided lift held and released eleven varieties at 80 mm lift. It block
 
 ## Start with the specimen
 
+The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
+
 Open [a golden kiwi](http://localhost:3019/kitchens/produce/?specimen=gold_kiwi) and choose **View in sample kitchen**. The designer frames a compatible spot. To keep your existing kitchen, start from **Fresh produce**, choose a placement, open **Compare sizes in 3D**, then choose **Use in this kitchen**. When a choice only fits elsewhere the link opens a sample room. The 93 mm beefsteak exceeds the existing stock envelope and remains available for inspection and download.
 
 ```python

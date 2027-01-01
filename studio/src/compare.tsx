@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { assetBase, loadAsset, type Asset } from "./assets";
+import { varieties } from "./produce";
 import {
   dimensions,
   format,
@@ -376,7 +377,14 @@ export function Compare() {
               {models.map((model, index) => (
                 <div key={model.name}>
                   <h2>
-                    <Link to={{ id: model.name }}>
+                    <Link
+                      to={{
+                        id: model.name,
+                        variant: varieties(model.name).length
+                          ? "base"
+                          : undefined,
+                      }}
+                    >
                       {itemTitle(model)} <ArrowUpRight size={15} />
                     </Link>
                   </h2>

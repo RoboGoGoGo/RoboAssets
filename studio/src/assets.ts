@@ -1,5 +1,6 @@
 import { omitted, roomGeometry } from "./roomSetup.ts";
 import { gunzipSync, unzlibSync } from "fflate";
+import { produceUrl, type Specimen } from "./produce.ts";
 import { widthCode } from "../../browser/designs.ts";
 import type { Pattern } from "./finishes";
 import {
@@ -94,8 +95,15 @@ export type FixtureJoint = Pick<Joint, "name" | "axis" | "travel" | "pivot"> & {
   resistance: number;
   spring?: { stiffness: number; rest: number; damping: number } | null;
 };
+export type Radial = {
+  foot: number;
+  sides: number;
+  sections: Vec3[];
+};
 type NativeModel = {
   name: string;
+  specimen?: string;
+  radial?: Radial;
   parts: Part[];
   sites?: Site[];
   joints: FixtureJoint[];
@@ -234,6 +242,36 @@ export async function request(path: string, signal?: AbortSignal) {
   const response = await fetch(path, { signal });
   if (!response.ok) throw new Error(`Request failed (${response.status})`);
   return response;
+}
+
+export async function loadSpecimen(
+  choice: Specimen,
+  signal: AbortSignal,
+): Promise<Asset> {
+  async function bytes(format: "ggg" | "glb") {
+    const response = await request(produceUrl(choice.key, format), signal);
+    const buffer = await response.arrayBuffer();
+    if (globalThis.crypto?.subtle) {
+      const digest = new Uint8Array(
+        await crypto.subtle.digest("SHA-256", buffer),
+      );
+      const hex = Array.from(digest, (n) =>
+        n.toString(16).padStart(2, "0"),
+      ).join("");
+      if (hex !== choice.sha256[format]) throw Error("Mismatched produce file");
+    }
+    return new Uint8Array(buffer);
+  }
+  const [native, glb] = await Promise.all([bytes("ggg"), bytes("glb")]);
+  signal.throwIfAborted();
+  const model: NativeModel = parse(unzlibSync(native.subarray(6))).asset;
+  if (
+    model.name !== choice.food ||
+    model.specimen !== choice.key ||
+    model.joints.length
+  )
+    throw Error("Mismatched produce variety");
+  return { name: model.name, glb, native, model, joints: [], instances: [] };
 }
 export async function loadManifest(signal: AbortSignal): Promise<Manifest> {
   const data = new Uint8Array(
@@ -408,8 +446,8 @@ export function interactionPoints(model: NativeModel) {
   ];
 }
 
-// Studio displays the primitive contact envelope even for native models
-// that additionally describe a hollow radial solid.
+// The vertical drop test uses the primitive proxy, including for L1 assets
+// whose contact view can show a more detailed native hull.
 export function dropProxy(item: Item, asset: Asset) {
   if (
     item.kind !== "model" ||
