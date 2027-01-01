@@ -114,6 +114,42 @@ def comparison():
     image.save(DIRECTORY.parents[2] / "docs/fresh.webp", quality=95)
 
 
+def family_comparison(food):
+    """Frame a short row of full-size alternatives under one camera and light."""
+    choices = ra.alternatives(food)
+    if not 2 <= len(choices) <= 5:
+        raise ValueError("Choose a family with two to five varieties")
+    widths = np.array([s.diameter_mm for s in choices], dtype=float) / 1000
+    gap = max(widths) * 0.17
+    span = sum(widths) + gap * (len(widths) - 1)
+    left = -span / 2
+    items = []
+    for i, (choice, width) in enumerate(zip(choices, widths, strict=True)):
+        items.append(ra.Place(choice.key, choice.build(), (left + width / 2, 0, 0), 0.44 * i))
+        left += width + gap
+    native = ra.Visuals(
+        items,
+        light=rg.Light(
+            direction=(-0.53, -0.46, 1),
+            intensity=2.25,
+            radius=0.16,
+            softness=1.8,
+            fill=(0.20, 0.23, 0.27),
+            reflection=1.0,
+        ),
+    )
+    backdrop(native.scene)
+    height = max(s.size_mm[2] for s in choices) / 1000
+    frame = height * 1.40 + max(widths) * 0.16
+    aspect = max(1.15, (span + 1.6 * gap) / frame)
+    camera = rg.Camera(
+        (0, -0.82, 0.38 + height / 2), (0, 0, height / 2), ortho_height=frame, exposure=1.18
+    )
+    renderer = rg.Renderer(1440, 2 * round(720 / aspect), shadow_size=2048)
+    image = area_view(renderer, native, camera)
+    image.save(DIRECTORY.parents[2] / "docs/reviews" / f"{food}.webp", quality=95)
+
+
 def catalog_comparison():
     """Compare installed objects with compatible replacements at matching scale."""
     keys = ("vine", "gala", "bartlett", "eureka", "persian", "ruby_plum", "hass")
@@ -264,6 +300,7 @@ def prep_scene():
 
 
 if __name__ == "__main__":
+    family_comparison("apple")
     prep_scene()
     market_comparison()
     bulbs_comparison()

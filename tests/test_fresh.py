@@ -1,5 +1,6 @@
 """A replacement must preserve the task noun, fit, identities and replay geometry."""
 
+import csv
 import json
 from dataclasses import replace
 from hashlib import sha256
@@ -235,6 +236,35 @@ def test_studio_artifacts():
             assert (STUDIO / f"public/produce/{row.key}{suffix}.webp").read_bytes()[:4] == b"RIFF"
 
 
+def test_variety_review_matches_downloads_and_reference_images():
+    reviews = STUDIO.parent / "docs/reviews"
+    with (reviews / "variety-photos.csv").open() as stream:
+        photos = {row["id"]: row for row in csv.DictReader(stream)}
+    with (reviews / "varieties.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    keys = {r["key"] for r in rows}
+    assert len(keys) == len(rows)
+    assert {s.key for s in ra.alternatives("apple")} <= keys
+    assert set(photos) == {ref for r in rows for ref in r["photos"].split()}
+    for image in photos.values():
+        assert len(bytes.fromhex(image["sha256"])) == 32
+        assert all(image[field].startswith("https://") for field in ("url", "page"))
+    for row in rows:
+        sample = ra.specimen_info(row["key"])
+        assert row["food"] == sample.food
+        assert int(row["diameter_mm"]) == sample.diameter_mm
+        assert int(row["height_mm"]) == sample.size_mm[2]
+        assert int(row["mass_g"]) == sample.mass_g
+        for suffix, column in [
+            (".ggg", "ggg"),
+            (".glb", "glb"),
+            (".webp", "side"),
+            ("-top.webp", "top"),
+        ]:
+            data = (STUDIO / "public/produce" / (sample.key + suffix)).read_bytes()
+            assert sha256(data).hexdigest() == row[column + "_sha256"]
+
+
 def test_kitchen_choices_and_validation():
     r = ra.kitchen_recipe(
         706812,
@@ -298,8 +328,10 @@ def test_stock_substitution_stays_inside_each_slot():
                 assert a == b
 
 
-@pytest.mark.parametrize("item", ra.alternatives("tomato"), ids=lambda s: s.key)
-def test_tomato_sepal_folds_skin_and_guided_grasp(item):
+@pytest.mark.parametrize(
+    "item", ra.alternatives("tomato") + ra.alternatives("apple"), ids=lambda s: s.key
+)
+def test_whole_fruit_surface_and_guided_grasp(item):
     asset = item.build()
     for part in asset.parts[1:]:
         for coarse in (True, False):

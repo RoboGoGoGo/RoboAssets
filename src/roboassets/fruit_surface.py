@@ -6,7 +6,7 @@ from zlib import crc32
 
 import numpy as np
 
-from . import tomato_surface
+from . import pome_surface, tomato_surface
 from .fresh import specimen_info
 from .surface_maps import deform, unwrap
 
@@ -36,6 +36,8 @@ def _skin(spec, part, coarse):
     xyz, faces, normals, uv, distance, path = unwrap(profile, 36 if coarse else 96)
 
     def bend(points):
+        if spec.food == "apple":
+            return pome_surface.apple(points, spec, part.size, _angle(spec))
         x, y, z = points.T
         angle = np.arctan2(y, x)
         radius = np.hypot(x, y) / r
@@ -94,7 +96,7 @@ def _skin(spec, part, coarse):
 def _paint(spec, color, distance, path):
     # Use periodic fields so the longitude seam stays invisible even in a wrist view.
     rng = np.random.default_rng(crc32(spec.key.encode()))
-    h, w = 256, 384
+    h, w = (384, 576) if spec.food == "apple" else (256, 384)
     v, u = np.mgrid[0:h, 0:w]
     u, v = (u + 0.5) / w, 1 - (v + 0.5) / h
     radius, z = path.T
@@ -134,12 +136,13 @@ def _paint(spec, color, distance, path):
         relief += 0.14 * pore - 0.37 * oil**2 + 0.053 * grain
         roughness += 0.10 * oil
     elif spec.food == "apple":
-        stripes = noise(71, 8) * 0.45 + noise(140, 5) * 0.41
-        if spec.color == "red":
-            red = np.clip(0.27 * (np.cos(angle + 0.8) + cloud + stripes), 0, 1)
-            tint += red[..., None] * [50, 122, 40]
-        shade += 0.026 * stripes + 0.035 * speck
-        tint += (grain + pore > 2.52)[..., None] * [36, 56, 34]
+        pome_surface.apple_skin(
+            spec,
+            _angle(spec),
+            (level, rho, angle, v),
+            (cloud, speck, pore, grain, noise),
+            (tint, shade, roughness, relief),
+        )
     elif spec.food == "pear":
         russet = np.clip(0.31 * cloud + 0.24 * pore + level**6, 0, 1)
         tint += russet[..., None] * [-42, -73, -19]
@@ -202,7 +205,7 @@ def _paint(spec, color, distance, path):
     # Stem socket and blossom scar. The calyx sits inside the upper depression.
     top = v > 0.5
     scar = np.where(top, 0.088, 0.038)
-    if spec.food == "tomato":
+    if spec.food in ("tomato", "apple"):
         scar = 0  # Both ends have a textured scar above.
     elif spec.food in ("lemon", "lime"):
         scar = np.where(top, 0.03, 0.082)
@@ -550,6 +553,8 @@ def surface(key, part, coarse=False):
     if part.name == "skin":
         return _skin(spec, part, coarse)
     if part.name == "stem":
+        if spec.food == "apple":
+            return pome_surface.stalk(spec, part, _angle(spec))
         return _neck(spec, part) if spec.bulb else _stalk(spec, part)
     if part.name == "crown":
         from .fruit_crowns import crown

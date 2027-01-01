@@ -19,6 +19,16 @@ The twelve updated GLBs and camera surfaces share the original native dimensions
 
 The 85 mm guided lift held and released eleven varieties at 80 mm lift. It blocked the 93 mm beefsteak. This is a friction and span check at two known sites. A robot still needs room to approach, ground clearance for the pads and an appropriate force for the fruit.
 
+## Apple review
+
+![Small red, striped Gala, Granny Smith and golden apples on a common support plane](reviews/apple.webp)
+
+Open [Apple in Models](http://localhost:3019/?id=apple) to compare the four skins. The row shows estimated diameters of 61, 69, 76 and 73 mm from left to right. The [small red](http://localhost:3019/?id=apple&variant=lunch_apple) has a darker blush and a lobed base. The [Gala](http://localhost:3019/?id=apple&variant=gala) has broken stripes. The [Granny Smith](http://localhost:3019/?id=apple&variant=green_apple) has pale lenticels and the [golden apple](http://localhost:3019/?id=apple&variant=orchard) has dark freckles. Tilt the fruit to inspect the blossom end.
+
+The references include Washington Apple Commission photos of [Red Delicious](https://waapple.org/varieties/red-delicious/), [Gala](https://waapple.org/varieties/gala/), [Granny Smith](https://waapple.org/varieties/granny-smith/) and [Golden Delicious](https://waapple.org/varieties/golden-delicious/). The small red and golden models use those cultivars as family references. The geometry and maps are procedural. The cut interiors visible in some comparison photos are omitted.
+
+The [review records](reviews/varieties.csv) link individual keys to [photo identities](reviews/variety-photos.csv) and include file digests, volume and grip results. The four visible apple bodies occupy 93–99% of their convex envelopes. All four held and released in the 85 mm guided test. Their original GGG files are unchanged. The stalk and dry blossom remnant are visual details.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
