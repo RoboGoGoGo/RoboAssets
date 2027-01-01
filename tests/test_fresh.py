@@ -2,6 +2,7 @@
 
 import csv
 import json
+import xml.etree.ElementTree as ET
 from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
@@ -84,10 +85,13 @@ def test_whole_produce(item):
     assert a.specimen == item.key and a.fidelity == "L1" and a.movable
     assert a.parts[0].mass_source.source == "estimated"
     assert a.parts[0].mass * 1000 == pytest.approx(item.mass_g)
-    assert a.radial.contoured and a.radial.capacity == 0
+    if item.loft:
+        assert a.compound and a.radial is None
+    else:
+        assert a.radial.contoured and a.radial.capacity == 0
     assert np.ptp(a.bounds, axis=0) * 1000 == pytest.approx(item.size_mm)
     assert a.bounds[0, 2] == pytest.approx(0)
-    assert item.build(fidelity="L0") == replace(a, radial=None)
+    assert item.build(fidelity="L0") == replace(a, radial=None, compound=False)
     assert ra.Asset.loads(a.dumps()) == a
     assert ra.ggg.loads(ra.ggg.dumps(a)) == a
     contact = ra.Place("fruit", a).interaction_points()
@@ -106,9 +110,13 @@ def test_whole_produce(item):
         assert np.all(np.linalg.norm(np.cross(p - q, r - q), axis=1) > 1e-15)
         if part.name == "skin":
             for sign, name in ((-1, "left_side"), (1, "right_side")):
-                assert contact[name] * 1000 == pytest.approx(
-                    [sign * item.diameter_mm / 2, 0, item.grip_height_mm]
-                )
+                if item.loft:
+                    assert contact[name][1] * 2000 == pytest.approx(sign * item.diameter_mm)
+                    assert contact[name][2] * 1000 == pytest.approx(item.grip_height_mm)
+                else:
+                    assert contact[name] * 1000 == pytest.approx(
+                        [sign * item.diameter_mm / 2, 0, item.grip_height_mm]
+                    )
                 assert min(np.linalg.norm(v + part.center - contact[name], axis=1)) < 1e-8
     points = np.vstack(vertices)
     np.testing.assert_allclose([points.min(0), points.max(0)], a.bounds, atol=1e-6)
@@ -194,7 +202,8 @@ def test_physical_rest_and_density():
     for row in _ITEMS:
         fruit = row.build()
         pose, shape = body_frame(fruit)
-        assert len(shape.parts) == 1 and np.all(shape.inertia > 0)
+        count = len(list(row.loft.pieces())) if row.loft else 1
+        assert len(shape.parts) == count and np.all(shape.inertia > 0)
         if row.food == "bell_pepper":
             # The convex collision shape spans the deep spaces between lobes.
             # Compare the mass of this hollow crop with the actual outer skin.
@@ -208,6 +217,66 @@ def test_physical_rest_and_density():
         world = ra.make_world([ra.Place("food", fruit), ra.Place("board", board)], dt=0.002)
         pos = world.step(steps=75)[world.key("food.body", "position")]
         assert pos == pytest.approx(pose[:3, 3], abs=0.0001), row.key
+
+
+@pytest.mark.parametrize("item", [i for i in _ITEMS if i.loft], ids=lambda s: s.key)
+def test_elliptical_contacts_distinguish_grip_from_length(item):
+    pytest.importorskip("robophysics")
+    from roboassets.solids import body_frame, detailed
+
+    asset = item.build()
+    assert asset == detailed(item.build(fidelity="L0"))
+    assert asset.supports_detail and item.size_mm[0] != item.diameter_mm
+    pose, hull = body_frame(asset)
+    points = np.vstack([vertices for vertices, *_ in hull.parts])
+    vertices = points @ pose[:3, :3].T + pose[:3, 3]
+    np.testing.assert_allclose([vertices.min(0), vertices.max(0)], asset.bounds, atol=1e-9)
+    for pt in ra.Place("sample", asset).interaction_points().values():
+        assert np.linalg.norm(vertices - pt, axis=1).min() < 1e-9
+        for coarse in (True, False):
+            skin = asset.parts[1]
+            v = surface(item.key, skin, coarse)[0]
+            assert np.linalg.norm(v + skin.center - pt, axis=1).min() < 1e-9
+    limit = item.diameter_mm
+    assert item.key in ra.variants_for(item.food, grasp_mm=(0, limit))
+    assert item.key not in ra.variants_for(item.food, grasp_mm=(0, limit - 1))
+    for axis in range(3):
+        size = list(item.size_mm)
+        size[axis] -= 1
+        assert item.key not in ra.variants_for(item.food, max_size_mm=size)
+
+
+def test_bent_mango_exchange_keeps_the_sections_and_their_offsets(tmp_path):
+    pytest.importorskip("robophysics")
+    spec = ra.specimen_info("ataulfo")
+    asset = spec.build()
+    rings = spec.loft.coordinates(spec)
+    for suffix in ("urdf", "sdf"):
+        path = tmp_path / f"mango.{suffix}"
+        ra.export(asset, path)
+        tree = ET.parse(path)
+        for tag in ("visual", "collision"):
+            boxes = tree.findall(f".//{tag}")
+            assert len(boxes) == len(rings) - 1
+            for i, box in enumerate(boxes):
+                if suffix == "urdf":
+                    pos = box.find("origin").get("xyz")
+                    size = box.find("geometry/box").get("size")
+                else:
+                    pos = box.findtext("pose")
+                    size = box.findtext("geometry/box/size")
+                center = np.fromstring(pos, sep=" ")[:3]
+                half = np.fromstring(size, sep=" ") / 2
+                section = rings[i : i + 2]
+                np.testing.assert_allclose(center - half, section.min(axis=(0, 1)), atol=1e-10)
+                np.testing.assert_allclose(center + half, section.max(axis=(0, 1)), atol=1e-10)
+
+    path = tmp_path / "mango.xml"
+    ra.export(asset, path)
+    tree = ET.parse(path)
+    assert tree.find("asset/mesh[@name='surface_skin']") is not None
+    convex = [g.get("mesh") for g in tree.findall(".//geom") if g.get("contype") != "0"]
+    assert convex == ["convex_0", "convex_1", "convex_2"]
 
 
 def test_market_model_uses_the_same_pepper_in_and_out_of_a_kitchen():

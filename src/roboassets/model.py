@@ -536,6 +536,8 @@ class Asset:
         """Whether the default proxy can be upgraded to detailed L1 contact."""
         if not self.movable or self.behavior:
             return False
+        if self.specimen is not None:
+            return True
         proxy = next(p for p in self.parts if p.collision)
         if len(proxy.size) == 2:
             return True

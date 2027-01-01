@@ -97,7 +97,7 @@ def stalk(spec, part, phase):
 
 def smooth(profile):
     """Shape-preserving cubic segments. Keep every extremum, including the grasp ring."""
-    p = np.asarray(profile)
+    p = np.asarray(profile, dtype=float)
     d = np.diff(p, axis=0)
     a, b = d[:-1], d[1:]
     tangent = np.zeros_like(a)
@@ -111,7 +111,7 @@ def smooth(profile):
         + t * (1 - t) ** 2 * slopes[:-1, None]
         - (1 - t) * t**2 * slopes[1:, None]
     )
-    return tuple(map(tuple, np.vstack((q.reshape(-1, 2), p[-1]))))
+    return tuple(map(tuple, np.vstack((q.reshape(-1, p.shape[1]), p[-1]))))
 
 
 def cell_gap(spec, x, y, height):

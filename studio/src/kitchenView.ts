@@ -13,31 +13,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { studioLight, stageObject, releaseObject } from "./lighting.ts";
 import { applyFinishes, type Pattern } from "./finishes.ts";
-import { produce, produceUrl } from "./produce.ts";
-import { contactPlane, stockShadow } from "./kitchenContact.ts";
+import { produceUrl } from "./produce.ts";
+import { stockShadow } from "./kitchenContact.ts";
 import type { Library, Plan, Recipe, Joint } from "./kitchen.ts";
 
 const yup = ([x, y, z]: number[]) => new T.Vector3(x, z, -y);
-// The room shadow map cannot resolve millimetres at a fruit's point of
-// contact. Add short-range occlusion at the support plane, after staging so
-// the helper cannot cast a rectangular shadow. It follows moving shelves.
-function restShadow(diameter: number) {
-  const size = 64;
-  const pixels = new Uint8Array(size * size * 4);
-  for (let k = 0; k < size * size; k++) {
-    const x = (((k % size) + 0.5) * 2) / size - 1;
-    const z = ((Math.floor(k / size) + 0.5) * 2) / size - 1;
-    const r2 = x * x + z * z;
-    const alpha = Math.max(
-      0,
-      0.46 * Math.exp(-4.2 * r2) + 0.38 * Math.exp(-24 * r2) - 0.008,
-    );
-    pixels.set([255, 255, 255, Math.round(255 * alpha)], k * 4);
-  }
-  const contact = contactPlane(pixels, size, size, (diameter * 1.65) / size);
-  contact.position.set(diameter * 0.055, 0.00018, -diameter * 0.04);
-  return contact;
-}
 
 function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
   const ring = new T.Group();
@@ -172,11 +152,7 @@ export async function replaceItems(
     }
     for (const old of [...slot.children]) releaseObject(old);
     slot.add(next);
-    if (row.specimen) {
-      const shadow = restShadow(produce[row.specimen].size_mm[0] / 1000);
-      shadow.position.add(next.position);
-      slot.add(shadow);
-    } else if (!slot.userData.rack) {
+    if (!slot.userData.rack) {
       const shadow = stockShadow(slot);
       if (shadow) slot.add(shadow);
     }
@@ -671,9 +647,7 @@ export function kitchenView(
         if (!row.specimen && !row.swappable) continue;
         const item = room.root.getObjectByName(row.name);
         if (!item || item.userData.rack) continue;
-        const shadow = row.specimen
-          ? restShadow(produce[row.specimen].size_mm[0] / 1000)
-          : stockShadow(item);
+        const shadow = stockShadow(item);
         if (shadow) item.add(shadow);
       }
       scene.add(group);

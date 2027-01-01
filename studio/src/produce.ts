@@ -1,7 +1,13 @@
 import inventory from "../data/produce.json" with { type: "json" };
 import type { Library, Plan, Recipe } from "./kitchen.ts";
 
-export type Specimen = (typeof inventory.items)[keyof typeof inventory.items];
+export type Loft = {
+  axis: string;
+  sides: number;
+  rings_mm: number[][];
+};
+export type Specimen =
+  (typeof inventory.items)[keyof typeof inventory.items] & { loft?: Loft };
 export const produce: Record<string, Specimen> = inventory.items;
 export const freshSlots: Record<string, string[]> = inventory.slots;
 

@@ -76,8 +76,8 @@ export function ProducePanel({
             </select>
           </label>
           <span>
-            Ø {choice.grip_width_mm} × {choice.size_mm[2]} mm · {choice.mass_g}{" "}
-            g (est.)
+            {choice.size_mm.join(" × ")} mm · {choice.mass_g} g (est.) ·{" "}
+            {choice.grip_width_mm} mm grip
           </span>
         </div>
       </div>

@@ -37,3 +37,19 @@ Measurements below describe the authored models in millimetres in their resting 
 | `orange_bell` | 76 × 76 × 92 | 163 g | [Orange](https://thegreengrocer.co.uk/product/orange-pepper/) with two fused quarters forming one wide cheek |
 
 The [mixed pack](https://thegreengrocer.co.uk/product/mixed-pepper-pack/) shows variation across lobes and shoulders. [Table 1 of the physical property study](https://fagr.stafpu.bu.edu.eg/Agricultural%20Engineering/1232/publications/Mohamed%20Tohamey%20Afify_Research%20No.7.pdf#page=5) informed the estimated masses. Dividing the model mass by the volume enclosed by the outer skin gives 0.66–0.73 g/cm³ for these hollow fruits. The convex collision shape bridges the valleys and omits the stem. The gripper contacts lie on the widest cheeks. All four completed a guided 80 mm lift and release with 85 mm jaws at 10 N per jaw.
+
+## Mangoes
+
+[Inspect the mangoes](http://localhost:3019/?id=pbr_mango) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=ataulfo) · [Change the mango on the refrigerator shelf](http://localhost:3019/kitchens/?seed=409428&stock=produce&density=cluttered&swap.pbr_bell_pepper=pbr_mango&pick.pbr_bell_pepper=ataulfo&focus=pbr_bell_pepper)
+
+![Three mangoes in one metric frame](reviews/mango.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `ataulfo` | 70 × 57 × 108 | 57 | 215 g | [Honey](https://www.mango.org/industry/varieties-availability/) with a small beak, a curved cheek and fine amber freckles |
+| `tommy_atkins` | 86 × 71 × 115 | 71 | 368 g | [Tommy Atkins](https://www.mango.org/industry/varieties-availability/) with full shoulders and a patchy red blush over yellow and green |
+| `keitt` | 89 × 76 × 126 | 76 | 462 g | [Keitt](https://www.mango.org/blog/keitt-mangos/) with a green oval body, a yellow shoulder and pale lenticels |
+
+The mangoes rest on their broad stem end. Each has a narrow grip across the cheeks and a thicker profile along the stone. For example, Keitt fits 85 mm jaws even though it measures 89 mm along the other horizontal axis. Each passed a guided 80 mm lift and release at 10 N per jaw. The [shop photo](https://thegreengrocer.co.uk/product/mango/) supplies additional family evidence.
+
+At L1, elliptical rings define the body in three dimensions. The Honey mango has three convex pieces along its bend. The two larger mangoes each use one. Studio and native physics share the rings. MuJoCo uses the convex pieces and a coarser untextured skin. URDF, SDF and USD approximate the rings with adjacent boxes. L0 has a single bounding box.

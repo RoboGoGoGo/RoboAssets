@@ -25,6 +25,10 @@ _VESSELS = {
 def detailed(asset, *, recipe=None):
     if not asset.movable:
         raise ValueError("L1 requires a free body")
+    if asset.specimen:
+        from .fresh import specimen_info
+
+        return specimen_info(asset.specimen).build(as_name=asset.name)
     from .collection import pans
 
     if asset.name in pans.PANS:
@@ -142,7 +146,11 @@ def body_frame(asset):
     from .model import frame
 
     proxy = next(p for p in asset.parts if p.collision)
-    if asset.compound:
+    if asset.compound and asset.specimen:
+        from .produce_loft import solid as loft_solid
+
+        solid = loft_solid(asset.specimen)
+    elif asset.compound:
         from .collection.contact import contact_parts
 
         solid = _box_union(

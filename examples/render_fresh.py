@@ -37,7 +37,7 @@ def render(renderer, spec, destination=DIRECTORY, *, review_dir=None):
     )
     height = spec.size_mm[2] / 1000
     center = np.array([0, 0, height * 0.47])
-    scale = max(height, spec.diameter_mm / 1000)
+    scale = max(spec.size_mm) / 1000
 
     def check_views(directory, light, views, *, floor, distance, margin):
         scene = rg.Scene(light)
@@ -151,7 +151,7 @@ def family_comparison(food):
     choices = ra.alternatives(food)
     if not 2 <= len(choices) <= 5:
         raise ValueError("Choose a family with two to five varieties")
-    widths = np.array([s.diameter_mm for s in choices], dtype=float) / 1000
+    widths = np.array([s.size_mm[0] for s in choices], dtype=float) / 1000
     gap = max(widths) * 0.17
     span = sum(widths) + gap * (len(widths) - 1)
     left = -span / 2

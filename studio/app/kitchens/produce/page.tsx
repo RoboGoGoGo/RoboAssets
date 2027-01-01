@@ -235,18 +235,19 @@ export default function Page() {
           </div>
           <dl>
             <div>
-              <dt>Width × height</dt>
-              <dd>
-                {choice.size_mm[0]} × {choice.size_mm[2]} mm
-              </dd>
+              <dt>Width × depth × height</dt>
+              <dd>{choice.size_mm.join(" × ")} mm</dd>
             </div>
             <div>
               <dt>Mass</dt>
               <dd>{choice.mass_g} g</dd>
             </div>
             <div>
-              <dt>Grip height</dt>
-              <dd>{Number(choice.grip_height_mm.toFixed(1))} mm</dd>
+              <dt>Grip span × height</dt>
+              <dd>
+                {choice.grip_width_mm} ×{" "}
+                {Number(choice.grip_height_mm.toFixed(1))} mm
+              </dd>
             </div>
           </dl>
           <p>
@@ -290,7 +291,7 @@ export default function Page() {
                 </div>
                 <strong>{s.label}</strong>
                 <span>
-                  Ø {s.grip_width_mm} mm · {s.mass_g} g
+                  {s.grip_width_mm} mm grip · {s.mass_g} g
                 </span>
                 {!fits(s) && <em>Too wide</em>}
               </button>

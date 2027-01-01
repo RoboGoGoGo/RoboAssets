@@ -1,6 +1,7 @@
 import * as T from "three";
 import type { Joint, Part, Radial } from "./assets";
 import type { Vec3 } from "./catalog";
+import type { Loft } from "./produce.ts";
 
 // Geometry is already glTF Y-up. Only native points, axes and pivots
 // need the same change of basis as examples/export_sets.py.
@@ -21,7 +22,42 @@ export function motionMatrix(joint: Joint, fraction: number) {
     .multiply(new T.Matrix4().makeTranslation(center.negate()));
 }
 
-export function collider(part: Part, hull?: Radial) {
+// The exported rings describe the exterior of the same convex pieces used
+// by the native solver. Adjacent pieces share their end faces.
+function loftGeometry(part: Part, loft: Loft) {
+  const { sides, axis, rings_mm: rings } = loft;
+  const vertices = [];
+  const faces = [];
+  for (const [i, [x, z, side, grip]] of rings.entries()) {
+    for (let j = 0; j < sides; j++) {
+      const angle = (2 * Math.PI * j) / sides;
+      const delta = side * Math.cos(angle);
+      const mx = x + (axis === "z" ? delta : 0);
+      const mz = z + (axis === "x" ? delta : 0);
+      vertices.push(
+        mx / 1000 - part.center[0],
+        mz / 1000 - part.center[2],
+        part.center[1] - (grip * Math.sin(angle)) / 1000,
+      );
+      if (i > 0) {
+        const a = (i - 1) * sides + j;
+        const b = (i - 1) * sides + ((j + 1) % sides);
+        faces.push(a, b, a + sides, b, b + sides, a + sides);
+      }
+    }
+  }
+  const last = (rings.length - 1) * sides;
+  for (let j = 1; j < sides - 1; j++)
+    faces.push(0, j + 1, j, last, last + j, last + j + 1);
+  const mesh = new T.BufferGeometry();
+  mesh.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
+  mesh.setIndex(faces);
+  mesh.computeVertexNormals();
+  return mesh;
+}
+
+export function collider(part: Part, hull?: Radial, loft?: Loft) {
+  if (loft) return loftGeometry(part, loft);
   // Radial parts rest on z=0. The assembly positions the mesh at the proxy
   // centre. Return down the inside of a vessel so the mouth stays open.
   if (hull?.foot) {

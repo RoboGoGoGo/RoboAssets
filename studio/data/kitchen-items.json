@@ -6954,7 +6954,7 @@
   },
   "pbr_mango": {
     "model": "pbr_mango",
-    "object_type": null,
+    "object_type": "mango",
     "family": "market_food",
     "size_mm": [
       89.0,

@@ -16,6 +16,7 @@ from . import (
     fig_surface,
     fruit_skin,
     kiwi_surface,
+    mango_surface,
     melon_surface,
     mushroom_surface,
     passion_surface,
@@ -44,6 +45,7 @@ class _Surface:
 
 
 _SURFACES = {
+    "mango": _Surface(mango_surface.bend, mango_surface.skin, texture_size=(512, 640)),
     "bell_pepper": _Surface(
         pepper_surface.bend, pepper_surface.skin, {"crown": pepper_surface.crown}
     ),
@@ -123,7 +125,12 @@ _SURFACES = {
 
 
 def _skin(recipe, spec, part, phase, coarse):
-    profile = recipe.profile(spec, part) if recipe.profile else part.profile
+    if spec.loft:
+        profile = spec.loft.profile(spec)
+        size = spec.diameter_mm / 2000, spec.loft.axes(spec)[0] / 1000
+    else:
+        profile = recipe.profile(spec, part) if recipe.profile else part.profile
+        size = part.size
     if not coarse:
         profile = fruit_skin.smooth(profile)
     sides = 36 if coarse else 96
@@ -134,9 +141,10 @@ def _skin(recipe, spec, part, phase, coarse):
     xyz, faces, normals, uv, distance, path = unwrap(profile, sides)
 
     def bend(points):
-        return recipe.bend(points, spec, part.size, phase)
+        shaped = recipe.bend(points, spec, size, phase)
+        return spec.loft.bend(shaped, spec, points[:, 2]) if spec.loft else shaped
 
-    deform(xyz, normals, bend, part.size[0])
+    deform(xyz, normals, bend, size[0])
     maps = _paint(recipe, spec, part.finish.rgb, distance, path, phase)
     return xyz, faces, normals, uv, maps
 

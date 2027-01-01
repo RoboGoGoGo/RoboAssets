@@ -45,13 +45,22 @@ class Specimen:
         return _FOODS[self.food][0]
 
     @property
+    def loft(self):
+        from .produce_loft import LOFTS
+
+        return LOFTS.get(self.shape)
+
+    @property
     def size_mm(self):
-        return (self.diameter_mm, self.diameter_mm, self.body_mm + self.crown_mm)
+        width = self.loft.x_mm if self.loft else self.diameter_mm
+        return (width, self.diameter_mm, self.body_mm + self.crown_mm)
 
     @property
     def grip_height_mm(self):
         from .fruit_shape import profile
 
+        if self.loft:
+            return round(self.loft.grip(self)[1], 6)
         return round(max(profile(self))[1] * 1000, 6)
 
     def metadata(self):
@@ -68,6 +77,7 @@ class Specimen:
             "grip_width_mm": self.diameter_mm,
             "grip_height_mm": self.grip_height_mm,
             "source": "estimated",
+            **({"loft": self.loft.metadata(self)} if self.loft else {}),
         }
 
     def build(self, *, as_name=None, fidelity="L1"):
@@ -159,6 +169,9 @@ _ITEMS = (
     Specimen("green_bell", "Squat green bell pepper", "bell_pepper", "wide_bell", "green", 82, 74, 15, 171, (63, 97, 21), .24, 4, .24),
     Specimen("yellow_bell", "Long yellow bell pepper", "bell_pepper", "long_bell", "yellow", 73, 96, 14, 191, (252, 185, 7), .23, 4, .185),
     Specimen("orange_bell", "Rounded orange bell pepper", "bell_pepper", "tapered_bell", "orange", 76, 79, 13, 163, (244, 90, 9), .22, 3, .21),
+    Specimen("ataulfo", "Honey mango", "mango", "honey_mango", "gold", 57, 108, 0, 215, (248, 171, 26), .38),
+    Specimen("tommy_atkins", "Tommy Atkins mango", "mango", "tommy_mango", "red", 71, 115, 0, 368, (190, 54, 36), .33),
+    Specimen("keitt", "Keitt mango", "mango", "keitt_mango", "green", 76, 126, 0, 462, (134, 157, 43), .39),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

@@ -57,7 +57,9 @@ def _losses(a, kind):
             yield "Filled contact contours are approximated by stacked cylinders."
         elif kind != "mjcf" and a.radial:
             yield "Radial contact uses a cylindrical base and tangent boxes for hollow walls."
-        if kind != "mjcf" and a.compound:
+        if kind != "mjcf" and a.compound and a.specimen:
+            yield "Elliptical produce sections use a stack of bounding boxes."
+        elif kind != "mjcf" and a.compound:
             yield "Compound contact boxes can overlap at seams."
         if kind == "urdf":
             yield "Contact properties require simulator configuration. Joint effort and speed limits are illustrative."
@@ -233,6 +235,24 @@ def portable_shapes(model, parts):
     detailed = model.radial is not None or model.compound
     if detailed:
         proxy = next(p for p in parts if p.collision)
+    if model.compound and model.specimen:
+        from .fresh import specimen_info
+
+        spec = specimen_info(model.specimen)
+        rings = spec.loft.coordinates(spec)
+        for i in range(len(rings) - 1):
+            section = rings[i : i + 2]
+            lo, hi = section.min(axis=(0, 1)), section.max(axis=(0, 1))
+            piece = Part(
+                f"section_{i}",
+                (lo + hi) / 2,
+                hi - lo,
+                proxy.finish,
+                friction=proxy.friction,
+            )
+            for physical in (False, True):
+                yield piece, physical, primitive(piece, physical), None
+        return
     shell = None
     through = model.radial is not None and model.radial.foot == 0
     if model.radial and len(model.radial.sections) > 1:

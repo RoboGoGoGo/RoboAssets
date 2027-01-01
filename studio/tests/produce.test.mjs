@@ -51,13 +51,32 @@ test("Models shows whole specimens independently of any stock envelope", async (
     assert(Math.abs(target.span * 1000 - s.grip_width_mm) < 1e-6);
     assert(Math.abs(target.left[2] * 1000 - s.grip_height_mm) < 1e-6);
     assert(Math.abs(target.mass * 1000 - s.mass_g) < 1e-6);
-    const geometry = collider(part, asset.model.radial);
-    assert.equal(geometry.type, "LatheGeometry");
+    const geometry = collider(part, asset.model.radial, s.loft);
     geometry.computeBoundingBox();
     const bbox = geometry.boundingBox;
     assert(Math.abs(bbox.min.y + part.center[2]) < 1e-7);
-    assert(Math.abs(bbox.max.x * 2000 - s.grip_width_mm) < 0.001);
-    assert(Math.abs(bbox.max.y - bbox.min.y - part.size[1]) < 1e-7);
+    if (s.loft) {
+      assert(asset.model.compound);
+      const span = bbox.getSize(new T.Vector3()).multiplyScalar(1000);
+      const [x, y, z] = s.size_mm;
+      assert(span.distanceTo(new T.Vector3(x, z, y)) < 0.001);
+      assert(Math.abs(span.z - s.grip_width_mm) < 0.001);
+      const positions = geometry.getAttribute("position");
+      for (const [x, y, z] of [target.left, target.right]) {
+        const pt = new T.Vector3(x, z - part.center[2], -y);
+        let gap = Infinity;
+        for (let i = 0; i < positions.count; i++)
+          gap = Math.min(
+            gap,
+            pt.distanceTo(new T.Vector3().fromBufferAttribute(positions, i)),
+          );
+        assert(gap < 1e-7);
+      }
+    } else {
+      assert.equal(geometry.type, "LatheGeometry");
+      assert(Math.abs(bbox.max.x * 2000 - s.grip_width_mm) < 0.001);
+      assert(Math.abs(bbox.max.y - bbox.min.y - part.size[1]) < 1e-7);
+    }
     geometry.dispose();
     const run = simulateGrip(target, {
       opening: 0.085,
@@ -122,6 +141,8 @@ test("match Python by placement, keeping each shelf and board choice independent
     tomato_2: "cocoa",
     lemon_2: "lisbon",
     shallot_2: "globe_radish",
+    pbr_bell_pepper: "ataulfo",
+    red_onion: "tommy_atkins",
     apple_2: "winter_satsuma",
   };
   assert.deepEqual(pins(slots), expected);

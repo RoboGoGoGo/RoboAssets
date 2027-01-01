@@ -194,5 +194,12 @@
     "density": "cluttered",
     "slot": "wash_sink_1",
     "swap": false
+  },
+  "mango": {
+    "seed": 409428,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_bell_pepper",
+    "swap": true
   }
 }

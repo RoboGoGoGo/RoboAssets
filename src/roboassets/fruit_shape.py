@@ -1,4 +1,4 @@
-"""Upright, whole produce. One meridian drives the skin, finger span and filled hull."""
+"""Whole produce. Each profile drives the skin, finger span and collision shape."""
 
 from functools import lru_cache
 
@@ -126,8 +126,6 @@ _CROWNS = {
 @lru_cache(maxsize=128)
 def components(spec):
     """Canonical physical and visual data for a saved specimen key."""
-    points = profile(spec)
-    radius, grip = max(points)
     h = spec.body_mm / 1000
     surface = Finish(spec.rgb, spec.roughness)
     kind = "bulb" if spec.bulb else "fruit"
@@ -137,10 +135,34 @@ def components(spec):
         kind = "mushroom"
     weight = Reading(spec.mass_g / 1000, reference=f"Representative whole {kind}, docs/fresh.md")
     material = Material(f"{kind}_skin", Reading(0.55, reference="Dry finger contact estimate"))
+    if spec.loft:
+        size = tuple(d / 1000 for d in spec.size_mm)
+        x, z = spec.loft.grip(spec)
+        skin = Part("skin", (0, 0, h / 2), size, surface, "body", collision=False)
+        sites = tuple(
+            Site(
+                key + "_side",
+                "skin",
+                ("grasp",),
+                (2 * x / spec.loft.x_mm, sign, 2 * z / spec.body_mm - 1),
+            )
+            for key, sign in (("left", -1), ("right", 1))
+        )
+        hull = None
+    else:
+        points = profile(spec)
+        radius, grip = max(points)
+        size = (radius, h)
+        skin = Part.revolved("skin", points, surface, "body")
+        sites = tuple(
+            Site(key + "_side", "skin", ("grasp",), (sign, 0, 2 * grip / h - 1))
+            for key, sign in (("left", -1), ("right", 1))
+        )
+        hull = _hull(points)
     proxy = Part(
         "proxy",
         (0, 0, h / 2),
-        (radius, h),
+        size,
         surface,
         "body",
         weight.value,
@@ -149,8 +171,9 @@ def components(spec):
         mass_source=weight,
         material=material,
     )
-    skin = Part.revolved("skin", points, surface, "body")
     parts = [proxy, skin]
+    if spec.loft:
+        return tuple(parts), sites, hull
     if spec.food in _CROWNS:
         width, bottom, color = _CROWNS[spec.food]
         base = bottom * h
@@ -211,16 +234,17 @@ def components(spec):
                 collision=False,
             )
         )
-    sites = tuple(
-        Site(key + "_side", "skin", ("grasp",), (sign, 0, 2 * grip / h - 1))
-        for key, sign in (("left", -1), ("right", 1))
-    )
-    return tuple(parts), sites, _hull(points)
+    return tuple(parts), sites, hull
 
 
 @lru_cache(maxsize=96)
 def build(spec, name, fidelity):
     parts, sites, hull = components(spec)
     return Asset(
-        name, parts, radial=hull if fidelity == "L1" else None, sites=sites, specimen=spec.key
+        name,
+        parts,
+        radial=hull if fidelity == "L1" else None,
+        compound=bool(spec.loft and fidelity == "L1"),
+        sites=sites,
+        specimen=spec.key,
     )

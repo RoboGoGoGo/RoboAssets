@@ -7,6 +7,7 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { interactionPoints, type Asset, type Sample } from "./assets.ts";
 import { collider, vector } from "./geometry.ts";
+import { produce } from "./produce.ts";
 import { releaseObject, stageObject } from "./lighting.ts";
 import { linkTransforms, sampleAt } from "./pose.ts";
 
@@ -138,8 +139,16 @@ export function createAssembly(
             }),
           );
         }
+        const specimen =
+          native.compound && native.specimen
+            ? produce[native.specimen]
+            : undefined;
         const mesh = new T.Mesh(
-          collider(part, part.size.length === 2 ? native.radial : undefined),
+          collider(
+            part,
+            part.size.length === 2 ? native.radial : undefined,
+            specimen?.loft,
+          ),
           materials.get(part.link),
         );
         mesh.position.copy(vector(part.center));

@@ -105,6 +105,7 @@ export type Radial = {
 type NativeModel = {
   name: string;
   specimen?: string;
+  compound?: boolean;
   radial?: Radial;
   parts: Part[];
   sites?: Site[];
@@ -271,6 +272,7 @@ export async function loadSpecimen(
     model.name !== specimenModel(choice) ||
     objectType(model.name) !== choice.food ||
     model.specimen !== choice.key ||
+    Boolean(model.compound) !== "loft" in choice ||
     model.joints.length
   )
     throw Error("Mismatched produce variety");

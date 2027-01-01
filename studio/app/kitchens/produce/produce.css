@@ -82,7 +82,7 @@
 }
 .produce-page dl {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1fr;
+  grid-template-columns: 1.7fr 0.85fr 1.35fr;
   margin: 18px 0;
   padding: 14px 0;
   border-block: 1px solid var(--line);

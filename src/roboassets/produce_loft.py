@@ -1,0 +1,168 @@
+"""Contact and visual profiles for fruit with a distinct width and thickness.
+
+A ring has an axial position, a radius and a centre offset. Its two radii
+share a constant aspect ratio, so consecutive rings bound a convex frustum
+even if their centres shift. A bend in a banana can split the solid, while an
+oval fruit usually needs only one convex piece.
+"""
+
+from dataclasses import dataclass
+from functools import lru_cache
+
+import numpy as np
+
+from .fruit_skin import smooth
+
+SIDES = 16
+
+
+@dataclass(frozen=True)
+class Loft:
+    x_mm: int
+    axis: str
+    # Axial station (% of length), radius and centre shift (% of maximum
+    # radius). Z-up profiles shift in X, counter-top profiles run along X
+    # and shift in Z. The Y diameter is the span between opposing fingers.
+    rows: tuple
+
+    def __post_init__(self):
+        positions, radii, _ = zip(*self.rows, strict=True)
+        if (
+            self.axis not in ("x", "z")
+            or positions[0] != 0
+            or positions[-1] != 100
+            or any(a >= b for a, b in zip(positions, positions[1:], strict=False))
+            or min(radii) <= 0
+            or max(radii) != 100
+        ):
+            raise ValueError("Invalid produce loft")
+
+    def axes(self, spec):
+        """Lengths of the long axis and the transverse axis that can bend, in mm."""
+        return (spec.body_mm, self.x_mm) if self.axis == "z" else (self.x_mm, spec.body_mm)
+
+    def transverse(self, spec, radius, offset):
+        _, width = self.axes(spec)
+        low = min(c - r for _, r, c in self.rows)
+        high = max(c + r for _, r, c in self.rows)
+        scale = width / (high - low)
+        center = (np.clip(offset, low + radius, high - radius) - (high + low) / 2) * scale
+        return center, scale
+
+    def grip(self, spec):
+        pos, radius, shift = next(row for row in self.rows if row[1] == 100)
+        offset, _ = self.transverse(spec, radius, shift)
+        z = spec.body_mm
+        if self.axis == "z":
+            return float(offset), z * pos / 100
+        return self.x_mm * (pos / 100 - 0.5), float(offset) + z / 2
+
+    def rings(self, spec):
+        """Centres and radii in mm, in native coordinates."""
+        result = []
+        for pos, radius, shift in self.rows:
+            offset, scale = self.transverse(spec, radius, shift)
+            side = float(offset)
+            half = radius * scale
+            grip = radius * spec.diameter_mm / 200
+            if self.axis == "z":
+                result.append((side, spec.body_mm * pos / 100, half, grip))
+            else:
+                result.append((self.x_mm * (pos / 100 - 0.5), side + spec.body_mm / 2, -half, grip))
+        return tuple(result)
+
+    def metadata(self, spec):
+        return {
+            "axis": self.axis,
+            "sides": SIDES,
+            "rings_mm": [[round(x, 8) for x in row] for row in self.rings(spec)],
+        }
+
+    def coordinates(self, spec):
+        """One shared vertex loop per section. The exterior also drives portable proxies."""
+        a = np.arange(SIDES) * (2 * np.pi / SIDES)
+        x, z, side, grip = np.asarray(self.rings(spec)).T[:, :, None]
+        delta = side * np.cos(a)
+        return (
+            np.stack(
+                (
+                    x + (delta if self.axis == "z" else 0 * delta),
+                    grip * np.sin(a),
+                    z + (delta if self.axis == "x" else 0 * delta),
+                ),
+                axis=-1,
+            )
+            / 1000
+        )
+
+    def pieces(self):
+        # Join adjacent bands whenever the two extreme longitudinal profiles
+        # stay convex. Every intermediate direction is a weighted average.
+        station, r, c = np.array(self.rows, dtype=float).T
+        edges = np.stack((r + c, r - c))
+        slopes = np.diff(edges) / np.diff(station)
+        breaks = np.flatnonzero((np.diff(slopes) > 1e-10).any(axis=0)) + 1
+        start = 0
+        for end in (*breaks, len(self.rows) - 1):
+            yield slice(start, end + 1)
+            start = end
+
+    def profile(self, spec):
+        """Circular meridian before bending, centred on the visual part."""
+        length = self.axes(spec)[0] / 1000
+        return (
+            (0, -length / 2),
+            *((r * spec.diameter_mm / 200000, (t / 100 - 0.5) * length) for t, r, _ in self.rows),
+            (0, length / 2),
+        )
+
+    def bend(self, points, spec, station):
+        # Sample the shift with the same shape-preserving cubic as the skin.
+        # Clamp it at the envelope where opposite sides reach extrema on
+        # different rings. Retain the two finger sites and support plane.
+        x, y, z = points.T
+        length, _ = self.axes(spec)
+        pos, r, c = np.asarray(smooth(self.rows)).T
+        along = (station * 1000 / length + 0.5) * 100
+        shift = np.interp(along, pos, c)
+        center, scale = self.transverse(spec, np.interp(along, pos, r), shift)
+        side = x * (200 * scale / spec.diameter_mm)
+        if self.axis == "z":
+            return np.column_stack((center / 1000 + side, y, z))
+        return np.column_stack((z, y, center / 1000 - side))
+
+
+@lru_cache(maxsize=64)
+def solid(key):
+    """Disjoint convex components with shared faces and no double-counted mass."""
+    from robophysics.mesh import TriangleMesh
+    from robophysics.solid import Solid
+
+    from .fresh import specimen_info
+
+    spec = specimen_info(key)
+    rings = spec.loft.coordinates(spec)
+    vertices, faces = [], []
+    for piece in spec.loft.pieces():
+        start = len(vertices)
+        for i, ring in enumerate(rings[piece]):
+            if i:
+                base = len(vertices) - SIDES
+                for j in range(SIDES):
+                    a, b = base + j, base + (j + 1) % SIDES
+                    faces.extend(((a, b, a + SIDES), (b, b + SIDES, a + SIDES)))
+            vertices.extend(ring)
+        end = len(vertices) - SIDES
+        for i in range(1, SIDES - 1):
+            faces.append((start, start + i + 1, start + i))
+            faces.append((end, end + i, end + i + 1))
+    return Solid(TriangleMesh(np.array(vertices), np.array(faces)))
+
+
+# fmt: off
+LOFTS = {
+    "honey_mango": Loft(70, "z", ((0, 24, 3), (3, 51, 6), (10, 74, 9), (22, 91, 10), (36, 99, 8), (45, 100, 5), (55, 97, 0), (68, 89, -11), (80, 77, -27), (89, 62, -42), (96, 43, -54), (99, 24, -59), (100, 8, -60))),
+    "tommy_mango": Loft(86, "z", ((0, 25, 4), (3, 48, 6), (11, 71, 8), (23, 89, 9), (35, 98, 7), (46, 100, 4), (58, 98, 0), (70, 92, -6), (82, 80, -15), (91, 64, -26), (97, 40, -36), (99, 23, -41), (100, 8, -43))),
+    "keitt_mango": Loft(89, "z", ((0, 27, 0), (3, 52, 3), (10, 76, 5), (22, 92, 6), (34, 99, 5), (43, 100, 3), (55, 98, 0), (67, 94, -5), (77, 87, -12), (85, 77, -21), (92, 62, -30), (97, 39, -39), (100, 11, -44))),
+}
+# fmt: on

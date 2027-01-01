@@ -66,8 +66,13 @@ def _mjcf(a):
                     if collision
                     else {"rgba": _rgba(p), "contype": "0", "conaffinity": "0", "group": "2"}
                 )
-                if p.profile and not collision:
-                    vertices, faces, normals = revolved(p.profile)
+                if (p.profile or a.specimen) and not collision:
+                    if a.specimen:
+                        from .fruit_surface import surface
+
+                        vertices, faces, normals, *_ = surface(a.specimen, p, coarse=True)
+                    else:
+                        vertices, faces, normals = revolved(p.profile)
                     name = "surface_" + p.name
                     node(
                         meshes,
