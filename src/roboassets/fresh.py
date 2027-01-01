@@ -1,6 +1,6 @@
 """Whole produce alternatives. The slot identifies the object, the specimen its realization.
 
-Dimensions describe representative specimens, in millimetres, with the stem up.
+Dimensions describe representative specimens in their modeled pose, in millimetres.
 They are author estimates, not measurements of individual fruit. See docs/fresh.md.
 """
 

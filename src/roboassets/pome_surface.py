@@ -4,6 +4,7 @@ from math import tau
 
 import numpy as np
 
+from .fruit_skin import pigment, spots
 from .surface_maps import deform, unwrap
 
 
@@ -69,38 +70,13 @@ def pear(points, spec, size, phase):
     return np.column_stack((x * scale + bend * np.cos(axis), y * scale + bend * np.sin(axis), z))
 
 
-def _lenticels(spec, rho, count, radius):
-    """Scatter pores by surface area with sizes in mm. Wrap across the UV cut."""
-    h, w = rho.shape
-    rng = np.random.default_rng(131 * spec.mass_g + ord(spec.key[0]))
-    x, y, size, tone, keep = rng.random((5, count))
-    x, y = x * w, y * h
-    r = rho[y.astype(int), 0]
-    # Meridians converge at both ends. Reduce the number of spots there.
-    use = keep < r
-    x, y, r = x[use, None], y[use, None], np.maximum(r[use, None], 0.42)
-    spread = radius * (0.62 + 0.72 * size[use, None])
-    i, j = np.mgrid[-5:6, -5:6].reshape(2, -1)
-    col, row = x.astype(int) + i, y.astype(int) + j
-    dx = (col + 0.5 - x) * (np.pi * spec.diameter_mm / w) * r
-    dy = (row + 0.5 - y) * (np.pi * (spec.diameter_mm + spec.body_mm) / (4 * h))
-    squared = (dx**2 + dy**2) / spread**2
-    strength = 0.38 + 0.62 * tone[use, None]
-    dot, halo = np.zeros_like(rho), np.zeros_like(rho)
-    indices = np.clip(row, 0, h - 1), col % w
-    np.maximum.at(dot, indices, np.exp(-squared) * strength)
-    np.maximum.at(halo, indices, np.exp(-0.31 * squared) * strength)
-    return dot, halo
-
-
 def apple_skin(spec, phase, coordinates, fields, maps):
     """Each cultivar has its own ground color, blush, wax and cork distribution."""
     z, r, a, _ = coordinates
     cloud, speck, pore, grain, noise = fields
     tint, shade, roughness, relief = maps
 
-    def mix(weight, rgb):
-        tint[:] += np.clip(weight, 0, 1)[..., None] * (np.asarray(rgb) - tint)
+    mix = pigment(tint)
 
     light = 0.5 + 0.5 * np.cos(a + phase + 0.37 * z)
     fibres = noise(105, 5)
@@ -137,11 +113,11 @@ def apple_skin(spec, phase, coordinates, fields, maps):
         roughness += 0.043 * speck
 
     if spec.key == "orchard":
-        dots, halo = _lenticels(spec, r, 470, 0.345)
+        dots, halo = spots(spec, r, 470, 0.345)
         mix(0.44 * halo, (249, 238, 147))
         mix(1.04 * dots, (81, 49, 26))
     else:
-        dots, halo = _lenticels(spec, r, 1950 if spec.key == "gala" else 1260, 0.26)
+        dots, halo = spots(spec, r, 1950 if spec.key == "gala" else 1260, 0.26)
         mix(0.12 * halo, (234, 181, 113) if spec.color == "red" else (188, 215, 98))
         mix(
             (0.92 if spec.key == "gala" else 0.61) * dots,
@@ -159,8 +135,7 @@ def pear_skin(spec, phase, coordinates, fields, maps):
     cloud, speck, pore, grain, noise = fields
     tint, shade, roughness, relief = maps
 
-    def mix(weight, rgb):
-        tint[:] += np.clip(weight, 0, 1)[..., None] * (np.asarray(rgb) - tint)
+    mix = pigment(tint)
 
     wash = noise(7, 5)
     sun = 0.5 + 0.5 * np.cos(a + phase + 0.8 * z)
@@ -190,7 +165,7 @@ def pear_skin(spec, phase, coordinates, fields, maps):
             mix(0.23 * (1 - sun) ** 6 + 0.081 * cloud, (241, 122, 52))
         russet = 0.32 * cork + 0.23 * wash + 0.7 * z**8 - 0.11
         mix(russet, (137, 84, 28))
-    dots, halo = _lenticels(spec, r, 2320, 0.29)
+    dots, halo = spots(spec, r, 2320, 0.29)
     mix(halo * 0.35, (222, 168, 89))
     mix(1.24 * dots, (83, 48, 20))
     relief += 0.21 * np.clip(russet, 0, 1) * pore + 0.13 * dots + 0.048 * grain
@@ -204,8 +179,7 @@ def _ends(coordinates, phase, fields, maps, fibres):
     cloud, speck, pore, _, _ = fields
     tint, shade, roughness, relief = maps
 
-    def mix(weight, rgb):
-        tint[:] += np.clip(weight, 0, 1)[..., None] * (np.asarray(rgb) - tint)
+    mix = pigment(tint)
 
     top = v > 0.5
     socket = np.where(top, 0.24, 0.12)

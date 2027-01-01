@@ -35,6 +35,12 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 [Inspect the three pears](http://localhost:3019/?id=pear). Each neck bends toward a different stalk socket. The red and yellow Bartletts have a rounded belly and isolated brown lenticels. The Conference pear has a slimmer taper and an irregular skirt of rough, russet skin. The references are [Red Bartlett](https://usapears.org/red-bartlett/), [Bartlett](https://usapears.org/bartlett/) and [Conference](https://thegreengrocer.co.uk/product/conference-pear/). The dimensions are representative estimates. All three retain their original support, grip points and mass. The contact hull follows the upright envelope and smooths over the bent neck.
 
+## Lemon review
+
+![Eureka, Lisbon and Meyer lemons on the same plane](reviews/lemon.webp)
+
+[Inspect the three lemons](http://localhost:3019/?id=lemon). The broader [Eureka](https://citrusvariety.ucr.edu/crc3496) has a short rounded tip. The longer [Lisbon](https://citrusvariety.ucr.edu/crc3501) has a more pronounced point that leans off the central axis. The round [Meyer](https://citrusvariety.ucr.edu/crc3737) has warmer skin with finer oil glands. Each stands on its stem end to preserve the original support and grip. The uneven peel and small blossom scar are surface details. The visible volumes are within 2% of the native hulls, and all three held and released in the guided 85 mm lift.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
