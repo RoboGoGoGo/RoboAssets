@@ -20,6 +20,27 @@ _TIPS = {
         (0, 99.8),
     ),
     "meyer": ((82, 78), (68, 86), (50, 93), (31, 97), (14, 99.5), (7, 100), (0, 99.5)),
+    "key_lime": ((84, 77), (68, 86), (48, 93), (27, 97), (14, 98.2), (6, 100), (0, 99.5)),
+    "persian": (
+        (87, 75),
+        (66, 86),
+        (48, 92),
+        (24, 96.2),
+        (16, 96.9),
+        (9, 99.5),
+        (4, 100),
+        (0, 99.7),
+    ),
+    "orchard_lime": ((88, 74), (72, 85), (53, 92), (33, 96.6), (15, 99.4), (8, 100), (0, 99.5)),
+}
+
+_LEAN = {
+    "eureka": 0.072,
+    "lisbon": 0.132,
+    "meyer": 0.042,
+    "key_lime": 0.035,
+    "persian": 0.093,
+    "orchard_lime": 0.062,
 }
 
 
@@ -28,6 +49,13 @@ def profile(spec, part):
     r, h = part.size
     tip = _TIPS[spec.key]
     keep = tuple(p for p in part.profile if p[1] / h + 0.5 < tip[0][1] / 100 - 1e-7)
+    if spec.key == "orchard_lime":
+        # The smaller Tahiti fruit is fuller on its tree-facing side.
+        keep = (
+            keep[:2]
+            + ((r * 0.46, -h * 0.45), (r * 0.66, -h * 0.393), (r * 0.84, -h * 0.292))
+            + keep[5:]
+        )
     return keep + tuple((r * x / 100, h * (z / 100 - 0.5)) for x, z in tip)
 
 
@@ -39,7 +67,7 @@ def bend(points, spec, size, phase):
     t = z / height + 0.5
     r = np.hypot(x, y) / width
     free = 1 - np.exp(-13 * (1 - r) - 0.66 * np.sin(2 * a) ** 2)
-    tilt = {"eureka": 0.072, "lisbon": 0.132, "meyer": 0.042}[spec.key]
+    tilt = _LEAN[spec.key]
     lean = width * tilt * np.maximum(0, (t - 0.63) / 0.37) ** 2
     cheek = 0.012 * (1 + np.cos(a - phase + 3 * t))
     crease = 0.016 * (1 + np.sin(5 * a + 1.2 * np.sin(a) + 1.3 * t))
@@ -54,11 +82,48 @@ def bend(points, spec, size, phase):
 def skin(spec, phase, coordinates, fields, maps):
     """Small oil glands, fine scratches, wax and dry stem button."""
     z, r, a, v = coordinates
+    light = 0.5 + 0.5 * np.cos(a + phase + 0.92 * z)
+    tips = (1 - z) ** 5 + 0.23 * z**6
+    if spec.food == "lime":
+        _lime(spec, light, tips, r, fields, maps)
+    else:
+        _lemon(spec, light, tips, r, fields, maps)
+    _ends(phase, a, r, v, fields, maps)
+
+
+def _lime(spec, light, tips, rho, fields, maps):
+    """Ripening on one cheek, with oil pits and small scuffs at peel scale."""
     cloud, speck, pore, grain, noise = fields
     tint, shade, roughness, relief = maps
     mix = pigment(tint)
-    light = 0.5 + 0.5 * np.cos(a + phase + 0.92 * z)
-    tips = (1 - z) ** 5 + 0.23 * z**6
+    if spec.key == "key_lime":
+        tint[:] = (150, 173, 27)
+        mix(0.34 + 0.50 * light + 0.15 * cloud + 0.045 * speck, (222, 206, 27))
+        mix(0.41 * tips + 0.13 * speck, (95, 140, 17))
+    elif spec.key == "persian":
+        tint[:] = (37, 105, 19)
+        mix(0.21 + 0.31 * light + 0.076 * cloud + 0.034 * speck, (107, 153, 16))
+        mix(0.15 * tips + 0.089 * cloud + 0.05 * speck, (170, 176, 35))
+    else:
+        tint[:] = (69, 124, 23)
+        mix(0.08 + 0.56 * light**2 + 0.13 * cloud + 0.041 * speck, (157, 184, 24))
+        mix(0.5 * tips + 0.08 * cloud, (56, 97, 21))
+    glands, ring = spots(spec, rho, 7200, 0.235)
+    mix(0.26 * ring, (204, 200, 54))
+    mix((0.32 if spec.key == "key_lime" else 0.60) * glands, (68, 85, 11))
+    pitting = 0.6 if spec.key == "key_lime" else 0.92
+    relief += pitting * (0.085 * pore + 0.18 * ring - 0.66 * glands + 0.021 * grain)
+    shade += 0.011 * pore - 0.05 * glands + 0.024 * speck
+    roughness += 0.077 * glands - 0.037 * np.clip(speck, -1, 1)
+    scuff = np.clip(noise(45, 23) + 0.56 * speck - 2, 0, 1) * (0.31 + 0.73 * ring)
+    mix(scuff, (141, 94, 31))
+    roughness += scuff * 0.11
+
+
+def _lemon(spec, light, tips, r, fields, maps):
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
     meyer = spec.key == "meyer"
     if meyer:
         tint[:] = (248, 145, 11)
@@ -78,7 +143,13 @@ def skin(spec, phase, coordinates, fields, maps):
     # Small cork abrasions cluster around some oil glands.
     fleck = np.clip(noise(50, 31) + 0.58 * cloud - 2.2, 0, 1) * (halo + 0.22 * grain)
     mix(fleck, (116, 65, 22))
-    # Attached calyx at the lower end, tiny dry point at the opposite end.
+
+
+def _ends(phase, a, r, v, fields, maps):
+    """Attached calyx at the lower end, tiny dry point at the opposite end."""
+    _, speck, pore, grain, _ = fields
+    tint, _, roughness, relief = maps
+    mix = pigment(tint)
     top = v > 0.5
     petals = np.maximum(0, np.cos(5 * a + 0.27 * speck + phase)) ** 2
     button = (~top) & (r < (0.104 + 0.031 * petals) * (1 + 0.038 * speck))

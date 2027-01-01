@@ -17,6 +17,7 @@ from roboassets.kitchen_design import ORDER, SIZES, plan_seed
 from roboassets.surface_maps import surface_key
 
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
+REVIEWED = ("apple", "pear", "lemon", "lime")
 
 
 def test_whole_foods_cover_the_stock_index():
@@ -244,8 +245,9 @@ def test_variety_review_matches_downloads_and_reference_images():
         rows = list(csv.DictReader(stream))
     keys = {r["key"] for r in rows}
     assert len(keys) == len(rows)
-    for food in ("apple", "pear", "lemon"):
-        assert {s.key for s in ra.alternatives(food)} <= keys
+    assert {s.key for s in _ITEMS if s.food in REVIEWED} == keys
+    for food in REVIEWED:
+        assert (reviews / f"{food}.webp").read_bytes()[:4] == b"RIFF"
     assert set(photos) == {ref for r in rows for ref in r["photos"].split()}
     for image in photos.values():
         assert len(bytes.fromhex(image["sha256"])) == 32
@@ -331,7 +333,7 @@ def test_stock_substitution_stays_inside_each_slot():
 
 @pytest.mark.parametrize(
     "item",
-    [s for s in _ITEMS if s.food in ("tomato", "apple", "pear", "lemon")],
+    [s for s in _ITEMS if s.food == "tomato" or s.food in REVIEWED],
     ids=lambda s: s.key,
 )
 def test_whole_fruit_surface_and_guided_grasp(item):

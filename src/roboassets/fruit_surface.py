@@ -10,6 +10,8 @@ from . import citrus_surface, pome_surface, tomato_surface
 from .fresh import specimen_info
 from .surface_maps import deform, unwrap
 
+_SOUR_CITRUS = ("lemon", "lime")
+
 
 def _smooth(profile):
     """Shape-preserving cubic segments. Keep every extremum, including the grasp ring."""
@@ -32,7 +34,7 @@ def _smooth(profile):
 
 def _skin(spec, part, coarse):
     r, h = part.size
-    profile = citrus_surface.profile(spec, part) if spec.food == "lemon" else part.profile
+    profile = citrus_surface.profile(spec, part) if spec.food in _SOUR_CITRUS else part.profile
     if not coarse:
         profile = _smooth(profile)
     xyz, faces, normals, uv, distance, path = unwrap(profile, 36 if coarse else 96)
@@ -42,7 +44,7 @@ def _skin(spec, part, coarse):
             return pome_surface.apple(points, spec, part.size, _angle(spec))
         if spec.food == "pear":
             return pome_surface.pear(points, spec, part.size, _angle(spec))
-        if spec.food == "lemon":
+        if spec.food in _SOUR_CITRUS:
             return citrus_surface.bend(points, spec, part.size, _angle(spec))
         x, y, z = points.T
         angle = np.arctan2(y, x)
@@ -102,7 +104,7 @@ def _skin(spec, part, coarse):
 def _paint(spec, color, distance, path):
     # Use periodic fields so the longitude seam stays invisible even in a wrist view.
     rng = np.random.default_rng(crc32(spec.key.encode()))
-    h, w = (384, 576) if spec.food in ("apple", "pear", "lemon") else (256, 384)
+    h, w = (384, 576) if spec.food in ("apple", "pear", *_SOUR_CITRUS) else (256, 384)
     v, u = np.mgrid[0:h, 0:w]
     u, v = (u + 0.5) / w, 1 - (v + 0.5) / h
     radius, z = path.T
@@ -135,7 +137,7 @@ def _paint(spec, color, distance, path):
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
-    elif spec.food == "lemon":
+    elif spec.food in _SOUR_CITRUS:
         citrus_surface.skin(
             spec,
             _angle(spec),
@@ -143,12 +145,6 @@ def _paint(spec, color, distance, path):
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
-    elif spec.food == "lime":
-        oil = np.clip(pore - 0.35, 0, 1)
-        tint += cloud[..., None] * [6, 5, 0]
-        shade += 0.04 * speck - 0.085 * oil
-        relief += 0.14 * pore - 0.37 * oil**2 + 0.053 * grain
-        roughness += 0.10 * oil
     elif spec.food in ("apple", "pear"):
         paint = pome_surface.apple_skin if spec.food == "apple" else pome_surface.pear_skin
         paint(
@@ -215,10 +211,8 @@ def _paint(spec, color, distance, path):
     # Stem socket and blossom scar. The calyx sits inside the upper depression.
     top = v > 0.5
     scar = np.where(top, 0.088, 0.038)
-    if spec.food in ("tomato", "apple", "pear", "lemon"):
+    if spec.food in ("tomato", "apple", "pear", *_SOUR_CITRUS):
         scar = 0  # Both ends have a textured scar above.
-    elif spec.food == "lime":
-        scar = np.where(top, 0.03, 0.082)
     if spec.bulb:
         scar = np.where(top, 0.094, 0.29 if spec.food == "garlic" else 0.17)
     if spec.food == "cantaloupe":

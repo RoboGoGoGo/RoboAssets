@@ -41,6 +41,12 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 [Inspect the three lemons](http://localhost:3019/?id=lemon). The broader [Eureka](https://citrusvariety.ucr.edu/crc3496) has a short rounded tip. The longer [Lisbon](https://citrusvariety.ucr.edu/crc3501) has a more pronounced point that leans off the central axis. The round [Meyer](https://citrusvariety.ucr.edu/crc3737) has warmer skin with finer oil glands. Each stands on its stem end to preserve the original support and grip. The uneven peel and small blossom scar are surface details. The visible volumes are within 2% of the native hulls, and all three held and released in the guided 85 mm lift.
 
+## Lime review
+
+![Key, Persian and small green limes at the same scale](reviews/lime.webp)
+
+[Compare the limes](http://localhost:3019/?id=lime). The 42 mm [Key lime](https://citrusvariety.ucr.edu/crc1710) is nearly round and turning yellow. The 51 mm [Persian lime](https://citrusvariety.ucr.edu/crc3772) has a longer profile with a low projecting point. The 47 mm [Tahiti type](https://citrusvariety.ucr.edu/crc391) represents a second, smaller fruit in that same group. It has a fuller stem end and a brighter green cheek. The three keep their original collision envelopes. The fuller cheek accounts for most of the small lime’s 4% extra visible volume.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
