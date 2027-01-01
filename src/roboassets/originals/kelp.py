@@ -133,7 +133,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("prime", "pump", "close", "service", "open"),
+    ("prime", "pump", "close", "service", "open", "press", "slide", "turn"),
     ("polymer", "steel", "rubber", "foam"),
     ("slide", "hinge"),
     "Kelp aquarium filter. Open both valves, prime twice and run. Close both to service the pleated cassette. Studio counts simulated litres and filter use. Fixed hose tails, grille and column ribs. Native links are independent. No water, hoses or filtration physics.",

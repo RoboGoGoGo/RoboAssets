@@ -115,7 +115,7 @@ design = Original(
     build,
     family="electronics",
     environment="workplace",
-    interactions=("press", "unlock", "open", "close", "lock"),
+    interactions=("press", "unlock", "open", "close", "lock", "release"),
     materials=("steel", "brass", "polymer"),
     mechanisms=("hinge", "slide"),
     behavior="latched",

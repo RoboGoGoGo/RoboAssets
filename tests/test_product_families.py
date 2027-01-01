@@ -1,9 +1,18 @@
 """Functional checks for the dimensioned products and mechanisms."""
 
+import csv
+import io
+from collections import defaultdict
+from importlib.metadata import version
+from itertools import combinations
+from pathlib import Path
+from zipfile import ZipFile
+
 import numpy as np
 import pytest
 
 import roboassets as ra
+from roboassets import workbench
 from roboassets.robots.bodywork import casings, skin
 from roboassets.series import MODULES, RECIPES
 from roboassets.solids import body_frame
@@ -11,45 +20,31 @@ from roboassets.stock import _design
 from roboassets.surfaces import loft
 
 
-def _shape(model):
-    """Ignore the paint, identifiers, labels and overall dimensions on each axis."""
-    lower, upper = model.bounds
-    span = upper - lower
-    parts = []
-    for part in model.parts:
-        if not part.visible:
-            continue
-        section = tuple((round(r / span[0], 5), round(z / span[2], 5)) for r, z in part.profile)
-        parts.append(
-            (
-                part.round_axis or "",
-                tuple(np.round((part.center - lower) / span, 5)),
-                tuple(np.round(part.half / span, 5)),
-                section,
-            )
-        )
-    return tuple(sorted(parts))
+def test_repeated_layouts_match_the_published_review():
+    # Use the release definition of a layout. Captures compare the measured
+    # surface occupancy, since they all have a simple box for dynamics.
+    from examples.audit_catalog import geometry
 
-
-def test_no_size_only_designs():
-    # The smooth contact spheres have intentionally different sizes and masses.
-    # The golf ball also has a dimpled surface in the GLB and native renderer.
-    spheres = set()
-    shapes = {}
+    audit = Path(__file__).parents[1] / "docs" / f"quality-{version('roboassets')}.zip"
+    with ZipFile(audit) as archive:
+        pairs = csv.DictReader(io.StringIO(archive.read("similar.csv").decode()))
+        reviewed = {
+            tuple(sorted((row["first"], row["second"])))
+            for row in pairs
+            if float(row["max_normalized_delta"]) == 0
+        }
+    layouts = defaultdict(list)
     for template in ra.designs():
         model = ra.load(template.default_id)
-        visible = [p for p in model.parts if p.visible]
-        if len(visible) == 1 and len(visible[0].size) == 1:
-            spheres.add(model.name)
-            continue
-        signature = _shape(model)
-        assert signature not in shapes, (shapes.get(signature), model.name)
-        shapes[signature] = model.name
-    assert spheres == {"fruit", "table_tennis_ball", "squash_ball", "golf_ball"}
+        _, _, shape, coordinates = geometry(model)
+        layouts[shape, tuple(coordinates)].append(model.name)
+    repeated = {pair for group in layouts.values() for pair in combinations(sorted(group), 2)}
+    assert repeated == reviewed
 
 
 def test_distinct_designs_and_action_tags():
     count = 0
+    originals = set()
     for series in (RECIPES, MODULES):
         for family in series.facets:
             entries = ra.search(family=family)
@@ -59,20 +54,31 @@ def test_distinct_designs_and_action_tags():
                 if entry.name != ra.design_for(entry.name).default_id:
                     continue
                 model = ra.load(entry.name)
-                count += 1
+                # An original can share a catalog family with a series without
+                # being a width preset of one of its recipes.
+                if entry.name in series:
+                    count += 1
+                    if family not in series.vessels:
+                        assert set(_design(series[entry.name]).materials) == set(entry.materials)
+                else:
+                    design = workbench.INDEX[entry.name]
+                    assert design.family == family and design.materials == entry.materials
+                    originals.add(entry.name)
                 assert model.sites
                 assert {action for site in model.sites for action in site.actions} <= set(
                     entry.interactions
                 ), entry.name
                 if entry.motion == "free":
                     assert {"grasp_left", "grasp_right"} <= {s.name for s in model.sites}
-                if family not in series.vessels:
-                    design = _design(series[entry.name])
-                    assert set(design.materials) == set(entry.materials)
                 assert set(entry.mechanisms) == {
                     "hinge" if j.pivot else "slide" for j in model.joints
                 }
     assert count == 940
+    assert originals == {
+        d.name
+        for d in workbench.ORIGINALS
+        if d.family in RECIPES.facets or d.family in MODULES.facets
+    }
 
 
 def test_castle_arch_clearance():

@@ -52,6 +52,10 @@ def test_pack_members_and_provenance():
                 assert ra.catalog_status(name) == "active"
                 model = ra.load(name)
                 assert model.name == name
+                actions = row["interactions"]
+                assert actions == list(INDEX[name].interactions)
+                assert set(actions) == set(ledger[name]["actions"].split())
+                assert {a for site in model.sites for a in site.actions} <= set(actions), name
                 if row["behavior"]:
                     assert ra.load(name, fidelity="L2").behavior == row["behavior"]
                 else:

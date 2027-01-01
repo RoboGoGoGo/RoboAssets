@@ -191,7 +191,7 @@ design = Original(
     build,
     "electronics",
     "kitchen",
-    ("open", "close", "time", "dry", "pause"),
+    ("open", "close", "time", "dry", "pause", "press"),
     ("polymer", "steel", "rubber"),
     ("hinge", "slide"),
     "Calyx food dehydrator. Swing the screened trays apart to load. Set the timer and start or pause drying. Studio cuts power when a tray opens. Native trays have disk floor contacts and visual rims. Fixed canopy, fan grille and vent. No heat transfer or moisture simulation.",

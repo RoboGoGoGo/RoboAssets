@@ -114,7 +114,7 @@ design = Original(
     build,
     "electronics",
     "studio",
-    ("measure", "turn", "compare", "zero"),
+    ("measure", "turn", "compare", "zero", "press"),
     ("steel", "rubber", "polymer"),
     ("hinge", "slide"),
     "Dorian reflection densitometer. Index the neutral step wheel with the head raised. Seat the optic and read the nominal density or set a reference for relative readings. Studio locks the wheel when lowered. Fixed targets at 0.20 density intervals. No optical measurement of the scene.",

@@ -116,7 +116,7 @@ design = Original(
     build,
     family="electronics",
     environment="street",
-    interactions=("insert", "turn", "time"),
+    interactions=("insert", "turn", "time", "pull", "push", "release"),
     materials=("steel", "brass", "polymer"),
     mechanisms=("slide", "hinge"),
     mapped=True,

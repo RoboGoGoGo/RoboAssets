@@ -351,7 +351,7 @@ design = Original(
     build,
     family="electronics",
     environment="laundry",
-    interactions=("open", "load", "turn", "wash", "pause"),
+    interactions=("open", "load", "turn", "wash", "pause", "press", "pull", "push", "slide"),
     materials=("steel", "rubber", "polymer"),
     mechanisms=("slide", "hinge"),
     mapped=True,

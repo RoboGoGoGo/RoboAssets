@@ -92,7 +92,7 @@ design = Original(
     build,
     family="toolboxes",
     environment="workplace",
-    interactions=("open", "close", "pull", "place"),
+    interactions=("open", "close", "pull", "place", "hold"),
     materials=("steel", "rubber"),
     mechanisms=("hinge",),
     notes=(

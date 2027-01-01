@@ -197,7 +197,7 @@ design = Original(
     build,
     family="garment_care",
     environment="laundry",
-    interactions=("extend", "spread", "release"),
+    interactions=("extend", "spread", "release", "pull", "push"),
     materials=("wood", "brass", "steel"),
     mechanisms=("slide",),
     mapped=True,

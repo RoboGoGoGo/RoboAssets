@@ -103,7 +103,7 @@ design = Original(
     build,
     family="countertop_machines",
     environment="kitchen",
-    interactions=("turn", "feed", "press", "pull", "toast"),
+    interactions=("turn", "feed", "press", "pull", "toast", "push"),
     materials=("steel", "rubber", "polymer"),
     mechanisms=("hinge", "slide"),
     mapped=True,

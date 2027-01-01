@@ -137,7 +137,7 @@ design = Original(
     build,
     "flow_controls",
     "home",
-    ("fill", "lower", "raise"),
+    ("fill", "lower", "raise", "turn"),
     ("steel", "polymer", "rubber", "brass"),
     ("hinge",),
     "Shoal float valve. Lower the float to simulate a falling tank level. Studio raises it during refill. Python L2 moves water between tanks in proportion to the opening, without automatic buoyancy. The rail and suction cups stay fixed. No fluid mesh or tubing.",

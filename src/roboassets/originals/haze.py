@@ -100,7 +100,7 @@ design = Original(
     build,
     family="electronics",
     environment="laundry",
-    interactions=("dry", "stop", "slide", "empty", "tilt"),
+    interactions=("dry", "stop", "slide", "empty", "tilt", "press", "turn"),
     materials=("polymer", "steel", "rubber"),
     mechanisms=("hinge", "slide"),
     mapped=True,

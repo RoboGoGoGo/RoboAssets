@@ -116,7 +116,7 @@ design = Original(
     build,
     "flow_controls",
     "home",
-    ("regulate", "pull", "turn"),
+    ("regulate", "pull", "turn", "push"),
     ("steel", "polymer", "rubber"),
     ("hinge", "slide"),
     "Cirrus air diffuser. Pull the cone to vary the annular opening. Rotate the side lever to open the butterfly. Studio illustrates their combined restriction. Partial contacts on the shell and poppet. Fixed sleeve and guides. No airflow or duct pressure model.",

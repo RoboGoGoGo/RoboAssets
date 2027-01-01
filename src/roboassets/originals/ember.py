@@ -152,7 +152,7 @@ design = Original(
     build,
     family="electronics",
     environment="workshop",
-    interactions=("open", "close", "measure", "hold"),
+    interactions=("open", "close", "measure", "hold", "press", "release", "turn"),
     materials=("rubber", "polymer", "steel"),
     mechanisms=("slide", "hinge"),
     mapped=True,

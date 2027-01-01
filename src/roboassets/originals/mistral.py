@@ -207,7 +207,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("refill", "open", "mist", "stop"),
+    ("refill", "open", "mist", "stop", "press", "pull", "slide"),
     ("glass", "ceramic", "steel", "polymer"),
     ("hinge", "slide"),
     "Mistral table humidifier. Raise the mist hood, fill the bowl and close it. Press Mist to cycle low, high and off. Float tracks remaining capacity. Opening the hood or running dry stops the cycle in Studio. Partial shell and hood contacts. No liquid, aerosol or humidity physics.",

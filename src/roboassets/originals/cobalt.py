@@ -106,7 +106,7 @@ design = Original(
     build,
     family="electronics",
     environment="workshop",
-    interactions=("insert", "lock", "switch", "signal"),
+    interactions=("insert", "lock", "switch", "signal", "lift", "slide", "turn"),
     materials=("steel", "polymer", "brass"),
     mechanisms=("slide", "hinge"),
     mapped=True,

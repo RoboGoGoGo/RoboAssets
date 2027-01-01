@@ -162,7 +162,7 @@ design = Original(
     build,
     family="electronics",
     environment="office",
-    interactions=("lift", "turn", "release", "dial"),
+    interactions=("lift", "turn", "release", "dial", "lower"),
     materials=("brass", "polymer", "rubber"),
     mechanisms=("slide", "hinge"),
     mapped=True,

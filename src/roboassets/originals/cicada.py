@@ -126,7 +126,7 @@ design = Original(
     build,
     family="electronics",
     environment="street",
-    interactions=("request", "wait", "signal"),
+    interactions=("request", "wait", "signal", "press", "release", "turn"),
     materials=("steel", "polymer"),
     mechanisms=("slide", "hinge"),
     mapped=True,

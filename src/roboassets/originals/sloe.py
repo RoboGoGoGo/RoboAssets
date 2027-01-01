@@ -129,7 +129,7 @@ design = Original(
     build,
     "electronics",
     "kitchen",
-    ("open", "load", "close", "zero", "measure"),
+    ("open", "load", "close", "zero", "measure", "press"),
     ("polymer", "steel", "glass"),
     ("hinge", "slide"),
     "Sloe fruit refractometer. Raise the shade, choose a simulated sample, close, calibrate with water and measure in Studio. The fixed case has segmented contacts. No liquid, optical path simulation or real sensor input.",

@@ -172,7 +172,7 @@ design = Original(
     build,
     "artists_tools",
     "art_studio",
-    ("open", "inspect", "turn", "agitate"),
+    ("open", "inspect", "turn", "agitate", "pull"),
     ("steel", "polymer", "rubber"),
     ("hinge",),
     "Halide spiral tank. Raise the light cover to inspect the winding channel. Turn the lower ring to rotate the paired reel. Studio counts alternating half turns with the lid shut. Rigid coupling. Partial wall and reel contacts. No film, liquid or light simulation.",

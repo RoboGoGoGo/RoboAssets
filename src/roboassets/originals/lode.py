@@ -151,7 +151,7 @@ design = Original(
     build,
     "repair_tools",
     "workshop",
-    ("cock", "trigger", "reset"),
+    ("cock", "trigger", "reset", "press", "push"),
     ("steel", "polymer", "rubber"),
     ("slide",),
     "Lode desoldering pump. Seat the rear plunger until the catch engages. Trip the thumb release to drive a single suction stroke. Studio models the latch. Both native springs return independently. Pump and cradle are fixed together. No solder or air simulation.",

@@ -62,16 +62,70 @@ def build():
                 )
             )
     b("post", shell, (0, 44, 102), (44, 39, 96), 9, solid=True)
-    b("arch", shell, (0, 22.5, 150), (43, 83, 28), 10)
-    b("flange", pewter, (0, -19, 150), (45, 45, 34), 4, axis="z")
-    b("guide", BLACK, (0, -19, 150), (22, 22, 38), 1.6, axis="z")
+    # Stop the arch at the back of the sleeve. The 13 mm ram slides through
+    # a continuous bore with 0.35 mm radial clearance, even under the trim.
+    b("arch", shell, (0, 28.5, 150), (43, 71, 28), 10)
+    d.turn(
+        "flange",
+        pewter,
+        0,
+        -19,
+        [
+            (10.8, 133),
+            (18.5, 133),
+            (20.5, 133.54),
+            (21.96, 135),
+            (22.5, 137),
+            (22.5, 163),
+            (21.96, 165),
+            (20.5, 166.46),
+            (18.5, 167),
+            (10.8, 167),
+            (10.8, 133),
+        ],
+    )
+    d.turn(
+        "guide",
+        BLACK,
+        0,
+        -19,
+        [
+            (6.85, 131.6),
+            (7.45, 131),
+            (9.4, 131),
+            (10.53, 131.47),
+            (11, 132.6),
+            (11, 167.4),
+            (10.53, 168.53),
+            (9.4, 169),
+            (7.45, 169),
+            (6.85, 168.4),
+            (6.85, 131.6),
+        ],
+    )
     for i, z in enumerate((141, 145, 149)):
-        b("trim_" + str(i), BRASS, (0, -19, z), (45.3, 45.3, 1.05), 0.42, axis="z")
+        d.turn(
+            f"trim_{i}",
+            BRASS,
+            0,
+            -19,
+            [
+                (22.2, z - 0.525),
+                (22.53, z - 0.42),
+                (22.65, z - 0.105),
+                (22.65, z + 0.105),
+                (22.53, z + 0.42),
+                (22.2, z + 0.525),
+                (22.2, z - 0.525),
+            ],
+        )
     b("pin", NICKEL, (0, -19, 114), (6, 6, 28), 1.2, axis="z", link="punch", grams=6)
     b("ram", pewter, (0, -19, 174), (13, 13, 99), 1.9, axis="z", link="punch", grams=55)
     b("button", shell, (0, -19, 230), (53, 53, 18), 7.5, axis="z", link="punch", grams=32)
     b("thumb", RUBBER, (0, -19, 238), (35, 35, 4), 1.95, axis="z", link="punch", grams=4)
-    b("tray_floor", pewter, (0, -2, 13), (67, 104, 3), 1.35, link="tray", grams=28)
+    # Seat the leading edge 1 mm into the rounded drawer face. Keep the
+    # rear stop at +50 mm so the opening and full pull stay unchanged.
+    b("tray_floor", pewter, (0, -2.5, 13), (67, 105, 3), 1.35, link="tray", grams=28)
     b("tray_end", pewter, (0, 48, 27), (62, 4, 25), 1.8, link="tray", grams=9)
     b("face", porcelain, (0, -57, 28), (69, 6, 34), 2.75, link="tray", grams=16)
     b("grip", shell, (0, -65, 28), (45, 12, 14), 4, link="tray", grams=9)

@@ -159,7 +159,7 @@ design = Original(
     build,
     "presses",
     "kitchen",
-    ("locate", "press", "release", "slide"),
+    ("locate", "press", "release", "slide", "turn"),
     ("steel", "glass", "rubber", "brass"),
     ("hinge", "slide"),
     "Hopfen crown capper. Slide the sample bottle out for inspection, seat it and draw the red arm down. Studio couples the lever to the bell and requires a full stroke before release. Native slides and handle are independent. Fixed column, captive enamelled bottle and crown. No internal gear teeth, cap deformation or liquid.",

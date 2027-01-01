@@ -96,7 +96,7 @@ design = Original(
     build,
     "sports_outdoors",
     "workshop",
-    ("adjust", "strike", "release"),
+    ("adjust", "strike", "release", "press", "slide"),
     ("steel", "brass", "rubber"),
     ("slide", "hinge"),
     "Lark cycle bell. Adjust the sliding saddle to fit a bar. Lift the thumb paddle to tap the spun dome and let the spring bring it back. Studio counts strikes. The native stop sets the impact position. Fixed guide pins. No handlebar, resonance or audio.",

@@ -163,7 +163,7 @@ design = Original(
     build,
     "electronics",
     "workshop",
-    ("generate", "switch", "aim", "stop"),
+    ("generate", "switch", "aim", "stop", "slide", "tilt", "turn"),
     ("steel", "rubber", "glass"),
     ("slide", "hinge"),
     "Altair dynamo light. Turn the bottle roller and slide the power switch. Lamp brightness follows the coasting speed in Studio. Tilt the reflector to dip the beam. Fixed mount, no wheel, wiring, scene lighting or electrical simulation. Partial round contacts.",

@@ -123,7 +123,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("adjust", "cool", "heat", "stop"),
+    ("adjust", "cool", "heat", "stop", "press", "turn"),
     ("steel", "polymer"),
     ("hinge", "slide"),
     "Solstice room thermostat. Rotate the ring to set a temperature and press Mode for automatic, heating, cooling or off. Studio moves the room reading toward the target at an illustrative rate. The backplate, scale and display are fixed. Segmented ring contacts. No HVAC hardware or air simulation.",

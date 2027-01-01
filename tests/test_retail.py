@@ -8,7 +8,7 @@ from zipfile import ZipFile
 import pytest
 
 import roboassets as ra
-from roboassets import captures, refrigerators
+from roboassets import captures, refrigerators, workbench
 from roboassets.collection import craft, habitat, living, operate, originals
 from roboassets.library import _PRODUCTS
 
@@ -84,6 +84,7 @@ def test_product_coverage():
         | originals.DESIGNS.keys()
         | originals.FIXTURES.keys()
         | refrigerators.DESIGNS.keys()
+        | workbench.DESIGNS.keys()
     )
     props = {name for name in captures.MODELS if name.startswith("prop_")}
     assert names - legacy - _PRODUCTS.keys() == created | props

@@ -92,7 +92,7 @@ design = Original(
     build,
     "repair_tools",
     "workshop",
-    ("bend", "clamp", "release"),
+    ("bend", "clamp", "release", "close", "open", "turn"),
     ("steel", "brass", "rubber", "polymer"),
     ("hinge",),
     "Spar lead former. Close the keeper and raise either wing to fold the practice leads to 26 mm spacing. Studio blocks folding with the keeper open. Native joints are independent. Fixed sample body and hinge pins. Two rigid segments approximate the bends without plastic deformation.",

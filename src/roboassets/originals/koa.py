@@ -151,7 +151,7 @@ design = Original(
     build,
     family="workshop_tools",
     environment="workshop",
-    interactions=("spin", "align", "measure"),
+    interactions=("spin", "align", "measure", "slide", "turn"),
     materials=("steel", "brass", "rubber"),
     mechanisms=("slide", "hinge"),
     mapped=True,

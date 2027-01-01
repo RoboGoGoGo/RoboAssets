@@ -6,6 +6,8 @@
 
 Each volume includes GLBs, native GGG models, operating notes and previews. Volume 01 contains the first 75 designs through Loam. Volume 02 starts with Ginkgo.
 
+The 125 drawings list every action available at a named interaction site. The [link review](reviews/workbench-links.csv) records 36 links on 31 designs outside the kitchen that still need visual inspection. The check looks for a closed volume on each visible mesh and a continuous path of touching triangle surfaces within each link, with 0.01 mm tolerance. Fully enclosed parts and separate accessories can trigger a flag. These results alone cannot distinguish intentional gaps from detached parts. The Pipit tray and guide repairs are included under the existing ID.
+
 ## Equipment prototype
 
 [Open the Quince wire cheese cutter](http://localhost:3019/?equipment=all&id=quince_wire_cheese_cutter) under **Models → Equipment**. The [equipment collection](equipment.md) counts this drawing separately from the 125 Workbench designs. Save the GLB for the mesh or the GGG for both native joints. Studio supports motion preview, effort tests and reset. In Python, import `equipment` from `roboassets` and use `equipment.load("quince_wire_cheese_cutter")`.
@@ -85,9 +87,9 @@ Unlike a [garlic press](http://localhost:3019/?id=pbr_garlic_press) with opposin
 
 ## [Pipit cherry pitter](http://localhost:3019/?sort=latest&id=pipit_cherry_pitter)
 
-![Pipit ready](workbench/pipit_cherry_pitter.webp) ![Pipit pressed and tray extended](workbench/pipit_cherry_pitter-travel.webp)
+![Pipit ready](workbench/pipit_cherry_pitter.webp) ![Pipit pressed and tray extended](workbench/pipit_cherry_pitter-travel.webp) ![Extended tray from the back](workbench/pipit_cherry_pitter-rear.webp)
 
-Compare the flat platen on the [arbor press](http://localhost:3019/?id=arbor_press) and the perforated cup on the [potato press](http://localhost:3019/?id=pbr_idealisk_potato_press). Pipit has a spring-loaded punch, a ceramic seat with an open throat and an independent catch tray. Move **Punch** down 47 mm, release the spring under **Joint physics**, then pull **Tray** forward 79 mm. The tray clears the pin even with the punch down. The post and guide stay fixed. Fruit and pit separation are omitted.
+Compare the flat platen on the [arbor press](http://localhost:3019/?id=arbor_press) and the perforated cup on the [potato press](http://localhost:3019/?id=pbr_idealisk_potato_press). Pipit has a spring-loaded punch, a ceramic seat with an open throat and an independent catch tray. Move **Punch** down 47 mm, release the spring under **Joint physics**, then pull **Tray** forward 79 mm. The tray clears the pin even with the punch down. The 13 mm shaft slides through a 13.7 mm bore in the fixed guide. The model omits fruit and pit separation.
 
 ## [Rill photo turntable](http://localhost:3019/?sort=latest&id=rill_photo_turntable)
 

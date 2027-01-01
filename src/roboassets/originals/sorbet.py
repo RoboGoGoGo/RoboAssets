@@ -163,7 +163,7 @@ design = Original(
     build,
     "electronics",
     "kitchen",
-    ("open", "close", "churn", "pause", "chill"),
+    ("open", "close", "churn", "pause", "chill", "press", "turn"),
     ("polymer", "steel", "rubber"),
     ("hinge", "slide"),
     "Sorbet gelato freezer. Choose a recipe and run the guarded chill and churn sequence. Lift the lid when stopped and hand turn the staggered scrapers. Native contacts approximate the bowl walls and do not implement the Studio interlock. Fixed cooling vents and condenser housing. Illustrative timing without ice, liquid or refrigeration physics.",

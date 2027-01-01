@@ -157,7 +157,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("turn", "measure", "brake", "adjust"),
+    ("turn", "measure", "brake", "adjust", "press", "slide"),
     ("steel", "rubber", "polymer"),
     ("hinge", "slide"),
     "Orion hand cycle. Push either handle to add speed, set drag and switch between total turns and cadence. Brake stops the rotor. Studio models coasting. Native crank resistance is constant. Opposed grips are fixed to the cranks. Partial shell contacts. No body or exercise effort simulation.",

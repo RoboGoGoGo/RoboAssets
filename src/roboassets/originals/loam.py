@@ -78,7 +78,7 @@ design = Original(
     build,
     family="plant_propagation",
     environment="greenhouse",
-    interactions=("slide", "sift", "pull"),
+    interactions=("slide", "sift", "pull", "push"),
     materials=("steel", "wood", "rubber"),
     mechanisms=("slide",),
     mapped=True,

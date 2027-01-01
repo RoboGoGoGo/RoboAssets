@@ -148,7 +148,7 @@ design = Original(
     build,
     family="electronics",
     environment="workplace",
-    interactions=("press", "turn", "reverse", "stop"),
+    interactions=("press", "turn", "reverse", "stop", "release"),
     materials=("steel", "rubber", "polymer"),
     mechanisms=("hinge", "slide"),
     notes=(

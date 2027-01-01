@@ -93,7 +93,7 @@ design = Original(
     build,
     "electronics",
     "workshop",
-    ("lock", "inflate", "stop", "vent"),
+    ("lock", "inflate", "stop", "vent", "press", "turn"),
     ("steel", "rubber", "polymer", "brass"),
     ("hinge", "slide"),
     "Pace cycle inflator. Lock the chuck, select a target and run or stop the pump. Bleed vents the attached virtual tyre. Opening the lever interrupts inflation. Fixed outlet and charging socket. No tyre, compressed gas, electrical or thermal physics.",

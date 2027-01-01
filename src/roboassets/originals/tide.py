@@ -113,7 +113,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("mount", "set", "feed", "stop", "turn"),
+    ("mount", "set", "feed", "stop", "turn", "press", "slide"),
     ("polymer", "steel", "rubber"),
     ("hinge", "slide"),
     "Tide rim feeder. Slide the shoe onto a simulated tank rim and select one or two turns of the slotted feed drum. Pause and resume or hand turn the end grip. The fixed saddle has no glass. Native contacts treat the drum as solid. Studio tracks dispensing passes without pellets or water.",

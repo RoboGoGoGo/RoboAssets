@@ -85,7 +85,7 @@ design = Original(
     build,
     family="electronics",
     environment="office",
-    interactions=("insert", "clamp", "press", "heat"),
+    interactions=("insert", "clamp", "press", "heat", "lift", "pull", "push", "slide"),
     materials=("paper", "polymer", "steel"),
     mechanisms=("slide",),
     mapped=True,

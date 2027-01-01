@@ -99,7 +99,7 @@ design = Original(
     build,
     family="workshop_tools",
     environment="assembly",
-    interactions=("turn", "lock", "inspect"),
+    interactions=("turn", "lock", "inspect", "pull", "push"),
     materials=("steel", "polymer", "rubber"),
     mechanisms=("hinge", "slide"),
     mapped=True,

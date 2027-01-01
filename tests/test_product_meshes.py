@@ -3,6 +3,7 @@
 import csv
 import io
 from collections import defaultdict
+from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 from zipfile import ZipFile
@@ -15,6 +16,8 @@ from roboassets.collection import craft, daily, habitat, living, operate, origin
 from roboassets.glassware import PICARDIE
 from roboassets.grip import _PAIRS
 from roboassets.series import MODULES, RECIPES
+from roboassets.workbench import INDEX as ORIGINALS
+from roboassets.workbench import volumes
 
 trimesh = pytest.importorskip("trimesh")
 fcl = pytest.importorskip("fcl")
@@ -106,9 +109,82 @@ def _check_grasps(scene, model):
                 assert _distance(scene, name, center) > 0.00044, (model.name, key, name)
 
 
+@pytest.fixture(scope="module")
+def series_names():
+    families = defaultdict(set)
+    for series in (RECIPES, MODULES):
+        for key, recipe in series.items():
+            families[recipe.family].add(key)
+    return families
+
+
+def test_workbench_matches_visible_link_review():
+    """Preserve the open issues by link and GLB hash. Flag new ones separately."""
+    with (DOCS / "reviews/workbench-links.csv").open(encoding="utf-8") as stream:
+        review = {(r["id"], r["link"]): r for r in csv.DictReader(stream)}
+    for volume, designs in volumes().items():
+        with ZipFile(DOCS / f"{volume}-{version('roboassets')}.zip") as archive:
+            for design in designs:
+                name = design.name
+                glb = archive.read(f"{design.family}/{name}.glb")
+                scene = trimesh.load_scene(io.BytesIO(glb), file_type="glb", process=False)
+                links = defaultdict(list)
+                for p in ra.load(name).parts:
+                    if p.visible:
+                        links[p.link].append(p.name)
+                for link, members in links.items():
+                    issue = review.pop((name, link), None)
+                    if issue:
+                        assert issue["glb_sha256"] == sha256(glb).hexdigest()
+                        if issue["check"] == "closed volume":
+                            with pytest.raises(AssertionError):
+                                _surface(scene, issue["parts"])
+                            continue
+                        assert issue["check"] == "separate surfaces"
+                    expected = issue["parts"].split() if issue else []
+                    assert _connected(scene, members) == expected, (name, link)
+    assert not review
+
+
+def test_pipit_guide_and_drawer_clearance():
+    name = "pipit_cherry_pitter"
+    model = ra.load(name)
+    with ZipFile(DOCS / f"workbench-{version('roboassets')}.zip") as archive:
+        glb = archive.read(f"prep_utensils/{name}.glb")
+    scene = trimesh.load_scene(io.BytesIO(glb), file_type="glb", process=False)
+    links = defaultdict(list)
+    for part in model.parts:
+        if part.visible:
+            links[part.link].append(part.name)
+    assert set(links) == {"fixed", "punch", "tray"}
+    for members in links.values():
+        assert not _connected(scene, members)
+    # The punch tip stays above the whole tray even at the bottom of its
+    # stroke (test_pipit_stroke_return_and_tray). Check each moving link
+    # against the fixed assembly in the Y-up download at 1 mm intervals.
+    frame = [_surface(scene, key)[0] for key in links["fixed"]]
+    for joint in model.joints:
+        axis = np.array(joint.axis)[[0, 2, 1]] * [1, 1, -1]
+        travel = round(joint.travel * 1000)
+        for key in links[joint.name]:
+            moving = _surface(scene, key)[0]
+            for mm in range(travel + 1):
+                moving.setTranslation(mm * axis)
+                assert all(fcl.distance(moving, fixed) > 0.3 for fixed in frame), (key, mm)
+
+
 @pytest.mark.parametrize("family", [*RECIPES.facets, *MODULES.facets])
-def test_watertight_parts_and_connected_links(model_files, family):
-    for entry in ra.search(family=family):
+def test_watertight_parts_and_connected_links(model_files, series_names, family):
+    # This archive covers the width series. Workbench also contains independent
+    # machines in three of these families, shipped in its own volumes.
+    series = RECIPES if family in RECIPES.facets else MODULES
+    entries = ra.search(family=family)
+    presets = [e for e in entries if e.name in series]
+    assert {e.name for e in presets} == series_names[family]
+    assert {e.name for e in entries if e.name not in series} == {
+        key for key, design in ORIGINALS.items() if design.family == family
+    }
+    for entry in presets:
         path = f"{family}/{entry.name}.glb"
         glb = model_files[path].read(path)
         scene = trimesh.load_scene(io.BytesIO(glb), file_type="glb", process=False)

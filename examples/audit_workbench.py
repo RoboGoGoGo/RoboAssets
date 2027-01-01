@@ -36,8 +36,18 @@ def packet(name):
 def audit():
     with gzip.open(STUDIO / "index.gz") as stream:
         manifest = json.load(stream)
-    names = {m["name"] for m in manifest["items"] if m.get("quality")}
-    if manifest["version"] != VERSION or names != {e.name for e in ra.search()}:
+    # The browser publishes three additional model ledgers. Check their exact
+    # membership and include their meshes in the comparison with older designs.
+    entries = [m for m in manifest["items"] if m.get("quality")]
+    names = {m["name"] for m in entries}
+    expected = {e.name for e in ra.search()}
+    for pack in ("construction", "props", "imported"):
+        ledger = ROOT / "src/roboassets/data" / f"{pack}.json"
+        members = {m["name"] for m in json.loads(ledger.read_bytes())}
+        if members != {m["name"] for m in entries if m.get("supplement") == pack}:
+            raise ValueError(f"Stale Studio {pack} supplement")
+        expected.update(members)
+    if manifest["version"] != VERSION or names != expected or len(entries) != len(names):
         raise ValueError("Prepare the matching Studio catalog first")
     existing = {digest(packet(n)[0]) for n in names - DESIGNS.keys()}
     writer = csv.writer(sys.stdout, lineterminator="\n")

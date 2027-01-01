@@ -11202,40 +11202,40 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `orion_hand_cycle` | 471 × 369.5 × 323 | — | articulated | crank, drag, mode, brake | home | turn, measure, brake, adjust | — | — |
-| `altair_dynamo_light` | 139 × 102.5 × 137 | — | articulated | power, spin, aim | workshop | generate, switch, aim, stop | — | — |
-| `pace_cycle_inflator` | 106.5 × 69 × 182.5 | — | articulated | lock, target, pump, bleed | workshop | lock, inflate, stop, vent | — | — |
-| `dorian_densitometer` | 260 × 182 × 161 | — | articulated | index, head, zero, read | studio | measure, turn, compare, zero | — | — |
-| `sepia_print_rocker` | 445.5 × 315.5 × 175 | — | articulated | tip, strokes, drive | studio | rock, tilt, stop, set | — | — |
-| `argent_photo_enlarger` | 418 × 466 × 694.5 | — | articulated | film, focus, timer, light | studio | focus, expose, slide, stop | — | — |
-| `mistral_table_humidifier` | 188 × 206 × 250 | — | articulated | cover, level, mist | home | refill, open, mist, stop | — | — |
-| `boreal_sectional_radiator` | 568.5 × 198.5 × 454.5 | — | articulated | low, boost, timer | home | heat, time, stop, set | — | — |
-| `solstice_room_thermostat` | 119.4 × 46 × 118 | — | articulated | dial, mode | home | adjust, cool, heat, stop | — | — |
-| `reef_dosing_pump` | 210.5 × 154.5 × 156.5 | — | articulated | guard, rotor, volume, run | home | dose, stop, adjust, inspect | — | — |
-| `kelp_canister_filter` | 277 × 236 × 467 | — | articulated | media, prime, pump, inlet, outlet | home | prime, pump, close, service, open | — | — |
-| `tide_aquarium_feeder` | 180.5 × 84.5 × 121 | — | articulated | shoe, drum, count, run | home | mount, set, feed, stop, turn | — | — |
-| `iota_component_counter` | 251.5 × 132 × 112 | — | articulated | feed, home, step, scan | workshop | scan, advance, stop, home | — | — |
-| `joule_electronic_load` | 190 × 132.5 × 96.1 | — | articulated | fan, current, load | workshop | connect, adjust, run, stop, spin | — | — |
-| `zinnia_reflow_plate` | 168 × 185.5 × 111.2 | — | articulated | left, right, dial, start | workshop | align, set, heat, cool | — | — |
-| `sloe_fruit_refractometer` | 87 × 174 × 56 | — | articulated | shade, tare, start | kitchen | open, load, close, zero, measure | — | — |
-| `sorbet_gelato_freezer` | 353.5 × 261 × 273 | — | articulated | lid, dasher, recipe, motor | kitchen | open, close, churn, pause, chill | — | — |
-| `calyx_food_dehydrator` | 282 × 363.5 × 205 | — | articulated | lower, upper, timer, power | kitchen | open, close, time, dry, pause | — | — |
-| `haze_dehumidifier` | 346.4 × 293.5 × 556.5 | — | articulated | tank, flap, power, setpoint | laundry | dry, stop, slide, empty, tilt | — | — |
-| `calder_front_loader` | 606 × 696.5 × 850 | — | articulated | door, drum, drawer, mode, start | laundry | open, load, turn, wash, pause | — | — |
-| `violet_fabric_shaver` | 189 × 86 × 82 | — | articulated | cup, cutter, power | home | press, spin, empty | — | — |
-| `fjord_parking_hoop` | 544 × 245 × 498 | — | articulated | hoop, drive, halt | transport | press, lower, raise, stop | — | — |
-| `cicada_crossing_button` | 161.9 × 165 × 352 | — | articulated | request, turn | street | request, wait, signal | — | — |
-| `marlin_parking_meter` | 348 × 308 × 1178 | — | articulated | coin, wind, pointer | street | insert, turn, time | — | — |
-| `elver_bench_extractor` | 328 × 177.5 × 188.5 | — | articulated | filter, drum, run, rate | workshop | start, stop, lift, turn | — | — |
-| `cobalt_logic_trainer` | 201 × 173 × 123 | — | articulated | module, cam, left, right | workshop | insert, lock, switch, signal | — | — |
-| `ember_clamp_meter` | 82.4 × 213 × 47.4 | — | articulated | gate, dial, hold | workshop | open, close, measure, hold | — | — |
-| `basil_rotary_phone` | 225 × 221.5 × 137.8 | — | articulated | receiver, dial | office | lift, turn, release, dial | — | — |
+| `orion_hand_cycle` | 471 × 369.5 × 323 | — | articulated | crank, drag, mode, brake | home | turn, measure, brake, adjust, press, slide | — | — |
+| `altair_dynamo_light` | 139 × 102.5 × 137 | — | articulated | power, spin, aim | workshop | generate, switch, aim, stop, slide, tilt, turn | — | — |
+| `pace_cycle_inflator` | 106.5 × 69 × 182.5 | — | articulated | lock, target, pump, bleed | workshop | lock, inflate, stop, vent, press, turn | — | — |
+| `dorian_densitometer` | 260 × 182 × 161 | — | articulated | index, head, zero, read | studio | measure, turn, compare, zero, press | — | — |
+| `sepia_print_rocker` | 445.5 × 315.5 × 175 | — | articulated | tip, strokes, drive | studio | rock, tilt, stop, set, press | — | — |
+| `argent_photo_enlarger` | 418 × 466 × 694.5 | — | articulated | film, focus, timer, light | studio | focus, expose, slide, stop, press, pull | — | — |
+| `mistral_table_humidifier` | 188 × 206 × 250 | — | articulated | cover, level, mist | home | refill, open, mist, stop, press, pull, slide | — | — |
+| `boreal_sectional_radiator` | 568.5 × 198.5 × 454.5 | — | articulated | low, boost, timer | home | heat, time, stop, set, turn | — | — |
+| `solstice_room_thermostat` | 119.4 × 46 × 118 | — | articulated | dial, mode | home | adjust, cool, heat, stop, press, turn | — | — |
+| `reef_dosing_pump` | 210.5 × 154.5 × 156.5 | — | articulated | guard, rotor, volume, run | home | dose, stop, adjust, inspect, close, open, press, turn | — | — |
+| `kelp_canister_filter` | 277 × 236 × 467 | — | articulated | media, prime, pump, inlet, outlet | home | prime, pump, close, service, open, press, slide, turn | — | — |
+| `tide_aquarium_feeder` | 180.5 × 84.5 × 121 | — | articulated | shoe, drum, count, run | home | mount, set, feed, stop, turn, press, slide | — | — |
+| `iota_component_counter` | 251.5 × 132 × 112 | — | articulated | feed, home, step, scan | workshop | scan, advance, stop, home, press, slide | — | — |
+| `joule_electronic_load` | 190 × 132.5 × 96.1 | — | articulated | fan, current, load | workshop | connect, adjust, run, stop, spin, press, turn | — | — |
+| `zinnia_reflow_plate` | 168 × 185.5 × 111.2 | — | articulated | left, right, dial, start | workshop | align, set, heat, cool, press, slide, turn | — | — |
+| `sloe_fruit_refractometer` | 87 × 174 × 56 | — | articulated | shade, tare, start | kitchen | open, load, close, zero, measure, press | — | — |
+| `sorbet_gelato_freezer` | 353.5 × 261 × 273 | — | articulated | lid, dasher, recipe, motor | kitchen | open, close, churn, pause, chill, press, turn | — | — |
+| `calyx_food_dehydrator` | 282 × 363.5 × 205 | — | articulated | lower, upper, timer, power | kitchen | open, close, time, dry, pause, press | — | — |
+| `haze_dehumidifier` | 346.4 × 293.5 × 556.5 | — | articulated | tank, flap, power, setpoint | laundry | dry, stop, slide, empty, tilt, press, turn | — | — |
+| `calder_front_loader` | 606 × 696.5 × 850 | — | articulated | door, drum, drawer, mode, start | laundry | open, load, turn, wash, pause, press, pull, push, slide | — | — |
+| `violet_fabric_shaver` | 189 × 86 × 82 | — | articulated | cup, cutter, power | home | press, spin, empty, pull, push, turn | — | — |
+| `fjord_parking_hoop` | 544 × 245 × 498 | — | articulated | hoop, drive, halt | transport | press, lower, raise, stop, lift | — | — |
+| `cicada_crossing_button` | 161.9 × 165 × 352 | — | articulated | request, turn | street | request, wait, signal, press, release, turn | — | — |
+| `marlin_parking_meter` | 348 × 308 × 1178 | — | articulated | coin, wind, pointer | street | insert, turn, time, pull, push, release | — | — |
+| `elver_bench_extractor` | 328 × 177.5 × 188.5 | — | articulated | filter, drum, run, rate | workshop | start, stop, lift, turn, lower, press | — | — |
+| `cobalt_logic_trainer` | 201 × 173 × 123 | — | articulated | module, cam, left, right | workshop | insert, lock, switch, signal, lift, slide, turn | — | — |
+| `ember_clamp_meter` | 82.4 × 213 × 47.4 | — | articulated | gate, dial, hold | workshop | open, close, measure, hold, press, release, turn | — | — |
+| `basil_rotary_phone` | 225 × 221.5 × 137.8 | — | articulated | receiver, dial | office | lift, turn, release, dial, lower | — | — |
 | `rosin_transcription_pedals` | 273 × 188 × 54.5 | — | articulated | rewind, play, skip | office | press, release, seek, pause | — | — |
-| `quill_spine_binder` | 386 × 199 × 320.5 | — | articulated | booklet, jaw, start, stop | office | insert, clamp, press, heat | — | — |
-| `whittle_pencil_sharpener` | 117.1 × 144 × 302.5 | — | articulated | pencil, bin, cutter | office | insert, sharpen, empty | — | — |
-| `ginkgo_time_recorder` | 197 × 129 × 378.5 | — | articulated | ticket, hours, minutes, arrive, leave | workplace | slide, press, turn, time | — | — |
+| `quill_spine_binder` | 386 × 199 × 320.5 | — | articulated | booklet, jaw, start, stop | office | insert, clamp, press, heat, lift, pull, push, slide | — | — |
+| `whittle_pencil_sharpener` | 117.1 × 144 × 302.5 | — | articulated | pencil, bin, cutter | office | insert, sharpen, empty, pull, push, turn | — | — |
+| `ginkgo_time_recorder` | 197 × 129 × 378.5 | — | articulated | ticket, hours, minutes, arrive, leave | workplace | slide, press, turn, time, lift | — | — |
 | `nimbus_rain_gauge` | 187 × 185.5 × 233 | — | articulated | bucket, zero | horticulture | tilt, count, press | — | — |
-| `sorrel_nursery_light` | 230 × 261.5 × 280.5 | — | articulated | lift, tray, power, time | horticulture | lift, slide, press, illuminate | — | — |
+| `sorrel_nursery_light` | 230 × 261.5 × 280.5 | — | articulated | lift, tray, power, time | horticulture | lift, slide, press, illuminate, lower, pull, push | — | — |
 | `cress_irrigation_timer` | 115 × 101 × 181 | — | articulated | valve, time, run | horticulture | turn, press, time, water | water | — |
 | `lagoon_record_cleaner` | 343 × 171.5 × 336 | — | articulated | disc, brush, cycle, halt | recording_studio | slide, turn, press, clean | — | — |
 | `estuary_monitor_router` | 176 × 192.3 × 69.5 | — | articulated | bus, gain, mute | recording_studio | turn, press, route, mute | — | — |
@@ -11247,9 +11247,9 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `tundra_boot_dryer` | 374 × 266 × 323.5 | — | articulated | left, west, right, east | home | raise, lower, press, dry | — | — |
 | `sirocco_wall_register` | 730 × 126 × 492.5 | — | articulated | vane_1, vane_2, vane_3, vane_4, open, stop, close | home | tilt, press, open, close | — | — |
 | `mavis_braille_cell` | 225 × 226 × 57.5 | — | articulated | dot_1, dot_2, dot_3, dot_4, dot_5, dot_6, clear, next | education | press, raise, lower, read | — | — |
-| `secant_angle_rule` | 309 × 79 × 42.5 | — | articulated | angle, miter, hold | workshop | turn, measure, press | — | — |
+| `secant_angle_rule` | 309 × 79 × 42.5 | — | articulated | angle, miter, hold | workshop | turn, measure, press, align | — | — |
 | `vellum_tracing_board` | 577 × 430 × 52.9 | — | articulated | rule, left, right, light, level | office | slide, press, release, illuminate | — | — |
-| `vireo_service_call` | 158 × 158 × 109.1 | — | articulated | call, flag | workplace | press, signal, lower | — | — |
+| `vireo_service_call` | 158 × 158 × 109.1 | — | articulated | call, flag | workplace | press, signal, lower, push | — | — |
 | `larch_parcel_gauge` | 512 × 418 × 449 | — | articulated | width, depth, height, mode, hold | workplace | slide, measure, raise, lower, press | — | — |
 | `ducat_change_trainer` | 204 × 129 × 230.5 | — | articulated | five, ten, quarter | workplace | pull, push, count | — | — |
 | `turner_counter_scanner` | 244 × 242.5 × 114 | — | articulated | card, scan, clear | workplace | turn, press, scan | — | — |
@@ -11272,11 +11272,11 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `kite_response_console` | 360.6 × 255.8 × 67.3 | — | articulated | needle, red, amber, blue, clear | workplace | press, release, reset, signal | — | — |
 | `bower_inspection_scope` | 186.5 × 211 × 314 | — | articulated | focus, scan, power, capture | workplace | press, slide, focus, inspect | — | — |
 | `strait_twin_throttle` | 184 × 168 × 226.8 | — | articulated | port, starboard, match, idle | workplace | push, pull, press, release | — | — |
-| `relay_parcel_hatch` | 528.4 × 371 × 595 | — | articulated | front, front_up, front_down, front_halt, rear, rear_up, rear_down, rear_halt | workplace | press, open, close, stop, place | — | — |
+| `relay_parcel_hatch` | 528.4 × 371 × 595 | — | articulated | front, front_up, front_down, front_halt, rear, rear_up, rear_down, rear_halt | workplace | press, open, close, stop, place, lower, raise, release | — | — |
 | `gull_hanging_scale` | 146 × 78 × 301.5 | — | articulated | hook, power, zero, units, hold | workplace | pull, press, weigh, release | — | — |
-| `porter_key_cabinet` | 320 × 136 × 300 | — | articulated | door, release, one, two, three, four, clear, lock | workplace | press, unlock, open, close, lock | latched | — |
+| `porter_key_cabinet` | 320 × 136 × 300 | — | articulated | door, release, one, two, three, four, clear, lock | workplace | press, unlock, open, close, lock, release | latched | — |
 | `meridian_cell_tester` | 184 × 98.4 × 161 | — | articulated | sample, test, needle | workplace | slide, press, test, release | — | — |
-| `rill_photo_turntable` | 208 × 244 × 49.1 | — | articulated | platter, start, stop, reverse, rate, index | workplace | press, turn, reverse, stop | — | — |
+| `rill_photo_turntable` | 208 × 244 × 49.1 | — | articulated | platter, start, stop, reverse, rate, index | workplace | press, turn, reverse, stop, release | — | — |
 | `kestrel_twin_paddle_key` | 100 × 123 × 45.5 | — | articulated | dot, dash | workplace | press, release, signal | — | — |
 | `calculator` | 83 × 147 × 18 | 109 | free | — | office | grasp, place, press | — | — |
 | `label_maker` | 112 × 202 × 41 | 318 | free | — | office | grasp, place, press | — | [Brother PT-N10 Label Maker](https://www.bhphotovideo.com/c/product/1895278-REG/brother_pt_n10_label_maker.html) |
@@ -11837,7 +11837,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Default ID | Width presets (mm) | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cairn_split_lid_tool_chest` | — | 416 × 224 × 232 | — | articulated | front, rear | workplace | open, close, pull, place | — |
+| `cairn_split_lid_tool_chest` | — | 416 × 224 × 232 | — | articulated | front, rear | workplace | open, close, pull, place, hold | — |
 | `mechanic_box_360mm` | 240, 300, 360, 420, 480 | 360 × 185 × 189 | 1684 | free | — | workshop | grasp, carry, place | — |
 | `tackle_box_360mm` | 240, 300, 360, 420, 480 | 360 × 211 × 176 | 913 | free | — | workshop | grasp, carry, place | — |
 | `art_supply_box_360mm` | 240, 300, 360, 420, 480 | 360 × 196 × 164 | 852 | free | — | workshop | grasp, carry, place | — |
@@ -13378,8 +13378,8 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `spica_spoke_gauge` | 235 × 115.9 × 34.5 | — | articulated | squeeze | workshop | squeeze, release, measure | — | — |
-| `koa_wheel_stand` | 600 × 299.5 × 650 | — | articulated | wheel, near, far | workshop | spin, align, measure | — | — |
-| `keel_board_carrier` | 341.5 × 173 × 159 | — | articulated | turn, brake | assembly | turn, lock, inspect | — | — |
+| `koa_wheel_stand` | 600 × 299.5 × 650 | — | articulated | wheel, near, far | workshop | spin, align, measure, slide, turn | — | — |
+| `keel_board_carrier` | 341.5 × 173 × 159 | — | articulated | turn, brake | assembly | turn, lock, inspect, pull, push | — | — |
 | `pbr_adjustable_wrench` | 54 × 203 × 20 | 277 | free | — | workshop | grasp, place | — | [Crescent 8-inch Adjustable Wrench](https://www.crescenttool.com/all-tools/wrenches-pliers-drivers/adjustable-wrenches/ac28bk-8-adjustable-wrench-bagged) |
 | `pbr_ratchet_wrench` | 40 × 214 × 38 | 306 | free | — | workshop | grasp, place | — | [GEARWRENCH 3/8-inch Drive 90-Tooth Ratchet](https://www.gearwrench.com/all-tools/ratchets-sockets/ratchets-drive-tools/81211t-38-drive-90-tooth-teardrop-ratchet-8) |
 | `pbr_torque_wrench` | 40 × 518 × 42 | 1630 | free | — | workshop | grasp, place | — | [TEKTON 1/2-inch Micrometer Torque Wrench](https://www.tekton.com/1-2-inch-drive-dual-direction-micrometer-torque-wrench-trq52402) |
@@ -13508,7 +13508,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `lark_cycle_bell` | 105.9 × 60.8 × 89.5 | — | articulated | clamp, hammer | workshop | adjust, strike, release | — | — |
+| `lark_cycle_bell` | 105.9 × 60.8 × 89.5 | — | articulated | clamp, hammer | workshop | adjust, strike, release, press, slide | — | — |
 | `pbr_basketball` | 240 × 240 × 240 | 620 | free | — | recreation | grasp, place | — | [Wilson NBA Official Game Basketball](https://www.wilson.com/en-us/products/nba-official-game-basketball-wz10025) |
 | `pbr_soccer_ball` | 220 × 220 × 220 | 430 | free | — | recreation | grasp, place | — | [Wilson City Soccer Ball](https://www.wilson.com/en-us/products/city-soccer-ball-ws20005) |
 | `pbr_baseball` | 74 × 74 × 73 | 145 | free | — | recreation | grasp, place | — | [Rawlings MLB Official Baseball](https://www.rawlings.com/product/EA-ROMLB.html) |
@@ -13541,7 +13541,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `rook_badge_laminator` | 193.8 × 198 × 71.5 | — | articulated | feed, lower, upper, run, reverse, stop | workplace | feed, press, reverse, stop | — | — |
+| `rook_badge_laminator` | 193.8 × 198 × 71.5 | — | articulated | feed, lower, upper, run, reverse, stop | workplace | feed, press, reverse, stop, release | — | — |
 | `ferry_queue_dispenser` | 156 × 197 × 244 | — | articulated | ticket | workplace | pull, take, dispense | — | — |
 | `pbr_laptop` | 305 × 215 × 210 | 1250 | free | — | office | grasp, place | — | [Apple MacBook Air](https://www.apple.com/macbook-air/specs/) |
 | `pbr_mechanical_keyboard` | 361 × 153 × 39 | 980 | free | — | office | grasp, place | — | [Logitech G PRO Mechanical Gaming Keyboard](https://www.logitechg.com/en-us/shop/p/pro-mechanical-gaming-keyboard) |
@@ -18421,7 +18421,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `lupin_shoe_tree` | 281 × 97.6 × 104 | — | articulated | near, far, heel | laundry | extend, spread, release | — | — |
+| `lupin_shoe_tree` | 281 × 97.6 × 104 | — | articulated | near, far, heel | laundry | extend, spread, release, pull, push | — | — |
 | `balsa_trouser_hanger` | 319 × 34.7 × 143.1 | — | articulated | hook, left, right | laundry | press, release, turn | — | — |
 | `selvedge_folding_board` | 678 × 606.5 × 26 | — | articulated | left, right, hem | laundry | fold, unfold | — | — |
 | `clothes_hanger` | 392 × 18 × 105 | 107 | free | — | laundry | hang | — | [Kangaroo Original Clothes Hanger](https://www.target.com/p/-/A-93712441) |
@@ -18454,7 +18454,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `barlow_thickness_gauge` | 171 × 102 × 206.5 | — | articulated | probe, needle | workshop | lift, release, measure | — | — |
+| `barlow_thickness_gauge` | 171 × 102 × 206.5 | — | articulated | probe, needle | workshop | lift, release, measure, contact, turn | — | — |
 | `try_square` | 284 × 216 × 23 | 186 | free | — | workshop | align | — | — |
 | `carpenter_square` | 310 × 224 × 6 | 243 | free | — | workshop | align | — | [Empire Steel Carpenter Square](https://www.homedepot.com/p/100148335) |
 | `marking_gauge` | 126 × 221 × 64 | 223 | free | — | workshop | align | — | [WEN Offset Marking Gauge](https://www.homedepot.com/p/337796329) |
@@ -19203,8 +19203,8 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `spar_lead_former` | 134 × 71 × 69.5 | — | articulated | west, east, clamp | workshop | bend, clamp, release | — | — |
-| `lode_desoldering_pump` | 196.5 × 43 × 43.6 | — | articulated | plunger, trigger | workshop | cock, trigger, reset | — | — |
+| `spar_lead_former` | 134 × 71 × 69.5 | — | articulated | west, east, clamp | workshop | bend, clamp, release, close, open, turn | — | — |
+| `lode_desoldering_pump` | 196.5 × 43 × 43.6 | — | articulated | plunger, trigger | workshop | cock, trigger, reset, press, push | — | — |
 | `urrea_1366` | 259 × 85 × 49 | 321 | free | — | workshop | grasp, place | — | [URREA 8 oz. Rubber Mallet with Oak Handle 1366](https://www.homedepot.com/p/202797847) |
 | `stanley_stht56144` | 322 × 104 × 62 | 584 | free | — | workshop | grasp, place | — | [Stanley 16 oz. Rubber Mallet STHT56144](https://www.homedepot.com/p/311335459) |
 | `stanley_57522` | 344 × 112 × 67 | 647 | free | — | workshop | grasp, place | — | [Stanley 18 oz. 13.5 in. Rubber Mallet with Wood Handle 57-522](https://www.homedepot.com/p/100084361) |
@@ -19789,8 +19789,8 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `loam_soil_sieve` | 440 × 349.5 × 158 | — | articulated | screen, pan | greenhouse | slide, sift, pull | — |
-| `dapple_soil_blocker` | 331 × 155.5 × 278.5 | — | articulated | press, mold | greenhouse | press, lift, lower | — |
+| `loam_soil_sieve` | 440 × 349.5 × 158 | — | articulated | screen, pan | greenhouse | slide, sift, pull, push | — |
+| `dapple_soil_blocker` | 331 × 155.5 × 278.5 | — | articulated | press, mold | greenhouse | press, lift, lower, pull, push | — |
 | `seedling_flat` | 534 × 272 × 60 | 380 | free | — | greenhouse | grasp, lift, store | — |
 | `herb_trough` | 510 × 160 × 173 | 1300 | free | — | greenhouse | grasp, lift, store | — |
 | `seed_sorter` | 286 × 196 × 40 | 190 | free | — | greenhouse | grasp, lift, store | — |
@@ -20205,8 +20205,8 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `halide_spiral_tank` | 145 × 166 × 153.5 | — | articulated | lid, reel | art_studio | open, inspect, turn, agitate | — | — |
-| `lucida_contact_frame` | 371 × 283 × 64 | — | articulated | left_clip, left, right_clip, right | art_studio | open, inspect, lock | — | — |
+| `halide_spiral_tank` | 145 × 166 × 153.5 | — | articulated | lid, reel | art_studio | open, inspect, turn, agitate, pull | — | — |
+| `lucida_contact_frame` | 371 × 283 × 64 | — | articulated | left_clip, left, right_clip, right | art_studio | open, inspect, lock, pull, turn | — | — |
 | `sienna_pigment_fan` | 243.5 × 79.5 × 43.3 | — | articulated | indigo, azure, pine, ochre, madder | art_studio | turn, compare, sort | — | — |
 | `fan_brush` | 54 × 246 × 11 | 22 | free | — | art_studio | grasp, lift | — | [Soft-Grip Fan Brush Size 6](https://www.michaels.com/product/softgrip-fan-brush-10329412) |
 | `flat_wash_brush` | 44 × 229 × 18 | 38 | free | — | art_studio | grasp, lift | — | [Simply Simmons Flat Wash Brush](https://www.michaels.com/product/simply-simmons-short-handle-flat-wash-brush-10472890) |
@@ -20436,7 +20436,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `dulce_syrup_station` | 313 × 302.5 × 351 | — | articulated | cocoa, vanilla, cup | cafe | press, slide, dose | — | — |
-| `russet_roller_toaster` | 539 × 346.5 × 314.5 | — | articulated | feed_0, feed_1, feed_2, feed_3, feed_4, feed_5, feed_6, feed_7, feed_8, feed_9, feed_10, crumbs, run, heat, rate | kitchen | turn, feed, press, pull, toast | — | — |
+| `russet_roller_toaster` | 539 × 346.5 × 314.5 | — | articulated | feed_0, feed_1, feed_2, feed_3, feed_4, feed_5, feed_6, feed_7, feed_8, feed_9, feed_10, crumbs, run, heat, rate | kitchen | turn, feed, press, pull, toast, push | — | — |
 | `tangelo_citrus_juicer` | 190 × 263 × 244 | — | articulated | rotor, spout, run, reverse | kitchen | turn, tilt, press, juice | — | — |
 | `batch_brewer` | 295 × 419 × 507 | 13142 | free | — | kitchen | grasp, lift, drain | — | — |
 | `twin_brewer` | 570 × 454 × 582 | 27588 | free | — | kitchen | grasp, lift, drain | — | [Curtis D1000GH13A000 Twin Brewer](https://www.webstaurantstore.com/curtis-d1000gh13a000-18-tall-twin-airpot-coffee-brewer-220v/945D1GH13.html) |
@@ -21153,7 +21153,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `hopfen_crown_capper` | 166.5 × 264 × 592.5 | — | articulated | carriage, lever, ram | kitchen | locate, press, release, slide | — | — |
+| `hopfen_crown_capper` | 166.5 × 264 × 592.5 | — | articulated | carriage, lever, ram | kitchen | locate, press, release, slide, turn | — | — |
 | `bench_vise` | 292 × 160 × 154 | — | articulated | jaw | workshop | clamp, release | — | [Olympia 38-606 Bench Vise](https://www.homedepot.com/p/205149972) |
 | `arbor_press` | 167 × 243 × 463 | — | articulated | ram | workshop | press, release | — | — |
 | `book_press` | 462 × 352 × 584 | — | articulated | platen | workshop | press, flatten | — | — |
@@ -21191,8 +21191,8 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 
 | Asset | X × Y × Z (mm) | Mass (g) | Motion | Joints | Environment | Task tags | L2 behavior | Reference product (approximate model) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cirrus_air_diffuser` | 272 × 297 × 272 | — | articulated | gap, angle | home | regulate, pull, turn | — | — |
-| `shoal_float_valve` | 206.5 × 91 × 135 | — | articulated | valve | home | fill, lower, raise | water | — |
+| `cirrus_air_diffuser` | 272 × 297 × 272 | — | articulated | gap, angle | home | regulate, pull, turn, push | — | — |
+| `shoal_float_valve` | 206.5 × 91 × 135 | — | articulated | valve | home | fill, lower, raise, turn | water | — |
 | `brook_paw_fountain` | 280.8 × 374 × 181 | — | articulated | valve | home | press, release, fill | spring_water | — |
 | `lever_faucet` | 94 × 241 × 301 | — | articulated | valve | plumbing | turn, meter | water | — |
 | `garden_spigot` | 125 × 148 × 232 | — | articulated | valve | plumbing | turn, meter | water | — |

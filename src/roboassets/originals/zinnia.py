@@ -132,7 +132,7 @@ design = Original(
     build,
     "electronics",
     "workshop",
-    ("align", "set", "heat", "cool"),
+    ("align", "set", "heat", "cool", "press", "slide", "turn"),
     ("steel", "ceramic", "rubber", "brass"),
     ("slide", "hinge"),
     "Zinnia reflow plate. Position the two fences, turn the profile dial and run the staged heating and cooling exercise. Fixed tracks, plate, vent slots and connector. Studio temperatures are illustrative. Native sliders are independent. No board, heat transfer or solder model.",

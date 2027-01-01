@@ -103,7 +103,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("heat", "time", "stop", "set"),
+    ("heat", "time", "stop", "set", "turn"),
     ("steel", "polymer"),
     ("hinge",),
     "Boreal sectional radiator. Select either bank or both, then wind the timer. Studio counts down and stops heating at zero. Both rocker switches and timer turn independently in the native model. Fixed wall mount, louvers and sealed end plugs. No oil, electrical or thermal transfer simulation.",

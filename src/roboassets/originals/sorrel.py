@@ -116,7 +116,7 @@ design = Original(
     build,
     family="electronics",
     environment="horticulture",
-    interactions=("lift", "slide", "press", "illuminate"),
+    interactions=("lift", "slide", "press", "illuminate", "lower", "pull", "push"),
     materials=("ceramic", "steel", "polymer"),
     mechanisms=("slide",),
     mapped=True,

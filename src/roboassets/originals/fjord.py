@@ -113,7 +113,7 @@ design = Original(
     build,
     family="electronics",
     environment="transport",
-    interactions=("press", "lower", "raise", "stop"),
+    interactions=("press", "lower", "raise", "stop", "lift"),
     materials=("rubber", "steel", "polymer"),
     mechanisms=("slide", "hinge"),
     mapped=True,

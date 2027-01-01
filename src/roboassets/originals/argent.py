@@ -124,7 +124,7 @@ design = Original(
     build,
     "electronics",
     "studio",
-    ("focus", "expose", "slide", "stop"),
+    ("focus", "expose", "slide", "stop", "press", "pull"),
     ("steel", "polymer", "wood", "glass"),
     ("slide",),
     "Argent photo enlarger. Pull out the negative carrier, seat it, focus the sliding objective and set a timed exposure. The Studio timer stops when the carrier or lens moves. Fixed column, film sample and paper field. No optical projection or chemical development.",

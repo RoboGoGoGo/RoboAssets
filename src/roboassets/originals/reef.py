@@ -138,7 +138,7 @@ design = Original(
     build,
     "electronics",
     "home",
-    ("dose", "stop", "adjust", "inspect"),
+    ("dose", "stop", "adjust", "inspect", "close", "open", "press", "turn"),
     ("polymer", "steel", "glass", "rubber"),
     ("hinge", "slide"),
     "Reef aquarium dosing pump. Select the demonstration amount, close the shield and dose. Opening the shield stops the rotor. Manual indexing is available with it open. The tube stays rigid and rollers travel with the carrier. No liquid transfer, tube compression or independent roller spin.",

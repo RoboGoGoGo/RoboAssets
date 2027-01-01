@@ -89,7 +89,7 @@ design = Original(
     build,
     "electronics",
     "workshop",
-    ("scan", "advance", "stop", "home"),
+    ("scan", "advance", "stop", "home", "press", "slide"),
     ("steel", "rubber", "polymer"),
     ("slide",),
     "Iota component counter. Step or run the strip past the optical head. Home rewinds the twelve-pocket strip. Studio counts the occupied and total positions. Fixed optics. Tape contacts approximate a continuous strip. No detachable parts or optical sensing.",

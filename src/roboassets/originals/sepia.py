@@ -151,7 +151,7 @@ design = Original(
     build,
     "electronics",
     "studio",
-    ("rock", "tilt", "stop", "set"),
+    ("rock", "tilt", "stop", "set", "press"),
     ("steel", "polymer", "rubber"),
     ("hinge", "slide"),
     "Sepia print rocker. Select four, eight or twelve strokes. Start, pause or resume the motor and manually tip the ribbed tray. Studio returns the pan to level at completion. Fixed supports and retained pan with approximate wall contacts. No liquid, paper or development simulation.",

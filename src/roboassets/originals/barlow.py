@@ -104,7 +104,7 @@ design = Original(
     build,
     family="layout_tools",
     environment="workshop",
-    interactions=("lift", "release", "measure"),
+    interactions=("lift", "release", "measure", "contact", "turn"),
     materials=("steel", "brass", "rubber"),
     mechanisms=("slide", "hinge"),
     mapped=True,

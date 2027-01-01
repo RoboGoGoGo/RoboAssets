@@ -91,7 +91,7 @@ design = Original(
     build,
     "artists_tools",
     "art_studio",
-    ("open", "inspect", "lock"),
+    ("open", "inspect", "lock", "pull", "turn"),
     ("wood", "glass", "brass", "felt"),
     ("hinge",),
     "Lucida contact frame. Place loading side up. Turn either brass clip to inspect one half while keeping the other clamped. Close the felt back before returning its clip. Interlocks in Studio only. Fixed glass and frame. No paper, compression or exposure model.",

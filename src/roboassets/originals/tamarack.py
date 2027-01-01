@@ -178,7 +178,7 @@ design = Original(
     build,
     "household",
     "home",
-    ("unlock", "open", "regulate", "empty"),
+    ("unlock", "open", "regulate", "empty", "pull", "slide", "turn"),
     ("iron", "glass", "wood", "brass"),
     ("hinge", "slide"),
     "Tamarack wood stove. Swing the brass catch clear and open the glazed door. Slide the draft shutter and extend the captive ash pan. Studio interlocks door and keeper. Cold handling only. No fire, fuel, ash, airflow or heat model. Fixed grate, liner and flue with partial contacts.",

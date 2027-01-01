@@ -94,7 +94,7 @@ design = Original(
     build,
     family="office_devices",
     environment="workplace",
-    interactions=("feed", "press", "reverse", "stop"),
+    interactions=("feed", "press", "reverse", "stop", "release"),
     materials=("steel", "polymer", "rubber"),
     mechanisms=("slide", "hinge"),
     notes="Rook badge laminator. Feed warms the unit and advances a badge. Reverse backs it out. Stop holds its position. Studio links the two rollers and sleeve. Native joints are independent. Fixed guides, no thermal bonding, detachable film or heat transfer.",
