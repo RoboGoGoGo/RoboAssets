@@ -6,7 +6,7 @@ from zlib import crc32
 
 import numpy as np
 
-from . import citrus_surface, pome_surface, tomato_surface
+from . import citrus_surface, fruit_skin, pome_surface, stone_surface, tomato_surface
 from .fresh import specimen_info
 from .surface_maps import deform, unwrap
 
@@ -46,6 +46,8 @@ def _skin(spec, part, coarse):
             return pome_surface.pear(points, spec, part.size, _angle(spec))
         if spec.food in _SOUR_CITRUS:
             return citrus_surface.bend(points, spec, part.size, _angle(spec))
+        if spec.food == "plum":
+            return stone_surface.bend(points, spec, part.size, _angle(spec))
         x, y, z = points.T
         angle = np.arctan2(y, x)
         radius = np.hypot(x, y) / r
@@ -87,8 +89,6 @@ def _skin(spec, part, coarse):
             grooves += (0.046 if spec.shape == "long_eggplant" else 0.017) * (
                 1 + np.sin(angle + t * 6)
             )
-        if spec.food == "plum":
-            grooves += 0.068 * np.exp(26 * (np.cos(angle + 1.32 - 0.42 * t) - 1))
         if spec.food == "avocado":
             grooves += 0.009 * (1 + np.sin(angle * 32 + 9 * t) * np.cos(97 * t + angle * 7))
         d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
@@ -104,7 +104,7 @@ def _skin(spec, part, coarse):
 def _paint(spec, color, distance, path):
     # Use periodic fields so the longitude seam stays invisible even in a wrist view.
     rng = np.random.default_rng(crc32(spec.key.encode()))
-    h, w = (384, 576) if spec.food in ("apple", "pear", *_SOUR_CITRUS) else (256, 384)
+    h, w = (384, 576) if spec.food in ("apple", "pear", "plum", *_SOUR_CITRUS) else (256, 384)
     v, u = np.mgrid[0:h, 0:w]
     u, v = (u + 0.5) / w, 1 - (v + 0.5) / h
     radius, z = path.T
@@ -145,8 +145,12 @@ def _paint(spec, color, distance, path):
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
-    elif spec.food in ("apple", "pear"):
-        paint = pome_surface.apple_skin if spec.food == "apple" else pome_surface.pear_skin
+    elif spec.food in ("apple", "pear", "plum"):
+        paint = {
+            "apple": pome_surface.apple_skin,
+            "pear": pome_surface.pear_skin,
+            "plum": stone_surface.plum_skin,
+        }[spec.food]
         paint(
             spec,
             _angle(spec),
@@ -191,11 +195,6 @@ def _paint(spec, color, distance, path):
             shade -= 0.18 * np.clip(pore + speck - 2.25, 0, 1)
         dry = np.clip((level - 0.865) * 5.1 + 0.045 * grain_long + 0.05 * cloud, 0, 1)
         tint += dry[..., None] * (np.array([192, 144, 98]) - tint)
-    elif spec.food == "plum":
-        bloom = np.clip(0.24 + 0.17 * cloud + 0.09 * speck + 0.029 * grain, 0, 1)
-        tint += bloom[..., None] * [40, 50, 63]
-        roughness += 0.15 * bloom
-        shade -= 0.15 * np.exp(48 * (np.cos(angle + 1.32 - 0.42 * level) - 1))
     elif spec.food == "avocado":
         bumps = np.tanh(pore * 0.8 + 0.65 * speck)
         relief += (0.49 if spec.shape == "hass" else 0.20) * bumps + 0.09 * grain
@@ -211,7 +210,7 @@ def _paint(spec, color, distance, path):
     # Stem socket and blossom scar. The calyx sits inside the upper depression.
     top = v > 0.5
     scar = np.where(top, 0.088, 0.038)
-    if spec.food in ("tomato", "apple", "pear", *_SOUR_CITRUS):
+    if spec.food in ("tomato", "apple", "pear", "plum", *_SOUR_CITRUS):
         scar = 0  # Both ends have a textured scar above.
     if spec.bulb:
         scar = np.where(top, 0.094, 0.29 if spec.food == "garlic" else 0.17)
@@ -557,8 +556,8 @@ def surface(key, part, coarse=False):
     if part.name == "skin":
         return _skin(spec, part, coarse)
     if part.name == "stem":
-        if spec.food in ("apple", "pear"):
-            return pome_surface.stalk(spec, part, _angle(spec))
+        if spec.food in ("apple", "pear", "plum"):
+            return fruit_skin.stalk(spec, part, _angle(spec))
         return _neck(spec, part) if spec.bulb else _stalk(spec, part)
     if part.name == "crown":
         from .fruit_crowns import crown

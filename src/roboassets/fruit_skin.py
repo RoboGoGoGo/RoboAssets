@@ -1,6 +1,10 @@
 """Periodic, physical-size details for produce surface maps."""
 
+from math import tau
+
 import numpy as np
+
+from .surface_maps import deform, unwrap
 
 
 def pigment(tint):
@@ -34,3 +38,57 @@ def spots(spec, rho, count, radius):
     np.maximum.at(dot, indices, np.exp(-squared) * strength)
     np.maximum.at(halo, indices, np.exp(-0.31 * squared) * strength)
     return dot, halo
+
+
+def stalk(spec, part, phase):
+    """Short woody stalk with an irregular cut tip and a slight bend."""
+    radius, length = part.size
+    r = min(radius * 0.265, 0.00163)
+    if spec.food == "pear":
+        r *= 1.11 if spec.key == "long_pear" else 1.34
+    profile = (
+        (0, 0),
+        (1.15, 0),
+        (1.32, 0.035),
+        (1.11, 0.13),
+        (0.90, 0.27),
+        (0.79, 0.43),
+        (0.76, 0.58),
+        (0.79, 0.72),
+        (0.87, 0.84),
+        (1.10, 0.93),
+        (1.03, 0.98),
+        (0.88, 1),
+        (0, 1),
+    )
+    path = tuple((x * r, (t - 0.5) * length) for x, t in profile)
+    xyz, faces, normals, uv, *_ = unwrap(path, 24)
+
+    def bend(p):
+        x, y, z = p.T
+        t = z / length + 0.5
+        a = np.arctan2(y, x)
+        amount = (0.55 + 0.10 * np.sin(phase)) * np.maximum(0, t) ** 1.4
+        lean = radius * (amount + 0.23 * np.sin(1.7 * np.pi * t))
+        angle = phase + 0.79 * t + 0.23 * np.sin(np.pi * t)
+        if spec.food == "pear":
+            # Root on the shifted socket. Continue the neck's return curve.
+            angle = {"red_pear": 0.52, "bartlett": 3.5, "long_pear": 0.32}[spec.key] + 0.22 * t
+            lean = radius * (0.21 - 0.80 * t - 0.087 * np.sin(t * tau))
+        uneven = 1 + 0.092 * np.cos(3 * a + 3 * t) + 0.050 * np.sin(7 * a + 4 * t)
+        z = z - length * t**11 * 0.026 * (1 + np.cos(a + phase)) * np.hypot(x, y) / r
+        return np.column_stack(
+            (x * uneven + lean * np.cos(angle), y * uneven + lean * np.sin(angle), z)
+        )
+
+    deform(xyz, normals, bend, radius)
+    v, u = np.mgrid[0:96, 0:64]
+    rng = np.random.default_rng(spec.mass_g)
+    grain = rng.normal(size=u.shape)
+    ridge = 0.14 * np.sin(17 * u * tau / 64 + v * 0.022) + 0.07 * grain
+    color = (143, 110, 33) if spec.key == "gala" else (98, 66, 33)
+    if spec.food == "pear":
+        color = (136, 86, 43)
+    rgb = (1 + ridge - v * 0.002)[..., None] * color
+    rgb[:6] = (0.94 + 0.14 * grain[:6])[..., None] * [154, 116, 72]
+    return xyz, faces, normals, uv, (np.uint8(np.clip(rgb, 0, 255)), None, None)

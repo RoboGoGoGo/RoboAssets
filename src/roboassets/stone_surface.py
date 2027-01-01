@@ -1,0 +1,87 @@
+"""Whole stone fruit with a single suture between unequal cheeks."""
+
+import numpy as np
+
+from .fruit_skin import pigment, spots
+
+# Angle and twist of the suture along the fruit, radial depth, shoulder sag.
+_CHEEKS = {
+    "prune": (1.19, 0.24, 0.075, 0.028),
+    "black_plum": (1.04, -0.19, 0.058, 0.046),
+    "ruby_plum": (1.54, 0.33, 0.082, 0.075),
+}
+
+
+def _suture(spec, a, t):
+    angle, twist, *_ = _CHEEKS[spec.key]
+    return a + angle - twist * (t - 0.5) + 0.08 * np.sin(5 * t)
+
+
+def bend(points, spec, size, phase):
+    """Pull the meridian into the stalk socket, fading toward the blossom end."""
+    width, height = size
+    x, y, z = points.T
+    t = z / height + 0.5
+    r, a = np.hypot(x, y) / width, np.arctan2(y, x)
+    seam = _suture(spec, a, t)
+    _, _, depth, sag = _CHEEKS[spec.key]
+    crease = np.cos(seam) - 1
+    free = 1 - np.exp(-18 * (1 - r) - 2.4 * np.sin(2 * a) ** 2)
+    groove = (0.67 * np.exp(107 * crease) + 0.33 * np.exp(11 * crease)) * depth
+    cheek = (0.024 if spec.key == "prune" else 0.013) * (1 + np.cos(2 * seam + 0.24))
+    drift = 0.019 * (1 + np.cos(a + phase - 2.6 * t))
+    scale = 1 - free * (groove * (0.35 + t) + cheek + drift)
+    # Keep the shoulder opposite the indentation at its authored maximum.
+    drop = sag * np.maximum(np.cos(seam), 0) ** 7
+    drop += 0.024 * np.maximum(np.sin(seam), 0) ** 2
+    z = z - height * t**6 * r * drop * free
+    return np.column_stack((x * scale, y * scale, z))
+
+
+def plum_skin(spec, phase, coordinates, fields, maps):
+    """Dark waxy skin with uneven bloom, rubbed patches and scattered flecks."""
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    seam = _suture(spec, a, z)
+    light = 0.5 + 0.5 * np.cos(a + phase - 1.8 * z)
+    blush = 0.61 * light + 0.20 * noise(5, 4) + 0.11 * cloud + 0.053 * speck
+    if spec.key == "prune":
+        tint[:] = (29, 18, 35)
+        mix(blush, (85, 33, 55))
+        deposit, dust = 0.73, (109, 134, 156)
+    elif spec.key == "black_plum":
+        tint[:] = (30, 13, 29)
+        mix(blush, (84, 18, 41))
+        deposit, dust = 0.55, (111, 123, 152)
+    else:
+        tint[:] = (149, 12, 29)
+        mix(0.19 + blush, (218, 44, 25))
+        mix(light**2 * (0.34 + 0.12 * cloud + 0.10 * speck), (250, 120, 31))
+        deposit, dust = 0.21, (246, 172, 165)
+    # A wax layer is easier to rub off at the widest part of the cheek.
+    track = r * np.exp(-3 * (np.cos(a + 1.3 * z + phase) + 0.33 * np.sin(z * 6)) ** 2)
+    rub = 0.58 * track + 0.29 * noise(7, 5) + 0.16 * cloud + 0.08 * speck
+    remaining = 0.73 - rub + 0.062 * pore + 0.03 * grain
+    # Handling breaks the film into islands with ragged edges. The thin,
+    # translucent layer on a red plum is less pronounced.
+    if spec.key != "ruby_plum":
+        wipe = np.tanh(7 * (remaining + 0.044 * noise(89, 66) - 0.38))
+        remaining = 0.79 * remaining + 0.19 * wipe + 0.14
+    wax = deposit * np.clip(remaining, 0, 1)
+    mix(wax, dust)
+    roughness += 0.33 * wax - 0.04 * np.clip(rub, 0, 1)
+    freckles, halo = spots(spec, r, 2300, 0.23)
+    pale = (245, 195, 120) if spec.key == "ruby_plum" else (225, 193, 159)
+    amount = 0.52 if spec.key == "ruby_plum" else 0.32
+    mix((freckles + halo * 0.12) * (amount - 0.42 * wax), pale)
+    stroke = np.exp(1100 * (np.cos(seam + 0.01 * speck) - 1))
+    relief += 0.07 * freckles - stroke * 0.16 + 0.018 * grain
+    shade -= 0.12 * stroke + 0.052 * np.exp(25 * (np.cos(seam) - 1))
+    top = v > 0.5
+    socket = r < np.where(top, 0.084, 0.029) * (1 + 0.11 * speck)
+    mix(socket, (111, 64, 29))
+    mix(socket * (0.5 + 0.27 * grain + 0.20 * pore), (192, 145, 61))
+    relief -= 0.26 * socket
+    roughness += 0.18 * socket
