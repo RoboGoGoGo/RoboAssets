@@ -125,6 +125,10 @@ def shallot(points, spec, size, phase):
     grain = 0.004 * (1 + np.cos(23 * a + 1.27 * np.sin(5 * a) - 2 * t))
     narrow = flat * (face + 0.46 * (1 + np.cos(2 * a + t)))
     scale = 1 - free * (narrow + spec.depth * ribs + grain)
+    # The plate sits just inside the dry outer tunic. Lift its centre
+    # above the clipped roots, ending before the narrowest support ring.
+    recess = np.clip(1 - (r / 0.165) ** 2, 0, 1)
+    z = z + height * 0.041 * recess**2 * (1 - t) ** 8
     lean = 0.049 * radius * np.clip((t - 0.54) / 0.46, 0, 1) ** 2
     z = z - height * t**5 * r * free * (0.07 * ribs + 0.037 * face)
     return np.column_stack(
@@ -340,22 +344,28 @@ def roots(spec, part, phase):
     """Sweep fine tapered stubs outwards under the plate, clear of the floor."""
     radius, h = part.size
     count = {"garlic": 32, "red_onion": 20, "shallot": 14}[spec.food]
+    # Stop inside the recessed plate. On the narrow bulbs a longer
+    # root curls back into the skin just before the support ring.
+    span = {"white_garlic": 0.86, "purple_stripe": 1.0, "red_flat": 0.71, "red_globe": 0.56}.get(
+        spec.key, 0.43
+    )
     pieces = []
     rng = np.random.default_rng(spec.mass_g)
     # A circular section is perpendicular to the root tangent even at its
     # horizontal tip. Shearing a vertical tube flattens the tight bends.
     for i in range(count):
         angle = phase + i * 2.4
-        reach = radius * rng.uniform(0.17, 0.48)
-        if spec.food != "garlic":
-            reach *= 0.71
+        reach = radius * rng.uniform(0.17, 0.48) * span
         origin = reach * rng.uniform(0.28, 0.53)
         width = min(0.055 * h, 0.017 * radius) * rng.uniform(0.68, 1.11)
         length = np.hypot(reach - origin, 0.75 * h)
         curve = rng.uniform(-1, 1) * min(0.20 * (reach - origin), 0.13 * h)
         direction = np.array([np.cos(angle), np.sin(angle)])
         side = np.array([-direction[1], direction[0]])
-        pieces.append(_root(h, width, length, origin, reach, curve, direction, side))
+        # The tighter turn on a small plate must retain a downward
+        # tangent at the tip to avoid folding the underside back on itself.
+        slope = 0.22 if span < 0.6 else 0.0
+        pieces.append(_root(h, width, length, origin, reach, curve, direction, side, slope))
 
     vertices, faces, ns, tex = zip(*pieces, strict=True)
     offsets = np.cumsum([0] + [len(v) for v in vertices[:-1]])
@@ -371,7 +381,7 @@ def roots(spec, part, phase):
     )
 
 
-def _root(h, width, length, origin, reach, curve, direction, side):
+def _root(h, width, length, origin, reach, curve, direction, side, slope):
     guide = (
         (0, 0),
         (1, 0),
@@ -394,9 +404,9 @@ def _root(h, width, length, origin, reach, curve, direction, side):
         radius = origin + t * (reach - origin)
         offset = curve * np.sin(3.9 * t)
         center = np.outer(radius, direction) + np.outer(offset, side)
-        height = h * (0.79 * (1 - t) ** 2 - 0.405)
+        height = h * ((0.79 - slope) * (1 - t) ** 2 + slope * (1 - t) - 0.405)
         velocity = (reach - origin) * direction + np.outer(3.9 * curve * np.cos(3.9 * t), side)
-        tangent = np.column_stack((velocity, -1.58 * h * (1 - t)))
+        tangent = np.column_stack((velocity, -2 * (0.79 - slope) * h * (1 - t) - h * slope))
         tangent /= np.linalg.norm(tangent, axis=1, keepdims=True)
         u = np.cross((0, 0, 1), tangent)
         u /= np.linalg.norm(u, axis=1, keepdims=True)

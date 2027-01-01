@@ -129,6 +129,40 @@ def test_whole_produce(item):
     np.testing.assert_allclose([points.min(0), points.max(0)], a.bounds, atol=1e-6)
 
 
+@pytest.mark.parametrize("item", [s for s in _ITEMS if s.bulb], ids=lambda s: s.key)
+def test_rootlets_cross_the_base_and_clear_the_counter(item):
+    """Check both ends of every clipped root against the actual underside."""
+    parts = {p.name: p for p in item.build().parts}
+    skin, roots = parts["skin"], parts["roots"]
+    points, _, _, uv, _ = surface(item.key, roots)
+    points = points + roots.center
+    assert np.min(points[:, 2]) > 0
+    for coarse in (True, False):
+        v, f, *_ = surface(item.key, skin, coarse)
+        triangles = (v + skin.center)[f]
+        # Project the low triangles onto the support plane. Heights at the
+        # two ends of the root follow from the barycentric coordinates.
+        low = triangles[:, :, 2].min(axis=1) <= points[:, 2].max()
+        a, b, c = triangles[low].transpose(1, 0, 2)
+        base = np.stack((b - a, c - a), axis=2)[:, :2, :]
+        inside = np.abs(np.linalg.det(base)) > 1e-16
+        inv = np.linalg.inv(base[inside])
+        a, b, c = a[inside], b[inside], c[inside]
+        for cap in (0, 1):
+            ends = np.unique(points[uv[:, 1] == cap], axis=0)
+            assert len(ends)
+            d = ends[:, None, :] - a
+            u, w = np.einsum("fij,rfj->irf", inv, d[:, :, :2])
+            face = (u >= -1e-8) & (w >= -1e-8) & (u + w <= 1 + 1e-8)
+            height = u * (b - a)[:, 2] + w * (c - a)[:, 2]
+            clearance = np.max(np.where(face, d[:, :, 2] - height, -np.inf), axis=1)
+            assert np.all(np.isfinite(clearance))
+            if cap == 0:
+                assert np.all(clearance > 0)
+            else:
+                assert np.all(clearance < 0)
+
+
 def test_filled_hulls_are_convex_and_versioned():
     for rows in (((1, 2, 0), (2, 4, 0)), ((1, 2, 0), (2, 1, 0.5))):
         with pytest.raises(ValueError):

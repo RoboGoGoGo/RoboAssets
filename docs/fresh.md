@@ -112,6 +112,8 @@ Both rows use the same camera, lighting and support plane. The back row contains
 
 The near row shows white and purple-striped garlic, a globe and a flattened red onion, then long, semi-long and round shallots. The back row shows the catalog originals. The cut necks and root stubs move with each bulb. They are visual details. Individual cloves do not detach.
 
+Turn a bulb over in Models to inspect the root plate. The 146 short roots across the seven bulbs start inside the bulb and finish below the skin. A [geometry test](../tests/test_fresh.py) checks both ends against each camera mesh and verifies clearance above the counter.
+
 ## Generate and replay
 
 ```python
