@@ -143,11 +143,14 @@ def _grip(asset):
     if pair is None:
         return {}
     names, left, right = pair
+    precision = 6 if asset.specimen else 3
     return {
         "grip_sites": list(names),
         "grip_width_mm": round(dist(left, right) * 1000, 3),
-        "grip_height_mm": round(float(left[2] + right[2]) * 500, 3),
-        "grip_points_mm": [[round(float(x) * 1000, 3) for x in point] for point in (left, right)],
+        "grip_height_mm": round(float(left[2] + right[2]) * 500, precision),
+        "grip_points_mm": [
+            [round(float(x) * 1000, precision) for x in point] for point in (left, right)
+        ],
     }
 
 

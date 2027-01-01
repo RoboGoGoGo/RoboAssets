@@ -157,7 +157,10 @@ def family_comparison(food):
     left = -span / 2
     items = []
     for i, (choice, width) in enumerate(zip(choices, widths, strict=True)):
-        items.append(ra.Place(choice.key, choice.build(), (left + width / 2, 0, 0), 0.44 * i))
+        # Keep long produce broadside. A large yaw would shorten its
+        # apparent length and could crop the tips of a carrot or cucumber.
+        angle = 0.06 * (-1) ** i if choice.loft and choice.loft.axis == "x" else 0.44 * i
+        items.append(ra.Place(choice.key, choice.build(), (left + width / 2, 0, 0), angle))
         left += width + gap
     native = ra.Visuals(
         items,

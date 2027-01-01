@@ -24,6 +24,7 @@ from . import (
     persimmon_surface,
     pome_surface,
     pomegranate_surface,
+    potato_surface,
     root_surface,
     squash_surface,
     stone_surface,
@@ -45,6 +46,7 @@ class _Surface:
 
 
 _SURFACES = {
+    "potato": _Surface(potato_surface.bend, potato_surface.skin, texture_size=(512, 640)),
     "mango": _Surface(mango_surface.bend, mango_surface.skin, texture_size=(512, 640)),
     "bell_pepper": _Surface(
         pepper_surface.bend, pepper_surface.skin, {"crown": pepper_surface.crown}

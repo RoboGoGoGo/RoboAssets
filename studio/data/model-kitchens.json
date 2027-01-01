@@ -1039,11 +1039,6 @@
     "slot": "salt_jar",
     "density": "everyday"
   },
-  "pbr_potato": {
-    "seed": 12738,
-    "slot": "pbr_carrot",
-    "density": "everyday"
-  },
   "pbr_raaka_apple_chai": {
     "seed": 278991,
     "slot": "refrigerator_french_door__door_rack_0__m228_m296",

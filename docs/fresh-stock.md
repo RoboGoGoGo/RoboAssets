@@ -53,3 +53,17 @@ The [mixed pack](https://thegreengrocer.co.uk/product/mixed-pepper-pack/) shows 
 The mangoes rest on their broad stem end. Each has a narrow grip across the cheeks and a thicker profile along the stone. For example, Keitt fits 85 mm jaws even though it measures 89 mm along the other horizontal axis. Each passed a guided 80 mm lift and release at 10 N per jaw. The [shop photo](https://thegreengrocer.co.uk/product/mango/) supplies additional family evidence.
 
 At L1, elliptical rings define the body in three dimensions. The Honey mango has three convex pieces along its bend. The two larger mangoes each use one. Studio and native physics share the rings. MuJoCo uses the convex pieces and a coarser untextured skin. URDF, SDF and USD approximate the rings with adjacent boxes. L0 has a single bounding box.
+
+## Potatoes
+
+[Inspect in Models](http://localhost:3019/?id=pbr_potato) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=russet_burbank) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=414091&stock=produce&density=cluttered&pick.pbr_carrot=russet_burbank&focus=pbr_carrot)
+
+![Russet Burbank, Yukon Gold and Red Norland in one metric frame](reviews/potato.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `russet_burbank` | 111 × 65 × 59 | 65 | 278 g | [Russet Burbank](https://idahopotato.com/directory/varieties/2) with two blunt ends, a nearly straight flank and a light, corky network on the skin |
+| `yukon_gold` | 84 × 71 × 61 | 71 | 228 g | [Yukon Gold](https://idahopotato.com/directory/varieties/30) with a high, rounded cheek and small pinkish eyes |
+| `red_norland` | 74 × 60 × 54 | 60 | 151 g | [Norland](https://idahopotato.com/directory/varieties/16) with a short, broad heel and a slight red sheen |
+
+The eyes are small depressions with crescent scars. The end that attached to the plant has a dry, recessed navel. The shop photograph of [washed potatoes](https://thegreengrocer.co.uk/product/washed-white-potatoes/) provides a family comparison. The estimates use the volume enclosed by each skin and a density near 1.08 g/cm³, informed by the [Alaska variety trial](https://www.uaf.edu/afes/publications/database/variety-trials/files/pdfs/C110.pdf#page=4). Each lies on its side. The gripper closes across the short axis, so even the 111 mm baking potato fits 85 mm jaws.

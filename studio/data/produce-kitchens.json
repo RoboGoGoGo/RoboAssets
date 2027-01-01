@@ -201,5 +201,12 @@
     "density": "cluttered",
     "slot": "pbr_bell_pepper",
     "swap": true
+  },
+  "potato": {
+    "seed": 414091,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_carrot",
+    "swap": false
   }
 }

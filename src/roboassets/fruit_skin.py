@@ -17,7 +17,7 @@ def pigment(tint):
     return mix
 
 
-def spots(spec, rho, count, radius):
+def spots(spec, rho, count, radius, *, margin=5):
     """Scatter pores by surface area with sizes in mm. Wrap across the UV cut."""
     h, w = rho.shape
     rng = np.random.default_rng(131 * spec.mass_g + ord(spec.key[0]))
@@ -28,10 +28,12 @@ def spots(spec, rho, count, radius):
     use = keep < r
     x, y, r = x[use, None], y[use, None], np.maximum(r[use, None], 0.42)
     spread = radius * (0.62 + 0.72 * size[use, None])
-    i, j = np.mgrid[-5:6, -5:6].reshape(2, -1)
+    idx = slice(-margin, margin + 1)
+    i, j = np.mgrid[idx, idx].reshape(2, -1)
     col, row = x.astype(int) + i, y.astype(int) + j
     dx = (col + 0.5 - x) * (np.pi * spec.diameter_mm / w) * r
-    dy = (row + 0.5 - y) * (np.pi * (spec.diameter_mm + spec.body_mm) / (4 * h))
+    length = spec.loft.axes(spec)[0] if spec.loft else spec.body_mm
+    dy = (row + 0.5 - y) * (np.pi * (spec.diameter_mm + length) / (4 * h))
     squared = (dx**2 + dy**2) / spread**2
     strength = 0.38 + 0.62 * tone[use, None]
     dot, halo = np.zeros_like(rho), np.zeros_like(rho)

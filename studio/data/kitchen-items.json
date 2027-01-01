@@ -8575,7 +8575,7 @@
   },
   "pbr_potato": {
     "model": "pbr_potato",
-    "object_type": null,
+    "object_type": "potato",
     "family": "market_food",
     "size_mm": [
       114.0,
