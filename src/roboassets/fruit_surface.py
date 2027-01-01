@@ -29,6 +29,7 @@ _SURFACES = {
     "avocado": (avocado_surface.bend, avocado_surface.skin),
     "garlic": (bulb_surface.garlic, bulb_surface.garlic_skin),
     "red_onion": (bulb_surface.onion, bulb_surface.onion_skin),
+    "shallot": (bulb_surface.shallot, bulb_surface.shallot_skin),
 }
 
 
@@ -81,11 +82,6 @@ def _skin(spec, part, coarse):
             grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
             if spec.shape in ("grape", "roma"):
                 grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
-        if spec.bulb:
-            grooves += 0.004 * (1 + np.cos(41 * angle + 1.7 * t)) * t
-            if spec.food == "shallot":
-                grooves += 0.042 * (1 + np.cos(2 * angle + _angle(spec) + 1.2 * t)) * t
-                grooves += 0.057 * (1 + np.cos(angle + _angle(spec))) * t**2
         if spec.food in ("peach", "apricot"):
             # A single suture between the two cheeks. Pull in both the skin
             # and the shoulder, leaving the contact meridian untouched.
@@ -156,25 +152,6 @@ def _paint(spec, color, distance, path):
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
-    elif spec.bulb:
-        # Long fibres follow the outer tunic. The short vein fields are
-        # smoother toward the collar where the dried skin gathers and twists.
-        grain_long = noise(136, 4)
-        grain_wide = noise(36, 3)
-        seam = np.cos(3 * angle + 0.54 * level + 0.13 * cloud + _angle(spec))
-        split = np.exp(190 * (seam - 1)) * np.clip((level - 0.18) * 1.7, 0, 1)
-        shade += 0.048 * grain_long + 0.036 * grain_wide - 0.17 * split
-        relief += 0.13 * grain_long + 0.06 * grain_wide + 0.18 * split
-        roughness += 0.047 * grain_wide + 0.08 * split
-        edge = np.clip(0.22 * cloud + 0.15 * grain_wide + 0.56 * level**2, 0, 0.9)
-        tint += edge[..., None] * [31, 20, 5]
-        bald = np.clip((0.22 - level) * 4 + 0.13 * grain_wide + 0.08 * cloud, 0, 1)
-        tint += bald[..., None] * [48, 51, 21]
-        fleck = np.clip(0.8 * speck + 0.3 * grain_wide + 0.23 * pore - 1.4, 0, 1)
-        tint += fleck[..., None] * [51, 45, 23]
-        shade -= 0.18 * np.clip(pore + speck - 2.25, 0, 1)
-        dry = np.clip((level - 0.865) * 5.1 + 0.045 * grain_long + 0.05 * cloud, 0, 1)
-        tint += dry[..., None] * (np.array([192, 144, 98]) - tint)
     else:
         _market_skin(
             spec,
@@ -187,8 +164,6 @@ def _paint(spec, color, distance, path):
     scar = np.where(top, 0.088, 0.038)
     if spec.food == "tomato" or spec.food in _SURFACES:
         scar = 0  # Both ends have a textured scar above.
-    if spec.bulb and spec.food not in _SURFACES:
-        scar = np.where(top, 0.094, 0.17)
     if spec.food == "cantaloupe":
         scar = np.where(top, 0.119, 0.058)
     elif spec.food == "chestnut_mushroom":
@@ -384,104 +359,6 @@ def _angle(spec):
     return tau * crc32(spec.key.encode()) / 2**32
 
 
-def _neck(spec, part):
-    """Trimmed sheath with a flared collar, crimped rim and pale cut core."""
-    radius, h = part.size
-    meridian = (
-        (0, 0),
-        (0.54, 0),
-        (0.44, 0.09),
-        (0.34, 0.22),
-        (0.29, 0.46),
-        (0.26, 0.70),
-        (0.249, 0.86),
-        (0.26, 1.0),
-        (0.216, 0.98),
-        (0.188, 0.91),
-        (0.14, 0.95),
-        (0, 0.96),
-    )
-    points, faces, normals, uv, _, _ = unwrap(
-        tuple((x * radius, (z - 0.5) * h) for x, z in meridian), 48
-    )
-    phase = _angle(spec)
-
-    def bend(p):
-        x, y, z = p.T
-        t = z / h + 0.5
-        a = np.arctan2(y, x)
-        rho = np.hypot(x, y) / radius
-        flutes = np.cos(9 * a + phase + 0.75 * t) + 0.5 * np.sin(17 * a - 1.5 * t)
-        width = 1 + 0.17 * flutes * (0.5 + 0.5 * t)
-        tilt = 0.46 * radius * np.maximum(0, t) ** 1.45
-        cut = 0.25 * h * t**5 * rho * (1 + np.sin(5 * a + phase) * 0.8)
-        return np.column_stack(
-            (width * x + tilt * np.cos(phase), width * y + tilt * np.sin(phase), z - cut)
-        )
-
-    deform(points, normals, bend, radius)
-    # Trim the cut plane to the authored height, keeping the collar embedded.
-    points[:, 2] = (points[:, 2] + h / 2) * h / (points[:, 2].max() + h / 2) - h / 2
-    v, u = np.mgrid[0:96, 0:128]
-    a = u * tau / 128
-    grain = np.sin(27 * a + v * 0.017) + np.cos(13 * a - v * 0.026) + np.sin(5 * a + phase)
-    grain += 0.17 * np.sin(23 * a + v * 0.81)
-    color = np.array(part.finish.rgb)
-    base = color + np.clip((v - 59) / 31, 0, 1)[..., None] * (np.asarray(spec.rgb) - color)
-    base[v < 15] = (110, 67, 40)
-    base *= (1.0 + 0.09 * grain)[..., None]
-    return points, faces, normals, uv, (np.uint8(np.clip(base, 0, 255)), None, None)
-
-
-def _roots(spec, part):
-    """Dry root stubs fold out from the basal plate along the support plane."""
-    radius, h = part.size
-    count = 17
-    phase = _angle(spec)
-    vertices, faces, ns, coords = [], [], [], []
-    for i in range(count):
-        theta = tau * i / count + phase + 0.09 * np.sin(9 * i)
-        direction = np.array([np.cos(theta), np.sin(theta)])
-        lateral = np.array([-direction[1], direction[0]])
-        r = 0.018 * radius * (1 + 0.34 * np.sin(5 * i + phase))
-        length = 0.48 + 0.46 * (0.5 + 0.5 * np.cos(10 * i + phase))
-        shape = (
-            (0, 0),
-            (0.46, 0.1),
-            (0.56, 0.22),
-            (0.66, 0.46),
-            (0.97, 0.68),
-            (1.2, 0.89),
-            (1.2, 1),
-            (0, 1),
-        )
-        p, f, n, uv, _, _ = unwrap(tuple((w * r, (t - 0.5) * h * 0.68) for w, t in shape), 6)
-
-        def bend(xyz, i=i, length=length, direction=direction, lateral=lateral):
-            t = xyz[:, 2] / (h * 0.68) + 0.5
-            z = h * (-0.39 + t * 0.80 + 0.074 * np.sin(7 * t + 2 * i))
-            axis = radius * (length - (length - 0.25) * np.maximum(0, t) ** 0.79)
-            offset = radius * 0.085 * np.sin(9 * t + 6 * i)
-            xy = xyz[:, :2] + axis[:, None] * direction + offset[:, None] * lateral
-            return np.column_stack((xy, z))
-
-        deform(p, n, bend, r)
-        faces.append(f + len(p) * i)
-        vertices.append(p)
-        ns.append(n)
-        coords.append(uv)
-    v, u = np.mgrid[0:48, 0:32]
-    fiber = 0.84 + 0.09 * np.cos(5 * u * tau / 32 + 0.21 * v) + 0.004 * v
-    rgb = fiber[..., None] * np.array(part.finish.rgb)
-    return (
-        np.vstack(vertices),
-        np.vstack(faces),
-        np.vstack(ns),
-        np.vstack(coords),
-        (np.uint8(rgb), None, None),
-    )
-
-
 def _stalk(spec, part):
     radius, h = part.size
     r = radius * (0.31 if spec.food == "tomato" else 0.215)
@@ -532,18 +409,16 @@ def surface(key, part, coarse=False):
         if spec.food in ("apple", "pear", "plum"):
             return fruit_skin.stalk(spec, part, _angle(spec))
         if spec.food == "garlic":
-            return bulb_surface.neck(spec, part, _angle(spec))
-        if spec.food == "red_onion":
+            return bulb_surface.hardneck(spec, part, _angle(spec))
+        if spec.bulb:
             return bulb_surface.papery_neck(spec, part, _angle(spec))
-        return _neck(spec, part) if spec.bulb else _stalk(spec, part)
+        return _stalk(spec, part)
     if part.name == "crown":
         from .fruit_crowns import crown
 
         return crown(spec, part, _angle(spec))
     if part.name == "roots":
-        if spec.food in ("garlic", "red_onion"):
-            return bulb_surface.roots(spec, part, _angle(spec))
-        return _roots(spec, part)
+        return bulb_surface.roots(spec, part, _angle(spec))
     if part.name == "calyx":
         return tomato_surface.calyx(spec, part, _angle(spec))
     raise ValueError("Unknown produce surface")

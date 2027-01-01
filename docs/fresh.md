@@ -71,6 +71,12 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 [Inspect the red onions](http://localhost:3019/?id=red_onion). The [round storage type](https://www.johnnyseeds.com/vegetables/onions/full-size-onions/redwing-f1-onion-seed-2137.54.html) has a copper-red tunic and a short upright neck. The [flatter bulb](https://www.neseed.com/products/red-creole-onion-seeds) has a wider, cooler purple shoulder and a neck that bends to one side. The cut rims have an inner wall and a recessed center. Fine dry root stubs sit beneath the basal plate. The onion and its wrapper move together.
 
+## Shallot review
+
+![Long rose, copper and round yellow shallots at a shared scale](reviews/shallot.webp)
+
+[Inspect three shallots](http://localhost:3019/?id=shallot). The [long rose bulb](https://www.johnnyseeds.com/vegetables/shallots/conservor-f1-shallot-seed-2703.html) has a pale base, a pinched cheek and a taller folded neck. The [copper bulb](https://www.bejo.com/shallot/ambition) has a wider teardrop shape. The [small golden bulb](https://premierseedsdirect.com/product/shallots-sets-golden-gourmet/) has the shortest neck and a low round shoulder. The cut necks and stubs are part of each rigid model.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.

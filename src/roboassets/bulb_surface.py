@@ -107,11 +107,84 @@ def onion_skin(spec, phase, coordinates, fields, maps):
     _plate(0.164, coordinates, fields, maps)
 
 
+def shallot(points, spec, size, phase):
+    """Flatten one cheek like a bulb that has grown in a cluster."""
+    radius, height = size
+    x, y, z = points.T
+    t = z / height + 0.5
+    a = np.arctan2(y, x)
+    r = np.hypot(x, y) / radius
+    free = 1 - np.exp(-6 * (1 - r) - 0.38 * np.sin(2 * a) ** 2)
+    flat, direction = {
+        "long_shallot": (0.052, 0.74),
+        "copper_shallot": (0.048, 2.76),
+        "button_shallot": (0.037, 2.19),
+    }[spec.key]
+    face = np.maximum(0, np.cos(a + direction + 0.7 * t)) ** 3
+    ribs = 0.5 + 0.5 * np.cos(spec.ribs * a + 0.64 * t + phase)
+    grain = 0.004 * (1 + np.cos(23 * a + 1.27 * np.sin(5 * a) - 2 * t))
+    narrow = flat * (face + 0.46 * (1 + np.cos(2 * a + t)))
+    scale = 1 - free * (narrow + spec.depth * ribs + grain)
+    lean = 0.049 * radius * np.clip((t - 0.54) / 0.46, 0, 1) ** 2
+    z = z - height * t**5 * r * free * (0.07 * ribs + 0.037 * face)
+    return np.column_stack(
+        (x * scale + lean * np.cos(direction), y * scale + lean * np.sin(direction), z)
+    )
+
+
+def shallot_skin(spec, phase, coordinates, fields, maps):
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    stripe = noise(42, 3)
+    fiber = noise(106, 5)
+    tone = 0.12 * stripe + 0.09 * cloud + 0.06 * fiber + 0.045 * speck
+    patch = np.cos(a + phase + z * 1.09)
+    if spec.key == "long_shallot":
+        tint[:] = (135, 39, 57)
+        mix(0.25 + tone + 0.42 * z, (188, 93, 83))
+        # Pale exposed basal skin and a darker rose streak up the long side.
+        mix(0.68 * (1 - z) ** 4 + tone, (222, 169, 120))
+        mix(0.24 * (1 + patch) + 0.23 * cloud, (143, 49, 81))
+        mix(z**4 + 0.13 * stripe, (150, 81, 46))
+        mix((1 - z) ** 3 * (1.12 + 0.14 * cloud + 0.23 * stripe), (239, 200, 165))
+    elif spec.key == "copper_shallot":
+        tint[:] = (170, 75, 30)
+        mix(0.49 + tone + 0.23 * patch, (221, 135, 68))
+        mix(0.22 * stripe + 0.16 * speck - 0.07, (202, 81, 48))
+        mix(0.21 * z**4 + 0.21 * cloud, (229, 169, 92))
+    else:
+        tint[:] = (197, 119, 48)
+        mix(0.27 + tone + 0.17 * patch, (242, 201, 133))
+        mix(0.11 * cloud + 0.08 * stripe + 0.4 * z**5, (176, 94, 46))
+    tear = np.exp(360 * (np.cos(3 * a + phase + 0.45 * z + 0.064 * cloud) - 1))
+    tear *= np.clip(1.9 * z - 0.35 + 0.26 * stripe, 0, 1)
+    shade -= 0.21 * tear
+    shade += 0.041 * fiber + 0.032 * stripe
+    relief += 0.097 * fiber + 0.27 * tear + 0.046 * stripe + 0.035 * pore
+    roughness += 0.08 * stripe + 0.075 * tear
+    mix(np.clip(0.42 * speck + 0.32 * stripe + 0.12 * pore - 0.78, 0, 1), (114, 54, 30))
+    mix(0.98 * z**7 + 0.11 * stripe, _collar(spec))
+    _plate(0.176, coordinates, fields, maps)
+
+
+def _collar(spec):
+    return {
+        "long_shallot": (147, 65, 65),
+        "copper_shallot": (193, 115, 57),
+        "button_shallot": (197, 130, 77),
+    }[spec.key]
+
+
 def papery_neck(spec, part, phase):
     """Folded, hollow collar. Keep the recessed inner wall inside the clipped rim."""
     radius, h = part.size
     tilt, angle, width = {
         "red_globe": (0.19, 2.52, 0.212),
+        "long_shallot": (0.50, 0.74, 0.217),
+        "copper_shallot": (0.37, 2.76, 0.230),
+        "button_shallot": (0.21, 2.19, 0.229),
         "red_flat": (0.37, 0.12, 0.19),
     }[spec.key]
     outline = (
@@ -131,6 +204,8 @@ def papery_neck(spec, part, phase):
         (0.27, 0.68),
         (0, 0.67),
     )
+    if spec.food == "shallot":
+        outline = ((0, 0), (1.19, 0), (1.07, 0.28), (0.91, 0.47)) + outline[4:]
     shape = tuple((radius * width * x, h * (t - 0.5)) for x, t in outline)
     points, faces, normals, uv, distance, profile = unwrap(shape, 96)
 
@@ -142,9 +217,12 @@ def papery_neck(spec, part, phase):
         twist = 5 * a + phase + 1.8 * t + 0.57 * np.sin(3 * a + t)
         crimps = 0.13 * np.cos(twist) + 0.081 * np.sin(11 * a + 3.3 * t)
         crimp = 1 + (0.31 + 0.69 * t) * (crimps - 0.25 * np.cos(2 * a + phase))
+        if spec.food == "shallot":
+            crimp = 1 + 0.63 * (crimp - 1) + 0.16 * (1 - t) - 0.13 * t * np.cos(2 * a - 0.85)
         fringe = 0.065 * np.sin(3 * a + phase) + 0.044 * np.cos(7 * a - phase)
         fringe += 0.021 * np.sin(17 * a - phase)
-        cut = h * t**3 * (0.047 * np.cos(a - phase) + fringe) * np.minimum(r, 1)
+        height = min(h, 2.46 * radius * width) if spec.food == "shallot" else h
+        cut = height * t**3 * (0.047 * np.cos(a - phase) + fringe) * np.minimum(r, 1)
         # Bend around the height of each clipped edge. Otherwise the inner
         # rim of a leaning sheath can fold back through its outside wall.
         along = np.clip((t + cut / h) / 1.07, 0, 1)
@@ -164,11 +242,15 @@ def papery_neck(spec, part, phase):
     dust = rng.normal(size=u.shape)
     tint = np.broadcast_to(np.asarray(spec.rgb, float), (*u.shape, 3)).copy()
     mix = pigment(tint)
-    mix(1.23 * t + 0.13 * fibers, (193, 112, 67))
+    neck = (193, 112, 67) if spec.food == "red_onion" else (169, 106, 56)
+    mix(1.23 * t + 0.13 * fibers, neck)
     mix(0.18 * fibers + 0.05 * dust, (102, 51, 40))
+    if spec.food == "shallot":
+        mix((0.64 - t) * 2.84, _collar(spec))
     mix((t > rim - 0.021) & (t < rim + 0.05), (207, 159, 103))
     mix(np.clip(4 * (t - rim), 0, 1), (48, 22, 10))
-    tint *= 1 + (0.089 * fibers + 0.074 * dust)[..., None]
+    amount = np.clip(2 * t, 0.39, 1) if spec.food == "shallot" else 1
+    tint *= 1 + ((0.089 * fibers + 0.074 * dust) * amount)[..., None]
     return points, faces, normals, uv, (np.uint8(np.clip(tint, 0, 255)), None, None)
 
 
@@ -196,7 +278,7 @@ def _plate(size, coordinates, fields, maps):
     roughness += 0.15 * rim
 
 
-def neck(spec, part, phase):
+def hardneck(spec, part, phase):
     """A slanted cut across a bundle of curved dry leaf sheaths."""
     radius, h = part.size
     meridian = (
@@ -257,7 +339,7 @@ def neck(spec, part, phase):
 def roots(spec, part, phase):
     """Sweep fine tapered stubs outwards under the plate, clear of the floor."""
     radius, h = part.size
-    count = 32 if spec.food == "garlic" else 20
+    count = {"garlic": 32, "red_onion": 20, "shallot": 14}[spec.food]
     pieces = []
     rng = np.random.default_rng(spec.mass_g)
     # A circular section is perpendicular to the root tangent even at its
