@@ -357,7 +357,15 @@ def test_inventory(household, manifest):
             if slot.get("minimum", 0) > level:
                 continue
             choices = slot.get("options", [slot["base"]])
-            selected = (household + slot.get("offset", 0)) % len(choices) if household else 0
+            # The exported menu appends opt-in variants after the household
+            # cycle. Sampling the entire menu would change saved kitchens.
+            count = slot.get("householdCount", len(choices))
+            assert 1 <= count <= len(choices)
+            assert all(
+                not manifest["models"][row["model"]]["name"].startswith("scan_")
+                for row in choices[:count]
+            )
+            selected = (household + slot.get("offset", 0)) % count if household else 0
             expected.append(choices[selected])
         places = _arrange(contents(template, index, household, density), "everyday", 0)
         counts.append(len(places))
