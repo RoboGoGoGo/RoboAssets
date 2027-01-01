@@ -53,6 +53,12 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 [Inspect all three](http://localhost:3019/?id=plum). The elongated [prune](https://www.specialtyproduce.com/produce/Italian_Prune_Plums_7483.php) has a blue wax layer with rubbed patches. The [black plum](https://specialtyproduce.com/produce/plums/black_splendor_12273.php) has a dry stem socket. On the [red plum](https://thegreengrocer.co.uk/product/red-plums/) the two cheeks fall away from a short cut stalk on different slopes. The ripeness, film thickness and stalk cuts are representative. The native grip ring and the original GGG files are unchanged.
 
+## Avocado review
+
+![Hass and Fuerte avocado skins and necks at a common scale](reviews/avocado.webp)
+
+[Compare the two avocados](http://localhost:3019/?id=avocado). The darker, broad Hass has patches of coarse pebbled peel and a short neck. The Fuerte tapers towards a bent green neck with a smaller grain and yellow speckles. Both have a tilted cork scar. The [UC Riverside variety collection](https://avocado.ucr.edu/variety-list) and [California Avocado Commission](https://californiaavocado.com/avocado101/avocado-varieties/) supplied visual references for the whole fruit. There is no cut interior. Each smooth contact hull is slightly fuller than the rendered fruit.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
