@@ -49,6 +49,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Early and winter satsumas</summary>
+
+![Flat early Ueno with a light shoulder beside a fuller winter mandarin](reviews/satsuma.webp)
+
+[Inspect in Models](http://localhost:3019/?id=satsuma). The early Ueno has a larger dimple under the stem and a lighter shoulder. The winter specimen has more volume above the grip and a deeper orange rind. Neither model opens or peels.
+
+</details>
+
 ### Stone fruit, figs, passion fruit, kiwis and persimmons
 
 ![Two rows of fruit on the same plane as the six original grocery items](market-fruit.webp)

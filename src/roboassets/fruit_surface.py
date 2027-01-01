@@ -30,6 +30,7 @@ _SURFACES = {
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
+    "satsuma": (citrus_surface.satsuma, citrus_surface.satsuma_skin),
     "juicing_orange": (citrus_surface.orange, citrus_surface.orange_skin),
     "lemon": (citrus_surface.bend, citrus_surface.skin),
     "lime": (citrus_surface.bend, citrus_surface.skin),
@@ -193,7 +194,7 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food in ("satsuma", "white_grapefruit"):
+    if spec.food == "white_grapefruit":
         # Citrus oil glands are small pits bordered by a softer, shiny rim.
         pits = np.clip(grain - 0.55, 0, 1)
         ridge = (0.5 + 0.5 * np.cos(a * spec.ribs + 0.36 * cloud)) ** 4
@@ -202,11 +203,8 @@ def _market_skin(spec, coordinates, fields, maps):
         roughness += 0.14 * pits
         glaze(0.46 * z**9 * (1 + 0.27 * cloud), (139, 148, 33))
         glaze(0.32 * (grain > 1.84), (252, 223, 115))
-        if spec.food == "white_grapefruit":
-            glaze((dust > 2.27) * np.maximum(fleck, 0), (139, 69, 24))
-            glaze(0.13 * np.maximum(0, np.sin(a + 1.12) + cloud * 0.4), (244, 127, 76))
-        if spec.food == "satsuma":
-            glaze(0.14 * cloud - 0.08 * fleck, (233, 84, 0))
+        glaze((dust > 2.27) * np.maximum(fleck, 0), (139, 69, 24))
+        glaze(0.13 * np.maximum(0, np.sin(a + 1.12) + cloud * 0.4), (244, 127, 76))
     elif spec.food == "cantaloupe":
         # The pale cork forms a network of fine fissures raised above the rind.
         # Two crossing fields break up the long vertical ridges near the poles.
@@ -352,7 +350,7 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
-        if spec.food == "juicing_orange":
+        if spec.food in ("juicing_orange", "satsuma"):
             return citrus_surface.button(spec, part, _angle(spec))
         if spec.food == "butternut_squash":
             return squash_surface.crown(spec, part, _angle(spec))

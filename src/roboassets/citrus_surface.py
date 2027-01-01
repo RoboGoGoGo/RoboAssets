@@ -290,3 +290,57 @@ def button(spec, part, phase):
     mix(t > 0.815, (122, 79, 32))
     mix((t > 0.847) * (0.8 + 0.21 * grain), (201, 167, 97))
     return p - part.center, f, n, uv, (np.uint8(np.clip(color, 0, 255)), None, None)
+
+
+def satsuma(points, spec, size, phase):
+    """A loose flattened rind puckering around the button and style scar."""
+    radius, h = size
+    x, y, z = points.T
+    a, r, t = np.arctan2(y, x), np.hypot(x, y) / radius, z / h + 0.5
+    free = 1 - np.exp(-12 * (1 - r) - 1.32 * np.sin(2 * a) ** 2)
+    upper = _creases(spec, phase, a, t)
+    lower = _creases(spec, phase + 0.93, a, 1 - t)
+    pleat = (
+        0.27 * np.cos(3 * a + phase - 2 * t) + 0.50 * np.sin(a + 3 * t) + 0.18 * np.sin(7 * a + t)
+    )
+    folds = upper * (0.21 + 0.76 * t**4) + lower * (1 - t) ** 4
+    scale = 1 - free * (spec.depth * folds + 0.024 * (1 + pleat))
+    bunch = (0.034 if spec.key == "ueno" else 0.024) * (0.89 + 0.32 * np.sin(5 * a + t))
+    z = z - h * r * free * t**6 * (bunch * upper + 0.027 * (1 + pleat))
+    # Pull the underside into the dimple while keeping the support ring.
+    z += h * r * free * t * (1 - t) ** 7 * (0.25 * lower + 0.16 * (1 - pleat))
+    return np.column_stack((x * scale, y * scale, z))
+
+
+def satsuma_skin(spec, phase, coordinates, fields, maps):
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    early = spec.key == "ueno"
+    glow = 0.41 + 0.23 * np.cos(a + phase + 1.1 * z) + 0.11 * cloud + 0.037 * speck
+    tint[:] = (238, 109, 8) if early else (225, 76, 3)
+    mix(glow, (254, 153, 13) if early else (251, 129, 6))
+    # The earlier fruit retains yellow-green patches by the stem.
+    if early:
+        fade = (z**6 + 0.31 * (1 - z) ** 6) * (
+            0.42 + 0.35 * np.sin(a + phase) + 0.16 * cloud + 0.11 * speck
+        )
+        mix(fade, (158, 163, 23))
+    else:
+        mix(z**9 * (0.55 + 0.23 * cloud), (229, 152, 11))
+    groove = _creases(spec, phase, a, z)
+    wrinkle = (0.42 * noise(58, 8) + 0.15 * pore - 0.23) * z**5
+    mix(0.21 * groove * z**7 + 0.17 * wrinkle, (186, 102, 9))
+    relief -= 0.42 * wrinkle + 0.10 * groove * z**3
+    roughness += 0.14 + 0.11 * wrinkle
+    _peel(
+        spec,
+        phase,
+        coordinates,
+        fields,
+        maps,
+        count=9650,
+        radius=0.31 if early else 0.34,
+        depth=0.95,
+    )
