@@ -11,6 +11,7 @@ from . import (
     bulb_surface,
     citrus_surface,
     eggplant_surface,
+    fig_surface,
     fruit_skin,
     melon_surface,
     mushroom_surface,
@@ -32,6 +33,7 @@ _SURFACES = {
     "chestnut_mushroom": (mushroom_surface.bend, mushroom_surface.skin),
     "butternut_squash": (squash_surface.bend, squash_surface.skin),
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
+    "fig": (fig_surface.bend, fig_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
     "satsuma": (citrus_surface.satsuma, citrus_surface.satsuma_skin),
@@ -193,16 +195,7 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food == "fig":
-        veins = noise(98, 4) + 0.47 * noise(162, 8)
-        stem_color = (137, 145, 47) if spec.key == "mission_fig" else (101, 135, 32)
-        glaze(z**4 * (1 + 0.22 * veins), stem_color)
-        glaze(0.17 * veins + 0.07 * cloud, (215, 185, 118))
-        glaze((grain > 1.52) * 0.56, (241, 211, 144))
-        relief += 0.09 * veins + 0.029 * grain
-        shade += 0.05 * veins - 0.11 * (1 - z) ** 4
-        glaze((1 - z) ** 12, (124, 57, 62))
-    elif spec.food == "passion_fruit":
+    if spec.food == "passion_fruit":
         creases = np.exp(-7 * (noise(25, 13) + 0.2 * fleck) ** 2)
         if spec.shape == "ripe_passion":
             shade -= 0.21 * creases
@@ -292,6 +285,8 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
+        if spec.food == "fig":
+            return fig_surface.crown(spec, part, _angle(spec))
         if spec.food == "pomegranate":
             return pomegranate_surface.crown(spec, part, _angle(spec))
         if spec.food in ("juicing_orange", "satsuma", "white_grapefruit"):

@@ -116,6 +116,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Dark and green figs</summary>
+
+![Dark blue-purple fig with a tall neck and wider green fig with a short one](reviews/fig.webp)
+
+[Inspect in Models](http://localhost:3019/?id=fig). The [Black Mission comparison](https://californiafigs.com/choose-california/fig-varieties/) shows bloom over a dark skin. The [Adriatic photographs](https://www.figdatabase.com/variety-details/1942/adriatic) show a yellow-green exterior. Follow each curve through the clipped stem, then rotate the model to see the small red eye underneath. These are rigid whole figs.
+
+</details>
+
 ### Roots, swollen stems and mushrooms
 
 ![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)

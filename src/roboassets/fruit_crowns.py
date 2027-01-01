@@ -9,8 +9,7 @@ from .surface_maps import deform, unwrap
 
 
 def _stem(radius, height, center, angle, reach, ribs):
-    # A torn, flared stalk with a short exposed core. Shared by cut petioles,
-    # flower buttons and the narrow end of a fig.
+    # A torn, flared stalk with a short exposed core.
     outline = (
         (0, 0),
         (0.91, 0),
@@ -98,11 +97,8 @@ def crown(spec, part, angle):
     radius = spec.diameter_mm / 2000
     size, _ = part.size
     h, tip = spec.body_mm / 1000, spec.crown_mm / 1000
-    pieces = []
-    if spec.food != "fig":
-        pieces.append(_leaf_cap(spec, size, angle))
-    widths = {"persimmon": 0.124, "fig": 0.163}
-    stalk = radius * widths.get(spec.food, 0.077)
+    pieces = [_leaf_cap(spec, size, angle)]
+    stalk = radius * 0.124
     base = profile(spec)[-1][1] - 0.0015
     reach = min(size - stalk, 0.37 * tip)
     pieces.append(_stem(stalk, h + tip - base, (0, 0, base), angle, reach, 6))

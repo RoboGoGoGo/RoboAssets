@@ -40,6 +40,7 @@ REVIEWED = (
     "pomegranate",
     "apricot",
     "peach",
+    "fig",
 )
 
 
