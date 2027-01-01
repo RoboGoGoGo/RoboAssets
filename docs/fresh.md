@@ -1,83 +1,32 @@
 # Choosing whole produce
 
+Choose a food in **Models**, then pick a variety. [Tomato](http://localhost:3019/?id=tomato), [apple](http://localhost:3019/?id=apple) and [persimmon](http://localhost:3019/?id=persimmon) are examples. The same 71 choices across 27 foods are available in Python. A kitchen offers the subset that fits the selected space.
+
+```python
+import roboassets as ra
+
+key = ra.pick_variant("tomato", seed=8, slot="board", grasp_mm=(38, 54))
+model = ra.load_variant("tomato", key)
+info = ra.model_info("tomato", variant=key)
+print(key, info["size_mm"], info["mass_g"], info["grip_points_mm"])
+```
+
+[Choose a specimen](#start-with-the-specimen) · [Save a kitchen](#generate-and-replay) · [Inspect individual foods](#individual-reviews) · [Check a release](#recheck-a-release)
+
 ![Twelve tomatoes, from cherry to beefsteak, rendered in a single camera frame](fresh.webp)
 
 The front row runs from a 23 mm cherry to a 47 mm Roma. In the back row the
 54 mm vine tomato, salad, fluted, striped and 93 mm beefsteak share one scale.
 
-[Open the comparison in Studio](http://localhost:3019/kitchens/produce/?specimen=vine) to compare shapes at the same scale, inspect an individual fruit, filter for the gripper and download GLB or GGG. In a [furnished kitchen](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma), select **Fresh produce** → **Kitchen object** → **Fits this space**. Use **Find in kitchen** to see the contact with the board. **Fit view** returns to the room. Changing a variety keeps the view, open doors and moving shelves in place. If one of several replacements fails to load, the room keeps the previous models. The last part of each **Kitchen object** label is the placement ID for Python and RoboScenario.
+[Open the comparison in Studio](http://localhost:3019/kitchens/produce/?specimen=vine) to compare shapes at the same scale, inspect an individual fruit, filter for the gripper and download GLB or GGG. In a [furnished kitchen](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&pick.tomato=roma), select **Fresh produce** → **Kitchen object** → **Fits this space**. Use **Find in kitchen** to see the contact with the board. **Fit view** returns to the room. Changing a variety keeps the view, open doors and moving shelves in place. If one of several replacements fails to load, the room keeps the previous models. The last part of each **Kitchen object** label is the placement ID used in a saved recipe.
 
 A placement ID identifies a place in the layout. Its installed asset determines which food belongs there. For example, the stock selector can put a pear at a placement called `apple`. A produce shuffle at that placement can change the pear variety and must keep it a pear. A named cultivar such as `granny_smith` narrows the choice further. The same ingredient can appear at several placements with independent choices.
 
 Use [Swap an object](kitchen-swaps.md) to replace the installed model first. The Python equivalent is `swaps={"apple": "plum"}`. Use `ra.kitchen_options(**recipe)["tomato"]["specimens"]` to inspect all compatible tomato shapes, dimensions and estimated masses for one board.
 
-## Tomato review
-
-The [twelve inspection records](reviews/tomatoes.csv) give each tomato's estimated size, mass, grip span, grip height and volume. Each row includes the hashes of both downloads and both previews. The [photo index](reviews/tomato-photos.csv) identifies the reference materials. The [greenhouse comparison chart](https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dw1e4b4f63/assets/information/tomatoes-greenhouse-comparison-chart.pdf) informed the folded calyx and shoulder variation. The [plum tomato reference](https://www.johnnyseeds.com/vegetables/tomatoes/paste-tomatoes/granadero-organic-f1-tomato-seed-2584G.51.html) shows the softer highlights and deep red skin of a ripe tomato. All surfaces are procedural. The photos remain with their publishers.
-
-The twelve updated GLBs and camera surfaces share the original native dimensions, contact hulls, masses, grip points and GGG bytes. To reproduce older pixels, keep the matching renderer and asset revisions. Each exported shell was checked for closed geometry and outward winding. The visible fruit body differs from its convex collision volume by less than 10%. The collider fills the deepest grooves and excludes the stem.
-
-The 85 mm guided lift held and released eleven varieties at 80 mm lift. It blocked the 93 mm beefsteak. This is a friction and span check at two known sites. A robot still needs room to approach, ground clearance for the pads and an appropriate force for the fruit.
-
-## Apple review
-
-![Small red, striped Gala, Granny Smith and golden apples on a common support plane](reviews/apple.webp)
-
-Open [Apple in Models](http://localhost:3019/?id=apple) to compare the four skins. The row shows estimated diameters of 61, 69, 76 and 73 mm from left to right. The [small red](http://localhost:3019/?id=apple&variant=lunch_apple) has a darker blush and a lobed base. The [Gala](http://localhost:3019/?id=apple&variant=gala) has broken stripes. The [Granny Smith](http://localhost:3019/?id=apple&variant=green_apple) has pale lenticels and the [golden apple](http://localhost:3019/?id=apple&variant=orchard) has dark freckles. Tilt the fruit to inspect the blossom end.
-
-The references include Washington Apple Commission photos of [Red Delicious](https://waapple.org/varieties/red-delicious/), [Gala](https://waapple.org/varieties/gala/), [Granny Smith](https://waapple.org/varieties/granny-smith/) and [Golden Delicious](https://waapple.org/varieties/golden-delicious/). The small red and golden models use those cultivars as family references. The geometry and maps are procedural. The cut interiors visible in some comparison photos are omitted.
-
-The [review records](reviews/varieties.csv) link individual keys to [photo identities](reviews/variety-photos.csv) and include file digests, volume and grip results. The four visible apple bodies occupy 93–99% of their convex envelopes. All four held and released in the 85 mm guided test. Their original GGG files are unchanged. The stalk and dry blossom remnant are visual details.
-
-## Pear review
-
-![Red Bartlett, yellow Bartlett and Conference pears at the same scale](reviews/pear.webp)
-
-[Inspect the three pears](http://localhost:3019/?id=pear). Each neck bends toward a different stalk socket. The red and yellow Bartletts have a rounded belly and isolated brown lenticels. The Conference pear has a slimmer taper and an irregular skirt of rough, russet skin. The references are [Red Bartlett](https://usapears.org/red-bartlett/), [Bartlett](https://usapears.org/bartlett/) and [Conference](https://thegreengrocer.co.uk/product/conference-pear/). The dimensions are representative estimates. All three retain their original support, grip points and mass. The contact hull follows the upright envelope and smooths over the bent neck.
-
-## Lemon review
-
-![Eureka, Lisbon and Meyer lemons on the same plane](reviews/lemon.webp)
-
-[Inspect the three lemons](http://localhost:3019/?id=lemon). The broader [Eureka](https://citrusvariety.ucr.edu/crc3496) has a short rounded tip. The longer [Lisbon](https://citrusvariety.ucr.edu/crc3501) has a more pronounced point that leans off the central axis. The round [Meyer](https://citrusvariety.ucr.edu/crc3737) has warmer skin with finer oil glands. Each stands on its stem end to preserve the original support and grip. The uneven peel and small blossom scar are surface details. The visible volumes are within 2% of the native hulls, and all three held and released in the guided 85 mm lift.
-
-## Lime review
-
-![Key, Persian and small green limes at the same scale](reviews/lime.webp)
-
-[Compare the limes](http://localhost:3019/?id=lime). The 42 mm [Key lime](https://citrusvariety.ucr.edu/crc1710) is nearly round and turning yellow. The 51 mm [Persian lime](https://citrusvariety.ucr.edu/crc3772) has a longer profile with a low projecting point. The 47 mm [Tahiti type](https://citrusvariety.ucr.edu/crc391) represents a second, smaller fruit in that same group. It has a fuller stem end and a brighter green cheek. The three keep their original collision envelopes. The fuller cheek accounts for most of the small lime’s 4% extra visible volume.
-
-## Plum review
-
-![European prune plum, black plum and red plum on a single plane](reviews/plum.webp)
-
-[Inspect all three](http://localhost:3019/?id=plum). The elongated [prune](https://www.specialtyproduce.com/produce/Italian_Prune_Plums_7483.php) has a blue wax layer with rubbed patches. The [black plum](https://specialtyproduce.com/produce/plums/black_splendor_12273.php) has a dry stem socket. On the [red plum](https://thegreengrocer.co.uk/product/red-plums/) the two cheeks fall away from a short cut stalk on different slopes. The ripeness, film thickness and stalk cuts are representative. The native grip ring and the original GGG files are unchanged.
-
-## Avocado review
-
-![Hass and Fuerte avocado skins and necks at a common scale](reviews/avocado.webp)
-
-[Compare the two avocados](http://localhost:3019/?id=avocado). The darker, broad Hass has patches of coarse pebbled peel and a short neck. The Fuerte tapers towards a bent green neck with a smaller grain and yellow speckles. Both have a tilted cork scar. The [UC Riverside variety collection](https://avocado.ucr.edu/variety-list) and [California Avocado Commission](https://californiaavocado.com/avocado101/avocado-varieties/) supplied visual references for the whole fruit. There is no cut interior. Each smooth contact hull is slightly fuller than the rendered fruit.
-
-## Garlic review
-
-![White hardneck garlic beside a smaller purple-striped bulb](reviews/garlic.webp)
-
-[Inspect both bulbs](http://localhost:3019/?id=garlic). The [white hardneck](https://www.johnnyseeds.com/vegetables/garlic/german-extra-hardy-certified-naturally-grown-garlic-bulbs-3535CNG.html) has six broad lobes. The [purple stripe](https://territorialseed.com/products/persian-star-garlic) has nine slimmer lobes beneath its streaked wrapper. Each cut neck leans differently. The fine dry stubs curve under the basal plate and stay above the support plane. Both bulbs move as single rigid objects. The grip encloses the wrapper, and cloves stay attached.
-
-## Red onion review
-
-![Globe and flattened red onions in one frame](reviews/red_onion.webp)
-
-[Inspect the red onions](http://localhost:3019/?id=red_onion). The [round storage type](https://www.johnnyseeds.com/vegetables/onions/full-size-onions/redwing-f1-onion-seed-2137.54.html) has a copper-red tunic and a short upright neck. The [flatter bulb](https://www.neseed.com/products/red-creole-onion-seeds) has a wider, cooler purple shoulder and a neck that bends to one side. The cut rims have an inner wall and a recessed center. Fine dry root stubs sit beneath the basal plate. The onion and its wrapper move together.
-
-## Shallot review
-
-![Long rose, copper and round yellow shallots at a shared scale](reviews/shallot.webp)
-
-[Inspect three shallots](http://localhost:3019/?id=shallot). The [long rose bulb](https://www.johnnyseeds.com/vegetables/shallots/conservor-f1-shallot-seed-2703.html) has a pale base, a pinched cheek and a taller folded neck. The [copper bulb](https://www.bejo.com/shallot/ambition) has a wider teardrop shape. The [small golden bulb](https://premierseedsdirect.com/product/shallots-sets-golden-gourmet/) has the shortest neck and a low round shoulder. The cut necks and stubs are part of each rigid model.
-
 ## Start with the specimen
+
+Compare [Roma](http://localhost:3019/kitchens/?seed=288208&stock=produce&density=cluttered&pick.tomato=roma&focus=tomato) and [vine](http://localhost:3019/kitchens/?seed=288208&stock=produce&density=cluttered&pick.tomato=vine&focus=tomato) on the same board. Only the pin for `tomato` changes. The second fruit, camera target and room layout stay in place.
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
 
@@ -156,7 +105,7 @@ Dimensions and grip coordinates in the index are millimetres, mass is in grams, 
 
 ![Orchard lime from the wrist camera, with smooth shading at left and filtered peel detail at right](produce-relief.png)
 
-The two crops come from the same 1920 × 1080 wrist pose in RoboScenario, seed 47071. Both use the same triangles, color and roughness. On the right, [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics/tree/d9ad9bc03f0de39d2902ebd693b5965fbe1d859d) also uses the GLB's tangent-space normal map. It filters the fine detail as the fruit gets farther from the camera. The shading changes in RGB while depth, instance labels and geometric normals stay identical. Cameras without `rg.Mesh.supports_normal_maps` keep the shading shown on the left. These are comparison renders of a saved pose. Earlier recordings keep their original pixels.
+This historical normal-map comparison uses an earlier lime skin and the same 1920 × 1080 wrist pose in both crops (seed 47071). Both use the same triangles, color and roughness. On the right, [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics/tree/d9ad9bc03f0de39d2902ebd693b5965fbe1d859d) also uses the GLB's tangent-space normal map. It filters the fine detail as the fruit gets farther from the camera. The shading changes in RGB while depth, instance labels and geometric normals stay identical. Cameras without `rg.Mesh.supports_normal_maps` keep the shading shown on the left. These are comparison renders of a saved pose. Earlier recordings keep their original pixels.
 
 The JSON schema for a keyed model or a filled multi-ring contour is `roboassets/8`. The reader checks the installed key against the appearance, physical dimensions, mass, contact hull and grasp sites. Existing models retain their serialization. GGG stores the native model and the key. A GLB carries the detailed visual mesh. Other exchange formats may simplify the contour into solid bands.
 
@@ -165,6 +114,106 @@ The JSON schema for a keyed model or a filled multi-ring contour is `roboassets/
 ![Vine tomato, ruby plum and Bartlett pear at the same scale on the kitchen board](produce-board.webp)
 
 The kitchen `cutting_board` has a continuous top at 19 mm. Its rounded edge, four glued strips and end grain follow the [J.K. Adams reversible maple prep board](https://www.jkadams.com/products/small-maple-reversible-prep-board-12x8). This is a related design reference. The simulated board retains the existing 316 × 204 × 19 mm envelope and estimated 590 g mass. The reference measures 12 × 8 × ¾ inches. Both sides are flat and the L1 contact model approximates the bevel with three convex sections. An explicit custom finish replaces the maple. The surface supports rigid placement and grasping. Cutting and deformation are outside this simulation.
+
+## Individual reviews
+
+Expand a group for its Studio link, comparison and reference notes. See [the market produce guide](market-produce.md) for the other 17 foods, including mushrooms, squash, melons and persimmons.
+
+<details>
+<summary>Tomato</summary>
+
+The [twelve inspection records](reviews/tomatoes.csv) give each tomato's estimated size, mass, grip span, grip height and volume. Each row includes the hashes of both downloads and both previews. The [photo index](reviews/tomato-photos.csv) identifies the reference materials. The [greenhouse comparison chart](https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dw1e4b4f63/assets/information/tomatoes-greenhouse-comparison-chart.pdf) informed the folded calyx and shoulder variation. The [plum tomato reference](https://www.johnnyseeds.com/vegetables/tomatoes/paste-tomatoes/granadero-organic-f1-tomato-seed-2584G.51.html) shows the softer highlights and deep red skin of a ripe tomato. All surfaces are procedural. The photos remain with their publishers.
+
+The twelve updated GLBs and camera surfaces share the original native dimensions, contact hulls, masses, grip points and GGG bytes. To reproduce older pixels, keep the matching renderer and asset revisions. Each exported shell was checked for closed geometry and outward winding. The visible fruit body differs from its convex collision volume by less than 10%. The collider fills the deepest grooves and excludes the stem.
+
+The 85 mm guided lift held and released eleven varieties at 80 mm lift. It blocked the 93 mm beefsteak. This is a friction and span check at two known sites. A robot still needs room to approach, ground clearance for the pads and an appropriate force for the fruit.
+
+</details>
+
+<details>
+<summary>Apple</summary>
+
+![Small red, striped Gala, Granny Smith and golden apples on a common support plane](reviews/apple.webp)
+
+Open [Apple in Models](http://localhost:3019/?id=apple) to compare the four skins. The row shows estimated diameters of 61, 69, 76 and 73 mm from left to right. The [small red](http://localhost:3019/?id=apple&variant=lunch_apple) has a darker blush and a lobed base. The [Gala](http://localhost:3019/?id=apple&variant=gala) has broken stripes. The [Granny Smith](http://localhost:3019/?id=apple&variant=green_apple) has pale lenticels and the [golden apple](http://localhost:3019/?id=apple&variant=orchard) has dark freckles. Tilt the fruit to inspect the blossom end.
+
+The references include Washington Apple Commission photos of [Red Delicious](https://waapple.org/varieties/red-delicious/), [Gala](https://waapple.org/varieties/gala/), [Granny Smith](https://waapple.org/varieties/granny-smith/) and [Golden Delicious](https://waapple.org/varieties/golden-delicious/). The small red and golden models use those cultivars as family references. The geometry and maps are procedural. The cut interiors visible in some comparison photos are omitted.
+
+The [review records](reviews/varieties.csv) link individual keys to [photo identities](reviews/variety-photos.csv) and include file digests, volume and grip results. The four visible apple bodies occupy 93–99% of their convex envelopes. All four held and released in the 85 mm guided test. Their original GGG files are unchanged. The stalk and dry blossom remnant are visual details.
+
+</details>
+
+<details>
+<summary>Pear</summary>
+
+![Red Bartlett, yellow Bartlett and Conference pears at the same scale](reviews/pear.webp)
+
+[Inspect the three pears](http://localhost:3019/?id=pear). Each neck bends toward a different stalk socket. The red and yellow Bartletts have a rounded belly and isolated brown lenticels. The Conference pear has a slimmer taper and an irregular skirt of rough, russet skin. The references are [Red Bartlett](https://usapears.org/red-bartlett/), [Bartlett](https://usapears.org/bartlett/) and [Conference](https://thegreengrocer.co.uk/product/conference-pear/). The dimensions are representative estimates. All three retain their original support, grip points and mass. The contact hull follows the upright envelope and smooths over the bent neck.
+
+</details>
+
+<details>
+<summary>Lemon</summary>
+
+![Eureka, Lisbon and Meyer lemons on the same plane](reviews/lemon.webp)
+
+[Inspect the three lemons](http://localhost:3019/?id=lemon). The broader [Eureka](https://citrusvariety.ucr.edu/crc3496) has a short rounded tip. The longer [Lisbon](https://citrusvariety.ucr.edu/crc3501) has a more pronounced point that leans off the central axis. The round [Meyer](https://citrusvariety.ucr.edu/crc3737) has warmer skin with finer oil glands. Each stands on its stem end to preserve the original support and grip. The uneven peel and small blossom scar are surface details. The visible volumes are within 2% of the native hulls, and all three held and released in the guided 85 mm lift.
+
+</details>
+
+<details>
+<summary>Lime</summary>
+
+![Key, Persian and small green limes at the same scale](reviews/lime.webp)
+
+[Compare the limes](http://localhost:3019/?id=lime). The 42 mm [Key lime](https://citrusvariety.ucr.edu/crc1710) is nearly round and turning yellow. The 51 mm [Persian lime](https://citrusvariety.ucr.edu/crc3772) has a longer profile with a low projecting point. The 47 mm [Tahiti type](https://citrusvariety.ucr.edu/crc391) represents a second, smaller fruit in that same group. It has a fuller stem end and a brighter green cheek. The three keep their original collision envelopes. The fuller cheek accounts for most of the small lime’s 4% extra visible volume.
+
+</details>
+
+<details>
+<summary>Plum</summary>
+
+![European prune plum, black plum and red plum on a single plane](reviews/plum.webp)
+
+[Inspect all three](http://localhost:3019/?id=plum). The elongated [prune](https://www.specialtyproduce.com/produce/Italian_Prune_Plums_7483.php) has a blue wax layer with rubbed patches. The [black plum](https://specialtyproduce.com/produce/plums/black_splendor_12273.php) has a dry stem socket. On the [red plum](https://thegreengrocer.co.uk/product/red-plums/) the two cheeks fall away from a short cut stalk on different slopes. The ripeness, film thickness and stalk cuts are representative. The native grip ring and the original GGG files are unchanged.
+
+</details>
+
+<details>
+<summary>Avocado</summary>
+
+![Hass and Fuerte avocado skins and necks at a common scale](reviews/avocado.webp)
+
+[Compare the two avocados](http://localhost:3019/?id=avocado). The darker, broad Hass has patches of coarse pebbled peel and a short neck. The Fuerte tapers towards a bent green neck with a smaller grain and yellow speckles. Both have a tilted cork scar. The [UC Riverside variety collection](https://avocado.ucr.edu/variety-list) and [California Avocado Commission](https://californiaavocado.com/avocado101/avocado-varieties/) supplied visual references for the whole fruit. There is no cut interior. Each smooth contact hull is slightly fuller than the rendered fruit.
+
+</details>
+
+<details>
+<summary>Garlic</summary>
+
+![White hardneck garlic beside a smaller purple-striped bulb](reviews/garlic.webp)
+
+[Inspect both bulbs](http://localhost:3019/?id=garlic). The [white hardneck](https://www.johnnyseeds.com/vegetables/garlic/german-extra-hardy-certified-naturally-grown-garlic-bulbs-3535CNG.html) has six broad lobes. The [purple stripe](https://territorialseed.com/products/persian-star-garlic) has nine slimmer lobes beneath its streaked wrapper. Each cut neck leans differently. The fine dry stubs curve under the basal plate and stay above the support plane. Both bulbs move as single rigid objects. The grip encloses the wrapper, and cloves stay attached.
+
+</details>
+
+<details>
+<summary>Red onion</summary>
+
+![Globe and flattened red onions in one frame](reviews/red_onion.webp)
+
+[Inspect the red onions](http://localhost:3019/?id=red_onion). The [round storage type](https://www.johnnyseeds.com/vegetables/onions/full-size-onions/redwing-f1-onion-seed-2137.54.html) has a copper-red tunic and a short upright neck. The [flatter bulb](https://www.neseed.com/products/red-creole-onion-seeds) has a wider, cooler purple shoulder and a neck that bends to one side. The cut rims have an inner wall and a recessed center. Fine dry root stubs sit beneath the basal plate. The onion and its wrapper move together.
+
+</details>
+
+<details>
+<summary>Shallot</summary>
+
+![Long rose, copper and round yellow shallots at a shared scale](reviews/shallot.webp)
+
+[Inspect three shallots](http://localhost:3019/?id=shallot). The [long rose bulb](https://www.johnnyseeds.com/vegetables/shallots/conservor-f1-shallot-seed-2703.html) has a pale base, a pinched cheek and a taller folded neck. The [copper bulb](https://www.bejo.com/shallot/ambition) has a wider teardrop shape. The [small golden bulb](https://premierseedsdirect.com/product/shallots-sets-golden-gourmet/) has the shortest neck and a low round shoulder. The cut necks and stubs are part of each rigid model.
+
+</details>
 
 ## Evidence and scope
 
@@ -186,6 +235,8 @@ The 71 specimens across 27 foods are variations. They add zero catalog design ID
 | Shallot · `long_shallot`, `copper_shallot`, `button_shallot` | [Bulb sizes by variety in Table 2](https://onlinelibrary.wiley.com/doi/10.1155/sci5/8328535) | [OECD long, semi-long and round examples](https://www.oecd.org/content/dam/oecd/en/publications/reports/2014/12/shallots_g1g42638/9789264213265-en-fr.pdf#page=39) and [elongated reddish skin](https://www.johnnyseeds.com/vegetables/shallots/conservor-f1-shallot-seed-2703.html) inform the silhouette and neck direction. Trimming and size vary. |
 
 ## Recheck a release
+
+The reviewed set has 71 native models, 71 visual downloads, 142 thumbnails and 150 distinct reference files. The 85 mm guided grip lifted and released 62 specimens. Nine exceeded its opening and completed the same 80 mm lift with a 10 mm margin over the specimen width. A guided lift checks the declared contacts and friction. It cannot establish approach clearance or predict damage to real fruit.
 
 For a single family, start from an existing release and use the same food name in both commands.
 
