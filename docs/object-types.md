@@ -26,6 +26,8 @@ assert ra.model_alternatives("tomato") == ("salad_tomato",)
 
 ## Choose a variant without a scene
 
+For [Picardie glasses](glassware.md), `ra.model_info("picardie_675")` also gives the shape, tint, nominal rating and calculated interior volume. Each size keeps its own grasp height.
+
 `variants_for` accepts an object type or a member ID. A whole food resolves to specimen keys. Other types resolve to catalog IDs, with Extended models available through `include_extended=True`. Explicit IDs remain loadable. An unrecognized group returns no choices. Asking for a specific cultivar, such as `granny_smith`, keeps that restriction.
 
 ```python

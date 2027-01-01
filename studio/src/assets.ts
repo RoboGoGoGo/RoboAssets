@@ -1,4 +1,5 @@
 import { omitted, roomGeometry } from "./roomSetup.ts";
+import { modelInfo } from "./modelInfo.ts";
 import { gunzipSync, unzlibSync } from "fflate";
 import { produceUrl, type Specimen } from "./produce.ts";
 import { widthCode } from "../../browser/designs.ts";
@@ -376,6 +377,11 @@ vehicle = ra.Vehicle(ra.Place("road", model))
 pose = vehicle.drive(4.0, steering=0.35)
 print(pose.center, pose.yaw)`;
   if (item.kind === "model" && item.line) return widthCode(item, width);
+  if (item.kind === "model" && modelInfo[item.name]?.nominal_ml)
+    return `import roboassets as ra
+
+model = ra.load("${item.name}", fidelity="L1")
+print(ra.model_info(model.name)["interior_ml"])`;
   if (
     item.kind === "model" &&
     (item.family === "turned_parts" || item.family === "spools")

@@ -53,12 +53,12 @@
     "environment": "kitchen",
     "shape": "tumblers",
     "rows": [
-      ["picardie_675", "glass", 170, 81, 84, 76],
-      ["picardie_1038", "glass", 225, 90, 94, 74],
-      ["picardie_highball", "glass", 370, 94, 145, 70],
-      ["picardie_gray", "glass", 214, 87, 90, 73],
-      ["picardie_438", "glass", 138, 70, 72, 81],
-      ["picardie_3", "glass", 108, 65, 67, 75]
+      ["picardie_675", "glass", 170, 81, 84, 61],
+      ["picardie_1038", "glass", 225, 90, 94, 65],
+      ["picardie_highball", "glass", 370, 94, 145, 65],
+      ["picardie_gray", "glass", 214, 87, 90, 61],
+      ["picardie_438", "glass", 138, 70, 72, 63],
+      ["picardie_3", "glass", 108, 65, 67, 58]
     ]
   },
   {

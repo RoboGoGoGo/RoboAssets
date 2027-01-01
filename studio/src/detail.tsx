@@ -1,5 +1,6 @@
 import { objectType } from "./objectTypes";
 import { ObjectPicker } from "./objectPicker";
+import { capacity, modelInfo } from "./modelInfo";
 import { modelKitchen } from "./modelLinks";
 import { freshSlots, varieties } from "./produce";
 import { VarietyDetail } from "./varietyDetail";
@@ -317,6 +318,8 @@ function ConfiguredDetail({ item }: { item: Item }) {
   }
   const ready = !!viewer && !staticOnly;
   const kitchen = !layout && !settings.edits && modelKitchen(item.name);
+  const volume =
+    !layout && capacity(modelInfo[item.name], settings.edits?.scale);
   return (
     <article className="detail">
       <div className={kitchen ? "detail-bar with-kitchen" : "detail-bar"}>
@@ -742,6 +745,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                 </div>
               ))}
             </dl>
+            {volume && <p className="model-capacity">{volume}</p>}
           </div>
           {!layout && <ObjectPicker model={item} />}
           {!layout && <Configure model={item} />}

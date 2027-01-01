@@ -5,6 +5,7 @@ from math import dist
 from . import captures
 from .collection.pans import PANS, SKILLET
 from .fresh import alternatives, specimen_info
+from .glassware import PICARDIE
 from .grip import _opposing_grasp, _variant_contacts
 from .library import _INDEX, catalog_status, load
 from .object_types import DETAILS, PRODUCE, models_for, object_type
@@ -119,6 +120,7 @@ def item_info(asset):
     entry = _INDEX[asset.name]
     lo, hi = asset.bounds
     pan = PANS.get(asset.name)
+    glass = PICARDIE.get(asset.name)
     materials = list(DETAILS.get(asset.name, {}).get("materials", entry.materials))
     if pan:
         materials = (
@@ -137,6 +139,7 @@ def item_info(asset):
         "materials": materials,
         **({"scan": _scan_info(asset.name)} if asset.name.startswith("scan_") else _grip(asset)),
         **({"cookware": pan.metadata()} if pan else {}),
+        **(glass.metadata(asset.radial or load(asset.name, fidelity="L1").radial) if glass else {}),
         **(
             {"example": {"name": entry.product.name, "source": entry.product.source}}
             if entry.product

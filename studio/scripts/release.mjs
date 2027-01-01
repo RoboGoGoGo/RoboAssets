@@ -323,17 +323,6 @@ export function release(version = releaseVersion()) {
   // Offline rooms embed their appliances and cookware. Studio loads each
   // model once in its original catalog pack.
   const entries = expand(library).filter((row) => !row.roomDependency);
-  // Keep the offline release and its archive downloads intact. Studio uses
-  // the newer Python GLBs for these models and their complete layouts.
-  const meshes = readFileSync(`../docs/studio-meshes-${version}.json.gz`);
-  const revised = expand(JSON.parse(gunzipSync(meshes)));
-  const byName = new Map(entries.map((row) => [row.name, row]));
-  for (const { name, file, native, size, product, joints } of revised) {
-    assert(byName.has(name), name);
-    const row = byName.get(name);
-    row.file = file;
-    if (native) Object.assign(row, { native, size, product, joints });
-  }
   const robotArchive = readFileSync(`../docs/robots-${version}.zip`);
   const robots = unzipSync(robotArchive);
   const robotIndex = addWristTools(entries, robots);
@@ -414,6 +403,19 @@ export function release(version = releaseVersion()) {
   extra.push(...workbench.entries);
   Object.assign(retailPreviews, workbench.previews);
   entries.push(...extra);
+  // Apply updates after joining the catalog. A retail item can now receive
+  // the same mesh, contact and preview fixes as a base model. Leave each
+  // versioned source archive and its original downloads intact.
+  const meshes = readFileSync(`../docs/studio-meshes-${version}.json.gz`);
+  const revised = expand(JSON.parse(gunzipSync(meshes)));
+  const byName = new Map(entries.map((row) => [row.name, row]));
+  for (const { name, file, native, size, product, joints } of revised) {
+    assert(byName.has(name), name);
+    const row = byName.get(name);
+    row.file = file;
+    if (native) Object.assign(row, { native, size, product, joints });
+    delete retailPreviews[name + ".webp"];
+  }
   addPatterns(entries);
   const hash = createHash("sha256").update(archive);
   if (robotIndex.mounts) hash.update(robotArchive);

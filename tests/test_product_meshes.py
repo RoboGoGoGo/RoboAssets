@@ -12,6 +12,8 @@ import pytest
 
 import roboassets as ra
 from roboassets.collection import craft, daily, habitat, living, operate, originals
+from roboassets.glassware import PICARDIE
+from roboassets.grip import _PAIRS
 from roboassets.series import MODULES, RECIPES
 
 trimesh = pytest.importorskip("trimesh")
@@ -80,9 +82,13 @@ def _check_grasps(scene, model):
     parts = {p.name: p for p in model.parts if p.visible}
     sites = {s.name: s for s in model.sites}
     points = ra.Place("unit", model).interaction_points()
-    delta = points["grasp_right"] - points["grasp_left"]
+    # Validate named surface contacts on every axis, including vertical ones
+    # that cannot be used by the horizontal guided-lift controller.
+    left, right = next(pair for pair in _PAIRS if set(pair) <= points.keys())
+    assert all("grasp" in sites[key].actions for key in (left, right)), model.name
+    delta = points[right] - points[left]
     axis = delta / np.linalg.norm(delta)
-    for key, direction in (("grasp_left", -axis), ("grasp_right", axis)):
+    for key, direction in ((left, -axis), (right, axis)):
         point = points[key]
         face = sites[key].part
         assert _distance(scene, face, point) < 1e-5, (model.name, key, face)
@@ -122,7 +128,20 @@ def test_watertight_parts_and_connected_links(model_files, family):
 def test_retail_grasps_and_shells(model_files):
     for path, archive in model_files.items():
         if Path(archive.filename).name.startswith("retail-"):
-            model = ra.load(Path(path).stem)
+            name = Path(path).stem
+            # Check both revisions with the contact sites supplied alongside
+            # each mesh. The new glass has a different wall and grasp height.
+            model = ra.load(name)
+            if name in PICARDIE:
+                from roboassets.exchange import _glb
+
+                current = trimesh.load_scene(
+                    io.BytesIO(_glb(model)), file_type="glb", process=False
+                )
+                _check_grasps(current, model)
+                assert not _connected(current, [p.name for p in model.parts if p.visible]), name
+                model = ra.ggg.loads(archive.read(path.removesuffix(".glb") + ".ggg"))
+                assert model.name == name
             scene = trimesh.load_scene(
                 io.BytesIO(archive.read(path)), file_type="glb", process=False
             )

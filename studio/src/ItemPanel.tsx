@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, LocateFixed, Pin, RotateCcw } from "lucide-react";
 import { modelLink } from "./modelLinks";
+import { capacity } from "./modelInfo";
 import { kitchenLabel as label, type Recipe } from "./kitchen";
 import {
   kitchenItems,
@@ -178,6 +179,7 @@ export function ItemPanel({
             {current.size_mm.map(mm).join(" × ")} mm · {current.mass_g} g
             {info.mass_source === "product_spec" ? "" : " (est.)"}
           </p>
+          {info.interior_ml && <p>{capacity(info)}</p>}
           {current.grip_width_mm !== undefined &&
             current.grip_height_mm !== undefined && (
               <p>

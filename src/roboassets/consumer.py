@@ -10,6 +10,7 @@ from dataclasses import replace
 from importlib.resources import files
 
 from . import construction as c
+from .glassware import PICARDIE
 from .model import Finish, Marking, Radial, Site
 from .presets import Recipe
 from .stock import care, electronics, kitchen, office, play, tools
@@ -130,6 +131,8 @@ def _read():
             if not name.isidentifier() or name in designs or name in vessels or grams <= 0:
                 raise ValueError(f"Invalid consumer product {name}")
             stock = _STOCK[material]
+            if name in PICARDIE:
+                stock = replace(stock, finish=PICARDIE[name].finish)
             if shape in ("tumblers", "cachepots", "flower_vases"):
                 w, h, foot = args
                 spec = Recipe(shape, (w, h), grams, stock.finish, foot, name)

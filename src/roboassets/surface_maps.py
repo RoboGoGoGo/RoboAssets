@@ -4,6 +4,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from . import glassware
 from .surfaces import revolved
 
 
@@ -255,6 +256,12 @@ def surface_key(asset, part):
     """Mapped surfaces use identical geometry and base colour for GLB and RGB-D."""
     if asset.specimen and part.visible:
         return asset.specimen
+    if (
+        (glass := glassware.PICARDIE.get(asset.name))
+        and part.finish == glass.finish
+        and glassware.fluted(part)
+    ):
+        return asset.name
     if asset.name == "cutting_board" and part.name == "slab":
         from .finishes import MAPLE
 
@@ -264,6 +271,8 @@ def surface_key(asset, part):
 
 
 def _surface(key, part, coarse=False):
+    if key in glassware.PICARDIE:
+        return glassware.surface(part, glassware.PICARDIE[key].grey)
     if key == "cutting_board":
         from .prep_board import surface
 
@@ -286,6 +295,8 @@ def glb_surface(key, part):
         metallicFactor=0,
         roughnessFactor=part.finish.roughness / (0.8 if roughness is not None else 1),
     )
+    if key in glassware.PICARDIE:
+        material.alphaMode = "BLEND"
     return tm.Trimesh(vertices=p.copy(), faces=f, vertex_normals=n, process=False), material, uv
 
 
@@ -296,9 +307,14 @@ def camera_surface(key, part, coarse):
     p, f, n, uv, (base, normal, roughness) = _surface(key, part, coarse)
     coords = np.column_stack((uv[:, 0], 1 - uv[:, 1]))
     maps = {"texture": base, "metallic_roughness": roughness}
+    translucent = key in glassware.PICARDIE
+    if translucent and not hasattr(rg.Material, "blend_texture"):
+        maps["texture"] = base[:, :, :3]
     # Keep the color and roughness path available to earlier camera runtimes.
     if normal is not None and getattr(rg.Mesh, "supports_normal_maps", False):
         maps["normal_map"] = normal
     mesh = rg.Mesh(p, f, n, uv=coords, **maps)
     gloss = part.finish.roughness / (0.8 if roughness is not None else 1)
+    if translucent and hasattr(rg.Material, "blend_texture"):
+        return mesh, rg.Material((255, 255, 255), gloss, blend_texture=True)
     return mesh, rg.Material((255, 255, 255), gloss)

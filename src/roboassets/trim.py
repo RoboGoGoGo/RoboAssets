@@ -7,6 +7,7 @@ import numpy as np
 
 from . import construction as c
 from . import fleet, suites
+from .glassware import PICARDIE, fluted, fluted_mesh
 from .model import Finish
 from .surfaces import _barrel, _box, loft
 
@@ -333,6 +334,12 @@ def _pressed_front(size, retro):
 
 
 def shells(asset):
+    if asset.name in PICARDIE:
+        return {
+            p.name: (*fluted_mesh(p.profile), p.finish)
+            for p in asset.parts
+            if p.visible and fluted(p)
+        }
     if asset.name in ("oven", "sink", "sink_spout"):
         from . import range_mesh
 

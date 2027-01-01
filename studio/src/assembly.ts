@@ -139,7 +139,7 @@ export function createAssembly(
           );
         }
         const mesh = new T.Mesh(
-          collider(part, native.specimen ? native.radial : undefined),
+          collider(part, part.size.length === 2 ? native.radial : undefined),
           materials.get(part.link),
         );
         mesh.position.copy(vector(part.center));

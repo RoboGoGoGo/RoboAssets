@@ -1,6 +1,7 @@
 """Revolved vessels with matched visual walls, containment and grasp points."""
 
 from ..finishes import IVORY, TEAL
+from ..glassware import PICARDIE
 from ..materials import Material, Reading
 from ..model import Asset, Part, Site
 from ..products import shell, vessel
@@ -20,18 +21,6 @@ def sections(family, foot):
             (0.91, 0.957, 0.883),
             (0.977, 1, 0.936),
             (1, 0.989, 0.952),
-        )
-    if family == "tumblers":
-        waist = foot + 0.066
-        return (
-            (0.073, foot + 0.017, foot - 0.232),
-            (0.104, foot + 0.026, foot - 0.083),
-            (0.146, foot + 0.024, foot - 0.036),
-            (0.245, waist, waist - 0.043),
-            (0.88, 0.978, 0.936),
-            (0.968, 1, 0.958),
-            (0.992, 1, 0.956),
-            (1, 0.989, 0.967),
         )
     if family == "dessert_stems":
         stem = foot * 0.264
@@ -191,7 +180,9 @@ def build(name, spec, coat):
         visible=False,
         material=Material(coat.material, Reading(coat.friction)),
     )
-    if spec.family == "dessert_stems":
+    if name in PICARDIE:
+        z, r = PICARDIE[name].grasp(radial)
+    elif spec.family == "dessert_stems":
         # Grip the upper stem, keeping fingertips above the raised slip band.
         lower, upper = radial.sections[4:6]
         z, r = (lower[0] + 3 * upper[0]) / 4, lower[1]

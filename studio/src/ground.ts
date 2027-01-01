@@ -73,6 +73,17 @@ export function contactShadow(renderer: T.WebGLRenderer, scene: T.Scene) {
     const shadows = renderer.shadowMap.enabled;
     const previous = renderer.getRenderTarget();
     plane.visible = false;
+    // An all-glass model transmits light through its footprint. Keeping
+    // the full shadow under the center would make its base appear opaque.
+    let opaque = false;
+    scene.traverseVisible((node) => {
+      if (opaque || !(node instanceof T.Mesh)) return;
+      const materials = Array.isArray(node.material)
+        ? node.material
+        : [node.material];
+      opaque = materials.some((material) => !material.transparent);
+    });
+    plane.material.opacity = opaque ? 0.58 : 0.19;
     renderer.shadowMap.enabled = false;
     scene.overrideMaterial = occlusion;
     renderer.setRenderTarget(depth);

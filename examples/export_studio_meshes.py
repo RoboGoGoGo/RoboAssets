@@ -12,6 +12,7 @@ from export_sets import _verify, add_instance
 
 import roboassets as ra
 from roboassets.exchange import _glb
+from roboassets.glassware import PICARDIE
 from roboassets.kitchen_surfaces import COUNTERTOP
 from roboassets.trim import UPHOLSTERY
 
@@ -19,8 +20,10 @@ from roboassets.trim import UPHOLSTERY
 def build():
     names = set(ra.ROAD_IDS) | UPHOLSTERY
     records = [{"name": key, "file": _glb(ra.load(key))} for key in sorted(names)]
-    for key in sorted({"dishwasher", "microwave", "refrigerator", "oven", "sink"} | COUNTERTOP):
-        model = ra.load(key)
+    equipment = {"dishwasher", "microwave", "refrigerator", "oven", "sink"} | COUNTERTOP
+    for key in sorted(equipment | PICARDIE.keys()):
+        # Publish the actual open interior and its contacts with the new skin.
+        model = ra.load(key, fidelity="L1") if key in PICARDIE else ra.load(key)
         product = ra.product(key)
         records.append(
             {
@@ -35,7 +38,7 @@ def build():
     # Rooms already carry the current furniture and vehicle meshes in environments.zip.
     for key in ra.SETS:
         places = ra.place_set(key)
-        if not any(p.asset.name in names for p in places):
+        if not any(p.asset.name in names or p.asset.name in PICARDIE for p in places):
             continue
         scene = trimesh.Scene()
         for p in places:

@@ -1,6 +1,7 @@
 """Geometry for tools, equipment and kitchenware. Local Z is up."""
 
 from .finishes import BRASS, INK, IVORY, OAK, STEEL, TEAL
+from .glassware import PICARDIE
 from .model import Part, Radial
 from .packaging import drum, flask
 from .series import OPEN, RECIPES
@@ -8,6 +9,8 @@ from .series import OPEN, RECIPES
 
 def vessel(recipe):
     """One section list drives both the visual profile and the collision hulls."""
+    if recipe.product in PICARDIE:
+        return PICARDIE[recipe.product].hull(recipe)
     r, h = recipe.size[0] / 2000, recipe.size[1] / 1000
     foot = recipe.feature / 100
     if recipe.family in RECIPES.vessels:

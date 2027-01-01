@@ -7,10 +7,16 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { isRoadVehicle } from "../src/catalog.ts";
 import { createDrive, roadWheels, travel } from "../src/vehicle.ts";
 import { createAssembly } from "../src/assembly.ts";
-import { decodeAsset, fractionAt, interactionPoints } from "../src/assets.ts";
+import {
+  decodeAsset,
+  fractionAt,
+  interactionPoints,
+  pythonCode,
+} from "../src/assets.ts";
 import { controlGroups, noteName } from "../src/controlGroups.ts";
 import { controls, deltaPositions, jointFractions } from "../src/delta.ts";
-import { motionMatrix, vector } from "../src/geometry.ts";
+import { collider, motionMatrix, vector } from "../src/geometry.ts";
+import { capacity, modelInfo } from "../src/modelInfo.ts";
 import { posedPoints, preset, sampleAt } from "../src/pose.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
@@ -32,6 +38,44 @@ function load(name) {
     item.kind === "environment" ? { ...item, robot: "preset" } : item,
   );
 }
+test("each released Picardie has a hollow collider, matching capacity and translucent skin", () => {
+  const glasses = Object.values(modelInfo).filter(
+    (m) => m.design === "picardie",
+  );
+  assert.equal(glasses.length, 6);
+  for (const info of glasses) {
+    const { model, glb } = load(info.model);
+    const part = model.parts.find((p) => p.collision);
+    const geometry = collider(part, model.radial);
+    assert.equal(geometry.type, "LatheGeometry");
+    assert.equal(geometry.parameters.segments, model.radial.sides);
+    const cup = new T.Mesh(geometry);
+    const rays = new T.Raycaster(
+      new T.Vector3(0.004, 0.3, 0.001),
+      new T.Vector3(0, -1, 0),
+    );
+    const [hit] = rays.intersectObject(cup);
+    near(hit.point.y + part.center[2], model.radial.sections[0][0]);
+    const source = Buffer.from(glb);
+    const tree = JSON.parse(
+      source.toString("utf8", 20, 20 + source.readUInt32LE(12)),
+    );
+    assert.equal(tree.materials[0].alphaMode, "BLEND");
+    assert(tree.materials[0].pbrMetallicRoughness.baseColorTexture);
+    const item = all.find((entry) => entry.name === info.model);
+    assert.match(pythonCode(item), /fidelity="L1"/);
+    assert.match(
+      capacity(info),
+      new RegExp("^" + info.nominal_ml + " ml rated"),
+    );
+    assert.equal(
+      capacity(info, 2),
+      +(info.interior_ml * 8).toFixed(1) + " ml to the scaled rim",
+    );
+    geometry.dispose();
+    cup.material.dispose();
+  }
+});
 async function instantiate(name) {
   const asset = load(name);
   const { scene } = await new GLTFLoader().parseAsync(

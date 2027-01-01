@@ -1,0 +1,54 @@
+import metadata from "../data/kitchen-items.json" with { type: "json" };
+
+export type ModelInfo = {
+  design?: string;
+  shape?: string;
+  color?: string;
+  nominal_ml?: number;
+  interior_ml?: number;
+  model: string;
+  family: string;
+  object_type: string | null;
+  size_mm: number[];
+  size_source: string;
+  mass_g: number;
+  mass_source: string;
+  grip_sites?: string[];
+  grip_width_mm?: number;
+  grip_height_mm?: number;
+  grip_points_mm?: number[][];
+  movable: boolean;
+  materials: string[];
+  interactions: string[];
+  example?: { name: string; source: string };
+  scan?: {
+    name: string;
+    source: string;
+    credit: string;
+    license: string;
+    license_url: string;
+    pack: string;
+    contact: string;
+    sha256: string;
+  };
+  cookware?: {
+    sku: string;
+    burner_x_m: number;
+    diameter_mm: number;
+    opening_mm: number;
+    rim_height_mm: number;
+    floor_height_mm: number;
+    flat_diameter_mm: number;
+    depth_mm: number;
+    interior_ml: number;
+  };
+};
+export const modelInfo: Record<string, ModelInfo> = metadata;
+
+export function capacity(info?: ModelInfo, scale = 1) {
+  if (!info?.interior_ml || !info.nominal_ml) return null;
+  const volume = +(info.interior_ml * scale ** 3).toFixed(1);
+  return scale === 1
+    ? `${info.nominal_ml} ml rated · ${volume} ml to the modeled rim`
+    : `${volume} ml to the scaled rim`;
+}

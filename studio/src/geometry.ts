@@ -22,17 +22,23 @@ export function motionMatrix(joint: Joint, fraction: number) {
 }
 
 export function collider(part: Part, hull?: Radial) {
-  // Whole produce has a single convex solid at the origin. The assembly
-  // positions this mesh at the proxy centre, so use local heights here.
-  if (hull?.foot && hull.sections.every((s) => s[2] === 0)) {
+  // Radial parts rest on z=0. The assembly positions the mesh at the proxy
+  // centre. Return down the inside of a vessel so the mouth stays open.
+  if (hull?.foot) {
     const point = (radius: number, height: number) =>
       new T.Vector2(radius, height - part.center[2]);
+    const hollow = hull.sections[0][2] > 0;
     return new T.LatheGeometry(
       [
         point(0, 0),
         point(hull.foot, 0),
         ...hull.sections.map(([height, radius]) => point(radius, height)),
-        point(0, hull.sections.at(-1)![0]),
+        ...(hollow
+          ? [...hull.sections]
+              .reverse()
+              .map(([height, , inner]) => point(inner, height))
+          : []),
+        point(0, (hollow ? hull.sections[0] : hull.sections.at(-1)!)[0]),
       ],
       hull.sides,
     );

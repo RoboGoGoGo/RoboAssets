@@ -9398,19 +9398,24 @@
       "grasp_right"
     ],
     "grip_width_mm": 72.54,
-    "grip_height_mm": 23.03,
+    "grip_height_mm": 43.429,
     "grip_points_mm": [
       [
         -36.27,
         0.0,
-        23.03
+        43.429
       ],
       [
         36.27,
         0.0,
-        23.03
+        43.429
       ]
     ],
+    "design": "picardie",
+    "shape": "fluted tumbler",
+    "color": "clear",
+    "nominal_ml": 310,
+    "interior_ml": 313.4,
     "example": {
       "name": "Duralex Picardie 10.38 oz. Stackable Glass Tumbler",
       "source": "https://www.webstaurantstore.com/duralex-1028ab06-picardie-10-875-oz-glass-tumbler-case/3921028AB06.html"
@@ -9442,19 +9447,24 @@
       "grasp_right"
     ],
     "grip_width_mm": 53.04,
-    "grip_height_mm": 16.415,
+    "grip_height_mm": 42.775,
     "grip_points_mm": [
       [
         -26.52,
         0.0,
-        16.415
+        42.775
       ],
       [
         26.52,
         0.0,
-        16.415
+        42.775
       ]
     ],
+    "design": "picardie",
+    "shape": "fluted tumbler",
+    "color": "clear",
+    "nominal_ml": 90,
+    "interior_ml": 91.9,
     "example": {
       "name": "Duralex Picardie 3 oz. Stackable Glass Tumbler",
       "source": "https://catalog.webstaurantstore.com/duralex-1023ab06-picardie-3-125-oz-glass-tumbler-case/3921023AB06.html"
@@ -9486,19 +9496,24 @@
       "grasp_right"
     ],
     "grip_width_mm": 61.32,
-    "grip_height_mm": 17.64,
+    "grip_height_mm": 49.81,
     "grip_points_mm": [
       [
         -30.66,
         0.0,
-        17.64
+        49.81
       ],
       [
         30.66,
         0.0,
-        17.64
+        49.81
       ]
     ],
+    "design": "picardie",
+    "shape": "fluted tumbler",
+    "color": "clear",
+    "nominal_ml": 130,
+    "interior_ml": 132.1,
     "example": {
       "name": "Duralex Picardie 4.38 oz. Stackable Glass Tumbler",
       "source": "https://www.webstaurantstore.com/duralex-1024ab06-picardie-4-625-oz-glass-tumbler-pack/9991024AB06.html"
@@ -9530,19 +9545,24 @@
       "grasp_right"
     ],
     "grip_width_mm": 66.906,
-    "grip_height_mm": 20.58,
+    "grip_height_mm": 52.06,
     "grip_points_mm": [
       [
         -33.453,
         0.0,
-        20.58
+        52.06
       ],
       [
         33.453,
         0.0,
-        20.58
+        52.06
       ]
     ],
+    "design": "picardie",
+    "shape": "fluted tumbler",
+    "color": "clear",
+    "nominal_ml": 200,
+    "interior_ml": 204.4,
     "example": {
       "name": "Duralex Picardie 6.75 oz. Stackable Glass Tumbler",
       "source": "https://www.webstaurantstore.com/duralex-1026ab06-picardie-7-75-oz-glass-tumbler-case/3921026AB06.html"
@@ -9574,19 +9594,24 @@
       "grasp_right"
     ],
     "grip_width_mm": 69.252,
-    "grip_height_mm": 22.05,
+    "grip_height_mm": 49.226,
     "grip_points_mm": [
       [
         -34.626,
         0.0,
-        22.05
+        49.226
       ],
       [
         34.626,
         0.0,
-        22.05
+        49.226
       ]
     ],
+    "design": "picardie",
+    "shape": "fluted tumbler",
+    "color": "smoke grey",
+    "nominal_ml": 250,
+    "interior_ml": 254.6,
     "example": {
       "name": "Duralex Picardie 8.38 oz. Stackable Gray Glass Tumbler",
       "source": "https://www.webstaurantstore.com/duralex-1027hb06-picardie-gris-8-75-oz-stackable-gray-glass-tumbler-case/3921027HB06.html"
@@ -9618,19 +9643,24 @@
       "grasp_right"
     ],
     "grip_width_mm": 72.004,
-    "grip_height_mm": 35.525,
+    "grip_height_mm": 66.11,
     "grip_points_mm": [
       [
         -36.002,
         0.0,
-        35.525
+        66.11
       ],
       [
         36.002,
         0.0,
-        35.525
+        66.11
       ]
     ],
+    "design": "picardie",
+    "shape": "fluted highball",
+    "color": "clear",
+    "nominal_ml": 500,
+    "interior_ml": 500.3,
     "example": {
       "name": "Duralex Picardie 16.88 oz. Stackable Fully Tempered Highball Glass",
       "source": "https://catalog.webstaurantstore.com/duralex-1030ab06-picardie-17-625-oz-glass-tumbler-case/3921030AB06.html"

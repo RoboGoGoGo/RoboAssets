@@ -273,6 +273,8 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 ### Find a model by object type
 
+Inspect the [Picardie drinking glasses](docs/glassware.md) at a common scale. Each size has an open collision shape, grip points and separate values for the rated and simulated capacity.
+
 In **Models → Filters → Object type**, see [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse) across product families. In Python, use `ra.models_for("dish_sponge")` and `ra.model_info("sponge")`. [Choose variants for a specific scene](docs/object-types.md) while keeping the task and layout fixed.
 
 Open [Tomato in Models](http://localhost:3019/?id=tomato) and switch between twelve varieties. Try **Grip test**, compare their sizes, or download the selected [Roma tomato](http://localhost:3019/?id=tomato&variant=roma). The original [catalog model](http://localhost:3019/?id=tomato&variant=base) remains available. [Inspect all 71 varieties across 27 foods](docs/fresh.md) and compare [Roma](http://localhost:3019/kitchens/?seed=288208&stock=produce&density=cluttered&pick.tomato=roma&focus=tomato) and [vine](http://localhost:3019/kitchens/?seed=288208&stock=produce&density=cluttered&pick.tomato=vine&focus=tomato) on the same board.
