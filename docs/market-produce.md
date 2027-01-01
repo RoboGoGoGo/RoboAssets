@@ -76,6 +76,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Red and dark pomegranates</summary>
+
+![Two angular pomegranates with different dry crowns and cheek colors](reviews/pomegranate.webp)
+
+[Inspect in Models](http://localhost:3019/?id=pomegranate). The [Wonderful fruit](https://www.davewilson.com/nurseries/products/fruit-trees/pomegranate/wonderful_tree_form/) shows a bronze-red blush. [Black pomegranate photos](https://www.rosscreektropicals.com.au/products/pomegranate-black) show the purple rind and smaller, dark flower. The hollow crowns have uneven tips with a few dried fibers suggested by the texture inside. Rotate the fruit to see the stem scar on the opposite end. The red fruit needs wider jaws than the 85 mm guide.
+
+</details>
+
 ### Stone fruit, figs, passion fruit, kiwis and persimmons
 
 ![Two rows of fruit on the same plane as the six original grocery items](market-fruit.webp)

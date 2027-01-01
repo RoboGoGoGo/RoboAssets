@@ -94,61 +94,18 @@ def _leaf_cap(spec, size, angle):
     return p, f, n, uv
 
 
-def _flower(spec, size, angle):
-    """Hollow, pointed remains of the flower at the blossom end of a pomegranate."""
-    h, tip = spec.body_mm / 1000, spec.crown_mm / 1000
-    shape = (
-        (0, -0.34),
-        (0.94, -0.34),
-        (0.79, -0.13),
-        (0.60, 0.04),
-        (0.57, 0.23),
-        (0.69, 0.54),
-        (0.86, 0.92),
-        (0.88, 1),
-        (0.79, 0.98),
-        (0.72, 0.9),
-        (0.57, 0.54),
-        (0.44, 0.21),
-        (0.28, 0.1),
-        (0, 0.08),
-    )
-    p, f, n, uv, _, _ = unwrap(shape, 96)
-
-    def lobes(a):
-        ridge = np.cos(spec.ribs * a + 0.31 * np.sin(3 * a) + angle)
-        return ((ridge + 1) * 0.5) ** 2.4
-
-    # The tallest sampled tooth defines the declared height, independent of phase.
-    top = p[p[:, 2] == 1]
-    peak = lobes(np.arctan2(top[:, 1], top[:, 0])).max()
-
-    def bend(q):
-        x, y, t = q.T
-        tooth = lobes(np.arctan2(y, x)) / peak
-        width = size * (1 - 0.14 * (1 - tooth) * t**2)
-        z = h + tip * (t - 0.63 * np.maximum(0, t) ** 1.5 * (1 - tooth))
-        return np.column_stack((x * width, y * width, z))
-
-    deform(p, n, bend, 1)
-    return p, f, n, uv
-
-
 def crown(spec, part, angle):
     radius = spec.diameter_mm / 2000
     size, _ = part.size
     h, tip = spec.body_mm / 1000, spec.crown_mm / 1000
     pieces = []
-    if spec.food == "pomegranate":
-        pieces.append(_flower(spec, size, angle))
-    else:
-        if spec.food != "fig":
-            pieces.append(_leaf_cap(spec, size, angle))
-        widths = {"persimmon": 0.124, "fig": 0.163}
-        stalk = radius * widths.get(spec.food, 0.077)
-        base = profile(spec)[-1][1] - 0.0015
-        reach = min(size - stalk, 0.37 * tip)
-        pieces.append(_stem(stalk, h + tip - base, (0, 0, base), angle, reach, 6))
+    if spec.food != "fig":
+        pieces.append(_leaf_cap(spec, size, angle))
+    widths = {"persimmon": 0.124, "fig": 0.163}
+    stalk = radius * widths.get(spec.food, 0.077)
+    base = profile(spec)[-1][1] - 0.0015
+    reach = min(size - stalk, 0.37 * tip)
+    pieces.append(_stem(stalk, h + tip - base, (0, 0, base), angle, reach, 6))
     points, triangles, normals, coords = zip(*pieces, strict=True)
     offsets = np.cumsum([0] + [len(x) for x in points[:-1]])
     faces = np.vstack([f + i for f, i in zip(triangles, offsets, strict=True)])
@@ -157,11 +114,7 @@ def crown(spec, part, angle):
         9 * u * tau / 96 + 0.04 * v
     )
     rgb = (0.96 + ridges - 0.23 * v / 64)[..., None] * np.asarray(part.finish.rgb)
-    if spec.food == "pomegranate":
-        rgb[:19] *= 0.52
-        rgb[19:24] *= [0.94, 1.4, 1.06]
-    else:
-        rgb[:4] = (199, 180, 106)
+    rgb[:4] = (199, 180, 106)
     if spec.food == "persimmon":
         # Keep the pale torn stalk separate from the blade of each sepal.
         count = 4

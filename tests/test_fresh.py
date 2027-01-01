@@ -37,6 +37,7 @@ REVIEWED = (
     "satsuma",
     "white_grapefruit",
     "cantaloupe",
+    "pomegranate",
 )
 
 

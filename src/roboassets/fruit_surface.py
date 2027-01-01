@@ -15,6 +15,7 @@ from . import (
     melon_surface,
     mushroom_surface,
     pome_surface,
+    pomegranate_surface,
     root_surface,
     squash_surface,
     stone_surface,
@@ -26,6 +27,7 @@ from .surface_maps import deform, unwrap
 _SOUR_CITRUS = ("lemon", "lime")
 # Shape and paint have to agree about the location of each stalk and seam.
 _SURFACES = {
+    "pomegranate": (pomegranate_surface.bend, pomegranate_surface.skin),
     "cantaloupe": (melon_surface.bend, melon_surface.skin),
     "chestnut_mushroom": (mushroom_surface.bend, mushroom_surface.skin),
     "butternut_squash": (squash_surface.bend, squash_surface.skin),
@@ -245,16 +247,6 @@ def _market_skin(spec, coordinates, fields, maps):
         glaze(flecks, (92, 51, 23))
         relief += 0.05 * grain
         roughness += 0.074 * fleck
-    elif spec.food == "pomegranate":
-        stipple = noise(74, 40) + 0.4 * grain
-        glaze(
-            0.085 + 0.129 * cloud + 0.096 * stipple,
-            (231, 147, 70) if spec.color == "red" else (131, 54, 38),
-        )
-        glaze(0.28 * (dust > 1.61), (245, 209, 146))
-        shade += 0.037 * grain + 0.034 * stipple
-        relief += 0.075 * grain + 0.044 * stipple
-        roughness += 0.13 * np.maximum(0, z - 0.4)
     else:
         raise ValueError(f"Missing produce material for {spec.food!r}")
 
@@ -319,6 +311,8 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
+        if spec.food == "pomegranate":
+            return pomegranate_surface.crown(spec, part, _angle(spec))
         if spec.food in ("juicing_orange", "satsuma", "white_grapefruit"):
             return citrus_surface.button(spec, part, _angle(spec))
         if spec.food == "butternut_squash":
