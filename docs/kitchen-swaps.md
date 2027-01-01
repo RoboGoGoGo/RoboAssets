@@ -45,9 +45,9 @@ print([m["model"] for m in shelf["choices"] if m["size_mm"][2] <= 90])
 
 `choices` describes models that fit this particular position. An empty list means the placement keeps its catalog model. `specimens` lists the whole produce that fits the installed model, with physical and appearance metadata for each fruit. A choice of model can change the list of specimens. `support` gives the supporting object and surface. `carrier` identifies a movable joint where applicable. The closed layout uses metres for `origin_m` and radians for `yaw_rad`.
 
-The [stock index](../studio/data/kitchen-items.json) covers 365 selectable catalog models and six more retained for replay. The 150 kitchen plans have 16,545 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 75 positions with alternatives and eight produce placements. Four of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+The [stock index](../studio/data/kitchen-items.json) covers 367 selectable catalog models and six more retained for replay. The 150 kitchen plans have 16,545 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 75 positions with alternatives and eight produce placements. Four of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
 
-A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 237 models with a pair of opposing grasp sites supply the two site names in `grip_sites`, their coordinates in `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
+A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 239 models with a pair of opposing grasp sites supply the two site names in `grip_sites`, their coordinates in `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
 
 ```python
 # Keep only declared handholds within this gripper's span and payload limits.
@@ -145,9 +145,11 @@ Scans are rigid visual stock. Their contact boxes fill openings and include hand
 
 Left to right, the bottom row shows a KLIPPFISK saucepan, a VARDAGEN casserole and a silicone spatula. The upper row shows earlier selections at the same three placements. Both rows use the same local camera poses, opened doors, drawer position and lighting. The cabinet views omit the ceiling and distant furniture to admit the inspection light.
 
+The [three soup ladles](ladles.md) share 335 drawer positions. Any of the three can replace another while keeping the handle towards the drawer front.
+
 Thirteen existing detailed models now fit storage positions. Their handles and lids are part of the fit check. The position named `pbr_steel_wok` can hold a saucepan in a cabinet. The front burner in this kitchen is a separate position named `pbr_frying_pan`. A second swap can put the wok there.
 
-* The [slot tests](../tests/test_stock_clearance.py) check 96,725 position and model combinations across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
+* The [slot tests](../tests/test_stock_clearance.py) check 119,255 selectable placement rows, including stock and offset cases, across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
 * A saved model ID restores the earlier choice and transform at its original placement. New samples omit some simpler pots and utensils. Six IDs in the index are only available on earlier pins. Other tools, including the cheese plane, remain available elsewhere.
 * An unpinned placement follows the current release's household choices. Keep the original asset revision with the saved recipe for exact reproduction. A recording stores the instantiated objects and camera layout.
 
@@ -172,4 +174,4 @@ print(view.kitchen_detail, view.placement_signature)
 
 Save the signature at setup and check it before applying recorded poses to a rebuilt scene. A different mesh grouping can change the order of the pose matrices even when the part count and labels match. Retain the package revisions for exact rendering.
 
-Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 121 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.
+Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 123 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.

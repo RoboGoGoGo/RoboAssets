@@ -10,7 +10,7 @@ Dimensions describe the models. Proportions use listing measurements where avail
 
 The [local tests](../tests/test_studio200.py) check the shipped models for scale, closed parts, distinct geometry, material maps, native definitions and simulation reset. The [surface contact test](../tests/test_product_meshes.py) checks for detached parts. Studio compares its downloads and previews with the archive.
 
-Archive SHA-256 `8a9585bf2c666e57bb644834bac7a62eba518d95e9405ab4b772560e14588b45`
+Archive SHA-256 `ce5b847daef091b0bd6142e7077f0d3f1fa0b7e578da7bd820bc1d156e882488`
 
 ## 1–25 · Clocks and audio equipment
 

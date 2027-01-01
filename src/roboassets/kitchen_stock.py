@@ -6,6 +6,7 @@ from functools import lru_cache
 from math import pi
 from zlib import crc32
 
+from .collection.ladles import LADLES
 from .collection.pans import PANS
 from .grip import _variant_contacts
 from .kitchen_scans import mug_yaw, scan_choices
@@ -242,17 +243,29 @@ def _storage(p):
     """Locate articles on actual shelf tops, including moving drawer bottoms."""
     parts = {b.name: b for b in p.asset.parts}
 
-    def on(key, x, y, items, minimum=0, yaw=0, saved_only=""):
+    def on(key, x, y, items, minimum=0, yaw=0, saved_only="", variants=()):
         b = parts[key]
         point = (p.root @ [x, y, b.center[2] + b.half[2], 1])[:3]
         label = f"{p.name}__{key}__{round(x * 1000)}_{round(y * 1000)}".replace("-", "m")
 
         def placed(names):
-            return tuple(Place(label, article(k), point, p.yaw + yaw) for k in names.split())
+            # The pressed ladles point along +Y. Turn their grips towards
+            # the drawer front like the spatulas and whisk in the same tray.
+            return tuple(
+                Place(label, article(k), point, p.yaw + yaw + (pi if k in LADLES else 0))
+                for k in names.split()
+            )
 
         parent = None if b.link == "fixed" else (p.name, b.link)
+        regular = placed(items)
+        extra = placed(" ".join(variants))
         return Slot(
-            placed(items), minimum, parent, crc32(label.encode()) % 1024, placed(saved_only)
+            regular + extra,
+            minimum,
+            parent,
+            crc32(label.encode()) % 1024,
+            placed(saved_only),
+            household_count=len(regular) if extra else None,
         )
 
     if p.asset.name == "drawers":
@@ -269,6 +282,7 @@ def _storage(p):
             "oxo_11280100 pbr_ikea_365_hjalte_soup_ladle",
             1,
             saved_only="slotted_spatula pasta_server",
+            variants=model_alternatives("pbr_ikea_365_hjalte_soup_ladle"),
         )
         yield on(
             "drawer_1_bottom",

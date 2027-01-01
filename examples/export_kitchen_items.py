@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from roboassets.collection.ladle_contact import LADLES, contact_mesh
 from roboassets.flatware import PRESSED, contact_strips
 from roboassets.kitchen_design import ORDER, slots
 from roboassets.library import load
@@ -15,7 +16,7 @@ FLATWARE = DESTINATION.with_name("flatware.json")
 
 
 def flatware():
-    """Use the same rectangular sections for Studio, native contact and MJCF."""
+    """Use the same contact geometry for Studio, native contact and MJCF."""
     result = {}
     for name in PRESSED:
         strips = contact_strips(load(name, fidelity="L1"))
@@ -26,6 +27,12 @@ def flatware():
                 (strip[:, [0, 0, 0, 2, 2], [0, 1, 2, 0, 2]] * 1000).round(6).tolist()
                 for strip in strips
             ]
+        }
+    for name in LADLES:
+        vertices, faces = contact_mesh(name)
+        result[name] = {
+            "vertices_mm": (vertices * 1000).round(6).ravel().tolist(),
+            "faces": faces.ravel().tolist(),
         }
     return result
 

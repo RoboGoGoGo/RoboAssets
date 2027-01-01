@@ -9,6 +9,7 @@ import pytest
 
 import roboassets as ra
 from roboassets import flatware
+from roboassets.collection.ladles import LADLES
 from roboassets.exchange import portable_shapes
 
 
@@ -122,11 +123,11 @@ def test_studio_uses_native_contact_sections():
     assert json.loads(FLATWARE.read_bytes()) == published()
 
 
-@pytest.mark.parametrize("name", flatware.PRESSED)
+@pytest.mark.parametrize("name", [*flatware.PRESSED, *LADLES])
 def test_clamp_real_handle_and_release(tmp_path, name):
     """The payload is free. Only friction on moving pads should lift it."""
     mj = pytest.importorskip("mujoco")
-    asset = ra.reference(name)
+    asset = ra.simulation_asset(name) if name in LADLES else ra.reference(name)
     path = tmp_path / f"{name}.xml"
     ra.export(asset, path)
     root = ET.parse(path).getroot()

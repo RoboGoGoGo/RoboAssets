@@ -925,6 +925,32 @@ try {
   await noOverflow();
   await button("Exit drop test").click();
   assert.equal(await frame(), beforeDrop);
+  const water = await newPage({ reducedMotion: "reduce" });
+  for (const [id, action, final] of [
+    ["ikea_40581474", "Serve", "109.375"],
+    ["picardie_highball", "Pour", "225.125"],
+  ]) {
+    await view(id, water);
+    const archive = "/water/" + id + ".zip";
+    assert.ok(!paths.includes(archive));
+    await button(action + " water", water).click();
+    const time = range("Replay time", water);
+    assert.equal(await time.inputValue(), "0");
+    assert.ok(paths.includes(archive));
+    await time.press("End");
+    await button("Replay from start", water).waitFor();
+    assert.ok(
+      (await water.locator(".water-volumes").innerText()).includes(final),
+    );
+    await button("Reset water replay", water).click();
+    assert.equal(await time.inputValue(), "0");
+    await noOverflow(water);
+    await audit(action + " water", water);
+    await water.keyboard.press("Escape");
+    await time.waitFor({ state: "detached" });
+    await water.setViewportSize({ width: 352, height: 758 });
+  }
+  await water.close();
   await view("rubber_mallet_280mm");
   await button("Grip test").click();
   const gripTime = range("Grip test time");

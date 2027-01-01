@@ -1622,7 +1622,7 @@
   "ikea_70599670": ["cooking_tools", "kitchen", "detail_slotted", 111, 340, 27, 96, "36492d"],
   "ikea_50522064": ["cooking_tools", "kitchen", "detail_spatula", 83, 356, 21, 48, "walnut"],
   "ikea_70578205": ["kitchen_essentials", "kitchen", "pbr_balloon_whisk", 57, 279, 57, 77, "steel"],
-  "ikea_40581474": ["cooking_tools", "kitchen", "pbr_ikea_365_hjalte_soup_ladle", 91.469, 330.0, 102.201, 144, "steel"],
+  "ikea_40581474": ["cooking_tools", "kitchen", "ladle_vardagen", 90.5, 330.0, 71.009, 144, "turned_beech"],
   "ikea_10522061": ["cooking_tools", "kitchen", "pbr_knorrhane_cooking_spoon", 41.396, 229.0, 55.742, 24, "black_walnut"],
   "ikea_90581476": ["cooking_tools", "kitchen", "detail_spatula", 61, 305, 17, 72, "steel"],
   "ikea_00619025": ["cooking_tools", "kitchen", "pbr_knorrhane_spoon", 142.582, 572.0, 158.656, 747, "steel"],

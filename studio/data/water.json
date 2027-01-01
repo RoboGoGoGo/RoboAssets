@@ -1,0 +1,38 @@
+{
+  "ikea_40581474": {
+    "action": "Serve",
+    "sha256": "0356101bfdc67e83f5406ce6c546162b563ab5b179c4d48033779bc93110bc3c"
+  },
+  "pbr_ikea_365_hjalte_soup_ladle": {
+    "action": "Serve",
+    "sha256": "49adc4f9d21a77e05a6db6cb16da1b1fab445056c4034f60c92127def195c737"
+  },
+  "pbr_soup_ladle": {
+    "action": "Serve",
+    "sha256": "f3d6f370ed55446b37348fbc04ad9e83845d3d130b16f57cee6291270f22fa34"
+  },
+  "picardie_1038": {
+    "action": "Pour",
+    "sha256": "29c0ecf63bf270e760e552a5927efc91e5de71fd4e9dd728c169b0aa579bfa7d"
+  },
+  "picardie_3": {
+    "action": "Pour",
+    "sha256": "89f2d74a9cf4d11c02fbe8c2e80d51ed54c1cec2a5393836759ad14278c746f9"
+  },
+  "picardie_438": {
+    "action": "Pour",
+    "sha256": "b1d07768cd2a94a09a7bfe41063db41617ff9ee32dd91c4389e6775c381d1b99"
+  },
+  "picardie_675": {
+    "action": "Pour",
+    "sha256": "3e05ac252e0e507e9548a05fa482e55a989b651e11e488d10dae7873269cfb0c"
+  },
+  "picardie_gray": {
+    "action": "Pour",
+    "sha256": "a742d1a7ae97f18f149a44fbb6019c6f44ef461a80a4fb5eba5ad833fa5e95e8"
+  },
+  "picardie_highball": {
+    "action": "Pour",
+    "sha256": "d576b1ad9b5e34488ab6ab4d0825d4959b556f942767195445227afb79600f24"
+  }
+}

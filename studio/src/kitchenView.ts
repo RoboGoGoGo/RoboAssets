@@ -287,6 +287,7 @@ export async function buildRoom(
       rest: parent.matrix.clone().invert().multiply(node.matrix),
     });
     node.userData.carrier = key;
+    if (key.startsWith("drawer")) node.userData.drawerOwner = owner;
     if (storageDoor(key)) storageDoors.push(node);
   }
   const dishwasher = instances.get("dishwasher");

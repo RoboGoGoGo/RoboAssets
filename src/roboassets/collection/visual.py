@@ -462,13 +462,24 @@ def visual(shape, part):
     return mesh, material, uv
 
 
+def _shapes(name, recorded):
+    from . import ladles, recipe
+    from .pans import recorded_pan
+
+    if not recorded:
+        return recipe(name).shapes
+    if name in ladles.LADLES:
+        return ladles.recorded(name).shapes
+    return recorded_pan(name)[1]
+
+
 def kitchen_surfaces(asset):
     """Resolve unmodified, part-local kitchen geometry, including separate lids."""
     if asset.specimen:
         return {}  # Specimen skins take precedence over the stock recipe for this ID.
 
     from ..cooking import LIDS
-    from . import DESIGNS, recipe
+    from . import DESIGNS, ladles
     from .pans import PANS, recorded_pan
 
     name = asset.name.removesuffix("_lid")
@@ -486,8 +497,17 @@ def kitchen_surfaces(asset):
         )
     ):
         return {}
-    recorded = name in PANS and not asset.radial and asset.parts == recorded_pan(name)[0]
-    shapes = recorded_pan(name)[1] if recorded else recipe(name).shapes
+    recorded = ladles.is_recorded(asset) or (
+        name in PANS and not asset.radial and asset.parts == recorded_pan(name)[0]
+    )
+    shapes = _shapes(name, recorded)
+    factor = 1.0
+    if name in ladles.LADLES and not recorded:
+        from .ladle_contact import scale
+
+        factor = scale(asset)
+        if factor is None:
+            return {}
     result = {}
     for part in asset.parts:
         if not part.visible:
@@ -502,7 +522,7 @@ def kitchen_surfaces(asset):
             kind != shape.kind
             or len(part.size) != 3
             or any(
-                abs(mm / 1000 - metres) > 1e-7
+                abs(mm * factor / 1000 - metres) > 1e-7
                 for mm, metres in zip(shape.size, part.size, strict=True)
             )
         ):
@@ -517,11 +537,12 @@ def camera_primitive(name, index, recorded, part):
     import robographics as rg
     import trimesh as tm
 
-    from . import recipe
-    from .pans import recorded_pan
+    from . import ladles
 
-    shapes = recorded_pan(name)[1] if recorded else recipe(name).shapes
-    mesh, material, uv = visual(shapes[index], part)
+    shape = _shapes(name, recorded)[index]
+    mesh, material, uv = visual(shape, part)
+    if name in ladles.LADLES and not recorded:
+        mesh.apply_scale(part.size[0] * 1000 / shape.size[0])
     mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
     return rg.mesh_from_trimesh(mesh)
 

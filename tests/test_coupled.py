@@ -83,3 +83,52 @@ def test_grip_pose_roundoff_keeps_inner_floor_sealed():
     scene.step()
     assert scene.corrections > 0
     assert scene.volumes()[1] == 0
+
+
+def test_spacing_symmetry_and_boundary_cells():
+    from roboassets._particle_spacing import separate
+
+    pitch = 0.005
+    extent = np.full(3, 0.12)
+    for offset in (0.0, 0.001, 0.0049, 0.006):
+        points = np.array([[0.06, 0.06, 0.06], [0.06, 0.06, 0.06 + offset]])
+        before = points.copy()
+        separate(points, extent, pitch, 0.75)
+        np.testing.assert_allclose(points.mean(0), before.mean(0))
+        gap = np.linalg.norm(np.diff(points, axis=0))
+        assert gap == pytest.approx(offset + 0.75 * max(0, pitch - offset))
+    points = np.array([[0.0, 0.0, 0.0], [0.001, 0.001, 0.001], extent, extent - 0.002])
+    separate(points, extent, pitch, 0.75)
+    assert np.all((points >= 0) & (points <= extent))
+
+
+def test_spacing_is_opt_in_and_does_not_add_particles_or_momentum():
+    def advance(regularize):
+        scene = ra.LiquidScene(
+            [coupled("bowl")], spacing=ra.ParticleSpacing() if regularize else None
+        )
+        scene.emit([[0, 0, 0.16], [0, 0, 0.161]])
+        for _ in range(3):
+            scene.step()
+        return scene
+
+    a, b = advance(False), advance(True)
+    assert a.volumes() == b.volumes()
+    np.testing.assert_allclose(a.water.v, b.water.v)
+    np.testing.assert_allclose(a.water.x.mean(0), b.water.x.mean(0))
+    assert np.linalg.norm(np.diff(a.water.x, axis=0)) < 0.002
+    assert np.linalg.norm(np.diff(b.water.x, axis=0)) > 0.004
+
+
+def test_spacing_parameters_and_small_wall_clearance():
+    for options in ({"strength": 0}, {"interval": 1.2}, {"pitch": np.nan}, {"clearance": -1}):
+        with pytest.raises(ValueError, match="particle spacing"):
+            ra.ParticleSpacing(**options)
+    vessel = coupled("bowl")
+    with pytest.raises(ValueError, match="half a cell"):
+        ra.LiquidScene([vessel], spacing=ra.ParticleSpacing(clearance=0.006))
+    scene = ra.LiquidScene([vessel], spacing=ra.ParticleSpacing(clearance=0.0015))
+    base = vessel.asset.radial.sections[0][0]
+    scene.emit([[0.0, 0.0, base + 0.0001]])
+    scene.step()
+    assert (scene.water.x[0] + scene.origin)[2] == pytest.approx(base + 0.0015, abs=1e-6)

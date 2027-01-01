@@ -59,6 +59,7 @@ STOCK = {
     "copper": ("da875c", 0.32, 0.98, "brush", 35),
     "wood": ("c49157", 0.44, 0, "wood", 240),
     "maple": ("edd09d", 0.42, 0, "wood", 230),
+    "turned_beech": ("d4a281", 0.39, 0, "wood", 158),
     "walnut": ("75452c", 0.38, 0, "wood", 320),
     "oak": ("b58355", 0.46, 0, "wood", 600),
     "leather": ("834327", 0.48, 0, "leather", 94),

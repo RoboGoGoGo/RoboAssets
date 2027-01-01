@@ -8,6 +8,7 @@ from importlib.resources import files
 
 from . import flatware
 from . import library as lib
+from .collection.ladles import LADLES
 from .consumer import CONSUMER
 from .library import Product, product
 from .variants import design_for, designs
@@ -128,6 +129,8 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    if name in LADLES:
+        return "collection/ladles.py"
     if name in lib.workbench.DESIGNS:
         return "workbench.py"
     if name in lib.catalog.captures.MODELS:

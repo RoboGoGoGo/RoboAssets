@@ -112,6 +112,12 @@ export function frameKitchenItem(
   // plane can slice away several centimetres of a neighboring object.
   camera.near = Math.min(0.02, Math.max(0.0008, span * 0.06));
   const carrier = item.userData.carrier ?? "";
+  // A utensil can point in either direction within a drawer. Look over
+  // the pull from the aisle, independently of the handle orientation.
+  const drawer = item.userData.drawerOwner
+    ? root.getObjectByName(item.userData.drawerOwner)
+    : undefined;
+  const frame = drawer ?? fixture ?? item;
   const hob = fixture?.name === "oven";
   const shelf = !!fixture && !hob;
 
@@ -197,7 +203,7 @@ export function frameKitchenItem(
     const zoom = i < views.length + close.length ? 1 : 0.58;
     const aim = new T.Vector3(...dir);
     if (storageDoor(carrier) && aim.y > aim.z) continue;
-    aim.transformDirection((fixture ?? item).matrixWorld);
+    aim.transformDirection(frame.matrixWorld);
     const right = new T.Vector3().crossVectors(camera.up, aim).normalize();
     const up = new T.Vector3().crossVectors(aim, right);
     const tight = i >= views.length;

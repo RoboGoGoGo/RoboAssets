@@ -11,6 +11,9 @@ export type ModelInfo = {
   state?: string;
   nominal_ml?: number;
   interior_ml?: number;
+  eye_mm?: number;
+  rim_center_mm?: number[];
+  rim_normal?: number[];
   model: string;
   family: string;
   object_type: string | null;
@@ -52,8 +55,13 @@ export const stockInfo: Record<string, ModelInfo> = metadata;
 export const modelInfo: Record<string, ModelInfo> = { ...catalog, ...metadata };
 
 export function capacity(info?: ModelInfo, scale = 1) {
-  if (!info?.interior_ml || !info.nominal_ml) return null;
+  if (!info?.interior_ml) return null;
   const volume = +(info.interior_ml * scale ** 3).toFixed(1);
+  if (info.object_type === "soup_ladle")
+    return scale === 1
+      ? `${volume} ml to the level rim · ${info.eye_mm} mm hanging hole`
+      : `${volume} ml to the scaled rim`;
+  if (!info.nominal_ml) return null;
   return scale === 1
     ? `${info.nominal_ml} ml rated · ${volume} ml to the modeled rim`
     : `${volume} ml to the scaled rim`;

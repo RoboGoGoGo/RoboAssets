@@ -32,6 +32,17 @@ function checkView(root, item, fixture, aspect) {
       }
     }
   }
+  if (item.userData.drawerOwner) {
+    const owner = root.getObjectByName(item.userData.drawerOwner);
+    const axis = camera.position
+      .clone()
+      .sub(target)
+      .transformDirection(owner.matrixWorld.clone().invert());
+    assert(
+      axis.z > 0,
+      "view a drawer from the aisle even if the tool is reversed",
+    );
+  }
   if (item.userData.carrier === "door") {
     // A bird's-eye view of the sealed edge is technically unobstructed.
     const facing = camera.position
@@ -138,6 +149,9 @@ test("Find item keeps the selected model visible inside its real compartment", a
   try {
     for (const id of [
       "dinner_fork",
+      "pbr_ikea_365_hjalte_soup_ladle",
+      "pbr_soup_ladle",
+      "ikea_40581474",
       "bowl",
       "ketchup",
       "iced_coffee",

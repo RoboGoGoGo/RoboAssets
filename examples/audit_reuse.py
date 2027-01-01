@@ -133,6 +133,11 @@ def audit():
                 raise ValueError(f"Recheck the sculpted surface for {name}")
             if name not in matches:
                 coverage[name]["manual_flag"] = "previous box match"
+    # The two ladles and ice-cream scoop shared a single scaled tube recipe.
+    # Keep the repair history after the current layouts stop matching.
+    for name in ("pbr_ikea_365_hjalte_soup_ladle", "ikea_40581474", "ikea_80584512"):
+        if name not in matches:
+            coverage[name]["manual_flag"] = "previous ladle match"
     # The older review records preserve their classifications and reasons.
     # Hash the actual downloads after all subsequent replacements.
     for name, data in released_previews(coverage):

@@ -13281,7 +13281,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_swivel_peeler` | 29 × 220 × 29 | 82 | free | — | kitchen | grasp, place | — | [OXO Good Grips Swivel Peeler](https://www.oxo.com/swivel-peeler-349.html) |
 | `pbr_garlic_press` | 42 × 186 × 72 | 285 | free | — | kitchen | grasp, place | — | [OXO Garlic Press](https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html) |
 | `pbr_balloon_whisk` | 69 × 296 × 69 | 110 | free | — | kitchen | grasp, place | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
-| `pbr_soup_ladle` | 96 × 407 × 94 | 214 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Ladle](https://www.oxo.com/stainless-steel-ladle.html) |
+| `pbr_soup_ladle` | 105.4 × 323.85 × 78.6 | 214 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Ladle](https://www.oxo.com/stainless-steel-ladle.html) |
 | `pbr_silicone_spatula` | 56 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |
 | `pbr_serving_tongs` | 78 × 251 × 34 | 151 | free | — | kitchen | grasp, place | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
 | `pbr_measuring_spoons` | 150 × 138 × 21 | 102 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Measuring Spoon Set](https://www.oxo.com/stainless-steel-measuring-spoons.html) |
@@ -14255,7 +14255,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_koncis_steel_turner` | 68 × 24 × 280 | 130 | free | — | kitchen | grasp, place | — | [IKEA KONCIS Angled turner](https://www.ikea.com/us/en/p/koncis-angled-turner-stainless-steel-dark-gray-90641003/) |
 | `pbr_huldhet_walnut_turner` | 74 × 12 × 331 | 50 | free | — | kitchen | grasp, place | — | [IKEA HULDHET Spatula](https://www.ikea.com/us/en/p/huldhet-spatula-walnut-20522065/) |
 | `pbr_knorrhane_cooking_spoon` | 60 × 332 × 81 | 50 | free | — | kitchen | grasp, place | — | [IKEA KNORRHANE Spoon for cooking](https://www.ikea.com/us/en/p/knorrhane-spoon-for-cooking-light-orange-dark-red-90599674/) |
-| `pbr_ikea_365_hjalte_soup_ladle` | 92 × 332 × 103 | 155 | free | — | kitchen | grasp, place | — | [IKEA 365+ HJÄLTE Soup ladle](https://www.ikea.com/us/en/p/ikea-365-hjaelte-soup-ladle-stainless-steel-black-40580974/) |
+| `pbr_ikea_365_hjalte_soup_ladle` | 94.8 × 340 × 75.5 | 155 | free | — | kitchen | grasp, place | — | [IKEA 365+ HJÄLTE Soup ladle](https://www.ikea.com/us/en/p/ikea-365-hjaelte-soup-ladle-stainless-steel-black-40580974/) |
 | `pbr_finmat_spatula` | 76 × 20 × 330 | 180 | free | — | kitchen | grasp, place | — | [IKEA FINMAT Spatula](https://www.ikea.com/us/en/p/finmat-spatula-stainless-steel-00578384/) |
 | `pbr_vardagen_tongs` | 64 × 31 × 308 | 155 | free | — | kitchen | grasp, place | — | [IKEA VARDAGEN Tongs](https://www.ikea.com/us/en/p/vardagen-tongs-stainless-steel-beech-90581508/) |
 | `pbr_tillampad_grill_tongs` | 64 × 31 × 182 | 25 | free | — | kitchen | grasp, place | — | [IKEA TILLÄMPAD Tongs](https://www.ikea.com/us/en/p/tillaempad-tongs-stainless-steel-90578209/) |
@@ -17570,7 +17570,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `ikea_70599670` | 111 × 340 × 27 | 96.0 | free | — | kitchen | grasp, place | [IKEA KNORRHANE, Multi utensil for cooking, dark green/anthracite, 13 3/8″ · 70599670](https://www.ikea.com/us/en/p/knorrhane-multi-utensil-for-cooking-dark-green-anthracite-70599670/) |
 | `ikea_50522064` | 83 × 356 × 21 | 48.0 | free | — | kitchen | grasp, place | [IKEA HULDHET, Wok turner, walnut · 50522064](https://www.ikea.com/us/en/p/huldhet-wok-turner-walnut-50522064/) |
 | `ikea_70578205` | 57 × 279 × 57 | 77.0 | free | — | kitchen | grasp, place | [IKEA PÅBJUDA, Whisk, set of 2, stainless steel · 70578205](https://www.ikea.com/us/en/p/pabjuda-whisk-set-of-2-stainless-steel-70578205/) |
-| `ikea_40581474` | 92 × 330 × 102 | 144.0 | free | — | kitchen | grasp, place | [IKEA VARDAGEN, Ladle, stainless steel/beech, 13″ · 40581474](https://www.ikea.com/us/en/p/vardagen-ladle-stainless-steel-beech-40581474/) |
+| `ikea_40581474` | 90.5 × 330 × 71.0 | 144.0 | free | — | kitchen | grasp, place | [IKEA VARDAGEN, Ladle, stainless steel/beech, 13″ · 40581474](https://www.ikea.com/us/en/p/vardagen-ladle-stainless-steel-beech-40581474/) |
 | `ikea_10522061` | 41 × 229 × 56 | 24.0 | free | — | kitchen | grasp, place | [IKEA HULDHET, Rice ladle, walnut · 10522061](https://www.ikea.com/us/en/p/huldhet-rice-ladle-walnut-10522061/) |
 | `ikea_90581476` | 61 × 305 × 17 | 72.0 | free | — | kitchen | grasp, place | [IKEA VARDAGEN, Angled turner, stainless steel/beech, 12″ · 90581476](https://www.ikea.com/us/en/p/vardagen-angled-turner-stainless-steel-beech-90581476/) |
 | `ikea_00619025` | 143 × 572 × 159 | 747.0 | free | — | kitchen | grasp, place | [IKEA HAVSTULPAN, Pizza peel, stainless steel/beech, 22 ½″ · 00619025](https://www.ikea.com/us/en/p/havstulpan-pizza-peel-stainless-steel-beech-00619025/) |

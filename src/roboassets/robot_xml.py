@@ -48,8 +48,11 @@ def _convex_contacts(asset, meshes, body, *, origin=None, **attrs):
 
 def _mjcf(a):
     from . import flatware
+    from .collection import ladle_contact
 
     stamped = flatware.shells(a) if a.name in flatware.PRESSED else {}
+    if a.name in ladle_contact.LADLES:
+        stamped = ladle_contact.shells(a)
     root = ET.Element("mujoco", model=a.name)
     node(root, "compiler", angle="radian", inertiafromgeom="false")
     meshes = node(root, "asset")
@@ -105,7 +108,7 @@ def _mjcf(a):
                         name=name,
                         vertex=vec(vertices.ravel()),
                         face=vec(faces.ravel()),
-                        normal=vec(normals.ravel()),
+                        **({"normal": vec(normals.ravel())} if normals is not None else {}),
                     )
                     node(body, "geom", type="mesh", mesh=name, pos=vec(p.center), **attrs)
                     continue

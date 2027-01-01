@@ -141,6 +141,18 @@ def _resolve(doc):
     else:
         model = _generate(kind, doc[kind], doc.get("params", {}))
     if "sha256" in doc and doc["sha256"] != _digest(model).hex():
+        from .collection import ladles
+
+        if kind != "inline" and model.name in ladles.LADLES:
+            # Pinned ladles from the first kitchen collection had tube stems.
+            params = doc.get("params", {})
+            old = ladles.recorded(model.name).asset(model.name)
+            old = customize(
+                replace(old, compound=model.compound),
+                **{k: params[k] for k in ("scale", "color", "finish", "part") if k in params},
+            )
+            if doc["sha256"] == _digest(old).hex():
+                return old
         if kind == "design" and model.name in ("oven", "sink"):
             from .appliances import _old_oven, _old_sink
 

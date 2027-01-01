@@ -96,11 +96,18 @@ export function studioLight(
   };
 }
 
-export function overview(extent: T.Vector3, layout: boolean, vehicle: boolean) {
+export function overview(
+  extent: T.Vector3,
+  layout: boolean,
+  vehicle: boolean,
+  ladle = false,
+) {
   const { x, y, z } = extent;
   const high = y < 0.42 * Math.max(x, z);
   if (layout) return new T.Vector3(0.64, high ? 1.18 : 0.9, 1.35);
   if (vehicle) return new T.Vector3(-0.92, 0.64, 1.36);
+  // The lip faces the handle when resting. Look into the bowl from that side.
+  if (ladle) return new T.Vector3(-1.22, 1.15, -1.28);
   return new T.Vector3(z > 1.5 * x ? 1.22 : 0.68, high ? 1.05 : 0.6, 1.28);
 }
 

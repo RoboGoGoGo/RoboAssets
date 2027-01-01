@@ -8,7 +8,7 @@ from .calibration import calibrate, calibrate_joint, verify_calibration
 from .catalog import ITEM_KINDS, item, organizer, rack, sideboard, storage, table
 from .closures import CLOSURES, ScrewCap
 from .cooking import cooking_setup, gas_range, pans_on_hob, split_lid
-from .coupled import LiquidScene, deformable
+from .coupled import LiquidScene, ParticleSpacing, deformable
 from .devices import Device
 from .dynamics import Drive, Spring, bind_dynamics, simulation_asset
 from .environments import (
@@ -148,6 +148,7 @@ __all__ = [
     "Marking",
     "Site",
     "LiquidScene",
+    "ParticleSpacing",
     "EspressoScene",
     "FaucetScene",
     "SinkScene",

@@ -140,6 +140,11 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
               />
               <span>{name}</span>
               {info?.state === "packaged" && <small>{info.shape}</small>}
+              {info?.object_type === "soup_ladle" && (
+                <small>
+                  {info.interior_ml} ml · {info.grip_width_mm} mm grip
+                </small>
+              )}
               {extended && <small className="model-status">Extended</small>}
               <small>{item.size.map(Math.round).join(" × ")} mm</small>
             </Link>

@@ -1452,3 +1452,124 @@
   color: var(--muted);
   margin: 6px 0 0;
 }
+
+.water-replay {
+  width: min(960px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
+}
+.water-heading,
+.water-controls,
+.water-volumes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 20px;
+}
+.water-heading {
+  justify-content: space-between;
+}
+.water-heading strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 3px;
+  text-wrap: balance;
+}
+.water-heading span,
+.water-note,
+.water-volumes dt {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.water-view {
+  background: var(--wash);
+  height: clamp(208px, calc(100dvh - 315px), 585px);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.water-view canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+}
+.water-view canvas:active {
+  cursor: grabbing;
+}
+.water-view .btn {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.water-view span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding: 0 12px;
+}
+.water-controls {
+  padding-block: 10px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.water-controls input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--accent);
+  height: 29px;
+}
+.water-volumes {
+  border-top: 1px solid var(--line);
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+.water-volumes div {
+  flex: 1 0 95px;
+}
+.water-volumes dd {
+  font-weight: 600;
+  margin: 2px 0;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.water-volumes small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.water-note {
+  margin: 0;
+  padding: 4px 20px 15px;
+}
+@media (max-width: 550px) {
+  .water-heading,
+  .water-controls,
+  .water-volumes,
+  .water-note {
+    padding-inline: 13px;
+  }
+  .water-heading strong {
+    font-size: 15px;
+  }
+  .water-volumes div {
+    flex-basis: 40%;
+  }
+  .water-view {
+    height: clamp(235px, calc(100dvh - 395px), 455px);
+  }
+  .water-controls {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .water-controls .icon {
+    width: 30px;
+  }
+}

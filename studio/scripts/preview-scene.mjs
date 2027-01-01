@@ -34,6 +34,7 @@ window.preview = async (
   patterns,
   travel = false,
   rear = false,
+  ladle = false,
 ) => {
   const bytes = Uint8Array.fromBase64(glb);
   const { scene: object } = await loader.parseAsync(bytes.buffer, "");
@@ -61,7 +62,7 @@ window.preview = async (
   const width = layout ? 864 : 480,
     height = layout ? 576 : 360;
   if (renderer.domElement.width !== width) renderer.setSize(width, height);
-  const eye = overview(extent, layout, vehicle);
+  const eye = overview(extent, layout, vehicle, ladle);
   if (lids.length && !travel) eye.set(0.62, 2.8, 1.4);
   if (adapter) eye.set(0.32, 0.235, 1.28);
   if (rear) eye.set(-eye.x, Math.max(eye.y, 1.15), -eye.z);

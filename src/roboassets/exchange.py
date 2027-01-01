@@ -237,6 +237,17 @@ def portable_shapes(model, parts):
     detailed = model.radial is not None or model.compound
     if detailed:
         proxy = next(p for p in parts if p.collision)
+    from .collection import ladle_contact
+
+    if model.name in ladle_contact.LADLES and (factor := ladle_contact.scale(model)) is not None:
+        for piece in ladle_contact.portable(model, factor):
+            yield piece, False, primitive(piece, False), None
+            if model.compound:
+                yield piece, True, primitive(piece, True), None
+        if not model.compound:
+            proxy = next(p for p in parts if p.collision)
+            yield proxy, True, primitive(proxy, True), None
+        return
     if model.compound and model.specimen:
         from .fresh import specimen_info
 
@@ -315,6 +326,7 @@ def _glb(model):
     import trimesh as tm
 
     from . import collection, refrigerators, workbench
+    from .collection import ladles
     from .cooking import LIDS
     from .drinkware import loop
     from .kitchen_knives import KNIVES
@@ -327,6 +339,19 @@ def _glb(model):
 
     source = model.name.removesuffix("_lid")
     recipe_name = source if source in LIDS else model.name
+    recipe_shapes = None
+    factor = 1.0
+    if recipe_name in collection.VISUALS:
+        if ladles.is_recorded(model):
+            recipe_shapes = ladles.recorded(recipe_name).shapes
+        elif recipe_name in ladles.LADLES:
+            from .collection.ladle_contact import scale
+
+            factor = scale(model)
+            if factor is not None:
+                recipe_shapes = ladles.recipe(recipe_name).shapes
+        else:
+            recipe_shapes = collection.recipe(recipe_name).shapes
     details = shells(model)
     scene = tm.Scene()
     parts = {p.name: p for p in model.parts}
@@ -361,11 +386,13 @@ def _glb(model):
             mesh, material, uv = glb_surface(mapped, p)
             add(mesh, p, p.name, material, uv)
             continue
-        if recipe_name in collection.VISUALS:
+        if recipe_shapes is not None:
             from .collection.visual import visual
 
-            shape = collection.recipe(recipe_name).shapes[int(p.name.rsplit("_", 1)[1])]
+            shape = recipe_shapes[int(p.name.rsplit("_", 1)[1])]
             mesh, material, uv = visual(shape, p)
+            if factor != 1.0:
+                mesh.apply_scale(factor)
             add(mesh, p, p.name, material, uv)
             continue
         if model.name in KNIVES and p.name in {"blade", "tang", "bolster", "upper", "lower"}:

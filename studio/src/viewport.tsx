@@ -29,6 +29,7 @@ import {
   SquareDashed,
   X,
 } from "lucide-react";
+import { WaterButton } from "./WaterButton";
 import { DropPanel } from "./dropPanel";
 import { DrivePad } from "./drivePad";
 import { assetBase, interactionPoints, type Asset } from "./assets";
@@ -430,6 +431,17 @@ export function Viewport({
                 Grip test
               </button>
             )}
+            {asset &&
+              item.kind === "model" &&
+              !stockOnly &&
+              !Object.keys(settings.edits?.surfaces ?? {}).length && (
+                <WaterButton
+                  key={item.name}
+                  name={item.name}
+                  title={itemTitle(item)}
+                  mesh={asset.glb}
+                />
+              )}
             {stockOnly ? (
               <span className="hints">
                 Reset edits for the original {viewer.proxy ? "drop" : "drive"}{" "}

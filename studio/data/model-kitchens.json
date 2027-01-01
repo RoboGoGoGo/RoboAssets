@@ -384,6 +384,11 @@
     "slot": "iced_coffee",
     "density": "everyday"
   },
+  "ikea_40581474": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
   "instant_coffee_jar": {
     "seed": 294440,
     "slot": "coffee_tin",
@@ -1052,6 +1057,11 @@
   "pbr_skuggstubb_mug": {
     "seed": 353067,
     "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_soup_ladle": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
     "density": "everyday"
   },
   "pbr_stainless_stockpot": {

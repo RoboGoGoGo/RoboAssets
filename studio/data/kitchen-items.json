@@ -2953,6 +2953,63 @@
       "source": "https://www.target.com/p/-/A-15605615"
     }
   },
+  "ikea_40581474": {
+    "model": "ikea_40581474",
+    "object_type": "soup_ladle",
+    "family": "cooking_tools",
+    "size_mm": [
+      90.5,
+      330.0,
+      71.01
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 144.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "stainless steel",
+      "beech"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 20.3,
+    "grip_height_mm": 14.702,
+    "grip_points_mm": [
+      [
+        -10.15,
+        56.0,
+        14.702
+      ],
+      [
+        10.15,
+        56.0,
+        14.702
+      ]
+    ],
+    "shape": "Round bowl with a turned, riveted grip",
+    "interior_ml": 115.2,
+    "rim_center_mm": [
+      0.0,
+      -129.617,
+      37.855
+    ],
+    "rim_normal": [
+      0.0,
+      0.83292124,
+      0.55339155
+    ],
+    "eye_mm": 9.0,
+    "example": {
+      "name": "IKEA VARDAGEN, Ladle, stainless steel/beech, 13″ · 40581474",
+      "source": "https://www.ikea.com/us/en/p/vardagen-ladle-stainless-steel-beech-40581474/"
+    }
+  },
   "instant_coffee_jar": {
     "model": "instant_coffee_jar",
     "object_type": "packaged_coffee",
@@ -6286,12 +6343,12 @@
   },
   "pbr_ikea_365_hjalte_soup_ladle": {
     "model": "pbr_ikea_365_hjalte_soup_ladle",
-    "object_type": null,
+    "object_type": "soup_ladle",
     "family": "cooking_tools",
     "size_mm": [
-      92.0,
-      331.92,
-      102.79
+      94.8,
+      340.0,
+      75.5
     ],
     "size_source": "model_bounds",
     "mass_g": 155.0,
@@ -6301,25 +6358,42 @@
       "grasp",
       "place"
     ],
-    "materials": [],
-    "grip_sites": [
-      "grasp_left",
-      "grasp_right"
+    "materials": [
+      "stainless steel",
+      "reinforced polyamide",
+      "silicone rubber"
     ],
-    "grip_width_mm": 86.75,
-    "grip_height_mm": 34.278,
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 15.5,
+    "grip_height_mm": 14.499,
     "grip_points_mm": [
       [
-        -43.375,
-        -110.62,
-        34.278
+        -7.75,
+        34.8,
+        14.499
       ],
       [
-        43.375,
-        -110.62,
-        34.278
+        7.75,
+        34.8,
+        14.499
       ]
     ],
+    "shape": "Oval bowl with two pouring lips and a tapered grip",
+    "interior_ml": 149.0,
+    "rim_center_mm": [
+      0.0,
+      -128.847,
+      41.901
+    ],
+    "rim_normal": [
+      0.0,
+      0.7408046,
+      0.67172059
+    ],
+    "eye_mm": 12.5,
     "example": {
       "name": "IKEA 365+ HJÄLTE Soup ladle",
       "source": "https://www.ikea.com/us/en/p/ikea-365-hjaelte-soup-ladle-stainless-steel-black-40580974/"
@@ -9100,6 +9174,64 @@
     "example": {
       "name": "IKEA SKUGGSTUBB Mug",
       "source": "https://www.ikea.com/us/en/p/skuggstubb-mug-mixed-colors-brown-green-30594716/"
+    }
+  },
+  "pbr_soup_ladle": {
+    "model": "pbr_soup_ladle",
+    "object_type": "soup_ladle",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      105.4,
+      323.85,
+      78.64
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 214.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "stainless steel",
+      "soft grip"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 20.9,
+    "grip_height_mm": 12.517,
+    "grip_points_mm": [
+      [
+        -10.45,
+        44.075,
+        12.517
+      ],
+      [
+        10.45,
+        44.075,
+        12.517
+      ]
+    ],
+    "shape": "Deep bowl with two pouring lips and a ribbed grip",
+    "interior_ml": 177.7,
+    "nominal_ml": 177.44,
+    "rim_center_mm": [
+      0.0,
+      -118.351,
+      43.28
+    ],
+    "rim_normal": [
+      0.0,
+      0.82015188,
+      0.57214587
+    ],
+    "eye_mm": 10.8,
+    "example": {
+      "name": "OXO Stainless Steel Ladle",
+      "source": "https://www.oxo.com/stainless-steel-ladle.html"
     }
   },
   "pbr_stainless_stockpot": {

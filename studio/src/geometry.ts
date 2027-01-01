@@ -24,8 +24,24 @@ export function motionMatrix(joint: Joint, fraction: number) {
 
 // The exported rings describe the exterior of the same convex pieces used
 // by the native solver. Adjacent pieces share their end faces.
-export type Stamp = { strips_mm: number[][][] };
+export type Stamp =
+  { strips_mm: number[][][] } | { vertices_mm: number[]; faces: number[] };
 function loftGeometry(part: Part, loft: Loft | Stamp) {
+  if ("vertices_mm" in loft) {
+    // The hollow pressing, pierced eye and stem use separate convex hulls.
+    const xyz = loft.vertices_mm;
+    const positions = new Float32Array(xyz.length);
+    for (let i = 0; i < xyz.length; i += 3) {
+      positions[i] = xyz[i] / 1000 - part.center[0];
+      positions[i + 1] = xyz[i + 2] / 1000 - part.center[2];
+      positions[i + 2] = part.center[1] - xyz[i + 1] / 1000;
+    }
+    const result = new T.BufferGeometry();
+    result.setAttribute("position", new T.BufferAttribute(positions, 3));
+    result.setIndex(loft.faces);
+    result.computeVertexNormals();
+    return result;
+  }
   const sides = "strips_mm" in loft ? 4 : loft.sides;
   const vertices: number[] = [];
   const faces: number[] = [];

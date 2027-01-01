@@ -31,7 +31,7 @@ lift.reset()
 
 The [inspection table](reviews/glassware.csv) records the source, measurements, contact heights and SHA-256 digests for each model. The model tests check guided lifting, release, a free probe settling on the inner floor, and a short hold and tip with particles.
 
-With the fast RoboPhysics kernels installed, the [pour example](../examples/pour_glass.py) checks all sizes against a free receiving bowl. An ideal hand holds the source for a second, lifts it and tips it over the bowl. Only the glass follows a prescribed path. The script checks particle counts after complete steps and reports how much reached the bowl. Its contact margin and pressure bound apply to this demonstration only.
+Choose **Pour water** in Models to [inspect each recorded pour](water.md). With the fast RoboPhysics kernels installed, the [pour example](../examples/pour_glass.py) checks all sizes against a free receiving bowl. An ideal hand holds the source for a second, lifts it and tips it over the bowl. Only the glass follows a prescribed path. The script checks particle counts after complete steps and reports how much reached the bowl. Its contact margin and pressure bound apply to this demonstration only.
 
 The fill height sets a particle grid with a clearance at each wall. The starting particle volume can be much smaller than the nominal rating. Transfer amounts depend on grid spacing and motion. Abrupt torque on a free glass after a long hold can exceed the solver's stability limits.
 

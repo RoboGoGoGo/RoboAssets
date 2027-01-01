@@ -4778,7 +4778,7 @@ pbr_kitchen_shears,pbr_kitchen_shears,kitchen_essentials,free,,0,pass,,kitchen,p
 pbr_swivel_peeler,pbr_swivel_peeler,kitchen_essentials,free,,0,pass,,kitchen,products,9856,0,4,4,4,0,,0,0
 pbr_garlic_press,pbr_garlic_press,kitchen_essentials,free,,0,pass,,kitchen,products,18348,0,2,2,2,0,,0,0
 pbr_balloon_whisk,pbr_balloon_whisk,kitchen_essentials,free,,0,pass,,kitchen,products,16880,0,3,3,3,0,,0,0
-pbr_soup_ladle,pbr_soup_ladle,kitchen_essentials,free,,0,pass,,kitchen,products,15884,0,3,3,3,0,,0,0
+pbr_soup_ladle,pbr_soup_ladle,kitchen_essentials,free,,0,pass,,kitchen,products,25824,0,3,3,3,0,,0,0
 pbr_silicone_spatula,pbr_silicone_spatula,kitchen_essentials,free,,0,pass,,kitchen,products,6780,0,4,4,4,0,,0,0
 pbr_serving_tongs,pbr_serving_tongs,kitchen_essentials,free,,0,pass,,kitchen,products,7428,0,3,3,3,0,,0,0
 pbr_measuring_spoons,pbr_measuring_spoons,kitchen_essentials,free,,0,pass,,kitchen,products,10876,0,6,6,2,0,,0,0
@@ -5502,7 +5502,7 @@ pbr_knorrhane_spoon,pbr_knorrhane_spoon,cooking_tools,free,,0,pass,,kitchen,prod
 pbr_koncis_steel_turner,pbr_koncis_steel_turner,cooking_tools,free,,0,pass,,kitchen,products,3116,0,2,2,2,0,,0,0
 pbr_huldhet_walnut_turner,pbr_huldhet_walnut_turner,cooking_tools,free,,0,pass,,kitchen,products,3116,0,1,1,1,0,,0,0
 pbr_knorrhane_cooking_spoon,pbr_knorrhane_cooking_spoon,cooking_tools,free,,0,pass,,kitchen,products,2416,0,2,2,2,0,,0,0
-pbr_ikea_365_hjalte_soup_ladle,pbr_ikea_365_hjalte_soup_ladle,cooking_tools,free,,0,pass,,kitchen,products,2560,0,2,2,2,0,,0,0
+pbr_ikea_365_hjalte_soup_ladle,pbr_ikea_365_hjalte_soup_ladle,cooking_tools,free,,0,pass,,kitchen,products,20928,0,3,3,3,0,,0,0
 pbr_finmat_spatula,pbr_finmat_spatula,cooking_tools,free,,0,pass,,kitchen,products,3776,0,3,3,3,0,,0,0
 pbr_vardagen_tongs,pbr_vardagen_tongs,cooking_tools,free,,0,pass,,kitchen,products,3712,0,2,2,2,0,,0,0
 pbr_tillampad_grill_tongs,pbr_tillampad_grill_tongs,cooking_tools,free,,0,pass,,kitchen,products,3884,0,2,2,2,0,,0,0
@@ -8130,7 +8130,7 @@ ikea_00578195,ikea_00578195,bake_and_prep,free,,0,pass,,kitchen,products,3464,0,
 ikea_70599670,ikea_70599670,cooking_tools,free,,0,pass,,kitchen,products,3464,0,4,4,4,0,,0,0
 ikea_50522064,ikea_50522064,cooking_tools,free,,0,pass,,kitchen,products,1364,0,2,2,2,0,,0,0
 ikea_70578205,ikea_70578205,kitchen_essentials,free,,0,pass,,kitchen,products,16880,0,3,3,3,0,,0,0
-ikea_40581474,ikea_40581474,cooking_tools,free,,0,pass,,kitchen,products,2560,0,2,2,2,0,,0,0
+ikea_40581474,ikea_40581474,cooking_tools,free,,0,pass,,kitchen,products,21168,0,4,4,4,0,,0,0
 ikea_10522061,ikea_10522061,cooking_tools,free,,0,pass,,kitchen,products,2416,0,2,2,2,0,,0,0
 ikea_90581476,ikea_90581476,cooking_tools,free,,0,pass,,kitchen,products,1364,0,2,2,2,0,,0,0
 ikea_00619025,ikea_00619025,cooking_tools,free,,0,pass,,kitchen,products,2560,0,2,2,2,0,,0,0

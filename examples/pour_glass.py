@@ -20,6 +20,10 @@ def pour(name, record=None):
         raise ValueError("Expected a Picardie glass")
     glass = ra.load(name, fidelity="L3")
     height = glass.bounds[1, 2]
+    # In the tall glass the extra head of water concentrates markers at
+    # the foot. Separate them on every substep and leave a 1.5 mm setback.
+    tall = name == "picardie_highball"
+    spacing = ra.ParticleSpacing(1.08, 0.82, 1, 0.0015) if tall else ra.ParticleSpacing()
     scene = ra.LiquidScene(
         [
             ra.Place("glass", glass, (-0.139, 0, 0)),
@@ -29,22 +33,23 @@ def pour(name, record=None):
         origin=(-0.25, -0.145, 0),
         cells=(50, 29, 34),
         dx=0.01,
+        spacing=spacing,
     )
-    # Local numerical settings for a held, thin-walled vessel. Limit the
-    # contact band inside the glass. Use one vessel height of hydrostatic
-    # pressure as the scale for the solver's tensile stress bound.
+    # Keep the contact band smaller than half a grid cell in the thin glass.
     scene.water.mesh_margin = 0.45 * scene.dx
-    scene.water.tensile_limit = 1000 * 9.81 * height
-    cup = scene.bodies[0]
-    rest = cup.position.copy()
+    if tall:
+        scene.water.tensile_limit = 800.0
+    rest = scene.bodies[0].position.copy()
     dt = 0.0002
     initial = scene.volumes()[0]["glass"]
     if record:
         record(scene, 0.0)
-    for i in range(round(2.7 / dt)):
+
+    def hold(bodies, seconds):
+        cup = bodies[0]
         # Wait one second to verify containment. Lift clear of the counter,
         # move over the bowl, then ease into the pour and let the water settle.
-        t = i * dt - 1.0
+        t = seconds - 1.0
         lift, v = _ramp(t, 0.49)
         move, m = _ramp(t - 0.27, 0.55)
         turn, w = _ramp(t - 0.64, 0.61)
@@ -56,7 +61,11 @@ def pour(name, record=None):
         cup.angular_momentum[:] = cup.rotation @ (
             cup.mass * cup.solid.inertia * (cup.rotation.T @ [0, 2.45 * w, 0])
         )
-        scene.step(dt)
+
+    hold(scene.bodies, 0.0)
+    for i in range(round(3.30 / dt)):
+        scene.step(dt, grip=hold)
+        t = scene.time - 1.0
         if (i + 1) % 50:
             continue
         volumes, outside = scene.volumes()
