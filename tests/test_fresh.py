@@ -31,6 +31,7 @@ REVIEWED = (
     "beetroot",
     "kohlrabi",
     "eggplant",
+    "chestnut_mushroom",
 )
 
 

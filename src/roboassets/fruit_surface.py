@@ -12,6 +12,7 @@ from . import (
     citrus_surface,
     eggplant_surface,
     fruit_skin,
+    mushroom_surface,
     pome_surface,
     root_surface,
     stone_surface,
@@ -23,6 +24,7 @@ from .surface_maps import deform, unwrap
 _SOUR_CITRUS = ("lemon", "lime")
 # Shape and paint have to agree about the location of each stalk and seam.
 _SURFACES = {
+    "chestnut_mushroom": (mushroom_surface.bend, mushroom_surface.skin),
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
@@ -46,6 +48,8 @@ def _skin(spec, part, coarse):
         profile = citrus_surface.profile(spec, part)
     elif spec.food in ("radish", "beetroot"):
         profile = root_surface.profile(spec, part)
+    elif spec.food == "chestnut_mushroom":
+        profile = mushroom_surface.profile(spec, part)
     if not coarse:
         profile = fruit_skin.smooth(profile)
     xyz, faces, normals, uv, distance, path = unwrap(profile, 36 if coarse else 96)
@@ -105,11 +109,18 @@ def _paint(spec, color, distance, path):
     level = (np.interp(v, distance, z) - min(z)) / np.ptp(z)
     angle = tau * u
 
-    def noise(nx, ny):
+    def noise(nx, ny, *, planar=False):
+        # Use Cartesian sampling for flat cuts and broad caps. A UV
+        # stripe at every longitude would converge to a star at the pole.
+        if planar:
+            u0 = 0.5 + 0.499 * rho * np.cos(angle)
+            v0 = 0.5 + 0.499 * rho * np.sin(angle)
+        else:
+            u0, v0 = u, v
         field = rng.standard_normal((ny + 1, nx))
-        x = (u * nx).astype(int)
-        y = (v * ny).astype(int)
-        sx, sy = u * nx - x, v * ny - y
+        x = (u0 * nx).astype(int)
+        y = (v0 * ny).astype(int)
+        sx, sy = u0 * nx - x, v0 * ny - y
         fx, fy = sx * sx * (3 - 2 * sx), sy * sy * (3 - 2 * sy)
         next_x = (x + 1) % nx
         low = field[y, x] * (1 - fx) + field[y, next_x] * fx
@@ -153,8 +164,6 @@ def _paint(spec, color, distance, path):
         scar = 0  # Both ends have a textured scar above.
     if spec.food == "cantaloupe":
         scar = np.where(top, 0.119, 0.058)
-    elif spec.food == "chestnut_mushroom":
-        scar = 0
     elif spec.food == "kiwi":
         scar = np.where(top, 0.18, 0.063)
     elif spec.food == "butternut_squash":
@@ -286,23 +295,6 @@ def _market_skin(spec, coordinates, fields, maps):
         glaze(np.maximum(z**9, (1 - z) ** 8) * (0.37 + 0.19 * streak), (128, 102, 53))
         if spec.key == "honeynut":
             glaze(z**5 * (0.37 * streak + 0.38 * cloud), (75, 89, 35))
-    elif spec.food == "chestnut_mushroom":
-        stem = below & (r < 0.36)
-        collar = below & ~stem
-        fibers = noise(146, 12)
-        glaze(stem.astype(float), (230, 215, 186))
-        shade += 0.075 * fibers * stem
-        relief += 0.17 * fibers * stem
-        if spec.shape == "open_cap":
-            gills = np.cos(a * 104 + 0.34 * fleck)
-            glaze(collar.astype(float), (80, 47, 38))
-            shade += 0.34 * gills * collar
-            relief += 0.52 * gills * collar
-        else:
-            glaze(0.92 * collar, (185, 145, 108))
-        glaze(np.maximum(0, 0.3 * fleck + 0.11 * grain - 0.25) * ~below, (233, 201, 166))
-        shade += 0.026 * grain + 0.054 * fleck
-        relief += 0.087 * grain
     else:
         raise ValueError(f"Missing produce material for {spec.food!r}")
 

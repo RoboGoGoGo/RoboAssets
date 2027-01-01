@@ -91,6 +91,19 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Chestnut mushrooms from above and below</summary>
+
+![Small closed button and larger open cap at their modeled sizes](reviews/chestnut_mushroom.webp)
+
+[Inspect in Models](http://localhost:3019/?id=chestnut_mushroom). The [Mushroom Council](https://www.mushroomcouncil.com/mushroom-101/varieties/crimini/) shows the brown button. [Australian Mushrooms](https://www.australianmushrooms.com.au/tips-tricks-facts/) shows an intact pale veil on Swiss browns and exposed gills on a larger portabella. The latter guided the open underside only.
+
+<img src="reviews/brown_button-under.webp" alt="Closed membrane with a short cut stem" width="40%"> <img src="reviews/brown_cap-under.webp" alt="Dark gills under the pale edge of the open mushroom" width="49%">
+
+The recessed cap and ring on the open stem are modeled in the mesh. Color and normal maps give the individual gills their ridges. The collision hull spans the recess, so grip the sides. Neither mushroom supports hooking a finger under the cap.
+
+</details>
+
 ### Eggplants and winter squash
 
 ![The original eggplant beside two replacements, followed by the original squash and two replacements](market-squash.webp)
