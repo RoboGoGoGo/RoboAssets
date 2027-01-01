@@ -3,7 +3,7 @@
 from math import dist
 
 from . import captures
-from .collection import dough_whisk, infuser, locking_tongs
+from .collection import dough_whisk, infuser
 from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
@@ -11,6 +11,7 @@ from .collection.pans import PANS, SKILLET
 from .collection.parts import STOCK
 from .collection.peelers import PEELERS
 from .collection.scoops import SCOOPS, scoop_info
+from .collection.tongs import TONGS
 from .collection.tool_contact import TOOLS, scale
 from .collection.whisks import WHISKS
 from .fresh import alternatives, specimen_info
@@ -187,7 +188,7 @@ def item_info(asset):
     # Only the stock size of the lever scoop has an articulated release rig.
     if "eject" in actions and asset.name in SCOOPS and factor != 1:
         actions.remove("eject")
-    if asset.name == locking_tongs.OXO and factor != 1:
+    if asset.name in TONGS and factor != 1:
         actions = [k for k in actions if k in ("grasp", "place")]
     materials = list(DETAILS.get(asset.name, {}).get("materials", entry.materials))
     if pan:
@@ -213,9 +214,7 @@ def item_info(asset):
             else {}
         ),
         **(
-            locking_tongs.metadata(factor)
-            if factor is not None and asset.name == locking_tongs.OXO
-            else {}
+            TONGS[asset.name].metadata(factor) if factor is not None and asset.name in TONGS else {}
         ),
         **(
             infuser.metadata(factor)

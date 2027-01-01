@@ -909,57 +909,76 @@ test("IDEALISK keeps its three pivots aligned through a two-pad squeeze", async 
   assembly.dispose();
 });
 
-test("OXO tongs use one pivot, two pads and a free tomato in each transfer", async () => {
-  const name = "pbr_serving_tongs";
-  const { asset, assembly } = await instantiate(name);
-  const test = tongsTest(name, asset.model);
-  assert(test && !tongsTest(name, { ...asset.model, parts: [] }));
-  const raw = readFileSync("public/tools/" + name + ".zip");
-  const invalid = Buffer.from(raw);
-  invalid[100] ^= 1;
-  await assert.rejects(decodeTongs(test, asset.glb, invalid), /does not match/);
-  await assert.rejects(
-    decodeTongs(test, load("ikea_46956800").glb, raw),
-    /does not match/,
-  );
-  const runs = await decodeTongs(test, asset.glb, raw);
-  assert.equal(runs.size, 12);
-  assert.equal(test.default, "campari");
-  for (const [key, t] of runs) {
-    const item = t.trials.find((i) => i.key === key);
-    const mesh = readFileSync("public/produce/" + key + ".glb");
-    assert.equal(createHash("sha256").update(mesh).digest("hex"), item.surface);
-    const { scene } = await new GLTFLoader()
-      .register(() => ({
-        name: "geometryOnly",
-        loadTexture: async () => new T.Texture(),
-      }))
-      .parseAsync(new Uint8Array(mesh).buffer, "");
-    assembly.setTongs(t, scene);
-    const all = assembly.group.children.filter(
-      (n) => n.name === "tongs_fixture",
+for (const name of ["pbr_serving_tongs", "pbr_tillampad_grill_tongs"])
+  test(`${name} uses one pivot, two pads and a free tomato in each transfer`, async () => {
+    const { asset, assembly } = await instantiate(name);
+    const test = tongsTest(name, asset.model);
+    assert(test && !tongsTest(name, { ...asset.model, parts: [] }));
+    const raw = readFileSync("public/tools/" + name + ".zip");
+    const invalid = Buffer.from(raw);
+    invalid[100] ^= 1;
+    await assert.rejects(
+      decodeTongs(test, asset.glb, invalid),
+      /does not match/,
     );
-    assert.equal(all.length, 1);
-    const [fixture] = all;
-    for (const frame of [0, 40, 120, 195, 278, 400]) {
-      assembly.apply({ ...rest, toolFrame: frame, toolVariety: key });
-      assert(fixture.visible);
-      const r = t.samples[frame];
-      const anchor = vector(r.slice(0, 3));
-      const transform = tongsMotion(t, frame);
-      for (const joint of [t.links.left, t.links.right]) {
-        const pivot = vector(joint.pivot).applyMatrix4(
-          transform(joint.members[0]),
-        );
-        near(pivot.distanceTo(anchor), 0, 1e-7);
+    await assert.rejects(
+      decodeTongs(test, load("ikea_46956800").glb, raw),
+      /does not match/,
+    );
+    const runs = await decodeTongs(test, asset.glb, raw);
+    assert.equal(runs.size, 12);
+    assert.equal(test.default, "campari");
+    for (const [key, t] of runs) {
+      const item = t.trials.find((i) => i.key === key);
+      const mesh = readFileSync("public/produce/" + key + ".glb");
+      assert.equal(
+        createHash("sha256").update(mesh).digest("hex"),
+        item.surface,
+      );
+      const { scene } = await new GLTFLoader()
+        .register(() => ({
+          name: "geometryOnly",
+          loadTexture: async () => new T.Texture(),
+        }))
+        .parseAsync(new Uint8Array(mesh).buffer, "");
+      assembly.setTongs(t, scene);
+      const all = assembly.group.children.filter(
+        (n) => n.name === "tongs_fixture",
+      );
+      assert.equal(all.length, 1);
+      const [fixture] = all;
+      const driver = fixture.getObjectByName("lock_driver");
+      const wire = name === "pbr_tillampad_grill_tongs";
+      assert.equal(driver.children.length, wire ? 2 : 1);
+      if (wire) {
+        near(driver.children[0].position.z, -t.collar.offset);
+        near(driver.children[1].position.z, t.collar.offset);
       }
-      near(scene.position.distanceTo(vector(r.slice(9, 12))), 0);
-      near(scene.quaternion.length(), 1);
-      if (frame === 195) near(scene.position.y, 0.065, 0.0004);
-      if (frame === 400) near(scene.position.x, 0.105, 0.0005);
+      for (const frame of [0, 40, 120, 195, 278, 400]) {
+        assembly.apply({ ...rest, toolFrame: frame, toolVariety: key });
+        assert(fixture.visible);
+        const r = t.samples[frame];
+        const anchor = vector(r.slice(0, 3));
+        near(driver.position.x, r[0]);
+        near(driver.position.y, r[2] + (wire ? t.collar.z : 0));
+        near(
+          driver.position.z,
+          -r[1] - (wire ? t.collar.y - r[8] : t.eye + r[8]),
+        );
+        const transform = tongsMotion(t, frame);
+        for (const joint of [t.links.left, t.links.right]) {
+          const pivot = vector(joint.pivot).applyMatrix4(
+            transform(joint.members[0]),
+          );
+          near(pivot.distanceTo(anchor), 0, 1e-7);
+        }
+        near(scene.position.distanceTo(vector(r.slice(9, 12))), 0);
+        near(scene.quaternion.length(), 1);
+        if (frame === 195) near(scene.position.y, 0.065, 0.0004);
+        if (frame === 400) near(scene.position.x, 0.105, 0.0005);
+      }
+      assembly.apply(rest);
+      assert(!fixture.visible);
     }
-    assembly.apply(rest);
-    assert(!fixture.visible);
-  }
-  assembly.dispose();
-});
+    assembly.dispose();
+  });

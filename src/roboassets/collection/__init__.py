@@ -138,11 +138,12 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import cheese_planes, dough_whisk, infuser, ladles, locking_tongs, scoops, whisks
+    from . import cheese_planes, dough_whisk, infuser, ladles, scoops, whisks
     from .peelers import PEELERS
+    from .tongs import TONGS
 
-    if name == locking_tongs.OXO:
-        return locking_tongs.recipe()
+    if name in TONGS:
+        return TONGS[name].recipe()
     if name in PEELERS:
         return PEELERS[name].recipe()
     if name == infuser.IDEALISK:
@@ -180,7 +181,11 @@ def recipe(name):
 
             cls = Access if variant.basis in ACCESS200 else Cabinet
             return ikea.fixture(name, cls, ARTICULATED[name][2])
-        if variant.basis in whisks.WHISKS or variant.basis == dough_whisk.VARDAGEN:
+        if (
+            variant.basis in whisks.WHISKS
+            or variant.basis == dough_whisk.VARDAGEN
+            or variant.basis in TONGS
+        ):
             # These presets were fitted to the original envelopes.
             from .tool_contact import recorded
 

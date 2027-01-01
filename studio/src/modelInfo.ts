@@ -13,6 +13,7 @@ export type ModelInfo = {
   interior_ml?: number;
   eye_mm?: number;
   jaw_gap_mm?: number;
+  units_per_pack?: number;
   basket?: {
     diameter_mm: number;
     wire_mm: number;

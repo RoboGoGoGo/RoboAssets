@@ -14258,7 +14258,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_ikea_365_hjalte_soup_ladle` | 94.8 × 340 × 75.5 | 155 | free | — | kitchen | grasp, place, fill, pour | — | [IKEA 365+ HJÄLTE Soup ladle](https://www.ikea.com/us/en/p/ikea-365-hjaelte-soup-ladle-stainless-steel-black-40580974/) |
 | `pbr_finmat_spatula` | 76 × 20 × 330 | 180 | free | — | kitchen | grasp, place | — | [IKEA FINMAT Spatula](https://www.ikea.com/us/en/p/finmat-spatula-stainless-steel-00578384/) |
 | `pbr_vardagen_tongs` | 64 × 31 × 308 | 155 | free | — | kitchen | grasp, place | — | [IKEA VARDAGEN Tongs](https://www.ikea.com/us/en/p/vardagen-tongs-stainless-steel-beech-90581508/) |
-| `pbr_tillampad_grill_tongs` | 64 × 31 × 182 | 25 | free | — | kitchen | grasp, place | — | [IKEA TILLÄMPAD Tongs](https://www.ikea.com/us/en/p/tillaempad-tongs-stainless-steel-90578209/) |
+| `pbr_tillampad_grill_tongs` | 25.1 × 180.17 × 21.08 | 25 | free | — | kitchen | grasp, place, unlock, squeeze, pinch, lock | — | [IKEA TILLÄMPAD Tongs](https://www.ikea.com/us/en/p/tillaempad-tongs-stainless-steel-90578209/) |
 | `pbr_prickig_microwave_lid` | 254 × 254 × 101 | 130 | free | — | kitchen | grasp, place | — | [IKEA PRICKIG Microwave lid](https://www.ikea.com/us/en/p/prickig-microwave-lid-gray-70186090/) |
 | `pbr_lamplig_pot_stand` | 508 × 278 × 22 | 360 | free | — | kitchen | grasp, place | — | [IKEA LÄMPLIG Trivet](https://www.ikea.com/us/en/p/laemplig-trivet-stainless-steel-30111087/) |
 | `pbr_klockren_disc_lid` | 210 × 210 × 24 | 165 | free | — | kitchen | grasp, place | — | [IKEA KLOCKREN Universal lid](https://www.ikea.com/us/en/p/klockren-universal-lid-set-of-3-silicone-10578128/) |

@@ -427,15 +427,19 @@ export async function createViewer(
     if (current?.toolFrame !== undefined) {
       if (tongs) {
         // Fit the full stroke, including the retracted lock and widest tomato.
+        const short = "collar" in tongs;
         const compact = canvas.clientWidth < 540;
         const clear =
           1 - (compact ? 116 : 84) / Math.max(1, canvas.clientHeight);
         target
-          .set(0.0525, compact ? 0.065 : 0.052, -0.046)
+          .set(0.0525, compact ? 0.065 : 0.052, short ? -0.058 : -0.046)
           .applyMatrix4(group.matrixWorld);
         distance =
           (scale / tan) *
-          Math.max(0.23 / camera.aspect, 0.162 / Math.max(0.44, clear));
+          Math.max(
+            (short ? 0.19 : 0.23) / camera.aspect,
+            (short ? 0.158 : 0.162) / Math.max(0.44, clear),
+          );
       }
       if (squeezing) {
         // The top controls cover the centre of the viewport on phones.

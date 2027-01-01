@@ -10235,6 +10235,69 @@
       "source": "https://www.oxo.com/swivel-peeler-349.html"
     }
   },
+  "pbr_tillampad_grill_tongs": {
+    "model": "pbr_tillampad_grill_tongs",
+    "object_type": "tongs",
+    "family": "cooking_tools",
+    "size_mm": [
+      25.1,
+      180.17,
+      21.08
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 25.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "unlock",
+      "squeeze",
+      "pinch",
+      "lock"
+    ],
+    "materials": [
+      "stainless steel",
+      "polyamide"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 20.3,
+    "grip_height_mm": 8.306,
+    "grip_points_mm": [
+      [
+        -10.15,
+        -18.234,
+        8.306
+      ],
+      [
+        10.15,
+        -18.234,
+        8.306
+      ]
+    ],
+    "shape": "Serving tongs with a sliding wire collar and scalloped tips",
+    "units_per_pack": 2,
+    "jaw_gap_mm": 1.686,
+    "mechanism": {
+      "joint": "release",
+      "fidelity": "L2",
+      "travel_mm": 82.89,
+      "open_gap_mm": 85.293,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "travel_rad": 0.31625366046137254,
+      "spring_return": true
+    },
+    "example": {
+      "name": "IKEA TILLÄMPAD Tongs",
+      "source": "https://www.ikea.com/us/en/p/tillaempad-tongs-stainless-steel-90578209/"
+    }
+  },
   "pbr_vardagen_casserole": {
     "model": "pbr_vardagen_casserole",
     "object_type": "casserole",

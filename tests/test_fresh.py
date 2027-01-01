@@ -740,3 +740,16 @@ def test_whole_fruit_surface_and_guided_grasp(item):
     assert frames[280].height == pytest.approx(0.08)
     assert frames[-1].state == "released" and frames[-1].height == 0
     assert grip.reset() == frames[0]
+
+
+@pytest.mark.parametrize("specimen", ra.alternatives("tomato"), ids=lambda entry: entry.key)
+def test_tomato_contact_follows_the_equator_and_replays_earlier_polygons(specimen):
+    asset = specimen.build()
+    assert asset.radial.sides == 32
+    error_mm = specimen.diameter_mm / 2 * (1 - np.cos(np.pi / asset.radial.sides))
+    assert error_mm < 0.224
+    old = replace(asset, radial=replace(asset.radial, sides=16))
+    data = ra.ggg.dumps(old, inline=True)
+    assert ra.ggg.loads(data) == old
+    with pytest.raises(ValueError, match="Specimen"):
+        replace(asset, radial=replace(asset.radial, sides=12))

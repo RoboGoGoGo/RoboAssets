@@ -77,13 +77,13 @@ test("every independent option resolves to one existing full-size mesh", () => {
       });
     }
   }
-  assert.equal(positions, 16680);
+  assert.equal(positions, 16720);
   assert.equal(rotations, 2540);
   assert.deepEqual(
     new Set([...models, ...saved]),
     new Set(Object.keys(kitchenItems)),
   );
-  assert.equal(models.size, 376);
+  assert.equal(models.size, 377);
   assert.equal(saved.size, 9);
   for (const id of Object.keys(kitchenItems))
     assert.equal(
@@ -115,7 +115,7 @@ test("model examples pin an exact object and return to its model page", () => {
   }
   assert.equal(
     count + Object.keys(freshSlots).filter((id) => id in kitchenItems).length,
-    376,
+    377,
   );
   for (const item of Object.values(produce)) {
     assert.equal(

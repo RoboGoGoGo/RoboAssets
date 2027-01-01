@@ -94,7 +94,7 @@ def profile(spec):
     )
 
 
-def _hull(points):
+def _hull(points, sides):
     """Outside envelope of the meridian, preserving the true support and equator."""
     foot = max(r for r, z in points if z == 0)
     rows = [(0, foot)]
@@ -110,7 +110,7 @@ def _hull(points):
                 break
             rows.pop()
         rows.append((z, radius))
-    return Radial(foot, tuple((z, r, 0) for z, r in rows[1:]), sides=16)
+    return Radial(foot, tuple((z, r, 0) for z, r in rows[1:]), sides=sides)
 
 
 # Projection above the body and footprint are deliberately separate. A short
@@ -182,7 +182,9 @@ def components(spec):
             Site(key + "_side", "skin", ("grasp",), (sign, 0, 2 * grip / h - 1))
             for key, sign in (("left", -1), ("right", 1))
         )
-        hull = _hull(points)
+        # On the largest tomato a 16-gon misses almost a millimetre of
+        # skin at a scalloped tong contact. Bound the chord error at 0.224 mm.
+        hull = _hull(points, 32 if spec.food == "tomato" else 16)
     proxy = Part(
         "proxy",
         (0, 0, h / 2),

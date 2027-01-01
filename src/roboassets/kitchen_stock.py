@@ -7,7 +7,8 @@ from math import pi
 from zlib import crc32
 
 from .collection.pans import PANS
-from .collection.tool_contact import GRIP_POSITIVE_Y
+from .collection.serving_tongs import TILLAMPAD
+from .collection.tool_contact import GRIP_POSITIVE_Y, TOOLS
 from .grip import _variant_contacts
 from .kitchen_scans import mug_yaw, scan_choices
 from .library import load
@@ -270,7 +271,14 @@ def _storage(p):
 
     if p.asset.name == "drawers":
         yield on("drawer_2_bottom", -0.124, -0.08, "dinner_fork butter_spreader lemon_zester")
-        yield on("drawer_2_bottom", -0.050, -0.08, "butter_spreader dinner_fork toast_tongs", 1)
+        yield on(
+            "drawer_2_bottom",
+            -0.050,
+            -0.08,
+            "butter_spreader dinner_fork toast_tongs",
+            1,
+            variants=(TILLAMPAD,),
+        )
         yield on(
             "drawer_2_bottom",
             0.035,
@@ -296,7 +304,7 @@ def _storage(p):
             "oxo_11280100 pbr_ikea_365_hjalte_soup_ladle",
             1,
             saved_only="slotted_spatula pasta_server",
-            variants=model_alternatives("pbr_ikea_365_hjalte_soup_ladle"),
+            variants=(*model_alternatives("pbr_ikea_365_hjalte_soup_ladle"), TILLAMPAD),
         )
         yield on(
             "drawer_1_bottom",
@@ -354,7 +362,7 @@ def _storage(p):
 
 # Free space at the authored origin in local axes. The type supplies candidates,
 # the room supplies the clearance. No scaling or inferred grasp permissions.
-_VARIANT_SPACE_MM = {"sponge": (112, 126, 36)}
+_VARIANT_SPACE_MM = {"sponge": (112, 126, 36), "toast_tongs": (55, 204, 31)}
 
 
 def _variants(places, place):
@@ -380,13 +388,17 @@ def _variants(places, place):
     if place.asset.name in ("slotted_spatula", "pbr_balloon_whisk"):
         for name in (*model_alternatives("pbr_balloon_whisk"), *models_for("dough_whisk")):
             yield replace(place, asset=article(name))
+    if place.asset.name == "slotted_spatula":
+        yield replace(place, asset=article(TILLAMPAD))
     if place.asset.name == "pbr_swivel_peeler":
         for name in model_alternatives(place.asset.name):
             yield replace(place, asset=article(name))
     space = _VARIANT_SPACE_MM.get(place.asset.name)
     if space:
         for name in model_alternatives(place.asset.name):
-            asset = _variant_contacts(load(name))
+            # A utensil can also be stocked directly in a drawer. Use the
+            # same full contact geometry in both locations.
+            asset = article(name) if name in TOOLS else _variant_contacts(load(name))
             lo, hi = asset.bounds * 1000
             if (
                 asset.movable

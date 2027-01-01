@@ -125,7 +125,7 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 ### Test the physics of one asset
 
-Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,808 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
+Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,807 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
 
 Try **Grip test** on the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Press **Lift** at 10 N per jaw, then at 1 N. The first trial lifts the mallet. In the second the pads lose contact. [Compare the available tests](docs/README.md#choose-a-test) or [run the lift in Python](#test-grip-force-and-slip).
 
@@ -281,7 +281,7 @@ Use [VARDAGEN](http://localhost:3019/?id=pbr_vardagen_dough_whisk) for a [dough 
 
 [Compare two cheese planes](docs/cheese-planes.md) and watch a pre-cut strip pass through the blade opening on [Franmara](http://localhost:3019/?id=cheese_plane) and [KONCIS](http://localhost:3019/?id=pbr_koncis_cheese_plane).
 
-Choose **Tongs test** on the [OXO 9-inch tongs](http://localhost:3019/?id=pbr_serving_tongs) to switch between twelve tomatoes. The [guided transfers](docs/locking-tongs.md) use the same stock models as the kitchen. Change the variety to see how the jaws close around each shape.
+Choose **Tongs test** on the [OXO](http://localhost:3019/?id=pbr_serving_tongs) or [IKEA TILLÄMPAD](http://localhost:3019/?id=pbr_tillampad_grill_tongs) tongs to switch between twelve tomatoes. The [guided transfers](docs/locking-tongs.md) use the same stock models as the kitchen. Change the variety to see how the jaws close around each shape.
 
 Choose **Squeeze test** on the [IDEALISK tea infuser](http://localhost:3019/?id=ikea_46956800). Watch the spring-loaded baskets release 32 simulated tea clumps into a glass, or [pick a different glass in Python](docs/infuser.md).
 

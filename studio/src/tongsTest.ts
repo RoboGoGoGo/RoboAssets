@@ -112,21 +112,34 @@ export function makeTongs(t: TongsRun, fruit: T.Object3D) {
   const pad = new RoundedBoxGeometry(2 * w, 2 * h, 2 * d, 3, 0.00045);
   const a = new T.Mesh(pad, finish),
     b = new T.Mesh(pad, finish);
-  const peg = new T.Mesh(
-    new T.CylinderGeometry(t.radius, t.radius, 0.016, 40),
-    finish,
-  );
-  root.add(fruit, a, b, peg);
+  const driver = new T.Group();
+  driver.name = "lock_driver";
+  if ("collar" in t) {
+    const [x, y, z] = t.collar.half;
+    const shoe = new RoundedBoxGeometry(2 * x, 2 * z, 2 * y, 2, 0.00012);
+    for (const side of [-1, 1]) {
+      const mesh = new T.Mesh(shoe, finish);
+      mesh.position.z = side * t.collar.offset;
+      driver.add(mesh);
+    }
+  } else {
+    driver.add(
+      new T.Mesh(new T.CylinderGeometry(t.radius, t.radius, 0.016, 40), finish),
+    );
+  }
+  root.add(fruit, a, b, driver);
   function apply(frame?: number) {
     root.visible = frame !== undefined;
     if (frame === undefined) return;
-    // The peg and two pads move with the hinge. The fruit is an independent
+    // The lock driver and pads move with the hinge. The fruit is an independent
     // free body in world coordinates, including after the jaws let go.
     const [x, y, z, , , , da, db, slide, fx, fy, fz, qw, qx, qy, qz] =
       t.samples[frame];
     a.position.set(x - t.wide - w + da, z, -y - t.land);
     b.position.set(x + t.wide + w - db, z, -y - t.land);
-    peg.position.set(x, z, -y - t.eye - slide);
+    if ("collar" in t)
+      driver.position.set(x, z + t.collar.z, -y - t.collar.y + slide);
+    else driver.position.set(x, z, -y - t.eye - slide);
     fruit.position.set(fx, fz, -fy);
     fruit.quaternion.set(qx, qz, -qy, qw).normalize();
     return tongsMotion(t, frame);

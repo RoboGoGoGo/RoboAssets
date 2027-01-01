@@ -4,16 +4,28 @@ The forming coordinates are in millimetres, with the pivot at the origin.
 Positive Y runs from the eye towards the food. The channels nest at the pin.
 """
 
-from dataclasses import replace
 from functools import lru_cache
 from itertools import pairwise
 
 import numpy as np
 
 from ..flatware import _curve
-from ..model import Asset, Joint, Part, Site, Spring
+from ..model import Joint, Part, Spring
 from .forms import _strip, _turn
-from .parts import Model
+from .tong_forms import (
+    Pair,
+    _annulus,
+    _bridge,
+    _closed,
+    _level,
+    _punched,
+    _radial,
+    _round,
+    _seal,
+    mounted,
+    opening,
+    rotate,
+)
 
 OXO = "pbr_serving_tongs"
 MASS = 142
@@ -113,24 +125,6 @@ LIP = (
     (218, 3.17),
     (END, 3.00),
 )
-
-
-def _closed(vertices, faces):
-    # The left part is reflected after forming. Keep normals pointing out.
-    a, b, c = vertices[faces].transpose(1, 0, 2)
-    if np.sum(np.einsum("ij,ij->i", np.cross(a, b), c)) < 0:
-        faces = faces[:, ::-1]
-    return vertices, faces
-
-
-def _seal(outer, inner):
-    """Bridge a folded blank at the hem and at its two cut ends."""
-    n = len(outer[0])
-    points, faces = _strip(np.concatenate([outer, inner[:, ::-1]], axis=1))
-    i = np.arange(n - 1)
-    cross = np.vstack((np.c_[i, i + 1, 2 * n - 1 - i], np.c_[i + 1, 2 * n - 2 - i, 2 * n - 1 - i]))
-    ends = np.vstack((cross[:, ::-1], cross + len(points) - 2 * n))
-    return _closed(points, np.vstack((faces, ends)))
 
 
 def _press(y, side):
@@ -272,33 +266,6 @@ def _handle():
     )
 
 
-def _level(points, z):
-    return np.column_stack((points, np.full(len(points), z)))
-
-
-def _annulus(rings):
-    from .forms import _join
-
-    return _closed(*_join([_strip(np.array([*rings, rings[0]]))]))
-
-
-def _punched(outside, inside, z, t):
-    """Thin stamped steel. Small lands keep the edge highlight local to the cut."""
-    rings = []
-    for side in (-1, 1):
-        f = [outside, 0.959 * outside + 0.041 * inside, 0.048 * outside + 0.952 * inside, inside]
-        rings.extend(_level(p, z + t * side / 2) for p in (f if side == -1 else f[::-1]))
-    return _annulus(rings)
-
-
-def _radial(anchors, phi):
-    xy = np.asarray(anchors)
-    keys = np.arctan2(xy[:, 1], xy[:, 0]) % (2 * np.pi)
-    ks = sorted(zip(keys, np.linalg.norm(xy, axis=1), strict=True))
-    ks = [(ks[-1][0] - 2 * np.pi, ks[-1][1]), *ks, (ks[0][0] + 2 * np.pi, ks[0][1])]
-    return _curve(phi, ks)[:, None] * np.column_stack((np.cos(phi), np.sin(phi)))
-
-
 def _ear(side, face):
     phi = np.arange(96) * np.pi / 48
     boundary = _radial(
@@ -329,11 +296,6 @@ def _ear(side, face):
         face * (8.74 + side * 0.70),
         0.78,
     )
-
-
-def _round(profile):
-    rings = _turn(profile, 48)
-    return _closed(*_strip(rings[:, :, [0, 2, 1]], ends=True))
 
 
 def _pin():
@@ -469,11 +431,6 @@ def sections():
     return pieces
 
 
-def rotate(angle, side):
-    c, s = np.cos(angle), side * np.sin(angle)
-    return np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
-
-
 def released(index, angle, slide):
     v, f = sections()[index]
     if MEMBERS[index] == "release":
@@ -510,34 +467,22 @@ def _mesh(i):
     return place(v), f
 
 
-class Tongs(Model):
-    def __init__(self):
-        super().__init__()
-        self.mass = MASS
-        for i, coat in enumerate(COATS):
-            self.sculpt(coat, _mesh, i)
-        self.grasp(5)
-
-    def asset(self, name, finish_override=None):
-        a = super().asset(name, finish_override)
-        sites = []
-        edge = _press([204], 1)[1][0, -1]
-        for i, key, action, point in (
+@lru_cache
+def recipe():
+    edge = _press([204], 1)[1][0, -1]
+    return Pair(
+        MASS,
+        COATS,
+        _mesh,
+        place,
+        (
             (5, "left_side", "grasp", [-HALF, LAND, 0]),
             (9, "right_side", "grasp", [HALF, LAND, 0]),
             (2, "eye", "unlock", [0, -57.6, 0]),
             (4, "left_jaw", "pinch", edge * [-1, 1, 1]),
             (8, "right_jaw", "pinch", edge),
-        ):
-            part = a.parts[i + 1]
-            rel = (place(point) * 0.001 - part.center) / part.half
-            sites.append(Site(key, part.name, (action,), np.clip(rel, -1, 1)))
-        return replace(a, sites=tuple(sites))
-
-
-@lru_cache
-def recipe():
-    return Tongs()
+        ),
+    )
 
 
 def _panels(levels, side, lanes):
@@ -546,11 +491,6 @@ def _panels(levels, side, lanes):
         faces = np.stack([outer[:, a], outer[:, b], inner[:, b], inner[:, a]], axis=1)
         for i in range(len(levels) - 1):
             yield faces[i : i + 2].reshape(-1, 3)
-
-
-def _bridge(rings):
-    for i in range(len(rings) - 1):
-        yield rings[i : i + 2].reshape(-1, 3)
 
 
 def _palm(side):
@@ -700,13 +640,7 @@ def jaw_gap(angle):
 
 def coordinates(slide, angle):
     """Safe symmetric motion. Press the ring in before opening either arm."""
-    stop = linkage()[0].travel
-    # The decimal metre value and the converted millimetres can differ by one ulp.
-    if abs(slide - stop) <= 1e-12:
-        slide = stop
-    if not (0 <= slide <= stop and 0 <= angle <= ANGLE) or (angle and slide < stop):
-        raise ValueError("Close both jaws before moving the lock")
-    return {"release": slide, "left": angle, "right": angle}
+    return opening(linkage()[0].travel, ANGLE, slide, angle)
 
 
 @lru_cache
@@ -778,12 +712,7 @@ def _fixtures(parts):
 
 @lru_cache
 def squeeze_rig():
-    """Immobilize the central pin. Both arms and the lock remain movable."""
-    a = recipe().asset(OXO)
-    parts = [replace(p, link=k) for p, k in zip(a.parts[1:], MEMBERS, strict=True)]
-    parts.extend(_fixtures(parts))
-    sites = tuple(replace(s, actions=("squeeze",)) if "grasp" in s.actions else s for s in a.sites)
-    return Asset(OXO, parts, linkage(), behavior="locking_tongs", sites=sites)
+    return mounted(recipe().asset(OXO), MEMBERS, _fixtures, linkage())
 
 
 def metadata(factor):

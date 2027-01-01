@@ -12,10 +12,10 @@ from .collection.cheese_planes import PLANES
 from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
 from .collection.ladles import LADLES
-from .collection.locking_tongs import OXO as LOCKING_TONGS
 from .collection.peelers import EYE_REMOVERS, PEELERS
 from .collection.scoops import IDEALISK as RELEASE_SCOOP
 from .collection.scoops import SCOOPS
+from .collection.tongs import TONGS
 from .collection.whisks import WHISKS
 from .furniture import FIXTURES, build_fixture
 from .glassware import PICARDIE
@@ -185,7 +185,7 @@ def _entries():
         if name in catalog.collection.DESIGNS:
             family, setting, _, _ = catalog.collection.DESIGNS[name]
             actions = ("grasp", "place")
-            if name == LOCKING_TONGS:
+            if name in TONGS:
                 actions += ("unlock", "squeeze", "pinch", "lock")
             if name in LADLES:
                 actions += ("fill", "pour")
@@ -522,10 +522,8 @@ def load(name, *, fidelity="L0"):
     if fidelity == "L2":
         from .collection.scoops import IDEALISK, release_rig
 
-        if name == LOCKING_TONGS:
-            from .collection.locking_tongs import squeeze_rig
-
-            return squeeze_rig()
+        if name in TONGS:
+            return TONGS[name].squeeze_rig()
         if name == TEA_INFUSER:
             from .collection.infuser import squeeze_rig
 

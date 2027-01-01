@@ -109,6 +109,8 @@ Dimensions and grip coordinates in the index are millimetres, mass is in grams, 
 
 This historical normal-map comparison uses an earlier lime skin and the same 1920 × 1080 wrist pose in both crops (seed 47071). Both use the same triangles, color and roughness. On the right, [RoboGraphics](https://github.com/RoboGoGoGo/RoboGraphics/tree/d9ad9bc03f0de39d2902ebd693b5965fbe1d859d) also uses the GLB's tangent-space normal map. It filters the fine detail as the fruit gets farther from the camera. The shading changes in RGB while depth, instance labels and geometric normals stay identical. Cameras without `rg.Mesh.supports_normal_maps` keep the shading shown on the left. These are comparison renders of a saved pose. Earlier recordings keep their original pixels.
 
+Each of the twelve tomato models has a 32-sided contact hull. This reduces the maximum radial error of a circular cross section on the largest specimen from 0.89 mm to 0.224 mm. The [tongs transfer tests](locking-tongs.md) report the remaining differences between contact geometry and visible skin. Earlier GGG files retain their 16-sided hulls when loaded.
+
 The JSON schema for a keyed model or a filled multi-ring contour is `roboassets/8`. The reader checks the installed key against the appearance, physical dimensions, mass, contact hull and grasp sites. Existing models retain their serialization. GGG stores the native model and the key. A GLB carries the detailed visual mesh. Other exchange formats may simplify the contour into solid bands.
 
 ## Check the support surface

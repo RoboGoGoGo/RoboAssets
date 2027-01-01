@@ -132,8 +132,8 @@ def _definition(t):
     name = t.default_id
     from .collection.scoops import IDEALISK, UPPFYLLD
 
-    if name == lib.LOCKING_TONGS:
-        return "collection/locking_tongs.py"
+    if name in lib.TONGS:
+        return "collection/" + lib.TONGS[name].__name__.rsplit(".", 1)[1] + ".py"
     if name == lib.TEA_INFUSER:
         return "collection/infuser.py"
     if name in lib.PEELERS:

@@ -2,7 +2,7 @@
 
 import json
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 import numpy as np
 
@@ -381,6 +381,10 @@ class Asset:
 
             info = specimen_info(self.specimen)
             parts, sites, hull = components(info)
+            # Older tomato GGG files used the same meridian with 16 facets.
+            # Retain their recorded contact mesh and validate every section.
+            if info.food == "tomato" and self.radial is not None and self.radial.sides == 16:
+                hull = replace(hull, sides=16)
             if (
                 self.name not in info.aliases
                 or self.parts != parts
@@ -448,9 +452,9 @@ class Asset:
             ):
                 raise ValueError("Ejector requires one spring-return eject joint")
         elif self.behavior == "locking_tongs":
-            from .collection.locking_tongs import OXO, linkage
+            from .collection.tongs import TONGS
 
-            if self.name != OXO or self.joints != linkage():
+            if self.name not in TONGS or self.joints != TONGS[self.name].linkage():
                 raise ValueError("Invalid locking tongs linkage")
         elif self.behavior == "infuser":
             from .collection.infuser import IDEALISK, linkage

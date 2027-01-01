@@ -1129,6 +1129,11 @@
     "slot": "pbr_swivel_peeler",
     "density": "everyday"
   },
+  "pbr_tillampad_grill_tongs": {
+    "seed": 17237,
+    "slot": "slotted_spatula",
+    "density": "everyday"
+  },
   "pbr_vardagen_casserole": {
     "seed": 324184,
     "slot": "pbr_cast_iron_skillet",
@@ -1620,8 +1625,8 @@
     "density": "everyday"
   },
   "toast_tongs": {
-    "seed": 336349,
-    "slot": "drawers_2__drawer_2_bottom__m50_m80",
+    "seed": 291697,
+    "slot": "toast_tongs",
     "density": "everyday"
   },
   "tofu_pack": {

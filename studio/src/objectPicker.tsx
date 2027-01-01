@@ -122,7 +122,13 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
           const info = modelInfo[item.name];
           const extended = item.quality?.status !== "active";
           const description =
-            name + (extended ? " · Extended" : "") + " · " + dimensions(item);
+            name +
+            (extended ? " · Extended" : "") +
+            " · " +
+            dimensions(item) +
+            (info?.units_per_pack
+              ? ` · One of ${info.units_per_pack} per pack`
+              : "");
           return (
             <Link
               key={item.name}

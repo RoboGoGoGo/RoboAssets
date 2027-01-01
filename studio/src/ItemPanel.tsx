@@ -184,6 +184,14 @@ export function ItemPanel({
             {current.size_mm.map(mm).join(" × ")} mm · {current.mass_g} g
             {info.mass_source === "product_spec" ? "" : " (est.)"}
           </p>
+          {info.mechanism?.open_gap_mm && (
+            <p>
+              Opens {Math.round(info.mechanism.open_gap_mm)} mm
+              {info.units_per_pack
+                ? ` · Pack of ${info.units_per_pack}, one shown`
+                : ""}
+            </p>
+          )}
           {info.interior_ml && <p>{capacity(info)}</p>}
           {info.basket && (
             <p>

@@ -50,10 +50,11 @@ def _tool_contacts(asset, root, contacts):
     """Apply the same convex patches as the free L1 model to the moving links."""
     from itertools import combinations
 
-    from .collection import infuser, locking_tongs
+    from .collection import infuser
+    from .collection.tongs import TONGS
 
     tongs = asset.behavior == "locking_tongs"
-    tool = locking_tongs if tongs else infuser
+    tool = TONGS[asset.name] if tongs else infuser
     world = root.find("worldbody")
     meshes = root.find("asset")
     bodies = {b.get("name"): b for b in world.findall("body")}
@@ -64,8 +65,9 @@ def _tool_contacts(asset, root, contacts):
         body = bodies[asset.parts[member].link]
         friction = ".55 .005 .0001"
         if tongs:
-            rubber = locking_tongs.COATS[member] == "comfort_black"
-            friction = ".88 .001 .0001" if rubber else ".34 .001 .0001"
+            friction = {"comfort_black": ".88 .001 .0001", "black": ".55 .001 .0001"}.get(
+                tool.COATS[member], ".34 .001 .0001"
+            )
         key = f"convex_{i}"
         node(meshes, "mesh", name=key, vertex=vec((patch * 0.001).ravel()))
         node(

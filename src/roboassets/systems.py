@@ -29,7 +29,10 @@ def components(place, aliases):
     if kind in ("spring_press", "keyboard", "ejector", "swivel"):
         return []
     if kind == "locking_tongs":
-        release = bind("released", Trigger(aliases[f"{place.name}.release"], 0.01355, 0.01325))
+        stop = place.asset.joints[0].travel
+        release = bind(
+            "released", Trigger(aliases[f"{place.name}.release"], stop - 0.00025, stop - 0.00055)
+        )
         return [
             bind(key + "_lock", Latch(aliases[f"{place.name}.{key}"], release))
             for key in ("left", "right")

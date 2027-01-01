@@ -15,6 +15,7 @@ from roboassets.collection.tool_contact import (
     DOUGH_WHISK,
     POTATO_PEELER,
     TEA_INFUSER,
+    TILLAMPAD,
     TOOLS,
     Y_PEELER,
     contact_mesh,
@@ -187,6 +188,8 @@ def test_native_landing_and_reset(name):
     [
         (tuple(LADLES), 7, -1, 0.0319),
         (("pbr_serving_tongs",), 7, 1, 0.0319),
+        ((TILLAMPAD,), 7, 1, 0.0319),
+        ((TILLAMPAD,), 3, 1, 0.0319),
         (SCOOPS, 4, -1, 0.0319),
         (tuple(PLANES), 3, 1, 0.0126),
         (tuple(WHISKS), 4, 1, 0.006),
@@ -218,8 +221,11 @@ def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap
             tools = [p for p in s.choices if p.asset.name in names]
             if not tools or s.carrier is None:
                 continue
-            # Both tools fit the shallow and the deeper utensil drawer.
-            if names in ((POTATO_PEELER,), (TEA_INFUSER,)) and s.household_count != initial:
+            # Some tools fit the shallow and the deeper utensil drawer.
+            if (
+                names in ((POTATO_PEELER,), (TEA_INFUSER,), (TILLAMPAD,))
+                and s.household_count != initial
+            ):
                 continue
             assert tuple(p.asset.name for p in tools) == names
             assert s.household_count == initial
