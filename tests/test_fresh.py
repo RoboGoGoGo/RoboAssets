@@ -41,6 +41,7 @@ REVIEWED = (
     "apricot",
     "peach",
     "fig",
+    "passion_fruit",
 )
 
 

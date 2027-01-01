@@ -15,6 +15,7 @@ from . import (
     fruit_skin,
     melon_surface,
     mushroom_surface,
+    passion_surface,
     pome_surface,
     pomegranate_surface,
     root_surface,
@@ -34,6 +35,7 @@ _SURFACES = {
     "butternut_squash": (squash_surface.bend, squash_surface.skin),
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "fig": (fig_surface.bend, fig_surface.skin),
+    "passion_fruit": (passion_surface.bend, passion_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
     "satsuma": (citrus_surface.satsuma, citrus_surface.satsuma_skin),
@@ -65,7 +67,12 @@ def _skin(spec, part, coarse):
         profile = mushroom_surface.profile(spec, part)
     if not coarse:
         profile = fruit_skin.smooth(profile)
-    xyz, faces, normals, uv, distance, path = unwrap(profile, 36 if coarse else 96)
+    sides = 36 if coarse else 96
+    if spec.key == "ripe_passion":
+        # Sample the folded rind with enough points between adjacent creases.
+        profile = fruit_skin.smooth(profile)
+        sides = 64 if coarse else 144
+    xyz, faces, normals, uv, distance, path = unwrap(profile, sides)
 
     def bend(points):
         if spec.food in _SURFACES:
@@ -92,9 +99,6 @@ def _skin(spec, part, coarse):
                 grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
         if spec.food == "kiwi":
             grooves += 0.048 * np.sin(angle) ** 2 + 0.006 * (1 + np.cos(angle * 12 + t * 5))
-        if spec.shape == "ripe_passion":
-            pleat = np.sin(10 * angle + 12 * t + 2 * np.sin(3 * angle - t * 9))
-            grooves += 0.037 * (1 + pleat) * (0.57 + 0.43 * np.cos(8 * angle - t * 18))
         d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
         z = z - h * spec.depth * 0.61 * folds * t**5 * radius * free
         # Keep the blossom end and the highest point at their authored heights.
@@ -195,16 +199,7 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food == "passion_fruit":
-        creases = np.exp(-7 * (noise(25, 13) + 0.2 * fleck) ** 2)
-        if spec.shape == "ripe_passion":
-            shade -= 0.21 * creases
-            relief -= 0.86 * creases
-            roughness += 0.05 * creases
-        glaze((grain > 1.34) * 0.64, (211, 169, 127))
-        glaze(0.16 * fleck + 0.1 * cloud, (155, 102, 76))
-        relief += 0.082 * grain
-    elif spec.food == "kiwi":
+    if spec.food == "kiwi":
         # Matt, streaked hairs on the green variety. A golden fruit has
         # a smoother cuticle and dark lenticels around the shoulder.
         hair = noise(345, 71)

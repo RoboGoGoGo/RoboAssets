@@ -1,10 +1,8 @@
 """Two types of small cantaloupe with netted and finely stippled rinds."""
 
-from itertools import product
-
 import numpy as np
 
-from .fruit_skin import pigment, spots
+from .fruit_skin import cell_gap, pigment, spots
 
 
 def _rib(spec, phase, a, t):
@@ -40,7 +38,6 @@ def _cork(spec, r, a, z, fields):
     """
     cloud, speck, pore, grain, noise = fields
     radius = spec.diameter_mm / 2
-    rng = np.random.default_rng(spec.mass_g)
     xx, yy = r * radius * np.cos(a), r * radius * np.sin(a)
     zz = (z - 0.5) * spec.body_mm
     # Distances in mm. Stretch cells a little along the stem axis and
@@ -48,16 +45,7 @@ def _cork(spec, r, a, z, fields):
     x = (xx + 0.54 * noise(65, 32) + 0.24 * grain) / 5.1
     y = (yy + 0.53 * noise(69, 35) + 0.28 * pore) / 5.1
     height = (zz + 0.6 * noise(68, 40) + 0.22 * noise(167, 87)) / 6.8
-    space = rng.uniform(0.05, 0.95, size=(32, 32, 32, 3))
-    i, j, k = (np.floor(v).astype(np.int32) for v in (x, y, height))
-    fx, fy, fz = x - i, y - j, height - k
-    first = second = np.full_like(x, np.inf)
-    for u, v, w in product((-1, 0, 1), repeat=3):
-        px, py, pz = np.moveaxis(space[(i + u) % 32, (j + v) % 32, (k + w) % 32], -1, 0)
-        sq = (fx - u - px) ** 2 + (fy - v - py) ** 2 + (fz - w - pz) ** 2
-        second = np.minimum(second, np.maximum(sq, first))
-        first = np.minimum(first, sq)
-    edge = np.sqrt(second) - np.sqrt(first)
+    edge = cell_gap(spec, x, y, height)
     thickness = 0.132 + 0.021 * speck + 0.017 * pore
     return np.clip(0.49 + 6.1 * (thickness - edge), 0, 1)
 

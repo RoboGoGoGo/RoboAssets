@@ -1,5 +1,6 @@
 """Periodic, physical-size details for produce surface maps."""
 
+from itertools import product
 from math import tau
 
 import numpy as np
@@ -111,3 +112,18 @@ def smooth(profile):
         - (1 - t) * t**2 * slopes[1:, None]
     )
     return tuple(map(tuple, np.vstack((q.reshape(-1, 2), p[-1]))))
+
+
+def cell_gap(spec, x, y, height):
+    """Difference between distances to the nearest two 3D cell centres."""
+    rng = np.random.default_rng(spec.mass_g)
+    space = rng.uniform(0.05, 0.95, size=(32, 32, 32, 3))
+    i, j, k = (np.floor(v).astype(np.int32) for v in (x, y, height))
+    fx, fy, fz = x - i, y - j, height - k
+    first = second = np.full_like(x, np.inf)
+    for u, v, w in product((-1, 0, 1), repeat=3):
+        px, py, pz = np.moveaxis(space[(i + u) % 32, (j + v) % 32, (k + w) % 32], -1, 0)
+        sq = (fx - u - px) ** 2 + (fy - v - py) ** 2 + (fz - w - pz) ** 2
+        second = np.minimum(second, np.maximum(sq, first))
+        first = np.minimum(first, sq)
+    return np.sqrt(second) - np.sqrt(first)

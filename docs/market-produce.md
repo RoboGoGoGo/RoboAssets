@@ -125,6 +125,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Smooth and wrinkled passion fruit</summary>
+
+![Taller smooth and round wrinkled purple passion fruit at common scale](reviews/passion_fruit.webp)
+
+[Inspect in Models](http://localhost:3019/?id=passion_fruit). The [whole fruit comparison](https://baytropics.nz/blog/f/passionfruit-is-sweeter-when-wrinkled) and [wrinkled examples](https://www.melissas.com/collections/essentials-for-mothers-day/products/passion-fruit) show the difference in the rind. Both the smaller camera mesh and the full mesh carry the folds, with matching shadows and texture across the surface. The grip still acts on the convex body. Select the specimen to choose a fixed appearance.
+
+</details>
+
 ### Roots, swollen stems and mushrooms
 
 ![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)
