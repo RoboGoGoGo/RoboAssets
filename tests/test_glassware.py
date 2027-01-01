@@ -109,3 +109,18 @@ def test_liquid_starts_inside_and_spills_when_tipped(name):
 
 def test_all_catalog_sizes_checked():
     assert GLASSES.keys() == PICARDIE.keys()
+
+
+def test_parametric_tumblers_keep_their_independent_profile():
+    designs = ra.designs(family="tumblers")
+    assert len(designs) == 6
+    for design in designs:
+        for width in (*design.widths_mm, 71):
+            model = ra.create(design.key, width_mm=width, fidelity="L1")
+            assert model.name not in PICARDIE
+            assert len(model.radial.sections) == 8
+            assert model.radial.capacity > 0
+            assert max(outer for _, outer, _ in model.radial.sections) == pytest.approx(
+                width / 2000
+            )
+            assert ra.ggg.loads(ra.ggg.dumps(model, inline=True)) == model

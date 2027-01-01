@@ -22,6 +22,18 @@ def sections(family, foot):
             (0.977, 1, 0.936),
             (1, 0.989, 0.952),
         )
+    if family == "tumblers":
+        waist = foot + 0.066
+        return (
+            (0.073, foot + 0.017, foot - 0.232),
+            (0.104, foot + 0.026, foot - 0.083),
+            (0.146, foot + 0.024, foot - 0.036),
+            (0.245, waist, waist - 0.043),
+            (0.88, 0.978, 0.936),
+            (0.968, 1, 0.958),
+            (0.992, 1, 0.956),
+            (1, 0.989, 0.967),
+        )
     if family == "dessert_stems":
         stem = foot * 0.264
         return (
