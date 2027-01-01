@@ -1,3 +1,5 @@
+import { unzlibSync } from "fflate";
+import { kitchenItems } from "./kitchenItems.ts";
 import { dishwasherDetails } from "./dishwasherDetails.ts";
 import type { Rack, WashView } from "../../browser/wash.ts";
 import type { Water } from "../../browser/water.ts";
@@ -69,12 +71,40 @@ function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
 type Row = Plan["rows"][number];
 const sourceKey = (row: Row) =>
   row.specimen || row.swappable ? "item." + row.name : row.model;
+// Fetch only the selected scans from the existing Studio catalog. A failed
+// request leaves the last complete room in place, just like a produce edit.
+export async function scanBuffer(name: string, version: string) {
+  const spec = kitchenItems[name]?.scan;
+  if (!spec || !/^\d+\.\d+\.\d+$/.test(version))
+    throw Error("Unknown kitchen scan");
+  const response = await fetch(`/catalog/${version}/${name}.json`);
+  if (!response.ok) throw Error("Missing catalog scan " + name);
+  const packet = await response.json();
+  if (packet.name !== name) throw Error("Wrong catalog scan " + name);
+  const data = unzlibSync(
+    Uint8Array.from(atob(packet.file), (c) => c.charCodeAt(0)),
+  ).slice().buffer;
+  if (globalThis.crypto?.subtle) {
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    const digest = Array.from(new Uint8Array(hash), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
+    if (digest !== spec.sha256) throw Error("Catalog scan has changed " + name);
+  }
+  return data;
+}
+
 function loadItem(
   lib: Library,
   loader: GLTFLoader,
   key: string,
   fresh: boolean,
 ) {
+  const model = !fresh && lib.models[key];
+  if (model && model.catalog)
+    return scanBuffer(model.name, model.catalog)
+      .then((data) => loader.parseAsync(data, ""))
+      .then((result) => result.scene);
   return (
     fresh
       ? loader.loadAsync(produceUrl(key, "glb"))

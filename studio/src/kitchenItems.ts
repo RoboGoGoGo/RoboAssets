@@ -1,5 +1,5 @@
 import metadata from "../data/kitchen-items.json" with { type: "json" };
-import type { Library, Plan } from "./kitchen.ts";
+import type { Library, Plan, Recipe } from "./kitchen.ts";
 
 type Article = {
   model: string;
@@ -15,6 +15,16 @@ type Article = {
   materials: string[];
   interactions: string[];
   example?: { name: string; source: string };
+  scan?: {
+    name: string;
+    source: string;
+    credit: string;
+    license: string;
+    license_url: string;
+    pack: string;
+    contact: string;
+    sha256: string;
+  };
   cookware?: {
     sku: string;
     burner_x_m: number;
@@ -145,4 +155,52 @@ export function swapParams(swaps: Record<string, string> = {}) {
   return Object.fromEntries(
     Object.entries(swaps).map(([k, v]) => ["swap." + k, v]),
   );
+}
+
+// Match roboassets.sample_scans. Explicit choices survive subsequent shuffles.
+export function sampleScans(items: ItemSlot[], recipe: Recipe, count = 4) {
+  const used = new Set(Object.values(recipe.swaps ?? {}));
+  const choices: {
+    storage: number;
+    key: number;
+    slot: string;
+    model: string;
+  }[] = [];
+  for (const { name, support, options } of items) {
+    if (recipe.swaps?.[name] || recipe.produce?.[name]) continue;
+    for (const model of options) {
+      if (!kitchenItems[model].scan) continue;
+      let key = recipe.seed;
+      for (const c of name + "/" + model)
+        key = (Math.imul(31, key) + c.charCodeAt(0)) >>> 0;
+      choices.push({
+        storage: Number(!support?.[0].includes("table")),
+        key: Math.imul(key, 2654435761) >>> 0,
+        slot: name,
+        model,
+      });
+    }
+  }
+  const added: Record<string, string> = {};
+  for (const { slot, model } of choices.sort(
+    (a, b) =>
+      a.storage - b.storage ||
+      a.key - b.key ||
+      (a.slot < b.slot
+        ? -1
+        : a.slot > b.slot
+          ? 1
+          : a.model < b.model
+            ? -1
+            : a.model > b.model
+              ? 1
+              : 0),
+  )) {
+    if (count <= 0) break;
+    if (used.has(model) || added[slot]) continue;
+    added[slot] = model;
+    used.add(model);
+    count--;
+  }
+  return added;
 }

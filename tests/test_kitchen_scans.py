@@ -1,0 +1,59 @@
+"""Pins keep optional photographed stock independent of household sampling."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+import roboassets as ra
+from roboassets import captures
+from roboassets.kitchen_design import ORDER, slots
+
+
+def test_scans_are_explicit_and_keep_full_scale():
+    seen = set()
+    positions = 0
+    for plan in ORDER:
+        for slot in slots(*plan):
+            if not slot.household_count:
+                continue
+            positions += 1
+            n = slot.household_count
+            assert all(not p.asset.name.startswith("scan_") for p in slot.choices[:n])
+            for household in (0, 1, 87, 255):
+                i = (household + slot.offset) % n if household else 0
+                assert slot.pick(household) is slot.choices[i]
+            for place in slot.choices[n:]:
+                assert place.asset.name in captures.MODELS
+                assert place.asset == ra.load(place.asset.name)
+                assert place.center == slot.choices[0].center
+                seen.add(place.asset.name)
+    assert (positions, len(seen)) == (4035, 32)
+
+
+def test_sample_scans_is_replayable_and_keeps_existing_pins():
+    recipe = json.loads((Path(__file__).parents[1] / "examples/townhouse-market.json").read_bytes())
+    saved = json.loads(json.dumps(recipe))
+    additions = {
+        "tea_cup_5": "scan_cole_hardware_mug_classic_blue",
+        "plate_3": "scan_threshold_salad_plate_square_rim_porcelain",
+        "plate_4": "scan_room_essentials_salad_plate_turquoise",
+        "tea_cup_4": "scan_ace_coffee_mug_kristen_16_oz_cup",
+    }
+    result = ra.sample_scans(recipe)
+    assert recipe == saved
+    assert result == {**recipe, "swaps": {**recipe["swaps"], **additions}}
+    assert ra.kitchen(**result).recipe() == result
+    assert ra.sample_scans(recipe, count=0) == recipe
+    for bad in (-1, True, 0.5):
+        with pytest.raises(ValueError):
+            ra.sample_scans(recipe, count=bad)
+    more = ra.sample_scans(result, count=20)
+    assert more["swaps"].items() >= result["swaps"].items()
+    options = ra.kitchen_options(**more)
+    for name, key in more["swaps"].items():
+        if key.startswith("scan_"):
+            info = next(row for row in options[name]["choices"] if row["model"] == key)
+            assert info["scan"]["sha256"] == captures.MODELS[key]["sha256"]
+            assert info["scan"]["contact"] == "solid_box"
+            assert "grip_width_mm" not in info

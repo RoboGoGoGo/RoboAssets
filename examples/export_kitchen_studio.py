@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import asdict
+from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -63,9 +64,14 @@ def _export(path, generate, surfaces, count, original, households):
                 a = gas_range(source) if generate is kitchens and source.name == "oven" else source
                 key = str(len(assets))
                 assets[source] = key
-                write(key + ".glb", _glb(a))
+                # Use the catalog packet on demand. Loading a normal layout
+                # should not fetch all the optional photo scans.
+                scanned = a.name.startswith("scan_")
+                if not scanned:
+                    write(key + ".glb", _glb(a))
                 models[key] = {
                     "name": a.name,
+                    **({"catalog": version("roboassets")} if scanned else {}),
                     "slots": {b.name: _ROLES[b.finish] for b in a.parts if b.finish in _ROLES},
                     "controls": [
                         {
@@ -145,6 +151,8 @@ def kitchens(row):
             if slot:
                 if len(slot.choices) > 1:
                     record.update(offset=slot.offset, options=[row(v) for v in slot.choices])
+                if slot.household_count:
+                    record["householdCount"] = slot.household_count
                 if slot.saved_only:
                     record["savedOnly"] = [row(v) for v in slot.saved_only]
                 if slot.minimum:

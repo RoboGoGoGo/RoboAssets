@@ -104,7 +104,7 @@ def test_catalog_and_every_plan_agree():
 
     released = json.loads(DESTINATION.read_bytes())
     assert released == kitchen_items()
-    assert len(released) == 325
+    assert len(released) == 357
     for key, item in released.items():
         assert key == item["model"] and min(item["size_mm"]) > 0 and item["mass_g"] > 0
         assert item["movable"]

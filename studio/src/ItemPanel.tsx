@@ -1,26 +1,36 @@
 import { useState } from "react";
 import { LocateFixed, Pin, RotateCcw } from "lucide-react";
 import { kitchenLabel as label, type Recipe } from "./kitchen";
-import { kitchenItems, locationName, type ItemSlot } from "./kitchenItems";
+import {
+  kitchenItems,
+  locationName,
+  sampleScans,
+  type ItemSlot,
+} from "./kitchenItems";
 import { produce } from "./produce";
 
 const mm = (n: number) => +n.toFixed(1);
-const title = (key: string) => label(key.replace(/^pbr_/, ""));
+const title = (key: string) =>
+  kitchenItems[key].scan
+    ? kitchenItems[key].scan.name + " · Scan"
+    : label(key.replace(/^pbr_/, ""));
 
 export function ItemPanel({
   items,
+  initialSlot,
   recipe,
   inspect,
   busy,
   change,
 }: {
   items: ItemSlot[];
+  initialSlot: string | null;
   recipe: Recipe;
   inspect: (name: string) => void;
   busy: boolean;
   change: (next: Recipe) => void;
 }) {
-  const [selected, setSelected] = useState("");
+  const [selected, setSelected] = useState(initialSlot ?? "");
   const [filter, setFilter] = useState("");
   const term = filter.trim().toLowerCase().replaceAll("_", " ");
   const matching = items.filter((s) => {
@@ -33,6 +43,7 @@ export function ItemPanel({
         return [
           model,
           m.example?.name,
+          m.scan?.name,
           m.cookware?.sku,
           m.family,
           ...m.materials,
@@ -51,6 +62,9 @@ export function ItemPanel({
   const current = key ? produce[key] : info;
   const pan = info?.cookware;
 
+  const scans = sampleScans(items, recipe);
+  const scanSlots = Object.keys(scans);
+
   function replaceItem(key?: string) {
     const swaps = { ...recipe.swaps };
     if (key) swaps[item.name] = key;
@@ -62,6 +76,21 @@ export function ItemPanel({
       <summary>
         Swap an object{count > 0 ? " · " + count + " pinned" : ""}
       </summary>
+      {!!scanSlots.length && (
+        <button
+          type="button"
+          className="btn"
+          disabled={busy}
+          title="Add photographed products to available placements and keep your pins"
+          onClick={() => {
+            setFilter("");
+            setSelected(scanSlots[0]);
+            change({ ...recipe, swaps: { ...recipe.swaps, ...scans } });
+          }}
+        >
+          Add {scanSlots.length} {scanSlots.length === 1 ? "scan" : "scans"}
+        </button>
+      )}
       <label>
         Find an item or alternative
         <input
@@ -126,6 +155,19 @@ export function ItemPanel({
           <p>
             Slot <code>{item.name}</code>
           </p>
+          {info.scan && (
+            <p>
+              <a href={info.scan.source} target="_blank" rel="noreferrer">
+                3D scan · © 2020 {info.scan.credit}
+              </a>
+              {" · "}
+              <a href={info.scan.license_url} target="_blank" rel="noreferrer">
+                {info.scan.license}
+              </a>
+              <br />
+              Rigid box contact · {info.scan.pack}
+            </p>
+          )}
           {info.example && !key && (
             <a
               className="link-text"

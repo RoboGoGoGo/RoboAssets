@@ -213,10 +213,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   );
   useEffect(() => {
     const query = new URLSearchParams(roomQuery);
-    if (focus && slots.some((row) => row.name === focus))
+    if (focus && [...slots, ...items].some((row) => row.name === focus))
       query.set("focus", focus);
     history.replaceState(history.state, "", "?" + query);
-  }, [roomQuery, focus, slots]);
+  }, [roomQuery, focus, slots, items]);
   useEffect(() => {
     if (!view.current) return;
     let done = false;
@@ -270,7 +270,8 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         message("");
         const slot = pendingFocus.current;
         pendingFocus.current = null;
-        if (slot && slots.some((s) => s.name === slot)) inspectItem(slot);
+        if (slot && [...slots, ...items].some((s) => s.name === slot))
+          inspectItem(slot);
       })
       .catch(() => {
         if (!done) message("Could not load the 3D preview.");
@@ -824,6 +825,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           )}{" "}
           {!!items.length && (
             <ItemPanel
+              initialSlot={focus}
               items={items}
               recipe={recipe}
               inspect={inspectItem}

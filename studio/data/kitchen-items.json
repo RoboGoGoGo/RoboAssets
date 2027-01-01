@@ -8069,6 +8069,1030 @@
       "source": "https://catalog.webstaurantstore.com/10-strawberry-street-rpm-428-s-ricard-4-7-8-white-porcelain-demitasse-saucer-case/850RPM428S.html"
     }
   },
+  "scan_45oz_ramekin_asst_deep_colors": {
+    "model": "scan_45oz_ramekin_asst_deep_colors",
+    "family": "captured_kitchen",
+    "size_mm": [
+      89.71,
+      89.99,
+      43.96
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 67.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "4.5oz 45oz RAMEKIN ASST DEEP COLORS",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/45oz_RAMEKIN_ASST_DEEP_COLORS",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "ce3f07f378189b9e479a9f40aeb3d3430d3fd6159801cde223dd9cd33104f3c2",
+      "pack": "objects06",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "4.5oz 45oz RAMEKIN ASST DEEP COLORS",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/45oz_RAMEKIN_ASST_DEEP_COLORS"
+    }
+  },
+  "scan_ace_coffee_mug_kristen_16_oz_cup": {
+    "model": "scan_ace_coffee_mug_kristen_16_oz_cup",
+    "family": "captured_kitchen",
+    "size_mm": [
+      126.32,
+      90.62,
+      134.94
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 293.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "ACE Coffee Mug Kristen 16 oz cup",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ACE_Coffee_Mug_Kristen_16_oz_cup",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "dddeb266ecff9369da7a68fdad7638fb7d2d6ea762f194c60f5cfc22b1421e84",
+      "pack": "objects06",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "ACE Coffee Mug Kristen 16 oz cup",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/ACE_Coffee_Mug_Kristen_16_oz_cup"
+    }
+  },
+  "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup": {
+    "model": "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup",
+    "family": "captured_kitchen",
+    "size_mm": [
+      88.68,
+      88.65,
+      43.33
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 65.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "BIA Porcelain Ramekin With Glazed Rim 35 45 oz cup",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "6a90a008f36dfa91768d38624d6c92a93483e29f33900ad4a0e594c2791741ce",
+      "pack": "objects06",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "BIA Porcelain Ramekin With Glazed Rim 35 45 oz cup",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup"
+    }
+  },
+  "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total": {
+    "model": "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total",
+    "family": "captured_pantry",
+    "size_mm": [
+      212.09,
+      56.18,
+      150.83
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 719.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Black Forest Fruit Snacks Juicy Filled Centers 10 pouches 9 oz total",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "9b801c0bc86fbd317d14c9b5b9eb3e58d6a0496f432e26e852b7c8aca024139f",
+      "pack": "objects10",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Black Forest Fruit Snacks Juicy Filled Centers 10 pouches 9 oz total",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Black_Forest_Fruit_Snacks_Juicy_Filled_Centers_10_pouches_9_oz_total"
+    }
+  },
+  "scan_chef_style_round_cake_pan_9_inch_pan": {
+    "model": "scan_chef_style_round_cake_pan_9_inch_pan",
+    "family": "captured_kitchen",
+    "size_mm": [
+      245.86,
+      246.0,
+      45.17
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 519.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Chef Style Round Cake Pan 9 inch pan",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Chef_Style_Round_Cake_Pan_9_inch_pan",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "c600c9168bf12bf9cda986b958f3cc45c6bec85ac01e836c222f1695b226ce6f",
+      "pack": "objects06",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Chef Style Round Cake Pan 9 inch pan",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Chef_Style_Round_Cake_Pan_9_inch_pan"
+    }
+  },
+  "scan_cole_hardware_bowl_scirocco_yellowblue": {
+    "model": "scan_cole_hardware_bowl_scirocco_yellowblue",
+    "family": "captured_kitchen",
+    "size_mm": [
+      113.49,
+      114.9,
+      61.86
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 153.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Cole Hardware Bowl Scirocco YellowBlue",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Bowl_Scirocco_YellowBlue",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "852abfdcd94bffd7422ebd25291e7513059829fa8c40fef78a753bcb2d7142d7",
+      "pack": "objects06",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Cole Hardware Bowl Scirocco YellowBlue",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Bowl_Scirocco_YellowBlue"
+    }
+  },
+  "scan_cole_hardware_butter_dish_square_red": {
+    "model": "scan_cole_hardware_butter_dish_square_red",
+    "family": "captured_kitchen",
+    "size_mm": [
+      114.9,
+      115.22,
+      85.16
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 214.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Cole Hardware Butter Dish Square Red",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Butter_Dish_Square_Red",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "e7330031edddf9980c1b1131ddba18db8b7bb15779f073d19bd8e6f8fa3449c8",
+      "pack": "objects13",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Cole Hardware Butter Dish Square Red",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Butter_Dish_Square_Red"
+    }
+  },
+  "scan_cole_hardware_mug_classic_blue": {
+    "model": "scan_cole_hardware_mug_classic_blue",
+    "family": "captured_kitchen",
+    "size_mm": [
+      165.66,
+      125.54,
+      94.77
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 374.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Cole Hardware Mug Classic Blue",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Mug_Classic_Blue",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "34cc0fc4fd40bbf02f7d4fecf4b9f7a27cd10e803e6c2624fd629e9e48115655",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Cole Hardware Mug Classic Blue",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Mug_Classic_Blue"
+    }
+  },
+  "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g": {
+    "model": "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g",
+    "family": "captured_pantry",
+    "size_mm": [
+      103.06,
+      103.12,
+      141.04
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 600.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Sony Don Franciscos Gourmet Coffee Medium Decaf 100 Colombian 12 oz 340 g",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Don_Franciscos_Gourmet_Coffee_Medium_Decaf_100_Colombian_12_oz_340_g",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "4d452f0b2e762539b4a3774ae6f0f442c1892d859df7591c6736464a7cfc5a84",
+      "pack": "objects10",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Sony Don Franciscos Gourmet Coffee Medium Decaf 100 Colombian 12 oz 340 g",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Don_Franciscos_Gourmet_Coffee_Medium_Decaf_100_Colombian_12_oz_340_g"
+    }
+  },
+  "scan_nescafe_16count_dolce_gusto_cappuccino_capsules": {
+    "model": "scan_nescafe_16count_dolce_gusto_cappuccino_capsules",
+    "family": "captured_pantry",
+    "size_mm": [
+      123.78,
+      123.97,
+      122.59
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 753.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nescafe 16Count Dolce Gusto Cappuccino Capsules",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "c56dd4014003979c7206a117423701af1041e30bb8b5ab64da5474a9a5dd0be8",
+      "pack": "objects10",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nescafe 16Count Dolce Gusto Cappuccino Capsules",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_16Count_Dolce_Gusto_Cappuccino_Capsules"
+    }
+  },
+  "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g": {
+    "model": "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g",
+    "family": "captured_pantry",
+    "size_mm": [
+      91.87,
+      64.04,
+      160.64
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 378.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nescafe Memento Latte Caramel 8 08 oz 23 g packets 64 oz 184 g",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Memento_Latte_Caramel_8_08_oz_23_g_packets_64_oz_184_g",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b86c3de2ca5b3f99209b900ca3006fdbe611ca083edf86dc4765b606fce28461",
+      "pack": "objects10",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nescafe Memento Latte Caramel 8 08 oz 23 g packets 64 oz 184 g",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Memento_Latte_Caramel_8_08_oz_23_g_packets_64_oz_184_g"
+    }
+  },
+  "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct": {
+    "model": "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct",
+    "family": "captured_pantry",
+    "size_mm": [
+      91.22,
+      64.41,
+      161.39
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 379.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nescafe Momento Mocha Specialty Coffee Mix 8 ct",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Momento_Mocha_Specialty_Coffee_Mix_8_ct",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "ac6ace24b3f628ce8210cae262234b2378dfb2d39c7f10300146d09d72065f9a",
+      "pack": "objects10",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nescafe Momento Mocha Specialty Coffee Mix 8 ct",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Momento_Mocha_Specialty_Coffee_Mix_8_ct"
+    }
+  },
+  "scan_nescafe_nescafe_tc_stks_decaf_6_ct": {
+    "model": "scan_nescafe_nescafe_tc_stks_decaf_6_ct",
+    "family": "captured_pantry",
+    "size_mm": [
+      80.66,
+      28.85,
+      131.18
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 122.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nescafe Nescafe Tc Stks Decaf 6 Ct",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "e91bccc71d819b6b0a2eb1faa7fde0ffd3d8c58278fa2bb82305f8a63eafbfd7",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nescafe Nescafe Tc Stks Decaf 6 Ct",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/NESCAFE_NESCAFE_TC_STKS_DECAF_6_CT"
+    }
+  },
+  "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz": {
+    "model": "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz",
+    "family": "captured_pantry",
+    "size_mm": [
+      96.85,
+      79.24,
+      185.73
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 570.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nescafe Tasters Choice Instant Coffee Decaf House Blend Light 7 oz",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "0bce493b4107d311d912ccc90ecc4344c7ec7280d9e1f0b754d7499800cab48d",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nescafe Tasters Choice Instant Coffee Decaf House Blend Light 7 oz",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nescafe_Tasters_Choice_Instant_Coffee_Decaf_House_Blend_Light_7_oz"
+    }
+  },
+  "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box": {
+    "model": "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box",
+    "family": "captured_pantry",
+    "size_mm": [
+      139.47,
+      61.27,
+      163.04
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 557.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nestlé Crunch Girl Scouts Caramel Coconut",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestl_Crunch_Girl_Scouts_Cookie_Flavors_Caramel_Coconut_78_oz_box",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "aeb099760bab3dd0c6d402e2d4f8dfa7d01d880c2cf3e82b4fdf2098cf2015e8",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nestlé Crunch Girl Scouts Caramel Coconut",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestl_Crunch_Girl_Scouts_Cookie_Flavors_Caramel_Coconut_78_oz_box"
+    }
+  },
+  "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz": {
+    "model": "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz",
+    "family": "captured_pantry",
+    "size_mm": [
+      149.75,
+      71.28,
+      195.09
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 833.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nestle Carnation Cinnamon Coffeecake Kit 1913OZ",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "6da4d590f8f02b9ae0cd86e4d72e5c6a852895e630bb0c507210596a620bb946",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nestle Carnation Cinnamon Coffeecake Kit 1913OZ",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Carnation_Cinnamon_Coffeecake_Kit_1913OZ"
+    }
+  },
+  "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister": {
+    "model": "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister",
+    "family": "captured_pantry",
+    "size_mm": [
+      62.21,
+      106.75,
+      143.74
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 382.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nestle Nesquik Chocolate Powder Flavored Milk Additive 109 Oz Canister",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "13a91a2e12ed8fd77f2681197471e424ff1cf1bce9aee847e448a7d3d8317473",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nestle Nesquik Chocolate Powder Flavored Milk Additive 109 Oz Canister",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Nesquik_Chocolate_Powder_Flavored_Milk_Additive_109_Oz_Canister"
+    }
+  },
+  "scan_nestle_raisinets_milk_chocolate_35_oz_992_g": {
+    "model": "scan_nestle_raisinets_milk_chocolate_35_oz_992_g",
+    "family": "captured_pantry",
+    "size_mm": [
+      162.13,
+      21.41,
+      82.87
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 115.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Nestlé Raisinets Milk Chocolate",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Raisinets_Milk_Chocolate_35_oz_992_g",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b3f9da3a2b6662ffccdc543f49a8f55b3b50b3738be2d529f227c0aece6bc7a7",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Nestlé Raisinets Milk Chocolate",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Nestle_Raisinets_Milk_Chocolate_35_oz_992_g"
+    }
+  },
+  "scan_now_designs_bowl_akita_black": {
+    "model": "scan_now_designs_bowl_akita_black",
+    "family": "captured_kitchen",
+    "size_mm": [
+      159.68,
+      158.94,
+      75.21
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 363.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Now Designs Bowl Akita Black",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Now_Designs_Bowl_Akita_Black",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "fbe081fe9ae81c52f8094fec7e5b4a17f38d335a8b2d623c34cd7fba08434776",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Now Designs Bowl Akita Black",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Now_Designs_Bowl_Akita_Black"
+    }
+  },
+  "scan_room_essentials_bowl_turquiose": {
+    "model": "scan_room_essentials_bowl_turquiose",
+    "family": "captured_kitchen",
+    "size_mm": [
+      156.89,
+      157.22,
+      82.57
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 387.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Room Essentials Bowl Turquiose",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Bowl_Turquiose",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "cbf7d3998933ca7e2e434302c258baa12dab405128d3efea0224a22ab8008d53",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Room Essentials Bowl Turquiose",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Bowl_Turquiose"
+    }
+  },
+  "scan_room_essentials_mug_white_yellow": {
+    "model": "scan_room_essentials_mug_white_yellow",
+    "family": "captured_kitchen",
+    "size_mm": [
+      136.84,
+      102.19,
+      104.79
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 278.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Room Essentials Mug White Yellow",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Mug_White_Yellow",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "5e141fd2fa77e03c931a6f872a6b4e95af95b1dcc105c1f83e9ec9b8850eaf7a",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Room Essentials Mug White Yellow",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Mug_White_Yellow"
+    }
+  },
+  "scan_room_essentials_salad_plate_turquoise": {
+    "model": "scan_room_essentials_salad_plate_turquoise",
+    "family": "captured_kitchen",
+    "size_mm": [
+      221.91,
+      221.89,
+      28.38
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 265.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Room Essentials Salad Plate Turquoise",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Salad_Plate_Turquoise",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b65776f57991582bcc8a51bee0c45ca16dda61a623a2838d02104410f6c8874d",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Room Essentials Salad Plate Turquoise",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Room_Essentials_Salad_Plate_Turquoise"
+    }
+  },
+  "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count": {
+    "model": "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count",
+    "family": "captured_pantry",
+    "size_mm": [
+      150.84,
+      100.59,
+      98.98
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 601.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Swiss Miss Hot Cocoa KCups Milk Chocolate 12 count",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "95e83fd5ae82630e170f0fc582426a95d7dbf0b815279adfbf16200cdff5c015",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Swiss Miss Hot Cocoa KCups Milk Chocolate 12 count",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Swiss_Miss_Hot_Cocoa_KCups_Milk_Chocolate_12_count"
+    }
+  },
+  "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count": {
+    "model": "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count",
+    "family": "captured_pantry",
+    "size_mm": [
+      150.36,
+      100.46,
+      147.92
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 894.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "The Coffee Bean Tea Leaf KCup Packs Jasmine Green Tea 16 count",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "2d19d7d5c1766f893f5c96eb22c51c8046872d7d6553c2d7655546a7d434701a",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "The Coffee Bean Tea Leaf KCup Packs Jasmine Green Tea 16 count",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/The_Coffee_Bean_Tea_Leaf_KCup_Packs_Jasmine_Green_Tea_16_count"
+    }
+  },
+  "scan_threshold_bead_cereal_bowl_white": {
+    "model": "scan_threshold_bead_cereal_bowl_white",
+    "family": "captured_kitchen",
+    "size_mm": [
+      169.76,
+      166.32,
+      70.72
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 379.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Threshold Bead Cereal Bowl White",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bead_Cereal_Bowl_White",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "fe8287d15238a45f9fbea287bbae5610c561a9acafdc18417801090b3597b856",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Threshold Bead Cereal Bowl White",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bead_Cereal_Bowl_White"
+    }
+  },
+  "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring": {
+    "model": "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring",
+    "family": "captured_kitchen",
+    "size_mm": [
+      274.49,
+      273.97,
+      33.3
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 476.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Threshold Bistro Ceramic Dinner Plate Ruby Ring",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "2394d2ff9c657967d454cd5bb8259414e2baa4cee6d59992aa8aac92dc6fdc82",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Threshold Bistro Ceramic Dinner Plate Ruby Ring",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring"
+    }
+  },
+  "scan_threshold_dinner_plate_square_rim_white_porcelain": {
+    "model": "scan_threshold_dinner_plate_square_rim_white_porcelain",
+    "family": "captured_kitchen",
+    "size_mm": [
+      270.96,
+      273.54,
+      38.91
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 548.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Threshold Dinner Plate Square Rim White Porcelain",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Dinner_Plate_Square_Rim_White_Porcelain",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "b374296d8db66ee5eaebd0aced11a0e99d8c6756458bc474ebabcca0ade45d3b",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Threshold Dinner Plate Square Rim White Porcelain",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Dinner_Plate_Square_Rim_White_Porcelain"
+    }
+  },
+  "scan_threshold_porcelain_coffee_mug_all_over_bead_white": {
+    "model": "scan_threshold_porcelain_coffee_mug_all_over_bead_white",
+    "family": "captured_kitchen",
+    "size_mm": [
+      130.74,
+      96.52,
+      114.62
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 275.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Threshold Porcelain Coffee Mug All Over Bead White",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "843581d88c6ee60ed00d6e7c02de200986ffbe46b455edc44ba933f370a80451",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Threshold Porcelain Coffee Mug All Over Bead White",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White"
+    }
+  },
+  "scan_threshold_porcelain_serving_bowl_coupe_white": {
+    "model": "scan_threshold_porcelain_serving_bowl_coupe_white",
+    "family": "captured_kitchen",
+    "size_mm": [
+      208.23,
+      209.34,
+      68.88
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 571.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Threshold Porcelain Serving Bowl Coupe White",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Serving_Bowl_Coupe_White",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "357a20b432ba0a27715222174ea8966c5f4dbc06b9634763bc2c1a041ebe4c67",
+      "pack": "objects07",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Threshold Porcelain Serving Bowl Coupe White",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Porcelain_Serving_Bowl_Coupe_White"
+    }
+  },
+  "scan_threshold_salad_plate_square_rim_porcelain": {
+    "model": "scan_threshold_salad_plate_square_rim_porcelain",
+    "family": "captured_kitchen",
+    "size_mm": [
+      211.95,
+      212.41,
+      34.33
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 294.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Threshold Salad Plate Square Rim Porcelain",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Salad_Plate_Square_Rim_Porcelain",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "ca11c50a3617d1e9088e5de06fefa5e2fd4f2ec42b8f51e3fe681cb3fa4b7f5b",
+      "pack": "objects08",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Threshold Salad Plate Square Rim Porcelain",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Threshold_Salad_Plate_Square_Rim_Porcelain"
+    }
+  },
+  "scan_utana_5_porcelain_ramekin_large": {
+    "model": "scan_utana_5_porcelain_ramekin_large",
+    "family": "captured_kitchen",
+    "size_mm": [
+      132.5,
+      131.84,
+      69.6
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 231.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Utana 5 Porcelain Ramekin Large",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Utana_5_Porcelain_Ramekin_Large",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "27d4f3a50dd026a40b2dfe5c631904bfb7b26fee1ca197ee0694a20d90363cd1",
+      "pack": "objects08",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Utana 5 Porcelain Ramekin Large",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Utana_5_Porcelain_Ramekin_Large"
+    }
+  },
+  "scan_vans_cereal_honey_nut_crunch_11_oz_box": {
+    "model": "scan_vans_cereal_honey_nut_crunch_11_oz_box",
+    "family": "captured_pantry",
+    "size_mm": [
+      202.54,
+      55.64,
+      281.53
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1269.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Van’s Honey Nut Crunch cereal",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "9ab47f1c6708c937191b7a1c32197e0652ca0d78224c76c5a4cd9471118bd0e1",
+      "pack": "objects11",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Van’s Honey Nut Crunch cereal",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Vans_Cereal_Honey_Nut_Crunch_11_oz_box"
+    }
+  },
   "serving_bowl": {
     "model": "serving_bowl",
     "family": "dishes",

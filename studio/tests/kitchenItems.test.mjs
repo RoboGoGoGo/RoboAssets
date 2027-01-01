@@ -13,6 +13,7 @@ import {
   locationName,
   behindDoors,
   stockRoom,
+  sampleScans,
   swapParams,
 } from "../src/kitchenItems.ts";
 import { pansOnHob } from "../src/kitchenDevices.ts";
@@ -72,13 +73,13 @@ test("every independent option resolves to one existing full-size mesh", () => {
       });
     }
   }
-  assert.equal(positions, 15845);
-  assert.equal(rotations, 80);
+  assert.equal(positions, 16245);
+  assert.equal(rotations, 1565);
   assert.deepEqual(
     new Set([...models, ...saved]),
     new Set(Object.keys(kitchenItems)),
   );
-  assert.equal(models.size, 319);
+  assert.equal(models.size, 351);
   assert.equal(saved.size, 9);
 });
 
@@ -142,7 +143,7 @@ test("resolve stock before produce and ignore stale links", () => {
   const changed = stockRoom(lib, layout, recipe.swaps);
   assert.deepEqual(changed.swaps, { apple: "plum" });
   assert.deepEqual(swapParams(changed.swaps), { "swap.apple": "plum" });
-  assert.equal(plain.items.length, 70);
+  assert.equal(plain.items.length, 74);
   const at = (name) => plain.items.find((s) => s.name === name);
   assert.equal(locationName(at("apple")), "Fridge · bottom");
   assert.equal(locationName(at("soup_tin")), "Upper cabinet 3 · shelf 2");
@@ -330,5 +331,36 @@ test("Find item looks through the cabinet opening even with sideways cookware", 
       target.clone().sub(camera.position).normalize(),
     );
     assert.equal(ray.intersectObject(root)[0].object, pot);
+  }
+});
+
+test("optional scan stock respects pins and uses the Python placement order", () => {
+  const recipe = readKitchen(
+    lib,
+    new URLSearchParams(
+      "seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19",
+    ),
+  );
+  const plan = lib.plans.find(
+    (p) => p.template === recipe.template && p.size === recipe.size,
+  );
+  const { items } = stockRoom(lib, arrangePlan(plan, recipe));
+  const swaps = sampleScans(items, recipe);
+  assert.deepEqual(swaps, {
+    tea_cup_5: "scan_cole_hardware_mug_classic_blue",
+    plate_3: "scan_threshold_salad_plate_square_rim_porcelain",
+    plate_4: "scan_room_essentials_salad_plate_turquoise",
+    tea_cup_4: "scan_ace_coffee_mug_kristen_16_oz_cup",
+  });
+  assert(
+    !Object.keys(sampleScans(items, { ...recipe, swaps })).some(
+      (key) => key in swaps,
+    ),
+  );
+  assert.equal(Object.values(lib.models).filter((m) => m.catalog).length, 32);
+  for (const [id, model] of Object.entries(lib.models)) {
+    if (!model.catalog) continue;
+    assert(!lib.files[id + ".glb"]);
+    assert.equal(kitchenItems[model.name].scan.contact, "solid_box");
   }
 });

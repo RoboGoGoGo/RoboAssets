@@ -7,6 +7,7 @@ from math import dist, pi
 from zlib import crc32
 
 from .collection.pans import PANS, SKILLET
+from .kitchen_scans import scan_choices, scan_info
 from .library import _INDEX, load
 from .scene import Place
 
@@ -148,12 +149,18 @@ class Slot:
     offset: int = 0
     # Restore these placements only when a previously saved recipe names them.
     saved_only: tuple[Place, ...] = ()
+    # Supplemental choices require the object-library pack. Keep household
+    # sampling independent of its presence, including in older saved recipes.
+    household_count: int | None = None
 
     def options(self, pinned=None):
         return self.choices + tuple(p for p in self.saved_only if p.asset.name == pinned)
 
     def pick(self, household):
-        return self.choices[(household + self.offset if household else 0) % len(self.choices)]
+        return self.choices[
+            (household + self.offset if household else 0)
+            % (self.household_count or len(self.choices))
+        ]
 
     @property
     def swappable(self):
@@ -237,7 +244,7 @@ def item_info(asset):
         "movable": bool(asset.movable),
         "interactions": list(entry.interactions),
         "materials": materials,
-        **_grip(asset),
+        **({"scan": scan_info(asset.name)} if asset.name.startswith("scan_") else _grip(asset)),
         **({"cookware": pan.metadata()} if pan else {}),
         **(
             {"example": {"name": entry.product.name, "source": entry.product.source}}
@@ -350,6 +357,7 @@ def _storage(p):
 def inventory(places):
     """Build one deterministic set of choices for both Studio and Python."""
     result = []
+    places = tuple(places)
     for p in places:
         key = p.asset.name
         offset = crc32(p.name.encode()) % 1024
@@ -415,7 +423,16 @@ def inventory(places):
             saved = (p, *saved)
         else:
             choices = (p, *choices)
-        result.append(Slot(choices, level, offset=offset, saved_only=saved))
+        extra = scan_choices(places, p, load)
+        result.append(
+            Slot(
+                choices + extra,
+                level,
+                offset=offset,
+                saved_only=saved,
+                household_count=len(choices) if extra else None,
+            )
+        )
         if key in ("drawers", "dishwasher") or key.startswith("refrigerator_"):
             result.extend(_storage(p))
     return tuple(result)

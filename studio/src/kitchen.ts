@@ -43,6 +43,7 @@ export type Plan = {
     minimum?: number;
     options?: Row[];
     savedOnly?: Row[];
+    householdCount?: number;
     offset?: number;
     carrier?: [string, string];
     support?: [string, string];
@@ -68,6 +69,7 @@ export type Library = {
       name: string;
       slots: Record<string, string>;
       controls: Joint[];
+      catalog?: string;
       burner_x_m?: number;
     }
   >;
@@ -202,11 +204,21 @@ export function arrangePlan(
     : 0;
   const level = plan.densities.indexOf(density);
   const rows: Row[] = [];
-  for (const { base, minimum = 0, options, offset = 0 } of plan.inventory) {
+  for (const {
+    base,
+    minimum = 0,
+    options,
+    householdCount,
+    offset = 0,
+  } of plan.inventory) {
     if (minimum > level) continue;
     if (base.name === "sink") rows.push(...plan.wash[stock]);
     const row =
-      options?.[household ? (household + offset) % options.length : 0] ?? base;
+      options?.[
+        household
+          ? (household + offset) % (householdCount ?? options.length)
+          : 0
+      ] ?? base;
     rows.push({
       ...row,
       model: models[row.name] ?? row.model,

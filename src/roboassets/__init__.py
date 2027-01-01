@@ -29,6 +29,7 @@ from .kitchen_design import (
     kitchen,
     kitchen_options,
     kitchen_recipe,
+    sample_scans,
     specimen_slots,
     swap_specimen,
 )
@@ -72,6 +73,7 @@ __all__ = [
     "split_lid",
     "kitchen_options",
     "kitchen_recipe",
+    "sample_scans",
     "specimen_slots",
     "swap_specimen",
     "Residential",

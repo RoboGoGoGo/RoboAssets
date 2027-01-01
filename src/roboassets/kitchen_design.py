@@ -1550,3 +1550,45 @@ def swap_specimen(recipe, key, *, slot=None):
         original.setdefault("swaps", {})[name] = match["model"]
     original.setdefault("produce", {})[name] = key
     return kitchen_recipe(**original)
+
+
+def sample_scans(recipe, *, count=4):
+    """Add up to count different photographed products without disturbing pins.
+
+    Resolve choices into normal swaps so the saved kitchen needs no sampler
+    state. Prefer the dining table. The paired Studio implementation uses
+    identical unsigned arithmetic and placement names.
+    """
+    if type(count) is not int or count < 0:
+        raise ValueError("Expected a non-negative scan count")
+    result = kitchen_recipe(**recipe)
+    if not count:
+        return result
+    pins = dict(result.get("swaps", {}))
+    used = set(pins.values())
+
+    def order(name):
+        value = result["seed"]
+        for char in name:
+            value = (31 * value + ord(char)) & 0xFFFFFFFF
+        return (value * 2654435761) & 0xFFFFFFFF
+
+    candidates = []
+    for slot, item in kitchen_options(**result).items():
+        if slot in pins or slot in result.get("produce", {}):
+            continue
+        for option in item["choices"]:
+            if "scan" in option:
+                model = option["model"]
+                candidates.append(
+                    ("table" not in item["support"][0], order(slot + "/" + model), slot, model)
+                )
+    for _, _, slot, model in sorted(candidates):
+        if model in used or slot in pins:
+            continue
+        pins[slot] = model
+        used.add(model)
+        count -= 1
+        if not count:
+            break
+    return kitchen_recipe(**{**result, "swaps": pins})
