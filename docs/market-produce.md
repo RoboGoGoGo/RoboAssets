@@ -73,6 +73,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Red and golden beets</summary>
+
+![Two trimmed beetroots in the same frame](reviews/beetroot.webp)
+
+[Inspect in Models](http://localhost:3019/?id=beetroot). The [red beet](https://www.johnnyseeds.com/vegetables/beets/round-red-beets/red-ace-organic-pelleted-f1-beet-seed-2841GP.11.html) tapers into a short root below a cluster of burgundy stalks. The [golden type](https://www.johnnyseeds.com/vegetables/beets/specialty-beets/touchstone-gold-organic-beet-seed-2818G.html) has a broader base and yellow-green stalks. The rootlet grooves and interrupted cork marks are visible near the underside. The leaves have been trimmed away and both models stand on the cut root end.
+
+</details>
+
 ### Eggplants and winter squash
 
 ![The original eggplant beside two replacements, followed by the original squash and two replacements](market-squash.webp)

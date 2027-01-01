@@ -28,6 +28,7 @@ REVIEWED = (
     "red_onion",
     "shallot",
     "radish",
+    "beetroot",
 )
 
 

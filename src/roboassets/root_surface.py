@@ -10,6 +10,8 @@ from .surface_maps import deform, unwrap
 # Radial guides below the main body. The clipped taproot starts just beyond
 # the original, flat contact patch and blends gradually into the shoulder.
 _BASES = {
+    "red_beet": ((0, 0), (10, 0), (13, 2.6), (20, 6.8), (33, 11.6), (55, 18.1), (71, 24.4)),
+    "gold_beet": ((0, 0), (14, 0), (17, 2.7), (27, 5.4), (47, 9.2), (66, 15), (81, 23)),
     "globe_radish": (
         (0, 0),
         (9, 0),
@@ -77,6 +79,74 @@ def radish_skin(spec, phase, coordinates, fields, maps):
     roughness += 0.15 * scratch + 0.17 * mark + 0.047 * fade
 
 
+def beet(points, spec, size, phase):
+    """A slightly skewed storage root under the bunch of cut leaves."""
+    radius, height = size
+    x, y, z = points.T
+    t = z / height + 0.5
+    r, a = np.hypot(x, y) / radius, np.arctan2(y, x)
+    free = 1 - np.exp(-7.6 * (1 - r) - 0.95 * np.sin(2 * a) ** 2)
+    furrow = 0.5 + 0.5 * np.cos(spec.ribs * a + phase - 2.4 * t + 0.65 * np.sin(3 * a - t))
+    dent = 0.5 + 0.5 * np.cos(2 * a + phase - 3 * t)
+    scale = 1 - free * (
+        spec.depth * furrow**2 * (0.64 + t**2)
+        + 0.025 * dent
+        + 0.009 * (1 + np.sin(11 * a + 2 * np.cos(21 * t + a)))
+        + 0.012 * (1 + np.cos(a + 7 * t + phase))
+    )
+    z = z - height * t**5 * free * r * (0.041 * furrow + 0.035 * dent)
+    lean = radius * 0.066 * np.exp(-38 * (t - 0.116) ** 2) * np.sin(12 * t) * free
+    return np.column_stack((x * scale + lean * np.cos(phase), y * scale + lean * np.sin(phase), z))
+
+
+def beet_skin(spec, phase, coordinates, fields, maps):
+    """Irregular arcs of dry cork, shallow pitting and paired rootlet furrows."""
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    gold = spec.key == "gold_beet"
+    side = 0.5 + 0.5 * np.sin(a + phase - 0.8 * z)
+    color = 0.24 + 0.34 * side + 0.062 * cloud + 0.044 * speck
+    if gold:
+        tint[:] = (177, 57, 29)
+        mix(color, (211, 94, 33))
+        mix(0.85 * (1 - z) ** 5 + 0.05 * cloud + 0.039 * speck, (241, 159, 27))
+    else:
+        tint[:] = (78, 25, 47)
+        mix(color, (130, 45, 61))
+        mix(0.07 * cloud + 0.055 * speck + 0.052 * pore, (130, 78, 93))
+    grit = np.clip(0.17 * noise(76, 58) + 0.12 * grain + 0.069 * speck, 0, 1)
+    mix(grit, (161, 119, 78))
+    # The marks thin out near the clipped neck. Each arc breaks before
+    # crossing the full circumference of the root.
+    rings = np.cos(92 * z + 1.54 * cloud + 0.47 * speck + 0.12 * pore)
+    scar = np.exp(23 * (rings - 1)) * np.clip(0.87 * speck + 0.27 * pore + 0.41, 0, 1)
+    pale = np.clip(noise(17, 138) + 0.55 * speck + 0.11 * grain - 1.08, 0, 1)
+    line = np.exp(37 * (np.cos(2 * a + phase + z + 0.14 * cloud) - 1))
+    furrow = line * np.clip(1.17 - 1.38 * z, 0, 1)
+    mix(0.43 * scar + 0.22 * pale, (231, 166, 99) if gold else (188, 133, 98))
+    mix(0.39 * furrow + 0.28 * grit + 0.18 * z**5, (99, 53, 32))
+    mix(furrow * (0.61 * speck + 0.23 * pore), (190, 122, 72))
+    mix((v < 0.5) & (r < (0.14 if gold else 0.1)), (218, 141, 22) if gold else (107, 24, 47))
+    shade += 0.032 * speck + 0.054 * grain + 0.042 * pale - 0.14 * furrow
+    relief += 0.12 * speck + 0.15 * pore + 0.075 * grain + 0.34 * scar + 0.16 * pale
+    roughness += 0.14 * scar + 0.12 * grit + 0.064 * cloud
+
+
+def _beet_stalks(spec, phase):
+    radius = spec.diameter_mm / 2000
+    height, tip = spec.body_mm / 1000, spec.crown_mm / 1000
+    for i in range(9 if spec.key == "red_beet" else 7):
+        a = phase + i * 2.4
+        d = 0 if i == 0 else (0.154 + 0.018 * i) * radius
+        start = (d * np.cos(a), d * np.sin(a), 0.847 * height)
+        end = height + tip * (1 if i == 0 else 0.62 + 0.33 * np.sin(5.16 * i + phase))
+        width = radius * (0.117 + 0.028 * np.sin(4.1 * i + phase))
+        reach = radius * (0.054 if i == 0 else 0.093 + 0.081 * np.cos(i * 2.61))
+        yield _petiole(start, a, width, end - start[2], reach, 0.17 * np.sin(2 * a))
+
+
 def _petiole(start, angle, width, height, reach, curl):
     """A tapered stalk with an open groove on one side and a pale clipped end."""
     outline = (
@@ -131,7 +201,7 @@ def _radish_stalks(spec, phase):
 
 def crown(spec, part, phase):
     """Join the cut petioles into the original rigid crown part."""
-    pieces = _radish_stalks(spec, phase)
+    pieces = _radish_stalks(spec, phase) if spec.food == "radish" else _beet_stalks(spec, phase)
     points, faces, normals, uv = zip(*pieces, strict=True)
     offsets = np.cumsum([0] + [len(p) for p in points[:-1]])
     triangles = np.vstack([f + start for f, start in zip(faces, offsets, strict=True)])
@@ -145,6 +215,15 @@ def crown(spec, part, phase):
     mix(0.85 * (1 - t) ** 3 + 0.24 * np.cos(a), (197, 173, 80))
     mix(t > 0.84, (181, 191, 77))
     mix(t > 0.87, (226, 228, 152))
+    if spec.key == "red_beet":
+        tint[:] = (112, 25, 48)
+        mix(0.68 * t + 0.21 * np.cos(a), (169, 45, 70))
+        mix(t > 0.84, (221, 92, 114))
+        mix(t > 0.87, (201, 104, 105))
+    elif spec.key == "gold_beet":
+        tint[:] = (117, 158, 27)
+        mix(0.64 * (1 - t) + 0.19 * np.cos(a), (202, 190, 42))
+        mix(t > 0.84, (221, 213, 96))
     color = tint * (0.93 + vein + 0.05 * grain)[..., None]
     return (
         np.vstack(points) - part.center,
