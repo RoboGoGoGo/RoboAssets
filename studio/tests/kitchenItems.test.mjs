@@ -10,6 +10,7 @@ import {
 } from "../src/kitchen.ts";
 import {
   kitchenItems,
+  stockTitle,
   locationName,
   behindDoors,
   stockRoom,
@@ -77,13 +78,22 @@ test("every independent option resolves to one existing full-size mesh", () => {
       });
     }
   }
-  assert.equal(positions, 16720);
+  assert.equal(positions, 16870);
   assert.equal(rotations, 2540);
   assert.deepEqual(
     new Set([...models, ...saved]),
     new Set(Object.keys(kitchenItems)),
   );
-  assert.equal(models.size, 377);
+  assert.equal(models.size, 379);
+  const labels = new Set();
+  for (const [id, info] of Object.entries(kitchenItems)) {
+    assert(info.object_type, id);
+    const key = info.object_type + "/" + stockTitle(id).toLowerCase();
+    assert(!labels.has(key), key);
+    labels.add(key);
+  }
+  assert.equal(stockTitle("butter_stick"), "Bare butter stick");
+  assert.equal(stockTitle("pbr_butter_stick"), "Butter stick on paper");
   assert.equal(saved.size, 9);
   for (const id of Object.keys(kitchenItems))
     assert.equal(
@@ -115,7 +125,7 @@ test("model examples pin an exact object and return to its model page", () => {
   }
   assert.equal(
     count + Object.keys(freshSlots).filter((id) => id in kitchenItems).length,
-    377,
+    379,
   );
   for (const item of Object.values(produce)) {
     assert.equal(
@@ -185,7 +195,7 @@ test("resolve stock before produce and ignore stale links", () => {
   const changed = stockRoom(lib, layout, recipe.swaps);
   assert.deepEqual(changed.swaps, { apple: "plum" });
   assert.deepEqual(swapParams(changed.swaps), { "swap.apple": "plum" });
-  assert.equal(plain.items.length, 75);
+  assert.equal(plain.items.length, 76);
   assert.equal(
     plain.items.find((s) => s.name === "cortado_mug").options.length,
     15,

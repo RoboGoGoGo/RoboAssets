@@ -653,7 +653,7 @@
   },
   "butter_spreader": {
     "model": "butter_spreader",
-    "object_type": null,
+    "object_type": "butter_spreader",
     "family": "cutlery",
     "size_mm": [
       20.37,
@@ -694,9 +694,53 @@
       "source": "https://www.webstaurantstore.com/acopa-edgewood-6-1-2-18-0-stainless-steel-heavy-weight-butter-spreader-case/267320009.html"
     }
   },
+  "butter_stick": {
+    "model": "butter_stick",
+    "object_type": "butter_stick",
+    "family": "food_storage",
+    "size_mm": [
+      122.0,
+      36.0,
+      32.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 113.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "food"
+    ],
+    "label": "Bare butter stick",
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 36.0,
+    "grip_height_mm": 16.004,
+    "grip_points_mm": [
+      [
+        0.007,
+        -18.0,
+        16.004
+      ],
+      [
+        0.007,
+        18.0,
+        16.004
+      ]
+    ],
+    "example": {
+      "name": "Grassland Salted Butter",
+      "source": "https://catalog.webstaurantstore.com/1-lb-salted-grade-aa-butter-stick-quarters-18-case/874RE90.html"
+    }
+  },
   "buttermilk_60mm": {
     "model": "buttermilk_60mm",
-    "object_type": null,
+    "object_type": "buttermilk",
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -778,7 +822,7 @@
   },
   "cake_flour": {
     "model": "cake_flour",
-    "object_type": null,
+    "object_type": "cake_flour",
     "family": "dry_groceries",
     "size_mm": [
       136.0,
@@ -796,6 +840,24 @@
     ],
     "materials": [
       "paper"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 82.24,
+    "grip_height_mm": 105.528,
+    "grip_points_mm": [
+      [
+        0.007,
+        -41.12,
+        105.528
+      ],
+      [
+        0.007,
+        41.12,
+        105.528
+      ]
     ],
     "example": {
       "name": "Swans Down Cake Flour",
@@ -1139,7 +1201,7 @@
   },
   "chili_tin_76mm": {
     "model": "chili_tin_76mm",
-    "object_type": null,
+    "object_type": "canned_chili",
     "family": "tins",
     "size_mm": [
       76.0,
@@ -1151,7 +1213,25 @@
     "mass_source": "estimated",
     "movable": true,
     "interactions": [],
-    "materials": []
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 74.143,
+    "grip_height_mm": 62.017,
+    "grip_points_mm": [
+      [
+        0.004,
+        -37.132,
+        62.017
+      ],
+      [
+        0.004,
+        37.012,
+        62.017
+      ]
+    ]
   },
   "chocolate_milk": {
     "model": "chocolate_milk",
@@ -1411,7 +1491,7 @@
   },
   "coconut_tin_76mm": {
     "model": "coconut_tin_76mm",
-    "object_type": null,
+    "object_type": "canned_coconut",
     "family": "tins",
     "size_mm": [
       76.0,
@@ -1423,7 +1503,25 @@
     "mass_source": "estimated",
     "movable": true,
     "interactions": [],
-    "materials": []
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 74.143,
+    "grip_height_mm": 59.516,
+    "grip_points_mm": [
+      [
+        0.004,
+        -37.132,
+        59.516
+      ],
+      [
+        0.004,
+        37.012,
+        59.516
+      ]
+    ]
   },
   "coffee_beaker": {
     "model": "coffee_beaker",
@@ -1705,7 +1803,7 @@
   },
   "cornstarch": {
     "model": "cornstarch",
-    "object_type": null,
+    "object_type": "cornstarch",
     "family": "pantry_boxes",
     "size_mm": [
       96.0,
@@ -1872,7 +1970,7 @@
   },
   "cream_carton": {
     "model": "cream_carton",
-    "object_type": null,
+    "object_type": "dairy_cream",
     "family": "cartons",
     "size_mm": [
       68.0,
@@ -1928,7 +2026,7 @@
   },
   "curry_paste_jar": {
     "model": "curry_paste_jar",
-    "object_type": null,
+    "object_type": "curry_paste",
     "family": "jars",
     "size_mm": [
       63.0,
@@ -2012,7 +2110,7 @@
   },
   "dinner_fork": {
     "model": "dinner_fork",
-    "object_type": null,
+    "object_type": "dinner_fork",
     "family": "cutlery",
     "size_mm": [
       23.6,
@@ -2197,7 +2295,7 @@
   },
   "evaporated_milk_tin": {
     "model": "evaporated_milk_tin",
-    "object_type": null,
+    "object_type": "evaporated_milk",
     "family": "tins",
     "size_mm": [
       74.0,
@@ -2298,7 +2396,7 @@
   },
   "fresh_ravioli": {
     "model": "fresh_ravioli",
-    "object_type": null,
+    "object_type": "fresh_ravioli",
     "family": "chilled_groceries",
     "size_mm": [
       205.0,
@@ -2316,6 +2414,24 @@
     ],
     "materials": [
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 148.24,
+    "grip_height_mm": 30.508,
+    "grip_points_mm": [
+      [
+        0.011,
+        -74.12,
+        30.508
+      ],
+      [
+        0.011,
+        74.12,
+        30.508
+      ]
     ]
   },
   "frozen_pizza": {
@@ -2716,9 +2832,53 @@
       "source": "https://www.nutella.com/int/en/products/nutella"
     }
   },
+  "heavy_cream": {
+    "model": "heavy_cream",
+    "object_type": "dairy_cream",
+    "family": "chilled_groceries",
+    "size_mm": [
+      69.0,
+      66.0,
+      138.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 255.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 64.12,
+    "grip_height_mm": 69.019,
+    "grip_points_mm": [
+      [
+        0.004,
+        -32.12,
+        69.019
+      ],
+      [
+        0.004,
+        32.0,
+        69.019
+      ]
+    ],
+    "example": {
+      "name": "DairyPure Heavy Whipping Cream",
+      "source": "https://www.target.com/p/-/A-15407888"
+    }
+  },
   "herb_stripper": {
     "model": "herb_stripper",
-    "object_type": null,
+    "object_type": "herb_stripper",
     "family": "food_prep",
     "size_mm": [
       179.0,
@@ -2735,6 +2895,24 @@
     "materials": [
       "polymer",
       "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 56.0,
+    "grip_height_mm": 5.001,
+    "grip_points_mm": [
+      [
+        -63.49,
+        -28.0,
+        5.001
+      ],
+      [
+        -63.49,
+        28.0,
+        5.001
+      ]
     ]
   },
   "herbal_tea_85mm": {
@@ -2778,7 +2956,7 @@
   },
   "honey_dipper": {
     "model": "honey_dipper",
-    "object_type": null,
+    "object_type": "honey_dipper",
     "family": "prep_utensils",
     "size_mm": [
       165.0,
@@ -2922,7 +3100,7 @@
   },
   "ice_cream_tub": {
     "model": "ice_cream_tub",
-    "object_type": null,
+    "object_type": "ice_cream_tub",
     "family": "chilled_groceries",
     "size_mm": [
       214.0,
@@ -2940,11 +3118,29 @@
     ],
     "materials": [
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 128.24,
+    "grip_height_mm": 67.018,
+    "grip_points_mm": [
+      [
+        0.012,
+        -64.12,
+        67.018
+      ],
+      [
+        0.012,
+        64.12,
+        67.018
+      ]
     ]
   },
   "ice_cube_tray": {
     "model": "ice_cube_tray",
-    "object_type": null,
+    "object_type": "ice_cube_tray",
     "family": "serving",
     "size_mm": [
       244.0,
@@ -2961,11 +3157,29 @@
     ],
     "materials": [
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 106.969,
+    "grip_height_mm": 4.116,
+    "grip_points_mm": [
+      [
+        0.013,
+        -53.484,
+        4.116
+      ],
+      [
+        0.013,
+        53.484,
+        4.116
+      ]
     ]
   },
   "iced_coffee": {
     "model": "iced_coffee",
-    "object_type": null,
+    "object_type": "iced_coffee",
     "family": "beverage_packs",
     "size_mm": [
       133.0,
@@ -2984,6 +3198,24 @@
     "materials": [
       "paper",
       "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 132.0,
+    "grip_height_mm": 59.516,
+    "grip_points_mm": [
+      [
+        -66.0,
+        0.007,
+        59.516
+      ],
+      [
+        66.0,
+        0.007,
+        59.516
+      ]
     ],
     "example": {
       "name": "Starbucks Unsweetened Medium Roast Iced Coffee",
@@ -3507,7 +3739,7 @@
   },
   "instant_yeast": {
     "model": "instant_yeast",
-    "object_type": null,
+    "object_type": "instant_yeast",
     "family": "dry_groceries",
     "size_mm": [
       73.0,
@@ -3526,6 +3758,24 @@
     "materials": [
       "paper",
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 28.24,
+    "grip_height_mm": 63.017,
+    "grip_points_mm": [
+      [
+        0.004,
+        -14.12,
+        63.017
+      ],
+      [
+        0.004,
+        14.12,
+        63.017
+      ]
     ],
     "example": {
       "name": "Hanna's Gourmet Instant Dry Yeast",
@@ -3701,7 +3951,7 @@
   },
   "kefir": {
     "model": "kefir",
-    "object_type": null,
+    "object_type": "kefir",
     "family": "chilled_groceries",
     "size_mm": [
       73.0,
@@ -3720,6 +3970,24 @@
     "materials": [
       "paper",
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 72.0,
+    "grip_height_mm": 97.526,
+    "grip_points_mm": [
+      [
+        -36.0,
+        0.004,
+        97.526
+      ],
+      [
+        36.0,
+        0.004,
+        97.526
+      ]
     ],
     "example": {
       "name": "Lifeway Raspberry Lowfat Kefir",
@@ -4017,7 +4285,7 @@
   },
   "lemon_zester": {
     "model": "lemon_zester",
-    "object_type": null,
+    "object_type": "citrus_zester",
     "family": "food_prep",
     "size_mm": [
       32.0,
@@ -4034,6 +4302,24 @@
     "materials": [
       "polymer",
       "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 22.0,
+    "grip_height_mm": 8.002,
+    "grip_points_mm": [
+      [
+        -11.0,
+        -31.989,
+        8.002
+      ],
+      [
+        11.0,
+        -31.989,
+        8.002
+      ]
     ]
   },
   "lemonade_carton_60mm": {
@@ -4435,7 +4721,7 @@
   },
   "napkin": {
     "model": "napkin",
-    "object_type": null,
+    "object_type": "napkin",
     "family": "linens",
     "size_mm": [
       164.0,
@@ -4973,7 +5259,7 @@
   },
   "pasta_server": {
     "model": "pasta_server",
-    "object_type": null,
+    "object_type": "pasta_server",
     "family": "cutlery",
     "size_mm": [
       56.0,
@@ -4991,6 +5277,24 @@
     "materials": [
       "polymer",
       "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 25.0,
+    "grip_height_mm": 8.005,
+    "grip_points_mm": [
+      [
+        -12.5,
+        -71.483,
+        8.005
+      ],
+      [
+        12.5,
+        -71.483,
+        8.005
+      ]
     ]
   },
   "pbr_aftonhaj_shaker": {
@@ -5261,7 +5565,7 @@
   },
   "pbr_beef_steak": {
     "model": "pbr_beef_steak",
-    "object_type": null,
+    "object_type": "beef_steak",
     "family": "market_food",
     "size_mm": [
       175.0,
@@ -5613,7 +5917,7 @@
   },
   "pbr_butter_stick": {
     "model": "pbr_butter_stick",
-    "object_type": null,
+    "object_type": "butter_stick",
     "family": "market_food",
     "size_mm": [
       150.0,
@@ -5628,23 +5932,27 @@
       "grasp",
       "place"
     ],
-    "materials": [],
-    "grip_sites": [
-      "left_side",
-      "right_side"
+    "materials": [
+      "food",
+      "paper"
     ],
-    "grip_width_mm": 15.375,
-    "grip_height_mm": 16.81,
+    "label": "Butter stick on paper",
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 34.0,
+    "grip_height_mm": 16.814,
     "grip_points_mm": [
       [
-        -60.5,
-        0.0,
-        16.81
+        -6.679,
+        -17.0,
+        16.814
       ],
       [
-        -45.125,
-        0.0,
-        16.81
+        -6.679,
+        17.0,
+        16.814
       ]
     ],
     "example": {
@@ -6054,7 +6362,7 @@
   },
   "pbr_citronhaj_oil_pourer": {
     "model": "pbr_citronhaj_oil_pourer",
-    "object_type": null,
+    "object_type": "oil_cruet",
     "family": "food_keepers",
     "size_mm": [
       40.0,
@@ -6218,7 +6526,7 @@
   },
   "pbr_citronhaj_sugar_pourer": {
     "model": "pbr_citronhaj_sugar_pourer",
-    "object_type": null,
+    "object_type": "sugar_shaker",
     "family": "food_keepers",
     "size_mm": [
       68.4,
@@ -6300,7 +6608,7 @@
   },
   "pbr_colander": {
     "model": "pbr_colander",
-    "object_type": null,
+    "object_type": "colander",
     "family": "kitchen_essentials",
     "size_mm": [
       312.8,
@@ -6423,7 +6731,7 @@
   },
   "pbr_eklatera_black_jar": {
     "model": "pbr_eklatera_black_jar",
-    "object_type": null,
+    "object_type": "storage_jar",
     "family": "food_keepers",
     "size_mm": [
       103.22,
@@ -6464,7 +6772,7 @@
   },
   "pbr_enameled_dutch_oven": {
     "model": "pbr_enameled_dutch_oven",
-    "object_type": null,
+    "object_type": "dutch_oven",
     "family": "kitchen_essentials",
     "size_mm": [
       364.25,
@@ -6648,7 +6956,7 @@
   },
   "pbr_garlic_press": {
     "model": "pbr_garlic_press",
-    "object_type": null,
+    "object_type": "garlic_press",
     "family": "kitchen_essentials",
     "size_mm": [
       42.0,
@@ -7183,7 +7491,7 @@
   },
   "pbr_kitchen_shears": {
     "model": "pbr_kitchen_shears",
-    "object_type": null,
+    "object_type": "kitchen_shears",
     "family": "kitchen_essentials",
     "size_mm": [
       97.0,
@@ -9936,7 +10244,7 @@
   },
   "pbr_steel_wok": {
     "model": "pbr_steel_wok",
-    "object_type": null,
+    "object_type": "wok",
     "family": "kitchen_essentials",
     "size_mm": [
       580.0,
@@ -10402,7 +10710,7 @@
   },
   "pbr_whole_chicken": {
     "model": "pbr_whole_chicken",
-    "object_type": null,
+    "object_type": "whole_chicken",
     "family": "market_food",
     "size_mm": [
       223.0,
@@ -10443,7 +10751,7 @@
   },
   "pbr_whole_fish": {
     "model": "pbr_whole_fish",
-    "object_type": null,
+    "object_type": "whole_fish",
     "family": "market_food",
     "size_mm": [
       303.2,
@@ -11053,7 +11361,7 @@
   },
   "pie_server": {
     "model": "pie_server",
-    "object_type": null,
+    "object_type": "pie_server",
     "family": "cutlery",
     "size_mm": [
       66.0,
@@ -11070,6 +11378,24 @@
     "materials": [
       "leather",
       "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 24.0,
+    "grip_height_mm": 5.501,
+    "grip_points_mm": [
+      [
+        -12.0,
+        -81.485,
+        5.501
+      ],
+      [
+        12.0,
+        -81.485,
+        5.501
+      ]
     ],
     "example": {
       "name": "Choice Pie Server",
@@ -11148,7 +11474,7 @@
   },
   "pizza_wheel": {
     "model": "pizza_wheel",
-    "object_type": null,
+    "object_type": "pizza_wheel",
     "family": "prep_utensils",
     "size_mm": [
       101.6,
@@ -11472,7 +11798,7 @@
   },
   "relish_jar_76mm": {
     "model": "relish_jar_76mm",
-    "object_type": null,
+    "object_type": "relish",
     "family": "jars",
     "size_mm": [
       76.0,
@@ -11508,7 +11834,7 @@
   },
   "rice_box": {
     "model": "rice_box",
-    "object_type": null,
+    "object_type": "rice",
     "family": "pantry_boxes",
     "size_mm": [
       111.0,
@@ -11693,7 +12019,7 @@
   },
   "salad_dressing_50mm": {
     "model": "salad_dressing_50mm",
-    "object_type": null,
+    "object_type": "salad_dressing",
     "family": "bottles",
     "size_mm": [
       50.0,
@@ -11705,11 +12031,29 @@
     "mass_source": "estimated",
     "movable": true,
     "interactions": [],
-    "materials": []
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 49.86,
+    "grip_height_mm": 81.022,
+    "grip_points_mm": [
+      [
+        0.003,
+        -24.99,
+        81.022
+      ],
+      [
+        0.003,
+        24.87,
+        81.022
+      ]
+    ]
   },
   "salad_paddle": {
     "model": "salad_paddle",
-    "object_type": null,
+    "object_type": "salad_paddle",
     "family": "cutlery",
     "size_mm": [
       74.0,
@@ -11725,6 +12069,24 @@
     ],
     "materials": [
       "wood"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 25.0,
+    "grip_height_mm": 7.003,
+    "grip_points_mm": [
+      [
+        -12.5,
+        -45.235,
+        7.003
+      ],
+      [
+        12.5,
+        -45.235,
+        7.003
+      ]
     ]
   },
   "salad_tomato": {
@@ -11960,7 +12322,7 @@
   },
   "sauce_dish": {
     "model": "sauce_dish",
-    "object_type": null,
+    "object_type": "sauce_dish",
     "family": "dishes",
     "size_mm": [
       86.0,
@@ -11973,6 +12335,24 @@
     "movable": true,
     "interactions": [],
     "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 75.761,
+    "grip_height_mm": 12.503,
+    "grip_points_mm": [
+      [
+        -37.881,
+        0.005,
+        12.503
+      ],
+      [
+        37.881,
+        0.005,
+        12.503
+      ]
+    ],
     "example": {
       "name": "IKEA FÖSSTA Sauce Dish",
       "source": "https://www.ikea.com/us/en/p/foessta-sauce-dish-yellow-pink-70640151/"
@@ -12157,6 +12537,7 @@
     "materials": [
       "cellulose"
     ],
+    "label": "Big O cellulose sponge (single)",
     "scan": {
       "name": "Big O cellulose sponge (single)",
       "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Big_O_Sponges_Assorted_Cellulose_12_pack",
@@ -13292,7 +13673,7 @@
   },
   "sorbet_bars": {
     "model": "sorbet_bars",
-    "object_type": null,
+    "object_type": "sorbet_bars",
     "family": "chilled_groceries",
     "size_mm": [
       194.0,
@@ -13311,6 +13692,24 @@
     "materials": [
       "paper",
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 93.24,
+    "grip_height_mm": 75.02,
+    "grip_points_mm": [
+      [
+        0.011,
+        -46.62,
+        75.02
+      ],
+      [
+        0.011,
+        46.62,
+        75.02
+      ]
     ]
   },
   "soup_bowl": {
@@ -13335,7 +13734,7 @@
   },
   "soup_mix_85mm": {
     "model": "soup_mix_85mm",
-    "object_type": null,
+    "object_type": "soup_mix",
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -13438,7 +13837,7 @@
   },
   "soy_sauce": {
     "model": "soy_sauce",
-    "object_type": null,
+    "object_type": "soy_sauce",
     "family": "bottles",
     "size_mm": [
       58.0,
@@ -13451,6 +13850,24 @@
     "movable": true,
     "interactions": [],
     "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 57.86,
+    "grip_height_mm": 93.025,
+    "grip_points_mm": [
+      [
+        0.003,
+        -28.99,
+        93.025
+      ],
+      [
+        0.003,
+        28.87,
+        93.025
+      ]
+    ],
     "example": {
       "name": "Kikkoman Soy Sauce",
       "source": "https://kikkomanusa.com/products/soy-sauce-non-gmo/"
@@ -13559,7 +13976,7 @@
   },
   "steamer_basket": {
     "model": "steamer_basket",
-    "object_type": null,
+    "object_type": "steamer_basket",
     "family": "food_storage",
     "size_mm": [
       220.0,
@@ -13580,6 +13997,24 @@
       "steel",
       "wood"
     ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 170.0,
+    "grip_height_mm": 35.009,
+    "grip_points_mm": [
+      [
+        0.012,
+        -85.0,
+        35.009
+      ],
+      [
+        0.012,
+        85.0,
+        35.009
+      ]
+    ],
     "example": {
       "name": "Monix 013227 Steamer Basket",
       "source": "https://www.webstaurantstore.com/monix-013227-stainless-steel-steamer-basket/980013227.html"
@@ -13587,7 +14022,7 @@
   },
   "steamer_pan": {
     "model": "steamer_pan",
-    "object_type": null,
+    "object_type": "steamer_pan",
     "family": "food_storage",
     "size_mm": [
       300.0,
@@ -13606,6 +14041,24 @@
     "materials": [
       "steel",
       "wood"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 170.0,
+    "grip_height_mm": 45.012,
+    "grip_points_mm": [
+      [
+        0.017,
+        -85.0,
+        45.012
+      ],
+      [
+        0.017,
+        85.0,
+        45.012
+      ]
     ],
     "example": {
       "name": "Town 34612 Aluminum Steamer Water Pan",
@@ -13942,7 +14395,7 @@
   },
   "tofu_pack": {
     "model": "tofu_pack",
-    "object_type": null,
+    "object_type": "tofu_pack",
     "family": "chilled_groceries",
     "size_mm": [
       149.0,
@@ -13960,11 +14413,29 @@
     ],
     "materials": [
       "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 104.24,
+    "grip_height_mm": 37.51,
+    "grip_points_mm": [
+      [
+        0.008,
+        -52.12,
+        37.51
+      ],
+      [
+        0.008,
+        52.12,
+        37.51
+      ]
     ]
   },
   "tomato_juice": {
     "model": "tomato_juice",
-    "object_type": null,
+    "object_type": "tomato_juice",
     "family": "cartons",
     "size_mm": [
       65.0,
@@ -14123,7 +14594,7 @@
   },
   "vinegar": {
     "model": "vinegar",
-    "object_type": null,
+    "object_type": "vinegar",
     "family": "bottles",
     "size_mm": [
       66.0,
@@ -14136,6 +14607,24 @@
     "movable": true,
     "interactions": [],
     "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 65.739,
+    "grip_height_mm": 123.533,
+    "grip_points_mm": [
+      [
+        -32.87,
+        0.004,
+        123.533
+      ],
+      [
+        32.87,
+        0.004,
+        123.533
+      ]
+    ],
     "example": {
       "name": "Heinz Distilled White Vinegar",
       "source": "https://www.heinz.com/products/00013000008549-distilled-white-vinegar"

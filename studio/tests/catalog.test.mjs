@@ -1328,7 +1328,14 @@ test("all IKEA products appear in the active catalog with review metadata", () =
   const reviews = JSON.parse(
     readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
   );
-  assert.equal(Object.keys(reviews).length, 5557);
+  assert.deepEqual(
+    Object.fromEntries(
+      models
+        .filter((model) => model.quality?.review)
+        .map((model) => [model.name, model.quality.review]),
+    ),
+    reviews,
+  );
   for (const item of rows) {
     assert.equal(item.quality.status, "active");
     assert.equal(item.quality.review, reviews[item.name]);

@@ -125,7 +125,7 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 ### Test the physics of one asset
 
-Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,807 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
+Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,846 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
 
 Try **Grip test** on the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Press **Lift** at 10 N per jaw, then at 1 N. The first trial lifts the mallet. In the second the pads lose contact. [Compare the available tests](docs/README.md#choose-a-test) or [run the lift in Python](#test-grip-force-and-slip).
 

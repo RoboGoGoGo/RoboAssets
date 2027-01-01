@@ -83,6 +83,92 @@
       "source": "https://www.walkersshortbread.com/shortbread-fingers-250g/"
     }
   },
+  "box_grater": {
+    "model": "box_grater",
+    "object_type": "box_grater",
+    "family": "food_prep",
+    "size_mm": [
+      112.0,
+      84.0,
+      218.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 302.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp"
+    ],
+    "materials": [
+      "rubber",
+      "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 24.0,
+    "grip_height_mm": 209.529,
+    "grip_points_mm": [
+      [
+        0.006,
+        -12.0,
+        209.529
+      ],
+      [
+        0.006,
+        12.0,
+        209.529
+      ]
+    ],
+    "example": {
+      "name": "Choice Four-Sided Box Grater",
+      "source": "https://www.webstaurantstore.com/choice-9-4-sided-stainless-steel-box-grater/4074SDGTR.html"
+    }
+  },
+  "butter_waffle": {
+    "model": "butter_waffle",
+    "object_type": "waffle",
+    "family": "bakery_counter",
+    "size_mm": [
+      104.0,
+      104.0,
+      17.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 88.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "food"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 103.747,
+    "grip_height_mm": 9.447,
+    "grip_points_mm": [
+      [
+        -51.873,
+        0.006,
+        9.447
+      ],
+      [
+        51.873,
+        0.006,
+        9.447
+      ]
+    ],
+    "example": {
+      "name": "St Pierre Brioche Waffle",
+      "source": "https://www.target.com/p/-/A-89043124"
+    }
+  },
   "cake_pan_210mm": {
     "model": "cake_pan_210mm",
     "object_type": "cake_pan",
@@ -304,6 +390,40 @@
       "textile"
     ]
   },
+  "can": {
+    "model": "can",
+    "object_type": "beverage_can",
+    "family": "household",
+    "size_mm": [
+      68.0,
+      68.0,
+      122.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 340.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 66.799,
+    "grip_height_mm": 61.016,
+    "grip_points_mm": [
+      [
+        0.004,
+        -33.4,
+        61.016
+      ],
+      [
+        0.004,
+        33.4,
+        61.016
+      ]
+    ]
+  },
   "cereal": {
     "model": "cereal",
     "object_type": "breakfast_cereal",
@@ -390,6 +510,51 @@
       "source": "https://www.target.com/p/-/A-51002480"
     }
   },
+  "cork_coaster": {
+    "model": "cork_coaster",
+    "object_type": "coaster",
+    "family": "coffee_equipment",
+    "size_mm": [
+      129.0,
+      129.0,
+      12.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 47.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "place",
+      "serve"
+    ],
+    "materials": [
+      "brass",
+      "rubber",
+      "wood"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 128.999,
+    "grip_height_mm": 6.002,
+    "grip_points_mm": [
+      [
+        -64.499,
+        0.007,
+        6.002
+      ],
+      [
+        64.499,
+        0.007,
+        6.002
+      ]
+    ],
+    "example": {
+      "name": "Franmara Cork Coaster",
+      "source": "https://catalog.webstaurantstore.com/franmara-4-round-cork-coaster-set-with-holder-set/2089215.html"
+    }
+  },
   "counter_stool": {
     "model": "counter_stool",
     "object_type": "stool",
@@ -416,6 +581,40 @@
       "source": "https://www.ikea.com/us/en/p/nordviken-bar-stool-with-backrest-counter-height-white-60424690/"
     }
   },
+  "cutting_board": {
+    "model": "cutting_board",
+    "object_type": "cutting_board",
+    "family": "household",
+    "size_mm": [
+      316.0,
+      204.0,
+      19.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 590.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 204.0,
+    "grip_height_mm": 9.503,
+    "grip_points_mm": [
+      [
+        0.017,
+        -102.0,
+        9.503
+      ],
+      [
+        0.017,
+        102.0,
+        9.503
+      ]
+    ]
+  },
   "desktop_stapler": {
     "model": "desktop_stapler",
     "object_type": "stapler",
@@ -440,6 +639,286 @@
     "example": {
       "name": "Poppin Desktop Stapler",
       "source": "https://www.staples.com/poppin-desktop-stapler-20-sheet-capacity-aqua-100160/product_49057"
+    }
+  },
+  "dishcloth": {
+    "model": "dishcloth",
+    "object_type": "dishcloth",
+    "family": "linens",
+    "size_mm": [
+      151.0,
+      94.0,
+      23.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 65.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "textile"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 94.0,
+    "grip_height_mm": 11.166,
+    "grip_points_mm": [
+      [
+        0.0,
+        -47.0,
+        11.166
+      ],
+      [
+        0.0,
+        47.0,
+        11.166
+      ]
+    ]
+  },
+  "egg_dozen": {
+    "model": "egg_dozen",
+    "object_type": "egg_carton",
+    "family": "chilled_groceries",
+    "size_mm": [
+      293.0,
+      104.0,
+      73.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 761.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 102.24,
+    "grip_height_mm": 36.51,
+    "grip_points_mm": [
+      [
+        0.016,
+        -51.12,
+        36.51
+      ],
+      [
+        0.016,
+        51.12,
+        36.51
+      ]
+    ]
+  },
+  "espresso_beans": {
+    "model": "espresso_beans",
+    "object_type": "packaged_coffee",
+    "family": "dry_groceries",
+    "size_mm": [
+      128.0,
+      81.0,
+      196.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 351.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "paper"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 79.24,
+    "grip_height_mm": 98.026,
+    "grip_points_mm": [
+      [
+        0.007,
+        -39.62,
+        98.026
+      ],
+      [
+        0.007,
+        39.62,
+        98.026
+      ]
+    ],
+    "example": {
+      "name": "Intelligentsia Black Cat Analog Espresso",
+      "source": "https://www.target.com/p/-/A-91285022"
+    }
+  },
+  "espresso_tamper": {
+    "model": "espresso_tamper",
+    "object_type": "espresso_tamper",
+    "family": "coffee_equipment",
+    "size_mm": [
+      58.0,
+      58.0,
+      96.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 426.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "press"
+    ],
+    "materials": [
+      "brass",
+      "steel",
+      "wood"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 53.998,
+    "grip_height_mm": 72.013,
+    "grip_points_mm": [
+      [
+        -26.999,
+        0.003,
+        72.013
+      ],
+      [
+        26.999,
+        0.003,
+        72.013
+      ]
+    ]
+  },
+  "heat_trivet": {
+    "model": "heat_trivet",
+    "object_type": "trivet",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      180.0,
+      180.0,
+      10.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 74.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 180.0,
+    "grip_height_mm": 5.0,
+    "grip_points_mm": [
+      [
+        -90.0,
+        0.0,
+        5.0
+      ],
+      [
+        90.0,
+        0.0,
+        5.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA HEAT cork trivet (one from pack)",
+      "source": "https://www.ikea.com/us/en/p/heat-trivet-cork-87077700/"
+    }
+  },
+  "herb_pot": {
+    "model": "herb_pot",
+    "object_type": "plant_pot",
+    "family": "ceramics",
+    "size_mm": [
+      132.0,
+      132.0,
+      118.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 515.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 129.244,
+    "grip_height_mm": 59.016,
+    "grip_points_mm": [
+      [
+        -64.622,
+        0.007,
+        59.016
+      ],
+      [
+        64.622,
+        0.007,
+        59.016
+      ]
+    ]
+  },
+  "intressant_mill": {
+    "model": "intressant_mill",
+    "object_type": "spice_mill",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      70.0,
+      70.0,
+      272.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 414.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 70.0,
+    "grip_height_mm": 18.0,
+    "grip_points_mm": [
+      [
+        -35.0,
+        0.0,
+        18.0
+      ],
+      [
+        35.0,
+        0.0,
+        18.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA INTRESSANT acacia spice mill",
+      "source": "https://www.ikea.com/us/en/p/intressant-spice-mill-acacia-70578192/"
     }
   },
   "keyboard": {
@@ -482,6 +961,48 @@
     ],
     "materials": [
       "wood"
+    ]
+  },
+  "kitchen_timer": {
+    "model": "kitchen_timer",
+    "object_type": "kitchen_timer",
+    "family": "electronics",
+    "size_mm": [
+      78.0,
+      81.0,
+      26.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 113.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "press"
+    ],
+    "materials": [
+      "polymer",
+      "glass",
+      "steel"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 78.0,
+    "grip_height_mm": 10.023,
+    "grip_points_mm": [
+      [
+        -39.0,
+        0.0,
+        10.023
+      ],
+      [
+        39.0,
+        0.0,
+        10.023
+      ]
     ]
   },
   "lemon": {
@@ -540,6 +1061,44 @@
       ]
     ]
   },
+  "maple_syrup": {
+    "model": "maple_syrup",
+    "object_type": "maple_syrup",
+    "family": "bottles",
+    "size_mm": [
+      89.0,
+      89.0,
+      190.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 675.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 88.265,
+    "grip_height_mm": 95.026,
+    "grip_points_mm": [
+      [
+        -44.133,
+        0.005,
+        95.026
+      ],
+      [
+        44.133,
+        0.005,
+        95.026
+      ]
+    ],
+    "example": {
+      "name": "Maple Grove Farms Grade A Amber Maple Syrup",
+      "source": "https://maplegrove.com/product/pure-maple-syrup-grade-a-amber-color/"
+    }
+  },
   "milk_bottle": {
     "model": "milk_bottle",
     "object_type": "dairy_milk",
@@ -578,6 +1137,49 @@
     "example": {
       "name": "heyday Wireless Mouse",
       "source": "https://www.target.com/p/-/A-1009999642"
+    }
+  },
+  "pastry_blender": {
+    "model": "pastry_blender",
+    "object_type": "pastry_blender",
+    "family": "food_prep",
+    "size_mm": [
+      135.0,
+      51.0,
+      110.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 224.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "press"
+    ],
+    "materials": [
+      "steel",
+      "wood"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 28.0,
+    "grip_height_mm": 97.015,
+    "grip_points_mm": [
+      [
+        0.007,
+        -14.0,
+        97.015
+      ],
+      [
+        0.007,
+        14.0,
+        97.015
+      ]
+    ],
+    "example": {
+      "name": "Choice Stainless Steel Pastry Blender",
+      "source": "https://catalog.webstaurantstore.com/choice-stainless-steel-pastry-blender-with-5-blades-and-black-non-slip-handle/407TPRPBLEND.html"
     }
   },
   "pbr_banza_brown_rice_cheddar_shells": {
@@ -3992,6 +4594,47 @@
       "source": "https://www.ikea.com/us/en/p/haegernaes-stool-antique-stain-pine-40606629/"
     }
   },
+  "pbr_hemlagad_saucepan": {
+    "model": "pbr_hemlagad_saucepan",
+    "object_type": "saucepan",
+    "family": "cook_and_serve",
+    "size_mm": [
+      405.5,
+      194.0,
+      135.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 670.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 181.337,
+    "grip_height_mm": 67.518,
+    "grip_points_mm": [
+      [
+        -90.089,
+        -90.668,
+        67.518
+      ],
+      [
+        -90.089,
+        90.668,
+        67.518
+      ]
+    ],
+    "example": {
+      "name": "IKEA HEMLAGAD Saucepan with lid",
+      "source": "https://www.ikea.com/us/en/p/hemlagad-saucepan-with-lid-non-stick-coating-black-50580916/"
+    }
+  },
   "pbr_ibbarbo_stool": {
     "model": "pbr_ibbarbo_stool",
     "object_type": "stool",
@@ -5683,6 +6326,47 @@
       "source": "https://www.keychron.com/products/keychron-m8-he-8k-wireless-mouse"
     }
   },
+  "pbr_lattbakad_scraper": {
+    "model": "pbr_lattbakad_scraper",
+    "object_type": "bowl_scraper",
+    "family": "bake_and_prep",
+    "size_mm": [
+      101.0,
+      138.0,
+      6.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 50.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 95.051,
+    "grip_height_mm": 3.001,
+    "grip_points_mm": [
+      [
+        -47.615,
+        -7.659,
+        3.001
+      ],
+      [
+        47.435,
+        -7.659,
+        3.001
+      ]
+    ],
+    "example": {
+      "name": "IKEA LÄTTBAKAD Bowl scraper",
+      "source": "https://www.ikea.com/us/en/p/laettbakad-bowl-scraper-silicone-light-blue-40578155/"
+    }
+  },
   "pbr_lawry_s_chili_seasoning_mix_5_7_oz": {
     "model": "pbr_lawry_s_chili_seasoning_mix_5_7_oz",
     "object_type": "seasoning_mix",
@@ -6905,6 +7589,47 @@
       "source": "https://www.mccormick.com/products/mccormick-mayonesa-mayonnaise-with-lime-juice-62-5-oz"
     }
   },
+  "pbr_measuring_spoons": {
+    "model": "pbr_measuring_spoons",
+    "object_type": "measuring_spoons",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      149.5,
+      137.5,
+      21.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 102.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 141.0,
+    "grip_height_mm": 10.0,
+    "grip_points_mm": [
+      [
+        -66.25,
+        -38.25,
+        10.0
+      ],
+      [
+        74.75,
+        -38.25,
+        10.0
+      ]
+    ],
+    "example": {
+      "name": "OXO Stainless Steel Measuring Spoon Set",
+      "source": "https://www.oxo.com/stainless-steel-measuring-spoons.html"
+    }
+  },
   "pbr_mechanical_keyboard": {
     "model": "pbr_mechanical_keyboard",
     "object_type": "computer_keyboard",
@@ -6944,6 +7669,47 @@
     "example": {
       "name": "Logitech G PRO Mechanical Gaming Keyboard",
       "source": "https://www.logitechg.com/en-us/shop/p/pro-mechanical-gaming-keyboard"
+    }
+  },
+  "pbr_moka_pot": {
+    "model": "pbr_moka_pot",
+    "object_type": "moka_pot",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      167.0,
+      112.0,
+      186.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 500.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 103.826,
+    "grip_height_mm": 155.025,
+    "grip_points_mm": [
+      [
+        -9.269,
+        -50.913,
+        155.025
+      ],
+      [
+        -9.269,
+        52.913,
+        155.025
+      ]
+    ],
+    "example": {
+      "name": "Bialetti Moka Express 3 Cup",
+      "source": "https://www.bialetti.com/au_en/moka-express-3-cup.html"
     }
   },
   "pbr_momofuku_sesame_miso_noodles_4_packs": {
@@ -8425,6 +9191,47 @@
       "source": "https://www.ikea.com/us/en/p/stackholmen-stool-outdoor-light-brown-stained-20411425/"
     }
   },
+  "pbr_stamling_dish_rack": {
+    "model": "pbr_stamling_dish_rack",
+    "object_type": "dish_rack",
+    "family": "cleaning_equipment",
+    "size_mm": [
+      483.0,
+      152.0,
+      117.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 205.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 152.0,
+    "grip_height_mm": 19.516,
+    "grip_points_mm": [
+      [
+        0.027,
+        -76.0,
+        19.516
+      ],
+      [
+        0.027,
+        76.0,
+        19.516
+      ]
+    ],
+    "example": {
+      "name": "IKEA STÄMLING Dish drainer",
+      "source": "https://www.ikea.com/us/en/p/staemling-dish-drainer-off-white-70565948/"
+    }
+  },
   "pbr_tarno_folding_chair": {
     "model": "pbr_tarno_folding_chair",
     "object_type": "folding_chair",
@@ -8546,6 +9353,47 @@
     "example": {
       "name": "UGREEN Ergonomik Kablosuz Mouse 2.4G",
       "source": "https://www.ugreen.com/products/tr-90545"
+    }
+  },
+  "pbr_yamazaki_paper_towel_dispenser_steel_wood": {
+    "model": "pbr_yamazaki_paper_towel_dispenser_steel_wood",
+    "object_type": "paper_towel_dispenser",
+    "family": "household_goods",
+    "size_mm": [
+      321.8,
+      181.7,
+      160.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 2200.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 320.419,
+    "grip_height_mm": 62.637,
+    "grip_points_mm": [
+      [
+        -160.209,
+        0.0,
+        62.637
+      ],
+      [
+        160.209,
+        0.0,
+        62.637
+      ]
+    ],
+    "example": {
+      "name": "Yamazaki Paper Towel Dispenser - Steel + Wood",
+      "source": "https://theyamazakihome.com/products/rin-paper-towel-dispenser"
     }
   },
   "pbr_zatarain_s_creole_mustard_8_0_lb": {
@@ -8972,6 +9820,39 @@
       "source": "https://www.target.com/p/-/A-12958804"
     }
   },
+  "scan_cole_hardware_mini_honey_dipper": {
+    "model": "scan_cole_hardware_mini_honey_dipper",
+    "object_type": "honey_dipper",
+    "family": "captured_kitchen",
+    "size_mm": [
+      20.76,
+      20.71,
+      110.51
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 9.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "scan": {
+      "name": "Cole Hardware Mini Honey Dipper",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Mini_Honey_Dipper",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "f2bb3acc9ca84ea625e952650de77e2f9a96e96a701c846d58f5d6098e985b5e",
+      "pack": "objects13",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Cole Hardware Mini Honey Dipper",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Cole_Hardware_Mini_Honey_Dipper"
+    }
+  },
   "scan_kanex_multisync_wireless_keyboard": {
     "model": "scan_kanex_multisync_wireless_keyboard",
     "object_type": "computer_keyboard",
@@ -9236,6 +10117,51 @@
       "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Razer_Taipan_White_Ambidextrous_Gaming_Mouse"
     }
   },
+  "spindle_chair": {
+    "model": "spindle_chair",
+    "object_type": "dining_chair",
+    "family": "seating",
+    "size_mm": [
+      434.0,
+      436.0,
+      953.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 5200.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "sit"
+    ],
+    "materials": [
+      "wood"
+    ]
+  },
+  "tea_sachet": {
+    "model": "tea_sachet",
+    "object_type": "tea_sachet",
+    "family": "counter_packages",
+    "size_mm": [
+      81.0,
+      78.0,
+      8.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 7.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift"
+    ],
+    "materials": [
+      "polymer",
+      "steel",
+      "textile"
+    ]
+  },
   "tomato": {
     "model": "tomato",
     "object_type": "tomato",
@@ -9251,6 +10177,44 @@
     "movable": true,
     "interactions": [],
     "materials": []
+  },
+  "tomato_paste": {
+    "model": "tomato_paste",
+    "object_type": "tomato_paste",
+    "family": "tins",
+    "size_mm": [
+      53.0,
+      53.0,
+      80.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 183.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 51.742,
+    "grip_height_mm": 40.011,
+    "grip_points_mm": [
+      [
+        0.003,
+        -25.931,
+        40.011
+      ],
+      [
+        0.003,
+        25.811,
+        40.011
+      ]
+    ],
+    "example": {
+      "name": "Hunt's Tomato Paste",
+      "source": "https://www.hunts.com/tomato-sauce-paste/tomato-paste"
+    }
   },
   "tot_mini_stapler": {
     "model": "tot_mini_stapler",
@@ -9405,5 +10369,45 @@
       "name": "PET Dairy Whole Milk",
       "source": "https://www.target.com/p/-/A-82285268"
     }
+  },
+  "yogurt_four_pack": {
+    "model": "yogurt_four_pack",
+    "object_type": "yogurt_pack",
+    "family": "chilled_groceries",
+    "size_mm": [
+      133.0,
+      134.0,
+      81.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 511.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "lift",
+      "scan"
+    ],
+    "materials": [
+      "polymer"
+    ],
+    "grip_sites": [
+      "grasp_left",
+      "grasp_right"
+    ],
+    "grip_width_mm": 132.0,
+    "grip_height_mm": 40.511,
+    "grip_points_mm": [
+      [
+        -66.0,
+        0.007,
+        40.511
+      ],
+      [
+        66.0,
+        0.007,
+        40.511
+      ]
+    ]
   }
 }

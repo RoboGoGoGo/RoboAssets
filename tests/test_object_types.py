@@ -1,8 +1,10 @@
 """Semantic identity is separate from a model's design, product and placement."""
 
+import csv
 import json
 from dataclasses import replace
 from importlib.resources import files
+from pathlib import Path
 
 import pytest
 
@@ -41,6 +43,78 @@ def test_public_catalog_reflects_the_named_models_and_actions():
 
     stale = [name for name, _, _ in updates(INDEX.read_text("utf-8"))]
     assert not stale, f"Run python examples/sync_model_index.py for {stale}"
+
+
+def test_every_movable_kitchen_model_has_a_type_even_outside_swap_menus():
+    from roboassets.kitchen_design import ORDER, slots
+
+    names = {
+        p.asset.name
+        for plan in ORDER
+        for slot in slots(*plan)
+        for p in slot.choices + slot.saved_only
+        if p.asset.movable
+    }
+    for name in sorted(names):
+        kind = ra.object_type(name)
+        assert kind and name in ra.models_for(kind), name
+        # A type can share a catalog name only with a member of that group.
+        assert ra.object_type(kind) in (None, kind)
+    assert ra.object_type("pbr_eklatera_black_jar") == "storage_jar"
+    assert ra.object_type("cutting_board") == "cutting_board"
+    assert ra.object_type("tomato_juice") == "tomato_juice"
+    assert ra.variants_for("dinner_fork") == ("dinner_fork",)
+    assert ra.model_alternatives("dinner_fork") == ()
+    assert ra.variants_for("dairy_cream") == ("heavy_cream",)
+    assert ra.variants_for("dairy_cream", include_extended=True) == ("cream_carton", "heavy_cream")
+    assert "scan_cole_hardware_mini_honey_dipper" in ra.variants_for("honey_dipper")
+    assert ra.variants_for("honey_dipper", grasp_mm=(0, 85)) == ("honey_dipper",)
+
+
+def test_a_shared_product_word_does_not_qualify_an_unrepaired_substitute():
+    review = Path(__file__).parents[1] / "docs/reviews/kitchen-substitutions.csv"
+    with review.open() as file:
+        for row in csv.DictReader(file):
+            if row["verdict"] == "hold":
+                assert row["id"] not in ra.models_for(row["type"]), row["finding"]
+
+
+def test_portion_marks_do_not_create_a_grip_inside_a_stick_of_butter():
+    assert ra.model_info("butter_stick")["label"] == "Bare butter stick"
+    assert ra.model_info("pbr_butter_stick")["label"] == "Butter stick on paper"
+    assert ra.variants_for("butter_stick", grasp_mm=(0, 35)) == ("pbr_butter_stick",)
+    for key, span in (("pbr_butter_stick", 34), ("butter_stick", 36)):
+        info = ra.model_info("butter_stick", variant=key)
+        assert info["mass_g"] == 113
+        assert info["grip_width_mm"] == span
+        left, right = info["grip_points_mm"]
+        assert left[0] == right[0] and abs(left[0]) < 8
+        assert left[1] == -span / 2 and right[1] == span / 2
+        for level in ("L0", "L1"):
+            model = ra.load_variant("butter_stick", key, fidelity=level)
+            trial = ra.ParallelGrip().bind(model)
+            assert trial.span * 1000 == pytest.approx(span, abs=0.0005)
+            assert trial.cycle()[280].state == "holding"
+
+
+def test_kitchen_variants_follow_the_food_on_the_shelf():
+    recipe = ra.kitchen_recipe(
+        706812,
+        template="townhouse_bar",
+        size="standard",
+        stock="breakfast",
+        density="everyday",
+        household=87,
+        placement=19,
+    )
+    variants = ra.kitchen_variants(recipe, grasp_mm=(0, 85), max_mass_g=500)
+    assert variants["kefir"] == ("cream_carton", "heavy_cream")
+    assert variants["butter_stick"] == ("butter_stick", "pbr_butter_stick")
+    assert ra.kitchen_variants(recipe)["cheddar_block"] == ("cheddar_block", "pbr_cheese_wedge")
+    shot = ra.sample_variants(recipe, seed=17, slots=["butter_stick"], grasp_mm=(0, 35))
+    assert shot["swaps"] == {"butter_stick": "pbr_butter_stick"}
+    assert ra.kitchen(**shot).recipe() == shot
+    assert "swaps" not in recipe
 
 
 def test_all_grouped_models_have_studio_metadata_without_duplicating_kitchen_stock():

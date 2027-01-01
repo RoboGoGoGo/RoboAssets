@@ -45,7 +45,7 @@ function kitchen(extra = "", base = room) {
 test("match the kitchen sampler in Python using the installed type and the available space", () => {
   const { recipe, rows, list } = kitchen();
   const slot = (name) => rows.find((s) => s.name === name);
-  assert.equal(rows.length, 86);
+  assert.equal(rows.length, 91);
   assert.deepEqual(slot("drawers_3__drawer_2_bottom__35_m80").options, [
     "oxo_y_peeler",
     "pbr_swivel_peeler",
@@ -53,13 +53,19 @@ test("match the kitchen sampler in Python using the installed type and the avail
     "ikea_90578191",
     "ikea_40578259",
   ]);
+  assert.deepEqual(slot("butter_stick").options, [
+    "butter_stick",
+    "pbr_butter_stick",
+  ]);
+  assert.equal(slot("kefir").type, "dairy_cream");
+  assert.deepEqual(slot("kefir").options, ["cream_carton", "heavy_cream"]);
   assert.equal(slot("apple").type, "pear");
   assert.deepEqual(slot("apple").options, ["long_pear"]);
   assert.equal(slot("tomato").options.length, 11);
   assert(!slot("tomato").options.includes("beefsteak"));
   assert.equal(slot("cortado_mug").options.length, 15);
   const fits = list("all", "", { minGrip: 0, maxGrip: 85, maxMass: 500 });
-  assert.equal(fits.length, 46);
+  assert.equal(fits.length, 51);
   assert.equal(fits.find((s) => s.name === "cortado_mug").options.length, 8);
   assert(!fits.some((s) => s.name === "sponge"));
   const chosen = sampleVariants(recipe, fits, 17);
@@ -111,7 +117,7 @@ test("share the selected object, limits and scope independently from exact saved
   );
   const { recipe, list } = kitchen("pick.tomato=beefsteak&swap.sponge=missing");
   assert.deepEqual(recipe.editor.kept, []);
-  assert.equal(list().length, 86);
+  assert.equal(list().length, 91);
 });
 
 test("choose a subset, retain pins and reload the exact choices without freezing the next shuffle", () => {
@@ -153,7 +159,7 @@ test("choose a subset, retain pins and reload the exact choices without freezing
   assert.deepEqual(restock(restored), restock(released));
   assert(all.swaps.sponge);
   const noPins = kitchen("keep=&swap.sponge=sponge&pick.tomato=roma");
-  assert.equal(noPins.list().length, 86);
+  assert.equal(noPins.list().length, 91);
 });
 
 test("require a supported action alongside the size and grip limits", () => {

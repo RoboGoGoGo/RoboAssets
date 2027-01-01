@@ -133,7 +133,7 @@ def test_archive_review_notes_match_the_published_audits():
 
 
 def test_empty_furniture_stays_separate_from_bundled_equipment():
-    from examples.screen_catalog import screening_results
+    from examples.screen_catalog import REVIEWS_FILE, screening_results
 
     findings = screening_results()
     restored = {
@@ -141,7 +141,9 @@ def test_empty_furniture_stays_separate_from_bundled_equipment():
         for n, reason in findings.items()
         if reason != "active" and ra.catalog_status(n) == "active"
     }
-    assert len(restored) == 2708 + 924 + 46 + 50 + 1829
+    # The historical cohorts stay intact as individual findings are repaired.
+    assert restored == set(json.loads(REVIEWS_FILE.read_text()))
+    assert "pbr_tillampad_grill_tongs" not in restored
     for name in restored:
         assert ra.catalog_review(name) == findings[name]
     for family in (

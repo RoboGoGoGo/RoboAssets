@@ -1,4 +1,5 @@
 import { stockInfo } from "./modelInfo.ts";
+import { objectDetails } from "./objectTypes.ts";
 import {
   kitchenLabel,
   type Library,
@@ -11,6 +12,8 @@ export const kitchenItems = stockInfo;
 export function stockTitle(id: string) {
   const { scan, example } = kitchenItems[id];
   if (scan) return scan.name + " · Scan";
+  const details = objectDetails(id);
+  if (details) return details.name;
   // A product number alone gives little guidance in a list of similar tools.
   // Keep the brand, line and tool name. The reference still has the full SKU.
   if (id.startsWith("ikea_") && example)

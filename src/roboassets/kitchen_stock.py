@@ -393,6 +393,14 @@ def _variants(places, place):
     if place.asset.name == "pbr_swivel_peeler":
         for name in model_alternatives(place.asset.name):
             yield replace(place, asset=article(name))
+    # These shelves already hold a wrapped stick and a small cream carton.
+    # Keep alternate forms out of the deterministic household sequence.
+    if place.asset.name == "cheddar_block":
+        yield replace(place, asset=article("butter_stick"))
+    if place.asset.name == "kefir":
+        yield replace(place, asset=article("heavy_cream"))
+    if place.asset.name == "butter_stick":
+        yield replace(place, asset=article("pbr_butter_stick"))
     space = _VARIANT_SPACE_MM.get(place.asset.name)
     if space:
         for name in model_alternatives(place.asset.name):

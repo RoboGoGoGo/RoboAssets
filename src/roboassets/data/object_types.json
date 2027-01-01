@@ -1,5 +1,18 @@
 {
   "details": {
+    "butter_stick": {
+      "materials": [
+        "food"
+      ],
+      "name": "Bare butter stick"
+    },
+    "pbr_butter_stick": {
+      "materials": [
+        "food",
+        "paper"
+      ],
+      "name": "Butter stick on paper"
+    },
     "scan_big_o_sponges_assorted_cellulose_12_pack": {
       "materials": [
         "cellulose"
@@ -29,6 +42,12 @@
       "pbr_cattlemen_s_texas_smoky_bbq_sauce",
       "barbecue_squeeze_bottle"
     ],
+    "beef_steak": [
+      "pbr_beef_steak"
+    ],
+    "beverage_can": [
+      "can"
+    ],
     "bowl": [
       "bowl",
       "rice_bowl",
@@ -51,6 +70,12 @@
       "matcha_chawan",
       "blanda_bamboo",
       "daggaster_bowl"
+    ],
+    "bowl_scraper": [
+      "pbr_lattbakad_scraper"
+    ],
+    "box_grater": [
+      "box_grater"
     ],
     "breakfast_cereal": [
       "cereal",
@@ -93,6 +118,19 @@
       "butter_dish",
       "scan_cole_hardware_butter_dish_square_red"
     ],
+    "butter_spreader": [
+      "butter_spreader"
+    ],
+    "butter_stick": [
+      "pbr_butter_stick",
+      "butter_stick"
+    ],
+    "buttermilk": [
+      "buttermilk_60mm"
+    ],
+    "cake_flour": [
+      "cake_flour"
+    ],
     "cake_pan": [
       "cake_pan_210mm",
       "cake_pan_260mm",
@@ -100,6 +138,12 @@
       "cake_pan_360mm",
       "cake_pan_410mm",
       "scan_chef_style_round_cake_pan_9_inch_pan"
+    ],
+    "canned_chili": [
+      "chili_tin_76mm"
+    ],
+    "canned_coconut": [
+      "coconut_tin_76mm"
     ],
     "canned_fish": [
       "salmon_tin_76mm",
@@ -144,11 +188,20 @@
       "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count",
       "cocoa_tin"
     ],
+    "citrus_zester": [
+      "lemon_zester"
+    ],
+    "coaster": [
+      "cork_coaster"
+    ],
     "coffee_pods": [
       "coffee_pods_85mm",
       "pbr_peets_l_or_chateau_blend_coffee_capsules",
       "pbr_peets_french_roast_coffee_capsules",
       "pbr_peets_l_or_bonjour_blend_coffee_capsules"
+    ],
+    "colander": [
+      "pbr_colander"
     ],
     "computer_keyboard": [
       "keyboard",
@@ -198,6 +251,9 @@
       "pbr_momofuku_sweet_spicy_sauce",
       "teriyaki_sauce_50mm"
     ],
+    "cornstarch": [
+      "cornstarch"
+    ],
     "cup": [
       "cup",
       "camp_cup",
@@ -209,6 +265,16 @@
       "soda_cup",
       "tea_cup",
       "tumbler"
+    ],
+    "curry_paste": [
+      "curry_paste_jar"
+    ],
+    "cutting_board": [
+      "cutting_board"
+    ],
+    "dairy_cream": [
+      "cream_carton",
+      "heavy_cream"
     ],
     "dairy_milk": [
       "whole_milk",
@@ -224,6 +290,15 @@
       "caramel_squeeze_bottle",
       "chocolate_squeeze_bottle"
     ],
+    "dining_chair": [
+      "spindle_chair"
+    ],
+    "dinner_fork": [
+      "dinner_fork"
+    ],
+    "dish_rack": [
+      "pbr_stamling_dish_rack"
+    ],
     "dish_soap": [
       "dish_soap",
       "dishwashing_liquid_bottle"
@@ -232,6 +307,9 @@
       "sponge",
       "pbr_svampig_sponge",
       "scan_big_o_sponges_assorted_cellulose_12_pack"
+    ],
+    "dishcloth": [
+      "dishcloth"
     ],
     "dough_whisk": [
       "pbr_vardagen_dough_whisk"
@@ -258,9 +336,21 @@
       "pbr_banza_cascatelli",
       "pbr_banza_penne"
     ],
+    "dutch_oven": [
+      "pbr_enameled_dutch_oven"
+    ],
+    "egg_carton": [
+      "egg_dozen"
+    ],
     "espresso_cup": [
       "espresso_cup",
       "porcelain_demitasse"
+    ],
+    "espresso_tamper": [
+      "espresso_tamper"
+    ],
+    "evaporated_milk": [
+      "evaporated_milk_tin"
     ],
     "flavoring_extract": [
       "pbr_burlap_barrel_cinnamon_extract",
@@ -276,6 +366,9 @@
     "folding_chair": [
       "pbr_folding_chair",
       "pbr_tarno_folding_chair"
+    ],
+    "fresh_ravioli": [
+      "fresh_ravioli"
     ],
     "frozen_pizza": [
       "pbr_banza_white_pizza",
@@ -308,6 +401,9 @@
       "pbr_klippfisk_frying_pan",
       "pbr_cast_iron_skillet"
     ],
+    "garlic_press": [
+      "pbr_garlic_press"
+    ],
     "ground_chili": [
       "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz",
       "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz"
@@ -316,10 +412,17 @@
       "foam_soap",
       "hand_wash"
     ],
+    "herb_stripper": [
+      "herb_stripper"
+    ],
     "honey": [
       "honey_jar",
       "honey_squeeze_bottle",
       "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey"
+    ],
+    "honey_dipper": [
+      "honey_dipper",
+      "scan_cole_hardware_mini_honey_dipper"
     ],
     "hot_sauce": [
       "hot_sauce",
@@ -339,6 +442,15 @@
       "ikea_80584512",
       "ikea_80620341"
     ],
+    "ice_cream_tub": [
+      "ice_cream_tub"
+    ],
+    "ice_cube_tray": [
+      "ice_cube_tray"
+    ],
+    "iced_coffee": [
+      "iced_coffee"
+    ],
     "instant_noodles": [
       "pbr_momofuku_spicy_soy_noodles_4_packs",
       "pbr_momofuku_sesame_miso_noodles_4_packs",
@@ -347,10 +459,22 @@
       "pbr_momofuku_soy_scallion_noodles_4_packs",
       "noodle_box_85mm"
     ],
+    "instant_yeast": [
+      "instant_yeast"
+    ],
+    "kefir": [
+      "kefir"
+    ],
     "ketchup": [
       "ketchup",
       "ketchup_squeeze_bottle",
       "pbr_french_s_tomato_ketchup_squeeze_bottle_20_0_oz"
+    ],
+    "kitchen_shears": [
+      "pbr_kitchen_shears"
+    ],
+    "kitchen_timer": [
+      "kitchen_timer"
     ],
     "kitchen_towel": [
       "kitchen_towel",
@@ -364,9 +488,18 @@
       "lunchbox",
       "divided_bento"
     ],
+    "maple_syrup": [
+      "maple_syrup"
+    ],
     "mayonnaise": [
       "pbr_mccormick_mayonesa_mayonnaise_with_lime_juice_62_5_o",
       "mayonnaise_squeeze_bottle"
+    ],
+    "measuring_spoons": [
+      "pbr_measuring_spoons"
+    ],
+    "moka_pot": [
+      "pbr_moka_pot"
     ],
     "mug": [
       "cortado_mug",
@@ -395,10 +528,16 @@
       "pbr_french_s_classic_yellow_mustard_squeeze_bottle_30_0",
       "pbr_zatarain_s_creole_mustard_8_0_lb"
     ],
+    "napkin": [
+      "napkin"
+    ],
     "nut_spread": [
       "nut_butter",
       "peanut_butter_jar",
       "hazelnut_spread_jar"
+    ],
+    "oil_cruet": [
+      "pbr_citronhaj_oil_pourer"
     ],
     "olives": [
       "green_olives_jar",
@@ -425,7 +564,8 @@
       "pbr_peets_breakfast_blend",
       "pbr_peets_mexico_chiapas_altura_organic_press_pot_espres",
       "pbr_peets_tanzania_peaberry",
-      "pbr_peets_peru_organic_del_norte"
+      "pbr_peets_peru_organic_del_norte",
+      "espresso_beans"
     ],
     "packaged_snack": [
       "biscuits",
@@ -449,6 +589,9 @@
       "matcha_tin_76mm",
       "tea_tin"
     ],
+    "paper_towel_dispenser": [
+      "pbr_yamazaki_paper_towel_dispenser_steel_wood"
+    ],
     "pasta_kit": [
       "pbr_banza_wheat_protein_mac_and_cheese_elbows_yellow_che",
       "pbr_banza_brown_rice_cheddar_shells",
@@ -458,6 +601,12 @@
     "pasta_sauce": [
       "pasta_sauce",
       "pesto_jar_76mm"
+    ],
+    "pasta_server": [
+      "pasta_server"
+    ],
+    "pastry_blender": [
+      "pastry_blender"
     ],
     "peeler": [
       "oxo_y_peeler",
@@ -470,6 +619,12 @@
       "pickle_jar",
       "pickled_onions_jar"
     ],
+    "pie_server": [
+      "pie_server"
+    ],
+    "pizza_wheel": [
+      "pizza_wheel"
+    ],
     "plant_milk": [
       "oat_milk",
       "soy_milk",
@@ -477,6 +632,9 @@
       "almond_milk_60mm",
       "coconut_milk_60mm",
       "rice_milk_60mm"
+    ],
+    "plant_pot": [
+      "herb_pot"
     ],
     "plate": [
       "plate",
@@ -504,6 +662,12 @@
       "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup",
       "scan_utana_5_porcelain_ramekin_large"
     ],
+    "relish": [
+      "relish_jar_76mm"
+    ],
+    "rice": [
+      "rice_box"
+    ],
     "rice_mix": [
       "pbr_zatarain_s_reduced_sodium_jambalaya_mix_40_0_oz",
       "pbr_zatarain_s_reduced_sodium_dirty_rice_mix_40_0_oz",
@@ -511,6 +675,12 @@
       "pbr_zatarain_s_jambalaya_mix_40_0_oz",
       "pbr_zatarain_s_creole_pilaf_mix_36_5_oz",
       "pbr_zatarain_s_red_beans_and_rice_mix_30_0_oz"
+    ],
+    "salad_dressing": [
+      "salad_dressing_50mm"
+    ],
+    "salad_paddle": [
+      "salad_paddle"
     ],
     "salsa": [
       "salsa_jar_76mm",
@@ -522,11 +692,15 @@
       "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz",
       "pbr_mccormick_culinary_fine_grind_mediterranean_style_se"
     ],
+    "sauce_dish": [
+      "sauce_dish"
+    ],
     "saucepan": [
       "pbr_ikea_365_saucepan",
       "pbr_klippfisk_saucepan",
       "pbr_middagsmat_steel_saucepan",
-      "saucepan"
+      "saucepan",
+      "pbr_hemlagad_saucepan"
     ],
     "seasoning_blend": [
       "pbr_lawry_s_hot_seasoned_salt_3_5_oz",
@@ -596,6 +770,9 @@
       "pbr_olipop_cherry_cola",
       "pbr_olipop_raspberry_sherbet"
     ],
+    "sorbet_bars": [
+      "sorbet_bars"
+    ],
     "soup_carton": [
       "pbr_kettle_fire_chicken_noodle_hearty_soup",
       "pbr_kettle_fire_broccoli_cheddar_keto_soup_16_9_oz",
@@ -608,6 +785,12 @@
       "pbr_ikea_365_hjalte_soup_ladle",
       "pbr_soup_ladle",
       "ikea_40581474"
+    ],
+    "soup_mix": [
+      "soup_mix_85mm"
+    ],
+    "soy_sauce": [
+      "soy_sauce"
     ],
     "spatula": [
       "mercer_m35112",
@@ -631,7 +814,8 @@
       "pbr_citronhaj_spice_mill",
       "pbr_ikea_365_ihardig_pepper_mill",
       "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz",
-      "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz"
+      "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz",
+      "intressant_mill"
     ],
     "spiced_sugar": [
       "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink",
@@ -645,6 +829,12 @@
       "desktop_stapler",
       "tot_mini_stapler",
       "prop_vintage_stapler"
+    ],
+    "steamer_basket": [
+      "steamer_basket"
+    ],
+    "steamer_pan": [
+      "steamer_pan"
     ],
     "stockpot": [
       "pbr_stainless_stockpot",
@@ -666,6 +856,9 @@
       "pbr_rudstorp_screw_stool",
       "pbr_muskan_storage_stool"
     ],
+    "storage_jar": [
+      "pbr_eklatera_black_jar"
+    ],
     "storage_tin": [
       "pbr_aftonhaj_swing_tin",
       "pbr_blomning_coffee_tin"
@@ -675,17 +868,50 @@
       "sugar_jar",
       "brown_sugar"
     ],
+    "sugar_shaker": [
+      "pbr_citronhaj_sugar_pourer"
+    ],
     "tea_infuser": [
       "ikea_46956800"
+    ],
+    "tea_sachet": [
+      "tea_sachet"
+    ],
+    "tofu_pack": [
+      "tofu_pack"
+    ],
+    "tomato_juice": [
+      "tomato_juice"
+    ],
+    "tomato_paste": [
+      "tomato_paste"
     ],
     "tongs": [
       "pbr_serving_tongs",
       "pbr_tillampad_grill_tongs",
       "toast_tongs"
     ],
+    "trivet": [
+      "heat_trivet"
+    ],
+    "vinegar": [
+      "vinegar"
+    ],
+    "waffle": [
+      "butter_waffle"
+    ],
+    "whole_chicken": [
+      "pbr_whole_chicken"
+    ],
+    "whole_fish": [
+      "pbr_whole_fish"
+    ],
     "wing_sauce": [
       "pbr_frank_s_redhot_garlic_parmesan_wing_sauce_dip_0_5_ga",
       "pbr_frank_s_redhot_garlic_buffalo_wings_sauce_0_5_gal"
+    ],
+    "wok": [
+      "pbr_steel_wok"
     ],
     "wrapped_chocolate": [
       "pbr_raaka_maple_date_oat",
@@ -696,6 +922,9 @@
       "pbr_raaka_bananas_foster",
       "pbr_raaka_bourbon_cask_aged",
       "chocolate_packet"
+    ],
+    "yogurt_pack": [
+      "yogurt_four_pack"
     ]
   },
   "produce": {

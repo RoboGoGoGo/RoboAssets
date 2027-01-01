@@ -206,6 +206,7 @@ def item_info(asset):
         "movable": bool(asset.movable),
         "interactions": actions,
         "materials": materials,
+        **({"label": DETAILS[asset.name]["name"]} if asset.name in DETAILS else {}),
         **({"scan": _scan_info(asset.name)} if asset.name in captures.MODELS else _grip(asset)),
         **_package_info(asset.name),
         **(

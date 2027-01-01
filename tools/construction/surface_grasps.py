@@ -23,6 +23,44 @@ packets = folder / "0.21.0"
 GROCERIES = frozenset(PACKS["groceries200"])
 
 
+# Anchor the ray at the handle, clear of blades, tines and grating faces.
+# Also grip across the full stick of butter, clear of internal portion marks.
+# The axis is expressed in the native frame, 0 for X and 1 for Y.
+_HANDLE_RAYS = {
+    "box_grater": ("body_10", 1),
+    "espresso_tamper": ("palm", 0),
+    "herb_stripper": ("body_8", 1),
+    "lemon_zester": ("body_6", 0),
+    "pasta_server": ("body_0", 0),
+    "pastry_blender": ("body_7", 1),
+    "pbr_butter_stick": ("box_3", 1),
+    "pie_server": ("body_1", 0),
+    "salad_paddle": ("body_0", 0),
+}
+
+# Reviewed single-body stock without a pair, including rigid food packaging.
+_KITCHEN = frozenset(
+    """butter_stick butter_waffle cake_flour can chili_tin_76mm coconut_tin_76mm
+    cork_coaster cutting_board egg_dozen espresso_beans fresh_ravioli heavy_cream
+    herb_pot ice_cream_tub ice_cube_tray iced_coffee instant_yeast kefir maple_syrup
+    salad_dressing_50mm sauce_dish sorbet_bars soy_sauce steamer_basket steamer_pan
+    tofu_pack tomato_paste vinegar yogurt_four_pack""".split()
+)
+
+
+def handle_pair(v, model, proxy):
+    part, axis = _HANDLE_RAYS[model.name]
+    center = next(b.center for b in model.parts if b.name == part)
+    origin = (np.asarray(center) - proxy.center) / proxy.half
+    origin[axis] = 0
+    axes = [axis, 1 - axis, 2]
+    tris = (v - origin)[:, :, axes]
+    hits = contacts(tris.copy(), center_only=True)[:, axes] + origin
+    if abs(hits).max() > 1 + 1e-6:
+        raise ValueError(f"Grip outside the collision bounds of {model.name}")
+    return hits.clip(-1, 1).round(8)
+
+
 def check(name):
     row = {
         "id": name,
@@ -73,7 +111,7 @@ def check(name):
                 and not stock.fits
                 and 2 * min(part.half[:2]) <= stock.jaws.opening
             )
-            if not narrow_package:
+            if not narrow_package and name not in _HANDLE_RAYS:
                 return done("stock within 1 mm")
     v = (m.triangles - part.center) / part.half
     if narrow_package:
@@ -88,14 +126,18 @@ def check(name):
     # extrema also finds protruding pods on the lower edges of capsule boxes.
     try:
         pair = (
-            contacts(
-                v[:, :, axes].copy(),
-                bounded=True,
-                long_axis_penalty=1 - size_ratio,
-                center_only=narrow_package,
-            )[:, axes]
-            .clip(-1, 1)
-            .round(8)
+            handle_pair(v, model, part)
+            if name in _HANDLE_RAYS
+            else (
+                contacts(
+                    v[:, :, axes].copy(),
+                    bounded=True,
+                    long_axis_penalty=1 - size_ratio,
+                    center_only=narrow_package,
+                )[:, axes]
+                .clip(-1, 1)
+                .round(8)
+            )
         )
     except ValueError:
         return done("no through ray")
@@ -119,6 +161,8 @@ def check(name):
     assert ra.ggg.loads(saved) == corrected
     row["corrected_sha256"] = sha256(saved).hexdigest()
     result = "narrow package" if narrow_package else "surface pair"
+    if name in _HANDLE_RAYS:
+        result = "targeted contact"
     return done(result, [part.name, *pair.tolist()])
 
 
@@ -141,7 +185,7 @@ def variant_candidates():
 
 
 if __name__ == "__main__":
-    names = set(variant_candidates())
+    names = set(variant_candidates()) | _KITCHEN | _HANDLE_RAYS.keys()
     for f in ("real-products", "remaining-grasps", "ikea-grasps"):
         with open(ROOT / f"docs/reviews/{f}.csv") as reader:
             for r in csv.DictReader(reader):

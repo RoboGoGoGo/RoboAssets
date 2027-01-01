@@ -24,7 +24,21 @@ Try the [ice cream scoops](scoops.md) to select a one-piece tool or a spring-loa
 
 Try the [three soup ladles](ladles.md) to compare grip width, rim normal, capacity and a shared kitchen placement across different brands.
 
-The [shared index](../src/roboassets/data/object_types.json) covers 550 catalog IDs in 130 types. This includes 39 whole foods. Their 108 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
+The [shared index](../src/roboassets/data/object_types.json) covers 626 catalog IDs in 200 types. This includes 39 whole foods. Their 108 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
+
+Every movable model in the 150 kitchen inventories has an object type. That covers 415 IDs, including 30 used outside the swap menus and six kept for replay. A single model can have a type. For example, `dinner_fork` has one member and no alternatives. A second design must serve the same purpose before it joins the group. See the [substitution review](reviews/kitchen-substitutions.csv) for candidates held after a photo comparison.
+
+Try the [bare butter stick and the stick on paper](http://localhost:3019/kitchens/?seed=317174&density=everyday&swap.butter_stick=butter_stick&focus=butter_stick&slot=butter_stick). Both weigh an estimated 113 g. The paper increases the footprint of the second model, but its 34 mm grip is narrower than the bare stick's 36 mm grip.
+
+```python
+import roboassets as ra
+
+assert ra.variants_for("butter_stick", grasp_mm=(0, 35)) == ("pbr_butter_stick",)
+assert ra.variants_for("dinner_fork") == ("dinner_fork",)
+assert ra.model_alternatives("dinner_fork") == ()
+```
+
+The [refrigerator shelf](http://localhost:3019/kitchens/?seed=6816&density=everyday&swap.kefir=heavy_cream&focus=kefir&slot=kefir) can hold either cream carton. Its saved placement key is `kefir`. The selected carton gives the position its current type, `dairy_cream`. Legacy kitchen inventories include some extended items. To see both cartons outside the kitchen, use `ra.variants_for("dairy_cream", include_extended=True)`.
 
 A food name can differ from its catalog ID. For example, `ra.load_variant("bell_pepper", "red_bell")` builds [a red bell pepper](fresh-stock.md#bell-peppers) with `name="pbr_bell_pepper"` and `specimen="red_bell"`. The key and catalog ID together identify the exact asset.
 
@@ -109,7 +123,7 @@ Both [scoops](scoops.md) support `scoop`. Only the stock-size IDEALISK has a wor
 
 Use **View in kitchen** on a stock model such as the [blue mug](http://localhost:3019/?id=pbr_gladelig_blue_mug) or the [fork](http://localhost:3019/?id=dinner_fork). Studio opens a furnished room and pins that exact ID at a compatible placement. **View in Models** opens the selected item in another tab, keeping the kitchen untouched. A fresh item opens on its selected variety.
 
-The [example index](../studio/data/model-kitchens.json) contains 336 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Run `python examples/sync_model_index.py` to refresh the public catalog dimensions, masses and task tags for named models. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
+The [example index](../studio/data/model-kitchens.json) contains 338 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Run `python examples/sync_model_index.py` to refresh the public catalog dimensions, masses and task tags for named models. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
 
 [Focus on a sponge in Studio](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Expand **Swap an object** and use **Next dish sponge variant**. Kitchen Designer offers the full-size models that fit at this placement. **Restore item** returns to the household model. [**Model variants**](kitchen-swaps.md#shuffle-within-each-type) switches varieties, including tomatoes on the cutting board. **Save recipe** preserves the exact choices.
 

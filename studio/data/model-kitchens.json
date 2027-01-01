@@ -84,6 +84,11 @@
     "slot": "drawers_2__drawer_2_bottom__m124_m80",
     "density": "everyday"
   },
+  "butter_stick": {
+    "seed": 317174,
+    "slot": "butter_stick",
+    "density": "everyday"
+  },
   "buttermilk_60mm": {
     "seed": 338883,
     "slot": "chocolate_milk",
@@ -337,6 +342,11 @@
   "hazelnut_spread_jar": {
     "seed": 376443,
     "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "heavy_cream": {
+    "seed": 6816,
+    "slot": "kefir",
     "density": "everyday"
   },
   "herb_stripper": {
@@ -670,8 +680,8 @@
     "density": "everyday"
   },
   "pbr_butter_stick": {
-    "seed": 374116,
-    "slot": "cheddar_block",
+    "seed": 317174,
+    "slot": "butter_stick",
     "density": "everyday"
   },
   "pbr_camping_mug": {
