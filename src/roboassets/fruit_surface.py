@@ -17,6 +17,7 @@ from . import (
     melon_surface,
     mushroom_surface,
     passion_surface,
+    persimmon_surface,
     pome_surface,
     pomegranate_surface,
     root_surface,
@@ -38,6 +39,7 @@ _SURFACES = {
     "fig": (fig_surface.bend, fig_surface.skin),
     "passion_fruit": (passion_surface.bend, passion_surface.skin),
     "kiwi": (kiwi_surface.bend, kiwi_surface.skin),
+    "persimmon": (persimmon_surface.bend, persimmon_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
     "satsuma": (citrus_surface.satsuma, citrus_surface.satsuma_skin),
@@ -152,7 +154,7 @@ def _paint(spec, color, distance, path):
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
-    elif spec.food in _SURFACES:
+    else:
         _, paint = _SURFACES[spec.food]
         paint(
             spec,
@@ -161,22 +163,7 @@ def _paint(spec, color, distance, path):
             (cloud, speck, pore, grain, noise),
             (tint, shade, roughness, relief),
         )
-    else:
-        _market_skin(
-            spec,
-            (level, rho, angle),
-            (cloud, speck, pore, grain, noise),
-            (tint, shade, roughness, relief),
-        )
-    # Stem socket and blossom scar. The calyx sits inside the upper depression.
-    top = v > 0.5
-    scar = np.where(top, 0.088, 0.038)
-    if spec.food == "tomato" or spec.food in _SURFACES:
-        scar = 0  # Both ends have a textured scar above.
-    patch = rho < scar * (1 + 0.08 * speck)
-    tint[patch] = (148, 103, 55)
-    shade -= 0.21 * np.exp(-rho * 8) + 0.065 * patch
-    relief += patch * 0.1
+    shade -= 0.21 * np.exp(-rho * 8)
     du = (np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * 0.5
     fade = np.minimum(1, rho * 5)
     normals = np.stack((-du * fade, np.gradient(relief, axis=0) * fade, np.ones_like(du)), axis=-1)
@@ -186,26 +173,6 @@ def _paint(spec, color, distance, path):
         np.uint8(np.clip(np.rint(x), 0, 255))
         for x in (shade[..., None] * tint, 127.5 * (1 + normals), 255 * metal_rough)
     )
-
-
-def _market_skin(spec, coordinates, fields, maps):
-    """Paint the local surface. Field frequencies wrap once around the fruit."""
-    z, r, a = coordinates
-    cloud, fleck, grain, dust, noise = fields
-    tint, shade, roughness, relief = maps
-
-    def glaze(amount, rgb):
-        tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
-
-    if spec.food == "persimmon":
-        glaze(z**6 * (0.8 + 0.24 * cloud), (247, 178, 57))
-        glaze(0.23 * cloud, (205, 64, 4))
-        flecks = (dust > 2.34) * np.maximum(0.2, z**4 + 0.5 * fleck)
-        glaze(flecks, (92, 51, 23))
-        relief += 0.05 * grain
-        roughness += 0.074 * fleck
-    else:
-        raise ValueError(f"Missing produce material for {spec.food!r}")
 
 
 def _angle(spec):
@@ -280,9 +247,8 @@ def surface(key, part, coarse=False):
             return eggplant_surface.crown(spec, part, _angle(spec))
         if spec.food in ("radish", "beetroot", "kohlrabi"):
             return root_surface.crown(spec, part, _angle(spec))
-        from .fruit_crowns import crown
-
-        return crown(spec, part, _angle(spec))
+        if spec.food == "persimmon":
+            return persimmon_surface.crown(spec, part, _angle(spec))
     if part.name == "roots":
         return bulb_surface.roots(spec, part, _angle(spec))
     if part.name == "calyx":

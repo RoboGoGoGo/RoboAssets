@@ -143,6 +143,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Fuyu and flat persimmons</summary>
+
+![Fuyu and flat persimmons with separate curled sepals and a short cut stalk.](reviews/persimmon.webp)
+
+[Inspect in Models](http://localhost:3019/?id=persimmon). The [Fuyu photographs](https://www.melissas.com/collections/seasons-best/products/fuyu-persimmons) show how the calyx drapes over the top. Each fruit has four veined sepals with uneven edges and a stubby stalk. The rounder fruit has a dry brown cap and a deeper orange blush. The flat one has a greener cap and stronger seams. These are family references. Dimensions, ripeness and the stalk cut are estimates, and the cap stays rigid.
+
+</details>
+
 ### Roots, swollen stems and mushrooms
 
 ![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)
