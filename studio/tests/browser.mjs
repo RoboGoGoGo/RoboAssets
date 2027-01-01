@@ -432,6 +432,32 @@ try {
   console.log(
     "Camera, labels, collision display, geometry downloads, variants and saved ZIP passed",
   );
+  await view("cortado_mug");
+  const strip = page.locator(".model-strip");
+  assert(await button("Previous models").isDisabled());
+  await button("Next models").click();
+  await page.waitForFunction(
+    () => document.querySelector(".model-strip").scrollLeft > 40,
+  );
+  await strip.locator('a[href*="id=pbr_gladelig_blue_mug"]').click();
+  await ready("pbr_gladelig_blue_mug");
+  const selectedModel = strip.locator('a[aria-current="page"]');
+  assert.match(
+    await selectedModel.getAttribute("href"),
+    /id=pbr_gladelig_blue_mug/,
+  );
+  await download("Download GGG", "pbr_gladelig_blue_mug.ggg");
+  await noOverflow();
+  await view("sponge");
+  assert.equal(await strip.locator("a").count(), 3);
+  await strip.locator('a[href*="id=scan_big_o_sponges"]').click();
+  await ready("scan_big_o_sponges_assorted_cellulose_12_pack");
+  assert.match(await selectedModel.innerText(), /Big O/);
+  await download(
+    "Download GLB",
+    "scan_big_o_sponges_assorted_cellulose_12_pack.glb",
+  );
+  await audit("object-picker");
   await view("refrigerator");
   assert.equal(await button("Drop test").count(), 0);
   const closed = await frame();

@@ -4,7 +4,9 @@ A task can ask for a tomato. The exact variety, model ID, size and contacts belo
 
 ## In Models
 
-Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). The link under a model ID opens the whole group across catalog statuses. Small groups also offer **Compare sizes**. Catalog status, product identity, design, preset and download ID stay independent.
+Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). Open the [Cortado mug](http://localhost:3019/?id=cortado_mug) and choose another thumbnail under the dimensions. Swipe or use the arrows to see more. Each selection opens that model's own ID, controls and downloads. The thumbnails show rounded width, depth and height in millimetres. The size panel shows the selected model at higher precision.
+
+The group link opens all the associated IDs. The strip marks models under review as **Extended**. Groups with two to four entries also offer **Compare sizes**. Catalog status, product identity, design, preset and download ID stay independent.
 
 The [shared index](../src/roboassets/data/object_types.json) initially covers 157 catalog IDs in 45 types. This includes 27 whole foods. Their 71 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
 
