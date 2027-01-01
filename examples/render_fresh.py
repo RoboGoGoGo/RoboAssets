@@ -300,7 +300,7 @@ def prep_scene():
 
 
 if __name__ == "__main__":
-    for food in ("apple", "pear", "lemon", "lime", "plum", "avocado", "garlic"):
+    for food in ("apple", "pear", "lemon", "lime", "plum", "avocado", "garlic", "red_onion"):
         family_comparison(food)
     prep_scene()
     market_comparison()

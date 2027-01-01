@@ -28,6 +28,7 @@ _SURFACES = {
     "plum": (stone_surface.bend, stone_surface.plum_skin),
     "avocado": (avocado_surface.bend, avocado_surface.skin),
     "garlic": (bulb_surface.garlic, bulb_surface.garlic_skin),
+    "red_onion": (bulb_surface.onion, bulb_surface.onion_skin),
 }
 
 
@@ -532,13 +533,15 @@ def surface(key, part, coarse=False):
             return fruit_skin.stalk(spec, part, _angle(spec))
         if spec.food == "garlic":
             return bulb_surface.neck(spec, part, _angle(spec))
+        if spec.food == "red_onion":
+            return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _neck(spec, part) if spec.bulb else _stalk(spec, part)
     if part.name == "crown":
         from .fruit_crowns import crown
 
         return crown(spec, part, _angle(spec))
     if part.name == "roots":
-        if spec.food == "garlic":
+        if spec.food in ("garlic", "red_onion"):
             return bulb_surface.roots(spec, part, _angle(spec))
         return _roots(spec, part)
     if part.name == "calyx":

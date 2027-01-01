@@ -65,6 +65,12 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 [Inspect both bulbs](http://localhost:3019/?id=garlic). The [white hardneck](https://www.johnnyseeds.com/vegetables/garlic/german-extra-hardy-certified-naturally-grown-garlic-bulbs-3535CNG.html) has six broad lobes. The [purple stripe](https://territorialseed.com/products/persian-star-garlic) has nine slimmer lobes beneath its streaked wrapper. Each cut neck leans differently. The fine dry stubs curve under the basal plate and stay above the support plane. Both bulbs move as single rigid objects. The grip encloses the wrapper, and cloves stay attached.
 
+## Red onion review
+
+![Globe and flattened red onions in one frame](reviews/red_onion.webp)
+
+[Inspect the red onions](http://localhost:3019/?id=red_onion). The [round storage type](https://www.johnnyseeds.com/vegetables/onions/full-size-onions/redwing-f1-onion-seed-2137.54.html) has a copper-red tunic and a short upright neck. The [flatter bulb](https://www.neseed.com/products/red-creole-onion-seeds) has a wider, cooler purple shoulder and a neck that bends to one side. The cut rims have an inner wall and a recessed center. Fine dry root stubs sit beneath the basal plate. The onion and its wrapper move together.
+
 ## Start with the specimen
 
 The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.

@@ -58,6 +58,128 @@ def garlic_skin(spec, phase, coordinates, fields, maps):
     _plate(0.276, coordinates, fields, maps)
 
 
+def onion(points, spec, size, phase):
+    """Unequal shoulders that gather into dry longitudinal folds near the neck."""
+    radius, height = size
+    x, y, z = points.T
+    a = np.arctan2(y, x)
+    r = np.hypot(x, y) / radius
+    t = z / height + 0.5
+    free = 1 - np.exp(-15 * (1 - r) - 0.85 * np.sin(2 * a) ** 2)
+    flutes = 0.5 + 0.5 * np.cos(spec.ribs * a + phase + t + 0.53 * np.sin(3 * a + t))
+    fine = np.cos(39 * a + 2 * t + 0.49 * np.cos(9 * a - t))
+    folds = spec.depth * flutes**2 + 0.004 * (1 + fine)
+    scale = 1 - free * (folds * (0.55 + t**4) + 0.017 * (1 + np.cos(a + phase + 3 * t)))
+    z = z - height * t**6 * r * free * (0.026 * flutes + 0.036 * (1 + np.cos(a + phase)))
+    return np.column_stack((x * scale, y * scale, z))
+
+
+def onion_skin(spec, phase, coordinates, fields, maps):
+    """Copper strokes in the dry outer tunic with fine veins and exposed magenta."""
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    wide = noise(46, 3)
+    fiber = noise(168, 4)
+    thread = np.cos(143 * a + 0.28 * np.sin(9 * a) + 0.66 * wide + z * 3.17)
+    side = 0.5 + 0.5 * np.cos(a + phase - 0.63 * z)
+    if spec.key == "red_globe":
+        tint[:] = (109, 26, 46)
+        mix(0.24 + 0.47 * side + 0.11 * cloud + 0.074 * wide, (155, 60, 63))
+        mix(0.079 * wide + 0.07 * fiber + 0.068 * speck + 0.043, (205, 105, 55))
+    else:
+        tint[:] = (87, 13, 53)
+        mix(0.37 + 0.31 * side + 0.11 * cloud + 0.099 * wide, (149, 26, 67))
+        mix(0.074 * fiber + 0.087 * speck + 0.098 * wide, (188, 85, 50))
+    # Short breaks in the dry wrapper reveal a cooler, glossier layer.
+    rubbed = np.clip(0.54 * cloud + 0.51 * wide + 0.26 * speck + 0.08 * grain - 0.73, 0, 1)
+    mix(0.92 * rubbed, (155, 41, 95))
+    curl = np.cos(3 * a + phase + 0.44 * z + 0.06 * cloud)
+    seam = np.exp(830 * (curl - 1)) * np.clip(0.35 + 0.3 * speck + 0.55 * z, 0, 1)
+    shade += 0.029 * fiber + 0.026 * wide + 0.021 * thread - 0.21 * seam
+    shade -= 0.16 * np.clip(0.56 * pore + speck - 1.72, 0, 1)
+    relief += 0.087 * fiber + 0.078 * thread + 0.094 * wide + 0.31 * seam
+    roughness += 0.064 * wide + 0.037 * fiber - 0.19 * rubbed
+    shoulder = np.clip(0.63 * z**5 + 0.095 * fiber + 0.074 * wide, 0, 1)
+    mix(shoulder, (164, 94, 64))
+    mix((1 - z) ** 7 * (0.52 + 0.18 * cloud), (127, 48, 58))
+    _plate(0.164, coordinates, fields, maps)
+
+
+def papery_neck(spec, part, phase):
+    """Folded, hollow collar. Keep the recessed inner wall inside the clipped rim."""
+    radius, h = part.size
+    tilt, angle, width = {
+        "red_globe": (0.19, 2.52, 0.212),
+        "red_flat": (0.37, 0.12, 0.19),
+    }[spec.key]
+    outline = (
+        (0, 0),
+        (1.56, 0),
+        (1.51, 0.28),
+        (1.03, 0.47),
+        (0.74, 0.65),
+        (0.68, 0.77),
+        (0.73, 0.88),
+        (0.902, 0.98),
+        (0.908, 1),
+        (0.724, 0.996),
+        (0.57, 0.95),
+        (0.38, 0.84),
+        (0.32, 0.72),
+        (0.27, 0.68),
+        (0, 0.67),
+    )
+    shape = tuple((radius * width * x, h * (t - 0.5)) for x, t in outline)
+    points, faces, normals, uv, distance, profile = unwrap(shape, 96)
+
+    def bend(p):
+        x, y, z = p.T
+        a = np.arctan2(y, x)
+        t = z / h + 0.5
+        r = np.hypot(x, y) / (radius * width)
+        twist = 5 * a + phase + 1.8 * t + 0.57 * np.sin(3 * a + t)
+        crimps = 0.13 * np.cos(twist) + 0.081 * np.sin(11 * a + 3.3 * t)
+        crimp = 1 + (0.31 + 0.69 * t) * (crimps - 0.25 * np.cos(2 * a + phase))
+        fringe = 0.065 * np.sin(3 * a + phase) + 0.044 * np.cos(7 * a - phase)
+        fringe += 0.021 * np.sin(17 * a - phase)
+        cut = h * t**3 * (0.047 * np.cos(a - phase) + fringe) * np.minimum(r, 1)
+        # Bend around the height of each clipped edge. Otherwise the inner
+        # rim of a leaning sheath can fold back through its outside wall.
+        along = np.clip((t + cut / h) / 1.07, 0, 1)
+        lean = radius * tilt * along**2 * (3 - 2 * along)
+        return np.column_stack(
+            (x * crimp + lean * np.cos(angle), y * crimp + lean * np.sin(angle), z + cut)
+        )
+
+    deform(points, normals, bend, radius)
+    _trim(points, normals, h)
+    v, u = np.mgrid[0:144, 0:160]
+    a = (u + 0.5) * tau / 160
+    t = 1 - (v + 0.5) / 144
+    rim = distance[np.argmax(profile[:, 1])]
+    fibers = np.sin(29 * a + 2.8 * t) + np.cos(8 * a + phase) + 0.64 * np.sin(56 * a - t)
+    rng = np.random.default_rng(29 * spec.mass_g)
+    dust = rng.normal(size=u.shape)
+    tint = np.broadcast_to(np.asarray(spec.rgb, float), (*u.shape, 3)).copy()
+    mix = pigment(tint)
+    mix(1.23 * t + 0.13 * fibers, (193, 112, 67))
+    mix(0.18 * fibers + 0.05 * dust, (102, 51, 40))
+    mix((t > rim - 0.021) & (t < rim + 0.05), (207, 159, 103))
+    mix(np.clip(4 * (t - rim), 0, 1), (48, 22, 10))
+    tint *= 1 + (0.089 * fibers + 0.074 * dust)[..., None]
+    return points, faces, normals, uv, (np.uint8(np.clip(tint, 0, 255)), None, None)
+
+
+def _trim(points, normals, h):
+    """Fit a broken or slanted rim within the nominal height of the dry neck."""
+    scale = h / (points[:, 2].max() + h / 2)
+    points[:, 2] = (points[:, 2] + h / 2) * scale - h / 2
+    normals[:, 2] /= scale
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+
+
 def _plate(size, coordinates, fields, maps):
     """Dry root plate with a dark, irregular edge under the bulb."""
     _, r, a, v = coordinates
@@ -113,11 +235,7 @@ def neck(spec, part, phase):
         )
 
     deform(points, normals, bend, radius)
-    # Scale the actual rim to the height of the original hardneck.
-    scale = h / (points[:, 2].max() + h / 2)
-    points[:, 2] = (points[:, 2] + h / 2) * scale - h / 2
-    normals[:, 2] /= scale
-    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    _trim(points, normals, h)
     v, u = np.mgrid[0:144, 0:128]
     a = (u + 0.5) * tau / 128
     level = 1 - (v + 0.5) / 144
@@ -139,7 +257,7 @@ def neck(spec, part, phase):
 def roots(spec, part, phase):
     """Sweep fine tapered stubs outwards under the plate, clear of the floor."""
     radius, h = part.size
-    count = 32
+    count = 32 if spec.food == "garlic" else 20
     pieces = []
     rng = np.random.default_rng(spec.mass_g)
     # A circular section is perpendicular to the root tangent even at its
@@ -147,6 +265,8 @@ def roots(spec, part, phase):
     for i in range(count):
         angle = phase + i * 2.4
         reach = radius * rng.uniform(0.17, 0.48)
+        if spec.food != "garlic":
+            reach *= 0.71
         origin = reach * rng.uniform(0.28, 0.53)
         width = min(0.055 * h, 0.017 * radius) * rng.uniform(0.68, 1.11)
         length = np.hypot(reach - origin, 0.75 * h)
