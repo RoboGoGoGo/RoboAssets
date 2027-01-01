@@ -862,10 +862,19 @@ try {
   await audit("downloads");
   for (const pack of downloads) {
     const [result] = await Promise.all([
-      page.waitForEvent("download"),
-      page.locator(`.archive a[download="${pack.file}"]`).click(),
-    ]);
-    assert.equal(sha256(readFileSync(await result.path())), pack.sha256);
+      page.waitForEvent("download", { timeout: 60000 }),
+      // Chromium can drop a burst of download clicks before sending a request.
+      page.locator(`.archive a[download="${pack.file}"]`).click({ delay: 155 }),
+    ]).catch((cause) => {
+      throw new Error("Could not start download of " + pack.file, { cause });
+    });
+    assert.equal(result.suggestedFilename(), pack.file);
+    assert.equal(
+      sha256(readFileSync(await result.path())),
+      pack.sha256,
+      pack.file,
+    );
+    await result.delete();
   }
   await link("Kitchen gripper replays").click();
   await field("Recording").selectOption("fork");
