@@ -804,11 +804,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                     model={item}
                     asset={asset}
                     settings={displayed}
-                    manualFractions={
-                      ["microwave", "dishwasher"].includes(item.name)
-                        ? settings.fractions
-                        : undefined
-                    }
+                    commanded={settings.fractions}
                     update={(patch) => {
                       if (patch.fractions) furniture?.stop();
                       if (session && patch.fractions)

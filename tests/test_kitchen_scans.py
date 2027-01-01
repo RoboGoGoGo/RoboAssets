@@ -17,20 +17,23 @@ def test_scans_are_explicit_and_keep_full_scale():
         for slot in slots(*plan):
             if not slot.household_count:
                 continue
-            positions += 1
             n = slot.household_count
+            # Optional models also occur in drawers with no photographed stock.
+            extra = slot.choices[n:]
+            positions += any(p.asset.name.startswith("scan_") for p in extra)
             assert all(not p.asset.name.startswith("scan_") for p in slot.choices[:n])
             for household in (0, 1, 87, 255):
                 i = (household + slot.offset) % n if household else 0
                 assert slot.pick(household) is slot.choices[i]
-            for place in slot.choices[n:]:
+            for place in extra:
                 if not place.asset.name.startswith("scan_"):
-                    if ra.object_type(place.asset.name) == "mug":
-                        assert place.asset == ra.load_variant(
-                            "mug", place.asset.name, fidelity="L1"
-                        )
+                    if place.name == "sponge":
+                        assert place.asset.name == "pbr_svampig_sponge"
                     else:
-                        assert (place.name, place.asset.name) == ("sponge", "pbr_svampig_sponge")
+                        kind = ra.object_type(place.asset.name)
+                        assert kind and place.asset == ra.load_variant(
+                            kind, place.asset.name, fidelity="L1"
+                        )
                     continue
                 assert place.asset.name in captures.MODELS
                 assert place.asset == ra.load(place.asset.name)

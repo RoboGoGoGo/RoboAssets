@@ -21,6 +21,8 @@ async function newPage(options) {
     ...options,
   });
   page.setDefaultTimeout(15000);
+  // Switching between the catalog and a rendered kitchen tears down a full WebGL scene.
+  page.setDefaultNavigationTimeout(60000);
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (msg) => {
     if (
@@ -136,7 +138,7 @@ try {
   );
   await page
     .locator(".result-head strong")
-    .filter({ hasText: "7,462" })
+    .filter({ hasText: "8,519" })
     .waitFor();
   await shoot("library");
   assert(
@@ -168,7 +170,10 @@ try {
   await button("List view").click();
   await page.locator(".rows .card-size").first().waitFor();
   await field("Sort by").selectOption("name");
-  assert.match(await page.locator(".card h3").first().textContent(), /^3M/i);
+  const titles = await page.locator(".card h3").allTextContents();
+  const byName = new Intl.Collator("en", { numeric: true });
+  assert.equal(titles.length, 24);
+  assert.deepEqual(titles, titles.toSorted(byName.compare));
   await field("Sort by").selectOption("featured");
   await button("Grid view").click();
   await button("Filters").click();
@@ -567,7 +572,7 @@ try {
   await shoot("wire");
   await page.keyboard.press("Escape");
   await button("Expand viewer").waitFor();
-  const canvas = page.locator("canvas");
+  const canvas = page.locator('canvas[aria-label^="Interactive 3D view"]');
   await canvas.press("ArrowLeft");
   await button("Zoom in").click();
   await button("Zoom out").click();
@@ -642,10 +647,11 @@ try {
   await button("Show ceiling").click();
   await button("Hide ceiling").click();
   await field("Counter setup").selectOption("breakfast");
-  await field("Placement").selectOption("14");
+  await field("Placement").selectOption({ value: "14" });
   await page.waitForURL((url) => url.searchParams.get("placement") === "14");
   assert.equal(new URL(page.url()).searchParams.get("stock"), "breakfast");
-  await link("Environments").click();
+  await kitchenReady();
+  await link("Environments").click({ timeout: 60000 });
   await kitchens.first().waitFor();
   assert.equal(new URL(page.url()).searchParams.get("page"), "2");
   await link("Page 1").click();
@@ -991,11 +997,13 @@ try {
   await page.goto(origin + "/?collection=products&q=ketchup");
   await link("Open Heinz Tomato Ketchup").click();
   await ready("ketchup");
-  await page
-    .locator(".room-summary")
-    .getByRole("link", { name: "Ketchup squeeze bottle" })
-    .click();
+  const ketchup = page.locator(
+    '.model-strip a[href*="id=ketchup_squeeze_bottle"]',
+  );
+  assert.equal(await page.locator(".model-strip a").count(), 3);
+  await ketchup.click();
   await ready("ketchup_squeeze_bottle");
+  assert.equal(await ketchup.getAttribute("aria-current"), "page");
   await page.goto(origin + "/?q=anvil_to_tower");
   await page.getByText("No matches", { exact: true }).waitFor();
   await link("Search Extended Models").click();

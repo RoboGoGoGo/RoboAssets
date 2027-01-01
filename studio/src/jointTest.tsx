@@ -9,10 +9,17 @@ type Props = {
   asset: Asset;
   behavior: string | null;
   fractions: Positions;
+  commanded: Positions;
   move: (fractions: Positions) => void;
 };
 
-export function JointTest({ asset, behavior, fractions, move }: Props) {
+export function JointTest({
+  asset,
+  behavior,
+  fractions,
+  commanded,
+  move,
+}: Props) {
   const [index, setIndex] = useState(0);
   const [effort, setEffort] = useState<string>();
   const [progress, setProgress] = useState("");
@@ -23,7 +30,7 @@ export function JointTest({ asset, behavior, fractions, move }: Props) {
     [asset, behavior, joint],
   );
   const request = useRef(0);
-  const last = useRef(fractions);
+  const last = useRef(commanded);
   const value = effort ?? String(drive.suggested);
   const locked =
     behavior === "latched" &&
@@ -35,10 +42,11 @@ export function JointTest({ asset, behavior, fractions, move }: Props) {
     setProgress("");
   }
   useLayoutEffect(() => () => cancelAnimationFrame(request.current), []);
-  // An inspector slider or Reset overrides the simulated position.
+  // A slider or Reset supersedes the simulation. Device feedback derives
+  // a fresh display pose from each command, even when no joint changed.
   useLayoutEffect(() => {
-    if (fractions !== last.current) stop();
-  }, [fractions]);
+    if (commanded !== last.current) stop();
+  }, [commanded]);
   function run(force: number) {
     stop();
     let state = { q: (fractions[joint.name] ?? 0) * joint.travel, v: 0 };

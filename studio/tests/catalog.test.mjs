@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, inflateSync } from "node:zlib";
 import { unzipSync } from "fflate";
 import {
   createCatalog,
@@ -56,6 +56,36 @@ const construction = new Map(
 const { items, models, byName, base } = catalog;
 const read = (file) => readFileSync("public" + base + file);
 const packet = (id) => JSON.parse(read(id + ".json"));
+const detailed = new Map(
+  JSON.parse(
+    gunzipSync(
+      readFileSync(`../docs/studio-meshes-${catalog.version}.json.gz`),
+    ),
+  )
+    .items.filter((row) => row.native)
+    .map((row) => [row.name, row.native]),
+);
+
+// The stock archives carry ra.load(name), while Studio uses L1 for open
+// glassware and formed tools. Only the extra contact description may differ.
+function checkNative(name, archived) {
+  const { native } = packet(name);
+  if (!detailed.has(name)) {
+    assert(Buffer.from(native, "base64").equals(archived), name);
+    return;
+  }
+  assert.equal(native, detailed.get(name), name);
+  const decode = (bytes) => JSON.parse(inflateSync(bytes.subarray(6)));
+  const current = decode(Buffer.from(native, "base64"));
+  if (name.startsWith("picardie_")) {
+    assert(current.asset.radial.sections.length > 1, name);
+    delete current.asset.radial;
+  } else {
+    assert.equal(current.asset.compound, true, name);
+    delete current.asset.compound;
+  }
+  assert.deepEqual(current, decode(archived), name);
+}
 // The original release tests exercise every archived ID and download.
 const search = (route, saved = []) =>
   catalog.search({ reuse: "all", ...route }, new Set(saved)).result;
@@ -807,10 +837,7 @@ test("retail search and downloads include the new packaging", () => {
       read(name + ".webp"),
       Buffer.from(files["previews/" + name + ".webp"]),
     );
-    assert.deepEqual(
-      Buffer.from(packet(name).native, "base64"),
-      Buffer.from(files[family + "/" + name + ".ggg"]),
-    );
+    checkNative(name, files[family + "/" + name + ".ggg"]);
   }
 });
 
@@ -1069,11 +1096,7 @@ for (const [batch, offset, count, includes] of [
             files[family + "/" + name + ".glb"],
           ),
         );
-        assert(
-          Buffer.from(packet(name).native, "base64").equals(
-            files[family + "/" + name + ".ggg"],
-          ),
-        );
+        checkNative(name, files[family + "/" + name + ".ggg"]);
         assert(
           read(name + ".webp").equals(files["previews/" + name + ".webp"]),
         );
@@ -1153,12 +1176,7 @@ for (const id of [
         Buffer.from(glb).equals(files[family + "/" + name + ".glb"]),
         name,
       );
-      assert(
-        Buffer.from(packet(name).native, "base64").equals(
-          files[family + "/" + name + ".ggg"],
-        ),
-        name,
-      );
+      checkNative(name, files[family + "/" + name + ".ggg"]);
       assert(
         read(name + ".webp").equals(files["previews/" + name + ".webp"]),
         name,

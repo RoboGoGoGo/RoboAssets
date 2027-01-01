@@ -80,7 +80,7 @@ function amount(joint: Control, fraction: number) {
     : format(travel * 1000) + " mm";
 }
 export function JointPanel({
-  manualFractions,
+  commanded,
   furniture,
   onInspect,
   sewingView,
@@ -90,7 +90,7 @@ export function JointPanel({
   update,
 }: {
   model: Model;
-  manualFractions?: Settings["fractions"];
+  commanded: Settings["fractions"];
   furniture: ReturnType<typeof useFurniture>;
   onInspect: () => void;
   sewingView: (scope: "machine" | "needle" | "all") => void;
@@ -106,6 +106,10 @@ export function JointPanel({
       !["dishwasher", "microwave"].includes(model.name) ||
       !j.name.startsWith("press_key_"),
   );
+  // Keep spring-loaded keys and automatic rotors out of manual commands.
+  const manualFractions = ["microwave", "dishwasher"].includes(model.name)
+    ? commanded
+    : settings.fractions;
   const lengthFactor = settings.edits?.scale ?? 1;
   const measure = (j: Control, f: number) =>
     amount(
@@ -355,7 +359,8 @@ export function JointPanel({
           <JointTest
             asset={asset}
             behavior={model.behavior}
-            fractions={manualFractions ?? settings.fractions}
+            fractions={manualFractions}
+            commanded={commanded}
             move={(fractions) => update({ fractions })}
           />
         )}
@@ -427,7 +432,7 @@ export function JointPanel({
                 onChange={(event) => {
                   const q = Number(event.target.value) / limit;
                   const fractions = {
-                    ...(manualFractions ?? settings.fractions),
+                    ...manualFractions,
                     [j.name]: q,
                   };
                   if (paired) fractions[asset.joints[1].name] = q;
