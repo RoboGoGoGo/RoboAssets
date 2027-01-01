@@ -10,12 +10,18 @@ from .infuser import IDEALISK as TEA_INFUSER
 from .ladles import LADLES
 from .peeler import VARDAGEN as POTATO_PEELER
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
+from .swivel_peeler import OXO as SWIVEL_PEELER
 from .whisks import WHISKS
 from .y_peeler import OXO as Y_PEELER
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
 WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | {POTATO_PEELER, TEA_INFUSER, Y_PEELER}
+TOOLS = (
+    GRIP_POSITIVE_Y
+    | frozenset(PLANES)
+    | WHISK_TOOLS
+    | {POTATO_PEELER, TEA_INFUSER, Y_PEELER, SWIVEL_PEELER}
+)
 
 
 def is_recorded(asset):
@@ -44,14 +50,14 @@ def recorded(name):
             "bake_and_prep", "kitchen", KONCIS_WHISK, 178, 154.837, 685.12, 48, "a3a2a1"
         )
         return ikea.fit(old, recorded(old.basis))
-    if name in WHISK_TOOLS:
+    if name in WHISK_TOOLS or name == SWIVEL_PEELER:
         from . import baking, kitchen
         from .objects200 import MASS
         from .parts import Model
 
         m = Model()
         key = name.removeprefix("pbr_")
-        if key == "balloon_whisk":
+        if key in ("balloon_whisk", "swivel_peeler"):
             kitchen.build(m, key)
         else:
             baking.build(m, key)
@@ -105,7 +111,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == Y_PEELER:
+    if name == SWIVEL_PEELER:
+        from .swivel_peeler import blocks
+
+        yield from blocks()
+    elif name == Y_PEELER:
         from .y_peeler import blocks
 
         yield from blocks()
@@ -171,7 +181,7 @@ def contact_mesh(name):
     for pts, _ in _blocks(name):
         faces = (
             _prism_faces(pts)
-            if name == Y_PEELER or (name == POTATO_PEELER and len(pts) == 6)
+            if name in {Y_PEELER, SWIVEL_PEELER} or (name == POTATO_PEELER and len(pts) == 6)
             else _faces(len(pts) // 2)
         )
         # Left and right of the eye are mirror images.
@@ -229,6 +239,10 @@ def scale(asset):
         from .infuser import squeeze_rig
 
         return 1.0 if asset == squeeze_rig() else None
+    if asset.name == SWIVEL_PEELER and asset.behavior == "swivel":
+        from .swivel_peeler import swivel_rig
+
+        return 1.0 if asset == swivel_rig() else None
     if asset.name == Y_PEELER and asset.behavior == "swivel":
         from .y_peeler import swivel_rig
 

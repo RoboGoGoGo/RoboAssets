@@ -11,7 +11,7 @@ from ..model import Asset, Joint, Part, Site
 from . import soft_grip
 from .forms import _strip, _turn, _walls
 from .parts import Model
-from .peeler import _tiles, _wall
+from .peeler import _wall, oxo_pressing
 
 OXO = "oxo_y_peeler"
 ROOT = np.array([3.58, 63.5, -12.5])
@@ -155,55 +155,16 @@ def at_rest(points):
     return np.asarray(points) @ np.array([[1, 0, 0], [0, c, s], [0, -s, c]]) + PIVOT
 
 
-def _opposite(tile):
-    normal = np.array([0, np.cos(PITCH), np.sin(PITCH)])
-    return tile - 2 * ((tile - PIVOT) @ normal)[..., None] * normal
-
-
 def _blade(coarse):
-    """Folded end bridges, rounded slot corners and two ground edges."""
-    n = 3 if coarse else 11
-    radius = 2.01
-
-    def section(x, y, dr):
-        crown = -2.95 + 8.36 * (1 - np.sqrt(1 - (0.89 * y / LIP) ** 2))
-        u = np.clip((abs(x) - 23.76) / 3.07, 0, 1)
-        z = crown + (-0.30 + 0.05 * (y / LIP) ** 2 - crown) * u * u * (3 - 2 * u)
-        return at_rest([[x, y, z], [x, y, z + 0.12 + 0.52 * min(1.0, dr / 0.91)]])
-
-    def strip(x, a):
-        w = LIP - 1.37 * (1 - np.sqrt(max(0, 1 - (max(0, abs(x) - 25.46) / 1.37) ** 2)))
-        dist = max(0, abs(x) - OPEN)
-        return [
-            section(x, y, np.hypot(y - a, dist))
-            for y in np.r_[a, a + 0.92, np.linspace(a + 1.32, w, n)]
-        ]
-
-    def end(x):
-        a = EDGE - radius
-        return [
-            section(x, y, abs(x) - OPEN) for y in np.linspace(0, a, 2 if coarse else 4)
-        ] + strip(x, a)[1:]
-
-    corner = [
-        strip(OPEN - radius * (1 - np.cos(t)), EDGE - radius + radius * np.sin(t))
-        for t in np.linspace(0, np.pi / 2, n + 1)
-    ]
-    middle = [np.array(row) * [-1, 1, 1] for row in corner] + corner[::-1]
-    flank = [
-        end(x)
-        for x in np.r_[
-            np.linspace(OPEN, 25.46, n), 25.46 + 1.37 * np.sin(np.linspace(0, np.pi / 2, n + 1)[1:])
-        ]
-    ]
-    for tile in _tiles(middle):
-        yield tile[::-1]
-        yield _opposite(tile)
-    for tile in _tiles(flank):
-        for side in (-1, 1):
-            for lip in (-1, 1):
-                part = tile[:: -side * lip] * [side, 1, 1]
-                yield part if lip > 0 else _opposite(part)
+    return oxo_pressing(
+        coarse,
+        opening=OPEN,
+        shoulder=25.46,
+        half_width=LIP,
+        at_rest=at_rest,
+        pivot=PIVOT,
+        normal=np.array([0, np.cos(PITCH), np.sin(PITCH)]),
+    )
 
 
 @lru_cache

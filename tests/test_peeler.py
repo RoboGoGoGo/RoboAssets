@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import soft_grip, y_peeler
+from roboassets.collection import soft_grip, swivel_peeler, y_peeler
 from roboassets.collection.peeler import ANGLE, VARDAGEN
 from roboassets.collection.tool_contact import contact_mesh, shells
 from roboassets.exchange import _glb
@@ -168,10 +168,9 @@ def test_transverse_peeler_shares_the_free_handle_and_the_recorded_blade():
     )
 
 
-def test_transverse_shaft_clearance_and_tool_openings():
+def shaft_clearance(k, minimum_gap):
     pytest.importorskip("fcl")
     tm = pytest.importorskip("trimesh")
-    k = y_peeler.OXO
     rig = ra.load(k, fidelity="L2")
     fixed, moving = tm.collision.CollisionManager(), tm.collision.CollisionManager()
     all_parts = tm.collision.CollisionManager()
@@ -193,8 +192,13 @@ def test_transverse_shaft_clearance_and_tool_openings():
     for a in np.linspace(0, j.travel, 51):
         for kpart in replay(k)["swivel"]["members"]:
             moving.set_transform(kpart, j.transform(a))
-        assert fixed.min_distance_other(moving) > 0.0002
+        assert fixed.min_distance_other(moving) > minimum_gap
     all_parts.add_object("contacts", tm.Trimesh(*contact_mesh(k), process=False))
+    return tm, all_parts, j
+
+
+def test_transverse_shaft_clearance_and_tool_openings():
+    tm, all_parts, j = shaft_clearance(y_peeler.OXO, 0.0002)
     peg = tm.creation.cylinder(radius=0.005, height=0.046).apply_translation(
         (np.array([0, soft_grip.EYE, 0]) - y_peeler.ROOT) * 0.001
     )
@@ -210,9 +214,10 @@ def test_transverse_shaft_clearance_and_tool_openings():
         assert all_parts.min_distance_single(probe) > minimum
 
 
-def test_transverse_passive_swivel_limits_and_reset():
+@pytest.mark.parametrize("peeler", [y_peeler, swivel_peeler])
+def test_passive_swivel_limits_and_reset(peeler):
     pytest.importorskip("robophysics")
-    rig = ra.load(y_peeler.OXO, fidelity="L2")
+    rig = ra.load(peeler.OXO, fidelity="L2")
     w = ra.make_world([ra.Place("tool", rig, (0, 0, 0.05))], dt=0.0002)
     q = w.key("tool.swivel", "q")
 
@@ -220,8 +225,8 @@ def test_transverse_passive_swivel_limits_and_reset():
         return w.step({w.key("tool.swivel", "effort"): u}, steps=350)[q]
 
     assert w.observe()[q] == 0
-    assert 0 < drive(0.00003) < y_peeler.ANGLE
-    assert drive(0.00012) == pytest.approx(y_peeler.ANGLE)
+    assert 0 < drive(0.00003) < peeler.ANGLE
+    assert drive(0.00012) == pytest.approx(peeler.ANGLE)
     assert drive(-0.00012) == pytest.approx(0.0)
     drive(0.00012)
     w.reset()
@@ -271,5 +276,97 @@ def test_cucumber_draw_moves_the_blade_around_the_transverse_shaft(friction):
     )
     if friction == 0.17:
         saved = replay(y_peeler.OXO)
+        np.testing.assert_allclose(s[:, 2], np.asarray(saved["samples"])[:, 2], atol=0.01)
+        assert r["tipMm"] == pytest.approx(saved["tipMm"], abs=0.3)
+
+
+def test_backed_peeler_uses_the_same_handle_and_edge_in_both_modes():
+    pytest.importorskip("trimesh")
+    k = swivel_peeler.OXO
+    info = ra.model_info(k)
+    assert info["size_mm"] == [31.6, 190, 25.4]
+    assert info["mass_g"] == 82 and info["mass_source"] == "estimated"
+    assert info["grip_points_mm"] == [[-15.8, -32, 12.7], [15.8, -32, 12.7]]
+    assert info["blade"]["slot_mm"] == [4.98, 52.08]
+    assert info["blade"]["pull_axis"] == [1, 0, 0]
+    assert k in ra.variants_for("peeler", grasp_mm=(31, 32), max_mass_g=82)
+    assert k not in ra.variants_for("peeler", max_mass_g=80)
+    free = ra.load_variant("peeler", k, fidelity="L1")
+    rig = ra.load_variant("peeler", k, fidelity="L2")
+    assert free == ra.simulation_asset(k) and free.movable and free.compound
+    assert not rig.movable and rig.fidelity == "L2"
+    assert ra.ParallelGrip().bind(free).span == pytest.approx(0.0316)
+    assert _glb(free) == _glb(rig)
+    offsets = ra.Place("tool", rig).interaction_points()
+    np.testing.assert_allclose(offsets["edge"] * 1000, info["blade"]["center_mm"], atol=0.00051)
+    np.testing.assert_allclose(offsets["eyer"] * 1000, [0, 95, 22.94], atol=0.00051)
+    j = rig.joints[0]
+    assert j.axis == (0.0, 1.0, 0.0) and j.travel == ANGLE and not j.spring
+    np.testing.assert_allclose(
+        np.array(j.pivot) * 1000, info["mechanism"]["pivot_mm"], atol=0.00051
+    )
+    data = replay(k)
+    raw = (STUDIO / "public/tools" / (k + ".ggg")).read_bytes()
+    assert data["swivel"]["members"] == ["sculpt_5", "sculpt_6", "sculpt_7"]
+    assert data["sha256"] == hashlib.sha256(raw).hexdigest() and ra.ggg.loads(raw) == rig
+    assert data["produce"] == "carrot" and data["specimen"] == "bolero"
+    assert data["surface"] == hashlib.sha256(_glb(ra.load_variant("carrot", "bolero"))).hexdigest()
+
+
+def test_backed_peeler_seats_the_pins_without_blocking_the_eyer_or_slot():
+    tm, all_parts, j = shaft_clearance(swivel_peeler.OXO, 0.00028)
+    root = swivel_peeler.ROOT
+    peg = tm.creation.cylinder(radius=0.005, height=0.046).apply_translation(
+        (np.array([0, swivel_peeler.GRIP.eye, 0]) - root) * 0.001
+    )
+    gauge = (
+        tm.creation.box([0.00471, 0.047, 0.0056])
+        .apply_transform(tm.transformations.rotation_matrix(-swivel_peeler.PITCH, [0, 1, 0]))
+        .apply_translation(j.pivot)
+    )
+    ball = tm.creation.icosphere(radius=0.0035, subdivisions=3).apply_translation(
+        (np.array([0, 183.45, 10.67]) - root) * 0.001
+    )
+    for probe, minimum in ((peg, 0.00045), (gauge, 0.00013), (ball, 0.00017)):
+        assert all_parts.min_distance_single(probe) > minimum
+
+
+@pytest.mark.parametrize("fidelity", ["L0", "L1"])
+def test_pinned_straight_oxo_recovers_its_tube_geometry(fidelity):
+    from roboassets.collection.tool_contact import scale
+
+    k = swivel_peeler.OXO
+    doc = json.loads(ra.ggg.to_text(ra.ggg.recipe(design=k, fidelity=fidelity)))
+    doc["sha256"] = {
+        "L0": "75035b6b11b8dbcb8d9b0a6eb3e0d20b9b138e07316ce171742fe78d41e77eaf",
+        "L1": "cc41c36703f2544e727b91d10ca9c765301e862610e79c1538c1b24b0e23fbdd",
+    }[fidelity]
+    old = ra.ggg.loads(json.dumps(doc))
+    assert ra.ggg._digest(old).hex() == doc["sha256"]
+    assert scale(old) is None and len(old.parts) == 18
+    assert ra.ParallelGrip().bind(old).span == pytest.approx(0.028)
+    assert np.ptp(old.bounds, axis=0)[1] == pytest.approx(0.2205)
+    doc["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="checksum"):
+        ra.ggg.loads(json.dumps(doc))
+
+
+@pytest.mark.parametrize("friction", [0.07, 0.17, 0.51])
+def test_carrot_draw_turns_the_backed_blade_face_down(friction):
+    pytest.importorskip("mujoco")
+    from examples.guide_peel import CARROT, simulate
+
+    r = simulate(guide=CARROT, friction=friction)
+    s = np.asarray(r["samples"])
+    assert r["penetrationMm"] < 0.05 and r["tipMm"] > 5 and 0 < r["peakN"] < 0.15
+    assert r["yaw"] == 0 and r["roll"] == pytest.approx(np.pi)
+    assert s.shape == (87, 36) and s[-1, 0] == pytest.approx(33.0, abs=0.01)
+    assert 0 < s[:, 2].min() < s[:, 2].max() < ANGLE
+    assert s[0, 2] - s[-1, 2] > 0.125
+    np.testing.assert_allclose(
+        r["angle"] - s[:, 0] * 0.001 / r["radius"] + s[:, 4], swivel_peeler.PITCH, atol=0.00004
+    )
+    if friction == 0.17:
+        saved = replay(swivel_peeler.OXO)
         np.testing.assert_allclose(s[:, 2], np.asarray(saved["samples"])[:, 2], atol=0.01)
         assert r["tipMm"] == pytest.approx(saved["tipMm"], abs=0.3)

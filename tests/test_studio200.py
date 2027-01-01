@@ -144,6 +144,8 @@ def test_contact_and_reset(name):
     obj = ra.Place("sample", model, (0, 0, 0.01))
     start = obj.interaction_points()
     expected = {"left_side", "right_side"}
+    if name == "pbr_swivel_peeler":
+        expected.update({"edge", "eyer"})
     if name == "pbr_koncis_cheese_plane":
         expected.add("blade")
     if name in {"pbr_balloon_whisk", "pbr_koncis_whisk"}:

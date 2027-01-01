@@ -437,8 +437,12 @@ export async function createViewer(
         target
           .set(peeling.center[0], peeling.center[2] + peeling.radius + 0.003, 0)
           .applyMatrix4(group.matrixWorld);
-        const half = peeling.yaw ? 0.052 : 0.043;
-        distance = (half * scale) / (tan * Math.min(1, camera.aspect));
+        // The straight tool's support passes above the blade. Allow for
+        // both pins and the potato eyer at the start on a narrow screen.
+        const halfHeight = peeling.roll ? 0.036 : peeling.yaw ? 0.052 : 0.043;
+        const halfWidth = peeling.roll ? 0.052 : halfHeight;
+        distance =
+          (Math.max(halfHeight, halfWidth / camera.aspect) * scale) / tan;
       }
       const tool = toolTest(item.name, asset.model);
       if (tool?.joint.pivot) {
@@ -576,7 +580,11 @@ export async function createViewer(
           : squeezing
             ? new T.Vector3(0.3, 0.34, 1)
             : peeling
-              ? new T.Vector3(0.48, 1, -0.8)
+              ? peeling.roll
+                ? // Look through the space below the backing rail so that
+                  // the lifted strip stays visible on the inverted tool.
+                  new T.Vector3(1, 0.75, 0.64)
+                : new T.Vector3(0.48, 1, -0.8)
               : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );

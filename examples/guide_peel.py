@@ -12,6 +12,7 @@ import numpy as np
 
 import roboassets as ra
 from roboassets.collection import peeler as straight
+from roboassets.collection import swivel_peeler as backed
 from roboassets.collection import y_peeler as cross
 from roboassets.exchange import _glb
 from roboassets.ggg import dumps
@@ -41,6 +42,7 @@ class Guide:
     pivot: tuple
     yaw: float = 0.0
     pitch: float = 0.0
+    face_up: bool = False
 
     @property
     def center(self):
@@ -59,6 +61,11 @@ class Guide:
             for quad in cross._blade(False):
                 if quad[..., 0].min() < 0 < quad[..., 0].max():
                     yield (quad.reshape(-1, 3) - cross.ROOT) * 0.001
+        elif self.name == backed.OXO:
+            mid = backed.PIVOT[1]
+            for quad in backed._blade(False):
+                if quad[..., 1].min() < mid < quad[..., 1].max():
+                    yield (quad.reshape(-1, 3) - backed.ROOT) * 0.001
         else:
             for quad in straight._blade(False):
                 if quad[..., 1].min() < straight.BLADE_CENTER < quad[..., 1].max():
@@ -84,6 +91,18 @@ CUCUMBER = Guide(
     tuple((cross.PIVOT - cross.ROOT) * 0.001),
     -math.pi / 2,
     float(cross.PITCH),
+)
+
+CARROT = Guide(
+    backed.OXO,
+    "carrot",
+    "bolero",
+    0.234,
+    0.036,
+    0.029,
+    tuple((backed.PIVOT - backed.ROOT) * 0.001),
+    pitch=float(backed.PITCH),
+    face_up=True,
 )
 
 
@@ -131,11 +150,15 @@ def fixture(
     # on the same arc for the side grip and the trailing handle of the Y peeler.
     axis = np.array([-1, 0, 0]) if guide.yaw else np.array([0, 1, 0])
     px, py, pz = pivot
+    # Turn the straight OXO over so the polished working face is down.
+    roll = math.pi if guide.face_up else 0.0
+    if guide.face_up:
+        px, pz = -px, -pz
     if guide.yaw:
         px, py = py, -px
     base = circle(entry, pz) + np.array([px * math.cos(entry), py, -px * math.sin(entry)])
     handle.set("pos", vec(center + circle(entry, radius) - base))
-    handle.set("euler", vec([0, entry, guide.yaw]))
+    handle.set("euler", vec([0, entry + roll, guide.yaw]))
     handle.set("gravcomp", "1")
     blade.set("gravcomp", "1")
     ADD(
@@ -144,7 +167,7 @@ def fixture(
         name="draw",
         type="hinge",
         axis=vec(-axis),
-        pos=vec(pivot - [0, 0, radius]),
+        pos=vec(pivot - [0, 0, -radius if guide.face_up else radius]),
         damping=".003",
         limited="true",
         range=vec([0, STROKE / guide.radius]),
@@ -168,6 +191,14 @@ def fixture(
             mass=".06096",
             pos="-.0035 -.008 .0117",
             diaginertia=".000060 .000010 .000068",
+        )
+    elif guide.name == backed.OXO:
+        ADD(
+            handle,
+            "inertial",
+            mass=".07904",
+            pos="0 -.028 .01235",
+            diaginertia=".000135 .000008 .000139",
         )
     else:
         ADD(
@@ -346,6 +377,7 @@ def simulate(
         "dt": 0.01,
         "pivot": list(guide.pivot),
         "yaw": guide.yaw,
+        "roll": math.pi if guide.face_up else 0.0,
         "center": guide.center,
         "radius": guide.radius,
         "offset": offset,
@@ -402,7 +434,7 @@ def record(guide):
 
 
 def build():
-    trials = {g.name: record(g) for g in (POTATO, CUCUMBER)}
+    trials = {g.name: record(g) for g in (POTATO, CUCUMBER, CARROT)}
     (STUDIO / "data/peel-tests.json").write_text(json.dumps(trials, separators=(",", ":")) + "\n")
 
 

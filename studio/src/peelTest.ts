@@ -35,7 +35,7 @@ export function peelMotion(t: PeelTest, frame: number) {
   c.y += r * Math.cos(angle);
   const handle = new T.Matrix4()
     .makeTranslation(c)
-    .multiply(new T.Matrix4().makeRotationZ(-angle - level))
+    .multiply(new T.Matrix4().makeRotationZ(-angle - level - t.roll))
     .multiply(new T.Matrix4().makeRotationY(t.yaw))
     .multiply(
       new T.Matrix4().makeTranslation(vector(t.pivot as Vec3).negate()),
@@ -71,8 +71,8 @@ export function skinProfile(t: PeelTest, frame: number) {
 // Shape only the top of this test copy of the produce to the solver's
 // support. The separate skin keeps the UVs of its original patch.
 function shapeTrack(test: PeelTest, skin: T.Mesh) {
-  if (test.produce === "cucumber") {
-    // The long fruit has some axial edges over 13 mm. Shorten them on
+  if (test.produce !== "potato") {
+    // The longer models have some axial edges over 13 mm. Shorten them on
     // this replay copy so the curved guide stays under the entire strip.
     const source = skin.geometry;
     const fine = new TessellateModifier(0.005, 6).modify(source);
@@ -86,18 +86,21 @@ function shapeTrack(test: PeelTest, skin: T.Mesh) {
   skin.updateWorldMatrix(true, false);
   const point = new T.Vector3();
   const inverse = skin.matrixWorld.clone().invert();
-  // The long cucumber slopes gently beyond the draw. Continue the guide
+  // Long vegetables slope gently beyond the draw. Continue the guide
   // past the exposed end so the rear lip clears the untouched skin.
-  const cucumber = test.produce === "cucumber";
+  const cucumber = test.produce === "cucumber",
+    carrot = test.produce === "carrot";
   const [startX, endX, startZ, endZ] = cucumber
     ? [0.029, 0.044, 0.007, 0.014]
-    : [0.024, 0.034, 0.008, 0.016];
+    : carrot
+      ? [0.03, 0.041, 0.007, 0.013]
+      : [0.024, 0.034, 0.008, 0.016];
   for (let i = 0; i < v.count; i++) {
     point.fromBufferAttribute(v, i).applyMatrix4(skin.matrixWorld);
     const { y, z } = point;
     const x = point.x - test.center[0];
     if (
-      y < (cucumber ? 0.028 : 0.04) ||
+      y < (cucumber ? 0.028 : carrot ? 0.019 : 0.04) ||
       Math.abs(x) > endX ||
       Math.abs(z) > endZ
     )
@@ -125,7 +128,8 @@ function shapeTrack(test: PeelTest, skin: T.Mesh) {
   };
 }
 
-function cutSurface(cucumber: boolean) {
+function cutSurface(kind: string) {
+  const cucumber = kind === "cucumber";
   // Close-up scale on an 11 × 40 mm strip. Small pores and shallow knife marks.
   const w = 256,
     h = 72;
@@ -144,7 +148,9 @@ function cutSurface(cucumber: boolean) {
       pixels.set(
         cucumber
           ? [181 + d + 24 * v, 216 + d, 146 + d, 255]
-          : [Math.min(255, 241 + d), 220 + d, 161 + d, 255],
+          : kind === "carrot"
+            ? [Math.min(255, 239 + d), 121 + d + 14 * v, 42 + d, 255]
+            : [Math.min(255, 241 + d), 220 + d, 161 + d, 255],
         4 * (y * w + x),
       );
     }
@@ -170,7 +176,7 @@ export function makePeel(test: PeelTest, food: T.Object3D) {
   const root = new T.Group();
   root.visible = false;
   root.add(food);
-  const flesh = cutSurface(test.produce === "cucumber");
+  const flesh = cutSurface(test.produce);
   const count = test.samples[0].length - 4;
   const base: number[] = [],
     inside = [],

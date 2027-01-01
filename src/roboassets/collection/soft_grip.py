@@ -1,5 +1,7 @@
 """Pierced elastomer peeler grip with recessed sides between the flexible fins."""
 
+from dataclasses import dataclass
+
 import numpy as np
 
 from ..flatware import _curve
@@ -46,25 +48,57 @@ HEIGHT = (
     (90.88, 11.48),
     (91.50, 11.14),
 )
-FIN_START = 57.5
-PITCH = 2.19
-COUNT = 15
 POWER = 0.73
+
+
+@dataclass(frozen=True)
+class Mold:
+    width: tuple
+    height: tuple
+    eye: float
+    stamp: float
+    fin_start: float
+    pitch: float
+    count: int
+    heel: tuple
+    land: tuple
+    shoulder: tuple
+    # Two points between the hole and the outer contour for the contact hull.
+    chamfer: tuple
+    taper: tuple
+    floor: float
+
+
+Y_GRIP = Mold(
+    WIDTH,
+    HEIGHT,
+    EYE,
+    80.16,
+    57.5,
+    2.19,
+    15,
+    (0, 0.09, 0.18, 0.43, 0.65, 0.88, 1.45, 2.04, 2.53, 3.4, 4.25, 5.73),
+    (34, 38, 40, LAND, 53, 56),
+    (90.91, 91.28, 91.5),
+    ((10.25, 11.36), (13.41, 10.53)),
+    (30, 40, LAND, 53, 57.5, 69, 78, 83, 87.1, 90, 91.5),
+    -12.50,
+)
 
 
 def _section(a):
     return np.sign(a) * np.abs(a) ** POWER
 
 
-def _rings(y, count, *, fins):
-    w = _curve(y, WIDTH)[:, None]
-    h = _curve(y, HEIGHT)[:, None]
+def _rings(y, count, mold, *, fins):
+    w = _curve(y, mold.width)[:, None]
+    h = _curve(y, mold.height)[:, None]
     phi = np.arange(count) * 2 * np.pi / count
     u = np.sin(phi)
     x = w * _section(u)
     if fins:
         # Most of the recess opens up under each flange. Avoid pinching the central web.
-        phase = np.clip((y - FIN_START) / PITCH, 0, COUNT)
+        phase = np.clip((y - mold.fin_start) / mold.pitch, 0, mold.count)
         recess = np.interp(
             phase % 1.0,
             [0.0, 0.14, 0.23, 0.30, 0.385, 0.615, 0.70, 0.77, 0.86, 1.0],
@@ -75,47 +109,29 @@ def _rings(y, count, *, fins):
     # A shallow flat beneath the palm stabilizes the wide head on a worktop.
     flat = np.interp(y, [31, 40, 69, 78], [0, 1, 1, 0])[:, None]
     flat = flat * np.clip((-np.cos(phi) - 0.85) / 0.088, 0, 1)
-    z += flat * (-12.50 - z)
+    z += flat * (mold.floor - z)
     return np.stack([x, np.broadcast_to(y[:, None], x.shape), z], axis=2)
 
 
-def handle():
+def handle(mold=Y_GRIP):
     """Close the molding around a recessed hanging eye, open through both faces."""
     y = np.r_[
-        0,
-        0.09,
-        0.18,
-        0.43,
-        0.65,
-        0.88,
-        1.45,
-        2.04,
-        2.53,
-        3.4,
-        4.25,
-        5.73,
-        np.linspace(EYE - 11.8, EYE + 11.8, 17),
-        34,
-        38,
-        40,
-        LAND,
-        53,
-        56,
-        FIN_START
-        + PITCH
+        mold.heel,
+        np.linspace(mold.eye - 11.8, mold.eye + 11.8, 17),
+        mold.land,
+        mold.fin_start
+        + mold.pitch
         * (
-            np.arange(COUNT)[:, None]
+            np.arange(mold.count)[:, None]
             + np.array([0, 0.14, 0.23, 0.30, 0.385, 0.615, 0.70, 0.77, 0.86])
         ).ravel(),
-        FIN_START + COUNT * PITCH,
-        90.91,
-        91.28,
-        91.5,
+        mold.fin_start + mold.count * mold.pitch,
+        mold.shoulder,
     ]
 
     def surface(x, y, side):
-        u = (np.abs(x) / _curve(y, WIDTH)) ** (2 / POWER)
-        return side * _curve(y, HEIGHT) * (1 - u) ** (POWER / 2)
+        u = (np.abs(x) / _curve(y, mold.width)) ** (2 / POWER)
+        return side * _curve(y, mold.height) * (1 - u) ** (POWER / 2)
 
     bevel = (
         (4.7, 0),
@@ -130,9 +146,9 @@ def handle():
         (0, 6.04),
     )
     return _through_eye(
-        _rings(y, 48, fins=True),
-        np.searchsorted(y, EYE - 11.8),
-        EYE,
+        _rings(y, 48, mold, fins=True),
+        np.searchsorted(y, mold.eye - 11.8),
+        mold.eye,
         BORE,
         bevel,
         surface,
@@ -140,25 +156,24 @@ def handle():
     )
 
 
-def _taper(y):
-    rings = _rings(np.asarray(y), 20, fins=False)
+def _taper(mold, y):
+    rings = _rings(np.asarray(y), 20, mold, fins=False)
     for i in range(len(y) - 1):
         yield rings[i : i + 2]
 
 
-def blocks():
+def blocks(mold=Y_GRIP):
     """Open peg passage and continuous pad contact across the fin crests."""
-    yield from _taper([0, 0.18, 0.88, 2.53, 4.25, 7.1, 10, EYE - BORE])
+    yield from _taper(mold, [0, 0.18, 0.88, 2.53, 4.25, 7.1, 10, mold.eye - BORE])
     for side in (-1, 1):
         rings = []
         for a in np.linspace(-np.pi / 2, np.pi / 2, 13):
-            y = EYE + BORE * np.sin(a)
+            y = mold.eye + BORE * np.sin(a)
             inside = BORE * np.cos(a)
-            w = _curve(y, WIDTH)
+            w = _curve(y, mold.width)
             top = [
                 (inside, 8.46),
-                (10.25, 11.36),
-                (13.41, 10.53),
+                *mold.chamfer,
                 (0.88 * w, 7.81),
                 (0.976 * w, 4.30),
                 (w, 0),
@@ -168,10 +183,10 @@ def blocks():
         rings = np.array(rings)
         for i in range(len(rings) - 1):
             yield rings[i : i + 2]
-    yield from _taper([EYE + BORE, 30, 40, LAND, 53, 57.5, 69, 78, 83, 87.1, 90, 91.5])
+    yield from _taper(mold, [mold.eye + BORE, *mold.taper])
 
 
-def emboss(index):
+def emboss(index, mold=Y_GRIP):
     """Low relief on the thumb rest, following the molded surface."""
     if index < 3:
         a = np.linspace(0.0, 2 * np.pi, 89 if index == 0 else 41)
@@ -183,9 +198,9 @@ def emboss(index):
     else:
         x = np.linspace(-0.87, 0.87, 9)
         y = x * (1.14 if index == 3 else -1.14)
-    y += 80.16
-    u = (np.abs(x) / _curve(y, WIDTH)) ** (2 / POWER)
-    z = _curve(y, HEIGHT) * (1 - u) ** (POWER / 2)
+    y += mold.stamp
+    u = (np.abs(x) / _curve(y, mold.width)) ** (2 / POWER)
+    z = _curve(y, mold.height) * (1 - u) ** (POWER / 2)
     rings = _wire(
         np.column_stack((x, y, z - 0.033)),
         0.28 if not index else 0.55,

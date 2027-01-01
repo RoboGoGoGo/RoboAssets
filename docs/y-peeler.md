@@ -4,6 +4,8 @@
 
 ![The original Y peeler alongside the shorter peeler, a side profile and three poses of the cucumber draw](reviews/y-peeler.webp)
 
+For a straight blade, compare the [backed OXO on a carrot](swivel-peeler.md) and the [VARDAGEN on a potato](peeler.md).
+
 ## Select by workspace and gripper
 
 ```python

@@ -66,6 +66,57 @@ def _tiles(grid):
             yield np.stack((row[j], next_row[j], next_row[j + 1], row[j + 1]))
 
 
+def oxo_pressing(coarse, *, opening, shoulder, half_width, at_rest, pivot, normal):
+    """Folded end bridges, rounded slot corners and two ground edges."""
+    n = 3 if coarse else 11
+    radius = 2.01
+
+    def section(x, y, dr):
+        crown = -2.95 + 8.36 * (1 - np.sqrt(1 - (0.89 * y / 7.22) ** 2))
+        u = np.clip((abs(x) - (shoulder - 1.7)) / 3.07, 0, 1)
+        z = crown + (-0.30 + 0.05 * (y / half_width) ** 2 - crown) * u * u * (3 - 2 * u)
+        return np.array([[x, y, z], [x, y, z + 0.12 + 0.52 * min(1.0, dr / 0.91)]])
+
+    def strip(x, a):
+        w = half_width - 1.37 * (1 - np.sqrt(max(0, 1 - (max(0, abs(x) - shoulder) / 1.37) ** 2)))
+        dist = max(0, abs(x) - opening)
+        return [
+            section(x, y, np.hypot(y - a, dist))
+            for y in np.r_[a, a + 0.92, np.linspace(a + 1.32, w, n)]
+        ]
+
+    def end(x):
+        a = EDGE - radius
+        return [
+            section(x, y, abs(x) - opening) for y in np.linspace(0, a, 2 if coarse else 4)
+        ] + strip(x, a)[1:]
+
+    corner = [
+        strip(opening - radius * (1 - np.cos(t)), EDGE - radius + radius * np.sin(t))
+        for t in np.linspace(0, np.pi / 2, n + 1)
+    ]
+    middle = [np.array(row) * [-1, 1, 1] for row in corner] + corner[::-1]
+    flank = [
+        end(x)
+        for x in np.r_[
+            np.linspace(opening, shoulder, n),
+            shoulder + 1.37 * np.sin(np.linspace(0, np.pi / 2, n + 1)[1:]),
+        ]
+    ]
+
+    def opposite(tile):
+        return tile - 2 * ((tile - pivot) @ normal)[..., None] * normal
+
+    for tile in _tiles(middle):
+        yield at_rest(tile[::-1])
+        yield opposite(at_rest(tile))
+    for tile in _tiles(flank):
+        for side in (-1, 1):
+            for lip in (-1, 1):
+                part = at_rest(tile[:: -side * lip] * [side, 1, 1])
+                yield part if lip > 0 else opposite(part)
+
+
 def _turnback(tip, coarse):
     """Half of a pressed return. Preserve the pierced journal on the axis."""
     r, center, inner = (END_RAD, NOSE, 6.18) if tip else (HEEL_RAD, HEEL, 9.56)

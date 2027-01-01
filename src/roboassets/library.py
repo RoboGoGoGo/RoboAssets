@@ -12,6 +12,7 @@ from .collection.cheese_planes import PLANES
 from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
 from .collection.peeler import VARDAGEN as POTATO_PEELER
+from .collection.swivel_peeler import OXO as SWIVEL_PEELER
 from .collection.whisks import WHISKS
 from .collection.y_peeler import OXO as Y_PEELER
 from .furniture import FIXTURES, build_fixture
@@ -185,7 +186,7 @@ def _entries():
                 actions += ("slide",)
             if name in WHISKS:
                 actions += ("whisk",)
-            if name == POTATO_PEELER:
+            if name in {POTATO_PEELER, SWIVEL_PEELER}:
                 actions += ("peel", "core")
             if name == TEA_INFUSER:
                 actions += ("squeeze", "strain", "dip")
@@ -511,6 +512,10 @@ def load(name, *, fidelity="L0"):
             from .collection.infuser import squeeze_rig
 
             return squeeze_rig()
+        if name == SWIVEL_PEELER:
+            from .collection.swivel_peeler import swivel_rig
+
+            return swivel_rig()
         if name == Y_PEELER:
             from .collection.y_peeler import swivel_rig
 

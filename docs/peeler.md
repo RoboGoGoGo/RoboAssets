@@ -4,7 +4,7 @@
 
 ![Earlier whisk-shaped model and new VARDAGEN peeler at the same scale, enlarged side profile and three frames of the peel test](reviews/peeler.webp)
 
-For a transverse blade and a wider grip, [compare the OXO Y peeler on a cucumber](y-peeler.md).
+Compare the [OXO swivel peeler on a carrot](swivel-peeler.md) or try the [transverse OXO Y peeler on a cucumber](y-peeler.md).
 
 ## Choose by object type
 
@@ -38,4 +38,4 @@ The [example](../examples/guide_peel.py) loads the L2 tool. A level guide moves 
 
 The selected run drew 33 mm in 0.65 s. The blade turned from 20.9° to 4.9°. Peak tip rise was 8.69 mm and maximum contact penetration was 0.029 mm. The peak simulated guide force of 0.045 N applies only to this separated strip. All 20 combinations of five guide stiffnesses and four friction coefficients completed the draw. The fixture omits fracture, adhesion, eye removal and motion of the potato. Neither the extra spring nor the guide is part of the ordinary model.
 
-Run `python examples/guide_peel.py` to regenerate both 87-frame replays and their fixed-handle files. Use `python -m pytest tests/test_peeler.py` to check the slot, bearing clearance, native travel, reset and guided draw.
+Run `python examples/guide_peel.py` to regenerate all three 87-frame replays and their fixed-handle files. Use `python -m pytest tests/test_peeler.py` to check the slot, bearing clearance, native travel, reset and guided draw.

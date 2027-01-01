@@ -9965,9 +9965,9 @@
     "object_type": "peeler",
     "family": "kitchen_essentials",
     "size_mm": [
-      28.8,
-      220.5,
-      28.8
+      31.6,
+      190.0,
+      25.4
     ],
     "size_source": "model_bounds",
     "mass_g": 82.0,
@@ -9975,27 +9975,68 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "peel",
+      "core"
     ],
-    "materials": [],
+    "materials": [
+      "elastomer",
+      "rigid polymer",
+      "stainless steel"
+    ],
     "grip_sites": [
       "left_side",
       "right_side"
     ],
-    "grip_width_mm": 28.0,
-    "grip_height_mm": 14.4,
+    "grip_width_mm": 31.6,
+    "grip_height_mm": 12.7,
     "grip_points_mm": [
       [
-        -14.0,
-        -34.75,
-        14.4
+        -15.8,
+        -32.0,
+        12.7
       ],
       [
-        14.0,
-        -34.75,
-        14.4
+        15.8,
+        -32.0,
+        12.7
       ]
     ],
+    "shape": "Straight swivel peeler with a backed blade and a cupped potato eyer",
+    "eye_mm": 11.1,
+    "blade": {
+      "width_mm": 13.16,
+      "slot_mm": [
+        4.98,
+        52.08
+      ],
+      "center_mm": [
+        -2.983,
+        48.2,
+        23.651
+      ],
+      "pull_axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    "mechanism": {
+      "joint": "swivel",
+      "fidelity": "L2",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_mm": [
+        0.0,
+        48.2,
+        21.7
+      ],
+      "travel_rad": 0.4363323129985824,
+      "spring_return": false
+    },
     "example": {
       "name": "OXO Good Grips Swivel Peeler",
       "source": "https://www.oxo.com/swivel-peeler-349.html"
