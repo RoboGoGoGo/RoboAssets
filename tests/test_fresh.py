@@ -244,7 +244,8 @@ def test_variety_review_matches_downloads_and_reference_images():
         rows = list(csv.DictReader(stream))
     keys = {r["key"] for r in rows}
     assert len(keys) == len(rows)
-    assert {s.key for s in ra.alternatives("apple")} <= keys
+    for food in ("apple", "pear"):
+        assert {s.key for s in ra.alternatives(food)} <= keys
     assert set(photos) == {ref for r in rows for ref in r["photos"].split()}
     for image in photos.values():
         assert len(bytes.fromhex(image["sha256"])) == 32
@@ -329,7 +330,9 @@ def test_stock_substitution_stays_inside_each_slot():
 
 
 @pytest.mark.parametrize(
-    "item", ra.alternatives("tomato") + ra.alternatives("apple"), ids=lambda s: s.key
+    "item",
+    [s for s in _ITEMS if s.food in ("tomato", "apple", "pear")],
+    ids=lambda s: s.key,
 )
 def test_whole_fruit_surface_and_guided_grasp(item):
     asset = item.build()
