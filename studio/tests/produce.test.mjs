@@ -60,7 +60,8 @@ test("Models shows whole specimens independently of any stock envelope", async (
       const span = bbox.getSize(new T.Vector3()).multiplyScalar(1000);
       const [x, y, z] = s.size_mm;
       assert(span.distanceTo(new T.Vector3(x, z, y)) < 0.001);
-      if (s.loft.branches_mm) assert(span.z > s.grip_width_mm);
+      if (s.loft.branches_mm || s.food === "broccoli")
+        assert(span.z > s.grip_width_mm);
       else assert(Math.abs(span.z - s.grip_width_mm) < 0.001);
       const positions = geometry.getAttribute("position");
       for (const [x, y, z] of [target.left, target.right]) {

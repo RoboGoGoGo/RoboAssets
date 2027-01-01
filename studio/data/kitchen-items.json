@@ -4781,7 +4781,7 @@
   },
   "pbr_broccoli": {
     "model": "pbr_broccoli",
-    "object_type": null,
+    "object_type": "broccoli",
     "family": "market_food",
     "size_mm": [
       147.58,

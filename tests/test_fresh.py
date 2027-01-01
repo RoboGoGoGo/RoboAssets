@@ -240,6 +240,9 @@ def test_physical_rest_and_density():
             volume = np.sum(a * np.cross(b, c)) / 6
             assert 0.72 * shape.volume < volume < shape.volume
             assert 650 < fruit.parts[0].mass / volume < 775
+        elif row.food == "broccoli":
+            # The envelope spans air between separate stems under the crown.
+            assert 230 < fruit.parts[0].mass / shape.volume < 590
         else:
             assert 700 < fruit.parts[0].mass / shape.volume < 1150
         world = ra.make_world([ra.Place("food", fruit), ra.Place("board", board)], dt=0.002)
@@ -326,6 +329,33 @@ def test_ginger_shoots_join_the_root_and_clear_the_grip(item):
         for coarse in (True, False):
             skin = surface(item.key, part, coarse)[0] + part.center
             assert np.min(abs(skin[:, 0] * 1000 - center)) > 6
+
+
+@pytest.mark.parametrize("item", ra.alternatives("broccoli"), ids=lambda s: s.key)
+def test_broccoli_grip_is_below_the_forks(item):
+    # A parallel gripper can approach the bare stalk horizontally. The
+    # shopper still needs enough clearance for the entire head on a shelf.
+    x, y, z = item.size_mm
+    assert y > 85 > item.diameter_mm
+    fits = ra.variants_for("broccoli", grasp_mm=(0, 85))
+    assert item.key in fits
+    assert item.key not in ra.variants_for("broccoli", max_size_mm=(x, 85, z))
+    rings = item.loft.coordinates(item) * 1000
+    levels = rings[:, 0, 2]
+    lo, hi = item.grip_height_mm - 6, item.grip_height_mm + 6
+    # Every convex section along the 12 mm pad stays inside the opening.
+    for level in (lo, hi):
+        assert 2 * np.interp(level, levels, rings[:, :, 1].max(1)) == pytest.approx(
+            item.diameter_mm
+        )
+    _, stalk, *growth = item.build().parts
+    for coarse in (True, False):
+        points = 1000 * (surface(item.key, stalk, coarse)[0] + stalk.center)
+        near = points[(points[:, 2] >= lo) & (points[:, 2] <= hi)]
+        assert np.max(abs(near[:, 1])) * 2 == pytest.approx(item.diameter_mm)
+        for part in growth:
+            v = surface(item.key, part, coarse)[0] + part.center
+            assert v[:, 2].min() * 1000 > hi
 
 
 @pytest.mark.parametrize("item", ra.alternatives("sweet_corn"), ids=lambda s: s.key)

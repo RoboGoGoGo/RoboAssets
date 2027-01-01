@@ -257,5 +257,12 @@
     "density": "cluttered",
     "slot": "pbr_broccoli",
     "swap": false
+  },
+  "broccoli": {
+    "seed": 451373,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_broccoli",
+    "swap": false
   }
 }

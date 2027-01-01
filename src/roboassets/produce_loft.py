@@ -23,9 +23,10 @@ class Loft:
     axis: str
     # Axial station (% of length), radius and centre shift (% of maximum
     # radius). Z-up profiles shift in X, counter-top profiles run along X
-    # and shift in Z. The Y diameter is the span between opposing fingers.
+    # and shift in Z. A stalk can place the grip below the broadest ring.
     rows: tuple
     branches: tuple[Branch, ...] = ()
+    grip_at: int | None = None
 
     def __post_init__(self):
         positions, radii, _ = zip(*self.rows, strict=True)
@@ -38,6 +39,8 @@ class Loft:
             or max(radii) != 100
         ):
             raise ValueError("Invalid produce loft")
+        if self.grip_at is not None and (self.axis != "z" or self.grip_at not in positions):
+            raise ValueError("Choose a ring on the upright stalk")
 
         if self.branches:
             ends = [
@@ -48,6 +51,11 @@ class Loft:
                 raise ValueError("Lateral growths must be centered in the footprint")
 
     def width(self, spec):
+        if self.grip_at is not None:
+            width, remainder = divmod(spec.diameter_mm * 100, self._grip_ring()[1])
+            if remainder:
+                raise ValueError("The grip must give a whole millimetre footprint")
+            return int(width)
         return spec.diameter_mm + 2 * max((b.length for b in self.branches), default=0)
 
     def axes(self, spec):
@@ -62,12 +70,15 @@ class Loft:
         center = (np.clip(offset, low + radius, high - radius) - (high + low) / 2) * scale
         return center, scale
 
-    def grip(self, spec):
+    def _grip_ring(self):
+        if self.grip_at is not None:
+            return next(row for row in self.rows if row[0] == self.grip_at)
         wide = (row for row in self.rows if row[1] == 100)
         # Avoid the side shoots by gripping the central knuckle.
-        pos, radius, shift = (
-            min(wide, key=lambda p: abs(p[0] - 50)) if self.branches else next(wide)
-        )
+        return min(wide, key=lambda p: abs(p[0] - 50)) if self.branches else next(wide)
+
+    def grip(self, spec):
+        pos, radius, shift = self._grip_ring()
         offset, _ = self.transverse(spec, radius, shift)
         z = spec.body_mm
         if self.axis == "z":
@@ -77,11 +88,12 @@ class Loft:
     def rings(self, spec):
         """Centres and radii in mm, in native coordinates."""
         result = []
+        diameter = spec.diameter_mm if self.branches else self.width(spec)
         for pos, radius, shift in self.rows:
             offset, scale = self.transverse(spec, radius, shift)
             side = float(offset)
             half = radius * scale
-            grip = radius * spec.diameter_mm / 200
+            grip = radius * diameter / 200
             if self.axis == "z":
                 result.append((side, spec.body_mm * pos / 100, half, grip))
             else:
@@ -92,7 +104,11 @@ class Loft:
         return {
             "axis": self.axis,
             "sides": SIDES,
-            **({"branches_mm": [list(map(list,b.rings(spec))) for b in self.branches]} if self.branches else {}),
+            **(
+                {"branches_mm": [list(map(list, b.rings(spec))) for b in self.branches]}
+                if self.branches
+                else {}
+            ),
             "rings_mm": [[round(x, 8) for x in row] for row in self.rings(spec)],
         }
 
@@ -107,7 +123,7 @@ class Loft:
             flat = np.cos(2 * np.pi / SIDES)
             across = np.clip(across / flat, -1, 1)
             # Broad bases keep uneven side growths from rolling a root.
-            delta = side * np.where(delta < 0, np.minimum(1, np.cos(a)/flat), np.cos(a))
+            delta = side * np.where(delta < 0, np.minimum(1, np.cos(a) / flat), np.cos(a))
         return (
             np.stack(
                 (
@@ -190,6 +206,9 @@ def solid(key):
 
 # fmt: off
 LOFTS = {
+    "open_calabrese": Loft(138, "z", ((0, 28, 0), (2, 30, 0), (16, 30, 0), (30, 30, 0), (37, 38, 0), (45, 61, 0), (56, 83, 0), (64, 98, 0), (69, 100, 0), (76, 97, 0), (86, 83, 0), (93, 61, 0), (98, 37, 0), (100, 10, 0)), grip_at=16),
+    "tight_crown": Loft(126, "z", ((0, 27, 0), (3, 30, 0), (16, 30, 0), (28, 30, 0), (34, 36, 0), (47, 66, 0), (56, 91, 0), (64, 99, 0), (70, 100, 0), (81, 92, 0), (89, 79, 0), (95, 56, 0), (98, 36, 0), (100, 8, 0)), grip_at=16),
+    "purple_dome": Loft(144, "z", ((0, 28, 0), (3, 30, 0), (16, 30, 0), (26, 30, 0), (33, 41, 0), (42, 62, 0), (52, 88, 0), (60, 99, 0), (68, 100, 0), (77, 95, 0), (85, 83, 0), (94, 61, 0), (98, 36, 0), (100, 11, 0)), grip_at=16),
     "honey_mango": Loft(70, "z", ((0, 24, 3), (3, 51, 6), (10, 74, 9), (22, 91, 10), (36, 99, 8), (45, 100, 5), (55, 97, 0), (68, 89, -11), (80, 77, -27), (89, 62, -42), (96, 43, -54), (99, 24, -59), (100, 8, -60))),
     "tommy_mango": Loft(86, "z", ((0, 25, 4), (3, 48, 6), (11, 71, 8), (23, 89, 9), (35, 98, 7), (46, 100, 4), (58, 98, 0), (70, 92, -6), (82, 80, -15), (91, 64, -26), (97, 40, -36), (99, 23, -41), (100, 8, -43))),
     "keitt_mango": Loft(89, "z", ((0, 27, 0), (3, 52, 3), (10, 76, 5), (22, 92, 6), (34, 99, 5), (43, 100, 3), (55, 98, 0), (67, 94, -5), (77, 87, -12), (85, 77, -21), (92, 62, -30), (97, 39, -39), (100, 11, -44))),

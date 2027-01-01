@@ -141,6 +141,7 @@ def components(spec):
         "kohlrabi",
         "potato",
         "ginger",
+        "broccoli",
         "sweet_corn",
         "carrot",
         "sweet_potato",
@@ -154,13 +155,16 @@ def components(spec):
         size = tuple(d / 1000 for d in spec.size_mm)
         x, z = spec.loft.grip(spec)
         core = (size[0], spec.diameter_mm / 1000, size[2])
+        if spec.loft.grip_at is not None:
+            core = size
+        contact = spec.diameter_mm / 1000 / core[1]
         skin = Part("skin", (0, 0, h / 2), core, surface, "body", collision=False)
         sites = tuple(
             Site(
                 key + "_side",
                 "skin",
                 ("grasp",),
-                (2 * x / spec.loft.x_mm, sign, 2 * z / spec.body_mm - 1),
+                (2 * x / spec.loft.x_mm, sign * contact, 2 * z / spec.body_mm - 1),
             )
             for key, sign in (("left", -1), ("right", 1))
         )
@@ -188,6 +192,17 @@ def components(spec):
         material=material,
     )
     parts = [proxy, skin]
+    if spec.food == "broccoli":
+        from .broccoli_surface import leaf_color, stem_color
+
+        stalk = Finish(stem_color(spec), 0.51)
+        parts[1] = Part("skin", skin.center, core, stalk, "body", collision=False)
+        for name, finish in (
+            ("sprays", stalk),
+            ("florets", surface),
+            ("leaves", Finish(leaf_color(spec), 0.55)),
+        ):
+            parts.append(Part(name, skin.center, size, finish, "body", collision=False))
     if spec.shape == "hard_shell":
         parts.append(
             Part("coir", skin.center, size, Finish((161, 110, 72), 0.85), "body", collision=False)

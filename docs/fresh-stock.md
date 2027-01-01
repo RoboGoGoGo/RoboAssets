@@ -167,3 +167,17 @@ The [grower’s variety table](https://www.crookham.com/products/us/data-sweet-c
 | `shaved_coconut` | 102 × 102 × 109 | 102 | 492 g | [A round shaved coconut](https://www.johnvenaproduce.com/product/coconut) with three pale seams and patches of remaining husk. |
 
 All three exceed an 85 mm opening. Use **Grip test** and choose the offered wider opening. The shell carries the load, and the fibres are visual detail. The [brown coconut grades](https://caishenresources.com/products/mature-coconuts/) and [young coconut photos](https://cocohitech.com/top-kinds-of-of-young-coconut/) guided the estimates. The [three eyes](https://thethingswellmake.com/choose-coconut-open/) are surface depressions. These coconuts stay closed and contain no simulated water.
+
+## Broccoli
+
+[Inspect in Models](http://localhost:3019/?id=pbr_broccoli) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=calabrese) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=451373&stock=produce&density=cluttered&pick.pbr_broccoli=calabrese&focus=pbr_broccoli)
+
+![Open green Calabrese, compact blue-green Green Magic and a taller Purple Magic head](reviews/broccoli.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `calabrese` | 138 × 130 × 145 | 39 | 303 g | [Calabrese](https://thegreengrocer.co.uk/product/calabrese-broccoli/) has a tall cut stalk and irregular spreading clusters. |
+| `green_magic` | 126 × 120 × 128 | 36 | 264 g | [Green Magic](https://sakatahomegrown.com/homegrown/green-magic/) has dense blue-green buds, a low dome and three small leaves. |
+| `purple_magic` | 144 × 140 × 146 | 42 | 403 g | [Purple Magic](https://www.johnnyseeds.com/vegetables/broccoli/standard-broccoli/purple-magic-f1-broccoli-seed-4956.html) has dark buds, magenta stems and longer bracts. |
+
+The [Purple Magic variety description](https://all-americaselections.org/product/broccoli-purple-magic/) helped set the upper mass estimate. Place jaws on the stalk below the forks from the side. The 12 mm contact band stays clear in both camera meshes. A top approach with narrow jaws would hit the crown. The collision model spans the small gaps between stems, and the volume in the skin column is the union of all visible pieces. Leaves and florets stay rigid.

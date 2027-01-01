@@ -11,6 +11,7 @@ import numpy as np
 from . import (
     avocado_surface,
     banana_surface,
+    broccoli_surface,
     bulb_surface,
     carrot_surface,
     citrus_surface,
@@ -53,6 +54,16 @@ class _Surface:
 
 
 _SURFACES = {
+    "broccoli": _Surface(
+        broccoli_surface.bend,
+        broccoli_surface.skin,
+        {
+            "sprays": broccoli_surface.sprays,
+            "florets": broccoli_surface.florets,
+            "leaves": broccoli_surface.leaves,
+        },
+        texture_size=(288, 384),
+    ),
     "coconut": _Surface(
         coconut_surface.bend,
         coconut_surface.skin,
@@ -150,7 +161,10 @@ _SURFACES = {
 
 
 def _skin(recipe, spec, part, phase, coarse):
-    if spec.loft:
+    if spec.food == "broccoli":
+        profile = broccoli_surface.stalk(spec)
+        size = spec.diameter_mm / 2000, spec.body_mm / 1000
+    elif spec.loft:
         profile = spec.loft.profile(spec)
         size = spec.diameter_mm / 2000, spec.loft.axes(spec)[0] / 1000
     else:
@@ -173,7 +187,9 @@ def _skin(recipe, spec, part, phase, coarse):
 
     def bend(points):
         shaped = recipe.bend(points, spec, size, phase)
-        return spec.loft.bend(shaped, spec, points[:, 2]) if spec.loft else shaped
+        if spec.loft and spec.loft.grip_at is None:
+            return spec.loft.bend(shaped, spec, points[:, 2])
+        return shaped
 
     deform(xyz, normals, bend, size[0])
     maps = _paint(recipe, spec, part.finish.rgb, distance, path, phase)
@@ -242,6 +258,8 @@ def surface(key, part, coarse=False):
     phase = tau * crc32(spec.key.encode()) / 2**32
     if part.name == "skin":
         return _skin(recipe, spec, part, phase, coarse)
+    if part.name == "florets":
+        return recipe.parts[part.name](spec, part, phase, coarse)
     if spec.loft and spec.loft.branches and part.name.startswith("branch_"):
         index = int(part.name.split("_")[1])
         branch = spec.loft.branches[index]
