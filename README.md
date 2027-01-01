@@ -464,6 +464,8 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
+Start from a model such as a [blue mug](http://localhost:3019/?id=pbr_gladelig_blue_mug) or a [dinner fork](http://localhost:3019/?id=dinner_fork). **View in kitchen** opens a room with that model selected. **View in Models** opens the exact object or produce variety from the kitchen. [How selection and fit work](docs/object-types.md#in-a-room).
+
 [Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 121 kitchen collection models, including produce, cookware and groceries.
 
 [Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 365 existing catalog models can be selected individually. [Try 33 photographed products](docs/kitchen-swaps.md#photo-scans-in-a-kitchen) with `ra.sample_scans(recipe)` or **Add scans**. [See the updated cabinet and drawer choices](docs/kitchen-swaps.md#cabinet-and-drawer-choices). A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 235 models with paired grasp sites. [Try a different mug at the coffee station](docs/kitchen-swaps.md#mugs).

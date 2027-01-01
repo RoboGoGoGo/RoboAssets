@@ -13,6 +13,10 @@ To keep the object type, use [variants](object-types.md) or select **Next dish s
 
 ## Inspect available objects
 
+From [Models](http://localhost:3019/), **View in kitchen** places the model in an example room. From **Swap an object** or **Fresh produce**, **View in Models** opens the current selection. **Find item** locates it after opening its drawer, rack or door. The inspection camera tries several lines of sight, fits the complete model and widens the view on narrow screens. This affects the interactive preview only. The camera settings for robot observations stay unchanged.
+
+The chocolate bars now face out from the refrigerator door liner so a person can read the wrapper when the door opens. Rebuilding a recipe from an earlier version turns these packets 180° in place. For the previous orientation, use the earlier asset revision or a scene with saved poses.
+
 ```python
 import json
 from pathlib import Path

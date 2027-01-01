@@ -1,0 +1,1682 @@
+{
+  "almond_drink": {
+    "seed": 6816,
+    "slot": "kefir",
+    "density": "everyday"
+  },
+  "almond_milk_60mm": {
+    "seed": 338883,
+    "slot": "chocolate_milk",
+    "density": "everyday"
+  },
+  "apple_juice": {
+    "seed": 332948,
+    "slot": "orange_juice",
+    "density": "everyday"
+  },
+  "baking_mix": {
+    "seed": 7645,
+    "slot": "baking_mix_2",
+    "density": "everyday"
+  },
+  "baking_soda": {
+    "seed": 7645,
+    "slot": "baking_mix_2",
+    "density": "everyday"
+  },
+  "baking_soda_box": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "barbecue_squeeze_bottle": {
+    "seed": 324597,
+    "slot": "ketchup",
+    "density": "everyday"
+  },
+  "beans_tin": {
+    "seed": 24540,
+    "slot": "beans_tin",
+    "density": "everyday"
+  },
+  "berry_juice": {
+    "seed": 332948,
+    "slot": "orange_juice",
+    "density": "everyday"
+  },
+  "black_beans_tin": {
+    "seed": 24540,
+    "slot": "beans_tin",
+    "density": "everyday"
+  },
+  "blanda_bamboo": {
+    "seed": 349102,
+    "slot": "pbr_enameled_dutch_oven_2",
+    "density": "everyday"
+  },
+  "bowl": {
+    "seed": 317783,
+    "slot": "dishwasher__basket_0__122_104",
+    "density": "busy"
+  },
+  "bread_mix_85mm": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "breakfast_tea": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "brown_sugar": {
+    "seed": 357867,
+    "slot": "sugar_jar",
+    "density": "everyday"
+  },
+  "butter_dish": {
+    "seed": 336262,
+    "slot": "drawers_2__drawer_0_bottom__0_m100",
+    "density": "everyday"
+  },
+  "butter_spreader": {
+    "seed": 304447,
+    "slot": "drawers_2__drawer_2_bottom__m124_m80",
+    "density": "everyday"
+  },
+  "buttermilk_60mm": {
+    "seed": 338883,
+    "slot": "chocolate_milk",
+    "density": "everyday"
+  },
+  "cake_flour": {
+    "seed": 7645,
+    "slot": "baking_mix_2",
+    "density": "everyday"
+  },
+  "camp_cup": {
+    "seed": 24087,
+    "slot": "latte_cup",
+    "density": "everyday"
+  },
+  "caramel_squeeze_bottle": {
+    "seed": 312620,
+    "slot": "honey_jar",
+    "density": "everyday"
+  },
+  "cheddar_block": {
+    "seed": 374116,
+    "slot": "cheddar_block",
+    "density": "everyday"
+  },
+  "cheese_plane": {
+    "seed": 334964,
+    "slot": "drawers_2__drawer_2_bottom__125_m80",
+    "density": "busy"
+  },
+  "chicken_soup_tin": {
+    "seed": 353430,
+    "slot": "soup_tin",
+    "density": "everyday"
+  },
+  "chickpea_tin_76mm": {
+    "seed": 24540,
+    "slot": "beans_tin",
+    "density": "everyday"
+  },
+  "chili_oil_50mm": {
+    "seed": 358742,
+    "slot": "olive_oil",
+    "density": "everyday"
+  },
+  "chili_tin_76mm": {
+    "seed": 24540,
+    "slot": "beans_tin",
+    "density": "everyday"
+  },
+  "chocolate_milk": {
+    "seed": 6816,
+    "slot": "kefir",
+    "density": "everyday"
+  },
+  "chocolate_packet": {
+    "seed": 405229,
+    "slot": "drawers_2__drawer_2_bottom__0_158",
+    "density": "cluttered"
+  },
+  "chocolate_squeeze_bottle": {
+    "seed": 312620,
+    "slot": "honey_jar",
+    "density": "everyday"
+  },
+  "cinnamon_jar": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "cocoa_box": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "cocoa_tin": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "coconut_milk_60mm": {
+    "seed": 338883,
+    "slot": "chocolate_milk",
+    "density": "everyday"
+  },
+  "coconut_tin_76mm": {
+    "seed": 24540,
+    "slot": "beans_tin",
+    "density": "everyday"
+  },
+  "coffee_beaker": {
+    "seed": 323398,
+    "slot": "coffee_beaker",
+    "density": "everyday"
+  },
+  "coffee_can": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "coffee_jar_76mm": {
+    "seed": 322344,
+    "slot": "tea_tin_2",
+    "density": "everyday"
+  },
+  "coffee_pods_85mm": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "coffee_tin": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "cold_brew_glass": {
+    "seed": 313219,
+    "slot": "water_goblet",
+    "density": "everyday"
+  },
+  "corn_flakes_85mm": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "corn_tin": {
+    "seed": 12742,
+    "slot": "corn_tin",
+    "density": "everyday"
+  },
+  "cornstarch": {
+    "seed": 7645,
+    "slot": "baking_mix_2",
+    "density": "everyday"
+  },
+  "cortado_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "crackers": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "cranberry_carton_60mm": {
+    "seed": 295121,
+    "slot": "apple_juice",
+    "density": "everyday"
+  },
+  "cream_carton": {
+    "seed": 6816,
+    "slot": "kefir",
+    "density": "everyday"
+  },
+  "cup": {
+    "seed": 24087,
+    "slot": "latte_cup",
+    "density": "everyday"
+  },
+  "curry_paste_jar": {
+    "seed": 371017,
+    "slot": "spice_jar_2",
+    "density": "everyday"
+  },
+  "daggaster_bowl": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "dinner_fork": {
+    "seed": 304447,
+    "slot": "drawers_2__drawer_2_bottom__m124_m80",
+    "density": "everyday"
+  },
+  "dinner_plate": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "dish_soap": {
+    "seed": 299702,
+    "slot": "dish_soap",
+    "density": "everyday"
+  },
+  "dishwashing_liquid_bottle": {
+    "seed": 299702,
+    "slot": "dish_soap",
+    "density": "everyday"
+  },
+  "divided_bento": {
+    "seed": 336262,
+    "slot": "drawers_2__drawer_0_bottom__0_m100",
+    "density": "everyday"
+  },
+  "espresso_cup": {
+    "seed": 314646,
+    "slot": "sauce_dish_2",
+    "density": "everyday"
+  },
+  "evaporated_milk_tin": {
+    "seed": 12742,
+    "slot": "corn_tin",
+    "density": "everyday"
+  },
+  "foam_soap": {
+    "seed": 299702,
+    "slot": "dish_soap",
+    "density": "everyday"
+  },
+  "fresh_ravioli": {
+    "seed": 2304,
+    "slot": "refrigerator_top_freezer__ceiling_partition__145_117",
+    "density": "everyday"
+  },
+  "frozen_pizza": {
+    "seed": 22968,
+    "slot": "refrigerator_top_freezer__ceiling_partition__m145_0",
+    "density": "everyday"
+  },
+  "fruit_tin_76mm": {
+    "seed": 323615,
+    "slot": "tuna_tin_4",
+    "density": "everyday"
+  },
+  "gelatin_box": {
+    "seed": 278977,
+    "slot": "cornstarch",
+    "density": "everyday"
+  },
+  "granola_box_85mm": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "green_olives_jar": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "green_peas_tin": {
+    "seed": 12742,
+    "slot": "corn_tin",
+    "density": "everyday"
+  },
+  "hand_wash": {
+    "seed": 299702,
+    "slot": "dish_soap",
+    "density": "everyday"
+  },
+  "hazelnut_spread_jar": {
+    "seed": 376443,
+    "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "herb_stripper": {
+    "seed": 405229,
+    "slot": "drawers_2__drawer_2_bottom__0_158",
+    "density": "cluttered"
+  },
+  "herbal_tea_85mm": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "honey_dipper": {
+    "seed": 405229,
+    "slot": "drawers_2__drawer_2_bottom__0_158",
+    "density": "cluttered"
+  },
+  "honey_jar": {
+    "seed": 376443,
+    "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "honey_squeeze_bottle": {
+    "seed": 312620,
+    "slot": "honey_jar",
+    "density": "everyday"
+  },
+  "hot_sauce": {
+    "seed": 354944,
+    "slot": "hot_sauce",
+    "density": "everyday"
+  },
+  "ice_cream_tub": {
+    "seed": 315171,
+    "slot": "refrigerator_top_freezer__ceiling_partition__145_m92",
+    "density": "everyday"
+  },
+  "ice_cube_tray": {
+    "seed": 2304,
+    "slot": "refrigerator_top_freezer__ceiling_partition__145_117",
+    "density": "everyday"
+  },
+  "iced_coffee": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "instant_coffee_jar": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "instant_yeast": {
+    "seed": 7645,
+    "slot": "baking_mix_2",
+    "density": "everyday"
+  },
+  "jam_jar": {
+    "seed": 376443,
+    "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "jelly_box": {
+    "seed": 278977,
+    "slot": "cornstarch",
+    "density": "everyday"
+  },
+  "juice_bottle": {
+    "seed": 312225,
+    "slot": "juice_bottle",
+    "density": "everyday"
+  },
+  "juice_cup": {
+    "seed": 24087,
+    "slot": "latte_cup",
+    "density": "everyday"
+  },
+  "juice_pouch": {
+    "seed": 312225,
+    "slot": "juice_bottle",
+    "density": "everyday"
+  },
+  "kefir": {
+    "seed": 6816,
+    "slot": "kefir",
+    "density": "everyday"
+  },
+  "ketchup": {
+    "seed": 324597,
+    "slot": "ketchup",
+    "density": "everyday"
+  },
+  "ketchup_squeeze_bottle": {
+    "seed": 324597,
+    "slot": "ketchup",
+    "density": "everyday"
+  },
+  "kitchen_towel": {
+    "seed": 298127,
+    "slot": "drawers_2__drawer_0_bottom__0_128",
+    "density": "everyday"
+  },
+  "lasagna_box": {
+    "seed": 344824,
+    "slot": "pasta_box",
+    "density": "everyday"
+  },
+  "latte_bowl": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "latte_cup": {
+    "seed": 24087,
+    "slot": "latte_cup",
+    "density": "everyday"
+  },
+  "lemon_zester": {
+    "seed": 304447,
+    "slot": "drawers_2__drawer_2_bottom__m124_m80",
+    "density": "everyday"
+  },
+  "lemonade_carton_60mm": {
+    "seed": 295121,
+    "slot": "apple_juice",
+    "density": "everyday"
+  },
+  "lentil_soup_tin": {
+    "seed": 353430,
+    "slot": "soup_tin",
+    "density": "everyday"
+  },
+  "lunchbox": {
+    "seed": 336262,
+    "slot": "drawers_2__drawer_0_bottom__0_m100",
+    "density": "everyday"
+  },
+  "macaroni_box": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "marmalade_jar_76mm": {
+    "seed": 376443,
+    "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "matcha_chawan": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "matcha_tin_76mm": {
+    "seed": 322344,
+    "slot": "tea_tin_2",
+    "density": "everyday"
+  },
+  "mayonnaise_squeeze_bottle": {
+    "seed": 324597,
+    "slot": "ketchup",
+    "density": "everyday"
+  },
+  "mercer_m35112": {
+    "seed": 278229,
+    "slot": "drawers_2__drawer_2_bottom__35_m80",
+    "density": "everyday"
+  },
+  "mustard_jar_76mm": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "mustard_squeeze_bottle": {
+    "seed": 373536,
+    "slot": "soy_sauce",
+    "density": "everyday"
+  },
+  "napkin": {
+    "seed": 298127,
+    "slot": "drawers_2__drawer_0_bottom__0_128",
+    "density": "everyday"
+  },
+  "noodle_box_85mm": {
+    "seed": 344824,
+    "slot": "pasta_box",
+    "density": "everyday"
+  },
+  "nut_butter": {
+    "seed": 316866,
+    "slot": "nut_butter",
+    "density": "everyday"
+  },
+  "oat_milk": {
+    "seed": 6816,
+    "slot": "kefir",
+    "density": "everyday"
+  },
+  "olive_oil": {
+    "seed": 358742,
+    "slot": "olive_oil",
+    "density": "everyday"
+  },
+  "olives_tin": {
+    "seed": 12742,
+    "slot": "corn_tin",
+    "density": "everyday"
+  },
+  "orange_juice": {
+    "seed": 332948,
+    "slot": "orange_juice",
+    "density": "everyday"
+  },
+  "oxo_11280100": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
+  "oxo_11281100": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
+  "oxo_y_peeler": {
+    "seed": 278229,
+    "slot": "drawers_2__drawer_2_bottom__35_m80",
+    "density": "everyday"
+  },
+  "pasta_box": {
+    "seed": 344824,
+    "slot": "pasta_box",
+    "density": "everyday"
+  },
+  "pasta_plate": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pasta_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_aftonhaj_shaker": {
+    "seed": 371017,
+    "slot": "spice_jar_2",
+    "density": "everyday"
+  },
+  "pbr_aftonhaj_swing_tin": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "pbr_annons_lidded_pot": {
+    "seed": 349102,
+    "slot": "pbr_enameled_dutch_oven_2",
+    "density": "everyday"
+  },
+  "pbr_balloon_whisk": {
+    "seed": 17237,
+    "slot": "slotted_spatula",
+    "density": "everyday"
+  },
+  "pbr_banana": {
+    "seed": 12738,
+    "slot": "pbr_carrot",
+    "density": "everyday"
+  },
+  "pbr_batikbotia_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_beef_steak": {
+    "seed": 305772,
+    "slot": "tofu_pack",
+    "density": "everyday"
+  },
+  "pbr_bell_pepper": {
+    "seed": 354172,
+    "slot": "pbr_bell_pepper",
+    "density": "everyday"
+  },
+  "pbr_blomning_coffee_tin": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "pbr_broccoli": {
+    "seed": 408,
+    "slot": "pbr_broccoli",
+    "density": "everyday"
+  },
+  "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_burlap_barrel_cinnamon_extract": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_burlap_barrel_pumpkin_spice_sugar": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_butter_stick": {
+    "seed": 374116,
+    "slot": "cheddar_block",
+    "density": "everyday"
+  },
+  "pbr_camping_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_carrot": {
+    "seed": 12738,
+    "slot": "pbr_carrot",
+    "density": "everyday"
+  },
+  "pbr_cast_iron_skillet": {
+    "seed": 9072,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pbr_cauliflower": {
+    "seed": 408,
+    "slot": "pbr_broccoli",
+    "density": "everyday"
+  },
+  "pbr_ceramic_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_cheese_wedge": {
+    "seed": 374116,
+    "slot": "cheddar_block",
+    "density": "everyday"
+  },
+  "pbr_cholula_cochinita_pibil_cooking_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz": {
+    "seed": 354944,
+    "slot": "hot_sauce",
+    "density": "everyday"
+  },
+  "pbr_cholula_mild_salsa_12_0_oz": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_citronhaj_oil_pourer": {
+    "seed": 358742,
+    "slot": "olive_oil",
+    "density": "everyday"
+  },
+  "pbr_citronhaj_spice_bottle": {
+    "seed": 3499,
+    "slot": "salt_jar",
+    "density": "everyday"
+  },
+  "pbr_citronhaj_spice_jar": {
+    "seed": 371017,
+    "slot": "spice_jar_2",
+    "density": "everyday"
+  },
+  "pbr_citronhaj_spice_mill": {
+    "seed": 3499,
+    "slot": "salt_jar",
+    "density": "everyday"
+  },
+  "pbr_citronhaj_sugar_pourer": {
+    "seed": 357867,
+    "slot": "sugar_jar",
+    "density": "everyday"
+  },
+  "pbr_coconut": {
+    "seed": 408,
+    "slot": "pbr_broccoli",
+    "density": "everyday"
+  },
+  "pbr_colander": {
+    "seed": 349102,
+    "slot": "pbr_enameled_dutch_oven_2",
+    "density": "everyday"
+  },
+  "pbr_cucumber": {
+    "seed": 16069,
+    "slot": "pbr_cucumber",
+    "density": "everyday"
+  },
+  "pbr_dinera_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_eklatera_black_jar": {
+    "seed": 322344,
+    "slot": "tea_tin_2",
+    "density": "everyday"
+  },
+  "pbr_enameled_dutch_oven": {
+    "seed": 349102,
+    "slot": "pbr_enameled_dutch_oven_2",
+    "density": "everyday"
+  },
+  "pbr_fargklar_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0": {
+    "seed": 354944,
+    "slot": "hot_sauce",
+    "density": "everyday"
+  },
+  "pbr_frying_pan": {
+    "seed": 9072,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pbr_garlic_press": {
+    "seed": 320043,
+    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "density": "everyday"
+  },
+  "pbr_ginger": {
+    "seed": 12738,
+    "slot": "pbr_carrot",
+    "density": "everyday"
+  },
+  "pbr_gladelig_blue_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_guldfisk_spice_jar": {
+    "seed": 371017,
+    "slot": "spice_jar_2",
+    "density": "everyday"
+  },
+  "pbr_havsgadda_ribbed_bowl": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "pbr_ikea_365_hjalte_soup_ladle": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
+  "pbr_ikea_365_ihardig_pepper_mill": {
+    "seed": 371017,
+    "slot": "spice_jar_2",
+    "density": "everyday"
+  },
+  "pbr_ikea_365_saucepan": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_kitchen_shears": {
+    "seed": 320043,
+    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "density": "everyday"
+  },
+  "pbr_klippfisk_frying_pan": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pbr_klippfisk_saucepan": {
+    "seed": 385650,
+    "slot": "pbr_steel_wok",
+    "density": "everyday"
+  },
+  "pbr_knorrhane_cooking_spoon": {
+    "seed": 17237,
+    "slot": "slotted_spatula",
+    "density": "everyday"
+  },
+  "pbr_knorrhane_spoon": {
+    "seed": 17237,
+    "slot": "slotted_spatula",
+    "density": "everyday"
+  },
+  "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_lawry_s_salt_free_17_seasoning_20_0_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_lawry_s_seasoned_pepper_10_3_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_mango": {
+    "seed": 354172,
+    "slot": "pbr_bell_pepper",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_imitation_banana_extract_16_0_fl": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz": {
+    "seed": 3268,
+    "slot": "cinnamon_jar",
+    "density": "everyday"
+  },
+  "pbr_middagsmat_steel_saucepan": {
+    "seed": 385650,
+    "slot": "pbr_steel_wok",
+    "density": "everyday"
+  },
+  "pbr_momofuku_chili_crunch_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_momofuku_miso_ginger_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_momofuku_momoyaki_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_momofuku_sweet_sour_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_momofuku_sweet_spicy_sauce": {
+    "seed": 281659,
+    "slot": "pasta_sauce",
+    "density": "everyday"
+  },
+  "pbr_ofantligt_ribbed_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_old_bay_hot_sauce_5_0_oz": {
+    "seed": 354944,
+    "slot": "hot_sauce",
+    "density": "everyday"
+  },
+  "pbr_olipop_caramel_apple": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_cherry_cola": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_citrus_rush": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_classic_grape": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_classic_root_beer": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_cream_soda": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_crisp_apple": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_ginger_ale": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_lemon_lime": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_orange_cream": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_pomegranate_sparkle": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_raspberry_sherbet": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_strawberry_vanilla": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_olipop_vintage_cola": {
+    "seed": 10900,
+    "slot": "iced_coffee",
+    "density": "everyday"
+  },
+  "pbr_plats_steel_shaker": {
+    "seed": 3499,
+    "slot": "salt_jar",
+    "density": "everyday"
+  },
+  "pbr_potato": {
+    "seed": 12738,
+    "slot": "pbr_carrot",
+    "density": "everyday"
+  },
+  "pbr_raaka_apple_chai": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_raaka_bananas_foster": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_raaka_bourbon_cask_aged": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_raaka_double_chocolate_chip": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_raaka_maple_date_oat": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_raaka_raspberry_waffle_crunch": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_raaka_strawberry_cream": {
+    "seed": 278991,
+    "slot": "refrigerator_french_door__door_rack_0__m228_m296",
+    "density": "everyday"
+  },
+  "pbr_serving_tongs": {
+    "seed": 17237,
+    "slot": "slotted_spatula",
+    "density": "everyday"
+  },
+  "pbr_silicone_spatula": {
+    "seed": 17237,
+    "slot": "slotted_spatula",
+    "density": "everyday"
+  },
+  "pbr_skuggstubb_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_stainless_stockpot": {
+    "seed": 385650,
+    "slot": "pbr_steel_wok",
+    "density": "everyday"
+  },
+  "pbr_steel_wok": {
+    "seed": 9072,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pbr_stelna_glass_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "pbr_svampig_sponge": {
+    "seed": 398881,
+    "slot": "sponge",
+    "density": "everyday"
+  },
+  "pbr_sweet_corn": {
+    "seed": 340927,
+    "slot": "avocado",
+    "density": "everyday"
+  },
+  "pbr_sweet_potato": {
+    "seed": 12738,
+    "slot": "pbr_carrot",
+    "density": "everyday"
+  },
+  "pbr_swivel_peeler": {
+    "seed": 320043,
+    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "density": "everyday"
+  },
+  "pbr_vardagen_casserole": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "pbr_whole_chicken": {
+    "seed": 22968,
+    "slot": "refrigerator_top_freezer__ceiling_partition__m145_0",
+    "density": "everyday"
+  },
+  "pbr_whole_fish": {
+    "seed": 22968,
+    "slot": "refrigerator_top_freezer__ceiling_partition__m145_0",
+    "density": "everyday"
+  },
+  "peach_nectar_60mm": {
+    "seed": 295121,
+    "slot": "apple_juice",
+    "density": "everyday"
+  },
+  "peach_tin_76mm": {
+    "seed": 12742,
+    "slot": "corn_tin",
+    "density": "everyday"
+  },
+  "peanut_butter_jar": {
+    "seed": 312620,
+    "slot": "honey_jar",
+    "density": "everyday"
+  },
+  "pepper_jar": {
+    "seed": 3499,
+    "slot": "salt_jar",
+    "density": "everyday"
+  },
+  "pesto_jar_76mm": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "picardie_1038": {
+    "seed": 323398,
+    "slot": "coffee_beaker",
+    "density": "everyday"
+  },
+  "picardie_3": {
+    "seed": 323398,
+    "slot": "coffee_beaker",
+    "density": "everyday"
+  },
+  "picardie_438": {
+    "seed": 323398,
+    "slot": "coffee_beaker",
+    "density": "everyday"
+  },
+  "picardie_675": {
+    "seed": 323398,
+    "slot": "coffee_beaker",
+    "density": "everyday"
+  },
+  "picardie_gray": {
+    "seed": 323398,
+    "slot": "coffee_beaker",
+    "density": "everyday"
+  },
+  "picardie_highball": {
+    "seed": 313219,
+    "slot": "water_goblet",
+    "density": "everyday"
+  },
+  "pickle_jar": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "pickled_onions_jar": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "pie_server": {
+    "seed": 334964,
+    "slot": "drawers_2__drawer_2_bottom__125_m80",
+    "density": "busy"
+  },
+  "pineapple_juice": {
+    "seed": 332948,
+    "slot": "orange_juice",
+    "density": "everyday"
+  },
+  "pineapple_tin": {
+    "seed": 12742,
+    "slot": "corn_tin",
+    "density": "everyday"
+  },
+  "pizza_wheel": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
+  "plate": {
+    "seed": 294951,
+    "slot": "plate_2",
+    "density": "everyday"
+  },
+  "porcelain_demitasse": {
+    "seed": 314646,
+    "slot": "sauce_dish_2",
+    "density": "everyday"
+  },
+  "pudding_mix_box": {
+    "seed": 278977,
+    "slot": "cornstarch",
+    "density": "everyday"
+  },
+  "ramekin": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "relish_jar_76mm": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "rice_bowl": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "rice_box": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "rice_cereal_85mm": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "rice_milk_60mm": {
+    "seed": 338883,
+    "slot": "chocolate_milk",
+    "density": "everyday"
+  },
+  "rubbermaid_fg1962": {
+    "seed": 278229,
+    "slot": "drawers_2__drawer_2_bottom__35_m80",
+    "density": "everyday"
+  },
+  "salad_bowl": {
+    "seed": 349102,
+    "slot": "pbr_enameled_dutch_oven_2",
+    "density": "everyday"
+  },
+  "salad_dressing_50mm": {
+    "seed": 379075,
+    "slot": "vinegar_2",
+    "density": "everyday"
+  },
+  "salad_paddle": {
+    "seed": 334964,
+    "slot": "drawers_2__drawer_2_bottom__125_m80",
+    "density": "busy"
+  },
+  "salmon_tin_76mm": {
+    "seed": 323615,
+    "slot": "tuna_tin_4",
+    "density": "everyday"
+  },
+  "salsa_jar_76mm": {
+    "seed": 332684,
+    "slot": "pickle_jar",
+    "density": "everyday"
+  },
+  "salt_box": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "salt_jar": {
+    "seed": 3499,
+    "slot": "salt_jar",
+    "density": "everyday"
+  },
+  "sample_cup": {
+    "seed": 314646,
+    "slot": "sauce_dish_2",
+    "density": "everyday"
+  },
+  "sardine_tin_76mm": {
+    "seed": 323615,
+    "slot": "tuna_tin_4",
+    "density": "everyday"
+  },
+  "sauce_dish": {
+    "seed": 314646,
+    "slot": "sauce_dish_2",
+    "density": "everyday"
+  },
+  "saucer": {
+    "seed": 384817,
+    "slot": "plate",
+    "density": "everyday"
+  },
+  "scan_45oz_ramekin_asst_deep_colors": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_ace_coffee_mug_kristen_16_oz_cup": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_big_o_sponges_assorted_cellulose_12_pack": {
+    "seed": 398881,
+    "slot": "sponge",
+    "density": "everyday"
+  },
+  "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "scan_chef_style_round_cake_pan_9_inch_pan": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "scan_cole_hardware_bowl_scirocco_yellowblue": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_cole_hardware_butter_dish_square_red": {
+    "seed": 376443,
+    "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "scan_cole_hardware_mug_classic_blue": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "scan_nescafe_16count_dolce_gusto_cappuccino_capsules": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "scan_nescafe_nescafe_tc_stks_decaf_6_ct": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz": {
+    "seed": 294440,
+    "slot": "coffee_tin",
+    "density": "everyday"
+  },
+  "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz": {
+    "seed": 7645,
+    "slot": "baking_mix_2",
+    "density": "everyday"
+  },
+  "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "scan_nestle_raisinets_milk_chocolate_35_oz_992_g": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "scan_now_designs_bowl_akita_black": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_room_essentials_bowl_turquiose": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_room_essentials_mug_white_yellow": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "scan_room_essentials_salad_plate_turquoise": {
+    "seed": 294951,
+    "slot": "plate_2",
+    "density": "everyday"
+  },
+  "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count": {
+    "seed": 3699,
+    "slot": "cocoa_tin_2",
+    "density": "everyday"
+  },
+  "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "scan_threshold_bead_cereal_bowl_white": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "scan_threshold_dinner_plate_square_rim_white_porcelain": {
+    "seed": 324184,
+    "slot": "pbr_cast_iron_skillet",
+    "density": "everyday"
+  },
+  "scan_threshold_porcelain_coffee_mug_all_over_bead_white": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "scan_threshold_porcelain_serving_bowl_coupe_white": {
+    "seed": 384817,
+    "slot": "plate",
+    "density": "everyday"
+  },
+  "scan_threshold_salad_plate_square_rim_porcelain": {
+    "seed": 294951,
+    "slot": "plate_2",
+    "density": "everyday"
+  },
+  "scan_utana_5_porcelain_ramekin_large": {
+    "seed": 348808,
+    "slot": "ramekin",
+    "density": "everyday"
+  },
+  "scan_vans_cereal_honey_nut_crunch_11_oz_box": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "serving_bowl": {
+    "seed": 349102,
+    "slot": "pbr_enameled_dutch_oven_2",
+    "density": "everyday"
+  },
+  "sesame_oil_50mm": {
+    "seed": 358742,
+    "slot": "olive_oil",
+    "density": "everyday"
+  },
+  "side_plate": {
+    "seed": 384817,
+    "slot": "plate",
+    "density": "everyday"
+  },
+  "smoothie_cup": {
+    "seed": 313219,
+    "slot": "water_goblet",
+    "density": "everyday"
+  },
+  "soda_cup": {
+    "seed": 313219,
+    "slot": "water_goblet",
+    "density": "everyday"
+  },
+  "sorbet_bars": {
+    "seed": 315171,
+    "slot": "refrigerator_top_freezer__ceiling_partition__145_m92",
+    "density": "everyday"
+  },
+  "soup_bowl": {
+    "seed": 317783,
+    "slot": "dishwasher__basket_0__122_104",
+    "density": "busy"
+  },
+  "soup_mix_85mm": {
+    "seed": 344824,
+    "slot": "pasta_box",
+    "density": "everyday"
+  },
+  "soup_tin": {
+    "seed": 353430,
+    "slot": "soup_tin",
+    "density": "everyday"
+  },
+  "soy_milk": {
+    "seed": 6816,
+    "slot": "kefir",
+    "density": "everyday"
+  },
+  "soy_sauce": {
+    "seed": 379075,
+    "slot": "vinegar_2",
+    "density": "everyday"
+  },
+  "spice_jar": {
+    "seed": 371017,
+    "slot": "spice_jar_2",
+    "density": "everyday"
+  },
+  "sponge": {
+    "seed": 398881,
+    "slot": "sponge",
+    "density": "everyday"
+  },
+  "sriracha_squeeze_bottle": {
+    "seed": 324597,
+    "slot": "ketchup",
+    "density": "everyday"
+  },
+  "stoneware_diner_mug": {
+    "seed": 353067,
+    "slot": "cortado_mug",
+    "density": "everyday"
+  },
+  "strawberry_jam_jar": {
+    "seed": 376443,
+    "slot": "jam_jar_2",
+    "density": "everyday"
+  },
+  "sugar_box": {
+    "seed": 14844,
+    "slot": "crackers",
+    "density": "everyday"
+  },
+  "sugar_jar": {
+    "seed": 357867,
+    "slot": "sugar_jar",
+    "density": "everyday"
+  },
+  "tea_box": {
+    "seed": 326742,
+    "slot": "tea_box",
+    "density": "everyday"
+  },
+  "tea_cloth": {
+    "seed": 298127,
+    "slot": "drawers_2__drawer_0_bottom__0_128",
+    "density": "everyday"
+  },
+  "tea_cup": {
+    "seed": 297021,
+    "slot": "tea_cup_2",
+    "density": "everyday"
+  },
+  "tea_tin": {
+    "seed": 322344,
+    "slot": "tea_tin_2",
+    "density": "everyday"
+  },
+  "teriyaki_sauce_50mm": {
+    "seed": 373536,
+    "slot": "soy_sauce",
+    "density": "everyday"
+  },
+  "toast_tongs": {
+    "seed": 336349,
+    "slot": "drawers_2__drawer_2_bottom__m50_m80",
+    "density": "everyday"
+  },
+  "tofu_pack": {
+    "seed": 305772,
+    "slot": "tofu_pack",
+    "density": "everyday"
+  },
+  "tomato_juice": {
+    "seed": 332948,
+    "slot": "orange_juice",
+    "density": "everyday"
+  },
+  "tomato_soup_tin": {
+    "seed": 353430,
+    "slot": "soup_tin",
+    "density": "everyday"
+  },
+  "tumbler": {
+    "seed": 6494,
+    "slot": "dishwasher__basket_1__106_65",
+    "density": "busy"
+  },
+  "tuna_tin": {
+    "seed": 323615,
+    "slot": "tuna_tin_4",
+    "density": "everyday"
+  },
+  "vegetable_stock_60mm": {
+    "seed": 295121,
+    "slot": "apple_juice",
+    "density": "everyday"
+  },
+  "vinegar": {
+    "seed": 358742,
+    "slot": "olive_oil",
+    "density": "everyday"
+  },
+  "vollrath_52023": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
+  "wafer_box_85mm": {
+    "seed": 394679,
+    "slot": "rice_box_4",
+    "density": "everyday"
+  },
+  "water_goblet": {
+    "seed": 313219,
+    "slot": "water_goblet",
+    "density": "everyday"
+  }
+}

@@ -18,8 +18,10 @@ import {
   swapParams,
 } from "../src/kitchenItems.ts";
 import { pansOnHob } from "../src/kitchenDevices.ts";
-import { produceSlots } from "../src/produce.ts";
-import { frameKitchenItem, replaceItems } from "../src/kitchenView.ts";
+import { freshSlots, produce, produceSlots } from "../src/produce.ts";
+import { modelKitchen, modelLink } from "../src/modelLinks.ts";
+import { frameKitchenItem } from "../src/itemCamera.ts";
+import { replaceItems } from "../src/kitchenView.ts";
 import { stockShadow } from "../src/kitchenContact.ts";
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
 
@@ -82,6 +84,41 @@ test("every independent option resolves to one existing full-size mesh", () => {
   );
   assert.equal(models.size, 365);
   assert.equal(saved.size, 9);
+  for (const id of Object.keys(kitchenItems))
+    assert.equal(
+      !!modelKitchen(id),
+      models.has(id) && !Object.hasOwn(freshSlots, id),
+      id,
+    );
+});
+
+test("model examples pin an exact object and return to its model page", () => {
+  assert.equal(modelKitchen("__proto__"), null);
+  let count = 0;
+  for (const id of Object.keys(kitchenItems)) {
+    const href = modelKitchen(id);
+    if (!href) continue;
+    const params = new URL(href, "http://localhost").searchParams;
+    const recipe = readKitchen(lib, params);
+    const slot = params.get("focus");
+    assert.deepEqual(recipe.swaps, { [slot]: id });
+    const plan = lib.plans.find(
+      (p) => p.template === recipe.template && p.size === recipe.size,
+    );
+    const room = stockRoom(lib, arrangePlan(plan, recipe), recipe.swaps);
+    const item = room.items.find((s) => s.name === slot);
+    assert.equal(item?.installed, id);
+    assert.equal(modelLink(item.installed), "/?id=" + id);
+    assert(!produceSlots(lib, room.plan, recipe).some((s) => s.name === slot));
+    count++;
+  }
+  assert.equal(count, 336);
+  for (const item of Object.values(produce)) {
+    assert.equal(
+      modelLink("salad_tomato", item),
+      "/?id=" + item.food + "&variant=" + item.key,
+    );
+  }
 });
 
 test("saved placements stay available for old URLs without suggesting them in new rooms", () => {

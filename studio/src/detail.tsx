@@ -1,5 +1,6 @@
 import { objectType } from "./objectTypes";
 import { ObjectPicker } from "./objectPicker";
+import { modelKitchen } from "./modelLinks";
 import { freshSlots, varieties } from "./produce";
 import { VarietyDetail } from "./varietyDetail";
 import { omitted, roomParts } from "./roomSetup";
@@ -315,14 +316,20 @@ function ConfiguredDetail({ item }: { item: Item }) {
     viewer.focus();
   }
   const ready = !!viewer && !staticOnly;
+  const kitchen = !layout && !settings.edits && modelKitchen(item.name);
   return (
     <article className="detail">
-      <div className="detail-bar">
+      <div className={kitchen ? "detail-bar with-kitchen" : "detail-bar"}>
         <Link className="back" to={back} mode="return">
           <ArrowLeft size={17} />
           {subtitle}
         </Link>
         <div>
+          {kitchen && (
+            <a className="btn" href={kitchen}>
+              View in kitchen <ArrowUpRight size={15} />
+            </a>
+          )}
           {!layout && !equipment && (
             <Link
               className="btn to-compare"

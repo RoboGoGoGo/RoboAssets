@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { LocateFixed, Pin, RotateCcw } from "lucide-react";
+import { ArrowUpRight, LocateFixed, Pin, RotateCcw } from "lucide-react";
+import { modelLink } from "./modelLinks";
 import { kitchenLabel as label, type Recipe } from "./kitchen";
 import {
   kitchenItems,
@@ -229,6 +230,14 @@ export function ItemPanel({
               <LocateFixed size={15} />
               Find item
             </button>
+            <a
+              className="btn"
+              href={modelLink(item.installed, key ? produce[key] : undefined)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View in Models <ArrowUpRight size={15} />
+            </a>
             {Object.hasOwn(recipe.swaps ?? {}, item.name) ? (
               <button
                 className="btn"

@@ -49,6 +49,10 @@ Save the requested name, chosen key and asset revision to reproduce the result. 
 
 ## In a room
 
+Use **View in kitchen** on a stock model such as the [blue mug](http://localhost:3019/?id=pbr_gladelig_blue_mug) or the [fork](http://localhost:3019/?id=dinner_fork). Studio opens a furnished room and pins that exact ID at a compatible placement. **View in Models** opens the selected item in another tab, keeping the kitchen untouched. A fresh item opens on its selected variety.
+
+The [example index](../studio/data/model-kitchens.json) contains 336 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
+
 [Focus on a sponge in Studio](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Expand **Swap an object** and use **Next dish sponge variant**. Kitchen Designer offers the full-size models that fit at this placement. **Restore item** returns to the household model. **Fresh produce** switches varieties, including tomatoes on the cutting board. **Save recipe** preserves the exact choices.
 
 ```python

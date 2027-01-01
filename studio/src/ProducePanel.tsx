@@ -3,6 +3,7 @@ import { ArrowUpRight, LocateFixed, Shuffle } from "lucide-react";
 import { changeFruit, pins, produce, type ProduceSlot } from "./produce";
 import { kitchenLabel } from "./kitchen";
 import { compareLink } from "./produceLinks";
+import { modelLink } from "./modelLinks";
 import type { ItemSlot } from "./kitchenItems";
 
 export function ProducePanel({
@@ -88,6 +89,14 @@ export function ProducePanel({
       >
         <LocateFixed size={15} /> Find in kitchen
       </button>
+      <a
+        className="link-text"
+        href={modelLink(current.source, choice)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View in Models <ArrowUpRight size={15} />
+      </a>
       <a
         className="link-text"
         href={compareLink(query, current, alternatives)}

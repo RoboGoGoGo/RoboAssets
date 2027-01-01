@@ -339,6 +339,14 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     () => view.current?.layers(roof, path, storage),
     [roof, path, storage],
   );
+  const [find, setFind] = useState<{ name: string; owner?: string }>();
+  // Measure after pose and layer effects. On a deep link a drawer or rack
+  // can still be closed at the first animation frame after loading.
+  useEffect(() => {
+    if (!find) return;
+    view.current?.inspectItem(find.name, find.owner);
+    canvas.current?.scrollIntoView({ block: "nearest" });
+  }, [find]);
   function inspectItem(name: string) {
     setFocus(name);
     const row = arranged.rows.find((r) => r.name === name);
@@ -360,16 +368,9 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       : cutaway && !!row && (row.center[2] < 0.88 || row.center[2] > 1.08);
     if (carrier || inside) {
       setStorage(inside);
-      view.current?.layers(roof, path, inside);
     }
-    requestAnimationFrame(() => {
-      const owner = item?.support?.[0];
-      view.current?.inspectItem(
-        name,
-        inside || owner === "oven" ? owner : undefined,
-      );
-      canvas.current?.scrollIntoView({ block: "nearest" });
-    });
+    const owner = item?.support?.[0];
+    setFind({ name, owner: inside || owner === "oven" ? owner : undefined });
   }
   function randomize() {
     const index = lib.plans.indexOf(plan);

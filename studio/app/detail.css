@@ -761,6 +761,19 @@
     max-height: 296px;
   }
 }
+@media (max-width: 640px) {
+  .detail-bar.with-kitchen,
+  .detail-bar.with-kitchen > div {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 380px) {
+  .detail-bar.with-kitchen button.btn {
+    width: 37px;
+    gap: 0;
+    font-size: 0;
+  }
+}
 @media (max-width: 520px) {
   .detail-bar {
     margin: 12px 0;

@@ -296,13 +296,18 @@ def _storage(p):
                 # These 18 mm racks have room for slim wrapped chocolate bars.
                 start = int(name[-1]) + int(b.link == "door_right") * 2
                 items = _CHOCOLATE[start:] + _CHOCOLATE[:start]
-                yield on(name, b.center[0], b.center[1] - 0.0005, " ".join(items), int(name[-1]))
+                # Look into the door from the open side of the rack. The
+                # wrapper front is on local -Y and the door liner is behind it.
+                yield on(
+                    name, b.center[0], b.center[1] - 0.0005, " ".join(items), int(name[-1]), yaw=pi
+                )
                 yield on(
                     name,
                     b.center[0] + 0.102,
                     b.center[1] - 0.0005,
                     " ".join(items[::-1]),
                     3 + int(name[-1]),
+                    yaw=pi,
                 )
     elif p.asset.name == "dishwasher":
         yield on("basket_0", -0.131, 0.104, "plate side_plate soup_bowl", 2)
