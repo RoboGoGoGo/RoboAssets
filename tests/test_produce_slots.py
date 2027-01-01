@@ -61,15 +61,24 @@ def test_slot_restrictions_and_partial_recipes():
 
 
 def test_examples_hold_all_fitting_produce_at_native_size():
+    from roboassets.kitchen_design import ORDER
+
     pages = json.loads((ROOT / "studio/data/produce-kitchens.json").read_text())
     assert set(pages) == {s.food for s in _ITEMS}
-    templates = set()
+    plans = set()
+    verified = set()
     for food, location in pages.items():
         recipe = ra.kitchen_recipe(**{k: location[k] for k in ("seed", "stock", "density")})
-        templates.add(recipe["template"])
-        for sample in slot_choices(ra.load(food, fidelity="L1")):
+        plans.add((recipe["template"], recipe["size"]))
+        model = ra.models_for(food)[0]
+        choices = slot_choices(ra.load(model, fidelity="L1"))
+        assert choices
+        for sample in choices:
             saved = ra.swap_specimen(recipe, sample.key, slot=location["slot"])
-            assert saved.get("swaps", {}) == ({location["slot"]: food} if location["swap"] else {})
+            assert saved.get("swaps", {}) == ({location["slot"]: model} if location["swap"] else {})
             obj = next(p for p in ra.kitchen(**saved).places if p.name == location["slot"])
             assert obj.asset == sample.build()
-    assert len(templates) == len(pages)
+            verified.add(sample.key)
+    assert len(plans) == len(pages)
+    assert {template for template, _ in plans} == {template for template, _ in ORDER}
+    assert len(verified) == 107
