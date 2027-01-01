@@ -21,6 +21,14 @@ To keep the object type, use [variants](object-types.md) or select **Next dish s
 * Blank limits are unrestricted. Size uses millimetres along the model's local axes. Grip limits require two opposing contacts. Masses are generally estimates. A selected object outside a new limit stays visible until replaced. Unmatched and pinned placements stay unchanged. Check the actual reach, pad clearance and forces for a robot.
 * The independent variant seed cycles through qualified choices in a repeatable order. Changing it leaves the room seed alone. A shared link retains the scope, physical limits, seed and pins. **Save recipe** writes the actual placement IDs and choices, so [Python replay](object-types.md#check-the-fit-before-sampling) needs no editor settings.
 
+## How Studio loads a choice
+
+The kitchen library keeps the placements, controls and small meshes together. Large loose models that exactly match a released product load by catalog ID when selected. The current library shares 55 meshes across Models and Kitchens, in addition to the 33 optional scans. This reduced `kitchens.zip` from 74.2 to 32.7 MB. Each visible instance still has its own geometry and materials, so replacing one mug leaves the other intact.
+
+Studio checks the catalog mesh against the kitchen digest during preparation. Browsers with Web Crypto, including localhost, verify the selected mesh again when it loads. A failed swap keeps the displayed objects, URL and saved recipe at the previous selection. Use **Retry** or choose another model.
+
+To inspect the same surfaces offline, use `model_files()` in [the exporter](../examples/export_kitchen_studio.py) with the matching release archives in `docs/`. The standalone Python recipe and its model choices are unchanged. The Studio ZIP is an internal library with catalog references.
+
 ## Inspect available objects
 
 From [Models](http://localhost:3019/), **View in kitchen** places the model in an example room. From **Swap an object** or **Model variants**, **View in Models** opens the current selection. **Find item** locates it after opening its drawer, rack or door. The inspection camera tries several lines of sight, fits the complete model and widens the view on narrow screens. This affects the interactive preview only. The camera settings for robot observations stay unchanged.
@@ -174,4 +182,4 @@ print(view.kitchen_detail, view.placement_signature)
 
 Save the signature at setup and check it before applying recorded poses to a rebuilt scene. A different mesh grouping can change the order of the pose matrices even when the part count and labels match. Retain the package revisions for exact rendering.
 
-Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 123 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.
+Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 130 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.

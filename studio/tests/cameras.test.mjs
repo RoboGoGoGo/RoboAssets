@@ -12,6 +12,7 @@ import {
 } from "../src/observation.ts";
 import { cameraGrid, sensorFrame, imagePixels } from "../src/sensorFrame.ts";
 import { buildRoom } from "../src/kitchenView.ts";
+import { localModel } from "../scripts/local-models.mjs";
 import { readKitchen, decodeKitchen, arrangePlan } from "../src/kitchen.ts";
 import { decodeTrials, workcell } from "../src/kitchenTasks.ts";
 import { releaseObject } from "../src/lighting.ts";
@@ -126,6 +127,7 @@ test("Townhouse camera mounts follow the gripper, reopen storage and reset", () 
       lib,
       arrangePlan(plan, recipe),
       recipe.finishes,
+      localModel,
     );
     const rig = observe(room.root);
     const capture = (camera, target) =>

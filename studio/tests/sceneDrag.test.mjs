@@ -4,6 +4,7 @@ import { test } from "node:test";
 import * as T from "three";
 import { decodeKitchen, recipeFor, arrangePlan } from "../src/kitchen.ts";
 import { buildRoom } from "../src/kitchenView.ts";
+import { localModel } from "../scripts/local-models.mjs";
 import { decodeTrials, workcell, releaseCell } from "../src/kitchenTasks.ts";
 import { releaseObject } from "../src/lighting.ts";
 import { sceneDrag } from "../src/sceneDrag.ts";
@@ -141,6 +142,7 @@ for (const [pack, seed, part, action] of [
       lib,
       arrangePlan(plan, recipe),
       recipe.finishes,
+      localModel,
     );
     const node = room.root.getObjectByName(part);
     assert(node);

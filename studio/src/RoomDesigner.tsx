@@ -186,13 +186,18 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     };
   });
   const [notice, message] = useState("Loading 3D preview…");
+  const [failure, setFailure] = useState<{
+    detail: string;
+    edit: KitchenEdit;
+  }>();
+  const ready = !notice && !!observer;
   const variants = useMemo(() => variantSlots(items, slots), [items, slots]);
   const selectable = useRef(new Set<string>());
   const [quickItem, setQuickItem] = useState<string | null>(null);
   const [quickHost, setQuickHost] = useState<HTMLDivElement | null>(null);
   useEffect(() => {
-    selectable.current = new Set(notice ? [] : variants.map((s) => s.name));
-  }, [variants, notice]);
+    selectable.current = new Set(ready ? variants.map((s) => s.name) : []);
+  }, [variants, ready]);
   useEffect(() => setQuickItem(null), [layout]);
   const loaded = useRef<
     { layout: typeof layout; recipe: KitchenEdit } | undefined
@@ -266,6 +271,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       // A failed download restores the last displayed recipe, including
       // its URL and export. Its geometry is still live, so skip reloading.
       if (selection === previous.recipe) return;
+      setFailure(undefined);
       const itemChange =
         JSON.stringify(recipe.swaps) !== JSON.stringify(previous.recipe.swaps);
       message(itemChange ? "Changing item…" : "Updating produce…");
@@ -284,11 +290,13 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         .catch(() => {
           if (done) return;
           change(previous.recipe);
-          message(
-            itemChange
+          message("");
+          setFailure({
+            edit: selection,
+            detail: itemChange
               ? "Could not load that item. Kept the previous selection."
               : "Could not load the new produce. Kept the previous selection.",
-          );
+          });
         });
       return () => {
         done = true;
@@ -301,6 +309,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     setStage("Parked");
     setPath(false);
     setAmount(0);
+    setFailure(undefined);
     message("Loading 3D preview…");
     view.current
       .show(lib, arranged, finishes)
@@ -319,7 +328,12 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
           inspectItem(slot);
       })
       .catch(() => {
-        if (!done) message("Could not load the 3D preview.");
+        if (done) return;
+        message("");
+        setFailure({
+          detail: "Could not load the 3D preview.",
+          edit: selection,
+        });
       });
     return () => {
       done = true;
@@ -502,6 +516,17 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
             </button>
             {notice && <span role="status">{notice}</span>}
           </div>
+          {failure && (
+            <div role="alert" className="kitchen-retry">
+              {failure.detail}
+              <button
+                className="btn"
+                onClick={() => change({ ...failure.edit })}
+              >
+                Retry
+              </button>
+            </div>
+          )}
           {!home && <div ref={setQuickHost} />}
           {observer && (
             <p className="scene-help">
@@ -904,7 +929,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               items={items}
               recipe={recipe}
               inspect={inspectItem}
-              busy={!!notice}
+              busy={!ready}
               change={change}
             />
           )}
@@ -918,7 +943,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               catalog={catalog}
               query={roomQuery}
               recipe={recipe}
-              ready={!notice}
+              ready={ready}
               inspect={inspectItem}
               change={change}
             />

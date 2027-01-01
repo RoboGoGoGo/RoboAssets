@@ -1,4 +1,6 @@
 import { unzlibSync } from "fflate";
+import { decode } from "./base64.ts";
+import { digest } from "./checksum.ts";
 import { frameKitchenItem, storageDoor } from "./itemCamera.ts";
 import { kitchenItems } from "./kitchenItems.ts";
 import { dishwasherDetails } from "./dishwasherDetails.ts";
@@ -13,7 +15,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { studioLight, stageObject, releaseObject } from "./lighting.ts";
 import { applyFinishes, type Pattern } from "./finishes.ts";
-import { produceUrl } from "./produce.ts";
+import { specimenFile } from "./produce.ts";
 import { stockShadow } from "./kitchenContact.ts";
 import type { Library, Plan, Recipe, Joint } from "./kitchen.ts";
 
@@ -52,45 +54,56 @@ function flameRing({ center, radius }: NonNullable<Joint["burner"]>) {
 type Row = Plan["rows"][number];
 const sourceKey = (row: Row) =>
   row.specimen || row.swappable ? "item." + row.name : row.model;
-// Fetch only the selected scans from the existing Studio catalog. A failed
-// request leaves the last complete room in place, just like a produce edit.
-export async function scanBuffer(name: string, version: string) {
-  const spec = kitchenItems[name]?.scan;
-  if (!spec || !/^\d+\.\d+\.\d+$/.test(version))
-    throw Error("Unknown kitchen scan");
-  const response = await fetch(`/catalog/${version}/${name}.json`);
-  if (!response.ok) throw Error("Missing catalog scan " + name);
-  const packet = await response.json();
-  if (packet.name !== name) throw Error("Wrong catalog scan " + name);
-  const data = unzlibSync(
-    Uint8Array.from(atob(packet.file), (c) => c.charCodeAt(0)),
-  ).slice().buffer;
-  if (globalThis.crypto?.subtle) {
-    const hash = await crypto.subtle.digest("SHA-256", data);
-    const digest = Array.from(new Uint8Array(hash), (b) =>
-      b.toString(16).padStart(2, "0"),
-    ).join("");
-    if (digest !== spec.sha256) throw Error("Catalog scan has changed " + name);
-  }
-  return data;
-}
 
-function loadItem(
+// Coalesce simultaneous requests for one packet. Parse a separate scene per
+// slot, and release the shared bytes even when the request failed.
+export function catalogLoader(request: (url: string) => Promise<Response>) {
+  const pending = new Map<string, Promise<ArrayBuffer>>();
+  async function download(url: string, name: string, expected: string) {
+    const response = await request(url);
+    if (!response.ok) throw Error("Missing catalog model " + name);
+    const packet = await response.json();
+    if (packet.name !== name) throw Error("Wrong catalog model " + name);
+    const data = unzlibSync(decode(packet.file));
+    if (globalThis.crypto?.subtle && (await digest(data)) !== expected)
+      throw Error("Catalog mesh has changed " + name);
+    return data.slice().buffer;
+  }
+  return async ({ name, catalog, sha256 }: Library["models"][string]) => {
+    const expected = kitchenItems[name]?.scan?.sha256 ?? sha256;
+    if (
+      !expected ||
+      !/^[a-f0-9]{64}$/.test(expected) ||
+      !catalog ||
+      !/^\d+\.\d+\.\d+$/.test(catalog) ||
+      !/^[a-z0-9_]+$/.test(name)
+    )
+      throw Error("Unknown kitchen model");
+    const url = `/catalog/${catalog}/${name}.json?v=${expected}`;
+    if (!pending.has(url)) {
+      pending.set(
+        url,
+        download(url, name, expected).finally(() => pending.delete(url)),
+      );
+    }
+    return pending.get(url)!;
+  };
+}
+const catalogMesh = catalogLoader((url) => fetch(url));
+
+async function loadItem(
   lib: Library,
   loader: GLTFLoader,
   key: string,
   fresh: boolean,
+  readModel = catalogMesh,
 ) {
-  const model = !fresh && lib.models[key];
-  if (model && model.catalog)
-    return scanBuffer(model.name, model.catalog)
-      .then((data) => loader.parseAsync(data, ""))
-      .then((result) => result.scene);
-  return (
-    fresh
-      ? loader.loadAsync(produceUrl(key, "glb"))
-      : loader.parseAsync(lib.files[key + ".glb"].slice().buffer, "")
-  ).then((result) => result.scene);
+  const data = fresh
+    ? await specimenFile(key, "glb")
+    : lib.models[key].catalog
+      ? await readModel(lib.models[key])
+      : lib.files[key + ".glb"].slice().buffer;
+  return (await loader.parseAsync(data, "")).scene;
 }
 
 // Prepare all changes before touching the live scene. The group belongs to its
@@ -166,20 +179,32 @@ export async function buildRoom(
   lib: Library,
   plan: Plan,
   choices: Recipe["finishes"],
+  readModel = catalogMesh,
 ) {
   const loader = new GLTFLoader();
   const root = new T.Group();
   const patterns: Record<string, Pattern> = {};
   const models = new Map<string, T.Group>();
   const sources = new Map(plan.rows.map((row) => [sourceKey(row), row]));
-  await Promise.all(
+  const loaded = await Promise.allSettled(
     Array.from(sources, async ([key, row]) => {
       models.set(
         key,
-        await loadItem(lib, loader, row.specimen ?? row.model, !!row.specimen),
+        await loadItem(
+          lib,
+          loader,
+          row.specimen ?? row.model,
+          !!row.specimen,
+          readModel,
+        ),
       );
     }),
   );
+  const failed = loaded.find((result) => result.status === "rejected");
+  if (failed) {
+    for (const source of models.values()) releaseObject(source);
+    throw failed.reason;
+  }
   const actions = new Map<
     string,
     {

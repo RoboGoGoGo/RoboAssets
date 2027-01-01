@@ -1,11 +1,11 @@
-import { digest } from "./checksum.ts";
+import { decode } from "./base64.ts";
 import { omitted, roomGeometry } from "./roomSetup.ts";
 import { modelInfo } from "./modelInfo.ts";
 import stamps from "../data/flatware.json" with { type: "json" };
 import type { Stamp } from "./geometry.ts";
 import { gunzipSync, unzlibSync } from "fflate";
 import { objectType } from "./objectTypes.ts";
-import { produceUrl, specimenModel, type Specimen } from "./produce.ts";
+import { specimenFile, specimenModel, type Specimen } from "./produce.ts";
 import { widthCode } from "../../browser/designs.ts";
 import type { Pattern } from "./finishes";
 import {
@@ -147,8 +147,6 @@ export interface Packet {
   native: string;
   joints?: Joint[];
 }
-const decode = (data: string) =>
-  Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
 const parse = (data: Uint8Array) => JSON.parse(new TextDecoder().decode(data));
 export function decodeAsset(packet: Packet, item: Item): Asset {
   if (packet.name !== item.name) throw Error("Mismatched asset");
@@ -256,16 +254,12 @@ export async function loadSpecimen(
   choice: Specimen,
   signal: AbortSignal,
 ): Promise<Asset> {
-  async function bytes(format: "ggg" | "glb") {
-    const response = await request(produceUrl(choice.key, format), signal);
-    const buffer = await response.arrayBuffer();
-    if (globalThis.crypto?.subtle) {
-      const hex = await digest(new Uint8Array(buffer));
-      if (hex !== choice.sha256[format]) throw Error("Mismatched produce file");
-    }
-    return new Uint8Array(buffer);
-  }
-  const [native, glb] = await Promise.all([bytes("ggg"), bytes("glb")]);
+  const [native, glb] = await Promise.all(
+    (["ggg", "glb"] as const).map(
+      async (format) =>
+        new Uint8Array(await specimenFile(choice.key, format, signal)),
+    ),
+  );
   signal.throwIfAborted();
   const model: NativeModel = parse(unzlibSync(native.subarray(6))).asset;
   if (

@@ -17,6 +17,7 @@ import { designerLink, environmentCards } from "../src/kitchenGallery.ts";
 import { checkPreview } from "../scripts/release.mjs";
 import { kitchenDevices, pansOnHob } from "../src/kitchenDevices.ts";
 import { buildRoom } from "../src/kitchenView.ts";
+import { localModel } from "../scripts/local-models.mjs";
 import { releaseObject, stageObject } from "../src/lighting.ts";
 
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
@@ -67,7 +68,7 @@ test("all kitchen models load, take finishes, open and reset in Three.js", async
       const recipe = recipeFor(lib, p.seed);
       assert.equal(recipe.template, p.template);
       assert.equal(recipe.size, p.size);
-      const room = await buildRoom(lib, p, recipe.finishes);
+      const room = await buildRoom(lib, p, recipe.finishes, localModel);
       assert.equal(room.root.children.length, p.rows.length + 1);
       assert.equal(room.ceiling.visible, false);
       assert.equal(

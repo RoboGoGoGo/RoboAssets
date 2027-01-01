@@ -17,6 +17,7 @@ import {
   produce,
   produceSlots,
   produceUrl,
+  specimenFile,
   slotParams,
   varieties,
   varietyPreview,
@@ -105,6 +106,7 @@ test("a stale model or a mismatched native payload cannot masquerade as another 
       ),
   );
   const controller = new AbortController();
+  await assert.rejects(specimenFile("vine", "glb"), /Mismatched produce/);
   await assert.rejects(
     loadSpecimen(produce.vine, controller.signal),
     /Mismatched produce/,

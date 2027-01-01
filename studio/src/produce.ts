@@ -1,4 +1,5 @@
 import inventory from "../data/produce.json" with { type: "json" };
+import { digest } from "./checksum.ts";
 import type { Library, Plan, Recipe } from "./kitchen.ts";
 
 export type Loft = {
@@ -54,6 +55,23 @@ export function produceUrl(key: string, format: "ggg" | "glb") {
   if (!Object.hasOwn(produce, key))
     throw RangeError("Unknown produce specimen");
   return `/produce/${key}.${format}?v=${produce[key].sha256[format].slice(0, 12)}`;
+}
+
+// Model pages and kitchen placements must agree on the exact specimen.
+export async function specimenFile(
+  key: string,
+  format: "ggg" | "glb",
+  signal?: AbortSignal,
+) {
+  const response = await fetch(produceUrl(key, format), { signal });
+  if (!response.ok) throw Error(`Request failed (${response.status})`);
+  const data = await response.arrayBuffer();
+  if (
+    globalThis.crypto?.subtle &&
+    (await digest(new Uint8Array(data))) !== produce[key].sha256[format]
+  )
+    throw Error("Mismatched produce file");
+  return data;
 }
 
 // Keep this cycle in sync with roboassets.selection.pick. Overrides are per placement,

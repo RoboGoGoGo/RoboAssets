@@ -28,6 +28,7 @@ export function catalogState(version) {
     propsLedger,
     "../src/roboassets/data/imported.json",
     "public/reviews/striking-studies.zip",
+    "public/kitchens.zip",
     "scripts/release.mjs",
     "../browser/unpack.mjs",
     "package.json",

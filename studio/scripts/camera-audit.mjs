@@ -5,6 +5,7 @@ import { gunzipSync } from "node:zlib";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { arrangePlan, decodeKitchen, recipeFor } from "../src/kitchen.ts";
 import { buildRoom } from "../src/kitchenView.ts";
+import { localModel } from "./local-models.mjs";
 import { decodeTrials, workcell } from "../src/kitchenTasks.ts";
 import { releaseObject } from "../src/lighting.ts";
 import {
@@ -51,6 +52,7 @@ async function rooms(name) {
       lib,
       arrangePlan(plan, recipe),
       recipe.finishes,
+      localModel,
     );
     const observer = observe(room.root);
     for (const pose of room.reach ? reachFrames : ["Parked"]) {

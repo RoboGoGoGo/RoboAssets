@@ -3,6 +3,7 @@
   margin: 24px auto;
 }
 .kitchen-designer header,
+.kitchen-retry,
 .kitchen-info,
 .kitchen-designer form,
 .kitchen-fields {
@@ -12,6 +13,7 @@
   flex-wrap: wrap;
 }
 .kitchen-designer header,
+.kitchen-retry,
 .kitchen-info {
   justify-content: space-between;
   margin: 18px 0;

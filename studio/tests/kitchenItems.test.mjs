@@ -21,7 +21,8 @@ import { pansOnHob } from "../src/kitchenDevices.ts";
 import { freshSlots, produce, produceSlots } from "../src/produce.ts";
 import { modelKitchen, modelLink } from "../src/modelLinks.ts";
 import { frameKitchenItem } from "../src/itemCamera.ts";
-import { replaceItems } from "../src/kitchenView.ts";
+import { catalogLoader, replaceItems } from "../src/kitchenView.ts";
+import { localModel } from "../scripts/local-models.mjs";
 import { stockShadow } from "../src/kitchenContact.ts";
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
 
@@ -402,14 +403,67 @@ test("optional scan stock respects pins and uses the Python placement order", ()
       (key) => key in swaps,
     ),
   );
-  assert.equal(Object.values(lib.models).filter((m) => m.catalog).length, 33);
+  assert.equal(
+    Object.values(lib.models).filter((m) => m.catalog && !m.sha256).length,
+    33,
+  );
   for (const [id, model] of Object.entries(lib.models)) {
-    if (!model.catalog) continue;
+    if (!model.catalog || model.sha256) continue;
     assert(!lib.files[id + ".glb"]);
     assert.equal(kitchenItems[model.name].scan.contact, "solid_box");
   }
 });
 
+test("shared kitchen meshes resolve to exact catalog bytes without embedded copies", async () => {
+  const present = new Set();
+  for (const [id, model] of Object.entries(lib.models)) {
+    if (!model.catalog) {
+      assert(lib.files[id + ".glb"], model.name);
+      continue;
+    }
+    assert(!lib.files[id + ".glb"]);
+    if (!model.sha256) continue;
+    const glb = await localModel(model);
+    assert.equal(
+      new DataView(glb).getUint32(8, true),
+      glb.byteLength,
+      model.name,
+    );
+    present.add(model.name);
+  }
+  for (const name of [
+    "oxo_y_peeler",
+    "ikea_46956800",
+    "granny_smith",
+    "dinner_fork",
+  ])
+    assert(present.has(name));
+  assert(!present.has("cutting_board"));
+});
+
+test("concurrent copies share a packet and failed requests can be retried", async () => {
+  const m = Object.values(lib.models).find((m) => m.name === "dinner_fork");
+  const path = "/catalog/" + m.catalog + "/" + m.name + ".json";
+  const packet = JSON.parse(readFileSync("public" + path));
+  let calls = 0;
+  const load = catalogLoader(async (url) => {
+    assert.equal(url, path + "?v=" + m.sha256);
+    calls++;
+    if (calls === 1) return new Response(null, { status: 404 });
+    if (calls === 2) return Response.json({ ...packet, name: "another_fork" });
+    return Response.json(packet);
+  });
+  await assert.rejects(load({ ...m, name: "../fork" }), /Unknown/);
+  await assert.rejects(load(m), /Missing/);
+  await assert.rejects(load(m), /Wrong/);
+  const [a, b] = await Promise.all([load(m), load(m)]);
+  assert.equal(a, b);
+  assert.equal(calls, 3);
+  await assert.rejects(
+    localModel({ ...m, sha256: "0".repeat(64) }),
+    /has changed/,
+  );
+});
 test("each alternative follows the installed object type, including pinned scans", () => {
   const recipe = readKitchen(
     lib,

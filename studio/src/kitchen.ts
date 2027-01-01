@@ -70,6 +70,7 @@ export type Library = {
       slots: Record<string, string>;
       controls: Joint[];
       catalog?: string;
+      sha256?: string;
       burner_x_m?: number;
     }
   >;

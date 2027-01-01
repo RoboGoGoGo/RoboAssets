@@ -6,6 +6,7 @@ import { frameKitchenItem } from "../src/itemCamera.ts";
 import { arrangePlan, decodeKitchen, readKitchen } from "../src/kitchen.ts";
 import { behindDoors, stockRoom } from "../src/kitchenItems.ts";
 import { buildRoom } from "../src/kitchenView.ts";
+import { localModel } from "../scripts/local-models.mjs";
 import { releaseObject, stageObject } from "../src/lighting.ts";
 import { modelKitchen } from "../src/modelLinks.ts";
 
@@ -135,17 +136,13 @@ test("A small foreground object cannot hide the lower edge of long produce", () 
 
 test("Find item keeps the selected model visible inside its real compartment", async () => {
   const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
-  const { self, createImageBitmap, fetch } = globalThis;
+  const { self, createImageBitmap } = globalThis;
   globalThis.self = globalThis;
   globalThis.createImageBitmap = async () => ({
     width: 1,
     height: 1,
     close() {},
   });
-  globalThis.fetch = (url, ...args) =>
-    typeof url === "string" && url.startsWith("/catalog/")
-      ? Promise.resolve(new Response(readFileSync("public" + url)))
-      : fetch(url, ...args);
   try {
     for (const id of [
       "dinner_fork",
@@ -175,7 +172,7 @@ test("Find item keeps the selected model visible inside its real compartment", a
       );
       const slot = items.find((s) => s.name === query.get("focus"));
       assert.equal(slot.installed, id);
-      const room = await buildRoom(lib, plan, recipe.finishes);
+      const room = await buildRoom(lib, plan, recipe.finishes, localModel);
       const { group } = stageObject(room.root, room.patterns);
       room.pose(slot.carrier?.join(" / ") ?? "", slot.carrier ? 1 : 0);
       room.revealStorage(behindDoors(slot));
@@ -188,6 +185,6 @@ test("Find item keeps the selected model visible inside its real compartment", a
       releaseObject(group);
     }
   } finally {
-    Object.assign(globalThis, { self, createImageBitmap, fetch });
+    Object.assign(globalThis, { self, createImageBitmap });
   }
 });

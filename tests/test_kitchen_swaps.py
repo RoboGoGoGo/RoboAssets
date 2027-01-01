@@ -210,18 +210,18 @@ def test_support_depends_on_stock_and_placement():
 
 
 def test_kitchen_grip_points_touch_the_released_mesh():
+    from examples.export_kitchen_studio import model_files
+
     tm = pytest.importorskip("trimesh")
     studio = Path(__file__).parents[1] / "studio"
     items = json.loads((studio / "data/kitchen-items.json").read_bytes())
     paired = {k: v for k, v in items.items() if "grip_points_mm" in v}
     checked = set()
     with ZipFile(studio / "public/kitchens.zip") as archive:
-        for key, record in json.loads(archive.read("index.json"))["models"].items():
-            name = record["name"]
+        for name, raw in model_files(archive):
             if name not in paired:
                 continue
             points = np.asarray(paired[name]["grip_points_mm"])
-            raw = archive.read(key + ".glb")
             mesh = tm.load_scene(
                 BytesIO(raw), file_type="glb", process=False, skip_materials=True
             ).to_mesh()

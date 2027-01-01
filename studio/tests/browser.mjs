@@ -513,8 +513,23 @@ try {
   await button("Dismiss selection", quick).click();
   await page.locator(".kitchen-stage canvas").click();
   assert.equal(await quick.locator("select").inputValue(), "vine");
+  // A stale file must leave the previous recipe visible and editable.
+  const beforeSwap = page.url();
+  await page.route(
+    "**/produce/salad.glb*",
+    (route) => route.fulfill({ body: readFileSync("out/produce/vine.glb") }),
+    { times: 1 },
+  );
   await button("Next variant", quick).click();
+  await page.locator(".kitchen-retry").waitFor();
+  assert.equal(page.url(), beforeSwap);
+  assert(await variant.isEnabled());
+  assert.equal(await variant.inputValue(), "vine");
+  assert.equal((await savedKitchen()).produce.tomato, "vine");
+  await button("Retry").click();
+  await page.locator(".kitchen-retry").waitFor({ state: "hidden" });
   await kitchenReady();
+  assert.equal(await page.locator(".kitchen-retry").count(), 0);
   assert.equal(await variant.inputValue(), "salad");
   assert.deepEqual(await savedKitchen(), {
     ...limited,

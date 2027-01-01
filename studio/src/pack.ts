@@ -1,4 +1,5 @@
 import { roomParts } from "./roomSetup.ts";
+import { decode } from "./base64.ts";
 import { strToU8, zipSync, unzlibSync } from "fflate";
 import { loadAsset, request, type Instance } from "./assets.ts";
 import type { Catalog, Item } from "./catalog";
@@ -54,8 +55,6 @@ export async function collect(
             throw Error("Missing installed object in " + id);
           const stem = "objects/" + object;
           if (files[stem + ".ggg"]) continue;
-          const decode = (s: string) =>
-            Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
           files[stem + ".glb"] = unzlibSync(decode(variant.file));
           files[stem + ".ggg"] = decode(variant.native);
         }

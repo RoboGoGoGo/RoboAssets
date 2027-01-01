@@ -1,12 +1,12 @@
 """Compare native kitchen cameras against the exact GLBs distributed by Studio."""
 
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import numpy as np
 import robographics as rg
+from export_kitchen_studio import model_files
 from PIL import Image
 from render_fresh import area_view
 
@@ -88,19 +88,24 @@ def check(renderer, asset, path):
         yield int((a ^ b).sum()), rgb, depth.max()
 
 
-if __name__ == "__main__":
-    compare()
+def audit():
+    """Compare the released kitchen and catalog meshes without rewriting the illustration."""
     results = []
     camera_renderer = rg.Renderer(480, 404)
     with ZipFile(ROOT / "studio/public/kitchens.zip") as release, TemporaryDirectory() as folder:
         glb = Path(folder) / "item.glb"
-        for index, row in json.loads(release.read("index.json"))["models"].items():
-            if row["name"] in collection.VISUALS:
-                glb.write_bytes(release.read(index + ".glb"))
-                results.extend(check(camera_renderer, article(row["name"]), glb))
+        for name, data in model_files(release):
+            if name in collection.VISUALS:
+                glb.write_bytes(data)
+                results.extend(check(camera_renderer, article(name), glb))
     errors = np.asarray(results)
     print(f"{len(results) // 2} kitchen models, {len(results)} views")
     print(
         f"{errors[:, 0].sum():.0f} mask differences, worst mean RGB error {errors[:, 1].max():.4f}"
     )
     print(f"Largest depth difference {errors[:, 2].max() * 1000:.6f} mm")
+
+
+if __name__ == "__main__":
+    compare()
+    audit()

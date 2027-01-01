@@ -463,6 +463,24 @@ for (const name of ["LICENSE", "LICENSE-CONTENT"])
   writeChanged(`${root}/${name}.txt`, readFileSync(`../${name}`));
 writeChanged(`${root}/notices.txt`, notices());
 addSupplements(index, folder, version, writeChanged);
+// A stock item can reference the catalog only if the packet we actually
+// publish still reproduces the exact kitchen mesh after all overlays.
+const kitchen = unzipSync(readFileSync("public/kitchens.zip"), {
+  filter: ({ name }) => name === "index.json",
+});
+const library = JSON.parse(Buffer.from(kitchen["index.json"]));
+for (const { name, catalog, sha256 } of Object.values(library.models)) {
+  if (!sha256) continue;
+  assert.equal(catalog, version, name);
+  assert.match(name, /^[a-z0-9_]+$/);
+  const packet = JSON.parse(read(`${folder}/${name}.json`));
+  assert.equal(packet.name, name);
+  assert.equal(
+    hash(inflateSync(Buffer.from(packet.file, "base64"))),
+    sha256,
+    "Rebuild the kitchen library for " + name,
+  );
+}
 const manifest = gzipSync(
   JSON.stringify({
     version,
