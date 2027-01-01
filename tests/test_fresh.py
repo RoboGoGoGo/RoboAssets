@@ -33,6 +33,7 @@ REVIEWED = (
     "eggplant",
     "chestnut_mushroom",
     "butternut_squash",
+    "juicing_orange",
 )
 
 

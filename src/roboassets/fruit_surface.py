@@ -30,6 +30,7 @@ _SURFACES = {
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
+    "juicing_orange": (citrus_surface.orange, citrus_surface.orange_skin),
     "lemon": (citrus_surface.bend, citrus_surface.skin),
     "lime": (citrus_surface.bend, citrus_surface.skin),
     "plum": (stone_surface.bend, stone_surface.plum_skin),
@@ -192,7 +193,7 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food in ("juicing_orange", "satsuma", "white_grapefruit"):
+    if spec.food in ("satsuma", "white_grapefruit"):
         # Citrus oil glands are small pits bordered by a softer, shiny rim.
         pits = np.clip(grain - 0.55, 0, 1)
         ridge = (0.5 + 0.5 * np.cos(a * spec.ribs + 0.36 * cloud)) ** 4
@@ -351,6 +352,8 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
+        if spec.food == "juicing_orange":
+            return citrus_surface.button(spec, part, _angle(spec))
         if spec.food == "butternut_squash":
             return squash_surface.crown(spec, part, _angle(spec))
         if spec.food == "eggplant":

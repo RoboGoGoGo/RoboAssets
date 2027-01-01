@@ -40,6 +40,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 | Cantaloupe | `netted_melon` 124 × 126 | `petit_gris` 114 × 111 | [Sugar Cube](https://www.johnnyseeds.com/vegetables/melons/cantaloupe-muskmelon/sugar-cube-f1-melon-seed-4399.54.html) informed the dense, raised cork pattern. [Petit Gris fruit](https://www.threshseed.com/products/petite-gris-de-rennes) has a golden cast and light ribs. [Harvest mass](https://www.marysheirloomseeds.com/products/petit-gris-de-rennes-melon) guided the smaller fruit. |
 | Pomegranate | `ruby_pomegranate` 87 × 92 | `dark_pomegranate` 77 × 83 | [Fruit size by harvest](https://hrcak.srce.hr/en/file/476705#page=4) provided a scale reference. The hollow flowers have different tooth counts. The smaller fruit is below the cited annual means. |
 
+<details>
+<summary>Valencia and Salustiana oranges</summary>
+
+![Oval and round sweet oranges with small clipped green buttons](reviews/juicing_orange.webp)
+
+[Inspect in Models](http://localhost:3019/?id=juicing_orange). The Valencia has a taller body. The Salustiana is a little wider than tall and has a finer peel. Both have a five-lobed green button at the top and a dry blossom scar on the underside. The 62 and 67 mm fruit both fit the 85 mm guide.
+
+</details>
+
 ### Stone fruit, figs, passion fruit, kiwis and persimmons
 
 ![Two rows of fruit on the same plane as the six original grocery items](market-fruit.webp)

@@ -1,8 +1,11 @@
 """Visible whole citrus peel and the ends of the fruit."""
 
+from math import tau
+
 import numpy as np
 
 from .fruit_skin import pigment, spots
+from .surface_maps import deform, unwrap
 
 # Radial guides from the upper cheek to the style scar. Keep the physical
 # meridian through the maximum diameter. Distances are percent of radius and height.
@@ -160,3 +163,130 @@ def _ends(phase, a, r, v, fields, maps):
     mix(scar * (0.15 * pore + 0.24 * grain + 0.51), (207, 166, 92))
     relief += 0.37 * button - 0.18 * scar
     roughness += 0.15 * button + 0.13 * scar
+
+
+def _creases(spec, phase, a, t):
+    return (
+        0.5
+        + 0.5
+        * np.cos(spec.ribs * a + phase + 1.2 * t + 0.7 * np.sin(4 * a) + 0.36 * np.cos(5 * a + t))
+    ) ** 4
+
+
+def orange(points, spec, size, phase):
+    """Very shallow sutures at the button and a slightly unequal cheek."""
+    radius, h = size
+    x, y, z = points.T
+    t, r, a = z / h + 0.5, np.hypot(x, y) / radius, np.arctan2(y, x)
+    free = 1 - np.exp(-9 * (1 - r) - 1.55 * np.sin(2 * a) ** 2)
+    seam = _creases(spec, phase, a, t)
+    dent = (0.51 + t**3 + (1 - t) ** 5) * spec.depth * seam
+    cheek = 0.014 * (1 + np.sin(a + phase - 2 * t)) + 0.006 * (1 + np.cos(3 * a + 0.52 * t))
+    scale = 1 - free * (dent + cheek)
+    z = z - h * t**6 * r * free * (0.011 * seam + 0.008 * (1 + np.cos(a - phase)))
+    return np.column_stack((x * scale, y * scale, z))
+
+
+def _peel(spec, phase, coordinates, fields, maps, *, count, radius, depth):
+    """Dimpled oil glands, occasional dry scuffs and the blossom scar."""
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    pit, ring = spots(spec, r, count, radius)
+    mix(0.33 * ring, (255, 210, 83))
+    mix(0.38 * pit, (170, 91, 10))
+    crease = _creases(spec, phase, a, z)
+    relief += depth * (0.08 * pore + 0.23 * ring - 0.85 * pit + 0.033 * grain)
+    shade += 0.021 * speck - 0.017 * cloud - 0.069 * pit - 0.051 * crease * z**5
+    roughness += 0.079 * pit - 0.033 * ring + 0.015 * pore
+    scuff = np.clip(0.62 * noise(54, 31) + 0.29 * speck + 0.16 * pore - 1.35, 0, 1)
+    mix(0.81 * scuff, (121, 76, 23))
+    roughness += 0.17 * scuff
+    top = v > 0.5
+    d = r * (1 + 0.094 * speck + 0.098 * pore)
+    scar = (~top) & (d < 0.046)
+    rim = (~top) & (d < 0.078)
+    mix(rim * (0.48 + 0.19 * grain), (189, 110, 14))
+    mix(scar, (112, 65, 24))
+    mix(scar * (0.39 + 0.21 * pore + 0.16 * grain), (214, 146, 68))
+    relief += 0.15 * rim - 0.37 * scar
+    roughness += 0.15 * scar
+
+
+def orange_skin(spec, phase, coordinates, fields, maps):
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    valencia = spec.key == "valencia"
+    tint[:] = (230, 92, 4) if valencia else (239, 108, 6)
+    light = 0.49 + 0.18 * np.cos(a + phase + 0.52 * z) + 0.071 * cloud + 0.039 * speck
+    mix(light, (249, 130, 7) if valencia else (249, 147, 12))
+    roughness += 0.105
+    shade -= 0.012 * cloud + 0.019 * speck
+    shoulder = z**10 * (0.21 + 0.15 * np.sin(3 * a + phase) + 0.13 * cloud + 0.079 * speck)
+    mix(shoulder, (132, 156, 23) if valencia else (191, 154, 17))
+    _peel(
+        spec,
+        phase,
+        coordinates,
+        fields,
+        maps,
+        count=12200,
+        radius=0.314 if valencia else 0.27,
+        depth=0.91 if valencia else 0.81,
+    )
+
+
+def button(spec, part, phase):
+    """A small five-lobed calyx and the clipped stalk set into its centre."""
+    radius = part.size[0] * 0.84
+    h, tip = spec.body_mm / 1000, spec.crown_mm / 1000
+    outline = (
+        (0, -3.1),
+        (0.29, -2.9),
+        (0.57, -1.62),
+        (0.87, -0.76),
+        (1, -0.12),
+        (0.96, 0.14),
+        (0.7, 0.31),
+        (0.49, 0.34),
+        (0.36, 0.29),
+        (0.33, 0.42),
+        (0.30, 0.82),
+        (0.28, 1),
+        (0.23, 0.97),
+        (0.13, 0.91),
+        (0, 0.94),
+    )
+    p, f, n, uv, dist, path = unwrap(outline, 80)
+
+    def ridges(a):
+        return (0.5 + 0.5 * np.sin(5 * a + phase + 0.49 * np.sin(2 * a))) ** 2
+
+    def lobes(q):
+        x, y, t = q.T
+        a = np.arctan2(y, x)
+        r = np.hypot(x, y)
+        # Short curved sepals turn outward at different lengths while
+        # the narrower central stalk keeps an almost circular section.
+        blade = 0.67 + 0.26 * ridges(a) + 0.058 * np.cos(3 * a + phase)
+        extent = np.clip(1.86 * (r - 0.31), 0, 1)
+        scale = radius * ((1 - extent) * (0.927 + 0.042 * np.cos(6 * a)) + extent * blade)
+        z = t + 0.195 * extent * np.sin(7 * a + phase)
+        return np.column_stack((x * scale, y * scale, h + z * tip))
+
+    deform(p, n, lobes, 1)
+    uv[:, 1] = np.interp(uv[:, 1], (0, dist[np.argmax(path[:, 1])], 1), (0, 0.81, 1))
+    v, u = np.mgrid[0:96, 0:160]
+    a, t = (u + 0.5) * tau / 160, 1 - (v + 0.5) / 96
+    fibers = 0.061 * np.sin(19 * a + 4 * t)
+    grain = np.random.default_rng(spec.mass_g).standard_normal(t.shape)
+    tone = 0.83 + 0.24 * ridges(a) + fibers + 0.085 * grain
+    color = tone[..., None] * part.finish.rgb
+    mix = pigment(color)
+    mix(0.26 * grain + 0.21 * ridges(a), (147, 129, 45))
+    mix(t > 0.815, (122, 79, 32))
+    mix((t > 0.847) * (0.8 + 0.21 * grain), (201, 167, 97))
+    return p - part.center, f, n, uv, (np.uint8(np.clip(color, 0, 255)), None, None)
