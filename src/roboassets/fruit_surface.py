@@ -15,6 +15,7 @@ from . import (
     mushroom_surface,
     pome_surface,
     root_surface,
+    squash_surface,
     stone_surface,
     tomato_surface,
 )
@@ -25,6 +26,7 @@ _SOUR_CITRUS = ("lemon", "lime")
 # Shape and paint have to agree about the location of each stalk and seam.
 _SURFACES = {
     "chestnut_mushroom": (mushroom_surface.bend, mushroom_surface.skin),
+    "butternut_squash": (squash_surface.bend, squash_surface.skin),
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
@@ -166,8 +168,6 @@ def _paint(spec, color, distance, path):
         scar = np.where(top, 0.119, 0.058)
     elif spec.food == "kiwi":
         scar = np.where(top, 0.18, 0.063)
-    elif spec.food == "butternut_squash":
-        scar = np.where(top, 0.13, 0.12)
     patch = rho < scar * (1 + 0.08 * speck)
     tint[patch] = (148, 103, 55)
     shade -= 0.21 * np.exp(-rho * 8) + 0.065 * patch
@@ -287,14 +287,6 @@ def _market_skin(spec, coordinates, fields, maps):
         shade += 0.037 * grain + 0.034 * stipple
         relief += 0.075 * grain + 0.044 * stipple
         roughness += 0.13 * np.maximum(0, z - 0.4)
-    elif spec.food == "butternut_squash":
-        streak = noise(94, 5) + 0.34 * fleck
-        shade += 0.043 * streak
-        relief += 0.07 * streak + 0.04 * grain
-        glaze(0.28 * fleck + 0.12 * grain - 0.28, (242, 211, 153))
-        glaze(np.maximum(z**9, (1 - z) ** 8) * (0.37 + 0.19 * streak), (128, 102, 53))
-        if spec.key == "honeynut":
-            glaze(z**5 * (0.37 * streak + 0.38 * cloud), (75, 89, 35))
     else:
         raise ValueError(f"Missing produce material for {spec.food!r}")
 
@@ -359,6 +351,8 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
+        if spec.food == "butternut_squash":
+            return squash_surface.crown(spec, part, _angle(spec))
         if spec.food == "eggplant":
             return eggplant_surface.crown(spec, part, _angle(spec))
         if spec.food in ("radish", "beetroot", "kohlrabi"):

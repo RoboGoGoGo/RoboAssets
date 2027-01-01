@@ -32,6 +32,7 @@ REVIEWED = (
     "kohlrabi",
     "eggplant",
     "chestnut_mushroom",
+    "butternut_squash",
 )
 
 
@@ -484,8 +485,12 @@ def test_whole_fruit_surface_and_guided_grasp(item):
     frames = grip.cycle()
     if item.diameter_mm > 85:
         assert all(frame.state == "blocked" and frame.height == 0 for frame in frames)
-    else:
-        assert frames[280].state == "holding"
-        assert frames[280].height == pytest.approx(0.08)
-        assert frames[-1].state == "released" and frames[-1].height == 0
+        assert grip.reset() == frames[0]
+        # Leave 5 mm of approach clearance on either side. Only change
+        # opening, so the wider trial must still carry the declared mass.
+        grip = ra.ParallelGrip(opening=grip.span + 0.01).bind(asset)
+        frames = grip.cycle()
+    assert frames[280].state == "holding"
+    assert frames[280].height == pytest.approx(0.08)
+    assert frames[-1].state == "released" and frames[-1].height == 0
     assert grip.reset() == frames[0]

@@ -170,15 +170,21 @@ def family_comparison(food):
             reflection=1.0,
         ),
     )
-    backdrop(native.scene)
     height = max(s.size_mm[2] for s in choices) / 1000
     frame = height * 1.40 + max(widths) * 0.16
     aspect = max(1.15, (span + 1.6 * gap) / frame)
+    # The uppermost orthographic ray must still hit the backdrop behind
+    # tall produce. Project half the frame and the camera target onto it.
+    distance, rise = 0.82, 0.38
+    depth = (height * distance + frame * np.hypot(distance, rise)) / rise
+    backdrop(native.scene, depth=max(1.0, depth + 0.02))
     camera = rg.Camera(
-        (0, -0.82, 0.38 + height / 2), (0, 0, height / 2), ortho_height=frame, exposure=1.18
+        (0, -distance, rise + height / 2), (0, 0, height / 2), ortho_height=frame, exposure=1.18
     )
     renderer = rg.Renderer(1440, 2 * round(720 / aspect), shadow_size=2048)
     image = area_view(renderer, native, camera)
+    if not np.asarray(image).any(axis=(1, 2)).all():
+        raise ValueError(f"Family comparison has uncovered rows: {food}")
     image.save(DIRECTORY.parents[2] / "docs/reviews" / f"{food}.webp", quality=95)
 
 

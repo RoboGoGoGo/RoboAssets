@@ -119,6 +119,17 @@ Here the original starts each group of three. The two eggplants are `aubergine` 
 
 </details>
 
+<details>
+<summary>Butternut and Honeynut squash</summary>
+
+![Long tan butternut and shorter green-streaked Honeynut with fluted stems](reviews/butternut_squash.webp)
+
+[Inspect in Models](http://localhost:3019/?id=butternut_squash). The [Waltham fruit](https://www.johnnyseeds.com/vegetables/squash/winter-squash/waltham-butternut-butternut-squash-seed-671.36.html) guided the longer neck and warm tan skin. The Honeynut retains green patches as it ripens. Both have shallow grooves, an angled cut stem and a dry blossom scar.
+
+Use the widest part of the lower body for a side grasp. The convex collision shape bridges the waist. The 85 mm check gripper cannot span either model. Allowing 5 mm of space per side gives openings of 117 and 97 mm respectively. Both passed the guided lift at these openings.
+
+</details>
+
 ## What was verified
 
 * The [individual records](reviews/market-produce.csv) include reference IDs, mass, hand contact span and height, filled collision volume, triangle count and SHA-256 digests. The [photo index](reviews/market-photos.csv) identifies reference pages and the exact images inspected. Photographs served as family or cultivar references only. All models and textures are procedural.
