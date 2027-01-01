@@ -6,6 +6,8 @@ from .fruit_skin import pigment, spots
 
 # Angle and twist of the suture along the fruit, radial depth, shoulder sag.
 _CHEEKS = {
+    "blush_apricot": (0.84, 0.17, 0.117, 0.111),
+    "gold_apricot": (1.41, -0.32, 0.086, 0.107),
     "prune": (1.19, 0.24, 0.075, 0.028),
     "black_plum": (1.04, -0.19, 0.058, 0.046),
     "ruby_plum": (1.54, 0.33, 0.082, 0.075),
@@ -85,3 +87,50 @@ def plum_skin(spec, phase, coordinates, fields, maps):
     mix(socket * (0.5 + 0.27 * grain + 0.20 * pore), (192, 145, 61))
     relief -= 0.26 * socket
     roughness += 0.18 * socket
+
+
+def _velvet(spec, phase, coordinates, fields, maps, *, amount):
+    """Fine diffuse hairs, a thin line in the suture and a recessed stalk scar."""
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    seam = _suture(spec, a, z)
+    line = np.exp(292 * (np.cos(seam) - 1))
+    mix(line * (0.24 + 0.09 * cloud), (197, 94, 38))
+    shade -= 0.035 * line
+    nap = np.clip(0.36 + 0.38 * grain + 0.14 * speck, 0, 1)
+    mix(nap * amount, (255, 226, 186))
+    relief += 0.051 * grain + 0.035 * pore - 0.14 * line
+    roughness += 0.105 + 0.085 * nap
+    # The adherent stem has been removed, leaving an uneven edge in the socket.
+    top = v > 0.5
+    d = r + 0.009 * speck + 0.004 * grain
+    rim = top & (d < 0.097)
+    stub = top & (d < 0.061)
+    tip = ~top & (d < 0.029)
+    mix(rim, (163, 104, 41))
+    mix(stub, (111, 71, 27))
+    mix(stub * (0.57 + 0.24 * pore + 0.18 * grain), (211, 165, 96))
+    mix(tip, (145, 78, 41))
+    roughness += 0.12 * rim
+    relief += 0.17 * rim + 0.16 * grain * stub
+
+
+def apricot_skin(spec, phase, coordinates, fields, maps):
+    z, r, a, v = coordinates
+    cloud, speck, pore, grain, noise = fields
+    tint, shade, roughness, relief = maps
+    mix = pigment(tint)
+    blush = spec.key == "blush_apricot"
+    tint[:] = (242, 143, 47) if blush else (238, 164, 55)
+    light = 0.42 + 0.27 * np.sin(a + phase + z) + 0.079 * cloud
+    mix(light, (253, 182, 90) if blush else (252, 198, 84))
+    sunny = 0.26 + 0.63 * np.cos(a + 0.15 - 0.68 * z) + 0.29 * z + 0.12 * cloud + 0.046 * speck
+    mix((0.65 if blush else 0.36) * sunny, (213, 77, 55) if blush else (243, 115, 45))
+    mix(z**7 * (0.4 + 0.14 * cloud), (185, 162, 65))
+    fleck, halo = spots(spec, r, 790, 0.157)
+    mix(0.51 * fleck + 0.21 * halo, (151, 76, 32))
+    mix(0.14 * grain - 0.094, (253, 218, 153))
+    shade += 0.013 * grain - 0.014 * cloud
+    _velvet(spec, phase, coordinates, fields, maps, amount=0.235)

@@ -39,6 +39,7 @@ _SURFACES = {
     "juicing_orange": (citrus_surface.orange, citrus_surface.orange_skin),
     "lemon": (citrus_surface.bend, citrus_surface.skin),
     "lime": (citrus_surface.bend, citrus_surface.skin),
+    "apricot": (stone_surface.bend, stone_surface.apricot_skin),
     "plum": (stone_surface.bend, stone_surface.plum_skin),
     "avocado": (avocado_surface.bend, avocado_surface.skin),
     "garlic": (bulb_surface.garlic, bulb_surface.garlic_skin),
@@ -86,7 +87,7 @@ def _skin(spec, part, coarse):
             grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
             if spec.shape in ("grape", "roma"):
                 grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
-        if spec.food in ("peach", "apricot"):
+        if spec.food == "peach":
             # A single suture between the two cheeks. Pull in both the skin
             # and the shoulder, leaving the contact meridian untouched.
             crease = np.cos(angle + 1.30 - 0.38 * t)
@@ -197,15 +198,13 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food in ("peach", "apricot"):
+    if spec.food == "peach":
         # Blush follows exposure around the stone. Pale flecks and a diffuse
         # fuzz break up the red cheek without changing the measured radius.
         seam = np.exp(41 * (np.cos(a + 1.30 - 0.38 * z) - 1))
         amount = (
             0.25 + 0.66 * np.cos(a + 0.54) + 0.27 * z + 0.16 * cloud + 0.08 * fleck + 0.06 * grain
         )
-        if spec.food == "apricot":
-            amount *= 0.44 if spec.key == "blush_apricot" else 0.11
         red = (198, 43, 49) if spec.key == "white_peach" else (183, 34, 28)
         glaze(amount, red)
         glaze(0.17 * np.maximum(dust - 0.54, 0), (249, 218, 172))

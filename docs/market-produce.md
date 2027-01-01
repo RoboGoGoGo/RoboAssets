@@ -98,6 +98,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 | Kiwi | `green_kiwi` 51 × 63 | `gold_kiwi` 48 × 64 | [Hayward measurements](https://pubmed.ncbi.nlm.nih.gov/17710584/) and [green and gold kiwi skins](https://www.zespri.com/en-US/blogdetail/green-vs-gold-kiwifruit). Hair and lenticels use surface maps. |
 | Persimmon | `fuyu` 81 × 63 | `flat_persimmon` 76 × 53 | [Flat and round fruit types](https://ask.ifas.ufl.edu/publication/hs1493). Four curled sepals and a dry cut stalk meet the shoulder. |
 
+<details>
+<summary>Blushed and round gold apricots</summary>
+
+![Tall apricot with a coral cheek beside a rounder golden one](reviews/apricot.webp)
+
+[Inspect in Models](http://localhost:3019/?id=apricot). [Blenheim](https://www.davewilson.com/nurseries/products/fruit-trees/apricot/blenheim_royal/) and [Goldcot](https://www.davewilson.com/nurseries/products/fruit-trees/apricot/goldcot/) photographs inform the color and profile. Unequal cheeks meet at a shallow crease that turns up to a recessed stalk scar. The fine nap comes from the material maps. Neither fruit contains a separate pit.
+
+</details>
+
 ### Roots, swollen stems and mushrooms
 
 ![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)

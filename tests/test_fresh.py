@@ -38,6 +38,7 @@ REVIEWED = (
     "white_grapefruit",
     "cantaloupe",
     "pomegranate",
+    "apricot",
 )
 
 
