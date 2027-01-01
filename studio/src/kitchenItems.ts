@@ -1,7 +1,7 @@
-import { modelInfo } from "./modelInfo.ts";
+import { stockInfo } from "./modelInfo.ts";
 import type { Library, Plan, Recipe } from "./kitchen.ts";
 
-export const kitchenItems = modelInfo;
+export const kitchenItems = stockInfo;
 
 export type ItemSlot = {
   name: string;

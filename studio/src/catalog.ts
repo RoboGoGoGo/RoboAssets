@@ -1,4 +1,5 @@
 import { objectType, objectDetails } from "./objectTypes.ts";
+import { modelInfo } from "./modelInfo.ts";
 import { varieties, type Specimen } from "./produce.ts";
 import { roomParts } from "./roomSetup.ts";
 import { prototypeFor } from "./prototypes.ts";
@@ -992,6 +993,9 @@ function terms(item: Item) {
           item.family,
           objectType(item.name),
           objectDetails(item.name)?.name,
+          modelInfo[item.name]?.shape,
+          modelInfo[item.name]?.brand,
+          modelInfo[item.name]?.label,
           item.motion,
           motionLabels[item.motion],
           item.environment,

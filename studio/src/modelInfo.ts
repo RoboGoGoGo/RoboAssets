@@ -1,9 +1,14 @@
 import metadata from "../data/kitchen-items.json" with { type: "json" };
+import catalog from "../data/catalog-items.json" with { type: "json" };
 
 export type ModelInfo = {
   design?: string;
   shape?: string;
   color?: string;
+  accent_color?: string;
+  brand?: string;
+  label?: string;
+  state?: string;
   nominal_ml?: number;
   interior_ml?: number;
   model: string;
@@ -43,7 +48,8 @@ export type ModelInfo = {
     interior_ml: number;
   };
 };
-export const modelInfo: Record<string, ModelInfo> = metadata;
+export const stockInfo: Record<string, ModelInfo> = metadata;
+export const modelInfo: Record<string, ModelInfo> = { ...catalog, ...metadata };
 
 export function capacity(info?: ModelInfo, scale = 1) {
   if (!info?.interior_ml || !info.nominal_ml) return null;

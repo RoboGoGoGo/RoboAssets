@@ -84,7 +84,9 @@ export function simulateGrip(
   )
     throw Error("Invalid grip trial");
   const fits = span <= opening + 1e-10;
-  const capacity = fits ? 2 * Math.sqrt(friction * padFriction) * force : 0;
+  const traction = 2 * Math.sqrt(friction * padFriction);
+  const capacity = fits ? traction * force : 0;
+  let peak = 0;
   const frames: GripFrame[] = [
     {
       gap: opening,
@@ -103,6 +105,13 @@ export function simulateGrip(
     const gap = closed ? span : opening - Math.max(0, opening - span) * closure;
     const u = Math.max(0, Math.min(1, (i - 50) / 150));
     const lift = height * u * u * (3 - 2 * u);
+    if (closed) {
+      // Force needed to follow the commanded motion, independent of any
+      // slip in the actual trial. The static minimum ignores acceleration.
+      const acceleration =
+        (lift - 2 * prev.lift + frames[i - 2].lift) / (gripDt * gripDt);
+      peak = Math.max(peak, Math.abs(9.81 + acceleration) * mass);
+    }
     let velocity = prev.velocity - 9.81 * gripDt;
     let frictionForce = 0;
     if (closed && !lost) {
@@ -127,5 +136,6 @@ export function simulateGrip(
               : "holding";
     frames.push({ gap, lift, height: z, velocity, frictionForce, state });
   }
-  return { fits, capacity, frames };
+  const liftForce = fits && traction > 0 ? peak / traction : Infinity;
+  return { fits, capacity, frames, liftForce };
 }

@@ -1,6 +1,7 @@
 import { objectType } from "./objectTypes";
 import { ObjectPicker } from "./objectPicker";
 import { capacity, modelInfo } from "./modelInfo";
+import { PackageSummary } from "./PackageSummary";
 import { modelKitchen } from "./modelLinks";
 import { freshSlots, varieties } from "./produce";
 import { VarietyDetail } from "./varietyDetail";
@@ -746,6 +747,9 @@ function ConfiguredDetail({ item }: { item: Item }) {
               ))}
             </dl>
             {volume && <p className="model-capacity">{volume}</p>}
+            {!layout && !settings.edits && (
+              <PackageSummary info={modelInfo[item.name]} physical />
+            )}
           </div>
           {!layout && <ObjectPicker model={item} />}
           {!layout && <Configure model={item} />}

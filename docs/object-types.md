@@ -8,7 +8,7 @@ Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?ob
 
 The group link opens all the associated IDs. The strip marks models under review as **Extended**. Groups with two to four entries also offer **Compare sizes**. Catalog status, product identity, design, preset and download ID stay independent.
 
-The [shared index](../src/roboassets/data/object_types.json) initially covers 157 catalog IDs in 45 types. This includes 27 whole foods. Their 71 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
+The [shared index](../src/roboassets/data/object_types.json) covers 523 catalog IDs in 112 types. This includes 27 whole foods. Their 71 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
 
 [Tomato](http://localhost:3019/?object=tomato) has two catalog IDs and twelve selectable whole varieties. Search for [Roma tomato](http://localhost:3019/?q=roma+tomato), open the card and select a thumbnail. The three-dimensional view, estimated dimensions, mass, contact hull and downloads all follow that choice. **Compare sizes** shows the family at one scale. **Share** copies a link with the exact key. **View in kitchen** appears only when an example placement fits.
 
@@ -23,6 +23,28 @@ for model in ra.models_for("dish_sponge"):
 assert ra.object_type("salad_tomato") == "tomato"
 assert ra.model_alternatives("tomato") == ("salad_tomato",)
 ```
+
+## Packaged groceries
+
+The 200 [packaged grocery models](daily.csv) belong to named groups. For instance, [mustard](http://localhost:3019/?object=mustard) includes jars and squeeze bottles, while [soda cans](http://localhost:3019/?object=soda_can) and [soda bottles](http://localhost:3019/?object=soda_bottle) have separate groups. To inspect just the capsule boxes, [filter coffee pods by shape](http://localhost:3019/?object=coffee_pods&q=capsule+box).
+
+Each selection models one package. Retail titles can refer to cases or bundles. The shape describes the container in the model. The two sRGB hex colors describe the body and accent in its material recipe. The printed label may be abbreviated. Size and mass are estimates. Models have rigid containers, simplified artwork and fixed closures.
+
+```python
+import roboassets as ra
+
+key = ra.pick_variant("coffee_pods", seed=0, slot="pantry", grasp_mm=(5, 85))
+info = ra.model_info("coffee_pods", variant=key)
+print(info["shape"], info["color"], info["size_mm"], info["grip_width_mm"])
+asset = ra.load_variant("coffee_pods", key)
+trial = ra.ParallelGrip().bind(asset)
+print(trial.cycle()[280].state)
+trial.reset()
+```
+
+[86 packages](reviews/surface-grasps.csv) have an extra front-to-back grip through the center of the two broad faces. Use **Surface GGG** to download these contacts. The ordinary GGG keeps the original sites. Across the 200 packages, 168 fit the 85 mm opening, including 91 at or below 500 g. During the guided 80 mm lift, 164 held at 10 N per jaw, four 1,249 g rice mixes slipped slightly and 32 were too wide. At 11 N all 168 held. [Grip test assumptions](grip.md#mesh-contacts) matter when choosing a model.
+
+The [stock index](../studio/data/kitchen-items.json) contains the models used in kitchens. The [catalog supplement](../studio/data/catalog-items.json) adds all other grouped IDs. Together they cover the named variants without counting a shelf placement as a new model. Regenerate both with `python examples/export_kitchen_items.py`.
 
 ## Choose a variant without a scene
 

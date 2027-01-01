@@ -125,7 +125,7 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 ### Test the physics of one asset
 
-Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,727 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
+Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,813 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
 
 Try **Grip test** on the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Press **Lift** at 10 N per jaw, then at 1 N. The first trial lifts the mallet. In the second the pads lose contact. [Compare the available tests](docs/README.md#choose-a-test) or [run the lift in Python](#test-grip-force-and-slip).
 
@@ -272,6 +272,8 @@ container, lid = bottle.placements(lift=0.01)
 The released neck shows the catalog bore. The rigid contact proxy stays closed. These models support grasping and uncapping and have no liquid simulation.
 
 ### Find a model by object type
+
+Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 
 Inspect the [Picardie drinking glasses](docs/glassware.md) at a common scale. Each size has an open collision shape, grip points and separate values for the rated and simulated capacity.
 

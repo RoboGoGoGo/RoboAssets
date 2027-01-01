@@ -37,7 +37,7 @@ export function GripPanel({
   const [settings, setSettings] = useState(defaults);
   const [index, setIndex] = useState(0);
   const [playing, play] = useState(false);
-  const { fits, frames, capacity } = useMemo(
+  const { fits, frames, capacity, liftForce } = useMemo(
     () => simulateGrip(target, settings),
     [target, settings],
   );
@@ -82,6 +82,9 @@ export function GripPanel({
     seek(0);
     setSettings({ ...settings, [key]: value });
   }
+  const liftNewtons = Math.ceil(liftForce);
+  const forces = new Set([0, 1, 2, 5, 10, 20, 40, 80, settings.force]);
+  if (liftNewtons <= 80) forces.add(liftNewtons);
   return (
     <div className="drop-panel grip-panel" role="group" aria-label="Grip test">
       <div>
@@ -121,11 +124,13 @@ export function GripPanel({
             value={settings.force}
             onChange={(e) => change("force", Number(e.target.value))}
           >
-            {[0, 1, 2, 5, 10, 20, 40, 80].map((x) => (
-              <option key={x} value={x}>
-                {x} N
-              </option>
-            ))}
+            {[...forces]
+              .sort((a, b) => a - b)
+              .map((x) => (
+                <option key={x} value={x}>
+                  {x} N
+                </option>
+              ))}
           </select>
         </label>
         <label>
@@ -173,6 +178,17 @@ export function GripPanel({
             {Number.isFinite(required)
               ? `static minimum ${required.toFixed(2)} N per jaw`
               : "no traction"}
+            {liftNewtons > settings.force && liftNewtons <= 80 && (
+              <>
+                {" · "}
+                <button
+                  className="link-text"
+                  onClick={() => change("force", liftNewtons)}
+                >
+                  Try {liftNewtons} N for this lift
+                </button>
+              </>
+            )}
           </>
         )}
       </p>

@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { assetBase } from "./assets";
 import { dimensions, itemTitle, label, type Model } from "./catalog";
 import { objectModels, objectType } from "./objectTypes";
+import { modelInfo } from "./modelInfo";
 import { varieties } from "./produce";
 import { Link, useStudio } from "./ui";
 
@@ -113,6 +114,7 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
       <div className="variety-grid model-strip" ref={list} onScroll={measure}>
         {models.map((item) => {
           const name = itemTitle(item);
+          const info = modelInfo[item.name];
           const extended = item.quality?.status !== "active";
           const description =
             name + (extended ? " · Extended" : "") + " · " + dimensions(item);
@@ -137,6 +139,7 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
                 alt=""
               />
               <span>{name}</span>
+              {info?.state === "packaged" && <small>{info.shape}</small>}
               {extended && <small className="model-status">Extended</small>}
               <small>{item.size.map(Math.round).join(" × ")} mm</small>
             </Link>

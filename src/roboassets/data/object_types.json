@@ -10,7 +10,20 @@
   "objects": {
     "baking_mix": [
       "baking_mix",
-      "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz"
+      "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz",
+      "bread_mix_85mm"
+    ],
+    "baking_soda": [
+      "baking_soda",
+      "baking_soda_box"
+    ],
+    "barbecue_sauce": [
+      "pbr_cattlemen_s_alabama_white_bbq_sauce_0_5_gal",
+      "pbr_cattlemen_s_smoky_base_bbq_sauce_1_0_gal",
+      "pbr_cattlemen_s_kansas_city_classic_bbq_sauce_1_0_gal",
+      "pbr_cattlemen_s_original_base_bbq_sauce_1_0_gal",
+      "pbr_cattlemen_s_texas_smoky_bbq_sauce",
+      "barbecue_squeeze_bottle"
     ],
     "bowl": [
       "bowl",
@@ -29,12 +42,48 @@
       "scan_now_designs_bowl_akita_black",
       "scan_room_essentials_bowl_turquiose",
       "scan_threshold_bead_cereal_bowl_white",
-      "scan_threshold_porcelain_serving_bowl_coupe_white"
+      "scan_threshold_porcelain_serving_bowl_coupe_white",
+      "latte_bowl",
+      "matcha_chawan",
+      "blanda_bamboo",
+      "daggaster_bowl"
     ],
     "breakfast_cereal": [
       "cereal",
       "total_cereal_box",
-      "scan_vans_cereal_honey_nut_crunch_11_oz_box"
+      "scan_vans_cereal_honey_nut_crunch_11_oz_box",
+      "corn_flakes_85mm",
+      "granola_box_85mm",
+      "rice_cereal_85mm",
+      "pbr_catalina_crunch_apple_cinnamon_granola",
+      "pbr_catalina_crunch_peanut_butter_cereal",
+      "pbr_catalina_crunch_strawberry_strudel_with_strawberries",
+      "pbr_catalina_crunch_apple_turnover_with_apples_cereal",
+      "pbr_catalina_crunch_vanilla_almond_granola",
+      "pbr_catalina_crunch_peanut_butter_granola",
+      "pbr_catalina_crunch_honey_cashew_granola",
+      "pbr_catalina_crunch_blueberry_muffin_with_blueberries_ce",
+      "pbr_magic_spoon_cinnamon_crunch_cereal",
+      "pbr_magic_spoon_strawberry_cheesecake_cereal",
+      "pbr_magic_spoon_cookies_and_cream_cereal",
+      "pbr_magic_spoon_fruity_cereal",
+      "pbr_magic_spoon_cereal_8p_classic_marshmallow_marbits_ce"
+    ],
+    "broth": [
+      "pbr_kettle_fire_bison_bone_broth_16_9_oz",
+      "pbr_kettle_fire_maui_nui_venison_bone_broth_16_9_oz",
+      "pbr_kettle_fire_lemon_thyme_chicken_bone_broth_16_9oz",
+      "pbr_kettle_fire_100_grass_fed_miso_ginger_beef_bone_brot",
+      "pbr_kettle_fire_low_sodium_vegetable_cooking_broth_32oz",
+      "pbr_kettle_fire_reduced_sodium_beef_bone_broth_16_9_oz",
+      "pbr_kettle_fire_reduced_sodium_chicken_bone_broth_16_9_o",
+      "pbr_kettle_fire_chicken_bone_broth_16_9_oz",
+      "pbr_kettle_fire_regenerative_beef_bone_broth_16_9_oz",
+      "pbr_kettle_fire_grass_fed_beef_bone_broth_16_9oz",
+      "pbr_kettle_fire_turmeric_ginger_chicken_bone_broth_16_9",
+      "pbr_kettle_fire_chipotle_beef_bone_broth_16_9_oz",
+      "pbr_kettle_fire_mushroom_chicken_bone_broth_16_9_oz",
+      "vegetable_stock_60mm"
     ],
     "butter_dish": [
       "butter_dish",
@@ -48,10 +97,50 @@
       "cake_pan_410mm",
       "scan_chef_style_round_cake_pan_9_inch_pan"
     ],
+    "canned_fish": [
+      "salmon_tin_76mm",
+      "sardine_tin_76mm",
+      "tuna_tin"
+    ],
+    "canned_fruit": [
+      "fruit_tin_76mm",
+      "peach_tin_76mm",
+      "pineapple_tin"
+    ],
+    "canned_legumes": [
+      "beans_tin",
+      "black_beans_tin",
+      "chickpea_tin_76mm"
+    ],
+    "canned_soup": [
+      "soup_tin",
+      "chicken_soup_tin",
+      "lentil_soup_tin",
+      "tomato_soup_tin"
+    ],
+    "canned_vegetables": [
+      "corn_tin",
+      "green_peas_tin"
+    ],
+    "casserole": [
+      "pbr_vardagen_casserole",
+      "casserole"
+    ],
+    "cheese": [
+      "cheddar_block",
+      "pbr_cheese_wedge"
+    ],
     "chocolate_drink_mix": [
       "cocoa_box",
       "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister",
-      "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count"
+      "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count",
+      "cocoa_tin"
+    ],
+    "coffee_pods": [
+      "coffee_pods_85mm",
+      "pbr_peets_l_or_chateau_blend_coffee_capsules",
+      "pbr_peets_french_roast_coffee_capsules",
+      "pbr_peets_l_or_bonjour_blend_coffee_capsules"
     ],
     "computer_keyboard": [
       "keyboard",
@@ -83,14 +172,186 @@
       "scan_razer_taipan_black_ambidextrous_gaming_mouse",
       "scan_razer_taipan_white_ambidextrous_gaming_mouse"
     ],
+    "cooking_oil": [
+      "olive_oil",
+      "chili_oil_50mm",
+      "sesame_oil_50mm",
+      "pbr_graza_drizzle_glass_6_bottles",
+      "pbr_graza_drizzle_glass_1_bottle",
+      "pbr_graza_sizzle_glass_6_bottles",
+      "pbr_frizzle_spray_graza_x_caraway"
+    ],
+    "cooking_sauce": [
+      "pbr_cholula_cochinita_pibil_cooking_sauce",
+      "pbr_momofuku_chili_crunch_sauce",
+      "pbr_momofuku_miso_ginger_sauce",
+      "pbr_momofuku_momoyaki_sauce",
+      "pbr_momofuku_sweet_sour_sauce",
+      "pbr_momofuku_sweet_spicy_sauce",
+      "teriyaki_sauce_50mm"
+    ],
+    "cup": [
+      "cup",
+      "camp_cup",
+      "coffee_beaker",
+      "juice_cup",
+      "latte_cup",
+      "sample_cup",
+      "smoothie_cup",
+      "soda_cup",
+      "tea_cup",
+      "tumbler"
+    ],
+    "dairy_milk": [
+      "whole_milk",
+      "chocolate_milk",
+      "milk_bottle"
+    ],
+    "dessert_mix": [
+      "gelatin_box",
+      "jelly_box",
+      "pudding_mix_box"
+    ],
+    "dessert_syrup": [
+      "caramel_squeeze_bottle",
+      "chocolate_squeeze_bottle"
+    ],
+    "dish_soap": [
+      "dish_soap",
+      "dishwashing_liquid_bottle"
+    ],
     "dish_sponge": [
       "sponge",
       "pbr_svampig_sponge",
       "scan_big_o_sponges_assorted_cellulose_12_pack"
     ],
+    "drinking_glass": [
+      "picardie_675",
+      "picardie_gray",
+      "picardie_1038",
+      "picardie_highball",
+      "picardie_438",
+      "picardie_3",
+      "cold_brew_glass",
+      "water_goblet"
+    ],
+    "dry_pasta": [
+      "pasta_box",
+      "macaroni_box",
+      "lasagna_box",
+      "pbr_banza_wheat_rotini_protein_pasta_6_pack",
+      "pbr_banza_wheat_penne_protein_pasta_6_pack",
+      "pbr_banza_wheat_protein_elbow_pasta_6_pack",
+      "pbr_banza_brown_rice_rotini",
+      "pbr_banza_orzo",
+      "pbr_banza_cascatelli",
+      "pbr_banza_penne"
+    ],
+    "espresso_cup": [
+      "espresso_cup",
+      "porcelain_demitasse"
+    ],
+    "flavoring_extract": [
+      "pbr_burlap_barrel_cinnamon_extract",
+      "pbr_mccormick_culinary_imitation_banana_extract_16_0_fl",
+      "pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl",
+      "pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl",
+      "pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz",
+      "pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz",
+      "pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz",
+      "pbr_mccormick_culinary_imitation_vanilla_flavor_32_0_fl",
+      "pbr_mccormick_culinary_pure_vanilla_extract_32_0_fl_oz"
+    ],
     "folding_chair": [
       "pbr_folding_chair",
       "pbr_tarno_folding_chair"
+    ],
+    "frozen_pizza": [
+      "pbr_banza_white_pizza",
+      "pbr_banza_four_cheese_pizza",
+      "pbr_banza_vegan_margherita_pizza",
+      "pbr_banza_vegan_roasted_veggie_pizza",
+      "pbr_banza_margherita_pizza",
+      "pbr_banza_roasted_veggie_pizza",
+      "pbr_banza_vegan_cheese_pizza",
+      "pbr_banza_plain_crust_pizza",
+      "frozen_pizza"
+    ],
+    "fruit_juice": [
+      "orange_juice",
+      "apple_juice",
+      "berry_juice",
+      "cranberry_carton_60mm",
+      "pineapple_juice",
+      "juice_bottle",
+      "juice_pouch",
+      "peach_nectar_60mm"
+    ],
+    "fruit_preserves": [
+      "jam_jar",
+      "strawberry_jam_jar",
+      "marmalade_jar_76mm"
+    ],
+    "frying_pan": [
+      "pbr_frying_pan",
+      "pbr_klippfisk_frying_pan",
+      "pbr_cast_iron_skillet"
+    ],
+    "ground_chili": [
+      "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz",
+      "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz"
+    ],
+    "hand_soap": [
+      "foam_soap",
+      "hand_wash"
+    ],
+    "honey": [
+      "honey_jar",
+      "honey_squeeze_bottle",
+      "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey"
+    ],
+    "hot_sauce": [
+      "hot_sauce",
+      "pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz",
+      "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0",
+      "pbr_old_bay_hot_sauce_5_0_oz",
+      "sriracha_squeeze_bottle",
+      "pbr_cholula_original_hot_sauce_12_0_fl_oz",
+      "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_23",
+      "pbr_cholula_chili_lime_hot_sauce_64_0_fl_oz",
+      "pbr_cholula_original_hot_sauce_64_0_fl_oz",
+      "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_12",
+      "pbr_cholula_green_pepper_hot_sauce_64_0_fl_oz",
+      "pbr_frank_s_redhot_pepperoncini_hot_sauce_0_5_gal"
+    ],
+    "instant_noodles": [
+      "pbr_momofuku_spicy_soy_noodles_4_packs",
+      "pbr_momofuku_sesame_miso_noodles_4_packs",
+      "pbr_momofuku_tingly_chili_noodles_4_packs",
+      "pbr_momofuku_sweet_spicy_noodles_4_packs",
+      "pbr_momofuku_soy_scallion_noodles_4_packs",
+      "noodle_box_85mm"
+    ],
+    "ketchup": [
+      "ketchup",
+      "ketchup_squeeze_bottle",
+      "pbr_french_s_tomato_ketchup_squeeze_bottle_20_0_oz"
+    ],
+    "kitchen_towel": [
+      "kitchen_towel",
+      "tea_cloth"
+    ],
+    "lemonade": [
+      "lemonade_carton_60mm",
+      "lemonade"
+    ],
+    "lunchbox": [
+      "lunchbox",
+      "divided_bento"
+    ],
+    "mayonnaise": [
+      "pbr_mccormick_mayonesa_mayonnaise_with_lime_juice_62_5_o",
+      "mayonnaise_squeeze_bottle"
     ],
     "mug": [
       "cortado_mug",
@@ -109,6 +370,25 @@
       "scan_room_essentials_mug_white_yellow",
       "scan_threshold_porcelain_coffee_mug_all_over_bead_white"
     ],
+    "mustard": [
+      "mustard_squeeze_bottle",
+      "mustard_jar_76mm",
+      "pbr_french_s_dijon_mustard_32_0_oz",
+      "pbr_french_s_stone_ground_dijon_mustard_32_0_oz",
+      "pbr_french_s_classic_yellow_mustard_105_0_oz",
+      "pbr_french_s_classic_yellow_mustard_table_top_squeeze_bo",
+      "pbr_french_s_classic_yellow_mustard_squeeze_bottle_30_0",
+      "pbr_zatarain_s_creole_mustard_8_0_lb"
+    ],
+    "nut_spread": [
+      "nut_butter",
+      "peanut_butter_jar",
+      "hazelnut_spread_jar"
+    ],
+    "olives": [
+      "green_olives_jar",
+      "olives_tin"
+    ],
     "packaged_coffee": [
       "coffee_tin",
       "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g",
@@ -116,7 +396,21 @@
       "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g",
       "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct",
       "scan_nescafe_nescafe_tc_stks_decaf_6_ct",
-      "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz"
+      "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz",
+      "coffee_can",
+      "coffee_jar_76mm",
+      "instant_coffee_jar",
+      "pbr_peets_ultra_coffee_concentrate",
+      "pbr_peets_timor_leste",
+      "pbr_peets_papua_new_guinea_wahgi_valley",
+      "pbr_peets_panama_don_bosco",
+      "pbr_peets_ethiopia_shefina_highlands",
+      "pbr_peets_middle_ground",
+      "pbr_peets_rwanda_lake_kivu",
+      "pbr_peets_breakfast_blend",
+      "pbr_peets_mexico_chiapas_altura_organic_press_pot_espres",
+      "pbr_peets_tanzania_peaberry",
+      "pbr_peets_peru_organic_del_norte"
     ],
     "packaged_snack": [
       "biscuits",
@@ -125,11 +419,46 @@
       "ritz_crackers",
       "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total",
       "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box",
-      "scan_nestle_raisinets_milk_chocolate_35_oz_992_g"
+      "scan_nestle_raisinets_milk_chocolate_35_oz_992_g",
+      "wafer_box_85mm",
+      "pbr_catalina_crunch_raspberry_chocolate_cookie_bars",
+      "pbr_catalina_crunch_sea_salt_caramel_chocolate_cookie_ba",
+      "pbr_magic_spoon_pastries_6p_frosted_strawberry_pastries",
+      "pbr_raaka_day_break"
     ],
     "packaged_tea": [
       "tea_box",
-      "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count"
+      "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count",
+      "breakfast_tea",
+      "herbal_tea_85mm",
+      "matcha_tin_76mm",
+      "tea_tin"
+    ],
+    "pasta_kit": [
+      "pbr_banza_wheat_protein_mac_and_cheese_elbows_yellow_che",
+      "pbr_banza_brown_rice_cheddar_shells",
+      "pbr_banza_vegan_deluxe_cheddar_shells",
+      "pbr_banza_deluxe_shells"
+    ],
+    "pasta_sauce": [
+      "pasta_sauce",
+      "pesto_jar_76mm"
+    ],
+    "peeler": [
+      "oxo_y_peeler",
+      "pbr_swivel_peeler"
+    ],
+    "pickles": [
+      "pickle_jar",
+      "pickled_onions_jar"
+    ],
+    "plant_milk": [
+      "oat_milk",
+      "soy_milk",
+      "almond_drink",
+      "almond_milk_60mm",
+      "coconut_milk_60mm",
+      "rice_milk_60mm"
     ],
     "plate": [
       "plate",
@@ -141,7 +470,15 @@
       "scan_room_essentials_salad_plate_turquoise",
       "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring",
       "scan_threshold_dinner_plate_square_rim_white_porcelain",
-      "scan_threshold_salad_plate_square_rim_porcelain"
+      "scan_threshold_salad_plate_square_rim_porcelain",
+      "pasta_plate",
+      "saucer"
+    ],
+    "potato_chips": [
+      "pbr_graza_hot_n_sweet_olive_oil_potato_chips",
+      "pbr_graza_zesty_caesar_olive_oil_potato_chips",
+      "pbr_graza_sea_salt_vinegar_olive_oil_potato_chips",
+      "pbr_graza_classic_sea_salt_olive_oil_potato_chips"
     ],
     "ramekin": [
       "ramekin",
@@ -149,10 +486,146 @@
       "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup",
       "scan_utana_5_porcelain_ramekin_large"
     ],
+    "rice_mix": [
+      "pbr_zatarain_s_reduced_sodium_jambalaya_mix_40_0_oz",
+      "pbr_zatarain_s_reduced_sodium_dirty_rice_mix_40_0_oz",
+      "pbr_zatarain_s_dirty_rice_mix_40_0_oz",
+      "pbr_zatarain_s_jambalaya_mix_40_0_oz",
+      "pbr_zatarain_s_creole_pilaf_mix_36_5_oz",
+      "pbr_zatarain_s_red_beans_and_rice_mix_30_0_oz"
+    ],
+    "salsa": [
+      "salsa_jar_76mm",
+      "pbr_cholula_mild_salsa_12_0_oz"
+    ],
+    "salt": [
+      "salt_box",
+      "salt_jar",
+      "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz",
+      "pbr_mccormick_culinary_fine_grind_mediterranean_style_se"
+    ],
+    "saucepan": [
+      "pbr_ikea_365_saucepan",
+      "pbr_klippfisk_saucepan",
+      "pbr_middagsmat_steel_saucepan",
+      "saucepan"
+    ],
+    "seasoning_blend": [
+      "pbr_lawry_s_hot_seasoned_salt_3_5_oz",
+      "pbr_lawry_s_salt_free_17_seasoning_20_0_oz",
+      "pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz",
+      "pbr_lawry_s_seasoned_pepper_10_3_oz",
+      "pbr_old_bay_crab_cake_classic_seasoning_mix_5_0_lb",
+      "pbr_lawry_s_seasoning_salt_vinegar_20_0_oz",
+      "pbr_mccormick_culinary_garlic_salt_41_25_oz",
+      "pbr_lawry_s_zesty_lemon_pepper_wings_seasoning_mix_20_75",
+      "pbr_lawry_s_coarse_grind_garlic_salt_with_parsley_28_0_o",
+      "pbr_lawry_s_mango_habanero_wings_seasoning_mix_21_75_oz",
+      "pbr_mccormick_culinary_lemon_pepper_seasoning_salt_7_5_l",
+      "pbr_lawry_s_seasoned_salt_5_0_lb",
+      "pbr_mccormick_culinary_traditional_seasoned_salt_4_5_lb"
+    ],
+    "seasoning_mix": [
+      "pbr_mccormick_creamy_jalapeno_spinach_dip_seasoning_mix",
+      "pbr_lawry_s_spatini_spaghetti_sauce_seasoning_mix_15_0_o",
+      "pbr_lawry_s_taco_seasoning_mix_22_0_oz",
+      "pbr_lawry_s_fajitas_seasoning_mix_8_9_oz",
+      "pbr_lawry_s_sloppy_joe_seasoning_mix_15_0_oz",
+      "pbr_lawry_s_spaghetti_sauce_seasoning_mix_12_0_oz",
+      "pbr_lawry_s_chili_seasoning_mix_5_7_oz"
+    ],
+    "seasoning_shaker": [
+      "pbr_aftonhaj_shaker",
+      "pbr_plats_steel_shaker"
+    ],
+    "snack_mix": [
+      "pbr_catalina_crunch_parmesan_garlic_snack_mix",
+      "pbr_catalina_crunch_honey_mustard_snack_mix",
+      "pbr_catalina_crunch_creamy_ranch_snack_mix",
+      "pbr_catalina_crunch_spicy_kick_snack_mix",
+      "pbr_catalina_crunch_cheddar_snack_mix",
+      "pbr_catalina_crunch_traditional_snack_mix"
+    ],
+    "soda_bottle": [
+      "pbr_jones_soda_jones_zero_root_beer_soda_12_pack",
+      "pbr_jones_soda_jones_fruit_punch_cane_sugar_soda_12_pack",
+      "pbr_jones_soda_nuka_cola_orange_rocket_bottle_edition",
+      "pbr_jones_soda_jones_zero_berry_lemonade_soda_12_pack",
+      "pbr_jones_soda_jones_special_release_fufu_berry_12_pack",
+      "pbr_jones_soda_jones_cream_soda_cane_sugar_soda_12_pack",
+      "pbr_jones_soda_jones_root_beer_cane_sugar_soda_12_pack",
+      "pbr_jones_soda_jones_orange_cream_cane_sugar_soda_12_pac",
+      "pbr_jones_soda_jones_green_apple_cane_sugar_soda_12_pack",
+      "pbr_jones_soda_jones_strawberry_lime_cane_sugar_soda_12"
+    ],
+    "soda_can": [
+      "pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12",
+      "pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot",
+      "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda",
+      "pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda",
+      "pbr_olipop_caramel_apple",
+      "pbr_olipop_pomegranate_sparkle",
+      "pbr_olipop_orange_cream",
+      "pbr_olipop_crisp_apple",
+      "pbr_olipop_classic_grape",
+      "pbr_olipop_strawberry_vanilla",
+      "pbr_olipop_vintage_cola",
+      "pbr_olipop_ginger_ale",
+      "pbr_olipop_cream_soda",
+      "pbr_olipop_classic_root_beer",
+      "pbr_olipop_citrus_rush",
+      "pbr_olipop_lemon_lime",
+      "pbr_olipop_cherry_cola",
+      "pbr_olipop_raspberry_sherbet"
+    ],
+    "soup_carton": [
+      "pbr_kettle_fire_chicken_noodle_hearty_soup",
+      "pbr_kettle_fire_broccoli_cheddar_keto_soup_16_9_oz",
+      "pbr_kettle_fire_mushroom_bisque_keto_soup_16_9_oz",
+      "pbr_kettle_fire_butternut_squash_soup_made_with_bone_bro",
+      "pbr_kettle_fire_butternut_squash_soup_made_with_bone_bro_540102",
+      "pbr_kettle_fire_body_loving_tomato_soup_made_with_bone_b"
+    ],
+    "spatula": [
+      "mercer_m35112",
+      "oxo_11280100",
+      "oxo_11281100",
+      "rubbermaid_fg1962",
+      "vollrath_52023",
+      "pbr_silicone_spatula",
+      "slotted_spatula"
+    ],
+    "spice_jar": [
+      "spice_jar",
+      "cinnamon_jar",
+      "pepper_jar",
+      "pbr_citronhaj_spice_bottle",
+      "pbr_citronhaj_spice_jar",
+      "pbr_guldfisk_spice_jar",
+      "pbr_mccormick_culinary_shaker_grind_black_pepper_16_0_oz"
+    ],
+    "spice_mill": [
+      "pbr_citronhaj_spice_mill",
+      "pbr_ikea_365_ihardig_pepper_mill",
+      "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz",
+      "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz"
+    ],
+    "spiced_sugar": [
+      "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink",
+      "pbr_burlap_barrel_pumpkin_spice_sugar"
+    ],
+    "spoon": [
+      "pbr_knorrhane_cooking_spoon",
+      "pbr_knorrhane_spoon"
+    ],
     "stapler": [
       "desktop_stapler",
       "tot_mini_stapler",
       "prop_vintage_stapler"
+    ],
+    "stockpot": [
+      "pbr_stainless_stockpot",
+      "pbr_annons_lidded_pot"
     ],
     "stool": [
       "camp_stool",
@@ -169,6 +642,33 @@
       "pbr_stackholmen_sling_stool",
       "pbr_rudstorp_screw_stool",
       "pbr_muskan_storage_stool"
+    ],
+    "storage_tin": [
+      "pbr_aftonhaj_swing_tin",
+      "pbr_blomning_coffee_tin"
+    ],
+    "sugar": [
+      "sugar_box",
+      "sugar_jar",
+      "brown_sugar"
+    ],
+    "tongs": [
+      "pbr_serving_tongs",
+      "toast_tongs"
+    ],
+    "wing_sauce": [
+      "pbr_frank_s_redhot_garlic_parmesan_wing_sauce_dip_0_5_ga",
+      "pbr_frank_s_redhot_garlic_buffalo_wings_sauce_0_5_gal"
+    ],
+    "wrapped_chocolate": [
+      "pbr_raaka_maple_date_oat",
+      "pbr_raaka_double_chocolate_chip",
+      "pbr_raaka_apple_chai",
+      "pbr_raaka_raspberry_waffle_crunch",
+      "pbr_raaka_strawberry_cream",
+      "pbr_raaka_bananas_foster",
+      "pbr_raaka_bourbon_cask_aged",
+      "chocolate_packet"
     ]
   },
   "produce": {

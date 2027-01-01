@@ -15,9 +15,12 @@ import trimesh
 from export_parts import ROOT, contacts
 
 import roboassets as ra
+from roboassets import captures
+from roboassets.collection.daily import PACKS
 
 folder = ROOT / "studio/public/catalog"
 packets = folder / "0.21.0"
+GROCERIES = frozenset(PACKS["groceries200"])
 
 
 def check(name):
@@ -60,16 +63,37 @@ def check(name):
         stock = ra.ParallelGrip().bind(model)
     except ValueError:
         stock = None
+    narrow_package = False
     if stock:
         row["before_mm"] = round(gap([stock.left, stock.right]), 5)
         if row["before_mm"] <= 1:
-            return done("stock within 1 mm")
+            # A wide printed face can hide a far shorter front-to-back grip.
+            narrow_package = (
+                name in GROCERIES
+                and not stock.fits
+                and 2 * min(part.half[:2]) <= stock.jaws.opening
+            )
+            if not narrow_package:
+                return done("stock within 1 mm")
     v = (m.triangles - part.center) / part.half
+    if narrow_package:
+        # A float32 face at the exact box limit can round just past ±1.
+        # Reject larger discrepancies and check the final pair on the original mesh.
+        if np.max(np.abs(v)) > 1 + 1e-6:
+            return done("package bounds mismatch")
+        v = np.clip(v, -1, 1)
     axes = [1, 0, 2] if part.half[1] < part.half[0] else [0, 1, 2]
     size_ratio = part.half[axes[0]] / part.half[axes[1]]
+    # On the packages, target the middle of the broad faces. Searching for
+    # extrema also finds protruding pods on the lower edges of capsule boxes.
     try:
         pair = (
-            contacts(v[:, :, axes].copy(), bounded=True, long_axis_penalty=1 - size_ratio)[:, axes]
+            contacts(
+                v[:, :, axes].copy(),
+                bounded=True,
+                long_axis_penalty=1 - size_ratio,
+                center_only=narrow_package,
+            )[:, axes]
             .clip(-1, 1)
             .round(8)
         )
@@ -85,6 +109,8 @@ def check(name):
         + tuple(sites),
     )
     trial = ra.ParallelGrip().bind(corrected)
+    if narrow_package and not trial.fits:
+        return done("stock within 1 mm")
     error = gap([trial.left, trial.right])
     row.update(after_mm=round(error, 6), span_mm=round(trial.span * 1000, 4))
     if not error <= 0.01:
@@ -92,7 +118,8 @@ def check(name):
     saved = ra.ggg.dumps(corrected, inline=True)
     assert ra.ggg.loads(saved) == corrected
     row["corrected_sha256"] = sha256(saved).hexdigest()
-    return done("surface pair", [part.name, *pair.tolist()])
+    result = "narrow package" if narrow_package else "surface pair"
+    return done(result, [part.name, *pair.tolist()])
 
 
 def variant_candidates():
@@ -104,7 +131,7 @@ def variant_candidates():
         keys.update(ids)
     for name in sorted(keys):
         # The older review sets below also cover some unannotated products.
-        if name.startswith("scan_") or ra.catalog_status(name) != "active":
+        if name in captures.MODELS or ra.catalog_status(name) != "active":
             continue
         try:
             ra.ParallelGrip().bind(ra.load(name))

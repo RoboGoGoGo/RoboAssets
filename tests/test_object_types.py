@@ -36,6 +36,36 @@ def test_registry_is_unambiguous_and_resolves_across_families():
     assert ra.model_alternatives("tomato_juice") == ()
 
 
+def test_all_grouped_models_have_studio_metadata_without_duplicating_kitchen_stock():
+    from examples.export_kitchen_items import DESTINATION, OTHER_MODELS, catalog_items
+    from roboassets.model_info import item_info
+
+    stock = json.loads(DESTINATION.read_bytes())
+    other = json.loads(OTHER_MODELS.read_bytes())
+    assert not stock.keys() & other.keys()
+    assert other == catalog_items(stock)
+    registry = json.loads(files("roboassets").joinpath("data/object_types.json").read_text())
+    for kind, names in (registry["produce"] | registry["objects"]).items():
+        for name in names:
+            info = stock[name] if name in stock else other[name]
+            assert info["object_type"] == kind
+            if name in stock and kind in registry["produce"]:
+                # Stock fruit uses L1, including the additional lime and plum sites.
+                assert info == item_info(ra.load(name, fidelity="L1"))
+            else:
+                assert info == ra.model_info(name)
+
+
+def test_imported_box_proxies_are_excluded_by_grip_even_for_extended_members():
+    key = "prop_vintage_stapler"
+    assert key in ra.variants_for("stapler", include_extended=True)
+    assert key not in ra.variants_for("stapler", grasp_mm=(0, 85), include_extended=True)
+    info = ra.model_info(key)
+    assert info["scan"]["license"] == "CC0 1.0"
+    assert info["scan"]["credit"] == "Mateusz Sadek"
+    assert "grip_width_mm" not in info
+
+
 def test_vary_one_kind_at_a_time_and_save_the_actual_choices():
     base = ra.kitchen_recipe(706812, template="townhouse_bar", size="standard", density="everyday")
     saved = json.loads(json.dumps(base))

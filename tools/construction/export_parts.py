@@ -46,14 +46,15 @@ def digest(data):
 
 
 @njit(cache=True)
-def contacts(tris, bounded=False, long_axis_penalty=0.0):
+def contacts(tris, bounded=False, long_axis_penalty=0.0, center_only=False):
     # Raycast through both horizontal axes. Prefer separated surface contacts near
     # the center of the support envelope. Never place a site in an empty hole.
     best = -1.0e9
     pair = np.zeros((2, 3))
-    for axis in range(2):
-        for i in range(-8, 9):
-            for j in range(-8, 9):
+    radius = 0 if center_only else 8
+    for axis in range(1 if center_only else 2):
+        for i in range(-radius, radius + 1):
+            for j in range(-radius, radius + 1):
                 x = i / 9 + 0.00011
                 y = j / 9 + 0.00027
                 lo = 2.0

@@ -175,8 +175,8 @@
     "density": "everyday"
   },
   "coffee_beaker": {
-    "seed": 323398,
-    "slot": "coffee_beaker",
+    "seed": 402945,
+    "slot": "dishwasher__basket_1__m110_90",
     "density": "everyday"
   },
   "coffee_can": {
@@ -1165,8 +1165,8 @@
     "density": "everyday"
   },
   "peanut_butter_jar": {
-    "seed": 312620,
-    "slot": "honey_jar",
+    "seed": 316866,
+    "slot": "nut_butter",
     "density": "everyday"
   },
   "pepper_jar": {
@@ -1590,8 +1590,8 @@
     "density": "everyday"
   },
   "sugar_box": {
-    "seed": 14844,
-    "slot": "crackers",
+    "seed": 357867,
+    "slot": "sugar_jar",
     "density": "everyday"
   },
   "sugar_jar": {

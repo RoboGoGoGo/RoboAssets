@@ -3,7 +3,9 @@
 from math import dist
 
 from . import captures
+from .collection.daily import MODELS as PRODUCTS
 from .collection.pans import PANS, SKILLET
+from .collection.parts import STOCK
 from .fresh import alternatives, specimen_info
 from .glassware import PICARDIE
 from .grip import _opposing_grasp, _variant_contacts
@@ -89,15 +91,47 @@ def model_info(name, *, variant=None):
 def _scan_info(key):
     """Source details travel with the selected item, including exports."""
     spec = captures.MODELS[key]
+    polyhaven = key.startswith("prop_")
     return {
         "name": DETAILS.get(key, {}).get("name", spec["name"]),
         "source": spec["source"],
         "credit": spec["credit"],
-        "license": "CC BY 4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "license": "CC0 1.0" if polyhaven else "CC BY 4.0",
+        "license_url": (
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+            if polyhaven
+            else "https://creativecommons.org/licenses/by/4.0/"
+        ),
         "sha256": spec["sha256"],
         "pack": spec["pack"],
         "contact": "solid_box",
+    }
+
+
+def _package_info(name):
+    """Describe the package geometry and palette, independent of the retailer's pack count."""
+    item = PRODUCTS.get(name)
+    if not item or item.pack != "groceries200":
+        return {}
+    shape = {
+        "bar": "wrapped bar",
+        "capsule": "capsule box",
+        "oil": "glass bottle",
+        "pizza": "pizza box",
+        "sauce": "long-neck bottle",
+        "soda": "crown-cap bottle",
+        "squeeze": "squeeze bottle",
+        "tea": "box",
+    }.get(item.form, item.form)
+    # The bottle body in collection.packaged uses tinted glass for oil.
+    color = STOCK["tea"][0] if item.form == "oil" else item.coat
+    return {
+        "state": "packaged",
+        "shape": shape,
+        "color": "#" + color,
+        "accent_color": "#" + item.accent,
+        "brand": item.brand,
+        "label": item.label.strip(),
     }
 
 
@@ -137,7 +171,8 @@ def item_info(asset):
         "movable": bool(asset.movable),
         "interactions": list(entry.interactions),
         "materials": materials,
-        **({"scan": _scan_info(asset.name)} if asset.name.startswith("scan_") else _grip(asset)),
+        **({"scan": _scan_info(asset.name)} if asset.name in captures.MODELS else _grip(asset)),
+        **_package_info(asset.name),
         **({"cookware": pan.metadata()} if pan else {}),
         **(glass.metadata(asset.radial or load(asset.name, fidelity="L1").radial) if glass else {}),
         **(

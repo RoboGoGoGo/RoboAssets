@@ -182,7 +182,9 @@ def surface_grasp(name: str) -> Asset:
 
 def _variant_contacts(asset: Asset) -> Asset:
     """Prefer reviewed mesh contacts on stock variants at either fidelity."""
-    if asset.specimen or asset.name.startswith("scan_"):
+    from . import captures
+
+    if asset.specimen or asset.name in captures.MODELS:
         return asset
     contacts = _surface_pairs().get(asset.name)
     return _with_contacts(asset, contacts) if contacts else asset

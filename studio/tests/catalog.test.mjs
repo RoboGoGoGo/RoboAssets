@@ -1433,6 +1433,18 @@ test("object types span families without merging designs or admitting lookalikes
   assert(
     ids({ object: "stapler", reuse: "all" }).includes("prop_vintage_stapler"),
   );
+  assert.equal(ids({ object: "soda_can" }).length, 18);
+  assert.equal(ids({ object: "soda_bottle" }).length, 10);
+  assert.equal(
+    ids({ q: "crown-cap bottle", object: "soda_bottle" }).length,
+    10,
+  );
+  assert(!ids({ object: "soda_can" }).some((id) => id.includes("graza")));
+  assert(
+    ids({ q: "capsule box", object: "coffee_pods" }).includes(
+      "pbr_peets_french_roast_coffee_capsules",
+    ),
+  );
 });
 
 test("varieties resolve by key or search without changing the catalog ID", () => {

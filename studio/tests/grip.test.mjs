@@ -7,6 +7,7 @@ import { gripTarget, simulateGrip } from "../src/grip.ts";
 import { gripPads } from "../src/gripPads.ts";
 import { vector } from "../src/geometry.ts";
 import products from "../data/product-checks.json" with { type: "json" };
+import { modelInfo } from "../src/modelInfo.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
 const items = new Map(catalog.items.map((i) => [i.name, i]));
@@ -129,7 +130,7 @@ import { surfaceModel, surfaceGGG } from "../src/surfaceGrasps.ts";
 import pairs from "../../src/roboassets/data/surface-grasps.json" with { type: "json" };
 
 test("mesh contacts support guided lifts and editable GGG without modifying stock", () => {
-  assert.equal(Object.keys(pairs).length, 1727);
+  assert.equal(Object.keys(pairs).length, 1813);
   for (const [name, [part, left, right]] of Object.entries(pairs)) {
     const { native } = JSON.parse(
       readFileSync(`public/catalog/${catalog.version}/${name}.json`),
@@ -150,4 +151,33 @@ test("mesh contacts support guided lifts and editable GGG without modifying stoc
     assert.deepEqual(text.inline.asset, JSON.parse(JSON.stringify(fixed)));
     assert.deepEqual(model, JSON.parse(inflateSync(data.subarray(6))).asset);
   }
+});
+
+test("the release and the grip test agree on every grocery, including acceleration", () => {
+  const counts = { blocked: 0, holding: 0, slipping: 0 };
+  for (const info of Object.values(modelInfo)) {
+    if (info.state !== "packaged") continue;
+    const { native } = JSON.parse(
+      readFileSync(`public/catalog/${catalog.version}/${info.model}.json`),
+    );
+    const raw = JSON.parse(
+      inflateSync(Buffer.from(native, "base64").subarray(6)),
+    );
+    const model = surfaceModel(raw.asset);
+    const proxy = dropProxy(items.get(info.model), { model, joints: [] });
+    const grip = gripTarget(model, proxy);
+    assert.ok(Math.abs(grip.span * 1000 - info.grip_width_mm) < 0.00051);
+    const { frames, liftForce } = simulateGrip(grip, settings);
+    const state = frames[280].state;
+    counts[state]++;
+    if (state === "blocked") assert.equal(liftForce, Infinity);
+    else if (state === "slipping") {
+      const force = Math.ceil(liftForce);
+      assert.equal(force, 11);
+      const retry = simulateGrip(grip, { ...settings, force });
+      assert.equal(retry.frames[280].state, "holding");
+      assert.equal(retry.frames.at(-1).state, "released");
+    } else assert.ok(liftForce <= settings.force);
+  }
+  assert.deepEqual(counts, { blocked: 32, holding: 164, slipping: 4 });
 });

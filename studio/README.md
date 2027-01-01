@@ -67,7 +67,7 @@ Search for [textured PBR](http://127.0.0.1:3019/?q=textured+pbr&sort=latest) to 
 
 In the [kitchen designer](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&swap.apple=plum&pick.tomato=roma), use **Swap an object** to change one placement. Search by item, material or location. **Fresh produce** selects a fitting variety. [Replay a saved room in Python or RoboScenario](../docs/kitchen-swaps.md).
 
-After changing the stock or placements, run `python examples/export_kitchen_studio.py` and `python examples/export_kitchen_items.py` from the repository root. The room bundle retains full transforms, physical supports and moving carriers. The inventory index provides the model dimensions, estimated mass and product references. Refresh the variety library with `python examples/export_fresh.py` when changing whole produce.
+After changing the stock or placements, run `python examples/export_kitchen_studio.py` from the repository root. The room bundle retains full transforms, physical supports and moving carriers. Run `python examples/export_kitchen_items.py` and `python examples/export_model_kitchens.py` after changing stock or object types. They publish the physical metadata for stock and other grouped models, plus the full-size kitchen links. Refresh the variety library with `python examples/export_fresh.py` when changing whole produce.
 
 Compare the [16 loose ingredients for sorting](http://127.0.0.1:3019/?collection=products&family=produce&action=sort). Select the fig and chestnut mushroom to compare their grasp heights at the same 48 mm width.
 
