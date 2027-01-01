@@ -27,7 +27,9 @@ pytestmark = pytest.mark.skipif(
         "pbr_olipop_classic_grape",
         "pbr_balloon_whisk",
         "pbr_cast_iron_skillet",
+        *(k for k in ra.models_for("mug") if k.startswith("pbr_")),
         "pbr_stamling_dish_rack",
+        "pbr_svampig_sponge",
         "pbr_yamazaki_paper_towel_dispenser_steel_wood",
     ],
 )

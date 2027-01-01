@@ -9,6 +9,7 @@ type Article = {
   size_source: string;
   mass_g: number;
   mass_source: string;
+  grip_sites?: string[];
   grip_width_mm?: number;
   grip_height_mm?: number;
   grip_points_mm?: number[][];
@@ -147,7 +148,18 @@ export function stockRoom(
       carrier: slot.carrier,
       support: slot.support,
     });
-    return { ...(ix < 0 ? row : choices[ix]), swappable: true };
+    const chosen = ix < 0 ? row : choices[ix];
+    // This counter position has five lateral offsets. Each replacement
+    // supplies its own setback and handle direction at the selected X.
+    if (ix >= 0 && row.name === "cortado_mug") {
+      const [, y, z] = chosen.center;
+      return {
+        ...chosen,
+        center: [row.center[0], y, z] as typeof row.center,
+        swappable: true,
+      };
+    }
+    return { ...chosen, swappable: true };
   });
   return { plan: { ...layout, rows }, items, swaps };
 }

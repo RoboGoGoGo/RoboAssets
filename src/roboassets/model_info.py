@@ -5,9 +5,9 @@ from math import dist
 from . import captures
 from .collection.pans import PANS, SKILLET
 from .fresh import alternatives, specimen_info
+from .grip import _opposing_grasp, _variant_contacts
 from .library import _INDEX, catalog_status, load
 from .object_types import DETAILS, PRODUCE, models_for, object_type
-from .scene import Place
 from .selection import check_seed, fit_test, pick
 
 
@@ -58,13 +58,14 @@ def load_variant(name, key, *, fidelity=None):
         )
     if key not in models_for(kind):
         raise ValueError(f"Variant {key!r} is incompatible with {name!r}")
-    return load(key) if fidelity is None else load(key, fidelity=fidelity)
+    asset = load(key) if fidelity is None else load(key, fidelity=fidelity)
+    return _variant_contacts(asset)
 
 
 def model_info(name, *, variant=None):
     """Describe the actual selection, without constructing a room."""
     if variant is None:
-        return item_info(load(name))
+        return item_info(_variant_contacts(load(name)))
     asset = load_variant(name, variant)
     info = item_info(asset)
     info["variant"] = variant
@@ -101,12 +102,12 @@ def _scan_info(key):
 
 def _grip(asset):
     """Only publish a span when the model actually declares opposing grasp sites."""
-    names = {site.name for site in asset.sites if "grasp" in site.actions}
-    if not {"left_side", "right_side"} <= names:
+    pair = _opposing_grasp(asset)
+    if pair is None:
         return {}
-    points = Place("item", asset).interaction_points()
-    left, right = points["left_side"], points["right_side"]
+    names, left, right = pair
     return {
+        "grip_sites": list(names),
         "grip_width_mm": round(dist(left, right) * 1000, 3),
         "grip_height_mm": round(float(left[2] + right[2]) * 500, 3),
         "grip_points_mm": [[round(float(x) * 1000, 3) for x in point] for point in (left, right)],

@@ -85,7 +85,14 @@ export function ItemPanel({
     change({ ...recipe, swaps });
   }
   return (
-    <details className="stock-panel">
+    <details
+      className="stock-panel"
+      open={
+        !!initialSlot &&
+        !recipe.produce?.[initialSlot] &&
+        items.some((s) => s.name === initialSlot)
+      }
+    >
       <summary>
         Swap an object{count > 0 ? " · " + count + " pinned" : ""}
       </summary>

@@ -33,9 +33,9 @@ Python lists 18,873 free bodies. Studio treats 20 of those as articulated robot 
 
 ## Mesh contacts
 
-Studio automatically uses corrected contacts on [1,707 Active presets](reviews/surface-grasps.csv). Of those, 1,695 had at least one stock point more than 1 mm from the mesh and 12 lacked a usable pair. Choose **Surface GGG** for the stock model with corrected sites. **GGG** and `ra.load` preserve the original release. In Python, use `ra.ParallelGrip().bind(ra.surface_grasp("face_cleanser"))` after importing `roboassets as ra`. Names outside this review raise `KeyError`.
+Studio automatically uses corrected contacts on [1,727 Active presets](reviews/surface-grasps.csv). Of those, 1,715 had at least one stock point more than 1 mm from the mesh and 12 lacked a usable pair. Choose **Surface GGG** for the stock model with corrected sites. **GGG** and `ra.load` preserve the original release. In Python, use `ra.ParallelGrip().bind(ra.surface_grasp("face_cleanser"))` after importing `roboassets as ra`. Names outside this review raise `KeyError`.
 
-[Reproduce the check](../tools/construction/surface_grasps.py) with a prepared Studio catalog, NumPy, trimesh and Numba. It intersects horizontal rays with the released triangles, favors the narrow axis and verifies both resulting sites against the mesh in millimetres. All pairs are within 0.01 mm and 487 fit an 85 mm opening. Width alone cannot establish a stable hold. Mass, friction, the collision envelope and visual geometry are unchanged.
+[Reproduce the check](../tools/construction/surface_grasps.py) with a prepared Studio catalog, NumPy, trimesh and Numba. It intersects horizontal rays with the released triangles, favors the narrow axis and verifies both resulting sites against the mesh in millimetres. All pairs are within 0.01 mm and 493 fit an 85 mm opening. Width alone cannot establish a stable hold. Mass, friction, the collision envelope and visual geometry are unchanged.
 
 ## Python
 

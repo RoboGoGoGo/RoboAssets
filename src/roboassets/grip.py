@@ -13,6 +13,18 @@ _PAIRS = (("grasp_left", "grasp_right"), ("left_side", "right_side"))
 _GRAVITY = 9.81
 
 
+def _opposing_grasp(asset):
+    """Choose the same named pair for guided lifts and fit checks."""
+    names = {s.name for s in asset.sites if "grasp" in s.actions}
+    for a, b in _PAIRS:
+        if a in names and b in names:
+            sites = Place("target", asset).interaction_points()
+            left, right = sites[a], sites[b]
+            if abs(left[2] - right[2]) <= 1e-8 and dist(left, right) > 1e-6:
+                return (a, b), tuple(left), tuple(right)
+    return None
+
+
 @dataclass(frozen=True)
 class GripFrame:
     """Vertical displacements from rest, object velocity and signed pad force sum."""
@@ -62,15 +74,11 @@ class ParallelGrip:
         bodies = [p for p in asset.parts if p.collision]
         if len(bodies) != 1 or bodies[0].mass <= 0:
             raise ValueError("Expected a single massive collider")
-        sites = Place("target", asset).interaction_points()
-        for a, b in _PAIRS:
-            if a in sites and b in sites:
-                left, right = sites[a], sites[b]
-                if abs(left[2] - right[2]) <= 1e-8 and dist(left, right) > 1e-6:
-                    return GripTrial(
-                        self, bodies[0].mass, bodies[0].friction, tuple(left), tuple(right)
-                    )
-        raise ValueError("Expected distinct, level grasp sites")
+        pair = _opposing_grasp(asset)
+        if pair is None:
+            raise ValueError("Expected distinct, level grasp sites")
+        _, left, right = pair
+        return GripTrial(self, bodies[0].mass, bodies[0].friction, left, right)
 
 
 class GripTrial:
@@ -168,8 +176,20 @@ def surface_grasp(name: str) -> Asset:
     """Load a reviewed stock preset with Studio's mesh contacts, or raise KeyError."""
     from .library import load
 
-    part, left, right = _surface_pairs()[name]
-    asset = load(name)
+    contacts = _surface_pairs()[name]
+    return _with_contacts(load(name), contacts)
+
+
+def _variant_contacts(asset: Asset) -> Asset:
+    """Prefer reviewed mesh contacts on stock variants at either fidelity."""
+    if asset.specimen or asset.name.startswith("scan_"):
+        return asset
+    contacts = _surface_pairs().get(asset.name)
+    return _with_contacts(asset, contacts) if contacts else asset
+
+
+def _with_contacts(asset, contacts):
+    part, left, right = contacts
     keep = tuple(site for site in asset.sites if site.name not in _PAIRS[0])
     return replace(
         asset,

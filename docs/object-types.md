@@ -45,7 +45,7 @@ for key in ra.variants_for("mug", grasp_mm=(5, 85)):
 
 Size limits apply in local width, depth and height order in millimetres. The inclusive grip interval tests the distance between two declared contacts, which may be on a handle. Objects lacking a pair and scans with only a box proxy are excluded when filtering on grip. A payload limit in grams requires a positive mass. These checks alone cannot establish reach, grasp stability or collision clearance.
 
-Save the requested name, chosen key and asset revision to reproduce the result. A seed and ASCII placement ID select deterministically from the qualifying list, which may grow. An exact key for another type raises an error. Whole specimens default to L1 with their own contact hull. Catalog variants use the native model default. `ra.load("tomato")` continues to load the original catalog model.
+Save the requested name, chosen key and asset revision to reproduce the result. A seed and ASCII placement ID select deterministically from the qualifying list, which may grow. An exact key for another type raises an error. Whole specimens default to L1 with their own contact hull. Catalog variants use the native model default for fidelity. For reviewed models, `ra.load_variant`, `ra.model_info`, the kitchen and Studio prefer [mesh contacts](grip.md#mesh-contacts). The `grip_sites` pair names the sites that determine the grip width. Use **Surface GGG** or `ra.surface_grasp` to load the same pair. Plain **GGG** and `ra.load` preserve the original asset. `ra.load("tomato")` continues to load the original catalog model.
 
 ## In a room
 
@@ -60,6 +60,8 @@ for seed in range(3):
 ```
 
 Start each sample from the same base. The variant seed leaves the kitchen seed unchanged. Omit `slots` to sample unpinned eligible placements. Name a specific placement to vary it even if pinned. The returned recipe stores exact choices in `swaps` and `produce`. Use the recipe and matching asset revision for replay. A task controller must still check the target's grip, mass and motion. [RoboScenario](https://github.com/RoboGoGoGo/RoboScenario/blob/main/docs/produce.md) applies its own target constraints.
+
+See [mug placement and grip limits](kitchen-swaps.md#mugs) for the same selection in a kitchen.
 
 ## First review of a shared object type
 

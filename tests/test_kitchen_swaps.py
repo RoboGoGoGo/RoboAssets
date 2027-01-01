@@ -1,7 +1,11 @@
 """An inventory choice pins a full placement, independently of other household choices."""
 
 import json
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
 
+import numpy as np
 import pytest
 
 import roboassets as ra
@@ -104,14 +108,14 @@ def test_catalog_and_every_plan_agree():
 
     released = json.loads(DESTINATION.read_bytes())
     assert released == kitchen_items()
-    assert len(released) == 360
+    assert len(released) == 371
     for key, item in released.items():
         assert key == item["model"] and min(item["size_mm"]) > 0 and item["mass_g"] > 0
         assert item["movable"]
         expected = "product_spec" if key == "pbr_cast_iron_skillet" else "estimated"
         assert item["mass_source"] == expected
         assert item["size_source"] == "model_bounds"
-    assert sum("grip_width_mm" in item for item in released.values()) == 135
+    assert sum("grip_width_mm" in item for item in released.values()) == 235
     assert "grip_width_mm" not in released["dinner_fork"]
     from roboassets.kitchen_stock import supports
 
@@ -202,3 +206,29 @@ def test_support_depends_on_stock_and_placement():
     assert options["wash_sink_0"]["specimen"] is None
     assert options["wash_sink_0"]["specimens"]
     assert "produce" not in ra.kitchen_recipe(**recipe)
+
+
+def test_kitchen_grip_points_touch_the_released_mesh():
+    tm = pytest.importorskip("trimesh")
+    studio = Path(__file__).parents[1] / "studio"
+    items = json.loads((studio / "data/kitchen-items.json").read_bytes())
+    paired = {k: v for k, v in items.items() if "grip_points_mm" in v}
+    checked = set()
+    with ZipFile(studio / "public/kitchens.zip") as archive:
+        for key, record in json.loads(archive.read("index.json"))["models"].items():
+            name = record["name"]
+            if name not in paired:
+                continue
+            points = np.asarray(paired[name]["grip_points_mm"])
+            raw = archive.read(key + ".glb")
+            mesh = tm.load_scene(
+                BytesIO(raw), file_type="glb", process=False, skip_materials=True
+            ).to_mesh()
+            # GLBs use Y up and metres. Grip metadata uses Z up and mm.
+            mesh.vertices = mesh.vertices[:, [0, 2, 1]] * [1000, -1000, 1000]
+            mesh.update_faces(mesh.nondegenerate_faces(height=1e-6))
+            _, distances, _ = tm.proximity.closest_point_naive(mesh, points)
+            tolerance = 0.01 if paired[name]["object_type"] == "mug" else 1
+            assert max(distances) <= tolerance, (name, distances)
+            checked.add(name)
+    assert checked == set(paired)

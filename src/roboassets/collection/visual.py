@@ -474,7 +474,13 @@ def kitchen_surfaces(asset):
     design = DESIGNS.get(name)
     if design is None or (
         design[1] != "kitchen"
-        and name not in ("pbr_stamling_dish_rack", "pbr_yamazaki_paper_towel_dispenser_steel_wood")
+        and name
+        not in (
+            "pbr_camping_mug",
+            "pbr_stamling_dish_rack",
+            "pbr_svampig_sponge",
+            "pbr_yamazaki_paper_towel_dispenser_steel_wood",
+        )
     ):
         return {}
     recorded = name in PANS and not asset.radial and asset.parts == recorded_pan(name)[0]

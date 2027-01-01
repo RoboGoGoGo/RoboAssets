@@ -114,20 +114,32 @@ _BY_POSITION = {
 }
 
 
+def mug_yaw(places, place):
+    """Use each diner's right side, even when the original tumbler has no handle."""
+    if place.asset.name == "tea_cup" and 0.75 < place.center[2] < 0.78:
+        spreader = min(
+            (p for p in places if p.asset.name == "butter_spreader"),
+            key=lambda p: sum((a - b) ** 2 for a, b in zip(place.center, p.center, strict=True)),
+        )
+        return spreader.yaw
+    if place.asset.name in ("water_goblet", "latte_cup", "coffee_beaker"):
+        return place.yaw
+    if place.name == "cortado_mug":
+        return 0.0  # The coffee counter faces the aisle along -Y.
+    return None
+
+
 def scan_choices(places, place, load):
     role = place.asset.name
     yaw = place.yaw
+    if place.name == "cortado_mug":
+        # The deep counter admits the same four scans as a table setting.
+        role = "table_cup"
+        yaw = mug_yaw(places, place)
     if 0.75 < place.center[2] < 0.78:
         if role == "tea_cup":
             role = "table_cup"
-            # The diners sit opposite one another. Follow the matching utensil.
-            spreader = min(
-                (p for p in places if p.asset.name == "butter_spreader"),
-                key=lambda p: sum(
-                    (a - b) ** 2 for a, b in zip(place.center, p.center, strict=True)
-                ),
-            )
-            yaw = spreader.yaw
+            yaw = mug_yaw(places, place)
         elif role == "plate":
             role = "table_plate"
         elif role == "jam_jar":

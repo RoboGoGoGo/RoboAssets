@@ -25,13 +25,21 @@ def test_scans_are_explicit_and_keep_full_scale():
                 assert slot.pick(household) is slot.choices[i]
             for place in slot.choices[n:]:
                 if not place.asset.name.startswith("scan_"):
-                    assert (place.name, place.asset.name) == ("sponge", "pbr_svampig_sponge")
+                    if ra.object_type(place.asset.name) == "mug":
+                        assert place.asset == ra.load_variant(
+                            "mug", place.asset.name, fidelity="L1"
+                        )
+                    else:
+                        assert (place.name, place.asset.name) == ("sponge", "pbr_svampig_sponge")
                     continue
                 assert place.asset.name in captures.MODELS
                 assert place.asset == ra.load(place.asset.name)
-                assert place.center == slot.choices[0].center
+                x, y, z = slot.choices[0].center
+                if place.name == "cortado_mug":
+                    y += 0.025
+                assert place.center == (x, y, z)
                 seen.add(place.asset.name)
-    assert (positions, len(seen)) == (4185, 33)
+    assert (positions, len(seen)) == (4335, 33)
 
 
 def test_sample_scans_is_replayable_and_keeps_existing_pins():

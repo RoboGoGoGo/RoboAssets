@@ -118,7 +118,11 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
   }, [home, lib, layout, selection]);
   const [observer, setObserver] = useState<Observer>();
   const [stage, setStage] = useState("Parked");
-  const hasRoute = !!recipe.robot && (home || recipe.robot === "mobile_panda");
+  // The saved Panda approach is calibrated to the two sides of the original cup.
+  const mug = recipe.swaps?.cortado_mug ?? "cortado_mug";
+  const hasRoute =
+    !!recipe.robot &&
+    (home || (recipe.robot === "mobile_panda" && mug === "cortado_mug"));
   const [roof, setRoof] = useState(false);
   const [path, setPath] = useState(false);
   const [storage, setStorage] = useState(false);
@@ -233,6 +237,10 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
         .then((next) => {
           if (done || !next) return;
           loaded.current = { layout, recipe };
+          if (!hasRoute) {
+            setStage("Parked");
+            setPath(false);
+          }
           setObserver(next);
           message("");
         })
@@ -285,6 +293,7 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
     recipe,
     layout,
     arranged,
+    hasRoute,
     seed,
     template,
     size,
@@ -603,7 +612,22 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
               </button>
             </div>
           )}
-          {!home && recipe.robot === "mobile_panda" && (
+          {!home && recipe.robot === "mobile_panda" && !hasRoute && (
+            <p className="scene-help">
+              The preset Panda poses fit the Cortado mug.
+              <button
+                className="btn"
+                onClick={() => {
+                  const swaps = { ...recipe.swaps };
+                  delete swaps.cortado_mug;
+                  change({ ...recipe, swaps });
+                }}
+              >
+                Restore Cortado mug
+              </button>
+            </p>
+          )}
+          {!home && hasRoute && (
             <div className="kitchen-fields">
               <label>
                 Panda pose

@@ -125,7 +125,7 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 ### Test the physics of one asset
 
-Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,707 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
+Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,727 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
 
 Try **Grip test** on the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Press **Lift** at 10 N per jaw, then at 1 N. The first trial lifts the mallet. In the second the pads lose contact. [Compare the available tests](docs/README.md#choose-a-test) or [run the lift in Python](#test-grip-force-and-slip).
 
@@ -464,9 +464,9 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
-[Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 111 kitchen collection models, including produce, cookware and groceries.
+[Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 121 kitchen collection models, including produce, cookware and groceries.
 
-[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 354 existing catalog models can be selected individually. [Try 33 photographed products](docs/kitchen-swaps.md#photo-scans-in-a-kitchen) with `ra.sample_scans(recipe)` or **Add scans**. [See the updated cabinet and drawer choices](docs/kitchen-swaps.md#cabinet-and-drawer-choices). A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 135 models with paired grasp sites.
+[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 365 existing catalog models can be selected individually. [Try 33 photographed products](docs/kitchen-swaps.md#photo-scans-in-a-kitchen) with `ra.sample_scans(recipe)` or **Add scans**. [See the updated cabinet and drawer choices](docs/kitchen-swaps.md#cabinet-and-drawer-choices). A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 235 models with paired grasp sites. [Try a different mug at the coffee station](docs/kitchen-swaps.md#mugs).
 
 [Compare the three pans](docs/cookware.md). The front left burner accepts a cast iron skillet, frying pan or wok. Swapping one places the bowl over the burner and retains its handle clearance. See the L1 cooking depth, interior diameter, measured model bounds and reference sources in the [cookware review](docs/reviews/cookware.csv).
 

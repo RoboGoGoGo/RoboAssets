@@ -74,13 +74,13 @@ test("every independent option resolves to one existing full-size mesh", () => {
       });
     }
   }
-  assert.equal(positions, 16395);
-  assert.equal(rotations, 1565);
+  assert.equal(positions, 16545);
+  assert.equal(rotations, 1870);
   assert.deepEqual(
     new Set([...models, ...saved]),
     new Set(Object.keys(kitchenItems)),
   );
-  assert.equal(models.size, 354);
+  assert.equal(models.size, 365);
   assert.equal(saved.size, 9);
 });
 
@@ -144,7 +144,11 @@ test("resolve stock before produce and ignore stale links", () => {
   const changed = stockRoom(lib, layout, recipe.swaps);
   assert.deepEqual(changed.swaps, { apple: "plum" });
   assert.deepEqual(swapParams(changed.swaps), { "swap.apple": "plum" });
-  assert.equal(plain.items.length, 74);
+  assert.equal(plain.items.length, 75);
+  assert.equal(
+    plain.items.find((s) => s.name === "cortado_mug").options.length,
+    15,
+  );
   const at = (name) => plain.items.find((s) => s.name === name);
   assert.equal(locationName(at("apple")), "Fridge · bottom");
   assert.equal(locationName(at("soup_tin")), "Upper cabinet 3 · shelf 2");
@@ -386,8 +390,42 @@ test("each alternative follows the installed object type, including pinned scans
     "scan_big_o_sponges_assorted_cellulose_12_pack",
   ]);
   const cup = items.find((row) => row.name === "tea_cup_4");
-  assert.equal(sameTypeOptions(cup).length, 4);
+  assert.equal(sameTypeOptions(cup).length, 15);
   assert(
     sameTypeOptions(cup).every((id) => kitchenItems[id].object_type === "mug"),
   );
+});
+
+test("counter mugs retain the chosen placement without shifting other items", () => {
+  const name = "cortado_mug";
+  for (const p of lib.plans) {
+    const base = recipeFor(lib, p.seed);
+    const menu = p.inventory.find((s) => s.base.name === name);
+    assert.equal(menu.householdCount, 1);
+    assert.equal(menu.options.length, 15);
+    for (let placement = 0; placement < 5; placement++) {
+      const kitchen = arrangePlan(p, { ...base, placement, household: 249 });
+      const index = kitchen.rows.findIndex((row) => row.name === name);
+      const original = kitchen.rows[index];
+      assert.equal(lib.models[original.model].name, name);
+      const option = menu.options[(p.seed + placement) % menu.options.length];
+      const id = lib.models[option.model].name;
+      const plain = stockRoom(lib, kitchen);
+      const swapped = stockRoom(lib, kitchen, { [name]: id });
+      const replacement = swapped.plan.rows[index];
+      assert.equal(replacement.model, option.model);
+      assert.equal(replacement.yaw, option.yaw);
+      assert.deepEqual(replacement.center, [
+        original.center[0],
+        option.center[1],
+        original.center[2],
+      ]);
+      assert.equal(
+        option.center[1],
+        original.center[1] + (id === name ? 0 : 0.025),
+      );
+      swapped.plan.rows[index] = plain.plan.rows[index];
+      assert.deepEqual(swapped.plan.rows, plain.plan.rows);
+    }
+  }
 });

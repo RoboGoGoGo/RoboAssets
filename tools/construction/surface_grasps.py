@@ -95,8 +95,26 @@ def check(name):
     return done("surface pair", [part.name, *pair.tolist()])
 
 
+def variant_candidates():
+    """Check the IDs themselves, even when a review lists only a product alias."""
+    stock = json.loads((ROOT / "studio/data/kitchen-items.json").read_bytes())
+    groups = json.loads((ROOT / "src/roboassets/data/object_types.json").read_bytes())
+    keys = set(stock)
+    for ids in groups["objects"].values():
+        keys.update(ids)
+    for name in sorted(keys):
+        # The older review sets below also cover some unannotated products.
+        if name.startswith("scan_") or ra.catalog_status(name) != "active":
+            continue
+        try:
+            ra.ParallelGrip().bind(ra.load(name))
+        except ValueError:
+            continue
+        yield name
+
+
 if __name__ == "__main__":
-    names = set()
+    names = set(variant_candidates())
     for f in ("real-products", "remaining-grasps", "ikea-grasps"):
         with open(ROOT / f"docs/reviews/{f}.csv") as reader:
             for r in csv.DictReader(reader):
@@ -117,12 +135,15 @@ if __name__ == "__main__":
         open(ROOT / "docs/reviews/surface-grasps.csv", "w") as file,
     ):
         for i, (row, pts) in enumerate(pool.map(check, names, chunksize=6)):
-            if not i:
+            if row["result"] == "stock within 1 mm":
+                continue
+            if not pts:
+                raise ValueError(f"Could not verify {row['id']}: {row['result']}")
+            if not pairs:
                 out = csv.DictWriter(file, fieldnames=list(row), lineterminator="\n")
                 out.writeheader()
             out.writerow(row)
-            if pts:
-                pairs[row["id"]] = pts
+            pairs[row["id"]] = pts
             if i % 200 == 0:
                 print(i, len(pairs), flush=True)
     print(len(pairs))

@@ -24,6 +24,7 @@ DEPTH = 24 * INCH
 TOP = 36 * INCH
 CORNER = 30 * INCH
 UPPER = 54 * INCH
+_COFFEE_MUG_Y = -0.563
 
 STOCK = {
     "everyday": ("tea_tin", "sugar_jar", "tea_cup"),
@@ -226,6 +227,11 @@ _WASH = {
 }
 
 
+def _position_mug(place, placement):
+    x, y, z = place.center
+    return replace(place, center=(x - 0.013 * (placement % 5), y, z))
+
+
 def _arrange(places, stock, placement):
     # Coffee is always on the back wall. Produce follows the local preparation
     # run, including when that run is turned through a corner.
@@ -240,14 +246,19 @@ def _arrange(places, stock, placement):
                     )
                 )
         if p.name == "cortado_mug":
-            x, y, z = p.center
+            x, _, z = p.center
             for i, (item, (u, v)) in enumerate(
                 zip(STOCK[stock], ((0.08, 0.418), (-0.30, 0.258), (0.06, 0.258)), strict=True)
             ):
                 result.append(
-                    Place(f"coffee_supply_{i}", load(item, fidelity="L1"), (x + u, y + v, z))
+                    # A larger mug can sit farther back without moving the supplies.
+                    Place(
+                        f"coffee_supply_{i}",
+                        article(item),
+                        (x + u, _COFFEE_MUG_Y + v, z),
+                    )
                 )
-            p = replace(p, center=(x - 0.013 * (placement % 5), y, z))
+            p = _position_mug(p, placement)
         elif p.asset.name in ("tomato", "lemon"):
             step = placement // 5
             # Place produce on the rear strip, or directly on the cutting board.
@@ -935,7 +946,7 @@ def _layout(template, index):
 
     def add(asset, x, y, z=0, turn=0):
         if isinstance(asset, str):
-            asset = load(asset, fidelity="L1" if load(asset).movable else "L0")
+            asset = article(asset)
         k = asset.name
         counts[k] = counts.get(k, 0) + 1
         label = k if counts[k] == 1 else f"{k}_{counts[k]}"
@@ -1224,7 +1235,7 @@ def _layout(template, index):
             if kind == "coffee":
                 put("coffee_grinder", -0.157, -0.135, TOP)
                 put("espresso_beans", 0.04, -0.135, TOP)
-                put("cortado_mug", 0.13, -0.563, TOP, 2)
+                put("cortado_mug", 0.13, _COFFEE_MUG_Y, TOP, 2)
             elif kind == "prep":
                 put("cutting_board", -0.057, -0.32, TOP)
                 put("tomato", -0.12, -0.119, TOP)
@@ -1391,6 +1402,8 @@ def mug_route(places):
     if robot is None:
         raise ValueError("The mug route requires robot='mobile_panda'")
     mug = next(p for p in places if p.name == "cortado_mug")
+    if mug.asset.name != "cortado_mug":
+        raise ValueError("The preset approach requires the original cortado_mug")
     # At yaw pi the robot's local X and Y are both negated.
     goal = mug.interaction_points()["left_side"] + _grasp_offset()
     x, y, _ = robot.center
@@ -1460,7 +1473,9 @@ def contents(template, index, household, density, swaps=None):
     return tuple(result)
 
 
-def _stock_choice(place):
+def _stock_choice(place, placement):
+    if place.name == "cortado_mug":
+        place = _position_mug(place, placement)
     info = item_info(place.asset)
     if choices := slot_choices(place.asset):
         info["specimen_keys"] = [choice.key for choice in choices]
@@ -1498,7 +1513,9 @@ def kitchen_options(seed=0, **options):
             "carrier": list(slot.carrier) if slot and slot.carrier else None,
             "origin_m": list(map(float, p.center)),
             "yaw_rad": float(p.yaw),
-            "choices": [_stock_choice(q) for q in slot.options(p.asset.name)] if slot else [],
+            "choices": [_stock_choice(q, recipe["placement"]) for q in slot.options(p.asset.name)]
+            if slot
+            else [],
             "specimens": [s.metadata() for s in fruit.get(p.name, ())],
         }
     return result

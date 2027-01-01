@@ -7,10 +7,11 @@ from math import pi
 from zlib import crc32
 
 from .collection.pans import PANS
-from .kitchen_scans import scan_choices
+from .grip import _variant_contacts
+from .kitchen_scans import mug_yaw, scan_choices
 from .library import load
 from .model_info import item_info as item_info
-from .object_types import model_alternatives
+from .object_types import model_alternatives, models_for
 from .scene import Place
 
 DENSITIES = ("sparse", "tidy", "everyday", "busy", "cluttered")
@@ -140,7 +141,7 @@ _CHOCOLATE = """
 
 @lru_cache(maxsize=None)
 def article(key):
-    return load(key, fidelity="L1" if load(key).movable else "L0")
+    return _variant_contacts(load(key, fidelity="L1" if load(key).movable else "L0"))
 
 
 @dataclass(frozen=True)
@@ -316,11 +317,28 @@ def _storage(p):
 _VARIANT_SPACE_MM = {"sponge": (112, 126, 36)}
 
 
-def _variants(place):
+def _variants(places, place):
+    # Existing scans have their own clearances and box contacts. The modeled
+    # mugs use their detailed collisions and preferred grip sites.
+    yaw = mug_yaw(places, place)
+    if yaw is not None:
+        for name in models_for("mug"):
+            if name == place.asset.name or name.startswith("scan_"):
+                continue
+            asset = article(name)
+            # Turned vessels have a -Y handle. The others have a +X handle.
+            turn = pi / 2 if name in ("cortado_mug", "stoneware_diner_mug") else 0
+            mug = replace(place, asset=asset, yaw=yaw + turn)
+            if turn and place.name != "cortado_mug":
+                # These vessels put the origin on the cup axis. Center the
+                # complete footprint, including the handle, in the table space.
+                x, y = asset.bounds.mean(axis=0)[:2]
+                mug = replace(mug, center=(mug.root @ [-x, -y, 0, 1])[:3])
+            yield mug
     space = _VARIANT_SPACE_MM.get(place.asset.name)
     if space:
         for name in model_alternatives(place.asset.name):
-            asset = load(name)
+            asset = _variant_contacts(load(name))
             lo, hi = asset.bounds * 1000
             if (
                 asset.movable
@@ -401,7 +419,12 @@ def inventory(places):
             saved = (p, *saved)
         else:
             choices = (p, *choices)
-        extra = (*_variants(p), *scan_choices(places, p, load))
+        extra = (*_variants(places, p), *scan_choices(places, p, load))
+        if p.name == "cortado_mug":
+            # The original approach leaves 46.6 mm to the front edge. The
+            # replacement mugs extend as far as 62.8 mm in that direction.
+            x, y, z = p.center
+            extra = tuple(replace(q, center=(x, y + 0.025, z)) for q in extra)
         result.append(
             Slot(
                 choices + extra,

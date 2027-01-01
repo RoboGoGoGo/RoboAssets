@@ -16,7 +16,7 @@ The station controls follow the installed appliance when you shuffle the househo
 
 **Show cabinet and fridge contents** hides the hinged cabinet and refrigerator doors, including their racks. Use **Restore doors** to return to the normal view. Changing the fixture or moving the travel slider also restores the doors. This cutaway only changes the preview. The saved kitchen keeps all of its doors.
 
-Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the Onboard and Wrist cameras, mug route and grasp poses. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
+Kitchens open without a robot. Choose **Add robot** to park a Mobile Panda, tray service robot or vacuum robot. Mobile Panda enables the Onboard and Wrist cameras. The mug route and grasp poses require the original counter cup. [Swap this mug](kitchen-swaps.md#mugs) to inspect alternatives with the robot parked. **Remove robot** keeps the kitchen and its furnishings. In Python, pass `robot="mobile_panda"`, `robot="tray_service_robot"` or `robot="vacuum_robot"` to `ra.kitchen`. The generator accepts the same IDs with `--robot`.
 
 Camera observations include the ceiling, the two walls hidden in the orbit view and a short hall beyond the doorway. The windows use opaque blue glazing so RGB, depth and labels agree. In native renders, a warm overhead light casts shadows and cool fill approximates daylight. Studio also places a local light under each wall cabinet. The native renderer approximates their contribution with ambient light.
 

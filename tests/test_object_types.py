@@ -1,6 +1,7 @@
 """Semantic identity is separate from a model's design, product and placement."""
 
 import json
+from dataclasses import replace
 from importlib.resources import files
 
 import pytest
@@ -91,7 +92,11 @@ def test_variant_lookup_resolves_the_exact_model_outside_a_room():
         assert ra.variants_for(group, include_extended=True) == tuple(ids)
         assert ra.variants_for(group) == tuple(k for k in ids if ra.catalog_status(k) == "active")
         for key in ids:
-            assert ra.load_variant(group, key) == ra.load(key)
+            stock, selected = ra.load(key), ra.load_variant(group, key)
+            assert replace(selected, sites=stock.sites) == stock
+            if selected.sites != stock.sites:
+                assert selected == ra.surface_grasp(key)
+                assert selected == ra.ggg.loads(ra.ggg.dumps(selected, inline=True))
             assert ra.model_info(group, variant=key) == {**ra.model_info(key), "variant": key}
     assert ra.variants_for("sponge") == ra.variants_for("dish_sponge")
     assert ra.variants_for("granny_smith") == ("green_apple",)
