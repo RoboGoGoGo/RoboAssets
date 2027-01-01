@@ -3,9 +3,17 @@
     "action": "Serve",
     "sha256": "0356101bfdc67e83f5406ce6c546162b563ab5b179c4d48033779bc93110bc3c"
   },
+  "pbr_balloon_whisk": {
+    "action": "Whisk",
+    "sha256": "2897154226a01f45ce6c1a5c0151219eee1b365eca3ce0a14b897b46883e154b"
+  },
   "pbr_ikea_365_hjalte_soup_ladle": {
     "action": "Serve",
     "sha256": "49adc4f9d21a77e05a6db6cb16da1b1fab445056c4034f60c92127def195c737"
+  },
+  "pbr_koncis_whisk": {
+    "action": "Whisk",
+    "sha256": "627d49f13231e53d9ac258eb45499dc576a8f35c48622aa422ea13188ccd2d51"
   },
   "pbr_soup_ladle": {
     "action": "Serve",

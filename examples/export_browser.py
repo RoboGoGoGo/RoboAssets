@@ -82,7 +82,7 @@ def pack(records):
     return {"items": records, "buffers": buffers}
 
 
-def _compact_chunk(encoded):
+def _compact_chunk(encoded, *, zopfli=False):
     """Optimize the zipped cost of a base64 page, including the outer deflate pass."""
     if len(encoded) < 140:
         return encoded
@@ -108,12 +108,19 @@ def _compact_chunk(encoded):
         chunk = encode(codec.compress(raw) + codec.flush())
         if chunk != encoded and len(chunk) <= 1.4 * len(encoded) and (size := cost(chunk)) < score:
             selected, score = chunk, size
+    if zopfli:
+        from zopfli.zlib import compress
+
+        chunk = encode(compress(raw, numiterations=5))
+        if cost(chunk) < score:
+            selected = chunk
     return selected
 
 
-def compact(library, workers):
+def compact(library, workers, *, zopfli=False):
     """Spend more CPU at release time, keeping downloads and mesh precision intact."""
     from concurrent.futures import ProcessPoolExecutor
+    from functools import partial
 
     # Small GLBs reference slices of a shared page. Larger records carry a
     # compressed file directly. Shared page offsets stay in uncompressed bytes.
@@ -121,7 +128,8 @@ def compact(library, workers):
     files = [row for row in library["items"] if isinstance(row["file"], str)]
     payloads = [*buffers, *(row["file"] for row in files)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        result = pool.map(_compact_chunk, payloads, chunksize=16)
+        optimize = partial(_compact_chunk, zopfli=zopfli)
+        result = pool.map(optimize, payloads, chunksize=16)
         for i in range(len(buffers)):
             buffers[i] = next(result)
         for row, compressed in zip(files, result, strict=True):
@@ -323,12 +331,22 @@ def main():
         metavar="WORKERS",
         help="Optimize the offline ZIP using this many parallel workers",
     )
+    parser.add_argument(
+        "--zopfli", action="store_true", help="Also try slower Zopfli compression on each page"
+    )
     args = parser.parse_args()
+    if args.zopfli:
+        if args.compact is None:
+            parser.error("--zopfli requires --compact WORKERS")
+        from importlib.util import find_spec
+
+        if find_spec("zopfli") is None:
+            parser.error("Install zopfli in the release environment to use --zopfli")
     if args.compact is not None and args.compact < 1:
         parser.error("--compact needs at least one worker")
     library = pack(package())
     if args.compact is not None:
-        compact(library, args.compact)
+        compact(library, args.compact, zopfli=args.zopfli)
     data = json.dumps(library, separators=(",", ":")).replace("<", "\\u003c")
     (BUILD / "library.json").write_text(data)
     bundle()

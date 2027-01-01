@@ -4763,40 +4763,60 @@
   },
   "pbr_balloon_whisk": {
     "model": "pbr_balloon_whisk",
-    "object_type": null,
+    "object_type": "balloon_whisk",
     "family": "kitchen_essentials",
     "size_mm": [
-      69.28,
-      295.62,
-      69.28
+      66.15,
+      278.49,
+      66.49
     ],
     "size_source": "model_bounds",
-    "mass_g": 110.0,
+    "mass_g": 94.0,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "whisk"
     ],
-    "materials": [],
+    "materials": [
+      "stainless steel",
+      "rubber"
+    ],
     "grip_sites": [
       "left_side",
       "right_side"
     ],
-    "grip_width_mm": 26.0,
-    "grip_height_mm": 34.64,
+    "grip_width_mm": 21.72,
+    "grip_height_mm": 21.376,
     "grip_points_mm": [
       [
-        -13.0,
-        -65.31,
-        34.64
+        -10.86,
+        -35.967,
+        21.376
       ],
       [
-        13.0,
-        -65.31,
-        34.64
+        10.86,
+        -35.967,
+        21.376
       ]
     ],
+    "shape": "Teardrop grip with a flared cage",
+    "wires": {
+      "loops": 10,
+      "diameter_mm": 1.21,
+      "length_mm": 279.4,
+      "crown_mm": [
+        0.0,
+        139.15,
+        36.852
+      ],
+      "axis": [
+        0.0,
+        0.9961177,
+        0.08803141
+      ]
+    },
     "example": {
       "name": "OXO 11-inch Balloon Whisk",
       "source": "https://www.oxo.com/11-in-balloon-whisk.html"
@@ -7070,6 +7090,66 @@
     "example": {
       "name": "IKEA KONCIS Cheese slicer",
       "source": "https://www.ikea.com/us/en/p/koncis-cheese-slicer-stainless-steel-50596494/"
+    }
+  },
+  "pbr_koncis_whisk": {
+    "model": "pbr_koncis_whisk",
+    "object_type": "balloon_whisk",
+    "family": "bake_and_prep",
+    "size_mm": [
+      76.78,
+      303.98,
+      75.38
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 78.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "whisk"
+    ],
+    "materials": [
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 19.56,
+    "grip_height_mm": 22.433,
+    "grip_points_mm": [
+      [
+        -9.78,
+        -39.23,
+        22.433
+      ],
+      [
+        9.78,
+        -39.23,
+        22.433
+      ]
+    ],
+    "shape": "Rolled steel handle with a long balloon cage",
+    "wires": {
+      "loops": 7,
+      "diameter_mm": 1.52,
+      "length_mm": 304.8,
+      "crown_mm": [
+        0.0,
+        151.849,
+        44.072
+      ],
+      "axis": [
+        0.0,
+        0.99364905,
+        0.11252359
+      ]
+    },
+    "example": {
+      "name": "IKEA KONCIS Whisk",
+      "source": "https://www.ikea.com/us/en/p/koncis-whisk-stainless-steel-50578193/"
     }
   },
   "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {

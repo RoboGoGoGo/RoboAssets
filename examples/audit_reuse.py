@@ -133,14 +133,17 @@ def audit():
                 raise ValueError(f"Recheck the sculpted surface for {name}")
             if name not in matches:
                 coverage[name]["manual_flag"] = "previous box match"
-    # The two ladles and ice-cream scoop shared a single scaled tube recipe.
-    # Keep the repair history after the current layouts stop matching.
-    for name in ("pbr_ikea_365_hjalte_soup_ladle", "ikea_40581474", "ikea_80584512"):
-        if name not in matches:
-            coverage[name]["manual_flag"] = "previous ladle match"
-    if "ikea_80620341" not in matches:
-        # The original UPPFYLLD scoop was a scaled KNORRHANE cooking spoon.
-        coverage["ikea_80620341"]["manual_flag"] = "previous spoon match"
+    # A corrected model must not clear a product's historical review or
+    # promote its unchanged peer just because their layouts no longer match.
+    with (OUT / "earlier-layouts.csv").open() as stream:
+        recorded = set()
+        for row in csv.DictReader(stream):
+            name, peer = row["id"], row["earlier_peer"]
+            if name in recorded or peer not in coverage or name == peer or not row["manual_flag"]:
+                raise ValueError(f"Recheck the earlier layout of {name}")
+            recorded.add(name)
+            if name not in matches:
+                coverage[name]["manual_flag"] = row["manual_flag"]
     # The older review records preserve their classifications and reasons.
     # Hash the actual downloads after all subsequent replacements.
     for name, data in released_previews(coverage):

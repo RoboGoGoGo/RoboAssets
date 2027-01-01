@@ -8,13 +8,15 @@ Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?ob
 
 The group link opens all the associated IDs. The strip marks models under review as **Extended**. Groups with two to four entries also offer **Compare sizes**. Catalog status, product identity, design, preset and download ID stay independent.
 
+Select a [balloon whisk](whisks.md) by size or grip width. Its `wires` metadata describes the loop count, wire diameter, length, shaft direction and crown position. The separate dough whisk has a different function.
+
 The [cheese planes](cheese-planes.md) share a drawer slot. Compare their blade openings, handle widths and contact with a pre-cut strip.
 
 Try the [ice cream scoops](scoops.md) to select a one-piece tool or a spring-loaded release by model ID. Use the optional `mechanism` entry in `model_info` to find the L2 lever fixture.
 
 Try the [three soup ladles](ladles.md) to compare grip width, rim normal, capacity and a shared kitchen placement across different brands.
 
-The [shared index](../src/roboassets/data/object_types.json) covers 542 catalog IDs in 127 types. This includes 39 whole foods. Their 108 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
+The [shared index](../src/roboassets/data/object_types.json) covers 544 catalog IDs in 128 types. This includes 39 whole foods. Their 108 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
 
 A food name can differ from its catalog ID. For example, `ra.load_variant("bell_pepper", "red_bell")` builds [a red bell pepper](fresh-stock.md#bell-peppers) with `name="pbr_bell_pepper"` and `specimen="red_bell"`. The key and catalog ID together identify the exact asset.
 
@@ -83,7 +85,7 @@ Save the requested name, chosen key and asset revision to reproduce the result. 
 
 Use **View in kitchen** on a stock model such as the [blue mug](http://localhost:3019/?id=pbr_gladelig_blue_mug) or the [fork](http://localhost:3019/?id=dinner_fork). Studio opens a furnished room and pins that exact ID at a compatible placement. **View in Models** opens the selected item in another tab, keeping the kitchen untouched. A fresh item opens on its selected variety.
 
-The [example index](../studio/data/model-kitchens.json) contains 329 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
+The [example index](../studio/data/model-kitchens.json) contains 330 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
 
 [Focus on a sponge in Studio](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Expand **Swap an object** and use **Next dish sponge variant**. Kitchen Designer offers the full-size models that fit at this placement. **Restore item** returns to the household model. [**Model variants**](kitchen-swaps.md#shuffle-within-each-type) switches varieties, including tomatoes on the cutting board. **Save recipe** preserves the exact choices.
 

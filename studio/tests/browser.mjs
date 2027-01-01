@@ -944,6 +944,7 @@ try {
   for (const [id, action, final] of [
     ["ikea_40581474", "Serve", "109.375"],
     ["picardie_highball", "Pour", "225.125"],
+    ["pbr_koncis_whisk", "Whisk", "41.5%"],
   ]) {
     await view(id, water);
     const archive = "/water/" + id + ".zip";

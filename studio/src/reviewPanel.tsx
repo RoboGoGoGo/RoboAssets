@@ -180,6 +180,7 @@ export function ReviewNote({
   const peer = note?.peer && catalog.byName.get(note.peer);
   const preset = note?.preset && catalog.byName.get(note.preset);
   const active = item.quality?.status === "active";
+  const oldLayout = note?.reviewRevision && note.delta !== undefined;
   const family = { reuse: reason, family: item.family };
   return (
     <section
@@ -188,7 +189,11 @@ export function ReviewNote({
     >
       <h2>
         {active ? "Active" : "Extended"} ·{" "}
-        {note?.reviewRevision ? "Earlier preview comparison" : reasons[reason]}
+        {oldLayout
+          ? "Earlier geometry comparison"
+          : note?.reviewRevision
+            ? "Earlier preview comparison"
+            : reasons[reason]}
       </h2>
       {active && (
         <p>
@@ -226,9 +231,11 @@ export function ReviewNote({
         </label>
       )}
       <p>
-        {note?.reviewRevision
-          ? "Earlier previews were similar. These images show the updated models."
-          : note?.finding || holds[reason]}
+        {oldLayout
+          ? "Earlier versions shared a part layout. These images show the current models."
+          : note?.reviewRevision
+            ? "Earlier previews were similar. These images show the updated models."
+            : note?.finding || holds[reason]}
       </p>
       {note?.recipeCount && (
         <p>{format(note.recipeCount)} models share this construction method.</p>
@@ -253,22 +260,24 @@ export function ReviewNote({
       {peer && preset && (
         <>
           <p>
-            {note.iou !== undefined
-              ? (note.reviewRevision
-                  ? "Original preview silhouette"
-                  : reason === "preview"
-                    ? "Preview silhouette"
-                    : "Scan surface") +
-                " overlap " +
-                format(note.iou * 100) +
-                "%"
-              : note.delta === 0
-                ? "The parts have the same layout after resizing both models to the same dimensions."
-                : "Largest difference in part layout after resizing both models to the same dimensions · " +
-                  (note.delta! < 0.00005
-                    ? "<0.005"
-                    : format(note.delta! * 100)) +
-                  "%"}
+            {oldLayout
+              ? "The earlier models matched after scaling to the same dimensions."
+              : note.iou !== undefined
+                ? (note.reviewRevision
+                    ? "Original preview silhouette"
+                    : reason === "preview"
+                      ? "Preview silhouette"
+                      : "Scan surface") +
+                  " overlap " +
+                  format(note.iou * 100) +
+                  "%"
+                : note.delta === 0
+                  ? "The parts have the same layout after resizing both models to the same dimensions."
+                  : "Largest difference in part layout after resizing both models to the same dimensions · " +
+                    (note.delta! < 0.00005
+                      ? "<0.005"
+                      : format(note.delta! * 100)) +
+                    "%"}
           </p>
           <div className="review-pair">
             {[preset, peer].map((model) => (

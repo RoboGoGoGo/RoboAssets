@@ -64,7 +64,8 @@ class LiquidScene:
     The outside volume includes liquid in flight. Positions of bodies are in world
     coordinates. Particle positions are relative to the lower grid corner.
     An L1 soup ladle can share the grid with L3 vessels. Its contents are
-    counted first when the ladle is dipped into another vessel.
+    counted first when the ladle is dipped into another vessel. An L1
+    balloon whisk can move through the liquid without holding a volume.
 
     Pass spacing=ParticleSpacing() for small vessels where particles can accumulate
     on the same grid nodes over a long hold. The default spacing pass gently
@@ -85,6 +86,7 @@ class LiquidScene:
         from robophysics.rigid import Body
 
         from .collection.ladle_contact import LADLES, Cavity
+        from .collection.whisks import WHISKS
         from .scene import _unique
 
         self.places = _unique(places)
@@ -103,8 +105,13 @@ class LiquidScene:
                 self._vessels.append(i)
             elif place.asset.name in LADLES:
                 self._ladles[i] = Cavity(place.asset)
+            elif place.asset.name in WHISKS and place.asset.compound:
+                from .collection.tool_contact import scale
+
+                if scale(place.asset) is None:
+                    raise ValueError("Expected a balloon whisk with wire contacts")
             else:
-                raise ValueError("Expected L3 vessels or L1 soup ladles")
+                raise ValueError("Expected L3 vessels, L1 soup ladles or L1 balloon whisks")
             proxy = next(p for p in place.asset.parts if p.collision)
             frame, solid = body_frame(place.asset)
             transform = place.root @ frame

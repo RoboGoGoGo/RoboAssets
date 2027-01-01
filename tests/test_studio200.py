@@ -146,6 +146,8 @@ def test_contact_and_reset(name):
     expected = {"left_side", "right_side"}
     if name == "pbr_koncis_cheese_plane":
         expected.add("blade")
+    if name in {"pbr_balloon_whisk", "pbr_koncis_whisk"}:
+        expected.add("crown")
     assert set(start) == expected
     world = ra.make_world([obj])
     world.step(steps=150)

@@ -89,6 +89,7 @@ export function waterSurface(
     | "quantum"
     | "particles"
     | "levels"
+    | "changedSides"
   >,
 ) {
   const lo = [Infinity, Infinity, Infinity],
@@ -123,6 +124,23 @@ export function waterSurface(
   geometry.setAttribute("position", pos);
   geometry.setAttribute("normal", norm);
   geometry.setIndex(face);
+  // The whisk replay labels particles by the half of the upright bowl
+  // where they started. Interpolate that label at each surface crossing
+  // with the same kernel as density. Other replays need no color buffer.
+  const tracer = data.changedSides
+    ? {
+        initial: data.points(0),
+        density: new Float32Array(size),
+        sum: new Float32Array(capacity),
+        colors: new T.BufferAttribute(
+          new Float32Array(capacity * 3),
+          3,
+        ).setUsage(T.DynamicDrawUsage),
+        left: new T.Color(0x185ba0),
+        right: new T.Color(0x7ce8e1),
+      }
+    : undefined;
+  if (tracer) geometry.setAttribute("color", tracer.colors);
   const weight = new Uint8Array(capacity);
   const a = new Float32Array(6),
     b = new Float32Array(6),
@@ -154,11 +172,20 @@ export function waterSurface(
     if (Math.abs(d) === 1) x += Math.sign(d) * t;
     else if (Math.abs(d) === width) y += Math.sign(d) * t;
     else z += Math.sign(d) * t;
+    const tone = tracer
+      ? ((1 - t) * tracer.density[i] + t * tracer.density[i + d]) / level
+      : 0;
     if (d < 0) i += d;
     const s = vertex(i, x, y, z);
     const t1 = vertex(i - u, x, y, z);
     const t2 = vertex(i - u - v, x, y, z);
     const t3 = vertex(i - v, x, y, z);
+    if (tracer) {
+      tracer.sum[s] += tone;
+      tracer.sum[t1] += tone;
+      tracer.sum[t2] += tone;
+      tracer.sum[t3] += tone;
+    }
     if (indices + 6 > f.length) throw Error("Water display index overflow.");
     f[indices++] = s;
     f[indices++] = t1;
@@ -195,6 +222,7 @@ export function waterSurface(
   }
   function sample(frame: number) {
     density.fill(0);
+    tracer?.density.fill(0);
     const xyz = data.points(frame);
     let total = 0;
     for (let i = 0; i < xyz.length; i += 3) {
@@ -207,6 +235,7 @@ export function waterSurface(
       kernel(a, x - xx);
       kernel(b, y - yy);
       kernel(c, z - zz);
+      const side = tracer ? (Math.sign(tracer.initial[i]) + 1) / 2 : 0;
       const start = xx - 2 + (yy - 2) * width + (zz - 2) * area;
       for (let k = 0; k < 6; k++) {
         for (let j = 0; j < 6; j++) {
@@ -215,6 +244,7 @@ export function waterSurface(
           for (let m = 0; m < 6; m++) {
             const before = density[s + m];
             density[s + m] += w * a[m];
+            if (tracer) tracer.density[s + m] += side * w * a[m];
             if (before < minimum && density[s + m] >= minimum)
               occupied[total++] = s + m;
           }
@@ -235,6 +265,7 @@ export function waterSurface(
     p.fill(0, 0, (vertices + 1) * 3);
     n.fill(0, 0, (vertices + 1) * 3);
     weight.fill(0, 0, vertices + 1);
+    tracer?.sum.fill(0, 0, vertices + 1);
     vertices = indices = 0;
     for (let j = 0; j < count; j++) {
       const i = occupied[j];
@@ -259,6 +290,21 @@ export function waterSurface(
       n[j] /= length;
       n[j + 1] /= length;
       n[j + 2] /= length;
+    }
+    if (tracer) {
+      const { colors, sum, left, right } = tracer;
+      const color = new T.Color();
+      for (let i = 1; i <= vertices; i++) {
+        color.lerpColors(
+          left,
+          right,
+          T.MathUtils.clamp(sum[i] / weight[i], 0, 1),
+        );
+        colors.setXYZ(i, color.r, color.g, color.b);
+      }
+      colors.clearUpdateRanges();
+      colors.addUpdateRange(0, 3 * (vertices + 1));
+      colors.needsUpdate = true;
     }
     for (const [j, profile] of data.profiles.entries())
       confine(p, vertices, data.poses[frame][j], profile);

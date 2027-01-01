@@ -216,7 +216,7 @@
   "pbr_bagel": {"preset": "pbr_bagel", "gaps": [1.177, 1.162]},
   "pbr_baguette": {"finding": "Scored baguette. The earlier match came from one bounding box. Comparing surface geometry cleared that match."},
   "pbr_ball_peen_hammer": {"preset": "pbr_ball_peen_hammer", "gaps": [3.444, 3.444]},
-  "pbr_balloon_whisk": {"preset": "pbr_balloon_whisk", "peer": "ikea_70578205", "delta": 0.0},
+  "pbr_balloon_whisk": {"preset": "pbr_balloon_whisk", "peer": "ikea_70578205", "delta": 0, "reviewRevision": "4cc2660d31d612663e9b94908d4810bef1a12590"},
   "pbr_banana": {"finding": "Curved banana. The earlier match came from one bounding box. Comparing surface geometry cleared that match."},
   "pbr_banza_brown_rice_cheddar_shells": {"finding": "Orange or green pasta packages rendered in unrelated colors", "recipeCount": 21, "preset": "pbr_banza_brown_rice_cheddar_shells", "peer": "pbr_banza_brown_rice_rotini", "delta": 0.0},
   "pbr_banza_brown_rice_rotini": {"recipeCount": 21, "preset": "pbr_banza_brown_rice_rotini", "peer": "pbr_banza_brown_rice_cheddar_shells", "delta": 0.0},

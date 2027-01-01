@@ -3,7 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { releaseObject, studioLight } from "./lighting.ts";
 import { applyFinishes } from "./finishes.ts";
-import { loadWater } from "./water.ts";
+import { loadWater, type WaterReplay } from "./water.ts";
 import { waterSurface } from "./waterSurface.ts";
 
 export async function createWaterView(
@@ -50,9 +50,10 @@ export async function createWaterView(
   const water = new T.Mesh(
     surface.geometry,
     new T.MeshPhysicalMaterial({
-      color: 0x7cd2ec,
+      color: data.changedSides ? 0xffffff : 0x7cd2ec,
+      vertexColors: !!data.changedSides,
       roughness: 0.105,
-      transmission: 0.53,
+      transmission: data.changedSides ? 0.33 : 0.53,
       thickness: 0.028,
       ior: 1.333,
       envMapIntensity: 1.42,
@@ -170,18 +171,27 @@ export type WaterController = Awaited<ReturnType<typeof createWaterView>>;
 export function frameWater(
   camera: T.PerspectiveCamera,
   target: T.Vector3,
-  held: "ladle" | "glass",
+  held: WaterReplay["held"],
   scale: number,
 ) {
   const tool = held === "ladle";
+  const whisk = held === "whisk";
   target
-    .fromArray(tool ? [0.028, 0.193, -0.058] : [-0.044, 0.144, -0.014])
+    .fromArray(
+      whisk
+        ? [0.004, 0.193, -0.054]
+        : tool
+          ? [0.028, 0.193, -0.058]
+          : [-0.044, 0.144, -0.014],
+    )
     .multiplyScalar(scale);
-  const size = tool
-    ? Math.max(0.554, 0.528 / camera.aspect)
-    : Math.max(0.354, 0.36 / camera.aspect);
+  const size = whisk
+    ? Math.max(0.454, 0.273 / camera.aspect)
+    : tool
+      ? Math.max(0.554, 0.528 / camera.aspect)
+      : Math.max(0.354, 0.36 / camera.aspect);
   camera.position
-    .set(tool ? -0.4 : 0.18, 0.86, 1.55)
+    .set(whisk ? -0.23 : tool ? -0.4 : 0.18, whisk ? 1.89 : 0.86, 1.55)
     .setLength(
       (size * scale) / (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2))),
     )

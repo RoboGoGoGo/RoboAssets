@@ -297,7 +297,7 @@ def _storage(p):
             -0.073,
             "pbr_kitchen_shears pbr_garlic_press pbr_swivel_peeler pbr_balloon_whisk",
             2,
-            variants=models_for("ice_cream_scoop"),
+            variants=(*models_for("ice_cream_scoop"), *model_alternatives("pbr_balloon_whisk")),
         )
         yield on(
             "drawer_1_bottom",
@@ -362,6 +362,11 @@ def _variants(places, place):
                 x, y = asset.bounds.mean(axis=0)[:2]
                 mug = replace(mug, center=(mug.root @ [-x, -y, 0, 1])[:3])
             yield mug
+    # The prep slot holds a whisk directly. The shared utensil slot already
+    # offers it in the household cycle, at the same origin and orientation.
+    if place.asset.name in ("slotted_spatula", "pbr_balloon_whisk"):
+        for name in model_alternatives("pbr_balloon_whisk"):
+            yield replace(place, asset=article(name))
     space = _VARIANT_SPACE_MM.get(place.asset.name)
     if space:
         for name in model_alternatives(place.asset.name):

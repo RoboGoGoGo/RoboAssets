@@ -11,14 +11,16 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import numpy as np
 from pour_glass import pour
 from serve_ladle import serve
+from whisk_water import BOWL, changed_sides, whisk
 
 import roboassets as ra
 from roboassets.collection.ladle_contact import Cavity
 from roboassets.collection.ladles import LADLES
+from roboassets.collection.whisks import WHISKS
 from roboassets.exchange import _glb
 from roboassets.glassware import PICARDIE
 
-MODELS = (*LADLES, *PICARDIE)
+MODELS = (*LADLES, *PICARDIE, *WHISKS)
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
 STEP = 0.02
 QUANTUM = 0.00025
@@ -41,7 +43,8 @@ def capture(name):
         held, outside = scene.volumes()
         volume.append([*held.values(), outside])
 
-    scene = (serve if name in LADLES else pour)(name, record)
+    simulate = whisk if name in WHISKS else serve if name in LADLES else pour
+    scene = simulate(name, record)
     keys = [*scene.volumes()[0], "outside"]
     return {"time": time, "x": x, "poses": poses, "volume": volume, "keys": keys}
 
@@ -49,18 +52,21 @@ def capture(name):
 def archive(name, *, time, x, poses, volume, keys):
     """Quantize the positions, keeping the measured volumes separate and exact."""
     if name not in MODELS:
-        raise ValueError(f"No guided transfer for {name!r}")
-    held = "ladle" if name in LADLES else "glass"
-    actors = (
-        {"source": "batter_bowl_190mm", "receiver": "bowl", "ladle": name}
-        if name in LADLES
-        else {"glass": name, "receiver": "bowl"}
-    )
-    n = 181 if name in LADLES else 166
+        raise ValueError(f"No guided water test for {name!r}")
+    if name in WHISKS:
+        held, n = "whisk", 131
+        actors = {"bowl": BOWL, held: name}
+    elif name in LADLES:
+        held, n = "ladle", 181
+        actors = {"source": "batter_bowl_190mm", "receiver": "bowl", held: name}
+    else:
+        held, n = "glass", 166
+        actors = {held: name, "receiver": "bowl"}
     if len(time) != n or not np.allclose(time, np.arange(n) * STEP, rtol=0, atol=1e-9):
-        raise ValueError("Expected a complete transfer at 50 Hz")
-    if len(keys) != len(actors) + 1 or set(keys) != {*actors, "outside"}:
-        raise ValueError("Expected one volume column per body plus outside")
+        raise ValueError("Expected a complete replay at 50 Hz")
+    vessels = set(actors) - {"whisk"}
+    if len(keys) != len(vessels) + 1 or set(keys) != {*vessels, "outside"}:
+        raise ValueError("Expected one volume column per vessel plus outside")
     if np.shape(poses) != (n, len(actors), 3, 4) or not np.isfinite(poses).all():
         raise ValueError("Expected a finite pose for every body at every frame")
     q = np.rint(np.asarray(x, float) / QUANTUM)
@@ -84,7 +90,10 @@ def archive(name, *, time, x, poses, volume, keys):
     ):
         raise ValueError("Particle counts and recorded volumes disagree")
     ul = ul.astype("int64")
-    if ul[-1, list(keys).index("receiver")] == 0:
+    if name in WHISKS:
+        if tuple(keys) != ("bowl", "outside") or ul[0, 0] == 0:
+            raise ValueError("Expected a filled mixing bowl")
+    elif ul[-1, list(keys).index("receiver")] == 0:
         raise ValueError("No water reached the receiver")
     model = _glb(ra.simulation_asset(name))
     meta = {
@@ -105,6 +114,8 @@ def archive(name, *, time, x, poses, volume, keys):
         "quantum": QUANTUM,
         "particles": q.shape[1],
     }
+    if name in WHISKS:
+        meta["changedSides"] = changed_sides(x, poses).round(2).tolist()
     if name in LADLES:
         cavity = Cavity(ra.simulation_asset(name))
         meta["cavity"] = {
@@ -142,7 +153,7 @@ def publish(name, raw, studio=STUDIO):
     target = directory / (name + ".zip")
     target.write_bytes(raw)
     data[name] = {
-        "action": "Serve" if name in LADLES else "Pour",
+        "action": "Whisk" if name in WHISKS else "Serve" if name in LADLES else "Pour",
         "sha256": hashlib.sha256(raw).hexdigest(),
     }
     index.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")

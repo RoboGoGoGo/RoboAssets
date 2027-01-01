@@ -95,6 +95,6 @@ test("Studio edits preserve the native geometry and links of every active preset
     count++;
   }
   assert.equal(count, 13660);
-  assert.equal(parts, 310669);
+  assert.equal(parts, 310665);
   assert.equal(textured, 6571);
 });

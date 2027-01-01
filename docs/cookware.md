@@ -63,4 +63,4 @@ python -m pytest tests/test_pans.py tests/test_kitchen_swaps.py tests/test_cooki
 python examples/check_kitchen_surfaces.py
 ```
 
-When rebuilding the offline browser from the prepared model packs and viewer bundle, run `python examples/export_browser.py --compact 4`. This compresses the shared mesh and texture data using four workers and preserves the original decoded bytes. Regenerate the Studio preview index against the resulting archive so its source digest matches.
+When rebuilding the offline browser from the prepared model packs and viewer bundle, install `zopfli` in the release environment and run `python examples/export_browser.py --compact 4 --zopfli`. This compresses the shared mesh and texture data using four workers and preserves the original decoded bytes. Without `--zopfli` the exporter only tries the standard library codecs. The archive may be larger. Regenerate the Studio preview index against the resulting archive so its source digest matches.

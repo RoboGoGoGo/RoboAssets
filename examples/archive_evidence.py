@@ -41,6 +41,17 @@ def build():
                 delta=float(row["max_normalized_delta"]),
             )
 
+    for saved in read("earlier-layouts.csv"):
+        key = saved["id"]
+        name = defaults[key]
+        if status[name] == "review" and "peer" not in notes[name]:
+            notes[name].update(
+                preset=key,
+                peer=saved["earlier_peer"],
+                delta=0,
+                reviewRevision=saved["review_revision"],
+            )
+
     dismissed = {
         (r["first"], r["second"]) for r in read("preview-dismissals.csv") if r["distinction"]
     }

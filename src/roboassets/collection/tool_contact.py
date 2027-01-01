@@ -7,9 +7,10 @@ import numpy as np
 from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .ladles import LADLES
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
+from .whisks import WHISKS
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES)
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | frozenset(WHISKS)
 
 
 def is_recorded(asset):
@@ -19,10 +20,23 @@ def is_recorded(asset):
     )
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=16)
 def recorded(name):
     from . import ladles
 
+    if name in WHISKS:
+        from . import baking, kitchen
+        from .objects200 import MASS
+        from .parts import Model
+
+        m = Model()
+        key = name.removeprefix("pbr_")
+        if key == "balloon_whisk":
+            kitchen.build(m, key)
+        else:
+            baking.build(m, key)
+            m.mass = MASS[key]
+        return m
     if name == KONCIS:
         from . import baking
         from .parts import Model
@@ -67,7 +81,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name in PLANES:
+    if name in WHISKS:
+        from .whisks import blocks
+
+        yield from blocks(name)
+    elif name in PLANES:
         from .cheese_planes import blocks
 
         yield from blocks(name)

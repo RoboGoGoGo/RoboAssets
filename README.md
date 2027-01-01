@@ -275,6 +275,8 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 
+Compare the [two balloon whisks](docs/whisks.md) at the [same prep counter](http://localhost:3019/kitchens/?seed=294490&density=everyday&swap.pbr_balloon_whisk=pbr_koncis_whisk&focus=pbr_balloon_whisk). Open [OXO](http://localhost:3019/?id=pbr_balloon_whisk) or [KONCIS](http://localhost:3019/?id=pbr_koncis_whisk) and select **Whisk water** to follow the movement of 955 mL in a mixing bowl.
+
 [Compare two cheese planes](docs/cheese-planes.md) and watch a pre-cut strip pass through the blade opening on [Franmara](http://localhost:3019/?id=cheese_plane) and [KONCIS](http://localhost:3019/?id=pbr_koncis_cheese_plane).
 
 [Compare two ice cream scoops](docs/scoops.md) in the same drawer. Try the spring release on [IDEALISK](http://localhost:3019/?id=ikea_80584512) or grip the hollow handle on [UPPFYLLD](http://localhost:3019/?id=ikea_80620341).
@@ -323,7 +325,7 @@ Run `python -m roboassets quality family_sedan` for a JSON record with evidence 
 
 The audit distinguishes supplier dimensions from estimates. All moving masses are estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
 
-Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 13,755 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
+Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 13,753 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
 
 For a render check, run `python examples/benchmark_catalog.py before.csv` and then `python examples/benchmark_catalog.py after.csv --baseline before.csv` under the same driver and load. The script checks for empty or clipped frames and compares the median and 90th percentile across all presets. Its default tolerance is 5%. It times RoboGraphics at 320 × 240, independently of Studio’s WebGL viewer.
 

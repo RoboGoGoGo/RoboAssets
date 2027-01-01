@@ -10,6 +10,7 @@ from .collection.pans import PANS, SKILLET
 from .collection.parts import STOCK
 from .collection.scoops import SCOOPS, scoop_info
 from .collection.tool_contact import TOOLS, scale
+from .collection.whisks import WHISKS
 from .fresh import alternatives, specimen_info
 from .glassware import PICARDIE
 from .grip import _opposing_grasp, _variant_contacts
@@ -192,6 +193,11 @@ def item_info(asset):
         **(
             PLANES[asset.name].metadata(factor)
             if factor is not None and asset.name in PLANES
+            else {}
+        ),
+        **(
+            WHISKS[asset.name].metadata(factor)
+            if factor is not None and asset.name in WHISKS
             else {}
         ),
         **({"cookware": pan.metadata()} if pan else {}),

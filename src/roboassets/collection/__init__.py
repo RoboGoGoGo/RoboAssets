@@ -138,8 +138,10 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import cheese_planes, ladles, scoops
+    from . import cheese_planes, ladles, scoops, whisks
 
+    if name in whisks.WHISKS:
+        return whisks.recipe(name)
     if name in cheese_planes.PLANES:
         return cheese_planes.recipe(name)
 
@@ -167,6 +169,11 @@ def recipe(name):
 
             cls = Access if variant.basis in ACCESS200 else Cabinet
             return ikea.fixture(name, cls, ARTICULATED[name][2])
+        if variant.basis in whisks.WHISKS:
+            # These presets were fitted to the original upright envelopes.
+            from .tool_contact import recorded
+
+            return ikea.fit(variant, recorded(variant.basis))
         return ikea.fit(variant, recipe(variant.basis) if variant.basis in DESIGNS else None)
     if name in ACCESS200:
         from .access import Access

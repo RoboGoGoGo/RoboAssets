@@ -13,6 +13,7 @@ from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
 from roboassets.collection.scoops import SCOOPS
 from roboassets.collection.tool_contact import TOOLS, contact_mesh, recorded, scale, shells
 from roboassets.collection.visual import kitchen_surfaces
+from roboassets.collection.whisks import WHISKS
 from roboassets.exchange import portable_shapes
 from roboassets.model_info import item_info
 
@@ -173,7 +174,12 @@ def test_native_landing_and_reset(name):
 
 @pytest.mark.parametrize(
     "names, initial, direction, gap",
-    [(tuple(LADLES), 7, -1, 0.0319), (SCOOPS, 4, -1, 0.0319), (tuple(PLANES), 3, 1, 0.0126)],
+    [
+        (tuple(LADLES), 7, -1, 0.0319),
+        (SCOOPS, 4, -1, 0.0319),
+        (tuple(PLANES), 3, 1, 0.0126),
+        (tuple(WHISKS), 4, 1, 0.006),
+    ],
 )
 def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap):
     from roboassets.kitchen_design import ORDER, slots
@@ -194,7 +200,7 @@ def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap
         installed = {s.choices[0].name: s.choices[0] for s in inventory}
         for s in inventory:
             tools = [p for p in s.choices if p.asset.name in names]
-            if not tools:
+            if not tools or s.carrier is None:
                 continue
             assert tuple(p.asset.name for p in tools) == names
             assert s.household_count == initial

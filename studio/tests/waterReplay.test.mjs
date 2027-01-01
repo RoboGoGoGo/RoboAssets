@@ -87,7 +87,30 @@ for (const name of Object.keys(index)) {
       }
     }
     assert.ok(gap > 0.00026, "glass interior");
-    assert.ok(data.volume.at(-1)[data.columns.indexOf("receiver")] > 0);
+    if (data.held === "whisk") {
+      assert.equal(data.changedSides.length, data.frames);
+      assert.equal(data.changedSides[0], 0);
+      assert.ok(data.changedSides.at(-1) > 25);
+      assert.ok(
+        data.volume.every((v) => v[data.columns.indexOf("bowl")] === amount),
+      );
+      const checkTint = (frame) => {
+        const vertices = update(frame);
+        const rgb = geometry.attributes.color.array.slice(
+          3,
+          3 * (vertices + 1),
+        );
+        assert.ok(rgb.every((v) => v >= 0 && v <= 1));
+        return rgb;
+      };
+      const start = checkTint(0);
+      const middle = checkTint(65);
+      assert.notDeepEqual(start, middle);
+      assert.deepEqual(checkTint(0), start);
+    } else {
+      assert.equal(geometry.attributes.color, undefined);
+      assert.ok(data.volume.at(-1)[data.columns.indexOf("receiver")] > 0);
+    }
     // Seeking backwards and replaying must not retain vertices from the stream.
     update(0);
     const start = volume(geometry);
@@ -98,7 +121,7 @@ for (const name of Object.keys(index)) {
   });
 }
 
-test("the entire lift and pour stay inside phone and desktop frames", async () => {
+test("the entire lift, pour and whisk stay inside phone and desktop frames", async () => {
   const T = await import("three");
   const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
   const { frameWater } = await import("../src/waterView.ts");

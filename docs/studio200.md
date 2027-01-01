@@ -37,7 +37,7 @@ The gallery shows the exported geometry in Studio. Each design is framed indepen
 
 The [local checks](../tests/test_studio200.py) verify counts, unique exports, scale, closed parts, material maps, native definitions, simulation steps and reset. Studio also compares the served geometry, native files and previews with the archive.
 
-The SHA-256 digest of this archive is `e60a3dece10200fad5c9af1b89507c14b3ddbe4990441e9bc57928afc829ddc1`.
+The SHA-256 digest of this archive is `6de9b349ce5f79d0f1429c809a04bc6b1d5ba93479c4ccd31a1ecbd2016676fd`.
 
 ## 1–25 · Kitchenware
 

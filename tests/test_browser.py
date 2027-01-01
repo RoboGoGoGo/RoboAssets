@@ -12,6 +12,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
+import pytest
 
 import roboassets as ra
 from roboassets import captures
@@ -321,7 +322,10 @@ def test_retail_glasses_match_review_and_studio():
             assert products.read(f"previews/{name}.webp") == previews.read(f"{name}.webp")
 
 
-def test_offline_compression_preserves_slices_and_standalone_files():
+@pytest.mark.parametrize("zopfli", [False, True])
+def test_offline_compression_preserves_slices_and_standalone_files(zopfli):
+    if zopfli:
+        pytest.importorskip("zopfli.zlib")
     from examples.export_browser import compact, encode
 
     raw = b"native camera surface" * 128
@@ -333,7 +337,7 @@ def test_offline_compression_preserves_slices_and_standalone_files():
             {"file": encode(zlib.compress(large)), "shared": []},
         ],
     }
-    compact(library, 1)
+    compact(library, 1, zopfli=zopfli)
     buffers = [zlib.decompress(b64decode(buf)) for buf in library["buffers"]]
     assert buffers == [raw, b"small"]
     assert [_glb(row, buffers) for row in library["items"]] == [raw, large]

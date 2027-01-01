@@ -18,6 +18,7 @@ const labels: Record<string, string> = {
   ladle: "Ladle",
   glass: "Glass",
   receiver: "Bowl",
+  bowl: "Bowl",
   outside: "Outside",
 };
 
@@ -104,7 +105,11 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
           <span>
             Water simulation · Guided{" "}
             {capture?.held ??
-              (waterDemo(name)?.action === "Serve" ? "ladle" : "glass")}{" "}
+              (waterDemo(name)?.action === "Whisk"
+                ? "whisk"
+                : waterDemo(name)?.action === "Serve"
+                  ? "ladle"
+                  : "glass")}{" "}
             · Half speed
           </span>
         </div>
@@ -177,23 +182,32 @@ function Replay({ name, title, mesh, close }: Props & { close: () => void }) {
             </span>
           </div>
           <dl className="water-volumes">
-            {capture.bodies.concat("outside").map((key) => {
-              const microlitres =
-                capture.volume[frame][capture.columns.indexOf(key)];
-              return (
-                <div key={key}>
-                  <dt>{labels[key]}</dt>
-                  <dd>
-                    {microlitres / 1000} <small>mL</small>
-                  </dd>
-                </div>
-              );
-            })}
+            {capture.bodies
+              .concat("outside")
+              .filter((key) => capture.columns.includes(key))
+              .map((key) => {
+                const microlitres =
+                  capture.volume[frame][capture.columns.indexOf(key)];
+                return (
+                  <div key={key}>
+                    <dt>{labels[key]}</dt>
+                    <dd>
+                      {microlitres / 1000} <small>mL</small>
+                    </dd>
+                  </div>
+                );
+              })}
+            {capture.changedSides && (
+              <div>
+                <dt>Changed sides</dt>
+                <dd>{capture.changedSides[frame].toFixed(1)}%</dd>
+              </div>
+            )}
           </dl>
           <p className="water-note">
-            Drag to orbit and zoom to inspect. Outside includes droplets in the
-            air. Volumes use the recorded particles. The blue surface is
-            smoothed for visibility.
+            {capture.changedSides
+              ? "Blue and turquoise mark where the water started. Changed sides counts particles now in the opposite half of the bowl. Drag to orbit or zoom."
+              : "Drag to orbit and zoom to inspect. Outside includes droplets in the air. Volumes use the recorded particles. The blue surface is smoothed for visibility."}
           </p>
         </>
       )}

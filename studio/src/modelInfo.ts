@@ -12,6 +12,13 @@ export type ModelInfo = {
   nominal_ml?: number;
   interior_ml?: number;
   eye_mm?: number;
+  wires?: {
+    loops: number;
+    diameter_mm: number;
+    length_mm: number;
+    crown_mm: number[];
+    axis: number[];
+  };
   blade?: {
     width_mm: number;
     drop_mm: number;

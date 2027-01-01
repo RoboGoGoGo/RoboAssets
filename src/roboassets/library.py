@@ -9,6 +9,7 @@ from importlib.resources import files
 
 from . import appliances, catalog, imported, powered, refrigerators, softgoods, workbench, workspace
 from .collection.cheese_planes import PLANES
+from .collection.whisks import WHISKS
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
 from .kits import KITS
@@ -175,7 +176,11 @@ def _entries():
             continue
         if name in catalog.collection.DESIGNS:
             family, setting, _, _ = catalog.collection.DESIGNS[name]
-            actions = ("grasp", "place", "slide") if name in PLANES else ("grasp", "place")
+            actions = ("grasp", "place")
+            if name in PLANES:
+                actions += ("slide",)
+            if name in WHISKS:
+                actions += ("whisk",)
             yield Entry(name, family, "free", setting, actions)
             continue
         if name in catalog.KNIVES:

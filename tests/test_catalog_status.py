@@ -103,6 +103,8 @@ def test_archive_review_notes_match_the_published_audits():
     assert "peer" not in notes["pbr_banana"]
     assert "bounding box" in notes["pbr_banana"]["finding"]
     assert notes["picardie_gray"]["reviewRevision"].startswith("4cc2660")
+    assert notes["pbr_balloon_whisk"]["reviewRevision"].startswith("4cc2660")
+    assert notes["pbr_balloon_whisk"]["peer"] == "ikea_70578205"
     assert notes["pbr_serving_tongs"]["gaps"] == [15.639, 0.839]
     assert "front-opening oven" in notes["pbr_dash_pizza_griddle"]["finding"]
 

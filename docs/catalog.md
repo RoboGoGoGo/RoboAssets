@@ -13280,7 +13280,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_kitchen_shears` | 97 × 204 × 14 | 154 | free | — | kitchen | grasp, place | — | [OXO Good Grips Kitchen and Herb Scissors](https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html) |
 | `pbr_swivel_peeler` | 29 × 220 × 29 | 82 | free | — | kitchen | grasp, place | — | [OXO Good Grips Swivel Peeler](https://www.oxo.com/swivel-peeler-349.html) |
 | `pbr_garlic_press` | 42 × 186 × 72 | 285 | free | — | kitchen | grasp, place | — | [OXO Garlic Press](https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html) |
-| `pbr_balloon_whisk` | 69 × 296 × 69 | 110 | free | — | kitchen | grasp, place | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
+| `pbr_balloon_whisk` | 66.15 × 278.49 × 66.49 | 94 | free | — | kitchen | grasp, place, whisk | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
 | `pbr_soup_ladle` | 105.4 × 323.85 × 78.6 | 214 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Ladle](https://www.oxo.com/stainless-steel-ladle.html) |
 | `pbr_silicone_spatula` | 56 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |
 | `pbr_serving_tongs` | 78 × 251 × 34 | 151 | free | — | kitchen | grasp, place | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
@@ -14226,7 +14226,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_baktider_muffin_pan` | 344 × 228 × 32 | 180 | free | — | kitchen | grasp, place | — | [IKEA BAKTIDER Muffin mold](https://www.ikea.com/us/en/p/baktider-muffin-mold-light-beige-10633078/) |
 | `pbr_svartabborre_tray_stand` | 270 × 254 × 330 | 1265 | free | — | kitchen | grasp, place | — | [IKEA SVARTABBORRE Baking sheet rack](https://www.ikea.com/us/en/p/svartabborre-baking-sheet-rack-foldable-black-70599482/) |
 | `pbr_vardagen_dough_whisk` | 97 × 24 × 261 | 105 | free | — | kitchen | grasp, place | — | [IKEA VARDAGEN Dough whisk](https://www.ikea.com/us/en/p/vardagen-dough-whisk-stainless-steel-beech-40601165/) |
-| `pbr_koncis_whisk` | 79 × 69 × 304 | 75 | free | — | kitchen | grasp, place | — | [IKEA KONCIS Whisk](https://www.ikea.com/us/en/p/koncis-whisk-stainless-steel-50578193/) |
+| `pbr_koncis_whisk` | 76.78 × 303.98 × 75.38 | 78 | free | — | kitchen | grasp, place, whisk | — | [IKEA KONCIS Whisk](https://www.ikea.com/us/en/p/koncis-whisk-stainless-steel-50578193/) |
 | `pbr_bandslatting_proofing_basket` | 228 × 228 × 103 | 180 | free | — | kitchen | grasp, place | — | [IKEA BANDSLÄTTING Bread basket](https://www.ikea.com/us/en/p/bandslaetting-bread-basket-rattan-60603489/) |
 | `pbr_lyckad_loaf_dish` | 288 × 185 × 65 | 1240 | free | — | kitchen | grasp, place | — | [IKEA LYCKAD Baking/serving dish](https://www.ikea.com/us/en/p/lyckad-baking-serving-dish-set-of-2-light-beige-red-brown-10607951/) |
 | `pbr_koncis_roaster` | 406 × 330 × 76 | 1315 | free | — | kitchen | grasp, place | — | [IKEA KONCIS Roasting pan with grill rack](https://www.ikea.com/us/en/p/koncis-roasting-pan-with-grill-rack-stainless-steel-10578133/) |

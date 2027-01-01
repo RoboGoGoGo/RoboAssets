@@ -1,8 +1,14 @@
-# Inspect water transfers in Models
+# Inspect water motion in Models
 
-In [Models](http://localhost:3019/), open one of the nine stock models below. Choose **Serve water** on a ladle or **Pour water** on a glass. Drag to orbit, zoom and use **Fit view** to return to the starting camera. Pause and scrub to compare the dip, lift and pour. Playback starts at half speed, or paused if the device requests reduced motion. Reset returns to the first frame. Press Escape to leave the replay.
+In [Models](http://localhost:3019/), open one of the eleven stock models below. Choose **Whisk water** on a balloon whisk, **Serve water** on a ladle or **Pour water** on a glass. Drag to orbit, zoom and use **Fit view** to return to the starting camera. Pause and scrub to compare the dip, lift and pour. Playback starts at half speed, or paused if the device requests reduced motion. Reset returns to the first frame. Press Escape to leave the replay.
 
-These transfers exercise the [ladle interiors](ladles.md) and [glass profiles](glassware.md). The grip follows a path. The water and receiving bowl move under simulation. No robot, kitchen or task recording is required. If you change the model's size or finish, reset the model to inspect its original transfer.
+The replays exercise the [wire cages](whisks.md), [ladle interiors](ladles.md) and [glass profiles](glassware.md). The grip follows a path. The water and receiving bowl move under simulation. No robot, kitchen or task recording is required. If you change the model's size or finish, reset the model to inspect the original motion.
+
+## What moved during whisking
+
+Open the [OXO](http://localhost:3019/?id=pbr_balloon_whisk) or [KONCIS](http://localhost:3019/?id=pbr_koncis_whisk) replay. Both whisks trace the same two circles through 955 mL of water. The bowl can move. Blue and turquoise track which half of the bowl each particle started in. **Changed sides** is the share currently on the opposite side, measured relative to the bowl. It can go down as a particle returns. It excludes the 344 markers initially on the dividing plane.
+
+The [comparison with a still bowl](whisks.md#water-motion) uses the same starting fill. A rigid wire cage drives this motion. The grid is too coarse to resolve flow around a single wire. The test measures bulk movement and cannot predict aeration, whisk efficiency or performance in batter.
 
 ## What arrived in the receiving bowl
 
@@ -31,22 +37,24 @@ To recompute a transfer, install the RoboAssets exchange extra and RoboPhysics w
 ```sh
 python examples/serve_ladle.py ikea_40581474
 python examples/pour_glass.py picardie_highball
+python examples/whisk_water.py pbr_koncis_whisk
+python examples/whisk_water.py control
 ```
 
-Use `all` for the three ladles or the six glasses. In each example a callback to `LiquidScene.step(grip=...)` sets the held pose and velocity at the end of the step, before wall correction. Set the initial pose before the first step. The vessels use L3. Each ladle uses its L1 rigid solid and a separate test against its inner wall. See the [ladle guide](../examples/serve_ladle.py) and [glass guide](../examples/pour_glass.py) for the exact paths.
+Use `all` for the three ladles or the six glasses. The [whisk example](../examples/whisk_water.py) accepts either whisk ID or `control` for the same bowl with no tool. In each example a callback to `LiquidScene.step(grip=...)` sets the held pose and velocity at the end of the step, before wall correction. Set the initial pose before the first step. The vessels use L3. Each whisk uses its L1 wire segments. Each ladle uses its L1 rigid solid and a separate test against its inner wall. See the [ladle guide](../examples/serve_ladle.py) and [glass guide](../examples/pour_glass.py) for the exact paths.
 
-- A 10 mm grid and a 0.2 ms step resolve 5 mm particle spacing. Each marker represents 0.125 mL. The ladle example runs for 3.6 s and the glass example runs for 3.3 s, including an initial 1 s hold.
+- A 10 mm grid and a 0.2 ms step resolve 5 mm particle spacing. Each marker represents 0.125 mL. The ladle runs for 3.6 s and the glass for 3.3 s, including an initial 1 s hold. The whisk runs for 2.6 s with a 0.1 s initial hold.
 - The examples opt into `ParticleSpacing` to separate markers accumulating near the floor. Equal and opposite position shifts leave their velocities and volumes unchanged. At each pass the target is 1.05 times the initial spacing with strength 0.75, every third step. The taller highball uses 1.08, 0.82, every step, with a 1.5 mm wall setback. Other liquid scenes keep their original behavior unless spacing is requested.
-- The mesh contact margin is 4.8 mm for the serving scene and 4.5 mm for the glasses. The tensile pressure limit is 735 Pa for the deep serving bowl and 800 Pa for the highball. The other glasses use the default. Abrupt torque after a long hold in a separate free-body test exceeded the solver's expansion limit in three small glasses. These examples check guided paths only. Keep the solver's stability checks enabled when trying a new motion.
+- The mesh contact margin is 1.2 mm for whisking, 4.8 mm for the serving scene and 4.5 mm for the glasses. The tensile pressure limit is 735 Pa for whisking and the deep serving bowl and 800 Pa for the highball. The other glasses use the default. Abrupt torque after a long hold in a separate free-body test exceeded the solver's expansion limit in three small glasses. These examples check guided paths only. Keep the solver's stability checks enabled when trying a new motion.
 - The blue surface is an approximation reconstructed from particles. Smoothing can join streams or hide small drops. The exporter fits the surface to total volume with a 2.5% maximum error per frame. The numbers on screen use particle counts before position rounding. Surface tension, thick soup, grip slip and real-world flow rates are unverified.
 
 ## Rebuild a replay
 
-Install the Studio dependencies and use a Node release that supports `--experimental-strip-types`. The following command overwrites that model's zip and updates the [manifest](../studio/data/water.json). It runs the solver and can take several minutes. Use `all` to regenerate all nine.
+Install the Studio dependencies and use a Node release that supports `--experimental-strip-types`. The following command overwrites that model's zip and updates the [manifest](../studio/data/water.json). It runs the solver and can take several minutes. Use `all` to regenerate all eleven.
 
 ```sh
 python examples/export_water.py ikea_40581474
-python -m pytest -q tests/test_water_replays.py tests/test_ladles.py tests/test_coupled.py
+python -m pytest -q tests/test_water_replays.py tests/test_whisks.py tests/test_ladles.py tests/test_coupled.py
 cd studio
 node scripts/prepare.mjs --if-needed
 node --experimental-strip-types --test tests/waterReplay.test.mjs

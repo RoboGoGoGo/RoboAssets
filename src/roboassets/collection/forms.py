@@ -20,6 +20,17 @@ def _strip(rings, *, ends=False):
     return pts, faces
 
 
+def _walls(outside, inside):
+    for i in range(1, len(outside)):
+        for j in range(outside.shape[1]):
+            yield np.stack(
+                [
+                    np.stack((a[j - 1], a[j], b[j], b[j - 1]))
+                    for a, b in zip(outside[i - 1 : i + 1], inside[i - 1 : i + 1], strict=True)
+                ]
+            )
+
+
 def _join(strips):
     """Weld the shared boundaries of adjacent patches before computing normals."""
     xyz, indices = [], []

@@ -7,7 +7,8 @@ export const waterDemo = (name: string) =>
 type Capture = {
   model: string;
   mesh: string;
-  held: "glass" | "ladle";
+  held: "glass" | "ladle" | "whisk";
+  changedSides?: number[];
   bodies: string[];
   profiles: [number, number][][];
   columns: string[];
@@ -56,6 +57,7 @@ export async function decodeWater(
   if (
     delta.byteLength !== frames * count * 2 ||
     data.volume.length !== frames ||
+    (data.held === "whisk" && data.changedSides?.length !== frames) ||
     data.levels.length !== frames
   )
     throw Error("Incomplete water recording.");

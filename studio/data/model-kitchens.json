@@ -610,8 +610,8 @@
     "density": "everyday"
   },
   "pbr_balloon_whisk": {
-    "seed": 17237,
-    "slot": "slotted_spatula",
+    "seed": 294490,
+    "slot": "pbr_balloon_whisk",
     "density": "everyday"
   },
   "pbr_batikbotia_mug": {
@@ -833,6 +833,11 @@
     "seed": 334964,
     "slot": "drawers_2__drawer_2_bottom__125_m80",
     "density": "busy"
+  },
+  "pbr_koncis_whisk": {
+    "seed": 294490,
+    "slot": "pbr_balloon_whisk",
+    "density": "everyday"
   },
   "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {
     "seed": 3268,
