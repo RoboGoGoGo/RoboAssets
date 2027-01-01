@@ -15,7 +15,7 @@ def kitchen_items():
         for slot in slots(*plan):
             if not slot.swappable:
                 continue
-            for place in slot.choices:
+            for place in slot.choices + slot.saved_only:
                 name = place.asset.name
                 if name in items and items[name] != place.asset:
                     raise ValueError(f"Expected one stock configuration for {name}")

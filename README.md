@@ -456,9 +456,9 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 ### Generate a kitchen
 
-[Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 98 kitchen collection models, including produce, cookware and groceries.
+[Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 111 kitchen collection models, including produce, cookware and groceries.
 
-[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 312 existing catalog objects can be selected individually. A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 121 models with paired grasp sites.
+[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 319 existing catalog models can be selected individually. [See the updated cabinet and drawer choices](docs/kitchen-swaps.md#cabinet-and-drawer-choices). A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 134 models with paired grasp sites.
 
 [Compare the three pans](docs/cookware.md). The front left burner accepts a cast iron skillet, frying pan or wok. Swapping one places the bowl over the burner and retains its handle clearance. See the L1 cooking depth, interior diameter, measured model bounds and reference sources in the [cookware review](docs/reviews/cookware.csv).
 

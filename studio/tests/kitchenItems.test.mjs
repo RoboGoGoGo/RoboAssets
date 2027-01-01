@@ -17,12 +17,13 @@ import {
 } from "../src/kitchenItems.ts";
 import { pansOnHob } from "../src/kitchenDevices.ts";
 import { produceSlots } from "../src/produce.ts";
-import { replaceItems } from "../src/kitchenView.ts";
+import { frameKitchenItem, replaceItems } from "../src/kitchenView.ts";
 import { stockShadow } from "../src/kitchenContact.ts";
 const lib = decodeKitchen(readFileSync("public/kitchens.zip"));
 
 test("every independent option resolves to one existing full-size mesh", () => {
   const models = new Set();
+  const saved = new Set();
   let positions = 0,
     rotations = 0;
   for (const p of lib.plans) {
@@ -49,6 +50,11 @@ test("every independent option resolves to one existing full-size mesh", () => {
       }
       if (new Set(slot.options.map((s) => s.yaw)).size > 1) rotations++;
       assert.equal(options.length, new Set(options).size);
+      for (const row of slot.savedOnly ?? []) {
+        const key = lib.models[row.model].name;
+        assert(!options.includes(key));
+        saved.add(key);
+      }
       for (const key of options) {
         assert(kitchenItems[key].size_mm.every((v) => v > 0));
         assert(kitchenItems[key].mass_g > 0);
@@ -68,8 +74,34 @@ test("every independent option resolves to one existing full-size mesh", () => {
   }
   assert.equal(positions, 15845);
   assert.equal(rotations, 80);
-  assert.deepEqual(models, new Set(Object.keys(kitchenItems)));
-  assert.equal(models.size, 312);
+  assert.deepEqual(
+    new Set([...models, ...saved]),
+    new Set(Object.keys(kitchenItems)),
+  );
+  assert.equal(models.size, 319);
+  assert.equal(saved.size, 9);
+});
+
+test("saved placements stay available for old URLs without suggesting them in new rooms", () => {
+  for (const p of lib.plans) {
+    const layout = arrangePlan(p, {
+      ...recipeFor(lib, p.seed),
+      density: "cluttered",
+    });
+    const old = p.inventory.filter((s) => s.savedOnly);
+    const pins = Object.fromEntries(
+      old.map((s) => [s.base.name, lib.models[s.savedOnly.at(-1).model].name]),
+    );
+    const restored = stockRoom(lib, layout, pins);
+    assert.deepEqual(restored.swaps, pins);
+    const rows = new Map(restored.plan.rows.map((r) => [r.name, r]));
+    for (const slot of old) {
+      assert.deepEqual(rows.get(slot.base.name), {
+        ...slot.savedOnly.at(-1),
+        swappable: true,
+      });
+    }
+  }
 });
 
 test("a replacement bowl stays over the front left burner in every layout", () => {
@@ -263,4 +295,40 @@ test("shelf contact follows the underside without darkening air under a raised h
   assert(shadow.position.y < 0.0002);
   item.remove(body);
   assert.equal(stockShadow(item), undefined);
+});
+
+test("Find item looks through the cabinet opening even with sideways cookware", () => {
+  const root = new T.Group();
+  const cabinet = new T.Group();
+  root.add(cabinet);
+  root.scale.setScalar(0.31);
+  const item = new T.Group();
+  item.name = "pbr_cast_iron_skillet";
+  item.rotation.y = Math.PI / 2;
+  item.position.y = 0.18;
+  const pot = new T.Mesh(new T.BoxGeometry(0.25, 0.16, 0.34));
+  pot.name = item.name + ".pot";
+  item.add(pot);
+  cabinet.add(item);
+  for (const x of [-0.29, 0.29]) {
+    const wall = new T.Mesh(new T.BoxGeometry(0.02, 0.9, 0.61));
+    wall.position.set(x, 0.45, 0);
+    cabinet.add(wall);
+  }
+  const shelf = new T.Mesh(new T.BoxGeometry(0.58, 0.02, 0.61));
+  shelf.position.y = 0.37;
+  cabinet.add(shelf);
+  const camera = new T.PerspectiveCamera(36, 1.3, 0.02, 40);
+  const target = new T.Vector3();
+  for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+    cabinet.rotation.y = yaw;
+    frameKitchenItem(root, item, camera, target, cabinet);
+    const local = cabinet.worldToLocal(camera.position.clone());
+    assert(local.z > 0.305);
+    const ray = new T.Raycaster(
+      camera.position,
+      target.clone().sub(camera.position).normalize(),
+    );
+    assert.equal(ray.intersectObject(root)[0].object, pot);
+  }
 });

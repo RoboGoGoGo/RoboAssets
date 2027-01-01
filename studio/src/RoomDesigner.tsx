@@ -336,7 +336,11 @@ function Designer({ lib, home }: { lib: Library; home: boolean }) {
       view.current?.layers(roof, path, inside);
     }
     requestAnimationFrame(() => {
-      view.current?.inspectItem(name, item?.support?.[0] === "oven");
+      const owner = item?.support?.[0];
+      view.current?.inspectItem(
+        name,
+        inside || owner === "oven" ? owner : undefined,
+      );
       canvas.current?.scrollIntoView({ block: "nearest" });
     });
   }

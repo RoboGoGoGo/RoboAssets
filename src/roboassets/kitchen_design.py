@@ -1447,7 +1447,7 @@ def contents(template, index, household, density, swaps=None):
             key = pending.pop(place.name)
             # Use the complete authored placement. A different utensil may need
             # to turn round, and a jar can sit slightly farther along the shelf.
-            choice = next((p for p in slot.choices if p.asset.name == key), None)
+            choice = next((p for p in slot.options(key) if p.asset.name == key), None)
             if not slot.swappable or choice is None:
                 raise ValueError(f"{key!r} is not an independent choice for {place.name!r}")
             place = choice
@@ -1492,7 +1492,7 @@ def kitchen_options(seed=0, **options):
                     "origin_m": list(map(float, q.center)),
                     "yaw_rad": float(q.yaw),
                 }
-                for q in slot.choices
+                for q in slot.options(p.asset.name)
             ]
             if slot
             else [],

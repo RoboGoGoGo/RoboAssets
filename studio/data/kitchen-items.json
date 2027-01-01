@@ -3236,6 +3236,42 @@
       "source": "https://www.ikea.com/us/en/p/aftonhaj-jar-with-lid-stainless-steel-60623736/"
     }
   },
+  "pbr_annons_lidded_pot": {
+    "model": "pbr_annons_lidded_pot",
+    "family": "cook_and_serve",
+    "size_mm": [
+      318.99,
+      206.0,
+      148.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 850.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 202.0,
+    "grip_height_mm": 54.0,
+    "grip_points_mm": [
+      [
+        -101.0,
+        0.0,
+        54.0
+      ],
+      [
+        101.0,
+        0.0,
+        54.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA ANNONS Pot with lid",
+      "source": "https://www.ikea.com/us/en/p/annons-pot-with-lid-glass-stainless-steel-00577855/"
+    }
+  },
   "pbr_balloon_whisk": {
     "model": "pbr_balloon_whisk",
     "family": "kitchen_essentials",
@@ -4113,6 +4149,42 @@
       "source": "https://business.walmart.com/ip/Fresh-Coconut-Each-1-Count/51259381"
     }
   },
+  "pbr_colander": {
+    "model": "pbr_colander",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      312.8,
+      238.2,
+      113.4
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 390.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 233.0,
+    "grip_height_mm": 61.0,
+    "grip_points_mm": [
+      [
+        -116.5,
+        0.0,
+        61.0
+      ],
+      [
+        116.5,
+        0.0,
+        61.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA KLOCKREN Colander",
+      "source": "https://www.ikea.com/us/en/p/klockren-colander-stainless-steel-20633761/"
+    }
+  },
   "pbr_cucumber": {
     "model": "pbr_cucumber",
     "family": "market_food",
@@ -4451,6 +4523,42 @@
       "source": "https://www.ikea.com/us/en/p/havsgaedda-bowl-stripe-pattern-pink-20607408/"
     }
   },
+  "pbr_ikea_365_hjalte_soup_ladle": {
+    "model": "pbr_ikea_365_hjalte_soup_ladle",
+    "family": "cooking_tools",
+    "size_mm": [
+      92.0,
+      331.92,
+      102.79
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 155.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 92.0,
+    "grip_height_mm": 19.5,
+    "grip_points_mm": [
+      [
+        -46.0,
+        -119.958,
+        19.5
+      ],
+      [
+        46.0,
+        -119.958,
+        19.5
+      ]
+    ],
+    "example": {
+      "name": "IKEA 365+ HJÄLTE Soup ladle",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-hjaelte-soup-ladle-stainless-steel-black-40580974/"
+    }
+  },
   "pbr_ikea_365_ihardig_pepper_mill": {
     "model": "pbr_ikea_365_ihardig_pepper_mill",
     "family": "food_keepers",
@@ -4485,6 +4593,42 @@
     "example": {
       "name": "IKEA 365+ IHÄRDIG Spice mill",
       "source": "https://www.ikea.com/us/en/p/ikea-365-ihaerdig-spice-mill-black-60578183/"
+    }
+  },
+  "pbr_ikea_365_saucepan": {
+    "model": "pbr_ikea_365_saucepan",
+    "family": "cooking_tools",
+    "size_mm": [
+      370.88,
+      180.0,
+      156.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 720.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 178.0,
+    "grip_height_mm": 51.0,
+    "grip_points_mm": [
+      [
+        -184.441,
+        0.0,
+        51.0
+      ],
+      [
+        -6.441,
+        0.0,
+        51.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA 365+ Saucepan with lid",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-saucepan-with-lid-stainless-steel-20577915/"
     }
   },
   "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda": {
@@ -4665,6 +4809,150 @@
     "example": {
       "name": "OXO Good Grips Kitchen and Herb Scissors",
       "source": "https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html"
+    }
+  },
+  "pbr_klippfisk_frying_pan": {
+    "model": "pbr_klippfisk_frying_pan",
+    "family": "cook_and_serve",
+    "size_mm": [
+      493.5,
+      282.0,
+      93.77
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 930.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 278.0,
+    "grip_height_mm": 28.5,
+    "grip_points_mm": [
+      [
+        -244.75,
+        0.0,
+        28.5
+      ],
+      [
+        33.25,
+        0.0,
+        28.5
+      ]
+    ],
+    "example": {
+      "name": "IKEA KLIPPFISK Frying pan",
+      "source": "https://www.ikea.com/us/en/p/klippfisk-frying-pan-non-stick-coating-wood-dark-gray-blue-30602504/"
+    }
+  },
+  "pbr_klippfisk_saucepan": {
+    "model": "pbr_klippfisk_saucepan",
+    "family": "cooking_tools",
+    "size_mm": [
+      427.88,
+      192.0,
+      160.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1135.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 190.0,
+    "grip_height_mm": 51.0,
+    "grip_points_mm": [
+      [
+        -167.941,
+        0.0,
+        51.0
+      ],
+      [
+        22.059,
+        0.0,
+        51.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA KLIPPFISK Saucepan with lid",
+      "source": "https://www.ikea.com/us/en/p/klippfisk-saucepan-with-lid-non-stick-coating-glass-wood-black-blue-40602508/"
+    }
+  },
+  "pbr_knorrhane_cooking_spoon": {
+    "model": "pbr_knorrhane_cooking_spoon",
+    "family": "cooking_tools",
+    "size_mm": [
+      60.0,
+      331.92,
+      80.79
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 50.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 12.0,
+    "grip_height_mm": 40.841,
+    "grip_points_mm": [
+      [
+        -6.0,
+        39.564,
+        40.841
+      ],
+      [
+        6.0,
+        39.564,
+        40.841
+      ]
+    ],
+    "example": {
+      "name": "IKEA KNORRHANE Spoon for cooking",
+      "source": "https://www.ikea.com/us/en/p/knorrhane-spoon-for-cooking-light-orange-dark-red-90599674/"
+    }
+  },
+  "pbr_knorrhane_spoon": {
+    "model": "pbr_knorrhane_spoon",
+    "family": "cooking_tools",
+    "size_mm": [
+      78.0,
+      312.92,
+      86.79
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 75.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 78.0,
+    "grip_height_mm": 11.5,
+    "grip_points_mm": [
+      [
+        -39.0,
+        -99.518,
+        11.5
+      ],
+      [
+        39.0,
+        -99.518,
+        11.5
+      ]
+    ],
+    "example": {
+      "name": "IKEA KNORRHANE Deep spoon for cooking",
+      "source": "https://www.ikea.com/us/en/p/knorrhane-deep-spoon-for-cooking-dark-gray-brown-red-brown-30599672/"
     }
   },
   "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {
@@ -5241,6 +5529,42 @@
     "example": {
       "name": "McCormick Gourmet Fleur de Sel Salt, 2.5 oz",
       "source": "https://www.mccormick.com/products/mccormick-gourmet-fleur-de-sel-salt-2-50-oz"
+    }
+  },
+  "pbr_middagsmat_steel_saucepan": {
+    "model": "pbr_middagsmat_steel_saucepan",
+    "family": "cook_and_serve",
+    "size_mm": [
+      393.5,
+      182.0,
+      135.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 645.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 178.0,
+    "grip_height_mm": 47.5,
+    "grip_points_mm": [
+      [
+        -194.75,
+        0.0,
+        47.5
+      ],
+      [
+        -16.75,
+        0.0,
+        47.5
+      ]
+    ],
+    "example": {
+      "name": "IKEA MIDDAGSMAT Saucepan with lid",
+      "source": "https://www.ikea.com/us/en/p/middagsmat-saucepan-with-lid-non-stick-coating-clear-glass-stainless-steel-30580597/"
     }
   },
   "pbr_momofuku_chili_crunch_sauce": {
@@ -6287,6 +6611,114 @@
       "source": "https://www.raakachocolate.com/products/strawberry-cream-white-chocolate"
     }
   },
+  "pbr_serving_tongs": {
+    "model": "pbr_serving_tongs",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      78.0,
+      251.2,
+      34.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 151.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 45.0,
+    "grip_height_mm": 17.0,
+    "grip_points_mm": [
+      [
+        -39.0,
+        -8.1,
+        17.0
+      ],
+      [
+        6.0,
+        -8.1,
+        17.0
+      ]
+    ],
+    "example": {
+      "name": "OXO 9-inch Tongs",
+      "source": "https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html"
+    }
+  },
+  "pbr_silicone_spatula": {
+    "model": "pbr_silicone_spatula",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      56.0,
+      311.5,
+      22.8
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 115.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 22.0,
+    "grip_height_mm": 11.4,
+    "grip_points_mm": [
+      [
+        -11.0,
+        -65.75,
+        11.4
+      ],
+      [
+        11.0,
+        -65.75,
+        11.4
+      ]
+    ],
+    "example": {
+      "name": "OXO Silicone Everyday Spatula, Jam",
+      "source": "https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html"
+    }
+  },
+  "pbr_stainless_stockpot": {
+    "model": "pbr_stainless_stockpot",
+    "family": "cook_and_serve",
+    "size_mm": [
+      396.99,
+      284.0,
+      235.99
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 1910.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 280.0,
+    "grip_height_mm": 92.0,
+    "grip_points_mm": [
+      [
+        -140.0,
+        0.0,
+        92.0
+      ],
+      [
+        140.0,
+        0.0,
+        92.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA 365+ Pot with lid",
+      "source": "https://www.ikea.com/us/en/p/ikea-365-pot-with-lid-stainless-steel-30577910/"
+    }
+  },
   "pbr_steel_wok": {
     "model": "pbr_steel_wok",
     "family": "kitchen_essentials",
@@ -6443,6 +6875,42 @@
     "example": {
       "name": "OXO Good Grips Swivel Peeler",
       "source": "https://www.oxo.com/swivel-peeler-349.html"
+    }
+  },
+  "pbr_vardagen_casserole": {
+    "model": "pbr_vardagen_casserole",
+    "family": "cook_and_serve",
+    "size_mm": [
+      346.99,
+      234.0,
+      122.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 3560.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 230.0,
+    "grip_height_mm": 41.0,
+    "grip_points_mm": [
+      [
+        -115.0,
+        0.0,
+        41.0
+      ],
+      [
+        115.0,
+        0.0,
+        41.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA VARDAGEN Pot with lid",
+      "source": "https://www.ikea.com/us/en/p/vardagen-pot-with-lid-enamelled-cast-iron-light-pink-50645319/"
     }
   },
   "pbr_whole_chicken": {

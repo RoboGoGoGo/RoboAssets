@@ -485,6 +485,78 @@ export async function buildRoom(
   };
 }
 
+export function frameKitchenItem(
+  root: T.Group,
+  item: T.Object3D,
+  camera: T.PerspectiveCamera,
+  target: T.Vector3,
+  fixture?: T.Object3D,
+) {
+  root.updateWorldMatrix(true, true);
+  // The staged room is scaled as a unit. Measure the actual object in that
+  // frame, then try several lines of sight around shelves and countertops.
+  const box = new T.Box3();
+  for (const child of item.children) {
+    if (!child.userData.ground) box.expandByObject(child, true);
+  }
+  box.getCenter(target);
+  const size = box.getSize(new T.Vector3());
+  // The full span of a pan includes its long handle. Keep the camera in
+  // the aisle, looking into the bowl below the extractor hood.
+  const onBurner = fixture?.name === "oven";
+  const span = Math.max(size.x, size.y, size.z);
+  const distance = onBurner
+    ? Math.max(1.95, 2.25 / camera.aspect) * span
+    : fixture
+      ? Math.max(
+          0.075,
+          2.45 * span,
+          Math.min(4.2 * span, 0.48 * root.getWorldScale(new T.Vector3()).x),
+        )
+      : Math.max(0.075, 4.2 * span);
+  const obstacles: T.Mesh[] = [];
+  root.traverseVisible((child) => {
+    if (child instanceof T.Mesh && !child.userData.ground)
+      obstacles.push(child);
+  });
+  // A handle may run parallel to a shelf. Approach the shelf from the aisle
+  // using the fixture frame, independent of the article's stored orientation.
+  for (const dir of [
+    ...(onBurner
+      ? [
+          [-0.38, 1.08, 1],
+          [0.38, 0.9, 1],
+          [0, 0.78, 1],
+        ]
+      : fixture
+        ? [
+            [0.12, 0.23, 1],
+            [0, 0.07, 1],
+            [-0.24, 0.17, 1],
+          ]
+        : []),
+    [0.24, 0.62, 1],
+    [0, 0.08, 1],
+    [-0.66, 0.37, 1],
+    [0.67, 0.47, 1],
+    [0, 1, 0.15],
+  ]) {
+    const aim = new T.Vector3(...dir).transformDirection(
+      (fixture ?? item).matrixWorld,
+    );
+    camera.position.copy(target).addScaledVector(aim, distance);
+    const ray = new T.Raycaster(
+      camera.position,
+      aim.negate(),
+      camera.near,
+      // The centre of an open pan is air. Continue to its cooking floor.
+      distance + span / 2,
+    );
+    const first = ray.intersectObjects(obstacles, false)[0];
+    if (first && first.object.name.startsWith(item.name + ".")) break;
+  }
+}
+
 export function kitchenView(
   canvas: HTMLCanvasElement,
   onFixture: (key: string, value: number) => void,
@@ -625,54 +697,17 @@ export function kitchenView(
       draw();
       return { actions: room.actions, cooking: room.cooking };
     },
-    inspectItem(name: string, onBurner = false) {
+    inspectItem(name: string, fixture?: string) {
       const item = current?.root.getObjectByName(name);
       if (!current || !item) return;
-      // The staged room is scaled as a unit. Measure the actual object in that
-      // frame, then try several lines of sight around shelves and countertops.
-      const box = new T.Box3();
-      for (const child of item.children) {
-        if (!child.userData.ground) box.expandByObject(child, true);
-      }
-      box.getCenter(controls.target);
-      const size = box.getSize(new T.Vector3());
-      // The full span of a pan includes its long handle. Keep the camera in
-      // the aisle, looking into the bowl below the extractor hood.
-      const span = Math.max(size.x, size.y, size.z);
-      const distance = onBurner
-        ? Math.max(1.95, 2.25 / camera.aspect) * span
-        : Math.max(0.075, 4.2 * span);
       controls.minDistance = 0.042;
-      const obstacles: T.Mesh[] = [];
-      current.root.traverseVisible((child) => {
-        if (child instanceof T.Mesh) obstacles.push(child);
-      });
-      for (const dir of [
-        ...(onBurner
-          ? [
-              [-0.38, 1.08, 1],
-              [0.38, 0.9, 1],
-              [0, 0.78, 1],
-            ]
-          : []),
-        [0.24, 0.62, 1],
-        [0, 0.08, 1],
-        [-0.66, 0.37, 1],
-        [0.67, 0.47, 1],
-        [0, 1, 0.15],
-      ]) {
-        const aim = new T.Vector3(...dir).transformDirection(item.matrixWorld);
-        camera.position.copy(controls.target).addScaledVector(aim, distance);
-        const ray = new T.Raycaster(
-          camera.position,
-          aim.negate(),
-          camera.near,
-          // The centre of an open pan is air. Continue to its cooking floor.
-          onBurner ? distance + span / 2 : distance,
-        );
-        const first = ray.intersectObjects(obstacles, false)[0];
-        if (first && first.object.name.startsWith(name + ".")) break;
-      }
+      frameKitchenItem(
+        current.root,
+        item,
+        camera,
+        controls.target,
+        fixture ? current.root.getObjectByName(fixture) : undefined,
+      );
       controls.update();
       redrawCamera();
     },

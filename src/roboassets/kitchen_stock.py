@@ -63,10 +63,6 @@ _ALTERNATIVES = {
     "sauce_dish": "sample_cup porcelain_demitasse espresso_cup",
     "plate": "side_plate saucer",
     "dish_soap": "hand_wash foam_soap dishwashing_liquid_bottle",
-    "slotted_spatula": "pasta_server pie_server salad_paddle cheese_plane",
-    "pbr_steel_wok": "casserole saucepan steamer_pan",
-    "pbr_enameled_dutch_oven": "salad_bowl serving_bowl blanda_bamboo steamer_basket",
-    "pbr_cast_iron_skillet": "pasta_plate dinner_plate casserole",
 }
 
 # Keep commercial products grouped by use and package clearance. The explicit
@@ -150,6 +146,11 @@ class Slot:
     minimum: int = 0
     carrier: tuple[str, str] | None = None
     offset: int = 0
+    # Restore these placements only when a previously saved recipe names them.
+    saved_only: tuple[Place, ...] = ()
+
+    def options(self, pinned=None):
+        return self.choices + tuple(p for p in self.saved_only if p.asset.name == pinned)
 
     def pick(self, household):
         return self.choices[(household + self.offset if household else 0) % len(self.choices)]
@@ -246,17 +247,48 @@ def item_info(asset):
     }
 
 
+# Earlier recipes may explicitly request a simple version of a pot or utensil.
+# Retain its full transform for replay. New kitchens draw only from the first
+# column, where the model fits its shelf including its handles and lid.
+_STORAGE = {
+    "pbr_steel_wok": (
+        "pbr_vardagen_casserole pbr_klippfisk_saucepan pbr_stainless_stockpot "
+        "pbr_middagsmat_steel_saucepan",
+        "casserole saucepan steamer_pan",
+    ),
+    "pbr_enameled_dutch_oven": (
+        "salad_bowl serving_bowl blanda_bamboo pbr_colander pbr_annons_lidded_pot",
+        "steamer_basket",
+    ),
+    "pbr_cast_iron_skillet": (
+        "pasta_plate dinner_plate pbr_vardagen_casserole pbr_ikea_365_saucepan "
+        "pbr_klippfisk_frying_pan",
+        "casserole",
+    ),
+    "slotted_spatula": (
+        "pbr_silicone_spatula pbr_serving_tongs pbr_knorrhane_cooking_spoon "
+        "pbr_knorrhane_spoon pbr_balloon_whisk",
+        "pasta_server pie_server salad_paddle cheese_plane",
+    ),
+}
+
+
 def _storage(p):
     """Locate articles on actual shelf tops, including moving drawer bottoms."""
     parts = {b.name: b for b in p.asset.parts}
 
-    def on(key, x, y, items, minimum=0, yaw=0):
+    def on(key, x, y, items, minimum=0, yaw=0, saved_only=""):
         b = parts[key]
         point = (p.root @ [x, y, b.center[2] + b.half[2], 1])[:3]
         label = f"{p.name}__{key}__{round(x * 1000)}_{round(y * 1000)}".replace("-", "m")
-        choices = tuple(Place(label, article(k), point, p.yaw + yaw) for k in items.split())
+
+        def placed(names):
+            return tuple(Place(label, article(k), point, p.yaw + yaw) for k in names.split())
+
         parent = None if b.link == "fixed" else (p.name, b.link)
-        return Slot(choices, minimum, parent, crc32(label.encode()) % 1024)
+        return Slot(
+            placed(items), minimum, parent, crc32(label.encode()) % 1024, placed(saved_only)
+        )
 
     if p.asset.name == "drawers":
         yield on("drawer_2_bottom", -0.124, -0.08, "dinner_fork butter_spreader lemon_zester")
@@ -268,8 +300,10 @@ def _storage(p):
             "drawer_1_bottom",
             -0.086,
             0,
-            "slotted_spatula pasta_server pizza_wheel vollrath_52023 oxo_11281100 oxo_11280100",
+            "pbr_silicone_spatula pbr_serving_tongs pizza_wheel vollrath_52023 oxo_11281100 "
+            "oxo_11280100 pbr_ikea_365_hjalte_soup_ladle",
             1,
+            saved_only="slotted_spatula pasta_server",
         )
         yield on(
             "drawer_1_bottom",
@@ -330,7 +364,7 @@ def inventory(places):
                     pans.append(replace(p, asset=article(name), center=center))
             result.append(Slot(tuple(pans), offset=offset))
             continue
-        options = _ALTERNATIVES.get(key, "")
+        options, previous = _STORAGE.get(key, (_ALTERNATIVES.get(key, ""), ""))
         # Keep complete dining place settings intact.
         if key == "plate" and p.center[2] > 0.7:
             options = ""
@@ -370,11 +404,18 @@ def inventory(places):
                 p,
                 asset=article(k),
                 center=center,
-                yaw=p.yaw + (pi if k in ("pie_server", "cheese_plane") else 0),
+                yaw=p.yaw
+                + (pi if k in ("pie_server", "cheese_plane", "pbr_knorrhane_spoon") else 0),
             )
 
-        choices = (p, *(alternative(k, i) for i, k in enumerate(options.split())))
-        result.append(Slot(choices, level, offset=offset))
+        choices = tuple(alternative(k, i) for i, k in enumerate(options.split()))
+        saved = tuple(alternative(k, i) for i, k in enumerate(previous.split()))
+        if key == "slotted_spatula":
+            # Only old recipes still use the tool that names this placement.
+            saved = (p, *saved)
+        else:
+            choices = (p, *choices)
+        result.append(Slot(choices, level, offset=offset, saved_only=saved))
         if key in ("drawers", "dishwasher") or key.startswith("refrigerator_"):
             result.extend(_storage(p))
     return tuple(result)

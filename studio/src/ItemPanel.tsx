@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LocateFixed, RotateCcw } from "lucide-react";
+import { LocateFixed, Pin, RotateCcw } from "lucide-react";
 import { kitchenLabel as label, type Recipe } from "./kitchen";
 import { kitchenItems, locationName, type ItemSlot } from "./kitchenItems";
 import { produce } from "./produce";
@@ -60,7 +60,7 @@ export function ItemPanel({
   return (
     <details className="stock-panel">
       <summary>
-        Swap an object{count > 0 ? " · " + count + " changed" : ""}
+        Swap an object{count > 0 ? " · " + count + " pinned" : ""}
       </summary>
       <label>
         Find an item or alternative
@@ -91,11 +91,7 @@ export function ItemPanel({
             <select
               value={item.installed}
               disabled={busy}
-              onChange={(e) =>
-                replaceItem(
-                  e.target.value === item.original ? undefined : e.target.value,
-                )
-              }
+              onChange={(e) => replaceItem(e.target.value)}
             >
               {item.options.map((k) => (
                 <option key={k} value={k}>
@@ -149,7 +145,7 @@ export function ItemPanel({
               <LocateFixed size={15} />
               Find item
             </button>
-            {Object.hasOwn(recipe.swaps ?? {}, item.name) && (
+            {Object.hasOwn(recipe.swaps ?? {}, item.name) ? (
               <button
                 className="btn"
                 disabled={busy}
@@ -157,6 +153,16 @@ export function ItemPanel({
               >
                 <RotateCcw size={15} />
                 Restore item
+              </button>
+            ) : (
+              <button
+                className="btn"
+                disabled={busy}
+                onClick={() => replaceItem(item.installed)}
+                title="Keep this model when shuffling inventory"
+              >
+                <Pin size={15} />
+                Pin item
               </button>
             )}
           </div>

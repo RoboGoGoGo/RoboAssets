@@ -145,6 +145,8 @@ def kitchens(row):
             if slot:
                 if len(slot.choices) > 1:
                     record.update(offset=slot.offset, options=[row(v) for v in slot.choices])
+                if slot.saved_only:
+                    record["savedOnly"] = [row(v) for v in slot.saved_only]
                 if slot.minimum:
                     record["minimum"] = slot.minimum
                 if slot.carrier:

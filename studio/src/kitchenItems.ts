@@ -107,9 +107,18 @@ export function stockRoom(
   const inventory = new Map(layout.inventory.map((s) => [s.base.name, s]));
   const rows = layout.rows.map((row) => {
     const slot = inventory.get(row.name);
-    const choices = slot?.options;
-    if (!choices || choices.length < 2 || row.name.startsWith("station_tool_"))
+    if (
+      !slot?.options ||
+      slot.options.length < 2 ||
+      row.name.startsWith("station_tool_")
+    )
       return row;
+    // Old pins name the exact model they displayed. Include that placement
+    // for replay without sampling it in other households.
+    const saved = slot.savedOnly?.find(
+      (p) => lib.models[p.model].name === requested[row.name],
+    );
+    const choices = saved ? [...slot.options, saved] : slot.options;
     const options = choices.map((p) => lib.models[p.model].name);
     if (!options.every((key) => Object.hasOwn(kitchenItems, key))) return row;
     const original = lib.models[row.model].name;

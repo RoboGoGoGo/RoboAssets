@@ -7,6 +7,8 @@
 * To change the **front pan**, search for `burner` under **Swap an object**. A skillet, a frying pan and a wok fit the same burner. The [pan measurements](cookware.md) distinguish full size including the handle from usable cooking depth.
 * Use **Save recipe** for a reusable JSON file. The URL also records explicit choices. A placement has a stable ID even when the object changes. In this example the slot called `apple` on the bottom fridge shelf normally contains a Conference pear. It now holds a ruby plum.
 
+**Pin item** keeps a household model in its placement while you shuffle inventory. Selecting any model from **Fits this placement** pins it, even if it matches the household choice. **Restore item** clears just that pin. **Restore household choices** clears all object pins. Produce variety is a separate setting.
+
 ## Inspect available objects
 
 ```python
@@ -27,9 +29,9 @@ print([m["model"] for m in shelf["choices"] if m["size_mm"][2] <= 90])
 
 `choices` describes models that fit this particular position. An empty list means the placement keeps its catalog model. `specimens` lists the whole produce that fits the installed model, with physical and appearance metadata for each fruit. A choice of model can change the list of specimens. `support` gives the supporting object and surface. `carrier` identifies a movable joint where applicable. The closed layout uses metres for `origin_m` and radians for `yaw_rad`.
 
-The [stock index](../studio/data/kitchen-items.json) covers 312 existing models. The 150 kitchen plans have 15,845 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 70 positions with alternatives and six produce placements. Two of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+The [stock index](../studio/data/kitchen-items.json) covers 319 selectable catalog models and six more retained for replay. The 150 kitchen plans have 15,845 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 70 positions with alternatives and six produce placements. Two of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
 
-A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 121 models that declare two opposed grasp sites also supply `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
+A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 134 models that declare two opposed grasp sites also supply `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
 
 ```python
 # Keep only declared handholds within this gripper's span and payload limits.
@@ -71,11 +73,25 @@ python examples/generate_kitchens.py runs/visual --recipe examples/townhouse-sto
 
 RoboScenario accepts this saved recipe with `--kitchen`. For example, run `./roboscenario task lift tomato --seed 45000 --specimen fluted --kitchen ../roboassets/examples/townhouse-stock.json` from a sibling RoboScenario checkout. The robot lifts the selected workpiece while the board holds the Roma. A requested stock replacement must survive task setup.
 
+## Cabinet and drawer choices
+
+[Open the stocked townhouse](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=cluttered&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&swap.apple=plum&pick.apple=ruby_plum&pick.tomato=roma&swap.soup_tin=lentil_soup_tin&swap.drawers__drawer_2_bottom__m124_m80=dinner_fork&swap.pbr_frying_pan=pbr_steel_wok&swap.pbr_steel_wok=pbr_klippfisk_saucepan&swap.pbr_cast_iron_skillet=pbr_vardagen_casserole&swap.drawers__drawer_1_bottom__m86_0=pbr_silicone_spatula). Expand **Swap an object**, select an item and choose **Find item**. Try searching for `klippfisk`, `vardagen` or `silicone spatula`.
+
+![Same cabinets and open drawer with the earlier choices above their detailed replacements](kitchen-storage.webp)
+
+Left to right, the bottom row shows a KLIPPFISK saucepan, a VARDAGEN casserole and a silicone spatula. The upper row shows earlier selections at the same three placements. Both rows use the same local camera poses, opened doors, drawer position and lighting. The cabinet views omit the ceiling and distant furniture to admit the inspection light.
+
+Thirteen existing detailed models now fit storage positions. Their handles and lids are part of the fit check. The position named `pbr_steel_wok` can hold a saucepan in a cabinet. The front burner in this kitchen is a separate position named `pbr_frying_pan`. A second swap can put the wok there.
+
+* The [slot tests](../tests/test_stock_clearance.py) check 80,645 position and model combinations across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
+* A saved model ID restores the earlier choice and transform at its original placement. New samples omit some simpler pots and utensils. Six IDs in the index are only available on earlier pins. Other tools, including the cheese plane, remain available elsewhere.
+* An unpinned placement follows the current release's household choices. Keep the original asset revision with the saved recipe for exact reproduction. A recording stores the instantiated objects and camera layout.
+
 ## What fit means
 
 The room uses each model at its authored size and pose. A longer utensil may turn around in its drawer. Equipment and its matching tools remain together. The stock index lists local bounding dimensions in millimetres, estimated mass in grams, materials, interaction tags and product examples where available. Product examples guide appearance. A listing alone cannot certify dimensions or performance. See the [fruit measurements and limitations](fresh.md) for specimen choices.
 
-The kitchen preview uses a soft contact shadow under loose objects on solid surfaces. The shadow stays out of camera labels, picking and collision geometry. It does not change the exported geometry or the robot renderer. Placement compatibility covers storage at reset. Grasp width, mass, reach, clearance through the motion and the controller's ability to handle the object require separate task checks.
+The kitchen preview uses a soft contact shadow under loose objects on solid surfaces. The shadow stays out of camera labels, picking and collision geometry. It does not change the exported geometry or the robot renderer. Placement checks cover storage and individual fixture travel. Grasp width, mass, reach, clearance through the motion and the controller's ability to handle the object require separate task checks.
 
 ## Kitchen cameras
 
@@ -92,4 +108,4 @@ print(view.kitchen_detail, view.placement_signature)
 
 Save the signature at setup and check it before applying recorded poses to a rebuilt scene. A different mesh grouping can change the order of the pose matrices even when the part count and labels match. Retain the package revisions for exact rendering.
 
-Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 98 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.
+Run `python examples/check_kitchen_surfaces.py` to regenerate the comparison and check 111 models from `studio/public/kitchens.zip` in two views at their actual scale. The check compares bounds, visible masks, color and depth. It verifies agreement between the two rendering paths. It cannot validate an individual product against physical measurements or guarantee photorealism.

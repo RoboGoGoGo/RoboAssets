@@ -42,6 +42,7 @@ export type Plan = {
     base: Row;
     minimum?: number;
     options?: Row[];
+    savedOnly?: Row[];
     offset?: number;
     carrier?: [string, string];
     support?: [string, string];

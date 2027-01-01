@@ -5,7 +5,7 @@ import json
 import pytest
 
 import roboassets as ra
-from roboassets.kitchen_design import ORDER, contents, slots
+from roboassets.kitchen_design import ORDER, SIZES, contents, slots
 from roboassets.kitchen_plans import PLANS
 
 TOWNHOUSE = {
@@ -104,14 +104,14 @@ def test_catalog_and_every_plan_agree():
 
     released = json.loads(DESTINATION.read_bytes())
     assert released == kitchen_items()
-    assert len(released) == 312
+    assert len(released) == 325
     for key, item in released.items():
         assert key == item["model"] and min(item["size_mm"]) > 0 and item["mass_g"] > 0
         assert item["movable"]
         expected = "product_spec" if key == "pbr_cast_iron_skillet" else "estimated"
         assert item["mass_source"] == expected
         assert item["size_source"] == "model_bounds"
-    assert sum("grip_width_mm" in item for item in released.values()) == 121
+    assert sum("grip_width_mm" in item for item in released.values()) == 134
     assert "grip_width_mm" not in released["dinner_fork"]
     from roboassets.kitchen_stock import supports
 
@@ -141,6 +141,35 @@ def test_catalog_and_every_plan_agree():
             template, index, 43, "cluttered", {k: p.asset.name for k, p in chosen.items()}
         )
         assert [p for p in places if p.name in chosen] == list(chosen.values())
+
+
+def test_saved_cookware_and_utensils_still_load_without_sampling_block_models():
+    recipe = ra.kitchen_recipe(**{**TOWNHOUSE, "density": "cluttered"})
+    choices = ra.kitchen_options(**recipe)
+    pan = next(
+        k
+        for k, s in choices.items()
+        if any(q["model"] == "pbr_klippfisk_saucepan" for q in s["choices"])
+    )
+    tool = next(
+        k
+        for k, s in choices.items()
+        if s["carrier"] and any(q["model"] == "pbr_serving_tongs" for q in s["choices"])
+    )
+    old = {pan: "saucepan", tool: "slotted_spatula"}
+    for k, model in old.items():
+        assert model not in {q["model"] for q in choices[k]["choices"]}
+    for household in range(12):
+        actual = contents(recipe["template"], SIZES.index(recipe["size"]), household, "cluttered")
+        assert not {p.asset.name for p in actual}.intersection(old.values())
+    saved = ra.kitchen_recipe(**recipe, swaps=old)
+    for k, model in old.items():
+        row = ra.kitchen_options(**saved)[k]
+        assert row["installed"] == model == row["choices"][-1]["model"]
+        assert row["carrier"] == choices[k]["carrier"]
+    assert ra.kitchen(**saved).recipe() == saved
+    with pytest.raises(ValueError, match="independent"):
+        ra.kitchen_recipe(**recipe, swaps={tool: "saucepan"})
 
 
 def test_cli_exports_exact_stock_and_rejects_duplicate_slots(tmp_path, monkeypatch):
