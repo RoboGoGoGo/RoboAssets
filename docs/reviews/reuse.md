@@ -6,8 +6,8 @@ The 20,794 catalog rows include **11,940 combinations**. Each row has a default 
 | --- | ---: | ---: | --- |
 | [10 × 10 templates](grid-ids.txt) | 9,000 | 9,000 | 90 families with 100 combinations each |
 | [Other modular combinations](modular-ids.txt) | 2,940 | 2,940 | Repeated component sets in six earlier generators |
-| [Other review flags](review-ids.txt) | 3,709 | 4,117 | Similar geometry, shared recipes or an open review |
-| No flag from these checks | 5,145 | 9,377 | Visual quality and distinctness remain unverified |
+| [Other review flags](review-ids.txt) | 3,708 | 4,116 | Similar geometry, shared recipes or an open review |
+| No flag from these checks | 5,146 | 9,378 | Visual quality and distinctness remain unverified |
 
 The baseline includes the [individually authored additions](../workbench.md). The [current library](active.md) applies additional checks and uses the resulting status for default browsing. Each linked text file above lists every affected preset in its original group, one ID per line.
 
@@ -19,9 +19,9 @@ Older modular families contribute 1,280 tools (160 heads × 8 grips), 960 cases 
 
 ## What else needs inspection?
 
-Outside the two groups above, 2,918 rows have a matching normalized part layout in another row. Another 515 have a near match within 1.5% of each axis. This compares visible part types, centers, extents and profiles after scaling. It ignores finish and absolute size. For a single sculpted part it uses corresponding vertices on meshes with matching topology, sampled produce profiles or oval parameters. Different tessellations can hide a match. A match can reflect legitimate product variants. A changed attachment can also make two similar designs escape this check. **Zero of the 2,000 Operate rows triggered it.**
+Outside the two groups above, 2,916 rows have a matching normalized part layout in another row. Another 515 have a near match within 1.5% of each axis. This compares visible part types, centers, extents and profiles after scaling. It ignores finish and absolute size. For a single sculpted part it uses corresponding vertices on meshes with matching topology, sampled produce profiles or oval parameters. Different tessellations can hide a match. A match can reflect legitimate product variants. A changed attachment can also make two similar designs escape this check. **Zero of the 2,000 Operate rows triggered it.**
 
-A further 276 rows have at least one other signal. These checks cover shared IKEA basis keys within the IKEA assortment, repeated pack/form/variant keys within the everyday products, [similar scan surfaces](capture-pairs.csv) and [open product review findings](../daily-review.csv) and earlier matches from simplified boxes, the shared [ladle recipe](../ladles.md), a [cooking spoon used for a scoop](../scoops.md), two [balloon whisk](../whisks.md) matches and the [dough whisk](../dough-whisk.md) previously shared with a tea infuser. The [earlier layouts](earlier-layouts.csv) record the closest peer for each affected ID before repair. Overlapping flags count once. A shared key alone does not prove a wrong product shape. The 3,709 review entries need inspection before deciding which to keep.
+A further 277 rows have at least one other signal. These checks cover shared IKEA basis keys within the IKEA assortment, repeated pack/form/variant keys within the everyday products, [similar scan surfaces](capture-pairs.csv) and [open product review findings](../daily-review.csv) and earlier matches from simplified boxes, the shared [ladle recipe](../ladles.md), a [cooking spoon used for a scoop](../scoops.md), two [balloon whisk](../whisks.md) matches and the [dough whisk](../dough-whisk.md) previously shared with a tea infuser. The [earlier layouts](earlier-layouts.csv) record the closest peer for each affected ID before repair. Overlapping flags count once. A shared key alone does not prove a wrong product shape. The 3,708 review entries need inspection before deciding which to keep.
 
 [Earlier layout matches](earlier-layouts.csv) keep each original pair and its review revision. Once either object is rebuilt, a former match can disappear from the current geometry comparison. The historical flag keeps the other product in the inspection queue. It does not add a current match.
 

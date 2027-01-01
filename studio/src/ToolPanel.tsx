@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw, X } from "lucide-react";
 import { plateRise, type ToolTest } from "./toolTests";
 import type { TongsRun } from "./tongsTest";
 import { produce } from "./produce";
+import type { PressTest } from "./pressTest";
 import type { SqueezeTest } from "./squeezeTest";
 import type { PeelTest } from "./peelTest";
 import type { SlideTest } from "./slideTest";
@@ -12,9 +13,21 @@ function formatForce(newtons: number) {
   return value === "-0.00" ? "0.00" : value;
 }
 
-type Test = ToolTest | SlideTest | PeelTest | SqueezeTest | TongsRun;
+type Test =
+  ToolTest | SlideTest | PeelTest | SqueezeTest | PressTest | TongsRun;
 
 function controls(test: Test, frame: number) {
+  if ("paste" in test) {
+    const [q, , slide, , , pushed] = test.samples[frame];
+    const ml = Math.max(0, pushed - test.paste.retained) / 1000;
+    return {
+      name: "Garlic press test",
+      title: "Press & remove",
+      info: "Pre-crushed garlic · estimated volume",
+      speed: 1,
+      output: `${slide > 0.0001 ? "Basket " + Math.round(slide * 1000) + " mm" : Math.round((q * 180) / Math.PI) + "°"} · ${ml.toFixed(2)} mL out`,
+    };
+  }
   if ("trials" in test) {
     const [, , , , , , , , , x, , z] = test.samples[frame];
     const mm = (v: number) => Math.max(0, 1000 * v).toFixed(1);

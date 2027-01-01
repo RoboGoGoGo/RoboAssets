@@ -21,7 +21,7 @@ def test_ikea_release():
     assert len({row["sku"] for row in inventory}) == 2390
     assert len({row["source"] for row in inventory}) == 2390
     assert len({row["listing_category"] for row in inventory}) == 251
-    assert len({row["basis"] for row in inventory}) == 946
+    assert len({row["basis"] for row in inventory}) == 947
     with (DOCS / "ikea-review.csv").open(encoding="utf-8") as stream:
         review = {r["id"]: r for r in csv.DictReader(stream)}
     with (DOCS / "reviews/ikea-149.csv").open(encoding="utf-8") as stream:

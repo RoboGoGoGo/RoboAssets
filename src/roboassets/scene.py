@@ -66,6 +66,17 @@ class Place:
             points = (corners @ end[:3, :3].T + end[:3, 3]) @ rotation.T + self.center
             lo = np.minimum(lo, points.min(axis=0))
             hi = np.maximum(hi, points.max(axis=0))
+            if self.asset.behavior == "garlic_press" and j.name == "piston":
+                # The two independent hinge radii enclose every guided pose.
+                lever = self.asset.joints[0]
+                pivot = rotation @ lever.pivot + self.center
+                radius = (
+                    np.linalg.norm(np.subtract(j.pivot, lever.pivot))
+                    + np.linalg.norm(corners - j.pivot, axis=1).max()
+                )
+                lo = np.minimum(lo, pivot - radius)
+                hi = np.maximum(hi, pivot + radius)
+                continue
             if self.asset.behavior == "infuser" and j.name not in ("left", "right"):
                 from .collection.infuser import follower_bounds
 
@@ -520,8 +531,10 @@ class Visuals:
         )
         if drive is None:
             raise ValueError("Unknown placement or joint")
-        if place.asset.behavior == "infuser":
-            for link in place.asset.joints:
+        if place.asset.behavior == "infuser" or (
+            place.asset.behavior == "garlic_press" and joint != "basket"
+        ):
+            for link in _coupled(place.asset):
                 self._move(
                     f"{placement}.{link.name}",
                     place.root @ link.transform(q * link.travel / drive.travel),
@@ -563,6 +576,14 @@ class Visuals:
                 transform = frame(state[world.key(key, "position")])
                 transform[:3, :3] = state[world.key(key, "rotation")]
                 self._move(key, transform @ self._local[p.name])
+
+
+def _coupled(asset):
+    if asset.behavior in ("paired", "infuser"):
+        return asset.joints
+    if asset.behavior == "garlic_press":
+        return asset.joints[:2]
+    return ()
 
 
 def make_world(places, *, dt=0.005, **options):
@@ -633,6 +654,10 @@ def make_world(places, *, dt=0.005, **options):
                 frictionloss=j.resistance,
                 name=key,
             )
+            if p.asset.behavior == "garlic_press" and j.name == "piston":
+                from .collection.koncis_press import guide_fixture
+
+                guide_fixture(joint, root)
             fixtures.append(joint)
             aliases[key] = joint
             if j.spring:
@@ -643,14 +668,15 @@ def make_world(places, *, dt=0.005, **options):
                     raise ValueError("Spring name conflicts with another component")
                 aliases[f"{p.name}.{label}"] = spring
                 systems.append(spring)
-        if p.asset.behavior in ("paired", "infuser"):
+        coupled = _coupled(p.asset)
+        if coupled:
             from robophysics.fixture import Gear
 
             driver = len(fixtures) - len(p.asset.joints)
-            first, *followers = p.asset.joints
+            first, *followers = coupled
             for i, other in enumerate(followers, 1):
                 gears.append(Gear(driver, driver + i, other.travel / first.travel))
-        elif p.asset.behavior is not None:
+        if p.asset.behavior is not None and p.asset.behavior not in ("paired", "infuser"):
             from .systems import components
 
             systems.extend(components(p, aliases))

@@ -1,3 +1,4 @@
+import { makePress, pressTest } from "./pressTest.ts";
 import { makeTongs, type TongsRun } from "./tongsTest.ts";
 import { makeSqueeze, type SqueezeTest } from "./squeezeTest.ts";
 import { makePeel, type PeelTest } from "./peelTest.ts";
@@ -225,6 +226,9 @@ export function createAssembly(
   let tongs: ReturnType<typeof makeTongs> | undefined;
   let peel: ReturnType<typeof makePeel> | undefined;
   let squeeze: ReturnType<typeof makeSqueeze> | undefined;
+  const pressing = pressTest(asset.name, native);
+  const press = pressing && makePress(pressing);
+  if (press) group.add(press.root);
   const slide = slideTest(asset.name, native);
   const strip = slide && makeStrip(slide);
   if (strip) group.add(strip.root);
@@ -277,6 +281,7 @@ export function createAssembly(
     surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
     const toolMotion =
+      press?.apply(pose.toolFrame) ??
       peel?.apply(pose.toolFrame) ??
       squeeze?.apply(pose.toolFrame) ??
       tongs?.apply(pose.toolFrame);

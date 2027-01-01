@@ -87,8 +87,8 @@ def test_grasp_review_measures_both_site_names_and_vertical_spans():
     from roboassets.grip import _opposing_grasp
 
     rows = {row["id"]: row for row in read("remaining-grasps.csv")}
-    assert len(rows) == 7665
-    assert sum(bool(r["span_mm"]) for r in rows.values()) == 5593
+    assert len(rows) == 7666
+    assert sum(bool(r["span_mm"]) for r in rows.values()) == 5594
     for side in ("left", "right"):
         assert float(rows["pbr_serving_tongs"][side + "_gap_mm"]) == 0
     for name, span in (("oxo_y_peeler", 35.94), ("oxo_dough_cutter", 29.0)):

@@ -283,6 +283,8 @@ Use [VARDAGEN](http://localhost:3019/?id=pbr_vardagen_dough_whisk) for a [dough 
 
 Choose **Tongs test** on the [OXO](http://localhost:3019/?id=pbr_serving_tongs) or [IKEA TILLÄMPAD](http://localhost:3019/?id=pbr_tillampad_grill_tongs) tongs to switch between twelve tomatoes. The [guided transfers](docs/locking-tongs.md) use the same stock models as the kitchen. Change the variety to see how the jaws close around each shape.
 
+Open the [KONCIS garlic press](http://localhost:3019/?id=ikea_30578194) and choose **Press test**. Follow the piston, inspect the 52 holes and remove the basket. [Choose by function and inspect the volume estimate](docs/garlic-press.md).
+
 Choose **Squeeze test** on the [IDEALISK tea infuser](http://localhost:3019/?id=ikea_46956800). Watch the spring-loaded baskets release 32 simulated tea clumps into a glass, or [pick a different glass in Python](docs/infuser.md).
 
 [Change peelers on the same prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). In Models, **Peel test** shows a pivoting blade drawing up a pre-cut strip. Try the two Y peelers on [cucumber](docs/y-peeler.md) and [Royal Chantenay carrot](docs/uppfylld-peeler.md). The straight tools use [potato](docs/peeler.md), [sweet potato](docs/vardefull-peeler.md) and [Bolero carrot](docs/swivel-peeler.md).

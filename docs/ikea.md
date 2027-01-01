@@ -26,7 +26,7 @@ The report identifies which model axes use listing measurements or measurement d
 
 ## What varies
 
-The batch uses 946 base recipes, including 516 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
+The batch uses 947 base recipes, including 516 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
 
 The [inventory](ikea.csv) identifies the base recipe, earlier matching layout and identical GLB where applicable. Layout comparison uses the sizes, centers and profiles of visible parts at rest. The finish column records the target finish. Some parts retain the original material, including transparent walls, mirror faces and screens. The possible set flag marks 781 listings and uses the combination SKU prefix and listing wording. A set can be represented by one piece or a simplified assembly. Check the reference link before relying on component count, appearance or configuration.
 
@@ -119,7 +119,7 @@ SHA-256 `b232e683a67e0fd9d5a10b2a9f7620f674503d900424ae4caccb1fe114bbad10`
 
 ![Food storage, dishes and baking](ikea/ikea08.jpg)
 
-SHA-256 `b4d2f2aeef0e4937f0f826d5f7f6ff00c81c8a1b5287a9965821c893cffad7cd`
+SHA-256 `e1ff3937a87c6683e324b041f0fc14a576aa7ce8ac521f7b5c2567ec513ed753`
 
 ## ikea09
 

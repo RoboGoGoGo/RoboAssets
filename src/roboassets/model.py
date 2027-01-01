@@ -456,6 +456,11 @@ class Asset:
 
             if self.name not in TONGS or self.joints != TONGS[self.name].linkage():
                 raise ValueError("Invalid locking tongs linkage")
+        elif self.behavior == "garlic_press":
+            from .collection.koncis_press import KONCIS, linkage
+
+            if self.name != KONCIS or self.joints != linkage():
+                raise ValueError("Invalid KONCIS garlic press linkage")
         elif self.behavior == "infuser":
             from .collection.infuser import IDEALISK, linkage
 
@@ -708,7 +713,11 @@ class Asset:
                         m["density"] = Reading(**m["density"])
                     row["material"] = Material(**m)
             parts.append(Part(finish=Finish(**row.pop("finish")), **row))
-        if spec.get("behavior") == "infuser":
+        if spec.get("behavior") == "garlic_press":
+            from .collection.koncis_press import guided_joint
+
+            joints = [guided_joint(**j) for j in spec.pop("joints")]
+        elif spec.get("behavior") == "infuser":
             from .collection.infuser import guided_joint
 
             joints = [guided_joint(**j) for j in spec.pop("joints")]

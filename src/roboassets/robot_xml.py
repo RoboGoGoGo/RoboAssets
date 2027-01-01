@@ -50,15 +50,16 @@ def _tool_contacts(asset, root, contacts):
     """Apply the same convex patches as the free L1 model to the moving links."""
     from itertools import combinations
 
-    from .collection import infuser
+    from .collection import infuser, koncis_press
     from .collection.tongs import TONGS
 
     tongs = asset.behavior == "locking_tongs"
-    tool = TONGS[asset.name] if tongs else infuser
+    garlic = asset.behavior == "garlic_press"
+    tool = TONGS[asset.name] if tongs else koncis_press if garlic else infuser
     world = root.find("worldbody")
     meshes = root.find("asset")
     bodies = {b.get("name"): b for b in world.findall("body")}
-    if not tongs:
+    if not tongs and not garlic:
         for name, other in combinations((k for k in bodies if k != "fixed"), 2):
             node(contacts, "exclude", body1=name, body2=other)
     for i, (patch, member) in enumerate(tool.blocks()):
@@ -85,6 +86,12 @@ def _tool_contacts(asset, root, contacts):
         if j is not None:
             j.set("solreflimit", ".0007 1")
             j.set("solimplimit", ".998 .9999 .0001")
+    if garlic:
+        # The piston turns on the *moving* pin. Use the real relative
+        # angle in MJCF. The guided native drive is not a fixed gear ratio.
+        world.remove(bodies["piston"])
+        bodies["lever"].append(bodies["piston"])
+        return
     if tongs:
         return
     pins = node(root, "equality")
@@ -151,7 +158,11 @@ def _mjcf(a):
             for collision in (False, True):
                 if (
                     collision
-                    and (precise or not p.collision or a.behavior in ("infuser", "locking_tongs"))
+                    and (
+                        precise
+                        or not p.collision
+                        or a.behavior in ("infuser", "locking_tongs", "garlic_press")
+                    )
                 ) or (not collision and not p.visible):
                     continue
                 kind, size, axis = primitive(p, collision)
@@ -215,7 +226,7 @@ def _mjcf(a):
         contacts = node(root, "contact")
         for j in a.joints:
             node(contacts, "exclude", body1="fixed", body2=j.name)
-        if a.behavior in ("infuser", "locking_tongs"):
+        if a.behavior in ("infuser", "locking_tongs", "garlic_press"):
             _tool_contacts(a, root, contacts)
     if a.behavior == "paired":
         driver, follower = a.joints

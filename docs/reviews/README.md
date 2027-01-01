@@ -6,7 +6,7 @@
 
 [Active library and Extended Models](active.md) lists the current totals and review criteria.
 
-[Template reuse audit and exclusion lists](reuse.md) identify 9,000 entries from 10 × 10 templates, 2,940 earlier modular combinations and 3,709 other rows that need inspection. The earlier layout and file comparisons below missed most of the template reuse.
+[Template reuse audit and exclusion lists](reuse.md) identify 9,000 entries from 10 × 10 templates, 2,940 earlier modular combinations and 3,708 other rows that need inspection. The earlier layout and file comparisons below missed most of the template reuse.
 
 [Coverage after Operate 2000](after-operate.zip) includes 25,309 presets across 20,669 designs. [Operate 2000](../operate.md) adds 20 families of equipment. The [100 existing sewing desks](../craft.md#sewing) retain their IDs, with working machine controls and updated exports. All 2,100 affected models are original configurations without commercial reference photos. Their dimensions and material choices are estimates.
 

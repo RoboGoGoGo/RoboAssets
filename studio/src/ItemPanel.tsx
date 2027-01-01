@@ -193,6 +193,14 @@ export function ItemPanel({
             </p>
           )}
           {info.interior_ml && <p>{capacity(info)}</p>}
+          {info.die && (
+            <p>
+              {info.die.hole_count} openings · {info.die.bore_mm} mm bore
+              {info.mechanism?.basket_travel_mm
+                ? ` · Basket slides ${info.mechanism.basket_travel_mm} mm`
+                : ""}
+            </p>
+          )}
           {info.basket && (
             <p>
               {info.basket.diameter_mm} mm rim · {info.basket.wire_mm} mm wire

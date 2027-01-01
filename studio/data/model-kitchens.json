@@ -399,6 +399,11 @@
     "slot": "pbr_swivel_peeler",
     "density": "everyday"
   },
+  "ikea_30578194": {
+    "seed": 320043,
+    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "density": "everyday"
+  },
   "ikea_40578259": {
     "seed": 6648,
     "slot": "pbr_swivel_peeler",

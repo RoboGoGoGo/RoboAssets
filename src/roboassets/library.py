@@ -11,6 +11,7 @@ from . import appliances, catalog, imported, powered, refrigerators, softgoods, 
 from .collection.cheese_planes import PLANES
 from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
+from .collection.koncis_press import KONCIS as GARLIC_PRESS
 from .collection.ladles import LADLES
 from .collection.peelers import EYE_REMOVERS, PEELERS
 from .collection.scoops import IDEALISK as RELEASE_SCOOP
@@ -201,6 +202,8 @@ def _entries():
                 actions += ("peel",)
             if name in EYE_REMOVERS:
                 actions += ("core",)
+            if name == GARLIC_PRESS:
+                actions += ("open", "press", "remove", "insert")
             if name == TEA_INFUSER:
                 actions += ("squeeze", "strain", "dip")
             if name == DOUGH_WHISK:
@@ -524,6 +527,10 @@ def load(name, *, fidelity="L0"):
 
         if name in TONGS:
             return TONGS[name].squeeze_rig()
+        if name == GARLIC_PRESS:
+            from .collection.koncis_press import press_rig
+
+            return press_rig()
         if name == TEA_INFUSER:
             from .collection.infuser import squeeze_rig
 

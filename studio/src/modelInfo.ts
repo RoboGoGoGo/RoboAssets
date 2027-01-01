@@ -14,6 +14,12 @@ export type ModelInfo = {
   eye_mm?: number;
   jaw_gap_mm?: number;
   units_per_pack?: number;
+  die?: {
+    hole_count: number;
+    bore_mm: number;
+    inside_mm: number;
+    thickness_mm: number;
+  };
   basket?: {
     diameter_mm: number;
     wire_mm: number;
@@ -40,6 +46,8 @@ export type ModelInfo = {
     paired_with?: string;
     travel_mm?: number;
     open_gap_mm?: number;
+    basket_travel_mm?: number;
+    withdrawal_deg?: number;
     arms?: string[];
     fidelity: string;
     travel_rad: number;

@@ -8,6 +8,7 @@ from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .dough_whisk import VARDAGEN as DOUGH_WHISK
 from .green_peeler import UPPFYLLD as GREEN_PEELER
 from .infuser import IDEALISK as TEA_INFUSER
+from .koncis_press import KONCIS as GARLIC_PRESS
 from .ladles import LADLES
 from .locking_tongs import OXO as LOCKING_TONGS
 from .peeler import VARDAGEN as POTATO_PEELER
@@ -27,7 +28,7 @@ TOOLS = (
     | frozenset(PLANES)
     | WHISK_TOOLS
     | frozenset(PEELERS)
-    | {TEA_INFUSER}
+    | {TEA_INFUSER, GARLIC_PRESS}
     | set(TONGS)
 )
 
@@ -54,6 +55,20 @@ def recorded(name):
         )
         old = ikea.Variant("kitchen_essentials", "kitchen", SWIVEL_PEELER, *size)
         return ikea.fit(old, recorded(old.basis))
+    if name == GARLIC_PRESS:
+        from . import ikea, recipe
+
+        old = ikea.Variant(
+            "cook_and_serve",
+            "kitchen",
+            "pbr_citronhaj_spice_mill",
+            159.0,
+            121.5,
+            362.25,
+            121,
+            "steel",
+        )
+        return ikea.fit(old, recipe(old.basis))
     if name == TEA_INFUSER:
         from . import ikea
 
@@ -140,7 +155,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name in TONGS:
+    if name == GARLIC_PRESS:
+        from .koncis_press import blocks
+
+        yield from blocks()
+    elif name in TONGS:
         yield from TONGS[name].blocks()
     elif name in PEELERS:
         yield from PEELERS[name].blocks()
@@ -258,6 +277,10 @@ def scale(asset):
         return None
     if asset.behavior == "locking_tongs":
         return 1.0 if asset == TONGS[asset.name].squeeze_rig() else None
+    if asset.behavior == "garlic_press":
+        from .koncis_press import press_rig
+
+        return 1.0 if asset == press_rig() else None
     if asset.behavior == "infuser":
         from .infuser import squeeze_rig
 

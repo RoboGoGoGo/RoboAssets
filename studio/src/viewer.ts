@@ -1,4 +1,5 @@
 import { tongsTest, loadTongs, loadTomato, type TongsRun } from "./tongsTest";
+import { pressTest } from "./pressTest";
 import { loadSqueeze, squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { produce } from "./produce";
@@ -68,6 +69,7 @@ export async function createViewer(
       : undefined,
   );
   const peeling = peelTest(item.name, asset.model);
+  const pressing = pressTest(item.name, asset.model);
   const squeezing = squeezeTest(item.name, asset.model);
   const tongs = tongsTest(item.name, asset.model);
   let recordings: Map<string, TongsRun> | undefined;
@@ -384,7 +386,16 @@ export async function createViewer(
       distance = (0.046 * scale) / (tan * Math.min(1, camera.aspect));
     }
     const point = new T.Vector3();
-    const fillX = tracking ? 0.48 : sample ? 0.52 : slide ? 0.9 : 0.81;
+    const fillX =
+      pressing && frame !== undefined
+        ? 0.9
+        : tracking
+          ? 0.48
+          : sample
+            ? 0.52
+            : slide
+              ? 0.9
+              : 0.81;
     function include() {
       const needed = Math.max(
         Math.abs(point.dot(right)) / (camera.aspect * fillX),
@@ -600,19 +611,30 @@ export async function createViewer(
       fit(
         next.toolFrame === undefined
           ? hero
-          : tongs
-            ? new T.Vector3(0.76, 1.9, -0.29)
-            : squeezing
-              ? new T.Vector3(0.3, 0.34, 1)
-              : peeling
-                ? peeling.roll
-                  ? // Look through the space below the backing rail so that
-                    // the lifted strip stays visible on the inverted tool.
-                    new T.Vector3(1, 0.75, 0.64)
-                  : new T.Vector3(0.48, 1, -0.8)
-                : new T.Vector3(0.83, 0.91, 0.66),
+          : pressing
+            ? new T.Vector3(-0.57, -0.38, 1)
+            : tongs
+              ? new T.Vector3(0.76, 1.9, -0.29)
+              : squeezing
+                ? new T.Vector3(0.3, 0.34, 1)
+                : peeling
+                  ? peeling.roll
+                    ? // Look through the space below the backing rail so that
+                      // the lifted strip stays visible on the inverted tool.
+                      new T.Vector3(1, 0.75, 0.64)
+                    : new T.Vector3(0.48, 1, -0.8)
+                  : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );
+    // Follow both handles and the basket through their full travel. Orbit,
+    // pan or zoom to keep a manual camera for the remainder of the stroke.
+    else if (
+      pressing &&
+      autoFit &&
+      next.toolFrame !== undefined &&
+      next.toolFrame !== prev.toolFrame
+    )
+      fit(direction(), focused);
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
       fit(direction(), focused);
     else if (

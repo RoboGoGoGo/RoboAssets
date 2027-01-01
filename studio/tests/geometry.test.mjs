@@ -25,6 +25,7 @@ import {
   decodeSqueeze,
   squeezeMotion,
 } from "../src/squeezeTest.ts";
+import { pressMotion, pressTest } from "../src/pressTest.ts";
 import { tongsTest, decodeTongs, tongsMotion } from "../src/tongsTest.ts";
 import { peelTest, skinProfile } from "../src/peelTest.ts";
 import { slideTest, stripProfile } from "../src/slideTest.ts";
@@ -982,3 +983,70 @@ for (const name of ["pbr_serving_tongs", "pbr_tillampad_grill_tongs"])
     }
     assembly.dispose();
   });
+
+test("KONCIS keeps the ram on its moving pin and the garlic on the removable basket", async () => {
+  const name = "ikea_30578194",
+    { asset, assembly } = await instantiate(name);
+  const t = pressTest(name, asset.model);
+  assert(t && !pressTest(name, { ...asset.model, parts: [] }));
+  assert(!pressTest(name, { ...asset.model, compound: false }));
+  const body = readFileSync("public/tools/" + name + ".ggg");
+  assert.equal(createHash("sha256").update(body).digest("hex"), t.sha256);
+  const food = assembly.group.getObjectByName("pressed_garlic");
+  assert(food && !food.visible);
+  const pieces = food.children.filter((c) => c.name.startsWith("garlic_"));
+  assert.equal(pieces.length, 52);
+  // Sum the signed tetrahedra of the displayed strands, after scaling.
+  const volumes = pieces.map(({ geometry: g }) => {
+    const a = new T.Vector3(),
+      b = new T.Vector3(),
+      c = new T.Vector3();
+    const index = g.index.array,
+      p = g.attributes.position;
+    let total = 0;
+    for (let i = 0; i < index.length; i += 3) {
+      a.fromBufferAttribute(p, index[i]);
+      b.fromBufferAttribute(p, index[i + 1]);
+      c.fromBufferAttribute(p, index[i + 2]);
+      total += a.dot(b.cross(c));
+    }
+    return Math.abs(total) / 6;
+  });
+  const { lever, piston, basket } = t.links;
+  let previous = 0;
+  assert.equal(t.samples.length, 281);
+  for (const [i, [q, , slide, , , swept]] of t.samples.entries()) {
+    const transform = pressMotion(t, i);
+    const pin = vector(piston.pivot);
+    near(
+      pin
+        .clone()
+        .applyMatrix4(transform(piston.members[0]))
+        .distanceTo(pin.clone().applyMatrix4(transform(lever.members[0]))),
+      0,
+      1e-7,
+    );
+    const rim = transform(basket.members[0]);
+    const base = pressMotion(t, 0)(basket.members[0]);
+    near(rim.elements[13] - base.elements[13], slide, 1e-8);
+    assert(slide < 1e-6 || q > 2.75);
+    assert(swept >= previous);
+    previous = swept;
+    if (i % 5) continue;
+    assembly.apply({ ...rest, toolFrame: i });
+    assert(food.visible);
+    near(food.position.y, t.paste.outletY * 0.001 + slide);
+    const shown = pieces.reduce(
+      (s, p, j) => s + (p.visible ? volumes[j] * p.scale.y : 0),
+      0,
+    );
+    near(shown, Math.max(0, swept - t.paste.retained), 1e-6);
+  }
+  near(food.position.y, t.paste.outletY * 0.001 + 0.054, 2e-6);
+  near((previous - t.paste.retained) * 0.001, 1.9814, 0.0001);
+  assembly.apply({ ...rest, toolFrame: 0 });
+  assert(pieces.every((p) => !p.visible));
+  assembly.apply(rest);
+  assert(!food.visible);
+  assembly.dispose();
+});

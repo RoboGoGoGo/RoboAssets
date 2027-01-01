@@ -28,6 +28,13 @@ def components(place, aliases):
     kind = place.asset.behavior
     if kind in ("spring_press", "keyboard", "ejector", "swivel"):
         return []
+    if kind == "garlic_press":
+        from .collection.koncis_press import REMOVE_AT, basket_guide
+
+        opened = bind(
+            "opened", Trigger(aliases[f"{place.name}.lever"], REMOVE_AT, REMOVE_AT - 1e-10)
+        )
+        return [bind("basket_guide", basket_guide(aliases[f"{place.name}.basket"], opened))]
     if kind == "locking_tongs":
         stop = place.asset.joints[0].travel
         release = bind(

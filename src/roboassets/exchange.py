@@ -138,7 +138,9 @@ def import_asset(path):
 
 
 def parent_link(model, name):
-    """Closed-pose frames share their asset origin. The infuser eye carries two pivots."""
+    """Return the link carrying each joint, including moving pivots on hand tools."""
+    if name == "piston" and model.behavior == "garlic_press":
+        return "lever"
     if model.behavior == "infuser" and name in ("left_arm", "right_arm"):
         return "coil"
     return "fixed"

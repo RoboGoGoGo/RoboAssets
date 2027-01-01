@@ -318,6 +318,7 @@ def _storage(p):
                 *model_alternatives("pbr_balloon_whisk"),
                 *models_for("dough_whisk"),
                 *models_for("tea_infuser"),
+                *model_alternatives("pbr_garlic_press"),
             ),
         )
         yield on(

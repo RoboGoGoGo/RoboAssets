@@ -13,6 +13,7 @@ from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
 from roboassets.collection.scoops import SCOOPS
 from roboassets.collection.tool_contact import (
     DOUGH_WHISK,
+    GARLIC_PRESS,
     POTATO_PEELER,
     TEA_INFUSER,
     TILLAMPAD,
@@ -159,6 +160,12 @@ def test_pinned_tube_tools_use_their_own_recipe(name):
         doc = json.loads(ra.ggg.to_text(ra.ggg.recipe(design=name, fidelity=fidelity)))
         doc["sha256"] = ra.ggg._digest(old).hex()
         assert ra.ggg.loads(json.dumps(doc)) == old
+        if fidelity == "L0":
+            # A historical default with the same ID keeps its original pin.
+            compact = ra.ggg.dumps(old)
+            assert json.loads(ra.ggg.to_text(compact))["sha256"] == doc["sha256"]
+            assert ra.ggg.loads(compact) == old
+            assert "design" in json.loads(ra.ggg.to_text(compact))
         assert ra.ggg.loads(ra.ggg.dumps(old, inline=True)) == old
         assert scale(old) is None
         assert all(history for _, _, history in kitchen_surfaces(old).values())
@@ -187,6 +194,7 @@ def test_native_landing_and_reset(name):
     "names, initial, direction, gap",
     [
         (tuple(LADLES), 7, -1, 0.0319),
+        ((GARLIC_PRESS,), 4, 1, 0.0319),
         (("pbr_serving_tongs",), 7, 1, 0.0319),
         ((TILLAMPAD,), 7, 1, 0.0319),
         ((TILLAMPAD,), 3, 1, 0.0319),

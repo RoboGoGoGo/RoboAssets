@@ -3,6 +3,7 @@ import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
 import { tongsTest } from "./tongsTest";
+import { pressTest } from "./pressTest";
 import { squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
@@ -82,6 +83,7 @@ export function Viewport({
     (toolTest(item.name, asset?.model) ??
       slideTest(item.name, asset?.model) ??
       peelTest(item.name, asset?.model) ??
+      pressTest(item.name, asset?.model) ??
       squeezeTest(item.name, asset?.model) ??
       tongsTest(item.name, asset?.model));
   const grip = useMemo(
@@ -474,27 +476,29 @@ export function Viewport({
                   });
                 }}
               >
-                {"trials" in tool
-                  ? loadingTool
-                    ? "Loading tomato…"
-                    : retryTool
-                      ? "Retry tongs test"
-                      : "Tongs test"
-                  : "specimen" in tool
+                {"paste" in tool
+                  ? "Press test"
+                  : "trials" in tool
                     ? loadingTool
-                      ? `Loading ${tool.produce.replaceAll("_", " ")}…`
+                      ? "Loading tomato…"
                       : retryTool
-                        ? "Retry peel test"
-                        : "Peel test"
-                    : "glass" in tool
+                        ? "Retry tongs test"
+                        : "Tongs test"
+                    : "specimen" in tool
                       ? loadingTool
-                        ? "Loading glass…"
+                        ? `Loading ${tool.produce.replaceAll("_", " ")}…`
                         : retryTool
-                          ? "Retry squeeze test"
-                          : "Squeeze test"
-                      : "joint" in tool
-                        ? "Lever test"
-                        : "Slide test"}
+                          ? "Retry peel test"
+                          : "Peel test"
+                      : "glass" in tool
+                        ? loadingTool
+                          ? "Loading glass…"
+                          : retryTool
+                            ? "Retry squeeze test"
+                            : "Squeeze test"
+                        : "joint" in tool
+                          ? "Lever test"
+                          : "Slide test"}
               </button>
             )}
             {grip && (

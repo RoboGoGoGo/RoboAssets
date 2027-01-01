@@ -3301,6 +3301,79 @@
       "source": "https://www.ikea.com/us/en/p/vardagen-potato-peeler-00578322/"
     }
   },
+  "ikea_30578194": {
+    "model": "ikea_30578194",
+    "object_type": "garlic_press",
+    "family": "cook_and_serve",
+    "size_mm": [
+      51.09,
+      159.57,
+      31.92
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 122.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "open",
+      "press",
+      "remove",
+      "insert"
+    ],
+    "materials": [
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 44.027,
+    "grip_height_mm": 12.475,
+    "grip_points_mm": [
+      [
+        -19.27,
+        -6.151,
+        12.475
+      ],
+      [
+        24.757,
+        -6.151,
+        12.475
+      ]
+    ],
+    "shape": "Hinged press with tubular handles and a removable strainer",
+    "die": {
+      "hole_count": 52,
+      "bore_mm": 1.96,
+      "inside_mm": 27.72,
+      "thickness_mm": 0.92
+    },
+    "mechanism": {
+      "joint": "lever",
+      "paired_with": "piston",
+      "travel_rad": 2.897246558310587,
+      "basket_travel_mm": 54.0,
+      "withdrawal_deg": 158,
+      "axis": [
+        0.0,
+        -0.062410058974197644,
+        0.9980505921739825
+      ],
+      "pivot_mm": [
+        1.577,
+        71.587,
+        17.337
+      ],
+      "fidelity": "L2",
+      "spring_return": false
+    },
+    "example": {
+      "name": "IKEA KONCIS, Garlic press, stainless steel · 30578194",
+      "source": "https://www.ikea.com/us/en/p/koncis-garlic-press-stainless-steel-30578194/"
+    }
+  },
   "ikea_40578259": {
     "model": "ikea_40578259",
     "object_type": "peeler",

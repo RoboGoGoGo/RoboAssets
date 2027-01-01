@@ -415,6 +415,16 @@ def dumps(model, *, inline=False):
             stock = None
         if stock is model or (stock is not None and _digest(stock) == digest):
             return _encode(b"D", model.name, {}, digest)
+        # Preserve compact pins for the exact historical tool recipe. Custom
+        # variants still need their own inline definition.
+        if stock is not None:
+            from .collection import tool_contact
+
+            if (
+                tool_contact.is_recorded(model)
+                and _digest(tool_contact.recorded_asset(model.name)) == digest
+            ):
+                return _encode(b"D", model.name, {}, digest)
     raw = model.dumps().encode()
     if len(raw) > _LIMIT:
         raise ValueError("Inline GGG asset exceeds 16 MiB")
