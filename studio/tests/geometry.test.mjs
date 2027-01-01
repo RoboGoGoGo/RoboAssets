@@ -191,6 +191,7 @@ for (const [name, specimen, count, blade] of [
   ["oxo_y_peeler", "telegraph", 13, "sculpt_6"],
   ["pbr_swivel_peeler", "bolero", 13, "sculpt_6"],
   ["ikea_90578191", "covington", 7, "sculpt_5"],
+  ["ikea_40578259", "royal_chantenay", 4, "sculpt_2"],
 ])
   test(`${name} draws a strip of skin from ${specimen} around its pivot`, async () => {
     const { asset, assembly } = await instantiate(name);

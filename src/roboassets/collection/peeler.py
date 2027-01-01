@@ -66,7 +66,7 @@ def _tiles(grid):
             yield np.stack((row[j], next_row[j], next_row[j + 1], row[j + 1]))
 
 
-def curved_pressing(coarse, *, opening, shoulder, half_width, at_rest, pivot, normal):
+def curved_pressing(coarse, *, opening, shoulder, half_width, at_rest, pivot, normal, edge=EDGE):
     """Folded end bridges, rounded slot corners and two ground edges."""
     n = 3 if coarse else 11
     radius = 2.01
@@ -86,13 +86,13 @@ def curved_pressing(coarse, *, opening, shoulder, half_width, at_rest, pivot, no
         ]
 
     def end(x):
-        a = EDGE - radius
+        a = edge - radius
         return [
             section(x, y, abs(x) - opening) for y in np.linspace(0, a, 2 if coarse else 4)
         ] + strip(x, a)[1:]
 
     corner = [
-        strip(opening - radius * (1 - np.cos(t)), EDGE - radius + radius * np.sin(t))
+        strip(opening - radius * (1 - np.cos(t)), edge - radius + radius * np.sin(t))
         for t in np.linspace(0, np.pi / 2, n + 1)
     ]
     middle = [np.array(row) * [-1, 1, 1] for row in corner] + corner[::-1]

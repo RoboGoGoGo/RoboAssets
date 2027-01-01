@@ -3069,6 +3069,86 @@
       "source": "https://www.ikea.com/us/en/p/vardagen-potato-peeler-00578322/"
     }
   },
+  "ikea_40578259": {
+    "model": "ikea_40578259",
+    "object_type": "peeler",
+    "family": "kitchen_essentials",
+    "size_mm": [
+      59.62,
+      114.0,
+      14.2
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 30.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "peel"
+    ],
+    "materials": [
+      "polypropylene",
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 22.64,
+    "grip_height_mm": 7.1,
+    "grip_points_mm": [
+      [
+        -11.32,
+        -13.0,
+        7.1
+      ],
+      [
+        11.32,
+        -13.0,
+        7.1
+      ]
+    ],
+    "shape": "Molded Y peeler with a tapered grip, through eye and transverse steel blade",
+    "eye_mm": 11.66,
+    "blade": {
+      "width_mm": 12.32,
+      "slot_mm": [
+        4.4,
+        44.34
+      ],
+      "center_mm": [
+        0.0,
+        53.669,
+        1.309
+      ],
+      "pull_axis": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "mechanism": {
+      "joint": "swivel",
+      "fidelity": "L2",
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "pivot_mm": [
+        0.0,
+        50.952,
+        3.4
+      ],
+      "travel_rad": 0.4363323129985824,
+      "spring_return": false
+    },
+    "example": {
+      "name": "IKEA UPPFYLLD, Peeler, bright green · 40578259",
+      "source": "https://www.ikea.com/us/en/p/uppfylld-peeler-bright-green-40578259/"
+    }
+  },
   "ikea_40581474": {
     "model": "ikea_40581474",
     "object_type": "soup_ladle",

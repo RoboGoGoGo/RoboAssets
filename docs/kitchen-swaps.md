@@ -23,7 +23,7 @@ To keep the object type, use [variants](object-types.md) or select **Next dish s
 
 ## How Studio loads a choice
 
-The kitchen library keeps the placements, controls and small meshes together. Large loose models that exactly match a released product load by catalog ID when selected. The current library shares 56 meshes across Models and Kitchens, in addition to the 33 optional scans. This reduced `kitchens.zip` from 74.2 to 32.7 MB. Each visible instance still has its own geometry and materials, so replacing one mug leaves the other intact.
+The kitchen library keeps the placements, controls and small meshes together. Large loose models that exactly match a released product load by catalog ID when selected. The current library shares 57 meshes across Models and Kitchens, in addition to the 33 optional scans. This reduced `kitchens.zip` from 74.2 to 32.7 MB. Each visible instance still has its own geometry and materials, so replacing one mug leaves the other intact.
 
 Studio checks the catalog mesh against the kitchen digest during preparation. Browsers with Web Crypto, including localhost, verify the selected mesh again when it loads. A failed swap keeps the displayed objects, URL and saved recipe at the previous selection. Use **Retry** or choose another model.
 
@@ -53,7 +53,7 @@ print([m["model"] for m in shelf["choices"] if m["size_mm"][2] <= 90])
 
 `choices` describes models that fit this particular position. An empty list means the placement keeps its catalog model. `specimens` lists the whole produce that fits the installed model, with physical and appearance metadata for each fruit. A choice of model can change the list of specimens. `support` gives the supporting object and surface. `carrier` identifies a movable joint where applicable. The closed layout uses metres for `origin_m` and radians for `yaw_rad`.
 
-The [stock index](../studio/data/kitchen-items.json) covers 375 selectable catalog models and six more retained for replay. The 150 kitchen plans have 16,680 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 75 positions with alternatives and 11 produce placements. Seven of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+The [stock index](../studio/data/kitchen-items.json) covers 376 selectable catalog models and six more retained for replay. The 150 kitchen plans have 16,680 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 75 positions with alternatives and 11 produce placements. Seven of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
 
 A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 245 models with a pair of opposing grasp sites supply the two site names in `grip_sites`, their coordinates in `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
 
@@ -157,7 +157,7 @@ The [three soup ladles](ladles.md) share 335 drawer positions. Any of the three 
 
 Thirteen existing detailed models now fit storage positions. Their handles and lids are part of the fit check. The position named `pbr_steel_wok` can hold a saucepan in a cabinet. The front burner in this kitchen is a separate position named `pbr_frying_pan`. A second swap can put the wok there.
 
-* The [slot tests](../tests/test_stock_clearance.py) check 124,220 selectable placement rows, including stock and offset cases, across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
+* The [slot tests](../tests/test_stock_clearance.py) check 124,935 selectable placement rows, including stock and offset cases, across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
 * A saved model ID restores the earlier choice and transform at its original placement. New samples omit some simpler pots and utensils. Six IDs in the index are only available on earlier pins. Other tools, including the cheese plane, remain available elsewhere.
 * An unpinned placement follows the current release's household choices. Keep the original asset revision with the saved recipe for exact reproduction. A recording stores the instantiated objects and camera layout.
 

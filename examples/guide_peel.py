@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 import numpy as np
 
 import roboassets as ra
+from roboassets.collection import green_peeler as compact
 from roboassets.collection import peeler as straight
 from roboassets.collection import swivel_peeler as backed
 from roboassets.collection import vardefull as offset_frame
@@ -44,6 +45,7 @@ class Guide:
     yaw: float = 0.0
     pitch: float = 0.0
     roll: float = 0.0
+    offset: float = OFFSET
 
     @property
     def center(self):
@@ -58,10 +60,11 @@ class Guide:
 
     def lips(self):
         """Exact central contact surfaces on both sides of the slot."""
-        if self.name == cross.OXO:
-            for quad in cross._blade(False):
+        if self.name in (cross.OXO, compact.UPPFYLLD):
+            tool = cross if self.name == cross.OXO else compact
+            for quad in tool._blade(False):
                 if quad[..., 0].min() < 0 < quad[..., 0].max():
-                    yield (quad.reshape(-1, 3) - cross.ROOT) * 0.001
+                    yield (quad.reshape(-1, 3) - tool.ROOT) * 0.001
         elif self.name in (backed.OXO, offset_frame.VARDEFULL):
             tool = backed if self.name == backed.OXO else offset_frame
             mid = tool.PIVOT[1]
@@ -119,6 +122,19 @@ SWEET_POTATO = Guide(
     roll=-math.pi / 2,
 )
 
+CHANTENAY = Guide(
+    compact.UPPFYLLD,
+    "carrot",
+    "royal_chantenay",
+    0.179,
+    0.016,
+    0.037,
+    tuple((compact.PIVOT - compact.ROOT) * 0.001),
+    -math.pi / 2,
+    float(compact.PITCH),
+    offset=0.003085,
+)
+
 
 def vec(values):
     return " ".join(f"{x:.12g}" for x in values)
@@ -134,11 +150,13 @@ def fixture(
     limit=2.0,
     stiffness=0.004,
     tilt=SWIVEL,
-    offset=OFFSET,
+    offset=None,
     *,
     guide=POTATO,
 ):
     """Complete MJCF of one guided draw. Only the separated strip deforms."""
+    if offset is None:
+        offset = guide.offset
     if not 0.45 <= thickness_mm <= 0.75 or not 0 < friction <= 1:
         raise ValueError("Expected a 0.45–0.75 mm strip and friction in (0, 1]")
     if not 0 < limit <= 2 or not 0.001 <= stiffness <= 0.018:
@@ -206,6 +224,14 @@ def fixture(
             mass=".06096",
             pos="-.0035 -.008 .0117",
             diaginertia=".000060 .000010 .000068",
+        )
+    elif guide.name == compact.UPPFYLLD:
+        ADD(
+            handle,
+            "inertial",
+            mass=".02786",
+            pos="0 -.00085 .00710",
+            diaginertia=".00002614 .00000395 .00002922",
         )
     elif guide.name == backed.OXO:
         ADD(
@@ -348,13 +374,15 @@ def simulate(
     limit=2.0,
     stiffness=0.004,
     tilt=SWIVEL,
-    offset=OFFSET,
+    offset=None,
     *,
     guide=POTATO,
 ):
     """Measure draw, tool force, swivel, tip rise and link angles every 10 ms."""
     import mujoco as mj
 
+    if offset is None:
+        offset = guide.offset
     m = mj.MjModel.from_xml_string(
         fixture(thickness_mm, friction, limit, stiffness, tilt, offset, guide=guide)
     )
@@ -457,7 +485,7 @@ def record(guide):
 
 
 def build():
-    trials = {g.name: record(g) for g in (POTATO, CUCUMBER, CARROT, SWEET_POTATO)}
+    trials = {g.name: record(g) for g in (POTATO, CUCUMBER, CARROT, SWEET_POTATO, CHANTENAY)}
     (STUDIO / "data/peel-tests.json").write_text(json.dumps(trials, separators=(",", ":")) + "\n")
 
 

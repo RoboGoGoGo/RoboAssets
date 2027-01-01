@@ -17537,7 +17537,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `ikea_00578322` | 27.32 × 180 × 16.9 | 26 | free | — | kitchen | grasp, place, peel, core | [IKEA VARDAGEN, Potato peeler · 00578322](https://www.ikea.com/us/en/p/vardagen-potato-peeler-00578322/) |
 | `ikea_20578260` | 178 × 43 × 396 | 48.0 | free | — | kitchen | grasp, place | [IKEA UPPFYLLD, Pizza cutter, off-white · 20578260](https://www.ikea.com/us/en/p/uppfylld-pizza-cutter-off-white-20578260/) |
 | `ikea_10581512` | 87 × 305 × 63 | 144.0 | free | — | kitchen | grasp, place | [IKEA VARDAGEN, Potato masher, stainless steel/beech, 12″ · 10581512](https://www.ikea.com/us/en/p/vardagen-potato-masher-stainless-steel-beech-10581512/) |
-| `ikea_40578259` | 14 × 102 × 14 | 24.0 | free | — | kitchen | grasp, place | [IKEA UPPFYLLD, Peeler, bright green · 40578259](https://www.ikea.com/us/en/p/uppfylld-peeler-bright-green-40578259/) |
+| `ikea_40578259` | 59.62 × 114 × 14.2 | 30 | free | — | kitchen | grasp, place, peel | [IKEA UPPFYLLD, Peeler, bright green · 40578259](https://www.ikea.com/us/en/p/uppfylld-peeler-bright-green-40578259/) |
 | `ikea_80521930` | 102 × 102 × 95 | 24.0 | free | — | kitchen | grasp, place | [IKEA UPPFYLLD, Funnel, bright yellow, 4″ · 80521930](https://www.ikea.com/us/en/p/uppfylld-funnel-bright-yellow-80521930/) |
 | `ikea_20578255` | 15 × 229 × 11 | 48.0 | free | — | kitchen | grasp, place | [IKEA UPPFYLLD, Handheld zester, off-white · 20578255](https://www.ikea.com/us/en/p/uppfylld-handheld-zester-off-white-20578255/) |
 | `ikea_80152155` | 23 × 203 × 9 | 144.0 | free | — | kitchen | grasp, place | [IKEA 365+ VÄRDEFULL, Can opener, black · 80152155](https://www.ikea.com/us/en/p/ikea-365-vaerdefull-can-opener-black-80152155/) |

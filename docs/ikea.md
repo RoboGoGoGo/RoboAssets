@@ -4,7 +4,7 @@
 
 All 2,390 remaining product IDs in the saved IKEA US listings have a model, native file and preview. The saved listings span 251 categories and 3,390 unique SKUs. Earlier releases cover 1,000 of these SKUs. Each number below identifies one additional SKU. These are original procedural approximations. The source links refer to the US listings at collection time. They do not establish current availability or coverage of the worldwide range.
 
-The [IDEALISK tea infuser](infuser.md), [VARDAGEN potato peeler](peeler.md) and [VÄRDEFULL potato peeler](vardefull-peeler.md) have dedicated parts, named grips and working joints. Each keeps its original product ID.
+The [IDEALISK tea infuser](infuser.md), [VARDAGEN potato peeler](peeler.md), [VÄRDEFULL potato peeler](vardefull-peeler.md) and [UPPFYLLD peeler](uppfylld-peeler.md) have dedicated parts, named grips and working joints. Each keeps its original product ID.
 
 ## Photo review of 149 revised models
 
@@ -26,7 +26,7 @@ The report identifies which model axes use listing measurements or measurement d
 
 ## What varies
 
-The batch uses 946 base recipes, including 517 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
+The batch uses 946 base recipes, including 516 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
 
 The [inventory](ikea.csv) identifies the base recipe, earlier matching layout and identical GLB where applicable. Layout comparison uses the sizes, centers and profiles of visible parts at rest. The finish column records the target finish. Some parts retain the original material, including transparent walls, mirror faces and screens. The possible set flag marks 781 listings and uses the combination SKU prefix and listing wording. A set can be represented by one piece or a simplified assembly. Check the reference link before relying on component count, appearance or configuration.
 
@@ -51,7 +51,7 @@ GLBs show the rest pose in metres with Y up. The ZIP index gives the joint defin
 | [801–1000](#ikea05) | Shelves, cabinets and beds | [ZIP · 42.0 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea05-0.21.0.zip) |
 | [1001–1200](#ikea06) | Outdoor furniture and kitchen equipment | [ZIP · 33.4 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea06-0.21.0.zip) |
 | [1201–1400](#ikea07) | Electronics, fittings and containers | [ZIP · 38.2 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea07-0.21.0.zip) |
-| [1401–1600](#ikea08) | Food storage, dishes and baking | [ZIP · 25.6 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea08-0.21.0.zip) |
+| [1401–1600](#ikea08) | Food storage, dishes and baking | [ZIP · 26.1 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea08-0.21.0.zip) |
 | [1601–1800](#ikea09) | Utensils, laundry and toys | [ZIP · 34.1 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea09-0.21.0.zip) |
 | [1801–2000](#ikea10) | Children’s furniture, wardrobes and sinks | [ZIP · 38.0 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea10-0.21.0.zip) |
 | [2001–2200](#ikea11) | Vanities, media units and cabinetry | [ZIP · 41.2 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea11-0.21.0.zip) |
@@ -119,7 +119,7 @@ SHA-256 `b232e683a67e0fd9d5a10b2a9f7620f674503d900424ae4caccb1fe114bbad10`
 
 ![Food storage, dishes and baking](ikea/ikea08.jpg)
 
-SHA-256 `23b1efa094bdfdc0ce111697fbc8546b2a9d5951af827f0f56cb71d23ecde83a`
+SHA-256 `b4d2f2aeef0e4937f0f826d5f7f6ff00c81c8a1b5287a9965821c893cffad7cd`
 
 ## ikea09
 

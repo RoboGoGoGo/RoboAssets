@@ -27,7 +27,7 @@ VÄRDEFULL fits 45 countertop and 670 drawer placements across the 150 kitchen p
 
 A swept black elastomer grip meets a cast, chrome-plated frame. The offset rail ends in a dished point for removing potato eyes. Two blind sockets take the short pins of the stainless blade. The offset leaves an opening along the rail and space for the skin to curl. The handle outline overlaps the frontal reference by 98.4%. Across the entire outline, overlap was 97.3% filling each row across openings and 88.2% with the openings included. See the [five views and their source hashes](reviews/peeler-photos.csv).
 
-This is a repair to article 905.781.91. The old tube model shared its layout with UPPFYLLD. Earlier L0 and L1 files pinned by their checksums still reopen with those dimensions.
+This is a repair to article 905.781.91. The old tube model shared its layout with the former [UPPFYLLD](uppfylld-peeler.md). Earlier L0 and L1 files pinned by their checksums still reopen with those dimensions.
 
 ## Measured in simulation
 

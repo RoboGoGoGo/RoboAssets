@@ -51,6 +51,7 @@ STOCK = {
     "steel": ("ced2d5", 0.31, 1, "brush", 55),
     "turquoise_abs": ("87b5b4", 0.38, 0, "molded_abs", 27),
     "turquoise_bowl": ("82b2b1", 0.22, 0, "polished_abs", 37),
+    "uppfylld_green": ("189455", 0.43, 0, "polished_abs", 42),
     "comfort_black": ("222325", 0.57, 0, "cast", 29),
     "yoke_black": ("17181c", 0.24, 0, "polished_abs", 33),
     "scoop_satin": ("afb5bc", 0.24, 1, "brush", 54),

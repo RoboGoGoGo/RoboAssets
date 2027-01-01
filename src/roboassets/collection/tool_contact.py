@@ -6,6 +6,7 @@ import numpy as np
 
 from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .dough_whisk import VARDAGEN as DOUGH_WHISK
+from .green_peeler import UPPFYLLD as GREEN_PEELER
 from .infuser import IDEALISK as TEA_INFUSER
 from .ladles import LADLES
 from .peeler import VARDAGEN as POTATO_PEELER
@@ -32,12 +33,15 @@ def is_recorded(asset):
 def recorded(name):
     from . import ladles
 
-    if name == VARDEFULL:
+    if name in (VARDEFULL, GREEN_PEELER):
         from . import ikea
 
-        old = ikea.Variant(
-            "kitchen_essentials", "kitchen", SWIVEL_PEELER, 23.249, 178, 23.249, 48, "2e2d2f"
+        size = (
+            (23.249, 178, 23.249, 48, "2e2d2f")
+            if name == VARDEFULL
+            else (13.536, 102, 13.536, 24, "33aa73")
         )
+        old = ikea.Variant("kitchen_essentials", "kitchen", SWIVEL_PEELER, *size)
         return ikea.fit(old, recorded(old.basis))
     if name == TEA_INFUSER:
         from . import ikea

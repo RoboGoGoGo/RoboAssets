@@ -283,7 +283,7 @@ Use [VARDAGEN](http://localhost:3019/?id=pbr_vardagen_dough_whisk) for a [dough 
 
 Choose **Squeeze test** on the [IDEALISK tea infuser](http://localhost:3019/?id=ikea_46956800). Watch the spring-loaded baskets release 32 simulated tea clumps into a glass, or [pick a different glass in Python](docs/infuser.md).
 
-[Change peelers on the same prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). In Models, choose **Peel test** to see the [OXO Y peeler](docs/y-peeler.md) lift a pre-cut strip from a cucumber, the [OXO swivel peeler](docs/swivel-peeler.md) work across a carrot, the [VÄRDEFULL](docs/vardefull-peeler.md) peel a sweet potato, or the [VARDAGEN peeler](docs/peeler.md) lift potato skin.
+[Change peelers on the same prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). In Models, **Peel test** shows a pivoting blade drawing up a pre-cut strip. Try the two Y peelers on [cucumber](docs/y-peeler.md) and [Royal Chantenay carrot](docs/uppfylld-peeler.md). The straight tools use [potato](docs/peeler.md), [sweet potato](docs/vardefull-peeler.md) and [Bolero carrot](docs/swivel-peeler.md).
 
 [Compare two ice cream scoops](docs/scoops.md) in the same drawer. Try the spring release on [IDEALISK](http://localhost:3019/?id=ikea_80584512) or grip the hollow handle on [UPPFYLLD](http://localhost:3019/?id=ikea_80620341).
 

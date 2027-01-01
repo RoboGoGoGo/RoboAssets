@@ -1,6 +1,6 @@
 # VARDAGEN potato peeler
 
-[Inspect the free tool](http://localhost:3019/?id=ikea_00578322) or [swap the four peelers on a prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). Choose **Peel test** and **Draw peeler**. Scrub the time slider to inspect how the skin passes through the slot. The orange control at the bottom is the timeline. The blade angle is measured relative to the handle.
+[Inspect the free tool](http://localhost:3019/?id=ikea_00578322) or [swap the five peelers on a prep counter](http://localhost:3019/kitchens/?seed=6648&density=everyday&swap.pbr_swivel_peeler=ikea_00578322&focus=pbr_swivel_peeler). Choose **Peel test** and **Draw peeler**. Scrub the time slider to inspect how the skin passes through the slot. The orange control at the bottom is the timeline. The blade angle is measured relative to the handle.
 
 ![Earlier whisk-shaped model and new VARDAGEN peeler at the same scale, enlarged side profile and three frames of the peel test](reviews/peeler.webp)
 
@@ -11,7 +11,7 @@ Compare the [OXO swivel peeler on a carrot](swivel-peeler.md), the [side-facing 
 ```python
 import roboassets as ra
 
-ids = ra.variants_for("peeler", max_mass_g=40, grasp_mm=(12, 30))
+ids = ra.variants_for("peeler", max_mass_g=40, max_size_mm=(28, 180, 18))
 assert ids == ("ikea_00578322",)
 tool = ra.load_variant("peeler", ids[0], fidelity="L1")
 info = ra.model_info(tool.name)

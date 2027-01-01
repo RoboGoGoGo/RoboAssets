@@ -4,7 +4,7 @@
 
 ![The original Y peeler alongside the shorter peeler, a side profile and three poses of the cucumber draw](reviews/y-peeler.webp)
 
-For a straight blade, compare the [backed OXO on a carrot](swivel-peeler.md) and the [VARDAGEN on a potato](peeler.md).
+For a shorter Y peeler, see the [green UPPFYLLD on a Royal Chantenay carrot](uppfylld-peeler.md). For a straight blade, compare the [backed OXO on a carrot](swivel-peeler.md) and the [VARDAGEN on a potato](peeler.md).
 
 ## Select by workspace and gripper
 
@@ -19,7 +19,7 @@ info = ra.model_info(ids[0])
 print(info["grip_points_mm"], info["blade"], info["mechanism"])
 ```
 
-The four peelers fit 45 counter positions and 670 drawer positions across 150 kitchen plans. The Y peeler has at least 12.65 mm clearance from neighboring drawer items and 32 mm from drawer walls, including the opening path. Its closest counter neighbor is a cutting board 46 mm away. These gaps use the object envelopes. They exclude the robot and its approach.
+The five peelers fit 45 counter positions and 670 drawer positions across 150 kitchen plans. The Y peeler has at least 12.65 mm clearance from neighboring drawer items and 32 mm from drawer walls, including the opening path. Its closest counter neighbor is a cutting board 46 mm away. These gaps use the object envelopes. They exclude the robot and its approach.
 
 ## Construction and fit
 

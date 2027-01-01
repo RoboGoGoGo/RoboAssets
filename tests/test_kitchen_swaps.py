@@ -108,14 +108,14 @@ def test_catalog_and_every_plan_agree():
 
     released = json.loads(DESTINATION.read_bytes())
     assert released == kitchen_items()
-    assert len(released) == 381
+    assert len(released) == 382
     for key, item in released.items():
         assert key == item["model"] and min(item["size_mm"]) > 0 and item["mass_g"] > 0
         assert item["movable"]
         expected = "product_spec" if key == "pbr_cast_iron_skillet" else "estimated"
         assert item["mass_source"] == expected
         assert item["size_source"] == "model_bounds"
-    assert sum("grip_width_mm" in item for item in released.values()) == 248
+    assert sum("grip_width_mm" in item for item in released.values()) == 249
     assert released["dinner_fork"]["grip_width_mm"] == 6.96
     assert released["butter_spreader"]["grip_width_mm"] == 5.96
     from roboassets.kitchen_stock import supports

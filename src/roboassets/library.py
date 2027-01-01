@@ -11,7 +11,7 @@ from . import appliances, catalog, imported, powered, refrigerators, softgoods, 
 from .collection.cheese_planes import PLANES
 from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
-from .collection.peelers import PEELERS
+from .collection.peelers import EYE_REMOVERS, PEELERS
 from .collection.whisks import WHISKS
 from .furniture import FIXTURES, build_fixture
 from .inventory import DESIGNS
@@ -185,7 +185,9 @@ def _entries():
             if name in WHISKS:
                 actions += ("whisk",)
             if name in PEELERS:
-                actions += ("peel", "core")
+                actions += ("peel",)
+            if name in EYE_REMOVERS:
+                actions += ("core",)
             if name == TEA_INFUSER:
                 actions += ("squeeze", "strain", "dip")
             if name == DOUGH_WHISK:
