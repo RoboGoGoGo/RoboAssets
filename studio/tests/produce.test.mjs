@@ -142,6 +142,7 @@ test("match Python by placement, keeping each shelf and board choice independent
     lemon_2: "lisbon",
     shallot_2: "globe_radish",
     pbr_bell_pepper: "ataulfo",
+    pbr_carrot: "carolina_ruby",
     red_onion: "tommy_atkins",
     apple_2: "winter_satsuma",
   };
@@ -304,6 +305,7 @@ test("a stale or failed batch cannot partially update the kitchen", async () => 
 
 test("every sample link resolves to the actual full-size specimen in the room", () => {
   const homes = new Set();
+  const plans = new Set();
   const unavailable = [];
   for (const item of Object.values(produce)) {
     const link = kitchenLink(item, null);
@@ -315,16 +317,17 @@ test("every sample link resolves to the actual full-size specimen in the room", 
     const params = new URL(link.href, "http://localhost").searchParams;
     const selection = readKitchen(lib, params);
     homes.add(selection.template);
+    plans.add(JSON.stringify([selection.template, selection.size]));
     const slot = params.get("focus");
     assert.equal(params.get("pick." + slot), item.key);
     const options = stockFromParams(params);
     assert.equal(options.find((s) => s.name === slot)?.choice.key, item.key);
   }
   assert.deepEqual(unavailable, ["beefsteak"]);
-  assert.equal(
-    homes.size,
-    new Set(Object.values(produce).map((s) => s.food)).size,
-  );
+  const foods = new Set(Object.values(produce).map((s) => s.food)).size;
+  const layouts = new Set(lib.plans.map((p) => p.template)).size;
+  assert.equal(homes.size, Math.min(foods, layouts));
+  assert.equal(plans.size, Math.min(foods, lib.plans.length));
 });
 
 test("return from comparison with the chosen stock and all other pins intact", () => {

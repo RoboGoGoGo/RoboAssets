@@ -231,6 +231,11 @@ def test_elliptical_contacts_distinguish_grip_from_length(item):
     points = np.vstack([vertices for vertices, *_ in hull.parts])
     vertices = points @ pose[:3, :3].T + pose[:3, 3]
     np.testing.assert_allclose([vertices.min(0), vertices.max(0)], asset.bounds, atol=1e-9)
+    if item.loft.axis == "x":
+        # A tapered root whose mass falls beyond the part resting on the
+        # counter will rock away from the recorded orientation.
+        support = vertices[abs(vertices[:, 2]) < 1e-9, 0]
+        assert support.min() < pose[0, 3] < support.max()
     for pt in ra.Place("sample", asset).interaction_points().values():
         assert np.linalg.norm(vertices - pt, axis=1).min() < 1e-9
         for coarse in (True, False):
@@ -460,6 +465,10 @@ def test_variety_review_matches_downloads_and_reference_images():
 def test_full_size_specimens_touch_the_named_support_in_their_studio_kitchens():
     kitchens = json.loads((STUDIO / "data/produce-kitchens.json").read_text())
     assert set(kitchens) == {item.food for item in _ITEMS}
+    plans = [ra.kitchen_recipe(row["seed"]) for row in kitchens.values()]
+    templates = {template for template, _ in ORDER}
+    assert len({row["template"] for row in plans}) == min(len(templates), len(plans))
+    assert len({(row["template"], row["size"]) for row in plans}) == min(len(ORDER), len(plans))
     excluded = []
     for food, recipe in kitchens.items():
         slot = recipe.pop("slot")

@@ -21,6 +21,8 @@ placed = next(p for p in ra.kitchen(**edited).places if p.name == "wash_sink_1")
 assert placed.asset == asset
 ```
 
+**View in kitchen** opens a furnished example with an exact key. Examples rotate through the 30 layouts and use different room sizes when a layout repeats. The placement label can retain an older name such as `pbr_carrot`. Check the installed model and its specimen to see which ingredient is on that shelf.
+
 Measurements below describe the authored models in millimetres in their resting pose. Dimensions, mass, friction and surface appearance are estimates. The photographs show the fruit types and remain with their publishers. The rigid models support placement and parallel gripping. They have no deformable flesh, internal seeds, cutting or spoilage.
 
 ## Bell peppers
@@ -67,3 +69,17 @@ At L1, elliptical rings define the body in three dimensions. The Honey mango has
 | `red_norland` | 74 × 60 × 54 | 60 | 151 g | [Norland](https://idahopotato.com/directory/varieties/16) with a short, broad heel and a slight red sheen |
 
 The eyes are small depressions with crescent scars. The end that attached to the plant has a dry, recessed navel. The shop photograph of [washed potatoes](https://thegreengrocer.co.uk/product/washed-white-potatoes/) provides a family comparison. The estimates use the volume enclosed by each skin and a density near 1.08 g/cm³, informed by the [Alaska variety trial](https://www.uaf.edu/afes/publications/database/variety-trials/files/pdfs/C110.pdf#page=4). Each lies on its side. The gripper closes across the short axis, so even the 111 mm baking potato fits 85 mm jaws.
+
+## Sweet potatoes
+
+[Inspect in Models](http://localhost:3019/?id=pbr_sweet_potato) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=covington) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=418770&stock=produce&density=cluttered&pick.pbr_cucumber=covington&focus=pbr_cucumber)
+
+![Covington, Carolina Ruby and Purple Splendor at the same scale](reviews/sweet_potato.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `covington` | 148 × 73 × 69 | 73 | 369 g | [Covington](https://potatoes.cals.ncsu.edu/sweetpotato/sweetpotato-varieties/) with a broad rose shoulder and a fine upturned tip |
+| `carolina_ruby` | 161 × 67 × 61 | 67 | 317 g | [Carolina Ruby](https://potatoes.cals.ncsu.edu/sweetpotato/sweetpotato-varieties/) with a deep red flank, an arched upper edge and a narrower waist |
+| `purple_splendor` | 122 × 75 × 67 | 75 | 332 g | [Purple Splendor](https://potatoes.cals.ncsu.edu/sweetpotato/sweetpotato-varieties/) with blunt shoulders, pale surface scuffs and a dark purple skin |
+
+NC State’s variety photographs show whole and cut roots. These are whole roots only. Shallow lengthwise grooves guide the lateral scars and abraded patches on the skin. All three rest with the center of mass above the support area. The estimated masses use the full skin volume and a density of about 1.0–1.05 g/cm³. The `sweet_potato` type is separate from `potato`.

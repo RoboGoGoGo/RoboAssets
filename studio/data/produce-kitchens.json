@@ -208,5 +208,12 @@
     "density": "cluttered",
     "slot": "pbr_carrot",
     "swap": false
+  },
+  "sweet_potato": {
+    "seed": 418770,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_cucumber",
+    "swap": false
   }
 }

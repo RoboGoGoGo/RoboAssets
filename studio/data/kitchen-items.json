@@ -9287,7 +9287,7 @@
   },
   "pbr_sweet_potato": {
     "model": "pbr_sweet_potato",
-    "object_type": null,
+    "object_type": "sweet_potato",
     "family": "market_food",
     "size_mm": [
       174.0,

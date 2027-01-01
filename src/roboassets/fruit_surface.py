@@ -28,6 +28,7 @@ from . import (
     root_surface,
     squash_surface,
     stone_surface,
+    sweet_potato_surface,
     tomato_surface,
 )
 from .fresh import specimen_info
@@ -46,6 +47,9 @@ class _Surface:
 
 
 _SURFACES = {
+    "sweet_potato": _Surface(
+        sweet_potato_surface.bend, sweet_potato_surface.skin, texture_size=(512, 640)
+    ),
     "potato": _Surface(potato_surface.bend, potato_surface.skin, texture_size=(512, 640)),
     "mango": _Surface(mango_surface.bend, mango_surface.skin, texture_size=(512, 640)),
     "bell_pepper": _Surface(

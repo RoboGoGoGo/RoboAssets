@@ -1114,11 +1114,6 @@
     "slot": "avocado",
     "density": "everyday"
   },
-  "pbr_sweet_potato": {
-    "seed": 12738,
-    "slot": "pbr_carrot",
-    "density": "everyday"
-  },
   "pbr_swivel_peeler": {
     "seed": 320043,
     "slot": "drawers_2__drawer_1_bottom__82_m73",
