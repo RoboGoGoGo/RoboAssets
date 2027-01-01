@@ -1,6 +1,7 @@
 """Tomato skin and sepals at native scale. See docs/fresh.md for references."""
 
 from math import tau
+from zlib import crc32
 
 import numpy as np
 
@@ -21,9 +22,30 @@ def lobes(spec, angle, t, phase):
     return furrow ** (1.0 + t) * depth
 
 
+def bend(points, spec, size, phase):
+    r, h = size
+    x, y, z = points.T
+    angle = np.arctan2(y, x)
+    radius = np.hypot(x, y) / r
+    t = z / h + 0.5
+    # Preserve the left/right contact locations and the two support planes.
+    free = np.minimum(1, 6 * np.maximum(0, 1 - radius) + np.sin(2 * angle) ** 2)
+    folds = lobes(spec, angle, t, phase)
+    grooves = spec.depth * folds * (0.4 + 0.6 * t)
+    # Unequal shoulder growth while retaining the grip and foot.
+    a = angle + phase
+    grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
+    if spec.shape in ("grape", "roma"):
+        grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
+    d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
+    z = z - h * spec.depth * 0.61 * folds * t**5 * radius * free
+    # Keep the blossom end and the highest point at their authored heights.
+    return np.column_stack((x * (1 - d), y * (1 - d), z))
+
+
 def skin(spec, phase, coordinates, fields, maps):
     """Break up wax gloss, ripening color and the two scars in the UV frame."""
-    z, r, a = coordinates
+    z, r, a, _ = coordinates
     cloud, speck, pore, grain, noise = fields
     tint, shade, roughness, relief = maps
 
@@ -151,3 +173,42 @@ def calyx(spec, part, phase):
         np.vstack(coords),
         (np.uint8(np.clip(rgb, 0, 255)), None, None),
     )
+
+
+def stem(spec, part, phase):
+    radius, h = part.size
+    r = radius * 0.31
+    profile = (
+        (0, -0.5),
+        (1.6, -0.5),
+        (1.24, -0.32),
+        (0.92, -0.14),
+        (0.8, 0.18),
+        (0.74, 0.43),
+        (0.66, 0.5),
+        (0, 0.5),
+    )
+    points, faces, normals, uv, _, _ = unwrap(tuple((x * r, z * h) for x, z in profile), 20)
+
+    def bend(p):
+        x, y, z = p.T
+        t = z / h + 0.5
+        angle = phase + 0.28 * t
+        lean = radius * t**2 * (0.54 + 0.16 * np.sin(angle))
+        # A ridged pedicel with a bent axis. The cut end retains its
+        # original height, and the flared base remains inside the skin.
+        theta = np.arctan2(y, x) + angle
+        scale = 1.1 + 0.081 * np.sin(5 * theta) + 0.046 * np.cos(7 * theta)
+        x, y = x * scale, y * scale
+        lean += radius * 0.16 * np.sin(np.pi * t) * np.cos(angle * 3)
+        return np.column_stack((x + lean * np.cos(angle), y + lean * np.sin(angle), z))
+
+    deform(points, normals, bend, radius)
+    v, u = np.mgrid[0:48, 0:64]
+    stripe = 0.09 * np.sin(15 * u * tau / 64 + v * 0.04) - v * 0.004
+    rgb = (1 + stripe[..., None]) * np.array(part.finish.rgb)
+    rgb[:5] = (155, 125, 61)
+    fleck = np.random.default_rng(crc32(spec.key.encode())).normal(size=u.shape)
+    rgb *= (0.85 + 0.082 * fleck)[..., None]
+    rgb[:3] += [52, 39, 19]
+    return points, faces, normals, uv, (np.uint8(rgb), None, None)

@@ -17,34 +17,6 @@ from roboassets.kitchen_design import ORDER, SIZES, plan_seed
 from roboassets.surface_maps import surface_key
 
 STUDIO = Path(__file__).resolve().parents[1] / "studio"
-REVIEWED = (
-    "apple",
-    "pear",
-    "lemon",
-    "lime",
-    "plum",
-    "avocado",
-    "garlic",
-    "red_onion",
-    "shallot",
-    "radish",
-    "beetroot",
-    "kohlrabi",
-    "eggplant",
-    "chestnut_mushroom",
-    "butternut_squash",
-    "juicing_orange",
-    "satsuma",
-    "white_grapefruit",
-    "cantaloupe",
-    "pomegranate",
-    "apricot",
-    "peach",
-    "fig",
-    "passion_fruit",
-    "kiwi",
-    "persimmon",
-)
 
 
 def test_whole_foods_cover_the_stock_index():
@@ -351,8 +323,9 @@ def test_variety_review_matches_downloads_and_reference_images():
         rows.extend(group)
 
     assert sorted(row["key"] for row in rows) == sorted(s.key for s in _ITEMS)
-    for food in REVIEWED:
-        assert (reviews / f"{food}.webp").read_bytes()[:4] == b"RIFF"
+    for food in {s.food for s in _ITEMS}:
+        gallery = reviews.parent / "fresh.webp" if food == "tomato" else reviews / f"{food}.webp"
+        assert gallery.read_bytes()[:4] == b"RIFF"
     for row in rows:
         sample = ra.specimen_info(row["key"])
         assert row["food"] == sample.food
@@ -364,9 +337,8 @@ def test_variety_review_matches_downloads_and_reference_images():
         assert int(row["grip_span_mm"]) == sample.diameter_mm
         assert float(row["grip_height_mm"]) == pytest.approx(sample.grip_height_mm)
         assert row["photos"] and row["visual_review"]
-        if sample.food == "tomato" or sample.food in REVIEWED:
-            assert row["grip_85mm"] == ("blocked" if sample.diameter_mm > 85 else "released")
-            assert row["review_notes"] and float(row["skin_cm3"]) > 0
+        assert row["grip_85mm"] == ("blocked" if sample.diameter_mm > 85 else "released")
+        assert row["review_notes"] and float(row["skin_cm3"]) > 0
         for suffix, column in [
             (".ggg", "ggg"),
             (".glb", "glb"),
@@ -476,7 +448,7 @@ def test_stock_substitution_stays_inside_each_slot():
 
 @pytest.mark.parametrize(
     "item",
-    [s for s in _ITEMS if s.food == "tomato" or s.food in REVIEWED],
+    _ITEMS,
     ids=lambda s: s.key,
 )
 def test_whole_fruit_surface_and_guided_grasp(item):

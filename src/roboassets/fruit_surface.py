@@ -1,5 +1,7 @@
 """One skin for the GLB, Studio and live RGB, depth and instance cameras."""
 
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from functools import lru_cache
 from math import tau
 from zlib import crc32
@@ -28,47 +30,96 @@ from . import (
 from .fresh import specimen_info
 from .surface_maps import deform, unwrap
 
-_SOUR_CITRUS = ("lemon", "lime")
-# Shape and paint have to agree about the location of each stalk and seam.
+
+@dataclass(frozen=True)
+class _Surface:
+    """Shape, maps and attachments share the same azimuth for each specimen."""
+
+    bend: Callable
+    skin: Callable
+    parts: dict[str, Callable] = field(default_factory=dict)
+    profile: Callable | None = None
+    texture_size: tuple[int, int] = (384, 576)
+
+
 _SURFACES = {
-    "pomegranate": (pomegranate_surface.bend, pomegranate_surface.skin),
-    "cantaloupe": (melon_surface.bend, melon_surface.skin),
-    "chestnut_mushroom": (mushroom_surface.bend, mushroom_surface.skin),
-    "butternut_squash": (squash_surface.bend, squash_surface.skin),
-    "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
-    "fig": (fig_surface.bend, fig_surface.skin),
-    "passion_fruit": (passion_surface.bend, passion_surface.skin),
-    "kiwi": (kiwi_surface.bend, kiwi_surface.skin),
-    "persimmon": (persimmon_surface.bend, persimmon_surface.skin),
-    "apple": (pome_surface.apple, pome_surface.apple_skin),
-    "pear": (pome_surface.pear, pome_surface.pear_skin),
-    "satsuma": (citrus_surface.satsuma, citrus_surface.satsuma_skin),
-    "white_grapefruit": (citrus_surface.grapefruit, citrus_surface.grapefruit_skin),
-    "juicing_orange": (citrus_surface.orange, citrus_surface.orange_skin),
-    "lemon": (citrus_surface.bend, citrus_surface.skin),
-    "lime": (citrus_surface.bend, citrus_surface.skin),
-    "peach": (stone_surface.bend, stone_surface.peach_skin),
-    "apricot": (stone_surface.bend, stone_surface.apricot_skin),
-    "plum": (stone_surface.bend, stone_surface.plum_skin),
-    "avocado": (avocado_surface.bend, avocado_surface.skin),
-    "garlic": (bulb_surface.garlic, bulb_surface.garlic_skin),
-    "red_onion": (bulb_surface.onion, bulb_surface.onion_skin),
-    "shallot": (bulb_surface.shallot, bulb_surface.shallot_skin),
-    "radish": (root_surface.radish, root_surface.radish_skin),
-    "beetroot": (root_surface.beet, root_surface.beet_skin),
-    "kohlrabi": (root_surface.kohlrabi, root_surface.kohlrabi_skin),
+    "tomato": _Surface(
+        tomato_surface.bend,
+        tomato_surface.skin,
+        {"calyx": tomato_surface.calyx, "stem": tomato_surface.stem},
+        texture_size=(256, 384),
+    ),
+    "pomegranate": _Surface(
+        pomegranate_surface.bend, pomegranate_surface.skin, {"crown": pomegranate_surface.crown}
+    ),
+    "cantaloupe": _Surface(melon_surface.bend, melon_surface.skin),
+    "chestnut_mushroom": _Surface(
+        mushroom_surface.bend, mushroom_surface.skin, profile=mushroom_surface.profile
+    ),
+    "butternut_squash": _Surface(
+        squash_surface.bend, squash_surface.skin, {"crown": squash_surface.crown}
+    ),
+    "eggplant": _Surface(
+        eggplant_surface.bend, eggplant_surface.skin, {"crown": eggplant_surface.crown}
+    ),
+    "fig": _Surface(fig_surface.bend, fig_surface.skin, {"crown": fig_surface.crown}),
+    "passion_fruit": _Surface(passion_surface.bend, passion_surface.skin),
+    "kiwi": _Surface(kiwi_surface.bend, kiwi_surface.skin),
+    "persimmon": _Surface(
+        persimmon_surface.bend, persimmon_surface.skin, {"crown": persimmon_surface.crown}
+    ),
+    "apple": _Surface(pome_surface.apple, pome_surface.apple_skin, {"stem": fruit_skin.stalk}),
+    "pear": _Surface(pome_surface.pear, pome_surface.pear_skin, {"stem": fruit_skin.stalk}),
+    "satsuma": _Surface(
+        citrus_surface.satsuma, citrus_surface.satsuma_skin, {"crown": citrus_surface.button}
+    ),
+    "white_grapefruit": _Surface(
+        citrus_surface.grapefruit, citrus_surface.grapefruit_skin, {"crown": citrus_surface.button}
+    ),
+    "juicing_orange": _Surface(
+        citrus_surface.orange, citrus_surface.orange_skin, {"crown": citrus_surface.button}
+    ),
+    "lemon": _Surface(citrus_surface.bend, citrus_surface.skin, profile=citrus_surface.profile),
+    "lime": _Surface(citrus_surface.bend, citrus_surface.skin, profile=citrus_surface.profile),
+    "peach": _Surface(stone_surface.bend, stone_surface.peach_skin),
+    "apricot": _Surface(stone_surface.bend, stone_surface.apricot_skin),
+    "plum": _Surface(stone_surface.bend, stone_surface.plum_skin, {"stem": fruit_skin.stalk}),
+    "avocado": _Surface(avocado_surface.bend, avocado_surface.skin),
+    "garlic": _Surface(
+        bulb_surface.garlic,
+        bulb_surface.garlic_skin,
+        {"stem": bulb_surface.hardneck, "roots": bulb_surface.roots},
+    ),
+    "red_onion": _Surface(
+        bulb_surface.onion,
+        bulb_surface.onion_skin,
+        {"stem": bulb_surface.papery_neck, "roots": bulb_surface.roots},
+    ),
+    "shallot": _Surface(
+        bulb_surface.shallot,
+        bulb_surface.shallot_skin,
+        {"stem": bulb_surface.papery_neck, "roots": bulb_surface.roots},
+    ),
+    "radish": _Surface(
+        root_surface.radish,
+        root_surface.radish_skin,
+        {"crown": root_surface.crown},
+        profile=root_surface.profile,
+    ),
+    "beetroot": _Surface(
+        root_surface.beet,
+        root_surface.beet_skin,
+        {"crown": root_surface.crown},
+        profile=root_surface.profile,
+    ),
+    "kohlrabi": _Surface(
+        root_surface.kohlrabi, root_surface.kohlrabi_skin, {"crown": root_surface.crown}
+    ),
 }
 
 
-def _skin(spec, part, coarse):
-    r, h = part.size
-    profile = part.profile
-    if spec.food in _SOUR_CITRUS:
-        profile = citrus_surface.profile(spec, part)
-    elif spec.food in ("radish", "beetroot"):
-        profile = root_surface.profile(spec, part)
-    elif spec.food == "chestnut_mushroom":
-        profile = mushroom_surface.profile(spec, part)
+def _skin(recipe, spec, part, phase, coarse):
+    profile = recipe.profile(spec, part) if recipe.profile else part.profile
     if not coarse:
         profile = fruit_skin.smooth(profile)
     sides = 36 if coarse else 96
@@ -79,42 +130,17 @@ def _skin(spec, part, coarse):
     xyz, faces, normals, uv, distance, path = unwrap(profile, sides)
 
     def bend(points):
-        if spec.food in _SURFACES:
-            shape, _ = _SURFACES[spec.food]
-            return shape(points, spec, part.size, _angle(spec))
-        x, y, z = points.T
-        angle = np.arctan2(y, x)
-        radius = np.hypot(x, y) / r
-        t = z / h + 0.5
-        # Preserve the left/right contact locations and the two support planes.
-        free = np.minimum(1, 6 * np.maximum(0, 1 - radius) + np.sin(2 * angle) ** 2)
-        ripple = 0.5 + 0.5 * np.cos(spec.ribs * angle + 0.76 * t + 0.33 * np.sin(3 * angle))
-        folds = (
-            tomato_surface.lobes(spec, angle, t, _angle(spec))
-            if spec.food == "tomato"
-            else ripple**2
-        )
-        grooves = spec.depth * folds * (0.4 + 0.6 * t)
-        if spec.food == "tomato":
-            # Unequal shoulder growth while retaining the grip and foot.
-            a = angle + _angle(spec)
-            grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
-            if spec.shape in ("grape", "roma"):
-                grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
-        d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
-        z = z - h * spec.depth * 0.61 * folds * t**5 * radius * free
-        # Keep the blossom end and the highest point at their authored heights.
-        return np.column_stack((x * (1 - d), y * (1 - d), z))
+        return recipe.bend(points, spec, part.size, phase)
 
-    deform(xyz, normals, bend, r)
-    maps = _paint(spec, part.finish.rgb, distance, path)
+    deform(xyz, normals, bend, part.size[0])
+    maps = _paint(recipe, spec, part.finish.rgb, distance, path, phase)
     return xyz, faces, normals, uv, maps
 
 
-def _paint(spec, color, distance, path):
+def _paint(recipe, spec, color, distance, path, phase):
     # Use periodic fields so the longitude seam stays invisible even in a wrist view.
     rng = np.random.default_rng(crc32(spec.key.encode()))
-    h, w = (384, 576) if spec.food in _SURFACES else (256, 384)
+    h, w = recipe.texture_size
     v, u = np.mgrid[0:h, 0:w]
     u, v = (u + 0.5) / w, 1 - (v + 0.5) / h
     radius, z = path.T
@@ -146,23 +172,13 @@ def _paint(spec, color, distance, path):
     roughness = 0.8 + 0.043 * speck + 0.021 * grain
     relief = 0.023 * pore + 0.012 * grain
     shade = 1 + 0.033 * cloud + 0.014 * speck + 0.012 * grain
-    if spec.food == "tomato":
-        tomato_surface.skin(
-            spec,
-            _angle(spec),
-            (level, rho, angle),
-            (cloud, speck, pore, grain, noise),
-            (tint, shade, roughness, relief),
-        )
-    else:
-        _, paint = _SURFACES[spec.food]
-        paint(
-            spec,
-            _angle(spec),
-            (level, rho, angle, v),
-            (cloud, speck, pore, grain, noise),
-            (tint, shade, roughness, relief),
-        )
+    recipe.skin(
+        spec,
+        phase,
+        (level, rho, angle, v),
+        (cloud, speck, pore, grain, noise),
+        (tint, shade, roughness, relief),
+    )
     shade -= 0.21 * np.exp(-rho * 8)
     du = (np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * 0.5
     fade = np.minimum(1, rho * 5)
@@ -175,82 +191,14 @@ def _paint(spec, color, distance, path):
     )
 
 
-def _angle(spec):
-    """A repeatable azimuth, independent of sampler order and process hash seeds."""
-    return tau * crc32(spec.key.encode()) / 2**32
-
-
-def _stalk(spec, part):
-    radius, h = part.size
-    r = radius * (0.31 if spec.food == "tomato" else 0.215)
-    profile = (
-        (0, -0.5),
-        (1.6, -0.5),
-        (1.24, -0.32),
-        (0.92, -0.14),
-        (0.8, 0.18),
-        (0.74, 0.43),
-        (0.66, 0.5),
-        (0, 0.5),
-    )
-    points, faces, normals, uv, _, _ = unwrap(tuple((x * r, z * h) for x, z in profile), 20)
-
-    def bend(p):
-        x, y, z = p.T
-        t = z / h + 0.5
-        angle = _angle(spec) + 0.28 * t
-        lean = radius * t**2 * (0.54 + 0.16 * np.sin(angle))
-        if spec.food == "tomato":
-            # A ridged pedicel with a bent axis. The cut end retains its
-            # original height, and the flared base remains inside the skin.
-            theta = np.arctan2(y, x) + angle
-            scale = 1.1 + 0.081 * np.sin(5 * theta) + 0.046 * np.cos(7 * theta)
-            x, y = x * scale, y * scale
-            lean += radius * 0.16 * np.sin(np.pi * t) * np.cos(angle * 3)
-        return np.column_stack((x + lean * np.cos(angle), y + lean * np.sin(angle), z))
-
-    deform(points, normals, bend, radius)
-    v, u = np.mgrid[0:48, 0:64]
-    stripe = 0.09 * np.sin(15 * u * tau / 64 + v * 0.04) - v * 0.004
-    rgb = (1 + stripe[..., None]) * np.array(part.finish.rgb)
-    rgb[:5] = (155, 125, 61)
-    if spec.food == "tomato":
-        fleck = np.random.default_rng(crc32(spec.key.encode())).normal(size=u.shape)
-        rgb *= (0.85 + 0.082 * fleck)[..., None]
-        rgb[:3] += [52, 39, 19]
-    return points, faces, normals, uv, (np.uint8(rgb), None, None)
-
-
 @lru_cache(maxsize=128)
 def surface(key, part, coarse=False):
     spec = specimen_info(key)
+    recipe = _SURFACES[spec.food]
+    # Repeatable azimuth, independent of sampler order and process hash seeds.
+    phase = tau * crc32(spec.key.encode()) / 2**32
     if part.name == "skin":
-        return _skin(spec, part, coarse)
-    if part.name == "stem":
-        if spec.food in ("apple", "pear", "plum"):
-            return fruit_skin.stalk(spec, part, _angle(spec))
-        if spec.food == "garlic":
-            return bulb_surface.hardneck(spec, part, _angle(spec))
-        if spec.bulb:
-            return bulb_surface.papery_neck(spec, part, _angle(spec))
-        return _stalk(spec, part)
-    if part.name == "crown":
-        if spec.food == "fig":
-            return fig_surface.crown(spec, part, _angle(spec))
-        if spec.food == "pomegranate":
-            return pomegranate_surface.crown(spec, part, _angle(spec))
-        if spec.food in ("juicing_orange", "satsuma", "white_grapefruit"):
-            return citrus_surface.button(spec, part, _angle(spec))
-        if spec.food == "butternut_squash":
-            return squash_surface.crown(spec, part, _angle(spec))
-        if spec.food == "eggplant":
-            return eggplant_surface.crown(spec, part, _angle(spec))
-        if spec.food in ("radish", "beetroot", "kohlrabi"):
-            return root_surface.crown(spec, part, _angle(spec))
-        if spec.food == "persimmon":
-            return persimmon_surface.crown(spec, part, _angle(spec))
-    if part.name == "roots":
-        return bulb_surface.roots(spec, part, _angle(spec))
-    if part.name == "calyx":
-        return tomato_surface.calyx(spec, part, _angle(spec))
-    raise ValueError("Unknown produce surface")
+        return _skin(recipe, spec, part, phase, coarse)
+    if part.name not in recipe.parts:
+        raise ValueError(f"Unknown {spec.food} surface {part.name!r}")
+    return recipe.parts[part.name](spec, part, phase)
