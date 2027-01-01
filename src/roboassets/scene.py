@@ -66,6 +66,14 @@ class Place:
             points = (corners @ end[:3, :3].T + end[:3, 3]) @ rotation.T + self.center
             lo = np.minimum(lo, points.min(axis=0))
             hi = np.maximum(hi, points.max(axis=0))
+            if self.asset.behavior == "infuser" and j.name not in ("left", "right"):
+                from .collection.infuser import follower_bounds
+
+                shift, radius = follower_bounds(j, corners)
+                ends = np.vstack([corners, corners + shift]) @ rotation.T + self.center
+                lo = np.minimum(lo, ends.min(axis=0) - radius)
+                hi = np.maximum(hi, ends.max(axis=0) + radius)
+                continue
             if j.pivot is None:
                 continue
             # Each coordinate follows c + a*cos(q) + b*sin(q). Include any
@@ -512,6 +520,13 @@ class Visuals:
         )
         if drive is None:
             raise ValueError("Unknown placement or joint")
+        if place.asset.behavior == "infuser":
+            for link in place.asset.joints:
+                self._move(
+                    f"{placement}.{link.name}",
+                    place.root @ link.transform(q * link.travel / drive.travel),
+                )
+            return
         key = f"{placement}.{joint}"
         self._move(key, place.root @ drive.transform(q))
         if key in self._flames:
@@ -604,6 +619,10 @@ def make_world(places, *, dt=0.005, **options):
             key = f"{p.name}.{j.name}"
             shapes, masses = zip(*groups[j.name], strict=True)
             pivot = None if j.pivot is None else (root @ np.r_[j.pivot, 1])[:3]
+            if p.asset.behavior == "infuser" and j.name.endswith("_arm"):
+                from .collection.infuser import contact_pivot
+
+                pivot = (root @ np.r_[contact_pivot(j), 1])[:3]
             joint = Fixture(
                 shapes,
                 masses,
@@ -624,11 +643,13 @@ def make_world(places, *, dt=0.005, **options):
                     raise ValueError("Spring name conflicts with another component")
                 aliases[f"{p.name}.{label}"] = spring
                 systems.append(spring)
-        if p.asset.behavior == "paired":
+        if p.asset.behavior in ("paired", "infuser"):
             from robophysics.fixture import Gear
 
-            a, b = p.asset.joints
-            gears.append(Gear(len(fixtures) - 2, len(fixtures) - 1, b.travel / a.travel))
+            driver = len(fixtures) - len(p.asset.joints)
+            first, *followers = p.asset.joints
+            for i, other in enumerate(followers, 1):
+                gears.append(Gear(driver, driver + i, other.travel / first.travel))
         elif p.asset.behavior is not None:
             from .systems import components
 

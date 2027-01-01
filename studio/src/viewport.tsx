@@ -2,6 +2,7 @@ import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
+import { squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
 import { slideTest } from "./slideTest";
@@ -79,7 +80,8 @@ export function Viewport({
     item.kind === "model" &&
     (toolTest(item.name, asset?.model) ??
       slideTest(item.name, asset?.model) ??
-      peelTest(item.name, asset?.model));
+      peelTest(item.name, asset?.model) ??
+      squeezeTest(item.name, asset?.model));
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
@@ -92,8 +94,8 @@ export function Viewport({
   const canvas = useRef<HTMLCanvasElement>(null);
   const markers = useRef<HTMLDivElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
-  const [loadingPeel, setLoadingPeel] = useState(false);
-  const [retryPeel, setRetryPeel] = useState(false);
+  const [loadingTool, setLoadingTool] = useState(false);
+  const [retryTool, setRetryTool] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [point, setPoint] = useState<number>();
   const [angle, setAngle] = useState<CameraView>("overview");
@@ -432,18 +434,18 @@ export function Viewport({
             {tool && !stockOnly && (
               <button
                 className="btn"
-                disabled={loadingPeel}
+                disabled={loadingTool}
                 onClick={async () => {
-                  if ("potato" in tool) {
-                    setLoadingPeel(true);
-                    setRetryPeel(false);
+                  if ("potato" in tool || "glass" in tool) {
+                    setLoadingTool(true);
+                    setRetryTool(false);
                     try {
-                      if (!(await viewer.preparePeel())) return;
+                      if (!(await viewer.prepareTool())) return;
                     } catch {
-                      setRetryPeel(true);
+                      setRetryTool(true);
                       return;
                     } finally {
-                      setLoadingPeel(false);
+                      setLoadingTool(false);
                     }
                   }
                   setAngle("overview");
@@ -459,14 +461,20 @@ export function Viewport({
                 }}
               >
                 {"potato" in tool
-                  ? loadingPeel
+                  ? loadingTool
                     ? "Loading potato…"
-                    : retryPeel
+                    : retryTool
                       ? "Retry peel test"
                       : "Peel test"
-                  : "joint" in tool
-                    ? "Lever test"
-                    : "Slide test"}
+                  : "glass" in tool
+                    ? loadingTool
+                      ? "Loading glass…"
+                      : retryTool
+                        ? "Retry squeeze test"
+                        : "Squeeze test"
+                    : "joint" in tool
+                      ? "Lever test"
+                      : "Slide test"}
               </button>
             )}
             {grip && (

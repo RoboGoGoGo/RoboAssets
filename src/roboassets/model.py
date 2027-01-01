@@ -447,6 +447,11 @@ class Asset:
                 or self.joints[0].spring is None
             ):
                 raise ValueError("Ejector requires one spring-return eject joint")
+        elif self.behavior == "infuser":
+            from .collection.infuser import IDEALISK, linkage
+
+            if self.name != IDEALISK or self.joints != linkage():
+                raise ValueError("Invalid tea infuser linkage")
         elif self.behavior == "paired":
             if len(self.joints) != 2:
                 raise ValueError("Paired motion requires exactly two joints")
@@ -694,5 +699,10 @@ class Asset:
                         m["density"] = Reading(**m["density"])
                     row["material"] = Material(**m)
             parts.append(Part(finish=Finish(**row.pop("finish")), **row))
-        joints = [Joint(**j) for j in spec.pop("joints")]
+        if spec.get("behavior") == "infuser":
+            from .collection.infuser import guided_joint
+
+            joints = [guided_joint(**j) for j in spec.pop("joints")]
+        else:
+            joints = [Joint(**j) for j in spec.pop("joints")]
         return cls(parts=parts, joints=joints, **spec)

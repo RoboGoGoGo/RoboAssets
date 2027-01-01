@@ -69,7 +69,9 @@ def _losses(a, kind):
             yield "Surface contact settings depend on the Gazebo physics backend."
     if a.sites and kind != "mjcf":
         yield "Action sites are in the sidecar."
-    if a.behavior and not (kind == "mjcf" and a.behavior in ("paired", "ejector", "swivel")):
+    if a.behavior and not (
+        kind == "mjcf" and a.behavior in ("paired", "ejector", "swivel", "infuser")
+    ):
         yield f"Behavior {a.behavior!r} requires the native runtime or an equivalent controller."
 
 
@@ -133,6 +135,13 @@ def import_asset(path):
     ):
         raise ValueError("Sidecar and export do not match")
     return Asset.loads(json.dumps(meta["model"]))
+
+
+def parent_link(model, name):
+    """Closed-pose frames share their asset origin. The infuser eye carries two pivots."""
+    if model.behavior == "infuser" and name in ("left_arm", "right_arm"):
+        return "coil"
+    return "fixed"
 
 
 def links(model):

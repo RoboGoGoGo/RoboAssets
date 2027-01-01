@@ -12,6 +12,11 @@ export function vector([x, y, z]: Vec3) {
 export function motionMatrix(joint: Joint, fraction: number) {
   const distance =
     (joint.lower ?? 0) + joint.travel * Math.min(1, Math.max(0, fraction));
+  return jointMatrix(joint, distance);
+}
+
+// A solver trace can include small, measured deflections at a compliant stop.
+export function jointMatrix(joint: Joint, distance: number) {
   const axis = vector(joint.axis);
   if (!joint.pivot)
     return new T.Matrix4().makeTranslation(axis.multiplyScalar(distance));

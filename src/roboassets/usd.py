@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .exchange import links, mass_properties, portable_shapes
+from .exchange import links, mass_properties, parent_link, portable_shapes
 
 
 def serialize(model, ext):
@@ -71,6 +71,9 @@ def serialize(model, ext):
         if j:
             schema = UsdPhysics.RevoluteJoint if j.pivot else UsdPhysics.PrismaticJoint
             joint = schema.Define(stage, root + "/joint_" + key)
+            parent = parent_link(model, key)
+            if parent != "fixed":
+                joint.CreateBody0Rel().SetTargets([root + "/link_" + parent])
             joint.CreateBody1Rel().SetTargets([link.GetPath()])
             joint.CreateAxisAttr("X")
             # Axis rotation is identical in both local frames at the rest pose.

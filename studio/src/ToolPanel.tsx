@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, X } from "lucide-react";
 import { plateRise, type ToolTest } from "./toolTests";
+import type { SqueezeTest } from "./squeezeTest";
 import type { PeelTest } from "./peelTest";
 import type { SlideTest } from "./slideTest";
 
@@ -14,14 +15,21 @@ export function ToolPanel({
   frame,
   show,
 }: {
-  test: ToolTest | SlideTest | PeelTest;
+  test: ToolTest | SlideTest | PeelTest | SqueezeTest;
   frame: number;
   show: (frame?: number) => void;
 }) {
   const [playing, setPlaying] = useState(false);
   const lever = "joint" in test;
   const peel = "potato" in test;
-  const name = lever ? "Lever test" : peel ? "Peel test" : "Slide test";
+  const squeeze = "glass" in test;
+  const name = squeeze
+    ? "Squeeze test"
+    : lever
+      ? "Lever test"
+      : peel
+        ? "Peel test"
+        : "Slide test";
   const exit = "Exit " + name.toLowerCase();
   const reset = "Reset " + name.toLowerCase();
   const last = test.samples.length - 1;
@@ -63,7 +71,9 @@ export function ToolPanel({
             ? "Spring return"
             : peel
               ? "Pre-cut potato skin"
-              : "Pre-cut strip"}{" "}
+              : squeeze
+                ? "Dry tea clumps"
+                : "Pre-cut strip"}{" "}
           · ¼ speed
         </span>
         <button
@@ -86,7 +96,9 @@ export function ToolPanel({
                 ? "Press & release"
                 : peel
                   ? "Draw peeler"
-                  : "Pull plane"}
+                  : squeeze
+                    ? "Squeeze & release"
+                    : "Pull plane"}
         </button>
         <button
           className="icon"
@@ -110,7 +122,9 @@ export function ToolPanel({
             ? `Plate lift ${plateRise(test, frame).toFixed(1)} mm`
             : peel
               ? `${test.samples[frame][0].toFixed(1)} mm · Blade ${((test.samples[frame][2] * 180) / Math.PI).toFixed(1)}°`
-              : `Pull ${test.samples[frame][0].toFixed(1)} mm · ${formatForce(test.samples[frame][1])} N`}
+              : squeeze
+                ? `${test.samples[frame][9]} / ${test.count} in glass · ${Math.abs((test.samples[frame][0] * 180) / Math.PI).toFixed(1)}°`
+                : `Pull ${test.samples[frame][0].toFixed(1)} mm · ${formatForce(test.samples[frame][1])} N`}
         </output>
       </div>
     </div>

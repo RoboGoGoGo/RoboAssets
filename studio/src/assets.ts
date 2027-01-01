@@ -1,3 +1,4 @@
+import { digest } from "./checksum.ts";
 import { omitted, roomGeometry } from "./roomSetup.ts";
 import { modelInfo } from "./modelInfo.ts";
 import stamps from "../data/flatware.json" with { type: "json" };
@@ -259,12 +260,7 @@ export async function loadSpecimen(
     const response = await request(produceUrl(choice.key, format), signal);
     const buffer = await response.arrayBuffer();
     if (globalThis.crypto?.subtle) {
-      const digest = new Uint8Array(
-        await crypto.subtle.digest("SHA-256", buffer),
-      );
-      const hex = Array.from(digest, (n) =>
-        n.toString(16).padStart(2, "0"),
-      ).join("");
+      const hex = await digest(new Uint8Array(buffer));
       if (hex !== choice.sha256[format]) throw Error("Mismatched produce file");
     }
     return new Uint8Array(buffer);

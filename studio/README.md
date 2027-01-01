@@ -139,6 +139,10 @@ Studio loads Rapier locally on demand. It simulates one rigid body above a level
 
 The test covers all 18,853 free-body presets with a single box, cylinder or sphere. Use **Collision shapes** before the test to see the proxy. Details such as curved shoulders, open interiors and handles can extend beyond it or sit inside it. The proxy has uniform density. The test omits deformation, moving contents, rig dynamics and damage. Use [RoboPhysics in Python](../README.md#install) for native simulation. The two engines can produce different trajectories.
 
+## Inspect the tea infuser
+
+Open [IDEALISK](http://localhost:3019/?id=ikea_46956800) and choose **Squeeze test**. Select **Squeeze & release**. The readout tracks the jaw angle and the number of dry clumps inside the glass. Orbit or scrub to inspect the spring eye. **Squeeze GGG** downloads the fixed-pivot mechanism. The regular download remains a free tool for grip and placement tests. [See the model and compare glass sizes](../docs/infuser.md).
+
 ## Follow the potato peeler blade
 
 Open the [VARDAGEN peeler](http://localhost:3019/?id=ikea_00578322) and choose **Peel test**. Select **Draw peeler**. Use the timeline to pause at any blade angle, reset or exit. The [guided draw](../docs/peeler.md) uses a pre-cut strip of Russet Burbank skin. Download **Swivel GGG** for the separate fixed-handle test model.

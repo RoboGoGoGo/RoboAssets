@@ -12,6 +12,13 @@ export type ModelInfo = {
   nominal_ml?: number;
   interior_ml?: number;
   eye_mm?: number;
+  basket?: {
+    diameter_mm: number;
+    wire_mm: number;
+    strands_per_half: number;
+    travel_deg?: number;
+    heel_travel_mm?: number;
+  };
   wires?: {
     loops: number;
     diameter_mm: number;
@@ -28,6 +35,7 @@ export type ModelInfo = {
   };
   mechanism?: {
     joint: string;
+    paired_with?: string;
     fidelity: string;
     travel_rad: number;
     lift_mm?: number;

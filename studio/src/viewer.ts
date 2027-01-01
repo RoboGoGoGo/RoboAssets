@@ -1,3 +1,4 @@
+import { loadSqueeze, squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { produce } from "./produce";
 import { toolTest } from "./toolTests";
@@ -66,6 +67,7 @@ export async function createViewer(
       : undefined,
   );
   const peeling = peelTest(item.name, asset.model);
+  const squeezing = squeezeTest(item.name, asset.model);
   let prepared = false;
   const { group, extent, bounds, selectedBounds, scale, names } = assembly;
   const renderer = new T.WebGLRenderer({
@@ -419,6 +421,18 @@ export async function createViewer(
         Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
     }
     if (current?.toolFrame !== undefined) {
+      if (squeezing) {
+        // The top controls cover the centre of the viewport on phones.
+        const compact = canvas.clientWidth < 540;
+        const clear =
+          1 - (compact ? 138 : 96) / Math.max(1, canvas.clientHeight);
+        target
+          .set(0, compact ? 0.132 : 0.123, 0)
+          .applyMatrix4(group.matrixWorld);
+        distance =
+          (0.134 * scale) /
+          (tan * Math.min(0.83, Math.max(0.43, clear), camera.aspect * 1.75));
+      }
       if (peeling) {
         target
           .set(peeling.center[0], peeling.center[2] + peeling.radius + 0.003, 0)
@@ -558,9 +572,11 @@ export async function createViewer(
       fit(
         next.toolFrame === undefined
           ? hero
-          : peeling
-            ? new T.Vector3(0.48, 1, -0.8)
-            : new T.Vector3(0.83, 0.91, 0.66),
+          : squeezing
+            ? new T.Vector3(0.3, 0.34, 1)
+            : peeling
+              ? new T.Vector3(0.48, 1, -0.8)
+              : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
@@ -700,26 +716,35 @@ export async function createViewer(
       item.kind === "environment"
         ? observe(root, "", false, invalidate)
         : undefined,
-    async preparePeel() {
-      if (!peeling || signal.aborted) return false;
+    async prepareTool() {
+      if (signal.aborted) return false;
       if (prepared) return true;
       const previous = current;
-      const tuber = produce[peeling.potato];
-      if (tuber?.sha256.glb !== peeling.surface)
-        throw Error("Changed potato surface");
-      const { glb } = await loadSpecimen(tuber, signal);
-      const { scene: potato } = await new GLTFLoader().parseAsync(
+      let attach: (object: T.Object3D) => void;
+      let glb: Uint8Array;
+      if (squeezing) {
+        const sample = await loadSqueeze(squeezing, asset, signal);
+        glb = sample.glb;
+        attach = (glass) => assembly.addSqueeze(squeezing, glass, sample.tea);
+      } else if (peeling) {
+        const tuber = produce[peeling.potato];
+        if (tuber?.sha256.glb !== peeling.surface)
+          throw Error("Changed potato surface");
+        glb = (await loadSpecimen(tuber, signal)).glb;
+        attach = (potato) => assembly.addPeel(peeling, potato);
+      } else return false;
+      const { scene: fixture } = await new GLTFLoader().parseAsync(
         new Uint8Array(glb).buffer,
         "",
       );
       if (signal.aborted || prepared) {
-        releaseObject(potato);
+        releaseObject(fixture);
         return false;
       }
       try {
-        assembly.addPeel(peeling, potato);
+        attach(fixture);
       } catch (err) {
-        releaseObject(potato);
+        releaseObject(fixture);
         throw err;
       }
       prepared = true;

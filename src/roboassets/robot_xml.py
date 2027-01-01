@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 
-from .exchange import links, mass_properties, portable_shapes, primitive
+from .exchange import links, mass_properties, parent_link, portable_shapes, primitive
 from .solids import body_frame
 from .surfaces import revolved
 
@@ -44,6 +44,52 @@ def _convex_contacts(asset, meshes, body, *, origin=None, **attrs):
             friction=vec((friction, 0.005, 0.0001)),
             **attrs,
         )
+
+
+def _infuser_contacts(root, contacts):
+    """Close each pin joint against the two arms, carried by the sliding spring eye."""
+    from itertools import combinations
+
+    from .collection import infuser
+
+    world = root.find("worldbody")
+    meshes = root.find("asset")
+    bodies = {b.get("name"): b for b in world.findall("body")}
+    for name, other in combinations((k for k in bodies if k != "fixed"), 2):
+        node(contacts, "exclude", body1=name, body2=other)
+    # All contact surfaces follow the same metal as the free L1 model.
+    for i, (patch, member) in enumerate(infuser.blocks()):
+        body = bodies[infuser.surfaces()[member][0]]
+        key = f"convex_{i}"
+        node(meshes, "mesh", name=key, vertex=vec((patch * 0.001).ravel()))
+        node(
+            body,
+            "geom",
+            type="mesh",
+            mesh=key,
+            group="3",
+            rgba="0 0 0 0",
+            friction=".55 .005 .0001",
+        )
+    pins = node(root, "equality")
+    for sign, side in ((-1, "left"), (1, "right")):
+        arm = side + "_arm"
+        world.remove(bodies[arm])
+        bodies["coil"].append(bodies[arm])
+        node(
+            pins,
+            "connect",
+            body1=side,
+            body2=arm,
+            anchor=vec(infuser.place([sign * infuser.PIN_X, infuser.PIN_Y, 0]) * 0.001),
+            solref=".0007 1",
+            solimp=".998 .9999 .0001",
+        )
+    for body in bodies.values():
+        j = body.find("joint")
+        if j is not None:
+            j.set("solreflimit", ".0007 1")
+            j.set("solimplimit", ".998 .9999 .0001")
 
 
 def _mjcf(a):
@@ -92,7 +138,7 @@ def _mjcf(a):
         precise = a.movable and (a.compound or a.radial)
         for p in parts:
             for collision in (False, True):
-                if (collision and (precise or not p.collision)) or (
+                if (collision and (precise or not p.collision or a.behavior == "infuser")) or (
                     not collision and not p.visible
                 ):
                     continue
@@ -157,6 +203,8 @@ def _mjcf(a):
         contacts = node(root, "contact")
         for j in a.joints:
             node(contacts, "exclude", body1="fixed", body2=j.name)
+        if a.behavior == "infuser":
+            _infuser_contacts(root, contacts)
     if a.behavior == "paired":
         driver, follower = a.joints
         node(
@@ -254,7 +302,7 @@ def _robot(a, sdf):
                 type="revolute" if j.pivot else "prismatic",
             )
             if sdf:
-                _text(joint, "parent", "fixed")
+                _text(joint, "parent", parent_link(a, key))
                 _text(joint, "child", key)
                 axis = node(joint, "axis")
                 _text(axis, "xyz", vec(j.axis))
@@ -265,7 +313,7 @@ def _robot(a, sdf):
                 _text(dynamics, "damping", j.damping)
                 _text(dynamics, "friction", j.resistance)
             else:
-                node(joint, "parent", link="fixed")
+                node(joint, "parent", link=parent_link(a, key))
                 node(joint, "child", link=key)
                 _pose(joint, offset, False)
                 node(joint, "axis", xyz=vec(j.axis))

@@ -138,8 +138,10 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import cheese_planes, dough_whisk, ladles, peeler, scoops, whisks
+    from . import cheese_planes, dough_whisk, infuser, ladles, peeler, scoops, whisks
 
+    if name == infuser.IDEALISK:
+        return infuser.recipe()
     if name == peeler.VARDAGEN:
         return peeler.recipe()
 

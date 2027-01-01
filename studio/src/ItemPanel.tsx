@@ -184,6 +184,11 @@ export function ItemPanel({
             {info.mass_source === "product_spec" ? "" : " (est.)"}
           </p>
           {info.interior_ml && <p>{capacity(info)}</p>}
+          {info.basket && (
+            <p>
+              {info.basket.diameter_mm} mm rim · {info.basket.wire_mm} mm wire
+            </p>
+          )}
           {info.wires && (
             <p>
               {info.wires.loops} loops · {info.wires.diameter_mm} mm wire

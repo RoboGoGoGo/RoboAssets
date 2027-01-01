@@ -277,7 +277,7 @@ def _storage(p):
             -0.08,
             "oxo_y_peeler rubbermaid_fg1962 mercer_m35112",
             2,
-            variants=model_alternatives("oxo_y_peeler"),
+            variants=(*model_alternatives("oxo_y_peeler"), *models_for("tea_infuser")),
         )
         yield on(
             "drawer_2_bottom",
@@ -309,6 +309,7 @@ def _storage(p):
                 *models_for("ice_cream_scoop"),
                 *model_alternatives("pbr_balloon_whisk"),
                 *models_for("dough_whisk"),
+                *models_for("tea_infuser"),
             ),
         )
         yield on(

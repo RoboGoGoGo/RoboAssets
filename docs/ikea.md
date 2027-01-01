@@ -4,6 +4,8 @@
 
 All 2,390 remaining product IDs in the saved IKEA US listings have a model, native file and preview. The saved listings span 251 categories and 3,390 unique SKUs. Earlier releases cover 1,000 of these SKUs. Each number below identifies one additional SKU. These are original procedural approximations. The source links refer to the US listings at collection time. They do not establish current availability or coverage of the worldwide range.
 
+The [IDEALISK tea infuser](infuser.md) and [VARDAGEN potato peeler](peeler.md) have dedicated steel parts, named grips and working joints. Both keep their original product IDs.
+
 ## Photo review of 149 revised models
 
 [Compare the revisions](reviews/README.md) · [Measurements, recipes, joints and hashes](reviews/ikea-149.csv)
@@ -24,7 +26,7 @@ The report identifies which model axes use listing measurements or measurement d
 
 ## What varies
 
-The batch uses 945 base recipes, including 518 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
+The batch uses 945 base recipes, including 517 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
 
 The [inventory](ikea.csv) identifies the base recipe, earlier matching layout and identical GLB where applicable. Layout comparison uses the sizes, centers and profiles of visible parts at rest. The finish column records the target finish. Some parts retain the original material, including transparent walls, mirror faces and screens. The possible set flag marks 781 listings and uses the combination SKU prefix and listing wording. A set can be represented by one piece or a simplified assembly. Check the reference link before relying on component count, appearance or configuration.
 
@@ -43,7 +45,7 @@ GLBs show the rest pose in metres with Y up. The ZIP index gives the joint defin
 | Gallery | Contents | Archive |
 | --- | --- | --- |
 | [1–200](#ikea01) | Lighting, seating, tables and cups | [ZIP · 32.7 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea01-0.21.0.zip) |
-| [201–400](#ikea02) | Glassware, cookware and planters | [ZIP · 26.2 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea02-0.21.0.zip) |
+| [201–400](#ikea02) | Glassware, cookware and planters | [ZIP · 31.6 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea02-0.21.0.zip) |
 | [401–600](#ikea03) | Bath, organizers and racks | [ZIP · 25.9 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea03-0.21.0.zip) |
 | [601–800](#ikea04) | Decor, candles and workstations | [ZIP · 45.0 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea04-0.21.0.zip) |
 | [801–1000](#ikea05) | Shelves, cabinets and beds | [ZIP · 42.0 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea05-0.21.0.zip) |
@@ -69,7 +71,7 @@ SHA-256 `9eab08f1bbe13f9ca5208e90e2c20caa1510574750a7281884f0c4b3869331d2`
 
 ![Glassware, cookware and planters](ikea/ikea02.jpg)
 
-SHA-256 `303e717b5d6ddbe3f499dc9e2a6b556a0eaaaa00c502bd360976b5240601bd1b`
+SHA-256 `9fd0b333bf8ceed58c11d82fc023947740b38a0a2451300e686c12ff42a84cce`
 
 ## ikea03
 

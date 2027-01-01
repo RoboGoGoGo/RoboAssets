@@ -3126,6 +3126,77 @@
       "source": "https://www.ikea.com/us/en/p/vardagen-ladle-stainless-steel-beech-40581474/"
     }
   },
+  "ikea_46956800": {
+    "model": "ikea_46956800",
+    "object_type": "tea_infuser",
+    "family": "bake_and_prep",
+    "size_mm": [
+      37.53,
+      148.68,
+      42.55
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 16.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "squeeze",
+      "strain",
+      "dip"
+    ],
+    "materials": [
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 24.824,
+    "grip_height_mm": 12.976,
+    "grip_points_mm": [
+      [
+        -12.412,
+        -1.564,
+        12.976
+      ],
+      [
+        12.412,
+        -1.564,
+        12.976
+      ]
+    ],
+    "shape": "Spring tongs with two woven wire baskets and a folded rim",
+    "basket": {
+      "diameter_mm": 42.56,
+      "wire_mm": 0.163,
+      "strands_per_half": 132,
+      "travel_deg": 37,
+      "heel_travel_mm": 5.844
+    },
+    "mechanism": {
+      "joint": "left",
+      "paired_with": "right",
+      "travel_rad": 0.6457718232379019,
+      "axis": [
+        0.0,
+        -0.15020672742644275,
+        0.9886546105874581
+      ],
+      "pivot_mm": [
+        0.0,
+        21.922,
+        16.544
+      ],
+      "fidelity": "L2",
+      "spring_return": true
+    },
+    "example": {
+      "name": "IKEA IDEALISK, Tea infuser, stainless steel · 46956800",
+      "source": "https://www.ikea.com/us/en/p/idealisk-tea-infuser-stainless-steel-46956800/"
+    }
+  },
   "ikea_80584512": {
     "model": "ikea_80584512",
     "object_type": "ice_cream_scoop",

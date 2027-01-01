@@ -1,3 +1,4 @@
+import { squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
 import { hasSurfaceGrasp, surfaceGGG } from "./surfaceGrasps";
@@ -556,7 +557,9 @@ export function Contents({
 export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
   const tool =
     item.kind === "model" &&
-    (toolTest(item.name, asset.model) ?? peelTest(item.name, asset.model));
+    (toolTest(item.name, asset.model) ??
+      peelTest(item.name, asset.model) ??
+      squeezeTest(item.name, asset.model));
   return (
     <section className="inspector-section file-buttons">
       <div>
@@ -589,11 +592,18 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
             className="btn"
             href={"/tools/" + item.name + ".ggg?v=" + tool.sha256.slice(0, 12)}
             download={
-              item.name + ("potato" in tool ? ".swivel.ggg" : ".lever.ggg")
+              item.name +
+              ("glass" in tool
+                ? ".squeeze.ggg"
+                : "potato" in tool
+                  ? ".swivel.ggg"
+                  : ".lever.ggg")
             }
           >
             <Download size={16} />
-            {"potato" in tool ? "Swivel" : "Lever"} GGG · Fixed handle
+            {"glass" in tool
+              ? "Squeeze GGG · Fixed pivot"
+              : ("potato" in tool ? "Swivel" : "Lever") + " GGG · Fixed handle"}
           </a>
         </div>
       )}

@@ -20,6 +20,11 @@ import { collider, motionMatrix, vector } from "../src/geometry.ts";
 import { capacity, modelInfo } from "../src/modelInfo.ts";
 import { posedPoints, preset, sampleAt } from "../src/pose.ts";
 import { leverMotion, plateRise, toolTest } from "../src/toolTests.ts";
+import {
+  squeezeTest,
+  decodeSqueeze,
+  squeezeMotion,
+} from "../src/squeezeTest.ts";
 import { peelTest, skinProfile } from "../src/peelTest.ts";
 import { slideTest, stripProfile } from "../src/slideTest.ts";
 
@@ -788,5 +793,95 @@ test("part finishes, floor contact and handle travel survive scaling and reset",
   assert.equal(panel.material, m);
   near(assembly.group.scale.x, assembly.scale);
   near(assembly.bounds.min.y, floor);
+  assembly.dispose();
+});
+
+test("IDEALISK keeps its three pivots aligned through a two-pad squeeze", async () => {
+  const name = "ikea_46956800";
+  const { asset, assembly } = await instantiate(name);
+  const t = squeezeTest(name, asset.model);
+  assert(t && !squeezeTest(name, { ...asset.model, parts: [] }));
+  assert(!squeezeTest(name, { ...asset.model, compound: false }));
+  const raw = readFileSync("public/tools/" + name + ".zip");
+  const bad = Buffer.from(raw);
+  bad[100] ^= 1;
+  await assert.rejects(decodeSqueeze(t, asset.glb, bad), /does not match/);
+  await assert.rejects(
+    decodeSqueeze(t, load("ikea_00578322").glb, raw),
+    /does not match/,
+  );
+  const { glb, tea } = await decodeSqueeze(t, asset.glb, raw);
+  const { scene } = await new GLTFLoader()
+    .register(() => ({
+      name: "geometryOnly",
+      loadTexture: async () => new T.Texture(),
+    }))
+    .parseAsync(new Uint8Array(glb).buffer, "");
+  assembly.addSqueeze(t, scene, tea);
+  const fixture = assembly.group.getObjectByName("squeeze_fixture");
+  const leaves = fixture.children.filter((n) => n.name.startsWith("tea_"));
+  assert.equal(leaves.length, 32);
+  assert.equal(t.samples.length, 169);
+  const data = modelInfo[name];
+  assert.equal(data.basket.strands_per_half, 132);
+  assert.equal(data.mechanism.paired_with, "right");
+  const axis = vector(t.links.left.pivot);
+  const anchor = axis.clone().applyMatrix4(squeezeMotion(t, 0)("sculpt_0"));
+  const original = new Map();
+  for (const [mesh, id] of assembly.names)
+    if (mesh.visible) original.set(id, mesh.matrix.clone());
+  let max = 0;
+  for (const [frame, row] of t.samples.entries()) {
+    assembly.apply({ ...rest, toolFrame: frame });
+    assert(fixture.visible);
+    const transform = squeezeMotion(t, frame);
+    for (const [id, arm] of [
+      ["sculpt_5", "sculpt_6"],
+      ["sculpt_11", "sculpt_12"],
+    ]) {
+      near(axis.clone().applyMatrix4(transform(id)).distanceTo(anchor), 0);
+      // The two swaged heads have different depths. Test the pin axis
+      // 7.45 mm toward the handle and 11.98 mm from the centre line.
+      const rivet=axis.clone().addScaledVector(vector(t.links.coil.axis),.00745);
+      rivet.x+=id==="sculpt_5"?-.01198:.01198;
+      near(
+        rivet
+          .clone()
+          .applyMatrix4(transform(id))
+          .distanceTo(rivet.clone().applyMatrix4(transform(arm))),
+        0,
+        0.000002,
+      );
+    }
+    for (const [mesh, id] of assembly.names)
+      if (mesh.visible) {
+        const actual = mesh.matrix
+          .clone()
+          .multiply(original.get(id).clone().invert());
+        for (let i = 0; i < 16; i++)
+          near(actual.elements[i], transform(id).elements[i]);
+      }
+    for (const leaf of leaves) {
+      near(leaf.quaternion.length(), 1);
+      assert(leaf.position.y > 0.009);
+    }
+    assert.equal(
+      leaves.filter((m) => m.position.y < 0.094 - t.half - t.radius).length,
+      row[9],
+    );
+    max = Math.max(max, row[0]);
+  }
+  near(max, t.links.left.travel, 0.001);
+  assert.equal(t.samples.at(-1)[9], 32);
+  assert(
+    leaves.every(
+      (m) =>
+        m.position.y < 0.035 && Math.hypot(m.position.x, m.position.z) < 0.03,
+    ),
+  );
+  assembly.apply(rest);
+  assert(!fixture.visible);
+  for (const [mesh, id] of assembly.names)
+    if (mesh.visible) assert.deepEqual(mesh.matrix, original.get(id));
   assembly.dispose();
 });

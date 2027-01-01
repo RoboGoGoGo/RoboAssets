@@ -6,6 +6,7 @@ import numpy as np
 
 from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .dough_whisk import VARDAGEN as DOUGH_WHISK
+from .infuser import IDEALISK as TEA_INFUSER
 from .ladles import LADLES
 from .peeler import VARDAGEN as POTATO_PEELER
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
@@ -13,7 +14,7 @@ from .whisks import WHISKS
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
 WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | {POTATO_PEELER}
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | {POTATO_PEELER, TEA_INFUSER}
 
 
 def is_recorded(asset):
@@ -27,6 +28,13 @@ def is_recorded(asset):
 def recorded(name):
     from . import ladles
 
+    if name == TEA_INFUSER:
+        from . import ikea
+
+        old = ikea.Variant(
+            "bake_and_prep", "kitchen", DOUGH_WHISK, 152, 37.764, 411.155, 24, "steel"
+        )
+        return ikea.fit(old, recorded(old.basis))
     if name == POTATO_PEELER:
         from . import ikea
         from .whisks import KONCIS as KONCIS_WHISK
@@ -92,7 +100,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == POTATO_PEELER:
+    if name == TEA_INFUSER:
+        from .infuser import blocks
+
+        yield from blocks()
+    elif name == POTATO_PEELER:
         from .peeler import blocks
 
         yield from blocks()
@@ -201,6 +213,10 @@ def scale(asset):
 
     if asset.name not in TOOLS:
         return None
+    if asset.behavior == "infuser":
+        from .infuser import squeeze_rig
+
+        return 1.0 if asset == squeeze_rig() else None
     if asset.behavior == "swivel":
         from .peeler import swivel_rig
 
