@@ -4,7 +4,9 @@
 
 [Compare all 198 revised models](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/studio200-comparison.pdf) · [Read the original photorealism audit](studio200-audit.md)
 
-## Current cookware
+## Current cookware and utensils
+
+The [OXO locking tongs](locking-tongs.md) have folded steel channels, a sliding eye and a matched L2 linkage. The [measurements](reviews/locking-tongs.csv) cover the revised stock model. The standard supplement contains the closed pair. Studio provides the movable version separately.
 
 The [skillet, frying pan and wok](cookware.md) have revised measurements, finishes, handles and L1 interiors. Their [current geometry checks](reviews/cookware.csv) and [photographic references](reviews/cookware-references.csv) supplement the historical audit below. Catalog IDs and order are unchanged.
 
@@ -37,7 +39,7 @@ The gallery shows the exported geometry in Studio. Each design is framed indepen
 
 The [local checks](../tests/test_studio200.py) verify counts, unique exports, scale, closed parts, material maps, native definitions, simulation steps and reset. Studio also compares the served geometry, native files and previews with the archive.
 
-The SHA-256 digest of this archive is `d938c48505274f693e4f14a0200b449896fd7f7e8cfda841135f596fc321adfc`.
+The SHA-256 digest of this archive is `242643b0b9b5af9f9650defecc8eecbcbf605af6ae91a9dc94b9ff37a5783c9b`.
 
 ## 1–25 · Kitchenware
 

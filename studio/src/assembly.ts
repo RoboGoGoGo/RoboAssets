@@ -1,3 +1,4 @@
+import { makeTongs, type TongsRun } from "./tongsTest.ts";
 import { makeSqueeze, type SqueezeTest } from "./squeezeTest.ts";
 import { makePeel, type PeelTest } from "./peelTest.ts";
 import { toolTest, leverMotion } from "./toolTests.ts";
@@ -52,6 +53,7 @@ function testPiece(sample: Sample) {
 
 export type Pose = {
   toolFrame?: number;
+  toolVariety?: string;
   edits?: Edits;
   feedback?: Feedback;
   roomView?: string;
@@ -220,6 +222,7 @@ export function createAssembly(
     }),
   );
   // Test pieces stay outside the selectable and downloadable model tree.
+  let tongs: ReturnType<typeof makeTongs> | undefined;
   let peel: ReturnType<typeof makePeel> | undefined;
   let squeeze: ReturnType<typeof makeSqueeze> | undefined;
   const slide = slideTest(asset.name, native);
@@ -274,7 +277,9 @@ export function createAssembly(
     surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
     const toolMotion =
-      peel?.apply(pose.toolFrame) ?? squeeze?.apply(pose.toolFrame);
+      peel?.apply(pose.toolFrame) ??
+      squeeze?.apply(pose.toolFrame) ??
+      tongs?.apply(pose.toolFrame);
     const draw = strip?.apply(pose.toolFrame);
     if (draw && slide) group.position.y += slide.support[2] * scale * k;
     const lever =
@@ -428,6 +433,15 @@ export function createAssembly(
     extent,
     bounds,
     selectedBounds,
+    setTongs(test: TongsRun, fruit: T.Object3D) {
+      const next = makeTongs(test, fruit);
+      if (tongs) {
+        group.remove(tongs.root);
+        releaseObject(tongs.root);
+      }
+      tongs = next;
+      group.add(next.root);
+    },
     addSqueeze(test: SqueezeTest, glass: T.Object3D, tea: DataView) {
       squeeze = makeSqueeze(test, glass, tea);
       group.add(squeeze.root);

@@ -28,6 +28,7 @@ type Note = {
   iou?: number;
   reviewRevision?: string;
   gaps?: number[];
+  currentGaps?: number[];
   recipeCount?: number;
   finding?: string;
 };
@@ -125,6 +126,7 @@ type SurfaceCheck = { gaps?: number[]; collapsed?: number; missing?: boolean };
 const surfaces: Record<string, SurfaceCheck> = { ...checks, ...productChecks };
 export function graspWarning(item: Model) {
   if (hasSurfaceGrasp(item.name)) return "Using mesh contacts.";
+  if (notes[item.name]?.currentGaps) return "";
   const gaps = surfaces[item.name]?.gaps ?? notes[item.name]?.gaps;
   if (gaps?.some((x) => x > 1))
     return `Stock grasp point is ${Math.max(...gaps)} mm from the mesh.`;
@@ -137,7 +139,8 @@ export function inspectedProduct(item: Model) {
 }
 
 function GeometryCheck({ item }: { item: Model }) {
-  const check = surfaces[item.name];
+  const current = notes[item.name]?.currentGaps;
+  const check: SurfaceCheck = current ? { gaps: current } : surfaces[item.name];
   if (hasSurfaceGrasp(item.name))
     return (
       <p>
@@ -189,11 +192,13 @@ export function ReviewNote({
     >
       <h2>
         {active ? "Active" : "Extended"} ·{" "}
-        {oldLayout
-          ? "Earlier geometry comparison"
-          : note?.reviewRevision
-            ? "Earlier preview comparison"
-            : reasons[reason]}
+        {note?.currentGaps
+          ? "Updated grasp sites"
+          : oldLayout
+            ? "Earlier geometry comparison"
+            : note?.reviewRevision
+              ? "Earlier preview comparison"
+              : reasons[reason]}
       </h2>
       {active && (
         <p>
@@ -231,16 +236,18 @@ export function ReviewNote({
         </label>
       )}
       <p>
-        {oldLayout
-          ? "Earlier versions shared a part layout. These images show the current models."
-          : note?.reviewRevision
-            ? "Earlier previews were similar. These images show the updated models."
-            : note?.finding || holds[reason]}
+        {note?.currentGaps
+          ? "Both grip points now sit on the stock model. The earlier mesh required separate contacts."
+          : oldLayout
+            ? "Earlier versions shared a part layout. These images show the current models."
+            : note?.reviewRevision
+              ? "Earlier previews were similar. These images show the updated models."
+              : note?.finding || holds[reason]}
       </p>
       {note?.recipeCount && (
         <p>{format(note.recipeCount)} models share this construction method.</p>
       )}
-      {!active && note?.gaps && (
+      {!active && note?.gaps && !note.currentGaps && (
         <p>
           Gap to mesh · Left {note.gaps[0]} mm · Right {note.gaps[1]} mm
         </p>

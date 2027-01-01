@@ -70,7 +70,7 @@ def _losses(a, kind):
     if a.sites and kind != "mjcf":
         yield "Action sites are in the sidecar."
     if a.behavior and not (
-        kind == "mjcf" and a.behavior in ("paired", "ejector", "swivel", "infuser")
+        kind == "mjcf" and a.behavior in ("paired", "ejector", "swivel", "infuser", "locking_tongs")
     ):
         yield f"Behavior {a.behavior!r} requires the native runtime or an equivalent controller."
 

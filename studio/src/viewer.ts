@@ -1,3 +1,4 @@
+import { tongsTest, loadTongs, loadTomato, type TongsRun } from "./tongsTest";
 import { loadSqueeze, squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { produce } from "./produce";
@@ -68,6 +69,9 @@ export async function createViewer(
   );
   const peeling = peelTest(item.name, asset.model);
   const squeezing = squeezeTest(item.name, asset.model);
+  const tongs = tongsTest(item.name, asset.model);
+  let recordings: Map<string, TongsRun> | undefined;
+  let run: TongsRun | undefined;
   let prepared = false;
   const { group, extent, bounds, selectedBounds, scale, names } = assembly;
   const renderer = new T.WebGLRenderer({
@@ -421,6 +425,18 @@ export async function createViewer(
         Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
     }
     if (current?.toolFrame !== undefined) {
+      if (tongs) {
+        // Fit the full stroke, including the retracted lock and widest tomato.
+        const compact = canvas.clientWidth < 540;
+        const clear =
+          1 - (compact ? 116 : 84) / Math.max(1, canvas.clientHeight);
+        target
+          .set(0.0525, compact ? 0.065 : 0.052, -0.046)
+          .applyMatrix4(group.matrixWorld);
+        distance =
+          (scale / tan) *
+          Math.max(0.23 / camera.aspect, 0.162 / Math.max(0.44, clear));
+      }
       if (squeezing) {
         // The top controls cover the centre of the viewport on phones.
         const compact = canvas.clientWidth < 540;
@@ -521,6 +537,7 @@ export async function createViewer(
       next.hideSample !== prev.hideSample ||
       next.explode !== prev.explode ||
       next.toolFrame !== prev.toolFrame ||
+      next.toolVariety !== prev.toolVariety ||
       next.fractions !== prev.fractions ||
       next.mode !== prev.mode ||
       next.isolate !== prev.isolate ||
@@ -537,6 +554,8 @@ export async function createViewer(
         (switchTrial ||
           switchDrive ||
           !prev ||
+          next.toolFrame !== prev.toolFrame ||
+          next.toolVariety !== prev.toolVariety ||
           next.edits?.scale !== prev.edits?.scale ||
           prev.mode !== "solid" ||
           prev.isolate ||
@@ -577,15 +596,17 @@ export async function createViewer(
       fit(
         next.toolFrame === undefined
           ? hero
-          : squeezing
-            ? new T.Vector3(0.3, 0.34, 1)
-            : peeling
-              ? peeling.roll
-                ? // Look through the space below the backing rail so that
-                  // the lifted strip stays visible on the inverted tool.
-                  new T.Vector3(1, 0.75, 0.64)
-                : new T.Vector3(0.48, 1, -0.8)
-              : new T.Vector3(0.83, 0.91, 0.66),
+          : tongs
+            ? new T.Vector3(0.76, 1.9, -0.29)
+            : squeezing
+              ? new T.Vector3(0.3, 0.34, 1)
+              : peeling
+                ? peeling.roll
+                  ? // Look through the space below the backing rail so that
+                    // the lifted strip stays visible on the inverted tool.
+                    new T.Vector3(1, 0.75, 0.64)
+                  : new T.Vector3(0.48, 1, -0.8)
+                : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
@@ -725,13 +746,25 @@ export async function createViewer(
       item.kind === "environment"
         ? observe(root, "", false, invalidate)
         : undefined,
-    async prepareTool() {
+    get tongsRun() {
+      return run;
+    },
+    async prepareTool(variety?: string) {
       if (signal.aborted) return false;
-      if (prepared) return true;
+      if (prepared && (!variety || run?.key === variety)) return true;
       const previous = current;
       let attach: (object: T.Object3D) => void;
       let glb: Uint8Array;
-      if (squeezing) {
+      if (tongs) {
+        recordings ??= await loadTongs(tongs, asset, signal);
+        const selected = recordings.get(variety ?? tongs.default);
+        if (!selected) throw Error("Unknown transfer");
+        glb = await loadTomato(selected, signal);
+        attach = (fruit) => {
+          assembly.setTongs(selected, fruit);
+          run = selected;
+        };
+      } else if (squeezing) {
         const sample = await loadSqueeze(squeezing, asset, signal);
         glb = sample.glb;
         attach = (glass) => assembly.addSqueeze(squeezing, glass, sample.tea);
@@ -746,7 +779,11 @@ export async function createViewer(
         new Uint8Array(glb).buffer,
         "",
       );
-      if (signal.aborted || prepared) {
+      if (
+        signal.aborted ||
+        (prepared && !variety) ||
+        (variety && current?.toolFrame === undefined)
+      ) {
         releaseObject(fixture);
         return false;
       }
@@ -757,7 +794,7 @@ export async function createViewer(
         throw err;
       }
       prepared = true;
-      return current === previous;
+      return !!variety || current === previous;
     },
     async visual() {
       const { GLTFExporter } =

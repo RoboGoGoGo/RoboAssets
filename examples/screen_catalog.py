@@ -36,6 +36,27 @@ def preview_history():
     return current + replaced
 
 
+def replaced_grasps(current):
+    """Keep the original activation finding separate from a corrected stock grip."""
+    products = {r["id"]: r for r in read("real-products.csv") if r["reason"] == "grasp"}
+    rows = {r["id"]: r for r in current}
+    keys = ("left_gap_mm", "right_gap_mm")
+    for saved in read("replaced-grasps.csv"):
+        name = saved["id"]
+        old = products.pop(name)
+        new = rows[name]
+        if (
+            not saved["review_revision"]
+            or saved["glb_sha256"] != old["glb_sha256"]
+            or old["glb_sha256"] == new["glb_sha256"]
+            or max(float(old[k]) for k in keys) <= 1
+            or not new["span_mm"]
+            or not all(0 <= float(new[k]) <= 0.01 for k in keys)
+        ):
+            raise ValueError(f"Recheck replaced grasp evidence for {name}")
+        yield old, new, saved["review_revision"]
+
+
 def screening_results():
     with ZipFile(REVIEWS / "reuse.zip") as archive:
         rows = list(csv.DictReader(io.StringIO(archive.read("reuse.csv").decode())))
@@ -69,7 +90,10 @@ def screening_results():
     }
     if len(remaining) != len(expected) or {r["id"] for r in remaining} != expected:
         raise ValueError("Incomplete free-body screen")
-    for row in remaining + read("ikea-grasps.csv"):
+    grasps = remaining + read("ikea-grasps.csv")
+    for old, _, _ in replaced_grasps(grasps):
+        flags[defaults[old["id"]]].add("grasp")
+    for row in grasps:
         if row["span_mm"] and max(float(row[k]) for k in ("left_gap_mm", "right_gap_mm")) > 1:
             flags[defaults[row["id"]]].add("grasp")
     # A design inherits the strongest hold on any of its widths.

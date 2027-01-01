@@ -2,6 +2,7 @@ import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
+import { tongsTest } from "./tongsTest";
 import { squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
@@ -81,7 +82,8 @@ export function Viewport({
     (toolTest(item.name, asset?.model) ??
       slideTest(item.name, asset?.model) ??
       peelTest(item.name, asset?.model) ??
-      squeezeTest(item.name, asset?.model));
+      squeezeTest(item.name, asset?.model) ??
+      tongsTest(item.name, asset?.model));
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
@@ -412,9 +414,16 @@ export function Viewport({
         />
       </div>
       <div className="stage-foot" id="view-help">
-        {ready && tool && settings.toolFrame !== undefined ? (
+        {ready &&
+        tool &&
+        settings.toolFrame !== undefined &&
+        (!("trials" in tool) || viewer.tongsRun) ? (
           <ToolPanel
-            test={tool}
+            test={"trials" in tool ? viewer.tongsRun! : tool}
+            selectTomato={async (key) => {
+              if (await viewer.prepareTool(key))
+                update({ toolFrame: 0, toolVariety: key });
+            }}
             frame={settings.toolFrame}
             show={(frame) => update({ toolFrame: frame })}
           />
@@ -436,7 +445,11 @@ export function Viewport({
                 className="btn"
                 disabled={loadingTool}
                 onClick={async () => {
-                  if ("specimen" in tool || "glass" in tool) {
+                  if (
+                    "specimen" in tool ||
+                    "glass" in tool ||
+                    "trials" in tool
+                  ) {
                     setLoadingTool(true);
                     setRetryTool(false);
                     try {
@@ -451,6 +464,7 @@ export function Viewport({
                   setAngle("overview");
                   update({
                     toolFrame: 0,
+                    toolVariety: viewer.tongsRun?.key,
                     mode: "solid",
                     isolate: false,
                     selected: "",
@@ -460,21 +474,27 @@ export function Viewport({
                   });
                 }}
               >
-                {"specimen" in tool
+                {"trials" in tool
                   ? loadingTool
-                    ? `Loading ${tool.produce.replaceAll("_", " ")}…`
+                    ? "Loading tomato…"
                     : retryTool
-                      ? "Retry peel test"
-                      : "Peel test"
-                  : "glass" in tool
+                      ? "Retry tongs test"
+                      : "Tongs test"
+                  : "specimen" in tool
                     ? loadingTool
-                      ? "Loading glass…"
+                      ? `Loading ${tool.produce.replaceAll("_", " ")}…`
                       : retryTool
-                        ? "Retry squeeze test"
-                        : "Squeeze test"
-                    : "joint" in tool
-                      ? "Lever test"
-                      : "Slide test"}
+                        ? "Retry peel test"
+                        : "Peel test"
+                    : "glass" in tool
+                      ? loadingTool
+                        ? "Loading glass…"
+                        : retryTool
+                          ? "Retry squeeze test"
+                          : "Squeeze test"
+                      : "joint" in tool
+                        ? "Lever test"
+                        : "Slide test"}
               </button>
             )}
             {grip && (

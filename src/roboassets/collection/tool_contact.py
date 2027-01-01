@@ -9,6 +9,7 @@ from .dough_whisk import VARDAGEN as DOUGH_WHISK
 from .green_peeler import UPPFYLLD as GREEN_PEELER
 from .infuser import IDEALISK as TEA_INFUSER
 from .ladles import LADLES
+from .locking_tongs import OXO as LOCKING_TONGS
 from .peeler import VARDAGEN as POTATO_PEELER
 from .peelers import PEELERS
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
@@ -19,7 +20,13 @@ from .y_peeler import OXO as Y_PEELER
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
 WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | frozenset(PEELERS) | {TEA_INFUSER}
+TOOLS = (
+    GRIP_POSITIVE_Y
+    | frozenset(PLANES)
+    | WHISK_TOOLS
+    | frozenset(PEELERS)
+    | {TEA_INFUSER, LOCKING_TONGS}
+)
 
 
 def is_recorded(asset):
@@ -58,14 +65,14 @@ def recorded(name):
             "bake_and_prep", "kitchen", KONCIS_WHISK, 178, 154.837, 685.12, 48, "a3a2a1"
         )
         return ikea.fit(old, recorded(old.basis))
-    if name in WHISK_TOOLS or name == SWIVEL_PEELER:
+    if name in WHISK_TOOLS or name in (SWIVEL_PEELER, LOCKING_TONGS):
         from . import baking, kitchen
         from .objects200 import MASS
         from .parts import Model
 
         m = Model()
         key = name.removeprefix("pbr_")
-        if key in ("balloon_whisk", "swivel_peeler"):
+        if key in ("balloon_whisk", "swivel_peeler", "serving_tongs"):
             kitchen.build(m, key)
         else:
             baking.build(m, key)
@@ -119,7 +126,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name in PEELERS:
+    if name == LOCKING_TONGS:
+        from .locking_tongs import blocks
+
+        yield from blocks()
+    elif name in PEELERS:
         yield from PEELERS[name].blocks()
     elif name == TEA_INFUSER:
         from .infuser import blocks
@@ -179,7 +190,8 @@ def contact_mesh(name):
     for pts, _ in _blocks(name):
         faces = (
             _prism_faces(pts)
-            if name in PEELERS and (name != POTATO_PEELER or len(pts) == 6)
+            if name == LOCKING_TONGS
+            or (name in PEELERS and (name != POTATO_PEELER or len(pts) == 6))
             else _faces(len(pts) // 2)
         )
         # Left and right of the eye are mirror images.
@@ -233,6 +245,10 @@ def scale(asset):
 
     if asset.name not in TOOLS:
         return None
+    if asset.behavior == "locking_tongs":
+        from .locking_tongs import squeeze_rig
+
+        return 1.0 if asset == squeeze_rig() else None
     if asset.behavior == "infuser":
         from .infuser import squeeze_rig
 

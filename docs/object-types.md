@@ -12,6 +12,8 @@ The drawing lists grip span when a reviewed pair is available. A dash means no p
 
 Select a [balloon whisk](whisks.md) by size or grip width. Its `wires` metadata describes the loop count, wire diameter, length, shaft direction and crown position. Use `dough_whisk` for the [VARDAGEN spiral whisk](dough-whisk.md). Its `mix` site is on the outer hoop.
 
+Use `tongs` with `interaction="unlock"` for the [OXO locking pair](locking-tongs.md). The width across the handles controls pickup eligibility. The open jaw clearance measures the space available for food. Try all twelve tomatoes with the same tool in **Tongs test**.
+
 Use `tea_infuser` for the [IDEALISK spring infuser](infuser.md). The free model fits two utensil drawers. The L2 model adds two moving baskets, a sliding spring eye and paired handles. The example uses a full-size `drinking_glass` variant to catch the load.
 
 Use `peeler` for five tools that share counter and drawer positions. The [green UPPFYLLD](uppfylld-peeler.md), [OXO Y peeler](y-peeler.md), [OXO swivel peeler](swivel-peeler.md), [VÄRDEFULL](vardefull-peeler.md) and [VARDAGEN](peeler.md) include the pull direction, slot dimensions, spindle position and estimated travel. Each has its own guided draw. Only the four with a scoop or pointed tip have the `core` interaction.

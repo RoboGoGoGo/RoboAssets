@@ -447,6 +447,11 @@ class Asset:
                 or self.joints[0].spring is None
             ):
                 raise ValueError("Ejector requires one spring-return eject joint")
+        elif self.behavior == "locking_tongs":
+            from .collection.locking_tongs import OXO, linkage
+
+            if self.name != OXO or self.joints != linkage():
+                raise ValueError("Invalid locking tongs linkage")
         elif self.behavior == "infuser":
             from .collection.infuser import IDEALISK, linkage
 

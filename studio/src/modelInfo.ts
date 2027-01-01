@@ -12,6 +12,7 @@ export type ModelInfo = {
   nominal_ml?: number;
   interior_ml?: number;
   eye_mm?: number;
+  jaw_gap_mm?: number;
   basket?: {
     diameter_mm: number;
     wire_mm: number;
@@ -36,6 +37,9 @@ export type ModelInfo = {
   mechanism?: {
     joint: string;
     paired_with?: string;
+    travel_mm?: number;
+    open_gap_mm?: number;
+    arms?: string[];
     fidelity: string;
     travel_rad: number;
     lift_mm?: number;

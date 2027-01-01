@@ -46,20 +46,26 @@ def _convex_contacts(asset, meshes, body, *, origin=None, **attrs):
         )
 
 
-def _infuser_contacts(root, contacts):
-    """Close each pin joint against the two arms, carried by the sliding spring eye."""
+def _tool_contacts(asset, root, contacts):
+    """Apply the same convex patches as the free L1 model to the moving links."""
     from itertools import combinations
 
-    from .collection import infuser
+    from .collection import infuser, locking_tongs
 
+    tongs = asset.behavior == "locking_tongs"
+    tool = locking_tongs if tongs else infuser
     world = root.find("worldbody")
     meshes = root.find("asset")
     bodies = {b.get("name"): b for b in world.findall("body")}
-    for name, other in combinations((k for k in bodies if k != "fixed"), 2):
-        node(contacts, "exclude", body1=name, body2=other)
-    # All contact surfaces follow the same metal as the free L1 model.
-    for i, (patch, member) in enumerate(infuser.blocks()):
-        body = bodies[infuser.surfaces()[member][0]]
+    if not tongs:
+        for name, other in combinations((k for k in bodies if k != "fixed"), 2):
+            node(contacts, "exclude", body1=name, body2=other)
+    for i, (patch, member) in enumerate(tool.blocks()):
+        body = bodies[asset.parts[member].link]
+        friction = ".55 .005 .0001"
+        if tongs:
+            rubber = locking_tongs.COATS[member] == "comfort_black"
+            friction = ".88 .001 .0001" if rubber else ".34 .001 .0001"
         key = f"convex_{i}"
         node(meshes, "mesh", name=key, vertex=vec((patch * 0.001).ravel()))
         node(
@@ -69,8 +75,16 @@ def _infuser_contacts(root, contacts):
             mesh=key,
             group="3",
             rgba="0 0 0 0",
-            friction=".55 .005 .0001",
+            friction=friction,
+            **({"solref": ".0007 1", "solimp": ".998 .9999 .0001"} if tongs else {}),
         )
+    for body in bodies.values():
+        j = body.find("joint")
+        if j is not None:
+            j.set("solreflimit", ".0007 1")
+            j.set("solimplimit", ".998 .9999 .0001")
+    if tongs:
+        return
     pins = node(root, "equality")
     for sign, side in ((-1, "left"), (1, "right")):
         arm = side + "_arm"
@@ -85,11 +99,6 @@ def _infuser_contacts(root, contacts):
             solref=".0007 1",
             solimp=".998 .9999 .0001",
         )
-    for body in bodies.values():
-        j = body.find("joint")
-        if j is not None:
-            j.set("solreflimit", ".0007 1")
-            j.set("solimplimit", ".998 .9999 .0001")
 
 
 def _mjcf(a):
@@ -138,9 +147,10 @@ def _mjcf(a):
         precise = a.movable and (a.compound or a.radial)
         for p in parts:
             for collision in (False, True):
-                if (collision and (precise or not p.collision or a.behavior == "infuser")) or (
-                    not collision and not p.visible
-                ):
+                if (
+                    collision
+                    and (precise or not p.collision or a.behavior in ("infuser", "locking_tongs"))
+                ) or (not collision and not p.visible):
                     continue
                 kind, size, axis = primitive(p, collision)
                 attrs = (
@@ -203,8 +213,8 @@ def _mjcf(a):
         contacts = node(root, "contact")
         for j in a.joints:
             node(contacts, "exclude", body1="fixed", body2=j.name)
-        if a.behavior == "infuser":
-            _infuser_contacts(root, contacts)
+        if a.behavior in ("infuser", "locking_tongs"):
+            _tool_contacts(a, root, contacts)
     if a.behavior == "paired":
         driver, follower = a.joints
         node(

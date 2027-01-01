@@ -161,6 +161,12 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
                   {info.grip_width_mm} mm grip
                 </small>
               )}
+              {info?.mechanism?.open_gap_mm && (
+                <small>
+                  Opens {Math.round(info.mechanism.open_gap_mm)} mm ·{" "}
+                  {info.grip_width_mm} mm grip
+                </small>
+              )}
               {info?.object_type === "soup_ladle" && (
                 <small>
                   {info.interior_ml} ml · {info.grip_width_mm} mm grip

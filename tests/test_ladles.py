@@ -186,6 +186,7 @@ def test_native_landing_and_reset(name):
     "names, initial, direction, gap",
     [
         (tuple(LADLES), 7, -1, 0.0319),
+        (("pbr_serving_tongs",), 7, 1, 0.0319),
         (SCOOPS, 4, -1, 0.0319),
         (tuple(PLANES), 3, 1, 0.0126),
         (tuple(WHISKS), 4, 1, 0.006),

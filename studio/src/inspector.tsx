@@ -1,3 +1,4 @@
+import { tongsTest } from "./tongsTest";
 import { squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
@@ -559,7 +560,8 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
     item.kind === "model" &&
     (toolTest(item.name, asset.model) ??
       peelTest(item.name, asset.model) ??
-      squeezeTest(item.name, asset.model));
+      squeezeTest(item.name, asset.model) ??
+      tongsTest(item.name, asset.model));
   return (
     <section className="inspector-section file-buttons">
       <div>
@@ -593,18 +595,22 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
             href={"/tools/" + item.name + ".ggg?v=" + tool.sha256.slice(0, 12)}
             download={
               item.name +
-              ("glass" in tool
-                ? ".squeeze.ggg"
-                : "specimen" in tool
-                  ? ".swivel.ggg"
-                  : ".lever.ggg")
+              ("trials" in tool
+                ? ".tongs.ggg"
+                : "glass" in tool
+                  ? ".squeeze.ggg"
+                  : "specimen" in tool
+                    ? ".swivel.ggg"
+                    : ".lever.ggg")
             }
           >
             <Download size={16} />
-            {"glass" in tool
-              ? "Squeeze GGG · Fixed pivot"
-              : ("specimen" in tool ? "Swivel" : "Lever") +
-                " GGG · Fixed handle"}
+            {"trials" in tool
+              ? "Tongs GGG · Fixed pivot"
+              : "glass" in tool
+                ? "Squeeze GGG · Fixed pivot"
+                : ("specimen" in tool ? "Swivel" : "Lever") +
+                  " GGG · Fixed handle"}
           </a>
         </div>
       )}

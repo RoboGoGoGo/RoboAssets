@@ -89,7 +89,8 @@ def test_grasp_review_measures_both_site_names_and_vertical_spans():
     rows = {row["id"]: row for row in read("remaining-grasps.csv")}
     assert len(rows) == 7665
     assert sum(bool(r["span_mm"]) for r in rows.values()) == 5593
-    assert rows["pbr_serving_tongs"]["left_gap_mm"] == "15.639"
+    for side in ("left", "right"):
+        assert float(rows["pbr_serving_tongs"][side + "_gap_mm"]) == 0
     for name, span in (("oxo_y_peeler", 35.94), ("oxo_dough_cutter", 29.0)):
         row = rows[name]
         assert float(row["span_mm"]) == span
@@ -124,7 +125,10 @@ def test_archive_review_notes_match_the_published_audits():
     assert notes["picardie_gray"]["reviewRevision"].startswith("4cc2660")
     assert notes["pbr_balloon_whisk"]["reviewRevision"].startswith("4cc2660")
     assert notes["pbr_balloon_whisk"]["peer"] == "ikea_70578205"
-    assert notes["pbr_serving_tongs"]["gaps"] == [15.639, 0.839]
+    tongs = notes["pbr_serving_tongs"]
+    assert tongs["gaps"] == [15.639, 0.839]
+    assert tongs["currentGaps"] == [0, 0]
+    assert tongs["reviewRevision"].startswith("7361e87")
     assert "front-opening oven" in notes["pbr_dash_pizza_griddle"]["finding"]
 
 

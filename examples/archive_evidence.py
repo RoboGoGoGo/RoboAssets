@@ -7,9 +7,9 @@ from collections import defaultdict
 from zipfile import ZipFile
 
 if __package__:
-    from .screen_catalog import REVIEWS, ROOT, STATUS, preview_history, read
+    from .screen_catalog import REVIEWS, ROOT, STATUS, preview_history, read, replaced_grasps
 else:
-    from screen_catalog import REVIEWS, ROOT, STATUS, preview_history, read
+    from screen_catalog import REVIEWS, ROOT, STATUS, preview_history, read, replaced_grasps
 
 
 def build():
@@ -70,7 +70,16 @@ def build():
                     if row.get("review_revision"):
                         notes[name]["reviewRevision"] = row["review_revision"]
 
-    for row in read("remaining-grasps.csv") + read("ikea-grasps.csv"):
+    grasps = read("remaining-grasps.csv") + read("ikea-grasps.csv")
+    for old, current, revision in replaced_grasps(grasps):
+        keys = ("left_gap_mm", "right_gap_mm")
+        notes[defaults[old["id"]]].update(
+            preset=old["id"],
+            gaps=[float(old[k]) for k in keys],
+            currentGaps=[float(current[k]) for k in keys],
+            reviewRevision=revision,
+        )
+    for row in grasps:
         name = defaults[row["id"]]
         if status[name] != "grasp" or not row["span_mm"]:
             continue

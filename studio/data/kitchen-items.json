@@ -9693,37 +9693,59 @@
     "object_type": "tongs",
     "family": "kitchen_essentials",
     "size_mm": [
-      78.0,
-      251.2,
-      34.0
+      38.26,
+      279.31,
+      35.28
     ],
     "size_source": "model_bounds",
-    "mass_g": 151.0,
+    "mass_g": 142.0,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "unlock",
+      "squeeze",
+      "pinch",
+      "lock"
     ],
-    "materials": [],
+    "materials": [
+      "stainless steel",
+      "elastomer"
+    ],
     "grip_sites": [
-      "grasp_left",
-      "grasp_right"
+      "left_side",
+      "right_side"
     ],
-    "grip_width_mm": 76.811,
-    "grip_height_mm": 17.005,
+    "grip_width_mm": 37.88,
+    "grip_height_mm": 14.194,
     "grip_points_mm": [
       [
-        -38.405,
-        83.747,
-        17.005
+        -18.94,
+        5.947,
+        14.194
       ],
       [
-        38.405,
-        83.747,
-        17.005
+        18.94,
+        5.947,
+        14.194
       ]
     ],
+    "shape": "Scalloped locking tongs with a pull ring and nested steel channels",
+    "eye_mm": 11.04,
+    "jaw_gap_mm": 5.38,
+    "mechanism": {
+      "joint": "release",
+      "fidelity": "L2",
+      "travel_mm": 13.8,
+      "open_gap_mm": 103.187,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "travel_rad": 0.2827433388230814,
+      "spring_return": true
+    },
     "example": {
       "name": "OXO 9-inch Tongs",
       "source": "https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html"

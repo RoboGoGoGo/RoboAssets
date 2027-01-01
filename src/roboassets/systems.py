@@ -28,6 +28,12 @@ def components(place, aliases):
     kind = place.asset.behavior
     if kind in ("spring_press", "keyboard", "ejector", "swivel"):
         return []
+    if kind == "locking_tongs":
+        release = bind("released", Trigger(aliases[f"{place.name}.release"], 0.01355, 0.01325))
+        return [
+            bind(key + "_lock", Latch(aliases[f"{place.name}.{key}"], release))
+            for key in ("left", "right")
+        ]
     if kind == "powered":
         from .powered import circuit
 

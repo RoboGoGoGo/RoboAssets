@@ -13283,7 +13283,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_balloon_whisk` | 66.15 × 278.49 × 66.49 | 94 | free | — | kitchen | grasp, place, whisk | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
 | `pbr_soup_ladle` | 105.4 × 323.85 × 78.6 | 214 | free | — | kitchen | grasp, place, fill, pour | — | [OXO Stainless Steel Ladle](https://www.oxo.com/stainless-steel-ladle.html) |
 | `pbr_silicone_spatula` | 56 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |
-| `pbr_serving_tongs` | 78 × 251 × 34 | 151 | free | — | kitchen | grasp, place | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
+| `pbr_serving_tongs` | 38.26 × 279.31 × 35.28 | 142 | free | — | kitchen | grasp, place, unlock, squeeze, pinch, lock | — | [OXO 9-inch Tongs](https://www.oxo.com/shop/kitchenware/utensils/forks-tongs-serving/9-tongs-1276.html) |
 | `pbr_measuring_spoons` | 150 × 138 × 21 | 102 | free | — | kitchen | grasp, place | — | [OXO Stainless Steel Measuring Spoon Set](https://www.oxo.com/stainless-steel-measuring-spoons.html) |
 | `pbr_cast_iron_skillet` | 409 × 271 × 51 | 2427 | free | — | kitchen | grasp, place | — | [Lodge Classic Cast Iron Skillet](https://www.lodgecastiron.com/collections/all-products/products/round-cast-iron-classic-skillet) |
 | `pbr_steel_wok` | 580 × 320 × 120 | 1140 | free | — | kitchen | grasp, place | — | [IKEA 365+ Wok](https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/) |

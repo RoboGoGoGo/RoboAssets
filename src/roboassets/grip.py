@@ -175,15 +175,23 @@ def _surface_pairs():
 def surface_grasp(name: str) -> Asset:
     """Load a reviewed stock preset with Studio's mesh contacts, or raise KeyError."""
     from .collection.ladles import HJALTE, VARDAGEN
+    from .collection.locking_tongs import OXO as LOCKING_TONGS
     from .collection.peeler import VARDAGEN as POTATO_PEELER
     from .collection.scoops import IDEALISK
     from .library import load
 
-    if name in (HJALTE, VARDAGEN, IDEALISK, POTATO_PEELER):
+    if name in (HJALTE, VARDAGEN, IDEALISK, POTATO_PEELER, LOCKING_TONGS):
         # Preserve the old pair names for callers of the earlier surface presets.
         model = load(name)
         left, right = model.sites[:2]
-        return _with_contacts(model, (left.part, left.offset, right.offset))
+        return replace(
+            model,
+            sites=(
+                *model.sites,
+                Site("grasp_left", left.part, ("grasp",), left.offset),
+                Site("grasp_right", right.part, ("grasp",), right.offset),
+            ),
+        )
     contacts = _surface_pairs()[name]
     return _with_contacts(load(name), contacts)
 
