@@ -649,11 +649,6 @@
     "slot": "pbr_cast_iron_skillet",
     "density": "everyday"
   },
-  "pbr_cauliflower": {
-    "seed": 408,
-    "slot": "pbr_broccoli",
-    "density": "everyday"
-  },
   "pbr_ceramic_mug": {
     "seed": 353067,
     "slot": "cortado_mug",

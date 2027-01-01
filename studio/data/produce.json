@@ -5344,6 +5344,81 @@
         "glb": "0590c800836ae14134e2189ab26f5034a38ca1d5f1f1b2b6769c30efff4d546e",
         "ggg": "e2b6c2e3ee462c1b6e9e1fb064991d3f9277304646aa82b0e79db6792ba8f6ea"
       }
+    },
+    "white_cauliflower": {
+      "key": "white_cauliflower",
+      "label": "White cauliflower",
+      "food": "cauliflower",
+      "state": "whole",
+      "shape": "wrapped_curd",
+      "color": "ivory",
+      "size_mm": [
+        158,
+        158,
+        133
+      ],
+      "mass_g": 794,
+      "grip_width_mm": 158,
+      "grip_height_mm": 61.18,
+      "source": "estimated",
+      "aliases": [
+        "pbr_cauliflower"
+      ],
+      "roughness": 0.73,
+      "sha256": {
+        "glb": "c58de5636e9d011a4b41a3d6311cc0f2020fa236b999f23da3c70d10ffab7cc0",
+        "ggg": "abf0ec4e44afe27be23858fdfe0e4e9f9a73cd3034e1b8a7dc9fca28cf1cc1af"
+      }
+    },
+    "cheddar_cauliflower": {
+      "key": "cheddar_cauliflower",
+      "label": "Cheddar orange cauliflower",
+      "food": "cauliflower",
+      "state": "whole",
+      "shape": "loose_curd",
+      "color": "orange",
+      "size_mm": [
+        152,
+        152,
+        129
+      ],
+      "mass_g": 691,
+      "grip_width_mm": 152,
+      "grip_height_mm": 65.79,
+      "source": "estimated",
+      "aliases": [
+        "pbr_cauliflower"
+      ],
+      "roughness": 0.68,
+      "sha256": {
+        "glb": "35c87dd82b3782ba8b40a3cf5da082b15da9ea9c8bd1245f023c11b9273084b4",
+        "ggg": "9b3b25eea19746225e599e88eca9d2cb1bedaccf201cf6b5468ec1e5c1b0fef2"
+      }
+    },
+    "graffiti_cauliflower": {
+      "key": "graffiti_cauliflower",
+      "label": "Graffiti purple cauliflower",
+      "food": "cauliflower",
+      "state": "whole",
+      "shape": "dome_curd",
+      "color": "purple",
+      "size_mm": [
+        161,
+        161,
+        138
+      ],
+      "mass_g": 815,
+      "grip_width_mm": 161,
+      "grip_height_mm": 60.72,
+      "source": "estimated",
+      "aliases": [
+        "pbr_cauliflower"
+      ],
+      "roughness": 0.7,
+      "sha256": {
+        "glb": "717ed998ffeaa128f07ba5a40ac011baeebe97b460d058126460500df1795458",
+        "ggg": "da5163e78e5919da321e0bcd6bac8f00a26256a90d8d72d5f858a376b4d15525"
+      }
     }
   },
   "slots": {
@@ -5545,6 +5620,11 @@
       "calabrese",
       "green_magic",
       "purple_magic"
+    ],
+    "pbr_cauliflower": [
+      "white_cauliflower",
+      "cheddar_cauliflower",
+      "graffiti_cauliflower"
     ]
   }
 }

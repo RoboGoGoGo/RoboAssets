@@ -9,14 +9,14 @@ from .fruit_skin import cell_gap, smooth
 from .surface_maps import deform, unwrap
 
 
-def _merge(pieces, maps):
+def assemble(pieces, maps):
     points, triangles, normals, uv = zip(*pieces, strict=True)
     offsets = np.cumsum([0] + [len(x) for x in points[:-1]])
     faces = [f + i for f, i in zip(triangles, offsets, strict=True)]
     return np.vstack(points), np.vstack(faces), np.vstack(normals), np.vstack(uv), maps
 
 
-def _maps(rgb, relief, roughness):
+def material_maps(rgb, relief, roughness):
     normal = np.stack(
         (
             np.roll(relief, 1, 1) - np.roll(relief, -1, 1),
@@ -54,7 +54,7 @@ def _bud_maps(spec):
     cast = (12, 12, 16) if spec.key == "purple_magic" else (18, 15, -4)
     rgb += np.maximum(buds - 0.52, 0)[..., None] * np.array(cast)
     roughness = np.clip(0.83 - 0.13 * buds + 0.07 * streak, 0, 1)
-    return _maps(rgb, relief, roughness)
+    return material_maps(rgb, relief, roughness)
 
 
 def _petal(center, radius, index, phase, coarse):
@@ -101,7 +101,7 @@ def head(layout, spec, phase, coarse=False):
         position = distance * _radial(bearing)
         position[2] = height - half[2]
         clusters.append(_petal(position, r, i, phase, coarse))
-    xyz, faces, normals, uv, maps = _merge(clusters, _bud_maps(spec))
+    xyz, faces, normals, uv, maps = assemble(clusters, _bud_maps(spec))
     extent = xyz.max(0) - xyz.min(0)
     # Center the crown on the stalk. Keep the branch junctions at their
     # original height and let the top flower reach the measured tip.
@@ -170,7 +170,7 @@ def shoots(layout, spec, part, phase):
     grain = np.random.default_rng(spec.mass_g).normal(0, 1, a.shape)
     relief = 0.22 * np.cos(5 * a) + 0.07 * np.cos(40 * a + np.sin(v * 0.027)) + 0.035 * grain
     rgb = (shade + 0.047 * grain)[..., None] * np.array(part.finish.rgb)
-    return _merge(pieces, _maps(rgb, relief, 0.81 + grain * 0.06))
+    return assemble(pieces, material_maps(rgb, relief, 0.81 + grain * 0.06))
 
 
 def _leaf(height, bearing, root, start, reach, end, width, phase):
@@ -230,4 +230,4 @@ def foliage(layout, spec, part, phase):
     tint = np.array(part.finish.rgb) * tone[..., None]
     vein = np.clip(midrib * 0.78 + 0.29 * secondary + np.exp(-t * 6), 0, 1)
     rgb = tint + (np.array((170, 187, 125)) - tint) * vein[..., None]
-    return _merge(pieces, _maps(rgb, vein * 0.66 + grain * 0.043, 0.77 + 0.032 * grain))
+    return assemble(pieces, material_maps(rgb, vein * 0.66 + grain * 0.043, 0.77 + 0.032 * grain))

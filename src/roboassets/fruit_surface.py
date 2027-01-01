@@ -14,6 +14,7 @@ from . import (
     broccoli_surface,
     bulb_surface,
     carrot_surface,
+    cauliflower_surface,
     citrus_surface,
     coconut_surface,
     cucumber_surface,
@@ -54,6 +55,12 @@ class _Surface:
 
 
 _SURFACES = {
+    "cauliflower": _Surface(
+        cauliflower_surface.bend,
+        cauliflower_surface.skin,
+        {"leaves": cauliflower_surface.leaves},
+        texture_size=(480, 768),
+    ),
     "broccoli": _Surface(
         broccoli_surface.bend,
         broccoli_surface.skin,
@@ -173,6 +180,9 @@ def _skin(recipe, spec, part, phase, coarse):
     if not coarse:
         profile = fruit_skin.smooth(profile)
     sides = 36 if coarse else 96
+    if spec.food == "cauliflower":
+        profile = fruit_skin.smooth(profile)
+        sides = 96 if coarse else 208
     if spec.food == "sweet_corn":
         profile, sides = sweet_corn_surface.grid(spec, profile, coarse)
     if spec.food == "coconut":

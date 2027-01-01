@@ -200,6 +200,9 @@ _ITEMS = (
     Specimen("calabrese", "Calabrese broccoli", "broccoli", "open_calabrese", "green", 39, 145, 0, 303, (49, 89, 35), 0.64),
     Specimen("green_magic", "Green Magic broccoli", "broccoli", "tight_crown", "blue-green", 36, 128, 0, 264, (30, 73, 44), 0.65),
     Specimen("purple_magic", "Purple Magic broccoli", "broccoli", "purple_dome", "violet", 42, 146, 0, 403, (65, 48, 78), 0.54),
+    Specimen("white_cauliflower", "White cauliflower", "cauliflower", "wrapped_curd", "ivory", 158, 133, 0, 794, (237, 223, 184), 0.73),
+    Specimen("cheddar_cauliflower", "Cheddar orange cauliflower", "cauliflower", "loose_curd", "orange", 152, 129, 0, 691, (244, 153, 40), 0.68),
+    Specimen("graffiti_cauliflower", "Graffiti purple cauliflower", "cauliflower", "dome_curd", "purple", 161, 138, 0, 815, (83, 25, 91), 0.7),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

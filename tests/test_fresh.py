@@ -243,6 +243,9 @@ def test_physical_rest_and_density():
         elif row.food == "broccoli":
             # The envelope spans air between separate stems under the crown.
             assert 230 < fruit.parts[0].mass / shape.volume < 590
+        elif row.food == "cauliflower":
+            # A trimmed curd is denser than a loose, long-stemmed crown.
+            assert 350 < fruit.parts[0].mass / shape.volume < 670
         else:
             assert 700 < fruit.parts[0].mass / shape.volume < 1150
         world = ra.make_world([ra.Place("food", fruit), ra.Place("board", board)], dt=0.002)
@@ -329,6 +332,29 @@ def test_ginger_shoots_join_the_root_and_clear_the_grip(item):
         for coarse in (True, False):
             skin = surface(item.key, part, coarse)[0] + part.center
             assert np.min(abs(skin[:, 0] * 1000 - center)) > 6
+
+
+@pytest.mark.parametrize(
+    "item", [*ra.alternatives("broccoli"), *ra.alternatives("cauliflower")], ids=lambda s: s.key
+)
+def test_outer_leaves_do_not_pierce_the_head(item):
+    pytest.importorskip("fcl")
+    import trimesh
+
+    parts = {p.name: p for p in item.build().parts}
+    crown = parts.get("florets", parts["skin"])
+    leaf = parts["leaves"]
+    for coarse in (True, False):
+        v, f, *_ = surface(item.key, crown, coarse)
+        bodies = trimesh.collision.CollisionManager()
+        bodies.add_object("head", trimesh.Trimesh(v + crown.center, f, process=False))
+        v, f, *_ = surface(item.key, leaf, coarse)
+        points = v + leaf.center
+        if item.food == "cauliflower":
+            # The bottom of each blade grows out of the trimmed base.
+            f = f[points[f, 2].mean(1) > 0.27 * item.body_mm / 1000]
+        assert len(f) > 0
+        assert not bodies.in_collision_single(trimesh.Trimesh(points, f, process=False))
 
 
 @pytest.mark.parametrize("item", ra.alternatives("broccoli"), ids=lambda s: s.key)

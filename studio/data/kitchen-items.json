@@ -5187,7 +5187,7 @@
   },
   "pbr_cauliflower": {
     "model": "pbr_cauliflower",
-    "object_type": null,
+    "object_type": "cauliflower",
     "family": "market_food",
     "size_mm": [
       165.25,

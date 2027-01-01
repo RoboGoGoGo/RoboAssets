@@ -264,5 +264,12 @@
     "density": "cluttered",
     "slot": "pbr_broccoli",
     "swap": false
+  },
+  "cauliflower": {
+    "seed": 34201,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_broccoli",
+    "swap": true
   }
 }

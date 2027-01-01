@@ -181,3 +181,17 @@ All three exceed an 85 mm opening. Use **Grip test** and choose the offered wide
 | `purple_magic` | 144 × 140 × 146 | 42 | 403 g | [Purple Magic](https://www.johnnyseeds.com/vegetables/broccoli/standard-broccoli/purple-magic-f1-broccoli-seed-4956.html) has dark buds, magenta stems and longer bracts. |
 
 The [Purple Magic variety description](https://all-americaselections.org/product/broccoli-purple-magic/) helped set the upper mass estimate. Place jaws on the stalk below the forks from the side. The 12 mm contact band stays clear in both camera meshes. A top approach with narrow jaws would hit the crown. The collision model spans the small gaps between stems, and the volume in the skin column is the union of all visible pieces. Leaves and florets stay rigid.
+
+## Cauliflower
+
+[Inspect in Models](http://localhost:3019/?id=pbr_cauliflower) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=white_cauliflower) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=34201&stock=produce&density=cluttered&swap.pbr_broccoli=pbr_cauliflower&pick.pbr_broccoli=white_cauliflower&focus=pbr_broccoli)
+
+![White, orange and purple cauliflower, with different curds and leaf wrapping](reviews/cauliflower.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `white_cauliflower` | 158 × 158 × 133 | 158 | 794 g | [White cauliflower](https://thegreengrocer.co.uk/product/cauliflower/) with a short, tightly wrapped ivory head and eight green leaves. |
+| `cheddar_cauliflower` | 152 × 152 × 129 | 152 | 691 g | [Cheddar](https://www.holmesseed.com/cheddar-f1/) has a looser orange curd and six trimmed leaves. |
+| `graffiti_cauliflower` | 161 × 161 × 138 | 161 | 815 g | [Graffiti](https://www.damseeds.com/products/graffiti-hybrid) has a purple dome with eight dark, pink-ribbed leaves. |
+
+The [UC Davis guide](https://postharvest.ucdavis.edu/ar/produce-facts-sheets/cauliflower) provides a scale reference for market heads. The cut base supports the head, the two bare sides determine grip span, and the outer leaves set the depth. As with broccoli, the review uses the union of visible solids. A wide gripper can carry the head as a unit. The leaves stay fixed to the base.
