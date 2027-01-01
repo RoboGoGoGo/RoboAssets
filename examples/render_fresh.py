@@ -1,5 +1,6 @@
 """Render the actual downloadable GLBs and verify their registered camera masks."""
 
+import argparse
 from dataclasses import replace
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def backdrop(scene, depth=1.0):
     )
 
 
-def render(renderer, spec, destination=DIRECTORY):
+def render(renderer, spec, destination=DIRECTORY, *, review_dir=None):
     asset = spec.build()
     model = rg.load_asset(destination / f"{spec.key}.glb")
     np.testing.assert_allclose(model.bounds, asset.bounds, atol=1e-6)
@@ -34,32 +35,63 @@ def render(renderer, spec, destination=DIRECTORY):
         fill=(0.21, 0.24, 0.27),
         reflection=1.12,
     )
-    scene = rg.Scene(light)
-    for piece in model.parts:
-        scene.add(piece.mesh, piece.material, piece.local, instance=1)
-    native = ra.Visuals([ra.Place("food", asset)], light=light)
-    for stage in (native.scene, scene):
-        backdrop(stage)
     height = spec.size_mm[2] / 1000
     center = np.array([0, 0, height * 0.47])
     scale = max(height, spec.diameter_mm / 1000)
-    for suffix, eye in (("", (0.57, -1, 0.51)), ("-top", (-0.56, 0.38, 1.35))):
-        camera = rg.Camera(
-            tuple(center + np.array(eye) * 0.29),
-            tuple(center),
-            ortho_height=scale * 1.34,
-            exposure=1.15,
+
+    def check_views(directory, light, views, *, floor, distance, margin):
+        scene = rg.Scene(light)
+        for piece in model.parts:
+            scene.add(piece.mesh, piece.material, piece.local, instance=1)
+        native = ra.Visuals([ra.Place("food", asset)], light=light)
+        if floor:
+            for stage in (native.scene, scene):
+                backdrop(stage)
+        for suffix, eye in views:
+            camera = rg.Camera(
+                tuple(center + np.array(eye) * distance),
+                tuple(center),
+                ortho_height=scale * margin,
+                exposure=1.15,
+            )
+            frame = renderer.render(scene, camera)
+            reference = renderer.render(native.scene, camera)
+            mask = frame.instance == 1
+            expected = reference.instance == native.labels["food.body"]
+            if not mask.any() or (mask ^ expected).sum() > 0.002 * mask.sum():
+                raise ValueError(f"Registered silhouette mismatch: {spec.key}{suffix}")
+            if np.abs(frame.rgb[mask].astype(float) - reference.rgb[mask]).mean() > 1.5:
+                raise ValueError(f"Camera material mismatch: {spec.key}{suffix}")
+            rgba = np.dstack((frame.rgb, mask.astype(np.uint8) * 255))
+            Image.fromarray(rgba).save(directory / f"{spec.key}{suffix}.webp", quality=94)
+
+    check_views(
+        destination,
+        light,
+        (("", (0.57, -1, 0.51)), ("-top", (-0.56, 0.38, 1.35))),
+        floor=True,
+        distance=0.29,
+        margin=1.34,
+    )
+    if review_dir is not None:
+        # The support plane would hide the root, cap or fruit scar from below.
+        underside = rg.Light(
+            direction=(0.5, 0.73, -1),
+            radius=0.12,
+            intensity=2.8,
+            softness=2.2,
+            fill=(0.23, 0.23, 0.28),
+            reflection=1.05,
         )
-        frame = renderer.render(scene, camera)
-        reference = renderer.render(native.scene, camera)
-        mask = frame.instance == 1
-        expected = reference.instance == native.labels["food.body"]
-        if not mask.any() or (mask ^ expected).sum() > 0.002 * mask.sum():
-            raise ValueError(f"Registered silhouette mismatch: {spec.key}{suffix}")
-        if np.abs(frame.rgb[mask].astype(float) - reference.rgb[mask]).mean() > 1.5:
-            raise ValueError(f"Camera material mismatch: {spec.key}{suffix}")
-        rgba = np.dstack((frame.rgb, mask.astype(np.uint8) * 255))
-        Image.fromarray(rgba).save(destination / f"{spec.key}{suffix}.webp", quality=94)
+        review_dir.mkdir(parents=True, exist_ok=True)
+        check_views(
+            review_dir,
+            underside,
+            (("-under", (0.08, 0.25, -1)), ("-back", (-0.9, 0.82, -0.38))),
+            floor=False,
+            distance=0.33,
+            margin=1.24,
+        )
 
 
 def area_view(renderer, native, camera):
@@ -210,7 +242,7 @@ def bulbs_comparison():
     view.save(DIRECTORY.parents[2] / "docs/bulbs.webp", quality=95)
 
 
-def market_comparison():
+def market_comparison(food=None):
     """Compare both replacements with the installed item in one metric view."""
     groups = {
         "citrus": ("juicing_orange", "satsuma", "white_grapefruit", "cantaloupe", "pomegranate"),
@@ -219,6 +251,8 @@ def market_comparison():
         "squash": ("eggplant", "butternut_squash"),
     }
     for label, names in groups.items():
+        if food is not None and food not in names:
+            continue
         # Align each variety with its original. The two tall groups need the
         # full side profile, so stand those side by side in a single row.
         items = []
@@ -300,24 +334,26 @@ def prep_scene():
 
 
 if __name__ == "__main__":
-    for food in (
-        "apple",
-        "pear",
-        "lemon",
-        "lime",
-        "plum",
-        "avocado",
-        "garlic",
-        "red_onion",
-        "shallot",
-    ):
-        family_comparison(food)
-    prep_scene()
-    market_comparison()
-    bulbs_comparison()
-    catalog_comparison()
-    comparison()
+    foods = list(dict.fromkeys(s.food for s in _ITEMS))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--food", choices=sorted(foods))
+    parser.add_argument("--review-dir", type=Path, help="Check and save rear and underside views")
+    args = parser.parse_args()
+    selected = [args.food] if args.food else foods
     renderer = rg.Renderer(480, 400)
     for sample in _ITEMS:
-        render(renderer, sample)
-        print(sample.key)
+        if sample.food in selected:
+            render(renderer, sample, review_dir=args.review_dir)
+            print(sample.key)
+    for food in selected:
+        if food == "tomato":
+            comparison()
+        else:
+            family_comparison(food)
+    if set(selected).intersection(("tomato", "pear", "plum")):
+        prep_scene()
+    if set(selected).intersection(("garlic", "red_onion", "shallot")):
+        bulbs_comparison()
+    if set(selected).intersection(("tomato", "apple", "pear", "lemon", "lime", "plum", "avocado")):
+        catalog_comparison()
+    market_comparison(args.food)

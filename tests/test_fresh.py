@@ -237,27 +237,75 @@ def test_studio_artifacts():
             assert (STUDIO / f"public/produce/{row.key}{suffix}.webp").read_bytes()[:4] == b"RIFF"
 
 
+def test_single_food_export_preserves_other_releases(tmp_path, monkeypatch):
+    from examples import export_fresh
+
+    # Simulate a previous release from another exporter. Only the selected
+    # food can acquire new download bytes and hashes.
+    apple = ra.specimen_info("gala")
+    lime = ra.specimen_info("persian")
+    monkeypatch.setattr(export_fresh, "_ITEMS", (apple, lime))
+    folder = tmp_path / "public"
+    index = tmp_path / "index.json"
+    assert export_fresh.build(folder, index) == 2
+    original = json.loads(index.read_bytes())
+    original["slots"] = dict(reversed(original["slots"].items()))
+    pinned = folder / "persian.glb"
+    pinned.write_bytes(b"prior release")
+    original["items"]["persian"]["sha256"]["glb"] = sha256(pinned.read_bytes()).hexdigest()
+    index.write_text(json.dumps(original))
+    (folder / "gala.glb").unlink()
+    assert export_fresh.build(folder, index, food="apple") == 1
+    assert json.loads(index.read_bytes()) == original
+    assert list(json.loads(index.read_bytes())["items"]) == ["gala", "persian"]
+    assert list(json.loads(index.read_bytes())["slots"]) == list(original["slots"])
+    assert pinned.read_bytes() == b"prior release"
+    with pytest.raises(ValueError, match="Unknown whole food"):
+        export_fresh.build(folder, index, food="gala")
+    pinned.write_bytes(b"untracked change")
+    with pytest.raises(ValueError, match="persian.glb"):
+        export_fresh.build(folder, index, food="apple")
+
+
 def test_variety_review_matches_downloads_and_reference_images():
     reviews = STUDIO.parent / "docs/reviews"
-    with (reviews / "variety-photos.csv").open() as stream:
-        photos = {row["id"]: row for row in csv.DictReader(stream)}
-    with (reviews / "varieties.csv").open() as stream:
-        rows = list(csv.DictReader(stream))
-    keys = {r["key"] for r in rows}
-    assert len(keys) == len(rows)
-    assert {s.key for s in _ITEMS if s.food in REVIEWED} == keys
+    rows = []
+    for records, references in (
+        ("tomatoes", "tomato-photos"),
+        ("varieties", "variety-photos"),
+        ("market-produce", "market-photos"),
+    ):
+        with (reviews / f"{references}.csv").open() as stream:
+            photos = list(csv.DictReader(stream))
+        with (reviews / f"{records}.csv").open() as stream:
+            group = list(csv.DictReader(stream))
+        ids = {photo["id"] for photo in photos}
+        assert len(ids) == len(photos)
+        assert ids == {ref for row in group for ref in row["photos"].split()}
+        for image in photos:
+            assert len(bytes.fromhex(image["sha256"])) == 32
+            assert image["page"].startswith("https://")
+            if "url" in image:
+                assert image["url"].startswith("https://")
+        rows.extend(group)
+
+    assert sorted(row["key"] for row in rows) == sorted(s.key for s in _ITEMS)
     for food in REVIEWED:
         assert (reviews / f"{food}.webp").read_bytes()[:4] == b"RIFF"
-    assert set(photos) == {ref for r in rows for ref in r["photos"].split()}
-    for image in photos.values():
-        assert len(bytes.fromhex(image["sha256"])) == 32
-        assert all(image[field].startswith("https://") for field in ("url", "page"))
     for row in rows:
         sample = ra.specimen_info(row["key"])
         assert row["food"] == sample.food
+        assert row["shape"] == sample.shape
+        assert row["color"] == sample.color
         assert int(row["diameter_mm"]) == sample.diameter_mm
         assert int(row["height_mm"]) == sample.size_mm[2]
         assert int(row["mass_g"]) == sample.mass_g
+        assert int(row["grip_span_mm"]) == sample.diameter_mm
+        assert float(row["grip_height_mm"]) == pytest.approx(sample.grip_height_mm)
+        assert row["photos"] and row["visual_review"]
+        if sample.food == "tomato" or sample.food in REVIEWED:
+            assert row["grip_85mm"] == ("blocked" if sample.diameter_mm > 85 else "released")
+            assert row["review_notes"] and float(row["skin_cm3"]) > 0
         for suffix, column in [
             (".ggg", "ggg"),
             (".glb", "glb"),
@@ -266,6 +314,40 @@ def test_variety_review_matches_downloads_and_reference_images():
         ]:
             data = (STUDIO / "public/produce" / (sample.key + suffix)).read_bytes()
             assert sha256(data).hexdigest() == row[column + "_sha256"]
+
+
+def test_full_size_specimens_touch_the_named_support_in_their_studio_kitchens():
+    kitchens = json.loads((STUDIO / "data/produce-kitchens.json").read_text())
+    assert set(kitchens) == {item.food for item in _ITEMS}
+    excluded = []
+    for food, recipe in kitchens.items():
+        slot = recipe.pop("slot")
+        if recipe.pop("swap"):
+            recipe["swaps"] = {slot: food}
+        options = ra.kitchen_options(**recipe)[slot]
+        parent, surface_name = options["support"]
+        for sample in ra.alternatives(food):
+            if not any(row["key"] == sample.key for row in options["specimens"]):
+                excluded.append(sample.key)
+                continue
+            room = ra.kitchen(**recipe, produce={slot: sample.key})
+            places = {p.name: p for p in room.places}
+            support = places[parent]
+            top = next(part for part in support.asset.parts if part.name == surface_name)
+            height = support.center[2] + top.center[2] + top.half[2]
+            obj = places[slot]
+            assert obj.asset.specimen == sample.key
+            # Use the actual visible vertices. A protruding root or short body
+            # can pass a check that only compares the proxy bounding boxes.
+            points = np.vstack(
+                [surface(sample.key, part)[0] + part.center for part in obj.asset.parts[1:]]
+            )
+            world = points @ obj.root[:3, :3].T + obj.center
+            assert world[:, 2].min() == pytest.approx(height, abs=1e-6), sample.key
+            assert np.ptp(world[:, 2]) * 1000 == pytest.approx(sample.size_mm[2], abs=0.001)
+            for site in obj.interaction_points().values():
+                assert np.linalg.norm(world - site, axis=1).min() < 1e-7, sample.key
+    assert excluded == ["beefsteak"]
 
 
 def test_kitchen_choices_and_validation():

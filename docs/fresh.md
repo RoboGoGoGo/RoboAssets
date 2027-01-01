@@ -185,6 +185,16 @@ The 71 specimens across 27 foods are variations. They add zero catalog design ID
 
 ## Recheck a release
 
+For a single family, start from an existing release and use the same food name in both commands.
+
+```sh
+python examples/export_fresh.py --food red_onion
+python examples/render_fresh.py --food red_onion --review-dir build/red-onion-review
+python -m pytest -q tests/test_fresh.py
+```
+
+The exporter verifies the metadata and hashes of unrelated downloads and preserves their exact files and order. The renderer updates the selected previews and the comparison images that contain them. The optional review directory gets two extra registered views per key, from behind and below. Inspect those views alongside the source photos and check the review records in [tomatoes](reviews/tomatoes.csv), [other varieties](reviews/varieties.csv) or [market produce](reviews/market-produce.csv). The release tests compare those records to the actual downloads and thumbnails. They also check the visible mesh against its named support and grip points in all 70 compatible Studio placements.
+
 Run `python examples/export_fresh.py` to export typed metadata, sizes and SHA-256 digests for each GLB and GGG. Run `python examples/render_fresh.py` with RoboGraphics for front-quarter and high-angle comparisons. Both paths render the same asset and camera. The check compares masks and mean pixel difference. Inspect the two [preview images per key](../studio/public/produce) alongside the references. The automated check establishes renderer agreement only.
 
 Run `python -m pytest tests/test_fresh.py tests/test_kitchen_design.py` for native round trips, support, contact geometry and room clearances. In `studio`, run `node --experimental-strip-types --test tests/produce.test.mjs tests/kitchen.test.mjs` for deterministic placement, download hashes and room controls.
