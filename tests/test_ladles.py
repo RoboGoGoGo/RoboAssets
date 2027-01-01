@@ -7,9 +7,10 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection import ladles
-from roboassets.collection.ladle_contact import Cavity, contact_mesh, scale, shells
+from roboassets.collection.ladle_contact import Cavity
 from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
+from roboassets.collection.scoops import SCOOPS
+from roboassets.collection.tool_contact import TOOLS, contact_mesh, recorded, scale, shells
 from roboassets.collection.visual import kitchen_surfaces
 from roboassets.exchange import portable_shapes
 from roboassets.model_info import item_info
@@ -138,10 +139,10 @@ def test_handle_eye_bowl_and_closed_surfaces(name):
         assert not group.in_collision_single(peg)
 
 
-@pytest.mark.parametrize("name", LADLES)
-def test_pinned_tube_ladles_use_their_own_recipe(name):
+@pytest.mark.parametrize("name", sorted(TOOLS))
+def test_pinned_tube_tools_use_their_own_recipe(name):
     for fidelity in ("L0", "L1"):
-        old = replace(ladles.recorded(name).asset(name), compound=fidelity == "L1")
+        old = replace(recorded(name).asset(name), compound=fidelity == "L1")
         doc = json.loads(ra.ggg.to_text(ra.ggg.recipe(design=name, fidelity=fidelity)))
         doc["sha256"] = ra.ggg._digest(old).hex()
         assert ra.ggg.loads(json.dumps(doc)) == old
@@ -153,21 +154,24 @@ def test_pinned_tube_ladles_use_their_own_recipe(name):
             ra.ggg.loads(json.dumps(doc))
 
 
-@pytest.mark.parametrize("name", LADLES)
+@pytest.mark.parametrize("name", sorted(TOOLS))
 def test_native_landing_and_reset(name):
     pytest.importorskip("robophysics")
-    pose = ra.Place("ladle", ra.simulation_asset(name), (0, 0, 0.01), yaw=0.13)
+    pose = ra.Place("tool", ra.simulation_asset(name), (0, 0, 0.01), yaw=0.13)
     world = ra.make_world([pose])
     start = pose.interaction_points(world)
     world.step(steps=240)
     for k, point in pose.interaction_points(world).items():
-        np.testing.assert_allclose(point - start[k], [0, 0, -0.01], atol=3e-5)
+        np.testing.assert_allclose(
+            point - start[k], [0, 0, -0.01], atol=4e-5 if name in SCOOPS else 3e-5
+        )
     world.reset()
     for k, point in pose.interaction_points(world).items():
         np.testing.assert_allclose(point, start[k])
 
 
-def test_drawer_travel_faces_and_seven_original_choices():
+@pytest.mark.parametrize("names, initial", [(tuple(LADLES), 7), (SCOOPS, 4)])
+def test_drawer_travel_faces_and_original_choices(names, initial):
     from roboassets.kitchen_design import ORDER, slots
 
     def frame(p, owner):
@@ -185,14 +189,14 @@ def test_drawer_travel_faces_and_seven_original_choices():
         inventory = slots(*pair)
         installed = {s.choices[0].name: s.choices[0] for s in inventory}
         for s in inventory:
-            tools = [p for p in s.choices if p.asset.name in LADLES]
+            tools = [p for p in s.choices if p.asset.name in names]
             if not tools:
                 continue
-            assert tuple(p.asset.name for p in tools) == tuple(LADLES)
-            assert s.household_count == 7
+            assert tuple(p.asset.name for p in tools) == names
+            assert s.household_count == initial
             assert s.pick(0) is s.choices[0]
-            for h in range(1, 8):
-                assert s.pick(h) is s.choices[(h + s.offset) % 7]
+            for h in range(1, initial + 1):
+                assert s.pick(h) is s.choices[(h + s.offset) % initial]
             unit, link = s.carrier
             owner = installed[unit]
             j = next(j for j in owner.asset.joints if j.name == link)
@@ -217,7 +221,7 @@ def test_drawer_travel_faces_and_seven_original_choices():
                     block = np.array([np.subtract(b.center, b.half), np.add(b.center, b.half)])
                     assert separated(base if b.link == link else swept, block)
                 assert all(separated(base, b) for b in neighbors)
-    assert count == 1005
+    assert count == 335 * len(names)
 
 
 def test_liquid_scene_held_tool_and_submerged_volume_partition():

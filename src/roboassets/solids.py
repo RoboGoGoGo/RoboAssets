@@ -152,14 +152,14 @@ def body_frame(asset):
         solid = loft_solid(asset.specimen)
     elif asset.compound:
         from . import flatware
-        from .collection import ladle_contact
+        from .collection import tool_contact
         from .collection.contact import contact_parts
 
         solid = None
         if asset.name in flatware.PRESSED:
             solid = flatware.solid(asset)
-        elif asset.name in ladle_contact.LADLES:
-            solid = ladle_contact.solid(asset)
+        elif asset.name in tool_contact.TOOLS:
+            solid = tool_contact.solid(asset)
         if solid is None:
             solid = _box_union(
                 tuple(

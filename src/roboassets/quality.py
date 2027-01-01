@@ -129,6 +129,12 @@ def configurations(name):
 def _definition(t):
     """Package-relative entry point for the catalog recipe, independent of any retailer."""
     name = t.default_id
+    from .collection.scoops import IDEALISK, UPPFYLLD
+
+    if name == UPPFYLLD:
+        return "collection/uppfylld.py"
+    if name == IDEALISK:
+        return "collection/scoops.py"
     if name in LADLES:
         return "collection/ladles.py"
     if name in lib.workbench.DESIGNS:

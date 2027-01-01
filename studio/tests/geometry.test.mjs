@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
@@ -18,6 +19,7 @@ import { controls, deltaPositions, jointFractions } from "../src/delta.ts";
 import { collider, motionMatrix, vector } from "../src/geometry.ts";
 import { capacity, modelInfo } from "../src/modelInfo.ts";
 import { posedPoints, preset, sampleAt } from "../src/pose.ts";
+import { leverMotion, plateRise, toolTest } from "../src/toolTests.ts";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
 const all = [...catalog.items, ...catalog.configurations];
@@ -113,10 +115,13 @@ test("each released Picardie has a hollow collider, matching capacity and transl
 });
 async function instantiate(name) {
   const asset = load(name);
-  const { scene } = await new GLTFLoader().parseAsync(
-    asset.glb.slice().buffer,
-    "",
-  );
+  // Node has no browser image decoder. Load the original mesh and node
+  // transforms here. The browser test exercises the embedded textures.
+  const loader = new GLTFLoader().register(() => ({
+    name: "geometryOnly",
+    loadTexture: async () => new T.Texture(),
+  }));
+  const { scene } = await loader.parseAsync(asset.glb.slice().buffer, "");
   const assembly = createAssembly(asset, scene);
   assembly.apply(rest);
   return { asset, assembly };
@@ -127,6 +132,52 @@ function near(actual, expected, tolerance = 1e-6) {
     `Expected ${actual} ≈ ${expected}`,
   );
 }
+
+test("IDEALISK moves only the lever group and resets to its stock pose", async () => {
+  const name = "ikea_80584512";
+  const fixed = load("ikea_80620341").model;
+  assert.equal(toolTest(fixed.name, fixed), undefined);
+  assert.equal(toolTest(name, fixed), undefined);
+  const { asset, assembly } = await instantiate(name);
+  const check = toolTest(name, asset.model);
+  assert.equal(check.joint.members.length, 6);
+  const withoutPlate = asset.model.parts.filter(
+    (p) => p.name !== check.joint.members.at(-1),
+  );
+  assert.equal(
+    toolTest(name, { ...asset.model, parts: withoutPlate }),
+    undefined,
+  );
+  assert.equal(
+    createHash("sha256")
+      .update(readFileSync("public/tools/" + name + ".ggg"))
+      .digest("hex"),
+    check.sha256,
+  );
+  assert.equal(check.samples.length, 81);
+  for (const i of [0, check.release, 80])
+    near(plateRise(check, i), i === check.release ? 9.62 : 0, 0.01);
+  const originals = [...assembly.names]
+    .filter(([node]) => node.visible)
+    .map(([node, key]) => [node, key, node.matrix.clone()]);
+  assert.equal(new Set(originals.map(([, key]) => key)).size, 17);
+  for (const [i, value] of check.samples.entries()) {
+    assert(value >= 0 && value <= 1);
+    assembly.apply({ ...rest, toolFrame: i });
+    const motion = leverMotion(check, i);
+    for (const [node, key, matrix] of originals) {
+      const expected = check.joint.members.includes(key)
+        ? matrix.clone().premultiply(motion)
+        : matrix;
+      assert(node.matrix.equals(expected), key);
+    }
+  }
+  assembly.apply({ ...rest, toolFrame: check.release });
+  assembly.apply(rest);
+  for (const [node, key, matrix] of originals)
+    assert(node.matrix.equals(matrix), key);
+  assembly.dispose();
+});
 
 test("all road models have paired wheels and reversible steering", () => {
   const road = all.filter(isRoadVehicle);

@@ -6,8 +6,8 @@ from functools import lru_cache
 from math import pi
 from zlib import crc32
 
-from .collection.ladles import LADLES
 from .collection.pans import PANS
+from .collection.tool_contact import TOOLS
 from .grip import _variant_contacts
 from .kitchen_scans import mug_yaw, scan_choices
 from .library import load
@@ -249,10 +249,10 @@ def _storage(p):
         label = f"{p.name}__{key}__{round(x * 1000)}_{round(y * 1000)}".replace("-", "m")
 
         def placed(names):
-            # The pressed ladles point along +Y. Turn their grips towards
+            # The ladles and scoops point along +Y. Turn their grips towards
             # the drawer front like the spatulas and whisk in the same tray.
             return tuple(
-                Place(label, article(k), point, p.yaw + yaw + (pi if k in LADLES else 0))
+                Place(label, article(k), point, p.yaw + yaw + (pi if k in TOOLS else 0))
                 for k in names.split()
             )
 
@@ -290,6 +290,7 @@ def _storage(p):
             -0.073,
             "pbr_kitchen_shears pbr_garlic_press pbr_swivel_peeler pbr_balloon_whisk",
             2,
+            variants=models_for("ice_cream_scoop"),
         )
         yield on(
             "drawer_1_bottom",

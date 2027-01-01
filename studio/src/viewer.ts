@@ -1,3 +1,4 @@
+import { toolTest } from "./toolTests";
 import { observe } from "./observation";
 import { bindDevice } from "../../browser/devices.ts";
 import * as T from "three";
@@ -387,6 +388,17 @@ export async function createViewer(
         sphere.radius /
         Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
     }
+    if (current?.toolFrame !== undefined) {
+      const tool = toolTest(item.name, asset.model);
+      if (tool?.joint.pivot) {
+        // Keep the bowl and thumb pad in the same close-up for the entire stroke.
+        target
+          .copy(vector(tool.joint.pivot))
+          .lerp(vector(tool.disc), 0.32)
+          .applyMatrix4(group.matrixWorld);
+        distance = (0.065 * scale) / (tan * Math.min(1, camera.aspect));
+      }
+    }
     if (current?.dropping && dropHeight) {
       // Keep the release and floor in view without zooming during a tumble.
       const radius = (extent.length() * scale) / 2;
@@ -425,7 +437,8 @@ export async function createViewer(
     current = next;
     const switchTrial =
       !!next.dropping !== !!prev?.dropping ||
-      !!next.gripping !== !!prev?.gripping;
+      !!next.gripping !== !!prev?.gripping ||
+      (next.toolFrame !== undefined) !== (prev?.toolFrame !== undefined);
     if (switchTrial) {
       pads?.dispose();
       pads = undefined;
@@ -452,6 +465,7 @@ export async function createViewer(
       next.roomView !== prev.roomView ||
       next.hideSample !== prev.hideSample ||
       next.explode !== prev.explode ||
+      next.toolFrame !== prev.toolFrame ||
       next.fractions !== prev.fractions ||
       next.mode !== prev.mode ||
       next.isolate !== prev.isolate ||
@@ -505,7 +519,10 @@ export async function createViewer(
       switchTrial ||
       (prev.feedback?.water?.placed && !next.feedback?.water?.placed)
     )
-      fit(hero, next.follow ? "selection" : "all");
+      fit(
+        next.toolFrame === undefined ? hero : new T.Vector3(0.83, 0.91, 0.66),
+        next.follow ? "selection" : "all",
+      );
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
       fit(direction(), focused);
     else if (

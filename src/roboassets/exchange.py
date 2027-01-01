@@ -69,7 +69,7 @@ def _losses(a, kind):
             yield "Surface contact settings depend on the Gazebo physics backend."
     if a.sites and kind != "mjcf":
         yield "Action sites are in the sidecar."
-    if a.behavior and not (kind == "mjcf" and a.behavior == "paired"):
+    if a.behavior and not (kind == "mjcf" and a.behavior in ("paired", "ejector")):
         yield f"Behavior {a.behavior!r} requires the native runtime or an equivalent controller."
 
 
@@ -237,10 +237,14 @@ def portable_shapes(model, parts):
     detailed = model.radial is not None or model.compound
     if detailed:
         proxy = next(p for p in parts if p.collision)
-    from .collection import ladle_contact
+    from .collection import tool_contact
 
-    if model.name in ladle_contact.LADLES and (factor := ladle_contact.scale(model)) is not None:
-        for piece in ladle_contact.portable(model, factor):
+    if (
+        model.movable
+        and model.name in tool_contact.TOOLS
+        and (factor := tool_contact.scale(model)) is not None
+    ):
+        for piece in tool_contact.portable(model, factor):
             yield piece, False, primitive(piece, False), None
             if model.compound:
                 yield piece, True, primitive(piece, True), None
@@ -326,7 +330,7 @@ def _glb(model):
     import trimesh as tm
 
     from . import collection, refrigerators, workbench
-    from .collection import ladles
+    from .collection import tool_contact
     from .cooking import LIDS
     from .drinkware import loop
     from .kitchen_knives import KNIVES
@@ -342,14 +346,14 @@ def _glb(model):
     recipe_shapes = None
     factor = 1.0
     if recipe_name in collection.VISUALS:
-        if ladles.is_recorded(model):
-            recipe_shapes = ladles.recorded(recipe_name).shapes
-        elif recipe_name in ladles.LADLES:
-            from .collection.ladle_contact import scale
+        if tool_contact.is_recorded(model):
+            recipe_shapes = tool_contact.recorded(recipe_name).shapes
+        elif recipe_name in tool_contact.TOOLS:
+            from .collection.tool_contact import scale
 
             factor = scale(model)
             if factor is not None:
-                recipe_shapes = ladles.recipe(recipe_name).shapes
+                recipe_shapes = collection.recipe(recipe_name).shapes
         else:
             recipe_shapes = collection.recipe(recipe_name).shapes
     details = shells(model)

@@ -140,6 +140,12 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
               />
               <span>{name}</span>
               {info?.state === "packaged" && <small>{info.shape}</small>}
+              {info?.object_type === "ice_cream_scoop" && (
+                <small>
+                  {info.mechanism ? "Press to release" : "One piece"} ·{" "}
+                  {info.grip_width_mm} mm grip
+                </small>
+              )}
               {info?.object_type === "soup_ladle" && (
                 <small>
                   {info.interior_ml} ml · {info.grip_width_mm} mm grip

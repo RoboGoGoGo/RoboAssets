@@ -1,3 +1,4 @@
+import { toolTest } from "./toolTests";
 import { hasSurfaceGrasp, surfaceGGG } from "./surfaceGrasps";
 import { physicalChanges } from "./edits";
 import type { useFurniture } from "./useFurniture";
@@ -547,6 +548,7 @@ export function Contents({
 }
 
 export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
+  const tool = item.kind === "model" && toolTest(item.name, asset.model);
   return (
     <section className="inspector-section file-buttons">
       <div>
@@ -573,6 +575,18 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
           {item.kind === "model" ? "GGG" : "Layout JSON"}
         </button>
       </div>
+      {tool && (
+        <div>
+          <a
+            className="btn"
+            href={"/tools/" + item.name + ".ggg?v=" + tool.sha256.slice(0, 12)}
+            download={item.name + ".lever.ggg"}
+          >
+            <Download size={16} />
+            Lever GGG · Fixed handle
+          </a>
+        </div>
+      )}
       {asset.model && hasSurfaceGrasp(asset.model.name) && (
         <div>
           <button

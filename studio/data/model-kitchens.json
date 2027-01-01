@@ -389,6 +389,16 @@
     "slot": "drawers_2__drawer_1_bottom__m86_0",
     "density": "everyday"
   },
+  "ikea_80584512": {
+    "seed": 320043,
+    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "density": "everyday"
+  },
+  "ikea_80620341": {
+    "seed": 320043,
+    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "density": "everyday"
+  },
   "instant_coffee_jar": {
     "seed": 294440,
     "slot": "coffee_tin",

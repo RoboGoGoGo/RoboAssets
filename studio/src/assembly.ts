@@ -1,3 +1,4 @@
+import { toolTest, leverMotion } from "./toolTests.ts";
 import { editableSurfaces } from "./surfaces.ts";
 import type { Edits } from "./edits.ts";
 import { applianceDetails } from "./applianceDetails.ts";
@@ -47,6 +48,7 @@ function testPiece(sample: Sample) {
 }
 
 export type Pose = {
+  toolFrame?: number;
   edits?: Edits;
   feedback?: Feedback;
   roomView?: string;
@@ -75,6 +77,7 @@ export function createAssembly(
     asset.patterns,
   );
   const native = asset.model;
+  const tool = native && toolTest(native.name, native);
   const floatingBase =
     asset.rig && native?.parts.some((p) => p.link === "body");
   const restingHeight = group.position.y;
@@ -262,6 +265,10 @@ export function createAssembly(
     if (pose.edits) metalDetail?.(true);
     surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
+    const lever =
+      tool && pose.toolFrame !== undefined
+        ? leverMotion(tool, pose.toolFrame)
+        : null;
     panel?.apply(pose.feedback);
     const detailed = pose.mode === "solid" && !pose.isolate && !pose.explode;
     if (supplement) {
@@ -356,6 +363,8 @@ export function createAssembly(
         node.matrix.elements[14] += offset.z * pose.explode;
       }
       node.matrix.premultiply(transforms.get(link) ?? identity);
+      if (lever && !collider && tool?.joint.members.includes(key))
+        node.matrix.premultiply(lever);
       if (sewing && key.startsWith("machine_"))
         node.matrix.premultiply(machine);
       node.matrixWorldNeedsUpdate = true;

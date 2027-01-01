@@ -125,7 +125,7 @@ Studio and Python share detailed [road vehicles and upholstered furniture](studi
 
 ### Test the physics of one asset
 
-Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,811 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
+Studio uses [mesh contacts](docs/grip.md#mesh-contacts) on 1,810 Active presets. Download **Surface GGG** or use `ra.surface_grasp("face_cleanser")` for those contacts.
 
 Try **Grip test** on the [rubber mallet](http://127.0.0.1:3019/?id=rubber_mallet_280mm). Press **Lift** at 10 N per jaw, then at 1 N. The first trial lifts the mallet. In the second the pads lose contact. [Compare the available tests](docs/README.md#choose-a-test) or [run the lift in Python](#test-grip-force-and-slip).
 
@@ -275,6 +275,8 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 
+[Compare two ice cream scoops](docs/scoops.md) in the same drawer. Try the spring release on [IDEALISK](http://localhost:3019/?id=ikea_80584512) or grip the hollow handle on [UPPFYLLD](http://localhost:3019/?id=ikea_80620341).
+
 [Choose a soup ladle](docs/ladles.md) by grip width or length. The three models share drawer positions and have hollow bowls for the [water transfer example](examples/serve_ladle.py).
 
 Choose **Serve water** or **Pour water** in Models to [inspect nine guided transfers](docs/water.md) from the three soup ladles and six Picardie glasses. Drag to rotate the view and scrub to check where the water goes.
@@ -319,7 +321,7 @@ Run `python -m roboassets quality family_sedan` for a JSON record with evidence 
 
 The audit distinguishes supplier dimensions from estimates. All moving masses are estimates. Q2 would require documented measurements and tolerances, Q3 would also require a comparison to reference photography, and Q4 would also require observed task performance against the real product. None of these higher grades have been awarded. The separate L0–L3 levels select simulation features.
 
-Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 13,764 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
+Run `python examples/audit_catalog.py` to rebuild the archive or append `--check` to reproduce it in memory and check every file. Inspect `review.csv` for missing sources and the use of a single collision proxy. Use `similar.csv` to review 13,755 pairs of geometrically similar designs. Similarity ignores color, dimensions, markings and joint behavior. It does not establish that one ID can replace another.
 
 For a render check, run `python examples/benchmark_catalog.py before.csv` and then `python examples/benchmark_catalog.py after.csv --baseline before.csv` under the same driver and load. The script checks for empty or clipped frames and compares the median and 90th percentile across all presets. Its default tolerance is 5%. It times RoboGraphics at 320 × 240, independently of Studio’s WebGL viewer.
 

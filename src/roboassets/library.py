@@ -488,6 +488,10 @@ def load(name, *, fidelity="L0"):
             return replace(load(name), behavior="foam")
         raise ValueError("No coupled model for this asset")
     if fidelity == "L2":
+        from .collection.scoops import IDEALISK, release_rig
+
+        if name == IDEALISK:
+            return release_rig()
         if name in workbench.INDEX:
             behavior = workbench.INDEX[name].behavior
             if not behavior:

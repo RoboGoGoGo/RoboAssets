@@ -267,6 +267,13 @@ def tiles(kind):
         if kind == "bread":
             shade += 0.08 * noise(40, 40) - 0.16 * (fine < -1.65)
             height += 0.15 * fine
+    elif kind == "molded_abs":
+        # Fine isotropic stipple on the grip with no directional brush marks.
+        height = 0.036 * fine + 0.017 * grit
+        shade = 0.013 * fine + 0.006 * grit
+    elif kind == "polished_abs":
+        height = 0.004 * grit
+        shade = 0.005 * fine + 0.003 * cloud
     elif kind == "speckle":
         fleck = (grit > 1.95) | (fine > 2.32)
         shade = 0.053 * cloud + 0.031 * noise(26, 20) - 0.44 * fleck
@@ -463,13 +470,13 @@ def visual(shape, part):
 
 
 def _shapes(name, recorded):
-    from . import ladles, recipe
+    from . import recipe, tool_contact
     from .pans import recorded_pan
 
     if not recorded:
         return recipe(name).shapes
-    if name in ladles.LADLES:
-        return ladles.recorded(name).shapes
+    if name in tool_contact.TOOLS:
+        return tool_contact.recorded(name).shapes
     return recorded_pan(name)[1]
 
 
@@ -479,7 +486,7 @@ def kitchen_surfaces(asset):
         return {}  # Specimen skins take precedence over the stock recipe for this ID.
 
     from ..cooking import LIDS
-    from . import DESIGNS, ladles
+    from . import DESIGNS, tool_contact
     from .pans import PANS, recorded_pan
 
     name = asset.name.removesuffix("_lid")
@@ -497,13 +504,13 @@ def kitchen_surfaces(asset):
         )
     ):
         return {}
-    recorded = ladles.is_recorded(asset) or (
+    recorded = tool_contact.is_recorded(asset) or (
         name in PANS and not asset.radial and asset.parts == recorded_pan(name)[0]
     )
     shapes = _shapes(name, recorded)
     factor = 1.0
-    if name in ladles.LADLES and not recorded:
-        from .ladle_contact import scale
+    if name in tool_contact.TOOLS and not recorded:
+        from .tool_contact import scale
 
         factor = scale(asset)
         if factor is None:
@@ -537,11 +544,11 @@ def camera_primitive(name, index, recorded, part):
     import robographics as rg
     import trimesh as tm
 
-    from . import ladles
+    from . import tool_contact
 
     shape = _shapes(name, recorded)[index]
     mesh, material, uv = visual(shape, part)
-    if name in ladles.LADLES and not recorded:
+    if name in tool_contact.TOOLS and not recorded:
         mesh.apply_scale(part.size[0] * 1000 / shape.size[0])
     mesh.visual = tm.visual.TextureVisuals(uv=uv, material=material)
     return rg.mesh_from_trimesh(mesh)

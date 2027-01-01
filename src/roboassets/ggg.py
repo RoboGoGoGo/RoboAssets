@@ -141,12 +141,12 @@ def _resolve(doc):
     else:
         model = _generate(kind, doc[kind], doc.get("params", {}))
     if "sha256" in doc and doc["sha256"] != _digest(model).hex():
-        from .collection import ladles
+        from .collection import tool_contact
 
-        if kind != "inline" and model.name in ladles.LADLES:
-            # Pinned ladles from the first kitchen collection had tube stems.
+        if kind != "inline" and model.name in tool_contact.TOOLS:
+            # Pinned tools from the first kitchen collection had tube stems.
             params = doc.get("params", {})
-            old = ladles.recorded(model.name).asset(model.name)
+            old = tool_contact.recorded(model.name).asset(model.name)
             old = customize(
                 replace(old, compound=model.compound),
                 **{k: params[k] for k in ("scale", "color", "finish", "part") if k in params},

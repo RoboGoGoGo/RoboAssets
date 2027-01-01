@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from roboassets.collection.ladle_contact import LADLES, contact_mesh
+from roboassets.collection.tool_contact import TOOLS, contact_mesh
 from roboassets.flatware import PRESSED, contact_strips
 from roboassets.kitchen_design import ORDER, slots
 from roboassets.library import load
@@ -28,7 +28,7 @@ def flatware():
                 for strip in strips
             ]
         }
-    for name in LADLES:
+    for name in sorted(TOOLS):
         vertices, faces = contact_mesh(name)
         result[name] = {
             "vertices_mm": (vertices * 1000).round(6).ravel().tolist(),

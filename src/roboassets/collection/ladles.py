@@ -532,7 +532,3 @@ def recorded(name):
     dims = {VARDAGEN: (91.469, 330.0, 102.201, 144), "ikea_80584512": (56.267, 203.0, 62.869, 96)}
     variant = ikea.Variant("cooking_tools", "kitchen", HJALTE, *dims[name], "steel")
     return ikea.fit(variant, model)
-
-
-def is_recorded(asset):
-    return asset.name in LADLES and any(p.name == "tube_2" for p in asset.parts)

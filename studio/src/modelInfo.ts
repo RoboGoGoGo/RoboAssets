@@ -12,6 +12,13 @@ export type ModelInfo = {
   nominal_ml?: number;
   interior_ml?: number;
   eye_mm?: number;
+  mechanism?: {
+    joint: string;
+    fidelity: string;
+    travel_rad: number;
+    lift_mm: number;
+    spring_return: boolean;
+  };
   rim_center_mm?: number[];
   rim_normal?: number[];
   model: string;

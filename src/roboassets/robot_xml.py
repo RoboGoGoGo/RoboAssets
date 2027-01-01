@@ -48,11 +48,11 @@ def _convex_contacts(asset, meshes, body, *, origin=None, **attrs):
 
 def _mjcf(a):
     from . import flatware
-    from .collection import ladle_contact
+    from .collection import tool_contact
 
     stamped = flatware.shells(a) if a.name in flatware.PRESSED else {}
-    if a.name in ladle_contact.LADLES:
-        stamped = ladle_contact.shells(a)
+    if a.name in tool_contact.TOOLS:
+        stamped = tool_contact.shells(a)
     root = ET.Element("mujoco", model=a.name)
     node(root, "compiler", angle="radian", inertiafromgeom="false")
     meshes = node(root, "asset")
@@ -74,8 +74,18 @@ def _mjcf(a):
                 pos=vec(j.pivot or (0, 0, 0)),
                 limited="true",
                 range=vec((0, j.travel)),
-                damping=str(j.damping),
+                damping=str(j.damping + (j.spring.damping if j.spring else 0.0)),
                 frictionloss=str(j.resistance),
+                **(
+                    {"solreflimit": ".004 1", "solimplimit": ".99 .999 .0001"}
+                    if a.behavior == "ejector"
+                    else {}
+                ),
+                **(
+                    {"stiffness": str(j.spring.stiffness), "springref": str(j.spring.rest)}
+                    if j.spring
+                    else {}
+                ),
             )
         elif a.movable:
             node(body, "freejoint", name="free")

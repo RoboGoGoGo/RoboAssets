@@ -2,6 +2,8 @@ import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
+import { toolTest } from "./toolTests";
+import { ToolPanel } from "./ToolPanel";
 import { GripPanel } from "./gripPanel";
 import { graspWarning } from "./reviewPanel";
 import { useEffect, useRef, useState, useMemo } from "react";
@@ -71,6 +73,7 @@ export function Viewport({
   onFailure,
 }: ViewProps) {
   const { catalog } = useStudio();
+  const tool = item.kind === "model" && toolTest(item.name, asset?.model);
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
@@ -399,7 +402,13 @@ export function Viewport({
         />
       </div>
       <div className="stage-foot" id="view-help">
-        {ready && settings.gripping && grip && item.kind === "model" ? (
+        {ready && tool && settings.toolFrame !== undefined ? (
+          <ToolPanel
+            test={tool}
+            frame={settings.toolFrame}
+            show={(frame) => update({ toolFrame: frame })}
+          />
+        ) : ready && settings.gripping && grip && item.kind === "model" ? (
           <GripPanel
             viewer={viewer}
             target={grip}
@@ -412,6 +421,25 @@ export function Viewport({
           <span>Hold W/S to drive · A/D to steer · Space to brake</span>
         ) : ready ? (
           <>
+            {tool && !stockOnly && (
+              <button
+                className="btn"
+                onClick={() => {
+                  setAngle("overview");
+                  update({
+                    toolFrame: 0,
+                    mode: "solid",
+                    isolate: false,
+                    selected: "",
+                    explode: 0,
+                    points: false,
+                    rotate: false,
+                  });
+                }}
+              >
+                Lever test
+              </button>
+            )}
             {grip && (
               <button
                 className="btn grip-button"

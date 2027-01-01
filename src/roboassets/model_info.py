@@ -4,9 +4,11 @@ from math import dist
 
 from . import captures
 from .collection.daily import MODELS as PRODUCTS
-from .collection.ladle_contact import LADLES, scale
+from .collection.ladles import LADLES
 from .collection.pans import PANS, SKILLET
 from .collection.parts import STOCK
+from .collection.scoops import SCOOPS, scoop_info
+from .collection.tool_contact import TOOLS, scale
 from .fresh import alternatives, specimen_info
 from .glassware import PICARDIE
 from .grip import _opposing_grasp, _variant_contacts
@@ -161,7 +163,7 @@ def item_info(asset):
     lo, hi = asset.bounds
     pan = PANS.get(asset.name)
     glass = PICARDIE.get(asset.name)
-    factor = scale(asset) if asset.name in LADLES else None
+    factor = scale(asset) if asset.name in TOOLS else None
     materials = list(DETAILS.get(asset.name, {}).get("materials", entry.materials))
     if pan:
         materials = (
@@ -180,7 +182,12 @@ def item_info(asset):
         "materials": materials,
         **({"scan": _scan_info(asset.name)} if asset.name in captures.MODELS else _grip(asset)),
         **_package_info(asset.name),
-        **(LADLES[asset.name].metadata(factor) if factor is not None else {}),
+        **(
+            LADLES[asset.name].metadata(factor)
+            if factor is not None and asset.name in LADLES
+            else {}
+        ),
+        **(scoop_info(asset.name, factor) if factor is not None and asset.name in SCOOPS else {}),
         **({"cookware": pan.metadata()} if pan else {}),
         **(glass.metadata(asset.radial or load(asset.name, fidelity="L1").radial) if glass else {}),
         **(

@@ -3010,6 +3010,104 @@
       "source": "https://www.ikea.com/us/en/p/vardagen-ladle-stainless-steel-beech-40581474/"
     }
   },
+  "ikea_80584512": {
+    "model": "ikea_80584512",
+    "object_type": "ice_cream_scoop",
+    "family": "cooking_tools",
+    "size_mm": [
+      48.0,
+      210.0,
+      36.19
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 96.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "stainless steel",
+      "polypropylene"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 18.7,
+    "grip_height_mm": 13.615,
+    "grip_points_mm": [
+      [
+        -9.35,
+        -15.5,
+        13.615
+      ],
+      [
+        9.35,
+        -15.5,
+        13.615
+      ]
+    ],
+    "shape": "Round steel cup with a pivoting ejector and a wire hanging loop",
+    "eye_mm": 9.0,
+    "mechanism": {
+      "joint": "eject",
+      "fidelity": "L2",
+      "travel_rad": 0.306,
+      "lift_mm": 9.62,
+      "spring_return": true
+    },
+    "example": {
+      "name": "IKEA IDEALISK, Ice-cream scoop, stainless steel · 80584512",
+      "source": "https://www.ikea.com/us/en/p/idealisk-ice-cream-scoop-stainless-steel-80584512/"
+    }
+  },
+  "ikea_80620341": {
+    "model": "ikea_80620341",
+    "object_type": "ice_cream_scoop",
+    "family": "cooking_tools",
+    "size_mm": [
+      48.6,
+      180.0,
+      32.3
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 48.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "ABS plastic"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 25.532,
+    "grip_height_mm": 14.344,
+    "grip_points_mm": [
+      [
+        -12.766,
+        -6.765,
+        14.344
+      ],
+      [
+        12.766,
+        -6.765,
+        14.344
+      ]
+    ],
+    "shape": "Scalloped oval bowl and flared hollow grip",
+    "eye_mm": 9.72,
+    "example": {
+      "name": "IKEA UPPFYLLD, Ice-cream scoop, light turquoise · 80620341",
+      "source": "https://www.ikea.com/us/en/p/uppfylld-ice-cream-scoop-light-turquoise-80620341/"
+    }
+  },
   "instant_coffee_jar": {
     "model": "instant_coffee_jar",
     "object_type": "packaged_coffee",

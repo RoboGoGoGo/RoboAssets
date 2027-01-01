@@ -14,7 +14,7 @@ from export_browser import DOCS, dimensions, encode, joint, pack
 from export_sets import _verify, add_instance
 
 import roboassets as ra
-from roboassets.collection.ladles import LADLES
+from roboassets.collection.tool_contact import TOOLS
 from roboassets.exchange import _glb
 from roboassets.glassware import PICARDIE
 from roboassets.kitchen_surfaces import COUNTERTOP
@@ -53,7 +53,7 @@ def build(only=None):
         if not only or key in only
     ]
     equipment = {"dishwasher", "microwave", "refrigerator", "oven", "sink"} | COUNTERTOP
-    detailed = PICARDIE.keys() | LADLES.keys()
+    detailed = PICARDIE.keys() | TOOLS
     if only and (unknown := set(only) - (names | equipment | detailed)):
         raise ValueError(f"Not in the Studio mesh overlay {sorted(unknown)}")
     for key in sorted(equipment | detailed):

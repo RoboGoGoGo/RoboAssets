@@ -138,6 +138,9 @@ def audit():
     for name in ("pbr_ikea_365_hjalte_soup_ladle", "ikea_40581474", "ikea_80584512"):
         if name not in matches:
             coverage[name]["manual_flag"] = "previous ladle match"
+    if "ikea_80620341" not in matches:
+        # The original UPPFYLLD scoop was a scaled KNORRHANE cooking spoon.
+        coverage["ikea_80620341"]["manual_flag"] = "previous spoon match"
     # The older review records preserve their classifications and reasons.
     # Hash the actual downloads after all subsequent replacements.
     for name, data in released_previews(coverage):

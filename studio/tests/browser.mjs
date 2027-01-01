@@ -951,6 +951,23 @@ try {
     await water.setViewportSize({ width: 352, height: 758 });
   }
   await water.close();
+  await view("ikea_80584512");
+  await button("Lever test").click();
+  const leverTime = range("Lever test time");
+  assert.equal(await leverTime.inputValue(), "0");
+  await button("Press & release").click();
+  await page
+    .locator(".tool-panel output")
+    .filter({ hasText: "9.6 mm" })
+    .waitFor();
+  await button("Reset lever test").click();
+  assert.equal(await leverTime.inputValue(), "0");
+  await noOverflow();
+  await audit("Lever test");
+  await button("Exit lever test").click();
+  await leverTime.waitFor({ state: "detached" });
+  await view("ikea_80620341");
+  assert.equal(await button("Lever test").count(), 0);
   await view("rubber_mallet_280mm");
   await button("Grip test").click();
   const gripTime = range("Grip test time");

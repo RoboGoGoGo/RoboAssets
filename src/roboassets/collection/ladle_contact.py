@@ -1,7 +1,5 @@
 """Convex pieces for the interior, shaft, grip and open eye of a ladle."""
 
-from functools import lru_cache
-
 import numpy as np
 
 from .ladles import HJALTE, LADLES, VARDAGEN, _center, _lay, _neck, _radii, _section
@@ -114,99 +112,10 @@ def _grip(d):
     yield from _taper(d, np.r_[np.linspace(cy + radius, d.length - 0.55, 5), d.length])
 
 
-def _faces(n):
-    i = np.arange(n)
-    j = (i + 1) % n
-    side = np.vstack([np.c_[i, j, j + n], np.c_[i, j + n, i + n]])
-    base = np.array([[0, k, k + 1] for k in range(1, n - 1)])
-    return np.vstack([side, base[:, ::-1], base + n])
-
-
 def _blocks(d):
     for index, group in enumerate((_basin, _shaft, _grip)):
         for block in group(d):
             yield block.reshape(-1, 3) - [0, d.length / 2, 0], index
-
-
-@lru_cache(maxsize=8)
-def contact_mesh(name):
-    """One closed, outward-facing mesh per convex patch, in asset coordinates."""
-    vertices = []
-    triangles = []
-    start = 0
-    for pts, _ in _blocks(LADLES[name]):
-        faces = _faces(len(pts) // 2)
-        # Left and right of the eye are mirror images.
-        a, b, c = pts[faces[0]]
-        if np.dot(np.cross(b - a, c - a), a - pts.mean(axis=0)) < 0:
-            faces = faces[:, ::-1]
-        vertices.append(pts)
-        triangles.append(faces + start)
-        start += len(pts)
-    return np.vstack(vertices) * 0.001, np.vstack(triangles)
-
-
-def portable(asset, factor):
-    """Section boxes for primitive-only formats. Leave the mouth and eye open."""
-    from ..model import Part
-
-    proxy = asset.parts[0]
-    for i, (block, index) in enumerate(_blocks(LADLES[asset.name])):
-        lo = block.min(axis=0) * (0.001 * factor)
-        hi = block.max(axis=0) * (0.001 * factor)
-        yield Part(
-            f"section_{i}",
-            (hi + lo) / 2,
-            hi - lo,
-            asset.parts[index + 1].finish,
-            friction=proxy.friction,
-        )
-
-
-def shells(asset):
-    """Part-local visual triangles for untextured MJCF export."""
-    from .ladles import recipe
-    from .visual import surface_arrays
-
-    factor = scale(asset)
-    if factor is None:
-        return {}
-    result = {}
-    for p, shape in zip(asset.parts[1:], recipe(asset.name).shapes, strict=True):
-        v, f, n = surface_arrays(shape)
-        result[p.name] = (v * factor, f, n, p.finish)
-    return result
-
-
-@lru_cache(maxsize=24)
-def scale(asset):
-    """Restrict the contact mesh to this revision and uniformly scaled copies."""
-    from .ladles import recipe
-
-    if asset.name not in LADLES:
-        return None
-    current = recipe(asset.name).asset(asset.name)
-    if tuple(p.name for p in current.parts) != tuple(p.name for p in asset.parts):
-        return None
-    scale = asset.parts[0].size[1] / current.parts[0].size[1]
-    if any(
-        not np.allclose(np.r_[p.center, p.size] * scale, np.r_[q.center, q.size], atol=2e-8, rtol=0)
-        for p, q in zip(current.parts, asset.parts, strict=True)
-    ):
-        return None
-    return scale
-
-
-@lru_cache(maxsize=8)
-def solid(asset):
-    from robophysics.mesh import TriangleMesh
-    from robophysics.solid import Solid
-
-    factor = scale(asset)
-    if factor is None:
-        return None
-    vertices, faces = contact_mesh(asset.name)
-    return Solid(TriangleMesh(vertices * factor, faces))
 
 
 class Cavity:
@@ -218,8 +127,10 @@ class Cavity:
     """
 
     def __init__(self, asset):
+        from .tool_contact import scale
+
         factor = scale(asset)
-        if factor is None or not asset.compound:
+        if asset.name not in LADLES or factor is None or not asset.compound:
             raise ValueError("Expected a detailed ladle")
         d = LADLES[asset.name]
         self.upright = d.upright

@@ -440,6 +440,13 @@ class Asset:
                 )
                 if not required <= links:
                     raise ValueError("Missing drive joint")
+        elif self.behavior == "ejector":
+            if (
+                len(self.joints) != 1
+                or self.joints[0].name != "eject"
+                or self.joints[0].spring is None
+            ):
+                raise ValueError("Ejector requires one spring-return eject joint")
         elif self.behavior == "paired":
             if len(self.joints) != 2:
                 raise ValueError("Paired motion requires exactly two joints")

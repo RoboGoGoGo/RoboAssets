@@ -256,7 +256,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
     setSettings((s) => ({
       ...s,
       ...(patch.points ? { driving: false, dropping: false } : {}),
-      ...(exitGrip ? { gripping: false } : {}),
+      ...(exitGrip ? { gripping: false, toolFrame: undefined } : {}),
       ...(patch.selected !== undefined || patch.isolate || patch.explode
         ? { follow: false }
         : {}),

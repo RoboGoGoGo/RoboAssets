@@ -138,12 +138,12 @@ VISUALS = DESIGNS.keys() | ARTICULATED.keys()
 
 @lru_cache(maxsize=1000)
 def recipe(name):
-    from . import ladles
+    from . import ladles, scoops
 
     if name in ladles.LADLES:
         return ladles.recipe(name)
-    if name == "ikea_80584512":
-        return ladles.recorded(name)
+    if name in scoops.SCOOPS:
+        return scoops.recipe(name)
     if name in operate.FIXTURES:
         return operate.recipe(name)
     if name in craft.FIXTURES or name in craft.DESIGNS:
