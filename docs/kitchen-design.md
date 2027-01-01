@@ -156,6 +156,8 @@ The [review sheet](kitchen-review.csv) lists the 150 plans, estimated floor dime
 
 ## Inventory and motion
 
+The [mobile Panda](http://localhost:3019/?id=mobile_panda) has a 194 mm lifting tube in a 194.5 mm top guide. The guide stays engaged throughout the 340 mm stroke. Both wheel stripes rotate with the hub caps. The [travel test](../tests/test_panda.py) checks a full wheel revolution while raising the column, including the limits of travel. These dimensions describe the simulated base.
+
 Use `household` (0–255) to choose compatible groceries, utensils, cookware and a small appliance with its tools. Household 0 keeps the gallery assortment. The shared library includes 384 model names, including room fixtures. The five `density` levels are sparse, tidy, everyday, busy and cluttered. They progressively fill available spaces while keeping the route to the mug clear. Set `stock` separately to choose the activity. Save the full recipe to retain overrides. Older recipes without these two new fields use the seed defaults. Seed-only setup choices have changed with the expanded set of activities.
 
 In Studio the stored objects follow moving drawers, freezer trays and refrigerator door racks. Open the fixtures individually to inspect them. The narrow door racks hold flat packages. Taller beverages stand on the main shelves. The designer previews these motions geometrically. Native layouts place the individual items at rest and leave their motion to the simulator.

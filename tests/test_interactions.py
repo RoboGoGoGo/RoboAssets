@@ -8,6 +8,8 @@ import pytest
 
 import roboassets as ra
 from roboassets.inventory import DESIGNS
+from roboassets.robots import RIGS, load_robot
+from roboassets.room_details import WORKTOP_SPACERS
 from roboassets.series import MODULES, RECIPES
 from roboassets.solids import body_frame
 
@@ -23,8 +25,14 @@ def test_task_search():
             behavior="paired",
         )
     } == {"expanding_mandrel"}
+    # The kitchen fillers are cut to the hinge clearance in the room plan.
+    assert {k for k in DESIGNS if k.endswith("mm")} == WORKTOP_SPACERS.keys()
     for name, d in DESIGNS.items():
-        assert not name.endswith("mm")
+        if name in WORKTOP_SPACERS:
+            width = int(name.removeprefix("worktop_spacer_").removesuffix("mm"))
+            model = ra.load(name)
+            assert not model.movable
+            assert np.ptp(model.bounds[:, 0]) == pytest.approx(width / 1000)
         if d.grams:
             assert ra.item(name) == ra.load(name)
             assert ra.load(name).supports_detail
@@ -50,9 +58,18 @@ def test_connected_members():
             parts = [p for p in a.parts if p.visible and p.link == link]
             centers = np.array([p.center for p in parts])
             radii = np.array([p.half for p in parts])
-            adjacent = (
-                abs(centers[:, None] - centers[None, :]) <= radii[:, None] + radii[None, :] + 1e-9
-            ).all(2)
+            gaps = abs(centers[:, None] - centers[None, :]) - (radii[:, None] + radii[None, :])
+            adjacent = (gaps <= 1e-9).all(2)
+            if name in RIGS:
+                # Neutral robot geometry shares a single body. Across a
+                # sliding joint only, allow a quarter mm of running clearance.
+                joints = load_robot(name).joints
+                owners = {key: j.name for j in joints for key in j.members}
+                links = np.array([owners.get(p.name, "base") for p in parts])
+                for j in joints:
+                    if j.kind == "prismatic":
+                        across = (links[:, None] == j.name) & (links[None, :] == j.parent)
+                        adjacent |= (across | across.T) & (gaps <= 0.00025 + 1e-9).all(2)
             seen = {0}
             while True:
                 size = len(seen)
@@ -133,12 +150,20 @@ def test_compound_mass_properties():
         if not d.grams:
             continue
         a = ra.load(name, fidelity="L1")
-        assert a.compound and a.fidelity == "L1"
+        assert a.fidelity == "L1"
+        proxy = next(p for p in a.parts if p.collision)
+        if len(proxy.size) == 2:
+            assert a.radial is not None and not a.compound
+            radius, height = proxy.size
+            envelope = np.pi * radius**2 * height
+        else:
+            assert a.compound
+            envelope = np.prod(proxy.size)
         assert ra.Asset.loads(a.dumps()) == a
         pose, solid = body_frame(a)
         assert np.all(solid.inertia > 0)
         assert np.all(pose[:3, 3] >= a.bounds[0]) and np.all(pose[:3, 3] <= a.bounds[1])
-        assert 0 < solid.volume <= np.prod(a.parts[0].size) + 1e-12
+        assert 0 < solid.volume <= envelope + 1e-12
     # The crossed blades occupy the central square just once.
     a = ra.load("cross_key", fidelity="L1")
     _, solid = body_frame(a)

@@ -41,7 +41,8 @@ def platform():
                 1.9,
                 18,
                 12,
-                (*drive_wheel(side, sign, 396, 172, 40), B(cyan, 3, 20, 7, sign * 234.5, 45, 82.5)),
+                # Keep the rotation stripe entirely on the 46.44 mm hub cap.
+                (*drive_wheel(side, sign, 396, 172, 40), B(cyan, 3, 20, 7, sign * 234.5, 11, 82.5)),
             )
         )
     base = (
@@ -56,7 +57,9 @@ def platform():
         *c.rim(c.iron, 260, 260, 24, 26, y=-95, z=380),
         *c.rim(slate, 236, 236, 230, 14, y=-95, z=404),
         *c.rim(indigo, 242, 242, 13, 17, y=-95, z=634),
-        *c.rim(cyan, 240, 240, 4, 16, y=-95, z=647),
+        # Leave 0.25 mm per side for the 194 mm moving tube to slide
+        # inside the guide. The column below retains its 208 mm bore.
+        *c.rim(cyan, 240, 240, 4, 22.75, y=-95, z=647),
     )
     column = (
         c.rod(c.steel, "z", 385, 194, 0, -95, 275),

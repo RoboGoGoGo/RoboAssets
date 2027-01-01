@@ -6,6 +6,41 @@ import pytest
 from roboassets.robots import load_robot
 
 
+def test_mobile_panda_hub_and_column_clearances():
+    robot = load_robot("mobile_panda")
+    parts = {p.name: p for p in robot.asset.parts}
+    for side in ("left", "right"):
+        cap, stripe = (parts[f"{side}_wheel_{index}"] for index in (3, 4))
+        wheel = next(j for j in robot.joints if j.name == side + "_wheel")
+        assert {cap.name, stripe.name} <= set(wheel.members)
+        delta = np.abs(np.subtract(cap.center, stripe.center))
+        assert delta[0] == pytest.approx(cap.half[0] + stripe.half[0])
+        assert np.linalg.norm(delta[1:] + stripe.half[1:]) < cap.half[1]
+
+    post = parts["torso_0"]
+    lift = next(j for j in robot.joints if j.name == "torso")
+    for index in range(54, 58):
+        guide = parts[f"chassis_base_{index}"]
+        delta = np.abs(np.subtract(guide.center, post.center))
+        assert max(delta[:2] - post.half[:2] - guide.half[:2]) == pytest.approx(0.00025)
+        # The post still spans the guide at both travel limits.
+        assert post.center[2] + post.half[2] + lift.lower > guide.center[2] + guide.half[2]
+        assert post.center[2] - post.half[2] + lift.upper < guide.center[2] - guide.half[2]
+
+
+def test_mobile_panda_simultaneous_lift_and_wheel_travel():
+    mj = pytest.importorskip("mujoco")
+    robot = load_robot("mobile_panda")
+    model = mj.MjModel.from_xml_string(robot.urdf().decode())
+    data = mj.MjData(model)
+    for t in np.linspace(0, 1, 171):
+        data.joint("torso").qpos[0] = 0.34 * t
+        data.joint("left_wheel").qpos[0] = 2 * np.pi * t
+        data.joint("right_wheel").qpos[0] = -2 * np.pi * t
+        mj.mj_forward(model, data)
+        assert all(data.contact.dist >= -1e-6)
+
+
 def test_panda_parallel_jaw():
     p = load_robot("panda_arm")
     assert list(p.source_positions().values()) == pytest.approx(
