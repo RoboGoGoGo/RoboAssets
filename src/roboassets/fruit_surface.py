@@ -10,6 +10,7 @@ from . import (
     avocado_surface,
     bulb_surface,
     citrus_surface,
+    eggplant_surface,
     fruit_skin,
     pome_surface,
     root_surface,
@@ -22,6 +23,7 @@ from .surface_maps import deform, unwrap
 _SOUR_CITRUS = ("lemon", "lime")
 # Shape and paint have to agree about the location of each stalk and seam.
 _SURFACES = {
+    "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
     "lemon": (citrus_surface.bend, citrus_surface.skin),
@@ -37,25 +39,6 @@ _SURFACES = {
 }
 
 
-def _smooth(profile):
-    """Shape-preserving cubic segments. Keep every extremum, including the grasp ring."""
-    p = np.asarray(profile)
-    d = np.diff(p, axis=0)
-    a, b = d[:-1], d[1:]
-    tangent = np.zeros_like(a)
-    np.divide(2 * a * b, a + b, where=a * b > 0, out=tangent)
-    slopes = np.vstack((d[0], tangent, d[-1]))
-    t = np.arange(3)[None, :, None] / 3
-    w = t**2 * (3 - 2 * t)
-    q = (
-        p[:-1, None]
-        + w * d[:, None]
-        + t * (1 - t) ** 2 * slopes[:-1, None]
-        - (1 - t) * t**2 * slopes[1:, None]
-    )
-    return tuple(map(tuple, np.vstack((q.reshape(-1, 2), p[-1]))))
-
-
 def _skin(spec, part, coarse):
     r, h = part.size
     profile = part.profile
@@ -64,7 +47,7 @@ def _skin(spec, part, coarse):
     elif spec.food in ("radish", "beetroot"):
         profile = root_surface.profile(spec, part)
     if not coarse:
-        profile = _smooth(profile)
+        profile = fruit_skin.smooth(profile)
     xyz, faces, normals, uv, distance, path = unwrap(profile, 36 if coarse else 96)
 
     def bend(points):
@@ -101,10 +84,6 @@ def _skin(spec, part, coarse):
         if spec.shape == "ripe_passion":
             pleat = np.sin(10 * angle + 12 * t + 2 * np.sin(3 * angle - t * 9))
             grooves += 0.037 * (1 + pleat) * (0.57 + 0.43 * np.cos(8 * angle - t * 18))
-        if spec.food == "eggplant":
-            grooves += (0.046 if spec.shape == "long_eggplant" else 0.017) * (
-                1 + np.sin(angle + t * 6)
-            )
         d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
         z = z - h * spec.depth * 0.61 * folds * t**5 * radius * free
         # Keep the blossom end and the highest point at their authored heights.
@@ -299,13 +278,6 @@ def _market_skin(spec, coordinates, fields, maps):
         shade += 0.037 * grain + 0.034 * stipple
         relief += 0.075 * grain + 0.044 * stipple
         roughness += 0.13 * np.maximum(0, z - 0.4)
-    elif spec.food == "eggplant":
-        stripes = noise(54, 5) + 0.34 * noise(118, 8)
-        glaze(0.09 * stripes + 0.17 * z**3, (173, 91, 153))
-        glaze(z**10 * (1 + 0.21 * stripes), (177, 185, 114))
-        glaze(0.53 * (dust > 2.79), (213, 180, 146))
-        shade += 0.018 * stripes
-        roughness -= 0.07 * r
     elif spec.food == "butternut_squash":
         streak = noise(94, 5) + 0.34 * fleck
         shade += 0.043 * streak
@@ -395,6 +367,8 @@ def surface(key, part, coarse=False):
             return bulb_surface.papery_neck(spec, part, _angle(spec))
         return _stalk(spec, part)
     if part.name == "crown":
+        if spec.food == "eggplant":
+            return eggplant_surface.crown(spec, part, _angle(spec))
         if spec.food in ("radish", "beetroot", "kohlrabi"):
             return root_surface.crown(spec, part, _angle(spec))
         from .fruit_crowns import crown

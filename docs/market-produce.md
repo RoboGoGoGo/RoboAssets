@@ -97,6 +97,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 Here the original starts each group of three. The two eggplants are `aubergine` (80 × 162) and `violet_eggplant` (55 × 176). Compare the shoulder taper and the length of the calyx with these [variety photographs](https://www.johnnyseeds.com/on/demandware.static/-/Library-Sites-JSSSharedLibrary/default/dwd42f7747/assets/information/eggplant-varieties-comparison-chart.pdf#page=1). The two squash are `butternut` (107 × 210) and `honeynut` (87 × 161). The second has a narrower neck, orange skin and residual green streaks. [Honeynut weight and photographs](https://www.johnnyseeds.com/vegetables/squash/winter-squash/honeynut-organic-butternut-squash-seed-3365G.51.html) informed its size and color.
 
+<details>
+<summary>Black and long violet eggplants</summary>
+
+![The broader black eggplant and curved long violet eggplant at a common scale](reviews/eggplant.webp)
+
+[Inspect in Models](http://localhost:3019/?id=eggplant). The [Gaudi photographs](https://www.johnnyseeds.com/vegetables/eggplant/italian-eggplants/gaudi-organic-f1-eggplant-seed-4657G.54.html) show a glossy belly and tight green cap. [Orient Express](https://www.johnnyseeds.com/vegetables/eggplant/asian-eggplants/orient-express-f1-eggplant-seed-354.53.html) illustrates the bend in a long eggplant. The violet model combines a milder curve with a green stalk. The separate blades follow each shoulder. Both caps are rigid and outside the gripping surface.
+
+</details>
+
 ## What was verified
 
 * The [individual records](reviews/market-produce.csv) include reference IDs, mass, hand contact span and height, filled collision volume, triangle count and SHA-256 digests. The [photo index](reviews/market-photos.csv) identifies reference pages and the exact images inspected. Photographs served as family or cultivar references only. All models and textures are procedural.

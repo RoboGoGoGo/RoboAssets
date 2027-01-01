@@ -30,6 +30,7 @@ REVIEWED = (
     "radish",
     "beetroot",
     "kohlrabi",
+    "eggplant",
 )
 
 

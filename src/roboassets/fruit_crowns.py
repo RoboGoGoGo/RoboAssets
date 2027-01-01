@@ -48,8 +48,8 @@ def _leaf_cap(spec, size, angle):
     # while the outer edge lifts into a different number of lobes per fruit.
     shape = profile(spec)
     r, z = np.asarray(shape[shape.index(max(shape)) :][::-1]).T
-    wide = spec.food in ("eggplant", "persimmon")
-    count = {"eggplant": 6, "persimmon": 4}.get(spec.food, 5)
+    wide = spec.food == "persimmon"
+    count = 4 if wide else 5
     template = (
         (0, 0),
         (0.18, 0.02),
@@ -72,7 +72,7 @@ def _leaf_cap(spec, size, angle):
         a = np.arctan2(y, x)
         rho = np.hypot(x, y)
         spoke = _vein(count, a, angle)
-        lobe = (0.5 + 0.5 * spoke) ** (1.7 if spec.food == "eggplant" else 0.8)
+        lobe = (0.5 + 0.5 * spoke) ** 0.8
         width = size * (0.96 + 0.035 * np.cos(a + angle))
         width *= 0.52 + 0.48 * lobe
         if wide:
@@ -144,7 +144,7 @@ def crown(spec, part, angle):
     else:
         if spec.food not in ("fig", "butternut_squash"):
             pieces.append(_leaf_cap(spec, size, angle))
-        widths = {"eggplant": 0.176, "persimmon": 0.124, "butternut_squash": 0.197, "fig": 0.163}
+        widths = {"persimmon": 0.124, "butternut_squash": 0.197, "fig": 0.163}
         stalk = radius * widths.get(spec.food, 0.077)
         base = profile(spec)[-1][1] - 0.0015
         reach = min(size - stalk, 0.37 * tip)
@@ -161,10 +161,10 @@ def crown(spec, part, angle):
         rgb[:19] *= 0.52
         rgb[19:24] *= [0.94, 1.4, 1.06]
     else:
-        rgb[:4] = (199, 180, 106) if spec.food != "eggplant" else (169, 181, 96)
-    if spec.food in ("persimmon", "eggplant"):
+        rgb[:4] = (199, 180, 106)
+    if spec.food == "persimmon":
         # Keep the pale torn stalk separate from the blade of each sepal.
-        count = 4 if spec.food == "persimmon" else 6
+        count = 4
         a = (u + 0.5) * tau / 96
         midrib = _vein(count, a, angle)
         edge = np.exp(-0.5 * ((v - 33) / 3) ** 2)

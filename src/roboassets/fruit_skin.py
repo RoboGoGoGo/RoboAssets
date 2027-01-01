@@ -92,3 +92,22 @@ def stalk(spec, part, phase):
     rgb = (1 + ridge - v * 0.002)[..., None] * color
     rgb[:6] = (0.94 + 0.14 * grain[:6])[..., None] * [154, 116, 72]
     return xyz, faces, normals, uv, (np.uint8(np.clip(rgb, 0, 255)), None, None)
+
+
+def smooth(profile):
+    """Shape-preserving cubic segments. Keep every extremum, including the grasp ring."""
+    p = np.asarray(profile)
+    d = np.diff(p, axis=0)
+    a, b = d[:-1], d[1:]
+    tangent = np.zeros_like(a)
+    np.divide(2 * a * b, a + b, where=a * b > 0, out=tangent)
+    slopes = np.vstack((d[0], tangent, d[-1]))
+    t = np.arange(3)[None, :, None] / 3
+    w = t**2 * (3 - 2 * t)
+    q = (
+        p[:-1, None]
+        + w * d[:, None]
+        + t * (1 - t) ** 2 * slopes[:-1, None]
+        - (1 - t) * t**2 * slopes[1:, None]
+    )
+    return tuple(map(tuple, np.vstack((q.reshape(-1, 2), p[-1]))))
