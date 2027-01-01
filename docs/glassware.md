@@ -23,7 +23,8 @@ lift.reset()
 
 - The nominal rating identifies the reference size. The simulated interior integrates the polygonal cross sections from floor to lip. Leave headroom for motion.
 - L0 retains a coarse external cylinder. Use L1 for the open rigid body and L3 for the matching vessel in `LiquidScene`. Studio's GGG download includes the L1 profile.
-- Grip widths, dimensions, masses and IDs are unchanged. The grip heights follow the new tapered walls. Resolve the named sites again if you use an earlier hand pose. The archived retail files retain their original contacts and shape.
+- Grip widths, dimensions, masses and IDs are unchanged. The grip heights follow the new tapered walls. Resolve the named sites again if you use an earlier hand pose.
+- The [retail download](retail-0.21.0.zip) contains the current visual meshes and L0 native files. Studio uses the same meshes with L1 native downloads. For older recorded poses, the [earlier retail archive](https://github.com/RoboGoGoGo/RoboAssets/blob/4cc2660d31d612663e9b94908d4810bef1a12590/docs/retail-0.21.0.zip) retains the former shape and contacts.
 - The 24-sided contact hull follows the walls and floor. It omits the fine fluting and shallow underside recess. Mass, thickness and profiles are estimates. Transparency uses a coverage map, with no optical refraction. Stacking tolerances, impact damage and heat resistance have not been validated.
 
 ## Check the motion

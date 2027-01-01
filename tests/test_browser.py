@@ -289,6 +289,21 @@ def test_retail_downloads():
         assert sorted(archive.namelist()) == sorted(expected)
 
 
+def test_retail_glasses_match_review_and_studio():
+    from roboassets.glassware import PICARDIE
+
+    with (
+        (DOCS / "reviews/glassware.csv").open(encoding="utf8") as source,
+        ZipFile(DOCS / f"retail-{VERSION}.zip") as products,
+        ZipFile(DOCS / f"studio-details-{VERSION}.zip") as previews,
+    ):
+        reviews = {row["model"]: row["model_sha256"] for row in csv.DictReader(source)}
+        assert reviews.keys() == PICARDIE.keys()
+        for name, digest in reviews.items():
+            assert sha256(products.read(f"table_glassware/{name}.glb")).hexdigest() == digest
+            assert products.read(f"previews/{name}.webp") == previews.read(f"{name}.webp")
+
+
 def test_offline_compression_preserves_slices_and_standalone_files():
     from examples.export_browser import compact, encode
 
