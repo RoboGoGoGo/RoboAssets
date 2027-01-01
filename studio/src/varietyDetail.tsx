@@ -88,7 +88,7 @@ export function VarietyDetail({
           <Copy
             share
             title="Copy share link"
-            value={href({ id: choice.food, variant: choice.key })}
+            value={href({ id: model.name, variant: choice.key })}
           >
             Share
           </Copy>
@@ -209,7 +209,7 @@ export function VarietyDetail({
           </div>
           <div className="inspector-section">
             <Link className="link-text" to={{ ...route, variant: "base" }}>
-              Original {label(model.name).toLowerCase()} model ·{" "}
+              Original {label(choice.food).toLowerCase()} model ·{" "}
               {dimensions(model)}
             </Link>
           </div>

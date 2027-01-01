@@ -38,6 +38,7 @@ def test_registry_is_unambiguous_and_resolves_across_families():
 
 def test_all_grouped_models_have_studio_metadata_without_duplicating_kitchen_stock():
     from examples.export_kitchen_items import DESTINATION, OTHER_MODELS, catalog_items
+    from roboassets.grip import _variant_contacts
     from roboassets.model_info import item_info
 
     stock = json.loads(DESTINATION.read_bytes())
@@ -50,8 +51,8 @@ def test_all_grouped_models_have_studio_metadata_without_duplicating_kitchen_sto
             info = stock[name] if name in stock else other[name]
             assert info["object_type"] == kind
             if name in stock and kind in registry["produce"]:
-                # Stock fruit uses L1, including the additional lime and plum sites.
-                assert info == item_info(ra.load(name, fidelity="L1"))
+                # Stock fruit uses L1 with the reviewed surface contacts.
+                assert info == item_info(_variant_contacts(ra.load(name, fidelity="L1")))
             else:
                 assert info == ra.model_info(name)
 
@@ -109,7 +110,10 @@ def test_variant_lookup_resolves_the_exact_model_outside_a_room():
             assert actual == sample.build()
             assert actual == ra.ggg.loads(ra.ggg.dumps(actual))
             info = ra.model_info(group, variant=key)
-            assert info["model"] == info["object_type"] == group
+            assert info["object_type"] == group
+            assert info["model"] == sample.model == actual.name == ra.models_for(group)[0]
+            assert ra.load_variant(sample.model, key) == actual
+            assert key in ra.variants_for(sample.model)
             assert info["label"] == sample.label
             assert info["size_mm"] == list(sample.size_mm)
             assert info["size_source"] == info["mass_source"] == "estimated"

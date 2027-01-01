@@ -28,7 +28,7 @@ def examples():
                 continue
             seed = plan_seed(number, 19 + 37 * index)
             recipe = ra.kitchen_recipe(seed, stock="produce", density="cluttered")
-            slots = [m for m in ra.specimen_slots(recipe, sample.key) if m["model"] == food]
+            slots = [m for m in ra.specimen_slots(recipe, sample.key) if m["model"] == sample.model]
             if slots:
                 used.add(template)
                 break

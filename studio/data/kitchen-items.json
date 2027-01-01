@@ -4699,7 +4699,7 @@
   },
   "pbr_bell_pepper": {
     "model": "pbr_bell_pepper",
-    "object_type": null,
+    "object_type": "bell_pepper",
     "family": "market_food",
     "size_mm": [
       84.0,

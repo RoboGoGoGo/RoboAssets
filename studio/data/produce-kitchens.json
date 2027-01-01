@@ -187,5 +187,12 @@
     "density": "cluttered",
     "slot": "garlic",
     "swap": true
+  },
+  "bell_pepper": {
+    "seed": 404750,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "wash_sink_1",
+    "swap": false
   }
 }

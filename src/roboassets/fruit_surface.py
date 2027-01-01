@@ -19,6 +19,7 @@ from . import (
     melon_surface,
     mushroom_surface,
     passion_surface,
+    pepper_surface,
     persimmon_surface,
     pome_surface,
     pomegranate_surface,
@@ -43,6 +44,9 @@ class _Surface:
 
 
 _SURFACES = {
+    "bell_pepper": _Surface(
+        pepper_surface.bend, pepper_surface.skin, {"crown": pepper_surface.crown}
+    ),
     "tomato": _Surface(
         tomato_surface.bend,
         tomato_surface.skin,

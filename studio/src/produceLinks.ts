@@ -1,5 +1,10 @@
 import examples from "../data/produce-kitchens.json" with { type: "json" };
-import { freshSlots, type ProduceSlot, type Specimen } from "./produce.ts";
+import {
+  freshSlots,
+  specimenModel,
+  type ProduceSlot,
+  type Specimen,
+} from "./produce.ts";
 
 type Origin = {
   query: string;
@@ -69,7 +74,8 @@ export function kitchenLink(item: Specimen, from: Origin | null) {
   }
   // The example uses the generic ingredient. An oversized fruit can be
   // inspected or downloaded even if it cannot be placed in a kitchen.
-  if (!freshSlots[item.food]?.includes(item.key)) return null;
+  const model = specimenModel(item);
+  if (!freshSlots[model]?.includes(item.key)) return null;
   const example = examples[item.food as keyof typeof examples];
   if (!example) return null;
   const { seed, stock, density, slot, swap } = example;
@@ -78,7 +84,7 @@ export function kitchenLink(item: Specimen, from: Origin | null) {
       new URLSearchParams({ seed: String(seed), stock, density }),
       slot,
       item.key,
-      swap ? item.food : undefined,
+      swap ? model : undefined,
     ),
     current: false,
   };

@@ -1,6 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { label, modelVariety } from "./catalog";
-import { varieties, varietyPreview, type Specimen } from "./produce";
+import {
+  specimenModel,
+  varieties,
+  varietyPreview,
+  type Specimen,
+} from "./produce";
 import { Link, useStudio } from "./ui";
 
 export function VarietyPicker({
@@ -32,7 +37,7 @@ export function VarietyPicker({
         {options.map((s) => (
           <Link
             key={s.key}
-            to={{ ...route, id: food, variant: s.key }}
+            to={{ ...route, id: specimenModel(s), variant: s.key }}
             mode={selected ? "replace" : "push"}
             aria-current={s === selected ? "true" : undefined}
             aria-label={

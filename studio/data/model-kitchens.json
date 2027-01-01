@@ -614,11 +614,6 @@
     "slot": "tofu_pack",
     "density": "everyday"
   },
-  "pbr_bell_pepper": {
-    "seed": 354172,
-    "slot": "pbr_bell_pepper",
-    "density": "everyday"
-  },
   "pbr_blomning_coffee_tin": {
     "seed": 294440,
     "slot": "coffee_tin",

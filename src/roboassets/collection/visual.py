@@ -464,6 +464,9 @@ def visual(shape, part):
 
 def kitchen_surfaces(asset):
     """Resolve unmodified, part-local kitchen geometry, including separate lids."""
+    if asset.specimen:
+        return {}  # Specimen skins take precedence over the stock recipe for this ID.
+
     from ..cooking import LIDS
     from . import DESIGNS, recipe
     from .pans import PANS, recorded_pan

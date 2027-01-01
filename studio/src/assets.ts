@@ -1,7 +1,8 @@
 import { omitted, roomGeometry } from "./roomSetup.ts";
 import { modelInfo } from "./modelInfo.ts";
 import { gunzipSync, unzlibSync } from "fflate";
-import { produceUrl, type Specimen } from "./produce.ts";
+import { objectType } from "./objectTypes.ts";
+import { produceUrl, specimenModel, type Specimen } from "./produce.ts";
 import { widthCode } from "../../browser/designs.ts";
 import type { Pattern } from "./finishes";
 import {
@@ -267,7 +268,8 @@ export async function loadSpecimen(
   signal.throwIfAborted();
   const model: NativeModel = parse(unzlibSync(native.subarray(6))).asset;
   if (
-    model.name !== choice.food ||
+    model.name !== specimenModel(choice) ||
+    objectType(model.name) !== choice.food ||
     model.specimen !== choice.key ||
     model.joints.length
   )

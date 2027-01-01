@@ -112,11 +112,14 @@ test("model examples pin an exact object and return to its model page", () => {
     assert(!produceSlots(lib, room.plan, recipe).some((s) => s.name === slot));
     count++;
   }
-  assert.equal(count, 336);
+  assert.equal(
+    count + Object.keys(freshSlots).filter((id) => id in kitchenItems).length,
+    365,
+  );
   for (const item of Object.values(produce)) {
     assert.equal(
       modelLink("salad_tomato", item),
-      "/?id=" + item.food + "&variant=" + item.key,
+      "/?id=" + item.aliases[0] + "&variant=" + item.key,
     );
   }
 });

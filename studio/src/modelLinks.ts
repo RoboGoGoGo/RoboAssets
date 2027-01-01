@@ -1,5 +1,5 @@
 import examples from "../data/model-kitchens.json" with { type: "json" };
-import type { Specimen } from "./produce.ts";
+import { specimenModel, type Specimen } from "./produce.ts";
 
 // The designer installs full-size stock, including the placement's own pose.
 // Edited assets and generic food proxies have no exact match in these examples.
@@ -21,7 +21,9 @@ export function modelLink(id: string, specimen?: Specimen) {
   return (
     "/?" +
     new URLSearchParams(
-      specimen ? { id: specimen.food, variant: specimen.key } : { id },
+      specimen
+        ? { id: specimenModel(specimen), variant: specimen.key }
+        : { id },
     )
   );
 }

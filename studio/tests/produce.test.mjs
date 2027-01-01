@@ -42,7 +42,8 @@ test("Models shows whole specimens independently of any stock envelope", async (
     assert(varieties(s.food).includes(s));
     assert(readFileSync("public" + varietyPreview(s).split("?")[0]).length);
     const asset = await loadSpecimen(s, signal);
-    assert.equal(asset.name, s.food);
+    assert.equal(asset.name, s.aliases[0]);
+    assert.deepEqual(varieties(asset.name), varieties(s.food));
     assert.equal(asset.model.specimen, s.key);
     const part = dropProxy({ kind: "model", motion: "free" }, asset);
     assert.equal(surfaceModel(asset.model), asset.model);
@@ -299,7 +300,10 @@ test("every sample link resolves to the actual full-size specimen in the room", 
     assert.equal(options.find((s) => s.name === slot)?.choice.key, item.key);
   }
   assert.deepEqual(unavailable, ["beefsteak"]);
-  assert.equal(homes.size, 27);
+  assert.equal(
+    homes.size,
+    new Set(Object.values(produce).map((s) => s.food)).size,
+  );
 });
 
 test("return from comparison with the chosen stock and all other pins intact", () => {

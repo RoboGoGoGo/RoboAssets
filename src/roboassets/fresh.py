@@ -40,6 +40,11 @@ class Specimen:
         return tuple(k for k in _FOODS[self.food] if _FIXED.get(k, self.key) == self.key)
 
     @property
+    def model(self):
+        """The primary catalog ID can differ from the ingredient name."""
+        return _FOODS[self.food][0]
+
+    @property
     def size_mm(self):
         return (self.diameter_mm, self.diameter_mm, self.body_mm + self.crown_mm)
 
@@ -69,7 +74,7 @@ class Specimen:
         """Materialize at native size without changing the semantic instance ID."""
         from .fruit_shape import build
 
-        name = self.food if as_name is None else as_name
+        name = self.model if as_name is None or as_name == self.food else as_name
         if name not in self.aliases or fidelity not in ("L0", "L1"):
             raise ValueError("Incompatible specimen, food or fidelity")
         return build(self, name, fidelity)
@@ -150,6 +155,10 @@ _ITEMS = (
     Specimen("brown_cap", "Open chestnut mushroom", "chestnut_mushroom", "open_cap", "brown", 47, 37, 0, 27, (126, 78, 52), .59),
     Specimen("netted_melon", "Netted cantaloupe", "cantaloupe", "netted_melon", "tan", 124, 126, 0, 932, (165, 151, 82), .67, 10, .012),
     Specimen("petit_gris", "Petit Gris cantaloupe", "cantaloupe", "ribbed_melon", "yellow", 114, 111, 0, 724, (215, 154, 43), .46, 10, .038),
+    Specimen("red_bell", "Red block bell pepper", "bell_pepper", "block_bell", "red", 80, 86, 15, 195, (207, 25, 13), .22, 4, .22),
+    Specimen("green_bell", "Squat green bell pepper", "bell_pepper", "wide_bell", "green", 82, 74, 15, 171, (63, 97, 21), .24, 4, .24),
+    Specimen("yellow_bell", "Long yellow bell pepper", "bell_pepper", "long_bell", "yellow", 73, 96, 14, 191, (252, 185, 7), .23, 4, .185),
+    Specimen("orange_bell", "Rounded orange bell pepper", "bell_pepper", "tapered_bell", "orange", 76, 79, 13, 163, (244, 90, 9), .22, 3, .21),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}
@@ -171,7 +180,7 @@ def alternatives(
         row
         for row in _ITEMS
         if state == "whole"
-        and food in row.aliases
+        and (food == row.food or food in row.aliases)
         and fits(row.size_mm, row.diameter_mm, row.mass_g)
         and (color is None or row.color == color)
         and (shape is None or row.shape == shape)

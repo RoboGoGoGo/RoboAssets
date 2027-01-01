@@ -43,7 +43,7 @@ def build(folder=STUDIO / "public/produce", index=STUDIO / "data/produce.json", 
             folder, previous["items"], (row for row in _ITEMS if row.food != food)
         )
         slots = previous["slots"]
-        if set(slots) != set(_FAMILY):
+        if (set(slots) ^ set(_FAMILY)) - {k for k, v in _FAMILY.items() if v == food}:
             raise ValueError("Ingredient list changed. Rebuild the full produce index.")
     folder.mkdir(parents=True, exist_ok=True)
     for row in selected:

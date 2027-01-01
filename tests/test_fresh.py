@@ -22,7 +22,7 @@ STUDIO = Path(__file__).resolve().parents[1] / "studio"
 def test_whole_foods_cover_the_stock_index():
     items = json.loads((STUDIO / "data/kitchen-items.json").read_text())
     for model, info in items.items():
-        if info["family"] in ("produce", "fresh_produce"):
+        if model in _FAMILY or info["family"] in ("produce", "fresh_produce"):
             assert slot_choices(ra.load(model, fidelity="L1")), model
     # A meridian can describe several varieties of one crop. It must not
     # accidentally replace a different food when their everyday names overlap.
@@ -195,10 +195,39 @@ def test_physical_rest_and_density():
         fruit = row.build()
         pose, shape = body_frame(fruit)
         assert len(shape.parts) == 1 and np.all(shape.inertia > 0)
-        assert 700 < fruit.parts[0].mass / shape.volume < 1150
+        if row.food == "bell_pepper":
+            # The convex collision shape spans the deep spaces between lobes.
+            # Compare the mass of this hollow crop with the actual outer skin.
+            points, faces, *_ = surface(row.key, fruit.parts[1])
+            a, b, c = points[faces].transpose(1, 0, 2)
+            volume = np.sum(a * np.cross(b, c)) / 6
+            assert 0.72 * shape.volume < volume < shape.volume
+            assert 650 < fruit.parts[0].mass / volume < 775
+        else:
+            assert 700 < fruit.parts[0].mass / shape.volume < 1150
         world = ra.make_world([ra.Place("food", fruit), ra.Place("board", board)], dt=0.002)
         pos = world.step(steps=75)[world.key("food.body", "position")]
         assert pos == pytest.approx(pose[:3, 3], abs=0.0001), row.key
+
+
+def test_market_model_uses_the_same_pepper_in_and_out_of_a_kitchen():
+    key = "green_bell"
+    assert ra.model_info("bell_pepper") == ra.model_info("pbr_bell_pepper")
+    assert ra.variants_for("bell_pepper") == ra.variants_for("pbr_bell_pepper")
+    assert ra.variants_for("bell_pepper", grasp_mm=(81, 85)) == (key,)
+    original = ra.load("pbr_bell_pepper", fidelity="L1")
+    assert not original.specimen
+    kitchen = ra.kitchen_recipe(404750, stock="produce", density="cluttered")
+    slot = "wash_sink_1"
+    assert ra.kitchen_options(**kitchen)[slot]["installed"] == original.name
+    pinned = ra.swap_specimen(kitchen, key, slot=slot)
+    assert pinned == {**kitchen, "produce": {slot: key}}
+    asset = next(p.asset for p in ra.kitchen(**pinned).places if p.name == slot)
+    assert asset == ra.load_variant("bell_pepper", key)
+    assert asset.name == original.name
+    assert ra.load(original.name, fidelity="L1") == original
+    with pytest.raises(ValueError):
+        ra.load_variant("bell_pepper", "green_apple")
 
 
 def test_playback_moves_the_skin_calyx_and_stem_of_only_the_selected_tomato():
@@ -293,6 +322,12 @@ def test_single_food_export_preserves_other_releases(tmp_path, monkeypatch):
     assert list(json.loads(index.read_bytes())["items"]) == ["gala", "persian"]
     assert list(json.loads(index.read_bytes())["slots"]) == list(original["slots"])
     assert pinned.read_bytes() == b"prior release"
+    # A new family can be added without rewriting existing families.
+    del original["slots"]["apple"]
+    index.write_text(json.dumps(original))
+    assert export_fresh.build(folder, index, food="apple") == 1
+    assert json.loads(index.read_bytes())["slots"]["apple"]
+    assert pinned.read_bytes() == b"prior release"
     with pytest.raises(ValueError, match="Unknown whole food"):
         export_fresh.build(folder, index, food="gala")
     pinned.write_bytes(b"untracked change")
@@ -307,6 +342,7 @@ def test_variety_review_matches_downloads_and_reference_images():
         ("tomatoes", "tomato-photos"),
         ("varieties", "variety-photos"),
         ("market-produce", "market-photos"),
+        ("fresh-stock", "fresh-stock-photos"),
     ):
         with (reviews / f"{references}.csv").open() as stream:
             photos = list(csv.DictReader(stream))
@@ -333,6 +369,9 @@ def test_variety_review_matches_downloads_and_reference_images():
         assert row["color"] == sample.color
         assert int(row["diameter_mm"]) == sample.diameter_mm
         assert int(row["height_mm"]) == sample.size_mm[2]
+        if "model" in row:
+            assert row["model"] == sample.model
+            assert (int(row["x_mm"]), int(row["y_mm"])) == sample.size_mm[:2]
         assert int(row["mass_g"]) == sample.mass_g
         assert int(row["grip_span_mm"]) == sample.diameter_mm
         assert float(row["grip_height_mm"]) == pytest.approx(sample.grip_height_mm)
@@ -356,7 +395,7 @@ def test_full_size_specimens_touch_the_named_support_in_their_studio_kitchens():
     for food, recipe in kitchens.items():
         slot = recipe.pop("slot")
         if recipe.pop("swap"):
-            recipe["swaps"] = {slot: food}
+            recipe["swaps"] = {slot: ra.models_for(food)[0]}
         options = ra.kitchen_options(**recipe)[slot]
         parent, surface_name = options["support"]
         for sample in ra.alternatives(food):

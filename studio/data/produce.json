@@ -1789,6 +1789,106 @@
         "glb": "87973d3cf800ccfda59d9f18224d70ec7facd0acfce97164affe60a81aa6e5c2",
         "ggg": "7eacd2f3fb8e8b8660c95f4b0d32f89845ba2b4827a6a81300c84e9a7a40a523"
       }
+    },
+    "red_bell": {
+      "key": "red_bell",
+      "label": "Red block bell pepper",
+      "food": "bell_pepper",
+      "state": "whole",
+      "shape": "block_bell",
+      "color": "red",
+      "size_mm": [
+        80,
+        80,
+        101
+      ],
+      "mass_g": 195,
+      "grip_width_mm": 80,
+      "grip_height_mm": 57.62,
+      "source": "estimated",
+      "aliases": [
+        "pbr_bell_pepper"
+      ],
+      "roughness": 0.22,
+      "sha256": {
+        "glb": "b15695935128ac6bc1c28370057fd0fe285954aa7bda0abae23f224381aec52a",
+        "ggg": "f7e0bedd66f1b34c54dc9f1dbc3888359564667d5843a2f528ccaa83b785c991"
+      }
+    },
+    "green_bell": {
+      "key": "green_bell",
+      "label": "Squat green bell pepper",
+      "food": "bell_pepper",
+      "state": "whole",
+      "shape": "wide_bell",
+      "color": "green",
+      "size_mm": [
+        82,
+        82,
+        89
+      ],
+      "mass_g": 171,
+      "grip_width_mm": 82,
+      "grip_height_mm": 45.14,
+      "source": "estimated",
+      "aliases": [
+        "pbr_bell_pepper"
+      ],
+      "roughness": 0.24,
+      "sha256": {
+        "glb": "d463dd4fd8aaa6576985319b562b16e3aa4f44b0ab85a534a74c103dca6af70c",
+        "ggg": "8c782b3962f6d38b212dd8daaffb47321e4647a22abf1f261998271bae9c9766"
+      }
+    },
+    "yellow_bell": {
+      "key": "yellow_bell",
+      "label": "Long yellow bell pepper",
+      "food": "bell_pepper",
+      "state": "whole",
+      "shape": "long_bell",
+      "color": "yellow",
+      "size_mm": [
+        73,
+        73,
+        110
+      ],
+      "mass_g": 191,
+      "grip_width_mm": 73,
+      "grip_height_mm": 68.16,
+      "source": "estimated",
+      "aliases": [
+        "pbr_bell_pepper"
+      ],
+      "roughness": 0.23,
+      "sha256": {
+        "glb": "b433fe628d516a8e58aa632f5d18ef14c5566b1adeaa78e610d14a29c8e1ffcf",
+        "ggg": "8d0dda5edb20bb1b1a4d8dba2a5ace46fb1ebf73a28a784d96987b9b68080f3f"
+      }
+    },
+    "orange_bell": {
+      "key": "orange_bell",
+      "label": "Rounded orange bell pepper",
+      "food": "bell_pepper",
+      "state": "whole",
+      "shape": "tapered_bell",
+      "color": "orange",
+      "size_mm": [
+        76,
+        76,
+        92
+      ],
+      "mass_g": 163,
+      "grip_width_mm": 76,
+      "grip_height_mm": 51.35,
+      "source": "estimated",
+      "aliases": [
+        "pbr_bell_pepper"
+      ],
+      "roughness": 0.22,
+      "sha256": {
+        "glb": "89b4971d2145cbee9895e11308f31c661995e1da924eff6cc00d2ea91baa9044",
+        "ggg": "61ed3b6f28f647ccf65119b9072fba583828f4416547e8a099555bf76bd91a80"
+      }
     }
   },
   "slots": {
@@ -1934,6 +2034,12 @@
     "cantaloupe": [
       "netted_melon",
       "petit_gris"
+    ],
+    "pbr_bell_pepper": [
+      "red_bell",
+      "green_bell",
+      "yellow_bell",
+      "orange_bell"
     ]
   }
 }

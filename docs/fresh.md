@@ -1,6 +1,6 @@
 # Choosing whole produce
 
-Choose a food in **Models**, then pick a variety. [Tomato](http://localhost:3019/?id=tomato), [apple](http://localhost:3019/?id=apple) and [persimmon](http://localhost:3019/?id=persimmon) are examples. The same 71 choices across 27 foods are available in Python. A kitchen offers the subset that fits the selected space.
+Choose a food in **Models**, then pick a variety. [Tomato](http://localhost:3019/?id=tomato), [apple](http://localhost:3019/?id=apple) and [persimmon](http://localhost:3019/?id=persimmon) are examples. The same 75 choices across 28 foods are available in Python. A kitchen offers the subset that fits the selected space.
 
 ```python
 import roboassets as ra
@@ -11,7 +11,7 @@ info = ra.model_info("tomato", variant=key)
 print(key, info["size_mm"], info["mass_g"], info["grip_points_mm"])
 ```
 
-[Choose a specimen](#start-with-the-specimen) · [Save a kitchen](#generate-and-replay) · [Inspect individual foods](#individual-reviews) · [Check a release](#recheck-a-release)
+[Market produce](fresh-stock.md) · [Choose a specimen](#start-with-the-specimen) · [Save a kitchen](#generate-and-replay) · [Inspect individual foods](#individual-reviews) · [Check a release](#recheck-a-release)
 
 ![Twelve tomatoes, from cherry to beefsteak, rendered in a single camera frame](fresh.webp)
 
@@ -28,7 +28,7 @@ Use [Swap an object](kitchen-swaps.md) to replace the installed model first. The
 
 Compare [Roma](http://localhost:3019/kitchens/?seed=288208&stock=produce&density=cluttered&pick.tomato=roma&focus=tomato) and [vine](http://localhost:3019/kitchens/?seed=288208&stock=produce&density=cluttered&pick.tomato=vine&focus=tomato) on the same board. Only the pin for `tomato` changes. The second fruit, camera target and room layout stay in place.
 
-The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 71 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
+The [Models inspector](http://localhost:3019/?id=tomato&variant=fluted) covers all 75 whole specimens. Select a thumbnail to inspect the skin, view contact points or try a guided grip. Each specimen is framed to fill its viewer. Use **Compare sizes** for true relative scale. [Select by type and dimensions in Python](object-types.md#choose-a-variant-without-a-scene) to work independently of a kitchen.
 
 Open [a golden kiwi](http://localhost:3019/kitchens/produce/?specimen=gold_kiwi) and choose **View in sample kitchen**. The designer frames a compatible spot. To keep your existing kitchen, start from **Fresh produce**, choose a placement, open **Compare sizes in 3D**, then choose **Use in this kitchen**. When a choice only fits elsewhere the link opens a sample room. The 93 mm beefsteak exceeds the existing stock envelope and remains available for inspection and download.
 
@@ -117,7 +117,7 @@ The kitchen `cutting_board` has a continuous top at 19 mm. Its rounded edge, fou
 
 ## Individual reviews
 
-Expand a group for its Studio link, comparison and reference notes. See [the market produce guide](market-produce.md) for the other 17 foods, including mushrooms, squash, melons and persimmons.
+Expand a group for its Studio link, comparison and reference notes. See [the market produce guide](market-produce.md) for 17 foods, including mushrooms, squash, melons and persimmons. [Market stock](fresh-stock.md) covers the additional whole ingredients.
 
 <details>
 <summary>Tomato</summary>
@@ -217,7 +217,7 @@ The [review records](reviews/varieties.csv) link individual keys to [photo ident
 
 ## Evidence and scope
 
-The 71 specimens across 27 foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
+The 75 specimens across 28 foods are variations. They add zero catalog design IDs. Their dimensions, mass, color, dry friction coefficient of 0.55 and surface roughness are **estimates**. Measurements below are family references. They do not identify or certify an individual specimen. Some models intentionally lie outside a study's sample range. Source photographs were used for visual comparison only.
 
 | Food and keys | Reference for scale | Visual comparison and remaining limitations |
 | --- | --- | --- |
@@ -236,7 +236,7 @@ The 71 specimens across 27 foods are variations. They add zero catalog design ID
 
 ## Recheck a release
 
-The reviewed set has 71 native models, 71 visual downloads, 142 thumbnails and 150 distinct reference files. The 85 mm guided grip lifted and released 62 specimens. Nine exceeded its opening and completed the same 80 mm lift with a 10 mm margin over the specimen width. A guided lift checks the declared contacts and friction. It cannot establish approach clearance or predict damage to real fruit.
+The reviewed set has 75 native models, 75 visual downloads, 150 thumbnails and 155 distinct reference files. The 85 mm guided grip lifted and released 66 specimens. 9 exceeded its opening and completed the same 80 mm lift with a 10 mm margin over the specimen width. A guided lift checks the declared contacts and friction. It cannot establish approach clearance or predict damage to real fruit.
 
 For a single family, start from an existing release and use the same food name in both commands.
 
@@ -246,7 +246,7 @@ python examples/render_fresh.py --food red_onion --review-dir build/red-onion-re
 python -m pytest -q tests/test_fresh.py
 ```
 
-The exporter verifies the metadata and hashes of unrelated downloads and preserves their exact files and order. The renderer updates the selected previews and the comparison images that contain them. The optional review directory gets two extra registered views per key, from behind and below. Inspect those views alongside the source photos and check the review records in [tomatoes](reviews/tomatoes.csv), [other varieties](reviews/varieties.csv) or [market produce](reviews/market-produce.csv). The release tests compare those records to the actual downloads and thumbnails. They also check the visible mesh against its named support and grip points in all 70 compatible Studio placements.
+The exporter verifies the metadata and hashes of unrelated downloads and preserves their exact files and order. The renderer updates the selected previews and the comparison images that contain them. The optional review directory gets two extra registered views per key, from behind and below. Inspect those views alongside the source photos and check the review records in [tomatoes](reviews/tomatoes.csv), [other varieties](reviews/varieties.csv), [market produce](reviews/market-produce.csv) or [stock models](reviews/fresh-stock.csv). The release tests compare those records to the actual downloads and thumbnails. They also check the visible mesh against its named support and grip points in all 74 compatible Studio placements.
 
 Run `python examples/export_fresh.py` to export typed metadata, sizes and SHA-256 digests for each GLB and GGG. Run `python examples/render_fresh.py` with RoboGraphics for front-quarter and high-angle comparisons. Both paths render the same asset and camera. The check compares masks and mean pixel difference. Inspect the two [preview images per key](../studio/public/produce) alongside the references. The automated check establishes renderer agreement only.
 

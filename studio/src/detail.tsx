@@ -1,9 +1,8 @@
-import { objectType } from "./objectTypes";
 import { ObjectPicker } from "./objectPicker";
 import { capacity, modelInfo } from "./modelInfo";
 import { PackageSummary } from "./PackageSummary";
 import { modelKitchen } from "./modelLinks";
-import { freshSlots, varieties } from "./produce";
+import { freshSlots, produce, specimenModel, varieties } from "./produce";
 import { VarietyDetail } from "./varietyDetail";
 import { omitted, roomParts } from "./roomSetup";
 import { FloorPlan } from "./floorPlan";
@@ -555,7 +554,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                       <a
                         className="link-text"
                         href={href({
-                          id: objectType(item.name),
+                          id: specimenModel(produce[freshSlots[item.name][0]]),
                           variant: freshSlots[item.name][0],
                         })}
                       >

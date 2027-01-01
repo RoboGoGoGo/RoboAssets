@@ -11,6 +11,7 @@ import { kitchenLabel } from "../../../src/kitchen";
 import {
   produce,
   produceUrl,
+  specimenModel,
   varietyPreview,
   type Specimen,
 } from "../../../src/produce";
@@ -164,7 +165,7 @@ export default function Page() {
         href={
           from
             ? "/kitchens/?" + from.query
-            : "/?id=" + choice.food + "&variant=" + choice.key
+            : "/?id=" + specimenModel(choice) + "&variant=" + choice.key
         }
         className="back"
       >

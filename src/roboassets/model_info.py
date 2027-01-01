@@ -68,6 +68,8 @@ def load_variant(name, key, *, fidelity=None):
 def model_info(name, *, variant=None):
     """Describe the actual selection, without constructing a room."""
     if variant is None:
+        if name in PRODUCE:
+            name = PRODUCE[name][0]
         return item_info(_variant_contacts(load(name)))
     asset = load_variant(name, variant)
     info = item_info(asset)

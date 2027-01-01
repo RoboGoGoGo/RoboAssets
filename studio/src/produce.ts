@@ -5,12 +5,19 @@ export type Specimen = (typeof inventory.items)[keyof typeof inventory.items];
 export const produce: Record<string, Specimen> = inventory.items;
 export const freshSlots: Record<string, string[]> = inventory.slots;
 
+// The first catalog ID is the reusable model. A narrower cultivar can
+// accept selected keys in a room without inheriting the entire model page.
+export function specimenModel(choice: Specimen) {
+  return choice.aliases[0];
+}
+
 // A model page includes the full family, even when a room has a smaller envelope.
 const byFood = new Map<string, Specimen[]>();
 for (const choice of Object.values(produce)) {
   const choices = byFood.get(choice.food) ?? [];
   choices.push(choice);
   byFood.set(choice.food, choices);
+  byFood.set(specimenModel(choice), choices);
 }
 export function varieties(food: string): readonly Specimen[] {
   return byFood.get(food) ?? [];
