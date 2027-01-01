@@ -654,11 +654,6 @@
     "slot": "cortado_mug",
     "density": "everyday"
   },
-  "pbr_carrot": {
-    "seed": 12738,
-    "slot": "pbr_carrot",
-    "density": "everyday"
-  },
   "pbr_cast_iron_skillet": {
     "seed": 9072,
     "slot": "pbr_cast_iron_skillet",

@@ -129,7 +129,7 @@ def components(spec):
     h = spec.body_mm / 1000
     surface = Finish(spec.rgb, spec.roughness)
     kind = "bulb" if spec.bulb else "fruit"
-    if spec.food in ("radish", "beetroot", "kohlrabi", "potato", "sweet_potato"):
+    if spec.food in ("radish", "beetroot", "kohlrabi", "potato", "carrot", "sweet_potato"):
         kind = "vegetable"
     if spec.food == "chestnut_mushroom":
         kind = "mushroom"

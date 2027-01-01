@@ -11,6 +11,7 @@ import numpy as np
 from . import (
     avocado_surface,
     bulb_surface,
+    carrot_surface,
     citrus_surface,
     eggplant_surface,
     fig_surface,
@@ -47,6 +48,7 @@ class _Surface:
 
 
 _SURFACES = {
+    "carrot": _Surface(carrot_surface.bend, carrot_surface.skin, texture_size=(704, 384)),
     "sweet_potato": _Surface(
         sweet_potato_surface.bend, sweet_potato_surface.skin, texture_size=(512, 640)
     ),

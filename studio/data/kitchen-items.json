@@ -5092,7 +5092,7 @@
   },
   "pbr_carrot": {
     "model": "pbr_carrot",
-    "object_type": null,
+    "object_type": "carrot",
     "family": "market_food",
     "size_mm": [
       209.3,

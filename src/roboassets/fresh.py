@@ -178,6 +178,9 @@ _ITEMS = (
     Specimen("covington", "Covington sweet potato", "sweet_potato", "blocky_covington", "rose", 73, 69, 0, 369, (175, 100, 65), 0.6),
     Specimen("carolina_ruby", "Carolina Ruby sweet potato", "sweet_potato", "tapered_ruby", "red", 67, 61, 0, 317, (163, 60, 46), 0.57),
     Specimen("purple_splendor", "Purple Splendor sweet potato", "sweet_potato", "broad_purple", "purple", 75, 67, 0, 332, (94, 55, 65), 0.66),
+    Specimen("bolero", "Bolero carrot", "carrot", "blunt_nantes", "orange", 32, 29, 0, 102, (225, 94, 22), 0.54),
+    Specimen("royal_chantenay", "Royal Chantenay carrot", "carrot", "wide_chantenay", "deep orange", 41, 37, 0, 83, (222, 87, 19), 0.59),
+    Specimen("cosmic_purple", "Cosmic Purple carrot", "carrot", "slender_danvers", "purple", 31, 29, 0, 64, (97, 34, 62), 0.48),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

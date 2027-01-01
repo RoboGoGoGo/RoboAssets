@@ -83,3 +83,17 @@ The eyes are small depressions with crescent scars. The end that attached to the
 | `purple_splendor` | 122 × 75 × 67 | 75 | 332 g | [Purple Splendor](https://potatoes.cals.ncsu.edu/sweetpotato/sweetpotato-varieties/) with blunt shoulders, pale surface scuffs and a dark purple skin |
 
 NC State’s variety photographs show whole and cut roots. These are whole roots only. Shallow lengthwise grooves guide the lateral scars and abraded patches on the skin. All three rest with the center of mass above the support area. The estimated masses use the full skin volume and a density of about 1.0–1.05 g/cm³. The `sweet_potato` type is separate from `potato`.
+
+## Carrots
+
+[Inspect in Models](http://localhost:3019/?id=pbr_carrot) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=bolero) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=423449&stock=produce&density=cluttered&pick.pbr_cucumber=bolero&focus=pbr_cucumber)
+
+![Three trimmed carrots with different root profiles at one scale](reviews/carrot.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `bolero` | 187 × 32 × 29 | 32 | 102 g | [Bolero](https://www.johnnyseeds.com/vegetables/carrots/storage-carrots/bolero-f1-carrot-seed-216.html) with a near-cylindrical Nantes profile, low ridges and a rounded tip |
+| `royal_chantenay` | 132 × 41 × 37 | 41 | 83 g | [Royal Chantenay](https://www.westcoastseeds.com/products/royal-chantenay) with broad shoulders and a sharp taper |
+| `cosmic_purple` | 182 × 31 × 29 | 31 | 64 g | [Cosmic Purple](https://www.westcoastseeds.com/products/cosmic-purple) with a dark shoulder and a long, slender Danvers tip |
+
+The sellers’ descriptions give length ranges or typical lengths. Width, height and mass are estimates. The [packed carrot photograph](https://thegreengrocer.co.uk/product/carrot-pack/) shows the trimmed state. The models include the cut leaf bases, pale transverse ridges and curved root tips. The grip point follows the shoulder along each root. All three stayed in position on a level board and passed a guided lift. A guided test does not simulate twisting in the fingers.

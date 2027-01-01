@@ -38,6 +38,9 @@ def render(renderer, spec, destination=DIRECTORY, *, review_dir=None):
     height = spec.size_mm[2] / 1000
     center = np.array([0, 0, height * 0.47])
     scale = max(spec.size_mm) / 1000
+    # A single long root can use the full width of the landscape thumbnail.
+    if spec.size_mm[0] > 2.5 * max(spec.size_mm[1:]):
+        scale *= 0.78
 
     def check_views(directory, light, views, *, floor, distance, margin):
         scene = rg.Scene(light)
