@@ -153,3 +153,17 @@ The main root rests on a shallow flat. The two hands have separate collision sha
 | `diamond_mine` | 47 × 47 × 197 | 47 | 252 g | [Diamond Mine](https://www.crookham.com/products/US/sweet-corn-fresh-market) has 16 close-set white rows and a longer stalk remnant. |
 
 The [grower’s variety table](https://www.crookham.com/products/us/data-sweet-corn-fresh-market) gives typical diameters, lengths and row counts. We modeled shucked ears near the listed 20 cm length with a trimmed stalk for an upright resting pose. The grooves deform the mesh in both camera resolutions. The gripper sees the outer envelope, and individual kernels remain attached.
+
+## Coconuts
+
+[Inspect in Models](http://localhost:3019/?id=pbr_coconut) · [Compare sizes](http://localhost:3019/kitchens/produce/?specimen=brown_coconut) · [Try in the kitchen](http://localhost:3019/kitchens/?seed=446707&stock=produce&density=cluttered&pick.pbr_broccoli=brown_coconut&focus=pbr_broccoli)
+
+![Mature brown shell with loose fibres, diamond-cut young coconut and round shaved coconut](reviews/coconut.webp)
+
+| Key | Resting dimensions | Grip | Mass | Reference and construction |
+| --- | --- | --- | --- | --- |
+| `brown_coconut` | 111 × 111 × 124 | 111 | 602 g | [A mature dehusked shell](https://www.johnvenaproduce.com/product/coconut) with three recessed eyes, uneven ridges and 277 tapered coir strands. |
+| `diamond_coconut` | 119 × 119 × 141 | 119 | 1000 g | [A young coconut](https://cocohitech.com/top-kinds-of-of-young-coconut/) with individually cut sides, steep cap and bevelled base. |
+| `shaved_coconut` | 102 × 102 × 109 | 102 | 492 g | [A round shaved coconut](https://www.johnvenaproduce.com/product/coconut) with three pale seams and patches of remaining husk. |
+
+All three exceed an 85 mm opening. Use **Grip test** and choose the offered wider opening. The shell carries the load, and the fibres are visual detail. The [brown coconut grades](https://caishenresources.com/products/mature-coconuts/) and [young coconut photos](https://cocohitech.com/top-kinds-of-of-young-coconut/) guided the estimates. The [three eyes](https://thethingswellmake.com/choose-coconut-open/) are surface depressions. These coconuts stay closed and contain no simulated water.

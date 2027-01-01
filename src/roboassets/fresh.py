@@ -194,6 +194,9 @@ _ITEMS = (
     Specimen("gold_standard", "Gold Standard yellow sweet corn", "sweet_corn", "tapered_ear", "yellow", 46, 199, 0, 239, (249, 188, 39), 0.26, 18),
     Specimen("temptress", "Temptress bicolor sweet corn", "sweet_corn", "filled_ear", "bicolor", 48, 194, 0, 277, (248, 192, 40), 0.25, 16),
     Specimen("diamond_mine", "Diamond Mine white sweet corn", "sweet_corn", "pearl_ear", "white", 47, 197, 0, 252, (235, 227, 197), 0.22, 16),
+    Specimen("brown_coconut", "Brown coconut", "coconut", "hard_shell", "brown", 111, 124, 0, 602, (110, 64, 35), 0.73),
+    Specimen("diamond_coconut", "Diamond-cut young coconut", "coconut", "diamond_husk", "ivory", 119, 141, 0, 1000, (225, 213, 184), 0.61),
+    Specimen("shaved_coconut", "Round shaved coconut", "coconut", "round_husk", "cream", 102, 109, 0, 492, (231, 217, 193), 0.57),
 )
 # fmt: on
 _INDEX = {row.key: row for row in _ITEMS}

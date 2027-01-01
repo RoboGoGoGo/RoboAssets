@@ -5656,7 +5656,7 @@
   },
   "pbr_coconut": {
     "model": "pbr_coconut",
-    "object_type": null,
+    "object_type": "coconut",
     "family": "market_food",
     "size_mm": [
       122.0,

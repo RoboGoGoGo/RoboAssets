@@ -250,5 +250,12 @@
     "density": "cluttered",
     "slot": "avocado",
     "swap": false
+  },
+  "coconut": {
+    "seed": 446707,
+    "stock": "produce",
+    "density": "cluttered",
+    "slot": "pbr_broccoli",
+    "swap": false
   }
 }

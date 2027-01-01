@@ -14,6 +14,7 @@ from . import (
     bulb_surface,
     carrot_surface,
     citrus_surface,
+    coconut_surface,
     cucumber_surface,
     eggplant_surface,
     fig_surface,
@@ -52,6 +53,12 @@ class _Surface:
 
 
 _SURFACES = {
+    "coconut": _Surface(
+        coconut_surface.bend,
+        coconut_surface.skin,
+        {"coir": coconut_surface.coir},
+        texture_size=(640, 896),
+    ),
     "sweet_corn": _Surface(
         sweet_corn_surface.bend, sweet_corn_surface.skin, texture_size=(896, 512)
     ),
@@ -154,6 +161,10 @@ def _skin(recipe, spec, part, phase, coarse):
     sides = 36 if coarse else 96
     if spec.food == "sweet_corn":
         profile, sides = sweet_corn_surface.grid(spec, profile, coarse)
+    if spec.food == "coconut":
+        # Carry each eye depression across multiple rings near the pole.
+        profile = fruit_skin.smooth(profile)
+        sides = 72 if coarse else 144
     if spec.key == "ripe_passion":
         # Sample the folded rind with enough points between adjacent creases.
         profile = fruit_skin.smooth(profile)

@@ -156,6 +156,34 @@ def test_rootlets_cross_the_base_and_clear_the_counter(item):
                 assert np.all(clearance < 0)
 
 
+def _radial_distance(surface_vertices, faces, endpoints):
+    # The shell is star-shaped about its centre. In triangle coordinates
+    # the sum of the three weights is the distance along the ray, normalized
+    # by the intersection with that triangle.
+    triangles = surface_vertices[faces]
+    inv = np.linalg.inv(triangles.transpose(0, 2, 1))
+    for p in endpoints:
+        weights = np.einsum("kij,j->ki", inv, p)
+        ratio = np.min(weights[np.all(weights >= -1e-8, axis=1)].sum(axis=1))
+        yield np.linalg.norm(p) * (1 - 1 / ratio)
+
+
+def test_loose_coconut_coir_crosses_the_shell():
+    spec = ra.specimen_info("brown_coconut")
+    _, skin, coir = spec.build().parts
+    for coarse in (True, False):
+        points, _, _, uv, _ = surface(spec.key, coir, coarse)
+        shell, faces, *_ = surface(spec.key, skin, coarse)
+        for cap in (0, 1):
+            ends = np.unique(points[uv[:, 1] == cap], axis=0)
+            clearance = np.array(list(_radial_distance(shell, faces, ends)))
+            assert len(ends) == 277
+            if cap == 0:
+                assert clearance.max() < -0.0005
+            else:
+                assert clearance.min() > 0.0005
+
+
 def test_filled_hulls_are_convex_and_versioned():
     for rows in (((1, 2, 0), (2, 4, 0)), ((1, 2, 0), (2, 1, 0.5))):
         with pytest.raises(ValueError):

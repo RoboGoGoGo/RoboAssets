@@ -709,11 +709,6 @@
     "slot": "sugar_jar",
     "density": "everyday"
   },
-  "pbr_coconut": {
-    "seed": 408,
-    "slot": "pbr_broccoli",
-    "density": "everyday"
-  },
   "pbr_colander": {
     "seed": 349102,
     "slot": "pbr_enameled_dutch_oven_2",

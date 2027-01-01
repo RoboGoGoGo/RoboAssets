@@ -4924,6 +4924,81 @@
         "glb": "6b49de0f9857a944a2b2cd4a2b1f4d18c3756d90d6fdc9776b8c347cf1661464",
         "ggg": "0dfca378ac69ba49b7f1065eed5f9889ee39b3633991d1ccb95cf3bab12b4dfd"
       }
+    },
+    "brown_coconut": {
+      "key": "brown_coconut",
+      "label": "Brown coconut",
+      "food": "coconut",
+      "state": "whole",
+      "shape": "hard_shell",
+      "color": "brown",
+      "size_mm": [
+        111,
+        111,
+        124
+      ],
+      "mass_g": 602,
+      "grip_width_mm": 111,
+      "grip_height_mm": 60.76,
+      "source": "estimated",
+      "aliases": [
+        "pbr_coconut"
+      ],
+      "roughness": 0.73,
+      "sha256": {
+        "glb": "1dd6bd178be571cd6cd9c0e20453e096e8e8537f67b1fe5dcfd9bf61ad5e22c8",
+        "ggg": "53bb6977a2b23f65f6227f091ff871c69c0f37da861130ae9fc8563a3e14b25c"
+      }
+    },
+    "diamond_coconut": {
+      "key": "diamond_coconut",
+      "label": "Diamond-cut young coconut",
+      "food": "coconut",
+      "state": "whole",
+      "shape": "diamond_husk",
+      "color": "ivory",
+      "size_mm": [
+        119,
+        119,
+        141
+      ],
+      "mass_g": 1000,
+      "grip_width_mm": 119,
+      "grip_height_mm": 63.45,
+      "source": "estimated",
+      "aliases": [
+        "pbr_coconut"
+      ],
+      "roughness": 0.61,
+      "sha256": {
+        "glb": "4814f5103ec40c0c0d68705ac979f11d9635c56d3917dd477c1e858f0dcb8ee8",
+        "ggg": "05496ae1a9947cd97d37de3d73345c1684b2f54b8b851563f14fc9dada519955"
+      }
+    },
+    "shaved_coconut": {
+      "key": "shaved_coconut",
+      "label": "Round shaved coconut",
+      "food": "coconut",
+      "state": "whole",
+      "shape": "round_husk",
+      "color": "cream",
+      "size_mm": [
+        102,
+        102,
+        109
+      ],
+      "mass_g": 492,
+      "grip_width_mm": 102,
+      "grip_height_mm": 50.14,
+      "source": "estimated",
+      "aliases": [
+        "pbr_coconut"
+      ],
+      "roughness": 0.57,
+      "sha256": {
+        "glb": "53fae553e07b117ba950e110cee48ba65ae4dc374992db86287f7873167ae66d",
+        "ggg": "1ad126d98314d4fcbf06bc61893fa4cd9d0674c8fa5ee34c2e5543f6e5b793d1"
+      }
     }
   },
   "slots": {
@@ -5115,6 +5190,11 @@
       "gold_standard",
       "temptress",
       "diamond_mine"
+    ],
+    "pbr_coconut": [
+      "brown_coconut",
+      "diamond_coconut",
+      "shaved_coconut"
     ]
   }
 }
