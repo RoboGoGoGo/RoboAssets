@@ -9,37 +9,8 @@ from functools import lru_cache
 from math import isfinite
 from numbers import Real
 
-# These are aliases for the same whole ingredient. Slices, packages, purees,
-# other fruits in the same storage bin and attached greenhouse fruit are distinct.
-_FOODS = {
-    "garlic": ("garlic",),
-    "red_onion": ("red_onion",),
-    "shallot": ("shallot",),
-    "tomato": ("tomato", "salad_tomato"),
-    "apple": ("apple", "granny_smith"),
-    "pear": ("pear", "conference_pear"),
-    "lemon": ("lemon",),
-    "lime": ("lime",),
-    "plum": ("plum",),
-    "avocado": ("avocado", "hass_avocado"),
-    "juicing_orange": ("juicing_orange",),
-    "satsuma": ("satsuma",),
-    "white_grapefruit": ("white_grapefruit",),
-    "apricot": ("apricot",),
-    "peach": ("peach",),
-    "fig": ("fig",),
-    "passion_fruit": ("passion_fruit",),
-    "kiwi": ("kiwi",),
-    "persimmon": ("persimmon",),
-    "pomegranate": ("pomegranate",),
-    "eggplant": ("eggplant",),
-    "butternut_squash": ("butternut_squash",),
-    "beetroot": ("beetroot",),
-    "radish": ("radish",),
-    "kohlrabi": ("kohlrabi",),
-    "chestnut_mushroom": ("chestnut_mushroom",),
-    "cantaloupe": ("cantaloupe",),
-}
+from .object_types import PRODUCE as _FOODS
+
 _FAMILY = {alias: family for family, aliases in _FOODS.items() for alias in aliases}
 # A named cultivar is a narrower request than the generic ingredient.
 _FIXED = {"granny_smith": "green_apple", "conference_pear": "long_pear", "hass_avocado": "hass"}

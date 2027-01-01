@@ -5,6 +5,7 @@ import {
   kitchenItems,
   locationName,
   sampleScans,
+  sameTypeOptions,
   type ItemSlot,
 } from "./kitchenItems";
 import { produce } from "./produce";
@@ -46,6 +47,7 @@ export function ItemPanel({
           m.scan?.name,
           m.cookware?.sku,
           m.family,
+          m.object_type,
           ...m.materials,
         ];
       }),
@@ -61,6 +63,17 @@ export function ItemPanel({
   const key = item && recipe.produce?.[item.name];
   const current = key ? produce[key] : info;
   const pan = info?.cookware;
+  const variants = item ? sameTypeOptions(item) : [];
+  const other = item?.options.filter((id) => !variants.includes(id)) ?? [];
+
+  function option(k: string) {
+    return (
+      <option key={k} value={k}>
+        {title(k)}
+        {k === item.original ? " (household)" : ""}
+      </option>
+    );
+  }
 
   const scans = sampleScans(items, recipe);
   const scanSlots = Object.keys(scans);
@@ -122,14 +135,36 @@ export function ItemPanel({
               disabled={busy}
               onChange={(e) => replaceItem(e.target.value)}
             >
-              {item.options.map((k) => (
-                <option key={k} value={k}>
-                  {title(k)}
-                  {k === item.original ? " (household)" : ""}
-                </option>
-              ))}
+              {variants.length > 0 && (
+                <optgroup label={label(info.object_type!) + " variants"}>
+                  {variants.map(option)}
+                </optgroup>
+              )}
+              {variants.length > 0 && other.length > 0 ? (
+                <optgroup label="Replace with another object">
+                  {other.map(option)}
+                </optgroup>
+              ) : (
+                other.map(option)
+              )}
             </select>
           </label>
+          {variants.length > 1 && (
+            <button
+              type="button"
+              className="btn"
+              disabled={busy}
+              onClick={() =>
+                replaceItem(
+                  variants[
+                    (variants.indexOf(item.installed) + 1) % variants.length
+                  ],
+                )
+              }
+            >
+              Next {label(info.object_type!).toLowerCase()} variant
+            </button>
+          )}
           <p>
             {key ? produce[key].label + " · " : ""}
             {current.size_mm.map(mm).join(" × ")} mm · {current.mass_g} g

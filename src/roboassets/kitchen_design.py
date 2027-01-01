@@ -8,12 +8,14 @@ from . import appliances, refrigerators
 from .catalog import storage
 from .collection.pans import PANS
 from .finishes import BRASS, INK, IVORY, STEEL, STONE
-from .fresh import kitchen_produce, slot_choices, specimen_info
+from .fresh import _pick, kitchen_produce, slot_choices, specimen_info
 from .kitchen_plans import ORDER, ORIGINAL, PLANS, SIZES, STATIONS, TEMPLATES
-from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory, item_info, supports
+from .kitchen_stock import DENSITIES, HOUSEHOLDS, Slot, article, inventory, supports
 from .kitchens import _cold_storage
 from .library import load
 from .model import Asset, Finish, Part
+from .model_info import item_info
+from .object_types import object_type
 from .scene import Place
 
 INCH = 0.0254
@@ -1489,6 +1491,7 @@ def kitchen_options(seed=0, **options):
             continue
         result[p.name] = {
             "installed": p.asset.name,
+            "object_type": object_type(p.asset.name),
             "specimen": recipe.get("produce", {}).get(p.name),
             "support": list(surfaces[p.name]),
             "carrier": list(slot.carrier) if slot and slot.carrier else None,
@@ -1550,6 +1553,41 @@ def swap_specimen(recipe, key, *, slot=None):
         original.setdefault("swaps", {})[name] = match["model"]
     original.setdefault("produce", {})[name] = key
     return kitchen_recipe(**original)
+
+
+def sample_variants(recipe, *, seed, slots=None):
+    """Vary visible objects without changing their meaning or the layout seed.
+
+    By default leave pinned placements alone. Supply placement names to reroll
+    just those, even if pinned. For VLA workpieces apply task-specific grasp
+    and payload checks separately. A visual variant can have a rigid proxy.
+    """
+    if type(seed) is not int or seed < 0:
+        raise ValueError("Expected a non-negative variant seed")
+    result = kitchen_recipe(**recipe)
+    items = kitchen_options(**result)
+    if slots is None:
+        locked = set(result.get("produce", ())) | set(result.get("swaps", ()))
+        names = [k for k in items if k not in locked]
+    else:
+        names = [slots] if isinstance(slots, str) else list(slots)
+    for name in names:
+        if name not in items:
+            raise ValueError(f"Unknown or empty placement {name!r}")
+        item = items[name]
+        if choices := item["specimens"]:
+            result.setdefault("produce", {})[name] = _pick(choices, seed, name)["key"]
+            continue
+        variants = [
+            choice["model"]
+            for choice in item["choices"]
+            if item["object_type"] and choice["object_type"] == item["object_type"]
+        ]
+        if len(variants) > 1:
+            result.setdefault("swaps", {})[name] = _pick(variants, seed, name)
+        elif slots is not None:
+            raise ValueError(f"No other variant fits {name!r}")
+    return kitchen_recipe(**result)
 
 
 def sample_scans(recipe, *, count=4):

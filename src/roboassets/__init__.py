@@ -30,6 +30,7 @@ from .kitchen_design import (
     kitchen_options,
     kitchen_recipe,
     sample_scans,
+    sample_variants,
     specimen_slots,
     swap_specimen,
 )
@@ -47,6 +48,8 @@ from .library import (
 )
 from .materials import Material, Reading, apply_material, fit_slip
 from .model import Asset, Finish, Joint, Marking, Part, Radial, Site
+from .model_info import model_info
+from .object_types import model_alternatives, models_for, object_type
 from .observations import Observation, ObservationLibrary, build_collection
 from .quality import Quality, configurations, quality
 from .reference import REFERENCES, reference, references
@@ -74,6 +77,7 @@ __all__ = [
     "kitchen_options",
     "kitchen_recipe",
     "sample_scans",
+    "sample_variants",
     "specimen_slots",
     "swap_specimen",
     "Residential",
@@ -108,6 +112,10 @@ __all__ = [
     "ITEM_KINDS",
     "COLLECTIONS",
     "product_variants",
+    "model_info",
+    "model_alternatives",
+    "models_for",
+    "object_type",
     "Template",
     "create",
     "customize",

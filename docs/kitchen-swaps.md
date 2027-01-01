@@ -1,5 +1,7 @@
 # Swap one kitchen object
 
+To keep the object type, use [variants](object-types.md) or select **Next dish sponge variant** on the [dishwasher counter](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Other objects that fit the same space appear separately.
+
 [Open the townhouse with a Roma tomato, a plum, a lentil soup tin and a dinner fork](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=tidy&household=87&placement=19&fronts=white_oak&uppers=white_oak&counter=quartz&floor=limestone&tile=mist&hardware=black&appliances=graphite&swap.apple=plum&pick.apple=ruby_plum&pick.tomato=roma&swap.soup_tin=lentil_soup_tin&swap.drawers__drawer_2_bottom__m124_m80=dinner_fork). Start Studio with `make run` from the repository root.
 
 * To try a different **tomato**, expand **Fresh produce**. Choose the tomato, select a variety and use **Find in kitchen**. This board has room for 11 of the 12 tomatoes. [Compare all 12 at the same scale](http://localhost:3019/kitchens/produce/?specimen=roma).
@@ -29,9 +31,9 @@ print([m["model"] for m in shelf["choices"] if m["size_mm"][2] <= 90])
 
 `choices` describes models that fit this particular position. An empty list means the placement keeps its catalog model. `specimens` lists the whole produce that fits the installed model, with physical and appearance metadata for each fruit. A choice of model can change the list of specimens. `support` gives the supporting object and surface. `carrier` identifies a movable joint where applicable. The closed layout uses metres for `origin_m` and radians for `yaw_rad`.
 
-The [stock index](../studio/data/kitchen-items.json) covers 351 selectable catalog models and six more retained for replay. The 150 kitchen plans have 16,245 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 74 positions with alternatives and eight produce placements. Four of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
+The [stock index](../studio/data/kitchen-items.json) covers 354 selectable catalog models and six more retained for replay. The 150 kitchen plans have 16,395 positions with catalog alternatives at the highest stock level. Of these, 4,965 move with a door, drawer or dishwasher rack. The tidy townhouse example has 74 positions with alternatives and eight produce placements. Four of those produce placements support both kinds of change. Counts describe the current layouts and include repeated placements across rooms.
 
-A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 134 models that declare two opposed grasp sites also supply `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
+A choice includes its own `origin_m` and `yaw_rad` because installed positions can change with handle length or utensil orientation. The 135 models that declare two opposed grasp sites also supply `grip_points_mm` in model-local axes, their separation `grip_width_mm` and the midpoint height `grip_height_mm`. Other models omit these fields. Fresh specimens carry their own grasp widths and heights. A width check helps screen candidates, but a robot still needs clearance, reach and enough force to hold the load.
 
 ```python
 # Keep only declared handholds within this gripper's span and payload limits.
@@ -96,9 +98,9 @@ for name, key in recipe["swaps"].items():
         print(name, row["size_mm"], row["scan"]["pack"], row["scan"]["source"])
 ```
 
-The sampler prefers visible table settings, preserves existing pins and writes ordinary `swaps`. A household shuffle alone never requires scan files. These 32 existing catalog items fit 4,035 positions across the 150 layouts. Each mesh uses its original scale. The placement stores the yaw needed for a label or mug handle.
+The sampler prefers visible table settings, preserves existing pins and writes ordinary `swaps`. A household shuffle alone never requires scan files. These 33 existing catalog items fit 4,185 positions across the 150 layouts. Each mesh uses its original scale. The placement stores the yaw needed for a label or mug handle.
 
-Studio fetches only selected scans from the local catalog. For Python rendering, use the matching [object-library packs](captures.md) in `ROBOASSETS_PACKS` or the release checkout's `docs` folder. The 32 choices use packs 06, 07, 08, 10, 11 and 13. The metadata supplies the credit, license, source, pack and mesh digest. Retain attribution with exported renders.
+Studio fetches only selected scans from the local catalog. For Python rendering, use the matching [object-library packs](captures.md) in `ROBOASSETS_PACKS` or the release checkout's `docs` folder. The 33 choices use packs 06, 07, 08, 10, 11 and 13. The metadata supplies the credit, license, source, pack and mesh digest. Retain attribution with exported renders.
 
 Scans are rigid visual stock. Their contact boxes fill openings and include handles. Their masses are estimates. Captured lighting, uneven edges and seams may be visible. Keep a functional workpiece for grasping, filling, opening or stacking tasks. A missing scan pack causes a rendering error.
 
@@ -112,7 +114,7 @@ Left to right, the bottom row shows a KLIPPFISK saucepan, a VARDAGEN casserole a
 
 Thirteen existing detailed models now fit storage positions. Their handles and lids are part of the fit check. The position named `pbr_steel_wok` can hold a saucepan in a cabinet. The front burner in this kitchen is a separate position named `pbr_frying_pan`. A second swap can put the wok there.
 
-* The [slot tests](../tests/test_stock_clearance.py) check 96,275 position and model combinations across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
+* The [slot tests](../tests/test_stock_clearance.py) check 96,725 position and model combinations across 150 plans. They check collisions at rest, swept bounds for straight drawer and rack travel and 41 angles per hinge. These checks use the model collision envelopes. They do not certify arbitrary robot paths or simultaneous motion of adjacent mechanisms.
 * A saved model ID restores the earlier choice and transform at its original placement. New samples omit some simpler pots and utensils. Six IDs in the index are only available on earlier pins. Other tools, including the cheese plane, remain available elsewhere.
 * An unpinned placement follows the current release's household choices. Keep the original asset revision with the saved recipe for exact reproduction. A recording stores the instantiated objects and camera layout.
 

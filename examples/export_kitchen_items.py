@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from roboassets.kitchen_design import ORDER, slots
-from roboassets.kitchen_stock import item_info
+from roboassets.model_info import item_info
 
 DESTINATION = Path(__file__).resolve().parents[1] / "studio/data/kitchen-items.json"
 

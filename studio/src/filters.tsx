@@ -60,6 +60,7 @@ const names: Record<Filter, string> = {
   origin: "Model origin",
   source: "Model source",
   reuse: "Catalog status",
+  object: "Object type",
   family: "Family",
   motion: "Motion",
   mechanism: "Mechanism",

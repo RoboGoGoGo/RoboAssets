@@ -1408,3 +1408,28 @@ test("kitchen downloads retain cookware, installed cabinet hardware and fridge c
     ]),
   );
 });
+
+test("object types span families without merging designs or admitting lookalikes", () => {
+  const route = readRoute("?object=dish_sponge");
+  assert.equal(href(route), "/?object=dish_sponge");
+  assert(catalog.filters.object.includes("computer_mouse"));
+  const scan = "scan_big_o_sponges_assorted_cellulose_12_pack";
+  assert.deepEqual(ids(route).sort(), ["pbr_svampig_sponge", scan, "sponge"]);
+  assert.deepEqual(ids({ ...route, material: "cellulose" }), [scan]);
+  assert.deepEqual(ids({ object: "tomato" }).sort(), [
+    "salad_tomato",
+    "tomato",
+  ]);
+  assert(
+    !ids({ object: "computer_mouse" }).includes(
+      "scan_razer_goliathus_control_edition_small_soft_gaming_mouse_mat",
+    ),
+  );
+  assert.deepEqual(ids({ object: "stapler", reuse: "active" }).sort(), [
+    "desktop_stapler",
+    "tot_mini_stapler",
+  ]);
+  assert(
+    ids({ object: "stapler", reuse: "all" }).includes("prop_vintage_stapler"),
+  );
+});

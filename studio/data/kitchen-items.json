@@ -1,6 +1,7 @@
 {
   "almond_drink": {
     "model": "almond_drink",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       75.0,
@@ -23,6 +24,7 @@
   },
   "almond_milk_60mm": {
     "model": "almond_milk_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -44,6 +46,7 @@
   },
   "apple": {
     "model": "apple",
+    "object_type": "apple",
     "family": "produce",
     "size_mm": [
       82.0,
@@ -59,6 +62,7 @@
   },
   "apple_juice": {
     "model": "apple_juice",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       69.0,
@@ -80,6 +84,7 @@
   },
   "apricot": {
     "model": "apricot",
+    "object_type": "apricot",
     "family": "produce",
     "size_mm": [
       42.0,
@@ -117,6 +122,7 @@
   },
   "avocado": {
     "model": "avocado",
+    "object_type": "avocado",
     "family": "produce",
     "size_mm": [
       76.0,
@@ -132,6 +138,7 @@
   },
   "baking_mix": {
     "model": "baking_mix",
+    "object_type": "baking_mix",
     "family": "pantry_boxes",
     "size_mm": [
       138.0,
@@ -156,6 +163,7 @@
   },
   "baking_soda": {
     "model": "baking_soda",
+    "object_type": null,
     "family": "dry_groceries",
     "size_mm": [
       74.0,
@@ -182,6 +190,7 @@
   },
   "baking_soda_box": {
     "model": "baking_soda_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       89.0,
@@ -206,6 +215,7 @@
   },
   "barbecue_squeeze_bottle": {
     "model": "barbecue_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       68.0,
@@ -230,6 +240,7 @@
   },
   "beans_tin": {
     "model": "beans_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       72.0,
@@ -249,6 +260,7 @@
   },
   "beetroot": {
     "model": "beetroot",
+    "object_type": "beetroot",
     "family": "produce",
     "size_mm": [
       68.0,
@@ -286,6 +298,7 @@
   },
   "berry_juice": {
     "model": "berry_juice",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       62.0,
@@ -307,6 +320,7 @@
   },
   "black_beans_tin": {
     "model": "black_beans_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       73.0,
@@ -331,6 +345,7 @@
   },
   "blanda_bamboo": {
     "model": "blanda_bamboo",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       280.0,
@@ -367,6 +382,7 @@
   },
   "bowl": {
     "model": "bowl",
+    "object_type": "bowl",
     "family": "household",
     "size_mm": [
       176.0,
@@ -386,6 +402,7 @@
   },
   "bread_mix_85mm": {
     "model": "bread_mix_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -406,6 +423,7 @@
   },
   "breakfast_tea": {
     "model": "breakfast_tea",
+    "object_type": null,
     "family": "dry_groceries",
     "size_mm": [
       150.0,
@@ -427,6 +445,7 @@
   },
   "brown_sugar": {
     "model": "brown_sugar",
+    "object_type": null,
     "family": "dry_groceries",
     "size_mm": [
       100.0,
@@ -452,6 +471,7 @@
   },
   "butter_dish": {
     "model": "butter_dish",
+    "object_type": "butter_dish",
     "family": "food_storage",
     "size_mm": [
       204.0,
@@ -477,6 +497,7 @@
   },
   "butter_spreader": {
     "model": "butter_spreader",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       24.0,
@@ -502,6 +523,7 @@
   },
   "buttermilk_60mm": {
     "model": "buttermilk_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -523,6 +545,7 @@
   },
   "butternut_squash": {
     "model": "butternut_squash",
+    "object_type": "butternut_squash",
     "family": "produce",
     "size_mm": [
       108.0,
@@ -560,6 +583,7 @@
   },
   "cake_flour": {
     "model": "cake_flour",
+    "object_type": null,
     "family": "dry_groceries",
     "size_mm": [
       136.0,
@@ -585,6 +609,7 @@
   },
   "camp_cup": {
     "model": "camp_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       90.0,
@@ -604,6 +629,7 @@
   },
   "cantaloupe": {
     "model": "cantaloupe",
+    "object_type": "cantaloupe",
     "family": "fresh_produce",
     "size_mm": [
       125.0,
@@ -640,6 +666,7 @@
   },
   "caramel_squeeze_bottle": {
     "model": "caramel_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       53.0,
@@ -664,6 +691,7 @@
   },
   "casserole": {
     "model": "casserole",
+    "object_type": null,
     "family": "serving",
     "size_mm": [
       303.0,
@@ -689,6 +717,7 @@
   },
   "cheddar_block": {
     "model": "cheddar_block",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       173.0,
@@ -714,6 +743,7 @@
   },
   "cheese_plane": {
     "model": "cheese_plane",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       76.0,
@@ -738,6 +768,7 @@
   },
   "chestnut_mushroom": {
     "model": "chestnut_mushroom",
+    "object_type": "chestnut_mushroom",
     "family": "produce",
     "size_mm": [
       48.0,
@@ -775,6 +806,7 @@
   },
   "chicken_soup_tin": {
     "model": "chicken_soup_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       74.0,
@@ -799,6 +831,7 @@
   },
   "chickpea_tin_76mm": {
     "model": "chickpea_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -814,6 +847,7 @@
   },
   "chili_oil_50mm": {
     "model": "chili_oil_50mm",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       50.0,
@@ -829,6 +863,7 @@
   },
   "chili_tin_76mm": {
     "model": "chili_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -844,6 +879,7 @@
   },
   "chocolate_milk": {
     "model": "chocolate_milk",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       58.0,
@@ -869,6 +905,7 @@
   },
   "chocolate_packet": {
     "model": "chocolate_packet",
+    "object_type": null,
     "family": "counter_packages",
     "size_mm": [
       185.0,
@@ -891,6 +928,7 @@
   },
   "chocolate_squeeze_bottle": {
     "model": "chocolate_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       78.0,
@@ -915,6 +953,7 @@
   },
   "cinnamon_jar": {
     "model": "cinnamon_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       45.0,
@@ -939,6 +978,7 @@
   },
   "cocoa_box": {
     "model": "cocoa_box",
+    "object_type": "chocolate_drink_mix",
     "family": "pantry_boxes",
     "size_mm": [
       104.0,
@@ -963,6 +1003,7 @@
   },
   "cocoa_tin": {
     "model": "cocoa_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       92.0,
@@ -982,6 +1023,7 @@
   },
   "coconut_milk_60mm": {
     "model": "coconut_milk_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -1003,6 +1045,7 @@
   },
   "coconut_tin_76mm": {
     "model": "coconut_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -1018,6 +1061,7 @@
   },
   "coffee_beaker": {
     "model": "coffee_beaker",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       89.0,
@@ -1037,6 +1081,7 @@
   },
   "coffee_can": {
     "model": "coffee_can",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       102.0,
@@ -1061,6 +1106,7 @@
   },
   "coffee_jar_76mm": {
     "model": "coffee_jar_76mm",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       76.0,
@@ -1076,6 +1122,7 @@
   },
   "coffee_pods_85mm": {
     "model": "coffee_pods_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -1096,6 +1143,7 @@
   },
   "coffee_tin": {
     "model": "coffee_tin",
+    "object_type": "packaged_coffee",
     "family": "tins",
     "size_mm": [
       128.0,
@@ -1115,6 +1163,7 @@
   },
   "cold_brew_glass": {
     "model": "cold_brew_glass",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       75.0,
@@ -1150,6 +1199,7 @@
   },
   "conference_pear": {
     "model": "conference_pear",
+    "object_type": "pear",
     "family": "fresh_produce",
     "size_mm": [
       68.0,
@@ -1186,6 +1236,7 @@
   },
   "corn_flakes_85mm": {
     "model": "corn_flakes_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -1206,6 +1257,7 @@
   },
   "corn_tin": {
     "model": "corn_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       74.0,
@@ -1225,6 +1277,7 @@
   },
   "cornstarch": {
     "model": "cornstarch",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       96.0,
@@ -1249,6 +1302,7 @@
   },
   "crackers": {
     "model": "crackers",
+    "object_type": "packaged_snack",
     "family": "pantry_boxes",
     "size_mm": [
       109.0,
@@ -1273,6 +1327,7 @@
   },
   "cranberry_carton_60mm": {
     "model": "cranberry_carton_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -1294,6 +1349,7 @@
   },
   "cream_carton": {
     "model": "cream_carton",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       68.0,
@@ -1315,6 +1371,7 @@
   },
   "cup": {
     "model": "cup",
+    "object_type": null,
     "family": "household",
     "size_mm": [
       84.0,
@@ -1330,6 +1387,7 @@
   },
   "curry_paste_jar": {
     "model": "curry_paste_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       63.0,
@@ -1354,6 +1412,7 @@
   },
   "daggaster_bowl": {
     "model": "daggaster_bowl",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       140.0,
@@ -1390,6 +1449,7 @@
   },
   "dinner_fork": {
     "model": "dinner_fork",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       26.0,
@@ -1413,6 +1473,7 @@
   },
   "dinner_plate": {
     "model": "dinner_plate",
+    "object_type": "plate",
     "family": "dishes",
     "size_mm": [
       264.0,
@@ -1432,6 +1493,7 @@
   },
   "dish_soap": {
     "model": "dish_soap",
+    "object_type": null,
     "family": "dispensers",
     "size_mm": [
       86.0,
@@ -1451,6 +1513,7 @@
   },
   "dishwashing_liquid_bottle": {
     "model": "dishwashing_liquid_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       63.0,
@@ -1475,6 +1538,7 @@
   },
   "divided_bento": {
     "model": "divided_bento",
+    "object_type": null,
     "family": "food_storage",
     "size_mm": [
       198.0,
@@ -1497,6 +1561,7 @@
   },
   "eggplant": {
     "model": "eggplant",
+    "object_type": "eggplant",
     "family": "produce",
     "size_mm": [
       81.0,
@@ -1512,6 +1577,7 @@
   },
   "espresso_cup": {
     "model": "espresso_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       61.0,
@@ -1531,6 +1597,7 @@
   },
   "evaporated_milk_tin": {
     "model": "evaporated_milk_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       74.0,
@@ -1555,6 +1622,7 @@
   },
   "fig": {
     "model": "fig",
+    "object_type": "fig",
     "family": "produce",
     "size_mm": [
       48.0,
@@ -1592,6 +1660,7 @@
   },
   "foam_soap": {
     "model": "foam_soap",
+    "object_type": null,
     "family": "dispensers",
     "size_mm": [
       81.0,
@@ -1607,6 +1676,7 @@
   },
   "fresh_ravioli": {
     "model": "fresh_ravioli",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       205.0,
@@ -1628,6 +1698,7 @@
   },
   "frozen_pizza": {
     "model": "frozen_pizza",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       287.0,
@@ -1654,6 +1725,7 @@
   },
   "fruit_tin_76mm": {
     "model": "fruit_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -1669,6 +1741,7 @@
   },
   "garlic": {
     "model": "garlic",
+    "object_type": "garlic",
     "family": "produce",
     "size_mm": [
       55.0,
@@ -1706,6 +1779,7 @@
   },
   "gelatin_box": {
     "model": "gelatin_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -1730,6 +1804,7 @@
   },
   "granny_smith": {
     "model": "granny_smith",
+    "object_type": "apple",
     "family": "fresh_produce",
     "size_mm": [
       77.0,
@@ -1766,6 +1841,7 @@
   },
   "granola_box_85mm": {
     "model": "granola_box_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -1786,6 +1862,7 @@
   },
   "green_olives_jar": {
     "model": "green_olives_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       61.0,
@@ -1810,6 +1887,7 @@
   },
   "green_peas_tin": {
     "model": "green_peas_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       75.0,
@@ -1834,6 +1912,7 @@
   },
   "hand_wash": {
     "model": "hand_wash",
+    "object_type": null,
     "family": "dispensers",
     "size_mm": [
       78.0,
@@ -1853,6 +1932,7 @@
   },
   "hass_avocado": {
     "model": "hass_avocado",
+    "object_type": "avocado",
     "family": "fresh_produce",
     "size_mm": [
       76.0,
@@ -1889,6 +1969,7 @@
   },
   "hazelnut_spread_jar": {
     "model": "hazelnut_spread_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       86.0,
@@ -1913,6 +1994,7 @@
   },
   "herb_stripper": {
     "model": "herb_stripper",
+    "object_type": null,
     "family": "food_prep",
     "size_mm": [
       179.0,
@@ -1933,6 +2015,7 @@
   },
   "herbal_tea_85mm": {
     "model": "herbal_tea_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -1953,6 +2036,7 @@
   },
   "honey_dipper": {
     "model": "honey_dipper",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       165.0,
@@ -1977,6 +2061,7 @@
   },
   "honey_jar": {
     "model": "honey_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       84.0,
@@ -1996,6 +2081,7 @@
   },
   "honey_squeeze_bottle": {
     "model": "honey_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       65.0,
@@ -2020,6 +2106,7 @@
   },
   "hot_sauce": {
     "model": "hot_sauce",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       44.0,
@@ -2039,6 +2126,7 @@
   },
   "ice_cream_tub": {
     "model": "ice_cream_tub",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       214.0,
@@ -2060,6 +2148,7 @@
   },
   "ice_cube_tray": {
     "model": "ice_cube_tray",
+    "object_type": null,
     "family": "serving",
     "size_mm": [
       244.0,
@@ -2080,6 +2169,7 @@
   },
   "iced_coffee": {
     "model": "iced_coffee",
+    "object_type": null,
     "family": "beverage_packs",
     "size_mm": [
       133.0,
@@ -2106,6 +2196,7 @@
   },
   "instant_coffee_jar": {
     "model": "instant_coffee_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       91.0,
@@ -2130,6 +2221,7 @@
   },
   "instant_yeast": {
     "model": "instant_yeast",
+    "object_type": null,
     "family": "dry_groceries",
     "size_mm": [
       73.0,
@@ -2156,6 +2248,7 @@
   },
   "jam_jar": {
     "model": "jam_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       77.0,
@@ -2175,6 +2268,7 @@
   },
   "jelly_box": {
     "model": "jelly_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       70.0,
@@ -2199,6 +2293,7 @@
   },
   "juice_bottle": {
     "model": "juice_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       92.0,
@@ -2218,6 +2313,7 @@
   },
   "juice_cup": {
     "model": "juice_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       73.0,
@@ -2237,6 +2333,7 @@
   },
   "juice_pouch": {
     "model": "juice_pouch",
+    "object_type": null,
     "family": "counter_packages",
     "size_mm": [
       103.0,
@@ -2258,6 +2355,7 @@
   },
   "juicing_orange": {
     "model": "juicing_orange",
+    "object_type": "juicing_orange",
     "family": "produce",
     "size_mm": [
       68.0,
@@ -2295,6 +2393,7 @@
   },
   "kefir": {
     "model": "kefir",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       73.0,
@@ -2321,6 +2420,7 @@
   },
   "ketchup": {
     "model": "ketchup",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       71.0,
@@ -2340,6 +2440,7 @@
   },
   "ketchup_squeeze_bottle": {
     "model": "ketchup_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       62.0,
@@ -2364,6 +2465,7 @@
   },
   "kitchen_towel": {
     "model": "kitchen_towel",
+    "object_type": null,
     "family": "linens",
     "size_mm": [
       192.0,
@@ -2384,6 +2486,7 @@
   },
   "kiwi": {
     "model": "kiwi",
+    "object_type": "kiwi",
     "family": "produce",
     "size_mm": [
       53.0,
@@ -2421,6 +2524,7 @@
   },
   "kohlrabi": {
     "model": "kohlrabi",
+    "object_type": "kohlrabi",
     "family": "produce",
     "size_mm": [
       90.0,
@@ -2458,6 +2562,7 @@
   },
   "lasagna_box": {
     "model": "lasagna_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       101.0,
@@ -2482,6 +2587,7 @@
   },
   "latte_bowl": {
     "model": "latte_bowl",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       120.0,
@@ -2517,6 +2623,7 @@
   },
   "latte_cup": {
     "model": "latte_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       99.0,
@@ -2536,6 +2643,7 @@
   },
   "lemon_zester": {
     "model": "lemon_zester",
+    "object_type": null,
     "family": "food_prep",
     "size_mm": [
       32.0,
@@ -2556,6 +2664,7 @@
   },
   "lemonade_carton_60mm": {
     "model": "lemonade_carton_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -2577,6 +2686,7 @@
   },
   "lentil_soup_tin": {
     "model": "lentil_soup_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       83.0,
@@ -2601,6 +2711,7 @@
   },
   "lime": {
     "model": "lime",
+    "object_type": "lime",
     "family": "produce",
     "size_mm": [
       54.0,
@@ -2630,6 +2741,7 @@
   },
   "lunchbox": {
     "model": "lunchbox",
+    "object_type": null,
     "family": "household",
     "size_mm": [
       186.0,
@@ -2645,6 +2757,7 @@
   },
   "macaroni_box": {
     "model": "macaroni_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       104.0,
@@ -2669,6 +2782,7 @@
   },
   "marmalade_jar_76mm": {
     "model": "marmalade_jar_76mm",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       76.0,
@@ -2684,6 +2798,7 @@
   },
   "matcha_chawan": {
     "model": "matcha_chawan",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       130.0,
@@ -2723,6 +2838,7 @@
   },
   "matcha_tin_76mm": {
     "model": "matcha_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -2738,6 +2854,7 @@
   },
   "mayonnaise_squeeze_bottle": {
     "model": "mayonnaise_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       74.0,
@@ -2762,6 +2879,7 @@
   },
   "mercer_m35112": {
     "model": "mercer_m35112",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       51.0,
@@ -2786,6 +2904,7 @@
   },
   "mustard_jar_76mm": {
     "model": "mustard_jar_76mm",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       76.0,
@@ -2801,6 +2920,7 @@
   },
   "mustard_squeeze_bottle": {
     "model": "mustard_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       55.0,
@@ -2825,6 +2945,7 @@
   },
   "napkin": {
     "model": "napkin",
+    "object_type": null,
     "family": "linens",
     "size_mm": [
       164.0,
@@ -2845,6 +2966,7 @@
   },
   "noodle_box_85mm": {
     "model": "noodle_box_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -2865,6 +2987,7 @@
   },
   "nut_butter": {
     "model": "nut_butter",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       91.0,
@@ -2884,6 +3007,7 @@
   },
   "oat_milk": {
     "model": "oat_milk",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       76.0,
@@ -2909,6 +3033,7 @@
   },
   "olive_oil": {
     "model": "olive_oil",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       78.0,
@@ -2928,6 +3053,7 @@
   },
   "olives_tin": {
     "model": "olives_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       65.0,
@@ -2952,6 +3078,7 @@
   },
   "orange_juice": {
     "model": "orange_juice",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       88.0,
@@ -2973,6 +3100,7 @@
   },
   "oxo_11280100": {
     "model": "oxo_11280100",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       57.0,
@@ -2997,6 +3125,7 @@
   },
   "oxo_11281100": {
     "model": "oxo_11281100",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       68.0,
@@ -3021,6 +3150,7 @@
   },
   "oxo_y_peeler": {
     "model": "oxo_y_peeler",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       76.0,
@@ -3046,6 +3176,7 @@
   },
   "passion_fruit": {
     "model": "passion_fruit",
+    "object_type": "passion_fruit",
     "family": "produce",
     "size_mm": [
       51.0,
@@ -3083,6 +3214,7 @@
   },
   "pasta_box": {
     "model": "pasta_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       86.0,
@@ -3107,6 +3239,7 @@
   },
   "pasta_plate": {
     "model": "pasta_plate",
+    "object_type": null,
     "family": "dishes",
     "size_mm": [
       233.0,
@@ -3126,6 +3259,7 @@
   },
   "pasta_sauce": {
     "model": "pasta_sauce",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       82.0,
@@ -3145,6 +3279,7 @@
   },
   "pasta_server": {
     "model": "pasta_server",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       56.0,
@@ -3166,6 +3301,7 @@
   },
   "pbr_aftonhaj_shaker": {
     "model": "pbr_aftonhaj_shaker",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       38.0,
@@ -3202,6 +3338,7 @@
   },
   "pbr_aftonhaj_swing_tin": {
     "model": "pbr_aftonhaj_swing_tin",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       127.51,
@@ -3238,6 +3375,7 @@
   },
   "pbr_annons_lidded_pot": {
     "model": "pbr_annons_lidded_pot",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       318.99,
@@ -3274,6 +3412,7 @@
   },
   "pbr_balloon_whisk": {
     "model": "pbr_balloon_whisk",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       69.28,
@@ -3310,6 +3449,7 @@
   },
   "pbr_banana": {
     "model": "pbr_banana",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       209.0,
@@ -3346,6 +3486,7 @@
   },
   "pbr_beef_steak": {
     "model": "pbr_beef_steak",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       175.0,
@@ -3382,6 +3523,7 @@
   },
   "pbr_bell_pepper": {
     "model": "pbr_bell_pepper",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       84.0,
@@ -3418,6 +3560,7 @@
   },
   "pbr_blomning_coffee_tin": {
     "model": "pbr_blomning_coffee_tin",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       102.0,
@@ -3454,6 +3597,7 @@
   },
   "pbr_broccoli": {
     "model": "pbr_broccoli",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       147.58,
@@ -3490,6 +3634,7 @@
   },
   "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink": {
     "model": "pbr_burlap_barrel_cinnamon_cardamom_ginger_spiced_sprink",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       90.3,
@@ -3526,6 +3671,7 @@
   },
   "pbr_burlap_barrel_cinnamon_extract": {
     "model": "pbr_burlap_barrel_cinnamon_extract",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       92.5,
@@ -3562,6 +3708,7 @@
   },
   "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey": {
     "model": "pbr_burlap_barrel_cinnamon_vanilla_spiced_honey",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       90.3,
@@ -3598,6 +3745,7 @@
   },
   "pbr_burlap_barrel_pumpkin_spice_sugar": {
     "model": "pbr_burlap_barrel_pumpkin_spice_sugar",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       90.3,
@@ -3634,6 +3782,7 @@
   },
   "pbr_butter_stick": {
     "model": "pbr_butter_stick",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       150.0,
@@ -3670,6 +3819,7 @@
   },
   "pbr_carrot": {
     "model": "pbr_carrot",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       209.3,
@@ -3706,6 +3856,7 @@
   },
   "pbr_cast_iron_skillet": {
     "model": "pbr_cast_iron_skillet",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       409.4,
@@ -3755,6 +3906,7 @@
   },
   "pbr_cauliflower": {
     "model": "pbr_cauliflower",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       165.25,
@@ -3791,6 +3943,7 @@
   },
   "pbr_cheese_wedge": {
     "model": "pbr_cheese_wedge",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       133.0,
@@ -3827,6 +3980,7 @@
   },
   "pbr_cholula_cochinita_pibil_cooking_sauce": {
     "model": "pbr_cholula_cochinita_pibil_cooking_sauce",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       51.3,
@@ -3863,6 +4017,7 @@
   },
   "pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz": {
     "model": "pbr_cholula_mild_guajillo_hot_sauce_5_0_fl_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       41.3,
@@ -3899,6 +4054,7 @@
   },
   "pbr_cholula_mild_salsa_12_0_oz": {
     "model": "pbr_cholula_mild_salsa_12_0_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       80.6,
@@ -3935,6 +4091,7 @@
   },
   "pbr_citronhaj_oil_pourer": {
     "model": "pbr_citronhaj_oil_pourer",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       40.0,
@@ -3971,6 +4128,7 @@
   },
   "pbr_citronhaj_spice_bottle": {
     "model": "pbr_citronhaj_spice_bottle",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       40.4,
@@ -4007,6 +4165,7 @@
   },
   "pbr_citronhaj_spice_jar": {
     "model": "pbr_citronhaj_spice_jar",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       76.0,
@@ -4043,6 +4202,7 @@
   },
   "pbr_citronhaj_spice_mill": {
     "model": "pbr_citronhaj_spice_mill",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       54.0,
@@ -4079,6 +4239,7 @@
   },
   "pbr_citronhaj_sugar_pourer": {
     "model": "pbr_citronhaj_sugar_pourer",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       68.4,
@@ -4115,6 +4276,7 @@
   },
   "pbr_coconut": {
     "model": "pbr_coconut",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       122.0,
@@ -4151,6 +4313,7 @@
   },
   "pbr_colander": {
     "model": "pbr_colander",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       312.8,
@@ -4187,6 +4350,7 @@
   },
   "pbr_cucumber": {
     "model": "pbr_cucumber",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       289.0,
@@ -4223,6 +4387,7 @@
   },
   "pbr_eklatera_black_jar": {
     "model": "pbr_eklatera_black_jar",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       103.22,
@@ -4259,6 +4424,7 @@
   },
   "pbr_enameled_dutch_oven": {
     "model": "pbr_enameled_dutch_oven",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       364.25,
@@ -4295,6 +4461,7 @@
   },
   "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0": {
     "model": "pbr_frank_s_redhot_original_cayenne_pepper_hot_sauce_5_0",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       42.6,
@@ -4331,6 +4498,7 @@
   },
   "pbr_frying_pan": {
     "model": "pbr_frying_pan",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       560.0,
@@ -4381,6 +4549,7 @@
   },
   "pbr_garlic_press": {
     "model": "pbr_garlic_press",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       42.0,
@@ -4417,6 +4586,7 @@
   },
   "pbr_ginger": {
     "model": "pbr_ginger",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       137.0,
@@ -4453,6 +4623,7 @@
   },
   "pbr_guldfisk_spice_jar": {
     "model": "pbr_guldfisk_spice_jar",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       56.0,
@@ -4489,6 +4660,7 @@
   },
   "pbr_havsgadda_ribbed_bowl": {
     "model": "pbr_havsgadda_ribbed_bowl",
+    "object_type": "bowl",
     "family": "dining_service",
     "size_mm": [
       116.05,
@@ -4525,6 +4697,7 @@
   },
   "pbr_ikea_365_hjalte_soup_ladle": {
     "model": "pbr_ikea_365_hjalte_soup_ladle",
+    "object_type": null,
     "family": "cooking_tools",
     "size_mm": [
       92.0,
@@ -4561,6 +4734,7 @@
   },
   "pbr_ikea_365_ihardig_pepper_mill": {
     "model": "pbr_ikea_365_ihardig_pepper_mill",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       50.0,
@@ -4597,6 +4771,7 @@
   },
   "pbr_ikea_365_saucepan": {
     "model": "pbr_ikea_365_saucepan",
+    "object_type": null,
     "family": "cooking_tools",
     "size_mm": [
       370.88,
@@ -4633,6 +4808,7 @@
   },
   "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda": {
     "model": "pbr_jones_soda_pop_jones_mixed_berry_kiwi_prebiotic_soda",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       60.4,
@@ -4669,6 +4845,7 @@
   },
   "pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12": {
     "model": "pbr_jones_soda_pop_jones_orange_cream_prebiotic_soda_12",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       60.4,
@@ -4705,6 +4882,7 @@
   },
   "pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda": {
     "model": "pbr_jones_soda_pop_jones_pineapple_ginger_prebiotic_soda",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       60.2,
@@ -4741,6 +4919,7 @@
   },
   "pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot": {
     "model": "pbr_jones_soda_pop_jones_strawberry_passionfruit_prebiot",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       60.4,
@@ -4777,6 +4956,7 @@
   },
   "pbr_kitchen_shears": {
     "model": "pbr_kitchen_shears",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       97.0,
@@ -4813,6 +4993,7 @@
   },
   "pbr_klippfisk_frying_pan": {
     "model": "pbr_klippfisk_frying_pan",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       493.5,
@@ -4849,6 +5030,7 @@
   },
   "pbr_klippfisk_saucepan": {
     "model": "pbr_klippfisk_saucepan",
+    "object_type": null,
     "family": "cooking_tools",
     "size_mm": [
       427.88,
@@ -4885,6 +5067,7 @@
   },
   "pbr_knorrhane_cooking_spoon": {
     "model": "pbr_knorrhane_cooking_spoon",
+    "object_type": null,
     "family": "cooking_tools",
     "size_mm": [
       60.0,
@@ -4921,6 +5104,7 @@
   },
   "pbr_knorrhane_spoon": {
     "model": "pbr_knorrhane_spoon",
+    "object_type": null,
     "family": "cooking_tools",
     "size_mm": [
       78.0,
@@ -4957,6 +5141,7 @@
   },
   "pbr_lawry_s_hot_seasoned_salt_3_5_oz": {
     "model": "pbr_lawry_s_hot_seasoned_salt_3_5_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       46.4,
@@ -4993,6 +5178,7 @@
   },
   "pbr_lawry_s_salt_free_17_seasoning_20_0_oz": {
     "model": "pbr_lawry_s_salt_free_17_seasoning_20_0_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       72.2,
@@ -5029,6 +5215,7 @@
   },
   "pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz": {
     "model": "pbr_lawry_s_salt_free_garlic_herb_seasoning_20_0_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       72.2,
@@ -5065,6 +5252,7 @@
   },
   "pbr_lawry_s_seasoned_pepper_10_3_oz": {
     "model": "pbr_lawry_s_seasoned_pepper_10_3_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       60.2,
@@ -5101,6 +5289,7 @@
   },
   "pbr_mango": {
     "model": "pbr_mango",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       89.0,
@@ -5137,6 +5326,7 @@
   },
   "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz": {
     "model": "pbr_mccormick_culinary_black_peppercorn_grinder_1_24_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       32.1,
@@ -5173,6 +5363,7 @@
   },
   "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz": {
     "model": "pbr_mccormick_culinary_ground_ancho_chile_pepper_16_0_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       67.5,
@@ -5209,6 +5400,7 @@
   },
   "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz": {
     "model": "pbr_mccormick_culinary_ground_cayenne_pepper_14_0_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       64.7,
@@ -5245,6 +5437,7 @@
   },
   "pbr_mccormick_culinary_imitation_banana_extract_16_0_fl": {
     "model": "pbr_mccormick_culinary_imitation_banana_extract_16_0_fl",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       68.7,
@@ -5281,6 +5474,7 @@
   },
   "pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl": {
     "model": "pbr_mccormick_culinary_imitation_coconut_extract_16_0_fl",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       68.0,
@@ -5317,6 +5511,7 @@
   },
   "pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl": {
     "model": "pbr_mccormick_culinary_imitation_vanilla_flavor_16_0_fl",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       68.4,
@@ -5353,6 +5548,7 @@
   },
   "pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz": {
     "model": "pbr_mccormick_culinary_pure_anise_extract_16_0_fl_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       68.1,
@@ -5389,6 +5585,7 @@
   },
   "pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz": {
     "model": "pbr_mccormick_culinary_pure_orange_extract_16_0_fl_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       68.6,
@@ -5425,6 +5622,7 @@
   },
   "pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz": {
     "model": "pbr_mccormick_culinary_pure_vanilla_extract_16_0_fl_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       68.6,
@@ -5461,6 +5659,7 @@
   },
   "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz": {
     "model": "pbr_mccormick_culinary_sea_salt_grinder_2_12_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       37.7,
@@ -5497,6 +5696,7 @@
   },
   "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz": {
     "model": "pbr_mccormick_gourmet_fleur_de_sel_salt_2_5_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       41.1,
@@ -5533,6 +5733,7 @@
   },
   "pbr_middagsmat_steel_saucepan": {
     "model": "pbr_middagsmat_steel_saucepan",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       393.5,
@@ -5569,6 +5770,7 @@
   },
   "pbr_momofuku_chili_crunch_sauce": {
     "model": "pbr_momofuku_chili_crunch_sauce",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       87.1,
@@ -5605,6 +5807,7 @@
   },
   "pbr_momofuku_miso_ginger_sauce": {
     "model": "pbr_momofuku_miso_ginger_sauce",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       87.1,
@@ -5641,6 +5844,7 @@
   },
   "pbr_momofuku_momoyaki_sauce": {
     "model": "pbr_momofuku_momoyaki_sauce",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       87.1,
@@ -5677,6 +5881,7 @@
   },
   "pbr_momofuku_sweet_sour_sauce": {
     "model": "pbr_momofuku_sweet_sour_sauce",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       87.1,
@@ -5713,6 +5918,7 @@
   },
   "pbr_momofuku_sweet_spicy_sauce": {
     "model": "pbr_momofuku_sweet_spicy_sauce",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       87.1,
@@ -5749,6 +5955,7 @@
   },
   "pbr_old_bay_hot_sauce_5_0_oz": {
     "model": "pbr_old_bay_hot_sauce_5_0_oz",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       41.6,
@@ -5785,6 +5992,7 @@
   },
   "pbr_olipop_caramel_apple": {
     "model": "pbr_olipop_caramel_apple",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.6,
@@ -5821,6 +6029,7 @@
   },
   "pbr_olipop_cherry_cola": {
     "model": "pbr_olipop_cherry_cola",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.5,
@@ -5857,6 +6066,7 @@
   },
   "pbr_olipop_citrus_rush": {
     "model": "pbr_olipop_citrus_rush",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.5,
@@ -5893,6 +6103,7 @@
   },
   "pbr_olipop_classic_grape": {
     "model": "pbr_olipop_classic_grape",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.9,
@@ -5929,6 +6140,7 @@
   },
   "pbr_olipop_classic_root_beer": {
     "model": "pbr_olipop_classic_root_beer",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.5,
@@ -5965,6 +6177,7 @@
   },
   "pbr_olipop_cream_soda": {
     "model": "pbr_olipop_cream_soda",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.5,
@@ -6001,6 +6214,7 @@
   },
   "pbr_olipop_crisp_apple": {
     "model": "pbr_olipop_crisp_apple",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.9,
@@ -6037,6 +6251,7 @@
   },
   "pbr_olipop_ginger_ale": {
     "model": "pbr_olipop_ginger_ale",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.9,
@@ -6073,6 +6288,7 @@
   },
   "pbr_olipop_lemon_lime": {
     "model": "pbr_olipop_lemon_lime",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.6,
@@ -6109,6 +6325,7 @@
   },
   "pbr_olipop_orange_cream": {
     "model": "pbr_olipop_orange_cream",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.9,
@@ -6145,6 +6362,7 @@
   },
   "pbr_olipop_pomegranate_sparkle": {
     "model": "pbr_olipop_pomegranate_sparkle",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.5,
@@ -6181,6 +6399,7 @@
   },
   "pbr_olipop_raspberry_sherbet": {
     "model": "pbr_olipop_raspberry_sherbet",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.5,
@@ -6217,6 +6436,7 @@
   },
   "pbr_olipop_strawberry_vanilla": {
     "model": "pbr_olipop_strawberry_vanilla",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.9,
@@ -6253,6 +6473,7 @@
   },
   "pbr_olipop_vintage_cola": {
     "model": "pbr_olipop_vintage_cola",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       65.9,
@@ -6289,6 +6510,7 @@
   },
   "pbr_plats_steel_shaker": {
     "model": "pbr_plats_steel_shaker",
+    "object_type": null,
     "family": "food_keepers",
     "size_mm": [
       25.0,
@@ -6325,6 +6547,7 @@
   },
   "pbr_potato": {
     "model": "pbr_potato",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       114.0,
@@ -6361,6 +6584,7 @@
   },
   "pbr_raaka_apple_chai": {
     "model": "pbr_raaka_apple_chai",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       70.0,
@@ -6397,6 +6621,7 @@
   },
   "pbr_raaka_bananas_foster": {
     "model": "pbr_raaka_bananas_foster",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       71.3,
@@ -6433,6 +6658,7 @@
   },
   "pbr_raaka_bourbon_cask_aged": {
     "model": "pbr_raaka_bourbon_cask_aged",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       71.3,
@@ -6469,6 +6695,7 @@
   },
   "pbr_raaka_double_chocolate_chip": {
     "model": "pbr_raaka_double_chocolate_chip",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       69.1,
@@ -6505,6 +6732,7 @@
   },
   "pbr_raaka_maple_date_oat": {
     "model": "pbr_raaka_maple_date_oat",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       69.5,
@@ -6541,6 +6769,7 @@
   },
   "pbr_raaka_raspberry_waffle_crunch": {
     "model": "pbr_raaka_raspberry_waffle_crunch",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       71.1,
@@ -6577,6 +6806,7 @@
   },
   "pbr_raaka_strawberry_cream": {
     "model": "pbr_raaka_strawberry_cream",
+    "object_type": null,
     "family": "packaged_groceries",
     "size_mm": [
       70.6,
@@ -6613,6 +6843,7 @@
   },
   "pbr_serving_tongs": {
     "model": "pbr_serving_tongs",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       78.0,
@@ -6649,6 +6880,7 @@
   },
   "pbr_silicone_spatula": {
     "model": "pbr_silicone_spatula",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       56.0,
@@ -6685,6 +6917,7 @@
   },
   "pbr_stainless_stockpot": {
     "model": "pbr_stainless_stockpot",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       396.99,
@@ -6721,6 +6954,7 @@
   },
   "pbr_steel_wok": {
     "model": "pbr_steel_wok",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       580.0,
@@ -6769,8 +7003,46 @@
       "source": "https://www.ikea.com/us/en/p/ikea-365-wok-stainless-steel-non-stick-coating-70580717/"
     }
   },
+  "pbr_svampig_sponge": {
+    "model": "pbr_svampig_sponge",
+    "object_type": "dish_sponge",
+    "family": "cleaning_equipment",
+    "size_mm": [
+      111.0,
+      70.0,
+      20.5
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 10.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [],
+    "grip_width_mm": 111.0,
+    "grip_height_mm": 9.0,
+    "grip_points_mm": [
+      [
+        -55.5,
+        0.0,
+        9.0
+      ],
+      [
+        55.5,
+        0.0,
+        9.0
+      ]
+    ],
+    "example": {
+      "name": "IKEA SVAMPIG Sponge",
+      "source": "https://www.ikea.com/us/en/p/svampig-sponge-gray-green-10595439/"
+    }
+  },
   "pbr_sweet_corn": {
     "model": "pbr_sweet_corn",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       49.0,
@@ -6807,6 +7079,7 @@
   },
   "pbr_sweet_potato": {
     "model": "pbr_sweet_potato",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       174.0,
@@ -6843,6 +7116,7 @@
   },
   "pbr_swivel_peeler": {
     "model": "pbr_swivel_peeler",
+    "object_type": null,
     "family": "kitchen_essentials",
     "size_mm": [
       28.8,
@@ -6879,6 +7153,7 @@
   },
   "pbr_vardagen_casserole": {
     "model": "pbr_vardagen_casserole",
+    "object_type": null,
     "family": "cook_and_serve",
     "size_mm": [
       346.99,
@@ -6915,6 +7190,7 @@
   },
   "pbr_whole_chicken": {
     "model": "pbr_whole_chicken",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       223.0,
@@ -6951,6 +7227,7 @@
   },
   "pbr_whole_fish": {
     "model": "pbr_whole_fish",
+    "object_type": null,
     "family": "market_food",
     "size_mm": [
       303.2,
@@ -6987,6 +7264,7 @@
   },
   "peach": {
     "model": "peach",
+    "object_type": "peach",
     "family": "produce",
     "size_mm": [
       76.0,
@@ -7002,6 +7280,7 @@
   },
   "peach_nectar_60mm": {
     "model": "peach_nectar_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -7023,6 +7302,7 @@
   },
   "peach_tin_76mm": {
     "model": "peach_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -7038,6 +7318,7 @@
   },
   "peanut_butter_jar": {
     "model": "peanut_butter_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       82.0,
@@ -7062,6 +7343,7 @@
   },
   "pear": {
     "model": "pear",
+    "object_type": "pear",
     "family": "produce",
     "size_mm": [
       78.0,
@@ -7077,6 +7359,7 @@
   },
   "pepper_jar": {
     "model": "pepper_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       49.0,
@@ -7101,6 +7384,7 @@
   },
   "persimmon": {
     "model": "persimmon",
+    "object_type": "persimmon",
     "family": "produce",
     "size_mm": [
       84.0,
@@ -7116,6 +7400,7 @@
   },
   "pesto_jar_76mm": {
     "model": "pesto_jar_76mm",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       76.0,
@@ -7131,6 +7416,7 @@
   },
   "picardie_1038": {
     "model": "picardie_1038",
+    "object_type": null,
     "family": "table_glassware",
     "size_mm": [
       90.0,
@@ -7156,6 +7442,7 @@
   },
   "picardie_3": {
     "model": "picardie_3",
+    "object_type": null,
     "family": "table_glassware",
     "size_mm": [
       65.0,
@@ -7181,6 +7468,7 @@
   },
   "picardie_438": {
     "model": "picardie_438",
+    "object_type": null,
     "family": "table_glassware",
     "size_mm": [
       70.0,
@@ -7206,6 +7494,7 @@
   },
   "picardie_675": {
     "model": "picardie_675",
+    "object_type": null,
     "family": "table_glassware",
     "size_mm": [
       81.0,
@@ -7231,6 +7520,7 @@
   },
   "picardie_gray": {
     "model": "picardie_gray",
+    "object_type": null,
     "family": "table_glassware",
     "size_mm": [
       87.0,
@@ -7256,6 +7546,7 @@
   },
   "picardie_highball": {
     "model": "picardie_highball",
+    "object_type": null,
     "family": "table_glassware",
     "size_mm": [
       94.0,
@@ -7281,6 +7572,7 @@
   },
   "pickle_jar": {
     "model": "pickle_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       94.0,
@@ -7300,6 +7592,7 @@
   },
   "pickled_onions_jar": {
     "model": "pickled_onions_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       85.0,
@@ -7324,6 +7617,7 @@
   },
   "pie_server": {
     "model": "pie_server",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       66.0,
@@ -7348,6 +7642,7 @@
   },
   "pineapple_juice": {
     "model": "pineapple_juice",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       86.0,
@@ -7374,6 +7669,7 @@
   },
   "pineapple_tin": {
     "model": "pineapple_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       87.0,
@@ -7398,6 +7694,7 @@
   },
   "pizza_wheel": {
     "model": "pizza_wheel",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       101.6,
@@ -7423,6 +7720,7 @@
   },
   "plate": {
     "model": "plate",
+    "object_type": "plate",
     "family": "household",
     "size_mm": [
       212.0,
@@ -7438,6 +7736,7 @@
   },
   "plum": {
     "model": "plum",
+    "object_type": "plum",
     "family": "produce",
     "size_mm": [
       59.0,
@@ -7467,6 +7766,7 @@
   },
   "pomegranate": {
     "model": "pomegranate",
+    "object_type": "pomegranate",
     "family": "produce",
     "size_mm": [
       88.0,
@@ -7504,6 +7804,7 @@
   },
   "porcelain_demitasse": {
     "model": "porcelain_demitasse",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       56.0,
@@ -7540,6 +7841,7 @@
   },
   "pudding_mix_box": {
     "model": "pudding_mix_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       110.0,
@@ -7564,6 +7866,7 @@
   },
   "radish": {
     "model": "radish",
+    "object_type": "radish",
     "family": "produce",
     "size_mm": [
       32.0,
@@ -7601,6 +7904,7 @@
   },
   "ramekin": {
     "model": "ramekin",
+    "object_type": "ramekin",
     "family": "dishes",
     "size_mm": [
       94.0,
@@ -7620,6 +7924,7 @@
   },
   "red_onion": {
     "model": "red_onion",
+    "object_type": "red_onion",
     "family": "produce",
     "size_mm": [
       76.0,
@@ -7657,6 +7962,7 @@
   },
   "relish_jar_76mm": {
     "model": "relish_jar_76mm",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       76.0,
@@ -7672,6 +7978,7 @@
   },
   "rice_bowl": {
     "model": "rice_bowl",
+    "object_type": "bowl",
     "family": "dishes",
     "size_mm": [
       122.0,
@@ -7691,6 +7998,7 @@
   },
   "rice_box": {
     "model": "rice_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       111.0,
@@ -7715,6 +8023,7 @@
   },
   "rice_cereal_85mm": {
     "model": "rice_cereal_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -7735,6 +8044,7 @@
   },
   "rice_milk_60mm": {
     "model": "rice_milk_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -7756,6 +8066,7 @@
   },
   "rubbermaid_fg1962": {
     "model": "rubbermaid_fg1962",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       49.0,
@@ -7780,6 +8091,7 @@
   },
   "salad_bowl": {
     "model": "salad_bowl",
+    "object_type": "bowl",
     "family": "dishes",
     "size_mm": [
       242.0,
@@ -7799,6 +8111,7 @@
   },
   "salad_dressing_50mm": {
     "model": "salad_dressing_50mm",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       50.0,
@@ -7814,6 +8127,7 @@
   },
   "salad_paddle": {
     "model": "salad_paddle",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       74.0,
@@ -7833,6 +8147,7 @@
   },
   "salad_tomato": {
     "model": "salad_tomato",
+    "object_type": "tomato",
     "family": "produce",
     "size_mm": [
       60.0,
@@ -7868,6 +8183,7 @@
   },
   "salmon_tin_76mm": {
     "model": "salmon_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -7883,6 +8199,7 @@
   },
   "salsa_jar_76mm": {
     "model": "salsa_jar_76mm",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       76.0,
@@ -7898,6 +8215,7 @@
   },
   "salt_box": {
     "model": "salt_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       94.0,
@@ -7922,6 +8240,7 @@
   },
   "salt_jar": {
     "model": "salt_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       65.0,
@@ -7941,6 +8260,7 @@
   },
   "sample_cup": {
     "model": "sample_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       52.0,
@@ -7960,6 +8280,7 @@
   },
   "sardine_tin_76mm": {
     "model": "sardine_tin_76mm",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -7975,6 +8296,7 @@
   },
   "satsuma": {
     "model": "satsuma",
+    "object_type": "satsuma",
     "family": "produce",
     "size_mm": [
       66.0,
@@ -8012,6 +8334,7 @@
   },
   "sauce_dish": {
     "model": "sauce_dish",
+    "object_type": null,
     "family": "dishes",
     "size_mm": [
       86.0,
@@ -8031,6 +8354,7 @@
   },
   "saucepan": {
     "model": "saucepan",
+    "object_type": null,
     "family": "serving",
     "size_mm": [
       350.0,
@@ -8052,6 +8376,7 @@
   },
   "saucer": {
     "model": "saucer",
+    "object_type": null,
     "family": "dishes",
     "size_mm": [
       138.0,
@@ -8071,6 +8396,7 @@
   },
   "scan_45oz_ramekin_asst_deep_colors": {
     "model": "scan_45oz_ramekin_asst_deep_colors",
+    "object_type": "ramekin",
     "family": "captured_kitchen",
     "size_mm": [
       89.71,
@@ -8103,6 +8429,7 @@
   },
   "scan_ace_coffee_mug_kristen_16_oz_cup": {
     "model": "scan_ace_coffee_mug_kristen_16_oz_cup",
+    "object_type": "mug",
     "family": "captured_kitchen",
     "size_mm": [
       126.32,
@@ -8135,6 +8462,7 @@
   },
   "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup": {
     "model": "scan_bia_porcelain_ramekin_with_glazed_rim_35_45_oz_cup",
+    "object_type": "ramekin",
     "family": "captured_kitchen",
     "size_mm": [
       88.68,
@@ -8165,8 +8493,44 @@
       "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup"
     }
   },
+  "scan_big_o_sponges_assorted_cellulose_12_pack": {
+    "model": "scan_big_o_sponges_assorted_cellulose_12_pack",
+    "object_type": "dish_sponge",
+    "family": "captured_housewares",
+    "size_mm": [
+      70.15,
+      125.75,
+      18.75
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 18.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place"
+    ],
+    "materials": [
+      "cellulose"
+    ],
+    "scan": {
+      "name": "Big O cellulose sponge (single)",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Big_O_Sponges_Assorted_Cellulose_12_pack",
+      "credit": "Google LLC",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "ac5c420c920e4bea5885b2b9f6b48a8ffe6c201d933d9479a53719f5d5efc088",
+      "pack": "objects06",
+      "contact": "solid_box"
+    },
+    "example": {
+      "name": "Big O Sponges Assorted Cellulose 12 pack",
+      "source": "https://app.gazebosim.org/GoogleResearch/fuel/models/Big_O_Sponges_Assorted_Cellulose_12_pack"
+    }
+  },
   "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total": {
     "model": "scan_black_forest_fruit_snacks_juicy_filled_centers_10_pouches_9_oz_total",
+    "object_type": "packaged_snack",
     "family": "captured_pantry",
     "size_mm": [
       212.09,
@@ -8199,6 +8563,7 @@
   },
   "scan_chef_style_round_cake_pan_9_inch_pan": {
     "model": "scan_chef_style_round_cake_pan_9_inch_pan",
+    "object_type": "cake_pan",
     "family": "captured_kitchen",
     "size_mm": [
       245.86,
@@ -8231,6 +8596,7 @@
   },
   "scan_cole_hardware_bowl_scirocco_yellowblue": {
     "model": "scan_cole_hardware_bowl_scirocco_yellowblue",
+    "object_type": "bowl",
     "family": "captured_kitchen",
     "size_mm": [
       113.49,
@@ -8263,6 +8629,7 @@
   },
   "scan_cole_hardware_butter_dish_square_red": {
     "model": "scan_cole_hardware_butter_dish_square_red",
+    "object_type": "butter_dish",
     "family": "captured_kitchen",
     "size_mm": [
       114.9,
@@ -8295,6 +8662,7 @@
   },
   "scan_cole_hardware_mug_classic_blue": {
     "model": "scan_cole_hardware_mug_classic_blue",
+    "object_type": "mug",
     "family": "captured_kitchen",
     "size_mm": [
       165.66,
@@ -8327,6 +8695,7 @@
   },
   "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g": {
     "model": "scan_don_franciscos_gourmet_coffee_medium_decaf_100_colombian_12_oz_340_g",
+    "object_type": "packaged_coffee",
     "family": "captured_pantry",
     "size_mm": [
       103.06,
@@ -8359,6 +8728,7 @@
   },
   "scan_nescafe_16count_dolce_gusto_cappuccino_capsules": {
     "model": "scan_nescafe_16count_dolce_gusto_cappuccino_capsules",
+    "object_type": "packaged_coffee",
     "family": "captured_pantry",
     "size_mm": [
       123.78,
@@ -8391,6 +8761,7 @@
   },
   "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g": {
     "model": "scan_nescafe_memento_latte_caramel_8_08_oz_23_g_packets_64_oz_184_g",
+    "object_type": "packaged_coffee",
     "family": "captured_pantry",
     "size_mm": [
       91.87,
@@ -8423,6 +8794,7 @@
   },
   "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct": {
     "model": "scan_nescafe_momento_mocha_specialty_coffee_mix_8_ct",
+    "object_type": "packaged_coffee",
     "family": "captured_pantry",
     "size_mm": [
       91.22,
@@ -8455,6 +8827,7 @@
   },
   "scan_nescafe_nescafe_tc_stks_decaf_6_ct": {
     "model": "scan_nescafe_nescafe_tc_stks_decaf_6_ct",
+    "object_type": "packaged_coffee",
     "family": "captured_pantry",
     "size_mm": [
       80.66,
@@ -8487,6 +8860,7 @@
   },
   "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz": {
     "model": "scan_nescafe_tasters_choice_instant_coffee_decaf_house_blend_light_7_oz",
+    "object_type": "packaged_coffee",
     "family": "captured_pantry",
     "size_mm": [
       96.85,
@@ -8519,6 +8893,7 @@
   },
   "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box": {
     "model": "scan_nestl_crunch_girl_scouts_cookie_flavors_caramel_coconut_78_oz_box",
+    "object_type": "packaged_snack",
     "family": "captured_pantry",
     "size_mm": [
       139.47,
@@ -8551,6 +8926,7 @@
   },
   "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz": {
     "model": "scan_nestle_carnation_cinnamon_coffeecake_kit_1913oz",
+    "object_type": "baking_mix",
     "family": "captured_pantry",
     "size_mm": [
       149.75,
@@ -8583,6 +8959,7 @@
   },
   "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister": {
     "model": "scan_nestle_nesquik_chocolate_powder_flavored_milk_additive_109_oz_canister",
+    "object_type": "chocolate_drink_mix",
     "family": "captured_pantry",
     "size_mm": [
       62.21,
@@ -8615,6 +8992,7 @@
   },
   "scan_nestle_raisinets_milk_chocolate_35_oz_992_g": {
     "model": "scan_nestle_raisinets_milk_chocolate_35_oz_992_g",
+    "object_type": "packaged_snack",
     "family": "captured_pantry",
     "size_mm": [
       162.13,
@@ -8647,6 +9025,7 @@
   },
   "scan_now_designs_bowl_akita_black": {
     "model": "scan_now_designs_bowl_akita_black",
+    "object_type": "bowl",
     "family": "captured_kitchen",
     "size_mm": [
       159.68,
@@ -8679,6 +9058,7 @@
   },
   "scan_room_essentials_bowl_turquiose": {
     "model": "scan_room_essentials_bowl_turquiose",
+    "object_type": "bowl",
     "family": "captured_kitchen",
     "size_mm": [
       156.89,
@@ -8711,6 +9091,7 @@
   },
   "scan_room_essentials_mug_white_yellow": {
     "model": "scan_room_essentials_mug_white_yellow",
+    "object_type": "mug",
     "family": "captured_kitchen",
     "size_mm": [
       136.84,
@@ -8743,6 +9124,7 @@
   },
   "scan_room_essentials_salad_plate_turquoise": {
     "model": "scan_room_essentials_salad_plate_turquoise",
+    "object_type": "plate",
     "family": "captured_kitchen",
     "size_mm": [
       221.91,
@@ -8775,6 +9157,7 @@
   },
   "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count": {
     "model": "scan_swiss_miss_hot_cocoa_kcups_milk_chocolate_12_count",
+    "object_type": "chocolate_drink_mix",
     "family": "captured_pantry",
     "size_mm": [
       150.84,
@@ -8807,6 +9190,7 @@
   },
   "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count": {
     "model": "scan_the_coffee_bean_tea_leaf_kcup_packs_jasmine_green_tea_16_count",
+    "object_type": "packaged_tea",
     "family": "captured_pantry",
     "size_mm": [
       150.36,
@@ -8839,6 +9223,7 @@
   },
   "scan_threshold_bead_cereal_bowl_white": {
     "model": "scan_threshold_bead_cereal_bowl_white",
+    "object_type": "bowl",
     "family": "captured_kitchen",
     "size_mm": [
       169.76,
@@ -8871,6 +9256,7 @@
   },
   "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring": {
     "model": "scan_threshold_bistro_ceramic_dinner_plate_ruby_ring",
+    "object_type": "plate",
     "family": "captured_kitchen",
     "size_mm": [
       274.49,
@@ -8903,6 +9289,7 @@
   },
   "scan_threshold_dinner_plate_square_rim_white_porcelain": {
     "model": "scan_threshold_dinner_plate_square_rim_white_porcelain",
+    "object_type": "plate",
     "family": "captured_kitchen",
     "size_mm": [
       270.96,
@@ -8935,6 +9322,7 @@
   },
   "scan_threshold_porcelain_coffee_mug_all_over_bead_white": {
     "model": "scan_threshold_porcelain_coffee_mug_all_over_bead_white",
+    "object_type": "mug",
     "family": "captured_kitchen",
     "size_mm": [
       130.74,
@@ -8967,6 +9355,7 @@
   },
   "scan_threshold_porcelain_serving_bowl_coupe_white": {
     "model": "scan_threshold_porcelain_serving_bowl_coupe_white",
+    "object_type": "bowl",
     "family": "captured_kitchen",
     "size_mm": [
       208.23,
@@ -8999,6 +9388,7 @@
   },
   "scan_threshold_salad_plate_square_rim_porcelain": {
     "model": "scan_threshold_salad_plate_square_rim_porcelain",
+    "object_type": "plate",
     "family": "captured_kitchen",
     "size_mm": [
       211.95,
@@ -9031,6 +9421,7 @@
   },
   "scan_utana_5_porcelain_ramekin_large": {
     "model": "scan_utana_5_porcelain_ramekin_large",
+    "object_type": "ramekin",
     "family": "captured_kitchen",
     "size_mm": [
       132.5,
@@ -9063,6 +9454,7 @@
   },
   "scan_vans_cereal_honey_nut_crunch_11_oz_box": {
     "model": "scan_vans_cereal_honey_nut_crunch_11_oz_box",
+    "object_type": "breakfast_cereal",
     "family": "captured_pantry",
     "size_mm": [
       202.54,
@@ -9095,6 +9487,7 @@
   },
   "serving_bowl": {
     "model": "serving_bowl",
+    "object_type": "bowl",
     "family": "dishes",
     "size_mm": [
       278.0,
@@ -9114,6 +9507,7 @@
   },
   "sesame_oil_50mm": {
     "model": "sesame_oil_50mm",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       50.0,
@@ -9129,6 +9523,7 @@
   },
   "shallot": {
     "model": "shallot",
+    "object_type": "shallot",
     "family": "produce",
     "size_mm": [
       32.0,
@@ -9166,6 +9561,7 @@
   },
   "side_plate": {
     "model": "side_plate",
+    "object_type": "plate",
     "family": "dishes",
     "size_mm": [
       163.0,
@@ -9185,6 +9581,7 @@
   },
   "slotted_spatula": {
     "model": "slotted_spatula",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       82.0,
@@ -9211,6 +9608,7 @@
   },
   "smoothie_cup": {
     "model": "smoothie_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       104.0,
@@ -9226,6 +9624,7 @@
   },
   "soda_cup": {
     "model": "soda_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       98.0,
@@ -9245,6 +9644,7 @@
   },
   "sorbet_bars": {
     "model": "sorbet_bars",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       194.0,
@@ -9267,6 +9667,7 @@
   },
   "soup_bowl": {
     "model": "soup_bowl",
+    "object_type": "bowl",
     "family": "dishes",
     "size_mm": [
       177.0,
@@ -9286,6 +9687,7 @@
   },
   "soup_mix_85mm": {
     "model": "soup_mix_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -9306,6 +9708,7 @@
   },
   "soup_tin": {
     "model": "soup_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       76.0,
@@ -9325,6 +9728,7 @@
   },
   "soy_milk": {
     "model": "soy_milk",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       73.0,
@@ -9350,6 +9754,7 @@
   },
   "soy_sauce": {
     "model": "soy_sauce",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       58.0,
@@ -9369,6 +9774,7 @@
   },
   "spice_jar": {
     "model": "spice_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       46.0,
@@ -9386,8 +9792,29 @@
       "source": "https://www.mccormick.com/products/mccormick-ground-cumin-1-5-oz"
     }
   },
+  "sponge": {
+    "model": "sponge",
+    "object_type": "dish_sponge",
+    "family": "household",
+    "size_mm": [
+      106.0,
+      70.0,
+      36.0
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 26.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [],
+    "materials": [],
+    "example": {
+      "name": "up&up Non-Scratch Scrub Multi-Surface Sponge",
+      "source": "https://www.target.com/p/-/A-90429481"
+    }
+  },
   "sriracha_squeeze_bottle": {
     "model": "sriracha_squeeze_bottle",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       71.0,
@@ -9412,6 +9839,7 @@
   },
   "steamer_basket": {
     "model": "steamer_basket",
+    "object_type": null,
     "family": "food_storage",
     "size_mm": [
       220.0,
@@ -9439,6 +9867,7 @@
   },
   "steamer_pan": {
     "model": "steamer_pan",
+    "object_type": null,
     "family": "food_storage",
     "size_mm": [
       300.0,
@@ -9465,6 +9894,7 @@
   },
   "strawberry_jam_jar": {
     "model": "strawberry_jam_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       78.0,
@@ -9489,6 +9919,7 @@
   },
   "sugar_box": {
     "model": "sugar_box",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       90.0,
@@ -9513,6 +9944,7 @@
   },
   "sugar_jar": {
     "model": "sugar_jar",
+    "object_type": null,
     "family": "jars",
     "size_mm": [
       112.0,
@@ -9532,6 +9964,7 @@
   },
   "tea_box": {
     "model": "tea_box",
+    "object_type": "packaged_tea",
     "family": "pantry_boxes",
     "size_mm": [
       142.0,
@@ -9556,6 +9989,7 @@
   },
   "tea_cloth": {
     "model": "tea_cloth",
+    "object_type": null,
     "family": "linens",
     "size_mm": [
       177.0,
@@ -9576,6 +10010,7 @@
   },
   "tea_cup": {
     "model": "tea_cup",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       88.0,
@@ -9595,6 +10030,7 @@
   },
   "tea_tin": {
     "model": "tea_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       94.0,
@@ -9614,6 +10050,7 @@
   },
   "teriyaki_sauce_50mm": {
     "model": "teriyaki_sauce_50mm",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       50.0,
@@ -9629,6 +10066,7 @@
   },
   "toast_tongs": {
     "model": "toast_tongs",
+    "object_type": null,
     "family": "cutlery",
     "size_mm": [
       55.0,
@@ -9649,6 +10087,7 @@
   },
   "tofu_pack": {
     "model": "tofu_pack",
+    "object_type": null,
     "family": "chilled_groceries",
     "size_mm": [
       149.0,
@@ -9670,6 +10109,7 @@
   },
   "tomato_juice": {
     "model": "tomato_juice",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       65.0,
@@ -9691,6 +10131,7 @@
   },
   "tomato_soup_tin": {
     "model": "tomato_soup_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       66.0,
@@ -9715,6 +10156,7 @@
   },
   "tumbler": {
     "model": "tumbler",
+    "object_type": null,
     "family": "household",
     "size_mm": [
       92.0,
@@ -9730,6 +10172,7 @@
   },
   "tuna_tin": {
     "model": "tuna_tin",
+    "object_type": null,
     "family": "tins",
     "size_mm": [
       86.0,
@@ -9749,6 +10192,7 @@
   },
   "vegetable_stock_60mm": {
     "model": "vegetable_stock_60mm",
+    "object_type": null,
     "family": "cartons",
     "size_mm": [
       60.0,
@@ -9770,6 +10214,7 @@
   },
   "vinegar": {
     "model": "vinegar",
+    "object_type": null,
     "family": "bottles",
     "size_mm": [
       66.0,
@@ -9789,6 +10234,7 @@
   },
   "vollrath_52023": {
     "model": "vollrath_52023",
+    "object_type": null,
     "family": "prep_utensils",
     "size_mm": [
       68.0,
@@ -9813,6 +10259,7 @@
   },
   "wafer_box_85mm": {
     "model": "wafer_box_85mm",
+    "object_type": null,
     "family": "pantry_boxes",
     "size_mm": [
       85.0,
@@ -9833,6 +10280,7 @@
   },
   "water_goblet": {
     "model": "water_goblet",
+    "object_type": null,
     "family": "drinkware",
     "size_mm": [
       82.0,
@@ -9852,6 +10300,7 @@
   },
   "white_grapefruit": {
     "model": "white_grapefruit",
+    "object_type": "white_grapefruit",
     "family": "produce",
     "size_mm": [
       96.0,

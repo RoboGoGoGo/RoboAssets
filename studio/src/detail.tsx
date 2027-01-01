@@ -1,3 +1,4 @@
+import { objectType, objectModels } from "./objectTypes";
 import { freshSlots } from "./produce";
 import { omitted, roomParts } from "./roomSetup";
 import { FloorPlan } from "./floorPlan";
@@ -48,6 +49,32 @@ import { Copy, Link, Save, useStudio } from "./ui";
 import { DevicePanel, useDevice, CapturePanel } from "./devicePanel";
 import { Viewport } from "./viewport";
 import type { Settings, Viewer } from "./viewer";
+
+function ObjectLinks({ id }: { id: string }) {
+  const { catalog } = useStudio();
+  const type = objectType(id);
+  if (!type) return null;
+  const models = objectModels(type).filter((key) => catalog.byName.has(key));
+  if (models.length < 2) return null;
+  return (
+    <p>
+      <Link className="link-text" to={{ object: type, reuse: "all" }}>
+        {label(type)} · {models.length} models
+      </Link>
+      {models.length <= 4 && (
+        <>
+          {" · "}
+          <Link
+            className="link-text"
+            to={{ object: type, reuse: "all", compare: models.join(",") }}
+          >
+            Compare sizes
+          </Link>
+        </>
+      )}
+    </p>
+  );
+}
 
 function More({ item }: { item: Item }) {
   const { catalog, route } = useStudio();
@@ -365,6 +392,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
               <code>{item.name}</code>
               <Copy title="Copy asset ID" value={item.name} />
             </div>
+            {item.kind === "model" && <ObjectLinks id={item.name} />}
             {equipment && (
               <div className="room-summary">
                 <p>

@@ -271,6 +271,10 @@ container, lid = bottle.placements(lift=0.01)
 
 The released neck shows the catalog bore. The rigid contact proxy stays closed. These models support grasping and uncapping and have no liquid simulation.
 
+### Find a model by object type
+
+In **Models → Filters → Object type**, see [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse) across product families. In Python, use `ra.models_for("dish_sponge")` and `ra.model_info("sponge")`. [Choose variants for a specific scene](docs/object-types.md) while keeping the task and layout fixed.
+
 ## Real product names
 
 Every new preset needs a real product name and a direct manufacturer or retailer link in [product_names.json](src/roboassets/data/product_names.json). Verify the name, product type and packaging before adding a mapping. Keep the stable ID for scenes and code. Run `python -m pytest tests/test_retail.py` to check coverage against the original 0.21.0 release.
@@ -458,7 +462,7 @@ Open **Downloads → [Kitchen gripper replays](http://localhost:3019/kitchens/ta
 
 [Compare kitchen camera geometry before and after enabling the detailed models](docs/kitchen-swaps.md#kitchen-cameras). The native cameras use the same authored surfaces as Studio for 111 kitchen collection models, including produce, cookware and groceries.
 
-[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 351 existing catalog models can be selected individually. [Try 32 photographed products](docs/kitchen-swaps.md#photo-scans-in-a-kitchen) with `ra.sample_scans(recipe)` or **Add scans**. [See the updated cabinet and drawer choices](docs/kitchen-swaps.md#cabinet-and-drawer-choices). A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 134 models with paired grasp sites.
+[Swap one item in a furnished kitchen](docs/kitchen-swaps.md). Search by shelf, drawer or object in Studio, or call `ra.kitchen_options(**recipe)` for the models and produce that fit each placement. The [saved townhouse](examples/townhouse-stock.json) combines a Roma tomato, a fridge plum, a lentil soup tin and a dinner fork. Across all plans, 354 existing catalog models can be selected individually. [Try 33 photographed products](docs/kitchen-swaps.md#photo-scans-in-a-kitchen) with `ra.sample_scans(recipe)` or **Add scans**. [See the updated cabinet and drawer choices](docs/kitchen-swaps.md#cabinet-and-drawer-choices). A replacement uses its original size and follows its supporting shelf or joint. Grasp spacing and height are available for the 135 models with paired grasp sites.
 
 [Compare the three pans](docs/cookware.md). The front left burner accepts a cast iron skillet, frying pan or wok. Swapping one places the bowl over the burner and retains its handle clearance. See the L1 cooking depth, interior diameter, measured model bounds and reference sources in the [cookware review](docs/reviews/cookware.csv).
 

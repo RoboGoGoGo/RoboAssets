@@ -24,11 +24,14 @@ def test_scans_are_explicit_and_keep_full_scale():
                 i = (household + slot.offset) % n if household else 0
                 assert slot.pick(household) is slot.choices[i]
             for place in slot.choices[n:]:
+                if not place.asset.name.startswith("scan_"):
+                    assert (place.name, place.asset.name) == ("sponge", "pbr_svampig_sponge")
+                    continue
                 assert place.asset.name in captures.MODELS
                 assert place.asset == ra.load(place.asset.name)
                 assert place.center == slot.choices[0].center
                 seen.add(place.asset.name)
-    assert (positions, len(seen)) == (4035, 32)
+    assert (positions, len(seen)) == (4185, 33)
 
 
 def test_sample_scans_is_replayable_and_keeps_existing_pins():
@@ -57,3 +60,21 @@ def test_sample_scans_is_replayable_and_keeps_existing_pins():
             assert info["scan"]["sha256"] == captures.MODELS[key]["sha256"]
             assert info["scan"]["contact"] == "solid_box"
             assert "grip_width_mm" not in info
+
+
+def test_single_sponge_uses_the_counter_and_retains_its_identity_on_replay():
+    recipe = ra.kitchen_recipe(seed=706812, template="townhouse_bar", density="everyday")
+    key = "scan_big_o_sponges_assorted_cellulose_12_pack"
+    slot = ra.kitchen_options(**recipe)["sponge"]
+    assert slot["installed"] == "sponge"
+    assert slot["support"] == ["dishwasher", "top"]
+    scan = next(option for option in slot["choices"] if option["model"] == key)
+    assert scan["scan"]["name"] == "Big O cellulose sponge (single)"
+    assert scan["materials"] == ["cellulose"]
+    assert scan["size_mm"] == [70.15, 125.75, 18.75]
+    assert scan["origin_m"] == slot["origin_m"]
+    assert scan["scan"]["contact"] == "solid_box"
+    pinned = ra.kitchen_recipe(**recipe, swaps={"sponge": key})
+    assert ra.kitchen(**pinned).recipe() == pinned
+    assert ra.kitchen_options(**{**pinned, "household": 31})["sponge"]["installed"] == key
+    assert "sponge" not in ra.kitchen_options(**{**recipe, "density": "tidy"})

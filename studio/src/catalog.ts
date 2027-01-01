@@ -1,3 +1,4 @@
+import { objectType, objectDetails } from "./objectTypes.ts";
 import { roomParts } from "./roomSetup.ts";
 import { prototypeFor } from "./prototypes.ts";
 import reviewedShapes from "../data/electronics-shapes.json" with { type: "json" };
@@ -288,6 +289,8 @@ export function label(id: string): string {
 export const shapes: Record<string, { title: string; distinction: string }> =
   reviewedShapes;
 export function itemTitle(item: Item) {
+  const detail = item.kind === "model" && objectDetails(item.name);
+  if (detail) return detail.name;
   if (item.kind === "model" && item.title) return item.title;
   if (item.kind === "model" && shapes[item.name]?.title)
     return shapes[item.name].title;
@@ -625,6 +628,7 @@ export const modelFilters = [
   "reuse",
   "origin",
   "source",
+  "object",
   "family",
   "motion",
   "mechanism",
@@ -782,6 +786,7 @@ function matches(item: Model, r: Route) {
     (r.collection && item.quality?.collection !== r.collection) ||
     (r.source && !modelSources(item).some((source) => source === r.source)) ||
     (r.origin && item.quality?.origin?.kind !== r.origin) ||
+    (r.object && objectType(item.name) !== r.object) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
     (r.environment && item.environment !== r.environment)
@@ -945,6 +950,8 @@ function terms(item: Item) {
           materialTags(item),
           item.product?.name,
           item.family,
+          objectType(item.name),
+          objectDetails(item.name)?.name,
           item.motion,
           motionLabels[item.motion],
           item.environment,
@@ -974,6 +981,13 @@ export function createCatalog(manifest: Manifest) {
   const all = [...manifest.items, ...configurations];
   const byName = new Map(all.map((item) => [item.name, item]));
   const models = manifest.items.filter((m): m is Model => m.kind === "model");
+  for (const model of models) {
+    const details = objectDetails(model.name);
+    if (details)
+      model.materials = [
+        ...new Set([...model.materials, ...details.materials]),
+      ];
+  }
   const { designs, widths } = indexDesigns(models);
   // Preserve each source ID, but collapse exact mesh matches in browsing.
   const variants = new Map<string, string[]>();
@@ -1019,6 +1033,7 @@ export function createCatalog(manifest: Manifest) {
   function filterOptions(scope?: string) {
     const visible = models.filter((m) => inScope(m, scope));
     return {
+      object: options(visible, (m) => objectType(m.name) ?? ""),
       family: options(visible, (m) => m.family),
       material: options(visible, (m) => m.materials),
       action: options(visible, (m) => m.interactions),

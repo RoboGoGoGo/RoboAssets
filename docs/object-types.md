@@ -1,0 +1,41 @@
+# Choose the object first
+
+A task can ask for a tomato. The exact variety, model ID, size and contacts belong to the resolved example. Two objects can fit the same shelf and have different meanings. A placement named `apple` may currently hold a plum. When varying that placement, choose another plum.
+
+## In Models
+
+Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). The link under a model ID opens the whole group across catalog statuses. Small groups also offer **Compare sizes**. Catalog status, product identity, design, preset and download ID stay independent.
+
+The [shared index](../src/roboassets/data/object_types.json) initially covers 157 catalog IDs in 45 types. This includes 27 whole foods. Their 71 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
+
+```python
+import roboassets as ra
+
+for model in ra.models_for("dish_sponge"):
+    info = ra.model_info(model)
+    print(model, info["size_mm"], info["mass_g"], info["interactions"])
+assert ra.object_type("salad_tomato") == "tomato"
+assert ra.model_alternatives("tomato") == ("salad_tomato",)
+```
+
+## In a room
+
+[Focus on a sponge in Studio](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Expand **Swap an object** and use **Next dish sponge variant**. Kitchen Designer offers the full-size models that fit at this placement. **Restore item** returns to the household model. **Fresh produce** switches varieties, including tomatoes on the cutting board. **Save recipe** preserves the exact choices.
+
+```python
+base = ra.kitchen_recipe(706812, template="townhouse_bar", size="standard", density="everyday")
+for seed in range(3):
+    shot = ra.sample_variants(base, seed=seed, slots=["sponge", "tomato"])
+    print(shot["swaps"]["sponge"], shot["produce"]["tomato"])
+    assert ra.kitchen(**shot).recipe() == shot
+```
+
+Start each sample from the same base. The variant seed leaves the kitchen seed unchanged. Omit `slots` to sample unpinned eligible placements. Name a specific placement to vary it even if pinned. The returned recipe stores exact choices in `swaps` and `produce`. Use the recipe and matching asset revision for replay. A task controller must still check the target's grip, mass and motion. [RoboScenario](https://github.com/RoboGoGoGo/RoboScenario/blob/main/docs/produce.md) applies its own target constraints.
+
+## First review of a shared object type
+
+The three dish sponges come from the household, cleaning equipment and captured housewares families. The existing scrub sponge is 106 × 70 × 36 mm. IKEA SVAMPIG is 111 × 70 × 20.5 mm. The [Big O scan](https://app.gazebosim.org/GoogleResearch/fuel/models/Big_O_Sponges_Assorted_Cellulose_12_pack) shows one loose cellulose sponge from a multipack, 70.15 × 125.75 × 18.75 mm in its own axes. These are model bounds. Masses are estimates.
+
+The source mesh, texture and preview hashes are in [captures.csv](captures.csv). The adapted scan is © 2020 Google LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to local axes with a compressed texture and rigid contact box. It does not simulate absorption or squeezing. Compare the three products in [front, side or top view](http://localhost:3019/?object=dish_sponge&compare=sponge,pbr_svampig_sponge,scan_big_o_sponges_assorted_cellulose_12_pack).
+
+When adding a type, review the actual objects and record their IDs once in the shared index. Keep accessories, unrelated homonyms and different food states separate. Qualify each placement independently against its clearance, moving parts and support. A new association adds no designs to the catalog.

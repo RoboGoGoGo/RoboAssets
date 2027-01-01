@@ -1,4 +1,4 @@
-"""Shelf and place-setting fits for the existing Google Scanned Objects.
+"""Kitchen placements for the existing Google Scanned Objects.
 
 These are independent choices, kept outside the household cycle. Only explicit
 swaps require a scan pack. Keep the original coordinates and rigid box contacts.
@@ -6,8 +6,6 @@ swaps require a scan pack. Keep the original coordinates and rigid box contacts.
 
 from dataclasses import replace
 from math import pi
-
-from . import captures
 
 # Where a scan faces away from the aisle, turn its label forward or its handle right.
 _TURN = {
@@ -114,21 +112,6 @@ _BY_POSITION = {
         "scan_threshold_dinner_plate_square_rim_white_porcelain",
     ),
 }
-
-
-def scan_info(key):
-    """Source details travel with the selected item, including exports."""
-    spec = captures.MODELS[key]
-    return {
-        "name": spec["name"],
-        "source": spec["source"],
-        "credit": spec["credit"],
-        "license": "CC BY 4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "sha256": spec["sha256"],
-        "pack": spec["pack"],
-        "contact": "solid_box",
-    }
 
 
 def scan_choices(places, place, load):

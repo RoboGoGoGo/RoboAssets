@@ -3,12 +3,14 @@
 from collections import defaultdict
 from dataclasses import dataclass, replace
 from functools import lru_cache
-from math import dist, pi
+from math import pi
 from zlib import crc32
 
-from .collection.pans import PANS, SKILLET
-from .kitchen_scans import scan_choices, scan_info
-from .library import _INDEX, load
+from .collection.pans import PANS
+from .kitchen_scans import scan_choices
+from .library import load
+from .model_info import item_info as item_info
+from .object_types import model_alternatives
 from .scene import Place
 
 DENSITIES = ("sparse", "tidy", "everyday", "busy", "cluttered")
@@ -149,8 +151,7 @@ class Slot:
     offset: int = 0
     # Restore these placements only when a previously saved recipe names them.
     saved_only: tuple[Place, ...] = ()
-    # Supplemental choices require the object-library pack. Keep household
-    # sampling independent of its presence, including in older saved recipes.
+    # Extra variants and optional scans never change the saved household cycle.
     household_count: int | None = None
 
     def options(self, pinned=None):
@@ -208,50 +209,6 @@ def supports(inventory, extra=()):
         owner, part = matches[0]
         result[place.name] = owner, part.name
     return result
-
-
-def _grip(asset):
-    """Only publish a span when the model actually declares opposing grasp sites."""
-    names = {site.name for site in asset.sites if "grasp" in site.actions}
-    if not {"left_side", "right_side"} <= names:
-        return {}
-    points = Place("item", asset).interaction_points()
-    left, right = points["left_side"], points["right_side"]
-    return {
-        "grip_width_mm": round(dist(left, right) * 1000, 3),
-        "grip_height_mm": round(float(left[2] + right[2]) * 500, 3),
-        "grip_points_mm": [[round(float(x) * 1000, 3) for x in point] for point in (left, right)],
-    }
-
-
-def item_info(asset):
-    """Describe one full-size catalog object in its local axes."""
-    entry = _INDEX[asset.name]
-    lo, hi = asset.bounds
-    pan = PANS.get(asset.name)
-    materials = list(entry.materials)
-    if pan:
-        materials = (
-            ["seasoned cast iron"] if pan is SKILLET else ["stainless steel", "non-stick coating"]
-        )
-    return {
-        "model": asset.name,
-        "family": entry.family,
-        "size_mm": [round(float(d) * 1000, 2) for d in hi - lo],
-        "size_source": "model_bounds",
-        "mass_g": round(sum(p.mass for p in asset.parts) * 1000, 2),
-        "mass_source": "product_spec" if pan is SKILLET else "estimated",
-        "movable": bool(asset.movable),
-        "interactions": list(entry.interactions),
-        "materials": materials,
-        **({"scan": scan_info(asset.name)} if asset.name.startswith("scan_") else _grip(asset)),
-        **({"cookware": pan.metadata()} if pan else {}),
-        **(
-            {"example": {"name": entry.product.name, "source": entry.product.source}}
-            if entry.product
-            else {}
-        ),
-    }
 
 
 # Earlier recipes may explicitly request a simple version of a pot or utensil.
@@ -354,6 +311,27 @@ def _storage(p):
         yield on("basket_1", 0.102, -0.109, "ramekin sauce_dish", 4)
 
 
+# Free space at the authored origin in local axes. The type supplies candidates,
+# the room supplies the clearance. No scaling or inferred grasp permissions.
+_VARIANT_SPACE_MM = {"sponge": (112, 126, 36)}
+
+
+def _variants(place):
+    space = _VARIANT_SPACE_MM.get(place.asset.name)
+    if space:
+        for name in model_alternatives(place.asset.name):
+            asset = load(name)
+            lo, hi = asset.bounds * 1000
+            if (
+                asset.movable
+                and not asset.joints
+                and abs(lo[2]) < 1e-5
+                and hi[2] <= space[2] + 1e-5
+                and all(max(-lo[i], hi[i]) * 2 <= space[i] + 1e-5 for i in (0, 1))
+            ):
+                yield replace(place, asset=asset)
+
+
 def inventory(places):
     """Build one deterministic set of choices for both Studio and Python."""
     result = []
@@ -423,7 +401,7 @@ def inventory(places):
             saved = (p, *saved)
         else:
             choices = (p, *choices)
-        extra = scan_choices(places, p, load)
+        extra = (*_variants(p), *scan_choices(places, p, load))
         result.append(
             Slot(
                 choices + extra,

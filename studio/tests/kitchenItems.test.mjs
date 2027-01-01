@@ -14,6 +14,7 @@ import {
   behindDoors,
   stockRoom,
   sampleScans,
+  sameTypeOptions,
   swapParams,
 } from "../src/kitchenItems.ts";
 import { pansOnHob } from "../src/kitchenDevices.ts";
@@ -73,13 +74,13 @@ test("every independent option resolves to one existing full-size mesh", () => {
       });
     }
   }
-  assert.equal(positions, 16245);
+  assert.equal(positions, 16395);
   assert.equal(rotations, 1565);
   assert.deepEqual(
     new Set([...models, ...saved]),
     new Set(Object.keys(kitchenItems)),
   );
-  assert.equal(models.size, 351);
+  assert.equal(models.size, 354);
   assert.equal(saved.size, 9);
 });
 
@@ -357,10 +358,36 @@ test("optional scan stock respects pins and uses the Python placement order", ()
       (key) => key in swaps,
     ),
   );
-  assert.equal(Object.values(lib.models).filter((m) => m.catalog).length, 32);
+  assert.equal(Object.values(lib.models).filter((m) => m.catalog).length, 33);
   for (const [id, model] of Object.entries(lib.models)) {
     if (!model.catalog) continue;
     assert(!lib.files[id + ".glb"]);
     assert.equal(kitchenItems[model.name].scan.contact, "solid_box");
   }
+});
+
+test("each alternative follows the installed object type, including pinned scans", () => {
+  const recipe = readKitchen(
+    lib,
+    new URLSearchParams(
+      "seed=706812&template=townhouse_bar&size=standard&density=everyday&household=87",
+    ),
+  );
+  const plan = lib.plans.find(
+    (p) => p.template === recipe.template && p.size === recipe.size,
+  );
+  const { items } = stockRoom(lib, arrangePlan(plan, recipe), {
+    tea_cup_4: "scan_ace_coffee_mug_kristen_16_oz_cup",
+  });
+  const sponge = items.find((row) => row.name === "sponge");
+  assert.deepEqual(sameTypeOptions(sponge), [
+    "sponge",
+    "pbr_svampig_sponge",
+    "scan_big_o_sponges_assorted_cellulose_12_pack",
+  ]);
+  const cup = items.find((row) => row.name === "tea_cup_4");
+  assert.equal(sameTypeOptions(cup).length, 4);
+  assert(
+    sameTypeOptions(cup).every((id) => kitchenItems[id].object_type === "mug"),
+  );
 });

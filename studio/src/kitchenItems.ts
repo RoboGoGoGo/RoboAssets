@@ -4,6 +4,7 @@ import type { Library, Plan, Recipe } from "./kitchen.ts";
 type Article = {
   model: string;
   family: string;
+  object_type: string | null;
   size_mm: number[];
   size_source: string;
   mass_g: number;
@@ -203,4 +204,12 @@ export function sampleScans(items: ItemSlot[], recipe: Recipe, count = 4) {
     count--;
   }
   return added;
+}
+
+// Other items may fit the same space but change the meaning of an instruction.
+export function sameTypeOptions(item: ItemSlot) {
+  const type = kitchenItems[item.installed].object_type;
+  return type
+    ? item.options.filter((id) => kitchenItems[id].object_type === type)
+    : [];
 }
