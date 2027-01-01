@@ -134,6 +134,15 @@ Each photo uses a fixed camera, common lighting and one support plane. The first
 
 </details>
 
+<details>
+<summary>Fuzzy and gold kiwifruit</summary>
+
+![Broader brown kiwi with a textured nap beside a smoother bronze kiwi](reviews/kiwi.webp)
+
+[Inspect in Models](http://localhost:3019/?id=kiwi). The [whole green fruit](https://www.melissas.com/collections/fruit-all/products/kiwi) and [green and gold comparison](https://www.zespri.com/en-US/blogdetail/green-vs-gold-kiwifruit) show the short hairs and smooth bronze peel. The models share the dry ring at the stem end. The fine hairs appear in the color, roughness and normal maps only.
+
+</details>
+
 ### Roots, swollen stems and mushrooms
 
 ![Globe and white-tip radishes, red and gold beets, green and purple kohlrabi and two chestnut mushroom caps](market-roots.webp)

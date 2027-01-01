@@ -13,6 +13,7 @@ from . import (
     eggplant_surface,
     fig_surface,
     fruit_skin,
+    kiwi_surface,
     melon_surface,
     mushroom_surface,
     passion_surface,
@@ -36,6 +37,7 @@ _SURFACES = {
     "eggplant": (eggplant_surface.bend, eggplant_surface.skin),
     "fig": (fig_surface.bend, fig_surface.skin),
     "passion_fruit": (passion_surface.bend, passion_surface.skin),
+    "kiwi": (kiwi_surface.bend, kiwi_surface.skin),
     "apple": (pome_surface.apple, pome_surface.apple_skin),
     "pear": (pome_surface.pear, pome_surface.pear_skin),
     "satsuma": (citrus_surface.satsuma, citrus_surface.satsuma_skin),
@@ -97,8 +99,6 @@ def _skin(spec, part, coarse):
             grooves += (0.014 + 0.09 * spec.depth) * (1 + np.cos(a + t * 3)) * t
             if spec.shape in ("grape", "roma"):
                 grooves += (0.058 if spec.key == "roma" else 0.032) * (1 - t) ** 2
-        if spec.food == "kiwi":
-            grooves += 0.048 * np.sin(angle) ** 2 + 0.006 * (1 + np.cos(angle * 12 + t * 5))
         d = free * (grooves + 0.008 * (1 + np.cos(3 * angle + 6 * t)))
         z = z - h * spec.depth * 0.61 * folds * t**5 * radius * free
         # Keep the blossom end and the highest point at their authored heights.
@@ -173,8 +173,6 @@ def _paint(spec, color, distance, path):
     scar = np.where(top, 0.088, 0.038)
     if spec.food == "tomato" or spec.food in _SURFACES:
         scar = 0  # Both ends have a textured scar above.
-    if spec.food == "kiwi":
-        scar = np.where(top, 0.18, 0.063)
     patch = rho < scar * (1 + 0.08 * speck)
     tint[patch] = (148, 103, 55)
     shade -= 0.21 * np.exp(-rho * 8) + 0.065 * patch
@@ -199,17 +197,7 @@ def _market_skin(spec, coordinates, fields, maps):
     def glaze(amount, rgb):
         tint[:] += np.clip(amount, 0, 1)[..., None] * (np.asarray(rgb) - tint)
 
-    if spec.food == "kiwi":
-        # Matt, streaked hairs on the green variety. A golden fruit has
-        # a smoother cuticle and dark lenticels around the shoulder.
-        hair = noise(345, 71)
-        fuzzy = spec.shape == "hayward"
-        glaze(np.maximum(hair, 0) * (0.23 if fuzzy else 0.06), (235, 192, 131))
-        glaze((grain > 1.28) * 0.65, (95, 56, 29))
-        shade += 0.044 * hair + 0.029 * fleck + 0.038 * dust
-        roughness += 0.06 * hair
-        relief += 0.13 * grain + (0.16 if fuzzy else 0.035) * hair
-    elif spec.food == "persimmon":
+    if spec.food == "persimmon":
         glaze(z**6 * (0.8 + 0.24 * cloud), (247, 178, 57))
         glaze(0.23 * cloud, (205, 64, 4))
         flecks = (dust > 2.34) * np.maximum(0.2, z**4 + 0.5 * fleck)
