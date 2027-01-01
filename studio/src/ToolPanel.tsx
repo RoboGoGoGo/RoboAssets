@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, X } from "lucide-react";
 import { plateRise, type ToolTest } from "./toolTests";
+import type { PeelTest } from "./peelTest";
 import type { SlideTest } from "./slideTest";
 
 function formatForce(newtons: number) {
@@ -13,13 +14,14 @@ export function ToolPanel({
   frame,
   show,
 }: {
-  test: ToolTest | SlideTest;
+  test: ToolTest | SlideTest | PeelTest;
   frame: number;
   show: (frame?: number) => void;
 }) {
   const [playing, setPlaying] = useState(false);
   const lever = "joint" in test;
-  const name = lever ? "Lever test" : "Slide test";
+  const peel = "potato" in test;
+  const name = lever ? "Lever test" : peel ? "Peel test" : "Slide test";
   const exit = "Exit " + name.toLowerCase();
   const reset = "Reset " + name.toLowerCase();
   const last = test.samples.length - 1;
@@ -56,7 +58,14 @@ export function ToolPanel({
     <div className="drop-panel tool-panel" role="group" aria-label={name}>
       <div>
         <strong>{name}</strong>
-        <span>{lever ? "Spring return" : "Pre-cut strip"} · ¼ speed</span>
+        <span>
+          {lever
+            ? "Spring return"
+            : peel
+              ? "Pre-cut potato skin"
+              : "Pre-cut strip"}{" "}
+          · ¼ speed
+        </span>
         <button
           className="icon"
           aria-label={exit}
@@ -75,7 +84,9 @@ export function ToolPanel({
               ? "Resume"
               : lever
                 ? "Press & release"
-                : "Pull plane"}
+                : peel
+                  ? "Draw peeler"
+                  : "Pull plane"}
         </button>
         <button
           className="icon"
@@ -97,7 +108,9 @@ export function ToolPanel({
         <output>
           {lever
             ? `Plate lift ${plateRise(test, frame).toFixed(1)} mm`
-            : `Pull ${test.samples[frame][0].toFixed(1)} mm · ${formatForce(test.samples[frame][1])} N`}
+            : peel
+              ? `${test.samples[frame][0].toFixed(1)} mm · Blade ${((test.samples[frame][2] * 180) / Math.PI).toFixed(1)}°`
+              : `Pull ${test.samples[frame][0].toFixed(1)} mm · ${formatForce(test.samples[frame][1])} N`}
         </output>
       </div>
     </div>

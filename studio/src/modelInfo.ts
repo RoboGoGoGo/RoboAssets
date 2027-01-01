@@ -21,7 +21,7 @@ export type ModelInfo = {
   };
   blade?: {
     width_mm: number;
-    drop_mm: number;
+    drop_mm?: number;
     slot_mm: number[];
     center_mm: number[];
     pull_axis: number[];
@@ -30,7 +30,9 @@ export type ModelInfo = {
     joint: string;
     fidelity: string;
     travel_rad: number;
-    lift_mm: number;
+    lift_mm?: number;
+    axis?: number[];
+    pivot_mm?: number[];
     spring_return: boolean;
   };
   rim_center_mm?: number[];

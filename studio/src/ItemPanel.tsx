@@ -191,8 +191,10 @@ export function ItemPanel({
           )}
           {info.blade && (
             <p>
-              {info.blade.width_mm} mm blade · {info.blade.drop_mm} mm below the
-              sole
+              {info.blade.width_mm} mm blade ·{" "}
+              {info.blade.drop_mm === undefined
+                ? info.blade.slot_mm.join(" × ") + " mm slot"
+                : info.blade.drop_mm + " mm below the sole"}
             </p>
           )}
           <PackageSummary info={info} />

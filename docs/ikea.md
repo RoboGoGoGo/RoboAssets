@@ -24,13 +24,15 @@ The report identifies which model axes use listing measurements or measurement d
 
 ## What varies
 
-The batch uses 944 base recipes, including 520 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
+The batch uses 945 base recipes, including 518 from earlier models. Counting sizes, part positions and profiles gives 2,212 layouts within this release. Of these, 2,150 have a layout absent from the earlier textured collection. All 2,390 GLBs are byte-distinct. A size change can produce another layout from the same base recipe, and finish variants can share one layout.
 
 The [inventory](ikea.csv) identifies the base recipe, earlier matching layout and identical GLB where applicable. Layout comparison uses the sizes, centers and profiles of visible parts at rest. The finish column records the target finish. Some parts retain the original material, including transparent walls, mirror faces and screens. The possible set flag marks 781 listings and uses the combination SKU prefix and listing wording. A set can be represented by one piece or a simplified assembly. Check the reference link before relying on component count, appearance or configuration.
 
 Listing dimensions in the CSV are rounded millimetres inferred from published dimensions used in fitting. Empty axes are estimated. The inventory uses three listing dimensions for 1,345 entries, two for 560, one for 290 and estimates all three for 195. Model dimensions include protrusions at rest. Some listings describe a whole set or a different orientation, so a product can differ from its modeled measurements. Colors and material maps are approximations. Masses are estimates based on the family, moving parts or shipping weight. The models have direct source links (Q1). Photographic fidelity and task performance have not been independently verified.
 
 ## Interaction
+
+The [VARDAGEN potato peeler](peeler.md) keeps its free grip and adds a separate blade fixture. Choose **Peel test** to follow a guided draw under a pre-cut strip of potato skin.
 
 The 400 articulated fixtures have 1,235 joints, including 635 drawers, 412 hinged doors, 72 sliding panels, 48 baskets and 25 lift desktops. In Studio select **Motion preview** or use the native GGG model for robot simulation. Movable items have simplified collision envelopes. Fixtures report mass for moving links only. Joint limits, handles, resistance and damping are estimates.
 
@@ -47,7 +49,7 @@ GLBs show the rest pose in metres with Y up. The ZIP index gives the joint defin
 | [801–1000](#ikea05) | Shelves, cabinets and beds | [ZIP · 42.0 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea05-0.21.0.zip) |
 | [1001–1200](#ikea06) | Outdoor furniture and kitchen equipment | [ZIP · 33.4 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea06-0.21.0.zip) |
 | [1201–1400](#ikea07) | Electronics, fittings and containers | [ZIP · 38.2 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea07-0.21.0.zip) |
-| [1401–1600](#ikea08) | Food storage, dishes and baking | [ZIP · 25.4 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea08-0.21.0.zip) |
+| [1401–1600](#ikea08) | Food storage, dishes and baking | [ZIP · 25.2 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea08-0.21.0.zip) |
 | [1601–1800](#ikea09) | Utensils, laundry and toys | [ZIP · 34.1 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea09-0.21.0.zip) |
 | [1801–2000](#ikea10) | Children’s furniture, wardrobes and sinks | [ZIP · 38.0 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea10-0.21.0.zip) |
 | [2001–2200](#ikea11) | Vanities, media units and cabinetry | [ZIP · 41.2 MB](https://raw.githubusercontent.com/RoboGoGoGo/RoboAssets/main/docs/ikea11-0.21.0.zip) |
@@ -115,7 +117,7 @@ SHA-256 `b232e683a67e0fd9d5a10b2a9f7620f674503d900424ae4caccb1fe114bbad10`
 
 ![Food storage, dishes and baking](ikea/ikea08.jpg)
 
-SHA-256 `decde13c9060443539ea0a2f3bbbe244ec0662bb8a3245af1d0244c254ac0bdf`
+SHA-256 `2e08b8608c648ee397db70a0a8f35a379cd23e22fb6ad6cbdf877b413010a9d5`
 
 ## ikea09
 

@@ -69,7 +69,7 @@ def _losses(a, kind):
             yield "Surface contact settings depend on the Gazebo physics backend."
     if a.sites and kind != "mjcf":
         yield "Action sites are in the sidecar."
-    if a.behavior and not (kind == "mjcf" and a.behavior in ("paired", "ejector")):
+    if a.behavior and not (kind == "mjcf" and a.behavior in ("paired", "ejector", "swivel")):
         yield f"Behavior {a.behavior!r} requires the native runtime or an equivalent controller."
 
 

@@ -132,6 +132,8 @@ def _definition(t):
     name = t.default_id
     from .collection.scoops import IDEALISK, UPPFYLLD
 
+    if name == lib.POTATO_PEELER:
+        return "collection/peeler.py"
     if name in lib.WHISKS:
         return "collection/whisks.py"
     if name == lib.DOUGH_WHISK:

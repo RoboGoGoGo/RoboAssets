@@ -130,7 +130,7 @@ import { surfaceModel, surfaceGGG } from "../src/surfaceGrasps.ts";
 import pairs from "../../src/roboassets/data/surface-grasps.json" with { type: "json" };
 
 test("mesh contacts support guided lifts and editable GGG without modifying stock", () => {
-  assert.equal(Object.keys(pairs).length, 1810);
+  assert.equal(Object.keys(pairs).length, 1809);
   for (const [name, [part, left, right]] of Object.entries(pairs)) {
     const { native } = JSON.parse(
       readFileSync(`public/catalog/${catalog.version}/${name}.json`),

@@ -139,6 +139,10 @@ Studio loads Rapier locally on demand. It simulates one rigid body above a level
 
 The test covers all 18,853 free-body presets with a single box, cylinder or sphere. Use **Collision shapes** before the test to see the proxy. Details such as curved shoulders, open interiors and handles can extend beyond it or sit inside it. The proxy has uniform density. The test omits deformation, moving contents, rig dynamics and damage. Use [RoboPhysics in Python](../README.md#install) for native simulation. The two engines can produce different trajectories.
 
+## Follow the potato peeler blade
+
+Open the [VARDAGEN peeler](http://localhost:3019/?id=ikea_00578322) and choose **Peel test**. Select **Draw peeler**. Use the timeline to pause at any blade angle, reset or exit. The [guided draw](../docs/peeler.md) uses a pre-cut strip of Russet Burbank skin. Download **Swivel GGG** for the separate fixed-handle test model.
+
 ## Test a hinge or slide
 
 Under **Motion preview**, expand **Joint physics**. Try the [laptop lid](http://127.0.0.1:3019/?id=laptop), [desk drawers](http://127.0.0.1:3019/?id=writing_desk) or [paired jaws](http://127.0.0.1:3019/?id=parallel_gripper). Choose a joint and set its initial position with the preview slider.

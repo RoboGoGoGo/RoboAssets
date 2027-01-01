@@ -78,7 +78,7 @@ def _mjcf(a):
                 frictionloss=str(j.resistance),
                 **(
                     {"solreflimit": ".004 1", "solimplimit": ".99 .999 .0001"}
-                    if a.behavior == "ejector"
+                    if a.behavior in ("ejector", "swivel")
                     else {}
                 ),
                 **(

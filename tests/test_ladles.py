@@ -13,6 +13,7 @@ from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
 from roboassets.collection.scoops import SCOOPS
 from roboassets.collection.tool_contact import (
     DOUGH_WHISK,
+    POTATO_PEELER,
     TOOLS,
     contact_mesh,
     recorded,
@@ -187,6 +188,8 @@ def test_native_landing_and_reset(name):
         (tuple(PLANES), 3, 1, 0.0126),
         (tuple(WHISKS), 4, 1, 0.006),
         ((DOUGH_WHISK,), 4, 1, 0.028),
+        ((POTATO_PEELER,), 3, 1, 0.0319),
+        ((POTATO_PEELER,), 4, 1, 0.0319),
     ],
 )
 def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap):
@@ -209,6 +212,9 @@ def test_drawer_travel_faces_and_original_choices(names, initial, direction, gap
         for s in inventory:
             tools = [p for p in s.choices if p.asset.name in names]
             if not tools or s.carrier is None:
+                continue
+            # The same peeler fits the shallow and the deeper utensil drawer.
+            if names == (POTATO_PEELER,) and s.household_count != initial:
                 continue
             assert tuple(p.asset.name for p in tools) == names
             assert s.household_count == initial

@@ -384,6 +384,11 @@
     "slot": "iced_coffee",
     "density": "everyday"
   },
+  "ikea_00578322": {
+    "seed": 6648,
+    "slot": "pbr_swivel_peeler",
+    "density": "everyday"
+  },
   "ikea_40581474": {
     "seed": 304522,
     "slot": "drawers_2__drawer_1_bottom__m86_0",
@@ -575,8 +580,8 @@
     "density": "everyday"
   },
   "oxo_y_peeler": {
-    "seed": 278229,
-    "slot": "drawers_2__drawer_2_bottom__35_m80",
+    "seed": 6648,
+    "slot": "pbr_swivel_peeler",
     "density": "everyday"
   },
   "pasta_box": {
@@ -1105,8 +1110,8 @@
     "density": "everyday"
   },
   "pbr_swivel_peeler": {
-    "seed": 320043,
-    "slot": "drawers_2__drawer_1_bottom__82_m73",
+    "seed": 6648,
+    "slot": "pbr_swivel_peeler",
     "density": "everyday"
   },
   "pbr_vardagen_casserole": {

@@ -2,6 +2,7 @@ import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
+import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
 import { slideTest } from "./slideTest";
 import { ToolPanel } from "./ToolPanel";
@@ -76,7 +77,9 @@ export function Viewport({
   const { catalog } = useStudio();
   const tool =
     item.kind === "model" &&
-    (toolTest(item.name, asset?.model) ?? slideTest(item.name, asset?.model));
+    (toolTest(item.name, asset?.model) ??
+      slideTest(item.name, asset?.model) ??
+      peelTest(item.name, asset?.model));
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
@@ -89,6 +92,8 @@ export function Viewport({
   const canvas = useRef<HTMLCanvasElement>(null);
   const markers = useRef<HTMLDivElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
+  const [loadingPeel, setLoadingPeel] = useState(false);
+  const [retryPeel, setRetryPeel] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [point, setPoint] = useState<number>();
   const [angle, setAngle] = useState<CameraView>("overview");
@@ -427,7 +432,20 @@ export function Viewport({
             {tool && !stockOnly && (
               <button
                 className="btn"
-                onClick={() => {
+                disabled={loadingPeel}
+                onClick={async () => {
+                  if ("potato" in tool) {
+                    setLoadingPeel(true);
+                    setRetryPeel(false);
+                    try {
+                      if (!(await viewer.preparePeel())) return;
+                    } catch {
+                      setRetryPeel(true);
+                      return;
+                    } finally {
+                      setLoadingPeel(false);
+                    }
+                  }
                   setAngle("overview");
                   update({
                     toolFrame: 0,
@@ -440,7 +458,15 @@ export function Viewport({
                   });
                 }}
               >
-                {"joint" in tool ? "Lever test" : "Slide test"}
+                {"potato" in tool
+                  ? loadingPeel
+                    ? "Loading potato…"
+                    : retryPeel
+                      ? "Retry peel test"
+                      : "Peel test"
+                  : "joint" in tool
+                    ? "Lever test"
+                    : "Slide test"}
               </button>
             )}
             {grip && (

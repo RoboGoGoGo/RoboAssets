@@ -2990,6 +2990,85 @@
       "source": "https://www.target.com/p/-/A-15605615"
     }
   },
+  "ikea_00578322": {
+    "model": "ikea_00578322",
+    "object_type": "peeler",
+    "family": "bake_and_prep",
+    "size_mm": [
+      27.32,
+      180.0,
+      16.9
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 26.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "peel",
+      "core"
+    ],
+    "materials": [
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 22.84,
+    "grip_height_mm": 8.45,
+    "grip_points_mm": [
+      [
+        -11.42,
+        -15.0,
+        8.45
+      ],
+      [
+        11.42,
+        -15.0,
+        8.45
+      ]
+    ],
+    "shape": "Slotted swivel blade with a tapered tip and a folded steel handle",
+    "blade": {
+      "width_mm": 14.44,
+      "slot_mm": [
+        4.98,
+        50.0
+      ],
+      "center_mm": [
+        2.49,
+        53.38,
+        5.9
+      ],
+      "pull_axis": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "mechanism": {
+      "joint": "swivel",
+      "fidelity": "L2",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "pivot_mm": [
+        0.0,
+        17.96,
+        8.45
+      ],
+      "travel_rad": 0.4363323129985824,
+      "spring_return": false
+    },
+    "example": {
+      "name": "IKEA VARDAGEN, Potato peeler · 00578322",
+      "source": "https://www.ikea.com/us/en/p/vardagen-potato-peeler-00578322/"
+    }
+  },
   "ikea_40581474": {
     "model": "ikea_40581474",
     "object_type": "soup_ladle",

@@ -1,3 +1,5 @@
+import { peelTest } from "./peelTest";
+import { produce } from "./produce";
 import { toolTest } from "./toolTests";
 import { slideTest } from "./slideTest";
 import { observe } from "./observation";
@@ -6,7 +8,7 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createAssembly, type Pose } from "./assembly";
-import { dropProxy, type Asset } from "./assets";
+import { dropProxy, loadSpecimen, type Asset } from "./assets";
 import { isRoadVehicle, type Item } from "./catalog";
 import type { GripTarget, GripSettings, GripFrame } from "./grip";
 import { gripPads } from "./gripPads";
@@ -63,6 +65,8 @@ export async function createViewer(
       ? bindDevice(item, asset.model)
       : undefined,
   );
+  const peeling = peelTest(item.name, asset.model);
+  let prepared = false;
   const { group, extent, bounds, selectedBounds, scale, names } = assembly;
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -415,6 +419,12 @@ export async function createViewer(
         Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
     }
     if (current?.toolFrame !== undefined) {
+      if (peeling) {
+        target
+          .set(peeling.center[0], peeling.center[2] + peeling.radius + 0.003, 0)
+          .applyMatrix4(group.matrixWorld);
+        distance = (0.043 * scale) / (tan * Math.min(1, camera.aspect));
+      }
       const tool = toolTest(item.name, asset.model);
       if (tool?.joint.pivot) {
         // Keep the bowl and thumb pad in the same close-up for the entire stroke.
@@ -546,7 +556,11 @@ export async function createViewer(
       (prev.feedback?.water?.placed && !next.feedback?.water?.placed)
     )
       fit(
-        next.toolFrame === undefined ? hero : new T.Vector3(0.83, 0.91, 0.66),
+        next.toolFrame === undefined
+          ? hero
+          : peeling
+            ? new T.Vector3(0.48, 1, -0.8)
+            : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
@@ -686,6 +700,31 @@ export async function createViewer(
       item.kind === "environment"
         ? observe(root, "", false, invalidate)
         : undefined,
+    async preparePeel() {
+      if (!peeling || signal.aborted) return false;
+      if (prepared) return true;
+      const previous = current;
+      const tuber = produce[peeling.potato];
+      if (tuber?.sha256.glb !== peeling.surface)
+        throw Error("Changed potato surface");
+      const { glb } = await loadSpecimen(tuber, signal);
+      const { scene: potato } = await new GLTFLoader().parseAsync(
+        new Uint8Array(glb).buffer,
+        "",
+      );
+      if (signal.aborted || prepared) {
+        releaseObject(potato);
+        return false;
+      }
+      try {
+        assembly.addPeel(peeling, potato);
+      } catch (err) {
+        releaseObject(potato);
+        throw err;
+      }
+      prepared = true;
+      return current === previous;
+    },
     async visual() {
       const { GLTFExporter } =
         await import("three/addons/exporters/GLTFExporter.js");

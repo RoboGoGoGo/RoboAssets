@@ -9,6 +9,8 @@ from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
 from .collection.pans import PANS, SKILLET
 from .collection.parts import STOCK
+from .collection.peeler import VARDAGEN as POTATO_PEELER
+from .collection.peeler import peeler_info
 from .collection.scoops import SCOOPS, scoop_info
 from .collection.tool_contact import TOOLS, scale
 from .collection.whisks import WHISKS
@@ -190,6 +192,7 @@ def item_info(asset):
             if factor is not None and asset.name in LADLES
             else {}
         ),
+        **(peeler_info(factor) if factor is not None and asset.name == POTATO_PEELER else {}),
         **(scoop_info(asset.name, factor) if factor is not None and asset.name in SCOOPS else {}),
         **(
             PLANES[asset.name].metadata(factor)

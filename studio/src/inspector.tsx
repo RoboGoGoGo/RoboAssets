@@ -1,3 +1,4 @@
+import { peelTest } from "./peelTest";
 import { toolTest } from "./toolTests";
 import { hasSurfaceGrasp, surfaceGGG } from "./surfaceGrasps";
 import { physicalChanges } from "./edits";
@@ -553,7 +554,9 @@ export function Contents({
 }
 
 export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
-  const tool = item.kind === "model" && toolTest(item.name, asset.model);
+  const tool =
+    item.kind === "model" &&
+    (toolTest(item.name, asset.model) ?? peelTest(item.name, asset.model));
   return (
     <section className="inspector-section file-buttons">
       <div>
@@ -585,10 +588,12 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
           <a
             className="btn"
             href={"/tools/" + item.name + ".ggg?v=" + tool.sha256.slice(0, 12)}
-            download={item.name + ".lever.ggg"}
+            download={
+              item.name + ("potato" in tool ? ".swivel.ggg" : ".lever.ggg")
+            }
           >
             <Download size={16} />
-            Lever GGG · Fixed handle
+            {"potato" in tool ? "Swivel" : "Lever"} GGG · Fixed handle
           </a>
         </div>
       )}

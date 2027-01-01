@@ -271,7 +271,14 @@ def _storage(p):
     if p.asset.name == "drawers":
         yield on("drawer_2_bottom", -0.124, -0.08, "dinner_fork butter_spreader lemon_zester")
         yield on("drawer_2_bottom", -0.050, -0.08, "butter_spreader dinner_fork toast_tongs", 1)
-        yield on("drawer_2_bottom", 0.035, -0.08, "oxo_y_peeler rubbermaid_fg1962 mercer_m35112", 2)
+        yield on(
+            "drawer_2_bottom",
+            0.035,
+            -0.08,
+            "oxo_y_peeler rubbermaid_fg1962 mercer_m35112",
+            2,
+            variants=model_alternatives("oxo_y_peeler"),
+        )
         yield on(
             "drawer_2_bottom",
             0.125,
@@ -298,6 +305,7 @@ def _storage(p):
             "pbr_kitchen_shears pbr_garlic_press pbr_swivel_peeler pbr_balloon_whisk",
             2,
             variants=(
+                *model_alternatives("pbr_swivel_peeler"),
                 *models_for("ice_cream_scoop"),
                 *model_alternatives("pbr_balloon_whisk"),
                 *models_for("dough_whisk"),
@@ -370,6 +378,9 @@ def _variants(places, place):
     # offers it in the household cycle, at the same origin and orientation.
     if place.asset.name in ("slotted_spatula", "pbr_balloon_whisk"):
         for name in (*model_alternatives("pbr_balloon_whisk"), *models_for("dough_whisk")):
+            yield replace(place, asset=article(name))
+    if place.asset.name == "pbr_swivel_peeler":
+        for name in model_alternatives(place.asset.name):
             yield replace(place, asset=article(name))
     space = _VARIANT_SPACE_MM.get(place.asset.name)
     if space:

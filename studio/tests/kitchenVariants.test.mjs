@@ -44,14 +44,19 @@ function kitchen(extra = "") {
 test("match the kitchen sampler in Python using the installed type and the available space", () => {
   const { recipe, rows, list } = kitchen();
   const slot = (name) => rows.find((s) => s.name === name);
-  assert.equal(rows.length, 85);
+  assert.equal(rows.length, 86);
+  assert.deepEqual(slot("drawers_3__drawer_2_bottom__35_m80").options, [
+    "oxo_y_peeler",
+    "pbr_swivel_peeler",
+    "ikea_00578322",
+  ]);
   assert.equal(slot("apple").type, "pear");
   assert.deepEqual(slot("apple").options, ["long_pear"]);
   assert.equal(slot("tomato").options.length, 11);
   assert(!slot("tomato").options.includes("beefsteak"));
   assert.equal(slot("cortado_mug").options.length, 15);
   const fits = list("all", "", { minGrip: 0, maxGrip: 85, maxMass: 500 });
-  assert.equal(fits.length, 45);
+  assert.equal(fits.length, 46);
   assert.equal(fits.find((s) => s.name === "cortado_mug").options.length, 8);
   assert(!fits.some((s) => s.name === "sponge"));
   const chosen = sampleVariants(recipe, fits, 17);
@@ -103,7 +108,7 @@ test("share the selected object, limits and scope independently from exact saved
   );
   const { recipe, list } = kitchen("pick.tomato=beefsteak&swap.sponge=missing");
   assert.deepEqual(recipe.editor.kept, []);
-  assert.equal(list().length, 85);
+  assert.equal(list().length, 86);
 });
 
 test("choose a subset, retain pins and reload the exact choices without freezing the next shuffle", () => {
@@ -145,7 +150,7 @@ test("choose a subset, retain pins and reload the exact choices without freezing
   assert.deepEqual(restock(restored), restock(released));
   assert(all.swaps.sponge);
   const noPins = kitchen("keep=&swap.sponge=sponge&pick.tomato=roma");
-  assert.equal(noPins.list().length, 85);
+  assert.equal(noPins.list().length, 86);
 });
 
 test("reject unusable limits and seeds", () => {

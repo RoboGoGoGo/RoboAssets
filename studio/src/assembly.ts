@@ -1,3 +1,4 @@
+import { makePeel, type PeelTest } from "./peelTest.ts";
 import { toolTest, leverMotion } from "./toolTests.ts";
 import { makeStrip, slideTest } from "./slideTest.ts";
 import { editableSurfaces } from "./surfaces.ts";
@@ -218,6 +219,7 @@ export function createAssembly(
     }),
   );
   // Test pieces stay outside the selectable and downloadable model tree.
+  let peel: ReturnType<typeof makePeel> | undefined;
   const slide = slideTest(asset.name, native);
   const strip = slide && makeStrip(slide);
   if (strip) group.add(strip.root);
@@ -269,6 +271,7 @@ export function createAssembly(
     if (pose.edits) metalDetail?.(true);
     surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
+    const peeling = peel?.apply(pose.toolFrame);
     const draw = strip?.apply(pose.toolFrame);
     if (draw && slide) group.position.y += slide.support[2] * scale * k;
     const lever =
@@ -369,6 +372,7 @@ export function createAssembly(
         node.matrix.elements[14] += offset.z * pose.explode;
       }
       node.matrix.premultiply(transforms.get(link) ?? identity);
+      if (peeling) node.matrix.premultiply(peeling(key));
       if (draw) node.matrix.premultiply(draw);
       if (lever && !collider && tool?.joint.members.includes(key))
         node.matrix.premultiply(lever);
@@ -407,6 +411,7 @@ export function createAssembly(
       const offset = offsets.get(site.part);
       if (offset) point.addScaledVector(offset, pose.explode);
       point.applyMatrix4(transforms.get(site.link) ?? identity);
+      if (peeling) point.applyMatrix4(peeling(site.part));
       if (draw) point.applyMatrix4(draw);
       if (sewing && site.part.startsWith("machine_"))
         point.applyMatrix4(machine);
@@ -420,6 +425,10 @@ export function createAssembly(
     extent,
     bounds,
     selectedBounds,
+    addPeel(test: PeelTest, potato: T.Object3D) {
+      peel = makePeel(test, potato);
+      group.add(peel.root);
+    },
     get sample() {
       return Array.from(samples.values()).find((m) => m.visible);
     },

@@ -26,7 +26,7 @@ def components(place, aliases):
         return obj
 
     kind = place.asset.behavior
-    if kind in ("spring_press", "keyboard", "ejector"):
+    if kind in ("spring_press", "keyboard", "ejector", "swivel"):
         return []
     if kind == "powered":
         from .powered import circuit

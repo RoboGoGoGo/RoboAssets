@@ -7,12 +7,13 @@ import numpy as np
 from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .dough_whisk import VARDAGEN as DOUGH_WHISK
 from .ladles import LADLES
+from .peeler import VARDAGEN as POTATO_PEELER
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
 from .whisks import WHISKS
 
 GRIP_POSITIVE_Y = frozenset(LADLES) | set(SCOOPS)
 WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
-TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS
+TOOLS = GRIP_POSITIVE_Y | frozenset(PLANES) | WHISK_TOOLS | {POTATO_PEELER}
 
 
 def is_recorded(asset):
@@ -26,6 +27,14 @@ def is_recorded(asset):
 def recorded(name):
     from . import ladles
 
+    if name == POTATO_PEELER:
+        from . import ikea
+        from .whisks import KONCIS as KONCIS_WHISK
+
+        old = ikea.Variant(
+            "bake_and_prep", "kitchen", KONCIS_WHISK, 178, 154.837, 685.12, 48, "a3a2a1"
+        )
+        return ikea.fit(old, recorded(old.basis))
     if name in WHISK_TOOLS:
         from . import baking, kitchen
         from .objects200 import MASS
@@ -83,7 +92,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == DOUGH_WHISK:
+    if name == POTATO_PEELER:
+        from .peeler import blocks
+
+        yield from blocks()
+    elif name == DOUGH_WHISK:
         from .dough_whisk import blocks
 
         yield from blocks()
@@ -113,6 +126,20 @@ def _faces(n):
     return np.vstack([side, base[:, ::-1], base + n])
 
 
+def _prism_faces(p):
+    """Use the outward diagonal if a wall bends between two triangular layers."""
+    f = _faces(3)
+    for i in range(3):
+        j = (i + 1) % 3
+        # The remaining outer vertex of the prism is always inside.
+        a, b, c = p[f[i]]
+        normal = np.cross(b - a, c - a)
+        if ((p[i + 3] - a) @ normal) * ((p[(j + 1) % 3] - a) @ normal) < 0:
+            f[i] = [i, j, i + 3]
+            f[i + 3] = [j, j + 3, i + 3]
+    return f
+
+
 @lru_cache(maxsize=8)
 def contact_mesh(name):
     """One closed, outward-facing mesh per convex patch, in asset coordinates."""
@@ -120,7 +147,9 @@ def contact_mesh(name):
     triangles = []
     start = 0
     for pts, _ in _blocks(name):
-        faces = _faces(len(pts) // 2)
+        faces = (
+            _prism_faces(pts) if name == POTATO_PEELER and len(pts) == 6 else _faces(len(pts) // 2)
+        )
         # Left and right of the eye are mirror images.
         a, b, c = pts[faces[0]]
         if np.dot(np.cross(b - a, c - a), a - pts.mean(axis=0)) < 0:
@@ -172,6 +201,10 @@ def scale(asset):
 
     if asset.name not in TOOLS:
         return None
+    if asset.behavior == "swivel":
+        from .peeler import swivel_rig
+
+        return 1.0 if asset == swivel_rig() else None
     if asset.behavior == "ejector":
         from .scoops import release_rig
 
