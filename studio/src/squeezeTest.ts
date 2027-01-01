@@ -3,9 +3,8 @@ import { unzipSync } from "fflate";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import trials from "../data/squeeze-tests.json" with { type: "json" };
 import type { Asset, Joint } from "./assets";
-import type { Vec3 } from "./catalog";
 import { digest } from "./checksum.ts";
-import { jointMatrix, vector } from "./geometry.ts";
+import { jointMatrix, toolMount } from "./geometry.ts";
 
 export type SqueezeTest = (typeof trials)[keyof typeof trials];
 
@@ -59,10 +58,7 @@ export function squeezeMotion(t: SqueezeTest, frame: number) {
   const [left, right, slide, a, b] = t.samples[frame];
   // Map the fixed support into glTF coordinates. The arms ride on the
   // translating spring eye and rotate independently around their own pins.
-  const axis = (i: number) => vector(t.rotation.map((row) => row[i]) as Vec3);
-  const mount = new T.Matrix4()
-    .makeBasis(axis(0), axis(2), axis(1).negate())
-    .setPosition(vector(t.translation as Vec3));
+  const mount = toolMount(t);
   const matrices = new Map<string, T.Matrix4>();
   function link(j: Joint, value: number, parent = mount) {
     const m = parent.clone().multiply(jointMatrix(j, value));

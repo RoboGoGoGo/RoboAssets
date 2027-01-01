@@ -9,6 +9,18 @@ export function vector([x, y, z]: Vec3) {
   return new T.Vector3(x, z, -y);
 }
 
+// Rigid tool recordings use the solver's Z-up world frame. Apply the same
+// change of basis to both sides of the rotation and to the moving origin.
+export function toolMount(
+  t: { rotation: number[][]; translation: number[] },
+  offset: Vec3 = [0, 0, 0],
+) {
+  const axis = (i: number) => vector(t.rotation.map((row) => row[i]) as Vec3);
+  return new T.Matrix4()
+    .makeBasis(axis(0), axis(2), axis(1).negate())
+    .setPosition(vector(t.translation as Vec3).add(vector(offset)));
+}
+
 export function motionMatrix(joint: Joint, fraction: number) {
   const distance =
     (joint.lower ?? 0) + joint.travel * Math.min(1, Math.max(0, fraction));

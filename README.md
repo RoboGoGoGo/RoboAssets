@@ -283,7 +283,7 @@ Use [VARDAGEN](http://localhost:3019/?id=pbr_vardagen_dough_whisk) for a [dough 
 
 Choose **Tongs test** on the [OXO](http://localhost:3019/?id=pbr_serving_tongs) or [IKEA TILLÄMPAD](http://localhost:3019/?id=pbr_tillampad_grill_tongs) tongs to switch between twelve tomatoes. The [guided transfers](docs/locking-tongs.md) use the same stock models as the kitchen. Change the variety to see how the jaws close around each shape.
 
-Open the [KONCIS garlic press](http://localhost:3019/?id=ikea_30578194) and choose **Press test**. Follow the piston, inspect the 52 holes and remove the basket. [Choose by function and inspect the volume estimate](docs/garlic-press.md).
+Choose **Press test** on either garlic press. [KONCIS](http://localhost:3019/?id=ikea_30578194) has a removable basket. Reverse the [OXO](http://localhost:3019/?id=pbr_garlic_press) handles to drive 44 cleaning teeth through the die. [Choose by grip or function and check the physical limits](docs/garlic-press.md).
 
 Choose **Squeeze test** on the [IDEALISK tea infuser](http://localhost:3019/?id=ikea_46956800). Watch the spring-loaded baskets release 32 simulated tea clumps into a glass, or [pick a different glass in Python](docs/infuser.md).
 

@@ -11,6 +11,7 @@ from .infuser import IDEALISK as TEA_INFUSER
 from .koncis_press import KONCIS as GARLIC_PRESS
 from .ladles import LADLES
 from .locking_tongs import OXO as LOCKING_TONGS
+from .oxo_press import OXO as OXO_PRESS
 from .peeler import VARDAGEN as POTATO_PEELER
 from .peelers import PEELERS
 from .scoops import IDEALISK, SCOOPS, UPPFYLLD
@@ -28,7 +29,7 @@ TOOLS = (
     | frozenset(PLANES)
     | WHISK_TOOLS
     | frozenset(PEELERS)
-    | {TEA_INFUSER, GARLIC_PRESS}
+    | {TEA_INFUSER, GARLIC_PRESS, OXO_PRESS}
     | set(TONGS)
 )
 
@@ -55,6 +56,13 @@ def recorded(name):
         )
         old = ikea.Variant("kitchen_essentials", "kitchen", SWIVEL_PEELER, *size)
         return ikea.fit(old, recorded(old.basis))
+    if name == OXO_PRESS:
+        from . import kitchen
+        from .parts import Model
+
+        m = Model()
+        kitchen.build(m, "garlic_press")
+        return m
     if name == GARLIC_PRESS:
         from . import ikea, recipe
 
@@ -155,7 +163,11 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == GARLIC_PRESS:
+    if name == OXO_PRESS:
+        from .oxo_press import blocks
+
+        yield from blocks()
+    elif name == GARLIC_PRESS:
         from .koncis_press import blocks
 
         yield from blocks()
@@ -221,7 +233,9 @@ def contact_mesh(name):
     for pts, _ in _blocks(name):
         faces = (
             _prism_faces(pts)
-            if name in TONGS or (name in PEELERS and (name != POTATO_PEELER or len(pts) == 6))
+            if name in TONGS
+            or name == OXO_PRESS
+            or (name in PEELERS and (name != POTATO_PEELER or len(pts) == 6))
             else _faces(len(pts) // 2)
         )
         # Left and right of the eye are mirror images.
@@ -275,6 +289,10 @@ def scale(asset):
 
     if asset.name not in TOOLS:
         return None
+    if asset.name == OXO_PRESS and asset.joints:
+        from .oxo_press import press_rig
+
+        return 1.0 if asset == press_rig() else None
     if asset.behavior == "locking_tongs":
         return 1.0 if asset == TONGS[asset.name].squeeze_rig() else None
     if asset.behavior == "garlic_press":

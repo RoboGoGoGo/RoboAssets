@@ -141,6 +141,8 @@ The test covers all 18,853 free-body presets with a single box, cylinder or sphe
 
 ## Inspect a garlic press
 
+Open [OXO](http://localhost:3019/?id=pbr_garlic_press) and choose **Press test** then **Press & clean**. The camera follows both handles and moves in to show 44 rigid test pieces coming out of the die. Drag the timeline to inspect the teeth. Orbit or zoom to take over framing. Press **Fit view** to follow the stroke again. **Reset** returns to the first frame and **Exit** restores the closed portable model.
+
 Open [KONCIS](http://localhost:3019/?id=ikea_30578194). Choose **Press test** and then **Press & remove**. Pause or scrub to see the moving piston, the estimated volume of pre-crushed garlic and the basket coming out. Download **Press GGG · Fixed handle** to operate the joints. See [the model and its limits](../docs/garlic-press.md).
 
 ## Inspect the tea infuser

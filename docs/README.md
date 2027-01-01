@@ -21,7 +21,7 @@ The trial assumes a guided vertical lift. The pads touch the marked sites and th
 | Can a joint move under load? | [Joint physics](../studio/README.md#test-a-hinge-or-slide) | Direction, stops, spring return and resistance |
 | Does a striking face transfer momentum? | [Impact test](reviews/geometry-product.md#one-adjustable-striking-tool) | Travel and speed of a 60 g block over 60 ms |
 | Will a cap unscrew under a limited grip? | [Python screw-cap example](grip.md#turning-a-cap-in-python) | Available rim traction, torque, pull and release |
-| Can I press garlic and take out the strainer? | [Garlic press](garlic-press.md) | Guided piston, through holes and a removable basket |
+| Which garlic press can clean its own die? | [Garlic presses](garlic-press.md) | OXO reversing comb and KONCIS removable basket |
 | Can a spring tool hold and release a load? | [Tea infuser](infuser.md) | Moving pivots, two driven pads and two glass sizes |
 | Will a strip pass through a peeler? | [Guided draw](peeler.md#guided-draw) | Blade angle and tip rise with pre-cut potato skin |
 | Does a device respond to input? | [Device actions and capture](reviews/functionality.md) | Whether the control is on the mesh or in the panel, and which state changes |

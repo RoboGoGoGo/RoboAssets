@@ -134,6 +134,8 @@ def _definition(t):
 
     if name in lib.TONGS:
         return "collection/" + lib.TONGS[name].__name__.rsplit(".", 1)[1] + ".py"
+    if name == lib.OXO_PRESS:
+        return "collection/oxo_press.py"
     if name == lib.GARLIC_PRESS:
         return "collection/koncis_press.py"
     if name == lib.TEA_INFUSER:

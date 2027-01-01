@@ -1,8 +1,7 @@
 import * as T from "three";
 import trials from "../data/press-tests.json" with { type: "json" };
 import type { Asset, Joint } from "./assets";
-import type { Vec3 } from "./catalog";
-import { jointMatrix, vector } from "./geometry.ts";
+import { jointMatrix, toolMount } from "./geometry.ts";
 
 export type PressTest = (typeof trials)[keyof typeof trials];
 
@@ -19,10 +18,7 @@ export function pressTest(name: string, model: Asset["model"]) {
 
 export function pressMotion(t: PressTest, frame: number) {
   const [angle, swivel, slide] = t.samples[frame];
-  const axis = (i: number) => vector(t.rotation.map((row) => row[i]) as Vec3);
-  const mount = new T.Matrix4()
-    .makeBasis(axis(0), axis(2), axis(1).negate())
-    .setPosition(vector(t.translation as Vec3));
+  const mount = toolMount(t);
   const matrices = new Map<string, T.Matrix4>();
   function link(j: Joint, q: number, parent = mount) {
     const m = parent.clone().multiply(jointMatrix(j, q));

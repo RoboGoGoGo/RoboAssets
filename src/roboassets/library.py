@@ -13,6 +13,7 @@ from .collection.dough_whisk import VARDAGEN as DOUGH_WHISK
 from .collection.infuser import IDEALISK as TEA_INFUSER
 from .collection.koncis_press import KONCIS as GARLIC_PRESS
 from .collection.ladles import LADLES
+from .collection.oxo_press import OXO as OXO_PRESS
 from .collection.peelers import EYE_REMOVERS, PEELERS
 from .collection.scoops import IDEALISK as RELEASE_SCOOP
 from .collection.scoops import SCOOPS
@@ -202,6 +203,8 @@ def _entries():
                 actions += ("peel",)
             if name in EYE_REMOVERS:
                 actions += ("core",)
+            if name == OXO_PRESS:
+                actions += ("open", "press", "clean")
             if name == GARLIC_PRESS:
                 actions += ("open", "press", "remove", "insert")
             if name == TEA_INFUSER:
@@ -527,6 +530,10 @@ def load(name, *, fidelity="L0"):
 
         if name in TONGS:
             return TONGS[name].squeeze_rig()
+        if name == OXO_PRESS:
+            from .collection.oxo_press import press_rig
+
+            return press_rig()
         if name == GARLIC_PRESS:
             from .collection.koncis_press import press_rig
 

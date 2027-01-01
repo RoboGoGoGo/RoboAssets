@@ -25,6 +25,8 @@ import {
   decodeSqueeze,
   squeezeMotion,
 } from "../src/squeezeTest.ts";
+import { cleanerTest, decodeCleaner } from "../src/cleanerTest.ts";
+import { mechanism, playback, toolPreview } from "../src/toolPreview.ts";
 import { pressMotion, pressTest } from "../src/pressTest.ts";
 import { tongsTest, decodeTongs, tongsMotion } from "../src/tongsTest.ts";
 import { peelTest, skinProfile } from "../src/peelTest.ts";
@@ -1048,5 +1050,74 @@ test("KONCIS keeps the ram on its moving pin and the garlic on the removable bas
   assert(pieces.every((p) => !p.visible));
   assembly.apply(rest);
   assert(!food.visible);
+  assembly.dispose();
+});
+
+test("OXO reverses on one pin and frees 44 independent pieces in the chamber", async () => {
+  const name = "pbr_garlic_press";
+  const { asset, assembly } = await instantiate(name);
+  const t = toolPreview(name, asset.model);
+  assert(t && t === cleanerTest(name, asset.model));
+  assert(!cleanerTest(name, { ...asset.model, parts: [] }));
+  assert(!cleanerTest(name, { ...asset.model, compound: false }));
+  assert.deepEqual(playback(t), { label: "Press test", load: "cleaner" });
+  assert.equal(mechanism(t).suffix, ".press.ggg");
+  assert.equal(
+    createHash("sha256")
+      .update(readFileSync("public/tools/" + name + ".ggg"))
+      .digest("hex"),
+    t.sha256,
+  );
+  const raw = readFileSync("public/tools/" + name + ".zip");
+  await assert.rejects(
+    decodeCleaner(t, asset.glb, raw.subarray(2)),
+    /does not match/,
+  );
+  await assert.rejects(
+    decodeCleaner(t, asset.glb.subarray(2), raw),
+    /does not match/,
+  );
+  await assert.rejects(
+    decodeCleaner({ ...t, residue: 43 }, asset.glb, raw),
+    /Incomplete/,
+  );
+  const data = await decodeCleaner(t, asset.glb, raw);
+  assembly.addCleaner(t, data);
+  const pieces = assembly.group.getObjectByName("press_residue");
+  assert(pieces && !pieces.visible && pieces.count === 44);
+  const matrix = new T.Matrix4();
+  const position = new T.Vector3();
+  const pin = vector(t.drive.pivot);
+  const arm = assembly.group.getObjectByName(t.drive.members[0]);
+  const start = arm.matrix.clone();
+  const target = pin.clone().applyMatrix4(pieces.matrix);
+  for (const [frame, [angle, count]] of t.samples.entries()) {
+    assembly.apply({ ...rest, toolFrame: frame });
+    assert(pieces.visible);
+    near(
+      pin
+        .clone()
+        .applyMatrix4(start.clone().invert())
+        .applyMatrix4(arm.matrix)
+        .distanceTo(target),
+      0,
+    );
+    assert(count >= 0 && count <= 44);
+    assert(angle > -0.001 && angle < t.drive.travel + 0.001);
+    for (let i = 0; i < 44; ++i) {
+      pieces.getMatrixAt(i, matrix);
+      near(matrix.determinant(), 1);
+      position.setFromMatrixPosition(matrix);
+      const offset = (frame * 44 + i) * 28;
+      const xyz = [0, 4, 8].map((n) => data.getFloat32(offset + n, true));
+      near(position.distanceTo(vector(xyz)), 0);
+      position.applyMatrix4(pieces.matrix);
+      assert(position.distanceTo(vector(t.chamber)) < 0.05);
+    }
+  }
+  assert.deepEqual(t.samples.at(-1).slice(1), [44, 44]);
+  assembly.apply(rest);
+  assert(!pieces.visible);
+  assert.deepEqual(arm.matrix.elements, start.elements);
   assembly.dispose();
 });

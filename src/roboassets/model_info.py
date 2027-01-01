@@ -3,7 +3,7 @@
 from math import dist
 
 from . import captures
-from .collection import dough_whisk, infuser, koncis_press
+from .collection import dough_whisk, infuser, koncis_press, oxo_press
 from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
@@ -188,7 +188,7 @@ def item_info(asset):
     # Only the stock size of the lever scoop has an articulated release rig.
     if "eject" in actions and asset.name in SCOOPS and factor != 1:
         actions.remove("eject")
-    if (asset.name in TONGS or asset.name == koncis_press.KONCIS) and factor != 1:
+    if (asset.name in TONGS or asset.name in (koncis_press.KONCIS, oxo_press.OXO)) and factor != 1:
         actions = [k for k in actions if k in ("grasp", "place")]
     materials = list(DETAILS.get(asset.name, {}).get("materials", entry.materials))
     if pan:
@@ -216,6 +216,9 @@ def item_info(asset):
         ),
         **(
             TONGS[asset.name].metadata(factor) if factor is not None and asset.name in TONGS else {}
+        ),
+        **(
+            oxo_press.metadata(factor) if factor is not None and asset.name == oxo_press.OXO else {}
         ),
         **(
             koncis_press.metadata(factor)

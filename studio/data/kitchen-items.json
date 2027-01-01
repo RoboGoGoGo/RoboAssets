@@ -7032,37 +7032,68 @@
     "object_type": "garlic_press",
     "family": "kitchen_essentials",
     "size_mm": [
-      42.0,
-      186.0,
-      72.0
+      59.53,
+      178.03,
+      28.62
     ],
     "size_source": "model_bounds",
-    "mass_g": 285.0,
+    "mass_g": 389.0,
     "mass_source": "estimated",
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "open",
+      "press",
+      "clean"
     ],
-    "materials": [],
+    "materials": [
+      "die-cast zinc",
+      "non-slip elastomer",
+      "polymer cleaner"
+    ],
     "grip_sites": [
       "left_side",
       "right_side"
     ],
-    "grip_width_mm": 24.0,
-    "grip_height_mm": 56.0,
+    "grip_width_mm": 45.084,
+    "grip_height_mm": 13.289,
     "grip_points_mm": [
       [
-        -12.0,
-        -26.5,
-        56.0
+        -29.145,
+        0.487,
+        13.289
       ],
       [
-        12.0,
-        -26.5,
-        56.0
+        15.939,
+        0.487,
+        13.289
       ]
     ],
+    "shape": "Reversible press with a D-shaped chamber and square cleaning teeth",
+    "die": {
+      "hole_count": 44,
+      "square_mm": 2.47,
+      "inside_mm": 24.88,
+      "thickness_mm": 1.78,
+      "cleaner_teeth": 44
+    },
+    "mechanism": {
+      "joint": "lever",
+      "travel_rad": 5.112942043717388,
+      "axis": [
+        0.0036623850685194217,
+        0.013056750512271616,
+        -0.9999080498734222
+      ],
+      "pivot_mm": [
+        -7.931,
+        83.48,
+        14.373
+      ],
+      "fidelity": "L2",
+      "spring_return": false
+    },
     "example": {
       "name": "OXO Garlic Press",
       "source": "https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html"

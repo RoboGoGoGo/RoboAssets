@@ -1,3 +1,4 @@
+import { makeCleaner, type CleanerTest } from "./cleanerTest.ts";
 import { makePress, pressTest } from "./pressTest.ts";
 import { makeTongs, type TongsRun } from "./tongsTest.ts";
 import { makeSqueeze, type SqueezeTest } from "./squeezeTest.ts";
@@ -225,6 +226,7 @@ export function createAssembly(
   // Test pieces stay outside the selectable and downloadable model tree.
   let tongs: ReturnType<typeof makeTongs> | undefined;
   let peel: ReturnType<typeof makePeel> | undefined;
+  let cleaner: ReturnType<typeof makeCleaner> | undefined;
   let squeeze: ReturnType<typeof makeSqueeze> | undefined;
   const pressing = pressTest(asset.name, native);
   const press = pressing && makePress(pressing);
@@ -282,6 +284,7 @@ export function createAssembly(
     const transforms = linkTransforms(asset, pose.fractions);
     const toolMotion =
       press?.apply(pose.toolFrame) ??
+      cleaner?.apply(pose.toolFrame) ??
       peel?.apply(pose.toolFrame) ??
       squeeze?.apply(pose.toolFrame) ??
       tongs?.apply(pose.toolFrame);
@@ -446,6 +449,10 @@ export function createAssembly(
       }
       tongs = next;
       group.add(next.root);
+    },
+    addCleaner(test: CleanerTest, poses: DataView) {
+      cleaner = makeCleaner(test, poses);
+      group.add(cleaner.root);
     },
     addSqueeze(test: SqueezeTest, glass: T.Object3D, tea: DataView) {
       squeeze = makeSqueeze(test, glass, tea);

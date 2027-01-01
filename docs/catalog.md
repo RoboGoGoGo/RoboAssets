@@ -13279,7 +13279,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `classic_bread_knife` | 312 × 25 × 18 | 166 | free | — | kitchen | grasp, place | — | [WÜSTHOF Classic 8" Bread Knife](https://wusthof.com/products/wusthof-classic-8-bread-knife-1040101020) |
 | `pbr_kitchen_shears` | 97 × 204 × 14 | 154 | free | — | kitchen | grasp, place | — | [OXO Good Grips Kitchen and Herb Scissors](https://www.oxo.com/more-oxo/kitchen-and-herb-scissors-361.html) |
 | `pbr_swivel_peeler` | 31.6 × 190 × 25.4 | 82 | free | — | kitchen | grasp, place, peel, core | — | [OXO Good Grips Swivel Peeler](https://www.oxo.com/swivel-peeler-349.html) |
-| `pbr_garlic_press` | 42 × 186 × 72 | 285 | free | — | kitchen | grasp, place | — | [OXO Garlic Press](https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html) |
+| `pbr_garlic_press` | 59.53 × 178.03 × 28.62 | 389 | free | — | kitchen | grasp, place, open, press, clean | — | [OXO Garlic Press](https://www.oxo.com/shop/kitchenware/tools-gadgets/garlic-herb-tools/garlic-press-oxo.html) |
 | `pbr_balloon_whisk` | 66.15 × 278.49 × 66.49 | 94 | free | — | kitchen | grasp, place, whisk | — | [OXO 11-inch Balloon Whisk](https://www.oxo.com/11-in-balloon-whisk.html) |
 | `pbr_soup_ladle` | 105.4 × 323.85 × 78.6 | 214 | free | — | kitchen | grasp, place, fill, pour | — | [OXO Stainless Steel Ladle](https://www.oxo.com/stainless-steel-ladle.html) |
 | `pbr_silicone_spatula` | 56 × 312 × 23 | 115 | free | — | kitchen | grasp, place | — | [OXO Silicone Everyday Spatula, Jam](https://www.oxo.com/oxo-gg-silicone-everyday-spatula-jam.html) |

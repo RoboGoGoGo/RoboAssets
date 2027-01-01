@@ -1,8 +1,4 @@
-import { tongsTest } from "./tongsTest";
-import { pressTest } from "./pressTest";
-import { squeezeTest } from "./squeezeTest";
-import { peelTest } from "./peelTest";
-import { toolTest } from "./toolTests";
+import { mechanism, toolPreview } from "./toolPreview";
 import { hasSurfaceGrasp, surfaceGGG } from "./surfaceGrasps";
 import { physicalChanges } from "./edits";
 import type { useFurniture } from "./useFurniture";
@@ -557,13 +553,8 @@ export function Contents({
 }
 
 export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
-  const tool =
-    item.kind === "model" &&
-    (toolTest(item.name, asset.model) ??
-      peelTest(item.name, asset.model) ??
-      pressTest(item.name, asset.model) ??
-      squeezeTest(item.name, asset.model) ??
-      tongsTest(item.name, asset.model));
+  const tool = item.kind === "model" && toolPreview(item.name, asset.model);
+  const rig = tool && mechanism(tool);
   return (
     <section className="inspector-section file-buttons">
       <div>
@@ -590,33 +581,15 @@ export function FileButtons({ asset, item }: { asset: Asset; item: Item }) {
           {item.kind === "model" ? "GGG" : "Layout JSON"}
         </button>
       </div>
-      {tool && (
+      {rig && (
         <div>
           <a
             className="btn"
-            href={"/tools/" + item.name + ".ggg?v=" + tool.sha256.slice(0, 12)}
-            download={
-              item.name +
-              ("paste" in tool
-                ? ".press.ggg"
-                : "trials" in tool
-                  ? ".tongs.ggg"
-                  : "glass" in tool
-                    ? ".squeeze.ggg"
-                    : "specimen" in tool
-                      ? ".swivel.ggg"
-                      : ".lever.ggg")
-            }
+            href={"/tools/" + item.name + ".ggg?v=" + rig.sha256.slice(0, 12)}
+            download={item.name + rig.suffix}
           >
             <Download size={16} />
-            {"paste" in tool
-              ? "Press GGG · Fixed handle"
-              : "trials" in tool
-                ? "Tongs GGG · Fixed pivot"
-                : "glass" in tool
-                  ? "Squeeze GGG · Fixed pivot"
-                  : ("specimen" in tool ? "Swivel" : "Lever") +
-                    " GGG · Fixed handle"}
+            {rig.label}
           </a>
         </div>
       )}

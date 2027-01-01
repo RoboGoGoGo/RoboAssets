@@ -50,21 +50,30 @@ def _tool_contacts(asset, root, contacts):
     """Apply the same convex patches as the free L1 model to the moving links."""
     from itertools import combinations
 
-    from .collection import infuser, koncis_press
+    from .collection import infuser, koncis_press, oxo_press
     from .collection.tongs import TONGS
 
     tongs = asset.behavior == "locking_tongs"
     garlic = asset.behavior == "garlic_press"
-    tool = TONGS[asset.name] if tongs else koncis_press if garlic else infuser
+    if tongs:
+        tool = TONGS[asset.name]
+    elif garlic:
+        tool = koncis_press
+    elif asset.name == oxo_press.OXO:
+        tool = oxo_press
+    else:
+        tool = infuser
     world = root.find("worldbody")
     meshes = root.find("asset")
     bodies = {b.get("name"): b for b in world.findall("body")}
-    if not tongs and not garlic:
+    if tool is infuser:
         for name, other in combinations((k for k in bodies if k != "fixed"), 2):
             node(contacts, "exclude", body1=name, body2=other)
     for i, (patch, member) in enumerate(tool.blocks()):
         body = bodies[asset.parts[member].link]
         friction = ".55 .005 .0001"
+        if tool is oxo_press:
+            friction = ".88 .001 .0001" if member < 2 else ".4 .001 .0001"
         if tongs:
             friction = {"comfort_black": ".88 .001 .0001", "black": ".55 .001 .0001"}.get(
                 tool.COATS[member], ".34 .001 .0001"
@@ -92,7 +101,7 @@ def _tool_contacts(asset, root, contacts):
         world.remove(bodies["piston"])
         bodies["lever"].append(bodies["piston"])
         return
-    if tongs:
+    if tool is not infuser:
         return
     pins = node(root, "equality")
     for sign, side in ((-1, "left"), (1, "right")):
@@ -114,6 +123,9 @@ def _mjcf(a):
     from . import flatware
     from .collection import tool_contact
 
+    tool_hulls = a.behavior in ("infuser", "locking_tongs", "garlic_press") or (
+        a.name == tool_contact.OXO_PRESS and bool(a.joints) and tool_contact.scale(a) is not None
+    )
     stamped = flatware.shells(a) if a.name in flatware.PRESSED else {}
     if a.name in tool_contact.TOOLS:
         stamped = tool_contact.shells(a)
@@ -156,14 +168,9 @@ def _mjcf(a):
         precise = a.movable and (a.compound or a.radial)
         for p in parts:
             for collision in (False, True):
-                if (
-                    collision
-                    and (
-                        precise
-                        or not p.collision
-                        or a.behavior in ("infuser", "locking_tongs", "garlic_press")
-                    )
-                ) or (not collision and not p.visible):
+                if (collision and (precise or not p.collision or tool_hulls)) or (
+                    not collision and not p.visible
+                ):
                     continue
                 kind, size, axis = primitive(p, collision)
                 attrs = (
@@ -226,7 +233,7 @@ def _mjcf(a):
         contacts = node(root, "contact")
         for j in a.joints:
             node(contacts, "exclude", body1="fixed", body2=j.name)
-        if a.behavior in ("infuser", "locking_tongs", "garlic_press"):
+        if tool_hulls:
             _tool_contacts(a, root, contacts)
     if a.behavior == "paired":
         driver, follower = a.joints

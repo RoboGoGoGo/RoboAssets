@@ -16,7 +16,9 @@ export type ModelInfo = {
   units_per_pack?: number;
   die?: {
     hole_count: number;
-    bore_mm: number;
+    bore_mm?: number;
+    square_mm?: number;
+    cleaner_teeth?: number;
     inside_mm: number;
     thickness_mm: number;
   };

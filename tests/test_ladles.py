@@ -14,6 +14,7 @@ from roboassets.collection.scoops import SCOOPS
 from roboassets.collection.tool_contact import (
     DOUGH_WHISK,
     GARLIC_PRESS,
+    OXO_PRESS,
     POTATO_PEELER,
     TEA_INFUSER,
     TILLAMPAD,
@@ -194,7 +195,7 @@ def test_native_landing_and_reset(name):
     "names, initial, direction, gap",
     [
         (tuple(LADLES), 7, -1, 0.0319),
-        ((GARLIC_PRESS,), 4, 1, 0.0319),
+        ((OXO_PRESS, GARLIC_PRESS), 4, 1, 0.0319),
         (("pbr_serving_tongs",), 7, 1, 0.0319),
         ((TILLAMPAD,), 7, 1, 0.0319),
         ((TILLAMPAD,), 3, 1, 0.0319),

@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw, X } from "lucide-react";
 import { plateRise, type ToolTest } from "./toolTests";
 import type { TongsRun } from "./tongsTest";
 import { produce } from "./produce";
+import type { CleanerTest } from "./cleanerTest";
 import type { PressTest } from "./pressTest";
 import type { SqueezeTest } from "./squeezeTest";
 import type { PeelTest } from "./peelTest";
@@ -14,9 +15,28 @@ function formatForce(newtons: number) {
 }
 
 type Test =
-  ToolTest | SlideTest | PeelTest | SqueezeTest | PressTest | TongsRun;
+  | ToolTest
+  | SlideTest
+  | PeelTest
+  | SqueezeTest
+  | PressTest
+  | CleanerTest
+  | TongsRun;
 
 function controls(test: Test, frame: number) {
+  if ("residue" in test) {
+    const [angle, cleared, pressed] = test.samples[frame];
+    const reverse = angle > Math.PI;
+    const count = reverse ? cleared : pressed;
+    const action = reverse ? "cleared" : "pressed";
+    return {
+      name: "Garlic press test",
+      title: "Press & clean",
+      info: "Rigid pieces · ½ speed",
+      speed: 0.5,
+      output: `${Math.round((angle * 180) / Math.PI)}° · ${count} / ${test.residue} ${action}`,
+    };
+  }
   if ("paste" in test) {
     const [q, , slide, , , pushed] = test.samples[frame];
     const ml = Math.max(0, pushed - test.paste.retained) / 1000;

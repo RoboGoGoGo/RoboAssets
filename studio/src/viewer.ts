@@ -1,4 +1,5 @@
 import { tongsTest, loadTongs, loadTomato, type TongsRun } from "./tongsTest";
+import { cleanerTest, loadCleaner } from "./cleanerTest";
 import { pressTest } from "./pressTest";
 import { loadSqueeze, squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
@@ -69,6 +70,7 @@ export async function createViewer(
       : undefined,
   );
   const peeling = peelTest(item.name, asset.model);
+  const cleaning = cleanerTest(item.name, asset.model);
   const pressing = pressTest(item.name, asset.model);
   const squeezing = squeezeTest(item.name, asset.model);
   const tongs = tongsTest(item.name, asset.model);
@@ -323,6 +325,20 @@ export async function createViewer(
     if (!disposed && !frame) frame = requestAnimationFrame(draw);
   }
 
+  // Keep the entire reversal in view, then look into the chamber while the
+  // teeth clear each port. Use the measured angle so scrubbing is reversible.
+  function cleanerFocus(frame: number) {
+    return cleaning
+      ? T.MathUtils.smootherstep(cleaning.samples[frame][0], 3.84, 4.79)
+      : 0;
+  }
+  function cleanerDirection(frame: number) {
+    return new T.Vector3(0.24, 1.11, 0.73).lerp(
+      new T.Vector3(-0.29, 0.11, 1),
+      cleanerFocus(frame),
+    );
+  }
+
   // Fit in camera space with padding on both axes. A sphere alone leaves
   // narrow pieces very small and crops wide rooms in a portrait viewport.
   function fit(direction: T.Vector3, scope: Framing = "all") {
@@ -387,7 +403,7 @@ export async function createViewer(
     }
     const point = new T.Vector3();
     const fillX =
-      pressing && frame !== undefined
+      (pressing || cleaning) && frame !== undefined
         ? 0.9
         : tracking
           ? 0.48
@@ -436,6 +452,14 @@ export async function createViewer(
         Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
     }
     if (current?.toolFrame !== undefined) {
+      if (cleaning) {
+        const focus = cleanerFocus(current.toolFrame);
+        const [x, y, z] = cleaning.chamber;
+        const center = vector([x, y, z]).applyMatrix4(group.matrixWorld);
+        const radius = Math.max(0.032, 0.037 / camera.aspect);
+        target.lerp(center, focus);
+        distance = T.MathUtils.lerp(distance, (scale * radius) / tan, focus);
+      }
       if (tongs) {
         // Fit the full stroke, including the retracted lock and widest tomato.
         const short = "collar" in tongs;
@@ -611,30 +635,32 @@ export async function createViewer(
       fit(
         next.toolFrame === undefined
           ? hero
-          : pressing
-            ? new T.Vector3(-0.57, -0.38, 1)
-            : tongs
-              ? new T.Vector3(0.76, 1.9, -0.29)
-              : squeezing
-                ? new T.Vector3(0.3, 0.34, 1)
-                : peeling
-                  ? peeling.roll
-                    ? // Look through the space below the backing rail so that
-                      // the lifted strip stays visible on the inverted tool.
-                      new T.Vector3(1, 0.75, 0.64)
-                    : new T.Vector3(0.48, 1, -0.8)
-                  : new T.Vector3(0.83, 0.91, 0.66),
+          : cleaning
+            ? cleanerDirection(next.toolFrame)
+            : pressing
+              ? new T.Vector3(-0.57, -0.38, 1)
+              : tongs
+                ? new T.Vector3(0.76, 1.9, -0.29)
+                : squeezing
+                  ? new T.Vector3(0.3, 0.34, 1)
+                  : peeling
+                    ? peeling.roll
+                      ? // Look through the space below the backing rail so that
+                        // the lifted strip stays visible on the inverted tool.
+                        new T.Vector3(1, 0.75, 0.64)
+                      : new T.Vector3(0.48, 1, -0.8)
+                    : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );
     // Follow both handles and the basket through their full travel. Orbit,
     // pan or zoom to keep a manual camera for the remainder of the stroke.
     else if (
-      pressing &&
+      (pressing || cleaning) &&
       autoFit &&
       next.toolFrame !== undefined &&
       next.toolFrame !== prev.toolFrame
     )
-      fit(direction(), focused);
+      fit(cleaning ? cleanerDirection(next.toolFrame) : direction(), focused);
     else if (autoFit && (next.edits?.scale ?? 1) !== (prev.edits?.scale ?? 1))
       fit(direction(), focused);
     else if (
@@ -779,6 +805,13 @@ export async function createViewer(
       if (signal.aborted) return false;
       if (prepared && (!variety || run?.key === variety)) return true;
       const previous = current;
+      if (cleaning) {
+        const poses = await loadCleaner(cleaning, asset, signal);
+        if (signal.aborted || prepared) return false;
+        assembly.addCleaner(cleaning, poses);
+        prepared = true;
+        return current === previous;
+      }
       let attach: (object: T.Object3D) => void;
       let glb: Uint8Array;
       if (tongs) {
@@ -876,7 +909,10 @@ export async function createViewer(
     showGrip,
     apply,
     zoom,
-    view: (name: CameraView) => fit(views[name]),
+    view: (name: CameraView) => {
+      fit(views[name]);
+      if (cleaning && current?.toolFrame !== undefined) autoFit = false;
+    },
     focus: () => fit(direction(), "selection"),
     sewingView: (scope: "machine" | "needle" | "all") => {
       fit(

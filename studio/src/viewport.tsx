@@ -2,12 +2,7 @@ import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
-import { tongsTest } from "./tongsTest";
-import { pressTest } from "./pressTest";
-import { squeezeTest } from "./squeezeTest";
-import { peelTest } from "./peelTest";
-import { toolTest } from "./toolTests";
-import { slideTest } from "./slideTest";
+import { playback, toolPreview } from "./toolPreview";
 import { ToolPanel } from "./ToolPanel";
 import { GripPanel } from "./gripPanel";
 import { graspWarning } from "./reviewPanel";
@@ -78,14 +73,8 @@ export function Viewport({
   onFailure,
 }: ViewProps) {
   const { catalog } = useStudio();
-  const tool =
-    item.kind === "model" &&
-    (toolTest(item.name, asset?.model) ??
-      slideTest(item.name, asset?.model) ??
-      peelTest(item.name, asset?.model) ??
-      pressTest(item.name, asset?.model) ??
-      squeezeTest(item.name, asset?.model) ??
-      tongsTest(item.name, asset?.model));
+  const tool = item.kind === "model" && toolPreview(item.name, asset?.model);
+  const action = tool && playback(tool);
   const grip = useMemo(
     () =>
       asset?.model && viewer?.proxy
@@ -442,16 +431,12 @@ export function Viewport({
           <span>Hold W/S to drive · A/D to steer · Space to brake</span>
         ) : ready ? (
           <>
-            {tool && !stockOnly && (
+            {action && !stockOnly && (
               <button
                 className="btn"
                 disabled={loadingTool}
                 onClick={async () => {
-                  if (
-                    "specimen" in tool ||
-                    "glass" in tool ||
-                    "trials" in tool
-                  ) {
+                  if (action.load) {
                     setLoadingTool(true);
                     setRetryTool(false);
                     try {
@@ -476,29 +461,11 @@ export function Viewport({
                   });
                 }}
               >
-                {"paste" in tool
-                  ? "Press test"
-                  : "trials" in tool
-                    ? loadingTool
-                      ? "Loading tomato…"
-                      : retryTool
-                        ? "Retry tongs test"
-                        : "Tongs test"
-                    : "specimen" in tool
-                      ? loadingTool
-                        ? `Loading ${tool.produce.replaceAll("_", " ")}…`
-                        : retryTool
-                          ? "Retry peel test"
-                          : "Peel test"
-                      : "glass" in tool
-                        ? loadingTool
-                          ? "Loading glass…"
-                          : retryTool
-                            ? "Retry squeeze test"
-                            : "Squeeze test"
-                        : "joint" in tool
-                          ? "Lever test"
-                          : "Slide test"}
+                {loadingTool
+                  ? `Loading ${action.load}…`
+                  : retryTool
+                    ? `Retry ${action.label.toLowerCase()}`
+                    : action.label}
               </button>
             )}
             {grip && (

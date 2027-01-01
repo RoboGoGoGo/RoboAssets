@@ -169,6 +169,10 @@ test("require a supported action alongside the size and grip limits", () => {
   const { rows, list } = kitchen();
   const press = rows.find((s) => s.type === "garlic_press");
   assert.deepEqual(press.options, ["pbr_garlic_press", "ikea_30578194"]);
+  assert.deepEqual(fittingKeys(press, { interaction: "press" }), press.options);
+  assert.deepEqual(fittingKeys(press, { interaction: "clean" }), [
+    "pbr_garlic_press",
+  ]);
   assert.deepEqual(fittingKeys(press, { interaction: "remove" }), [
     "ikea_30578194",
   ]);

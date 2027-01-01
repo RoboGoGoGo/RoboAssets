@@ -3,9 +3,8 @@ import { unzipSync } from "fflate";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import trials from "../data/tongs-tests.json" with { type: "json" };
 import type { Asset, Joint } from "./assets";
-import type { Vec3 } from "./catalog";
 import { digest } from "./checksum.ts";
-import { jointMatrix, vector } from "./geometry.ts";
+import { jointMatrix, toolMount } from "./geometry.ts";
 import { produce, specimenFile } from "./produce.ts";
 
 type TongsTest = (typeof trials)[keyof typeof trials];
@@ -85,10 +84,7 @@ export async function loadTomato(run: TongsRun, signal: AbortSignal) {
 
 export function tongsMotion(t: TongsRun, frame: number) {
   const [x, y, z, slide, left, right] = t.samples[frame];
-  const axis = (i: number) => vector(t.rotation.map((row) => row[i]) as Vec3);
-  const mount = new T.Matrix4()
-    .makeBasis(axis(0), axis(2), axis(1).negate())
-    .setPosition(vector(t.translation as Vec3).add(vector([x, y, z])));
+  const mount = toolMount(t, [x, y, z]);
   const parts = new Map<string, T.Matrix4>();
   function link(j: Joint, q: number) {
     const pose = mount.clone().multiply(jointMatrix(j, q));
