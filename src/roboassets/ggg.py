@@ -421,7 +421,7 @@ def dumps(model, *, inline=False):
             from .collection import tool_contact
 
             if (
-                tool_contact.is_recorded(model)
+                model.name in tool_contact.TOOLS
                 and _digest(tool_contact.recorded_asset(model.name)) == digest
             ):
                 return _encode(b"D", model.name, {}, digest)

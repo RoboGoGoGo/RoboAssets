@@ -52,6 +52,8 @@ Studio plays the recorded 100 Hz samples at half speed. The solver runs at 4 kHz
 
 The [free tool test](flatware.md#lift-the-free-tools) uses two pads on the handle. At 10 N per closing actuator, the OXO, HAVSTULPAN and UPPFYLLD cutters reached 79.86, 79.85 and 79.70 mm respectively on an 80 mm lift. Each landed within 0.18 mm of the starting position on all three axes. The wheel's offset matters. A pair of pads can fit across the handle and still allow the tool to turn under its own weight.
 
+A cutter on the counter can rest at a slight angle. UPPFYLLD rests on the grip and its raised stop. HAVSTULPAN rests on the beech handle, a pin and the steel guard. The [landing check](../tests/test_ladles.py) uses those contact points to predict the pose after a 10 mm drop. The OXO rests flat. All three landed within 0.03 mm of the predicted interaction points along each axis.
+
 ## Evidence and reproduction
 
 The [photo log](reviews/pizza-wheels-photos.csv) records nine reference views. For one near-frontal image per tool, the projection fit varied camera rotation, translation, uniform scale and perspective while preserving model proportions. On an 800-pixel square canvas, the foreground masks overlapped the projected triangles by 95.7% for OXO, 98.3% for HAVSTULPAN and 98.5% for UPPFYLLD, measured by intersection over union. These views also informed the designs. The fit is sensitive to glare, shadows and segmentation. It does not establish hidden dimensions, optical material properties or physical accuracy.

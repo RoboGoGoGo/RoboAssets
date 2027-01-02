@@ -7,7 +7,8 @@ import numpy as np
 import pytest
 
 import roboassets as ra
-from roboassets.collection.cheese_planes import FRANMARA, PLANES
+from roboassets.collection import pizza_wheels
+from roboassets.collection.cheese_planes import PLANES
 from roboassets.collection.ladle_contact import Cavity
 from roboassets.collection.ladles import HJALTE, LADLES, OXO, VARDAGEN
 from roboassets.collection.scoops import SCOOPS
@@ -19,9 +20,9 @@ from roboassets.collection.tool_contact import (
     TEA_INFUSER,
     TILLAMPAD,
     TOOLS,
-    Y_PEELER,
     contact_mesh,
-    recorded,
+    is_recorded,
+    recorded_asset,
     scale,
     shells,
 )
@@ -154,10 +155,10 @@ def test_handle_eye_bowl_and_closed_surfaces(name):
         assert not group.in_collision_single(peg)
 
 
-@pytest.mark.parametrize("name", sorted(TOOLS - {FRANMARA, Y_PEELER}))
-def test_pinned_tube_tools_use_their_own_recipe(name):
+@pytest.mark.parametrize("name", sorted(TOOLS))
+def test_pinned_tools_use_their_own_recipe(name):
     for fidelity in ("L0", "L1"):
-        old = replace(recorded(name).asset(name), compound=fidelity == "L1")
+        old = replace(recorded_asset(name), compound=fidelity == "L1")
         doc = json.loads(ra.ggg.to_text(ra.ggg.recipe(design=name, fidelity=fidelity)))
         doc["sha256"] = ra.ggg._digest(old).hex()
         assert ra.ggg.loads(json.dumps(doc)) == old
@@ -169,10 +170,49 @@ def test_pinned_tube_tools_use_their_own_recipe(name):
             assert "design" in json.loads(ra.ggg.to_text(compact))
         assert ra.ggg.loads(ra.ggg.dumps(old, inline=True)) == old
         assert scale(old) is None
-        assert all(history for _, _, history in kitchen_surfaces(old).values())
+        if is_recorded(old):
+            assert kitchen_surfaces(old)
+            assert all(history for _, _, history in kitchen_surfaces(old).values())
+        else:
+            assert not kitchen_surfaces(old)
         doc["sha256"] = "0" * 64
         with pytest.raises(ValueError, match="checksum"):
             ra.ggg.loads(json.dumps(doc))
+
+
+# Local support vertices in mm. The UPPFYLLD stop stands 0.10 mm proud of
+# the handle. HAVSTULPAN rests on the beech grip, one pin and the guard.
+_SUPPORTS = {
+    pizza_wheels.UPPFYLLD: ((0, -68.48, 0.1), (-7, 11.52, 0), (7, 11.52, 0)),
+    pizza_wheels.HAVSTULPAN: (
+        (6.78216, -81, 0.30),
+        (17.86218, -22.135, 0),
+        (-17.53883, 12.66376, 0.07),
+    ),
+}
+
+
+def _landed_points(pose):
+    name = pose.asset.name
+    if name not in _SUPPORTS:
+        return ra.Place("tool", pose.asset, yaw=pose.yaw).interaction_points()
+    # Predict the small rigid rotation from the actual contact geometry,
+    # independently of the falling body's final transform.
+    vertices = np.vstack([v for v, _ in pizza_wheels.blocks(name)])
+    points = np.asarray(_SUPPORTS[name])
+    for p in points:
+        assert np.linalg.norm(vertices - p, axis=1).min() < 1e-5
+    a, b, c = np.linalg.solve(np.c_[points[:, :2], np.ones(3)], points[:, 2])
+    depths = vertices[:, 2] - vertices[:, :2] @ [a, b] - c
+    assert abs(depths.min()) < 0.001
+    nx, ny, nz = np.array([-a, -b, 1]) / np.sqrt(1 + a * a + b * b)
+    skew = np.array([[0, 0, -nx], [0, 0, -ny], [nx, ny, 0]])
+    rotation = np.eye(3) + skew + skew @ skew / (1 + nz)
+    turn = pose.root[:3, :3]
+    return {
+        key: turn @ (rotation @ point - [0, 0, c * nz / 1000])
+        for key, point in ra.Place("tool", pose.asset).interaction_points().items()
+    }
 
 
 @pytest.mark.parametrize("name", sorted(TOOLS))
@@ -181,10 +221,11 @@ def test_native_landing_and_reset(name):
     pose = ra.Place("tool", ra.simulation_asset(name), (0, 0, 0.01), yaw=0.13)
     world = ra.make_world([pose])
     start = pose.interaction_points(world)
+    expected = _landed_points(pose)
     world.step(steps=240)
     for k, point in pose.interaction_points(world).items():
         np.testing.assert_allclose(
-            point - start[k], [0, 0, -0.01], atol=4e-5 if name in SCOOPS else 3e-5
+            point, expected[k], rtol=0, atol=4e-5 if name in SCOOPS else 3e-5
         )
     world.reset()
     for k, point in pose.interaction_points(world).items():
