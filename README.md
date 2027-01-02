@@ -273,7 +273,7 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 ### Find a model by object type
 
-Try [models with an 85 mm grip span or less, up to 500 g and 300 mm on each side](http://localhost:3019/?grip=85&mass=500&side=300). Open **Object types** to narrow the results. The same [stock measurements](docs/object-types.md#screen-models-by-size-mass-and-grip) are available in Python and the CLI. Check contact and clearance on the selected model before using it in a task.
+Try [models with an 85 mm grip span or less, up to 500 g and 300 mm on each side](http://localhost:3019/?grip=85&mass=500&side=300). Open **Object types** to narrow the results. The same [stock measurements](docs/object-types.md#screen-models-by-size-mass-and-grip) are available in Python and the CLI. Add [Clear pad approach](http://localhost:3019/?grip=85&mass=500&side=300&feature=pad_path) to screen the mesh with two 12 mm pads. The card shows the checked opening. A lift still needs enough force and room around the selected model.
 
 Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 

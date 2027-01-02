@@ -12,12 +12,12 @@ These Blender views use the released mesh and the simulated Studio pad poses. At
 
 ## What to vary
 
-- **Opening** sets the widest available gap. If the sites are too far apart, Studio offers an opening with 10 mm of extra room. Check your actual gripper's range before using it.
+- **Opening** sets the gap between the inner faces before closing. On a screened model, Studio starts at the widest checked opening up to 85 mm. Otherwise it starts at 85 mm and can suggest a gap with 10 mm of extra room. Check your actual gripper's range before using it.
 - **Per jaw** sets normal force at each pad. The static minimum balances gravity. The object can still slip under acceleration.
 - **Pad friction** combines with the body collider's friction by geometric mean. Adjust collider friction in **Customize size & materials** before a trial. Visual finish changes leave friction alone.
 - **Lift** sets upward travel. Changing object scale multiplies the span by that factor and mass by its cube, as in the edited GGG file.
 
-The default trial uses a maximum opening of 85 mm, 10 N per jaw and an 80 mm lift. It closes over 250 ms, lifts over 750 ms, holds for 400 ms, then releases. The solver uses a 5 ms step and an inelastic floor. The contact force opposes relative vertical slip and is limited to twice the force per jaw times the combined coefficient. Once the marked point slides past the edge of the 12 mm pad, contact is lost for that attempt.
+The default gripper opens up to 85 mm and applies 10 N per jaw for an 80 mm lift. It closes over 250 ms, lifts over 750 ms, holds for 400 ms, then releases. The solver uses a 5 ms step and an inelastic floor. The contact force opposes relative vertical slip and is limited to twice the force per jaw times the combined coefficient. Once the marked point slides past the edge of the 12 mm pad, contact is lost for that attempt.
 
 ## Find an eligible model
 
@@ -32,6 +32,29 @@ The default trial uses a maximum opening of 85 mm, 10 N per jaw and an 80 mm lif
 Python lists 18,873 free bodies. Studio treats 20 of those as articulated robot or hand rigs. The remaining free objects need a distinct, level pair of grasp sites for the grip control to appear. A warning about a stock site gives its distance from the released mesh in millimetres.
 
 The [stock filters](object-types.md#screen-models-by-size-mass-and-grip) check dimensions, mass and span. The [free tool lift](flatware.md#lift-the-free-tools) also tests finger contacts, torque and release for 25 kitchen tools in MuJoCo.
+
+## Check the pad approach
+
+Choose **Filters → Feature → Clear pad approach (85 mm)** to [see active matches](http://localhost:3019/?feature=pad_path). The card shows the starting opening. Grip span is the distance between the marked points after closing. For example, the [165 mm berry strainer](http://localhost:3019/?id=berry_strainer_165mm) has a 5.115 mm grip span. An 85 mm opening hits the rim. **Grip test** starts at 8.8 mm to clear it.
+
+The [inspection report](reviews/pad-clearance.csv) records the visual GLB digest, span, free height below the pads, starting gap and signed first-contact offsets. Positive offsets mean early contact. A numeric opening in the [lookup](../src/roboassets/data/pad_paths.json) means both sides passed. Stock IDs and specimen keys have independent entries.
+
+| Pool with a measured span up to 85 mm | Screened | Clear approach | Required a narrower opening |
+| --- | ---: | ---: | ---: |
+| Active stock | 3,682 | 2,567 | 83 |
+| Extended stock | 534 | 231 | 10 |
+| Whole-food variants | 93 | 90 | 0 |
+
+The [screen](../examples/screen_pad_clearance.py) places an isolated stock model on a plane at the bottom of its visual mesh. The pads are 12 mm square, with 4 mm of rubber and 6 mm of backing. They descend vertically with a common horizontal closing axis through the two marks. Clipping triangles to the swept volume catches edges even if every vertex lies outside the pad footprint. The search skips obstructed gaps on a 0.1 mm grid, reserves 0.5 mm per side on descent and checks the first contact while closing. Both pads must clear the plane and land within 1 mm of their marks along the closing axis. A single opening in the report applies only to that gap. An overhang can interrupt the path at larger **or** smaller gaps.
+
+All three broccoli stems fit the gripper by span, but their crowns obstruct descent. A different approach may work. The screen excludes the [HAVSTULPAN wheel](http://localhost:3019/?id=pbr_havstulpan_pizza_cutter) because one pad touches slightly over 1 mm early, even though the [free lift](reviews/tool-lifts.csv) succeeded. This geometric check cannot predict tilt, slipping, crush, nearby obstacles or arm reach. Scaling an asset invalidates the result.
+
+With Studio prepared and the exchange extra installed, run the following commands from the module root. Use `--publish` after reviewing intentional changes to the meshes or grip sites.
+
+```sh
+python examples/screen_pad_clearance.py pbr_camping_mug berry_strainer_165mm specimen/calabrese
+python examples/screen_pad_clearance.py --check
+```
 
 ## Mesh contacts
 

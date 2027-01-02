@@ -64,6 +64,17 @@ test("match the kitchen sampler in Python using the installed type and the avail
   assert.equal(slot("tomato").options.length, 11);
   assert(!slot("tomato").options.includes("beefsteak"));
   assert.equal(slot("cortado_mug").options.length, 15);
+  const clear = { clearPadPath: true };
+  assert.deepEqual(fittingKeys(slot("cortado_mug"), clear), [
+    "cortado_mug",
+    "pbr_camping_mug",
+    "pbr_batikbotia_mug",
+  ]);
+  assert.deepEqual(fittingKeys(slot("tomato"), clear), slot("tomato").options);
+  assert.deepEqual(
+    fittingKeys(slot("cortado_mug"), { ...clear, maxMass: 100 }),
+    ["pbr_camping_mug"],
+  );
   const fits = list("all", "", { minGrip: 0, maxGrip: 85, maxMass: 500 });
   assert.equal(fits.length, 52);
   assert.equal(fits.find((s) => s.name === "cortado_mug").options.length, 8);
@@ -93,13 +104,13 @@ test("match the kitchen sampler in Python using the installed type and the avail
 test("share the selected object, limits and scope independently from exact saved IDs", () => {
   const prefs = readSettings(
     new URLSearchParams(
-      "focus=cortado_mug&vary=selected&maxGrip=85&maxMass=500&maxZ=320",
+      "focus=cortado_mug&vary=selected&maxGrip=85&maxMass=500&maxZ=320&padPath=1",
     ),
   );
   assert.deepEqual(prefs, {
     slot: "cortado_mug",
     scope: "selected",
-    values: { maxGrip: "85", maxMass: "500", maxZ: "320" },
+    values: { maxGrip: "85", maxMass: "500", maxZ: "320", padPath: "1" },
   });
   assert.deepEqual(
     readSettings(new URLSearchParams(settingsParams(prefs))),

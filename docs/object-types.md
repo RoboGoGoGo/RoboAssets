@@ -69,6 +69,20 @@ The [stock index](../src/roboassets/data/model_fit.json) stores local X, Y and Z
 
 Use `ra.variants_for("tomato", grasp_mm=(0, 45))` to check individual whole foods. The stock tomato and each [specimen](market-produce.md) have their own measurements. Finding a possible grip still leaves finger clearance, friction and balance to check.
 
+For a finer pass, select **Filters → Feature → Clear pad approach (85 mm)**. [The same limits plus pad clearance](http://localhost:3019/?grip=85&mass=500&side=300&feature=pad_path) leave 1,959 active IDs in 384 types. The checked starting opening can differ from the grip span. The [pad guide](grip.md#check-the-pad-approach) explains the approach, tolerances and limitations.
+
+```python
+import roboassets as ra
+
+models = ra.search(scope="active", clear_pad_path=True, max_mass_g=500)
+fruit = ra.variants_for("tomato", clear_pad_path=True)
+assert ra.pad_opening_mm("pbr_camping_mug") == 85
+assert ra.pad_opening_mm("cherry", specimen=True) == 85
+assert ra.pad_opening_mm("calabrese", specimen=True) is None
+```
+
+Use `python -m roboassets list --scope active --clear-pad-path` for the same screen. Only exact measured models qualify. The lookup returns `None` for other models and failed checks.
+
 After changing a stock model, run `python examples/index_model_fit.py --only pizza_wheel` with the affected IDs. Omit `--only` when adding or removing IDs. Run `python examples/index_model_fit.py --check` to compare the full table with fresh measurements from `ra.model_info`.
 
 ## Catalog coverage
@@ -242,6 +256,8 @@ shot = ra.sample_variants(base, seed=17, slots=["tomato", "cortado_mug"], **limi
 assert shot["swaps"]["cortado_mug"] in fits["cortado_mug"]
 assert ra.kitchen(**shot).recipe() == shot
 ```
+
+Add `clear_pad_path=True` to `kitchen_variants` and `sample_variants` to require a clear approach to each new choice. In Studio, set **Pad approach** to **Clear from above (85 mm)**. [Try this kitchen](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&slot=cortado_mug&maxGrip=85&maxMass=500&padPath=1). The additional check leaves three mugs, including the camping mug. The recipe still stores exact IDs.
 
 Optional `max_size_mm=(x, y, z)` checks local dimensions. Grip limits require a pair of opposing sites, which excludes scans with box proxies. The checks apply to newly chosen objects. Confirm pad clearance, force and reach for the actual robot.
 

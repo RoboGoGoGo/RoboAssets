@@ -32,6 +32,11 @@ def main():
         metavar=("MIN", "MAX"),
         help="Range of opposing grip spans in mm",
     )
+    find.add_argument(
+        "--clear-pad-path",
+        action="store_true",
+        help="Require a clear top-down path with 12 mm pads and up to 85 mm opening",
+    )
     find.add_argument("--max-mass-g", type=float, help="Maximum free-body mass in grams")
     find.add_argument("--motion", choices=("free", "fixed", "articulated"))
     find.add_argument(
@@ -118,6 +123,7 @@ def main():
                 width_mm=args.width_mm,
                 max_size_mm=args.max_size_mm,
                 grasp_mm=args.grasp_mm,
+                clear_pad_path=args.clear_pad_path,
                 max_mass_g=args.max_mass_g,
                 environment=args.environment,
                 interaction=args.interaction,

@@ -374,8 +374,9 @@ export function FilterDialog({ close }: { close: () => void }) {
         </div>
         {hasFit(values) && (
           <p>
-            Stock models only. Grip span measures the distance between marked
-            contacts. Check finger clearance before lifting.
+            {values.feature === "pad_path"
+              ? "On the stock mesh, 12 mm square pads can descend from above and close at the marked contacts within 1 mm. Cards show the widest checked opening up to 85 mm."
+              : "Stock models only. Grip span measures the distance between marked contacts. Check finger clearance before lifting."}
           </p>
         )}
         {invalid && (

@@ -179,6 +179,8 @@ try {
   await button("Filters").click();
   const physical = role("dialog", "Filter models");
   await field("Object type", physical).selectOption("pizza_wheel");
+  await field("Feature", physical).selectOption("pad_path");
+  await physical.getByText(/widest checked opening/).waitFor();
   await physical.getByLabel("Max. grip span (mm)").fill("28");
   await physical.getByLabel("Max. mass (g)").fill("100");
   await physical.getByLabel("Max. side length (mm)").fill("178");
@@ -186,6 +188,7 @@ try {
   await cards.nth(1).waitFor({ state: "detached" });
   assert.equal(await typeMenu.locator("small").innerText(), "1");
   assert.deepEqual(await cards.locator(".card-fit span").allInnerTexts(), [
+    "85 mm opening",
     "25.44 mm grip",
     "48 g",
     "178 mm longest side",
@@ -539,6 +542,18 @@ try {
   await kitchenReady();
   assert.equal(await variant.locator("option").count(), 8);
   await variants.locator("summary").click();
+  const approach = field("Pad approach", variants);
+  await approach.selectOption("1");
+  await page.waitForURL((url) => url.searchParams.get("padPath") === "1");
+  assert.deepEqual(
+    await variant
+      .locator("option")
+      .evaluateAll((rows) => rows.map((row) => row.value)),
+    ["cortado_mug", "pbr_camping_mug", "pbr_batikbotia_mug"],
+  );
+  await approach.selectOption("");
+  await page.waitForURL((url) => !url.searchParams.has("padPath"));
+  assert.equal(await variant.locator("option").count(), 8);
   await variants.locator("[name=variants]").fill("17");
   await button("Apply seed").click();
   await kitchenReady();
@@ -1085,6 +1100,21 @@ try {
     await button("Exit slide test").click();
     await slideTime.waitFor({ state: "detached" });
   }
+  await view("berry_strainer_165mm");
+  await button("Grip test").click();
+  const opening = field("Opening", page.locator(".grip-panel"));
+  assert.equal(Number(await opening.inputValue()), 8.8 / 1000);
+  await page
+    .locator(".grip-panel")
+    .getByText(/clear the mesh from above/)
+    .waitFor();
+  await opening.selectOption("0.085");
+  await page
+    .locator(".grip-panel")
+    .getByText(/Checked opening.*8.8 mm/)
+    .waitFor();
+  await noOverflow();
+  await button("Exit grip test").click();
   await view("rubber_mallet_280mm");
   await button("Grip test").click();
   const gripTime = range("Grip test time");

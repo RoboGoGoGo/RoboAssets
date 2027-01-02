@@ -231,6 +231,16 @@ test("stock limits keep only measured models through search, grouping and links"
   assert.deepEqual(ids({ mass: "0" }), []);
   assert.deepEqual(ids({ motion: "fixed", mass: "500000" }), []);
   assert.deepEqual(ids({ source: "lightwheel", grip: "1000" }), []);
+  const pad = { feature: "pad_path" };
+  assert.equal(modelVariety("tomato", pad), undefined);
+  assert.deepEqual(readRoute(href(pad).slice(1)), pad);
+  assert.deepEqual(ids({ ...pad, object: "pizza_wheel" }).sort(), [
+    "ikea_20578260",
+    "pizza_wheel",
+  ]);
+  const screened = catalog.search({ ...constraints, ...pad }, new Set());
+  assert.equal(typeChoices(screened.typeItems).length, 384);
+  assert(screened.result.every((m) => keys.has(m.name)));
   assert.equal(modelVariety("tomato", { mass: "170" }), undefined);
   assert(!ids({ grip: "85", object: "tomato" }).includes("tomato"));
   assert(!ids({ side: "2000", q: "Sandstone citadel 191 mm" }).length);

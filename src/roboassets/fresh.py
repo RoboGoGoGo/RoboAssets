@@ -223,19 +223,20 @@ def alternatives(
     state="whole",
     max_size_mm=None,
     grasp_mm=None,
+    clear_pad_path=False,
     max_mass_g=None,
     color=None,
     shape=None,
     interaction=None,
 ):
     """List same-food candidates that fit the slot and parallel gripper, without scaling."""
-    fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction)
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction, clear_pad_path)
     return tuple(
         row
         for row in _ITEMS
         if state == "whole"
         and (food == row.food or food in row.aliases)
-        and fits(row.size_mm, row.diameter_mm, row.mass_g, row.interactions)
+        and fits(row.size_mm, row.diameter_mm, row.mass_g, row.interactions, row.key, specimen=True)
         and (color is None or row.color == color)
         and (shape is None or row.shape == shape)
     )

@@ -465,6 +465,7 @@ def search(
     width_mm=None,
     max_size_mm=None,
     grasp_mm=None,
+    clear_pad_path=False,
     max_mass_g=None,
     environment=None,
     interaction=None,
@@ -481,9 +482,10 @@ def search(
     Use installed for release presets plus imports, or select a geometry source.
     Physical filters use stock dimensions in local XYZ, mass of the free body
     and the distance between named opposing grip points. Unmeasured entries
-    cannot meet a requested limit. Use variants_for() for individual whole foods.
+    cannot meet a requested limit. clear_pad_path requires a screened approach
+    from above with the 85 mm gripper. Use variants_for() for whole foods.
     """
-    fits = stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction)
+    fits = stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction, clear_pad_path)
     if object_type is not None:
         object_type = "_".join(_normalize(object_type).split())
     terms = _normalize(query).split()

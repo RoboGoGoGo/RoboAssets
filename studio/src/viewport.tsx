@@ -2,6 +2,7 @@ import { surfaceModel } from "./surfaceGrasps";
 import { CameraPanel } from "./CameraPanel";
 import { physicalChanges } from "./edits";
 import { gripTarget } from "./grip";
+import { padPath } from "./padPaths";
 import { playback, toolPreview } from "./toolPreview";
 import { ToolPanel } from "./ToolPanel";
 import { GripPanel } from "./gripPanel";
@@ -422,6 +423,11 @@ export function Viewport({
           <GripPanel
             viewer={viewer}
             target={grip}
+            path={padPath(
+              asset?.model?.specimen ?? item.name,
+              !!asset?.model?.specimen,
+              settings.edits?.scale,
+            )}
             warning={asset?.model?.specimen ? "" : graspWarning(item)}
             exit={() => update({ gripping: false })}
           />

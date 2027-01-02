@@ -7,9 +7,9 @@ import {
   type GripSettings,
 } from "./grip";
 import type { Viewer } from "./viewer";
+import { padNote } from "./padPaths";
 
-const defaults: GripSettings = {
-  opening: 0.085,
+const defaults: Omit<GripSettings, "opening"> = {
   force: 10,
   padFriction: 0.8,
   height: 0.08,
@@ -25,16 +25,22 @@ const names = {
 
 export function GripPanel({
   target,
+  path,
   viewer,
   warning,
   exit,
 }: {
   target: GripTarget;
+  path: string | number | undefined;
   viewer: Viewer;
   warning: string;
   exit: () => void;
 }) {
-  const [settings, setSettings] = useState(defaults);
+  const checked = typeof path === "number" ? path : undefined;
+  const [settings, setSettings] = useState(() => ({
+    ...defaults,
+    opening: (checked ?? 85) / 1000,
+  }));
   const [index, setIndex] = useState(0);
   const [playing, play] = useState(false);
   const { fits, frames, capacity, liftForce } = useMemo(
@@ -44,7 +50,7 @@ export function GripPanel({
   const frame = frames[index];
   const last = frames.length - 1;
   const span = target.span * 1000;
-  const opening = Math.ceil(span) + 10;
+  const opening = checked ?? Math.ceil(span) + 10;
   const weight = target.mass * 9.81;
   const required =
     weight / (2 * Math.sqrt(target.friction * settings.padFriction));
@@ -109,7 +115,7 @@ export function GripPanel({
             value={settings.opening}
             onChange={(e) => change("opening", Number(e.target.value))}
           >
-            {[...new Set([40, 85, 140, 220, opening])]
+            {[...new Set([40, 85, 140, 220, opening, Math.ceil(span) + 10])]
               .sort((a, b) => a - b)
               .map((x) => (
                 <option key={x} value={x / 1000}>
@@ -193,8 +199,9 @@ export function GripPanel({
         )}
       </p>
       <p>
-        {warning && <strong>{warning} </strong>}Guided lift at marked sites.
-        Assumes contact and ignores tilt and finger clearance.
+        {warning && <strong>{warning} </strong>}
+        {padNote(path, settings.opening)} Guided lift assumes contact and
+        ignores tilt.
       </p>
       <div>
         <button

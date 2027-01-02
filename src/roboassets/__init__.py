@@ -58,6 +58,7 @@ from .reference import REFERENCES, reference, references
 from .residential import Residential, residential
 from .room_poses import room_poses
 from .scene import Place, Visuals, make_world
+from .selection import pad_opening_mm
 from .sets import DISPLAYS, SETS, place_set
 from .sink_scene import SinkScene, open_saucepan
 from .variants import Template, create, customize, design_for, designs, sample
@@ -116,6 +117,7 @@ __all__ = [
     "COLLECTIONS",
     "product_variants",
     "model_info",
+    "pad_opening_mm",
     "variants_for",
     "pick_variant",
     "load_variant",

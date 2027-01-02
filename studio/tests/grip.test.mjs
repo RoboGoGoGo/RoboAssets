@@ -1,4 +1,7 @@
 import { test } from "node:test";
+import { createHash } from "node:crypto";
+import { padPath, padNote } from "../src/padPaths.ts";
+import { produce } from "../src/produce.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync, inflateSync } from "node:zlib";
@@ -12,10 +15,16 @@ import { modelInfo } from "../src/modelInfo.ts";
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
 const items = new Map(catalog.items.map((i) => [i.name, i]));
 const settings = { opening: 0.085, force: 10, padFriction: 0.8, height: 0.08 };
-function target(name, edits, reviewed = false) {
-  const { native, rig, joints } = JSON.parse(
+function target(name, edits, reviewed = false, expectedDigest) {
+  const { native, rig, joints, file } = JSON.parse(
     readFileSync(`public/catalog/${catalog.version}/${name}.json`),
   );
+  if (expectedDigest)
+    assert.equal(
+      digest(inflateSync(Buffer.from(file, "base64"))),
+      expectedDigest,
+      name,
+    );
   const { asset: model } = JSON.parse(
     inflateSync(Buffer.from(native, "base64").subarray(6)),
   );
@@ -131,15 +140,54 @@ test("the same static grip slips under greater lift acceleration", () => {
 import { surfaceModel, surfaceGGG } from "../src/surfaceGrasps.ts";
 import pairs from "../../src/roboassets/data/surface-grasps.json" with { type: "json" };
 
+const digest = (buffer) => createHash("sha256").update(buffer).digest("hex");
+
 test("stock search matches grip spans and masses in Studio's released models", () => {
+  const hashes = new Map();
+  const report = readFileSync("../docs/reviews/pad-clearance.csv", "utf8")
+    .trim()
+    .split("\n");
+  for (const line of report.slice(1)) {
+    const [key, , scope, , status, , opening, , , hash] = line.split(",");
+    const specimen = scope === "specimen";
+    assert.equal(
+      padPath(key, specimen),
+      status === "aligned" ? Number(opening) : status,
+      key,
+    );
+    if (specimen) {
+      assert.equal(
+        digest(readFileSync(`public/produce/${key}.glb`)),
+        hash,
+        key,
+      );
+      assert(produce[key].grip_width_mm <= 85);
+    } else hashes.set(key, hash);
+  }
   for (const [name, item] of items) {
     const fit = item.quality?.fit;
     if (fit?.grip == null) continue;
-    const grip = target(name, undefined, true);
+    assert.equal(hashes.has(name), fit.grip <= 85, name);
+    const grip = target(name, undefined, true, hashes.get(name));
+    hashes.delete(name);
     assert(grip, name);
     assert(Math.abs(fit.grip - grip.span * 1000) <= 0.000501, name);
     assert(Math.abs(fit.mass - grip.mass * 1000) <= 0.00501, name);
   }
+  assert.equal(hashes.size, 0);
+});
+
+test("pad openings follow the unscaled model and exact whole-food choice", () => {
+  assert.equal(padPath("berry_strainer_165mm"), 8.8);
+  assert.equal(padPath("berry_strainer_165mm", false, 0.9), undefined);
+  assert.equal(padPath("cherry", true), 85);
+  assert.equal(padPath("calabrese", true), "blocked");
+  assert.equal(padPath("pbr_camping_mug"), 85);
+  assert.equal(padPath("pbr_camping_mug", true), undefined);
+  assert.equal(padPath("toString"), undefined);
+  assert.match(padNote(8.8, 8.8 / 1000), /clear the mesh/);
+  assert.match(padNote(8.8, 0.085), /Checked opening.*8.8 mm/);
+  assert.match(padNote(undefined, 0.085), /unverified/);
 });
 
 test("mesh contacts support guided lifts and editable GGG without modifying stock", () => {

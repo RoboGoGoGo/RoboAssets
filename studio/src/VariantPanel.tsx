@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { kitchenLabel } from "./kitchen";
+import { padPath } from "./padPaths";
 import { kitchenItems, locationName, stockTitle } from "./kitchenItems";
 import {
   availableActions,
@@ -104,6 +105,7 @@ export function VariantPanel({
     return values[key] ? Number(values[key]) : undefined;
   }
   const limits: Limits = {
+    clearPadPath: values.padPath === "1",
     interaction: values.interaction || undefined,
     minGrip: limit("minGrip"),
     maxGrip: limit("maxGrip"),
@@ -140,6 +142,7 @@ export function VariantPanel({
     s.options.some((k) => k !== s.current),
   );
   const info = fruit?.choice ?? kitchenItems[id];
+  const opening = limits.clearPadPath && padPath(id, !!fruit);
   const preview = fruit
     ? varietyPreview(fruit.choice)
     : catalog && "/catalog/" + catalog + "/" + id + ".webp";
@@ -283,6 +286,7 @@ export function VariantPanel({
               ? "No grip pair"
               : mm(info.grip_width_mm) + " mm grip"}
           </span>
+          {typeof opening === "number" && <span>{opening} mm opening</span>}
           {info.interactions.length > 0 && (
             <span>{info.interactions.map(kitchenLabel).join(" · ")}</span>
           )}
@@ -379,6 +383,22 @@ export function VariantPanel({
             ))}
           </select>
         </label>
+        <label>
+          Pad approach
+          <select
+            value={values.padPath ?? ""}
+            onChange={(e) => setValues({ ...values, padPath: e.target.value })}
+          >
+            <option value="">Any</option>
+            <option value="1">Clear from above (85 mm)</option>
+          </select>
+        </label>
+        {limits.clearPadPath && (
+          <p>
+            Checks 12 mm pads on each object alone. Nearby objects, shelves and
+            the robot arm can still block a lift.
+          </p>
+        )}
         <div className="variant-limits">
           {limitFields.map(([key, label]) => (
             <label key={key}>

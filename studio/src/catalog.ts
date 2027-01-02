@@ -1,6 +1,7 @@
 import { modelType, objectDetails, objectModels } from "./objectTypes.ts";
 import propTitles from "../../src/roboassets/data/prop_titles.json" with { type: "json" };
 import { modelInfo } from "./modelInfo.ts";
+import { padPath } from "./padPaths.ts";
 import { varieties, type Specimen } from "./produce.ts";
 import { roomParts } from "./roomSetup.ts";
 import { prototypeFor } from "./prototypes.ts";
@@ -791,7 +792,12 @@ export function sectionFor(item: Item): Section {
 }
 
 export function hasFit(filters: Filters) {
-  return Boolean(filters.grip || filters.mass || filters.side);
+  return Boolean(
+    filters.grip ||
+    filters.mass ||
+    filters.side ||
+    filters.feature === "pad_path",
+  );
 }
 
 const covers = new Set(["vine", "gala", "bartlett", "persian", "ruby_plum"]);
@@ -839,6 +845,7 @@ export const features = {
   configurable: "Configurable",
   modular: "Modular",
   sized: "Adjustable width",
+  pad_path: "Clear pad approach (85 mm)",
   barcode: "Barcode",
   powered: "Powered",
   operate: "Device controls",
@@ -885,6 +892,8 @@ function matches(item: Model, r: Route) {
       return supportsPreset(item);
     case "sized":
       return !!item.line;
+    case "pad_path":
+      return typeof padPath(item.name) === "number";
     case "barcode":
       return item.codes.length > 0;
     case "distinct_electronics":

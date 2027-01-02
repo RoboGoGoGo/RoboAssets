@@ -5,6 +5,7 @@ import {
   type KitchenCard,
 } from "./kitchenGallery";
 import { assetBase } from "./assets";
+import { padPath } from "./padPaths";
 import { varieties, varietyPreview } from "./produce";
 import { VarietyPicker } from "./varietyPicker";
 import { searchEquipment } from "./prototypes";
@@ -245,6 +246,9 @@ export function Card({
             </span>
           ) : fit ? (
             <span className="card-fit">
+              {route.feature === "pad_path" && (
+                <span>{padPath(item.name)} mm opening</span>
+              )}
               {route.grip && fit.grip != null && (
                 <span>{fit.grip} mm grip</span>
               )}

@@ -1,4 +1,5 @@
 import type { Recipe } from "./kitchen.ts";
+import { padPath } from "./padPaths.ts";
 import {
   kitchenItems,
   sameTypeOptions,
@@ -155,6 +156,7 @@ export function variantSlots(items: ItemSlot[], fruit: ProduceSlot[]) {
 }
 
 export type Limits = {
+  clearPadPath?: boolean;
   minGrip?: number;
   maxGrip?: number;
   maxMass?: number;
@@ -196,6 +198,7 @@ export function fittingKeys(slot: VariantSlot, limits: Limits) {
     const info = slot.fruit ? produce[id] : kitchenItems[id];
     const span = info.grip_width_mm;
     return (
+      (!limits.clearPadPath || typeof padPath(id, !!slot.fruit) === "number") &&
       (interaction === undefined || info.interactions.includes(interaction)) &&
       (size ?? []).every((n, i) => n === undefined || info.size_mm[i] <= n) &&
       ((minGrip === undefined && maxGrip === undefined) ||
@@ -234,6 +237,7 @@ export function readSettings(params: URLSearchParams): VariantSettings {
   const values: Record<string, string> = {};
   const interaction = params.get("interaction");
   if (interaction) values.interaction = interaction;
+  if (params.get("padPath") === "1") values.padPath = "1";
   for (const [key] of limitFields) {
     const value = params.get(key);
     if (value && Number.isFinite(Number(value)))
@@ -255,6 +259,7 @@ export function settingsParams({
     slot,
     ...(scope === "all" ? {} : { vary: scope }),
     ...(values.interaction ? { interaction: values.interaction } : {}),
+    ...(values.padPath === "1" ? { padPath: "1" } : {}),
     ...Object.fromEntries(
       limitFields
         .filter(([key]) => values[key])

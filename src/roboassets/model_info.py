@@ -27,6 +27,7 @@ def variants_for(
     *,
     max_size_mm=None,
     grasp_mm=None,
+    clear_pad_path=False,
     max_mass_g=None,
     interaction=None,
     include_extended=False,
@@ -37,6 +38,7 @@ def variants_for(
     default. A requested grip interval excludes missing contact pairs and scans
     with box proxies. Local-axis limits never rotate or rescale the asset.
     An interaction requires an exact action tag on the selected variant.
+    clear_pad_path requires a screened top-down approach on its own mesh.
     """
     kind = object_type(name) or name
     if kind in PRODUCE:
@@ -46,11 +48,12 @@ def variants_for(
                 name,
                 max_size_mm=max_size_mm,
                 grasp_mm=grasp_mm,
+                clear_pad_path=clear_pad_path,
                 max_mass_g=max_mass_g,
                 interaction=interaction,
             )
         )
-    fits = stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction)
+    fits = stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction, clear_pad_path)
     return tuple(
         key
         for key in models_for(kind)
