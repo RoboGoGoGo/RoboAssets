@@ -33,6 +33,8 @@ def test_types_cover_separate_packs_and_preserve_native_selection():
 
 
 def test_prop_search_uses_display_corrections_but_preserves_pack_metadata():
+    titles = [props.display_title(name) for name in props.names()]
+    assert len(set(titles)) == len(titles) == 2025
     key = "prop_tomato_c8e19be6"
     assert props.names(key) == (key,)
     assert props.info(key)["original"] == "Apple With A Bite!"
