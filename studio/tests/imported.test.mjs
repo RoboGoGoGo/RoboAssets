@@ -7,6 +7,8 @@ import { unzipSync } from "fflate";
 import { createCatalog, readRoute, originLabel } from "../src/catalog.ts";
 import { assetBase, decodeAsset, pythonCode } from "../src/assets.ts";
 import { groupModels } from "../src/modelGroups.ts";
+import { modelType } from "../src/objectTypes.ts";
+import { typeChoices, typeModels } from "../src/typeChoices.ts";
 import { collect } from "../src/pack.ts";
 
 const manifest = JSON.parse(
@@ -70,6 +72,28 @@ test(
     const items = search(catalog, "?source=robocasa");
     assert.equal(items.length, 3784);
     assert.equal(groupModels(items, catalog.widths).cards.length, 3755);
+    assert(items.every((m) => modelType(m)));
+    const choices = typeChoices(items, catalog.widths);
+    assert.equal(
+      choices.reduce((n, row) => n + row.count, 0),
+      3755,
+    );
+    for (const { key, count } of choices) {
+      const matches = search(catalog, "?source=robocasa&object=" + key);
+      assert.equal(
+        groupModels(matches, catalog.widths).cards.length,
+        count,
+        key,
+      );
+    }
+    const duplicate = items.find(
+      (m) => m.meshVariants && m.meshVariants[0] !== m.name,
+    );
+    const group = typeModels(catalog, modelType(duplicate), duplicate);
+    assert.deepEqual(
+      group.filter((m) => duplicate.meshVariants.includes(m.name)),
+      [duplicate],
+    );
     assert.equal(
       search(catalog, "?source=robocasa&motion=articulated").length,
       500,

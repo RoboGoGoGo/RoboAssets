@@ -15,6 +15,10 @@ The [bundled download](../imported-0.21.0.zip) contains the 12 utensils
 below. A complete local installation adds 3,772 models to the same catalog.
 All imports are in Extended Models for review. Active counts are unchanged.
 
+Use **Object types** after choosing the RoboCasa365 source. With the full conversion, [whole tomatoes](http://127.0.0.1:3019/?source=robocasa&object=tomato) have 17 IDs, [tomato slices](http://127.0.0.1:3019/?source=robocasa&object=tomato_slice) have 12 and the 25 [blenders](http://127.0.0.1:3019/?source=robocasa&object=blender) are separate from their 25 [lids](http://127.0.0.1:3019/?source=robocasa&object=blender_lid). In Python use `ra.search(source="robocasa", object_type="tomato_slice")`.
+
+[Local type rules](../../src/roboassets/data/local_import_types.json) cover 213 families with 139 individual exceptions from a first visual pass over the thumbnails. Nine generated pizza cutters with unclear blade or handle geometry are listed under `pizza_cutter_prop`. The rules apply only to entries in the local index. They add no geometry to the release or candidates to kitchen sampling. Source labels, size estimates, reconstruction quality and mechanisms still need individual review.
+
 | Inventory status | Files | What appears in Studio |
 | --- | ---: | --- |
 | Bundled | 12 | Lightwheel AI utensils in every build |

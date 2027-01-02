@@ -28,6 +28,7 @@ for _index in ("imported_types.json", "supplement_types.json"):
 # Preserve the pack records and their original attributions. A small
 # number of legacy IDs have a misleading noun, e.g. a bitten apple filed as a tomato.
 _TITLES = _read("prop_titles.json")
+_LOCAL_TYPES = _read("local_import_types.json")
 
 
 def supplement_title(row):
@@ -58,7 +59,18 @@ def supplement_names(rows, query, family, kind):
 
 def object_type(name):
     """Semantic type for discovery. A shared name doesn't establish physical compatibility."""
-    return _BY_ID.get(name)
+    kind = _BY_ID.get(name)
+    if kind is None and isinstance(name, str) and name.startswith("robocasa_"):
+        # Resolve through the installed index. A family rule or an exception
+        # alone cannot make a local-only model appear on another machine.
+        from .imported import rows
+
+        row = rows().get(name)
+        if row and row.get("local"):
+            return _LOCAL_TYPES["overrides"].get(name) or _LOCAL_TYPES["families"].get(
+                row["family"]
+            )
+    return kind
 
 
 def models_for(object_type, *, catalog=False):

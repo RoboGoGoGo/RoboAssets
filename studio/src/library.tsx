@@ -534,7 +534,7 @@ export function Library() {
       <div className="library-head">
         <h1>{extended ? reuseLabels.extended : titles[section]}</h1>
         <SearchBox />
-        {models && <TypePicker items={typeItems} />}
+        {models && <TypePicker items={typeItems} grouped={!!grouped} />}
         {section === "environments" && (
           <a className="btn" href={designerLink(route)}>
             Kitchen designer

@@ -5,7 +5,13 @@ import { format, label, type Item } from "./catalog";
 import { matchTypes, typeChoices } from "./typeChoices";
 import { Dialog, useStudio } from "./ui";
 
-export function TypePicker({ items }: { items: Item[] }) {
+export function TypePicker({
+  items,
+  grouped,
+}: {
+  items: Item[];
+  grouped: boolean;
+}) {
   const { catalog, go, route, saved } = useStudio();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -16,8 +22,9 @@ export function TypePicker({ items }: { items: Item[] }) {
         route.object
           ? catalog.search({ ...route, object: undefined }, saved).typeItems
           : items,
+        grouped ? catalog.widths : undefined,
       ),
-    [catalog, route, saved, items],
+    [catalog, route, saved, items, grouped],
   );
   const filtered = useMemo(() => matchTypes(choices, query), [choices, query]);
   const close = () => {

@@ -1540,6 +1540,43 @@ test("corrected prop labels preserve source credit and exact ID links", () => {
   assert.equal(ids({ source: "objaverse", object: "rice_ladle" }).length, 2);
 });
 
+test("optional imports extend only their own catalog and lids stay separate", () => {
+  const blender = "robocasa_blenders_blender001";
+  const lid = "robocasa_blenders_blender001_blender001_lid";
+  const manifest = JSON.parse(
+    gunzipSync(readFileSync("public/catalog/index.gz")),
+  );
+  const item = imports.values().next().value;
+  for (const name of [blender, lid]) {
+    manifest.items.push({
+      ...item,
+      name,
+      local: true,
+      family: "blenders",
+      quality: { ...item.quality, group: name },
+    });
+  }
+  const installed = createCatalog(manifest);
+  const route = { source: "robocasa", object: "blender_lid" };
+  const { result, typeItems } = installed.search(route, new Set());
+  assert.deepEqual(
+    result.map((m) => m.name),
+    [lid],
+  );
+  assert.equal(typeChoices(typeItems)[0].key, "blender_lid");
+  assert(!installed.objectModels("blender").includes(lid));
+  assert(installed.objectModels("blender").includes(blender));
+  assert(!catalog.objectModels("blender").includes(blender));
+  assert(!catalog.objectModels("blender_lid").includes(lid));
+  assert.deepEqual(ids(route), []);
+  assert.equal(
+    installed.search({ ...route, reuse: "active" }, new Set()).result.length,
+    0,
+  );
+  const selected = installed.byName.get(blender);
+  assert(typeModels(installed, "blender", selected).includes(selected));
+});
+
 test("type picker scopes results and narrows from words to designs and widths", () => {
   const choices = (route) =>
     typeChoices(catalog.search(route, new Set()).typeItems);

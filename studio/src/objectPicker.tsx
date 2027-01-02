@@ -2,7 +2,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { assetBase } from "./assets";
 import { dimensions, itemTitle, label, type Model } from "./catalog";
-import { catalogOnly, objectType } from "./objectTypes";
+import { catalogOnly, modelType } from "./objectTypes";
 import { typeModels } from "./typeChoices";
 import { modelInfo } from "./modelInfo";
 import { varieties } from "./produce";
@@ -10,7 +10,7 @@ import { Link, useStudio } from "./ui";
 
 export function ObjectPicker({ model }: { model: Model }) {
   const { catalog } = useStudio();
-  const type = objectType(model.name);
+  const type = modelType(model);
   if (!type) return null;
   const models = typeModels(catalog, type, model);
   if (models.length < 2) return null;
@@ -177,7 +177,7 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
                   {info.interior_ml} ml · {info.grip_width_mm} mm grip
                 </small>
               )}
-              {catalogOnly(item.name) && (
+              {(item.local || catalogOnly(item.name)) && (
                 <small className="model-status">Catalog only</small>
               )}
               {extended && <small className="model-status">Extended</small>}

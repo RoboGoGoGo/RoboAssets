@@ -11,6 +11,7 @@ import {
 } from "../src/modelGroups.ts";
 import { defaultWidth } from "../../browser/designs.ts";
 import { inModelStrip } from "../src/objectTypes.ts";
+import { typeChoices } from "../src/typeChoices.ts";
 const c = createCatalog(
   JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
 );
@@ -25,6 +26,16 @@ test("only hide a review selector fully covered by the model strip", () => {
   assert(!inModelStrip(name, [...entries, "dinner_fork"]));
   assert(!inModelStrip("tomato", ["tomato", "pbr_tomato"]));
   assert(!inModelStrip("unlisted", ["missing"]));
+});
+
+test("type counts agree with the grouped cards shown after filtering", () => {
+  for (const route of [{}, { reuse: "extended" }, { category: "kitchen" }]) {
+    const { typeItems } = c.search(route, new Set());
+    for (const { key, count } of typeChoices(typeItems, c.widths)) {
+      const { result } = c.search({ ...route, object: key }, new Set());
+      assert.equal(groupModels(result, c.widths).cards.length, count, key);
+    }
+  }
 });
 
 test("extended counts track filters and every distinct design", () => {

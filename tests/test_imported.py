@@ -117,7 +117,7 @@ def test_import_directory_can_be_shared_with_a_wheel(tmp_path):
     (folder / "models").mkdir(parents=True)
     (folder / "models" / f"{key}.ggg").write_bytes(record)
     row = dict(imported.rows()["robocasa_lightwheel_wooden_spoon_woodenspoon001"])
-    row.update(name=key, local=True, digests={"ggg": sha256(record).hexdigest()})
+    row.update(name=key, family="cup", local=True, digests={"ggg": sha256(record).hexdigest()})
     (folder / "index.json").write_text(json.dumps([row]))
     # The package reads its import paths at startup. A later chdir must not
     # switch the source of the files underneath the cached index.
@@ -125,7 +125,11 @@ def test_import_directory_can_be_shared_with_a_wheel(tmp_path):
         [
             sys.executable,
             "-c",
-            "from roboassets import imported; import os; os.chdir('conversion'); "
+            "from roboassets import imported, object_type, search, models_for; import os; os.chdir('conversion'); "
+            f"assert object_type('{key}') == 'cup'; "
+            f"assert '{key}' in [e.name for e in search(object_type='cup', scope='installed')]; "
+            f"assert '{key}' not in models_for('cup', catalog=True); "
+            "assert object_type('robocasa_blenders_blender001_blender001_lid') is None; "
             f"assert imported.load('{key}').name == '{key}'",
         ],
         cwd=tmp_path,
@@ -139,6 +143,18 @@ def test_local_models_when_installed(tmp_path):
         pytest.skip("Local geometry not installed")
     items = ra.search(source="robocasa")
     assert len(items) == 3784
+    assert all(e.object_type for e in items)
+    for kind, count in [
+        ("blender", 25),
+        ("blender_lid", 25),
+        ("tomato", 17),
+        ("tomato_slice", 12),
+        ("pizza_wheel", 6),
+    ]:
+        local = ra.search(source="robocasa", object_type=kind)
+        assert len(local) == count
+        assert set(ra.models_for(kind, catalog=True)).isdisjoint(e.name for e in local)
+    assert not ra.search(scope="active", source="robocasa", object_type="tomato")
     assert len(ra.designs("RoboCasa365")) == 3755
     assert len(ra.search(source="robocasa", motion="articulated")) == 500
     for name, provider in [

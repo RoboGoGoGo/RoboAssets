@@ -6,7 +6,8 @@ import {
   type Item,
   type Model,
 } from "./catalog.ts";
-import { objectModels, objectType } from "./objectTypes.ts";
+import { modelType } from "./objectTypes.ts";
+import { modelVariants } from "./modelGroups.ts";
 
 export type TypeChoice = {
   key: string;
@@ -17,12 +18,25 @@ export type TypeChoice = {
 
 // Group search results, rather than every width in the catalog. This keeps
 // counts consistent with category, source, active scope and physical limits.
-export function typeChoices(items: readonly Item[]) {
+export function typeChoices(
+  items: readonly Item[],
+  groupedWidths?: Catalog["widths"],
+) {
   const types = new Map<string, TypeChoice>();
+  const seen = new Map<string[], Set<string>>();
   for (const item of items) {
     if (item.kind !== "model") continue;
-    const key = objectType(item.name);
+    const key = modelType(item);
     if (!key) continue;
+    // A grouped card can cover more than one object type. Count it once
+    // within each type, just as if the user applied that filter first.
+    const group = groupedWidths && modelVariants(item, groupedWidths);
+    if (group) {
+      const counted = seen.get(group) ?? new Set<string>();
+      if (counted.has(key)) continue;
+      counted.add(key);
+      seen.set(group, counted);
+    }
     const row = types.get(key);
     if (row) row.count++;
     else types.set(key, { key, name: label(key), example: item, count: 1 });
@@ -58,9 +72,15 @@ export function matchTypes(choices: TypeChoice[], text: string) {
 export function typeModels(catalog: Catalog, type: string, current: Model) {
   const designs: Model[] = [];
   const selected = catalog.widths.get(current.name);
-  for (const id of objectModels(type)) {
+  for (const id of catalog.objectModels(type)) {
     const item = catalog.byName.get(id);
     if (item?.kind !== "model") continue;
+    if (item.meshVariants) {
+      const preferred = item.meshVariants.includes(current.name)
+        ? current.name
+        : item.meshVariants[0];
+      if (id !== preferred) continue;
+    }
     const line = catalog.widths.get(id);
     if (!line || item === (line === selected ? current : defaultWidth(line)))
       designs.push(item);

@@ -33,7 +33,7 @@ import {
   type Plane,
 } from "./scale";
 import { modelInfo } from "./modelInfo";
-import { objectType } from "./objectTypes";
+import { modelType } from "./objectTypes";
 import { Copy, Dialog, ExportPack, Link, Save, useStudio } from "./ui";
 
 function Choice({
@@ -181,7 +181,7 @@ function PickModel({
                     ?.filter(
                       (m) =>
                         !models.includes(m) &&
-                        (!object || objectType(m.name) === object),
+                        (!object || modelType(m) === object),
                     )
             }
             choose={choose}

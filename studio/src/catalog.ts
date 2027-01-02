@@ -1,4 +1,4 @@
-import { objectType, objectDetails } from "./objectTypes.ts";
+import { modelType, objectDetails, objectModels } from "./objectTypes.ts";
 import propTitles from "../../src/roboassets/data/prop_titles.json" with { type: "json" };
 import { modelInfo } from "./modelInfo.ts";
 import { varieties, type Specimen } from "./produce.ts";
@@ -842,7 +842,7 @@ function matches(item: Model, r: Route) {
     (r.collection && item.quality?.collection !== r.collection) ||
     (r.source && !modelSources(item).some((source) => source === r.source)) ||
     (r.origin && item.quality?.origin?.kind !== r.origin) ||
-    (r.object && objectType(item.name) !== r.object) ||
+    (r.object && modelType(item) !== r.object) ||
     (r.family && item.family !== r.family) ||
     (r.motion && item.motion !== r.motion) ||
     (r.environment && item.environment !== r.environment)
@@ -1007,7 +1007,7 @@ function terms(item: Item) {
           materialTags(item),
           item.product?.name,
           item.family,
-          objectType(item.name),
+          modelType(item),
           objectDetails(item.name)?.name,
           modelInfo[item.name]?.shape,
           modelInfo[item.name]?.brand,
@@ -1094,10 +1094,16 @@ export function createCatalog(manifest: Manifest) {
   // A size line has one semantic type. Index its default once and apply the
   // physical filters to its actual widths after narrowing the candidate list.
   const byType = new Map<string, Model[]>();
+  const withImports = new Map<string, string[]>();
   for (const item of ranked) {
     if (item.kind !== "model") continue;
-    const type = objectType(item.name);
+    const type = modelType(item);
     if (!type) continue;
+    if (item.local) {
+      const ids = withImports.get(type) ?? [...objectModels(type)];
+      ids.push(item.name);
+      withImports.set(type, ids);
+    }
     const entries = byType.get(type);
     if (entries) entries.push(item);
     else byType.set(type, [item]);
@@ -1105,7 +1111,7 @@ export function createCatalog(manifest: Manifest) {
   function filterOptions(scope?: string) {
     const visible = models.filter((m) => inScope(m, scope));
     return {
-      object: options(visible, (m) => objectType(m.name) ?? ""),
+      object: options(visible, (m) => modelType(m) ?? ""),
       family: options(visible, (m) => m.family),
       material: options(visible, (m) => m.materials),
       action: options(visible, (m) => m.interactions),
@@ -1132,7 +1138,7 @@ export function createCatalog(manifest: Manifest) {
     const represented = new Map<string, Set<string | undefined>>();
     const hiddenTypes: Model[] = [];
     function alreadyShown(group: string, item: Model) {
-      const type = objectType(item.name);
+      const type = modelType(item);
       const seen = represented.get(group);
       if (!seen) {
         represented.set(group, new Set([type]));
@@ -1315,6 +1321,7 @@ export function createCatalog(manifest: Manifest) {
     ...manifest,
     configurations,
     byName,
+    objectModels: (type: string) => withImports.get(type) ?? objectModels(type),
     models,
     designs,
     widths,
