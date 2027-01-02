@@ -103,7 +103,7 @@ def test_surface_grasp_release_and_replay():
     ledger = Path(__file__).parents[1] / "docs/reviews/surface-grasps.csv"
     with ledger.open() as file:
         rows = list(csv.DictReader(file))
-    assert len({r["id"] for r in rows}) == len(rows) == 1844
+    assert len({r["id"] for r in rows}) == len(rows) == 1845
     for row in rows:
         name = row["id"]
         stock = ra.load(name)

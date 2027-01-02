@@ -6124,20 +6124,20 @@
     ],
     "materials": [],
     "grip_sites": [
-      "left_side",
-      "right_side"
+      "grasp_left",
+      "grasp_right"
     ],
     "grip_width_mm": 64.0,
     "grip_height_mm": 29.5,
     "grip_points_mm": [
       [
-        -47.874,
-        0.0,
+        -15.874,
+        -32.0,
         29.5
       ],
       [
-        16.126,
-        0.0,
+        -15.874,
+        32.0,
         29.5
       ]
     ],

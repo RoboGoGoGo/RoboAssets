@@ -13,6 +13,20 @@ MUGS = ra.models_for("mug")
 COUNTER = "cortado_mug"
 
 
+def test_camping_mug_avoids_the_handle_without_changing_replay_or_span():
+    key = "pbr_camping_mug"
+    stock = ra.load(key)
+    saved = ra.ggg.dumps(stock)
+    original = ra.ParallelGrip().bind(stock)
+    revised = ra.ParallelGrip().bind(ra.surface_grasp(key))
+    assert original.span == pytest.approx(revised.span, abs=1e-8)
+    assert original.left[1] == original.right[1] == 0
+    assert revised.left[0] == revised.right[0] == pytest.approx(stock.parts[1].center[0], abs=1e-8)
+    assert revised.left[1] == pytest.approx(-0.032, abs=1e-8)
+    assert revised.right[1] == pytest.approx(0.032, abs=1e-8)
+    assert ra.ggg.loads(saved) == stock
+
+
 def test_mug_grips_follow_the_selected_body_and_replay():
     options = ra.kitchen_options(706812)[COUNTER]["choices"]
     fits = set(ra.variants_for("mug", grasp_mm=(0, 85)))

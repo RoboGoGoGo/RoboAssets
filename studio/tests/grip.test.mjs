@@ -143,7 +143,7 @@ test("stock search matches grip spans and masses in Studio's released models", (
 });
 
 test("mesh contacts support guided lifts and editable GGG without modifying stock", () => {
-  assert.equal(Object.keys(pairs).length, 1844);
+  assert.equal(Object.keys(pairs).length, 1845);
   for (const [name, [part, left, right]] of Object.entries(pairs)) {
     const { native } = JSON.parse(
       readFileSync(`public/catalog/${catalog.version}/${name}.json`),
