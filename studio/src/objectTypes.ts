@@ -2,10 +2,20 @@
 // Never infer physical compatibility from a shared type.
 import registry from "../../src/roboassets/data/object_types.json" with { type: "json" };
 
+import catalog from "../../src/roboassets/data/catalog_types.json" with { type: "json" };
+
 const groups: Record<string, string[]> = {
   ...registry.produce,
   ...registry.objects,
 };
+const candidates = new Set<string>();
+for (const [name, ids] of Object.entries(catalog)) {
+  if (Object.hasOwn(groups, name)) {
+    for (const id of ids) candidates.add(id);
+    groups[name] = groups[name].concat(ids);
+  } else groups[name] = ids;
+}
+export const catalogOnly = (id: string) => candidates.has(id);
 const details: Record<string, { name: string; materials: string[] }> =
   registry.details;
 const types = new Map<string, string>();

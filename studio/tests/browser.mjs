@@ -152,6 +152,30 @@ try {
     "Featured models should fit their card titles",
   );
   await audit("library");
+  const typeMenu = page.locator(".type-picker");
+  await typeMenu.click();
+  const types = role("dialog", "Object types");
+  const searchTypes = types.getByRole("searchbox");
+  await searchTypes.fill("press garlic");
+  await types
+    .locator(".type-options button")
+    .filter({ hasText: "Garlic press" })
+    .waitFor();
+  await types
+    .locator(".type-options img")
+    .first()
+    .evaluate((img) => img.decode());
+  await audit("object types");
+  await searchTypes.press("Enter");
+  await page.waitForURL(
+    (url) => url.searchParams.get("object") === "garlic_press",
+  );
+  await cards.nth(2).waitFor({ state: "detached" });
+  assert.equal(await cards.count(), 2);
+  await typeMenu.click();
+  await button("Clear garlic press filter", types).click();
+  await cards.nth(23).waitFor();
+  assert(!new URL(page.url()).searchParams.has("object"));
   await link("Next page").click();
   await link("Page 2").waitFor();
   assert.equal(new URL(page.url()).searchParams.get("page"), "2");

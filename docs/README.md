@@ -30,6 +30,7 @@ The trial assumes a guided vertical lift. The pads touch the marked sites and th
 
 **Active** is the default in Studio and the command line. [Extended Models](http://127.0.0.1:3019/?reuse=extended) keeps additional variants, assemblies and entries with open review findings. Existing IDs and links using `reuse=archive` still work. Python searches both groups by default.
 
+- Browse [object types](object-types.md) across product families. Use the [coverage table](reviews/object-types.csv) to see how many active IDs, extended IDs and model lines share each type.
 - Use `ra.designs(scope="active")` to browse designs and `ra.search(scope="active")` to list their published presets. Use `scope="extended"` for the additional library. [See scope and status rules](reviews/active.md).
 - Review the [Real Products inspection](reviews/real-products.md) before choosing a product for a task. Several IDs can share geometry, and a packaged product can be a rigid scan.
 - For a new variation, check the [size and material controls](reviews/customization.md) and [adjustable builders](authoring.md#adjustable-products-and-mechanisms) before creating another ID.

@@ -1,3 +1,4 @@
+import { TypePicker } from "./TypePicker";
 import {
   designerLink,
   environmentCards,
@@ -493,7 +494,7 @@ export function Library() {
   const section = route.section ?? "models";
   const models = section === "models";
   const extended = isExtended(route);
-  const { result, counts, total, armCount } = useMemo(
+  const { result, counts, total, armCount, typeItems } = useMemo(
     () => catalog.search(route, saved),
     [catalog, route, saved],
   );
@@ -533,6 +534,7 @@ export function Library() {
       <div className="library-head">
         <h1>{extended ? reuseLabels.extended : titles[section]}</h1>
         <SearchBox />
+        {models && <TypePicker items={typeItems} />}
         {section === "environments" && (
           <a className="btn" href={designerLink(route)}>
             Kitchen designer

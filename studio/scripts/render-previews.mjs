@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
 import { unzipSync, zipSync } from "fflate";
 import ts from "typescript";
-import types from "../../src/roboassets/data/object_types.json" with { type: "json" };
+import objectTypes from "../../src/roboassets/data/object_types.json" with { type: "json" };
 import { launchBrowser } from "./chromium.mjs";
 
 import {
@@ -218,7 +218,7 @@ try {
           patterns,
           travel,
           rear,
-          types.objects.soup_ladle.includes(name),
+          objectTypes.objects.soup_ladle.includes(name),
         ],
       );
       writeFileSync(target, Buffer.from(data, "base64"));

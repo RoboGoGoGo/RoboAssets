@@ -4,9 +4,11 @@ A task can ask for a tomato. The exact variety, model ID, size and contacts belo
 
 ## In Models
 
-Use **Filters → Object type** to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). Open the [Cortado mug](http://localhost:3019/?id=cortado_mug) and choose another thumbnail under the dimensions. Swipe or use the arrows to see more. Each selection opens that model's own ID, controls and downloads. The thumbnails show rounded width, depth and height in millimetres. The size panel shows the selected model at higher precision.
+Start with a category or collection, then open **Object types** next to the search box. Enter a few letters, choose a thumbnail or press Enter for the first match. Try `lamp table` to find [table lamps](http://localhost:3019/?object=table_lamp). The results respect the current category, scope, source, action and width. **Filters → Object type** uses the same selection.
 
-The group link opens the associated IDs. The strip marks models under review as **Extended**. Select **Compare sizes** in the strip for a drawing at the same scale. Groups of two to four open together. In larger groups the current model stays selected and the picker lists other models of that type. Add or replace models to compare up to four, or clear the type checkbox to search the wider catalog. [Try mugs](http://localhost:3019/?id=cortado_mug&object=mug&reuse=all&compare=cortado_mug).
+Use the picker to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). Open the [Cortado mug](http://localhost:3019/?id=cortado_mug) and choose another thumbnail under the dimensions. Swipe or use the arrows to see more. Each selection opens that model's own ID, controls and downloads. The thumbnails show rounded width, depth and height in millimetres. The size panel shows the selected model at higher precision.
+
+The group link opens the associated IDs. A product line has one thumbnail, with its presets under the width control. The strip marks models under review as **Extended**. **Catalog only** means the model shares a name with an established selection pool and remains outside that pool. Select **Compare sizes** in the strip for a drawing at the same scale. Groups of two to four open together. In larger groups the current model stays selected and the picker lists other models of that type. Add or replace models to compare up to four, or clear the type checkbox to search the wider catalog. [Try mugs](http://localhost:3019/?id=cortado_mug&object=mug&reuse=all&compare=cortado_mug).
 
 The drawing lists grip span when a reviewed pair is available. A dash means no pair is published. Search, the saved-model filter and the type checkbox work together. Shared comparisons retain the selected IDs, type, catalog scope and projection. A shared object type does not establish that the same grasp or placement will work.
 
@@ -24,7 +26,50 @@ Try the [ice cream scoops](scoops.md) to select a one-piece tool or a spring-loa
 
 Try the [three soup ladles](ladles.md) to compare grip width, rim normal, capacity and a shared kitchen placement across different brands.
 
-The [shared index](../src/roboassets/data/object_types.json) covers 627 catalog IDs in 200 types. This includes 39 whole foods. Their 108 [specimens](market-produce.md) are separate choices within models. An empty group means no reviewed association is available.
+## Ten examples in Studio
+
+![Ten RoboAssets objects and their tool tests rendered in Studio](reviews/object-examples.jpg)
+
+| Model | What to inspect |
+| --- | --- |
+| [Tomato](http://localhost:3019/?id=tomato) | Switch among twelve whole fruits and compare size, color and grip. |
+| [Cortado mug](http://localhost:3019/?id=cortado_mug) | Compare handle clearance across the 15 models in its selection pool. |
+| [Soup ladles](http://localhost:3019/?object=soup_ladle) | Compare three bowl shapes and pour from the rim. |
+| [Ice cream scoop](http://localhost:3019/?id=ikea_80584512) | Move the spring-loaded release lever. |
+| [Cheese plane](http://localhost:3019/?id=cheese_plane) | Inspect the open blade gap and run the pre-cut strip test. |
+| [Tea infuser](http://localhost:3019/?id=ikea_46956800) | Open the two baskets and release dry tea. |
+| [Peelers](http://localhost:3019/?object=peeler) | Inspect edge, grip and swivel clearance across tools. |
+| [OXO tongs](http://localhost:3019/?id=pbr_serving_tongs) | Unlock the arms and watch a tomato transfer. |
+| [KONCIS garlic press](http://localhost:3019/?id=ikea_30578194) | Withdraw the piston and remove the 52-hole basket. |
+| [OXO garlic press](http://localhost:3019/?id=pbr_garlic_press) | Reverse the handles and watch 44 cleaning teeth pass through the die. |
+
+## Catalog coverage
+
+All 25,434 native IDs have a searchable type. The [coverage table](reviews/object-types.csv) lists 2,699 types across 13,660 active IDs and 11,774 extended IDs. Of these types, 2,364 occur in Active and 508 occur in Extended. Some occur in both. The table groups stocked widths into one catalog line. 1,272 types span multiple lines. Lines can share components or geometry.
+
+[Selection pools](../src/roboassets/data/object_types.json) cover 627 detailed IDs in 200 types. Their order controls existing seeds. This includes 39 whole foods with 108 [specimens](market-produce.md). The [discovery index](../src/roboassets/data/catalog_types.json) assigns the remaining IDs. It groups models by the object they represent. It keeps the carton of soda separate from a single bottle and the lid of a food container separate from a pot lid.
+
+Use `models_for(..., catalog=True)` for all native IDs of a type. By default `models_for` returns the established pool when one exists, otherwise it returns the catalog group. For instance, search finds 28 mugs while the selection pool has 15. Catalog membership alone says nothing about grip, physical fidelity or whether a particular kitchen placement works.
+
+```python
+import roboassets as ra
+
+# Narrow the search using metadata before measuring individual models.
+kinds = ra.list_object_types(scope="active", interaction="clean")
+assert "garlic_press" in kinds
+tools = ra.search(object_type="garlic press", interaction="clean", scope="active")
+assert [tool.name for tool in tools] == ["pbr_garlic_press"]
+assert tools[0].object_type == "garlic_press"
+assert len(ra.designs(object_type="spice_mill")) == 20
+assert len(ra.search(object_type="spice_mill")) == 44
+assert len(ra.models_for("mug", catalog=True)) > len(ra.models_for("mug"))
+```
+
+```sh
+python -m roboassets designs --object-type "garlic press"
+python -m roboassets list --object-type "garlic press" --interaction clean
+python examples/audit_object_types.py --csv docs/reviews/object-types.csv
+```
 
 Every movable model in the 150 kitchen inventories has an object type. That covers 416 IDs, including 30 used outside the swap menus and six kept for replay. A single model can have a type. For example, `dinner_fork` has one member and no alternatives. A second design must serve the same purpose before it joins the group. See the [substitution review](reviews/kitchen-substitutions.csv) for candidates inspected against product photos. A repaired [garlic press](garlic-press.md) can now be selected by its removable basket.
 
@@ -168,4 +213,4 @@ The three dish sponges come from the household, cleaning equipment and captured 
 
 The source mesh, texture and preview hashes are in [captures.csv](captures.csv). The adapted scan is © 2020 Google LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to local axes with a compressed texture and rigid contact box. It does not simulate absorption or squeezing. Compare the three products in [front, side or top view](http://localhost:3019/?object=dish_sponge&compare=sponge,pbr_svampig_sponge,scan_big_o_sponges_assorted_cellulose_12_pack).
 
-When adding a type, review the actual objects and record their IDs once in the shared index. Keep accessories, unrelated homonyms and different food states separate. Qualify each placement independently against its clearance, moving parts and support. A new association adds no designs to the catalog.
+When adding a type, review the actual objects and record their IDs once in the discovery index. Keep all widths of a design together. For a detailed selection pool, move the approved IDs to the selection file, check the seeded results and refresh the coverage table. Keep accessories, unrelated homonyms and different food states separate. Qualify each placement independently against its clearance, moving parts and support. A new association adds no designs to the catalog.

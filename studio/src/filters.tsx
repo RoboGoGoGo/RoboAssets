@@ -37,6 +37,7 @@ import {
   type Filter,
 } from "./catalog";
 import { Dialog, Link, useStudio } from "./ui";
+import { typeChoices } from "./typeChoices";
 
 const icons = {
   robots: Bot,
@@ -102,6 +103,11 @@ export function Categories({
   const active = arms ? "robot_arms" : route.category;
   const select = (category?: string): Route => ({
     ...route,
+    object:
+      category &&
+      !(category === "robot_arms" ? armCount : counts[category as Category])
+        ? undefined
+        : route.object,
     category: category === "robot_arms" ? "robots" : category,
     family:
       category === "robot_arms"
@@ -270,6 +276,11 @@ export function FilterDialog({ close }: { close: () => void }) {
   const [values, setValues] = useState<Filters>(() =>
     Object.fromEntries(modelFilters.map((k) => [k, route[k]])),
   );
+  const next = { ...clearFilters(route), ...values };
+  const matches = catalog.search({ ...next, sort: "featured" }, saved);
+  const available = next.object
+    ? catalog.search({ ...next, object: undefined, sort: "featured" }, saved)
+    : matches;
   const options = {
     ...useMemo(
       () =>
@@ -278,6 +289,7 @@ export function FilterDialog({ close }: { close: () => void }) {
         ),
       [catalog, values.reuse, values.source],
     ),
+    object: typeChoices(available.typeItems).map((t) => t.key),
     origin: Object.keys(originLabels),
     source: catalog.sources as string[],
     reuse: Object.keys(reuseLabels),
@@ -285,9 +297,7 @@ export function FilterDialog({ close }: { close: () => void }) {
     feature: Object.keys(features),
     mechanism: ["slide", "hinge"],
   };
-  const next = { ...clearFilters(route), ...values };
-  const count = catalog.search({ ...next, sort: "featured" }, saved).result
-    .length;
+  const count = matches.result.length;
   const invalid = !!(
     values.min &&
     values.max &&

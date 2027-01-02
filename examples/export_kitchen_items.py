@@ -8,7 +8,7 @@ from roboassets.flatware import PRESSED, contact_strips
 from roboassets.kitchen_design import ORDER, slots
 from roboassets.library import load
 from roboassets.model_info import item_info, model_info
-from roboassets.object_types import _BY_ID
+from roboassets.object_types import DETAILED_MODELS
 
 DESTINATION = Path(__file__).resolve().parents[1] / "studio/data/kitchen-items.json"
 OTHER_MODELS = DESTINATION.with_name("catalog-items.json")
@@ -52,8 +52,8 @@ def kitchen_items():
 
 
 def catalog_items(stock):
-    """Other grouped models available outside kitchens. Each ID is published once."""
-    return {key: model_info(key) for key in sorted(_BY_ID.keys() - stock.keys())}
+    """Detailed sheets for grouped models outside kitchens. Each ID is published once."""
+    return {key: model_info(key) for key in sorted(DETAILED_MODELS - stock.keys())}
 
 
 if __name__ == "__main__":

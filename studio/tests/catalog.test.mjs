@@ -1,6 +1,7 @@
 import { roomParts } from "../src/roomSetup.ts";
 import { comparisonGroup, drawing, selectedModels } from "../src/scale.ts";
-import { objectModels } from "../src/objectTypes.ts";
+import { catalogOnly, objectModels, objectType } from "../src/objectTypes.ts";
+import { matchTypes, typeChoices, typeModels } from "../src/typeChoices.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -1483,7 +1484,9 @@ test("object types span families without merging designs or admitting lookalikes
     ids({ object: "stapler", reuse: "all" }).includes("prop_vintage_stapler"),
   );
   assert.equal(ids({ object: "soda_can" }).length, 18);
-  assert.equal(ids({ object: "soda_bottle" }).length, 10);
+  const sodas = ids({ object: "soda_bottle" });
+  assert(sodas.includes("cola_bottle") && sodas.includes("ginger_ale_bottle"));
+  assert.equal(sodas.length, 12);
   assert.equal(
     ids({ q: "crown-cap bottle", object: "soda_bottle" }).length,
     10,
@@ -1493,6 +1496,66 @@ test("object types span families without merging designs or admitting lookalikes
     ids({ q: "capsule box", object: "coffee_pods" }).includes(
       "pbr_peets_french_roast_coffee_capsules",
     ),
+  );
+});
+
+test("type picker scopes results and narrows from words to designs and widths", () => {
+  const choices = (route) =>
+    typeChoices(catalog.search(route, new Set()).typeItems);
+  const active = choices({});
+  assert(active.length > 2000);
+  assert.deepEqual(
+    new Set(active.map((t) => t.key)),
+    new Set(catalog.filters.object),
+  );
+  assert.equal(matchTypes(active, "lamp table")[0].key, "table_lamp");
+  assert(
+    !matchTypes(active, "lamp table").some((t) => t.key === "portable_lamp"),
+  );
+  assert(!matchTypes(active, "lamp").some((t) => t.key === "bar_clamp"));
+  assert.equal(matchTypes(active, "sPiCe-miLl")[0].key, "spice_mill");
+  const kitchen = choices({ category: "kitchen" });
+  assert(kitchen.length && kitchen.length < active.length);
+  assert(!kitchen.some((t) => t.key === "table_lamp"));
+  assert.equal(kitchen.find((t) => t.key === "garlic_press").count, 2);
+  assert.equal(
+    choices({ category: "kitchen", action: "clean" }).find(
+      (t) => t.key === "garlic_press",
+    ).count,
+    1,
+  );
+  for (const route of [
+    { family: "mallets" },
+    { category: "kitchen", max: "110" },
+    { reuse: "extended", category: "kitchen" },
+  ]) {
+    for (const row of choices(route)) {
+      const result = catalog.search(
+        { ...route, object: row.key },
+        new Set(),
+      ).result;
+      assert.equal(result.length, row.count, row.key);
+      assert(result.includes(row.example));
+    }
+  }
+  assert.deepEqual(
+    choices({ family: "mallets" }).map((t) => t.key),
+    ["hammer", "mallet"],
+  );
+  assert(catalogOnly("ikea_20578260"));
+  assert(!catalogOnly("pizza_wheel"));
+  for (const [id, line] of catalog.widths) {
+    assert(objectType(id), id);
+    assert.equal(objectType(id), objectType(line[0].name), id);
+  }
+  const smallest = byName.get("walnut_pepper_mill_46mm");
+  const strip = typeModels(catalog, "spice_mill", smallest);
+  assert(strip.includes(smallest));
+  assert(!strip.includes(byName.get("walnut_pepper_mill_58mm")));
+  assert.equal(strip.length, ids({ object: "spice_mill" }).length);
+  assert.equal(
+    ids({ object: "spice_mill", max: "46" }).includes(smallest.name),
+    true,
   );
 });
 

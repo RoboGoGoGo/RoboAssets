@@ -27,6 +27,7 @@ def main():
     browse.add_argument("--family")
     browse.add_argument("--component")
     for command in (browse, find):
+        command.add_argument("--object-type", help="Filter by object type across families")
         command.add_argument("--collection", choices=COLLECTIONS)
         command.add_argument(
             "--scope",
@@ -77,6 +78,7 @@ def main():
             scope=args.scope,
             collection=args.collection,
             family=args.family,
+            object_type=args.object_type,
             component=args.component,
             width_mm=args.width_mm,
         ):
@@ -94,6 +96,7 @@ def main():
             args.query,
             scope=args.scope,
             family=args.family,
+            object_type=args.object_type,
             motion=args.motion,
             collection=args.collection,
             width_mm=args.width_mm,

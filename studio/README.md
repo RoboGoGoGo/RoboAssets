@@ -1,5 +1,7 @@
 # RoboAssets Studio
 
+Choose a category and open **Object types** next to Search. Type a name in either word order, inspect the thumbnails and press Enter to select the first result. The count follows your current category, source, size, action and scope. Try [garlic presses](http://localhost:3019/?category=kitchen&object=garlic_press) or [table lamps](http://localhost:3019/?object=table_lamp). [Catalog-only matches](../docs/object-types.md#catalog-coverage) stay outside established variant pools.
+
 Browse the released [RoboAssets](../README.md) collection, inspect its geometry and choose models for a robot workspace. Studio runs as a Next.js application in development and exports a static site for hosting.
 
 [Start Studio](#run-locally) · [Choose a test](../docs/README.md#choose-a-test) · [Grip](#test-a-grip) · [Drop](#drop-an-object) · [Joint physics](#test-a-hinge-or-slide)

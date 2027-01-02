@@ -1075,6 +1075,17 @@ export function createCatalog(manifest: Manifest) {
     })
     .sort((a, b) => a.rank - b.rank)
     .map(({ item }) => item);
+  // A size line has one semantic type. Index its default once and apply the
+  // physical filters to its actual widths after narrowing the candidate list.
+  const byType = new Map<string, Model[]>();
+  for (const item of ranked) {
+    if (item.kind !== "model") continue;
+    const type = objectType(item.name);
+    if (!type) continue;
+    const entries = byType.get(type);
+    if (entries) entries.push(item);
+    else byType.set(type, [item]);
+  }
   function filterOptions(scope?: string) {
     const visible = models.filter((m) => inScope(m, scope));
     return {
@@ -1100,8 +1111,27 @@ export function createCatalog(manifest: Manifest) {
     const words: string[] = query.match(/\b(?:text|image) to 3d\b|\S+/g) ?? [];
     const result: Item[] = [];
     const products = route.collection === "products";
-    const shownProducts = new Set<string>();
-    let strikingToolShown = false;
+    // A collapsed card can represent two types (e.g. a mallet and a
+    // hammer). Make both discoverable without duplicating library cards.
+    const represented = new Map<string, Set<string | undefined>>();
+    const hiddenTypes: Model[] = [];
+    function alreadyShown(group: string, item: Model) {
+      const type = objectType(item.name);
+      const seen = represented.get(group);
+      if (!seen) {
+        represented.set(group, new Set([type]));
+        return false;
+      }
+      if (
+        !seen.has(type) &&
+        (!route.category || category(item) === route.category) &&
+        (!armShortcut || item.family === "robot_arms")
+      ) {
+        seen.add(type);
+        hiddenTypes.push(item);
+      }
+      return true;
+    }
     const counts: Partial<Record<Category, number>> = {};
     let total = 0;
     let armCount = 0;
@@ -1149,7 +1179,13 @@ export function createCatalog(manifest: Manifest) {
       found(model) && matches(model, sharedFilters);
     // Saved is a collection of explicit IDs. Two saved widths must remain
     // independently selectable and downloadable.
-    for (const primary of section === "saved" ? all : ranked) {
+    const candidates =
+      section === "saved"
+        ? all
+        : section === "models" && route.object
+          ? (byType.get(route.object) ?? [])
+          : ranked;
+    for (const primary of candidates) {
       if (section === "saved") {
         if (saved.has(primary.name) && found(primary)) result.push(primary);
         continue;
@@ -1182,13 +1218,14 @@ export function createCatalog(manifest: Manifest) {
           normalize(item.name) !== query
         )
           continue;
-        if (shownProducts.has(canonical)) continue;
-        shownProducts.add(canonical);
+        if (alreadyShown(canonical, item)) continue;
       }
-      if (!route.reuse && item.family === "mallets") {
-        if (strikingToolShown) continue;
-        strikingToolShown = true;
-      }
+      if (
+        !route.reuse &&
+        item.family === "mallets" &&
+        alreadyShown(":mallets", item)
+      )
+        continue;
       if (item.family === "robot_arms") armCount++;
       const key = category(item);
       counts[key] = (counts[key] ?? 0) + 1;
@@ -1249,7 +1286,13 @@ export function createCatalog(manifest: Manifest) {
       const scores = new Map(result.map((item) => [item, score(item)]));
       result.sort((a, b) => scores.get(a)! - scores.get(b)!);
     }
-    return { result, counts, total, armCount };
+    return {
+      result,
+      counts,
+      total,
+      armCount,
+      typeItems: hiddenTypes.length ? [...result, ...hiddenTypes] : result,
+    };
   }
   return {
     ...manifest,

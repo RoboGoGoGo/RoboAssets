@@ -24,6 +24,7 @@ from .glassware import PICARDIE
 from .inventory import DESIGNS
 from .kits import KITS
 from .modules import MODULES, build_module
+from .object_types import object_type as _object_type
 from .presets import RETAIL
 from .series import OPEN, RECIPES
 
@@ -105,6 +106,11 @@ class Entry:
     behavior: str | None = None
     components: tuple[str, ...] = ()
     product: Product | None = None
+
+    @property
+    def object_type(self) -> str | None:
+        """Cross-family catalog label. It implies no physical compatibility."""
+        return _object_type(self.name)
 
     @property
     def width_mm(self) -> int | None:
@@ -350,7 +356,12 @@ def _entries():
 ENTRIES = tuple(
     replace(e, product=_PRODUCTS[e.name]) if e.name in _PRODUCTS else e for e in _entries()
 )
-_INDEX = {entry.name: entry for entry in ENTRIES}
+_INDEX = {}
+_BY_TYPE: dict[str, list[Entry]] = {}
+for _entry in ENTRIES:
+    _INDEX[_entry.name] = _entry
+    if _kind := _entry.object_type:
+        _BY_TYPE.setdefault(_kind, []).append(_entry)
 if len(ENTRIES) != len(_INDEX):
     raise ValueError(
         f"Duplicate catalog names {[e.name for e in ENTRIES if _INDEX[e.name] is not e]}"
@@ -382,6 +393,7 @@ def catalog_review(name: str) -> str | None:
     return _active_reviews().get(name) if status == "active" else status
 
 
+@lru_cache(maxsize=4)
 def _scope_ids(scope):
     if scope == "all":
         return _INDEX
@@ -389,7 +401,7 @@ def _scope_ids(scope):
         raise ValueError("Choose active, extended or all")
     active = scope == "active"
     statuses = _catalog_statuses()
-    return {name for name in _INDEX if (statuses.get(name) == "active") == active}
+    return frozenset(name for name in _INDEX if (statuses.get(name) == "active") == active)
 
 
 def product(name: str) -> Product | None:
@@ -433,10 +445,18 @@ def _sources(name):
     return ("robogogogo",) if name == "rg_mobile_duo" else ("roboassets",)
 
 
+def list_object_types(query="", **filters):
+    """Type names present in a search, in alphabetical order. Accepts search() filters."""
+    if not query and not filters:
+        return tuple(sorted(_BY_TYPE))
+    return tuple(sorted({t for e in search(query, **filters) if (t := e.object_type)}))
+
+
 def search(
     query="",
     *,
     family=None,
+    object_type=None,
     motion=None,
     width_mm=None,
     environment=None,
@@ -449,14 +469,23 @@ def search(
     scope="all",
     source=None,
 ):
-    """Use installed for release presets plus imports, or select a geometry source."""
+    """Filter catalog records before loading geometry. Object types include search-only matches.
+
+    Use installed for release presets plus imports, or select a geometry source.
+    """
+    if object_type is not None:
+        object_type = "_".join(_normalize(object_type).split())
     terms = _normalize(query).split()
     installed = _include_imports(scope, source, terms)
     included = _scope_ids("all" if scope == "installed" else scope)
-    entries = ENTRIES
+    entries = ENTRIES if object_type is None else _BY_TYPE.get(object_type, ())
     if installed:
-        entries = (*ENTRIES, *_imports().values())
-        included = set(included).union(_imports())
+        imports = _imports()
+        extra = imports.values()
+        if object_type is not None:
+            extra = (e for e in extra if e.object_type == object_type)
+        entries = (*entries, *extra)
+        included = set(included).union(imports)
 
     _validate_collection(collection)
     if motion is not None and motion not in ("free", "fixed", "articulated"):

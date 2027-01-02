@@ -93,6 +93,7 @@ def designs(
     query="",
     *,
     family=None,
+    object_type=None,
     motion=None,
     component=None,
     width_mm=None,
@@ -110,12 +111,15 @@ def designs(
     if width_mm is not None and (type(width_mm) is not int or width_mm < 1):
         raise ValueError("Select a positive integer series width in mm")
     terms = _normalize(query).split()
+    if object_type is not None:
+        object_type = "_".join(_normalize(object_type).split())
     matches = tuple(
         t
         for t in _TEMPLATES.values()
         if t.default_id in included
         and (source is None or source in _sources(t.default_id))
         and (family is None or t.family == family)
+        and (object_type is None or _INDEX[t.default_id].object_type == object_type)
         and (collection is None or _INDEX[t.default_id].collection == collection)
         and (motion is None or t.motion == motion)
         and (component is None or component in t.components)
@@ -127,6 +131,7 @@ def designs(
         entries = search(
             query,
             family=family,
+            object_type=object_type,
             motion=motion,
             component=component,
             collection=collection,

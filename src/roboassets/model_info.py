@@ -1,5 +1,6 @@
 """Physical metadata for catalog models in their local axes."""
 
+from functools import lru_cache
 from math import dist
 
 from . import captures
@@ -20,6 +21,14 @@ from .grip import _opposing_grasp, _variant_contacts
 from .library import _INDEX, catalog_status, load
 from .object_types import DETAILS, PRODUCE, models_for, object_type
 from .selection import check_seed, fit_test, pick
+
+
+@lru_cache(maxsize=4096)
+def _measurements(key):
+    # Keep only immutable measurements. Do not pin large meshes or share
+    # mutable model_info dictionaries with callers as limits change.
+    info = model_info(key)
+    return tuple(info["size_mm"]), info.get("grip_width_mm"), info["mass_g"]
 
 
 def variants_for(
@@ -52,18 +61,15 @@ def variants_for(
         )
     fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction)
     keys = tuple(
-        key for key in models_for(kind) if include_extended or catalog_status(key) == "active"
+        key
+        for key in models_for(kind)
+        if (include_extended or catalog_status(key) == "active")
+        and (interaction is None or interaction in _INDEX[key].interactions)
     )
-    if max_size_mm is None and grasp_mm is None and max_mass_g is None and interaction is None:
+    if max_size_mm is None and grasp_mm is None and max_mass_g is None:
         return keys
 
-    def compatible(key):
-        info = model_info(key)
-        return fits(
-            info["size_mm"], info.get("grip_width_mm"), info["mass_g"], info["interactions"]
-        )
-
-    return tuple(key for key in keys if compatible(key))
+    return tuple(key for key in keys if fits(*_measurements(key), _INDEX[key].interactions))
 
 
 def pick_variant(name, seed, *, slot="", **limits):

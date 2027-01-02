@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import roboassets as ra
+from roboassets.object_types import DETAILED_MODELS
 
 INDEX = Path(__file__).resolve().parents[1] / "docs/catalog.md"
 
@@ -17,7 +18,7 @@ def updates(markdown):
             continue
         row = line.split("|")
         name = row[1].strip(" `")
-        if not ra.object_type(name):
+        if name not in DETAILED_MODELS:
             continue
         info = ra.model_info(name)
         i = columns["X × Y × Z (mm)"]
