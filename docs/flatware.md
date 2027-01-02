@@ -39,6 +39,18 @@ print(room.recipe())
 
 The Studio grip test estimates vertical holding force along a guide. The separate MuJoCo check uses a free payload and two servo-driven pads, with friction carrying the load. Both tools rose about 80 mm and landed after release. In the [drawer transport](../examples/run_kitchen_tasks.py), the fork rose 427 mm from its initial height, maintained contact with both jaws for 2.6 s above the starting surface and settled within 0.1 mm of its target. Repeating the path with open jaws left the fork in place.
 
+## Lift the free tools
+
+Use [check_tool_lift.py](../examples/check_tool_lift.py) with MuJoCo to check 25 tools. Both 12 × 12 mm pad faces have a nominal sliding friction coefficient of 0.8. Each closing actuator is limited to 10 N, including on tapered handles. The solver uses an elliptic friction cone, a 0.5 ms step and a friction impedance ratio of 100 to limit drift under torque.
+
+```sh
+python examples/check_tool_lift.py dinner_fork butter_spreader
+python examples/check_tool_lift.py pizza_wheel --force 0.1
+python examples/check_tool_lift.py
+```
+
+The [results](reviews/tool-lifts.csv) give the two closing actuator loads at the top, the change in orientation and the largest position error on any axis after lifting or returning. All 25 models reached the 80 mm target within 0.31 mm and landed within 0.18 mm. At 0.1 N per jaw the OXO wheel stayed on the table. These are simulation results for the stated settings. A different gripper, surface or pose can change the outcome.
+
 ## What each format preserves
 
 - The visual GLB and the native renderer use curved steel surfaces. Studio and the offline browser include inline L1 native files. The default `ra.load` uses a faster L0 box. Use `ra.simulation_asset`, `ra.reference` or `ra.load(name, fidelity="L1")` for detailed contact.

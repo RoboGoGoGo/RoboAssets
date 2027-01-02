@@ -2,7 +2,6 @@
 
 import json
 from itertools import pairwise
-from xml.etree import ElementTree as ET
 
 import numpy as np
 import pytest
@@ -124,69 +123,23 @@ def test_studio_uses_native_contact_sections():
 
 
 @pytest.mark.parametrize("name", [*flatware.PRESSED, *sorted(TOOLS)])
-def test_clamp_real_handle_and_release(tmp_path, name):
+def test_clamp_real_handle_and_release(name):
     """The payload is free. Only friction on moving pads should lift it."""
-    mj = pytest.importorskip("mujoco")
-    asset = ra.simulation_asset(name) if name in TOOLS else ra.reference(name)
-    path = tmp_path / f"{name}.xml"
-    ra.export(asset, path)
-    root = ET.parse(path).getroot()
-    root.find("compiler").set("inertiafromgeom", "auto")
-    ET.SubElement(root, "option", timestep=".0005", cone="elliptic", impratio="10")
-    world = root.find("worldbody")
-    ET.SubElement(world, "geom", type="plane", size="1 1 .01", name="floor", solref=".003 1")
-    for piece in world.find("body").findall("geom"):
-        if piece.get("group") == "3":
-            piece.set("solref", ".003 1")
-            piece.set("solimp", ".95 .99 .0002")
-    drive = ET.SubElement(root, "actuator")
-    for pad in ("left", "right"):
-        jaw = ET.SubElement(world, "body", name=pad, gravcomp="1")
-        for i, axis in enumerate(("1 0 0", "0 1 0", "0 0 1")):
-            key = pad + str(i)
-            ET.SubElement(jaw, "joint", name=key, type="slide", axis=axis)
-            ET.SubElement(drive, "position", joint=key, kp="16000", kv="72")
-        ET.SubElement(
-            jaw,
-            "geom",
-            name=pad,
-            type="box",
-            mass=".085",
-            size=".002 .006 .006",
-            friction=".8 .002 .0001",
-            condim="4",
-            solimp=".95 .99 .0002",
-            solref=".003 1",
-            priority="1",
-        )
-    m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
-    d = mj.MjData(m)
-    grip = ra.ParallelGrip().bind(asset)
+    pytest.importorskip("mujoco")
+    from examples.check_tool_lift import trial
 
-    def target(gap, height):
-        delta = np.array([gap + 0.002, 0, 0])
-        return np.r_[grip.left - delta, grip.right + delta] + np.tile([0, 0, height], 2)
+    result = trial(name)
+    assert result["held"] and result["released"]
+    assert 0 < result["left_n"] <= 10 and 0 < result["right_n"] <= 10
+    assert result["lift_error_mm"] <= 0.4
+    assert result["return_error_mm"] <= 0.4
 
-    def move(gap, height, steps):
-        before = d.ctrl.copy()
-        after = target(gap, height)
-        for t in np.linspace(0, 1, steps):
-            d.ctrl[:] = before + (after - before) * (0.5 - 0.5 * np.cos(np.pi * t))
-            mj.mj_step(m, d)
 
-    d.qpos[2] = 0.0002
-    d.qpos[-6:] = d.ctrl[:] = target(0.009, 0.028)
-    move(0.009, 0, 500)
-    move(-0.0005, 0, 480)
-    mj.mj_step(m, d, 100)
-    move(-0.0005, 0.08, 760)
-    mj.mj_step(m, d, 160)
-    np.testing.assert_allclose(d.qpos[:3], [0, 0, 0.08], atol=0.0004)
-    for pad in ("left", "right"):
-        assert m.geom(pad).id in d.contact.geom
-    move(-0.0005, 0, 760)
-    move(0.009, 0, 340)
-    move(0.009, 0.028, 320)
-    np.testing.assert_allclose(d.qpos[:3], 0, atol=0.0004)
-    assert m.geom("floor").id in d.contact.geom
-    assert not any(m.geom(p).id in d.contact.geom for p in ("left", "right"))
+def test_weak_pads_cannot_lift_the_pizza_wheel():
+    pytest.importorskip("mujoco")
+    from examples.check_tool_lift import trial
+
+    result = trial("pizza_wheel", force=0.1)
+    assert not result["held"]
+    assert result["height_mm"] < 1
+    assert result["released"]
