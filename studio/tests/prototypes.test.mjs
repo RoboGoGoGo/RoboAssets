@@ -20,8 +20,8 @@ test("Quince has independent bow and fence controls without changing release cou
     JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz"))),
   );
   const route = readRoute("?reuse=extended&id=" + quince.name);
-  assert.equal(route.reuse, undefined);
-  assert.equal(route.equipment, "all");
+  assert.equal(route.reuse, "extended");
+  assert.equal(route.equipment, "reviewed");
   assert.equal(prototypeFor(route.id), quince);
   assert.equal(prototypeFor("missing"), undefined);
   assert.equal(catalog.byName.has(quince.name), false);
@@ -58,7 +58,8 @@ test("Quince has independent bow and fence controls without changing release cou
 
 test("the equipment gallery preserves the search when opening an individual fixture", () => {
   const query = {
-    equipment: "all",
+    reuse: "extended",
+    equipment: "reviewed",
     q: "pasta",
     id: "fettuccia_pasta_drying_fan",
   };
@@ -76,8 +77,14 @@ test("the equipment gallery preserves the search when opening an individual fixt
 });
 
 test("reviewed equipment and previews are disjoint, with stable bookmarks", () => {
-  const active = searchEquipment("", "active");
-  const previews = searchEquipment("", "extended");
+  assert.equal(readRoute("?equipment=all").equipment, "reviewed");
+  assert.equal(
+    readRoute("?reuse=extended&equipment=all").equipment,
+    "previews",
+  );
+  assert.equal(readRoute("?reuse=all&equipment=all").equipment, "combined");
+  const active = searchEquipment("", "reviewed");
+  const previews = searchEquipment("", "previews");
   assert.equal(active.length, 17);
   assert.equal(previews.length, 4);
   assert.deepEqual(
@@ -88,8 +95,12 @@ test("reviewed equipment and previews are disjoint, with stable bookmarks", () =
     assert.ok(item.equipment.finding);
     const id = item.name;
     const route = readRoute("?id=" + id);
-    assert.equal(route.reuse, active.includes(item) ? undefined : "extended");
-    const combined = { reuse: "all", equipment: "all", id };
+    assert.equal(route.reuse, "extended");
+    assert.equal(
+      route.equipment,
+      active.includes(item) ? "reviewed" : "previews",
+    );
+    const combined = { reuse: "extended", equipment: "combined", id };
     assert.deepEqual(readRoute(href(combined).slice(1)), combined);
   }
 });

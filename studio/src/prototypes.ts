@@ -1,5 +1,5 @@
 import records from "../data/equipment.json" with { type: "json" };
-import type { Model } from "./catalog.ts";
+import type { Model, Route } from "./catalog.ts";
 
 const equipment = records.map((record): Model => {
   const [width, depth, height] = record.size;
@@ -24,10 +24,16 @@ export const quince = byId.get("quince_wire_cheese_cutter")!;
 export function prototypeFor(id: string) {
   return byId.get(id);
 }
-export function searchEquipment(query = "", scope = "all") {
+export function searchEquipment(
+  query = "",
+  scope: Route["equipment"] = "combined",
+) {
   const words = query.toLowerCase().split(/[ _]+/).filter(Boolean);
   return equipment.filter((item) => {
-    if (scope !== "all" && (scope === "active") !== item.equipment!.active)
+    if (
+      scope !== "combined" &&
+      (scope === "reviewed") !== item.equipment!.active
+    )
       return false;
     const text = [
       item.name.replaceAll("_", " "),

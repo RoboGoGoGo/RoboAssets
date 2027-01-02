@@ -52,7 +52,7 @@ Cycles, procedural surface texture and area lights.
 
 ## Laboratory models in Studio
 
-Choose **Models → [Laboratory models](http://127.0.0.1:3019/?lab=all)**.
+Choose **Extended Models → [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all)**.
 Search 14 categories by task, title or Python ID. Studio groups 137 trials
 into 131 cards by shared geometry. Old Extended Models links still work.
 Each trial has a task ID, its own controls and sensor readings. These IDs
@@ -64,7 +64,7 @@ The local server uses the sibling RoboPhysics checkout and its
 to an interpreter with the RoboPhysics dependencies before starting Studio
 to override that choice. Open Studio on HTTP using localhost or 127.0.0.1.
 
-1. Open the [servo](http://127.0.0.1:3019/?lab=servo). Under **Controls**,
+1. Open the [servo](http://127.0.0.1:3019/?reuse=extended&lab=servo). Under **Controls**,
    set the initial angle to 35° and choose **Run simulation**. The CPU
    solver starts at the packaged seed and computes a fresh trajectory.
 2. Compare the angle traces under **Signals**. Scrub the timeline or play
@@ -73,7 +73,7 @@ to override that choice. Open Studio on HTTP using localhost or 127.0.0.1.
 3. Choose **Reset experiment** to restore the original controls and frame
    zero. During a run, **Cancel and reset** discards the pending result.
 
-Try the [cooperative lift](http://127.0.0.1:3019/?lab=team_lift) with
+Try the [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift) with
 one pad open. Inspect **Collisions** or **Mesh** for the simulated geometry.
 Fitted hardware is for display. The solver accepts only indexed tasks from
 verified ZIPs and numeric input sequences within each task's limits.

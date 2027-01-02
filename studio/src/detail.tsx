@@ -404,7 +404,7 @@ function ConfiguredDetail({ item }: { item: Item }) {
                 <p>
                   <strong>
                     {equipment.active
-                      ? "Active equipment"
+                      ? "Reviewed equipment"
                       : "Equipment preview"}
                   </strong>{" "}
                   · {equipment.notes}

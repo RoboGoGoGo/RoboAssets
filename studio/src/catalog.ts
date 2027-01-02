@@ -669,7 +669,7 @@ export type Route = Filters & {
   id?: string;
   variant?: string;
   lab?: string;
-  equipment?: "all";
+  equipment?: "reviewed" | "previews" | "combined";
   discipline?: string;
   instance?: string;
   robot?: string;
@@ -714,22 +714,25 @@ export function readRoute(query: string): Route {
   if (route.reuse && !Object.hasOwn(reuseLabels, route.reuse))
     delete route.reuse;
   const fixture = route.id ? prototypeFor(route.id) : undefined;
+  const equipment = p.get("equipment");
   const gallery =
     !route.id &&
-    p.get("equipment") === "all" &&
     !p.has("lab") &&
+    (equipment === "all" ||
+      equipment === "reviewed" ||
+      equipment === "previews" ||
+      equipment === "combined") &&
     (!route.reuse || route.reuse === "extended" || route.reuse === "all");
   if (!route.section && !route.compare && (fixture || gallery)) {
-    // Preserve the combined gallery, but follow individual reviews on old bookmarks.
-    const reuse =
-      fixture && route.reuse !== "all"
-        ? fixture.equipment!.active
-          ? undefined
-          : "extended"
-        : route.reuse;
+    // Older equipment=all links used the catalog scope for the review stage.
+    const combined = equipment === "combined" || route.reuse === "all";
+    const preview = fixture
+      ? !fixture.equipment!.active
+      : equipment === "previews" ||
+        (equipment === "all" && route.reuse === "extended");
     return {
-      ...(reuse && { reuse }),
-      equipment: "all",
+      reuse: "extended",
+      equipment: combined ? "combined" : preview ? "previews" : "reviewed",
       ...(route.q && { q: route.q }),
       ...(route.id && { id: route.id }),
     };
@@ -744,6 +747,7 @@ export function readRoute(query: string): Route {
   ) {
     const discipline = p.get("discipline");
     return {
+      reuse: "extended",
       lab,
       ...(route.q && { q: route.q }),
       ...(discipline && { discipline }),

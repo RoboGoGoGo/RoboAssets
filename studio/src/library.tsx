@@ -715,32 +715,25 @@ export function CollectionTabs() {
         </Link>
       ))}
 
-      {(!route.reuse || isExtended(route) || route.reuse === "all") && (
-        <Link
-          to={{
-            reuse: isExtended(route) ? "extended" : route.reuse,
-            equipment: "all",
-            q: route.q,
-          }}
-          aria-current={route.equipment ? "page" : undefined}
-        >
-          {isExtended(route) ? "Equipment previews" : "Equipment"} (
-          {
-            searchEquipment(
-              route.q,
-              isExtended(route) ? "extended" : (route.reuse ?? "active"),
-            ).length
-          }
-          )
-        </Link>
-      )}
-      {!route.reuse && (
-        <Link
-          to={{ lab: "all", q: route.q }}
-          aria-current={route.lab ? "page" : undefined}
-        >
-          Laboratory models ({searchLabs(route.q).length})
-        </Link>
+      {isExtended(route) && (
+        <>
+          {(["reviewed", "previews"] as const).map((equipment) => (
+            <Link
+              key={equipment}
+              to={{ reuse: "extended", equipment, q: route.q }}
+              aria-current={route.equipment === equipment ? "page" : undefined}
+            >
+              {equipment === "reviewed" ? "Equipment" : "Equipment previews"} (
+              {searchEquipment(route.q, equipment).length})
+            </Link>
+          ))}
+          <Link
+            to={{ reuse: "extended", lab: "all", q: route.q }}
+            aria-current={route.lab ? "page" : undefined}
+          >
+            Laboratory models ({searchLabs(route.q).length})
+          </Link>
+        </>
       )}
     </nav>
   );

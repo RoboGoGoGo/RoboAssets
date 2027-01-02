@@ -193,7 +193,7 @@ export function Laboratory() {
   return (
     <div className="library laboratory">
       <div className="library-head">
-        <h1>Models</h1>
+        <h1>Extended Models</h1>
         <SearchBox />
       </div>
       <CollectionTabs />
@@ -224,7 +224,7 @@ export function Laboratory() {
       {!groups.length && (
         <div className="empty">
           <p>No laboratory models match these filters.</p>
-          <Link className="btn" to={{ lab: "all" }}>
+          <Link className="btn" to={{ reuse: "extended", lab: "all" }}>
             Clear search and filters
           </Link>
         </div>

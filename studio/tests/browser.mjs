@@ -1165,10 +1165,16 @@ try {
   console.log(
     "Product references, package variants and collection navigation passed",
   );
-  await page.goto(origin + "/?reuse=extended");
-  assert.equal(await link("Laboratory models (131)").count(), 0);
   await page.goto(origin + "/");
+  await link("All designs").waitFor();
+  assert.equal(await link("Laboratory models (131)").count(), 0);
+  assert.equal(await link("Equipment (17)").count(), 0);
+  await page.goto(origin + "/?reuse=extended");
   await link("Equipment (17)").click();
+  await page
+    .getByRole("heading", { name: "Extended Models", exact: true })
+    .waitFor();
+  assert.equal(await page.locator(".lab-card").count(), 17);
   await page
     .locator(".lab-card")
     .filter({ hasText: "Quince wire cheese cutter" })
@@ -1206,10 +1212,15 @@ try {
   assert.equal(await range("Feed").inputValue(), "0");
   await link("Kitchen equipment").click();
   assert.equal(await page.locator(".lab-card").count(), 1);
-  await page.goto(origin + "/?reuse=extended&lab=all");
-  await page.getByRole("heading", { name: "Models", exact: true }).waitFor();
-  await page.goto(origin + "/");
+  await page.goto(origin + "/?reuse=extended");
   await link("Laboratory models (131)").click();
+  await page
+    .getByRole("heading", { name: "Extended Models", exact: true })
+    .waitFor();
+  await page
+    .getByRole("heading", { name: "Laboratory models", exact: true })
+    .waitFor();
+  assert.equal(await page.locator(".lab-card").count(), 131);
   await field("Laboratory category").selectOption("Manipulation");
   await page.getByRole("searchbox").fill("team_lift");
   await page

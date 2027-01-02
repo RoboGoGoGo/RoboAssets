@@ -9,11 +9,11 @@ import { Link, useStudio } from "./ui";
 export function Equipment() {
   const { route } = useStudio();
   const [working, setWorking] = useState(false);
-  const items = searchEquipment(route.q, route.reuse ?? "active");
+  const items = searchEquipment(route.q, route.equipment);
   return (
     <div className="library laboratory">
       <div className="library-head">
-        <h1>{route.reuse === "extended" ? "Extended Models" : "Models"}</h1>
+        <h1>Extended Models</h1>
         <SearchBox />
       </div>
       <CollectionTabs />
@@ -24,18 +24,18 @@ export function Equipment() {
         </span>
         {(
           [
-            ["Active", undefined],
-            ["In review", "extended"],
-            ["All designs", "all"],
+            ["Reviewed", "reviewed"],
+            ["In review", "previews"],
+            ["All designs", "combined"],
           ] as const
-        ).map(([title, reuse]) => (
+        ).map(([title, equipment]) => (
           <Link
             key={title}
-            className={route.reuse === reuse ? "btn primary" : "btn"}
-            aria-current={route.reuse === reuse ? "page" : undefined}
-            to={{ equipment: "all", reuse, q: route.q }}
+            className={route.equipment === equipment ? "btn primary" : "btn"}
+            aria-current={route.equipment === equipment ? "page" : undefined}
+            to={{ reuse: "extended", equipment, q: route.q }}
           >
-            {title} ({searchEquipment(route.q, reuse ?? "active").length})
+            {title} ({searchEquipment(route.q, equipment).length})
           </Link>
         ))}
         <button
@@ -85,7 +85,7 @@ export function Equipment() {
             />
             <div>
               <span>
-                {item.equipment!.active ? "Active" : "In review"} ·{" "}
+                {item.equipment!.active ? "Reviewed" : "In review"} ·{" "}
                 {dimensions(item)}
               </span>
               <h3>{item.title}</h3>

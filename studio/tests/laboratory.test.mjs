@@ -15,6 +15,7 @@ import {
 
 test("laboratory routes preserve search without taking over asset IDs", () => {
   const route = {
+    reuse: "extended",
     lab: "napkin",
     discipline: "Fabric",
     q: "corner lift",
@@ -24,7 +25,9 @@ test("laboratory routes preserve search without taking over asset IDs", () => {
     readRoute("?reuse=extended&lab=napkin&discipline=Fabric&q=corner+lift"),
     route,
   );
+  assert.deepEqual(readRoute("?lab=all"), { reuse: "extended", lab: "all" });
   assert.deepEqual(readRoute("?reuse=archive&lab=all&category=robots"), {
+    reuse: "extended",
     lab: "all",
   });
   for (const other of [

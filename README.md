@@ -6,7 +6,7 @@
 
 **[9,463 active entries across 465 families](http://127.0.0.1:3019/)** · [All Real Products](http://127.0.0.1:3019/?collection=products) · [All IKEA](http://127.0.0.1:3019/?q=ikea) · [Active IDs](docs/reviews/active-ids.txt) · [Screening evidence and limitations](docs/reviews/active.md)
 
-[Kitchen equipment](http://localhost:3019/?reuse=all&equipment=all) includes 21 mechanisms with 32 joints. Try the [17 active designs](http://localhost:3019/?equipment=all), including the rotisserie, or inspect the [4 previews](http://localhost:3019/?reuse=extended&equipment=all), including the bottle capper. [Download the models and read the review notes](docs/equipment.md).
+[Extended Models → Kitchen equipment](http://localhost:3019/?reuse=extended&equipment=combined) includes 21 mechanisms with 32 joints. Try the [17 reviewed designs](http://localhost:3019/?reuse=extended&equipment=reviewed), including the rotisserie, or inspect the [4 previews](http://localhost:3019/?reuse=extended&equipment=previews), including the bottle capper. [Download the models and read the review notes](docs/equipment.md).
 
 [Workbench originals](docs/workbench.md) · [Kestrel twin-paddle key](http://localhost:3019/?sort=latest&id=kestrel_twin_paddle_key) · [Oriole darkroom safelight](http://localhost:3019/?sort=latest&id=oriole_darkroom_safelight)
 
@@ -18,7 +18,7 @@
 
 [Extended Models](http://127.0.0.1:3019/?reuse=extended) contains **15,759 entries** in the shared Studio catalog. The 12 RoboCasa365 utensils, 2,025 everyday props and [2,400 construction parts](http://127.0.0.1:3019/?reuse=construction) join 10,640 template and modular combinations, 401 furnished assemblies and 281 other entries with review notes. See [construction downloads, limits and Python examples](docs/construction.md). In Python, use `roboassets.construction_parts.names()` for the parts, `roboassets.props.names()` for the props and `ra.designs(scope="extended")` for the 11,322 base entries. Existing IDs, saved projects and [full release downloads](docs/catalog.md) remain available.
 
-Open [Laboratory models](http://127.0.0.1:3019/?lab=all) under **Models** for 137 trials in 131 groups. In local Studio with RoboPhysics, change the inputs of a [cooperative lift](http://127.0.0.1:3019/?lab=team_lift), run from reset and compare the sensor traces. [Downloads](docs/lab-models.md#laboratory-models-in-studio) include the model, task and two offline recordings.
+Open [Laboratory models](http://127.0.0.1:3019/?reuse=extended&lab=all) under **Extended Models** for 137 trials in 131 groups. In local Studio with RoboPhysics, change the inputs of a [cooperative lift](http://127.0.0.1:3019/?reuse=extended&lab=team_lift), run from reset and compare the sensor traces. [Downloads](docs/lab-models.md#laboratory-models-in-studio) include the model, task and two offline recordings.
 
 [Open the oven racks](http://localhost:3019/?id=oven) · [Mix hot and cold water](http://localhost:3019/?id=sink) · [Operate the range and sink in a kitchen](docs/kitchen-design.md#oven-and-sink-controls)
 

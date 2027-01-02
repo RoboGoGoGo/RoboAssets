@@ -85,7 +85,7 @@ export function ExtendedBar({ result }: { result: Item[] }) {
           !route.q && (
             <>
               {" "}
-              <Link to={{ reuse: "all", equipment: "all" }}>
+              <Link to={{ reuse: "extended", equipment: "combined" }}>
                 Browse all kitchen mechanisms
               </Link>
             </>
