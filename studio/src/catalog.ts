@@ -90,6 +90,7 @@ export interface Model extends Base {
     added_batch: number;
     status: CatalogStatus;
     review?: keyof typeof holds;
+    fit?: { side: number; mass: number | null; grip: number | null };
     kind: string;
     group: string;
     definition: string;
@@ -655,6 +656,9 @@ export const modelFilters = [
   "feature",
   "min",
   "max",
+  "side",
+  "grip",
+  "mass",
 ] as const;
 export type Filter = (typeof modelFilters)[number];
 export type Filters = Partial<Record<Filter, string>>;
@@ -750,7 +754,7 @@ export function readRoute(query: string): Route {
     delete route.source;
   if (route.category && !Object.hasOwn(categories, route.category))
     delete route.category;
-  for (const key of ["min", "max"] as const) {
+  for (const key of ["min", "max", "side", "grip", "mass"] as const) {
     const value = Number(route[key]);
     if (!Number.isFinite(value) || value < 0) delete route[key];
   }
@@ -786,6 +790,10 @@ export function sectionFor(item: Item): Section {
       : "environments";
 }
 
+export function hasFit(filters: Filters) {
+  return Boolean(filters.grip || filters.mass || filters.side);
+}
+
 const covers = new Set(["vine", "gala", "bartlett", "persian", "ruby_plum"]);
 function varietyTerms(s: Specimen) {
   return normalize([s.key, s.label, s.shape, s.color].join(" "));
@@ -802,6 +810,7 @@ export function modelVariety(id: string, route: Route) {
     route.section === "saved" ||
     route.min ||
     route.max ||
+    hasFit(route) ||
     route.collection === "products" ||
     route.sort === "small" ||
     route.sort === "large"
@@ -859,6 +868,16 @@ function matches(item: Model, r: Route) {
     (r.max && item.size[0] > Number(r.max))
   )
     return false;
+  if (hasFit(r)) {
+    const fit = item.quality?.fit;
+    if (
+      !fit ||
+      (r.side && fit.side > Number(r.side)) ||
+      (r.grip && (fit.grip == null || fit.grip > Number(r.grip))) ||
+      (r.mass && (fit.mass == null || fit.mass > Number(r.mass)))
+    )
+      return false;
+  }
   switch (r.feature) {
     case "modular":
       return item.components.length > 0;
@@ -1191,6 +1210,7 @@ export function createCatalog(manifest: Manifest) {
       // All variant-specific words must describe a single specimen.
       return (
         item.kind === "model" &&
+        !hasFit(sharedFilters) &&
         varieties(item.name).some((s) =>
           words.every(
             (word) => matchesTerm(word) || varietyTerms(s).includes(word),
@@ -1221,7 +1241,7 @@ export function createCatalog(manifest: Manifest) {
       const line = widths.get(primary.name);
       const request = !products && !exclude && widthRequest(line, query);
       const item = request
-        ? matches(request.preview, sharedFilters)
+        ? !hasFit(sharedFilters) && matches(request.preview, sharedFilters)
           ? request.preview
           : undefined
         : line

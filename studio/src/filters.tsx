@@ -1,4 +1,4 @@
-import { isExtended } from "./modelGroups";
+import { groupModels, isExtended } from "./modelGroups";
 import { useMemo, useState } from "react";
 import {
   Armchair,
@@ -26,6 +26,7 @@ import {
   features,
   format,
   label,
+  hasFit,
   modelFilters,
   motionLabels,
   originLabels,
@@ -70,6 +71,9 @@ const names: Record<Filter, string> = {
   environment: "Setting",
   min: "Min. width (mm)",
   max: "Max. width (mm)",
+  side: "Max. side length (mm)",
+  grip: "Max. grip span (mm)",
+  mass: "Max. mass (g)",
   feature: "Feature",
 };
 function optionName(filter: Filter, id: string) {
@@ -85,6 +89,9 @@ function optionName(filter: Filter, id: string) {
     return motionLabels[id as keyof typeof motionLabels];
   if (filter === "min" || filter === "max")
     return (filter === "min" ? "≥ " : "≤ ") + id + " mm";
+  if (filter === "side") return "Longest side ≤ " + id + " mm";
+  if (filter === "grip") return "Grip span ≤ " + id + " mm";
+  if (filter === "mass") return "Mass ≤ " + id + " g";
   return label(id);
 }
 export function Categories({
@@ -297,7 +304,10 @@ export function FilterDialog({ close }: { close: () => void }) {
     feature: Object.keys(features),
     mechanism: ["slide", "hinge"],
   };
-  const count = matches.result.length;
+  const count =
+    isExtended(next) || !next.reuse
+      ? groupModels(matches.result, catalog.widths).cards.length
+      : matches.result.length;
   const invalid = !!(
     values.min &&
     values.max &&
@@ -314,7 +324,7 @@ export function FilterDialog({ close }: { close: () => void }) {
           }
         }}
       >
-        <div className="fields">
+        <div className="fields model-fields">
           {modelFilters.map((key) => {
             const props = {
               value: values[key] ?? "",
@@ -325,7 +335,11 @@ export function FilterDialog({ close }: { close: () => void }) {
             return (
               <label className="field" key={key}>
                 {names[key]}
-                {key === "min" || key === "max" ? (
+                {key === "min" ||
+                key === "max" ||
+                key === "side" ||
+                key === "grip" ||
+                key === "mass" ? (
                   <input
                     type="number"
                     min="0"
@@ -358,6 +372,12 @@ export function FilterDialog({ close }: { close: () => void }) {
             );
           })}
         </div>
+        {hasFit(values) && (
+          <p>
+            Stock models only. Grip span measures the distance between marked
+            contacts. Check finger clearance before lifting.
+          </p>
+        )}
         {invalid && (
           <p role="alert">Minimum width cannot exceed maximum width.</p>
         )}

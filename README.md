@@ -273,6 +273,8 @@ The released neck shows the catalog bore. The rigid contact proxy stays closed. 
 
 ### Find a model by object type
 
+Try [models with an 85 mm grip span or less, up to 500 g and 300 mm on each side](http://localhost:3019/?grip=85&mass=500&side=300). Open **Object types** to narrow the results. The same [stock measurements](docs/object-types.md#screen-models-by-size-mass-and-grip) are available in Python and the CLI. Check contact and clearance on the selected model before using it in a task.
+
 Try the [package selector](docs/object-types.md#packaged-groceries) across 200 existing groceries. Compare [soda cans](http://localhost:3019/?object=soda_can), [soda bottles](http://localhost:3019/?object=soda_bottle) or [mustard](http://localhost:3019/?object=mustard). Each package includes its shape, palette, size, estimated mass and grip points.
 
 Compare the [two balloon whisks](docs/whisks.md) at the [same prep counter](http://localhost:3019/kitchens/?seed=294490&density=everyday&swap.pbr_balloon_whisk=pbr_koncis_whisk&focus=pbr_balloon_whisk). Open [OXO](http://localhost:3019/?id=pbr_balloon_whisk) or [KONCIS](http://localhost:3019/?id=pbr_koncis_whisk) and select **Whisk water** to follow the movement of 955 mL in a mixing bowl.
@@ -1023,7 +1025,7 @@ Supply a list of L3 vessel placements for other layouts. Keep the outlet and ves
 
 ### Test grip force and slip
 
-The [guided lift](docs/grip.md) works on 14,565 presets with paired grasp sites. Run this example with the [base Python package](#install). The force is per jaw in newtons. Opening and lift are in metres.
+Studio offers a [guided lift](docs/grip.md) on 14,617 native presets. The grip span filter covers 13,617 of them and excludes 1,000 scans with box contact proxies. Run this example with the [base Python package](#install). The force is per jaw in newtons. Opening and lift are in metres.
 
 ```python
 import roboassets as ra

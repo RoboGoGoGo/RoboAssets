@@ -1,7 +1,9 @@
 import { defaultWidth } from "../../browser/designs.ts";
 import {
+  hasFit,
   label,
   normalize,
+  type Route,
   type Catalog,
   type Item,
   type Model,
@@ -69,7 +71,17 @@ export function matchTypes(choices: TypeChoice[], text: string) {
 
 // Width presets stay in the width control. Preserve the exact selected preview
 // when visiting a non-default size via a shared link or physical search.
-export function typeModels(catalog: Catalog, type: string, current: Model) {
+export function typeModels(
+  catalog: Catalog,
+  type: string,
+  current: Model,
+  filters: Route = {},
+) {
+  if (hasFit(filters)) {
+    // One actual matching width per design, just as on the filtered cards.
+    const { result } = catalog.search({ ...filters, object: type }, new Set());
+    return result.filter((m): m is Model => m.kind === "model");
+  }
   const designs: Model[] = [];
   const selected = catalog.widths.get(current.name);
   for (const id of catalog.objectModels(type)) {

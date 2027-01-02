@@ -1,7 +1,14 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { assetBase } from "./assets";
-import { dimensions, itemTitle, label, type Model } from "./catalog";
+import {
+  dimensions,
+  hasFit,
+  itemTitle,
+  label,
+  type Model,
+  type Route,
+} from "./catalog";
 import { catalogOnly, modelType } from "./objectTypes";
 import { typeModels } from "./typeChoices";
 import { modelInfo } from "./modelInfo";
@@ -9,12 +16,21 @@ import { varieties } from "./produce";
 import { Link, useStudio } from "./ui";
 
 export function ObjectPicker({ model }: { model: Model }) {
-  const { catalog } = useStudio();
+  const { catalog, route } = useStudio();
   const type = modelType(model);
   if (!type) return null;
-  const models = typeModels(catalog, type, model);
+  const group: Route = hasFit(route)
+    ? {
+        ...route,
+        object: type,
+        q: undefined,
+        id: undefined,
+        variant: undefined,
+        page: undefined,
+      }
+    : { object: type, reuse: "all" };
+  const models = typeModels(catalog, type, model, group);
   if (models.length < 2) return null;
-  const group = { object: type, reuse: "all" };
   const links = (
     <>
       <Link className="link-text" to={group}>

@@ -1,5 +1,8 @@
 """Size, grip, mass and action screening for reproducible object variants."""
 
+import json
+from functools import lru_cache
+from importlib.resources import files
 from math import isfinite
 from numbers import Real
 
@@ -37,6 +40,30 @@ def fit_test(max_size_mm, grasp_mm, max_mass_g, interaction=None):
         )
 
     return fits
+
+
+@lru_cache(maxsize=1)
+def _measurements():
+    # Keep the table out of unfiltered searches, including type and action queries.
+    return json.loads(files("roboassets").joinpath("data", "model_fit.json").read_bytes())
+
+
+def stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction):
+    """Screen catalog records. Missing measurements never satisfy a physical limit."""
+    fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction)
+    if max_size_mm is None and grasp_mm is None and max_mass_g is None:
+        if interaction is None:
+            return None
+        return lambda entry: interaction in entry.interactions
+
+    table = _measurements()
+
+    def accept(entry):
+        # XYZ in mm, movable mass in grams and paired span in mm.
+        row = table.get(entry.name)
+        return row is not None and fits(row[:3], row[4], row[3], entry.interactions)
+
+    return accept
 
 
 def check_seed(seed, slot):

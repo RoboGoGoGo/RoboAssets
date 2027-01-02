@@ -21,15 +21,17 @@ The default trial uses a maximum opening of 85 mm, 10 N per jaw and an 80 mm lif
 
 ## Find an eligible model
 
-The original release supplied **14,565 presets** with paired lift sites. Studio now adds 12 pairs to the Active presets below. These counts include each stocked size. A single Studio card can offer several sizes and head choices.
+[Screen by grip span, weight and longest side](http://localhost:3019/?grip=85&mass=500&side=300) before opening a model. Grip spans use the same pair as Studio, including reviewed surface contacts. The filter excludes 1,000 scans whose guided lift uses a box. These native counts include each stocked size. A single Studio card can offer several sizes and head choices.
 
-| Studio scope | Free objects with Drop test | Also offer Grip test |
-| --- | ---: | ---: |
-| [Active](http://127.0.0.1:3019/) | 10,949 | 8,912 |
-| [Extended Models](http://127.0.0.1:3019/?reuse=extended) | 7,904 | 5,653 |
-| Total | 18,853 | 14,565 |
+| Studio scope | Free objects with Drop test | Also offer Grip test | Searchable grip span |
+| --- | ---: | ---: | ---: |
+| [Active](http://127.0.0.1:3019/) | 10,949 | 8,964 | 8,079 |
+| [Extended Models](http://127.0.0.1:3019/?reuse=extended) | 7,904 | 5,653 | 5,538 |
+| Total | 18,853 | 14,617 | 13,617 |
 
 Python lists 18,873 free bodies. Studio treats 20 of those as articulated robot or hand rigs. The remaining free objects need a distinct, level pair of grasp sites for the grip control to appear. A warning about a stock site gives its distance from the released mesh in millimetres.
+
+The [stock filters](object-types.md#screen-models-by-size-mass-and-grip) check dimensions, mass and span. The [free tool lift](flatware.md#lift-the-free-tools) also tests finger contacts, torque and release for 25 kitchen tools in MuJoCo.
 
 ## Mesh contacts
 

@@ -8,9 +8,11 @@ import { Dialog, useStudio } from "./ui";
 export function TypePicker({
   items,
   grouped,
+  count,
 }: {
   items: Item[];
   grouped: boolean;
+  count: number;
 }) {
   const { catalog, go, route, saved } = useStudio();
   const [open, setOpen] = useState(false);
@@ -48,7 +50,9 @@ export function TypePicker({
         onClick={() => setOpen(true)}
       >
         <span>{route.object ? label(route.object) : "Object types"}</span>
-        <small>{format(choices.length)}</small>
+        <small title={route.object ? "Matching designs" : "Available types"}>
+          {format(route.object ? count : choices.length)}
+        </small>
         <ChevronDown size={15} />
       </button>
       {open && (

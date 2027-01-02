@@ -4,7 +4,7 @@ A task can ask for a tomato. The exact variety, model ID, size and contacts belo
 
 ## In Models
 
-Start with a category or collection, then open **Object types** next to the search box. Enter a few letters, choose a thumbnail or press Enter for the first match. Try `lamp table` to find [table lamps](http://localhost:3019/?object=table_lamp). The results respect the current category, scope, source, action and width. **Filters → Object type** uses the same selection.
+Start with a category or collection, then open **Object types** next to the search box. Enter a few letters, choose a thumbnail or press Enter for the first match. Try `lamp table` to find [table lamps](http://localhost:3019/?object=table_lamp). The results respect the current category, scope, source, action, width, longest side, mass and grip span. **Filters → Object type** uses the same selection.
 
 Use the picker to find [dish sponges](http://localhost:3019/?object=dish_sponge), [mugs](http://localhost:3019/?object=mug) or [computer mice](http://localhost:3019/?object=computer_mouse). Open the [Cortado mug](http://localhost:3019/?id=cortado_mug) and choose another thumbnail under the dimensions. Swipe or use the arrows to see more. Each selection opens that model's own ID, controls and downloads. The thumbnails show rounded width, depth and height in millimetres. The size panel shows the selected model at higher precision.
 
@@ -44,6 +44,32 @@ Try the [three soup ladles](ladles.md) to compare grip width, rim normal, capaci
 | [OXO tongs](http://localhost:3019/?id=pbr_serving_tongs) | Unlock the arms and watch a tomato transfer. |
 | [KONCIS garlic press](http://localhost:3019/?id=ikea_30578194) | Withdraw the piston and remove the 52-hole basket. |
 | [OXO garlic press](http://localhost:3019/?id=pbr_garlic_press) | Reverse the handles and watch 44 cleaning teeth pass through the die. |
+
+## Screen models by size, mass and grip
+
+In **Filters**, set **Max. grip span (mm)** to the largest opening you want to consider. Add a mass limit in grams or a limit on the longest side in millimetres. All three limits are inclusive. Select **Object types** to see only types with a match. For example, [28 mm and 100 g](http://localhost:3019/?object=pizza_wheel&grip=28&mass=100) leaves the UPPFYLLD pizza wheel. The card shows its 25.44 mm grip and 48 g estimated mass.
+
+[An 85 mm span, 500 g mass and 300 mm side limit](http://localhost:3019/?grip=85&mass=500&side=300) returns 2,826 active stock IDs in 488 types. Studio groups stocked widths and some variants into a single card. Python can limit each local axis separately.
+
+```python
+import roboassets as ra
+
+limits = {"grasp_mm": (0, 85), "max_mass_g": 500, "max_size_mm": (300, 300, 300)}
+types = ra.list_object_types(scope="active", **limits)
+models = ra.search(scope="active", object_type="pizza wheel", **limits)
+choices = ra.variants_for("pizza_wheel", **limits)
+assert {m.name for m in models} == set(choices)
+```
+
+```sh
+python -m roboassets list --scope active --object-type "pizza wheel" --grasp-mm 0 28 --max-mass-g 100 --max-size-mm 300 300 300
+```
+
+The [stock index](../src/roboassets/data/model_fit.json) stores local X, Y and Z in millimetres, movable mass in grams and distance between opposing grip sites in millimetres. Search reads it on the first physical query without building meshes. A missing measurement excludes that model only when the corresponding limit is set. Fixed assemblies have no lift mass. Unmeasured imports and custom widths have no stock record. The filters leave size, orientation and contact geometry unchanged.
+
+Use `ra.variants_for("tomato", grasp_mm=(0, 45))` to check individual whole foods. The stock tomato and each [specimen](market-produce.md) have their own measurements. Finding a possible grip still leaves finger clearance, friction and balance to check.
+
+After changing a stock model, run `python examples/index_model_fit.py --only pizza_wheel` with the affected IDs. Omit `--only` when adding or removing IDs. Run `python examples/index_model_fit.py --check` to compare the full table with fresh measurements from `ra.model_info`.
 
 ## Catalog coverage
 

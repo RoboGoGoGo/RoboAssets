@@ -176,6 +176,22 @@ try {
   await button("Clear garlic press filter", types).click();
   await cards.nth(23).waitFor();
   assert(!new URL(page.url()).searchParams.has("object"));
+  await button("Filters").click();
+  const physical = role("dialog", "Filter models");
+  await field("Object type", physical).selectOption("pizza_wheel");
+  await physical.getByLabel("Max. grip span (mm)").fill("28");
+  await physical.getByLabel("Max. mass (g)").fill("100");
+  await physical.getByLabel("Max. side length (mm)").fill("178");
+  await button("Show 1 design", physical).click();
+  await cards.nth(1).waitFor({ state: "detached" });
+  assert.equal(await typeMenu.locator("small").innerText(), "1");
+  assert.deepEqual(await cards.locator(".card-fit span").allInnerTexts(), [
+    "25.44 mm grip",
+    "48 g",
+    "178 mm longest side",
+  ]);
+  await button("Clear filters").click();
+  await cards.nth(23).waitFor();
   await link("Next page").click();
   await link("Page 2").waitFor();
   assert.equal(new URL(page.url()).searchParams.get("page"), "2");

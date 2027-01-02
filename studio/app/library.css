@@ -940,6 +940,12 @@
   }
 }
 
+.card-title > .card-fit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-variant-numeric: tabular-nums;
+}
 .card-title > .card-robot {
   display: block;
   color: #405b77;
@@ -1139,6 +1145,15 @@
   }
 }
 
+.model-fields {
+  row-gap: 12px;
+}
+.model-fields .field {
+  justify-content: flex-end;
+}
+.model-fields ~ .dialog-actions {
+  margin-top: 16px;
+}
 .library-head .type-picker {
   max-width: min(100%, 245px);
 }
@@ -1252,6 +1267,12 @@ dialog:has(.type-picker-panel) {
   }
   .type-picker small {
     margin-left: auto;
+  }
+}
+@media (max-width: 360px) {
+  .library-head .type-picker {
+    gap: 4px;
+    padding-inline: 8px;
   }
 }
 @media (max-width: 600px) {

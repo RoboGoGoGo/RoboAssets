@@ -41,6 +41,7 @@ export function catalogState(version) {
     "scripts/status.mjs",
     "../src/roboassets/data/catalog_status.json",
     "../src/roboassets/data/active_reviews.json",
+    "../src/roboassets/data/model_fit.json",
     "../docs/environments.zip",
     `../docs/studio-meshes-${version}.json.gz`,
     ...[
@@ -108,7 +109,7 @@ export function isPrepared(stamp, state, folder) {
   }
 }
 
-// A change to review decisions affects search metadata only. Reuse the last
+// Review decisions and stock measurements affect search metadata only. Reuse the last
 // fully verified packet set, including the original file-presence checks.
 export function statusRefresh(stamp, state, folder) {
   try {
@@ -119,6 +120,7 @@ export function statusRefresh(stamp, state, folder) {
           ([path]) =>
             path !== "../src/roboassets/data/catalog_status.json" &&
             path !== "../src/roboassets/data/active_reviews.json" &&
+            path !== "../src/roboassets/data/model_fit.json" &&
             path !== "scripts/catalog-cache.mjs" &&
             path !== "scripts/status.mjs",
         ),
@@ -153,6 +155,7 @@ export function workbenchRefresh(stamp, state, folder) {
               "../src/roboassets/data/imported.json",
               "../src/roboassets/data/catalog_status.json",
               "../src/roboassets/data/active_reviews.json",
+              "../src/roboassets/data/model_fit.json",
             ].includes(path),
         ),
       );

@@ -27,6 +27,7 @@ from .kits import KITS
 from .modules import MODULES, build_module
 from .object_types import object_type as _object_type
 from .presets import RETAIL
+from .selection import stock_filter
 from .series import OPEN, RECIPES
 
 
@@ -462,6 +463,9 @@ def search(
     object_type=None,
     motion=None,
     width_mm=None,
+    max_size_mm=None,
+    grasp_mm=None,
+    max_mass_g=None,
     environment=None,
     interaction=None,
     material=None,
@@ -475,7 +479,11 @@ def search(
     """Filter catalog records before loading geometry. Object types include search-only matches.
 
     Use installed for release presets plus imports, or select a geometry source.
+    Physical filters use stock dimensions in local XYZ, mass of the free body
+    and the distance between named opposing grip points. Unmeasured entries
+    cannot meet a requested limit. Use variants_for() for individual whole foods.
     """
+    fits = stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction)
     if object_type is not None:
         object_type = "_".join(_normalize(object_type).split())
     terms = _normalize(query).split()
@@ -504,7 +512,7 @@ def search(
         and (collection is None or e.collection == collection)
         and (motion is None or e.motion == motion)
         and (environment is None or e.environment == environment)
-        and (interaction is None or interaction in e.interactions)
+        and (fits is None or fits(e))
         and (mechanism is None or mechanism in e.mechanisms)
         and (component is None or component in e.components)
         and (material is None or material in e.materials)

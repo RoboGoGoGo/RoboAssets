@@ -12,7 +12,7 @@ import { modelInfo } from "../src/modelInfo.ts";
 const catalog = JSON.parse(gunzipSync(readFileSync("public/catalog/index.gz")));
 const items = new Map(catalog.items.map((i) => [i.name, i]));
 const settings = { opening: 0.085, force: 10, padFriction: 0.8, height: 0.08 };
-function target(name, edits) {
+function target(name, edits, reviewed = false) {
   const { native, rig, joints } = JSON.parse(
     readFileSync(`public/catalog/${catalog.version}/${name}.json`),
   );
@@ -24,7 +24,9 @@ function target(name, edits) {
     rig,
     joints: joints ?? [],
   });
-  return proxy && gripTarget(model, proxy, edits);
+  return (
+    proxy && gripTarget(reviewed ? surfaceModel(model) : model, proxy, edits)
+  );
 }
 
 test("a grip uses the edited dimensions, mass and collision friction", () => {
@@ -128,6 +130,17 @@ test("the same static grip slips under greater lift acceleration", () => {
 
 import { surfaceModel, surfaceGGG } from "../src/surfaceGrasps.ts";
 import pairs from "../../src/roboassets/data/surface-grasps.json" with { type: "json" };
+
+test("stock search matches grip spans and masses in Studio's released models", () => {
+  for (const [name, item] of items) {
+    const fit = item.quality?.fit;
+    if (fit?.grip == null) continue;
+    const grip = target(name, undefined, true);
+    assert(grip, name);
+    assert(Math.abs(fit.grip - grip.span * 1000) <= 0.000501, name);
+    assert(Math.abs(fit.mass - grip.mass * 1000) <= 0.00501, name);
+  }
+});
 
 test("mesh contacts support guided lifts and editable GGG without modifying stock", () => {
   assert.equal(Object.keys(pairs).length, 1844);

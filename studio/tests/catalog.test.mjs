@@ -162,6 +162,83 @@ test("product lines have category, mechanism, width and material filters", () =>
   );
 });
 
+test("stock limits keep only measured models through search, grouping and links", () => {
+  const table = JSON.parse(
+    readFileSync("../src/roboassets/data/model_fit.json"),
+  );
+  const native = models.filter((m) => m.quality?.fit);
+  assert.equal(native.length, Object.keys(table).length);
+  for (const item of native) {
+    const [x, y, z, mass, grip] = table[item.name];
+    assert.deepEqual(
+      item.quality.fit,
+      { side: Math.max(x, y, z), mass, grip },
+      item.name,
+    );
+  }
+  const constraints = { grip: "85", mass: "500", side: "300" };
+  assert.deepEqual(readRoute(href(constraints).slice(1)), constraints);
+  assert.deepEqual(readRoute("?side=Infinity&mass=oops&grip=-1"), {});
+  const { typeItems, result } = catalog.search(constraints, new Set());
+  const eligible = native.filter((m) => {
+    const { side, mass, grip } = m.quality.fit;
+    return (
+      m.quality.status === "active" &&
+      side <= 300 &&
+      mass != null &&
+      mass <= 500 &&
+      grip != null &&
+      grip <= 85
+    );
+  });
+  const keys = new Set(eligible.map((m) => m.name));
+  assert(result.length > 1000);
+  for (const item of result) assert(keys.has(item.name), item.name);
+  assert.deepEqual(
+    new Set(typeChoices(typeItems).map((t) => t.key)),
+    new Set(eligible.map((m) => objectType(m.name))),
+  );
+  assert.deepEqual(ids({ object: "pizza_wheel", grip: "28", mass: "100" }), [
+    "ikea_20578260",
+  ]);
+  assert.deepEqual(
+    ids({
+      object: "garlic_press",
+      mass: "389",
+      grip: "45.084",
+      side: "178.03",
+      action: "clean",
+    }),
+    ["pbr_garlic_press"],
+  );
+  for (const cutoff of [
+    { mass: "388.99" },
+    { grip: "45.083" },
+    { side: "178.02" },
+  ])
+    assert.deepEqual(
+      ids({ object: "garlic_press", action: "clean", ...cutoff }),
+      [],
+    );
+  assert.deepEqual(
+    typeModels(catalog, "pizza_wheel", byName.get("ikea_20578260"), {
+      grip: "28",
+      mass: "100",
+    }).map((m) => m.name),
+    ["ikea_20578260"],
+  );
+  assert.deepEqual(ids({ grip: "0" }), []);
+  assert.deepEqual(ids({ mass: "0" }), []);
+  assert.deepEqual(ids({ motion: "fixed", mass: "500000" }), []);
+  assert.deepEqual(ids({ source: "lightwheel", grip: "1000" }), []);
+  assert.equal(modelVariety("tomato", { mass: "170" }), undefined);
+  assert(!ids({ grip: "85", object: "tomato" }).includes("tomato"));
+  assert(!ids({ side: "2000", q: "Sandstone citadel 191 mm" }).length);
+  assert.deepEqual(ids({ side: "2000", q: "Sandstone citadel 203 mm" }), [
+    "sandstone_citadel_203mm",
+  ]);
+});
+
 test("one card per design, with all sizes available by ID, width and bookmark", () => {
   const castle = "sandstone_citadel";
   const names = [134, 157, 180, 203, 226].map((mm) => `${castle}_${mm}mm`);
@@ -870,7 +947,7 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
       imports.size,
     models.length,
   );
-  // The published evidence is independent of mutable Studio review decisions.
+  // Check the published evidence independently of reviews and measured fit.
   const statuses = JSON.parse(
     readFileSync("../src/roboassets/data/catalog_status.json", "utf8"),
   );
@@ -878,7 +955,8 @@ test("Every preset reports the scope of its evidence and model estimates", () =>
     readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
   );
   for (const model of models) {
-    const { status, review, ...evidence } = model.quality;
+    const { status, review, fit, ...evidence } = model.quality;
+    assert.equal(Boolean(fit), Object.hasOwn(audit.items, model.name));
     if (imports.has(model.name)) {
       assert.deepEqual(model, imports.get(model.name));
       continue;

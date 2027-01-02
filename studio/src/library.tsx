@@ -39,6 +39,7 @@ import {
   originLabel,
   searchesImports,
   label,
+  hasFit,
   modelFilters,
   modelVariety,
   motionLabels,
@@ -168,9 +169,11 @@ export function Card({
     (route.section === "saved" ||
       route.min ||
       route.max ||
+      hasFit(route) ||
       route.sort === "small" ||
       route.sort === "large" ||
       /\d/.test(route.q ?? ""));
+  const fit = model && !to && hasFit(route) && item.quality?.fit;
   const product = route.collection === "products" && model && item.product;
   const choice = model && modelVariety(item.name, to ?? route);
   const title = product
@@ -239,6 +242,14 @@ export function Card({
                 item.access &&
                 `${item.access.width.toFixed(2)} m clear · `}
               {subtitle(item)}
+            </span>
+          ) : fit ? (
+            <span className="card-fit">
+              {route.grip && fit.grip != null && (
+                <span>{fit.grip} mm grip</span>
+              )}
+              {route.mass && fit.mass != null && <span>{fit.mass} g</span>}
+              {route.side && <span>{fit.side} mm longest side</span>}
             </span>
           ) : (
             <span>
@@ -534,7 +545,13 @@ export function Library() {
       <div className="library-head">
         <h1>{extended ? reuseLabels.extended : titles[section]}</h1>
         <SearchBox />
-        {models && <TypePicker items={typeItems} grouped={!!grouped} />}
+        {models && (
+          <TypePicker
+            items={typeItems}
+            grouped={!!grouped}
+            count={cards.length}
+          />
+        )}
         {section === "environments" && (
           <a className="btn" href={designerLink(route)}>
             Kitchen designer
@@ -633,6 +650,7 @@ export function Library() {
           {models && <AppliedFilters />}
           {models &&
             route.object &&
+            !hasFit(route) &&
             page === 1 &&
             shown.some(
               (item) => item.kind === "model" && item.name === route.object,

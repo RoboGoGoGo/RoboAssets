@@ -8,6 +8,14 @@ export function applyStatus(items) {
   const reviews = JSON.parse(
     readFileSync("../src/roboassets/data/active_reviews.json", "utf8"),
   );
+  const measurements = JSON.parse(
+    readFileSync("../src/roboassets/data/model_fit.json", "utf8"),
+  );
+  assert.deepEqual(
+    Object.keys(measurements).sort(),
+    Object.keys(items).sort(),
+    "Run python examples/index_model_fit.py to measure the published presets",
+  );
   for (const [id, reason] of Object.entries(reviews)) {
     assert.equal(statuses[id], "active", id);
     assert(
@@ -34,6 +42,8 @@ export function applyStatus(items) {
       ].includes(status),
       id,
     );
+    const [x, y, z, mass, grip] = measurements[id];
+    items[id].fit = { side: Math.max(x, y, z), mass, grip };
     items[id].status = status;
     if (reviews[id]) items[id].review = reviews[id];
     else delete items[id].review;

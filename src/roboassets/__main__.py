@@ -18,6 +18,21 @@ def main():
     find.add_argument("--family")
     for field in ("environment", "interaction", "material", "mechanism", "behavior", "component"):
         find.add_argument("--" + field)
+    find.add_argument(
+        "--max-size-mm",
+        type=float,
+        nargs=3,
+        metavar=("X", "Y", "Z"),
+        help="Maximum stock dimensions along local X Y Z in mm",
+    )
+    find.add_argument(
+        "--grasp-mm",
+        type=float,
+        nargs=2,
+        metavar=("MIN", "MAX"),
+        help="Range of opposing grip spans in mm",
+    )
+    find.add_argument("--max-mass-g", type=float, help="Maximum free-body mass in grams")
     find.add_argument("--motion", choices=("free", "fixed", "articulated"))
     find.add_argument(
         "--width-mm", type=int, help="Exact stocked width of a dimensioned series in mm"
@@ -92,21 +107,28 @@ def main():
     elif args.command == "list":
         if args.width_mm is not None and args.width_mm < 1:
             parser.error("Choose a positive width")
-        for entry in search(
-            args.query,
-            scope=args.scope,
-            family=args.family,
-            object_type=args.object_type,
-            motion=args.motion,
-            collection=args.collection,
-            width_mm=args.width_mm,
-            environment=args.environment,
-            interaction=args.interaction,
-            mechanism=args.mechanism,
-            material=args.material,
-            behavior=args.behavior,
-            component=args.component,
-        ):
+        try:
+            found = search(
+                args.query,
+                scope=args.scope,
+                family=args.family,
+                object_type=args.object_type,
+                motion=args.motion,
+                collection=args.collection,
+                width_mm=args.width_mm,
+                max_size_mm=args.max_size_mm,
+                grasp_mm=args.grasp_mm,
+                max_mass_g=args.max_mass_g,
+                environment=args.environment,
+                interaction=args.interaction,
+                mechanism=args.mechanism,
+                material=args.material,
+                behavior=args.behavior,
+                component=args.component,
+            )
+        except ValueError as error:
+            parser.error(str(error))
+        for entry in found:
             print(entry.name, entry.family, entry.motion, sep="\t")
     else:
         try:

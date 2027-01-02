@@ -5,6 +5,8 @@ from collections import defaultdict
 from importlib import import_module
 from importlib.resources import files
 
+import pytest
+
 import roboassets as ra
 
 
@@ -73,25 +75,127 @@ def test_broader_discovery_does_not_silently_expand_kitchen_sampling():
     assert not ra.models_for("missing_type", catalog=True)
 
 
-def test_action_filter_skips_mesh_loading_and_reuses_physical_measurements(monkeypatch):
+def test_size_and_action_filters_do_not_build_meshes(monkeypatch):
     info = import_module("roboassets.model_info")
-    real = info.model_info
-    seen = []
+    selection = import_module("roboassets.selection")
 
-    def record(name):
-        seen.append(name)
-        return real(name)
+    def unexpected(*args, **kwargs):
+        pytest.fail("Filtering the library should not instantiate any geometry")
 
-    monkeypatch.setattr(info, "model_info", record)
-    info._measurements.cache_clear()
-    try:
-        assert ra.variants_for("garlic_press", interaction="clean") == ("pbr_garlic_press",)
-        assert not ra.variants_for("plant_pot", interaction="nonexistent")
-        assert not seen
-        assert not ra.variants_for("garlic_press", interaction="clean", max_mass_g=300)
-        assert ra.variants_for("garlic_press", interaction="clean", grasp_mm=(45, 46)) == (
-            "pbr_garlic_press",
-        )
-        assert seen == ["pbr_garlic_press"]
-    finally:
-        info._measurements.cache_clear()
+    monkeypatch.setattr(info, "load", unexpected)
+    monkeypatch.setattr(info, "model_info", unexpected)
+    selection._measurements.cache_clear()
+    assert ra.variants_for("garlic_press", interaction="clean") == ("pbr_garlic_press",)
+    assert not ra.variants_for("plant_pot", interaction="nonexistent")
+    assert selection._measurements.cache_info().misses == 0
+
+    assert not ra.variants_for("garlic_press", interaction="clean", max_mass_g=300)
+    assert ra.variants_for("garlic_press", interaction="clean", grasp_mm=(45, 46)) == (
+        "pbr_garlic_press",
+    )
+    assert not ra.search(object_type="garlic_press", interaction="clean", max_mass_g=300)
+    limits = {
+        "scope": "active",
+        "max_size_mm": (300, 300, 300),
+        "max_mass_g": 500,
+        "grasp_mm": (0, 85),
+    }
+    entries = ra.search(**limits)
+    assert all(e.motion == "free" for e in entries)
+    kinds = ra.list_object_types(**limits)
+    assert set(kinds) == {e.object_type for e in entries}
+    assert len(kinds) > 400 and len(entries) > 2500
+    assert selection._measurements.cache_info().misses == 1
+
+
+def test_stock_limits_preserve_actual_size_and_exclude_missing_pairs():
+    info = ra.model_info("pbr_garlic_press")
+    span = info["grip_width_mm"]
+    filters = {
+        "object_type": "garlic press",
+        "max_size_mm": info["size_mm"],
+        "grasp_mm": (span, span),
+        "max_mass_g": info["mass_g"],
+    }
+    assert [e.name for e in ra.search(**filters)] == ["pbr_garlic_press"]
+    x, y, z = info["size_mm"]
+    assert not ra.search(**{**filters, "max_size_mm": (x, y - 0.01, z)})
+    assert not ra.search(**{**filters, "max_size_mm": (y, x, z)})
+    assert not ra.search(**{**filters, "grasp_mm": (0, span - 0.001)})
+    assert not ra.search(**{**filters, "max_mass_g": info["mass_g"] - 0.01})
+    assert not ra.search(motion="articulated", max_mass_g=1e9)
+    assert not ra.search(source="lightwheel", grasp_mm=(0, 1000))
+    assert all(
+        "scan" not in ra.model_info(e.name) for e in ra.search(object_type="mug", grasp_mm=(0, 250))
+    )
+    assert ra.variants_for("tomato", grasp_mm=(0, 45))
+
+
+@pytest.mark.parametrize(
+    "filters",
+    [
+        {"grasp_mm": (85, 10)},
+        {"grasp_mm": (0, float("nan"))},
+        {"max_mass_g": True},
+        {"max_mass_g": float("inf")},
+        {"max_size_mm": (30, 20)},
+        {"max_size_mm": (1, -1, 2)},
+    ],
+)
+def test_bad_physical_limits_are_checked_even_when_no_type_matches(filters):
+    with pytest.raises(ValueError):
+        ra.search(object_type="nonexistent", **filters)
+
+
+def test_cli_stock_limits(monkeypatch, capsys):
+    from roboassets.__main__ import main
+
+    argv = [
+        "roboassets",
+        "list",
+        "--object-type",
+        "pizza wheel",
+        "--max-size-mm",
+        "72",
+        "178",
+        "12.7",
+        "--grasp-mm",
+        "25.44",
+        "28",
+        "--max-mass-g",
+        "48",
+    ]
+    monkeypatch.setattr("sys.argv", argv)
+    main()
+    assert [line.split("\t")[0] for line in capsys.readouterr().out.splitlines()] == [
+        "ikea_20578260"
+    ]
+    monkeypatch.setattr("sys.argv", [*argv[:-1], "nan"])
+    with pytest.raises(SystemExit, match="2"):
+        main()
+    assert "finite non-negative" in capsys.readouterr().err
+
+
+def test_fit_index_has_exactly_the_native_models():
+    from roboassets.selection import _measurements
+
+    table = _measurements()
+    entries = ra.search()
+    assert table.keys() == {e.name for e in entries}
+    assert all((table[e.name][3] is not None) == (e.motion == "free") for e in entries)
+    # A plate without grip sites, a contoured handle, a configured width,
+    # an articulated appliance, a scan and a specimen have different metadata.
+    for name in (
+        "plate",
+        "pizza_wheel",
+        "rubber_mallet_280mm",
+        "microwave",
+        "tomato",
+        "prop_lemon",
+    ):
+        info = ra.model_info(name)
+        assert table[name] == [
+            *info["size_mm"],
+            info["mass_g"] if info["movable"] else None,
+            info.get("grip_width_mm"),
+        ]

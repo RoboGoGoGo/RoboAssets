@@ -1,6 +1,5 @@
 """Physical metadata for catalog models in their local axes."""
 
-from functools import lru_cache
 from math import dist
 
 from . import captures
@@ -20,15 +19,7 @@ from .glassware import PICARDIE
 from .grip import _opposing_grasp, _variant_contacts
 from .library import _INDEX, catalog_status, load
 from .object_types import DETAILS, PRODUCE, models_for, object_type
-from .selection import check_seed, fit_test, pick
-
-
-@lru_cache(maxsize=4096)
-def _measurements(key):
-    # Keep only immutable measurements. Do not pin large meshes or share
-    # mutable model_info dictionaries with callers as limits change.
-    info = model_info(key)
-    return tuple(info["size_mm"]), info.get("grip_width_mm"), info["mass_g"]
+from .selection import check_seed, pick, stock_filter
 
 
 def variants_for(
@@ -59,17 +50,13 @@ def variants_for(
                 interaction=interaction,
             )
         )
-    fits = fit_test(max_size_mm, grasp_mm, max_mass_g, interaction)
-    keys = tuple(
+    fits = stock_filter(max_size_mm, grasp_mm, max_mass_g, interaction)
+    return tuple(
         key
         for key in models_for(kind)
         if (include_extended or catalog_status(key) == "active")
-        and (interaction is None or interaction in _INDEX[key].interactions)
+        and (fits is None or fits(_INDEX[key]))
     )
-    if max_size_mm is None and grasp_mm is None and max_mass_g is None:
-        return keys
-
-    return tuple(key for key in keys if fits(*_measurements(key), _INDEX[key].interactions))
 
 
 def pick_variant(name, seed, *, slot="", **limits):
