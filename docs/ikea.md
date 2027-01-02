@@ -4,7 +4,7 @@
 
 All 2,390 remaining product IDs in the saved IKEA US listings have a model, native file and preview. The saved listings span 251 categories and 3,390 unique SKUs. Earlier releases cover 1,000 of these SKUs. Each number below identifies one additional SKU. These are original procedural approximations. The source links refer to the US listings at collection time. They do not establish current availability or coverage of the worldwide range.
 
-The [IDEALISK tea infuser](infuser.md), [VARDAGEN potato peeler](peeler.md), [VÄRDEFULL potato peeler](vardefull-peeler.md) and [UPPFYLLD peeler](uppfylld-peeler.md) have dedicated parts, named grips and working joints. Each keeps its original product ID.
+The [IDEALISK tea infuser](infuser.md), [VARDAGEN potato peeler](peeler.md), [VÄRDEFULL potato peeler](vardefull-peeler.md), [UPPFYLLD peeler](uppfylld-peeler.md) and [UPPFYLLD pizza cutter](pizza-wheels.md) have dedicated parts, named grips and working joints. Each keeps its original product ID.
 
 ## Photo review of 149 revised models
 
@@ -119,7 +119,7 @@ SHA-256 `b232e683a67e0fd9d5a10b2a9f7620f674503d900424ae4caccb1fe114bbad10`
 
 ![Food storage, dishes and baking](ikea/ikea08.jpg)
 
-SHA-256 `e1ff3937a87c6683e324b041f0fc14a576aa7ce8ac521f7b5c2567ec513ed753`
+SHA-256 `54c46dc5718f34daaacb57f04002aff40643176aaf481d90cac66393f1093ebb`
 
 ## ikea09
 

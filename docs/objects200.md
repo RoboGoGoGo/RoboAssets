@@ -10,7 +10,9 @@ Dimensions describe the models. Proportions use listing measurements where avail
 
 The [local tests](../tests/test_studio200.py) check the shipped models for scale, closed parts, distinct geometry, material maps, native definitions and simulation reset. The [surface contact test](../tests/test_product_meshes.py) checks for detached parts. Studio compares its downloads and previews with the archive.
 
-Archive SHA-256 `4c9b4bf9c975b90b2281e570934b933610a8ab76d2e15591587041b2fd87b816`
+Archive SHA-256 `fd91b32fde28682dbaa483fa515f180e803ade61beca498d6297c519b2880f61`
+
+For the [HAVSTULPAN pizza cutter](pizza-wheels.md), choose **Roll test** to move the wheel along a pre-cut seam. The pins, thumb guard and handle form a rigid frame. The fixed-handle download has a passive axle with two turns of travel. The replay tests rolling and clearance without predicting dough fracture.
 
 ## 1–25 · Clocks and audio equipment
 

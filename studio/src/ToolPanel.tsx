@@ -6,6 +6,7 @@ import { produce } from "./produce";
 import type { CleanerTest } from "./cleanerTest";
 import type { PressTest } from "./pressTest";
 import type { SqueezeTest } from "./squeezeTest";
+import type { WheelTest } from "./wheelTest";
 import type { PeelTest } from "./peelTest";
 import type { SlideTest } from "./slideTest";
 
@@ -15,6 +16,7 @@ function formatForce(newtons: number) {
 }
 
 type Test =
+  | WheelTest
   | ToolTest
   | SlideTest
   | PeelTest
@@ -24,6 +26,16 @@ type Test =
   | TongsRun;
 
 function controls(test: Test, frame: number) {
+  if ("wheel" in test) {
+    const [x, , angle] = test.samples[frame];
+    return {
+      name: "Roll test",
+      title: "Roll wheel",
+      info: "Pre-cut pizza · ½ speed",
+      speed: 0.5,
+      output: `${Math.round(x * 1000)} mm · ${Math.round((angle * 180) / Math.PI)}°`,
+    };
+  }
   if ("residue" in test) {
     const [angle, cleared, pressed] = test.samples[frame];
     const reverse = angle > Math.PI;

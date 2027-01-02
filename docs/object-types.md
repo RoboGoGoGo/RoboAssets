@@ -20,6 +20,8 @@ Use `tea_infuser` for the [IDEALISK spring infuser](infuser.md). The free model 
 
 Use `peeler` for five tools that share counter and drawer positions. The [green UPPFYLLD](uppfylld-peeler.md), [OXO Y peeler](y-peeler.md), [OXO swivel peeler](swivel-peeler.md), [VÄRDEFULL](vardefull-peeler.md) and [VARDAGEN](peeler.md) include the pull direction, slot dimensions, spindle position and estimated travel. Each has its own guided draw. Only the four with a scoop or pointed tip have the `core` interaction.
 
+Use `ra.variants_for("pizza_wheel", interaction="roll")` for [three pizza cutters](pizza-wheels.md). Check the blade diameter and grip span before choosing one. **Roll test** shows the wheel turn as it crosses the board.
+
 The [cheese planes](cheese-planes.md) share a drawer slot. Compare their blade openings, handle widths and contact with a pre-cut strip.
 
 Try the [ice cream scoops](scoops.md) to select a one-piece tool or a spring-loaded release by model ID. Use the optional `mechanism` entry in `model_info` to find the L2 lever fixture.
@@ -61,7 +63,7 @@ assert construction_parts.names(object_type="construction wheel")
 assert ra.search(source="lightwheel", object_type="pasta server")
 ```
 
-[Selection pools](../src/roboassets/data/object_types.json) cover 627 detailed IDs in 200 types. Their order controls existing seeds. This includes 39 whole foods with 108 [specimens](market-produce.md). The [discovery index](../src/roboassets/data/catalog_types.json) assigns the remaining IDs. It groups models by the object they represent. It keeps the carton of soda separate from a single bottle and the lid of a food container separate from a pot lid.
+[Selection pools](../src/roboassets/data/object_types.json) cover 629 detailed IDs in 200 types. Their order controls existing seeds. This includes 39 whole foods with 108 [specimens](market-produce.md). The [discovery index](../src/roboassets/data/catalog_types.json) assigns the remaining IDs. It groups models by the object they represent. It keeps the carton of soda separate from a single bottle and the lid of a food container separate from a pot lid.
 
 Use `models_for(..., catalog=True)` for all native IDs of a type. By default `models_for` returns the established pool when one exists, otherwise it returns the catalog group. For instance, search finds 28 mugs while the selection pool has 15. Catalog membership alone says nothing about grip, physical fidelity or whether a particular kitchen placement works.
 
@@ -85,7 +87,7 @@ python -m roboassets list --object-type "garlic press" --interaction clean
 python examples/audit_object_types.py --csv docs/reviews/object-types.csv
 ```
 
-Every movable model in the 150 kitchen inventories has an object type. That covers 416 IDs, including 30 used outside the swap menus and six kept for replay. A single model can have a type. For example, `dinner_fork` has one member and no alternatives. A second design must serve the same purpose before it joins the group. See the [substitution review](reviews/kitchen-substitutions.csv) for candidates inspected against product photos. A repaired [garlic press](garlic-press.md) can now be selected by its removable basket.
+Every movable model in the 150 kitchen inventories has an object type. That covers 418 IDs, including 30 used outside the swap menus and six kept for replay. A single model can have a type. For example, `dinner_fork` has one member and no alternatives. A second design must serve the same purpose before it joins the group. See the [substitution review](reviews/kitchen-substitutions.csv) for candidates inspected against product photos. A repaired [garlic press](garlic-press.md) can now be selected by its removable basket.
 
 Try the [bare butter stick and the stick on paper](http://localhost:3019/kitchens/?seed=317174&density=everyday&swap.butter_stick=butter_stick&focus=butter_stick&slot=butter_stick). Both weigh an estimated 113 g. The paper increases the footprint of the second model, but its 34 mm grip is narrower than the bare stick's 36 mm grip.
 
@@ -182,7 +184,7 @@ Both [scoops](scoops.md) support `scoop`. Only the stock-size IDEALISK has a wor
 
 Use **View in kitchen** on a stock model such as the [blue mug](http://localhost:3019/?id=pbr_gladelig_blue_mug) or the [fork](http://localhost:3019/?id=dinner_fork). Studio opens a furnished room and pins that exact ID at a compatible placement. **View in Models** opens the selected item in another tab, keeping the kitchen untouched. A fresh item opens on its selected variety.
 
-The [example index](../studio/data/model-kitchens.json) contains 339 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Run `python examples/sync_model_index.py` to refresh the public catalog dimensions, masses and task tags for named models. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
+The [example index](../studio/data/model-kitchens.json) contains 341 selectable catalog models that the kitchen uses directly. The [produce examples](../studio/data/produce-kitchens.json) use whole specimens instead. The catalog offers no shortcut for an edited model or one without a matching placement. Run `python examples/sync_model_index.py` to refresh the public catalog dimensions, masses and task tags for named models. Regenerate the stock links with `python examples/export_model_kitchens.py` after changing inventory. The generator prefers exposed surfaces and locations shared by related models.
 
 [Focus on a sponge in Studio](http://localhost:3019/kitchens/?seed=706812&template=townhouse_bar&size=standard&stock=breakfast&density=everyday&household=87&placement=19&swap.sponge=scan_big_o_sponges_assorted_cellulose_12_pack&focus=sponge). Expand **Swap an object** and use **Next dish sponge variant**. Kitchen Designer offers the full-size models that fit at this placement. **Restore item** returns to the household model. [**Model variants**](kitchen-swaps.md#shuffle-within-each-type) switches varieties, including tomatoes on the cutting board. **Save recipe** preserves the exact choices.
 

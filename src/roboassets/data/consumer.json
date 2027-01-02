@@ -478,8 +478,9 @@
     "family": "prep_utensils",
     "environment": "kitchen",
     "shape": "wheel",
+    "previous": [["pizza_wheel", "rubber", 207, 101.6, 242, 34]],
     "rows": [
-      ["pizza_wheel", "rubber", 207, 101.6, 242, 34]
+      ["pizza_wheel", "rubber", 207, 112.3, 239.5, 34]
     ]
   },
   {

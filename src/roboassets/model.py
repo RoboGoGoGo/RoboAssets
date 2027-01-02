@@ -469,6 +469,17 @@ class Asset:
         elif self.behavior == "paired":
             if len(self.joints) != 2:
                 raise ValueError("Paired motion requires exactly two joints")
+        elif self.behavior == "rolling_wheel":
+            rims = [p for p in self.parts if p.link == "wheel" and p.collision]
+            if (
+                links != {"wheel"}
+                or len(rims) != 1
+                or rims[0].name != "rolling_edge"
+                or len(rims[0].size) != 2
+                or self.joints[0].pivot != rims[0].center
+                or self.joints[0].axis != (0, 0, 1)
+            ):
+                raise ValueError("Expected a wheel mounted on its central axle")
         elif self.behavior == "latched":
             if not {"door", "release"} <= links:
                 raise ValueError("Latch requires a release and door")

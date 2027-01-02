@@ -70,7 +70,9 @@ def _losses(a, kind):
     if a.sites and kind != "mjcf":
         yield "Action sites are in the sidecar."
     if a.behavior and not (
-        kind == "mjcf" and a.behavior in ("paired", "ejector", "swivel", "infuser", "locking_tongs")
+        kind == "mjcf"
+        and a.behavior
+        in ("paired", "ejector", "swivel", "infuser", "locking_tongs", "rolling_wheel")
     ):
         yield f"Behavior {a.behavior!r} requires the native runtime or an equivalent controller."
 
@@ -169,15 +171,19 @@ def mass_properties(model, parts):
         unit = (
             np.full(3, 0.4 * p.size[0] ** 2) if len(p.size) == 1 else (squared.sum() - squared) / 12
         )
+        if model.behavior == "rolling_wheel" and p.link == "wheel":
+            radius, thickness = p.size
+            planar = radius**2 / 4 + thickness**2 / 12
+            unit = np.array([planar, planar, radius**2 / 2])
         inertia += p.mass * (np.diag(unit) + np.eye(3) * (d @ d) - np.outer(d, d))
     return mass, com, inertia
 
 
-def primitive(p, collision):
+def primitive(p, collision, *, behavior=None):
     """Return shape, full dimensions (or radius and length), and cylinder axis."""
     if len(p.size) == 1:
         return "sphere", p.size, "z"
-    if collision:
+    if collision and not (behavior == "rolling_wheel" and p.link == "wheel"):
         return "box", tuple(p.half * 2), "z"
     if p.round_axis:
         i = "xyz".index(p.round_axis)
@@ -310,7 +316,7 @@ def portable_shapes(model, parts):
             for piece in visuals:
                 yield piece, False, primitive(piece, False), None
         if not detailed and p.collision:
-            yield p, True, primitive(p, True), None
+            yield p, True, primitive(p, True, behavior=model.behavior), None
         elif (model.compound and p.visible) or p.name in model.attachments:
             from .collection.contact import contact_parts
 

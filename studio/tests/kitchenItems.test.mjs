@@ -84,7 +84,7 @@ test("every independent option resolves to one existing full-size mesh", () => {
     new Set([...models, ...saved]),
     new Set(Object.keys(kitchenItems)),
   );
-  assert.equal(models.size, 380);
+  assert.equal(models.size, 382);
   const labels = new Set();
   for (const [id, info] of Object.entries(kitchenItems)) {
     assert(info.object_type, id);
@@ -125,7 +125,7 @@ test("model examples pin an exact object and return to its model page", () => {
   }
   assert.equal(
     count + Object.keys(freshSlots).filter((id) => id in kitchenItems).length,
-    380,
+    382,
   );
   for (const item of Object.values(produce)) {
     assert.equal(

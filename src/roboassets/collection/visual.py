@@ -245,6 +245,15 @@ def tiles(kind):
         density = {"veneer": 0.084, "softwood": 0.13, "heartwood": 0.1}[kind]
         shade = 0.03 + 0.04 * band + 0.014 * cloud + 0.052 * fibers + 0.024 * fleck - density * ring
         height = 0.043 * fibers + 0.024 * fleck - 0.042 * ring
+    elif kind == "honed":
+        # Circular polishing lines on both faces. The final grinding pass
+        # leaves a narrower, glossier band at the cutting edge.
+        r = np.hypot(x - np.pi, y - np.pi) / np.pi
+        turns = r * (2 * np.pi)
+        rings = (np.sin(23 * turns) + np.sin(41 * turns + grit * 0.12)) / 2
+        rim = np.clip((r - 0.925) / 0.009, 0, 1)
+        shade = 0.023 * rings + 0.014 * fine + 0.006 * cloud + 0.088 * rim
+        height = 0.022 * rings + 0.011 * grit
     elif kind == "brush":
         grain = noise(5, 233)
         shade = 0.012 * grain + 0.005 * fine
@@ -312,6 +321,11 @@ def tiles(kind):
             axis=-1,
         )
     )
+
+    if kind == "honed":
+        channels = np.array(rough)
+        channels[:, :, 1] = np.rint(channels[:, :, 1] * (1 - 0.49 * rim))
+        rough = Image.fromarray(channels)
 
     def diff(axis):
         return np.roll(height, 1, axis) - np.roll(height, -1, axis)
@@ -423,7 +437,16 @@ def visual(shape, part):
             uv[:, 0] *= 0.31
     # Neighbouring boards and cushions should not repeat the same patch.
     offset = np.dot(part.center, (1.13, 2.41, 3.37))
-    uv = uv * 1000 / pitch + 0.5 + np.array([offset, 0.73 * offset])
+    if kind == "honed":
+        # Center the polish on the axle. Keep the boundary of the honed
+        # band on the physical bevel for each wheel diameter.
+        xy = p[:, :2]
+        r = np.linalg.norm(xy, axis=1, keepdims=True)
+        radius = r.max()
+        scale = np.interp(r, [0, radius - 0.0017, radius], [0, 0.928, 0.976])
+        uv = 0.5 + (xy / r) * 0.5 * scale
+    else:
+        uv = uv * 1000 / pitch + 0.5 + np.array([offset, 0.73 * offset])
     mesh = tm.Trimesh(
         vertices=p,
         faces=indices.reshape(-1, 3),

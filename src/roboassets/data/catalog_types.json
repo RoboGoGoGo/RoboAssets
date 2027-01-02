@@ -1634,7 +1634,6 @@
   "pizza_oven": ["pbr_chefman_high_heat_indoor_electric_pizza_oven_800f_bl"],
   "pizza_pan": ["pbr_havstulpan_pizza_pan"],
   "pizza_peel": ["ikea_00619025", "pizza_peel"],
-  "pizza_wheel": ["pbr_havstulpan_pizza_cutter", "ikea_20578260"],
   "place_mat": ["ikea_30572413", "ikea_70595653", "ikea_70575122"],
   "planner": ["planner_100mm", "planner_125mm", "planner_150mm", "planner_175mm", "planner_200mm", "desk_planner"],
   "plant_label": ["orchard_marker_62mm", "orchard_marker_76mm", "orchard_marker_90mm", "orchard_marker_104mm", "orchard_marker_118mm", "seedling_marker_62mm", "seedling_marker_76mm", "seedling_marker_90mm", "seedling_marker_104mm", "seedling_marker_118mm", "herb_marker_62mm", "herb_marker_76mm", "herb_marker_90mm", "herb_marker_104mm", "herb_marker_118mm", "nursery_marker_62mm", "nursery_marker_76mm", "nursery_marker_90mm", "nursery_marker_104mm", "nursery_marker_118mm", "perennial_marker_62mm", "perennial_marker_76mm", "perennial_marker_90mm", "perennial_marker_104mm", "perennial_marker_118mm", "garden_row_sign_62mm", "garden_row_sign_76mm", "garden_row_sign_90mm", "garden_row_sign_104mm", "garden_row_sign_118mm"],

@@ -4,6 +4,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from . import pizza_wheels
 from .cheese_planes import FRANMARA, KONCIS, PLANES
 from .dough_whisk import VARDAGEN as DOUGH_WHISK
 from .green_peeler import UPPFYLLD as GREEN_PEELER
@@ -27,6 +28,7 @@ WHISK_TOOLS = frozenset(WHISKS) | {DOUGH_WHISK}
 TOOLS = (
     GRIP_POSITIVE_Y
     | frozenset(PLANES)
+    | frozenset(pizza_wheels.WHEELS)
     | WHISK_TOOLS
     | frozenset(PEELERS)
     | {TEA_INFUSER, GARLIC_PRESS, OXO_PRESS}
@@ -46,6 +48,20 @@ def is_recorded(asset):
 def recorded(name):
     from . import ladles
 
+    if name == pizza_wheels.UPPFYLLD:
+        from . import ikea
+
+        old = ikea.Variant(
+            "cooking_tools",
+            "kitchen",
+            pizza_wheels.HAVSTULPAN,
+            178.0,
+            43.149,
+            396.085,
+            48,
+            "efefeb",
+        )
+        return ikea.fit(old, recorded(old.basis))
     if name in (VARDEFULL, GREEN_PEELER):
         from . import ikea
 
@@ -92,7 +108,7 @@ def recorded(name):
             "bake_and_prep", "kitchen", KONCIS_WHISK, 178, 154.837, 685.12, 48, "a3a2a1"
         )
         return ikea.fit(old, recorded(old.basis))
-    if name == TILLAMPAD:
+    if name in (TILLAMPAD, pizza_wheels.HAVSTULPAN):
         from . import utensils
         from .objects200 import MASS
         from .parts import Model
@@ -144,7 +160,7 @@ def recorded(name):
 
 def recorded_asset(name, *, reference=False):
     """Rebuild an earlier grip definition only for exact checksum comparison."""
-    if name == Y_PEELER:
+    if name in (Y_PEELER, pizza_wheels.OXO):
         from ..consumer import PREVIOUS_PRODUCTS
 
         return PREVIOUS_PRODUCTS[name].build(name)
@@ -163,7 +179,9 @@ def recorded_asset(name, *, reference=False):
 
 
 def _blocks(name):
-    if name == OXO_PRESS:
+    if name in pizza_wheels.WHEELS:
+        yield from pizza_wheels.blocks(name)
+    elif name == OXO_PRESS:
         from .oxo_press import blocks
 
         yield from blocks()
@@ -234,6 +252,7 @@ def contact_mesh(name):
         faces = (
             _prism_faces(pts)
             if name in TONGS
+            or name in pizza_wheels.WHEELS
             or name == OXO_PRESS
             or (name in PEELERS and (name != POTATO_PEELER or len(pts) == 6))
             else _faces(len(pts) // 2)
@@ -289,6 +308,8 @@ def scale(asset):
 
     if asset.name not in TOOLS:
         return None
+    if asset.name in pizza_wheels.WHEELS and asset.joints:
+        return 1.0 if asset == pizza_wheels.rolling_rig(asset.name) else None
     if asset.name == OXO_PRESS and asset.joints:
         from .oxo_press import press_rig
 

@@ -123,7 +123,7 @@ class _Round(c.Design):
 
 
 def _read(*, previous=False):
-    from .collection import y_peeler
+    from .collection import pizza_wheels, y_peeler
 
     designs, vessels, bores = {}, {}, {}
     path = files("roboassets").joinpath("data", "consumer.json")
@@ -133,6 +133,9 @@ def _read(*, previous=False):
         for name, material, grams, *args in rows:
             if not name.isidentifier() or name in designs or name in vessels or grams <= 0:
                 raise ValueError(f"Invalid consumer product {name}")
+            if name == pizza_wheels.OXO and not previous:
+                designs[name] = pizza_wheels.design(grams, args)
+                continue
             if name == y_peeler.OXO and not previous:
                 designs[name] = y_peeler.design(grams, args)
                 continue

@@ -4,7 +4,7 @@ from functools import lru_cache
 from math import dist
 
 from . import captures
-from .collection import dough_whisk, infuser, koncis_press, oxo_press
+from .collection import dough_whisk, infuser, koncis_press, oxo_press, pizza_wheels
 from .collection.cheese_planes import PLANES
 from .collection.daily import MODELS as PRODUCTS
 from .collection.ladles import LADLES
@@ -194,7 +194,11 @@ def item_info(asset):
     # Only the stock size of the lever scoop has an articulated release rig.
     if "eject" in actions and asset.name in SCOOPS and factor != 1:
         actions.remove("eject")
-    if (asset.name in TONGS or asset.name in (koncis_press.KONCIS, oxo_press.OXO)) and factor != 1:
+    if (
+        asset.name in pizza_wheels.WHEELS
+        or asset.name in TONGS
+        or asset.name in (koncis_press.KONCIS, oxo_press.OXO)
+    ) and factor != 1:
         actions = [k for k in actions if k in ("grasp", "place")]
     materials = list(DETAILS.get(asset.name, {}).get("materials", entry.materials))
     if pan:
@@ -234,6 +238,11 @@ def item_info(asset):
         **(
             infuser.metadata(factor)
             if factor is not None and asset.name == infuser.IDEALISK
+            else {}
+        ),
+        **(
+            pizza_wheels.metadata(asset.name, factor)
+            if factor is not None and asset.name in pizza_wheels.WHEELS
             else {}
         ),
         **(

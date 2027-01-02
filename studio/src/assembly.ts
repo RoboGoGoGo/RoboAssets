@@ -1,4 +1,5 @@
 import { makeCleaner, type CleanerTest } from "./cleanerTest.ts";
+import { makeWheel, wheelTest } from "./wheelTest.ts";
 import { makePress, pressTest } from "./pressTest.ts";
 import { makeTongs, type TongsRun } from "./tongsTest.ts";
 import { makeSqueeze, type SqueezeTest } from "./squeezeTest.ts";
@@ -228,6 +229,9 @@ export function createAssembly(
   let peel: ReturnType<typeof makePeel> | undefined;
   let cleaner: ReturnType<typeof makeCleaner> | undefined;
   let squeeze: ReturnType<typeof makeSqueeze> | undefined;
+  const rolling = wheelTest(asset.name, native);
+  const wheel = rolling && makeWheel(rolling);
+  if (wheel) group.add(wheel.root);
   const pressing = pressTest(asset.name, native);
   const press = pressing && makePress(pressing);
   if (press) group.add(press.root);
@@ -283,12 +287,14 @@ export function createAssembly(
     surfaces.apply(pose.edits);
     const transforms = linkTransforms(asset, pose.fractions);
     const toolMotion =
+      wheel?.apply(pose.toolFrame) ??
       press?.apply(pose.toolFrame) ??
       cleaner?.apply(pose.toolFrame) ??
       peel?.apply(pose.toolFrame) ??
       squeeze?.apply(pose.toolFrame) ??
       tongs?.apply(pose.toolFrame);
     const draw = strip?.apply(pose.toolFrame);
+    if (wheel?.root.visible) group.position.y += 0.018 * scale * k;
     if (draw && slide) group.position.y += slide.support[2] * scale * k;
     const lever =
       tool && pose.toolFrame !== undefined

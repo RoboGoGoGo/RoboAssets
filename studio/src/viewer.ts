@@ -1,5 +1,6 @@
 import { tongsTest, loadTongs, loadTomato, type TongsRun } from "./tongsTest";
 import { cleanerTest, loadCleaner } from "./cleanerTest";
+import { wheelTest } from "./wheelTest";
 import { pressTest } from "./pressTest";
 import { loadSqueeze, squeezeTest } from "./squeezeTest";
 import { peelTest } from "./peelTest";
@@ -71,6 +72,7 @@ export async function createViewer(
   );
   const peeling = peelTest(item.name, asset.model);
   const cleaning = cleanerTest(item.name, asset.model);
+  const rolling = wheelTest(item.name, asset.model);
   const pressing = pressTest(item.name, asset.model);
   const squeezing = squeezeTest(item.name, asset.model);
   const tongs = tongsTest(item.name, asset.model);
@@ -421,7 +423,7 @@ export async function createViewer(
       );
       distance = Math.max(distance, point.dot(forward) + needed / tan);
     }
-    if (!needle)
+    if (!needle && !(rolling && frame !== undefined))
       group.traverseVisible((node) => {
         if (
           !(node instanceof T.Mesh) ||
@@ -454,6 +456,15 @@ export async function createViewer(
         Math.sin(Math.atan(tan * Math.min(camera.aspect, 1) * 0.9));
     }
     if (current?.toolFrame !== undefined) {
+      if (rolling) {
+        const axle = rolling.samples[current.toolFrame][0] - rolling.stroke / 2;
+        const radius = rolling.food;
+        target
+          .set(0.63 * axle - radius * 0.34, rolling.radius * 0.83, 0)
+          .applyMatrix4(group.matrixWorld);
+        distance =
+          ((scale * radius) / tan) * Math.max(1.63 / camera.aspect, 1.32);
+      }
       if (cleaning) {
         const focus = cleanerFocus(current.toolFrame);
         const [x, y, z] = cleaning.chamber;
@@ -552,6 +563,10 @@ export async function createViewer(
       !!next.gripping !== !!prev?.gripping ||
       (next.toolFrame !== undefined) !== (prev?.toolFrame !== undefined);
     if (switchTrial) {
+      // A vertical blade reflects the floor. Pitch the studio cards down for
+      // the roll, returning them to their usual positions when it ends.
+      if (rolling)
+        scene.environmentRotation.x = next.toolFrame === undefined ? 0 : 0.62;
       pads?.dispose();
       pads = undefined;
       gripOffset = 0;
@@ -639,25 +654,27 @@ export async function createViewer(
           ? hero
           : cleaning
             ? cleanerDirection(next.toolFrame)
-            : pressing
-              ? new T.Vector3(-0.57, -0.38, 1)
-              : tongs
-                ? new T.Vector3(0.76, 1.9, -0.29)
-                : squeezing
-                  ? new T.Vector3(0.3, 0.34, 1)
-                  : peeling
-                    ? peeling.roll
-                      ? // Look through the space below the backing rail so that
-                        // the lifted strip stays visible on the inverted tool.
-                        new T.Vector3(1, 0.75, 0.64)
-                      : new T.Vector3(0.48, 1, -0.8)
-                    : new T.Vector3(0.83, 0.91, 0.66),
+            : rolling
+              ? new T.Vector3(-0.54, 0.72, 1)
+              : pressing
+                ? new T.Vector3(-0.57, -0.38, 1)
+                : tongs
+                  ? new T.Vector3(0.76, 1.9, -0.29)
+                  : squeezing
+                    ? new T.Vector3(0.3, 0.34, 1)
+                    : peeling
+                      ? peeling.roll
+                        ? // Look through the space below the backing rail so that
+                          // the lifted strip stays visible on the inverted tool.
+                          new T.Vector3(1, 0.75, 0.64)
+                        : new T.Vector3(0.48, 1, -0.8)
+                      : new T.Vector3(0.83, 0.91, 0.66),
         next.follow ? "selection" : "all",
       );
-    // Follow both handles and the basket through their full travel. Orbit,
+    // Follow the moving tool through its full travel. Orbit,
     // pan or zoom to keep a manual camera for the remainder of the stroke.
     else if (
-      (pressing || cleaning) &&
+      (pressing || cleaning || rolling) &&
       autoFit &&
       next.toolFrame !== undefined &&
       next.toolFrame !== prev.toolFrame

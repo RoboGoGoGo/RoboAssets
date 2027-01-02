@@ -214,7 +214,13 @@ export function ItemPanel({
               {info.wires.loops} loops · {info.wires.diameter_mm} mm wire
             </p>
           )}
-          {info.blade && (
+          {info.blade && "diameter_mm" in info.blade && (
+            <p>
+              {info.blade.diameter_mm} mm wheel · {info.blade.thickness_mm} mm
+              thick
+            </p>
+          )}
+          {info.blade && "width_mm" in info.blade && (
             <p>
               {info.blade.width_mm} mm blade ·{" "}
               {info.blade.drop_mm === undefined

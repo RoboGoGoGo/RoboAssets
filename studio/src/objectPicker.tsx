@@ -157,7 +157,10 @@ function ModelStrip({ current, models }: { current: string; models: Model[] }) {
               )}
               {info?.blade && (
                 <small>
-                  {info.blade.width_mm} mm blade · {info.grip_width_mm} mm grip
+                  {"diameter_mm" in info.blade
+                    ? info.blade.diameter_mm + " mm wheel"
+                    : info.blade.width_mm + " mm blade"}{" "}
+                  · {info.grip_width_mm} mm grip
                 </small>
               )}
               {info?.object_type === "ice_cream_scoop" && (

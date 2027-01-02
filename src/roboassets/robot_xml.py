@@ -154,7 +154,7 @@ def _mjcf(a):
                 frictionloss=str(j.resistance),
                 **(
                     {"solreflimit": ".004 1", "solimplimit": ".99 .999 .0001"}
-                    if a.behavior in ("ejector", "swivel")
+                    if a.behavior in ("ejector", "swivel", "rolling_wheel")
                     else {}
                 ),
                 **(
@@ -172,7 +172,7 @@ def _mjcf(a):
                     not collision and not p.visible
                 ):
                     continue
-                kind, size, axis = primitive(p, collision)
+                kind, size, axis = primitive(p, collision, behavior=a.behavior)
                 attrs = (
                     {"rgba": "0 0 0 0", "friction": vec((p.friction, 0.005, 0.0001)), "group": "3"}
                     if collision

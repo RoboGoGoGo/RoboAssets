@@ -16,6 +16,7 @@ def test_assortment():
         e.product.source for e in ra.search(collection="products") if e.name not in CONSUMER
     }
     definitions = dict.fromkeys(PICARDIE, "glassware.py")
+    definitions["pizza_wheel"] = "collection/pizza_wheels.py"
     definitions["oxo_y_peeler"] = "collection/y_peeler.py"
     for item in items:
         assert item.product.source not in old_sources

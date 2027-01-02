@@ -5511,7 +5511,7 @@ pbr_lamplig_pot_stand,pbr_lamplig_pot_stand,cooking_tools,free,,0,pass,,kitchen,
 pbr_klockren_disc_lid,pbr_klockren_disc_lid,cooking_tools,free,,0,pass,,kitchen,products,1888,0,1,1,1,0,,0,0
 pbr_heat_trivet,pbr_heat_trivet,cooking_tools,free,,0,pass,,kitchen,products,2592,0,2,2,2,0,,0,0
 pbr_klockren_glass_lid,pbr_klockren_glass_lid,cooking_tools,free,,0,pass,,kitchen,products,7776,0,4,4,4,0,,0,0
-pbr_havstulpan_pizza_cutter,pbr_havstulpan_pizza_cutter,cooking_tools,free,,0,pass,,kitchen,products,4048,0,3,3,3,0,,0,0
+pbr_havstulpan_pizza_cutter,pbr_havstulpan_pizza_cutter,cooking_tools,free,,0,pass,,kitchen,products,39992,0,4,4,4,0,,0,0
 pbr_ikea_365_knife_block,pbr_ikea_365_knife_block,cooking_tools,free,,0,pass,,kitchen,products,6132,0,4,4,4,0,,0,0
 pbr_riklig_tea_pot,pbr_riklig_tea_pot,cooking_tools,free,,0,pass,,kitchen,products,5696,0,4,4,4,0,,0,0
 pbr_vattentat_kettle,pbr_vattentat_kettle,cooking_tools,free,,0,pass,,kitchen,products,4784,0,3,3,3,0,,0,0
@@ -8100,7 +8100,7 @@ ikea_70578210,ikea_70578210,cooking_tools,free,,0,pass,,kitchen,products,14264,0
 ikea_90578191,ikea_90578191,kitchen_essentials,free,,0,pass,,kitchen,products,29840,0,4,4,4,0,,0,0
 ikea_50471564,ikea_50471564,cooking_tools,free,,0,pass,,kitchen,products,1528,0,2,2,2,0,,0,0
 ikea_00578322,ikea_00578322,bake_and_prep,free,,0,pass,,kitchen,products,29032,0,3,3,3,0,,0,0
-ikea_20578260,ikea_20578260,cooking_tools,free,,0,pass,,kitchen,products,4048,0,3,3,3,0,,0,0
+ikea_20578260,ikea_20578260,cooking_tools,free,,0,pass,,kitchen,products,33808,0,3,3,3,0,,0,0
 ikea_10581512,ikea_10581512,cooking_tools,free,,0,pass,,kitchen,products,4860,0,3,3,3,0,,0,0
 ikea_40578259,ikea_40578259,kitchen_essentials,free,,0,pass,,kitchen,products,46304,0,3,3,3,0,,0,0
 ikea_80521930,ikea_80521930,cooking_tools,free,,0,pass,,kitchen,products,864,0,1,1,1,0,,0,0
@@ -10300,7 +10300,7 @@ mars_plastic_eraser,mars_plastic_eraser,desktop_accessories,free,,0,pass,,househ
 metal_sharpener,metal_sharpener,desktop_accessories,free,,0,pass,,household,products,1164,1,2,0,0,0,,0,0
 purple_glue_stick,purple_glue_stick,desktop_accessories,free,,0,pass,,household,products,1920,1,4,0,0,0,,0,0
 honey_dipper,honey_dipper,prep_utensils,free,,0,pass,,kitchen,products,2688,0,1,0,0,0,,0,0
-pizza_wheel,pizza_wheel,prep_utensils,free,,0,pass,,kitchen,products,1644,1,3,0,0,0,,0,0
+pizza_wheel,pizza_wheel,prep_utensils,free,,0,pass,,kitchen,products,43888,0,3,3,3,0,,0,0
 steel_meat_tenderizer,steel_meat_tenderizer,prep_utensils,free,,0,pass,,kitchen,products,5568,0,2,0,0,0,,0,0
 oxo_y_peeler,oxo_y_peeler,prep_utensils,free,,0,pass,,kitchen,products,52752,0,4,4,4,0,,0,0
 mercer_m35112,mercer_m35112,prep_utensils,free,,0,pass,,kitchen,products,384,1,2,0,0,0,,0,0

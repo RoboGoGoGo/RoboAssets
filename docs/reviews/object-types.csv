@@ -1710,7 +1710,7 @@ pizza_griddle,1,0,1,1,0,pbr_dash_pizza_griddle
 pizza_oven,1,0,1,1,0,pbr_chefman_high_heat_indoor_electric_pizza_oven_800f_bl
 pizza_pan,1,0,1,1,0,pbr_havstulpan_pizza_pan
 pizza_peel,2,0,2,2,0,ikea_00619025
-pizza_wheel,3,0,3,2,1,pbr_havstulpan_pizza_cutter
+pizza_wheel,3,0,3,2,3,pbr_havstulpan_pizza_cutter
 place_mat,3,0,3,1,0,ikea_30572413
 planner,6,0,2,1,0,desk_planner
 plant_label,30,0,6,1,0,orchard_marker_62mm

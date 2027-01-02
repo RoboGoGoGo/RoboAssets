@@ -145,12 +145,15 @@ def recipe(name):
         koncis_press,
         ladles,
         oxo_press,
+        pizza_wheels,
         scoops,
         whisks,
     )
     from .peelers import PEELERS
     from .tongs import TONGS
 
+    if name in pizza_wheels.WHEELS:
+        return pizza_wheels.recipe(name)
     if name == oxo_press.OXO:
         return oxo_press.recipe()
     if name == koncis_press.KONCIS:

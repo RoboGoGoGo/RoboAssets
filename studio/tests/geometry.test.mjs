@@ -27,6 +27,7 @@ import {
 } from "../src/squeezeTest.ts";
 import { cleanerTest, decodeCleaner } from "../src/cleanerTest.ts";
 import { mechanism, playback, toolPreview } from "../src/toolPreview.ts";
+import { wheelMotion, wheelTest } from "../src/wheelTest.ts";
 import { pressMotion, pressTest } from "../src/pressTest.ts";
 import { tongsTest, decodeTongs, tongsMotion } from "../src/tongsTest.ts";
 import { peelTest, skinProfile } from "../src/peelTest.ts";
@@ -985,6 +986,64 @@ for (const name of ["pbr_serving_tongs", "pbr_tillampad_grill_tongs"])
     }
     assembly.dispose();
   });
+
+for (const name of [
+  "pizza_wheel",
+  "ikea_20578260",
+  "pbr_havstulpan_pizza_cutter",
+]) {
+  test(`${name} rolls about its axle and releases the board on exit`, async () => {
+    const { asset, assembly } = await instantiate(name);
+    const t = wheelTest(name, asset.model);
+    assert(t && !wheelTest(name, { ...asset.model, sites: [] }));
+    assert(!wheelTest(name, { ...asset.model, compound: false }));
+    assert.equal(toolPreview(name, asset.model), t);
+    assert.equal(playback(t).label, "Roll test");
+    assert.equal(mechanism(t).suffix, ".wheel.ggg");
+    const body = readFileSync("public/tools/" + name + ".ggg");
+    assert.equal(createHash("sha256").update(body).digest("hex"), t.sha256);
+    const root = assembly.group.getObjectByName("wheel_test");
+    assert(root && !root.visible && !root.children.length);
+    const originals = [...assembly.names]
+      .filter(([node]) => node.visible)
+      .map(([node, key]) => [node, key, node.matrix.clone()]);
+    const height = assembly.group.position.y;
+    const pivot = vector(t.wheel.pivot);
+    const wheel = t.wheel.members[0];
+    assert(originals.some(([, key]) => key === wheel));
+    assert.equal(t.samples.length, 191);
+    for (const [i, [x, z, angle, front, back]] of t.samples.entries()) {
+      const motion = wheelMotion(t, i);
+      const axle = pivot.clone().applyMatrix4(motion(wheel));
+      near(axle.x, x - t.stroke / 2);
+      near(axle.y, t.radius + z);
+      near(axle.z, 0);
+      near(axle.distanceTo(pivot.clone().applyMatrix4(motion("handle"))), 0);
+      const radial = vector([0, 1, 0]).transformDirection(motion(wheel));
+      const reference = vector([0, 1, 0]).transformDirection(motion("handle"));
+      near(radial.dot(reference), Math.cos(angle));
+      near(radial.cross(reference).z, Math.sin(angle));
+      assert(Math.abs(x - t.radius * angle) * 1000 <= t.slipMm + 0.001);
+      if (i % 19) continue;
+      assembly.apply({ ...rest, toolFrame: i });
+      assert(root.visible);
+      near(root.getObjectByName("near_half").position.y, front);
+      near(root.getObjectByName("far_half").position.y, -back);
+      for (const [node, key, matrix] of originals) {
+        assert(
+          node.matrix.equals(matrix.clone().premultiply(motion(key))),
+          key,
+        );
+      }
+    }
+    assembly.apply(rest);
+    assert(!root.visible);
+    near(assembly.group.position.y, height);
+    for (const [node, key, matrix] of originals)
+      assert(node.matrix.equals(matrix), key);
+    assembly.dispose();
+  });
+}
 
 test("KONCIS keeps the ram on its moving pin and the garlic on the removable basket", async () => {
   const name = "ikea_30578194",

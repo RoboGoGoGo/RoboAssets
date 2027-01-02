@@ -1131,8 +1131,14 @@ for (const [batch, offset, count, includes] of [
 
 test("textured models carry their material maps in the Studio GLB", () => {
   const goods = search({ q: "textured pbr", collection: "products" });
-  assert.equal(goods.length, 4612);
-  for (const name of ["cheese_plane", "oxo_y_peeler"])
+  assert.equal(goods.length, 4613);
+  for (const name of [
+    "cheese_plane",
+    "oxo_y_peeler",
+    "pizza_wheel",
+    "ikea_20578260",
+    "pbr_havstulpan_pizza_cutter",
+  ])
     assert(goods.some((item) => item.name === name));
   assert.equal(new Set(goods.map(category)).size, 9);
   for (const item of goods) {
@@ -1620,7 +1626,8 @@ test("type picker scopes results and narrows from words to designs and widths", 
     choices({ family: "mallets" }).map((t) => t.key),
     ["hammer", "mallet"],
   );
-  assert(catalogOnly("ikea_20578260"));
+  assert(catalogOnly("ikea_20512938"));
+  assert(!catalogOnly("ikea_20578260"));
   assert(!catalogOnly("pizza_wheel"));
   for (const [id, line] of catalog.widths) {
     assert(objectType(id), id);

@@ -61,14 +61,14 @@ def test_broader_discovery_does_not_silently_expand_kitchen_sampling():
         "ginger_ale": "soda_multipack",
         "ginger_ale_bottle": "soda_bottle",
         "prop_lemon": "lemon",
-        "ikea_20578260": "pizza_wheel",
+        "ikea_20512938": "ice_cube_tray",
         "scan_cole_hardware_electric_pot_cabana_55": "plant_pot",
     }.items():
         assert ra.object_type(model) == kind
         assert model in ra.models_for(kind, catalog=True)
     assert "prop_lemon" not in ra.models_for("lemon")
-    assert "ikea_20578260" not in ra.variants_for("pizza_wheel")
-    assert "ikea_20578260" in ra.model_alternatives("pizza_wheel", catalog=True)
+    assert "ikea_20512938" not in ra.variants_for("ice_cube_tray")
+    assert "ikea_20512938" in ra.model_alternatives("ice_cube_tray", catalog=True)
     assert len(ra.models_for("mug", catalog=True)) > len(ra.models_for("mug")) == 15
     assert not ra.models_for("missing_type", catalog=True)
 

@@ -67,6 +67,7 @@ class Mold:
     chamfer: tuple
     taper: tuple
     floor: float
+    bore: float = BORE
 
 
 Y_GRIP = Mold(
@@ -149,7 +150,7 @@ def handle(mold=Y_GRIP):
         _rings(y, 48, mold, fins=True),
         np.searchsorted(y, mold.eye - 11.8),
         mold.eye,
-        BORE,
+        mold.bore,
         bevel,
         surface,
         blends=8,
@@ -164,12 +165,12 @@ def _taper(mold, y):
 
 def blocks(mold=Y_GRIP, *, pad=None):
     """Open peg passage and continuous pad contact across the fin crests."""
-    yield from _taper(mold, [0, 0.18, 0.88, 2.53, 4.25, 7.1, 10, mold.eye - BORE])
+    yield from _taper(mold, [0, 0.18, 0.88, 2.53, 4.25, 7.1, 10, mold.eye - mold.bore])
     for side in (-1, 1):
         rings = []
         for a in np.linspace(-np.pi / 2, np.pi / 2, 13):
-            y = mold.eye + BORE * np.sin(a)
-            inside = BORE * np.cos(a)
+            y = mold.eye + mold.bore * np.sin(a)
+            inside = mold.bore * np.cos(a)
             w = _curve(y, mold.width)
             top = [
                 (inside, 8.46),
@@ -183,7 +184,7 @@ def blocks(mold=Y_GRIP, *, pad=None):
         rings = np.array(rings)
         for i in range(len(rings) - 1):
             yield rings[i : i + 2]
-    for pair in _taper(mold, [mold.eye + BORE, *mold.taper]):
+    for pair in _taper(mold, [mold.eye + mold.bore, *mold.taper]):
         if pad is None or not pair[0, 0, 1] < pad < pair[1, 0, 1]:
             yield pair
             continue

@@ -304,7 +304,11 @@ def _storage(p):
             "oxo_11280100 pbr_ikea_365_hjalte_soup_ladle",
             1,
             saved_only="slotted_spatula pasta_server",
-            variants=(*model_alternatives("pbr_ikea_365_hjalte_soup_ladle"), TILLAMPAD),
+            variants=(
+                *model_alternatives("pbr_ikea_365_hjalte_soup_ladle"),
+                TILLAMPAD,
+                *model_alternatives("pizza_wheel"),
+            ),
         )
         yield on(
             "drawer_1_bottom",

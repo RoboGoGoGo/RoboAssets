@@ -14264,7 +14264,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `pbr_klockren_disc_lid` | 210 × 210 × 24 | 165 | free | — | kitchen | grasp, place | — | [IKEA KLOCKREN Universal lid](https://www.ikea.com/us/en/p/klockren-universal-lid-set-of-3-silicone-10578128/) |
 | `pbr_heat_trivet` | 279 × 279 × 12 | 285 | free | — | kitchen | grasp, place | — | [IKEA HEAT Trivet](https://www.ikea.com/us/en/p/heat-trivet-dark-brown-20602726/) |
 | `pbr_klockren_glass_lid` | 282 × 282 × 28 | 645 | free | — | kitchen | grasp, place | — | [IKEA KLOCKREN Lid](https://www.ikea.com/us/en/p/klockren-lid-glass-dark-gray-70635512/) |
-| `pbr_havstulpan_pizza_cutter` | 99 × 24 × 220 | 130 | free | — | kitchen | grasp, place | — | [IKEA HAVSTULPAN Pizza cutter](https://www.ikea.com/us/en/p/havstulpan-pizza-cutter-stainless-steel-beech-30619019/) |
+| `pbr_havstulpan_pizza_cutter` | 96.52 × 222 × 20.14 | 130 | free | — | kitchen | grasp, place, roll | — | [IKEA HAVSTULPAN Pizza cutter](https://www.ikea.com/us/en/p/havstulpan-pizza-cutter-stainless-steel-beech-30619019/) |
 | `pbr_ikea_365_knife_block` | 126 × 126 × 240 | 1960 | free | — | kitchen | grasp, place | — | [IKEA 365+ Knife block](https://www.ikea.com/us/en/p/ikea-365-knife-block-10286399/) |
 | `pbr_riklig_tea_pot` | 245 × 160 × 123 | 440 | free | — | kitchen | grasp, place | — | [IKEA RIKLIG Teapot](https://www.ikea.com/us/en/p/riklig-teapot-glass-90150071/) |
 | `pbr_vattentat_kettle` | 240 × 194 × 219 | 620 | free | — | kitchen | grasp, place | — | [IKEA VATTENTÄT Kettle](https://www.ikea.com/us/en/p/vattentaet-kettle-stainless-steel-black-10612504/) |
@@ -17535,7 +17535,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | `ikea_90578191` | 25.2 × 170 × 20 | 48.0 | free | — | kitchen | grasp, place, peel, core | [IKEA 365+ VÄRDEFULL, Potato peeler, black · 90578191](https://www.ikea.com/us/en/p/ikea-365-vaerdefull-potato-peeler-black-90578191/) |
 | `ikea_50471564` | 111 × 279 × 37 | 241.0 | free | — | kitchen | grasp, place | [IKEA 365+, Mandoline, black · 50471564](https://www.ikea.com/us/en/p/ikea-365-mandoline-black-50471564/) |
 | `ikea_00578322` | 27.32 × 180 × 16.9 | 26 | free | — | kitchen | grasp, place, peel, core | [IKEA VARDAGEN, Potato peeler · 00578322](https://www.ikea.com/us/en/p/vardagen-potato-peeler-00578322/) |
-| `ikea_20578260` | 178 × 43 × 396 | 48.0 | free | — | kitchen | grasp, place | [IKEA UPPFYLLD, Pizza cutter, off-white · 20578260](https://www.ikea.com/us/en/p/uppfylld-pizza-cutter-off-white-20578260/) |
+| `ikea_20578260` | 72 × 178 × 12.7 | 48.0 | free | — | kitchen | grasp, place, roll | [IKEA UPPFYLLD, Pizza cutter, off-white · 20578260](https://www.ikea.com/us/en/p/uppfylld-pizza-cutter-off-white-20578260/) |
 | `ikea_10581512` | 87 × 305 × 63 | 144.0 | free | — | kitchen | grasp, place | [IKEA VARDAGEN, Potato masher, stainless steel/beech, 12″ · 10581512](https://www.ikea.com/us/en/p/vardagen-potato-masher-stainless-steel-beech-10581512/) |
 | `ikea_40578259` | 59.62 × 114 × 14.2 | 30 | free | — | kitchen | grasp, place, peel | [IKEA UPPFYLLD, Peeler, bright green · 40578259](https://www.ikea.com/us/en/p/uppfylld-peeler-bright-green-40578259/) |
 | `ikea_80521930` | 102 × 102 × 95 | 24.0 | free | — | kitchen | grasp, place | [IKEA UPPFYLLD, Funnel, bright yellow, 4″ · 80521930](https://www.ikea.com/us/en/p/uppfylld-funnel-bright-yellow-80521930/) |
@@ -19345,7 +19345,7 @@ Use `ra.search()` for all 25,434 preset IDs or `ra.search(width_mm=203)` for a s
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `pipit_cherry_pitter` | 95 × 138.7 × 240 | — | articulated | punch, tray | kitchen | press, release, open, close | — | — |
 | `honey_dipper` | 165 × 27 × 27 | 22 | free | — | kitchen | grasp, place | — | [Choice 6.5 inch Wood Honey Dipper](https://www.webstaurantstore.com/choice-6-1-2-wood-honey-dipper/176951535.html) |
-| `pizza_wheel` | 102 × 242 × 34 | 207 | free | — | kitchen | grasp, place | — | [OXO Good Grips 4 inch Pizza Wheel](https://www.oxo.com/4-in-pizza-wheel.html) |
+| `pizza_wheel` | 112.3 × 239.5 × 34 | 207 | free | — | kitchen | grasp, place, roll | — | [OXO Good Grips 4 inch Pizza Wheel](https://www.oxo.com/4-in-pizza-wheel.html) |
 | `steel_meat_tenderizer` | 254 × 76 × 30 | 368 | free | — | kitchen | grasp, place | — | [OXO Steel Meat Tenderizer](https://www.oxo.com/shop/kitchenware/tools-gadgets/meat-seafood-tools/steel-meat-tenderizer.html) |
 | `oxo_y_peeler` | 76 × 127 × 25 | 64 | free | — | kitchen | grasp, place, peel, core | — | [OXO Good Grips Y Peeler](https://www.oxo.com/y-peeler.html) |
 | `mercer_m35112` | 51 × 254 × 16 | 88 | free | — | kitchen | grasp, place | — | [Mercer Culinary M35112 Hell's Tools 10" High Temperature Silicone Spatula](https://www.webstaurantstore.com/mercer-culinary-m35112-hells-tools-10-high-temperature-silicone-spatula/470M35112.html) |

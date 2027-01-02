@@ -146,6 +146,8 @@ def _definition(t):
         return "collection/whisks.py"
     if name == lib.DOUGH_WHISK:
         return "collection/dough_whisk.py"
+    if name in lib.WHEELS:
+        return "collection/pizza_wheels.py"
     if name in lib.PLANES:
         return "collection/cheese_planes.py"
     if name in PICARDIE:

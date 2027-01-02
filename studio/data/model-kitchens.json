@@ -399,6 +399,11 @@
     "slot": "pbr_swivel_peeler",
     "density": "everyday"
   },
+  "ikea_20578260": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
+    "density": "everyday"
+  },
   "ikea_30578194": {
     "seed": 320043,
     "slot": "drawers_2__drawer_1_bottom__82_m73",
@@ -802,6 +807,11 @@
   "pbr_havsgadda_ribbed_bowl": {
     "seed": 348808,
     "slot": "ramekin",
+    "density": "everyday"
+  },
+  "pbr_havstulpan_pizza_cutter": {
+    "seed": 304522,
+    "slot": "drawers_2__drawer_1_bottom__m86_0",
     "density": "everyday"
   },
   "pbr_ikea_365_hjalte_soup_ladle": {

@@ -26,7 +26,7 @@ def components(place, aliases):
         return obj
 
     kind = place.asset.behavior
-    if kind in ("spring_press", "keyboard", "ejector", "swivel"):
+    if kind in ("spring_press", "keyboard", "ejector", "swivel", "rolling_wheel"):
         return []
     if kind == "garlic_press":
         from .collection.koncis_press import REMOVE_AT, basket_guide

@@ -3301,6 +3301,78 @@
       "source": "https://www.ikea.com/us/en/p/vardagen-potato-peeler-00578322/"
     }
   },
+  "ikea_20578260": {
+    "model": "ikea_20578260",
+    "object_type": "pizza_wheel",
+    "family": "cooking_tools",
+    "size_mm": [
+      72.0,
+      178.0,
+      12.7
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 48.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "roll"
+    ],
+    "materials": [
+      "polypropylene",
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 25.44,
+    "grip_height_mm": 6.35,
+    "grip_points_mm": [
+      [
+        -12.72,
+        -33.0,
+        6.35
+      ],
+      [
+        12.72,
+        -33.0,
+        6.35
+      ]
+    ],
+    "shape": "Tapered molded handle with a curved stop and a split fork",
+    "eye_mm": 12.24,
+    "blade": {
+      "diameter_mm": 72.0,
+      "thickness_mm": 0.64,
+      "center_mm": [
+        0.0,
+        53.0,
+        6.35
+      ]
+    },
+    "mechanism": {
+      "joint": "wheel",
+      "fidelity": "L2",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_mm": [
+        0.0,
+        53.0,
+        6.35
+      ],
+      "travel_rad": 12.566370614359172,
+      "spring_return": false
+    },
+    "example": {
+      "name": "IKEA UPPFYLLD, Pizza cutter, off-white · 20578260",
+      "source": "https://www.ikea.com/us/en/p/uppfylld-pizza-cutter-off-white-20578260/"
+    }
+  },
   "ikea_30578194": {
     "model": "ikea_30578194",
     "object_type": "garlic_press",
@@ -7261,6 +7333,78 @@
     "example": {
       "name": "IKEA HAVSGÄDDA Bowl",
       "source": "https://www.ikea.com/us/en/p/havsgaedda-bowl-stripe-pattern-pink-20607408/"
+    }
+  },
+  "pbr_havstulpan_pizza_cutter": {
+    "model": "pbr_havstulpan_pizza_cutter",
+    "object_type": "pizza_wheel",
+    "family": "cooking_tools",
+    "size_mm": [
+      96.52,
+      222.0,
+      20.14
+    ],
+    "size_source": "model_bounds",
+    "mass_g": 130.0,
+    "mass_source": "estimated",
+    "movable": true,
+    "interactions": [
+      "grasp",
+      "place",
+      "roll"
+    ],
+    "materials": [
+      "beech",
+      "stainless steel"
+    ],
+    "grip_sites": [
+      "left_side",
+      "right_side"
+    ],
+    "grip_width_mm": 27.24,
+    "grip_height_mm": 10.07,
+    "grip_points_mm": [
+      [
+        4.262,
+        -40.0,
+        10.07
+      ],
+      [
+        31.502,
+        -40.0,
+        10.07
+      ]
+    ],
+    "shape": "Curved beech grip with a twin-pinned tang and rolled steel guard",
+    "eye_mm": 7.22,
+    "blade": {
+      "diameter_mm": 96.0,
+      "thickness_mm": 0.96,
+      "center_mm": [
+        -0.258,
+        63.0,
+        10.07
+      ]
+    },
+    "mechanism": {
+      "joint": "wheel",
+      "fidelity": "L2",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_mm": [
+        -0.258,
+        63.0,
+        10.07
+      ],
+      "travel_rad": 12.566370614359172,
+      "spring_return": false
+    },
+    "example": {
+      "name": "IKEA HAVSTULPAN Pizza cutter",
+      "source": "https://www.ikea.com/us/en/p/havstulpan-pizza-cutter-stainless-steel-beech-30619019/"
     }
   },
   "pbr_ikea_365_hjalte_soup_ladle": {
@@ -11581,8 +11725,8 @@
     "object_type": "pizza_wheel",
     "family": "prep_utensils",
     "size_mm": [
-      101.6,
-      242.0,
+      112.3,
+      239.5,
       34.0
     ],
     "size_source": "model_bounds",
@@ -11591,30 +11735,59 @@
     "movable": true,
     "interactions": [
       "grasp",
-      "place"
+      "place",
+      "roll"
     ],
     "materials": [
-      "rubber",
-      "steel"
+      "elastomer",
+      "die-cast zinc",
+      "stainless steel"
     ],
     "grip_sites": [
       "grasp_left",
       "grasp_right"
     ],
-    "grip_width_mm": 34.0,
+    "grip_width_mm": 36.14,
     "grip_height_mm": 17.0,
     "grip_points_mm": [
       [
-        -17.0,
-        -58.3,
+        -0.92,
+        -59.75,
         17.0
       ],
       [
-        17.0,
-        -58.3,
+        35.22,
+        -59.75,
         17.0
       ]
     ],
+    "shape": "Offset four-inch wheel with a ribbed grip and a canted thumb shield",
+    "eye_mm": 9.38,
+    "blade": {
+      "diameter_mm": 101.6,
+      "thickness_mm": 1.14,
+      "center_mm": [
+        -5.35,
+        68.95,
+        21.0
+      ]
+    },
+    "mechanism": {
+      "joint": "wheel",
+      "fidelity": "L2",
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "pivot_mm": [
+        -5.35,
+        68.95,
+        21.0
+      ],
+      "travel_rad": 12.566370614359172,
+      "spring_return": false
+    },
     "example": {
       "name": "OXO Good Grips 4 inch Pizza Wheel",
       "source": "https://www.oxo.com/4-in-pizza-wheel.html"

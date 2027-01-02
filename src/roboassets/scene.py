@@ -615,6 +615,11 @@ def make_world(places, *, dt=0.005, **options):
             key = f"{p.name}.{part.link}"
             shape = {"radius": part.size[0]} if len(part.size) == 1 else {"half_extents": part.half}
             point = (root @ np.r_[part.center, 1])[:3]
+            if p.asset.behavior == "rolling_wheel" and part.link == "wheel":
+                from .collection.pizza_wheels import rim_contacts
+
+                groups[part.link].extend(rim_contacts(part, point, rotation, p.name))
+                continue
             if part.link == "body":
                 local, solid = body_frame(p.asset)
                 initial = root @ local

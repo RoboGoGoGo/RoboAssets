@@ -36,13 +36,15 @@ export type ModelInfo = {
     crown_mm: number[];
     axis: number[];
   };
-  blade?: {
-    width_mm: number;
-    drop_mm?: number;
-    slot_mm: number[];
-    center_mm: number[];
-    pull_axis: number[];
-  };
+  blade?:
+    | { diameter_mm: number; thickness_mm: number; center_mm: number[] }
+    | {
+        width_mm: number;
+        drop_mm?: number;
+        slot_mm: number[];
+        center_mm: number[];
+        pull_axis: number[];
+      };
   mechanism?: {
     joint: string;
     paired_with?: string;

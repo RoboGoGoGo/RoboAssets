@@ -153,6 +153,8 @@ def test_contact_and_reset(name):
         expected.add("eye" if name == "pbr_serving_tongs" else "collar")
     if name == "pbr_koncis_cheese_plane":
         expected.add("blade")
+    if name == "pbr_havstulpan_pizza_cutter":
+        expected.add("rim")
     if name in {"pbr_balloon_whisk", "pbr_koncis_whisk"}:
         expected.add("crown")
     if name == "pbr_vardagen_dough_whisk":

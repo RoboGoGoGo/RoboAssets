@@ -15,6 +15,7 @@ from .collection.koncis_press import KONCIS as GARLIC_PRESS
 from .collection.ladles import LADLES
 from .collection.oxo_press import OXO as OXO_PRESS
 from .collection.peelers import EYE_REMOVERS, PEELERS
+from .collection.pizza_wheels import WHEELS
 from .collection.scoops import IDEALISK as RELEASE_SCOOP
 from .collection.scoops import SCOOPS
 from .collection.tongs import TONGS
@@ -201,6 +202,8 @@ def _entries():
                 actions += ("scoop",)
                 if name == RELEASE_SCOOP:
                     actions += ("eject",)
+            if name in WHEELS:
+                actions += ("roll",)
             if name in PLANES:
                 actions += ("slide",)
             if name in WHISKS:
@@ -557,6 +560,10 @@ def load(name, *, fidelity="L0"):
     if fidelity == "L2":
         from .collection.scoops import IDEALISK, release_rig
 
+        if name in WHEELS:
+            from .collection.pizza_wheels import rolling_rig
+
+            return rolling_rig(name)
         if name in TONGS:
             return TONGS[name].squeeze_rig()
         if name == OXO_PRESS:

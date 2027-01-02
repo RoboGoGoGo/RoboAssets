@@ -5,6 +5,7 @@ import { pressTest } from "./pressTest.ts";
 import { slideTest } from "./slideTest.ts";
 import { squeezeTest } from "./squeezeTest.ts";
 import { tongsTest } from "./tongsTest.ts";
+import { wheelTest } from "./wheelTest.ts";
 import { toolTest } from "./toolTests.ts";
 
 // Keep the playback button and the downloadable mechanism tied to the same
@@ -12,6 +13,7 @@ import { toolTest } from "./toolTests.ts";
 export function toolPreview(name: string, model: Asset["model"]) {
   return (
     toolTest(name, model) ??
+    wheelTest(name, model) ??
     slideTest(name, model) ??
     peelTest(name, model) ??
     pressTest(name, model) ??
@@ -25,6 +27,7 @@ type Trial = NonNullable<ReturnType<typeof toolPreview>>;
 
 export function playback(test: Trial) {
   if ("residue" in test) return { label: "Press test", load: "cleaner" };
+  if ("wheel" in test) return { label: "Roll test" };
   if ("paste" in test) return { label: "Press test" };
   if ("trials" in test) return { label: "Tongs test", load: "tomato" };
   if ("specimen" in test)
@@ -37,6 +40,7 @@ export function mechanism(test: Trial) {
   if (!("sha256" in test)) return;
   let title = "Lever";
   if ("residue" in test || "paste" in test) title = "Press";
+  else if ("wheel" in test) title = "Wheel";
   else if ("trials" in test) title = "Tongs";
   else if ("glass" in test) title = "Squeeze";
   else if ("specimen" in test) title = "Swivel";
