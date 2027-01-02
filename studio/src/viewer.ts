@@ -18,7 +18,7 @@ import type { GripTarget, GripSettings, GripFrame } from "./grip";
 import { gripPads } from "./gripPads";
 import type { DropFrame } from "./drop";
 import { vector } from "./geometry";
-import { objectType } from "./objectTypes";
+import { catalogOnly, objectType } from "./objectTypes";
 import { createDrive } from "./vehicle";
 import { contactShadow } from "./ground";
 import { overview, releaseObject, studioLight } from "./lighting";
@@ -111,7 +111,9 @@ export async function createViewer(
     extent,
     item.kind !== "model",
     item.kind === "model" && /fleet|vehicles|transport|truck/.test(item.family),
-    item.kind === "model" && objectType(item.name) === "soup_ladle",
+    item.kind === "model" &&
+      !catalogOnly(item.name) &&
+      objectType(item.name) === "soup_ladle",
   );
   const views: Record<CameraView, T.Vector3> = {
     overview: hero,

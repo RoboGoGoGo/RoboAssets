@@ -10,6 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from .model import Asset, Finish, Part, Site
+from .object_types import supplement_names
 
 
 @lru_cache(maxsize=1)
@@ -18,15 +19,9 @@ def _rows():
     return {row["name"]: row for row in json.loads(ledger.read_text(encoding="utf8"))}
 
 
-def names(query="", *, family=None):
-    """Return matching Extended IDs, optionally restricted to one part family."""
-    terms = query.casefold().split()
-    return tuple(
-        key
-        for key, row in _rows().items()
-        if (family is None or family == row["family"])
-        and all(term in f"{key} {row['title']} {row['creator']}".casefold() for term in terms)
-    )
+def names(query="", *, family=None, object_type=None):
+    """Return matching Extended IDs, optionally restricted to one family or part type."""
+    return tuple(supplement_names(_rows(), query, family, object_type))
 
 
 def info(name):

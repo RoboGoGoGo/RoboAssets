@@ -19,6 +19,41 @@ _groups = dict(_selected)
 for _key, _ids in _read("catalog_types.json").items():
     _groups[_key] = _groups.get(_key, ()) + tuple(_ids)
 _BY_ID = {name: key for key, ids in _groups.items() for name in ids}
+# Imported models are visible via search(scope="installed"). Keep them out
+# of the native ID lists, which callers can load without import support.
+for _index in ("imported_types.json", "supplement_types.json"):
+    for _key, _ids in _read(_index).items():
+        _BY_ID.update(dict.fromkeys(_ids, _key))
+
+# Preserve the pack records and their original attributions. A small
+# number of legacy IDs have a misleading noun, e.g. a bitten apple filed as a tomato.
+_TITLES = _read("prop_titles.json")
+
+
+def supplement_title(row):
+    """Corrected display name with the original creator credit."""
+    title = _TITLES.get(row["name"])
+    return f"{title} · {row['creator']}" if title else row["title"]
+
+
+def supplement_names(rows, query, family, kind):
+    """Search a separate Extended pack in its original order."""
+    if kind is not None:
+        kind = "_".join(kind.casefold().replace("-", " ").split())
+    query = query.casefold().strip()
+    terms = query.split()
+    for name, row in rows.items():
+        if family is not None and family != row["family"]:
+            continue
+        if kind is not None and kind != object_type(name):
+            continue
+        if terms and query != name:
+            key = name.rsplit("_", 1)[-1] if name in _TITLES else name
+            text = " ".join((key, supplement_title(row), row["creator"], row.get("original", "")))
+            text = text.casefold()
+            if not all(term in text for term in terms):
+                continue
+        yield name
 
 
 def object_type(name):
@@ -27,7 +62,7 @@ def object_type(name):
 
 
 def models_for(object_type, *, catalog=False):
-    """Return IDs for this type. Use catalog=True to also see search-only candidates.
+    """Return native IDs for this type. Use catalog=True to see search-only candidates.
 
     For types with an established selection pool the default preserves its
     membership and order. Other types return the catalog group. Kitchen fit is

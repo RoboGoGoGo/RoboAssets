@@ -13,6 +13,7 @@ import {
   category,
   featured,
   href,
+  itemTitle,
   modelVariety,
   readRoute,
   supportsPreset,
@@ -1467,7 +1468,7 @@ test("object types span families without merging designs or admitting lookalikes
   const scan = "scan_big_o_sponges_assorted_cellulose_12_pack";
   assert.deepEqual(ids(route).sort(), ["pbr_svampig_sponge", scan, "sponge"]);
   assert.deepEqual(ids({ ...route, material: "cellulose" }), [scan]);
-  assert.deepEqual(ids({ object: "tomato" }).sort(), [
+  assert.deepEqual(ids({ object: "tomato", reuse: "active" }).sort(), [
     "salad_tomato",
     "tomato",
   ]);
@@ -1483,7 +1484,9 @@ test("object types span families without merging designs or admitting lookalikes
   assert(
     ids({ object: "stapler", reuse: "all" }).includes("prop_vintage_stapler"),
   );
-  assert.equal(ids({ object: "soda_can" }).length, 18);
+  const cans = ids({ object: "soda_can" });
+  assert.equal(cans.filter((id) => !props.has(id)).length, 18);
+  assert(cans.includes("prop_pop_c5f1f578"));
   const sodas = ids({ object: "soda_bottle" });
   assert(sodas.includes("cola_bottle") && sodas.includes("ginger_ale_bottle"));
   assert.equal(sodas.length, 12);
@@ -1497,6 +1500,44 @@ test("object types span families without merging designs or admitting lookalikes
       "pbr_peets_french_roast_coffee_capsules",
     ),
   );
+});
+
+test("every bundled model has one type and supplemental matches remain catalog only", () => {
+  const types = new Set(models.map((m) => objectType(m.name)));
+  assert(!types.has(undefined));
+  const named = [...types].flatMap((key) => objectModels(key));
+  assert.equal(named.length, new Set(named).size);
+  assert.deepEqual(new Set(named), new Set(models.map((m) => m.name)));
+  for (const id of [...props.keys(), ...imports.keys(), ...construction.keys()])
+    assert(catalogOnly(id), id);
+  const ladle = "robocasa_lightwheel_wooden_spoon_woodenspoon008";
+  assert.deepEqual(ids({ source: "lightwheel", object: "soup_ladle" }), [
+    ladle,
+  ]);
+  assert(!ids({ object: "spoon" }).includes(ladle));
+  const tomatoes = ids({ object: "tomato", source: "objaverse" });
+  assert.equal(tomatoes.length, 2);
+  assert(tomatoes.every((id) => id.startsWith("prop_tomato_")));
+  assert.deepEqual(
+    ids({ object: "tomato", reuse: "extended" }).sort(),
+    tomatoes.sort(),
+  );
+  assert(ids({ object: "construction_wheel", source: "ldraw" }).length > 10);
+  assert(!ids({ object: "wheel" }).some((id) => id.startsWith("ldraw_")));
+  assert(objectModels("miniature_utensil").every((id) => construction.has(id)));
+});
+
+test("corrected prop labels preserve source credit and exact ID links", () => {
+  const apple = "prop_tomato_c8e19be6";
+  assert.equal(itemTitle(byName.get(apple)), "Bitten apple · Jake Carvey");
+  assert.equal(byName.get(apple).title, props.get(apple).title);
+  assert.deepEqual(ids({ q: apple }), [apple]);
+  assert(!ids({ q: "tomato" }).includes(apple));
+  assert(ids({ object: "apple", q: "bitten Jake" }).includes(apple));
+  assert.equal(objectType("prop_salad_plate_4990f03c"), "countertop_sink");
+  assert.equal(objectType("prop_scoop_411d1075"), "litter_scoop");
+  assert.equal(ids({ source: "objaverse", object: "soup_ladle" }).length, 1);
+  assert.equal(ids({ source: "objaverse", object: "rice_ladle" }).length, 2);
 });
 
 test("type picker scopes results and narrows from words to designs and widths", () => {

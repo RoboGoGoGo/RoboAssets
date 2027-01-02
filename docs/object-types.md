@@ -47,6 +47,20 @@ Try the [three soup ladles](ladles.md) to compare grip width, rim normal, capaci
 
 All 25,434 native IDs have a searchable type. The [coverage table](reviews/object-types.csv) lists 2,699 types across 13,660 active IDs and 11,774 extended IDs. Of these types, 2,364 occur in Active and 508 occur in Extended. Some occur in both. The table groups stocked widths into one catalog line. 1,272 types span multiple lines. Lines can share components or geometry.
 
+[All Models](http://localhost:3019/?reuse=all) in Studio covers 29,871 bundled IDs across 3,026 types. This includes 2,025 everyday props, 2,400 construction parts and 12 imported utensils. These three collections are **Catalog only**. Miniature utensils and construction parts have separate types. Optional local conversions can add other entries.
+
+The [prop display names](../src/roboassets/data/prop_titles.json) correct 183 labels after a first pass through the thumbnails and a closer look at ambiguous cases. For instance, [this apple](http://localhost:3019/?id=prop_tomato_c8e19be6&reuse=extended) still has its historical ID. A search for [tomatoes](http://localhost:3019/?reuse=extended&object=tomato) omits it. Pack records, attribution and downloads are unchanged. This pass checks object identity. Dimensions, contacts and visual fidelity still need individual review.
+
+```python
+import roboassets as ra
+from roboassets import construction_parts, props
+
+assert len(props.names(object_type="tomato")) == 2
+assert ra.object_type("prop_tomato_c8e19be6") == "apple"
+assert construction_parts.names(object_type="construction wheel")
+assert ra.search(source="lightwheel", object_type="pasta server")
+```
+
 [Selection pools](../src/roboassets/data/object_types.json) cover 627 detailed IDs in 200 types. Their order controls existing seeds. This includes 39 whole foods with 108 [specimens](market-produce.md). The [discovery index](../src/roboassets/data/catalog_types.json) assigns the remaining IDs. It groups models by the object they represent. It keeps the carton of soda separate from a single bottle and the lid of a food container separate from a pot lid.
 
 Use `models_for(..., catalog=True)` for all native IDs of a type. By default `models_for` returns the established pool when one exists, otherwise it returns the catalog group. For instance, search finds 28 mugs while the selection pool has 15. Catalog membership alone says nothing about grip, physical fidelity or whether a particular kitchen placement works.

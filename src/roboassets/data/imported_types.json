@@ -1,0 +1,11 @@
+{
+  "cooking_paddle": ["robocasa_lightwheel_wooden_spoon_woodenspoon009"],
+  "mixing_spoon": ["robocasa_lightwheel_wooden_spoon_woodenspoon004", "robocasa_lightwheel_wooden_spoon_woodenspoon005"],
+  "pasta_server": ["robocasa_lightwheel_wooden_spoon_woodenspoon007"],
+  "serving_fork": ["robocasa_lightwheel_wooden_spoon_woodenspoon011"],
+  "serving_spoon": ["robocasa_lightwheel_wooden_spoon_woodenspoon001", "robocasa_lightwheel_wooden_spoon_woodenspoon002"],
+  "slotted_spoon": ["robocasa_lightwheel_wooden_spoon_woodenspoon006", "robocasa_lightwheel_wooden_spoon_woodenspoon010"],
+  "soup_ladle": ["robocasa_lightwheel_wooden_spoon_woodenspoon008"],
+  "spatula": ["robocasa_lightwheel_wooden_spoon_woodenspoon012"],
+  "spoon": ["robocasa_lightwheel_wooden_spoon_woodenspoon003"]
+}

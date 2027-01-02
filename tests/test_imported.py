@@ -18,6 +18,24 @@ from roboassets import imported
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_bundled_utensils_are_discoverable_by_use_without_extending_native_pools():
+    data = ROOT / "src/roboassets/data"
+    groups = json.loads((data / "imported_types.json").read_text())
+    ids = [key for members in groups.values() for key in members]
+    assert len(ids) == len(set(ids)) == 12
+    assert set(ids) == {row["name"] for row in json.loads((data / "imported.json").read_text())}
+    for kind, members in groups.items():
+        assert set(members) == {
+            e.name for e in ra.search(source="lightwheel", object_type=kind) if e.name in ids
+        }
+        assert set(members).isdisjoint(ra.models_for(kind, catalog=True))
+    ladle = "robocasa_lightwheel_wooden_spoon_woodenspoon008"
+    assert ladle in {e.name for e in ra.search(scope="installed", object_type="soup ladle")}
+    assert ladle not in {e.name for e in ra.search(object_type="soup ladle")}
+    assert "cooking_paddle" in ra.list_object_types(source="lightwheel")
+    assert ra.object_type("robocasa_lightwheel_wooden_spoon_woodenspoon007") == "pasta_server"
+
+
 def test_bundled_entries(tmp_path):
     rows = json.loads((ROOT / "src/roboassets/data/imported.json").read_text())
     names = {row["name"] for row in rows}

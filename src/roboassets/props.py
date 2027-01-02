@@ -6,6 +6,7 @@ from functools import lru_cache
 from importlib.resources import files
 
 from .construction_parts import _asset, _visual
+from .object_types import supplement_names, supplement_title
 
 
 @lru_cache(maxsize=1)
@@ -14,18 +15,14 @@ def _rows():
     return {row["name"]: row for row in json.loads(ledger.read_text(encoding="utf8"))}
 
 
-def names(query="", *, family=None):
-    """Search by ID, title, creator or original name, optionally within a family."""
-    terms = query.casefold().split()
-    return tuple(
-        key
-        for key, row in _rows().items()
-        if (family is None or family == row["family"])
-        and all(
-            term in f"{key} {row['title']} {row['creator']} {row['original']}".casefold()
-            for term in terms
-        )
-    )
+def names(query="", *, family=None, object_type=None):
+    """Search by ID, display title, creator or original name within a family or type."""
+    return tuple(supplement_names(_rows(), query, family, object_type))
+
+
+def display_title(name):
+    """Display name used in Studio. info() preserves the original pack record."""
+    return supplement_title(_rows()[name])
 
 
 def info(name):

@@ -1,4 +1,5 @@
 import { objectType, objectDetails } from "./objectTypes.ts";
+import propTitles from "../../src/roboassets/data/prop_titles.json" with { type: "json" };
 import { modelInfo } from "./modelInfo.ts";
 import { varieties, type Specimen } from "./produce.ts";
 import { roomParts } from "./roomSetup.ts";
@@ -290,7 +291,21 @@ export function label(id: string): string {
 }
 export const shapes: Record<string, { title: string; distinction: string }> =
   reviewedShapes;
+// Keep original archive names and attribution intact. Some prop IDs contain
+// an incorrect object name. Use the corrected label for browsing and search.
+const correctedTitles: Record<string, string> = propTitles;
+function correctedProp(item: Item) {
+  return (
+    item.kind === "model" &&
+    item.supplement === "props" &&
+    Object.hasOwn(correctedTitles, item.name)
+  );
+}
 export function itemTitle(item: Item) {
+  if (item.kind === "model" && correctedProp(item))
+    return [correctedTitles[item.name], item.quality?.origin?.creator]
+      .filter(Boolean)
+      .join(" · ");
   const detail = item.kind === "model" && objectDetails(item.name);
   if (detail) return detail.name;
   if (item.kind === "model" && item.title) return item.title;
@@ -978,7 +993,7 @@ function terms(item: Item) {
           item.supplement,
           ...(item.sources ?? []).map((id) => sourceLabels[id]),
           item.pack?.split("-")[0],
-          item.title,
+          correctedProp(item) ? itemTitle(item) : item.title,
           item.handle,
           item.family === "refrigerators"
             ? "fridge refrigerator cold storage textured pbr"
@@ -1015,7 +1030,8 @@ function terms(item: Item) {
           supportsPreset(item) ? "configurable" : "",
         ]
       : [...item.parts, item.description, item.access?.task];
-  return normalize([item.name, shapes[item.name]?.title, ...tags].join(" "));
+  const id = correctedProp(item) ? item.name.split("_").at(-1) : item.name;
+  return normalize([id, shapes[item.name]?.title, ...tags].join(" "));
 }
 function options(models: Model[], get: (m: Model) => string | string[]) {
   return Array.from(new Set(models.flatMap(get).filter(Boolean))).sort();
@@ -1164,6 +1180,7 @@ export function createCatalog(manifest: Manifest) {
             ))
         );
       };
+      if (correctedProp(item) && query === normalize(item.name)) return true;
       if (words.every(matchesTerm)) return true;
       // All variant-specific words must describe a single specimen.
       return (
