@@ -13,7 +13,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
 import { unzipSync, zipSync } from "fflate";
-import ts from "typescript";
+import { previewPage } from "./preview-page.mjs";
 import objectTypes from "../../src/roboassets/data/object_types.json" with { type: "json" };
 import { launchBrowser } from "./chromium.mjs";
 
@@ -83,6 +83,7 @@ for (const path of [
   "src/ground.ts",
   "src/geometry.ts",
   "scripts/preview-scene.mjs",
+  "scripts/preview-page.mjs",
   "package-lock.json",
 ])
   inputs.update(readFileSync(path));
@@ -98,49 +99,9 @@ const output = draft
       : "generated/travel"
     : `generated/previews-${inputs.digest("hex").slice(0, 12)}`;
 mkdirSync(output, { recursive: true });
-const compile = (name) =>
-  ts.transpileModule(readFileSync("src/" + name + ".ts", "utf8"), {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  }).outputText;
 const browser = await launchBrowser();
-const files = {
-  "/lighting.js": compile("lighting"),
-  "/finishes.ts": compile("finishes"),
-  "/ground.js": compile("ground"),
-  "/geometry.js": compile("geometry"),
-  "/preview-scene.mjs": readFileSync("scripts/preview-scene.mjs"),
-  "/three.module.js": readFileSync("node_modules/three/build/three.module.js"),
-  "/three.core.js": readFileSync("node_modules/three/build/three.core.js"),
-};
 try {
-  const page = await browser.newPage();
-  page.on("pageerror", (e) => console.error(e));
-  await page.route("**/*", (route) => {
-    const { pathname: path } = new URL(route.request().url());
-    if (path === "/")
-      return route.fulfill({
-        contentType: "text/html",
-        body: `<script type="importmap">{"imports":{"three":"/three.module.js","three/addons/":"/addons/"}}</script><script type="module" src="/preview-scene.mjs"></script>`,
-      });
-    if (path in files)
-      return route.fulfill({
-        contentType: "text/javascript",
-        body: files[path],
-      });
-    if (/^\/addons\/[A-Za-z0-9_/]+\.js$/.test(path))
-      return route.fulfill({
-        contentType: "text/javascript",
-        path: "node_modules/three/examples/jsm/" + path.slice(8),
-      });
-    return route.abort();
-  });
-  await page.goto("http://studio.test/");
-  await page.waitForFunction(() => window.preview !== undefined, null, {
-    timeout: 10000,
-  });
+  const page = await previewPage(browser);
   const previews = {};
   let count = 0;
   for (const {

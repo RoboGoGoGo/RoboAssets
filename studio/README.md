@@ -271,6 +271,19 @@ Select a model and use **Motion preview** to move a door, drawer or lid. The 572
 
 [Browse the 200 designs](http://127.0.0.1:3019/?q=studio200&sort=latest) or [review the eight galleries](../docs/studio200.md). The pack includes both knives in Retail expansion and 198 additional designs. To rebuild, run `python examples/export_retail.py --studio200` from the repository root, then `npm run previews -- --studio200` and `npm run prepare:catalog` in `studio/`. If a shared knife changes, rebuild both packs together. Check the results locally with `python -m pytest tests/test_studio200.py` from the root.
 
+### Inspect individual edits
+
+From the RoboAssets root, install the Python exchange extra and the Studio dependencies. Use the same Chromium setup as the release previews. These commands read the source models directly and write local files under `build/inspection`. They leave the served catalog and published packs untouched.
+
+```sh
+python examples/inspect_models.py pizza_wheel ikea_20578260 pbr_havstulpan_pizza_cutter --kitchens
+python examples/inspect_models.py pbr_garlic_press --fidelity L2 --pose lever=0.6 --views overview side top --output build/inspection/press
+```
+
+Open `index.html` in the chosen output directory to compare designs. The default renders six angles. Use `--pose` once per joint with a fraction of its travel. These are kinematic views. The GLB, GGG, dimensions and contact checks use the rest pose. The default geometry comes from `simulation_asset`. The JSON report lists available joints, mesh counts, distances from paired grips to the surface and file hashes.
+
+`--kitchens` counts matching inventory entries across the authored plans, including choices kept for saved kitchens. For drawer placements it checks support height and compares the full slide envelope against the unit and all options in neighboring slots. It reports conservative box overlaps for review and exits with a failure if any are flagged. The check uses each kitchen's stocked model. Other placements are counted without a motion check. A zero count means the model has no existing position to check.
+
 ### Review textured models before publishing
 
 Compare the exported GLB with the product reference at full size. Check the outline, thickness, openings and attachment points. Inspect close-ups in Studio and use [the independent Blender renderer](../examples/review_glb.py) for front, back, top and underside views. From the repository root, use a separate Python environment with Blender’s `bpy` package (tested with 4.5.3 on Python 3.11). The script creates a fresh scene for each file and writes PNGs to `build/review`.
