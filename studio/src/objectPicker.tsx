@@ -31,7 +31,7 @@ export function ObjectPicker({ model }: { model: Model }) {
               : models.map((m) => m.name).join(","),
         }}
       >
-        Compare sizes
+        Compare models
       </Link>
     </>
   );

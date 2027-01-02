@@ -477,7 +477,7 @@ try {
   );
   await download("Download GGG", "pbr_gladelig_blue_mug.ggg");
   const mugCount = await strip.locator("a").count();
-  await link("Compare sizes", page.locator(".object-picker")).click();
+  await link("Compare models", page.locator(".object-picker")).click();
   const sameType = page.getByLabel("Mug models only");
   await sameType.waitFor();
   assert(await sameType.isChecked());
