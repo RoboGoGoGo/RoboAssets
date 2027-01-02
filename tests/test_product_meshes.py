@@ -13,6 +13,7 @@ import pytest
 
 import roboassets as ra
 from roboassets.collection import craft, daily, habitat, living, operate, originals
+from roboassets.collection.tongs import TONGS
 from roboassets.collection.y_peeler import OXO as Y_PEELER
 from roboassets.glassware import PICARDIE
 from roboassets.grip import _PAIRS
@@ -248,6 +249,48 @@ def test_revised_studio_shells_stay_connected():
         assert not detached, (name, detached)
 
 
+def _check_moving_tool(name, scene, data):
+    """Rigid surfaces touch within a link and clear their moving neighbors."""
+    from roboassets.exchange import _glb
+
+    model = ra.load(name, fidelity="L2")
+    assert _glb(model) == data
+    links = defaultdict(list)
+    for p in model.parts:
+        if p.visible:
+            links[p.link].append(p.name)
+    assert links.keys() == {"fixed", *(j.name for j in model.joints)}
+    assert set(scene.graph.nodes_geometry) == {part for parts in links.values() for part in parts}
+    for link, parts in links.items():
+        assert not _connected(scene, parts), (name, link)
+
+    surfaces = {part: _surface(scene, part)[0] for part in scene.graph.nodes_geometry}
+
+    def check_gap(first, second, lower, upper):
+        gap = min(
+            fcl.distance(surfaces[a], surfaces[b]) for a in links[first] for b in links[second]
+        )
+        assert lower < gap < upper, (name, first, second, gap)
+
+    if name in TONGS:
+        for arm in ("left", "right"):
+            check_gap(arm, "fixed", 0.18, 0.31)
+            check_gap(arm, "release", 0.04, 0.12)
+    else:
+        assert name == "pbr_garlic_press"
+        check_gap("lever", "fixed", 0.10, 0.12)
+
+
+def test_studio_tool_bearings():
+    from roboassets.collection import STUDIO200
+
+    with ZipFile(DOCS / f"studio200-{version('roboassets')}.zip") as archive:
+        for name in ("pbr_serving_tongs", "pbr_garlic_press"):
+            data = archive.read(f"{STUDIO200[name][0]}/{name}.glb")
+            scene = trimesh.load_scene(io.BytesIO(data), file_type="glb", process=False)
+            _check_moving_tool(name, scene, data)
+
+
 @pytest.mark.parametrize("pack", ["home200", "spaces200", "objects200", *daily.PACKS])
 def test_assemblies_stay_connected(pack):
     from roboassets.collection import HOME200, OBJECTS200, SPACES200
@@ -258,11 +301,13 @@ def test_assemblies_stay_connected(pack):
         designs = {"home200": HOME200, "spaces200": SPACES200, "objects200": OBJECTS200}[pack]
     with ZipFile(DOCS / f"{pack}-{version('roboassets')}.zip") as archive:
         for name, (family, *_) in designs.items():
-            scene = trimesh.load_scene(
-                io.BytesIO(archive.read(f"{family}/{name}.glb")), file_type="glb", process=False
-            )
-            detached = _connected(scene, scene.graph.nodes_geometry)
-            assert not detached, (name, detached)
+            data = archive.read(f"{family}/{name}.glb")
+            scene = trimesh.load_scene(io.BytesIO(data), file_type="glb", process=False)
+            if name in TONGS:
+                _check_moving_tool(name, scene, data)
+            else:
+                detached = _connected(scene, scene.graph.nodes_geometry)
+                assert not detached, (name, detached)
 
 
 @pytest.mark.parametrize(

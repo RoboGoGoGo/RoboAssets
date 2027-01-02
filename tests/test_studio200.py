@@ -146,6 +146,11 @@ def test_contact_and_reset(name):
     expected = {"left_side", "right_side"}
     if name == "pbr_swivel_peeler":
         expected.update({"edge", "eyer"})
+    if name == "pbr_garlic_press":
+        expected.update({"arm", "plate", "cleaner", "outlet"})
+    if name in {"pbr_serving_tongs", "pbr_tillampad_grill_tongs"}:
+        expected.update({"left_jaw", "right_jaw"})
+        expected.add("eye" if name == "pbr_serving_tongs" else "collar")
     if name == "pbr_koncis_cheese_plane":
         expected.add("blade")
     if name in {"pbr_balloon_whisk", "pbr_koncis_whisk"}:
@@ -167,7 +172,7 @@ def test_exported_openings():
     tm = pytest.importorskip("trimesh")
     pytest.importorskip("PIL")
     expected = {
-        "pbr_garlic_press": ("drilled", [25]),
+        "pbr_garlic_press": ("sculpt_4", [44]),
         "pbr_colander": ("strainer", [360]),
         "pbr_bagel": ("sculpt", [1]),
         "pbr_baseball_cap": ("sculpt", [1, 0]),
@@ -186,7 +191,7 @@ def test_exported_openings():
             scene = tm.load_scene(io.BytesIO(raw), file_type="glb", process=False)
             openings = []
             for label, mesh in scene.geometry.items():
-                if not label.startswith(kind + "_"):
+                if label != kind and not label.startswith(kind + "_"):
                     continue
                 mesh.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=8)
                 assert mesh.is_volume and mesh.body_count == 1
