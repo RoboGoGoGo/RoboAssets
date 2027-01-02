@@ -1095,7 +1095,15 @@ try {
   const ketchup = page.locator(
     '.model-strip a[href*="id=ketchup_squeeze_bottle"]',
   );
-  assert.equal(await page.locator(".model-strip a").count(), 3);
+  const bottles = page.locator(".model-strip a");
+  const browseOnly = bottles.filter({ hasText: "Catalog only" });
+  assert.equal((await bottles.count()) - (await browseOnly.count()), 3);
+  assert.equal(
+    await browseOnly
+      .locator('img[src$="/oval_ketchup_squeeze_bottle.webp"]')
+      .count(),
+    1,
+  );
   await ketchup.click();
   await ready("ketchup_squeeze_bottle");
   assert.equal(await ketchup.getAttribute("aria-current"), "page");
